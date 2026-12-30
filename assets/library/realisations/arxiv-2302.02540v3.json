@@ -30,18 +30,18 @@
       {
        "label": "rem:bring-first-eigenvalue-cuts",
        "title": "Rigorous cuts on the first eigenvalue of Bring",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/brings-surface/bring-first-eigenvalue-cuts.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/brings-surface/bring-first-eigenvalue-cuts.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:bring-first-eigenvalue-cuts"
+       "href": "en/meqou-geometry-and-mass/#rem:bring-first-eigenvalue-cuts"
       },
       {
        "label": "prop:triangle-surface-one-dimensional-representations",
        "title": "One-dimensional representations in the first eigenspace of a triangle surface",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/brings-surface/triangle-surface-one-dimensional-representations.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/brings-surface/triangle-surface-one-dimensional-representations.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:triangle-surface-one-dimensional-representations"
+       "href": "en/meqou-geometry-and-mass/#prop:triangle-surface-one-dimensional-representations"
       }
      ]
     }
@@ -287,14 +287,14 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/brings-surface",
+     "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface"
     }
    ]
   }

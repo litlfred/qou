@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-holomorphic-differentials</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-holomorphic-differentials",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-holomorphic-differentials",
+  "kind": "proof",
+  "title": "Proof: the residue of the coordinates is alternating",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials"
+  ],
+  "text": "bring-holomorphic-differentials-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-bring-holomorphic-differentials/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-holomorphic-differentials</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-bring-holomorphic-differentials</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:bring-holomorphic-differentials">en/meqou-geometry-and-mass/#prf:bring-holomorphic-differentials</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>the residue of the coordinates is alternating.</strong> A linear form <code class="language-math math-inline">\sum a_i x_i</code> is not a function on the curve, because the coordinates <code class="language-math math-inline">x</code> are only given up to a scale. To make a differential out of it one needs a second factor that scales in the opposite way. This factor is a residue, and it is alternating in the coordinates. That is where the sign comes from.</p>
+<p><strong>The residue.</strong> Near a point of <code class="language-math math-inline">X</code> choose holomorphic coordinates <code class="language-math math-inline">x(z) \in \mathbb{C}^5</code> and write <code class="language-math math-inline">x'</code> for the derivative. The equations, and their derivatives, say that <code class="language-math math-inline">\sum q(x_i)\, x_i = \sum q(x_i)\, x_i' = 0</code> for every polynomial <code class="language-math math-inline">q</code> of degree at most <code class="language-math math-inline">2</code>. Take <code class="language-math math-inline">q = (t - x_k)(t - x_l)</code>. Only three terms are left in each sum, and eliminating one of them compares two of the minors <code class="language-math math-inline">x_i x_j' - x_j x_i'</code>. The result is one number <code class="language-math math-inline">r</code> with</p>
+<pre><code class="language-math math-display">  x_i x_j' - x_j x_i' \;=\; \pm\, r\, (x_l - x_k)(x_m - x_k)(x_m - x_l)</code></pre>
+<p>for all orderings <code class="language-math math-inline">(i, j, k, l, m)</code> of the five indices, where <code class="language-math math-inline">\pm</code> is the sign of the ordering.</p>
+<p><strong>It exists and is not zero.</strong> Some three coordinates of each point are different. Otherwise there are at most two values, <code class="language-math math-inline">b \neq 0</code> and <code class="language-math math-inline">c</code>, and <code class="language-math math-inline">\sum (x_i - b)(x_i - c) = 5bc</code> gives <code class="language-math math-inline">c = 0</code>. But then <code class="language-math math-inline">\sum x_i</code> is a positive multiple of <code class="language-math math-inline">b</code>. So one of the products on the right is not <code class="language-math math-inline">0</code>, and it defines <code class="language-math math-inline">r</code>. The relation for the other orderings follows by cancelling factors of this one product only. So it also holds when the product on the right is <code class="language-math math-inline">0</code>, and then the minor is <code class="language-math math-inline">0</code> too. The curve is immersed in <code class="language-math math-inline">\mathbb{P}^4</code>, so some minor is not <code class="language-math math-inline">0</code>, and hence <code class="language-math math-inline">r \neq 0</code>.</p>
+<p><strong>The differentials.</strong> If <code class="language-math math-inline">x</code> is replaced by <code class="language-math math-inline">g\,x</code> with a function <code class="language-math math-inline">g</code>, each minor is multiplied by <code class="language-math math-inline">g^2</code> and each product by <code class="language-math math-inline">g^3</code>, so <code class="language-math math-inline">r</code> is divided by <code class="language-math math-inline">g</code>. Hence <code class="language-math math-inline">\omega_a = (\sum a_i x_i)\, r\, dz</code> does not depend on the choice of the coordinates. It is holomorphic, because near each point <code class="language-math math-inline">r</code> is a minor divided by a product that is not <code class="language-math math-inline">0</code>. As <code class="language-math math-inline">r</code> is never <code class="language-math math-inline">0</code>, this gives (ii).</p>
+<p><strong>The kernel.</strong> If all <code class="language-math math-inline">a_i</code> are equal, then <code class="language-math math-inline">\omega_a = 0</code>, because <code class="language-math math-inline">\sum x_i = 0</code> on the curve. Conversely, if <code class="language-math math-inline">\omega_a = 0</code>, then <code class="language-math math-inline">\sum a_i x_i = 0</code> at every point of the curve. The point <code class="language-math math-inline">(1, \zeta, \zeta^2, \zeta^3, \zeta^4)</code> with <code class="language-math math-inline">\zeta = e^{2\pi i/5}</code> is on the curve, and so is every permutation of it. Exchanging the values <code class="language-math math-inline">\zeta^m</code> and <code class="language-math math-inline">\zeta^n</code> at two places <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>, and subtracting, gives <code class="language-math math-inline">(a_i - a_j)(\zeta^m - \zeta^n) = 0</code>. So all <code class="language-math math-inline">a_i</code> are equal, which is (i). The image has dimension <code class="language-math math-inline">5 - 1 = 4</code>. The curve is the intersection of a quadric and a cubic in the <code class="language-math math-inline">\mathbb{P}^3</code> given by <code class="language-math math-inline">\sum x_i = 0</code>, so its genus is <code class="language-math math-inline">4</code>, and the map is onto.</p>
+<p><strong>The action.</strong> After <code class="language-math math-inline">\pi</code> the coordinates are permuted. The sum <code class="language-math math-inline">\sum a_i x_i</code> becomes the one for <code class="language-math math-inline">a \circ \pi</code>. The minors and the products are permuted too, and since the sign of the ordering is part of the definition of <code class="language-math math-inline">r</code>, the residue is multiplied by <code class="language-math math-inline">\operatorname{sgn}(\pi)</code>. This is (iii).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-holomorphic-differentials-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-holomorphic-differentials-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-holomorphic-differentials</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the residue of the coordinates is alternating</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials</dd>
+<dt>text</dt><dd>bring-holomorphic-differentials-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

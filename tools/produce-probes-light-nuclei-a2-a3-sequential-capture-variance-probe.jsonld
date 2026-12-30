@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-light-nuclei-a2-a3-sequential-capture-variance-probe",
       "title": "Produce sequential-capture-variance.witness.json",
-      "description": "Run the computation `computations/probes/light_nuclei_a2_a3/sequential_capture_variance_probe.py`, which writes `computations/probes/light_nuclei_a2_a3/sequential-capture-variance.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/sequential-capture-variance-factor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/light_nuclei_a2_a3/sequential_capture_variance_probe.py`, which writes `computations/probes/light_nuclei_a2_a3/sequential-capture-variance.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/sequential-capture-variance-factor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-markov-markov-trace-recursive",
       "title": "Produce markov-trace-recursive.witness.json",
-      "description": "Run the computation `computations/markov/markov_trace_recursive.py`, which writes `computations/markov/markov-trace-recursive.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/markov-trace-recursive-reducer.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/markov/markov_trace_recursive.py`, which writes `computations/markov/markov-trace-recursive.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-recursive-reducer.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -30,10 +30,10 @@
       {
        "label": "prf:content-scaling-correspondence",
        "title": "Proof that box content is the $q$-Jucys--Murphy eigenvalue exponent",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/content-scaling-correspondence-proof.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/content-scaling-correspondence-proof.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prf:content-scaling-correspondence"
+       "href": "en/meqou-standard-model/#prf:content-scaling-correspondence"
       }
      ]
     }

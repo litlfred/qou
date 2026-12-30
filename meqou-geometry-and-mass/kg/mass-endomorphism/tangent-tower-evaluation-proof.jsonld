@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-tangent-tower-evaluation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tangent-tower-evaluation",
+  "kind": "proof",
+  "title": "Proof that natural evaluations of the constant lift are concentrated at level zero",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation"
+  ],
+  "text": "tangent-tower-evaluation-proof.md",
+  "provenance": "authored"
+}

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-atom-mass-full-hecke-qdeformed",
       "title": "Produce atom-mass-full-hecke.witness.json",
-      "description": "Run the computation `computations/atom_mass_full_hecke_qdeformed.py`, which writes `computations/atom-mass-full-hecke.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/atom-mass-full-hecke.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/atom_mass_full_hecke_qdeformed.py`, which writes `computations/atom-mass-full-hecke.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/atom-mass-full-hecke.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

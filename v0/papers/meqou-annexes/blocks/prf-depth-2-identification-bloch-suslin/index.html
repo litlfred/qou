@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:depth-2-identification-bloch-suslin</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-depth-2-identification-bloch-suslin",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:depth-2-identification-bloch-suslin",
+  "kind": "proof",
+  "title": "Proof: dilogarithms modulo products and $K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q}$",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/meqou-annexes/blocks/def-weight-two-dilogarithm-model",
+    "papers/meqou-annexes/blocks/thm-borel-rank-theorem",
+    "papers/meqou-annexes/blocks/thm-suslin-bloch-group"
+  ],
+  "text": "depth-2-identification-bloch-suslin-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prf-depth-2-identification-bloch-suslin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:depth-2-identification-bloch-suslin</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prf-depth-2-identification-bloch-suslin</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:depth-2-identification-bloch-suslin">en/meqou-annexes/#prf:depth-2-identification-bloch-suslin</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>dilogarithms modulo products and <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code>.</strong> The cobracket decides everything. It shows that the values <code class="language-math math-inline">\mathrm{Li}_2(z)</code> are too independent to fit in a space of finite dimension, and its kernel is the Bloch group, which Suslin's theorem identifies with <code class="language-math math-inline">K_3^{\mathrm{ind}}</code>. The last item is a statement about functions and needs only the continuity of the dilogarithm up to the unit circle.</p>
+<p><strong>Item 1.</strong> The classes of <code class="language-math math-inline">\mathrm{Li}_2(p)</code>, for the odd prime numbers <code class="language-math math-inline">p</code>, are linearly independent modulo products in every model. The reason is that the largest prime in a relation can be seen by a valuation, and no other term can cancel it.</p>
+<p>For a prime <code class="language-math math-inline">\ell</code>, the <code class="language-math math-inline">\ell</code>-adic valuation is a linear form on <code class="language-math math-inline">\mathbb{Q}^\times \otimes \mathbb{Q}</code>. The map <code class="language-math math-inline">\mathbb{Q}^\times \otimes \mathbb{Q} \to U</code> is injective, so the valuation extends to a linear form <code class="language-math math-inline">v_\ell</code> on <code class="language-math math-inline">U</code>. Applying a linear form <code class="language-math math-inline">v</code> to one factor of the cobracket gives a linear map <code class="language-math math-inline">A/P \to U</code>, which sends the class of <code class="language-math math-inline">\mathrm{Li}_2(z)</code> to</p>
+<pre><code class="language-math math-display">v(\log(1 - z)) \log z - v(\log z) \log(1 - z) .</code></pre>
+<p>Suppose that <code class="language-math math-inline">\sum_p c_p\, \mathrm{Li}_2(p) = 0</code> modulo products, and let <code class="language-math math-inline">m</code> be the largest prime with <code class="language-math math-inline">c_m \neq 0</code>. Take <code class="language-math math-inline">v = v_m</code>. For a prime <code class="language-math math-inline">p &#x3C; m</code>, neither <code class="language-math math-inline">p</code> nor <code class="language-math math-inline">p - 1</code> is divisible by <code class="language-math math-inline">m</code>, so its term is zero. For <code class="language-math math-inline">p = m</code> the valuation of <code class="language-math math-inline">m</code> is <code class="language-math math-inline">1</code> and that of <code class="language-math math-inline">m - 1</code> is <code class="language-math math-inline">0</code>. What remains is <code class="language-math math-inline">c_m \log(1 - m) = 0</code> in <code class="language-math math-inline">U</code>. But <code class="language-math math-inline">m - 1 \geq 2</code> has a prime divisor <code class="language-math math-inline">\ell</code>, and <code class="language-math math-inline">v_\ell(\log(1 - m)) \geq 1</code>. So <code class="language-math math-inline">c_m = 0</code>, a contradiction. There are infinitely many odd primes, so the span has infinite dimension. By item 2 the space <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code> has finite dimension, so the two are not isomorphic.</p>
+<p><strong>Item 2.</strong> By <a href="../../../../../en/meqou-annexes/#thm:borel-rank-theorem">Borel's rank theorem</a>, <code class="language-math math-inline">K_2(F) \otimes \mathbb{Q} = 0</code> and <code class="language-math math-inline">K_3(F) \otimes \mathbb{Q}</code> has dimension <code class="language-math math-inline">r_2</code>. A Milnor symbol <code class="language-math math-inline">\{a, b, c\} \in K_3(F)</code> is the product of <code class="language-math math-inline">\{a, b\} \in K_2(F)</code> with <code class="language-math math-inline">c</code>, so it is zero rationally. Hence <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = K_3(F) \otimes \mathbb{Q}</code>.</p>
+<p><strong>Item 3.</strong> Let <code class="language-math math-inline">\varphi \colon \mathfrak{P}(F) \otimes \mathbb{Q} \to A/P</code> be the injective map with <code class="language-math math-inline">\varphi(\{z\}) = \mathrm{Li}_2(z)</code>. Its image is the span of the classes of the dilogarithms. The cobracket of <code class="language-math math-inline">\varphi(\{z\})</code> is <code class="language-math math-inline">\log z \otimes \log(1 - z) - \log(1 - z) \otimes \log z</code>, which is the image of <code class="language-math math-inline">z \wedge (1 - z)</code> under the injection <code class="language-math math-inline">a \wedge b \mapsto a \otimes b - b \otimes a</code> of <code class="language-math math-inline">\Lambda^2 F^\times \otimes \mathbb{Q}</code> into <code class="language-math math-inline">U \otimes U</code>. So <code class="language-math math-inline">\varphi</code> identifies the primitive part with the kernel of</p>
+<pre><code class="language-math math-display">\mathfrak{P}(F) \otimes \mathbb{Q} \to \Lambda^2 F^\times \otimes \mathbb{Q}, \qquad \{z\} \mapsto z \wedge (1 - z) .</code></pre>
+<p>This kernel is the rational Bloch group. By <a href="../../../../../en/meqou-annexes/#thm:suslin-bloch-group">Suslin's theorem</a> the Bloch map is an isomorphism of <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code> onto it. That theorem holds for every ring with many units, and an infinite field such as <code class="language-math math-inline">F</code> is one. The composite is the isomorphism of the statement, and the dimension is that of item 2.</p>
+<p><strong>Item 4.</strong> Put</p>
+<pre><code class="language-math math-display">A = (U \otimes U) \oplus (\mathfrak{P}(F) \otimes \mathbb{Q}), \qquad ab = (a \otimes b + b \otimes a,\, 0) .</code></pre>
+<p>The coproduct is the identity on <code class="language-math math-inline">U \otimes U</code>. On the second summand it sends <code class="language-math math-inline">\{z\}</code> to half of the antisymmetric tensor <code class="language-math math-inline">\log z \otimes \log(1 - z) - \log(1 - z) \otimes \log z</code>. This respects the five-term relations because <code class="language-math math-inline">z \wedge (1 - z)</code> does. The missing symmetric half is put into the first summand:</p>
+<pre><code class="language-math math-display">\mathrm{Li}_2(z) = \Bigl( -\tfrac12 \bigl( \log z \otimes \log(1 - z) + \log(1 - z) \otimes \log z \bigr),\, \{z\} \Bigr) .</code></pre>
+<p>Then <code class="language-math math-inline">\Delta\, \mathrm{Li}_2(z) = -\log(1 - z) \otimes \log z</code>. The first component of <code class="language-math math-inline">\mathrm{Li}_2(z)</code> is a product, so the class of <code class="language-math math-inline">\mathrm{Li}_2(z)</code> modulo products is that of <code class="language-math math-inline">\{z\}</code>. All products lie in the first summand, so <code class="language-math math-inline">\mathfrak{P}(F) \otimes \mathbb{Q} \to A/P</code> is injective.</p>
+<p><strong>Item 5.</strong> Write <code class="language-math math-inline">z</code> for <code class="language-math math-inline">\sigma(z)</code>. For <code class="language-math math-inline">q > 0</code> one has <code class="language-math math-inline">[n]_q \geq n</code>, so the terms of <code class="language-math math-inline">\mathrm{Li}_2^q(z)</code> are at most <code class="language-math math-inline">1/n^2</code> in absolute value when <code class="language-math math-inline">|z| \leq 1</code>. As <code class="language-math math-inline">[n]_q \to n</code>, dominated convergence gives <code class="language-math math-inline">\mathrm{Li}_2^q(z) \to \sum_{n \geq 1} z^n / n^2</code>. It remains to see that this series is the analytic dilogarithm <code class="language-math math-inline">-\int_0^1 \log(1 - tz)\, dt/t</code>, whose imaginary part enters</p>
+<pre><code class="language-math math-display">D(z) = \operatorname{Im} \mathrm{Li}_2(z) + \log|z| \, \arg(1 - z) .</code></pre>
+<p>For <code class="language-math math-inline">|z| &#x3C; 1</code> this is the integration of the series of the logarithm term by term. For <code class="language-math math-inline">|z| = 1</code> and <code class="language-math math-inline">z \neq 1</code>, take <code class="language-math math-inline">rz</code> with <code class="language-math math-inline">r &#x3C; 1</code> and let <code class="language-math math-inline">r \to 1</code>: the series converges to its value at <code class="language-math math-inline">z</code> by the same bound <code class="language-math math-inline">1/n^2</code>, and the integral is continuous at <code class="language-math math-inline">z</code>, because <code class="language-math math-inline">1 - z</code> has positive real part and so stays off the cut of the logarithm.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/depth-2-identification-bloch-suslin-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/depth-2-identification-bloch-suslin-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:depth-2-identification-bloch-suslin</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-depth-2-identification-bloch-suslin</li><li>papers/meqou-annexes/blocks/def-weight-two-dilogarithm-model</li><li>papers/meqou-annexes/blocks/thm-borel-rank-theorem</li><li>papers/meqou-annexes/blocks/thm-suslin-bloch-group</li></ul></dd>
+<dt>text</dt><dd>depth-2-identification-bloch-suslin-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:sm-truncation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/sec-sm-truncation",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:sm-truncation",
+  "kind": "prose",
+  "text": "sm-truncation-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/sec-sm-truncation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:sm-truncation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/sec-sm-truncation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#sec:sm-truncation">en/meqou-annexes/#sec:sm-truncation</a>.</p>
+<section class="fa-node-text">
+<p>This section uses <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:q-geometry"><em><code class="language-math math-inline">q</code>-Geometry</em></a>, <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:brings-surface"><em>Bring's Surface</em></a> and <a href="../../../../../en/meqou-standard-model/index.html#chap:knots-particles-confinement"><em>Knots, Particles, and Confinement</em></a>.</p>
+<p>The <a href="../../../../../en/meqou-annexes/#prop:hypercharge-fermat-cubic">Fermat-cubic proposition</a> says which hypercharges are admissible; this section asks what braid can carry them. The answer is a chain in which each step fixes one more piece of the charge assignment, ending with <a href="../../../../../en/meqou-annexes/#prop:strand-count-from-bring">five strands from Bring's surface</a> and the <a href="../../../../../en/meqou-annexes/#prop:hypercharge-sign-is-bring-orientation">hypercharge sign as Bring's orientation</a>.</p>
+<p>The first steps supply data and symmetry. A <a href="../../../../../en/meqou-annexes/#def:strand-twist-datum">per-strand framing datum</a> puts an independent integer twist on each strand, whose total is the <a href="../../../../../en/meqou-annexes/#rem:strand-twist-datum-remark">hypercharge candidate</a>. <a href="../../../../../en/meqou-annexes/#prop:skew-primitive-braid-commutation">Skew-primitive coproducts commute with crossings</a>, so the <a href="../../../../../en/meqou-annexes/#prop:sm-colour-three-strand-action">colour action on three strands</a> commutes with the Hecke crossings, and the crossings <a href="../../../../../en/meqou-annexes/#prop:sm-colour-schur-weyl-commutant">generate its commutant</a>; that the colour stabilizer acts on the full state space is <a href="../../../../../en/meqou-annexes/#conj:sm-colour-stabilizer-action">conjectural</a>. The tower's colour triplet is <a href="../../../../../en/meqou-annexes/#rem:sm-colour-triplet-identification">read as the up-quark triplet</a>, the <a href="../../../../../en/meqou-annexes/#prop:sm-colour-homfly-level-three">Ocneanu trace at the colour point</a> keeps three rows and the colour singlet, and a <a href="../../../../../en/meqou-annexes/#prop:sm-colour-product-crossing-not-hecke">product of two Hecke crossings</a> satisfies a cubic rather than the Hecke relation. A finite-field comparison closes this part: <a href="../../../../../en/meqou-annexes/#prop:hecke-algebra-at-two-counts-flags">at parameter <code class="language-math math-inline">2</code></a> the same algebra counts the flags of the Fano plane, which the model does not single out. <code class="language-math math-inline">\mathrm{SU}(5)</code> appears only as <a href="../../../../../en/meqou-annexes/#rem:su5-hypercharge-n3-gate">one rung of the level tower</a>, not as a derived group.</p>
+<p>On five strands split into colour and isospin, a <a href="../../../../../en/meqou-annexes/#prop:neutral-lepton-fixes-charges">single neutral lepton fixes every first-generation charge</a> up to charge conjugation; <a href="../../../../../en/meqou-annexes/#rem:weak-isospin-sign-scope">the weak-isospin sign</a> has to be a label separate from the generation. Statistics and chirality then fix the strand count: <a href="../../../../../en/meqou-annexes/#prop:fermi-pair-wedge">Fermi exchange</a> is the <a href="../../../../../en/meqou-annexes/#prop:hecke-sign-channel-is-fermi">Hecke sign channel</a>, which the <a href="../../../../../en/meqou-annexes/#prop:markov-trace-keeps-both-channels">two-row Markov trace keeps</a>; one generation is the <a href="../../../../../en/meqou-annexes/#prop:even-strand-generation">even part of five strands</a>, and <a href="../../../../../en/meqou-annexes/#prop:odd-strands-force-chirality">chiral matter needs an odd count</a>. Bring's symmetry group gives five, conditionally on strand relabellings being its symmetries; the charges are its <a href="../../../../../en/meqou-annexes/#prop:strand-charges-are-holomorphic-differentials">holomorphic differentials</a> up to sign, and <a href="../../../../../en/meqou-annexes/#prop:bring-twist-flips-hypercharge">Bring's sign twist</a> exchanges hypercharge with its negative. That sign is all a unit-valued character can detect, since <a href="../../../../../en/meqou-annexes/#prop:units-see-only-the-sign-of-s5">such characters of <code class="language-math math-inline">S_5</code> are trivial on even permutations</a>.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-truncation-intro.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-truncation-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:sm-truncation</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>text</dt><dd>sm-truncation-intro.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

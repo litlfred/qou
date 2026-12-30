@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-bring-trefoil-cinquefoil-channel",
       "title": "Produce bring-trefoil-cinquefoil-channel.witness.json",
-      "description": "Run the computation `computations/bring_trefoil_cinquefoil_channel.py`, which writes `computations/bring-trefoil-cinquefoil-channel.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/brings-surface/bring-trefoil-cinquefoil-channel.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/bring_trefoil_cinquefoil_channel.py`, which writes `computations/bring-trefoil-cinquefoil-channel.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/brings-surface/bring-trefoil-cinquefoil-channel.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

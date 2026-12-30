@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-qbeta-chirality-and-compton-polarizability-qbeta-chirality-and-compton-probe",
       "title": "Produce qbeta-chirality-and-compton.witness.json",
-      "description": "Run the computation `computations/probes/qbeta_chirality_and_compton_polarizability/qbeta_chirality_and_compton_probe.py`, which writes `computations/probes/qbeta_chirality_and_compton_polarizability/qbeta-chirality-and-compton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/qbeta_chirality_and_compton_polarizability/qbeta_chirality_and_compton_probe.py`, which writes `computations/probes/qbeta_chirality_and_compton_polarizability/qbeta-chirality-and-compton.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

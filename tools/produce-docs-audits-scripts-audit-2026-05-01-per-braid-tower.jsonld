@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-docs-audits-scripts-audit-2026-05-01-per-braid-tower",
       "title": "Produce 2026-05-01-per-braid-tower.witness.json",
-      "description": "Run the computation `docs/audits/scripts/audit_2026_05_01_per_braid_tower.py`, which writes `docs/audits/2026-05-01-per-braid-tower.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/per-braid-mass-tower.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `docs/audits/scripts/audit_2026_05_01_per_braid_tower.py`, which writes `docs/audits/2026-05-01-per-braid-tower.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-archimedean-realisation/per-braid-mass-tower.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

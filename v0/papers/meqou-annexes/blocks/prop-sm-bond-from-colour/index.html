@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:sm-bond-from-colour</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-bond-from-colour",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-bond-from-colour",
+  "kind": "proposition",
+  "title": "The $q$ of the nuclear bond from the $q$ of colour",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands",
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-colour",
+    "papers/meqou-foundations/blocks/prop-quantum-skew-howe-duality",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-bond-from-colour"
+  ],
+  "cites": [
+    "references/cautis-kamnitzer-morrison2014",
+    "references/kleinkreisler1996"
+  ],
+  "tags": [
+    "isospin",
+    "colour",
+    "nuclear-bond",
+    "skew-howe-duality",
+    "exterior-algebra"
+  ],
+  "leanRef": "qou:QOU.SkewHowe.BondFromColour.bond_from_colour",
+  "text": "sm-bond-from-colour.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prop-sm-bond-from-colour/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:sm-bond-from-colour</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prop-sm-bond-from-colour</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prop:sm-bond-from-colour">en/meqou-annexes/#prop:sm-bond-from-colour</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.143</span> <strong>The <code class="language-math math-inline">q</code> of the nuclear bond from the <code class="language-math math-inline">q</code> of colour.</strong> Quarks are fermions, so a state of several quarks is antisymmetric. When the colour strand <code class="language-math math-inline">W</code> braids with a parameter <code class="language-math math-inline">q</code>, antisymmetric means antisymmetric for that braiding, and the states of several quarks form a quantum exterior algebra. The question is what an exchange of an up and a down quark can look like on such states. If it follows one rule for all quarks, wherever they are, the <code class="language-math math-inline">q</code> of colour enters the exchange, and from there the bond between two nucleons.</p>
+<p><em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q</code> a unit of <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">\Lambda_q(m,3)</code> be the <code class="language-math math-inline">R</code>-algebra with generators <code class="language-math math-inline">z_{ic}</code>, a quark in the state <code class="language-math math-inline">i \in \{0, \dots, m-1\}</code> with the colour <code class="language-math math-inline">c \in \{0,1,2\}</code>, and with the relations, for <code class="language-math math-inline">i &#x3C; l</code> and <code class="language-math math-inline">c &#x3C; d</code>,</em></p>
+<pre><code class="language-math math-display">z_{ic}^2 = 0, \quad z_{ic}z_{lc} = -q\,z_{lc}z_{ic}, \quad z_{ic}z_{id} = -q\,z_{id}z_{ic}, \quad z_{ic}z_{ld} = -z_{ld}z_{ic}, \quad z_{id}z_{lc} = -z_{lc}z_{id} + (q - q^{-1})\,z_{ic}z_{ld}.</code></pre>
+<p><em>A</em> site <em>is a pair of states, up and then down. On one site let <code class="language-math math-inline">E</code> be the raising operator of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>: it takes down to up, kills up, and satisfies <code class="language-math math-inline">E(ab) = a\,E(b) + E(a)\,K(b)</code>, where the algebra map <code class="language-math math-inline">K</code> multiplies up by <code class="language-math math-inline">q</code> and down by <code class="language-math math-inline">q^{-1}</code>. On several sites in order, let <code class="language-math math-inline">E = \sum_s E_s \prod_{t > s} K_t</code> and <code class="language-math math-inline">K = \prod_s K_s</code>. A nucleon has two sites, one for each spin: the states <code class="language-math math-inline">0,1,2,3</code> are <code class="language-math math-inline">u{\uparrow}, d{\uparrow}, u{\downarrow}, d{\downarrow}</code>. Two nucleons have <code class="language-math math-inline">m = 8</code>: the first has the states <code class="language-math math-inline">0</code> to <code class="language-math math-inline">3</code>, the second <code class="language-math math-inline">4</code> to <code class="language-math math-inline">7</code>. Write</em></p>
+<pre><code class="language-math math-display">[xyw] = -q^3 z_{x0}z_{y1}z_{w2} + q^2 z_{x0}z_{y2}z_{w1} + q^2 z_{x1}z_{y0}z_{w2} - q\, z_{x1}z_{y2}z_{w0} - q\, z_{x2}z_{y0}z_{w1} + z_{x2}z_{y1}z_{w0},</code></pre>
+<pre><code class="language-math math-display">p = [012] - q\,[003], \qquad n = [112] - q^2\,[013].</code></pre>
+<ol>
+<li><em>Adding up over quarks. In any <code class="language-math math-inline">R</code>-algebra let <code class="language-math math-inline">x_1, x_2</code> be an up quark in two colours and <code class="language-math math-inline">y_1, y_2</code> a down quark, with <code class="language-math math-inline">x_1x_2 = -q\,x_2x_1</code>, <code class="language-math math-inline">y_1^2 = 0</code>, <code class="language-math math-inline">y_1x_1 = -\lambda q^{-1} x_1y_1</code> and <code class="language-math math-inline">y_2x_1 = -\lambda\, x_1y_2</code> for some <code class="language-math math-inline">\lambda \in R</code>. Suppose no nonzero scalar kills <code class="language-math math-inline">x_1y_1</code> or <code class="language-math math-inline">x_2x_1</code>. If a linear map <code class="language-math math-inline">D</code> satisfies <code class="language-math math-inline">D(ab) = D(a)b + aD(b)</code>, <code class="language-math math-inline">D(y_i) = x_i</code> and <code class="language-math math-inline">D(x_1) = 0</code>, then <code class="language-math math-inline">q^2 = 1</code>.</em></li>
+<li><em>One rule for all quarks. Let <code class="language-math math-inline">D</code> be a linear map of <code class="language-math math-inline">\Lambda_q(2,3)</code> that takes a down quark to an up quark of the same colour and kills a single up quark. Let <code class="language-math math-inline">S</code> be the algebra map that multiplies up by <code class="language-math math-inline">v_0</code> and down by <code class="language-math math-inline">v_1</code>, and suppose <code class="language-math math-inline">D(ab) = a\,D(b) + D(a)\,S(b)</code> for all <code class="language-math math-inline">a, b</code>. Then <code class="language-math math-inline">v_0 = q</code>, <code class="language-math math-inline">v_1 = q^{-1}</code> and <code class="language-math math-inline">D = E</code>. The operator <code class="language-math math-inline">E</code> has these properties.</em></li>
+<li><em>Colour. Every raising or lowering operator of <code class="language-math math-inline">U_q(\mathfrak{sl}_m)</code> on the first index commutes with all moves of the colours. On a product of two nucleons, <code class="language-math math-inline">E</code> is <code class="language-math math-inline">E \otimes K + 1 \otimes E</code>.</em></li>
+<li><em>The nucleons. <code class="language-math math-inline">p</code> and <code class="language-math math-inline">n</code> are killed by every colour move. Moreover <code class="language-math math-inline">E p = 0</code>, <code class="language-math math-inline">E n = p</code>, <code class="language-math math-inline">K p = q\,p</code> and <code class="language-math math-inline">K n = q^{-1} n</code>.</em></li>
+<li><em>The bond. Suppose <code class="language-math math-inline">q + q^{-1}</code> can be cancelled in <code class="language-math math-inline">R</code>. Then the four products <code class="language-math math-inline">pp, pn, np, nn</code> are linearly independent. Let <code class="language-math math-inline">B</code> be a linear operator that takes each of them to a combination of those with the same charge. It commutes with <code class="language-math math-inline">E</code> on them if and only if it is <code class="language-math math-inline">\alpha + \beta e_q</code>, with <code class="language-math math-inline">\alpha, \beta \in R</code> and <code class="language-math math-inline">e_q</code> the <a href="../../../../../en/meqou-annexes/#prop:sm-isospin-from-strands">bond</a> at the <code class="language-math math-inline">q</code> of colour.</em></li>
+</ol>
+<p><strong>What it says.</strong> Suppose an exchange <code class="language-math math-inline">D</code> takes down to up, and on two sites it is <code class="language-math math-inline">a\,D(b) + D(a)\,S(b)</code> for some weight <code class="language-math math-inline">S</code>. Suppose also that it stays the same when the two sites are brought together, so that <code class="language-math math-inline">a \otimes b</code> becomes the product <code class="language-math math-inline">ab</code>. Item 2 then leaves one exchange and one weight. Both carry the <code class="language-math math-inline">q</code> of <code class="language-math math-inline">W</code>, although no <code class="language-math math-inline">q</code> was put into the rule. With <code class="language-math math-inline">S = 1</code>, the exchange that adds up, this works only for <code class="language-math math-inline">q = 1</code>. So under this rule, and if the bond respects this exchange, the bond has the same <code class="language-math math-inline">q</code> as colour, and needs no <code class="language-math math-inline">q</code> of its own. <a href="../../../../../en/meqou-annexes/#prop:sm-isospin-from-colour">Ordinary isospin</a> is the case <code class="language-math math-inline">q = 1</code>.</p>
+<p><strong>Colour alone does not decide it.</strong> The operator <code class="language-math math-inline">E \otimes 1 + 1 \otimes E</code> on two nucleons also commutes with all colour moves, for every <code class="language-math math-inline">q</code>, because on each nucleon both <code class="language-math math-inline">E</code> and <code class="language-math math-inline">1</code> do so, and a colour move acts on the pair through moves and weights of the single nucleons. It treats the quarks of one nucleon by one rule and two nucleons by another. When <code class="language-math math-inline">2</code> can be cancelled in <code class="language-math math-inline">R</code>, it <a href="../../../../../en/meqou-annexes/#prop:sm-isospin-from-colour">would lead to the bond at <code class="language-math math-inline">q = 1</code></a>. What excludes it is the rule that quarks are exchanged in the same way whether or not they are in the same place. This rule is an assumption, and it is what carries the <code class="language-math math-inline">q</code> of colour to the nucleons.</p>
+<p><strong>What is assumed.</strong> Five things about physics.</p>
+<ul>
+<li>The states of several quarks are the exterior states of <code class="language-math math-inline">W</code>, over all flavours, spins and places together.</li>
+<li>One rule of exchange holds for all quarks, of the form in item 2, and it stays the same when sites are brought together.</li>
+<li>The bond respects this exchange. The electric charge and the quark masses break it in nature, and here they are left out.</li>
+<li>The sites come in an order, first by nucleon and then by spin, and up comes before down.</li>
+<li>Each nucleon has its quarks in the lowest orbital state, and there are no gluons.</li>
+</ul>
+<p>Reading the order backwards, or taking the mirror image of the braiding, replaces <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q^{-1}</code>. The two numbers <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code> are not fixed. That the weak strand <code class="language-math math-inline">V</code> has the same <code class="language-math math-inline">q</code> as <code class="language-math math-inline">W</code> is not used and not shown.</p>
+<p><strong>Related work.</strong> The two commuting actions on the quantum exterior algebra are the skew Howe duality of Cautis, Kamnitzer and Morrison <span class="cite" data-keys="cautis-kamnitzer-morrison2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cautis-kamnitzer-morrison2014/">Cautis et al. 2014</a>]</span>; <a href="../../../../../en/meqou-foundations/index.html#prop:quantum-skew-howe-duality">a decomposition of the states</a> follows from it. A quark model with a quantum group for isospin was built by Klein-Kreisler and Ruiz-Altaba <span class="cite" data-keys="kleinkreisler1996">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kleinkreisler1996/">Klein-Kreisler and Ruiz-Altaba</a>]</span>, with nucleons made of <code class="language-math math-inline">q</code>-quarks. There <code class="language-math math-inline">q</code> is a parameter of isospin alone. They report that one such <code class="language-math math-inline">q</code> does not account for the mass difference of the charged and neutral pions. Nothing here bears on that difference, since masses and charges are left out.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-bond-from-colour.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-bond-from-colour.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:sm-bond-from-colour</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $q$ of the nuclear bond from the $q$ of colour</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-sm-isospin-from-strands</li><li>papers/meqou-annexes/blocks/prop-sm-isospin-from-colour</li><li>papers/meqou-foundations/blocks/prop-quantum-skew-howe-duality</li><li>papers/meqou-standard-model/blocks/def-nuclear-isospin</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-annexes/blocks/prf-sm-bond-from-colour</dd>
+<dt>cites</dt><dd><ul><li>references/cautis-kamnitzer-morrison2014</li><li>references/kleinkreisler1996</li></ul></dd>
+<dt>tags</dt><dd><ul><li>isospin</li><li>colour</li><li>nuclear-bond</li><li>skew-howe-duality</li><li>exterior-algebra</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SkewHowe.BondFromColour.bond_from_colour</dd>
+<dt>text</dt><dd>sm-bond-from-colour.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

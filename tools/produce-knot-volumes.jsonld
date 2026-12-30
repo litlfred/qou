@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-knot-volumes",
       "title": "Produce knot-volumes.witness.json",
-      "description": "Run the computation `computations/knot-volumes.py`, which writes `computations/substrate/knot-volumes.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/observations/knot-volumes-verification.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/knot-volumes.py`, which writes `computations/substrate/knot-volumes.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/information-theory/local-substrate-q-proof.ts`, `folio/meqou-empirics/observations/knot-volumes-verification.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

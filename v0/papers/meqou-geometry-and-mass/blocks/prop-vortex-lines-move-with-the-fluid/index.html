@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:vortex-lines-move-with-the-fluid</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-vortex-lines-move-with-the-fluid",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vortex-lines-move-with-the-fluid",
+  "kind": "proposition",
+  "title": "Vortex lines move with an ideal fluid",
+  "cites": [
+    "references/helmholtz1858"
+  ],
+  "tags": [
+    "fluid-dynamics",
+    "vortex",
+    "conservation"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.FrozenVortex.vortex_lines_move",
+  "text": "vortex-lines-move-with-the-fluid.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-vortex-lines-move-with-the-fluid/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:vortex-lines-move-with-the-fluid</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-vortex-lines-move-with-the-fluid</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:vortex-lines-move-with-the-fluid">en/meqou-geometry-and-mass/#prop:vortex-lines-move-with-the-fluid</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.47</span> <strong>Vortex lines move with an ideal fluid.</strong> A vortex line is a curve that is tangent to the vorticity at each of its points. Helmholtz's theorem says that in an ideal fluid the particles that form a vortex line at one time form a vortex line at every time <span class="cite" data-keys="helmholtz1858">[<a href="../../../../../en/folio-assistant-core/bibliography/references/helmholtz1858/">Helmholtz 1858</a>]</span>. We state it with all its assumptions, and derive it from the equations of motion.</p>
+<p><strong>Setting.</strong> Let <code class="language-math math-inline">I</code> be an open interval of times with <code class="language-math math-inline">0 \in I</code>. On <code class="language-math math-inline">I \times \mathbb{R}^3</code> let <code class="language-math math-inline">v</code> be a velocity field and <code class="language-math math-inline">h</code> a function, both twice continuously differentiable, and let <code class="language-math math-inline">\rho</code> be a differentiable function without zeros. They satisfy the Euler equation of a barotropic fluid and the conservation of mass:</p>
+<pre><code class="language-math math-display">  \partial_t v + (v \cdot \nabla) v = -\nabla h, \qquad
+  \partial_t \rho + v \cdot \nabla \rho + \rho \operatorname{div} v = 0 .</code></pre>
+<p>For a pressure <code class="language-math math-inline">p</code> that depends on the density alone, <code class="language-math math-inline">\nabla h = \rho^{-1} \nabla p</code>. For a fluid of constant density take <code class="language-math math-inline">\rho = 1</code>; the second equation is then <code class="language-math math-inline">\operatorname{div} v = 0</code>. Let <code class="language-math math-inline">\varphi_t(x)</code> be the position at time <code class="language-math math-inline">t</code> of the particle that starts at <code class="language-math math-inline">x</code>. So <code class="language-math math-inline">\varphi_0(x) = x</code> and <code class="language-math math-inline">\partial_t \varphi_t(x) = v(t, \varphi_t(x))</code>. We assume that <code class="language-math math-inline">\varphi_t(x)</code> exists for all <code class="language-math math-inline">t \in I</code> and all <code class="language-math math-inline">x</code>, and that <code class="language-math math-inline">\varphi</code> is twice continuously differentiable. Write <code class="language-math math-inline">\omega_t = \operatorname{curl} v(t, \cdot)</code> and <code class="language-math math-inline">\rho_t = \rho(t, \cdot)</code>.</p>
+<ol>
+<li><em>The vector field <code class="language-math math-inline">\omega/\rho</code> is carried by the fluid: for all <code class="language-math math-inline">t \in I</code> and <code class="language-math math-inline">x \in \mathbb{R}^3</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  \frac{\omega_t(\varphi_t(x))}{\rho_t(\varphi_t(x))} = D\varphi_t(x)\, \frac{\omega_0(x)}{\rho_0(x)} .</code></pre>
+<ol start="2">
+<li><em>Vortex lines go to vortex lines. If a curve <code class="language-math math-inline">\gamma</code> satisfies <code class="language-math math-inline">\gamma' = (\omega_0/\rho_0)(\gamma)</code>, then the curve <code class="language-math math-inline">\gamma_t = \varphi_t \circ \gamma</code> satisfies <code class="language-math math-inline">\gamma_t' = (\omega_t/\rho_t)(\gamma_t)</code>.</em></li>
+<li><em>The fluid moves links by isotopy. Let <code class="language-math math-inline">L \subset \mathbb{R}^3</code> be compact and let <code class="language-math math-inline">J \subset I</code> be a compact interval with <code class="language-math math-inline">0 \in J</code>. There are homeomorphisms <code class="language-math math-inline">\psi_s</code> of <code class="language-math math-inline">\mathbb{R}^3</code>, for <code class="language-math math-inline">s \in J</code>, with <code class="language-math math-inline">\psi_s(x)</code> continuous in <code class="language-math math-inline">(s, x)</code>, such that <code class="language-math math-inline">\psi_0</code> is the identity and <code class="language-math math-inline">\psi_s(x) = \varphi_s(x)</code> for all <code class="language-math math-inline">x \in L</code>.</em></li>
+<li><em>Two particles never meet: <code class="language-math math-inline">\varphi_t</code> is injective for every <code class="language-math math-inline">t \in I</code>. The derivative <code class="language-math math-inline">D\varphi_t(x)</code> is invertible at every point.</em></li>
+</ol>
+<p>Take for <code class="language-math math-inline">L</code> a link whose components are closed vortex lines at time <code class="language-math math-inline">0</code>. By items 2 and 3 the link <code class="language-math math-inline">\varphi_t(L)</code> consists of closed vortex lines at time <code class="language-math math-inline">t</code>, and it is ambient isotopic to <code class="language-math math-inline">L</code>. So the type of the link does not change.</p>
+<p>The first step of the proof holds in every real normed space <code class="language-math math-inline">E</code> with a symmetric continuous bilinear form <code class="language-math math-inline">B</code> in place of the scalar product. Let <code class="language-math math-inline">v</code>, <code class="language-math math-inline">h</code> and <code class="language-math math-inline">\varphi</code> be defined on <code class="language-math math-inline">I \times E</code>, with the same smoothness as before. For vectors <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code> put</p>
+<pre><code class="language-math math-display">  \Omega_t(a, b) = B(\partial_a v, b) - B(\partial_b v, a),</code></pre>
+<p>where the derivatives are taken at time <code class="language-math math-inline">t</code>. <em>If <code class="language-math math-inline">B(\partial_t v + (v \cdot \nabla) v, c) = -\partial_c h</code> for all <code class="language-math math-inline">c \in E</code>, then</em></p>
+<pre><code class="language-math math-display">  \Omega_t(D\varphi_t\, a, D\varphi_t\, b) \text{ at the point } \varphi_t(x) \text{ does not depend on } t \in I .</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/vortex-lines-move-with-the-fluid.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/vortex-lines-move-with-the-fluid.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:vortex-lines-move-with-the-fluid</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Vortex lines move with an ideal fluid</dd>
+<dt>cites</dt><dd>references/helmholtz1858</dd>
+<dt>tags</dt><dd><ul><li>fluid-dynamics</li><li>vortex</li><li>conservation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.FrozenVortex.vortex_lines_move</dd>
+<dt>text</dt><dd>vortex-lines-move-with-the-fluid.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-ntable-tier2-n44-fcc-cluster-n47-f4-probe",
       "title": "Produce ntable-tier2-n44-fcc-cluster-n47-f4.witness.json",
-      "description": "Run the computation `computations/nuclear/ntable_tier2_n44_fcc_cluster_n47_f4_probe.py`, which writes `computations/nuclear/ntable-tier2-n44-fcc-cluster-n47-f4.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/ntable_tier2_n44_fcc_cluster_n47_f4_probe.py`, which writes `computations/nuclear/ntable-tier2-n44-fcc-cluster-n47-f4.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

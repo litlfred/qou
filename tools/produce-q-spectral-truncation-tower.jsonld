@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-q-spectral-truncation-tower",
       "title": "Produce q-spectral-truncation-tower.witness.json",
-      "description": "Run the computation `computations/q_spectral_truncation_tower.py`, which writes `computations/q-spectral-truncation-tower.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/q_spectral_truncation_tower.py`, which writes `computations/q-spectral-truncation-tower.witness.json`. Wired from 1 content block(s): `folio/meqou-foundations/quantum-observable-universes/q-laplacian-spectral-tower.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -12,34 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean",
-      "line": 93
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
-     "description": {
-      "layer": "L2",
-      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X)` modulo `2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,\nmisses a pole."
-     },
-     "usedBy": [
-      {
-       "label": "rem:ohtsuki-tower-bar-parity",
-       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd part)",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:ohtsuki-tower-bar-parity"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.Mass.AndersenMistegard.andersenMistegardThm2",
      "keyword": "theorem",
      "status": "proved",
@@ -58,10 +30,38 @@
       {
        "label": "rem:ohtsuki-tower-bar-parity",
        "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd part)",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:ohtsuki-tower-bar-parity"
+       "href": "en/meqou-standard-model/#rem:ohtsuki-tower-bar-parity"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean",
+      "line": 93
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+     "description": {
+      "layer": "L2",
+      "text": "**Andersen–Mistegård, Theorem 2**, relative to the data `X`: unique `Z_θ` of degree\n`≤ n − 3` and a unique `Z₀` give the full asymptotic expansion of `Z̃_k(X)`; the Borel\ntransform of `Z₀` is the explicit function of eq. (4) (corrected constant); its pole set is\n`−2πi CS*_ℂ(X)` modulo `2πiℤ`. Stated under `NoIntegralCS`: without it `CS*_ℂ(X)`, which omits `[0]`,\nmisses a pole."
+     },
+     "usedBy": [
+      {
+       "label": "rem:ohtsuki-tower-bar-parity",
+       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd part)",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#rem:ohtsuki-tower-bar-parity"
       }
      ]
     }
@@ -180,14 +180,14 @@
     "block": "thm-sec-front-matter-02",
     "lean": [
      {
-      "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2"
-     },
-     {
       "name": "QOU.Mass.AndersenMistegard.andersenMistegardThm2",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.AndersenMistegardThm2/QOU.Mass.AndersenMistegard.andersenMistegardThm2"
+     },
+     {
+      "name": "QOU.Mass.AndersenMistegard.AndersenMistegardThm2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.AndersenMistegardBorel.KappaSq/QOU.Mass.AndersenMistegard.AndersenMistegardThm2"
      }
     ]
    },
@@ -219,14 +219,14 @@
    "files": 2,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     }
    ]
   }

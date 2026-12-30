@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:depth-n-polylog-limit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-depth-n-polylog-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:depth-n-polylog-limit",
+  "kind": "proof",
+  "title": "Proof of the archimedean limit in weight $n$",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-depth-n-polylog-limit"
+  ],
+  "cites": [
+    "references/zagier1990",
+    "references/hain1994"
+  ],
+  "leanVerified": true,
+  "text": "depth-n-polylog-limit-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prf-depth-n-polylog-limit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:depth-n-polylog-limit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prf-depth-n-polylog-limit</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:depth-n-polylog-limit">en/meqou-annexes/#prf:depth-n-polylog-limit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the archimedean limit in weight <code class="language-math math-inline">n</code>.</strong> The limit is dominated convergence. For item 3, the inversion rule makes <code class="language-math math-inline">f_c</code> even along each ray, so a two-sided expansion exists exactly if the odd coefficients of the one-sided expansion vanish. This says that <code class="language-math math-inline">c(x)\, e^x</code>, with <code class="language-math math-inline">c(x) = \sum_{r&#x3C;n} c_r x^r</code>, is even below degree <code class="language-math math-inline">n</code> and, for odd <code class="language-math math-inline">n</code>, it also fixes <code class="language-math math-inline">c_n</code>. This gives the combinations of <code class="language-math math-inline">D_n</code> with products.</p>
+<p><em>Item 1.</em> For <code class="language-math math-inline">q > 0</code> the numbers <code class="language-math math-inline">q^j + q^{-j}</code> are at least <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">[k]_q \ge k</code>. Hence each term of <code class="language-math math-inline">\mathrm{Li}_m^q(z)</code> is at most <code class="language-math math-inline">|z|^k / k^m</code> in absolute value, and it tends to <code class="language-math math-inline">z^k / k^m</code> as <code class="language-math math-inline">q \to 1</code>. The bound has a finite sum if <code class="language-math math-inline">|z| &#x3C; 1</code>, and also if <code class="language-math math-inline">|z| = 1</code> and <code class="language-math math-inline">m \ge 2</code>. By dominated convergence <code class="language-math math-inline">\mathrm{Li}_m^q(z) \to \mathrm{Li}_m(z)</code> in these cases. The only other case is <code class="language-math math-inline">m = 1</code> and <code class="language-math math-inline">|z| = 1</code>. There the factor <code class="language-math math-inline">(\log|z|)^{n-1}</code> is zero, because <code class="language-math math-inline">n \ge 2</code>. So <code class="language-math math-inline">f_c^q(z) \to f_c(z)</code> for <code class="language-math math-inline">|z| \le 1</code>, and for <code class="language-math math-inline">|z| > 1</code> the limit follows at <code class="language-math math-inline">1/z</code>.</p>
+<p><em>Item 2.</em> For <code class="language-math math-inline">|z| \ne 1</code> this is the definition of <code class="language-math math-inline">f_c</code> outside the disc. For <code class="language-math math-inline">|z| = 1</code> we have <code class="language-math math-inline">1/z = \bar z</code>. The polylogarithms commute with complex conjugation, which changes the sign of the imaginary part and keeps the real part.</p>
+<p><em>Item 3.</em> Fix <code class="language-math math-inline">u \ne 1</code> with <code class="language-math math-inline">|u| = 1</code> and put <code class="language-math math-inline">F(t) = f_c(e^t u)</code>. The inversion rule and complex conjugation change the sign of <code class="language-math math-inline">f_c</code> in the same way, and <code class="language-math math-inline">1/\overline{e^t u} = e^{-t} u</code>. So <code class="language-math math-inline">F(-t) = F(t)</code>: the function is even, and the question is whether its two halves fit together at <code class="language-math math-inline">t = 0</code>.</p>
+<p><em>Expansion of one half.</em> Write <code class="language-math math-inline">\mathrm{Li}_m(u)</code> for the series if <code class="language-math math-inline">m \ge 2</code>, and put <code class="language-math math-inline">\mathrm{Li}_1(u) = -\log(1 - u)</code> and <code class="language-math math-inline">\mathrm{Li}_0(u) = u/(1 - u)</code>. As <code class="language-math math-inline">t \to 0</code> from the left,</p>
+<pre><code class="language-math math-display">  \mathrm{Li}_m(e^t u) = \sum_{i=0}^m \frac{t^i}{i!}\, \mathrm{Li}_{m-i}(u) + o(t^m) .</code></pre>
+<p>This is proved by induction on <code class="language-math math-inline">m</code>. For <code class="language-math math-inline">m = 0</code> it is the continuity of <code class="language-math math-inline">z/(1 - z)</code> at <code class="language-math math-inline">u</code>. For the step, the derivative of <code class="language-math math-inline">\mathrm{Li}_{m+1}(e^t u)</code> is <code class="language-math math-inline">\mathrm{Li}_m(e^t u)</code>, and <code class="language-math math-inline">\mathrm{Li}_{m+1}</code> is continuous along the radius up to <code class="language-math math-inline">u</code>. So the difference of the two sides in weight <code class="language-math math-inline">m + 1</code> tends to <code class="language-math math-inline">0</code> and has a derivative that is <code class="language-math math-inline">o(t^m)</code>. By the mean value inequality it is <code class="language-math math-inline">o(t^{m+1})</code>. Since <code class="language-math math-inline">\log|e^t u| = t</code>, the expansions give <code class="language-math math-inline">F(t) = \sum_{k \le n} a_k t^k + o(t^n)</code> from the left, with</p>
+<pre><code class="language-math math-display">  a_k = S_k\, \Re_n \mathrm{Li}_{n-k}(u) \quad (k &#x3C; n), \qquad S_k = \sum_{r=0}^{k} \frac{c_r}{(k-r)!},</code></pre>
+<p>and, for odd <code class="language-math math-inline">n</code>, <code class="language-math math-inline">a_n = c_n - \tfrac12 \sum_{r&#x3C;n} c_r/(n-r)!</code>, because <code class="language-math math-inline">\operatorname{Re} \frac{u}{1-u} = -\tfrac12</code> on the unit circle.</p>
+<p><em>The condition.</em> Since <code class="language-math math-inline">F</code> is even, its expansion from the right is <code class="language-math math-inline">\sum (-1)^k a_k t^k</code>. A polynomial that is <code class="language-math math-inline">o(t^n)</code> has no terms of degree up to <code class="language-math math-inline">n</code>. So <code class="language-math math-inline">F</code> has a two-sided expansion of order <code class="language-math math-inline">n</code> exactly if <code class="language-math math-inline">a_k = 0</code> for every odd <code class="language-math math-inline">k \le n</code>. For odd <code class="language-math math-inline">k &#x3C; n</code> the value <code class="language-math math-inline">\Re_n \mathrm{Li}_{n-k}(u)</code> is not zero for a suitable <code class="language-math math-inline">u</code>. If <code class="language-math math-inline">n</code> is even, then <code class="language-math math-inline">n - k</code> is odd and the imaginary part is positive at <code class="language-math math-inline">u = i</code>. If <code class="language-math math-inline">n</code> is odd, then <code class="language-math math-inline">m = n - k</code> is even, and at <code class="language-math math-inline">u = -1</code> the duplication formula <code class="language-math math-inline">\mathrm{Li}_m(1) + \mathrm{Li}_m(-1) = 2^{1-m}\, \mathrm{Li}_m(1)</code> gives a negative number. So the first condition of item 3 holds exactly if</p>
+<ul>
+<li><code class="language-math math-inline">S_k = 0</code> for every odd <code class="language-math math-inline">k &#x3C; n</code>, and</li>
+<li><code class="language-math math-inline">c_n = \tfrac12 \sum_{r&#x3C;n} c_r/(n-r)!</code> if <code class="language-math math-inline">n</code> is odd.</li>
+</ul>
+<p><em>Products.</em> The numbers <code class="language-math math-inline">S_k</code> are, for <code class="language-math math-inline">k &#x3C; n</code>, the coefficients of the power series <code class="language-math math-inline">S(x) = c(x)\, e^x</code>, where <code class="language-math math-inline">c(x) = \sum_{r&#x3C;n} c_r x^r</code>. If the odd ones vanish below degree <code class="language-math math-inline">n</code>, then <code class="language-math math-inline">c(x) = S(x)\, e^{-x}</code> gives</p>
+<pre><code class="language-math math-display">  c_r = \sum_{i \le r,\ i \text{ even}} S_i\, \frac{(-1)^{r-i}}{(r-i)!} \qquad (r &#x3C; n) .</code></pre>
+<p>The factor after <code class="language-math math-inline">S_i</code> is the coefficient of index <code class="language-math math-inline">r - i</code> in <code class="language-math math-inline">D_{n-i}</code>. For odd <code class="language-math math-inline">n</code> the condition on <code class="language-math math-inline">c_n</code> gives in the same way <code class="language-math math-inline">c_n = \sum_i S_i / (2 (n-i)!)</code>, by the identity <code class="language-math math-inline">\sum_{r&#x3C;m} (-1)^r / (r!\,(m-r)!) = 1/m!</code> for odd <code class="language-math math-inline">m</code>. Since <code class="language-math math-inline">n - i</code> has the parity of <code class="language-math math-inline">n</code>, the same part <code class="language-math math-inline">\Re_n</code> is taken in all weights. So <code class="language-math math-inline">f_c = \sum_i S_i (\log|z|)^i D_{n-i}</code> with <code class="language-math math-inline">S_0 = c_0 = 1</code>, first on the disc, and then on the plane because <code class="language-math math-inline">(\log|z|)^i</code> does not change under inversion.</p>
+<p>Conversely, for <code class="language-math math-inline">D_m</code> the series <code class="language-math math-inline">c(x)</code> is <code class="language-math math-inline">e^{-x}</code> below degree <code class="language-math math-inline">m</code>. So <code class="language-math math-inline">S_k = 0</code> for <code class="language-math math-inline">0 &#x3C; k &#x3C; m</code>, and the same identity gives the condition on <code class="language-math math-inline">c_m</code> for odd <code class="language-math math-inline">m</code>. Hence <code class="language-math math-inline">D_m</code> has a two-sided expansion of order <code class="language-math math-inline">m</code>. The product with <code class="language-math math-inline">(\log|e^t u|)^i = t^i</code> then has one of order <code class="language-math math-inline">m + i</code>. With <code class="language-math math-inline">m = n - i</code> every term of <code class="language-math math-inline">D_n + \sum_i b_i (\log|z|)^i D_{n-i}</code> has a two-sided expansion of order <code class="language-math math-inline">n</code>.</p>
+<p><em>Item 4.</em> Here <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">c = (1, -1, \tfrac13, 0)</code>. Then <code class="language-math math-inline">S_1 = c_1 + c_0 = 0</code> and <code class="language-math math-inline">S_2 = \tfrac13 - 1 + \tfrac12 = -\tfrac16</code>. The condition on <code class="language-math math-inline">c_3</code> is <code class="language-math math-inline">0 = \tfrac12\bigl(\tfrac16 - \tfrac12 + \tfrac13\bigr)</code>, which is true. So the function is <code class="language-math math-inline">D_3 - \tfrac16 (\log|z|)^2 D_1</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/depth-n-polylog-limit-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-surreals/depth-n-polylog-limit-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:depth-n-polylog-limit</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the archimedean limit in weight $n$</dd>
+<dt>uses</dt><dd>papers/meqou-annexes/blocks/prop-depth-n-polylog-limit</dd>
+<dt>cites</dt><dd><ul><li>references/zagier1990</li><li>references/hain1994</li></ul></dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>depth-n-polylog-limit-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

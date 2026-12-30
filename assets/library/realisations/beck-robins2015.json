@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.CitedLattice.EhrhartTheorem",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
-      "line": 37
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.CitedLatticeCountsReal",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`\nof full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartTheorem`)."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Ehrhart.ehrhartTheorem",
      "keyword": "theorem",
      "status": "proved",
@@ -65,25 +46,6 @@
    "number": "4.1",
    "rung": "proved",
    "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
-      "line": 46
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.CitedLatticeCountsReal",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity`)."
-     },
-     "usedBy": []
-    },
     {
      "layer": "L3",
      "form": "lean",
@@ -358,11 +320,6 @@
     "block": "thm-sec-022-02",
     "lean": [
      {
-      "name": "MathlibExt.CitedLattice.EhrhartTheorem",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem"
-     },
-     {
       "name": "MathlibExt.Ehrhart.ehrhartTheorem",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem"
@@ -529,11 +486,6 @@
     "pages": "109-110",
     "block": "thm-sec-033-02",
     "lean": [
-     {
-      "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity"
-     },
      {
       "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
       "status": "proved",
@@ -1313,14 +1265,8 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 1,
-   "places": [
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
-    }
-   ]
+   "files": 0,
+   "places": []
   }
  },
  "source": {

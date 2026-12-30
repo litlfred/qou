@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lie-series-and-shuffles</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-lie-series-and-shuffles",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lie-series-and-shuffles",
+  "kind": "proof",
+  "title": "Proof: Lie series are the series that vanish on shuffles",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-lie-series-and-shuffles"
+  ],
+  "text": "lie-series-and-shuffles-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-lie-series-and-shuffles/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lie-series-and-shuffles</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-lie-series-and-shuffles</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:lie-series-and-shuffles">en/meqou-foundations/#prf:lie-series-and-shuffles</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Lie series are the series that vanish on shuffles.</strong> <em>Shuffles and the coproduct.</em> Let <code class="language-math math-inline">\Delta</code> be the algebra map from <code class="language-math math-inline">R\langle\Sigma\rangle</code> to its tensor square with <code class="language-math math-inline">\Delta(a) = a \otimes 1 + 1 \otimes a</code> for every letter <code class="language-math math-inline">a</code>. When <code class="language-math math-inline">\Delta</code> is applied to a word, each letter goes to the left or to the right factor. So the coefficient of <code class="language-math math-inline">u \otimes v</code> in <code class="language-math math-inline">\Delta(p)</code> is <code class="language-math math-inline">\langle p, u \mathbin{\sqcup\!\sqcup} v \rangle</code>. The condition of part 1 therefore says that <code class="language-math math-inline">p</code> is primitive: <code class="language-math math-inline">\Delta(p) = p \otimes 1 + 1 \otimes p</code>. The letters are primitive, and the commutator of two primitive elements is primitive. So every Lie polynomial satisfies the condition, over any <code class="language-math math-inline">R</code>.</p>
+<p><em>The converse, for polynomials.</em> Order the letters, and order words lexicographically, so that a proper prefix comes first. A nonempty word is a <em>Lyndon word</em> if it is smaller than all its proper nonempty suffixes. Two facts are needed.</p>
+<p><em>(a) A word <code class="language-math math-inline">w</code> that is not a Lyndon word is the largest shuffle of two nonempty words.</em> Let <code class="language-math math-inline">v</code> be the smallest nonempty suffix of <code class="language-math math-inline">w</code>. Then <code class="language-math math-inline">w = uv</code> with <code class="language-math math-inline">u</code> nonempty, and <code class="language-math math-inline">v</code> is at most every nonempty suffix of <code class="language-math math-inline">u</code>. To make a large shuffle of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code>, one should always take the next letter from the word whose remaining part is larger. By the choice of <code class="language-math math-inline">v</code> this is <code class="language-math math-inline">u</code>, until <code class="language-math math-inline">u</code> is used up. Taking a letter of <code class="language-math math-inline">v</code> earlier does not help. If it differs from the next letter of <code class="language-math math-inline">u</code>, the result is smaller. If the two letters are equal, the letter can be taken from <code class="language-math math-inline">u</code> instead, and the best result is at least as large. So no shuffle is larger than <code class="language-math math-inline">uv</code>.</p>
+<p><em>(b) For every Lyndon word <code class="language-math math-inline">w</code> there is a Lie polynomial <code class="language-math math-inline">b_w</code> that equals <code class="language-math math-inline">w</code> plus a combination of larger rearrangements of <code class="language-math math-inline">w</code>.</em> For a letter, take <code class="language-math math-inline">b_w = w</code>. Otherwise let <code class="language-math math-inline">v</code> be the smallest proper nonempty suffix, <code class="language-math math-inline">w = uv</code>. Then <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> are Lyndon words and <code class="language-math math-inline">uv &#x3C; vu</code>. Put <code class="language-math math-inline">b_w = [b_u, b_v]</code>. The smallest word of <code class="language-math math-inline">b_u b_v</code> is <code class="language-math math-inline">uv</code>, with coefficient <code class="language-math math-inline">1</code>, and the smallest word of <code class="language-math math-inline">b_v b_u</code> is <code class="language-math math-inline">vu</code>, which is larger.</p>
+<p>Now let <code class="language-math math-inline">p</code> be a nonzero polynomial that satisfies the condition, and let <code class="language-math math-inline">w</code> be the smallest word that occurs in <code class="language-math math-inline">p</code>, with coefficient <code class="language-math math-inline">c \ne 0</code>. The word <code class="language-math math-inline">w</code> is not empty. If it were not a Lyndon word, (a) would give <code class="language-math math-inline">w = uv</code> such that all shuffles of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> other than <code class="language-math math-inline">w</code> are smaller than <code class="language-math math-inline">w</code>, so they do not occur in <code class="language-math math-inline">p</code>. Then <code class="language-math math-inline">0 = \langle p, u \mathbin{\sqcup\!\sqcup} v \rangle = mc</code>, where <code class="language-math math-inline">m \ge 1</code> is the number of times that <code class="language-math math-inline">w</code> occurs as a shuffle. This contradicts the hypothesis on <code class="language-math math-inline">R</code>. So <code class="language-math math-inline">w</code> is a Lyndon word. The polynomial <code class="language-math math-inline">p - c\,b_w</code> satisfies the condition again, and its words are larger than <code class="language-math math-inline">w</code>. They all lie in the finite set of rearrangements of the words of <code class="language-math math-inline">p</code>. Repeating the step ends with <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">p</code> is a combination of the <code class="language-math math-inline">b_w</code>.</p>
+<p><em>The converse, for series.</em> Let <code class="language-math math-inline">S</code> satisfy the condition, and let <code class="language-math math-inline">W</code> be a finite set of words that contains all rearrangements of its members. The shuffles of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> are rearrangements of <code class="language-math math-inline">uv</code>, so they are all in <code class="language-math math-inline">W</code> or all outside it. Hence the polynomial <code class="language-math math-inline">\sum_{w \in W} S(w)\,w</code> satisfies the condition, and it is a Lie polynomial. Every finite set of words lies in such a <code class="language-math math-inline">W</code>.</p>
+<p><em>Part 2.</em> If <code class="language-math math-inline">R</code> has additive torsion, there are a prime <code class="language-math math-inline">\ell</code> and <code class="language-math math-inline">r \ne 0</code> with <code class="language-math math-inline">\ell r = 0</code>. Take <code class="language-math math-inline">p = r a^\ell</code> for a letter <code class="language-math math-inline">a</code>. The elements <code class="language-math math-inline">a \otimes 1</code> and <code class="language-math math-inline">1 \otimes a</code> commute, so</p>
+<pre><code class="language-math math-display">  \Delta(p) = r \sum_{i=0}^{\ell} \binom{\ell}{i}\, a^i \otimes a^{\ell - i} = p \otimes 1 + 1 \otimes p,</code></pre>
+<p>because <code class="language-math math-inline">\ell</code> divides the other binomial coefficients. So <code class="language-math math-inline">p</code> satisfies the condition. It is not a Lie polynomial: send all letters to one commuting variable <code class="language-math math-inline">t</code>. Commutators become <code class="language-math math-inline">0</code>, so a Lie polynomial becomes a multiple of <code class="language-math math-inline">t</code>, but <code class="language-math math-inline">p</code> becomes <code class="language-math math-inline">r t^\ell</code> with <code class="language-math math-inline">\ell \ge 2</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/lie-series-and-shuffles-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/lie-series-and-shuffles-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lie-series-and-shuffles</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Lie series are the series that vanish on shuffles</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/prop-lie-series-and-shuffles</dd>
+<dt>text</dt><dd>lie-series-and-shuffles-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

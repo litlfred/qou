@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:electroweak-triplet-carrier-details</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-electroweak-triplet-carrier-details",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:electroweak-triplet-carrier-details",
+  "kind": "remark",
+  "title": "What is proved about the three electroweak torus links",
+  "uses": [
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
+    "papers/meqou-standard-model/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+    "papers/meqou-standard-model/blocks/prop-even-twist-action-convexity",
+    "papers/meqou-standard-model/blocks/prop-higgs-doublet-one-strand",
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
+  "tags": [
+    "electroweak",
+    "torus-link",
+    "named-choice",
+    "identification"
+  ],
+  "text": "electroweak-triplet-carrier-details.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-electroweak-triplet-carrier-details/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:electroweak-triplet-carrier-details</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-electroweak-triplet-carrier-details</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:electroweak-triplet-carrier-details">en/meqou-standard-model/#rem:electroweak-triplet-carrier-details</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 7.111</span> <strong>What is proved about the three electroweak torus links.</strong> This page collects what is proved about the three links that are read as <code class="language-math math-inline">W</code>, <code class="language-math math-inline">Z</code> and the Higgs boson. The reading itself is an identification, <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:named-choice-n12">N12</a> of the <a href="../../../../../en/meqou-foundations/index.html#sec:introduction-named-choices">named choices</a>, and nothing here proves it.</p>
+<p><strong>The list.</strong> Torus links with exactly two components are <code class="language-math math-inline">T(2a, 2b)</code> with <code class="language-math math-inline">a</code>, <code class="language-math math-inline">b</code> coprime. Those of positive Seifert genus below <code class="language-math math-inline">4</code> are <code class="language-math math-inline">T(2,4)</code>, <code class="language-math math-inline">T(2,6)</code> and <code class="language-math math-inline">T(2,8)</code>, of genus <code class="language-math math-inline">1</code>, <code class="language-math math-inline">2</code> and <code class="language-math math-inline">3</code>. The number of components matters: <code class="language-math math-inline">T(3,3)</code> has genus <code class="language-math math-inline">1</code> and three components, and <code class="language-math math-inline">T(4,4)</code> has genus <code class="language-math math-inline">3</code> and four.</p>
+<p><strong>What the links satisfy.</strong> That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement <code class="language-math math-inline">V \subset \mathbf 5 = W \oplus V</code> with hypercharge <code class="language-math math-inline">y_H = 3y_Q = -y_L</code>, and that <code class="language-math math-inline">\{1, 2, 3\}</code> (<code class="language-math math-inline">T(2,4), T(2,6), T(2,8)</code>) is the unique strictly increasing triple of positive Seifert genera below <code class="language-math math-inline">g(\Sigma_4) = 4</code> summing to <code class="language-math math-inline">-\chi(\Sigma_4) = 6</code>, are proved from the strands of the Standard Model; the hypercharges also follow from axiom S1 of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>, <a href="../../../../../en/meqou-standard-model/#prop:sm-charge">without this row</a>; once a non-zero doublet vacuum in <code class="language-math math-inline">V</code> is adopted, the neutral-lepton hypercharge scale <code class="language-math math-inline">6y_Q = \pm 1</code> is fixed by the unbroken photon stabilizer of the Higgs vacuum together with <code class="language-math math-inline">\det\mathbf 5 \cong \mathbf 1</code>.</p>
+<p><strong>Two components.</strong> The carrier choice reduces to each electroweak particle being a two-component link; that is the rule of <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:named-choice-n26">N26</a>, one strand per constituent, applied to the two weights of the doublet <code class="language-math math-inline">V</code>.</p>
+<p><strong>The weak vertex.</strong> The one-component weak vertex <code class="language-math math-inline">T(3,5) = (\sigma_1\sigma_2)^5</code> of the <a href="../../../../../en/meqou-standard-model/#def:beta-decay-skein">beta-decay skein</a> plays another role. It is excluded from the two-strand triplet by both strand rank (<code class="language-math math-inline">3 > 2</code>) and Bring genus saturation (<code class="language-math math-inline">g(T(3,5)) = 4 = g(\Sigma_4)</code>), is strictly separated on the <code class="language-math math-inline">I = 1/2</code> nucleon sector from the amphichiral Borromean core <code class="language-math math-inline">V^3</code> up to every central full twist (<code class="language-math math-inline">4\det(V^3 - \Delta^{2k}\beta_{T_{3,5}}) = (2(q^2+q^{-2})-1)^2 + 3 > 0</code>), and acts on the 6D weight-0 sector of <code class="language-math math-inline">V^{\otimes 4}</code> via the chiral Sector-2 transition vertex <code class="language-math math-inline">L_+ \cdot T_{3,5}</code> with exact reverse-channel chirality vanishing, zero <code class="language-math math-inline">I = 1/2 \to I = 3/2</code> leakage, linking-3 slope <code class="language-math math-inline">r'_{\mathrm{loop}}(1) = 3</code>, and <code class="language-math math-inline">I = 1/2</code> Gram determinant <code class="language-math math-inline">(q^2-1)^4 = \lvert\chi_{(3,1)}(P_1)\rvert = \theta_W \theta_L (q-q^{-1})^4</code>.</p>
+<p>The scale <code class="language-math math-inline">1/\dim V_1</code> of the electroweak trace is not a separate choice; see <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:named-choice-n18">N18</a>.</p>
+<p><strong>Three results on the order.</strong> They leave the identification an assumption (<a href="../../../../../en/meqou-standard-model/#thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order">boson bar-Plancherel order</a>).</p>
+<p>First, <code class="language-math math-inline">W = \sigma_1^4</code> is forced by tree-level Weinberg mixing (the charged boson is lighter) together with the block's mass map <code class="language-math math-inline">2P_m</code>, a polynomial in the loop value <code class="language-math math-inline">d</code>; this holds at either chiral root wherever <code class="language-math math-inline">d^2 \neq 4</code>.</p>
+<p>Second, across all <code class="language-math math-inline">p(6) = 11</code> integer partitions of <code class="language-math math-inline">-\chi(\Sigma_4) = 6</code>, requiring distinct positive genera strictly below <code class="language-math math-inline">g(\Sigma_4) = 4</code> forces both the count three and the unique triple <code class="language-math math-inline">\{3, 2, 1\}</code> without assuming three carriers (all other strict partitions <code class="language-math math-inline">\{6\}, \{5,1\}, \{4,2\}</code> saturate <code class="language-math math-inline">g \ge 4</code>); equivalently, fixing three carriers leaves exactly <code class="language-math math-inline">\{4,1,1\}, \{3,2,1\}, \{2,2,2\}</code> in the strict Plancherel total order <code class="language-math math-inline">3 P_6 &#x3C; P_4 + P_6 + P_8 &#x3C; 2 P_4 + P_{10}</code> (<code class="language-math math-inline">T_{321} - T_{222} = (q^2 - 1)^2(q^4 + q^{-8}) > 0</code>, <code class="language-math math-inline">T_{411} - T_{321} = (q^2 - 1)^2(q^2 + 1)(q^4 + q^{-10}) > 0</code>), so Bring sub-saturation excises <code class="language-math math-inline">\{4,1,1\}</code> and Plancherel maximality uniquely selects <code class="language-math math-inline">\{1,2,3\}</code> over <code class="language-math math-inline">\{2,2,2\}</code> (<a href="../../../../../en/meqou-standard-model/#prop:even-twist-action-convexity">even-twist convexity</a>, items 6 and 7).</p>
+<p>Third, ungraded two-slot set invariants are invariant under <code class="language-math math-inline">Z \leftrightarrow H</code> swap, whereas three independent intrinsic invariants break that swap completely: (a) <code class="language-math math-inline">\mathbb Z_2</code> full-twist parity on <code class="language-math math-inline">T(2, 2m) = \sigma^{2m}</code> (<code class="language-math math-inline">m = 2</code> even for <code class="language-math math-inline">W</code>, <code class="language-math math-inline">m = 3</code> odd for <code class="language-math math-inline">Z</code>, <code class="language-math math-inline">m = 4</code> even for <code class="language-math math-inline">H</code>, uniquely distinguishing <code class="language-math math-inline">T(2,8)</code> from <code class="language-math math-inline">T(2,6)</code> inside <code class="language-math math-inline">\{3, 4\}</code>); (b) the bar involution <code class="language-math math-inline">A = A_+ \oplus A_-</code> on <code class="language-math math-inline">T(2,8) = \sigma_5^8</code> (<code class="language-math math-inline">A_+ \cap A_- = \{0\}</code> whenever <code class="language-math math-inline">2</code> is regular, assigning bar-odd hypercharge <code class="language-math math-inline">B</code> to <code class="language-math math-inline">A_-</code> and bar-even Higgs <code class="language-math math-inline">H</code> to <code class="language-math math-inline">A_+</code>) together with <code>F15</code> Yukawa chirality separation <code class="language-math math-inline">Y_8 - Y_6 = [3]_q h((q^2 - 1)(q^4 + 1 + q^{-4}) + q^{-6}) > 0</code>; and (c) strict convex Plancherel monotonicity <code class="language-math math-inline">2 &#x3C; P_2 &#x3C; P_4 &#x3C; P_6 &#x3C; P_8</code> locked to <code class="language-math math-inline">m_W^2 &#x3C; m_Z^2 &#x3C; m_H^2</code>, where under <code>F4</code>'s custodial Goldstone-triplet quartic <code class="language-math math-inline">72\lambda_{\mathrm{Pl}} = [3]_q^2</code> (<code class="language-math math-inline">[3]_q^2 = (3 + h^2)^2 > 9</code>), <code class="language-math math-inline">36(m_H^2 - m_Z^2) = v^2([3]_q^2 - 9(g^2 + g'^2)) > 0</code> holds for every <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">g^2 + g'^2 \le 1</code> (<code class="language-math math-inline">[3]_{q_0}^2 / (9 G) \approx 1.876</code>, eliminating the <code class="language-math math-inline">\lambda = 0</code> countermodel).</p>
+<p>Combining Bring sub-saturation, custodial <code class="language-math math-inline">\mathrm{SO}(3)_V</code> bosonic uniqueness of the four-dimensional Higgs bidoublet <code class="language-math math-inline">\Phi = V_L \otimes V_R \cong V_0 \oplus V_1</code> (with <code>F39</code> for <code class="language-math math-inline">V_R</code>) (<code class="language-math math-inline">\dim_q\Phi = [2]_q^2 = 1 + [3]_q = 4 + h^2</code>) with the flat-slice Weinberg-triangle selection <code class="language-math math-inline">N_H = 1</code>, <code class="language-math math-inline">\mathbb Z_2</code> twist parity, bar-involution disjointness, and custodial mass locking — together with the strand-count uniqueness theorem (proving over all <code class="language-math math-inline">p \ge 2</code> that no torus link or knot with <code class="language-math math-inline">p \ge 3</code> ever has Seifert genus <code class="language-math math-inline">g = 2</code>, that <code class="language-math math-inline">p \ge 5</code> has zero sub-saturating torus links below <code class="language-math math-inline">g(\Sigma_4) = 4</code>, and that requiring three distinct positive sub-saturating genera with <code class="language-math math-inline">\gcd(p, k_i) \ge 2</code> uniquely forces <code class="language-math math-inline">(p, k_1, k_2, k_3) = (2, 4, 6, 8)</code> without assuming <code class="language-math math-inline">p = 2</code> or <code class="language-math math-inline">d = 2</code>, while unifying <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:named-choice-n5">N5</a>–<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:named-choice-n26">N26</a>–<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-foundations:named-choice-n32">N32</a> into one monotonic orientation bit on <code class="language-math math-inline">1 &#x3C; q \le 6/5</code> and proving the sharp division-free Koide bracket <code class="language-math math-inline">16 &#x3C; m_\tau/m_\mu &#x3C; 2916/169</code>) — leaves two assumptions: which link is which boson, and the quartic premise of <code>F4</code>.</p>
+<p>The Higgs doublet is the strand <code class="language-math math-inline">V_L</code> of the bidoublet <code class="language-math math-inline">\Phi</code>, the boson <code class="language-math math-inline">h</code> is its part along the vacuum, and <code class="language-math math-inline">T(2,8)</code> acts on the pair and gives the mass (<a href="../../../../../en/meqou-standard-model/#prop:higgs-doublet-one-strand">one strand</a>); <code class="language-math math-inline">T(2,8)</code> is the unique candidate among <code class="language-math math-inline">4_1</code>, <code class="language-math math-inline">T(2,8)</code> and the amphichiral link L10n36 that passes the two-component rule, the genus budget <code class="language-math math-inline">-\chi = 6</code> and the custodial exchange of the two components, while the figure-eight <code class="language-math math-inline">4_1</code> is the Higgs mass mechanism.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/electroweak-triplet-carrier-details.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/electroweak-triplet-carrier-details.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:electroweak-triplet-carrier-details</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What is proved about the three electroweak torus links</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet</li><li>papers/meqou-standard-model/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order</li><li>papers/meqou-standard-model/blocks/prop-even-twist-action-convexity</li><li>papers/meqou-standard-model/blocks/prop-higgs-doublet-one-strand</li><li>papers/meqou-standard-model/blocks/def-beta-decay-skein</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet</dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>torus-link</li><li>named-choice</li><li>identification</li></ul></dd>
+<dt>text</dt><dd>electroweak-triplet-carrier-details.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

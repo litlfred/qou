@@ -30,10 +30,10 @@
       {
        "label": "prop:shape-field-is-invariant-trace-field",
        "title": "The shapes of an ideal triangulation generate the invariant trace field",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/q-geometry/shape-field-is-invariant-trace-field.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/q-geometry/shape-field-is-invariant-trace-field.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:shape-field-is-invariant-trace-field"
+       "href": "en/meqou-geometry-and-mass/#prop:shape-field-is-invariant-trace-field"
       }
      ]
     }
@@ -292,29 +292,29 @@
    "files": 6,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-knot-stokes-data",
+     "path": "folio/meqou-annexes/appendix-knot-stokes-data",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-knot-stokes-data"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-knot-stokes-data"
     },
     {
-     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "path": "folio/meqou-foundations/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/braids-and-knots"
+    },
+    {
+     "path": "folio/meqou-geometry-and-mass/q-geometry",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt"
-    },
-    {
-     "path": "folio/quantum-observable-universe/q-geometry",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

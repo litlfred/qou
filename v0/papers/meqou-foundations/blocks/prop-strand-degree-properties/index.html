@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:strand-degree-properties</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-strand-degree-properties",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strand-degree-properties",
+  "kind": "proposition",
+  "title": "The degree, the determinant and the charge",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-force"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-strand-degree-properties"
+  ],
+  "tags": [
+    "exterior-power",
+    "degree",
+    "charge",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.degree_and_determinant",
+  "text": "strand-degree-properties.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-strand-degree-properties/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:strand-degree-properties</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-strand-degree-properties</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:strand-degree-properties">en/meqou-foundations/#prop:strand-degree-properties</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 4.18</span> <strong>The degree, the determinant and the charge.</strong> <em>Let <code class="language-math math-inline">Y</code> be a strand with a dual, and let all exterior powers be taken with the same scalar <code class="language-math math-inline">c</code>. Then:</em></p>
+<ol>
+<li><em>If <code class="language-math math-inline">\mathrm{id}_{\emptystrand} \neq 0</code>, the strand has at most one degree.</em></li>
+<li><em>A strand of degree <code class="language-math math-inline">1</code> meets every <code class="language-math math-inline">X</code> by a phase, so it exerts no force.</em></li>
+<li><em>A line whose crossing with itself is <code class="language-math math-inline">z \cdot \mathrm{id}</code>, with <code class="language-math math-inline">z - c</code> a unit, has degree <code class="language-math math-inline">1</code>.</em></li>
+<li><em>A strand of degree <code class="language-math math-inline">1</code> with trivial determinant is transparent: <code class="language-math math-inline">T_{Y,X} = \mathrm{id}</code> for every <code class="language-math math-inline">X</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">\varphi</code> be a natural family <code class="language-math math-inline">\varphi_X \colon X \to X</code> with <code class="language-math math-inline">\varphi_{\emptystrand} = \mathrm{id}</code> and <code class="language-math math-inline">\varphi_{X \otimes X'} = \varphi_X \otimes \varphi_{X'}</code>. If <code class="language-math math-inline">Y</code> has degree <code class="language-math math-inline">k</code> and trivial determinant and <code class="language-math math-inline">\varphi_Y = r \cdot \mathrm{id}_Y</code>, then <code class="language-math math-inline">r^k \cdot \mathrm{id}_{\emptystrand} = \mathrm{id}_{\emptystrand}</code>.</em></li>
+</ol>
+<p>Item 5 is the charge of <code class="language-math math-inline">Y</code>. Such a family <code class="language-math math-inline">\varphi</code> is a phase defined on the whole category, and by <a href="../../../../../en/meqou-foundations/#prop:phase-or-force">the previous proposition</a> every strand with a carrier that exerts no force on any object gives one. When the determinant is trivial and <code class="language-math math-inline">R</code> acts faithfully on <code class="language-math math-inline">\mathrm{id}_{\emptystrand}</code>, the scalar <code class="language-math math-inline">r</code> is a <code class="language-math math-inline">k</code>-th root of unity, so the charge counts modulo <code class="language-math math-inline">k</code>. When the determinant is a line on which <code class="language-math math-inline">\varphi</code> is not the identity, <code class="language-math math-inline">r^k</code> is the scalar by which <code class="language-math math-inline">\varphi</code> acts on <code class="language-math math-inline">\det Y</code>, and it need not be <code class="language-math math-inline">1</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/strand-degree-properties.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/strand-degree-properties.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:strand-degree-properties</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The degree, the determinant and the charge</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-foundations/blocks/def-strand-force</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-strand-degree-properties</dd>
+<dt>tags</dt><dd><ul><li>exterior-power</li><li>degree</li><li>charge</li><li>pre-transcription</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.ForceOfAStrand.degree_and_determinant</dd>
+<dt>text</dt><dd>strand-degree-properties.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

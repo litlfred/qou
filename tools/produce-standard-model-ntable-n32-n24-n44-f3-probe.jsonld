@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-n32-n24-n44-f3-probe",
       "title": "Produce ntable-n32-n24-n44-f3.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_n32_n24_n44_f3_probe.py`, which writes `computations/standard_model/ntable-n32-n24-n44-f3.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/particles-defined/antiparticle.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_n32_n24_n44_f3_probe.py`, which writes `computations/standard_model/ntable-n32-n24-n44-f3.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/particles-defined/antiparticle.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

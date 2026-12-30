@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-deuteron-from-scratch-ledger",
       "title": "Produce deuteron-from-scratch-ledger.witness.json",
-      "description": "Run the computation `computations/deuteron_from_scratch_ledger.py`, which writes `computations/deuteron-from-scratch-ledger.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/deuteron_from_scratch_ledger.py`, which writes `computations/deuteron-from-scratch-ledger.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/mu-p-residual-two-readings.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

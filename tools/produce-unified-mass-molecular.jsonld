@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-unified-mass-molecular",
       "title": "Produce unified-mass-molecular.witness.json",
-      "description": "Run the computation `computations/unified-mass-molecular.py`, which writes `computations/unified-mass-molecular.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/unified-mass-molecular.py`, which writes `computations/unified-mass-molecular.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

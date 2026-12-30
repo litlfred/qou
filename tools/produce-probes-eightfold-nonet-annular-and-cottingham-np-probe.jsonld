@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-eightfold-nonet-annular-and-cottingham-np-probe",
       "title": "Produce eightfold-nonet-annular-and-cottingham-np-probe.witness.json",
-      "description": "Run the computation `computations/probes/eightfold_nonet_annular_and_cottingham_np_probe.py`, which writes `computations/probes/eightfold-nonet-annular-and-cottingham-np-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/eightfold_nonet_annular_and_cottingham_np_probe.py`, which writes `computations/probes/eightfold-nonet-annular-and-cottingham-np-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/nonet-annular-singlet-and-borromean-discharge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

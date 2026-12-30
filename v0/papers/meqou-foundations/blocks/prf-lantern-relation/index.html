@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lantern-relation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-lantern-relation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lantern-relation",
+  "kind": "proof",
+  "title": "Proof of the lantern relation",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-lantern-relation"
+  ],
+  "text": "lantern-relation-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-lantern-relation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lantern-relation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-lantern-relation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:lantern-relation">en/meqou-foundations/#prf:lantern-relation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the lantern relation.</strong> The Time axiom splits every turn into single turns and meetings. So the claim is really about meetings: going around a group of strands is going around its members one after the other. The single turns are then counted on both sides.</p>
+<p><em>Meetings of a group.</em> By the hexagon identities <code class="language-math math-inline">Z</code> passes <code class="language-math math-inline">X \otimes Y</code> by passing <code class="language-math math-inline">Y</code> and then <code class="language-math math-inline">X</code> on the way out, and <code class="language-math math-inline">X</code> and then <code class="language-math math-inline">Y</code> on the way back. The braiding <code class="language-math math-inline">\beta_{Y,Z}</code> of the way out is <code class="language-math math-inline">\beta_{Z,Y}^{-1} \circ M_{Y,Z}</code>, so the round trip is</p>
+<pre><code class="language-math math-display">  M_{X \otimes Y, Z} \;=\; M'_{XZ} \circ (\mathrm{id}_X \otimes M_{Y,Z}), \qquad
+  M'_{XZ} \;=\; (\mathrm{id}_X \otimes \beta_{Z,Y}) \circ (M_{X,Z} \otimes \mathrm{id}_Y) \circ (\mathrm{id}_X \otimes \beta_{Z,Y})^{-1}.</code></pre>
+<p><em>Single turns may be moved freely.</em> The braiding is natural, so a product <code class="language-math math-inline">a \otimes b \otimes c</code> of processes on the three strands commutes with <code class="language-math math-inline">\mathrm{id}_X \otimes M_{Y,Z}</code> and with <code class="language-math math-inline">M_{X \otimes Y, Z}</code>. By the formula above it then commutes with <code class="language-math math-inline">M'_{XZ}</code> too. Carrying <code class="language-math math-inline">Z</code> past <code class="language-math math-inline">Y</code> and back does not change a turn of <code class="language-math math-inline">X</code> or of <code class="language-math math-inline">Z</code>, again by naturality. Hence</p>
+<pre><code class="language-math math-display">  \mathrm{id}_X \otimes T_{Y \otimes Z} = (\mathrm{id}_X \otimes M_{Y,Z}) \circ (\mathrm{id}_X \otimes T_Y \otimes T_Z), \qquad
+  T'_{XZ} = M'_{XZ} \circ (T_X \otimes \mathrm{id}_Y \otimes T_Z).</code></pre>
+<p><em>Item 1.</em> Multiply these two and collect the single turns: <code class="language-math math-inline">T'_{XZ} \circ (\mathrm{id}_X \otimes T_{Y \otimes Z}) = M_{X \otimes Y, Z} \circ (T_X \otimes T_Y \otimes T_Z^{2})</code>. Composing with <code class="language-math math-inline">T_{X \otimes Y} \otimes \mathrm{id}_Z</code> gives <code class="language-math math-inline">M_{X \otimes Y, Z} \circ (T_{X \otimes Y} \otimes T_Z)</code> together with one more turn of each strand. The first part is <code class="language-math math-inline">T_{X \otimes Y \otimes Z}</code> by the Time axiom for the pair <code class="language-math math-inline">X \otimes Y</code> and <code class="language-math math-inline">Z</code>, and the rest is <code class="language-math math-inline">T_X \otimes T_Y \otimes T_Z</code>. Each strand lies in two of the three pairs and turns twice on the right; <code class="language-math math-inline">T_{X \otimes Y \otimes Z}</code> accounts for one of these turns.</p>
+<p><em>Item 2.</em> Since <code class="language-math math-inline">\beta_{Z,Y}^{-1} \circ M_{Y,Z} = \beta_{Y,Z}</code>, the two ways of carrying <code class="language-math math-inline">Z</code> differ by a meeting of <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">Z</code>: <code class="language-math math-inline">(\mathrm{id}_X \otimes M_{Y,Z}) \circ T''_{XZ} = T'_{XZ} \circ (\mathrm{id}_X \otimes M_{Y,Z})</code>. The single turns of <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">Z</code> commute with <code class="language-math math-inline">T'_{XZ}</code>, so <code class="language-math math-inline">M_{Y,Z}</code> may be replaced by <code class="language-math math-inline">T_{Y \otimes Z}</code> here. This turns the right side of item 1 into that of item 2.</p>
+<p><em>Item 3.</em> Write <code class="language-math math-inline">P_n = X_1 \otimes \cdots \otimes X_n</code>. The first half of item 1 works for a group <code class="language-math math-inline">P</code> in place of <code class="language-math math-inline">X</code>, and for any process <code class="language-math math-inline">a</code> on <code class="language-math math-inline">P</code> and <code class="language-math math-inline">c</code> on <code class="language-math math-inline">Z</code> in place of the turns <code class="language-math math-inline">T_X</code> and <code class="language-math math-inline">T_Z</code>:</p>
+<pre><code class="language-math math-display">  \bigl(M'_{PZ} \circ (a \otimes \mathrm{id}_Y \otimes c)\bigr) \circ (\mathrm{id}_P \otimes T_{Y \otimes Z}) \;=\; M_{P \otimes Y, Z} \circ (a \otimes T_Y \otimes c\,T_Z).</code></pre>
+<p>Carrying <code class="language-math math-inline">Z</code> past one more strand respects composition, so a product of carried turns is the carried product. Starting from the Time axiom for one strand and <code class="language-math math-inline">Z</code>, induction on <code class="language-math math-inline">n</code> gives</p>
+<pre><code class="language-math math-display">  T_{1Z} \circ T_{2Z} \circ \cdots \circ T_{nZ} \;=\; M_{P_n, Z} \circ (T_{X_1} \otimes \cdots \otimes T_{X_n} \otimes T_Z^{\,n}).</code></pre>
+<p>With <code class="language-math math-inline">Z = X_{n+1}</code> this is the last block of the product over all pairs of <code class="language-math math-inline">n + 1</code> strands. The blocks before it are the product over the pairs of the first <code class="language-math math-inline">n</code> strands, which by induction is <code class="language-math math-inline">T_{P_n}</code> times <code class="language-math math-inline">n - 2</code> turns of each of them; for <code class="language-math math-inline">n = 2</code> there is one pair and nothing to prove. All these turns act on the group and on <code class="language-math math-inline">Z</code> separately, so they move past <code class="language-math math-inline">M_{P_n, Z}</code>. The meeting <code class="language-math math-inline">M_{P_n, Z}</code> joins <code class="language-math math-inline">T_{P_n}</code> and one turn of <code class="language-math math-inline">Z</code> into <code class="language-math math-inline">T_{P_n \otimes Z}</code>, and what is left is <code class="language-math math-inline">n - 1</code> turns of every strand. This is the claim for <code class="language-math math-inline">n + 1</code>. The count agrees with the picture: a strand lies in <code class="language-math math-inline">n - 1</code> pairs of an <code class="language-math math-inline">n</code>-strand product, and one of its turns belongs to the turn of the whole. Every <code class="language-math math-inline">T_{X_i}</code> is an isomorphism, so the relation can be solved for <code class="language-math math-inline">T_{P_n}</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/lantern-relation-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/lantern-relation-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lantern-relation</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the lantern relation</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-lantern-relation</dd>
+<dt>text</dt><dd>lantern-relation-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

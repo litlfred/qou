@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:sm-axioms-account</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-sm-axioms-account",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-axioms-account",
+  "kind": "remark",
+  "title": "What follows, and what the axioms leave out",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/cor-letters-of-degree-three",
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality",
+    "papers/meqou-foundations/blocks/thm-crossing-from-loop-value",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet",
+    "papers/meqou-foundations/blocks/prop-elementary-strand-force",
+    "papers/meqou-foundations/blocks/rem-elementary-strand-scope",
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "tags": [
+    "assumptions",
+    "scope",
+    "axioms"
+  ],
+  "text": "sm-axioms-account.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-sm-axioms-account/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:sm-axioms-account</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-sm-axioms-account</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:sm-axioms-account">en/meqou-standard-model/#rem:sm-axioms-account</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.7</span> <strong>What follows, and what the axioms leave out.</strong> <strong>What follows and is not assumed.</strong> When its fibre is free of finite rank, the strand <code class="language-math math-inline">W</code> has exactly three states, <a href="../../../../../en/meqou-foundations/index.html#prop:fundamental-strand-degree">because its degree is three</a> (<a href="../../../../../en/meqou-foundations/index.html#cor:letters-of-degree-three">already under N0 and N2 alone</a>). The <a href="../../../../../en/meqou-standard-model/#prop:sm-charge">hypercharges</a> follow up to a unit, the <a href="../../../../../en/meqou-standard-model/#prop:sm-anomalies">anomalies</a> cancel, and the weak force acts on <a href="../../../../../en/meqou-standard-model/#prop:sm-handedness">one of the two halves of each particle</a>. Different sectors exert <a href="../../../../../en/meqou-foundations/index.html#prop:independent-strands-meet">no force on each other and share, when <code class="language-math math-inline">\mathbf{C}</code> has finite sums, only <code class="language-math math-inline">\varnothing</code></a>. The weak and the strong force are <a href="../../../../../en/meqou-foundations/index.html#prop:elementary-strand-force">not zero, and charge is a whole number of units</a>. Across all three generations, <a href="../../../../../en/meqou-standard-model/#prop:sm-three-generations-complete">the forty-eight states, their duals, their spread across the three sectors and the cancellation of anomalies</a> follow, and in each generation <a href="../../../../../en/meqou-standard-model/#prop:sm-constituents-complete">the list of constituents is complete</a>.</p>
+<p><strong>What the first sentence of the definition asks.</strong> Forces and independence need sums and multiples of morphisms, so <code class="language-math math-inline">\mathbf{C}</code> is linear. The carriers of <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> exist, for example, when idempotents split and the loop values are units. A fundamental strand comes with a volume form <code class="language-math math-inline">Y^{\otimes k} \to \varnothing</code>. That this is the last exterior power, with nothing antisymmetric above it, is asked separately, and it is what stops the ladders at <code class="language-math math-inline">i = 3</code> and <code class="language-math math-inline">j = 2</code>.</p>
+<p><strong>What the count of sixteen uses.</strong> By its degree <code class="language-math math-inline">W</code> has three states, and <a href="../../../../../en/meqou-foundations/index.html#cor:letters-of-degree-three">this needs only axioms N0 and N2 over a nonzero ring</a>. Its crossing has two eigenvalues, so <a href="../../../../../en/meqou-foundations/index.html#prop:strand-dimension-duality"><code class="language-math math-inline">\Lambda^2 W</code> is the antistrand <code class="language-math math-inline">W^*</code></a>, whose fibre has the same free rank three as <code class="language-math math-inline">W</code>, and level two has three states as well. The levels of <code class="language-math math-inline">V</code> have <code class="language-math math-inline">1, 2, 1</code> states by N0 and N2 alone. For <code class="language-math math-inline">V</code> the clause is needed only at special loop values: when <code class="language-math math-inline">\delta^2 - 4</code> is not a zero divisor, <a href="../../../../../en/meqou-foundations/index.html#thm:crossing-from-loop-value">the loop value <code class="language-math math-inline">\delta</code> already decides the crossing</a>.</p>
+<p><strong>What the two eigenvalues exclude.</strong> The conditions of Volume I on a fundamental strand do not exclude one of degree three whose laws are those of an elliptic curve. S0 does. Over the complex numbers, S0 makes the ring of <code class="language-math math-inline">W</code> the quantum three-space of a quantum <code class="language-math math-inline">\mathrm{SL}(3)</code>, and such a ring is never elliptic <span class="cite" data-keys="ohn2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ohn2005/">Ohn 2005</a>, Theorem B]</span>. The first step of this is not proved here.</p>
+<p>Asking only that the laws are not elliptic would be weaker than S0. Take the crossing that multiplies <code class="language-math math-inline">x_i \otimes x_i</code> by <code class="language-math math-inline">t^{-2}</code> and sends <code class="language-math math-inline">x_i \otimes x_j</code> to <code class="language-math math-inline">t\, x_j \otimes x_i</code> for <code class="language-math math-inline">i \ne j</code>, with three letters. Its laws are those of the polynomial ring, and it has the three eigenvalues <code class="language-math math-inline">t^{-2}</code>, <code class="language-math math-inline">t</code> and <code class="language-math math-inline">-t</code>.</p>
+<p><strong>What the axioms leave out.</strong> Two further assumptions are used elsewhere and are not part of the definition.</p>
+<ul>
+<li><em>Local phase (after Weyl).</em> The phase of <code class="language-math math-inline">L</code> may be chosen at every point of space. This gives the hypercharge field, and the photon is its mixture with the neutral weak field. The category <code class="language-math math-inline">\mathbf{C}</code> has no points of space, so this cannot be stated in it.</li>
+<li><em>Sizes.</em> The three couplings, the masses and the mixing angles are not decided by the axioms.</li>
+</ul>
+<p><strong>What cannot be dropped.</strong> The degree three of <code class="language-math math-inline">W</code> is an open assumption. Volume I allows every degree, and nothing here selects three. The strands have to be independent by assumption: a strand <code class="language-math math-inline">W</code> can satisfy the conditions on its own and still be built from <code class="language-math math-inline">V</code> and a line. They also have to be elementary: <a href="../../../../../en/meqou-foundations/index.html#rem:elementary-strand-scope">one turn that is not the identity is not enough for a force</a>. This excludes <code class="language-math math-inline">q^2 = 1</code>, where the forces vanish, and it also excludes <code class="language-math math-inline">q</code> a root of unity for which <code class="language-math math-inline">q + q^{-1}</code> is a unit. The number of generations does not follow from S0 and S1: the same strands with any number of copies of the sixteen states satisfy both, and the anomalies cancel in each copy. The theorem on <a href="../../../../../en/meqou-standard-model/#prop:three-generations-even-ladder">the even ladder</a> gives three generations when a generation is a link on Bring's surface with a condition on its two components. That replaces the number three by other assumptions, so S2 stays.</p>
+<p><strong>Two names on other pages.</strong> Where a page writes <code class="language-math math-inline">5 = V \oplus W^*</code>, its <code class="language-math math-inline">W^*</code> is the strand <code class="language-math math-inline">W</code> of S0, with charge <code class="language-math math-inline">-2</code> for every <code class="language-math math-inline">3</code> on <code class="language-math math-inline">V</code>. Some pages say that the empty state is its own antiparticle, and that replacing a set of strands by the remaining ones is therefore not the antiparticle map. This agrees with S1. The levels <code class="language-math math-inline">(0,0)</code> and <code class="language-math math-inline">(3,2)</code> are different sets of strands, but both are the object <code class="language-math math-inline">\varnothing</code>.</p>
+<p>Every axiom is a place where another universe could be different.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/sm-axioms-account.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/sm-axioms-account.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:sm-axioms-account</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What follows, and what the axioms leave out</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/prop-fundamental-strand-degree</li><li>papers/meqou-foundations/blocks/cor-letters-of-degree-three</li><li>papers/meqou-foundations/blocks/prop-strand-dimension-duality</li><li>papers/meqou-foundations/blocks/thm-crossing-from-loop-value</li><li>papers/meqou-standard-model/blocks/prop-sm-charge</li><li>papers/meqou-standard-model/blocks/prop-sm-anomalies</li><li>papers/meqou-standard-model/blocks/prop-sm-handedness</li><li>papers/meqou-standard-model/blocks/prop-sm-three-generations-complete</li><li>papers/meqou-standard-model/blocks/prop-sm-constituents-complete</li><li>papers/meqou-foundations/blocks/prop-independent-strands-meet</li><li>papers/meqou-foundations/blocks/prop-elementary-strand-force</li><li>papers/meqou-foundations/blocks/rem-elementary-strand-scope</li><li>papers/meqou-standard-model/blocks/prop-three-generations-even-ladder</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-standard-model</dd>
+<dt>tags</dt><dd><ul><li>assumptions</li><li>scope</li><li>axioms</li></ul></dd>
+<dt>text</dt><dd>sm-axioms-account.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

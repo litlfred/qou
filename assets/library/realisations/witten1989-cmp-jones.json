@@ -260,34 +260,34 @@
    "files": 6,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "path": "folio/meqou-annexes/appendix-standard-model",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-standard-model"
     },
     {
-     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "path": "folio/meqou-empirics/predicted-spectra",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-empirics/predicted-spectra"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "path": "folio/meqou-foundations/models-of-qous",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/models-of-qous"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
-     "path": "folio/quantum-observable-universe/models-of-qous",
+     "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/models-of-qous"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
-     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     }
    ]
   }

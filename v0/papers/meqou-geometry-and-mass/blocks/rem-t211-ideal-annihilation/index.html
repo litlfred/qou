@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:t211-ideal-annihilation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-t211-ideal-annihilation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:t211-ideal-annihilation",
+  "kind": "remark",
+  "title": "Behaviour of $T_{2,11}$ on the jet bundle ideals",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-genus-filtration-ideal",
+    "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-jet-relations",
+    "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue",
+    "papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-jet-presentation",
+    "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue",
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "torus-knot",
+    "genus-bound",
+    "spectral-filter",
+    "hecke-algebra",
+    "knot-coordinates",
+    "ideal"
+  ],
+  "text": "t211-ideal-annihilation.md",
+  "leanSource": "t211-ideal-annihilation.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/rem-t211-ideal-annihilation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:t211-ideal-annihilation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/rem-t211-ideal-annihilation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:t211-ideal-annihilation">en/meqou-geometry-and-mass/#rem:t211-ideal-annihilation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 4.39</span> <strong>Behaviour of <code class="language-math math-inline">T_{2,11}</code> on the jet bundle ideals.</strong> The torus knot <code class="language-math math-inline">T_{2,11}</code> has Seifert genus <code class="language-math math-inline">g = 5 > 4</code> and represents the <strong>first excluded generator</strong> — the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal <code class="language-math math-inline">\mathfrak{I}_4 = (u^5)</code> (<a href="../../../../../en/meqou-geometry-and-mass/#prop:genus-filtration-ideal">genus-filtration ideal</a>). The Hecke coefficient <code class="language-math math-inline">a_{11}(u) = u^5 + 9u^4 + \cdots</code> has degree <code class="language-math math-inline">5 > 4</code>, forcing <code class="language-math math-inline">a_{11} \in (u^5)</code>.</p>
+<p>This remark maps the <strong>consequences</strong> of that algebraic annihilation across the jet bundle, shell structure, and symmetry group.</p>
+<hr>
+<p><strong>1. Algebraic survival, physical death</strong></p>
+<p>The structural relations J-1, J-2 and J-4 below are relations of <a href="../../../../../en/meqou-geometry-and-mass/#rem:vertex-algebra-jet-relations-catalogue">the jet catalogue</a>, which are part of the <a href="../../../../../en/meqou-geometry-and-mass/#conj:vertex-algebra-jet-presentation">conjectured jet presentation</a> and are not among the relations proved in <a href="../../../../../en/meqou-geometry-and-mass/#prop:vertex-algebra-jet-relations">the proposition</a>. Conditional on those relations holding at every level, the torus knot <code class="language-math math-inline">T_{2,11}</code> satisfies each of them; it behaves as a perfectly sound element of the Iwahori--Hecke algebra:</p>
+<table>
+<thead>
+<tr>
+<th>Relation (catalogue)</th>
+<th>Status</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hecke (J-1)</td>
+<td>Survives</td>
+<td><code class="language-math math-inline">T_1^{11} = a_{11}(u) T_1 + a_{10}(u) \in H_2(R, q)</code></td>
+</tr>
+<tr>
+<td>Frobenius (J-2)</td>
+<td>Survives</td>
+<td><code class="language-math math-inline">\mathrm{tr}_M(T_1^{11} \cdot T_\beta) \neq 0</code></td>
+</tr>
+<tr>
+<td>Jones polynomial</td>
+<td>Survives</td>
+<td><code class="language-math math-inline">J_{T_{2,11}}(q) \neq 0</code></td>
+</tr>
+<tr>
+<td>Translation (J-4)</td>
+<td>Survives</td>
+<td>Lifts to all brane levels</td>
+</tr>
+</tbody>
+</table>
+<p>Yet the cohomological constraints annihilate it:</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Status</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chebyshev overflow</td>
+<td><strong>Killed</strong></td>
+<td><code class="language-math math-inline">\deg_u a_{11} = 5 > 4 = g(\Sigma_4)</code></td>
+</tr>
+<tr>
+<td>Mass functional</td>
+<td><strong>Killed</strong></td>
+<td><code class="language-math math-inline">\mathfrak{m}(T_{(2,11)}) = 0</code></td>
+</tr>
+<tr>
+<td>Harmonic projection</td>
+<td><strong>Killed</strong></td>
+<td><code class="language-math math-inline">\Pi_{\mathrm{harm}} T_{(2,11)} = 0</code></td>
+</tr>
+<tr>
+<td>Hodge dual</td>
+<td><strong>Killed</strong></td>
+<td><code class="language-math math-inline">\star[T_{2,11}] = 0</code> in <code class="language-math math-inline">H^*(\Sigma_4)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Iwahori--Hecke algebra is blind to the genus bound, leaving the Chebyshev degree (<a href="../../../../../en/meqou-geometry-and-mass/#prop:genus-filtration-ideal">genus-filtration ideal</a>) as the sole polynomial certificate measuring membership within the spectral filter.</p>
+<hr>
+<p><strong>2. Behaviour on the jet bundle</strong></p>
+<p>At each brane level <code class="language-math math-inline">n</code>, the jet embedding and <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:descent">descent</a> strictly preserve the level-<code class="language-math math-inline">n</code> spectral ideal <code class="language-math math-inline">\mathcal{I}_4^{(n)} = \{w \in H^{(n)}(q) : g(\hat{w}) > 4\}</code>:</p>
+<pre><code class="language-math math-display">  \ell_n(\mathcal{I}_4^{(n)}) \subseteq \mathcal{I}_4^{(n+1)},
+  \qquad
+  \mathfrak{d}_{n+1}(\mathcal{I}_4^{(n+1)}) \subseteq \mathcal{I}_4^{(n)}.</code></pre>
+<p>The torus knot <code class="language-math math-inline">T_{2,11}</code> is <strong>entirely descended</strong> at every level:</p>
+<pre><code class="language-math math-display">  \hat{\tau}_n(T_{(2,11)}^{(n+1)}) = T_{(2,11)}^{(n+1)},
+  \qquad
+  (1 - \hat{\tau}_n)(T_{(2,11)}^{(n+1)}) = 0.</code></pre>
+<p>It retains no transient component, yields no input to the obstruction <code class="language-math math-inline">\kappa_n</code>, and invokes no new physics at any level.</p>
+<hr>
+<p><strong>3. No <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:descent">descent</a> to shells</strong></p>
+<p>The torus knot <code class="language-math math-inline">T_{2,11}</code> evaluates to:</p>
+<pre><code class="language-math math-display">  \mathcal{T}_{T_{2,11}}(q) = \mathbf{I}_{2 \times 2},
+  \qquad
+  F(T_{2,11}, N) = 1  \forall N.</code></pre>
+<ul>
+<li><strong>No shell structure</strong>: eigenvalues <code class="language-math math-inline">(1, 1)</code> yield the degenerate Chebyshev recurrence <code class="language-math math-inline">\hat{V}(n) = 1</code> for all <code class="language-math math-inline">n</code> — flat, with no energy separation and no sub-shells.</li>
+<li><strong>No shell-transition levels</strong>: it produces zero effective crossings on <code class="language-math math-inline">\Sigma_4</code>, ensuring it cannot lift a spin-orbit level across a gap (shell-transition knot).</li>
+<li><strong>Null force operator</strong>: the <code class="language-math math-inline">(2,11)</code> channel contributes only the identity factor to the spectral decomposition, rendering it a multiplicative ghost.</li>
+</ul>
+<hr>
+<p><strong>4. Period <code class="language-math math-inline">11</code> — crystallographic obstruction</strong></p>
+<p>The torus knot <code class="language-math math-inline">T_{2,11}</code>, the closure of <code class="language-math math-inline">\sigma_1^{11} \in B_2</code>, has periods <code class="language-math math-inline">2</code> and <code class="language-math math-inline">11</code>: rotations of <code class="language-math math-inline">S^3</code> of those orders, taken from the circle action that preserves the standard torus, carry the knot to itself. The two rotations commute and generate a cyclic group of order <code class="language-math math-inline">22</code>. They lie in that circle action, so as symmetries up to isotopy they are trivial; the symmetry group of a nontrivial torus knot is <code class="language-math math-inline">\mathbb{Z}_2</code>, and <code class="language-math math-inline">T_{2,11}</code> is chiral, so there is no reflection.</p>
+<p><em>Hypothesis.</em> The obstruction below assumes that a period of the knot must act through an automorphism of the Bring surface. This is a modelling hypothesis, not proved here.</p>
+<p><strong><code class="language-math math-inline">\mathbb{Z}_{11}</code> cannot embed in <code class="language-math math-inline">S_5</code>.</strong> The maximum element order in <code class="language-math math-inline">S_5</code> is <code class="language-math math-inline">6</code> (cycle type <code class="language-math math-inline">(2,3)</code>), and <code class="language-math math-inline">11 > 5</code> means no element of order <code class="language-math math-inline">11</code> can exist:</p>
+<pre><code class="language-math math-display">  \mathbb{Z}_{11} \not\hookrightarrow S_5
+  = \mathrm{Aut}(\Sigma_4).</code></pre>
+<p>This is a <strong>crystallographic obstruction at the group level</strong>: <code class="language-math math-inline">11</code>-fold rotational symmetry is incompatible with the <code class="language-math math-inline">5</code>-sheet Bring surface, just as <code class="language-math math-inline">5</code>-fold symmetry is incompatible with a lattice (<a href="../../../../../en/meqou-geometry-and-mass/#rem:fivefold-symmetry">fivefold symmetry</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Knot</th>
+<th align="center">Period</th>
+<th align="center">Embeds in <code class="language-math math-inline">S_5</code>?</th>
+<th align="center">Genus <code class="language-math math-inline">\leq 4</code>?</th>
+<th align="center">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">T_{2,3}</code></td>
+<td align="center"><code class="language-math math-inline">\mathbb{Z}_3</code></td>
+<td align="center">Yes</td>
+<td align="center">Yes (<code class="language-math math-inline">g=1</code>)</td>
+<td align="center">Embeds</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">T_{2,5}</code></td>
+<td align="center"><code class="language-math math-inline">\mathbb{Z}_5</code></td>
+<td align="center">Yes</td>
+<td align="center">Yes (<code class="language-math math-inline">g=2</code>)</td>
+<td align="center">Embeds</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">T_{2,7}</code></td>
+<td align="center"><code class="language-math math-inline">\mathbb{Z}_7</code></td>
+<td align="center">No</td>
+<td align="center">Yes (<code class="language-math math-inline">g=3</code>)</td>
+<td align="center">Embeds (sym broken)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">T_{2,9}</code></td>
+<td align="center"><code class="language-math math-inline">\mathbb{Z}_9</code></td>
+<td align="center">No</td>
+<td align="center">Yes (<code class="language-math math-inline">g=4</code>)</td>
+<td align="center">Embeds (sym broken)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">T_{2,11}</code></td>
+<td align="center"><code class="language-math math-inline">\mathbb{Z}_{11}</code></td>
+<td align="center"><strong>No</strong></td>
+<td align="center"><strong>No</strong> (<code class="language-math math-inline">g=5</code>)</td>
+<td align="center"><strong>Doubly excluded</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For <code class="language-math math-inline">T_{2,7}</code> and <code class="language-math math-inline">T_{2,9}</code>: the cyclic symmetry exceeds <code class="language-math math-inline">S_5</code> yet the Seifert genus fits within <code class="language-math math-inline">g(\Sigma_4) = 4</code>, so their cyclic symmetries break upon embedding into <code class="language-math math-inline">\Sigma_4</code>. For <code class="language-math math-inline">T_{2,11}</code>: <strong>both</strong> criteria fail, leaving the fourth-generation candidate algebraically well-defined in <code class="language-math math-inline">H_2(q)</code> yet topologically annihilated on <code class="language-math math-inline">\Sigma_4</code>.</p>
+<hr>
+<p><strong>5. Skein interaction: modified crossing relation</strong></p>
+<p>When <code class="language-math math-inline">T_{2,11}</code> surfaces as an <code class="language-math math-inline">L_0</code> intermediate in a Skein resolution of physical knots, the spectral filter projects it away. The physical Skein relation on <code class="language-math math-inline">\Sigma_4</code> reads:</p>
+<pre><code class="language-math math-display">  q\mathfrak{m}[L_+] = q^{-1}\mathfrak{m}[L_-]
+  \qquad\text{when } g(L_0) > 4,</code></pre>
+<p>effectively fusing the two crossing channels. The <code class="language-math math-inline">\mathbb{Z}_{11}</code> symmetry of the intermediate term stays isolated within <code class="language-math math-inline">\mathcal{I}_4</code> and never penetrates the physical quotient.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/t211-ideal-annihilation.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/t211-ideal-annihilation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:t211-ideal-annihilation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Behaviour of $T_{2,11}$ on the jet bundle ideals</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-genus-filtration-ideal</li><li>papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-jet-relations</li><li>papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue</li><li>papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-jet-presentation</li><li>papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification</li><li>papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue</dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li></ul></dd>
+<dt>tags</dt><dd><ul><li>torus-knot</li><li>genus-bound</li><li>spectral-filter</li><li>hecke-algebra</li><li>knot-coordinates</li><li>ideal</li></ul></dd>
+<dt>text</dt><dd>t211-ideal-annihilation.md</dd>
+<dt>leanSource</dt><dd>t211-ideal-annihilation.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

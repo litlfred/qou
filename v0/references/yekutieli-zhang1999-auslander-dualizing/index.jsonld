@@ -22,5 +22,9 @@
   ],
   "dcterms:issued": "1999",
   "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "213",
+  "bibo:issue": "1",
+  "bibo:pages": "1-51",
+  "bibo:doi": "10.1006/jabr.1998.7657",
   "dcterms:identifier": "https://arxiv.org/abs/math/9804005"
 }

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "brings-surface",
  "hashes": {
-  "ar": "86ed1350c14948f2",
-  "es": "a6894c0c16895bd4",
-  "fr": "f3bc8bb6213a13d0",
-  "ru": "51fd4b58743e4cc9",
-  "zh": "d04f07b6f6967f37"
+  "ar": "db9a337a1d116b2b",
+  "es": "5ae8671704559b26",
+  "fr": "78e6f8e695648296",
+  "ru": "c84233b9ed467a1e",
+  "zh": "337a4557ec7a4bf7"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "Bring's Surface",
    "hash": "f089e72abf2ebcbd",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "Bring's surface from symmetry constraints and algebraic substructure",
    "hash": "913b81946b1e810d",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "Bring's surface as a QOU",
    "hash": "77780a6a58d44001",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -137,7 +137,7 @@
    "msgid": "Color tube coordinates and elliptic fibration",
    "hash": "85c9e8da0e1b6f34",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -177,7 +177,7 @@
    "msgid": "Bundle structures and smoothness",
    "hash": "5c023006bdbf31ad",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -217,7 +217,7 @@
    "msgid": "Quaternionic spectral resolvents and tetraplectic abelianisation",
    "hash": "af8449e6a7cd2e13",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +257,7 @@
    "msgid": "Seiberg--Witten residue periods and the Descartes elliptic curve",
    "hash": "96c56a362dac4acc",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -297,7 +297,7 @@
    "msgid": "The Descartes condition $\\\\chi = -6$",
    "hash": "3a2ae25ee7393ae1",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -337,7 +337,7 @@
    "msgid": "Descartes condition: leptons and chirality",
    "hash": "c811951e47177de0",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -377,7 +377,7 @@
    "msgid": "Torus-knot generators and the Hecke photon vertex",
    "hash": "0accde12f46ab905",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -417,7 +417,7 @@
    "msgid": "Harmonic types, spectral sunsets, and orbifold quotients on Bring",
    "hash": "f52be1d94526c631",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -457,7 +457,7 @@
    "msgid": "Photon stopping depth, cohomological embedding, and Chebyshev genus",
    "hash": "aef4f8684ff257a2",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -497,7 +497,7 @@
    "msgid": "The genus-ideal filtration",
    "hash": "e2d821644d35fa5f",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -537,7 +537,7 @@
    "msgid": "The unit particle as a cohomological defect",
    "hash": "0130db0aa600f740",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -577,7 +577,7 @@
    "msgid": "The Descartes theorem",
    "hash": "6339511bb322969e",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -617,7 +617,7 @@
    "msgid": "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks",
    "hash": "0f40a333edd93668",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -657,7 +657,7 @@
    "msgid": "Two-photon Hecke normal-form channels and colour content",
    "hash": "bf4528ab3ef23302",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -697,7 +697,7 @@
    "msgid": "Bring fibres, the inter-nucleon channel, and charge conjugation",
    "hash": "fa531ffb09420e09",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -737,7 +737,7 @@
    "msgid": "Задачи: Bring's surface as a concrete genus-4 curve",
    "hash": "81eee7bd0c2be783",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -777,7 +777,7 @@
    "msgid": "Compléments sur la surface de Bring: Complements on Bring's Surface",
    "hash": "e0ac8d2b3c2e16ab",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -817,7 +817,7 @@
    "msgid": "Compléments sur le cône tétraplectique: Complements on Bring's Cone",
    "hash": "13264d01129d2e13",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
@@ -857,7 +857,7 @@
    "msgid": "Compléments sur la filtration de genre: Complements on Genus Filtration",
    "hash": "67da4047cdc1f642",
    "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {

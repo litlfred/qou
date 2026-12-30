@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-sm8w-eightfold-clasp-diquark-gmo-sm8w-eightfold-clasp-diquark-gmo-probe",
       "title": "Produce sm8w-eightfold-clasp-diquark-gmo.witness.json",
-      "description": "Run the computation `computations/probes/sm8w_eightfold_clasp_diquark_gmo/sm8w_eightfold_clasp_diquark_gmo_probe.py`, which writes `computations/probes/sm8w_eightfold_clasp_diquark_gmo/sm8w-eightfold-clasp-diquark-gmo.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/eightfold-way/baryon-octet-decomposition.ts`, `folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.ts`, `folio/quantum-observable-universe/eightfold-way/meson-mass-splitting.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/sm8w_eightfold_clasp_diquark_gmo/sm8w_eightfold_clasp_diquark_gmo_probe.py`, which writes `computations/probes/sm8w_eightfold_clasp_diquark_gmo/sm8w-eightfold-clasp-diquark-gmo.witness.json`. Wired from 3 content block(s): `folio/meqou-standard-model/eightfold-way/baryon-octet-decomposition.ts`, `folio/meqou-standard-model/eightfold-way/eightfold-open-problems.ts`, `folio/meqou-standard-model/eightfold-way/meson-mass-splitting.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

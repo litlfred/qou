@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fig:bring-fibre-orders</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/fig-bring-fibre-orders",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:bring-fibre-orders",
+  "kind": "diagram",
+  "title": "The fibre rotation over the hyperbolic plane and over the sphere",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-bring-cone-link-unit-tangent-bundle"
+  ],
+  "tags": [
+    "brings-surface",
+    "unit-tangent-bundle",
+    "triangle-group",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "bring-fibre-orders-figure.md",
+  "meta": {
+    "file": "figures/bring-fibre-orders.pdf",
+    "altFile": "figures/bring-fibre-orders.svg",
+    "generator": "computations/figures/bring_covers/bring_covers.py",
+    "provenance": "figures/bring-fibre-orders.provenance.json",
+    "lean": [
+      "qou:QOU.BringsSurface.BringCoverSide.h_central",
+      "qou:QOU.BringsSurface.BringCoverSide.Data.h_pow_ne_one"
+    ]
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/fig-bring-fibre-orders/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>fig:bring-fibre-orders</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/fig-bring-fibre-orders</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#fig:bring-fibre-orders">en/meqou-geometry-and-mass/#fig:bring-fibre-orders</a>.</p>
+<section class="fa-node-text">
+<div class="fa-numbered fa-numbered-diagram" markdown="1">
+<p>The left group covers the triangle group of the tiling <code class="language-math math-inline">\{5,4\}</code> of <a href="../../../../../en/meqou-foundations/index.html#def:brings-surface">Bring's surface</a>, and its element <code class="language-math math-inline">h</code> has infinite order. The right group is the double cover of the rotation group of the icosahedron, and there <code class="language-math math-inline">h^2 = 1</code>. The two groups differ only in one exponent, <code class="language-math math-inline">4</code> against <code class="language-math math-inline">3</code>. The figure claims no map between them.</p>
+<p><em>The fibre rotation over the hyperbolic plane has infinite order, and over the sphere it has order <code class="language-math math-inline">2</code>. In each group <code class="language-math math-inline">h</code> is the common value of the three powers and of the product <code class="language-math math-inline">xyw</code>, and it is central. Left: the group with <code class="language-math math-inline">x^2 = y^4 = w^5 = xyw</code> acts on the universal cover of the unit tangent bundle of the hyperbolic plane, and <code class="language-math math-inline">h</code> is one full turn of the fibre. Right: the group with <code class="language-math math-inline">x^2 = y^3 = w^5 = xyw</code> is the binary icosahedral group in <code class="language-math math-inline">\mathrm{SU}(2)</code>, where <code class="language-math math-inline">h = -1</code>. Schematic. Generated with: Bring covers figure, left = (2,4,5), right = (2,3,5); computations/figures/bring_covers/bring_covers.py at 56a3bcc (python3 + matplotlib); no random seed; output sha256 db0470ea0968; 2026-12-27.</em></p>
+<p><strong>Figure 5.</strong> <em>The fibre rotation over the hyperbolic plane and over the sphere</em> <a href="../../../../../en/meqou-geometry-and-mass/#fig:bring-fibre-orders" class="block-anchor" aria-label="Link to Figure 5" title="Link to Figure 5"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-fibre-orders-figure.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-fibre-orders-figure.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Diagram</code> <code>doco:Figure</code></p>
+<dl>
+<dt>label</dt><dd>fig:bring-fibre-orders</dd>
+<dt>kind</dt><dd>diagram</dd>
+<dt>title</dt><dd>The fibre rotation over the hyperbolic plane and over the sphere</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/rem-bring-cone-link-unit-tangent-bundle</dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>unit-tangent-bundle</li><li>triangle-group</li><li>figure</li><li>generated-figure</li></ul></dd>
+<dt>text</dt><dd>bring-fibre-orders-figure.md</dd>
+<dt>meta</dt><dd><code>{&quot;file&quot;:&quot;figures/bring-fibre-orders.pdf&quot;,&quot;altFile&quot;:&quot;figures/bring-fibre-orders.svg&quot;,&quot;generator&quot;:&quot;computations/figures/bring_covers/bring_covers.py&quot;,&quot;provenance&quot;:&quot;figures/bring-fibre-orders.provenance.json&quot;,&quot;lean&quot;:[&quot;qou:QOU.BringsSurface.BringCoverSide.h_central&quot;,&quot;qou:QOU.BringsSurface.BringCoverSide.Data.h_pow_ne_one&quot;]}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

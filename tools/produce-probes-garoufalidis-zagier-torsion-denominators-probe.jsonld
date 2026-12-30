@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-garoufalidis-zagier-torsion-denominators-probe",
       "title": "Produce garoufalidis_zagier_torsion_denominators_probe.witness.json",
-      "description": "Run the computation `computations/probes/garoufalidis_zagier_torsion_denominators_probe.py`, which writes `computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/garoufalidis-zagier-torsion-denominators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/garoufalidis_zagier_torsion_denominators_probe.py`, which writes `computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-surreals/garoufalidis-zagier-torsion-denominators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

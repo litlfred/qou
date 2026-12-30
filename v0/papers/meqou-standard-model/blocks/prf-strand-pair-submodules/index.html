@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:strand-pair-submodules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-strand-pair-submodules",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strand-pair-submodules",
+  "kind": "proof",
+  "title": "Proof that two coloured strands split into two simple parts",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strand-pair-submodules"
+  ],
+  "leanRef": "qou:MathlibExt.QuantumTensorSquare.strand_pair_submodules_every_item",
+  "text": "strand-pair-submodules-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-strand-pair-submodules/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:strand-pair-submodules</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-strand-pair-submodules</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:strand-pair-submodules">en/meqou-standard-model/#prf:strand-pair-submodules</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that two coloured strands split into two simple parts.</strong> The idea is that <code class="language-math math-inline">\Delta E</code> and <code class="language-math math-inline">\Delta F</code> join all the vectors <code class="language-math math-inline">s_{xy}</code> with each other, and all the vectors <code class="language-math math-inline">a_{xy}</code> with each other, and that a suitable product of them picks out one single coefficient of a given tensor.</p>
+<p><strong>The operators on the basis.</strong> Let <code class="language-math math-inline">a = b + 1</code>. From the definition,</p>
+<pre><code class="language-math math-display">  \Delta E\, s_{bb} = q^{-1} s_{ba}, \qquad
+  \Delta E\, s_{ba} = (q^2 + 1)\, s_{aa}, \qquad
+  \Delta E\, a_{ba} = 0 .</code></pre>
+<p>If the pair contains <code class="language-math math-inline">b</code> and its other colour is neither <code class="language-math math-inline">b</code> nor <code class="language-math math-inline">a</code>, then <code class="language-math math-inline">\Delta E</code> replaces <code class="language-math math-inline">b</code> by <code class="language-math math-inline">a</code> in <code class="language-math math-inline">s</code> and in <code class="language-math math-inline">a</code>, with coefficient <code class="language-math math-inline">1</code>. If the pair does not contain <code class="language-math math-inline">b</code>, the result is zero. The operator <code class="language-math math-inline">\Delta F</code> does the same in the other direction:</p>
+<pre><code class="language-math math-display">  \Delta F\, s_{aa} = q^{-1} s_{ba}, \qquad
+  \Delta F\, s_{ba} = (q^2 + 1)\, s_{bb}, \qquad
+  \Delta F\, a_{ba} = 0,</code></pre>
+<p>and otherwise it replaces <code class="language-math math-inline">a</code> by <code class="language-math math-inline">b</code> with coefficient <code class="language-math math-inline">1</code>. All coefficients that occur are zero or units. In particular every submodule <code class="language-math math-inline">I \cdot \mathrm{Sym}^2_q V \oplus J \cdot \Lambda^2_q V</code> is preserved.</p>
+<p><strong>Paths.</strong> If <code class="language-math math-inline">x \le y</code>, we can lower one of the two colours step by step until both are <code class="language-math math-inline">0</code>, and every step can be undone by <code class="language-math math-inline">\Delta E</code>. All coefficients on the way are units. So for any two pairs there is a product of operators <code class="language-math math-inline">\Delta E</code> and <code class="language-math math-inline">\Delta F</code> that sends <code class="language-math math-inline">s_{xy}</code> to a unit times <code class="language-math math-inline">s_{x'y'}</code>. In the same way every <code class="language-math math-inline">a_{xy}</code> with <code class="language-math math-inline">x &#x3C; y</code> is joined to <code class="language-math math-inline">a_{01}</code> and so to every <code class="language-math math-inline">a_{x'y'}</code>.</p>
+<p><strong>Weights.</strong> Give <code class="language-math math-inline">e_x \otimes e_y</code> the weight <code class="language-math math-inline">\varepsilon_x + \varepsilon_y</code> in <code class="language-math math-inline">\mathbb{Z}^n</code>. Each operator shifts the weight by a fixed vector. So a product of operators that leads from the pair <code class="language-math math-inline">x, y</code> to the pair <code class="language-math math-inline">x', y'</code> shifts all weights by <code class="language-math math-inline">\varepsilon_{x'} + \varepsilon_{y'} - \varepsilon_x - \varepsilon_y</code>. We also use the height <code class="language-math math-inline">x + y</code> of <code class="language-math math-inline">e_x \otimes e_y</code>. It lies between <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2t</code>, where <code class="language-math math-inline">t = n - 1</code> is the last colour.</p>
+<p><strong>One coefficient of the symmetric part.</strong> Let <code class="language-math math-inline">x \le y</code>. Choose a product <code class="language-math math-inline">X</code> that leads from <code class="language-math math-inline">x, y</code> to <code class="language-math math-inline">t, t</code>, and a product <code class="language-math math-inline">Z</code> that leads from <code class="language-math math-inline">t, t</code> to <code class="language-math math-inline">0, 0</code>. We claim that <code class="language-math math-inline">ZX</code> kills every <code class="language-math math-inline">e_i \otimes e_j</code> whose weight is not <code class="language-math math-inline">\varepsilon_x + \varepsilon_y</code>. The operator <code class="language-math math-inline">Z</code> lowers the height by <code class="language-math math-inline">2t</code>. So it is zero on all basis tensors except <code class="language-math math-inline">e_t \otimes e_t</code>. If <code class="language-math math-inline">e_t \otimes e_t</code> occurs in <code class="language-math math-inline">X(e_i \otimes e_j)</code>, then comparison of weights gives <code class="language-math math-inline">\varepsilon_i + \varepsilon_j = \varepsilon_x + \varepsilon_y</code>. This proves the claim, and it shows that all values of <code class="language-math math-inline">ZX</code> are multiples of <code class="language-math math-inline">e_0 \otimes e_0</code>.</p>
+<p>If <code class="language-math math-inline">x &#x3C; y</code>, then <code class="language-math math-inline">ZX a_{xy}</code> is <code class="language-math math-inline">q</code>-antisymmetric, because <code class="language-math math-inline">\Lambda^2_q V</code> is preserved, and it is a multiple of <code class="language-math math-inline">e_0 \otimes e_0</code>. So it is zero. Let now <code class="language-math math-inline">v \in V \otimes V</code> have the coefficient <code class="language-math math-inline">\sigma_{xy}</code> at <code class="language-math math-inline">s_{xy}</code>. Then <code class="language-math math-inline">ZX v</code> is a unit times <code class="language-math math-inline">\sigma_{xy}\, s_{00}</code>. If <code class="language-math math-inline">v</code> lies in a preserved submodule <code class="language-math math-inline">M</code>, it follows that <code class="language-math math-inline">\sigma_{xy}\, s_{00} \in M</code>, and by the paths <code class="language-math math-inline">\sigma_{xy}\, s_{x'y'} \in M</code> for all <code class="language-math math-inline">x' \le y'</code>.</p>
+<p><strong>One coefficient of the antisymmetric part.</strong> Let <code class="language-math math-inline">v \in M</code>. By the last step the whole symmetric part of <code class="language-math math-inline">v</code> lies in <code class="language-math math-inline">M</code>. We subtract it and may assume that <code class="language-math math-inline">v</code> is <code class="language-math math-inline">q</code>-antisymmetric. Let <code class="language-math math-inline">x &#x3C; y</code>. Choose a product <code class="language-math math-inline">X</code> that leads from <code class="language-math math-inline">x, y</code> to <code class="language-math math-inline">t - 1, t</code>, and a product <code class="language-math math-inline">Z</code> that leads from <code class="language-math math-inline">t - 1, t</code> to <code class="language-math math-inline">0, 1</code>. All tensors that occur are <code class="language-math math-inline">q</code>-antisymmetric, so they have no terms <code class="language-math math-inline">e_i \otimes e_i</code>, and their heights lie between <code class="language-math math-inline">1</code> and <code class="language-math math-inline">2t - 1</code>. The operator <code class="language-math math-inline">Z</code> lowers the height by <code class="language-math math-inline">2t - 2</code>, so only the terms of height <code class="language-math math-inline">2t - 1</code> contribute, and these are <code class="language-math math-inline">e_{t-1} \otimes e_t</code> and <code class="language-math math-inline">e_t \otimes e_{t-1}</code>. As before, comparison of weights shows that <code class="language-math math-inline">ZX a_{ij} = 0</code> for every pair <code class="language-math math-inline">i &#x3C; j</code> other than <code class="language-math math-inline">x, y</code>. So <code class="language-math math-inline">ZX v</code> is a unit times <code class="language-math math-inline">\alpha_{xy}\, a_{01}</code>, where <code class="language-math math-inline">\alpha_{xy}</code> is the coefficient of <code class="language-math math-inline">v</code> at <code class="language-math math-inline">a_{xy}</code>. Hence <code class="language-math math-inline">\alpha_{xy}\, a_{x'y'} \in M</code> for all <code class="language-math math-inline">x' &#x3C; y'</code>.</p>
+<p><strong>Conclusion.</strong> Let <code class="language-math math-inline">I</code> be the set of all <code class="language-math math-inline">c \in R</code> with <code class="language-math math-inline">c\, s_{00} \in M</code>, and <code class="language-math math-inline">J</code> the set of all <code class="language-math math-inline">c</code> with <code class="language-math math-inline">c\, a_{01} \in M</code>. These are ideals. By the last two steps the coefficients of every <code class="language-math math-inline">v \in M</code> lie in <code class="language-math math-inline">I</code> and in <code class="language-math math-inline">J</code>. Conversely, by the paths, <code class="language-math math-inline">c\, s_{xy} \in M</code> for <code class="language-math math-inline">c \in I</code> and <code class="language-math math-inline">c\, a_{xy} \in M</code> for <code class="language-math math-inline">c \in J</code>. So <code class="language-math math-inline">M = I \cdot \mathrm{Sym}^2_q V \oplus J \cdot \Lambda^2_q V</code>. The ideals are the sets of coefficients at <code class="language-math math-inline">s_{00}</code> and <code class="language-math math-inline">a_{01}</code> of the elements of <code class="language-math math-inline">M</code>, so they are determined by <code class="language-math math-inline">M</code>, and an inclusion of submodules is the same as two inclusions of ideals.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/strand-pair-submodules-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/strand-pair-submodules-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:strand-pair-submodules</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that two coloured strands split into two simple parts</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-strand-pair-submodules</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.QuantumTensorSquare.strand_pair_submodules_every_item</dd>
+<dt>text</dt><dd>strand-pair-submodules-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

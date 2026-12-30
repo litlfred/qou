@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-the-apollonius-circle-from-cal2-reproduces-exactly-probe",
       "title": "Produce the_apollonius_circle_from_cal2_reproduces_exactly_probe.witness.json",
-      "description": "Run the computation `computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.py`, which writes `computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/conj-im-q-physical-role.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.py`, which writes `computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-archimedean-realisation/conj-im-q-physical-role.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

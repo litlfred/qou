@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/conj-hbar-derivative-reading",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:hbar-derivative-reading",
+  "kind": "conjecture",
+  "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared",
+  "uses": [
+    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-geometry-and-mass/blocks/prop-log-mass-slope-not-volume"
+  ],
+  "tags": [
+    "mass-theory",
+    "kashaev"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
+  "text": "hbar-derivative-reading.md",
+  "provenance": "authored"
+}

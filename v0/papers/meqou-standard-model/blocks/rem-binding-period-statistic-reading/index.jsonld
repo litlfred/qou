@@ -1,0 +1,19 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-binding-period-statistic-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:binding-period-statistic-reading",
+  "kind": "remark",
+  "title": "Reading: the binding period as an involution statistic and the shape of its kernel",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-binding-period-involution-statistic",
+  "text": "binding-period-statistic-reading.md",
+  "provenance": "authored"
+}

@@ -15,12 +15,15 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Unitary symmetry and leptonic decays",
+  "dcterms:title": "Unitary Symmetry and Leptonic Decays",
   "dcterms:creator": [
-    "Cabibbo, N."
+    "Cabibbo, Nicola"
   ],
   "dcterms:issued": "1963",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "10",
-  "bibo:pages": "531"
+  "bibo:issue": "12",
+  "bibo:pages": "531-533",
+  "bibo:doi": "10.1103/PhysRevLett.10.531",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.10.531"
 }

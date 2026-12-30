@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-r2core-schwinger-measure-explore-probe",
       "title": "Produce r2core-schwinger-measure-explore.witness.json",
-      "description": "Run the computation `computations/probes/r2core_schwinger_measure_explore_probe.py`, which writes `computations/probes/r2core-schwinger-measure-explore.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/r2core_schwinger_measure_explore_probe.py`, which writes `computations/probes/r2core-schwinger-measure-explore.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/predicted-spectra/schwinger-measure-computational-time.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

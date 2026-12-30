@@ -22,5 +22,8 @@
   "dcterms:issued": "1984",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "136",
-  "bibo:pages": "387-391"
+  "bibo:issue": "5-6",
+  "bibo:pages": "387-391",
+  "bibo:doi": "10.1016/0370-2693(84)92025-2",
+  "dcterms:identifier": "https://doi.org/10.1016/0370-2693(84)92025-2"
 }

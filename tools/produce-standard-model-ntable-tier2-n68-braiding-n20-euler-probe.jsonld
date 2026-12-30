@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-tier2-n68-braiding-n20-euler-probe",
       "title": "Produce ntable-tier2-n68-braiding-n20-euler.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_tier2_n68_braiding_n20_euler_probe.py`, which writes `computations/standard_model/ntable-tier2-n68-braiding-n20-euler.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_tier2_n68_braiding_n20_euler_probe.py`, which writes `computations/standard_model/ntable-tier2-n68-braiding-n20-euler.witness.json`. Wired from 1 content block(s): `folio/meqou-foundations/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

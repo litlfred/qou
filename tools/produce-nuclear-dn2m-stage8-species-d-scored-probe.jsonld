@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-dn2m-stage8-species-d-scored-probe",
       "title": "Produce dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json",
-      "description": "Run the computation `computations/nuclear/dn2m_stage8_species_d_scored_probe.py`, which writes `computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/nuclear/dn2m_stage8_species_d_scored_probe.py`, which writes `computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

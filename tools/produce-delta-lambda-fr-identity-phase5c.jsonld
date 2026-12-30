@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-delta-lambda-fr-identity-phase5c",
       "title": "Produce delta-lambda-fr-identity-phase5c.witness.json",
-      "description": "Run the computation `computations/delta_lambda_fr_identity_phase5c.py`, which writes `computations/delta-lambda-fr-identity-phase5c.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/interface-knot-markov-z.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/delta_lambda_fr_identity_phase5c.py`, which writes `computations/delta-lambda-fr-identity-phase5c.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-theory/interface-knot-markov-z.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

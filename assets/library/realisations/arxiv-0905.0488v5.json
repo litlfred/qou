@@ -30,10 +30,10 @@
       {
        "label": "prf:global-gluing",
        "title": "Proof of global gluing via twisted quantization",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof.ts",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/lifting-and-descent/global-gluing-proof.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prf:global-gluing"
+       "href": "en/meqou-foundations/#prf:global-gluing"
       }
      ]
     }
@@ -88,10 +88,10 @@
       {
        "label": "prf:global-gluing",
        "title": "Proof of global gluing via twisted quantization",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof.ts",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/lifting-and-descent/global-gluing-proof.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prf:global-gluing"
+       "href": "en/meqou-foundations/#prf:global-gluing"
       }
      ]
     }
@@ -143,37 +143,32 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 20,
+   "files": 18,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
-     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "path": "folio/meqou-foundations/lifting-and-descent",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lifting-and-descent"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core/Cech",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Core/Cech"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Core/Cech"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
     }
    ]
   }

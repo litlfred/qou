@@ -24,5 +24,8 @@
   "dcterms:issued": "2025",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "135",
-  "bibo:pages": "262501"
+  "bibo:issue": "26",
+  "bibo:pages": "262501",
+  "bibo:doi": "10.1103/jkf6-48j8",
+  "dcterms:identifier": "https://arxiv.org/abs/2406.11438"
 }

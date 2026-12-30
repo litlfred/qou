@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:volume-form-degree-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-volume-form-degree-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:volume-form-degree-bound",
+  "kind": "proof",
+  "title": "Proof that the first derivatives bound the degree",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-volume-form-degree-bound",
+    "papers/meqou-standard-model/blocks/def-flavoured-quantum-observable-universe"
+  ],
+  "cites": [
+    "references/berger-marconnet2006",
+    "references/stephenson-zhang1997"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree",
+  "leanVerified": true,
+  "text": "volume-form-degree-bound-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-volume-form-degree-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:volume-form-degree-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-volume-form-degree-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:volume-form-degree-bound">en/meqou-standard-model/#prf:volume-form-degree-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>that the first derivatives bound the degree.</strong> The mechanism is the one Berger and Marconnet use for antisymmetrisers <span class="cite" data-keys="berger-marconnet2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/berger-marconnet2006/">Berger and Marconnet 2006</a>]</span>. A relation can only restrain two letters if some word in it uses no third letter. The words in a derivative of a form that vanishes on repeated letters have different letters throughout, so once they are three or more letters long, no relation is left between two letters alone. This gives item 2 and the exclusion of <code class="language-math math-inline">k \ge 4</code> in item 1. The degrees up to three are then computed one by one. When letters may repeat this argument is lost, and item 3 counts instead: <code class="language-math math-inline">n</code> relations of degree at least three are too few to stop <code class="language-math math-inline">n</code> letters from growing exponentially.</p>
+<p><em>Item 2.</em> Put <code class="language-math math-inline">m = k - j</code> and suppose <code class="language-math math-inline">m \ge 3</code>. Choose two letters <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> and send all others to zero. In <code class="language-math math-inline">\partial_u w</code> a word <code class="language-math math-inline">v</code> with a repeated letter has coefficient <code class="language-math math-inline">w(uv) = 0</code>. Any other <code class="language-math math-inline">v</code> has <code class="language-math math-inline">m \ge 3</code> different letters, so one of them is neither <code class="language-math math-inline">a</code> nor <code class="language-math math-inline">b</code>, and the word goes to zero. Hence every relation holds as soon as the other letters act by zero, whatever <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> do. We use this freedom to separate an infinite chain of left ideals. On the free module with basis <code class="language-math math-inline">e_0, e_1, \dots</code> let <code class="language-math math-inline">a</code> act by <code class="language-math math-inline">e_i \mapsto e_{i+1}</code>, and for given <code class="language-math math-inline">N</code> let <code class="language-math math-inline">b</code> send <code class="language-math math-inline">e_{N+1}</code> to <code class="language-math math-inline">e_0</code> and every other basis element to <code class="language-math math-inline">0</code>. Then <code class="language-math math-inline">b a^c e_0 = b e_c</code> is zero for <code class="language-math math-inline">c \le N</code> and is <code class="language-math math-inline">e_0</code> for <code class="language-math math-inline">c = N + 1</code>, and <code class="language-math math-inline">e_0 \ne 0</code> because <code class="language-math math-inline">R</code> is nonzero. Every element of the left ideal generated by <code class="language-math math-inline">b, ba, \dots, ba^N</code> kills <code class="language-math math-inline">e_0</code>, but <code class="language-math math-inline">b a^{N+1}</code> does not. So these left ideals increase strictly with <code class="language-math math-inline">N</code>, and the ring is not left Noetherian. Therefore a left Noetherian ring has <code class="language-math math-inline">m \le 2</code>, that is <code class="language-math math-inline">k \le j + 2</code>.</p>
+<p><em>Item 1.</em> The volume form vanishes on words with a repeated letter, so item 2 with <code class="language-math math-inline">j = 1</code> gives <code class="language-math math-inline">k \le 3</code> when the ring is Noetherian. Here <code class="language-math math-inline">k \ge 4</code> supplies the two letters. For the converse there are three cases.</p>
+<ul>
+<li><code class="language-math math-inline">k = 1</code>. The derivative of <code class="language-math math-inline">w = x_1</code> is <code class="language-math math-inline">1</code>, so the ring is zero.</li>
+<li><code class="language-math math-inline">k = 2</code>. The derivatives of <code class="language-math math-inline">w = x_1 x_2 - q\, x_2 x_1</code> are <code class="language-math math-inline">x_2</code> and <code class="language-math math-inline">-q\, x_1</code>. Since <code class="language-math math-inline">q</code> is a unit, both letters are zero, and the ring is a quotient of <code class="language-math math-inline">R</code>.</li>
+<li><code class="language-math math-inline">k = 3</code>. Up to the unit factors <code class="language-math math-inline">1</code>, <code class="language-math math-inline">-q</code> and <code class="language-math math-inline">q^2</code>, the three derivatives are the <code class="language-math math-inline">q</code>-commutations <code class="language-math math-inline">x_i x_j = q\, x_j x_i</code> for <code class="language-math math-inline">i &#x3C; j</code>, so the ring is a quotient of quantum three-space. The ordered monomials span it, and a letter times an ordered monomial is a unit times the next ordered monomial. So the argument of Hilbert's basis theorem applies, and the ring is left Noetherian over the Noetherian ring <code class="language-math math-inline">R</code>. It is the colour vacuum ring of the <code class="language-math math-inline">q</code>-antisymmetric form in the <a href="../../../../../en/meqou-standard-model/#def:flavoured-quantum-observable-universe">flavoured universe</a>.</li>
+</ul>
+<p>A quotient of a left Noetherian ring is left Noetherian, which completes all three.</p>
+<p><em>Item 3.</em> Suppose <code class="language-math math-inline">n \ge 3</code> and <code class="language-math math-inline">m = k - 1 \ge 3</code>, and let the ring be left Noetherian. Reduce modulo a maximal ideal of <code class="language-math math-inline">R</code>. The ring over the residue field <code class="language-math math-inline">K</code> is a quotient, so it is left Noetherian too. It is graded by word length, because all relations have the same degree <code class="language-math math-inline">m</code>. Let <code class="language-math math-inline">a_t</code> be the dimension of its part of degree <code class="language-math math-inline">t</code>. In degree <code class="language-math math-inline">t + m</code> the ideal of relations is the sum of two spaces: its part of degree <code class="language-math math-inline">t + m - 1</code> times the letters, and the words of length <code class="language-math math-inline">t</code> times the relations. These two spaces share at least the ideal's part of degree <code class="language-math math-inline">t</code> times the relations. There are at most <code class="language-math math-inline">n</code> independent relations, one for each letter, so counting dimensions gives the inequality of Golod and Shafarevich,</p>
+<pre><code class="language-math math-display">a_{t+m} \ge n\, a_{t+m-1} - n\, a_t .</code></pre>
+<p>Below degree <code class="language-math math-inline">m</code> there are no relations and <code class="language-math math-inline">a_t = n^t</code>. We show that the dimensions at least double, by induction. If they have doubled up to degree <code class="language-math math-inline">t + m - 1</code>, then <code class="language-math math-inline">a_t \le a_{t+m-1}/2^{m-1} \le a_{t+m-1}/4</code>, so <code class="language-math math-inline">a_{t+m} \ge \tfrac34 n\, a_{t+m-1} \ge 2\, a_{t+m-1}</code>. Hence <code class="language-math math-inline">a_t \ge 2^t</code> for all <code class="language-math math-inline">t</code>. But the dimensions of a left Noetherian graded algebra with finite-dimensional parts are eventually below <code class="language-math math-inline">\rho^t</code> for every <code class="language-math math-inline">\rho > 1</code> <span class="cite" data-keys="stephenson-zhang1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/stephenson-zhang1997/">Stephenson and Zhang 1997</a>]</span>. This is a contradiction, so <code class="language-math math-inline">k \le 3</code>. For <code class="language-math math-inline">n = 2</code> the factor <code class="language-math math-inline">\tfrac34 n</code> is less than two, and item 4 shows that the bound is then false.</p>
+<p><em>Item 4.</em> The derivatives of <code class="language-math math-inline">w</code> are the two relations</p>
+<pre><code class="language-math math-display">x_i^2 x_j - (v + v^{-1})\, x_i x_j x_i + x_j x_i^2 = 0, \qquad \{i, j\} = \{1, 2\},</code></pre>
+<p>the quantum Serre relations. Put <code class="language-math math-inline">z = x_1 x_2 - v\, x_2 x_1</code>. The relations then say that <code class="language-math math-inline">z x_1 = v\, x_1 z</code> and <code class="language-math math-inline">x_2 z = v\, z x_2</code>, while <code class="language-math math-inline">x_2 x_1 = v^{-1} x_1 x_2 - v^{-1} z</code> by the choice of <code class="language-math math-inline">z</code>. So the ordered monomials <code class="language-math math-inline">x_1^a z^b x_2^c</code> span the ring, and a letter times an ordered monomial is a unit times the next one plus lower terms. As in the case <code class="language-math math-inline">k = 3</code>, the argument of Hilbert's basis theorem shows that the ring is left Noetherian.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/volume-form-degree-bound-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/volume-form-degree-bound-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:volume-form-degree-bound</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the first derivatives bound the degree</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-volume-form-degree-bound</li><li>papers/meqou-standard-model/blocks/def-flavoured-quantum-observable-universe</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/berger-marconnet2006</li><li>references/stephenson-zhang1997</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>volume-form-degree-bound-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

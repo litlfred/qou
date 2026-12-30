@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-n46-torus-weight-sl3-modular-probe",
       "title": "Produce ntable-n46-torus-weight-sl3-modular.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_n46_torus_weight_sl3_modular_probe.py`, which writes `computations/standard_model/ntable-n46-torus-weight-sl3-modular.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_n46_torus_weight_sl3_modular_probe.py`, which writes `computations/standard_model/ntable-n46-torus-weight-sl3-modular.witness.json`. Wired from 1 content block(s): `folio/meqou-foundations/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

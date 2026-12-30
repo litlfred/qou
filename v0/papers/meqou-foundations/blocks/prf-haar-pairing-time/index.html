@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:haar-pairing-time</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-haar-pairing-time",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:haar-pairing-time",
+  "kind": "proof",
+  "title": "Proof of the time rules for the Haar pairing",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-haar-pairing-time",
+    "papers/meqou-foundations/blocks/prf-comodule-universe"
+  ],
+  "cites": [
+    "references/majid1995",
+    "references/klimyk-schmudgen1997"
+  ],
+  "text": "haar-pairing-time-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-haar-pairing-time/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:haar-pairing-time</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-haar-pairing-time</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:haar-pairing-time">en/meqou-foundations/#prf:haar-pairing-time</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the time rules for the Haar pairing.</strong> The time operator acts on a comodule through one functional <code class="language-math math-inline">t</code> on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>. The first rule holds because <code class="language-math math-inline">t</code> does not change under the antipode, and the second because the braiding, seen through the integral, is itself the action of a functional, which is <code class="language-math math-inline">t^{-1}</code> up to a character that the Haar functional absorbs.</p>
+<p><strong>Notation.</strong> Take <code class="language-math math-inline">r</code>, <code class="language-math math-inline">\upsilon'</code> and <code class="language-math math-inline">\chi</code> from the <a href="../../../../../en/meqou-foundations/#prf:comodule-universe">proof of the theorem on the comodule universe</a>, and let <code class="language-math math-inline">t</code> be the convolution inverse of <code class="language-math math-inline">\upsilon' * \chi</code>, so <code class="language-math math-inline">Tx = t(x_{(1)})\, x_{(0)}</code>. For a functional <code class="language-math math-inline">f</code> write</p>
+<pre><code class="language-math math-display">  f \cdot a = f(a_{(1)})\, a_{(2)}, \qquad a \cdot f = a_{(1)}\, f(a_{(2)}), \qquad f \triangleright a = a_{(2)}\, f\bigl(S(a_{(1)})\, a_{(3)}\bigr);</code></pre>
+<p>the last is the action of <code class="language-math math-inline">f</code> on <code class="language-math math-inline">A</code> with its adjoint coaction, so <code class="language-math math-inline">Ta = t \triangleright a</code>. That <code class="language-math math-inline">t</code> is central means <code class="language-math math-inline">t \cdot a = a \cdot t</code>.</p>
+<p><strong>The antipode fixes <code class="language-math math-inline">t</code>.</strong> The balancing identity expresses <code class="language-math math-inline">t</code> on a product <code class="language-math math-inline">ab</code> through its values on <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> and the double braiding. Since <code class="language-math math-inline">S</code> reverses products and coproducts and <code class="language-math math-inline">r(S(a), S(b)) = r(a, b)</code>, the functional <code class="language-math math-inline">t \circ S</code> obeys the same rule. Both take the value <code class="language-math math-inline">s^3 \delta_{ij}</code> on <code class="language-math math-inline">u_{ij}</code>, and products of the <code class="language-math math-inline">u_{ij}</code> span the algebra. So <code class="language-math math-inline">t \circ S = t</code>.</p>
+<p><strong>Item 1.</strong> The pairing is a map of comodules, <code class="language-math math-inline">\bigl(\int a_{(0)} b_{(0)}\bigr)\, a_{(1)} b_{(1)} = \bigl(\int ab\bigr)\, 1</code>. Multiplying by <code class="language-math math-inline">S(b_{(1)})</code> on the right moves the coaction across:</p>
+<pre><code class="language-math math-display">  \bigl(\textstyle\int a_{(0)}\, b\bigr)\, a_{(1)} \;=\; \bigl(\int a\, b_{(0)}\bigr)\, S(b_{(1)}) . \tag{1}</code></pre>
+<p>Apply <code class="language-math math-inline">t</code> to both sides. The left becomes <code class="language-math math-inline">\int (Ta)\, b</code>, and since <code class="language-math math-inline">t \circ S = t</code> the right becomes <code class="language-math math-inline">\int a\, (Tb)</code>.</p>
+<p><strong>The braiding under the integral.</strong> The braiding sends <code class="language-math math-inline">a \otimes b</code> to <code class="language-math math-inline">r(a_{(1)}, b_{(1)})\, b_{(0)} \otimes a_{(0)}</code>. By (1), with the two factors in the other order, <code class="language-math math-inline">b_{(1)}</code> may be replaced by <code class="language-math math-inline">S</code> of a coaction factor of <code class="language-math math-inline">a</code>. So</p>
+<pre><code class="language-math math-display">  \textstyle\int \circ\, \mu \circ \beta\, (a \otimes b) \;=\; \int b\, (u \triangleright a), \qquad u(a) = r\bigl(a_{(2)}, S(a_{(1)})\bigr). \tag{2}</code></pre>
+<p>This <code class="language-math math-inline">u</code> is <code class="language-math math-inline">\upsilon' \circ S</code>. Composing <code class="language-math math-inline">t^{-1} = \upsilon' * \chi</code> with <code class="language-math math-inline">S</code> reverses the convolution product, and <code class="language-math math-inline">t^{-1} \circ S = t^{-1}</code> while <code class="language-math math-inline">\chi \circ S = \chi^{-1}</code>. Hence <code class="language-math math-inline">t^{-1} = \chi^{-1} * u</code>, that is,</p>
+<pre><code class="language-math math-display">  u \;=\; \chi * t^{-1} . \tag{3}</code></pre>
+<p>So in (2), <code class="language-math math-inline">u \triangleright (Ta) = \chi \triangleright a</code>, and item 2 says <code class="language-math math-inline">\int b\, (\chi \triangleright a) = \int ab</code>.</p>
+<p><strong>Back to the ordinary product.</strong> Put <code class="language-math math-inline">m(a) = r(a_{(3)}, a_{(1)})\, a_{(2)}</code>. Three rules bring both sides to integrals of the ordinary product:</p>
+<pre><code class="language-math math-display">  h(a \mathbin{\underline{\cdot}} b) = h\bigl((\upsilon' \cdot m(a))\, b\bigr), \qquad
+  h(b \mathbin{\underline{\cdot}} a) = h\bigl(b\, (u \cdot m(a))\bigr), \qquad
+  h\bigl(b\, (a \cdot u)\bigr) = h\bigl((\upsilon' \cdot a)\, b\bigr). \tag{4}</code></pre>
+<p>The first is in the proof cited above. The second is obtained in the same way, moving the <code class="language-math math-inline">r</code>-form in the braided product onto its second factor. The third is <code class="language-math math-inline">h</code> applied to the commutation rule <code class="language-math math-inline">r(a_{(1)}, b_{(1)})\, a_{(2)} b_{(2)} = b_{(1)} a_{(1)}\, r(a_{(2)}, b_{(2)})</code>; each side is rewritten with one of the two forms of invariance,</p>
+<pre><code class="language-math math-display">  h(a\, b_{(2)})\, b_{(1)} = S(a_{(1)})\, h(a_{(2)}\, b), \qquad h(a_{(1)}\, b)\, a_{(2)} = h(a\, b_{(1)})\, S(b_{(2)}).</code></pre>
+<p><strong>Item 2.</strong> On the adjoint comodule <code class="language-math math-inline">\chi \triangleright a = \chi^{-1}(a_{(1)})\, a_{(2)}\, \chi(a_{(3)})</code>. Since <code class="language-math math-inline">\chi</code> is multiplicative, implements <code class="language-math math-inline">S^2</code>, and <code class="language-math math-inline">r</code> is unchanged by <code class="language-math math-inline">S^2 \otimes S^2</code>, moving it through <code class="language-math math-inline">m</code> gives <code class="language-math math-inline">\chi \cdot m(\chi \triangleright a) = m(a) \cdot \chi</code>. With (3) and the centrality of <code class="language-math math-inline">t</code>,</p>
+<pre><code class="language-math math-display">  u \cdot m(\chi \triangleright a) \;=\; m(a) \cdot u . \tag{5}</code></pre>
+<p>Now (2), (3), (4) and (5) give</p>
+<pre><code class="language-math math-display">  \textstyle\int \circ\, \mu \circ \beta\, (Ta \otimes b)
+  = h\bigl(b \mathbin{\underline{\cdot}} (\chi \triangleright a)\bigr)
+  = h\bigl(b\, (u \cdot m(\chi \triangleright a))\bigr)
+  = h\bigl(b\, (m(a) \cdot u)\bigr)
+  = h\bigl((\upsilon' \cdot m(a))\, b\bigr)
+  = \int ab .</code></pre>
+<p><strong>The invariant integral.</strong> The functional <code class="language-math math-inline">h</code> is invariant on both sides for the coproduct of <code class="language-math math-inline">A</code>, which is the coproduct of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, and it is a map of comodules <code class="language-math math-inline">A \to \emptystrand</code> by the <a href="../../../../../en/meqou-foundations/#prf:comodule-universe">proof of the theorem on the comodule universe</a>. For one loop, one value: on a finite truncation the pairing is perfect, and by item 1 a turn can be moved across it.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/haar-pairing-time-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/haar-pairing-time-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:haar-pairing-time</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the time rules for the Haar pairing</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-haar-pairing-time</li><li>papers/meqou-foundations/blocks/prf-comodule-universe</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/majid1995</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>text</dt><dd>haar-pairing-time-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

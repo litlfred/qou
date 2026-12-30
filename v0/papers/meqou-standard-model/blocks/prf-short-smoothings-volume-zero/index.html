@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:short-smoothings-volume-zero</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-short-smoothings-volume-zero",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:short-smoothings-volume-zero",
+  "kind": "proof",
+  "title": "Proof that the first terms of the mass tower are not volumes",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-short-smoothings-volume-zero",
+    "papers/meqou-geometry-and-mass/blocks/thm-closed-braid-simplicial-volume",
+    "papers/meqou-geometry-and-mass/blocks/prf-closed-braid-simplicial-volume"
+  ],
+  "text": "short-smoothings-volume-zero-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-short-smoothings-volume-zero/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:short-smoothings-volume-zero</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-short-smoothings-volume-zero</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:short-smoothings-volume-zero">en/meqou-standard-model/#prf:short-smoothings-volume-zero</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the first terms of the mass tower are not volumes.</strong> Part 1 holds because a power of <code class="language-math math-inline">\sigma_i</code> that no other factor touches closes up by itself. The volume cycle of the word is then a sum of cycles of closed two-strand twists, and each of these is torsion. Part 3 is the estimate of an alternating series by its first two terms. Write <code class="language-math math-inline">c \equiv c'</code> if <code class="language-math math-inline">c - c' \in R_3 + \partial C_4</code>, as in <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:closed-braid-simplicial-volume">the theorem on closed braids</a>.</p>
+<p><strong>The last factor closes by itself.</strong> Let <code class="language-math math-inline">w</code> be the word of <code class="language-math math-inline">\beta</code>, and give its strands any colours, in any group, that are the same at the top and at the bottom. Let <code class="language-math math-inline">z_w</code> be its volume cycle for these colours. We show by induction on the number of strands that <code class="language-math math-inline">k\, z_w \equiv 0</code> for some <code class="language-math math-inline">k > 0</code>. The coefficients can be in any commutative ring. If <code class="language-math math-inline">\sigma_{n-1}</code> does not occur in <code class="language-math math-inline">w</code>, the last strand meets no crossing, and the induction applies to the other strands. Otherwise write <code class="language-math math-inline">w = u\, t\, v</code>, where <code class="language-math math-inline">t</code> is the power of <code class="language-math math-inline">\sigma_{n-1}</code>, and <code class="language-math math-inline">u</code>, <code class="language-math math-inline">v</code> contain only letters <code class="language-math math-inline">\sigma_i^{\pm 1}</code> with <code class="language-math math-inline">i &#x3C; n-1</code>. Let <code class="language-math math-inline">a, b</code> be the colours of the strands <code class="language-math math-inline">n-1</code> and <code class="language-math math-inline">n</code> before <code class="language-math math-inline">t</code>, and <code class="language-math math-inline">a', b'</code> those after it.</p>
+<ul>
+<li>The words <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> do not meet the strand <code class="language-math math-inline">n</code>. So its colour at the top of <code class="language-math math-inline">w</code> is <code class="language-math math-inline">b</code> and at the bottom is <code class="language-math math-inline">b'</code>. The braid is closed, so <code class="language-math math-inline">b = b'</code>.</li>
+<li>A crossing keeps the product of its two colours. So <code class="language-math math-inline">ab = a'b'</code>, and <code class="language-math math-inline">a = a'</code>.</li>
+</ul>
+<p>The word <code class="language-math math-inline">t</code> therefore returns every colour to its place.</p>
+<p><strong>The cycle splits.</strong> Since <code class="language-math math-inline">t</code> does not change the colours, <code class="language-math math-inline">uv</code> is closed by the same colours at the top as <code class="language-math math-inline">w</code>, and <code class="language-math math-inline">z_w = z_{uv} + z_t</code>, where <code class="language-math math-inline">z_t</code> is the chain of <code class="language-math math-inline">t</code> for the colours before it. By induction a positive multiple of <code class="language-math math-inline">z_{uv}</code> is <code class="language-math math-inline">\equiv 0</code>. The colours <code class="language-math math-inline">(a, b)</code> close the power <code class="language-math math-inline">t</code> as a braid on two strands. So if <code class="language-math math-inline">t</code> has <code class="language-math math-inline">k</code> letters, <code class="language-math math-inline">k\, z_t \equiv 0</code>, by the step on two strands in <a href="../../../../../en/meqou-geometry-and-mass/index.html#prf:closed-braid-simplicial-volume">the proof for closed braids</a>. The colours to the left of <code class="language-math math-inline">t</code> only move the base point <code class="language-math math-inline">r</code> of its chain, and the class of a closed word does not depend on the base points. This proves the claim. Over the real numbers it gives <code class="language-math math-inline">z_w \equiv 0</code>, so the norm is <code class="language-math math-inline">0</code>.</p>
+<p><strong>One or two letters.</strong> A word with no letter closes to an unlink. One letter is a power <code class="language-math math-inline">\sigma_i^{\pm 1}</code>. Two letters are either <code class="language-math math-inline">\sigma_i^{\pm 1} \sigma_j^{\pm 1}</code> with <code class="language-math math-inline">i \ne j</code>, or a power of <code class="language-math math-inline">\sigma_i</code> with exponent <code class="language-math math-inline">0</code> or <code class="language-math math-inline">\pm 2</code>. Any number of letters <code class="language-math math-inline">\sigma_i^{\pm 1}</code> with the same <code class="language-math math-inline">i</code> make a power of <code class="language-math math-inline">\sigma_i</code>. All these are products as in part 1.</p>
+<p><strong>The sign of the dilogarithm.</strong> Put <code class="language-math math-inline">M = \max(q, q^{-1})</code> and <code class="language-math math-inline">a_m = x^m / (m\, [m]_q) > 0</code> for <code class="language-math math-inline">m \ge 1</code>. From <code class="language-math math-inline">[m+1]_q = q\, [m]_q + q^{-m} = q^{-1} [m]_q + q^m</code> one gets <code class="language-math math-inline">[m+1]_q \ge M\, [m]_q</code>. Hence</p>
+<pre><code class="language-math math-display">\frac{a_{m+1}}{a_m} = x\, \frac{m}{m+1}\, \frac{[m]_q}{[m+1]_q} \le \frac{x}{M} &#x3C; 1 .</code></pre>
+<p>So the series converges absolutely, like a geometric series, and its terms decrease. It alternates in sign, <code class="language-math math-inline">-\mathrm{Li}_2^q(-x) = a_1 - a_2 + a_3 - \cdots</code>, and so its sum is at least <code class="language-math math-inline">a_1 - a_2 > 0</code>.</p>
+<p><strong>The conclusion.</strong> Let <code class="language-math math-inline">c \ne 0</code>. By part 3 the left side in part 4 is not <code class="language-math math-inline">0</code>, and by part 2 the right side is <code class="language-math math-inline">0</code> for every <code class="language-math math-inline">\rho</code>. In the tower <code class="language-math math-inline">c</code> is <code class="language-math math-inline">1</code> or <code class="language-math math-inline">z^2</code>, and <code class="language-math math-inline">z = q^3/(q^2+1) > 0</code>.</p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/short-smoothings-volume-zero-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/short-smoothings-volume-zero-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:short-smoothings-volume-zero</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the first terms of the mass tower are not volumes</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-short-smoothings-volume-zero</li><li>papers/meqou-geometry-and-mass/blocks/thm-closed-braid-simplicial-volume</li><li>papers/meqou-geometry-and-mass/blocks/prf-closed-braid-simplicial-volume</li></ul></dd>
+<dt>text</dt><dd>short-smoothings-volume-zero-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

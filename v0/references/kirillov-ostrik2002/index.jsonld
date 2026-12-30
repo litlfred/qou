@@ -25,5 +25,6 @@
   "bibo:volume": "171",
   "bibo:issue": "2",
   "bibo:pages": "183-227",
+  "bibo:doi": "10.1006/aima.2002.2072",
   "dcterms:identifier": "https://arxiv.org/abs/math/0101219"
 }

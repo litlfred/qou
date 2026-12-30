@@ -30,18 +30,18 @@
       {
        "label": "prop:habiro-tail-archimedean-action",
        "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
       },
       {
        "label": "thm:torus-knot-kashaev-resurgence",
        "title": "The conjecture of Costin and Garoufalidis for torus knots",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-kashaev-resurgence.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/torus-knot-kashaev-resurgence.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#thm:torus-knot-kashaev-resurgence"
+       "href": "en/meqou-standard-model/#thm:torus-knot-kashaev-resurgence"
       }
      ]
     }
@@ -116,18 +116,18 @@
       {
        "label": "prop:habiro-tail-archimedean-action",
        "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
       },
       {
        "label": "rem:st-is-median-resummation",
        "title": "The standard-part map acts as Écalle median resummation on transseries values",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/st-is-median-resummation.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/st-is-median-resummation.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:st-is-median-resummation"
+       "href": "en/meqou-annexes/#rem:st-is-median-resummation"
       }
      ]
     }
@@ -269,22 +269,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "path": "folio/meqou-annexes/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-surreals"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
     }
    ]
   }

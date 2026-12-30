@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-tier2-n26-borromean-orientation-probe",
       "title": "Produce ntable-tier2-n26-borromean-orientation.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_tier2_n26_borromean_orientation_probe.py`, which writes `computations/standard_model/ntable-tier2-n26-borromean-orientation.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.ts`, `folio/quantum-observable-universe/observations/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_tier2_n26_borromean_orientation_probe.py`, which writes `computations/standard_model/ntable-tier2-n26-borromean-orientation.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.ts`, `folio/meqou-empirics/observations/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

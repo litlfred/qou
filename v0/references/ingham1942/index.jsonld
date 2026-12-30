@@ -23,5 +23,7 @@
   "dcterms:isPartOf": "American Journal of Mathematics",
   "bibo:volume": "64",
   "bibo:issue": "1",
-  "bibo:pages": "313-319"
+  "bibo:pages": "313-319",
+  "bibo:doi": "10.2307/2371685",
+  "dcterms:identifier": "https://doi.org/10.2307/2371685"
 }

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-q-pochhammer-seed",
       "title": "Produce q-pochhammer-seed.witness.json",
-      "description": "Run the computation `computations/q_pochhammer_seed.py`, which writes `computations/q-pochhammer-seed.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/q_pochhammer_seed.py`, which writes `computations/q-pochhammer-seed.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "stochastic-mechanics",
  "hashes": {
-  "ar": "9c490d8bc7851e0f",
-  "es": "2cc7457db4182e90",
-  "fr": "f023bee2191c4923",
-  "ru": "0a1ad559f3ee2bae",
-  "zh": "5c0b355c0853616d"
+  "ar": "2ba26ac236669d27",
+  "es": "7cfd0cb624689f95",
+  "fr": "cd32378dfed6e2e0",
+  "ru": "f70a96a824607fde",
+  "zh": "12409de41e254d6a"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "Stochastic Mechanics",
    "hash": "536e410a4d0e5dfe",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule",
    "hash": "48b82caedb6f9305",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "Markov braid-closure axioms and polynomial bar-involution tables",
    "hash": "f01d2fb27ccf8995",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -137,7 +137,7 @@
    "msgid": "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks",
    "hash": "1f7144cfdec22cbd",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -177,7 +177,7 @@
    "msgid": "The Markov closure map and $c_k$ extraction",
    "hash": "fb291c436b69bab3",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -217,7 +217,7 @@
    "msgid": "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower",
    "hash": "fecc90388f3f8c8b",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +257,7 @@
    "msgid": "Wigner obstruction reduction and twisted Hochschild tables",
    "hash": "0060435ae588ec8b",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -297,7 +297,7 @@
    "msgid": "The Reeb infinitesimal and motivic-Galois braid commutation",
    "hash": "f03990e0f470c893",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -337,7 +337,7 @@
    "msgid": "Classical limit: implications",
    "hash": "298b3e76a468c345",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
@@ -377,7 +377,7 @@
    "msgid": "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
    "hash": "0ff1bc920b7eb592",
    "sources": [
-    "folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts"
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {

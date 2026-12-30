@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-seesaw-pmns-weinberg-lock-probe",
       "title": "Produce seesaw-pmns-weinberg-lock.witness.json",
-      "description": "Run the computation `computations/standard_model/seesaw_pmns_weinberg_lock_probe.py`, which writes `computations/standard_model/seesaw-pmns-weinberg-lock.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.ts`, `folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.ts`, `folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/seesaw_pmns_weinberg_lock_probe.py`, which writes `computations/standard_model/seesaw-pmns-weinberg-lock.witness.json`. Wired from 3 content block(s): `folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-comparison.ts`, `folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.ts`, `folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

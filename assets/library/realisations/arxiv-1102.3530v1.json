@@ -83,10 +83,10 @@
       {
        "label": "rem:complex-volume-character-variety-path",
        "title": "Bound $\\\\leftrightarrow$ free as a character-variety path: the deformation reading of $\\\\mathfrak{V}$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/complex-volume-character-variety-path.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/mass-endomorphism/complex-volume-character-variety-path.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:complex-volume-character-variety-path"
+       "href": "en/meqou-geometry-and-mass/#rem:complex-volume-character-variety-path"
       }
      ]
     }
@@ -157,22 +157,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota"
+    },
+    {
+     "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/StandardModel"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-endomorphism",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

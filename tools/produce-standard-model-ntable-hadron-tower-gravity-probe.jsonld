@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-hadron-tower-gravity-probe",
       "title": "Produce ntable-hadron-tower-gravity.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_hadron_tower_gravity_probe.py`, which writes `computations/standard_model/ntable-hadron-tower-gravity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/strand-charges-are-holomorphic-differentials.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_hadron_tower_gravity_probe.py`, which writes `computations/standard_model/ntable-hadron-tower-gravity.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/strand-charges-are-holomorphic-differentials.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

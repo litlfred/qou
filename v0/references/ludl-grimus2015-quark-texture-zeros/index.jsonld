@@ -22,5 +22,8 @@
   ],
   "dcterms:issued": "2015",
   "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "744",
+  "bibo:pages": "38-42",
+  "bibo:doi": "10.1016/j.physletb.2015.03.033",
   "dcterms:identifier": "https://arxiv.org/abs/1501.04942"
 }

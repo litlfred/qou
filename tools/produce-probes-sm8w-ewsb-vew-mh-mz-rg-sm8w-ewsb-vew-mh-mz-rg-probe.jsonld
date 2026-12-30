@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-sm8w-ewsb-vew-mh-mz-rg-sm8w-ewsb-vew-mh-mz-rg-probe",
       "title": "Produce sm8w_ewsb_vew_mh_mz_rg_probe.witness.json",
-      "description": "Run the computation `computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.py`, which writes `computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.py`, which writes `computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/sm-params-higgs.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

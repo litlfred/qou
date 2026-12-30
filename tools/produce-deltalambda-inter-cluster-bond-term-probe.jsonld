@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-deltalambda-inter-cluster-bond-term-probe",
       "title": "Produce inter-cluster-bond-term.witness.json",
-      "description": "Run the computation `computations/deltalambda/inter_cluster_bond_term_probe.py`, which writes `computations/deltalambda/inter-cluster-bond-term.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-model-g-closure.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/deltalambda/inter_cluster_bond_term_probe.py`, which writes `computations/deltalambda/inter-cluster-bond-term.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-habiro-plancherel/alpha-cluster-model-g-closure.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

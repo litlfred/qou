@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:pentagon-uv-commutation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-pentagon-uv-commutation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pentagon-uv-commutation",
+  "kind": "proposition",
+  "title": "Where the pentagon $q$ comes from: $\\widehat U \\widehat V = q\\,\\widehat V \\widehat U$ between adjacent jet levels",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-jet-degree-operator",
+    "papers/meqou-foundations/blocks/def-descent-involution",
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-bloch-group",
+    "papers/meqou-standard-model/blocks/prop-faddeev-kashaev-pentagon-quantum-plane",
+    "papers/meqou-standard-model/blocks/lem-vhat-pair-commutation-trace"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-pentagon-uv-commutation"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/faddeev1994",
+    "references/kashaev1997"
+  ],
+  "tags": [
+    "pentagon",
+    "quantum-dilogarithm",
+    "quantum-torus",
+    "jet-tower",
+    "brane-tower"
+  ],
+  "leanRef": "qou:MathlibExt.GradedQuantumTorus.volume_lifts",
+  "text": "pentagon-uv-commutation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prop-pentagon-uv-commutation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:pentagon-uv-commutation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prop-pentagon-uv-commutation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prop:pentagon-uv-commutation">en/meqou-standard-model/#prop:pentagon-uv-commutation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 11.86</span> <strong>Where the pentagon <code class="language-math math-inline">q</code> comes from: <code class="language-math math-inline">\widehat U \widehat V = q\,\widehat V \widehat U</code> between adjacent jet levels.</strong> The pentagon identity of the quantum dilogarithm (<a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-geometry-and-mass:quantum-bloch-group">quantum Bloch group</a>)</p>
+<pre><code class="language-math math-display">  \Phi_q(v)\,\Phi_q(u) \;=\; \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v)</code></pre>
+<p>requires the quantum-torus relation <code class="language-math math-inline">uv = q\,vu</code> on its arguments (<a href="../../../../../en/meqou-standard-model/#prop:faddeev-kashaev-pentagon-quantum-plane">the Faddeev–Kashaev pentagon in the quantum plane</a>). Within one jet level the traced volumes are scalars and commute (<a href="../../../../../en/meqou-standard-model/#lem:vhat-pair-commutation-trace">pair commutation at the traced-volume level</a>). This proposition says which lifts to adjacent levels carry the factor <code class="language-math math-inline">q</code>.</p>
+<p>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">A_{n+1}</code> be graded by the degree in the one-forms, with <code class="language-math math-inline">P</code>, <code class="language-math math-inline">\hat\tau_n</code> and the <a href="../../../../../en/meqou-standard-model/#def:jet-degree-operator">jet-grading lifts</a> as defined there, and let <code class="language-math math-inline">\lambda, \mu \in R</code>.</p>
+<ol>
+<li><strong>Lifting through the descent gives no <code class="language-math math-inline">q</code>.</strong> The lifts <code class="language-math math-inline">\lambda P</code> and <code class="language-math math-inline">\mu\cdot 1</code> satisfy <code class="language-math math-inline">(\lambda P)(\mu\cdot 1) = q\,(\mu\cdot 1)(\lambda P)</code> if and only if <code class="language-math math-inline">(1-q)\lambda\mu\,P = 0</code>, and then <code class="language-math math-inline">(1-q)\lambda\mu = 0</code> in <code class="language-math math-inline">A_{n+1}</code>. Both products equal their own descent projection, so neither has a transient part.</li>
+<li><strong>The jet grading gives the <code class="language-math math-inline">q</code>.</strong> For every one-form <code class="language-math math-inline">\omega</code>, the operators <code class="language-math math-inline">\widehat U = \lambda\, q^{\deg}</code> and <code class="language-math math-inline">\widehat V = \mu\, m_\omega</code> satisfy</li>
+</ol>
+<pre><code class="language-math math-display">  \widehat U\,\widehat V \;=\; q\,\widehat V\,\widehat U</code></pre>
+<p>exactly, and both products are transient: <code class="language-math math-inline">\hat\tau_n(\widehat U\widehat V) = \hat\tau_n(\widehat V\widehat U) = 0</code>.</p>
+<p>Both parts hold for any <code class="language-math math-inline">\mathbb{N}</code>-graded algebra over <code class="language-math math-inline">R</code>. Part 2 holds for every one-form <code class="language-math math-inline">\omega</code>, so the relation does not single out a one-form; choosing <code class="language-math math-inline">\omega</code> is a datum of the lift. Applying the pentagon identity to <code class="language-math math-inline">u = \widehat U</code>, <code class="language-math math-inline">v = \widehat V</code> needs a completion of <code class="language-math math-inline">A_{n+1}</code> in which <code class="language-math math-inline">\Phi_q</code> converges, for example the completion in the jet degree; this proposition does not claim it.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/pentagon-uv-commutation.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/pentagon-uv-commutation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:pentagon-uv-commutation</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Where the pentagon $q$ comes from: $\widehat U \widehat V = q\,\widehat V \widehat U$ between adjacent jet levels</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-jet-degree-operator</li><li>papers/meqou-foundations/blocks/def-descent-involution</li><li>papers/meqou-geometry-and-mass/blocks/def-quantum-bloch-group</li><li>papers/meqou-standard-model/blocks/prop-faddeev-kashaev-pentagon-quantum-plane</li><li>papers/meqou-standard-model/blocks/lem-vhat-pair-commutation-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-pentagon-uv-commutation</dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/faddeev1994</li><li>references/kashaev1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>pentagon</li><li>quantum-dilogarithm</li><li>quantum-torus</li><li>jet-tower</li><li>brane-tower</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.GradedQuantumTorus.volume_lifts</dd>
+<dt>text</dt><dd>pentagon-uv-commutation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

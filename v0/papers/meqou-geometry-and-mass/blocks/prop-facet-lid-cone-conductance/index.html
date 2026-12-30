@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:facet-lid-cone-conductance</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-facet-lid-cone-conductance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:facet-lid-cone-conductance",
+  "kind": "proposition",
+  "title": "Lids over a polygonal facet: effective resistance and conductance between the lids",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-electrical-network",
+    "papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-facet-lid-cone-conductance"
+  ],
+  "tags": [
+    "electrical-network",
+    "facet-lid",
+    "q-integer"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.FacetLidCone.lidCone_effRes",
+  "text": "facet-lid-cone-conductance.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-facet-lid-cone-conductance/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:facet-lid-cone-conductance</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-facet-lid-cone-conductance</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:facet-lid-cone-conductance">en/meqou-geometry-and-mass/#prop:facet-lid-cone-conductance</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.9</span> <strong>Lids over a polygonal facet: effective resistance and conductance between the lids.</strong> Let a facet be a finite vertex set <code class="language-math math-inline">E</code> with arbitrary symmetric nonnegative conductances. Join an upper lid <code class="language-math math-inline">v_+</code> to each <code class="language-math math-inline">x \in E</code> with conductance <code class="language-math math-inline">w_x q</code> and a lower lid <code class="language-math math-inline">v_-</code> with conductance <code class="language-math math-inline">w_x q^{-1}</code> (<code class="language-math math-inline">w_x > 0</code>, <code class="language-math math-inline">q > 0</code>, <code class="language-math math-inline">q q^{-1} = 1</code>), and join the two lids by an axial conductance <code class="language-math math-inline">a \ge 0</code>. With <code class="language-math math-inline">W = \sum_{x \in E} w_x</code>,</p>
+<pre><code class="language-math math-display">R_{\mathrm{eff}}(v_+, v_-) \;=\; \frac{[2]_q}{W + a[2]_q}, \qquad
+C_{\mathrm{eff}}(v_+, v_-) \;=\; \frac{W}{[2]_q} + a,</code></pre>
+<p>every facet vertex carries the potential <code class="language-math math-inline">q/(W + a[2]_q)</code> of the unit current from <code class="language-math math-inline">v_+</code> to <code class="language-math math-inline">v_-</code>, so no facet edge carries current, and the value is unchanged under <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>. One path <code class="language-math math-inline">v_+ \to x \to v_-</code> with <code class="language-math math-inline">w_x = 1</code> has resistance <code class="language-math math-inline">q^{-1} + q = [2]_q</code>. An <code class="language-math math-inline">n</code>-gon with its centre and no axis, cut into <code class="language-math math-inline">2n</code> tetrahedra that share the centre, has <code class="language-math math-inline">C_{\mathrm{eff}} = (n + 1)/[2]_q</code>; the <code class="language-math math-inline">n</code>-gon cut around a direct axis without a centre has <code class="language-math math-inline">C_{\mathrm{eff}} = n/[2]_q + a</code>, which equals the centred value exactly when <code class="language-math math-inline">a = 1/[2]_q</code>, the series value of the two half-spokes <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> through the centre. The <a href="../../../../../en/meqou-geometry-and-mass/#prop:bipyramid-pachner-stiffening">bipyramid</a> is the triangle without centre, <code class="language-math math-inline">a \in \{0, 1\}</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/facet-lid-cone-conductance.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/facet-lid-cone-conductance.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:facet-lid-cone-conductance</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Lids over a polygonal facet: effective resistance and conductance between the lids</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-electrical-network</li><li>papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-facet-lid-cone-conductance</dd>
+<dt>tags</dt><dd><ul><li>electrical-network</li><li>facet-lid</li><li>q-integer</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.FacetLidCone.lidCone_effRes</dd>
+<dt>text</dt><dd>facet-lid-cone-conductance.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

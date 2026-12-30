@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:joined-strands-su5</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-joined-strands-su5",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:joined-strands-su5",
+  "kind": "remark",
+  "title": "SU(5): what it means that two strands mix",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strands-joined",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-strands-joined",
+  "cites": [
+    "references/georgi-glashow1974"
+  ],
+  "tags": [
+    "beyond-standard-model",
+    "braiding",
+    "force"
+  ],
+  "text": "joined-strands-su5.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-joined-strands-su5/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:joined-strands-su5</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-joined-strands-su5</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:joined-strands-su5">en/meqou-standard-model/#rem:joined-strands-su5</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.11</span> <strong>SU(5): what it means that two strands mix.</strong> <strong>What independence says.</strong> In the Standard Model, <code class="language-math math-inline">W</code> carried once around <code class="language-math math-inline">V</code> and back is the identity (<a href="../../../../../en/meqou-foundations/index.html#prop:independent-strands-meet">the meeting of independent strands</a>), and there are no maps from one to the other (<a href="../../../../../en/meqou-standard-model/#prop:strands-joined">item 1</a>). A quark strand stays a quark strand.</p>
+<p><strong>What changes in <code class="language-math math-inline">\mathrm{SU}(5)</code>.</strong> The three colour letters and the two weak letters are the five letters of one strand <code class="language-math math-inline">Z</code>. When a colour letter <code class="language-math math-inline">w</code> crosses a weak letter <code class="language-math math-inline">v</code>, with <code class="language-math math-inline">w</code> before <code class="language-math math-inline">v</code> in the order of the letters, there is an extra term:</p>
+<pre><code class="language-math math-display">  \beta(w \otimes v) = v \otimes w + (q - q^{-1})\, w \otimes v .</code></pre>
+<p>In a full turn the two letters can therefore change places, with coefficient <code class="language-math math-inline">q - q^{-1}</code>. For independent strands this coefficient is zero. So the test is on the double braiding: is it the identity, or does it mix?</p>
+<p><strong>Where the extra term is not.</strong> It is in the crossing and not in the relations between the letters. In the ring of the letters one still has <code class="language-math math-inline">w\,v = q\,v\,w</code>, with two terms, as for two strands that split. The difference there is that one scalar serves all five letters. At <code class="language-math math-inline">q = 1</code> the extra term vanishes as well. What remains is that <code class="language-math math-inline">Z</code> is one strand: its only endomorphisms are the scalars, while <code class="language-math math-inline">W \oplus V</code> has two independent ones.</p>
+<p><strong>The twelve carriers.</strong> The force of <code class="language-math math-inline">Z</code> has the carrier states of <code class="language-math math-inline">Z \otimes Z^*</code>. They are <code class="language-math math-inline">25</code>: one neutral state, and <code class="language-math math-inline">24 = 8 + 3 + 1 + 12</code>. The <code class="language-math math-inline">12</code> <a href="../../../../../en/meqou-standard-model/#prop:strands-joined">join a colour letter with a weak letter</a>. They are the bosons called <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code>. The matter states <code class="language-math math-inline">\Lambda^2 W</code> and <code class="language-math math-inline">\Lambda^2 V</code> both lie in <code class="language-math math-inline">\Lambda^2 Z</code>, so these carriers turn a quark into a lepton or into an antiquark, and protons can decay <span class="cite" data-keys="georgi-glashow1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/georgi-glashow1974/">Georgi and Glashow 1974</a>]</span>.</p>
+<p><strong>What does not need <code class="language-math math-inline">\mathrm{SU}(5)</code>.</strong> The volume form of <code class="language-math math-inline">Z</code> explains why <code class="language-math math-inline">3x + 2y = 0</code>, so that the electron and the proton have opposite charges. S1 <a href="../../../../../en/meqou-standard-model/#prop:sm-charge">gives the same relation</a> without joining the strands. The pattern of the charges is therefore no evidence for or against <code class="language-math math-inline">\mathrm{SU}(5)</code> here.</p>
+<p><strong>What the axioms do not forbid.</strong> Proton decay alone does not contradict S0. Three quark doublets and one lepton doublet contain <code class="language-math math-inline">W^{\otimes 3}</code> and <code class="language-math math-inline">V^{\otimes 4}</code> with total charge zero, together with one more <code class="language-math math-inline">\Lambda^3 W</code>. The volume forms of <code class="language-math math-inline">W</code> and <code class="language-math math-inline">V</code> give a nonzero map from this product to <code class="language-math math-inline">\varnothing</code>. The three forces do not produce this process, but an additional coefficient could.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/joined-strands-su5.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/joined-strands-su5.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:joined-strands-su5</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>SU(5): what it means that two strands mix</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-strands-joined</li><li>papers/meqou-foundations/blocks/prop-independent-strands-meet</li><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-sm-charge</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/prop-strands-joined</dd>
+<dt>cites</dt><dd>references/georgi-glashow1974</dd>
+<dt>tags</dt><dd><ul><li>beyond-standard-model</li><li>braiding</li><li>force</li></ul></dd>
+<dt>text</dt><dd>joined-strands-su5.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-complexified-cartan-modular-double-hitchin-probe",
       "title": "Produce complexified-cartan-modular-double-hitchin.witness.json",
-      "description": "Run the computation `computations/probes/complexified_cartan_modular_double_hitchin_probe.py`, which writes `computations/probes/complexified-cartan-modular-double-hitchin.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/complexified_cartan_modular_double_hitchin_probe.py`, which writes `computations/probes/complexified-cartan-modular-double-hitchin.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/brings-surface/complexified-cartan-modular-double-hitchin.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

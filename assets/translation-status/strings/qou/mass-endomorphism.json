@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "mass-endomorphism",
  "hashes": {
-  "ar": "9db02789b720f96a",
-  "es": "f076be4a42bb70e2",
-  "fr": "aaad9f95c1c87c50",
-  "ru": "716a8ea9fad814db",
-  "zh": "474d4f9f329f4596"
+  "ar": "567eb2f7d8c92035",
+  "es": "dad96601b48a2660",
+  "fr": "c6fff5b99d4b35c3",
+  "ru": "7632c1dbe25bb14f",
+  "zh": "c907ecee211a9dcb"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "The Mass Endomorphism",
    "hash": "84681b10b9d102aa",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "The Mass Endomorphism and the Categorical Mass Identity",
    "hash": "2a17d9b76c9caf65",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "Topological Mass Decomposition and Quantum Dilogarithm",
    "hash": "4d8aaea572bfde69",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -137,7 +137,7 @@
    "msgid": "Spectral Sequence and Homological Shell Condensation",
    "hash": "303e180a26d2b0be",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -177,7 +177,7 @@
    "msgid": "Categorical mass foundations: eigenspace decompositions",
    "hash": "29251ec89f7025a3",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -217,7 +217,7 @@
    "msgid": "Categorical mass foundations: Markov trace and endomorphism",
    "hash": "38847f2adbb7dfbc",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +257,7 @@
    "msgid": "The complex volume $\\mathfrak{V}$: binding and decay as $\\operatorname{Re}$/$\\operatorname{Im}$",
    "hash": "bd4fe3ee74c36934",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -297,7 +297,7 @@
    "msgid": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
    "hash": "e71529056d32ea6f",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -337,7 +337,7 @@
    "msgid": "Per-block $\\chi$ closed forms, $\\Delta\\mathrm{tr}_M$ machinery, and canonical Markov weights",
    "hash": "9564d2fba764c7a3",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -377,7 +377,7 @@
    "msgid": "Hecke-Baer-star foundation and chirality pairing",
    "hash": "c0b1893eb88d4643",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -417,7 +417,7 @@
    "msgid": "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
    "hash": "a1ffc4adfdfd0a7f",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -457,7 +457,7 @@
    "msgid": "Compléments sur l'identité de masse: Complements on the Mass Identity",
    "hash": "5f4a3e800e32618a",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {
@@ -497,7 +497,7 @@
    "msgid": "Compléments sur le volume complexe: Complements on Complex Volume",
    "hash": "42987cdb604605aa",
    "sources": [
-    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+    "folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts"
    ],
    "locales": {
     "ar": {

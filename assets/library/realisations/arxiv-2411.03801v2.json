@@ -30,10 +30,10 @@
       {
        "label": "prop:two-bridge-one-loop-torsion",
        "title": "For a $2$-bridge knot, the $1$-loop invariant of the octahedral triangulation is the inverse adjoint torsion, over every commutative ring",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/two-bridge-one-loop-torsion.ts",
        "how": "formalises",
-       "href": "en/quantum-observable-universe/#prop:two-bridge-one-loop-torsion"
+       "href": "en/meqou-standard-model/#prop:two-bridge-one-loop-torsion"
       }
      ]
     }
@@ -99,14 +99,14 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/speculative-open-problems/vol41-transcendence-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/speculative-open-problems/vol41-transcendence-framing"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/speculative-open-problems/vol41-transcendence-framing"
     }
    ]
   }

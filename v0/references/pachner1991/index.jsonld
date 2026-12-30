@@ -20,5 +20,10 @@
     "Pachner, Udo"
   ],
   "dcterms:issued": "1991",
-  "dcterms:isPartOf": "European Journal of Combinatorics"
+  "dcterms:isPartOf": "European Journal of Combinatorics",
+  "bibo:volume": "12",
+  "bibo:issue": "2",
+  "bibo:pages": "129-145",
+  "bibo:doi": "10.1016/S0195-6698(13)80080-7",
+  "dcterms:identifier": "https://doi.org/10.1016/S0195-6698(13)80080-7"
 }

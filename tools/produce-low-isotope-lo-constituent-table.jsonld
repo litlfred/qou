@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-low-isotope-lo-constituent-table",
       "title": "Produce low-isotope-lo-constituent-table.witness.json",
-      "description": "Run the computation `computations/low_isotope_lo_constituent_table.py`, which writes `computations/low-isotope-lo-constituent-table.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/low_isotope_lo_constituent_table.py`, which writes `computations/low-isotope-lo-constituent-table.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

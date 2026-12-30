@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d0g5",
+  "dcterms:title": "Derive MuonModularSaddleScreeningPremise (unit Stokes multiplier S_inst = 1 multiplicative readout) from QOU discrete axioms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-30T13:08:00Z",
+  "dcterms:modified": "2026-12-30T13:08:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d0g5--derive-muon-41-modular-saddle-unit-stokes-screening-premise.md"
+  },
+  "dcterms:description": "## Conditional / External Input Audit\n- **Unproved premise:** PR `#21759` proves the exact closed-form discrete-chart Jacobian $J(\\tau) = \\sqrt{\\hbar_q/\\ln q_0}$ collapsing $m_\\mu/m_e$ from `+9.49σ` to `+0.0186σ` (`512×`), and cleanly isolates the remaining open step in zero-instance `MuonModularSaddleScreeningPremise`: why the non-oscillatory modulus of $\\eta \\cdot G_0$ enters multiplicatively as $(1 - E_\\hbar)$ with unit Stokes multiplier $S_{\\mathrm{inst}} = 1$ rather than via naive $-\\partial_\\tau \\ln(1 + E_0)$ (`+1.61σ`).\n- **Tracking requirement:** Track explicitly in the F/N table alongside `F31`/`F33` until derived from QOU's discrete Jackson / spectral-determinant mass readout. Worker 6 is actively attacking this derivation now."
+}

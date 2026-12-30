@@ -30,10 +30,10 @@
       {
        "label": "rem:q-dilog-three-contexts",
        "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/quantum-observable-universes/q-dilog-three-contexts.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+       "href": "en/meqou-foundations/#rem:q-dilog-three-contexts"
       }
      ]
     }
@@ -66,10 +66,10 @@
       {
        "label": "rem:q-dilog-three-contexts",
        "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/quantum-observable-universes/q-dilog-three-contexts.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+       "href": "en/meqou-foundations/#rem:q-dilog-three-contexts"
       }
      ]
     }

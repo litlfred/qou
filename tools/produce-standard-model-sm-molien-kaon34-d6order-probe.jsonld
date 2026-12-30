@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-sm-molien-kaon34-d6order-probe",
       "title": "Produce sm-molien-kaon34-d6order.witness.json",
-      "description": "Run the computation `computations/standard_model/sm_molien_kaon34_d6order_probe.py`, which writes `computations/standard_model/sm-molien-kaon34-d6order.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/sm_molien_kaon34_d6order_probe.py`, which writes `computations/standard_model/sm-molien-kaon34-d6order.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

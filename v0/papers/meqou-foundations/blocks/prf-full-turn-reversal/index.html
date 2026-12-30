@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:full-turn-reversal</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-full-turn-reversal",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:full-turn-reversal",
+  "kind": "proof",
+  "title": "Proof that word reversal fixes a full turn and the mirror inverts it",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-full-turn-reversal",
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/kassel2008"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FullTurnReversal.reversal_and_mirror_of_turns",
+  "text": "full-turn-reversal-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-full-turn-reversal/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:full-turn-reversal</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-full-turn-reversal</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:full-turn-reversal">en/meqou-foundations/#prf:full-turn-reversal</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that word reversal fixes a full turn and the mirror inverts it.</strong> A full turn has no preferred end from which to read it, and that is why reading it backwards changes nothing. The half twist shows this already, because it can be built by adding the last strand on either side.</p>
+<p><em>The half twist.</em> Put <code class="language-math math-inline">\Delta_1 = 1</code> and <code class="language-math math-inline">\Delta_{k+1} = \Delta_k \cdot (\sigma_k \cdots \sigma_1)</code>: first twist <code class="language-math math-inline">k</code> strands, then carry the last strand across them. The last strand can equally well be carried across first, which gives <code class="language-math math-inline">\Delta_{k+1} = (\sigma_1 \cdots \sigma_k) \cdot \Delta_k</code>. This follows by induction on <code class="language-math math-inline">k</code>, since <code class="language-math math-inline">\sigma_k</code> commutes with <code class="language-math math-inline">\Delta_{k-1}</code>, a word in <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{k-2}</code>. Finally <code class="language-math math-inline">\Delta_n^2 = (\sigma_1 \cdots \sigma_{n-1})^n</code> <span class="cite" data-keys="garside1969 kassel2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garside1969/">Garside 1969</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/kassel2008/">Kassel and Turaev 2008</a>]</span>, so the full twist is the square of the half twist.</p>
+<p><em>(1)</em> Word reversal exchanges the two ways of building <code class="language-math math-inline">\Delta_{k+1}</code>. If <code class="language-math math-inline">T(\Delta_k) = \Delta_k</code>, then <code class="language-math math-inline">T</code> sends <code class="language-math math-inline">\Delta_k \cdot (\sigma_k \cdots \sigma_1)</code> to <code class="language-math math-inline">(\sigma_1 \cdots \sigma_k) \cdot \Delta_k</code>, which is again <code class="language-math math-inline">\Delta_{k+1}</code>. So <code class="language-math math-inline">T</code> fixes every half twist by induction, and therefore the full twist and all its integer powers.</p>
+<p><em>(2)</em> Inverting a word reverses its letters and inverts each of them, so <code class="language-math math-inline">P(\beta) = T(\beta)^{-1}</code> for every braid <code class="language-math math-inline">\beta</code>: both sides are automorphisms of <code class="language-math math-inline">B_n</code> that agree on the generators. With (1), <code class="language-math math-inline">P(\Delta_n^{2k}) = T(\Delta_n^{2k})^{-1} = \Delta_n^{-2k}</code>.</p>
+<p><em>(3)</em> The exponent sum is a homomorphism <code class="language-math math-inline">B_n \to \mathbb{Z}</code>, and it takes the value <code class="language-math math-inline">n(n-1)</code> on <code class="language-math math-inline">\Delta_n^2</code>. If <code class="language-math math-inline">\Delta_n^{-2k} = \Delta_n^{2k}</code>, then <code class="language-math math-inline">2k\,n(n-1) = 0</code>, which for <code class="language-math math-inline">n \ge 2</code> forces <code class="language-math math-inline">k = 0</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/full-turn-reversal-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/full-turn-reversal-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:full-turn-reversal</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that word reversal fixes a full turn and the mirror inverts it</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/lem-full-turn-reversal</li><li>papers/meqou-foundations/blocks/def-braid-group</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/garside1969</li><li>references/kassel2008</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.FullTurnReversal.reversal_and_mirror_of_turns</dd>
+<dt>text</dt><dd>full-turn-reversal-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

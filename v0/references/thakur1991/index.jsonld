@@ -21,5 +21,9 @@
   ],
   "dcterms:issued": "1991",
   "dcterms:isPartOf": "Annals of Mathematics (2)",
-  "bibo:volume": "133"
+  "bibo:volume": "134",
+  "bibo:issue": "1",
+  "bibo:pages": "25-64",
+  "bibo:doi": "10.2307/2944332",
+  "dcterms:identifier": "https://doi.org/10.2307/2944332"
 }

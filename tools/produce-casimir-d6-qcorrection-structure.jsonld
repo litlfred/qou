@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-casimir-d6-qcorrection-structure",
       "title": "Produce casimir-d6-qcorrection-structure.witness.json",
-      "description": "Run the computation `computations/casimir_d6_qcorrection_structure.py`, which writes `computations/casimir-d6-qcorrection-structure.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/casimir-first-q-correction.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/casimir_d6_qcorrection_structure.py`, which writes `computations/casimir-d6-qcorrection-structure.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-surreals/casimir-first-q-correction.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

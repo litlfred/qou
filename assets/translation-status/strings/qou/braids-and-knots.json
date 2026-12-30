@@ -5,18 +5,18 @@
  "translations": "translations",
  "catalogue": "braids-and-knots",
  "hashes": {
-  "ar": "a82d2eef8af3d876",
-  "es": "5b08957464d25036",
-  "fr": "bc3841d84c480c63",
-  "ru": "a87819ffd23f9ab0",
-  "zh": "517d6cdcb4a3aaf2"
+  "ar": "4bba03d8a76b9f97",
+  "es": "d207cc74b941e9ec",
+  "fr": "d3789d949c2ada1a",
+  "ru": "6ebe5368e8e58ddd",
+  "zh": "99f0401d38a3e706"
  },
  "strings": [
   {
    "msgid": "a consequence of the Riemann--Roch theorem on $\\mathcal{B}$ \\cite{rosen2002} (Ch. 5, Thm. 5.9). Comparing root sets on both sides, the involution $\\alpha \\mapsto q/\\alpha$ permutes the multiset $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Applying Step 4 to the eigenvalue $q/\\alpha_i$ gives $|q/\\alpha_i|^2 \\leq q$, i.e. $|\\alpha_i|^2 \\geq q$. Combined with Step 4 itself,",
    "hash": "cc4fb80a64791539",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -55,7 +55,7 @@
    "msgid": "and the inequality $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ becomes, after expanding the right side as $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ and cancelling,",
    "hash": "15a75ceb96332cad",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -94,7 +94,7 @@
    "msgid": "Choosing the sign of $rs$ to match the sign of $N_n - (q^n+1)$ gives $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Both sides are homogeneous of degree $2$ in $(r,s)$ and depend only on $|r|$ and $|s|$, so the inequality extends from integers to all positive rational ratios $x = |r/s|$ and, by continuity, to all real $x > 0$:",
    "hash": "d07b1d7403621044",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -133,7 +133,7 @@
    "msgid": "Conditional on the Weil datum. Let $Z$ be the local $q$-zeta function of a smooth projective geometrically irreducible curve over $\\mathbb{F}_q$ --- concretely, assume the functional equation pairs each Frobenius eigenvalue $\\alpha_i$ with $q/\\alpha_i$, and that the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$ gives $|\\alpha_i|^2 \\le q$. Then the eight fundamental eigenvalues of the Frobenius endomorphism satisfy",
    "hash": "62869b7f90cc73d1",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound.md"
    ],
    "locales": {
     "ar": {
@@ -172,7 +172,7 @@
    "msgid": "Finally, $\\Delta \\cdot \\Gamma_n$ counts the fixed points of $\\mathrm{Fr}_q^n$, which are exactly the $\\mathbb{F}_{q^n}$-rational points. Every such fixed point is transverse: the differential of Frobenius vanishes identically, so $1$ is not an eigenvalue of $d(\\mathrm{Fr}_q^n)$ at any fixed point and each fixed point carries intersection multiplicity one. Hence",
    "hash": "dd7eda2e7efcb228",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -211,7 +211,7 @@
    "msgid": "In particular $D'$ is orthogonal to the ample class $h + v$, so the Hodge index theorem on the surface $S$ gives $D'^2 \\leq 0$. Expanding $D = d_v h + d_h v + D'$ and using $h^2 = v^2 = 0$, $h \\cdot v = 1$:",
    "hash": "a939c830e5f99b9a",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -250,7 +250,7 @@
    "msgid": "Let $\\Delta \\subset S$ be the diagonal and $\\Gamma_n \\subset S$ the graph of the $n$-th power Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Their intersection numbers with the fibre classes are",
    "hash": "f5e865660568d272",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -289,7 +289,7 @@
    "msgid": "obtained by taking the logarithmic derivative of $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ and comparing coefficients. The proof bounds $N_n - (q^n + 1)$ by intersection theory on the self-product and then converts the point-count bound into the eigenvalue bound; this is Weil's argument \\cite{weil1948}, in the form given by \\cite{rosen2002} (Ch. 5) and \\cite{milne2013} (§27).",
    "hash": "5a19a7c70b4f1ee5",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -328,7 +328,7 @@
    "msgid": "since $\\Gamma_n$ meets a vertical fibre $\\{x\\} \\times \\mathcal{B}$ in the single reduced point $(x, \\mathrm{Fr}_q^n x)$, while its scheme-theoretic intersection with a horizontal fibre $\\mathcal{B} \\times \\{c\\}$ is the fibre $(\\mathrm{Fr}_q^n)^{-1}(c)$, of degree $q^n$. The self-intersections are the standard graph formulas: the diagonal has $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, and for a morphism $f : \\mathcal{B} \\to \\mathcal{B}$ of degree $\\deg f$ the graph satisfies $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, so",
    "hash": "6b064d010c6b0c21",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -367,7 +367,7 @@
    "msgid": "Since $g = 4$ for Bring's curve, this is the asserted bound on all eight fundamental eigenvalues. $\\square$",
    "hash": "8d4afeab8e387ac9",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -406,7 +406,7 @@
    "msgid": "Step 1: Intersection numbers on $\\mathcal{B} \\times \\mathcal{B}$. Work on the smooth projective surface $S = \\mathcal{B} \\times \\mathcal{B}$. Let $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ and $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ be the horizontal and vertical fibre classes, so that",
    "hash": "99a93d33615acc63",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -445,7 +445,7 @@
    "msgid": "Step 2: The Castelnuovo--Severi inequality from the Hodge index theorem. Let $D$ be any divisor class on $S$ and set $d_h = D \\cdot h$, $d_v = D \\cdot v$. The class $D' = D - d_v h - d_h v$ is orthogonal to both $h$ and $v$:",
    "hash": "07100a4bd726e5ec",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -484,7 +484,7 @@
    "msgid": "Step 3: The point-count bound. Fix $n \\geq 1$ and apply Step 2 to $D = r\\Delta + s\\Gamma_n$ for arbitrary integers $r, s$. From Step 1,",
    "hash": "06a274f4ec3adca9",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -523,7 +523,7 @@
    "msgid": "Step 4: From the point-count bound to $|\\alpha_i|^2 \\leq q$. By the trace formula stated at the outset, the bound of Step 3 reads $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ for all $n \\geq 1$. Consider the rational function",
    "hash": "a40219cc972c2ee6",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -562,7 +562,7 @@
    "msgid": "Step 5: The functional equation forces equality. The zeta function of a smooth projective curve satisfies the functional equation",
    "hash": "cd0e17834820216e",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -601,7 +601,7 @@
    "msgid": "The :defterm[local $q$-zeta function]{#local-q-zeta-function} of Bring's curve $\\mathcal{B}$ is the generating function for point counts over finite extensions:",
    "hash": "f92f298098a5be0f",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md"
+    "folio/meqou-foundations/braids-and-knots/local-q-zeta-function.md"
    ],
    "locales": {
     "ar": {
@@ -640,7 +640,7 @@
    "msgid": "The coefficient bound forces the power series to converge absolutely on the open disc $|t|^2 < q^{-1}$, so $f$ is holomorphic there. Grouping equal eigenvalues, each distinct value $\\alpha$ among the $\\alpha_i$, occurring with multiplicity $m_\\alpha \\geq 1$, contributes a simple pole of $f$ at $t = 1/\\alpha$ with residue $-m_\\alpha/\\alpha \\neq 0$; poles at distinct locations cannot cancel. Hence no $1/\\alpha_i$ lies in the disc $|t|^2 < q^{-1}$, i.e.",
    "hash": "cdd5c8ecc703aab1",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -679,7 +679,7 @@
    "msgid": "The right side is minimized at $x^2 = q^n$, where its square equals $4g^2 q^n$. Therefore",
    "hash": "e1c170c6f970728e",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -718,7 +718,7 @@
    "msgid": "The two hypotheses are the classical theorems of Weil; what is derived here is that together they force equality rather than the inequality $|\\alpha_i|^2 \\le q$ alone. They are hypotheses rather than properties of the zeta datum as such: <a0>the local $q$-zeta function</a0> records the shape of a zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-$8$ characteristic polynomial factoring over them --- and that shape alone does not determine that the data arise from a curve.",
    "hash": "041201485822fa6d",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound.md"
    ],
    "locales": {
     "ar": {
@@ -757,7 +757,7 @@
    "msgid": "This is the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$.",
    "hash": "8bf81472d7c28545",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {
@@ -797,7 +797,7 @@
    "msgid": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
    "hash": "7ad2038cc75e8690",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -837,7 +837,7 @@
    "msgid": "Amphichiral cusp parity, meridian boosts, and meson fusion",
    "hash": "5c8c3961854488ca",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -877,7 +877,7 @@
    "msgid": "Arithmetic of the braid towers",
    "hash": "7c1455acfcf88cf9",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -917,7 +917,7 @@
    "msgid": "Braid group and symmetric group",
    "hash": "8a44588089e19131",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -957,7 +957,7 @@
    "msgid": "Braid involutions and holonomy",
    "hash": "d800cfc71575d55e",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -997,7 +997,7 @@
    "msgid": "Braids and Knots",
    "hash": "10b63083a1fdc04c",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1037,7 +1037,7 @@
    "msgid": "Categorical braiding: Hecke quotient and knot eigenbasis",
    "hash": "7cf17da5325e450e",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1077,7 +1077,7 @@
    "msgid": "Categorical origin of braiding: the braid action",
    "hash": "ea41842c6d1fc4ce",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1117,7 +1117,7 @@
    "msgid": "Colour-tower recurrences, Kenyon chains, and Coxeter duality",
    "hash": "75991d6cf7e45b13",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1157,7 +1157,7 @@
    "msgid": "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra",
    "hash": "6daedee508b04e3c",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1197,7 +1197,7 @@
    "msgid": "Compléments sur la trace de Markov: Complements on the Markov Trace",
    "hash": "fa7317c477a2b220",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1237,7 +1237,7 @@
    "msgid": "Compléments sur les groupes quantiques: Complements on Quantum Groups",
    "hash": "38d97606053ebbb5",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1277,7 +1277,7 @@
    "msgid": "Frobenius eigenvalues of Bring's curve",
    "hash": "64db4bdd9e3f5f19",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.ts"
+    "folio/meqou-foundations/braids-and-knots/local-q-zeta-function-remark.ts"
    ],
    "locales": {
     "ar": {
@@ -1317,7 +1317,7 @@
    "msgid": "Habiro bar-invariance and figure-eight Reeb rotation",
    "hash": "dbe565059155dde2",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1357,7 +1357,7 @@
    "msgid": "Hasse--Weil bound for the fundamental eigenvalues",
    "hash": "6457165ccb490e4b",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound.ts"
    ],
    "locales": {
     "ar": {
@@ -1397,7 +1397,7 @@
    "msgid": "Leptons, mesons, and the Hoefsmit Frobenius bridge",
    "hash": "3c8e5e4d40a683da",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1437,7 +1437,7 @@
    "msgid": "Local $q$-zeta function of Bring's curve",
    "hash": "465c3517f109f64a",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.ts"
+    "folio/meqou-foundations/braids-and-knots/local-q-zeta-function.ts"
    ],
    "locales": {
     "ar": {
@@ -1477,7 +1477,7 @@
    "msgid": "Proof of Hasse--Weil bound for the fundamental eigenvalues",
    "hash": "56928f3b30365941",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.ts"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.ts"
    ],
    "locales": {
     "ar": {
@@ -1517,7 +1517,7 @@
    "msgid": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
    "hash": "7b47d1e6f2b1127c",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1557,7 +1557,7 @@
    "msgid": "Structural Mechanics",
    "hash": "c03610c1d3ad401d",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1597,7 +1597,7 @@
    "msgid": "Trefoil representations, root-of-unity factorisation, and closed-braid geometry",
    "hash": "3a67eaf11a54e25b",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1637,7 +1637,7 @@
    "msgid": "Задачи: the braid group action and the trefoil operator algebra",
    "hash": "b193aa107bbe0a55",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+    "folio/meqou-foundations/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
@@ -1676,7 +1676,7 @@
    "msgid": "Weil's finite-field bound constrains the absolute values of the Frobenius eigenvalues of Bring's curve; the <a0>local $q$-zeta function</a0> packages those eigenvalues as a single generating function. Because $g = 4$ for Bring's curve, the polynomial $P(t)$ has degree $2g = 8$. The roots $\\alpha_1, \\ldots, \\alpha_8$ are the fundamental eigenvalues of the Frobenius action on the first étale cohomology. The denominator factors $(1-t)$ and $(1-qt)$ correspond to $H^0$ and $H^2$ respectively.",
    "hash": "0e6dc74f36970102",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.md"
+    "folio/meqou-foundations/braids-and-knots/local-q-zeta-function-remark.md"
    ],
    "locales": {
     "ar": {
@@ -1715,7 +1715,7 @@
    "msgid": "where $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ is the characteristic polynomial of the Frobenius endomorphism $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$.",
    "hash": "d3941eaaa768d1a8",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md"
+    "folio/meqou-foundations/braids-and-knots/local-q-zeta-function.md"
    ],
    "locales": {
     "ar": {
@@ -1754,7 +1754,7 @@
    "msgid": "Write $\\mathcal{B}$ for Bring's curve over $\\mathbb{F}_q$, of genus $g = 4$, and let $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ denote the point count over the degree-$n$ extension. By the definition of the <a0>local $q$-zeta function</a0>, the numerator $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ encodes the point counts through",
    "hash": "004f7b9221cc3bfb",
    "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+    "folio/meqou-foundations/braids-and-knots/hasse-weil-bound-proof.md"
    ],
    "locales": {
     "ar": {

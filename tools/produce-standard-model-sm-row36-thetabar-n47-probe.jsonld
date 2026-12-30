@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-sm-row36-thetabar-n47-probe",
       "title": "Produce sm-row36-thetabar-n47.witness.json",
-      "description": "Run the computation `computations/standard_model/sm_row36_thetabar_n47_probe.py`, which writes `computations/standard_model/sm-row36-thetabar-n47.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/nearest-neighbor-complex-cayley-su3.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/sm_row36_thetabar_n47_probe.py`, which writes `computations/standard_model/sm-row36-thetabar-n47.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/nearest-neighbor-complex-cayley-su3.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

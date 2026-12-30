@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-vdw-pskew-sinh-probe",
       "title": "Produce vdw-pskew-sinh-probe.witness.json",
-      "description": "Run the computation `computations/vdw_pskew_sinh_probe.py`, which writes `computations/vdw-pskew-sinh-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/information-theory/vdw-pskew-isolation-interpretation.ts`, `folio/quantum-observable-universe/information-theory/vdw-pskew-isolation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/vdw_pskew_sinh_probe.py`, which writes `computations/vdw-pskew-sinh-probe.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/information-theory/vdw-pskew-isolation-interpretation.ts`, `folio/meqou-standard-model/information-theory/vdw-pskew-isolation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

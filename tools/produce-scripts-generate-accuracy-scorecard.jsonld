@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-scripts-generate-accuracy-scorecard",
       "title": "Produce accuracy-headlines.witness.json",
-      "description": "Run the computation `scripts/generate-accuracy-scorecard.py`, which writes `computations/accuracy/accuracy-headlines.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/introduction/intro-key-results.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `scripts/generate-accuracy-scorecard.py`, which writes `computations/accuracy/accuracy-headlines.witness.json`. Wired from 1 content block(s): `folio/meqou-foundations/introduction/intro-key-results.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

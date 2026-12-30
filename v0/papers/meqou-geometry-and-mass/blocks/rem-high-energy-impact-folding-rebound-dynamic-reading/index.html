@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:high-energy-impact-folding-rebound-dynamic-reading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-high-energy-impact-folding-rebound-dynamic-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:high-energy-impact-folding-rebound-dynamic-reading",
+  "kind": "remark",
+  "title": "Dynamic reading of the fold and rebound",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound",
+    "papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening",
+    "papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound",
+  "tags": [
+    "rebound-force",
+    "restitution-staircase",
+    "collision"
+  ],
+  "text": "high-energy-impact-folding-rebound-dynamic-reading.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/rem-high-energy-impact-folding-rebound-dynamic-reading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:high-energy-impact-folding-rebound-dynamic-reading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/rem-high-energy-impact-folding-rebound-dynamic-reading</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:high-energy-impact-folding-rebound-dynamic-reading">en/meqou-geometry-and-mass/#rem:high-energy-impact-folding-rebound-dynamic-reading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 1.7</span> <strong>Dynamic reading of the fold and rebound.</strong> Model the approach and the folded branch as harmonic walls of stiffness <code class="language-math math-inline">k_{\mathrm{unfold}}</code> and <code class="language-math math-inline">k_{\mathrm{fold}} = S\,k_{\mathrm{unfold}}</code>. In that model the squared snap-back duration ratio is <code class="language-math math-inline">\tau_{\mathrm{rebound}}^2 / \tau_{\mathrm{approach}}^2 = 1/S \in (0, 1)</code>, the squared penetration ratio against an elastic encounter at <code class="language-math math-inline">E_{\mathrm{cm}}</code> is <code class="language-math math-inline">x_{\min,\mathrm{fold}}^2 / x_{\min,\mathrm{el}}^2 = e_{\mathrm{fold}}^2 / S &#x3C; 1/S</code>, and the squared peak-force ratio is <code class="language-math math-inline">F_{\max,\mathrm{fold}}^2 / F_{\max,\mathrm{el}}^2 = S(1 - \Delta E_{\mathrm{fold}}/E_{\mathrm{cm}})</code>, so the threshold of item 1 is where the folded peak force overtakes the elastic one. Read the fold as a two-branch potential that switches at the threshold from <code class="language-math math-inline">U_0(s)</code> to <code class="language-math math-inline">U_{\mathrm{fold}}(s) = \Delta E_{\mathrm{fold}} + \Phi_{\mathrm{fold}}(s)</code> with <code class="language-math math-inline">\Phi_{\mathrm{fold}} \ge 0</code>. Collisions with <code class="language-math math-inline">E_{\mathrm{cm}} &#x3C; \Delta E_{\mathrm{fold}}</code> then never open the folded branch and reflect elastically (<code class="language-math math-inline">e^2 = 1</code>). Impacts with <code class="language-math math-inline">E_{\mathrm{cm}} > \Delta E_{\mathrm{fold}}</code> compress <code class="language-math math-inline">\Phi_{\mathrm{fold}}</code> to a turnaround <code class="language-math math-inline">s_{\min}</code> with <code class="language-math math-inline">\Phi_{\mathrm{fold}}(s_{\min}) = E_{\mathrm{cm}} - \Delta E_{\mathrm{fold}}</code>, where the outward force <code class="language-math math-inline">-\Phi_{\mathrm{fold}}'(s_{\min})</code> is positive, and rebound along the stiffened branch with the energy <code class="language-math math-inline">E_{\mathrm{rebound}}</code> of item 2. The twin tetrahedra of <a href="../../../../../en/meqou-geometry-and-mass/#prop:bipyramid-pachner-stiffening">the bipyramid</a> may be compared with the two ideal tetrahedra of the figure-eight knot complement at the stationary point of the Farey word <code class="language-math math-inline">RL</code>, the triple <code class="language-math math-inline">(1 + \omega, 2 - \omega, 2 - \omega)</code> with <code class="language-math math-inline">\omega^2 - \omega + 1 = 0</code>, which is a zero of the Markov cubic <code class="language-math math-inline">x^2 + y^2 + z^2 - xyz</code> fixed by <code class="language-math math-inline">RL</code>, at the cyclotomic parameter <code class="language-math math-inline">X = u^2/4 = \frac{1}{16}</code> of Huygens's equilateral tautochrone point <code class="language-math math-inline">u = \frac{1}{2}</code>; this comparison is a reading, not part of the statement. The approach curves of <a href="../../../../../en/meqou-geometry-and-mass/#prop:bipyramid-pachner-stiffening">the bipyramid proposition</a> may be read as Huygens's tautochronous cycloid gradient (<code class="language-math math-inline">s^2 = 8 R y</code>), along which the two excitations arrive isochronously at the basepoint <code class="language-math math-inline">(p_0, T_0)</code>; this is the classical tautochrone property of the cycloid, used here as a reading and not proved there. Around the approach, fold and rebound cycle the net hysteresis work is <code class="language-math math-inline">W_{\mathrm{in}} - W_{\mathrm{out}} = \Delta E_{\mathrm{fold}}</code>, which is the energy <code class="language-math math-inline">E_{\mathrm{emit}}</code> released when the fold relaxes. Together with <a href="../../../../../en/meqou-foundations/index.html#prop:electrical-collision-rewrite-bridge">elastic and saddle encounters</a>, this suggests four collision regimes: (i) sub-threshold elastic rebound (<code class="language-math math-inline">e^2 = 1</code>), (ii) threshold or saddle capture (<code class="language-math math-inline">e^2 = 0</code>), (iii) super-threshold folding followed by stiffened rebound (<code class="language-math math-inline">0 &#x3C; e_{\mathrm{fold}}^2 &#x3C; 1</code>, <code class="language-math math-inline">C_{\mathrm{eff}}(N_{\mathrm{fold}}) \ge C_{\mathrm{eff}}(N)</code>), and (iv) open-channel exhaustion (<code class="language-math math-inline">E_{\mathrm{out}} = 0</code>). The arithmetic of regimes (ii)–(iv) is items 1 and 2; which regime a given collision falls in is not decided by the proposition but by the model of this remark.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/high-energy-impact-folding-rebound-dynamic-reading.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/high-energy-impact-folding-rebound-dynamic-reading.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:high-energy-impact-folding-rebound-dynamic-reading</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Dynamic reading of the fold and rebound</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound</li><li>papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening</li><li>papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound</dd>
+<dt>tags</dt><dd><ul><li>rebound-force</li><li>restitution-staircase</li><li>collision</li></ul></dd>
+<dt>text</dt><dd>high-energy-impact-folding-rebound-dynamic-reading.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

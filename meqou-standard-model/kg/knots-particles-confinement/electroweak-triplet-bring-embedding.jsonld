@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-electroweak-triplet-bring-embedding",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electroweak-triplet-bring-embedding",
+  "kind": "proposition",
+  "title": "The even-twist triplet $T(2,4), T(2,6), T(2,8)$ has canonical Seifert genera $1, 2, 3 \\leq g(\\Sigma_4)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus",
+    "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content"
+  ],
+  "tags": [
+    "electroweak",
+    "torus-link",
+    "seifert-genus",
+    "bring-embedding",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.electroweak_triplet_bring_embedding",
+  "text": "electroweak-triplet-bring-embedding.md",
+  "leanSource": "electroweak-triplet-bring-embedding.lean",
+  "provenance": "authored"
+}

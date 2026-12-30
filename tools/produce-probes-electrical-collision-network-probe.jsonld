@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-electrical-collision-network-probe",
       "title": "Produce electrical-collision-network-probe.witness.json",
-      "description": "Run the computation `computations/probes/electrical_collision_network_probe.py`, which writes `computations/probes/electrical-collision-network-probe.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-numerics.ts`, `folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.ts`, `folio/quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/electrical_collision_network_probe.py`, which writes `computations/probes/electrical-collision-network-probe.witness.json`. Wired from 3 content block(s): `folio/meqou-standard-model/knots-particles-confinement/collision-augmented-dirichlet-numerics.ts`, `folio/meqou-standard-model/knots-particles-confinement/collision-augmented-dirichlet-separation.ts`, `folio/meqou-standard-model/knots-particles-confinement/collision-fusion-bond-gaps.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

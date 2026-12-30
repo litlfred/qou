@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-mtower-derivation-gap",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mtower-derivation-gap",
+  "kind": "remark",
+  "title": "Inputs the mass tower does not yet derive",
+  "uses": [
+    "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
+    "papers/meqou-standard-model/blocks/lem-ursell-pair-regrouping",
+    "papers/meqou-standard-model/blocks/prop-mtower-verma-origin",
+    "papers/meqou-standard-model/blocks/def-mass-tower-su-q2-valued",
+    "papers/meqou-standard-model/blocks/prop-mass-states-classification"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",
+  "tags": [
+    "mass-tower",
+    "open-problem"
+  ],
+  "text": "mtower-derivation-gap.md",
+  "provenance": "authored"
+}

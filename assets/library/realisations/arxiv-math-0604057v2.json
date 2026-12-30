@@ -62,10 +62,10 @@
       {
        "label": "rem:quantum-bloch-group-framework-connection",
        "title": "Quantum Bloch group: framework connection and the pre-archimedean refinement",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group-framework-connection.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/mass-endomorphism/quantum-bloch-group-framework-connection.ts",
        "how": "formalises",
-       "href": "en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection"
+       "href": "en/meqou-geometry-and-mass/#rem:quantum-bloch-group-framework-connection"
       }
      ]
     },
@@ -90,10 +90,10 @@
       {
        "label": "rem:quantum-bloch-group-framework-connection",
        "title": "Quantum Bloch group: framework connection and the pre-archimedean refinement",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group-framework-connection.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/mass-endomorphism/quantum-bloch-group-framework-connection.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection"
+       "href": "en/meqou-geometry-and-mass/#rem:quantum-bloch-group-framework-connection"
       }
      ]
     }
@@ -187,14 +187,14 @@
    "files": 2,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     }
    ]
   }

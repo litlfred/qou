@@ -22,5 +22,9 @@
     "Miller, Gerald A."
   ],
   "dcterms:issued": "2012",
+  "dcterms:isPartOf": "Proceedings of Science",
+  "bibo:volume": "LATTICE2012",
+  "bibo:pages": "136",
+  "bibo:doi": "10.22323/1.164.0136",
   "dcterms:identifier": "https://arxiv.org/abs/1210.7777"
 }

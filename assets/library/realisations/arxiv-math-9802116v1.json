@@ -4,42 +4,6 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
-   "claim": "arxiv-math-9802116v1#corollary:2.4",
-   "kind": "corollary",
-   "number": "2.4",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 109
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Corollary 2.4**, as an instance of Definition 2.3: `R_F[G]` is a `G`-graded\nquasialgebra for the coboundary of `F`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "2-7",
-   "section": "Preliminaries: General constructions",
-   "sectionFile": "sections/sec-001-2-preliminaries-general-constructions.md",
-   "block": "cor-sec-001-02",
-   "excerpt": {
-    "text": "kF G deﬁned as kG with a modiﬁed product x ·F y = xyF(x, y), ∀x, y ∈G is a coboudary G-graded quasialgebra. The degree of x ∈G is x, and F is any 2-cochain on G. Proof This is a special case of the twisting proposition. Here kG coacts on itself by β = ∆, i.e. the degree of x ∈G is x. We now twist kG to the dual quasi-Hopf algebra (kG, φ = ∂F). In the process, we also twist kG as a comodule algebra",
-    "truncated": true,
-    "layer": "L1"
-   }
-  },
-  {
    "claim": "arxiv-math-9802116v1#corollary:3.8",
    "kind": "corollary",
    "number": "3.8",
@@ -229,117 +193,11 @@
    }
   },
   {
-   "claim": "arxiv-math-9802116v1#lemma:3.4",
-   "kind": "lemma",
-   "number": "3.4",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "UnitCochain.braid_symm_of_coboundary",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean",
-      "line": 41
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Involution",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/UnitCochain.braid_symm_of_coboundary",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Lemma 3.4, second part.** If the braiding is the coboundary of a function\nwith square `1`, it is symmetric."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "UnitCochain.assoc_eq_inv_of_coboundary",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean",
-      "line": 49
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Involution",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/UnitCochain.assoc_eq_inv_of_coboundary",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Lemma 3.4, last part.** If the braiding is the coboundary of a function with\nsquare `1`, then `φ(x, y, z) = φ(z, y, x)⁻¹`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.exists_diag_involution_iff",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean",
-      "line": 144
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Involution",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.exists_diag_involution_iff",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Lemma 3.4, first part.** `R_F[G]` has an involution that is diagonal in the\nbasis `G` if and only if the braiding is the coboundary of some `s : G → Rˣ` with `s² = 1`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "7-15",
-   "section": "More about the quasi-algebras kFG",
-   "sectionFile": "sections/sec-002-3-more-about-the-quasi-algebras-kfg.md",
-   "block": "lem-sec-002-03",
-   "excerpt": {
-    "text": "kF G admits an involution which is diagonal in the basis G iﬀR = ∂s (a group coboundary) for some 1-cochain s : G →k∗with s2 = 1. In this case, one has R(x, y) = R(y, x) and φ(x, y, z) = φ(z, y, x)−1 for all x, y, z ∈G. Proof Consider the endomorphism σ of the vector space kF G of the form σ(x) = s(x)x, ∀x ∈G, extended linearly, for some function s : G →k. For an involution we need σ2 = id, s(1) =",
-    "truncated": true,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-9802116v1/lemma-3-4.png",
-    "page": 9,
-    "width": 1003,
-    "height": 642,
-    "truncated": false,
-    "context": [
-     5,
-     1
-    ],
-    "marked": true
-   }
-  },
-  {
    "claim": "arxiv-math-9802116v1#proposition:2.2",
    "kind": "proposition",
    "number": "2.2",
    "rung": "proved",
    "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "DualQuasiBialgebra.exists_twist",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 57
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 2.2.** Let `A` be an `H`-comodule quasialgebra and `F` a\n2-cochain on `H`. Then `A` with the product `a ·_F b = a₀ b₀ F(a₁, b₁)`, and with the same coaction and\nunit, is a comodule quasialgebra over the twist `H_F`."
-     },
-     "usedBy": []
-    },
     {
      "layer": "L3",
      "form": "lean",
@@ -356,6 +214,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 2.2**: the product `a₀ b₀ F(a₁, b₁)` makes `A` a comodule\nquasialgebra over the twist of `H` by `F`, with the same coaction and unit."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "DualQuasiBialgebra.exists_twist",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 57
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 2.2.** Let `A` be an `H`-comodule quasialgebra and `F` a\n2-cochain on `H`. Then `A` with the product `a ·_F b = a₀ b₀ F(a₁, b₁)`, and with the same coaction and\nunit, is a comodule quasialgebra over the twist `H_F`."
      },
      "usedBy": []
     }
@@ -507,79 +384,11 @@
    }
   },
   {
-   "claim": "arxiv-math-9802116v1#proposition:3.3",
-   "kind": "proposition",
-   "number": "3.3",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.alternative_iff_of_two",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Alternative.lean",
-      "line": 255
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Alternative",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Alternative/TwistedGroupAlgebra.alternative_iff_of_two",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 3.3.** If `2` is not a zero divisor, `R_F[G]` is alternative if\nand only if the two displayed relations between `φ` and `R` hold."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "7-15",
-   "section": "More about the quasi-algebras kFG",
-   "sectionFile": "sections/sec-002-3-more-about-the-quasi-algebras-kfg.md",
-   "block": "prop-sec-002-02",
-   "excerpt": {
-    "text": "kF G is an alternative algebra if and only if φ−1(y, x, z) + R(x, y)φ−1(x, y, z) = 1 + R(x, y) φ(x, y, z) + R(z, y)φ(x, z, y) = 1 + R(z, y) for all x, y, z ∈G. In this case, φ(x, x, y) = φ(x, y, y) = φ(x, y, x) = 1 for all x, y ∈G. Proof It is enough to consider the conditions of an alternative algebra on our basis elements, x, y, z ∈G, i.e. (x · y) · z −x · (y · z) + (y · x) · z −y · (x · z) = 0 ",
-    "truncated": true,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-9802116v1/proposition-3-3.png",
-    "page": 8,
-    "width": 1003,
-    "height": 637,
-    "truncated": false,
-    "context": [
-     5,
-     1
-    ],
-    "marked": true
-   }
-  },
-  {
    "claim": "arxiv-math-9802116v1#proposition:3.5",
    "kind": "proposition",
    "number": "3.5",
    "rung": "proved",
    "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.isStrongInvolution_diag_iff",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Involution.lean",
-      "line": 246
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.Involution",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.isStrongInvolution_diag_iff",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 3.5**, over any nonzero commutative ring and for any\ncommutative group. The diagonal map `x ↦ s(x) x` is a strong involution of `R_F[G]` if and only if\nevery element of `G` has square `1`, `s(1) = 1`, `s(x) = -1` for `x ≠ 1`, and `F` is\naltercommutative."
-     },
-     "usedBy": []
-    },
     {
      "layer": "L3",
      "form": "lean",
@@ -804,25 +613,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
-      "line": 425
-     },
-     "package": "qou",
-     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
-     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/TwistedGroupAlgebra.exists_cayleyDickson_equiv",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.1.** Let `F` be a cochain on a commutative monoid `G`, let\n`s : G → Rˣ` with `s(1) = 1`, and let `α` be a unit. The doubled cochain `F̄` on `G × ℤ/2` has the four\nvalues below, and `R_F̄[G × ℤ/2]` is the Cayley–Dickson algebra of `R_F[G]` for `σ(x) = s(x) x` and `α`:\n`x ↦ (x, 0)` and `νx ↦ (0, x)` is an isomorphism of `R`-algebras, and it carries `x ↦ s̄(x) x` to the\nCayley–Dickson conjugation. The hypothesis of the paper that `σ` is a strong involution is not needed."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
      "keyword": "def",
      "status": "stated",
@@ -836,6 +626,25 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.1.** The twisted group algebra of the doubled cochain `F̄` on\n`G × ℤ/2` is the Cayley–Dickson algebra of `R_F[G]` with respect to `σ(x) = s(x) x` and `α`. The\nstatement needs only `s(1) = 1`, not that `σ` is an involution."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/AlbuquerqueMajid.lean",
+      "line": 425
+     },
+     "package": "qou",
+     "module": "MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid",
+     "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/TwistedGroupAlgebra.exists_cayleyDickson_equiv",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.1.** Let `F` be a cochain on a commutative monoid `G`, let\n`s : G → Rˣ` with `s(1) = 1`, and let `α` be a unit. The doubled cochain `F̄` on `G × ℤ/2` has the four\nvalues below, and `R_F̄[G × ℤ/2]` is the Cayley–Dickson algebra of `R_F[G]` for `σ(x) = s(x) x` and `α`:\n`x ↦ (x, 0)` and `νx ↦ (0, x)` is an isomorphism of `R`-algebras, and it carries `x ↦ s̄(x) x` to the\nCayley–Dickson conjugation. The hypothesis of the paper that `σ` is a strong involution is not needed."
      },
      "usedBy": []
     }
@@ -918,6 +727,25 @@
    "number": "4.4",
    "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
+      "line": 193
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
+     "description": {
+      "layer": "L2",
+      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
+     },
+     "usedBy": []
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -1010,25 +838,6 @@
      "description": {
       "layer": "L2",
       "text": "**Albuquerque–Majid, Proposition 4.4.** The `2ⁿ⁺¹`-onions are the Cayley–Dickson algebra, with\n`α = -1`, of the `2ⁿ`-onions with their conjugation `x ↦ F(x, x) x`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/OnionsLow.lean",
-      "line": 193
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.OnionsLow",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 4.4 (ii).** The algebra for `n = 2` is the quaternion algebra\n`ℍ[R]`, over any commutative ring: the basis elements `(0,0), (1,0), (0,1), (1,1)` are\n`1, i, j, -k`."
      },
      "usedBy": []
     }
@@ -1724,74 +1533,6 @@
     ],
     "marked": true
    }
-  },
-  {
-   "claim": "arxiv-math-9802116v1#proposition:7.3",
-   "kind": "proposition",
-   "number": "7.3",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QuasiMatrix.isGradedQuasialgebra",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 337
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/QuasiMatrix.isGradedQuasialgebra",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 7.3** (and the algebra of Proposition 7.2 in a basis): the\narrays, with the product twisted by `φ`, form a `G`-graded quasialgebra."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QuasiAction.equivRep",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 547
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/QuasiAction.equivRep",
-     "description": {
-      "layer": "L2",
-      "text": "**Albuquerque–Majid, Proposition 7.3** (and the last clause of Proposition 7.2): the actions of a\n`G`-graded quasialgebra on the free module with basis in degrees `|i|` correspond bijectively to its\ndegree-preserving algebra maps into the arrays with the product twisted by `φ`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "30-33",
-   "section": "Quasiassociative linear algebra",
-   "sectionFile": "sections/sec-008-7-quasiassociative-linear-algebra.md",
-   "block": "prop-sec-008-02",
-   "excerpt": {
-    "text": "Let |i| ∈G for i = 1, · · · , n be a choice of grading function. Then the usual n × n matrices Mn with the new product (α · β)ij = X k αikβkj φ(|i|, |k|−1, |k||j|−1) φ(|k|−1, |k|, |j|−1) , ∀α, β ∈Mn form a G-graded quasialgebra Mn,φ, where |Eij| = |i||j|−1 ∈G is the degree of the usual basis element of Mn. An action of a G-graded quasialgebra in the n-dimensional vector space with grading |i| is e",
-    "truncated": true,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-math-9802116v1/proposition-7-3.png",
-    "page": 32,
-    "width": 1003,
-    "height": 615,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
-   }
   }
  ],
  "overview": {
@@ -1805,29 +1546,36 @@
     "block": "prop-sec-001-01",
     "lean": [
      {
-      "name": "DualQuasiBialgebra.exists_twist",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist"
-     },
-     {
       "name": "DualQuasiBialgebra.ComoduleQuasialgebra.twist",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.ComoduleAlgebra/DualQuasiBialgebra.ComoduleQuasialgebra.twist"
+     },
+     {
+      "name": "DualQuasiBialgebra.exists_twist",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/DualQuasiBialgebra.exists_twist"
      }
     ]
    },
    {
     "claim": "arxiv-math-9802116v1#corollary:2.4",
     "kind": "corollary",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "2.4",
     "pages": "2-7",
     "block": "cor-sec-001-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.isGradedQuasialgebra",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/TwistedGroupAlgebra.isGradedQuasialgebra"
+      "name": "mul_assoc_of_homogeneous",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "IsHomogeneous.mul",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "assoc_cocycle",
+      "status": "unconfirmed"
      }
     ]
    },
@@ -1874,40 +1622,44 @@
    {
     "claim": "arxiv-math-9802116v1#proposition:3.3",
     "kind": "proposition",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "3.3",
     "pages": "7-15",
     "block": "prop-sec-002-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.alternative_iff_of_two",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Alternative/TwistedGroupAlgebra.alternative_iff_of_two"
+      "name": "alternative_iff_of_two",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "alternative_iff",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "assoc_eq_one_of_alternative",
+      "status": "unconfirmed"
      }
     ]
    },
    {
     "claim": "arxiv-math-9802116v1#lemma:3.4",
     "kind": "lemma",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "3.4",
     "pages": "7-15",
     "block": "lem-sec-002-03",
     "lean": [
      {
-      "name": "UnitCochain.braid_symm_of_coboundary",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/UnitCochain.braid_symm_of_coboundary"
+      "name": "exists_diag_involution_iff",
+      "status": "unconfirmed"
      },
      {
-      "name": "UnitCochain.assoc_eq_inv_of_coboundary",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/UnitCochain.assoc_eq_inv_of_coboundary"
+      "name": "braid_symm_of_coboundary",
+      "status": "unconfirmed"
      },
      {
-      "name": "TwistedGroupAlgebra.exists_diag_involution_iff",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.exists_diag_involution_iff"
+      "name": "assoc_eq_inv_of_coboundary",
+      "status": "unconfirmed"
      }
     ]
    },
@@ -1919,11 +1671,6 @@
     "pages": "7-15",
     "block": "prop-sec-002-04",
     "lean": [
-     {
-      "name": "TwistedGroupAlgebra.isStrongInvolution_diag_iff",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Involution/TwistedGroupAlgebra.isStrongInvolution_diag_iff"
-     },
      {
       "name": "TwistedGroupAlgebra.exists_mulEquiv_of_isStrongInvolution",
       "status": "proved",
@@ -2010,14 +1757,14 @@
     "block": "prop-sec-003-02",
     "lean": [
      {
-      "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/TwistedGroupAlgebra.exists_cayleyDickson_equiv"
-     },
-     {
       "name": "TwistedGroupAlgebra.twistedDoubleEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra/TwistedGroupAlgebra.twistedDoubleEquiv"
+     },
+     {
+      "name": "TwistedGroupAlgebra.exists_cayleyDickson_equiv",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid/TwistedGroupAlgebra.exists_cayleyDickson_equiv"
      }
     ]
    },
@@ -2060,6 +1807,11 @@
     "block": "prop-sec-003-05",
     "lean": [
      {
+      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
+     },
+     {
       "name": "UnitCochain.onionExp_one",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/UnitCochain.onionExp_one"
@@ -2083,11 +1835,6 @@
       "name": "TwistedGroupAlgebra.onionEquiv",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.Onions/TwistedGroupAlgebra.onionEquiv"
-     },
-     {
-      "name": "TwistedGroupAlgebra.onionTwoEquivQuaternion",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.OnionsLow/TwistedGroupAlgebra.onionTwoEquivQuaternion"
      }
     ]
    },
@@ -2350,27 +2097,29 @@
    {
     "claim": "arxiv-math-9802116v1#proposition:7.3",
     "kind": "proposition",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "7.3",
     "pages": "30-33",
     "block": "prop-sec-008-02",
     "lean": [
      {
-      "name": "QuasiMatrix.isGradedQuasialgebra",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/QuasiMatrix.isGradedQuasialgebra"
+      "name": "equivRep",
+      "status": "unconfirmed"
      },
      {
-      "name": "QuasiAction.equivRep",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedGroupAlgebra.QuasiMatrix/QuasiAction.equivRep"
+      "name": "isGradedQuasialgebra",
+      "status": "unconfirmed"
+     },
+     {
+      "name": "regular_toRep_injective",
+      "status": "unconfirmed"
      }
     ]
    }
   ],
   "tally": {
-   "proved": 28,
-   "ingest-linked": 1,
+   "proved": 24,
+   "ingest-linked": 5,
    "none": 1
   },
   "notListed": {},

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:axiom-independence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-axiom-independence",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:axiom-independence",
+  "kind": "remark",
+  "title": "Independence of the QU axioms",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/prop-categorical-time-calculus",
+    "papers/meqou-foundations/blocks/rem-haar-integral-hypotheses"
+  ],
+  "foreshadows": [
+    "papers/meqou-foundations/blocks/prop-strands-determine-aether",
+    "papers/meqou-foundations/blocks/prop-quantum-universe-exists",
+    "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
+  "cites": [
+    "references/woronowicz1988"
+  ],
+  "tags": [
+    "axiom-independence",
+    "pedagogy"
+  ],
+  "text": "axiom-independence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/rem-axiom-independence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:axiom-independence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/rem-axiom-independence</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#rem:axiom-independence">en/meqou-foundations/#rem:axiom-independence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 3.109</span> <strong>Independence of the QU axioms.</strong> What does each axiom of a <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-universe">quantum universe</a> add? Time is a choice of structure. The frame is a construction: the category determines it, if it exists. An integral is not part of a quantum universe, and asking for one is a restriction.</p>
+<p><strong>Time is a choice.</strong> A braiding need not determine its time operator. On modules graded by <code class="language-math math-inline">\mathbb{Z}/2</code>, with the flip as braiding, the identity and the sign <code class="language-math math-inline">(-1)^{\deg}</code> are both time operators. <a href="../../../../../en/meqou-foundations/#prop:categorical-time-calculus">Two time operators</a> for one braiding differ by an automorphism of the identity functor that respects tensor products.</p>
+<p><strong>The frame is not a choice.</strong> A category has at most one universal frame, up to <a href="../../../../../en/meqou-foundations/#prop:strands-determine-aether">exactly one isomorphism</a>. Without universality anything goes: every Hopf object allows the trivial frame <code class="language-math math-inline">\delta_X = \eta \otimes \mathrm{id}_X</code>, which sees nothing. It is a <a class="refterm" href="../../../../../en/meqou-foundations/#term-chosen-frame">chosen frame</a>. For example, on the category of <code class="language-math math-inline">R</code>-modules the group algebra <code class="language-math math-inline">R[G]</code> with the trivial frame is a quantum universe with a chosen frame, but the universal frame of this category is <code class="language-math math-inline">A = R</code>. The group algebra of an abelian group becomes universal when the modules are <a href="../../../../../en/meqou-foundations/#prop:quantum-universe-exists">graded by the group</a>.</p>
+<p><strong>An antiparticle may keep a different time.</strong> Take the modules graded by <code class="language-math math-inline">\mathbb{Z}</code>, with the flip, and a unit <code class="language-math math-inline">u</code> of <code class="language-math math-inline">R</code>. Then <code class="language-math math-inline">T = u^{\deg}</code> is a time operator, since it is multiplicative on tensor products and the flip has <code class="language-math math-inline">M_{X,Y} = \mathrm{id}</code>. The module <code class="language-math math-inline">R</code> in degree <code class="language-math math-inline">1</code> has the dual <code class="language-math math-inline">R</code> in degree <code class="language-math math-inline">-1</code>, on which time acts by <code class="language-math math-inline">u^{-1}</code>. So particle and antiparticle keep the same time exactly if <code class="language-math math-inline">u^2 = 1</code>. The axioms of a quantum universe allow every <code class="language-math math-inline">u</code>. That an antiparticle keeps the time of its particle is part of <a href="../../../../../en/meqou-foundations/#def:quantum-observable-universe">axiom W0</a>.</p>
+<p><strong>An integral is a restriction.</strong> Let <code class="language-math math-inline">A = \mathbb{Q}[x]</code> with <code class="language-math math-inline">\Delta x = x \otimes 1 + 1 \otimes x</code>, and let <code class="language-math math-inline">\mathbf{C}</code> be the category of its comodules, with the flip and <code class="language-math math-inline">T = \mathrm{id}</code>. Axiom Time holds, and <code class="language-math math-inline">A</code>, with the coaction <code class="language-math math-inline">a \mapsto a \otimes 1</code>, is the universal frame, by the argument that proves this <a href="../../../../../en/meqou-foundations/#prop:oq-su2-universal-frame">for <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code></a>. An invariant <code class="language-math math-inline">\int</code> satisfies <code class="language-math math-inline">x \int 1 + \int x = \int x</code>, so <code class="language-math math-inline">\int 1 = 0</code>. In the same way the coefficient of <code class="language-math math-inline">x</code> in the rule for <code class="language-math math-inline">x^{n+1}</code> says <code class="language-math math-inline">(n+1) \int x^n = 0</code>, so the only invariant map is <code class="language-math math-inline">0</code>. When a non-zero integral exists is the subject of <a href="../../../../../en/meqou-foundations/#rem:haar-integral-hypotheses">a separate remark</a>.</p>
+<p><strong>The exchange rule comes from the frame.</strong> Let <code class="language-math math-inline">A = \mathcal{O}_q(\mathrm{SU}(2))</code> with its ordinary product, in vector spaces over <code class="language-math math-inline">\mathbb{Q}(s)</code>, <code class="language-math math-inline">q = s^2</code>, with the flip and <code class="language-math math-inline">T = \mathrm{id}</code>. It has an invariant integral with <code class="language-math math-inline">\int 1 = 1</code>. The exchange rule would say <code class="language-math math-inline">\int ab = \int ba</code>, and this fails: the Haar functional is only a twisted trace, <code class="language-math math-inline">\int ab = \int b\, \nu(a)</code> with the Nakayama automorphism <code class="language-math math-inline">\nu \neq \mathrm{id}</code> <span class="cite" data-keys="woronowicz1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/woronowicz1988/">Woronowicz 1988</a>]</span>. The same coalgebra with the braided product is the <a href="../../../../../en/meqou-foundations/#prop:oq-su2-universal-frame">universal frame of its own category of comodules</a>, with its own time, and there the rule holds. So the failure is not in the integral. It comes from an aether that is not made of the strands of its category.</p>
+<p><strong>What is not implied.</strong> The axioms do not make <code class="language-math math-inline">A</code> semisimple. Block decompositions are a separate hypothesis wherever they are used.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/axiom-independence.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/axiom-independence.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:axiom-independence</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Independence of the QU axioms</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-universe</li><li>papers/meqou-foundations/blocks/prop-categorical-time-calculus</li><li>papers/meqou-foundations/blocks/rem-haar-integral-hypotheses</li></ul></dd>
+<dt>foreshadows</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-strands-determine-aether</li><li>papers/meqou-foundations/blocks/prop-quantum-universe-exists</li><li>papers/meqou-foundations/blocks/prop-oq-su2-universal-frame</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-foundations/blocks/def-quantum-universe</dd>
+<dt>cites</dt><dd>references/woronowicz1988</dd>
+<dt>tags</dt><dd><ul><li>axiom-independence</li><li>pedagogy</li></ul></dd>
+<dt>text</dt><dd>axiom-independence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

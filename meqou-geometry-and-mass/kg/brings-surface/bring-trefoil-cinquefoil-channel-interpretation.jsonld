@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-bring-trefoil-cinquefoil-channel-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-trefoil-cinquefoil-channel-interpretation",
+  "kind": "remark",
+  "title": "The chiral channel and the Bring constant $1/\\sqrt5$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-trefoil-cinquefoil-channel",
+    "papers/meqou-geometry-and-mass/blocks/lem-quintic-gauss-sum-sqrt5",
+    "papers/meqou-geometry-and-mass/blocks/rem-color-tube-cubic",
+    "papers/meqou-geometry-and-mass/blocks/def-hyperelliptic-quintic",
+    "papers/meqou-foundations/blocks/prop-lagrange-resolvent-transform",
+    "papers/meqou-geometry-and-mass/blocks/prop-x5-z5-automorphism"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-bring-trefoil-cinquefoil-channel",
+  "cites": [
+    "references/washington1997"
+  ],
+  "tags": [
+    "brings-surface",
+    "trefoil",
+    "cinquefoil",
+    "chirality",
+    "sqrt5"
+  ],
+  "text": "bring-trefoil-cinquefoil-channel-interpretation.md",
+  "provenance": "authored"
+}

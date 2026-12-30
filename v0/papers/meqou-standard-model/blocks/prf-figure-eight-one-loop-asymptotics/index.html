@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:figure-eight-one-loop-asymptotics</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-figure-eight-one-loop-asymptotics",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-one-loop-asymptotics",
+  "kind": "proof",
+  "title": "Proof that the leading constant of the figure-eight Kashaev invariant is $(2|\\tau|)^{-1/2}$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-figure-eight-one-loop-asymptotics"
+  ],
+  "text": "figure-eight-one-loop-asymptotics-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-figure-eight-one-loop-asymptotics/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:figure-eight-one-loop-asymptotics</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-figure-eight-one-loop-asymptotics</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:figure-eight-one-loop-asymptotics">en/meqou-standard-model/#prf:figure-eight-one-loop-asymptotics</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (cited)</span> <strong>that the leading constant of the figure-eight Kashaev invariant is <code class="language-math math-inline">(2|\tau|)^{-1/2}</code>.</strong> The left side of item 3 is a sum over <code class="language-math math-inline">N</code>-th roots of unity, and <code class="language-math math-inline">\tau</code> comes from gluing tetrahedra. They meet in one number, the second derivative at the saddle. On the side of the sum it is the width of a Gaussian. On the side of the triangulation it is a determinant.</p>
+<p><strong>The two-tetrahedron value.</strong> Take <code class="language-math math-inline">\mathcal{T}_0</code> with one edge equation and the meridian equation. With both shapes equal to <code class="language-math math-inline">w</code> the matrix is <code class="language-math math-inline">2 \times 2</code>. With the flattening <code class="language-math math-inline">(-2, -2, 5)</code> on each tetrahedron the quotient reduces, by <code class="language-math math-inline">w^2 = w - 1</code> and <code class="language-math math-inline">w^6 = 1</code>, to <code class="language-math math-inline">2\tau = 1 - 2w</code>. Its square is <code class="language-math math-inline">1 - 4w + 4w^2 = -3</code>.</p>
+<p><strong>Every triangulation.</strong> A 2–3 move or a 0–2 move changes the matrix by row and column operations and by pivots that are units, and the flattening monomial changes by the same units. So <code class="language-math math-inline">\tau</code> does not change, up to sign <span class="cite" data-keys="garoufalidis-yoon-2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-yoon-2024/">Garoufalidis and Yoon 2024</a>]</span>. Another choice of the omitted edge, of the quad types or of the flattening multiplies <code class="language-math math-inline">\tau</code> by an element with square <code class="language-math math-inline">1</code> <span class="cite" data-keys="dimofte-garoufalidis-2013">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dimofte-garoufalidis-2013/">Dimofte and Garoufalidis 2013</a>]</span>. Hence <code class="language-math math-inline">4\tau^2 = -3</code> along the whole chain, which is item 1.</p>
+<p><strong>Item 2.</strong> Absolute values in item 1 give <code class="language-math math-inline">|\tau|^2 = 3/4</code>, so <code class="language-math math-inline">|\tau| = \sqrt3/2</code>. On the other side, <code class="language-math math-inline">\sin\theta^\ast = \tfrac12</code> and <code class="language-math math-inline">\cos\theta^\ast = -\sqrt3/2</code>, so <code class="language-math math-inline">|\cot\theta^\ast| = \sqrt3</code>.</p>
+<p><strong>Item 3.</strong> The logarithm of the <code class="language-math math-inline">k</code>-th summand is <code class="language-math math-inline">2\sum_{j \le k} \log(2\sin(j\pi/N))</code>. By Euler–Maclaurin summation, for <code class="language-math math-inline">k</code> near <code class="language-math math-inline">5N/6</code> the summand is</p>
+<pre><code class="language-math math-display">  N\,(2\sin\theta^\ast)\, e^{N\operatorname{Vol}(4_1)/2\pi}\, e^{-\pi|\cot\theta^\ast|\,(k - 5N/6)^2/N}</code></pre>
+<p>up to a factor that tends to <code class="language-math math-inline">1</code>. The factor <code class="language-math math-inline">2\sin\theta^\ast</code> is <code class="language-math math-inline">1</code>, because this is the condition for the maximum. The Gaussian sums over <code class="language-math math-inline">k</code> to <code class="language-math math-inline">\sqrt{N/|\cot\theta^\ast|}</code> with an exponentially small relative error, by the theta identity. The terms far from the maximum do not contribute to the limit. So</p>
+<pre><code class="language-math math-display">  \langle 4_1\rangle_N \sim |\cot\theta^\ast|^{-1/2}\, N^{3/2}\, e^{N\operatorname{Vol}(4_1)/2\pi},</code></pre>
+<p>and by item 2 the constant <code class="language-math math-inline">|\cot\theta^\ast|^{-1/2} = 3^{-1/4}</code> is <code class="language-math math-inline">(2|\tau|)^{-1/2}</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/figure-eight-one-loop-asymptotics-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/figure-eight-one-loop-asymptotics-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:figure-eight-one-loop-asymptotics</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the leading constant of the figure-eight Kashaev invariant is $(2|\tau|)^{-1/2}$</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-figure-eight-one-loop-asymptotics</dd>
+<dt>text</dt><dd>figure-eight-one-loop-asymptotics-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

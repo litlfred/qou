@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "appendix-surreals",
  "hashes": {
-  "ar": "838f6ee84af3efb9",
-  "es": "e486a1ae3e73cca7",
-  "fr": "0a34af16ff2a5e05",
-  "ru": "4ff3272b38d310f7",
-  "zh": "5690dbeccafc2295"
+  "ar": "8993ab0cd8270555",
+  "es": "813d38e388dca125",
+  "fr": "7cc84b5ba0dab4b6",
+  "ru": "f0bab2cc24bdf4a2",
+  "zh": "6cadd64bb0f201ca"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
    "hash": "2d959a148b79e5fd",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "Motivation, scope, and survival across the lift",
    "hash": "6fc67d7b4f62a365",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "Transcendental accounting and discharge",
    "hash": "ec3a7b5192eaf4f4",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -137,7 +137,7 @@
    "msgid": "Theorem-level rows of the depth correspondence",
    "hash": "8272fdc3189c653d",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -177,7 +177,7 @@
    "msgid": "Status of the depth correspondence",
    "hash": "b57f1c2aeedc7feb",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -217,7 +217,7 @@
    "msgid": "Surreal construction as a grading",
    "hash": "63a0f52014c8071a",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +257,7 @@
    "msgid": "Standard-part replaces classical limits",
    "hash": "0c2bd1bea20ea445",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -297,7 +297,7 @@
    "msgid": "Saddle cut separation, torsion denominators, and divided-power Borel recurrences",
    "hash": "0799b98e8f1158c9",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -337,7 +337,7 @@
    "msgid": "Conway normal form and asymptotic notation",
    "hash": "6b7581bba63f415a",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -377,7 +377,7 @@
    "msgid": "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities",
    "hash": "27a755e225657d86",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -417,7 +417,7 @@
    "msgid": "Conjectural reformulations",
    "hash": "ebd712e6b4029f86",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -457,7 +457,7 @@
    "msgid": "Surreal rate calculus and the squeeze inequality",
    "hash": "e255ae16f359d106",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -497,7 +497,7 @@
    "msgid": "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
    "hash": "7c87daf4f966df7b",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -537,7 +537,7 @@
    "msgid": "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$",
    "hash": "4ddf336861f32b31",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -577,7 +577,7 @@
    "msgid": "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions",
    "hash": "23f6b11e49a79012",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -617,7 +617,7 @@
    "msgid": "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook",
    "hash": "70fce3e345be899f",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -657,7 +657,7 @@
    "msgid": "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
    "hash": "cf1774e85ec6f130",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
@@ -697,7 +697,7 @@
    "msgid": "Notes et remarques: birthday grading and the surreal blow-up",
    "hash": "06bda445d5e867e9",
    "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+    "folio/meqou-annexes/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {

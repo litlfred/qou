@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:baryon-product-from-alt</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-baryon-product-from-alt",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:baryon-product-from-alt",
+  "kind": "proof",
+  "title": "The Vandermonde of the colour-sheet velocities",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-baryon-product-from-alt",
+    "papers/meqou-geometry-and-mass/blocks/rem-color-tube-cubic"
+  ],
+  "text": "baryon-product-from-alt-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prf-baryon-product-from-alt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:baryon-product-from-alt</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prf-baryon-product-from-alt</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prf:baryon-product-from-alt">en/meqou-empirics/#prf:baryon-product-from-alt</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>The Vandermonde of the colour-sheet velocities.</strong> <strong>(1) Sign type.</strong> Every permutation multiplies <code class="language-math math-inline">V</code> by its sign, so every product <code class="language-math math-inline">V g</code> with <code class="language-math math-inline">g</code> symmetric is of sign type. Conversely, let <code class="language-math math-inline">f</code> be of sign type and exchange <code class="language-math math-inline">x_i</code> and <code class="language-math math-inline">x_j</code>. This turns <code class="language-math math-inline">f</code> into <code class="language-math math-inline">-f</code>. After setting <code class="language-math math-inline">x_i = x_j</code> the exchange does nothing, so the restricted polynomial equals its own negative and is <code class="language-math math-inline">0</code>. Hence <code class="language-math math-inline">x_j - x_i</code> divides <code class="language-math math-inline">f</code>. The three differences are primes of <code class="language-math math-inline">R[x_1, x_2, x_3]</code>, and none divides another, so their product <code class="language-math math-inline">V</code> divides <code class="language-math math-inline">f</code>. Write <code class="language-math math-inline">f = V g</code>. A permutation <code class="language-math math-inline">\sigma</code> multiplies both <code class="language-math math-inline">f</code> and <code class="language-math math-inline">V</code> by <code class="language-math math-inline">\mathrm{sgn}(\sigma)</code>, and cancelling these factors gives <code class="language-math math-inline">\sigma g = g</code>.</p>
+<p><strong>(2) Formula.</strong> The cubic becomes symmetric in the coordinate <code class="language-math math-inline">x = \mathbf{c} + z</code>. There it reads</p>
+<pre><code class="language-math math-display">  F(z, x) = x^3 + (z+1)x^2 + (z^2+z+1)x + (z^3+z^2+z+1),</code></pre>
+<p>the sum of all monomials <code class="language-math math-inline">x^i z^j</code> with <code class="language-math math-inline">i + j \leq 3</code>. Adding <code class="language-math math-inline">z</code> to all roots, or <code class="language-math math-inline">1</code> to all velocities, does not change their differences, so one may compute with the roots <code class="language-math math-inline">a, b, c</code> of <code class="language-math math-inline">F</code>.</p>
+<p>Differentiating <code class="language-math math-inline">F(z, a) = 0</code> gives <code class="language-math math-inline">F_x(z,a)\, \delta a = -F_z(z,a)</code>, and in the same way for <code class="language-math math-inline">b</code> and <code class="language-math math-inline">c</code>. Multiplying the difference of two velocities by both derivatives gives</p>
+<pre><code class="language-math math-display">  F_x(z,a)\, F_x(z,b)\, (\delta b - \delta a) \;=\; F_z(z,a) F_x(z,b) - F_z(z,b) F_x(z,a).</code></pre>
+<p>The right side vanishes for <code class="language-math math-inline">a = b</code>, so it is <code class="language-math math-inline">(b - a)\, Q(z, a, b)</code> with a polynomial <code class="language-math math-inline">Q</code>, symmetric in <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>. Carrying out the division gives</p>
+<pre><code class="language-math math-display">  Q(z,a,b) = (4z+1)\,ab + (8z^2+5z+2)(a+b) + 4z^3+7z^2+3z+1 .</code></pre>
+<p>Now multiply the three equations for the three pairs of roots. On the left each derivative <code class="language-math math-inline">F_x</code> occurs twice, so</p>
+<pre><code class="language-math math-display">  \bigl(F_x(z,a) F_x(z,b) F_x(z,c)\bigr)^2\, \lambda_{\mathrm{baryon}} \;=\; Q(z,a,b)\, Q(z,a,c)\, Q(z,b,c)\; V(a,b,c).</code></pre>
+<p>The two products are symmetric in the roots, so they are polynomials in the coefficients of <code class="language-math math-inline">F</code>, that is, in <code class="language-math math-inline">z</code>. Reducing them with the relations between roots and coefficients gives <code class="language-math math-inline">F_x(z,a) F_x(z,b) F_x(z,c) = E(z)</code> and <code class="language-math math-inline">Q(z,a,b)\, Q(z,a,c)\, Q(z,b,c) = s(z)</code>, which is the formula. The same reduction gives <code class="language-math math-inline">V(a,b,c)^2 = -E(z)</code>. No step divides, so the formula holds in every commutative ring.</p>
+<p><strong>(3) The Galois group.</strong> A subgroup of <code class="language-math math-inline">\mathrm{S}_3</code> whose order is divisible by <code class="language-math math-inline">2</code> and by <code class="language-math math-inline">3</code> is all of <code class="language-math math-inline">\mathrm{S}_3</code>. One shows that <code class="language-math math-inline">3</code> divides the order because the cubic is irreducible, and that <code class="language-math math-inline">2</code> divides it because the discriminant is not a square.</p>
+<p><em>The cubic is irreducible.</em> A cubic that factors has a root, so it is enough to show that <code class="language-math math-inline">F(z, x)</code> has no root <code class="language-math math-inline">x</code> in <code class="language-math math-inline">K(z)</code>. The ring <code class="language-math math-inline">K[z]</code> has unique factorisation, so it is integrally closed. As <code class="language-math math-inline">F</code> is monic in <code class="language-math math-inline">x</code> with coefficients in <code class="language-math math-inline">K[z]</code>, such a root is therefore a polynomial <code class="language-math math-inline">x(z)</code>. If its degree were <code class="language-math math-inline">d \geq 2</code>, the term <code class="language-math math-inline">x^3</code> of degree <code class="language-math math-inline">3d</code> could not cancel, since the other terms have degree at most <code class="language-math math-inline">2d + 1</code>. So <code class="language-math math-inline">x = \alpha z + \beta</code>, and the curve <code class="language-math math-inline">F = 0</code> contains a line. Setting each coefficient of <code class="language-math math-inline">F(z, \alpha z + \beta)</code> equal to zero gives</p>
+<pre><code class="language-math math-display">  \alpha^3 + \alpha^2 + \alpha + 1 = 0, \qquad
+  3\alpha^2\beta + \alpha^2 + 2\alpha\beta + \alpha + \beta + 1 = 0,</code></pre>
+<p>and the same two equations with <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code> exchanged. A combination of the four left sides with coefficients in <code class="language-math math-inline">\mathbb{Z}[\alpha, \beta]</code> equals <code class="language-math math-inline">5</code>, so they have no common solution. Hence the cubic is irreducible, and <code class="language-math math-inline">3</code> divides the order of its Galois group.</p>
+<p><em>The discriminant is not a square.</em> If <code class="language-math math-inline">-E = r^2</code> with <code class="language-math math-inline">r \in K(z)</code>, then <code class="language-math math-inline">r</code> is integral over <code class="language-math math-inline">K[z]</code>, hence a polynomial. It divides <code class="language-math math-inline">E</code> and also the derivative <code class="language-math math-inline">E' = -2 r r'</code>. But <code class="language-math math-inline">u E + v E' = 8000</code> with</p>
+<pre><code class="language-math math-display">  u = -9888z^4 - 9288z^3 + 2092z^2 + 2182z + 2342, \qquad
+  v = 1648z^5 + 1960z^4 + 725z^3 + 1310z^2 - 215z - 1228 .</code></pre>
+<p>So <code class="language-math math-inline">r</code> divides a nonzero constant and is itself constant, which contradicts the degree <code class="language-math math-inline">6</code> of <code class="language-math math-inline">E</code>.</p>
+<p>Finally, a field automorphism sends <code class="language-math math-inline">V(a,b,c)</code> to a square root of the same element <code class="language-math math-inline">-E</code>, that is, to <code class="language-math math-inline">\pm V(a,b,c)</code>. If all automorphisms fixed <code class="language-math math-inline">V(a,b,c)</code>, it would lie in <code class="language-math math-inline">K(z)</code> and <code class="language-math math-inline">-E</code> would be a square there. So some automorphism changes the sign of <code class="language-math math-inline">V(a,b,c) \neq 0</code>. Its odd powers change the sign too, so its order is even, and <code class="language-math math-inline">2</code> divides the order of the group.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/baryon-product-from-alt-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/baryon-product-from-alt-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:baryon-product-from-alt</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>The Vandermonde of the colour-sheet velocities</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-empirics/blocks/prop-baryon-product-from-alt</li><li>papers/meqou-geometry-and-mass/blocks/rem-color-tube-cubic</li></ul></dd>
+<dt>text</dt><dd>baryon-product-from-alt-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

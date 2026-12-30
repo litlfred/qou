@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac",
+      "description": "The block-qa judgements recorded for block folio/meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac (folio/meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

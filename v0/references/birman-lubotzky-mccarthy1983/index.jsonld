@@ -26,5 +26,6 @@
   "bibo:volume": "50",
   "bibo:issue": "4",
   "bibo:pages": "1107-1120",
-  "bibo:doi": "10.1215/S0012-7094-83-05046-9"
+  "bibo:doi": "10.1215/S0012-7094-83-05046-9",
+  "dcterms:identifier": "https://doi.org/10.1215/S0012-7094-83-05046-9"
 }

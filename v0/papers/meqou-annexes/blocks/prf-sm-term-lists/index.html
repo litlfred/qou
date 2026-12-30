@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:sm-term-lists</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-sm-term-lists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-term-lists",
+  "kind": "proof",
+  "title": "Proof of the lists of terms",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-term-lists",
+    "papers/meqou-annexes/blocks/prop-sm-many-body-terms",
+    "papers/meqou-annexes/blocks/prop-sm-grid-terms"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermLists.term_lists",
+  "leanVerified": true,
+  "text": "sm-term-lists-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prf-sm-term-lists/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:sm-term-lists</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prf-sm-term-lists</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:sm-term-lists">en/meqou-annexes/#prf:sm-term-lists</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the lists of terms.</strong> Items 2 to 5 come from one fact: the terms of a quantity are fixed by the quantity, through <code class="language-math math-inline">\varphi_O(T) = \sum_{U \subseteq T} (-1)^{|T \setminus U|} O(U)</code>. When <code class="language-math math-inline">O</code> does not notice some site of <code class="language-math math-inline">T</code>, the subsets with and without that site cancel in pairs, and the term is zero. Each of these items finds the clusters where this cannot happen. Items 1 and 7 are finite checks on the grid, and item 6 pairs each state with its antiparticle.</p>
+<p><em>Item 1.</em> The grid has six matter positions, so there are finitely many pairs. The conditions on colour, on the weak doublet and on hypercharge are checked for each pair. For example, <code class="language-math math-inline">(1,1)</code> has hypercharge <code class="language-math math-inline">\tfrac16</code> and pairs in colour only with the level two on <code class="language-math math-inline">W</code>. There <code class="language-math math-inline">(2,0)</code> gives <code class="language-math math-inline">\tfrac16 - \tfrac23 = -\tfrac12</code> and <code class="language-math math-inline">(2,2)</code> gives <code class="language-math math-inline">\tfrac16 + \tfrac13 = \tfrac12</code>.</p>
+<p><em>Item 2.</em> For one component <code class="language-math math-inline">\varphi_O(a) = O(a)</code>, since <code class="language-math math-inline">O(\varnothing) = 0</code>. Writing <code class="language-math math-inline">O(ab)</code> as the sum of its terms gives the first formula. If <code class="language-math math-inline">O(ab) = O(a) + O(b)</code> the pair term must be zero. With all three pair terms zero, the sum of the terms of <code class="language-math math-inline">abc</code> leaves the three single terms and the triple term.</p>
+<p><em>Item 3.</em> Terms are additive in <code class="language-math math-inline">O</code>, so take one cell <code class="language-math math-inline">c</code>. Its part of <code class="language-math math-inline">O</code> is zero unless <code class="language-math math-inline">c \subseteq X</code>, and it sees only <code class="language-math math-inline">X \cap N(c)</code>. If <code class="language-math math-inline">T</code> has a site outside <code class="language-math math-inline">N(c)</code>, that site is not noticed, and the term is zero. If <code class="language-math math-inline">c \not\subseteq T</code>, every summand is zero. Otherwise the alternating sum runs over the <code class="language-math math-inline">U</code> with <code class="language-math math-inline">c \subseteq U \subseteq T</code>, which is the formula. When <code class="language-math math-inline">g_c</code> is constant on these <code class="language-math math-inline">U</code>, the sum is <code class="language-math math-inline">g_c(c)</code> times <code class="language-math math-inline">\sum_{c \subseteq U \subseteq T} (-1)^{|T \setminus U|}</code>, which is one for <code class="language-math math-inline">T = c</code> and zero otherwise.</p>
+<p><em>Item 4.</em> The site must be present, so the term on it and a set of <code class="language-math math-inline">n</code> neighbours is <code class="language-math math-inline">\sum_k (-1)^{n-k} \binom nk f(k)</code>. For <code class="language-math math-inline">n = 2</code> and <code class="language-math math-inline">n = 3</code> this is a difference of order at least two of the linear function <code class="language-math math-inline">k\,w</code>, hence zero. For <code class="language-math math-inline">n = 4</code> it would be zero if <code class="language-math math-inline">f(4)</code> were <code class="language-math math-inline">4w</code>, and the only correction is <code class="language-math math-inline">f(4) - 4w</code>.</p>
+<p><em>Item 5.</em> Write each of the three values as a sum of terms. The clusters inside <code class="language-math math-inline">A \sqcup D</code> are of three kinds: inside <code class="language-math math-inline">A</code>, inside <code class="language-math math-inline">D</code>, or meeting both. Only the empty cluster is of the first two kinds at once, and its term is <code class="language-math math-inline">O(\varnothing) = 0</code>. So <code class="language-math math-inline">O(A \sqcup D) - O(A) - O(D)</code> is the sum over clusters that meet both parts, and the rest is rearrangement. The number of pairs is <code class="language-math math-inline">2 \cdot (Z-2)</code>, one for each choice of a member from either side.</p>
+<p><em>Item 6.</em> Replace every state by its antiparticle. The sum is unchanged, because this only reorders the states. Each summand changes sign, because <code class="language-math math-inline">k</code> is odd. So the sum equals its own negative, and without torsion it is zero.</p>
+<p><em>Item 7.</em> The charges are <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code>, <code class="language-math math-inline">\tfrac23</code> and <code class="language-math math-inline">-\tfrac13</code> three times each, <code class="language-math math-inline">-\tfrac23</code> and <code class="language-math math-inline">\tfrac13</code> three times each, <code class="language-math math-inline">0</code> and <code class="language-math math-inline">-1</code>. They come in opposite pairs, so odd powers cancel. The squares add to <code class="language-math math-inline">2 + 6 \cdot \tfrac49 + 6 \cdot \tfrac19 = \tfrac{16}{3}</code>, and the fourth powers to <code class="language-math math-inline">2 + 6 \cdot \tfrac{16}{81} + 6 \cdot \tfrac1{81} = \tfrac{88}{27}</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-term-lists-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-term-lists-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:sm-term-lists</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the lists of terms</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/prop-sm-term-lists</li><li>papers/meqou-annexes/blocks/prop-sm-many-body-terms</li><li>papers/meqou-annexes/blocks/prop-sm-grid-terms</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.TermLists.term_lists</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>sm-term-lists-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

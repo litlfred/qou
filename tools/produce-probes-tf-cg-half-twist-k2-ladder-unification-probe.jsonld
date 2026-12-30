@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-tf-cg-half-twist-k2-ladder-unification-probe",
       "title": "Produce tf-cg-half-twist-k2-ladder-unification.witness.json",
-      "description": "Run the computation `computations/probes/tf_cg_half_twist_k2_ladder_unification_probe.py`, which writes `computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/tf_cg_half_twist_k2_ladder_unification_probe.py`, which writes `computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

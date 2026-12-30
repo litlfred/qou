@@ -340,10 +340,10 @@
       {
        "label": "prop:colour-tube-monodromy-quantum-weyl",
        "title": "The colour tube",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-quantum-weyl.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/brings-surface/colour-tube-monodromy-quantum-weyl.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:colour-tube-monodromy-quantum-weyl"
+       "href": "en/meqou-geometry-and-mass/#prop:colour-tube-monodromy-quantum-weyl"
       }
      ]
     }
@@ -494,42 +494,42 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 80,
+   "files": 79,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy",
      "files": 28,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat",
-     "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt/QMat"
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt/QMat"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
     },
     {
-     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
     }
    ]
   }

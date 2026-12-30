@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-symbolic-character-table-probe",
       "title": "Produce symbolic-character-table-probe.witness.json",
-      "description": "Run the computation `computations/probes/symbolic_character_table_probe.py`, which writes `computations/probes/symbolic-character-table-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/symbolic-character-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/symbolic_character_table_probe.py`, which writes `computations/probes/symbolic-character-table-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-theory/symbolic-character-table.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

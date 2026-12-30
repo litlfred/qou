@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-rt-c23-singlet-sign-core",
       "title": "Produce rt-c23-singlet-sign-core.witness.json",
-      "description": "Run the computation `computations/rt_c23_singlet_sign_core.py`, which writes `computations/rt-c23-singlet-sign-core.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/em-spectral-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/rt_c23_singlet_sign_core.py`, which writes `computations/rt-c23-singlet-sign-core.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-theory/em-spectral-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

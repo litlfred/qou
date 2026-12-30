@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe",
       "title": "Produce all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json",
-      "description": "Run the computation `computations/probes/all_orders_kashaev_saddle_and_knot_cuts_probe.py`, which writes `computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/all_orders_kashaev_saddle_and_knot_cuts_probe.py`, which writes `computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

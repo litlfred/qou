@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:toffoli-circuits-reversible-functions</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-toffoli-circuits-reversible-functions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:toffoli-circuits-reversible-functions",
+  "kind": "proof",
+  "title": "Proof that Toffoli circuits compute every reversible function",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-toffoli-circuits-reversible-functions"
+  ],
+  "leanRef": "qou:MathlibExt.ReversibleGates.toffoli_circuits",
+  "text": "toffoli-circuits-reversible-functions-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-toffoli-circuits-reversible-functions/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:toffoli-circuits-reversible-functions</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-toffoli-circuits-reversible-functions</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:toffoli-circuits-reversible-functions">en/meqou-standard-model/#prf:toffoli-circuits-reversible-functions</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that Toffoli circuits compute every reversible function.</strong> The plan is to build gates with many controls first. A gate with all possible controls swaps just two states, and such swaps generate every permutation. What stands in the way is that building it needs one unused wire. This is why one further wire makes every permutation possible, and why parity appears without it.</p>
+<p><strong>Many controls through a spare wire.</strong> Let <code class="language-math math-inline">g_{S,t}</code> have at least three controls, and let <code class="language-math math-inline">b \ne t</code> be a wire outside <code class="language-math math-inline">S</code>. Split <code class="language-math math-inline">S</code> into two disjoint smaller sets <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code>, with <code class="language-math math-inline">A</code> of size two. Then</p>
+<pre><code class="language-math math-display">  g_{S,t} = g_{A,b}\; g_{B \cup \{b\},t}\; g_{A,b}\; g_{B \cup \{b\},t} .</code></pre>
+<p>Indeed, the bit of <code class="language-math math-inline">t</code> is flipped twice, once under the condition "<code class="language-math math-inline">B</code> and <code class="language-math math-inline">b</code>" and once under the condition "<code class="language-math math-inline">B</code> and <code class="language-math math-inline">b</code> changed by <code class="language-math math-inline">A</code>". The two flips cancel unless <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code> both hold only ones. The wire <code class="language-math math-inline">b</code> is changed twice in the same way, so it returns to its value, whatever that was. The second gate on the right leaves a wire of <code class="language-math math-inline">A</code> unused. The first has two controls, and the second has one control less than <code class="language-math math-inline">g_{S,t}</code>, so at least two. By induction on the number of controls, <em>every controlled gate with at least two controls that leaves some wire unused is a circuit of Toffoli gates</em>. In particular every controlled gate that leaves a wire unused is a circuit of NOT, CNOT and Toffoli gates.</p>
+<p><strong>Swaps of neighbours.</strong> Call two states neighbours if they differ in one bit. For a state <code class="language-math math-inline">z</code> and a wire <code class="language-math math-inline">t</code>, let <code class="language-math math-inline">e_{z,t}</code> be the permutation that swaps <code class="language-math math-inline">z</code> with its neighbour in direction <code class="language-math math-inline">t</code> and fixes every other state. If <code class="language-math math-inline">z</code> holds only ones outside <code class="language-math math-inline">t</code>, then <code class="language-math math-inline">e_{z,t} = g_{W \setminus \{t\},\,t}</code>. Any other <code class="language-math math-inline">e_{z,t}</code> is the conjugate of this one by the NOT gates on the wires where <code class="language-math math-inline">z</code> holds <code class="language-math math-inline">0</code>. Any two states are joined by a path of neighbours. Conjugating along the path writes the swap of any two states as a product of swaps of neighbours. Since swaps generate all permutations, a group that contains every <code class="language-math math-inline">e_{z,t}</code> contains every permutation.</p>
+<p><strong>Item 1, at most three wires.</strong> Here <code class="language-math math-inline">g_{W \setminus \{t\},t}</code> has at most two controls, so it is one of the allowed gates, and every <code class="language-math math-inline">e_{z,t}</code> is a circuit.</p>
+<p><strong>Item 2.</strong> Extend every permutation by the identity on the new wire. The extension of <code class="language-math math-inline">g_{W \setminus \{t\},t}</code> is the gate with the same controls and the same target, and it leaves the new wire unused. So it is a circuit by the first step, and so is the extension of each <code class="language-math math-inline">e_{z,t}</code>. Extension respects composition. Hence the permutations <code class="language-math math-inline">f</code> whose extension is a circuit form a group that contains every <code class="language-math math-inline">e_{z,t}</code>, and this group is everything.</p>
+<p><strong>Item 1, four or more wires: circuits are even.</strong> A gate <code class="language-math math-inline">g_{S,t}</code> with at most two controls has an unused wire <code class="language-math math-inline">a \ne t</code>. Split its action by the bit of <code class="language-math math-inline">a</code>. On the states with <code class="language-math math-inline">a = 1</code> it acts as <code class="language-math math-inline">g_{S \cup \{a\},t}</code>, and on the states with <code class="language-math math-inline">a = 0</code> it acts as the conjugate of that gate by the NOT gate on <code class="language-math math-inline">a</code>. So <code class="language-math math-inline">g_{S,t}</code> is the product of two conjugate permutations. These have the same sign, and the product is even.</p>
+<p><strong>Item 1, four or more wires: every even permutation is a circuit.</strong> It is enough that the product of any two swaps of neighbours is a circuit. Every even permutation is a product of an even number of such swaps, and these can be taken in pairs.</p>
+<p><em>Parallel swaps.</em> Let <code class="language-math math-inline">z'</code> be the neighbour of <code class="language-math math-inline">z</code> in a direction <code class="language-math math-inline">a \neq t</code>. If <code class="language-math math-inline">z</code> holds only ones, the same splitting by the bit of <code class="language-math math-inline">a</code> gives <code class="language-math math-inline">e_{z,t}\, e_{z',t} = g_{W \setminus \{t,a\},\,t}</code>. This gate leaves <code class="language-math math-inline">a</code> unused, so it is a circuit. Conjugation by NOT gates gives the claim for every <code class="language-math math-inline">z</code>. If <code class="language-math math-inline">z'</code> is the neighbour of <code class="language-math math-inline">z</code> in direction <code class="language-math math-inline">t</code> itself, then <code class="language-math math-inline">e_{z,t} = e_{z',t}</code> and the product is the identity. Now change one bit after another. If <code class="language-math math-inline">e\,e'</code> and <code class="language-math math-inline">e'e''</code> are circuits, then so is <code class="language-math math-inline">e\,e'' = (e\,e')(e'e'')</code>. Hence <code class="language-math math-inline">e_{z,t}\, e_{w,t}</code> is a circuit for all states <code class="language-math math-inline">z</code> and <code class="language-math math-inline">w</code>.</p>
+<p><em>Swaps at a corner.</em> Let <code class="language-math math-inline">t \ne c</code> be two directions, and let <code class="language-math math-inline">z</code> hold only ones. Choose two further wires <code class="language-math math-inline">a</code> and <code class="language-math math-inline">d</code>; this is where four wires are used. Let <code class="language-math math-inline">z_a</code> and <code class="language-math math-inline">z_d</code> be the neighbours of <code class="language-math math-inline">z</code> in these directions. By the last step</p>
+<pre><code class="language-math math-display">  P = e_{z,t}\, e_{z_a,t} \qquad\text{and}\qquad Q = e_{z,c}\, e_{z_d,c}</code></pre>
+<p>are circuits. The four swaps commute with one another, except for <code class="language-math math-inline">e_{z,t}</code> and <code class="language-math math-inline">e_{z,c}</code>, which share the state <code class="language-math math-inline">z</code>. Therefore in <code class="language-math math-inline">(PQ)^2</code> the swaps <code class="language-math math-inline">e_{z_a,t}</code> and <code class="language-math math-inline">e_{z_d,c}</code> cancel, and</p>
+<pre><code class="language-math math-display">  (PQ)^2 = (e_{z,t}\, e_{z,c})^2 = e_{z,c}\, e_{z,t} .</code></pre>
+<p>The last equality holds because <code class="language-math math-inline">e_{z,t}\,e_{z,c}</code> is a cycle of length three, whose square is its inverse. So <code class="language-math math-inline">e_{z,c}\, e_{z,t}</code> is a circuit, and so is its inverse <code class="language-math math-inline">e_{z,t}\, e_{z,c}</code>. Conjugation by NOT gates gives this for every state. Together with the parallel case, the product of any two swaps of neighbours is a circuit.</p>
+<p><strong>Item 3.</strong> Add two wires that hold <code class="language-math math-inline">1</code>. First, every controlled gate <code class="language-math math-inline">g_{S,t}</code> on the <code class="language-math math-inline">n</code> wires is computed by Toffoli gates with these constants. If <code class="language-math math-inline">S</code> has at most two elements, add constant wires to the controls until there are two. The result is a Toffoli gate, it acts on the other wires as <code class="language-math math-inline">g_{S,t}</code> does, and it leaves the constants unchanged. If <code class="language-math math-inline">S</code> has more than two elements, then <code class="language-math math-inline">g_{S,t}</code> itself leaves the constant wires unused. By the first step it is a circuit of Toffoli gates.</p>
+<p>The permutations that can be computed in this way form a group. It contains the NOT gates and the gates <code class="language-math math-inline">g_{W \setminus \{t\},t}</code>, hence every <code class="language-math math-inline">e_{z,t}</code>, hence every permutation.</p>
+<p><em>One further wire is not enough.</em> A Toffoli gate changes a state only if two wires hold <code class="language-math math-inline">1</code>. So a circuit of Toffoli gates fixes every state in which at most one wire holds <code class="language-math math-inline">1</code>. The state <code class="language-math math-inline">(0, b)</code> is of this kind for both values of <code class="language-math math-inline">b</code>. Hence <code class="language-math math-inline">G(0, b) = (0, b)</code> and <code class="language-math math-inline">f(0) = 0</code>.</p>
+<p><strong>Item 4.</strong> The map <code class="language-math math-inline">(x, y) \mapsto (x, y \oplus h(x))</code> of <code class="language-math math-inline">\{0,1\}^{n+m}</code> is its own inverse, so it is a permutation. Apply item 3 to it and set <code class="language-math math-inline">y = 0</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/toffoli-circuits-reversible-functions-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/toffoli-circuits-reversible-functions-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:toffoli-circuits-reversible-functions</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that Toffoli circuits compute every reversible function</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-toffoli-circuits-reversible-functions</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.ReversibleGates.toffoli_circuits</dd>
+<dt>text</dt><dd>toffoli-circuits-reversible-functions-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

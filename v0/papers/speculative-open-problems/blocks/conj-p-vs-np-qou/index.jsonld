@@ -15,12 +15,12 @@
   "title": "Speculative Reeb--surreal non-compressibility formulation of $\\mathbf{P} \\neq \\mathbf{NP}$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
-    "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
-    "papers/quantum-observable-universe/blocks/def-q-from-epsilon",
-    "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus",
-    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
-    "papers/quantum-observable-universe/blocks/rem-conway-normal-form",
-    "papers/quantum-observable-universe/blocks/rem-calculus-up-to-epsilon"
+    "papers/meqou-foundations/blocks/def-reeb-epsilon",
+    "papers/meqou-foundations/blocks/def-q-from-epsilon",
+    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-annexes/blocks/rem-conway-normal-form",
+    "papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon"
   ],
   "cites": [
     "references/conway1976",

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:frobenius-self-duality-forces-lp-dual-extraction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:frobenius-self-duality-forces-lp-dual-extraction",
+  "kind": "proof",
+  "title": "Proof that the operator-selection LP dual lives on the Markov quotient and its optimal prices are shadow prices",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction",
+    "papers/meqou-standard-model/blocks/prop-markov-quotient-frobenius-self-duality",
+    "papers/meqou-standard-model/blocks/prop-partition-shadow-prices"
+  ],
+  "text": "frobenius-self-duality-forces-lp-dual-extraction-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:frobenius-self-duality-forces-lp-dual-extraction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:frobenius-self-duality-forces-lp-dual-extraction">en/meqou-standard-model/#prf:frobenius-self-duality-forces-lp-dual-extraction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the operator-selection LP dual lives on the Markov quotient and its optimal prices are shadow prices.</strong> The proof has one idea. Every constraint and the objective of the programme are linear functionals on <code class="language-math math-inline">A</code> of the form <code class="language-math math-inline">\mathrm{Obs}_t(c) = t(c\,\cdot\,)</code>, so the LP dual, which is a statement about functionals, is a statement about the operators <code class="language-math math-inline">c</code> as soon as <code class="language-math math-inline">\mathrm{Obs}_t</code> is injective. Injectivity is the non-degeneracy of the descended trace pairing. Strong duality itself is the finite-dimensional Farkas lemma and needs nothing from the algebra; the Frobenius structure enters only to move the dual from <code class="language-math math-inline">A^*</code> back to <code class="language-math math-inline">A</code>.</p>
+<p><strong>Step 1: the pairing is non-degenerate over <code class="language-math math-inline">\mathbb{R}</code>.</strong> By <a href="../../../../../en/meqou-standard-model/#prop:markov-quotient-frobenius-self-duality">the Frobenius self-duality of the Markov quotient</a>, an element of the Hecke algebra pairs to zero with everything exactly when its image in <code class="language-math math-inline">TL_{n+1}</code> vanishes, as long as the quantum integers <code class="language-math math-inline">[3], \dots, [n+2]</code> are not zero divisors. Over <code class="language-math math-inline">\mathbb{R}</code> with <code class="language-math math-inline">q \ne 0</code>, each <code class="language-math math-inline">[k] = 1 + q^2 + \dots + q^{2(k-1)}</code> is a sum of positive numbers, so the hypothesis always holds. Since <code class="language-math math-inline">\sigma_i \mapsto q - e_i</code> is onto <code class="language-math math-inline">TL_{n+1}</code>, every <code class="language-math math-inline">a \in A</code> with <code class="language-math math-inline">t(ab) = 0</code> for all <code class="language-math math-inline">b</code> is <code class="language-math math-inline">0</code>. Hence <code class="language-math math-inline">\mathrm{Obs}_t</code> is injective, and, being linear, it turns the equation <code class="language-math math-inline">\mathrm{Obs}_t(\Theta) = u_0\,\mathrm{Obs}_t(\mathbf{1}) + \sum_i u_i\,\mathrm{Obs}_t(a_i) + \sum_j v_j\,\mathrm{Obs}_t(b_j)</code> of functionals into the equation <code class="language-math math-inline">\Theta = u_0 \mathbf{1} + \sum_i u_i a_i + \sum_j v_j b_j</code> in <code class="language-math math-inline">A</code>.</p>
+<p><strong>Step 2: strong duality for the functionals.</strong> <code class="language-math math-inline">A</code> is finite-dimensional (it has the normal-form basis of Temperley–Lieb diagrams). Put all the inequality constraints, <code class="language-math math-inline">t(a_i\,\cdot\,) \ge 0</code> and <code class="language-math math-inline">t(b_j\,\cdot\,) \ge 0</code>, in one finite family. For a finite family of linear functionals on a finite-dimensional real space, a feasible programme that is bounded below has a dual point <code class="language-math math-inline">(u_0, u, v)</code>, <code class="language-math math-inline">u, v \ge 0</code>, whose functionals add up to the cost and whose value <code class="language-math math-inline">N u_0</code> equals the infimum. This is finite-dimensional LP strong duality, checked in Lean as <code>OperatorSelectionStrongDuality.shadow_prices</code>: the proof homogenises the programme and applies the Farkas lemma, using that a finitely generated cone is closed. It works with functionals, not with an inner product, which matters because the trace form <code class="language-math math-inline">t(xy)</code> on <code class="language-math math-inline">TL_{n+1}</code> is indefinite for <code class="language-math math-inline">n \ge 2</code>. By Step 1, the dual point gives <code class="language-math math-inline">\Theta - u_0\mathbf{1} - \sum_i u_i a_i = \sum_j v_j b_j</code> in <code class="language-math math-inline">A</code>.</p>
+<p><strong>Step 3: the order.</strong> That last element is in the <code class="language-math math-inline">t</code>-dual cone, which is item 2's <code class="language-math math-inline">\preceq_t</code>: if <code class="language-math math-inline">x \succeq 0</code>, then <code class="language-math math-inline">t\bigl((\sum_j v_j b_j) x\bigr) = \sum_j v_j\, t(b_j x) \ge 0</code>. Conversely (item 1), if <code class="language-math math-inline">c</code> is in the <code class="language-math math-inline">t</code>-dual cone, then the programme "minimise <code class="language-math math-inline">t(cx)</code> subject to <code class="language-math math-inline">t(b_j x) \ge 0</code>" (target <code class="language-math math-inline">0</code>, no equality) is feasible at <code class="language-math math-inline">x = 0</code> and bounded below by <code class="language-math math-inline">0</code>, so Step 2 writes <code class="language-math math-inline">\mathrm{Obs}_t(c)</code> as a non-negative combination of the <code class="language-math math-inline">\mathrm{Obs}_t(b_j)</code>, and Step 1 writes <code class="language-math math-inline">c</code> as the same combination of the <code class="language-math math-inline">b_j</code>.</p>
+<p><strong>Step 4: shadow prices and complementary slackness.</strong> Evaluate <code class="language-math math-inline">\Theta = u_0 \mathbf{1} + \sum_i u_i a_i + \sum_j v_j b_j</code> against any <code class="language-math math-inline">x</code>:</p>
+<pre><code class="language-math math-display">t(\Theta x) = u_0\, t(x) + \sum_i u_i\, t(a_i x) + \sum_j v_j\, t(b_j x).</code></pre>
+<p>If <code class="language-math math-inline">x \succeq 0</code>, <code class="language-math math-inline">t(x) = N</code> and <code class="language-math math-inline">t(a_i x) \ge \beta_i</code>, every term is bounded below and <code class="language-math math-inline">t(\Theta x) \ge N u_0 + \sum_i u_i \beta_i</code>: this is the shadow-price inequality, and at <code class="language-math math-inline">\beta = 0</code> it is weak duality, which with Step 2 makes <code class="language-math math-inline">N u_0</code> the greatest lower bound. At an optimum, <code class="language-math math-inline">t(\Theta x) = N u_0</code>, so the two sums of non-negative terms add up to <code class="language-math math-inline">0</code>, and each term <code class="language-math math-inline">u_i\, t(a_i x)</code> and <code class="language-math math-inline">v_j\, t(b_j x)</code> is <code class="language-math math-inline">0</code>.</p>
+<p><strong>Step 5: the converse and the extraction.</strong> If prices with <code class="language-math math-inline">\Theta - u_0 \mathbf{1} - \sum_i u_i a_i</code> in the cone of the <code class="language-math math-inline">b_j</code> exist, Step 4 at <code class="language-math math-inline">\beta = 0</code> bounds every value below by <code class="language-math math-inline">N u_0</code>; with Step 2 this is item 3. For item 4, multiply <code class="language-math math-inline">\Theta - u_0 \mathbf{1} = \sum_i u_i a_i</code> on the left by <code class="language-math math-inline">a_j</code>: orthogonality kills every term but <code class="language-math math-inline">u_j a_j</code>, and applying <code class="language-math math-inline">t</code> gives <code class="language-math math-inline">t\bigl(a_j(\Theta - u_0\mathbf{1})\bigr) = u_j\, t(a_j)</code>.</p>
+<p><strong>Scope.</strong> The statement concerns the programme for any choice of data; it does not say that the coefficients of the mass formula are optimal prices. For the programme with one Frobenius positivity constraint per partition, <a href="../../../../../en/meqou-standard-model/#prop:partition-shadow-prices">every optimal price is known</a>, and the volume, surface, asymmetry and pairing coefficients exceed all of them on blocks of non-zero weight.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:frobenius-self-duality-forces-lp-dual-extraction</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the operator-selection LP dual lives on the Markov quotient and its optimal prices are shadow prices</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction</li><li>papers/meqou-standard-model/blocks/prop-markov-quotient-frobenius-self-duality</li><li>papers/meqou-standard-model/blocks/prop-partition-shadow-prices</li></ul></dd>
+<dt>text</dt><dd>frobenius-self-duality-forces-lp-dual-extraction-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

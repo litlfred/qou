@@ -23,5 +23,8 @@
   ],
   "dcterms:issued": "2020",
   "dcterms:isPartOf": "Advances in Mathematics",
+  "bibo:volume": "371",
+  "bibo:pages": "107252",
+  "bibo:doi": "10.1016/j.aim.2020.107252",
   "dcterms:identifier": "https://arxiv.org/abs/1809.07386"
 }

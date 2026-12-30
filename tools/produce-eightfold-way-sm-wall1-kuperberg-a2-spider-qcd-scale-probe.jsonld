@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-sm-wall1-kuperberg-a2-spider-qcd-scale-probe",
       "title": "Produce sm-wall1-kuperberg-a2-spider-qcd-scale.witness.json",
-      "description": "Run the computation `computations/eightfold_way/sm_wall1_kuperberg_a2_spider_qcd_scale_probe.py`, which writes `computations/eightfold_way/sm-wall1-kuperberg-a2-spider-qcd-scale.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/sm_wall1_kuperberg_a2_spider_qcd_scale_probe.py`, which writes `computations/eightfold_way/sm-wall1-kuperberg-a2-spider-qcd-scale.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

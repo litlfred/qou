@@ -266,42 +266,42 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 10,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "path": "folio/meqou-annexes/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-mass-binding-algorithms"
     },
     {
-     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/quantum-observable-universes"
+    },
+    {
+     "path": "folio/meqou-standard-model/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/knots-particles-confinement"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-habiro-plancherel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/MassTheory"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-habiro-plancherel"
-    },
-    {
-     "path": "folio/quantum-observable-universe/quantum-observable-universes",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

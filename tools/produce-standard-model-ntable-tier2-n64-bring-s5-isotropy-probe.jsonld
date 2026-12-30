@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-tier2-n64-bring-s5-isotropy-probe",
       "title": "Produce ntable-tier2-n64-bring-s5-isotropy.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_tier2_n64_bring_s5_isotropy_probe.py`, which writes `computations/standard_model/ntable-tier2-n64-bring-s5-isotropy.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_tier2_n64_bring_s5_isotropy_probe.py`, which writes `computations/standard_model/ntable-tier2-n64-bring-s5-isotropy.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

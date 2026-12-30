@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-winding-form",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:winding-form",
+  "kind": "proof",
+  "title": "Proof of the weight of the winding form",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-winding-form"
+  ],
+  "text": "winding-form-proof.md",
+  "provenance": "authored"
+}

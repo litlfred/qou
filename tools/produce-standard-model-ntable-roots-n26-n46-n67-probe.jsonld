@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-roots-n26-n46-n67-probe",
       "title": "Produce ntable-roots-n26-n46-n67.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_roots_n26_n46_n67_probe.py`, which writes `computations/standard_model/ntable-roots-n26-n46-n67.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/particles-defined/borromean-baryon.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_roots_n26_n46_n67_probe.py`, which writes `computations/standard_model/ntable-roots-n26-n46-n67.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/particles-defined/borromean-baryon.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

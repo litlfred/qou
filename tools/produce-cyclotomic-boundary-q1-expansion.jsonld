@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-cyclotomic-boundary-q1-expansion",
       "title": "Produce cyclotomic-boundary-q1-expansion.witness.json",
-      "description": "Run the computation `computations/cyclotomic_boundary_q1_expansion.py`, which writes `computations/cyclotomic-boundary-q1-expansion.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/cyclotomic_boundary_q1_expansion.py`, which writes `computations/cyclotomic-boundary-q1-expansion.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

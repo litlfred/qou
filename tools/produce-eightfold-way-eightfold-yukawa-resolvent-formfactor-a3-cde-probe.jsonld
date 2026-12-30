@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-yukawa-resolvent-formfactor-a3-cde-probe",
       "title": "Produce eightfold-yukawa-resolvent-formfactor-a3-cde.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_yukawa_resolvent_formfactor_a3_cde_probe.py`, which writes `computations/eightfold_way/eightfold-yukawa-resolvent-formfactor-a3-cde.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_yukawa_resolvent_formfactor_a3_cde_probe.py`, which writes `computations/eightfold_way/eightfold-yukawa-resolvent-formfactor-a3-cde.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

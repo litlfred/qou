@@ -66,10 +66,10 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     }
@@ -93,6 +93,34 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFour.lean",
+      "line": 47
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour/QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 1.4** (Garoufalidis–Wheeler), with the empty exceptional set, for every `n`.\n\nThe first clause is the connection formula and the second is the modular law of the monodromy. The\nthird follows from these two. For the last one, the cocycle of `S T^k` is continued across the cut by\nmoving the contour of the state integral past the poles, and the cocycle relation passes from\nsmaller to larger lower-left entries of `γ` by Euclid's algorithm; Osgood's lemma turns separate\nanalyticity into joint analyticity."
+     },
+     "usedBy": [
+      {
+       "label": "rem:phi-q-aj-machinery-identification-details",
+       "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param",
      "keyword": "abbrev",
      "status": "stated",
@@ -107,10 +135,10 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     },
@@ -135,38 +163,10 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFour.lean",
-      "line": 47
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour/QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 1.4** (Garoufalidis–Wheeler), with the empty exceptional set, for every `n`.\n\nThe first clause is the connection formula and the second is the modular law of the monodromy. The\nthird follows from these two. For the last one, the cocycle of `S T^k` is continued across the cut by\nmoving the contour of the state integral past the poles, and the cocycle relation passes from\nsmaller to larger lower-left entries of `γ` by Euclid's algorithm; Osgood's lemma turns separate\nanalyticity into joint analyticity."
-     },
-     "usedBy": [
-      {
-       "label": "rem:phi-q-aj-machinery-identification-details",
-       "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     }
@@ -208,10 +208,10 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     },
@@ -236,10 +236,10 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     },
@@ -264,46 +264,10 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean",
-      "line": 17
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 1.5 of Garoufalidis–Wheeler, monodromy part**: `M = (1)` wherever `θ(t;q) ≠ 0`."
-     },
-     "usedBy": [
-      {
-       "label": "prop:garoufalidis-wheeler-pochhammer-monodromy",
-       "title": "Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-knot-stokes-data/garoufalidis-wheeler-pochhammer-monodromy.ts",
-       "how": "formalises",
-       "href": "en/quantum-observable-universe/#prop:garoufalidis-wheeler-pochhammer-monodromy"
-      },
-      {
-       "label": "rem:phi-q-aj-machinery-identification-details",
-       "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     },
@@ -328,10 +292,46 @@
       {
        "label": "rem:phi-q-aj-machinery-identification-details",
        "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:phi-q-aj-machinery-identification-details"
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean",
+      "line": 17
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 1.5 of Garoufalidis–Wheeler, monodromy part**: `M = (1)` wherever `θ(t;q) ≠ 0`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:garoufalidis-wheeler-pochhammer-monodromy",
+       "title": "Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-knot-stokes-data/garoufalidis-wheeler-pochhammer-monodromy.ts",
+       "how": "formalises",
+       "href": "en/meqou-annexes/#prop:garoufalidis-wheeler-pochhammer-monodromy"
+      },
+      {
+       "label": "rem:phi-q-aj-machinery-identification-details",
+       "title": "Quantum A-polynomial saddle regimes and the $\\\\Phi_q$--$\\\\mathrm{Li}_2^q$ correspondence",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#rem:phi-q-aj-machinery-identification-details"
       }
      ]
     }
@@ -355,30 +355,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerStateTheorem.lean",
-      "line": 34
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem/QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17",
-     "usedBy": [
-      {
-       "label": "prop:habiro-tail-archimedean-action",
-       "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin",
      "keyword": "def",
      "status": "stated",
@@ -393,10 +369,10 @@
       {
        "label": "prop:habiro-tail-archimedean-action",
        "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
       }
      ]
     },
@@ -421,10 +397,10 @@
       {
        "label": "prop:habiro-tail-archimedean-action",
        "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
       }
      ]
     },
@@ -449,10 +425,10 @@
       {
        "label": "prop:habiro-tail-archimedean-action",
        "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
       }
      ]
     },
@@ -473,10 +449,34 @@
       {
        "label": "prop:habiro-tail-archimedean-action",
        "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerStateTheorem.lean",
+      "line": 34
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem/QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17",
+     "usedBy": [
+      {
+       "label": "prop:habiro-tail-archimedean-action",
+       "title": "Archimedean $\\\\rho_\\\\infty$ Habiro-tail action of $4_1$ is $\\\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\\\mathrm{Vol}$ face",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/habiro-tail-archimedean-action.ts",
+       "how": "cites",
+       "href": "en/meqou-annexes/#prop:habiro-tail-archimedean-action"
       }
      ]
     }
@@ -533,6 +533,11 @@
     "block": "thm-sec-004-01",
     "lean": [
      {
+      "name": "QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour/QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four"
+     },
+     {
       "name": "QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param"
@@ -541,11 +546,6 @@
       "name": "QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14"
-     },
-     {
-      "name": "QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerTheoremOneFour/QOU.QCalculus.GaroufalidisWheelerTheoremOneFour.theorem_one_four"
      }
     ]
    },
@@ -573,14 +573,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyOfJTP/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy"
      },
      {
-      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy"
-     },
-     {
       "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.Theorem15Holds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyHolds/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy"
      }
     ]
    },
@@ -601,11 +601,6 @@
     "block": "thm-sec-005-03",
     "lean": [
      {
-      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem/QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17"
-     },
-     {
       "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin"
@@ -624,6 +619,11 @@
       "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem/QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17"
      }
     ]
    },
@@ -873,87 +873,87 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 144,
+   "files": 139,
    "places": [
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MeromorphicFunctionRing",
-     "files": 31,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MeromorphicFunctionRing"
-    },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFour/SelfDualityMatrix",
      "files": 31,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFour/SelfDualityMatrix"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFour/SelfDualityMatrix"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MeromorphicFunctionRing",
+     "files": 30,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MeromorphicFunctionRing"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneTwo",
      "files": 20,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneTwo"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneTwo"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
      "files": 19,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Core/GaroufalidisWheeler",
-     "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Core/GaroufalidisWheeler"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core/GaroufalidisWheeler",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Core/GaroufalidisWheeler"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-knot-stokes-data",
+     "path": "folio/meqou-annexes/appendix-knot-stokes-data",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-knot-stokes-data"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-knot-stokes-data"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometricModular"
+    },
+    {
+     "path": "folio/meqou-annexes/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-surreals"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/meqou-standard-model/stochastic-mechanics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/stochastic-mechanics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt"
-    },
-    {
-     "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QPochhammerTheta",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QPochhammerTheta"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
-    },
-    {
-     "path": "folio/quantum-observable-universe/stochastic-mechanics",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QPochhammerTheta"
     }
    ]
   }

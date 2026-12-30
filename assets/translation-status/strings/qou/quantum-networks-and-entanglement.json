@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "quantum-networks-and-entanglement",
  "hashes": {
-  "ar": "2d05a03ad74d54fa",
-  "es": "a68e0d25d2463307",
-  "fr": "3e43bf5fb32197d2",
-  "ru": "fce379c880ab9c42",
-  "zh": "adbe70a43c0172e6"
+  "ar": "9237d33bc9ca24b7",
+  "es": "433f06ca5699c1a6",
+  "fr": "0f730bc4dc95bd2f",
+  "ru": "484ef0f33491d530",
+  "zh": "883d94f1184b8172"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "Quantum Networks and Entanglement",
    "hash": "ee417105e4e4125f",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "Electrical networks and Kron reduction",
    "hash": "b27de5418b889bae",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
    "hash": "bc7ecec89d0149ba",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
@@ -137,7 +137,7 @@
    "msgid": "Network collisions, rebound forces, and current rerouting",
    "hash": "2fcd6969f40df99c",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
@@ -177,7 +177,7 @@
    "msgid": "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata",
    "hash": "3c4bb3833223bf45",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
@@ -217,7 +217,7 @@
    "msgid": "Huygens $q$-geodesics and tetrahedral belt folding",
    "hash": "e8c7329b8233c7b1",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +257,7 @@
    "msgid": "Notes et remarques: Kron reductions and Huygens $q$-geodesics",
    "hash": "e6200ac1a633eac5",
    "sources": [
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {

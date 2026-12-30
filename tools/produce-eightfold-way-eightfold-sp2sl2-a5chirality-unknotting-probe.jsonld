@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-sp2sl2-a5chirality-unknotting-probe",
       "title": "Produce eightfold-sp2sl2-a5chirality-unknotting.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_sp2sl2_a5chirality_unknotting_probe.py`, which writes `computations/eightfold_way/eightfold-sp2sl2-a5chirality-unknotting.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/a5-orbital-degeneracy-fracture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_sp2sl2_a5chirality_unknotting_probe.py`, which writes `computations/eightfold_way/eightfold-sp2sl2-a5chirality-unknotting.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/a5-orbital-degeneracy-fracture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

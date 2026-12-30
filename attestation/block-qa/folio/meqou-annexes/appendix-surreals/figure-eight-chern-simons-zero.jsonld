@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero",
+      "description": "The block-qa judgements recorded for block folio/meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero (folio/meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

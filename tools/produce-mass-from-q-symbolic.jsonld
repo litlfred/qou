@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-mass-from-q-symbolic",
       "title": "Produce mass-from-q-symbolic.witness.json",
-      "description": "Run the computation `computations/mass-from-q-symbolic.py`, which writes `computations/mass-from-q-symbolic.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/topological-mass.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/mass-from-q-symbolic.py`, which writes `computations/mass-from-q-symbolic.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

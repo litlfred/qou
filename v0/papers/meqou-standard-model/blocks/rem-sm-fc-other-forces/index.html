@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:sm-fc-other-forces</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-sm-fc-other-forces",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-fc-other-forces",
+  "kind": "remark",
+  "title": "Other possible forces",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-standard-model/blocks/rem-sm-axioms-account"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "cites": [
+    "references/pati-salam1974",
+    "references/georgi-glashow1974"
+  ],
+  "tags": [
+    "beyond-standard-model",
+    "force",
+    "open-question"
+  ],
+  "text": "sm-fc-other-forces.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-sm-fc-other-forces/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:sm-fc-other-forces</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-sm-fc-other-forces</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:sm-fc-other-forces">en/meqou-standard-model/#rem:sm-fc-other-forces</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.8</span> <strong>Other possible forces.</strong> The definition of a force does not stop at degree three, so the Standard Model is one choice among many. Each extra force below means an extra strand, or a strand that contains several of the three. None is claimed to exist.</p>
+<ul>
+<li><strong>A second line.</strong> Another independent line gives another charge that acts by phases, a second photon-like force. A line that is transparent to everything gives none.</li>
+<li><strong>A second strand of degree two or three.</strong> For example, a partner of <code class="language-math math-inline">V</code> carried by the right-handed particles, which would restore the symmetry between left and right.</li>
+<li><strong>A strand of degree four.</strong> Pati and Salam read the leptons as a fourth colour <span class="cite" data-keys="pati-salam1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pati-salam1974/">Pati and Salam 1974</a>]</span>. Then <code class="language-math math-inline">W</code> and a line are the two parts of one strand of degree four.</li>
+<li><strong>A strand of degree five.</strong> Georgi and Glashow put the three colours and the weak doublet into one strand of degree five <span class="cite" data-keys="georgi-glashow1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/georgi-glashow1974/">Georgi and Glashow 1974</a>]</span>. Its carrier has <code class="language-math math-inline">24</code> states at <code class="language-math math-inline">q = 1</code>: the <code class="language-math math-inline">8 + 3 + 1</code> of the Standard Model and <code class="language-math math-inline">12</code> more, which would change quarks into leptons. The sixteen states of <a href="../../../../../en/meqou-standard-model/#chap:sm-one-generation">one generation</a> are arranged by such a sum of strands, but no crossing that mixes <code class="language-math math-inline">W</code> with <code class="language-math math-inline">V</code> is assumed here.</li>
+<li><strong>Any degree <code class="language-math math-inline">k</code>.</strong> The vector module of <code class="language-math math-inline">\mathrm{SU}_q(k)</code> is an example for every <code class="language-math math-inline">k \ge 2</code>.</li>
+<li><strong>Other families.</strong> For general <code class="language-math math-inline">q</code> the vector strands of the orthogonal and symplectic families have a crossing with three eigenvalues, apart from the smallest cases. Their degree depends on which eigenvalue is taken as the scalar <code class="language-math math-inline">c</code>, so the degree alone does not classify them.</li>
+</ul>
+<p><strong>Gravity and the Higgs.</strong> Neither is a force of this kind. The Higgs boson and the vacuum value of its field lie in the vacuum part of a pair of strands, not in the carrier (<a href="../../../../../en/meqou-standard-model/#chap:sm-weak-force">The Weak Force</a>). Exchanging a Higgs boson does produce an attraction proportional to mass, and that is not derived here. Gravity has no strand in this list.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/sm-fc-other-forces.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/sm-fc-other-forces.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:sm-fc-other-forces</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Other possible forces</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-standard-model/blocks/rem-sm-axioms-account</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-standard-model</dd>
+<dt>cites</dt><dd><ul><li>references/pati-salam1974</li><li>references/georgi-glashow1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beyond-standard-model</li><li>force</li><li>open-question</li></ul></dd>
+<dt>text</dt><dd>sm-fc-other-forces.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

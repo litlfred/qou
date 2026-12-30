@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-alpha-decay-n126-and-derived-qalpha-alpha-decay-n126-qalpha-probe",
       "title": "Produce alpha_decay_n126_qalpha_probe.witness.json",
-      "description": "Run the computation `computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.py`, which writes `computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/alpha-decay-gamow-tunneling.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.py`, which writes `computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/alpha-decay-gamow-tunneling.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:q-hankel-kernel-orthogonality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-q-hankel-kernel-orthogonality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-hankel-kernel-orthogonality",
+  "kind": "proof",
+  "title": "Proof: Orthogonality and normalisation of the q-Hankel kernel",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-q-hankel-kernel-orthogonality"
+  ],
+  "leanRef": "qou:QOU.Core.QHankelInversionCut.winSmall_kernel_orthonormal",
+  "text": "q-hankel-kernel-orthogonality-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-q-hankel-kernel-orthogonality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:q-hankel-kernel-orthogonality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-q-hankel-kernel-orthogonality</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:q-hankel-kernel-orthogonality">en/meqou-standard-model/#prf:q-hankel-kernel-orthogonality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>Orthogonality and normalisation of the q-Hankel kernel.</strong> <em>Reduction to the real numbers.</em> An archimedean ordered field is, with its order, a subfield of <code class="language-math math-inline">\mathbb{R}</code>. All terms of the statement lie in <code class="language-math math-inline">K</code>, and <code class="language-math math-inline">\varepsilon</code> is also a positive real number. So it is enough to prove the statement for <code class="language-math math-inline">K = \mathbb{R}</code>. There one shows that the limits <code class="language-math math-inline">E = \lim E_n</code>, <code class="language-math math-inline">G(k) = \lim G_n(k)</code> and <code class="language-math math-inline">H(r,k) = p^{r+k}G(r+k)</code> exist and that <code class="language-math math-inline">\sum_{k \in \mathbb{Z}} H(r,k)H(k,s) = \delta_{rs}E^2</code> converges. Then the statement follows: choose <code class="language-math math-inline">M_0</code> such that for <code class="language-math math-inline">M \ge M_0</code> the sum over <code class="language-math math-inline">-M \le k &#x3C; M</code> differs from its limit by at most <code class="language-math math-inline">\varepsilon/2</code>, and for this <code class="language-math math-inline">M</code> choose <code class="language-math math-inline">n_0</code> such that the finite expression for <code class="language-math math-inline">n \ge n_0</code> differs from its limit by at most <code class="language-math math-inline">\varepsilon/2</code>.</p>
+<p><em>Step 1: the functions <code class="language-math math-inline">e</code> and <code class="language-math math-inline">\Phi</code>.</em> The quotient <code class="language-math math-inline">|e_{i+1}(w)/e_i(w)| = Q^i|w|/(1 - Q^{i+1})</code> tends to zero for <code class="language-math math-inline">w \ne 0</code>, so <code class="language-math math-inline">\sum_i |e_i(w)|</code> converges. Let <code class="language-math math-inline">e(w) = \sum_i e_i(w)</code> and <code class="language-math math-inline">E = e(Q)</code>. Since <code class="language-math math-inline">0 &#x3C; Q &#x3C; 1</code>, the double series</p>
+<pre><code class="language-math math-display">  \Phi(b, z) = \sum_{i, j \ge 0} Q^{ij}\,e_i(b)\,e_j(z)</code></pre>
+<p>converges absolutely, and <code class="language-math math-inline">\Phi(b, z) = \Phi(z, b) = \sum_i e_i(b)\,e(Q^iz)</code>, because <code class="language-math math-inline">Q^{ij}e_j(z) = e_j(Q^iz)</code>. Hence <code class="language-math math-inline">G(k) = t^k\,\Phi(Qt^2, Q^{k+1})</code> exists. With <code class="language-math math-inline">A = \sum_i |e_i(1)|</code> one has <code class="language-math math-inline">|e(w)| \le A</code> and <code class="language-math math-inline">|\Phi(b,z)| \le A^2</code> if <code class="language-math math-inline">|w|, |b|, |z| \le 1</code>.</p>
+<p>From <code class="language-math math-inline">(1 - Q^i)\,e_i(w) = -w\,Q^{i-1}e_{i-1}(w)</code> one gets <code class="language-math math-inline">e_i(w) - e_i(Qw) = -w\,e_{i-1}(Qw)</code>, so</p>
+<pre><code class="language-math math-display">  e(w) = (1 - w)\,e(Qw) .</code></pre>
+<p>Hence <code class="language-math math-inline">e(1) = 0</code>, and by induction <code class="language-math math-inline">e(Q^{-l}) = 0</code> for all <code class="language-math math-inline">l \ge 0</code>. Put <code class="language-math math-inline">w = bQ^j</code> in <code class="language-math math-inline">e(Qw) - e(w) = w\,e(Qw)</code>, multiply by <code class="language-math math-inline">e_j(z)</code> and sum over <code class="language-math math-inline">j</code>:</p>
+<pre><code class="language-math math-display">  \Phi(bQ, z) - \Phi(b, z) = b\,\Phi(bQ, Qz), \qquad\text{and by symmetry}\qquad \Phi(b, Qz) - \Phi(b, z) = z\,\Phi(bQ, Qz) . \tag{1}</code></pre>
+<p><em>Step 2: two first-order relations.</em> Write <code class="language-math math-inline">G_t</code> for <code class="language-math math-inline">G</code> with the parameter <code class="language-math math-inline">t</code>, and <code class="language-math math-inline">G' = G_{pt}</code>, so <code class="language-math math-inline">G'(k) = p^kt^k\,\Phi(Q^2t^2, Q^{k+1})</code>. The second equation of (1) with <code class="language-math math-inline">b = Qt^2</code>, <code class="language-math math-inline">z = Q^k</code>, multiplied by <code class="language-math math-inline">t^k</code>, and the first with <code class="language-math math-inline">b = Qt^2</code>, <code class="language-math math-inline">z = Q^{k+1}</code>, multiplied by <code class="language-math math-inline">t^k</code>, are</p>
+<pre><code class="language-math math-display">  G(k) - t\,G(k-1) = p^k\,G'(k), \qquad p^k\,G(k) = G'(k) - p\,t\,G'(k+1) . \tag{2}</code></pre>
+<p>Now use the first equation of (2) at <code class="language-math math-inline">k+1</code>, multiplied by <code class="language-math math-inline">t</code>, and at <code class="language-math math-inline">k</code>, and then the second one:</p>
+<pre><code class="language-math math-display">  t\,G(k+1) + t\,G(k-1) - (1 + t^2)\,G(k) = t\,p^{k+1}G'(k+1) - p^k\,G'(k) = -p^{2k}\,G(k) .</code></pre>
+<p>So <code class="language-math math-inline">G</code> satisfies the equation of <a href="../../../../../en/meqou-standard-model/#prop:lattice-jacobi-window-identity">the window identity</a> with <code class="language-math math-inline">Q = p^2</code>.</p>
+<p><em>Step 3: the two ends of the lattice.</em> For <code class="language-math math-inline">k \ge 0</code> one has <code class="language-math math-inline">|G(k)| \le t^kA^2</code>. For <code class="language-math math-inline">k \to +\infty</code> the factor <code class="language-math math-inline">\Phi(Qt^2, Q^{k+1})</code> tends to <code class="language-math math-inline">\Phi(Qt^2, 0)</code>, because <code class="language-math math-inline">\Phi</code> is continuous in <code class="language-math math-inline">z</code>. So <code class="language-math math-inline">G(k)</code> converges, to <code class="language-math math-inline">0</code> if <code class="language-math math-inline">t &#x3C; 1</code>. For <code class="language-math math-inline">k = -j-1</code> with <code class="language-math math-inline">j \ge 0</code> one uses <code class="language-math math-inline">e(Q^{i-j}) = 0</code> for <code class="language-math math-inline">i \le j</code>:</p>
+<pre><code class="language-math math-display">  G(-j-1) = t^{-j-1}\sum_{i \ge 0} e_i(Qt^2)\,e(Q^{i-j}) = t^{-j-1}\sum_{i > j} e_i(Qt^2)\,e(Q^{i-j}) .</code></pre>
+<p>Here <code class="language-math math-inline">|e(Q^{i-j})| \le A</code> and <code class="language-math math-inline">|e_i(Qt^2)| \le Q^{i(i+1)/2}\,t^{2i}/(Q;Q)_\infty</code>. For <code class="language-math math-inline">i > j</code> one has <code class="language-math math-inline">t^{2i} \le t^{2(j+1)}</code>. So with a constant <code class="language-math math-inline">B</code> that depends only on <code class="language-math math-inline">Q</code></p>
+<pre><code class="language-math math-display">  |G(-j-1)| \le B\,t^{\,j+1}\,Q^{(j+1)(j+2)/2} \qquad (j \ge 0) . \tag{3}</code></pre>
+<p>The bounds hold also for <code class="language-math math-inline">G'</code>, with <code class="language-math math-inline">pt</code> for <code class="language-math math-inline">t</code>. By them <code class="language-math math-inline">N(t) = \sum_{k \in \mathbb{Z}} Q^kG_t(k)^2</code> converges, and so does <code class="language-math math-inline">\sum_k Q^kG(k+r)G(k+s)</code> for all <code class="language-math math-inline">r, s</code>.</p>
+<p><em>Step 4: orthogonality.</em> Let <code class="language-math math-inline">r \ne s</code>. Apply the window identity to <code class="language-math math-inline">G</code> with <code class="language-math math-inline">m = r</code>, <code class="language-math math-inline">n = s</code> on <code class="language-math math-inline">-M \le k &#x3C; M</code>. As <code class="language-math math-inline">M \to \infty</code>, the term <code class="language-math math-inline">D(M-1)</code> tends to zero because <code class="language-math math-inline">G(k)</code> converges for <code class="language-math math-inline">k \to +\infty</code>, and <code class="language-math math-inline">D(-M-1)</code> tends to zero by (3). Since <code class="language-math math-inline">Q^r \ne Q^s</code>, it follows that <code class="language-math math-inline">\sum_{k \in \mathbb{Z}} Q^k\,G(k+r)\,G(k+s) = 0</code>.</p>
+<p><em>Step 5: normalisation.</em> Multiply the first equation of (2) by <code class="language-math math-inline">p^kG'(k)</code> and the second by <code class="language-math math-inline">p^kG(k)</code>, and subtract:</p>
+<pre><code class="language-math math-display">  Q^k\,G'(k)^2 - Q^k\,G(k)^2 = t\,\bigl(u(k+1) - u(k)\bigr), \qquad u(k) = p^k\,G'(k)\,G(k-1) .</code></pre>
+<p>By Step 3, <code class="language-math math-inline">u(k) \to 0</code> for <code class="language-math math-inline">k \to \pm\infty</code>. The sum over <code class="language-math math-inline">k \in \mathbb{Z}</code> gives <code class="language-math math-inline">N(pt) = N(t)</code>, hence <code class="language-math math-inline">N(t) = N(p^mt)</code> for all <code class="language-math math-inline">m \ge 0</code>. Put <code class="language-math math-inline">\tau = p^mt</code> and let <code class="language-math math-inline">m \to \infty</code>. By the bounds of Step 3 the terms with <code class="language-math math-inline">k \ge 1</code> contribute at most <code class="language-math math-inline">\sum_{k \ge 1} Q^k\tau^{2k}A^4</code> to <code class="language-math math-inline">N(\tau)</code>, and the terms with <code class="language-math math-inline">k = -j-1</code> at most <code class="language-math math-inline">\sum_{j \ge 0} Q^{-j-1}B^2\tau^{2(j+1)}Q^{(j+1)(j+2)}</code>. Both are at most a constant times <code class="language-math math-inline">\tau^2</code> and tend to zero. The term <code class="language-math math-inline">k = 0</code> is <code class="language-math math-inline">\Phi(Q\tau^2, Q)^2</code>. It tends to <code class="language-math math-inline">\Phi(0, Q)^2 = e(Q)^2 = E^2</code>. So <code class="language-math math-inline">N(t) = E^2</code>.</p>
+<p><em>Conclusion.</em> One has <code class="language-math math-inline">H(r,k)H(k,s) = p^{r+s}\,Q^k\,G(k+r)\,G(k+s)</code>. For <code class="language-math math-inline">r \ne s</code> the sum over <code class="language-math math-inline">k</code> is zero by Step 4. For <code class="language-math math-inline">r = s</code> it is <code class="language-math math-inline">\sum_k Q^{k+r}G(k+r)^2 = N(t) = E^2</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/q-hankel-kernel-orthogonality-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/nuclear-interactions/q-hankel-kernel-orthogonality-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:q-hankel-kernel-orthogonality</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Orthogonality and normalisation of the q-Hankel kernel</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-q-hankel-kernel-orthogonality</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.QHankelInversionCut.winSmall_kernel_orthonormal</dd>
+<dt>text</dt><dd>q-hankel-kernel-orthogonality-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

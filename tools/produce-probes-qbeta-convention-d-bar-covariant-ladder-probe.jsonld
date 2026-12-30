@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-qbeta-convention-d-bar-covariant-ladder-probe",
       "title": "Produce qbeta-convention-d-bar-covariant-ladder-probe.witness.json",
-      "description": "Run the computation `computations/probes/qbeta_convention_d_bar_covariant_ladder_probe.py`, which writes `computations/probes/qbeta-convention-d-bar-covariant-ladder-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/qbeta_convention_d_bar_covariant_ladder_probe.py`, which writes `computations/probes/qbeta-convention-d-bar-covariant-ladder-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/qbeta-convention-d-bar-parity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

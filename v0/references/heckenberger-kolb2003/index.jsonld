@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/heckenberger-kolb2003",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "De Rham complex for quantized irreducible flag manifolds",
   "dcterms:creator": [
     "Heckenberger, István",
     "Kolb, Stefan"
   ],
-  "dcterms:issued": "2003",
+  "dcterms:issued": "2006",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "305",
+  "bibo:issue": "2",
+  "bibo:pages": "704-741",
+  "bibo:doi": "10.1016/j.jalgebra.2006.02.001",
   "dcterms:identifier": "https://arxiv.org/abs/math/0307402"
 }

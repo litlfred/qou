@@ -213,7 +213,7 @@
       &quot;status&quot;: &quot;unreviewed&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;core&quot;,
-        &quot;rationale&quot;: &quot;SLICE PREMISE CORRECTION: this is not an orphan. It is the mass.mas20 data file of the AME2020 atomic mass evaluation, and the corresponding ref() entry ame2020 already exists in folio/schema/references.ts and is cited extensively via Lean -- Ref: (e.g. folio/quantum-observable-universe/mass-theory/mass-from-generators.lean, many sites). It is also not a paper: docs/workplans/2026-06-08-uploaded-paper-results-ingestion-backlog.md already classified it as &#39;AME mass table (data, not a paper) | data-pin, not a citation&#39;, and folio/bib-qa-verifications.json already carries a row for it. Core because it is the experimental ground truth under every binding-energy and mass comparison in the folio (B_AME, the rho_strong ladder, the canonical isotope witnesses, qou-mass/src/qou_mass/data/ame2020.json). One bibliographic defect surfaced on reading the file header -- see the proposed action.&quot;,
+        &quot;rationale&quot;: &quot;SLICE PREMISE CORRECTION: this is not an orphan. It is the mass.mas20 data file of the AME2020 atomic mass evaluation, and the corresponding ref() entry ame2020 already exists in folio/schema/references.ts and is cited extensively via Lean -- Ref: (e.g. folio/meqou-standard-model/mass-theory/mass-from-generators.lean, many sites). It is also not a paper: docs/workplans/2026-06-08-uploaded-paper-results-ingestion-backlog.md already classified it as &#39;AME mass table (data, not a paper) | data-pin, not a citation&#39;, and folio/bib-qa-verifications.json already carries a row for it. Core because it is the experimental ground truth under every binding-energy and mass comparison in the folio (B_AME, the rho_strong ladder, the canonical isotope witnesses, qou-mass/src/qou_mass/data/ame2020.json). One bibliographic defect surfaced on reading the file header -- see the proposed action.&quot;,
         &quot;keyResults&quot;: [
           {
             &quot;locator&quot;: &quot;MASS LIST columns BINDING ENERGY/A and ATOMIC MASS&quot;,
@@ -228,7 +228,7 @@
           {
             &quot;action&quot;: &quot;add-reference&quot;,
             &quot;rationale&quot;: &quot;Correction, not a new entry. The file header states that paper (I) at Chinese Physics C45 030002 is by W.J.Huang, M.Wang, F.G.Kondev, G.Audi, S.Naimi, and that paper (II) at 030003 is by M.Wang, W.J.Huang, ... The existing ame2020 entry carries the title and page of (I) but the author ORDER of (II) (Wang first instead of Huang). qou-mass/src/qou_mass/data/ame2020.json records the correct order, so the two disagree. Fix the author order on ame2020, and consider adding the (II) companion entry since binding energies are cited from it.&quot;,
-            &quot;target&quot;: &quot;folio/quantum-observable-universe/mass-theory/mass-from-generators.lean&quot;,
+            &quot;target&quot;: &quot;folio/meqou-standard-model/mass-theory/mass-from-generators.lean&quot;,
             &quot;bean&quot;: &quot;qou-wy51&quot;
           },
           {

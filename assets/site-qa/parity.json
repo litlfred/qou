@@ -2,31 +2,23 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: qa-data/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, rust-api/, schema-docs/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: quantum-observable-universe/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, quantum-observable-universe/, rust-api/, schema-docs/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "code/",
-   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "the theme's side bar (#site-nav)",
-   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 112317,
+  "pages": 110600,
   "counts": {
-   "siteNav": 1,
-   "search": 89707,
-   "navbarRow": 89707,
-   "rail": 96679,
-   "translationMeta": 8706
+   "siteNav": 0,
+   "search": 88847,
+   "navbarRow": 88847,
+   "rail": 95798,
+   "translationMeta": 7841
   },
   "dirs": [
    "about",
@@ -36,7 +28,6 @@
    "attestation",
    "cat-harness",
    "cat-harness-tools",
-   "code",
    "computations",
    "contributing",
    "directory",
@@ -53,7 +44,6 @@
    "ns",
    "payload",
    "process",
-   "qa-data",
    "qou",
    "quantum-observable-universe",
    "ru",
@@ -77,13 +67,13 @@
   ]
  },
  "candidate": {
-  "pages": 110595,
+  "pages": 110515,
   "counts": {
    "siteNav": 0,
-   "search": 88842,
-   "navbarRow": 88842,
-   "rail": 95793,
-   "translationMeta": 7836
+   "search": 88994,
+   "navbarRow": 88994,
+   "rail": 95824,
+   "translationMeta": 7866
   },
   "dirs": [
    "about",
@@ -105,11 +95,15 @@
    "fr",
    "id-lookup",
    "leitner2005-formal-groups",
+   "meqou-annexes",
+   "meqou-empirics",
+   "meqou-foundations",
+   "meqou-geometry-and-mass",
+   "meqou-standard-model",
    "ns",
    "payload",
    "process",
    "qou",
-   "quantum-observable-universe",
    "ru",
    "simulators",
    "skill",

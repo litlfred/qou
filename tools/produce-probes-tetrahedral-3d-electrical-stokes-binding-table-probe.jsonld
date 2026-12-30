@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-tetrahedral-3d-electrical-stokes-binding-table-probe",
       "title": "Produce tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json",
-      "description": "Run the computation `computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py`, which writes `computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/tetrahedral_3d_electrical_stokes_binding_table_probe.py`, which writes `computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

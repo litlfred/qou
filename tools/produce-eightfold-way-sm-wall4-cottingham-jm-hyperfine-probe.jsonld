@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-sm-wall4-cottingham-jm-hyperfine-probe",
       "title": "Produce sm-wall4-cottingham-jm-hyperfine.witness.json",
-      "description": "Run the computation `computations/eightfold_way/sm_wall4_cottingham_jm_hyperfine_probe.py`, which writes `computations/eightfold_way/sm-wall4-cottingham-jm-hyperfine.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/sm_wall4_cottingham_jm_hyperfine_probe.py`, which writes `computations/eightfold_way/sm-wall4-cottingham-jm-hyperfine.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

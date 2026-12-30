@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe",
       "title": "Produce w6-inhomogeneous-lepton-resolvent.witness.json",
-      "description": "Run the computation `computations/probes/w6_inhomogeneous_lepton_resolvent/w6_inhomogeneous_lepton_resolvent_probe.py`, which writes `computations/probes/w6_inhomogeneous_lepton_resolvent/w6-inhomogeneous-lepton-resolvent.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/w6_inhomogeneous_lepton_resolvent/w6_inhomogeneous_lepton_resolvent_probe.py`, which writes `computations/probes/w6_inhomogeneous_lepton_resolvent/w6-inhomogeneous-lepton-resolvent.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

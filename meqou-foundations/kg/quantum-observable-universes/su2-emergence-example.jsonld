@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-su2-emergence",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:su2-emergence",
+  "kind": "example",
+  "title": "Emergence of $\\mathrm{SU}(2)$: the full chain",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-su2-emergence",
+    "papers/meqou-foundations/blocks/ex-dagger-su2"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-su2-emergence",
+  "tags": [
+    "su2",
+    "emergence"
+  ],
+  "leanRef": "qou:QOU.Examples.su2Emergence",
+  "text": "su2-emergence-example.md",
+  "leanSource": "su2-emergence-example.lean",
+  "provenance": "authored"
+}

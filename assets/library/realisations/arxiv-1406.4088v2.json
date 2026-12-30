@@ -110,39 +110,39 @@
    "files": 16,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/observations",
+     "path": "folio/meqou-empirics/observations",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
-     "path": "folio/quantum-observable-universe/introduction",
+     "path": "folio/meqou-foundations/introduction",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/introduction"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/introduction"
+    },
+    {
+     "path": "folio/meqou-standard-model/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Observations"
-    },
-    {
-     "path": "folio/quantum-observable-universe/nuclear-interactions",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Observations"
     }
    ]
   }
@@ -151,8 +151,8 @@
   "title": "Ab initio calculation of the neutron-proton mass difference",
   "reference": "borsanyi-et-al-2015",
   "authors": [
-   "Sz. Borsanyi",
-   "S. Durr",
+   "Sz. Borsányi",
+   "S. Dürr",
    "Z. Fodor",
    "C. Hoelbling",
    "S. D. Katz",
@@ -160,10 +160,11 @@
    "L. Lellouch",
    "T. Lippert",
    "A. Portelli",
-   "K. K. Szabo",
-   "B. C. Toth"
+   "K. K. Szabó",
+   "B. C. Tóth"
   ],
   "issued": "2015",
+  "container": "Science",
   "url": "https://arxiv.org/abs/1406.4088"
  }
 }

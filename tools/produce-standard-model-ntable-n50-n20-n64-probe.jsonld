@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-ntable-n50-n20-n64-probe",
       "title": "Produce ntable-n50-n20-n64.witness.json",
-      "description": "Run the computation `computations/standard_model/ntable_n50_n20_n64_probe.py`, which writes `computations/standard_model/ntable-n50-n20-n64.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/gqou-row-channel-dictionary.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/ntable_n50_n20_n64_probe.py`, which writes `computations/standard_model/ntable-n50-n20-n64.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/gqou-row-channel-dictionary.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

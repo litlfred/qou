@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-explicit-central-idempotent-probe",
       "title": "Produce explicit-central-idempotent-probe.witness.json",
-      "description": "Run the computation `computations/probes/explicit_central_idempotent_probe.py`, which writes `computations/probes/explicit-central-idempotent-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/explicit_central_idempotent_probe.py`, which writes `computations/probes/explicit-central-idempotent-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/explicit-central-idempotent.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "measurement-observation",
  "hashes": {
-  "ar": "5e765dc84adf23b2",
-  "es": "3e5626d8dcb6bebc",
-  "fr": "6225df0ccea6454f",
-  "ru": "4c78652f9160821e",
-  "zh": "f495ac3e33b250d8"
+  "ar": "08a42e9605603b3f",
+  "es": "6ba326b0662c4892",
+  "fr": "dc811fb3b773e875",
+  "ru": "fb0912315c48b253",
+  "zh": "9681197f19ae7dcf"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "Measurement and Observation",
    "hash": "e348e1a0585242de",
    "sources": [
-    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+    "folio/meqou-standard-model/measurement-observation/measurement-observation.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "State-bundle initial conditions and projective observation",
    "hash": "d1f994d49f326f51",
    "sources": [
-    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+    "folio/meqou-standard-model/measurement-observation/measurement-observation.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "Intention and the Energetic Cost of Observation",
    "hash": "9164244ebaf04463",
    "sources": [
-    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+    "folio/meqou-standard-model/measurement-observation/measurement-observation.ts"
    ],
    "locales": {
     "ar": {

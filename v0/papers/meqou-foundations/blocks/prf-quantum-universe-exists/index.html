@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-universe-exists</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quantum-universe-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-universe-exists",
+  "kind": "proof",
+  "title": "Proof of existence of quantum universes",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-universe-exists",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-universal-frame"
+  ],
+  "text": "quantum-universe-exists-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-quantum-universe-exists/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-universe-exists</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-quantum-universe-exists</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:quantum-universe-exists">en/meqou-foundations/#prf:quantum-universe-exists</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of existence of quantum universes.</strong> In a graded module the only thing that all strands have in common is that they have a degree. So a process that is natural in the strand can depend on the strand only through its degree, and the aether that records the degree is the group algebra. The proof makes this precise by testing a natural family on the ring <code class="language-math math-inline">R</code>, placed in one degree at a time. After that every law is checked on elements of one degree, where it is a law of the group <code class="language-math math-inline">G</code>.</p>
+<p><strong>The category.</strong> The degree of <code class="language-math math-inline">x \otimes y</code> is <code class="language-math math-inline">gh</code> for <code class="language-math math-inline">x \in X_g</code> and <code class="language-math math-inline">y \in Y_h</code>, and maps preserve degrees. The flip preserves degrees because <code class="language-math math-inline">G</code> is abelian. It is its own inverse, so every double braiding is the identity, and <code class="language-math math-inline">T = \mathrm{id}</code> is a time operator.</p>
+<p><strong>The Hopf object.</strong> The operations are <code class="language-math math-inline">e_g e_h = e_{gh}</code>, <code class="language-math math-inline">\Delta e_g = e_g \otimes e_g</code>, <code class="language-math math-inline">\varepsilon(e_g) = 1</code> and <code class="language-math math-inline">S e_g = e_{g^{-1}}</code>, the usual Hopf algebra <code class="language-math math-inline">R[G]</code>. All of <code class="language-math math-inline">A</code> has degree <code class="language-math math-inline">1</code>, so these maps preserve degrees. The braiding is the flip, so the laws of a Hopf object are those of the Hopf algebra.</p>
+<p><strong>The frame.</strong> The map <code class="language-math math-inline">\delta_X</code> preserves degrees, because <code class="language-math math-inline">e_g</code> has degree <code class="language-math math-inline">1</code>. It is natural, because maps preserve degrees.</p>
+<p><em>It is universal.</em> Let <code class="language-math math-inline">\varphi_X \colon B \otimes X \to D \otimes X</code> be natural in <code class="language-math math-inline">X</code>. Let <code class="language-math math-inline">R_g</code> be the ring <code class="language-math math-inline">R</code> in degree <code class="language-math math-inline">g</code>, and define <code class="language-math math-inline">m_g \colon B \to D</code> by <code class="language-math math-inline">\varphi_{R_g}(b \otimes 1) = m_g(b) \otimes 1</code>. An element <code class="language-math math-inline">x \in X_g</code> is the same as a map <code class="language-math math-inline">R_g \to X</code>, <code class="language-math math-inline">r \mapsto r x</code>. By naturality for this map</p>
+<pre><code class="language-math math-display">  \varphi_X(b \otimes x) = m_g(b) \otimes x \qquad \text{for } x \in X_g . \tag{1}</code></pre>
+<p>So the family is known from the maps <code class="language-math math-inline">m_g</code>. Each <code class="language-math math-inline">m_g</code> preserves degrees: if <code class="language-math math-inline">b</code> has degree <code class="language-math math-inline">k</code>, then <code class="language-math math-inline">b \otimes 1 \in B \otimes R_g</code> has degree <code class="language-math math-inline">kg</code>, so <code class="language-math math-inline">m_g(b) \otimes 1</code> has degree <code class="language-math math-inline">kg</code>, and <code class="language-math math-inline">m_g(b)</code> has degree <code class="language-math math-inline">k</code>. Now define <code class="language-math math-inline">m \colon B \otimes A \to D</code> by <code class="language-math math-inline">m(b \otimes e_g) = m_g(b)</code>. It preserves degrees, and by (1)</p>
+<pre><code class="language-math math-display">  (m \otimes \mathrm{id}_X)(b \otimes \delta_X(x)) = m(b \otimes e_g) \otimes x = \varphi_X(b \otimes x) .</code></pre>
+<p>If <code class="language-math math-inline">m'</code> is another map with this property, take <code class="language-math math-inline">X = R_g</code> and <code class="language-math math-inline">x = 1</code> to get <code class="language-math math-inline">m'(b \otimes e_g) = m_g(b)</code> for all <code class="language-math math-inline">g</code>. So <code class="language-math math-inline">m' = m</code>.</p>
+<p><em>It determines the operations.</em> Let <code class="language-math math-inline">x \in X_g</code> and <code class="language-math math-inline">y \in Y_h</code>. Looking twice gives <code class="language-math math-inline">e_g \otimes e_g \otimes x = \Delta e_g \otimes x</code>. Not looking gives <code class="language-math math-inline">\varepsilon(e_g)\, x = x</code>. Looking at the pair gives <code class="language-math math-inline">e_{gh} \otimes x \otimes y</code>, since <code class="language-math math-inline">x \otimes y</code> has degree <code class="language-math math-inline">gh</code>, and this is <code class="language-math math-inline">e_g e_h \otimes x \otimes y</code>.</p>
+<p><strong>The integral.</strong> Both <code class="language-math math-inline">(\mathrm{id} \otimes \int)\Delta e_g = (\int e_g)\, e_g</code> and <code class="language-math math-inline">\eta \int e_g = (\int e_g)\, e_1</code> vanish for <code class="language-math math-inline">g \neq 1</code>, and they agree for <code class="language-math math-inline">g = 1</code>. The same holds with the factors in the other order. So the integral is invariant, and <code class="language-math math-inline">\int e_1 = 1</code>. No division is needed, so this works over every ring. In the functions on a finite group the invariant integral of <code class="language-math math-inline">1</code> is the number of elements, which need not be invertible.</p>
+<p><strong>The model.</strong> Take <code class="language-math math-inline">\tau_{\mathcal{D}}</code> to be the identity of <code class="language-math math-inline">\mathbf{C}</code>, and let <code class="language-math math-inline">F</code> forget the degree. It is faithful, <code class="language-math math-inline">R</code>-linear and strong monoidal. Unit simplicity holds because the endomorphisms of <code class="language-math math-inline">R</code> in degree <code class="language-math math-inline">1</code> are <code class="language-math math-inline">\mathrm{End}_R(R) = R</code>. The multiplication of <code class="language-math math-inline">A</code> has a kernel, the kernel of the linear map in degree <code class="language-math math-inline">1</code>. Give every causal prefix the unit <code class="language-math math-inline">R</code> and every restriction the identity. The closed diagrams form the constant presheaf with value the ring <code class="language-math math-inline">R</code>, which fixes the loop value, and two roots of <code class="language-math math-inline">u^2 + \delta u + 1</code> that agree on <code class="language-math math-inline">a \wedge b</code> are equal, so chirality roots glue uniquely.</p>
+<p><strong>The aether is not the unit.</strong> Let <code class="language-math math-inline">R \neq 0</code> and <code class="language-math math-inline">g \neq 1</code>. The element <code class="language-math math-inline">e_g - e_1</code> is non-zero, since its integral is <code class="language-math math-inline">-1</code>, and <code class="language-math math-inline">\varepsilon(e_g - e_1) = 0</code>, so the augmentation ideal is non-zero. An object isomorphic to <code class="language-math math-inline">\emptystrand</code> cannot have this property. If <code class="language-math math-inline">\varphi \colon A \cong \emptystrand</code>, the counit law <code class="language-math math-inline">(\varepsilon \otimes \mathrm{id})\Delta = \lambda^{-1}</code> composed with <code class="language-math math-inline">\varphi</code> shows that <code class="language-math math-inline">\varphi = \varepsilon \circ t</code> for an endomorphism <code class="language-math math-inline">t</code> of <code class="language-math math-inline">A</code>; transported to <code class="language-math math-inline">\mathrm{End}(\emptystrand) = R</code>, which is commutative, this makes <code class="language-math math-inline">\varepsilon</code> invertible, and then <code class="language-math math-inline">\ker \varepsilon = 0</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/quantum-universe-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/quantum-universe-exists-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-universe-exists</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of existence of quantum universes</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-quantum-universe-exists</li><li>papers/meqou-foundations/blocks/def-quantum-universe</li><li>papers/meqou-foundations/blocks/def-universal-frame</li></ul></dd>
+<dt>text</dt><dd>quantum-universe-exists-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

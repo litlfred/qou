@@ -10,7 +10,7 @@
       "title": "Lean Mathlib reuse / contribute audit",
       "description": "Agent audit that asks two questions of every Lean theorem, in the library and in every content-block sibling: could it use a Mathlib result (reuse), and should it go upstream to mathlib4 or a Tier-B Reservoir library (contribute)? A script ranks what to read from a Mathlib name index and the file's imports, and stores verdicts with evidence; an agent decides. Use after changing Lean, when curating MathlibExt, or for \"does Mathlib already have this\", \"should this be upstreamed\".",
       "instructionsPath": "skills/local/lean-mathlib-qa-audit.md",
-      "instructionLines": 116,
+      "instructionLines": 122,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

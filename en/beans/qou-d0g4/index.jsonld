@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d0g4",
+  "dcterms:title": "Derive first-forbidden unique (1u) beta quenching from QOU postulates without imported Landau-Migdal RPA model",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-30T13:08:00Z",
+  "dcterms:modified": "2026-12-30T13:08:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d0g4--derive-1u-beta-quenching-without-imported-landau-migdal-rpa.md"
+  },
+  "dcterms:description": "## Conditional / External Input Audit\n- **Imported component:** PR `#21754` Track 3 replaces legacy `S_MJ` placeholders with exact Wigner-9j/3D-HO algebra and cuts `1u` half-life `|dex|` from `1.254` to `0.591 dex` using QOU couplings inside an **imported many-body Lorentz–Lorenz / Landau–Migdal RPA quenching formula** ($G_0'^{\\mathrm{QOU}} = 0.9077$).\n- **Tracking requirement:** Track as a conditional/external many-body input in the F/N table until derived from QOU's discrete multi-nucleon skein/lattice dynamics."
+}

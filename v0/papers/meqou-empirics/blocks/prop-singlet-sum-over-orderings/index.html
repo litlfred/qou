@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:singlet-sum-over-orderings</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-singlet-sum-over-orderings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:singlet-sum-over-orderings",
+  "kind": "proposition",
+  "title": "The colour singlet as a sum over orderings",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet",
+    "papers/meqou-empirics/blocks/prop-normaliser-power-from-mass-relations",
+    "papers/meqou-empirics/blocks/prop-normaliser-at-the-two-roots",
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-singlet-sum-over-orderings"
+  ],
+  "tags": [
+    "proton-mass",
+    "colour",
+    "hecke",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.SingletSumOverOrderings.sum_over_orderings",
+  "text": "singlet-sum-over-orderings.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/prop-singlet-sum-over-orderings/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:singlet-sum-over-orderings</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/prop-singlet-sum-over-orderings</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#prop:singlet-sum-over-orderings">en/meqou-empirics/#prop:singlet-sum-over-orderings</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 2.80</span> <strong>The colour singlet as a sum over orderings.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring with a unit <code class="language-math math-inline">q</code>, and let <code class="language-math math-inline">H</code> be the Hecke algebra on three strands: it is free over <code class="language-math math-inline">R</code> on <code class="language-math math-inline">1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0</code>, with <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\,\sigma_i + 1</code> and <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1</code>. Let <code class="language-math math-inline">S = \sum_{w \in S_3} (-q)^{-\ell(w)}\,\sigma_w</code> be the <a href="../../../../../en/meqou-standard-model/index.html#prop:three-scalings-of-the-singlet">colour singlet</a> with coefficient <code class="language-math math-inline">1</code> on the identity braid, so <code class="language-math math-inline">S^2 = c\,S</code> with <code class="language-math math-inline">c = [3]_q!/q^3</code>. Let <code class="language-math math-inline">u \in R</code>.</em></p>
+<ol>
+<li><em>Suppose that <code class="language-math math-inline">u\,S = 1 + \sum_{i=1}^{5} a_i\,\beta_i</code>, where <code class="language-math math-inline">1, \beta_1, \dots, \beta_5</code> are linearly independent products of the crossings <code class="language-math math-inline">\sigma_0^{\pm 1}, \sigma_1^{\pm 1}</code> and <code class="language-math math-inline">a_i \in R</code>. Then <code class="language-math math-inline">\theta(u) = u</code> for every ring homomorphism <code class="language-math math-inline">\theta : R \to R</code> with <code class="language-math math-inline">\theta(q) = -q</code>. If there is such a <code class="language-math math-inline">\theta</code> and <code class="language-math math-inline">u = q^n</code> with <code class="language-math math-inline">n</code> odd, then <code class="language-math math-inline">2 = 0</code> in <code class="language-math math-inline">R</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">q \neq q^{-1}</code>. Let <code class="language-math math-inline">a</code> be <code class="language-math math-inline">\sigma_0</code> or <code class="language-math math-inline">\sigma_0^{-1}</code>, let <code class="language-math math-inline">b</code> be <code class="language-math math-inline">\sigma_1</code> or <code class="language-math math-inline">\sigma_1^{-1}</code>, and suppose that <code class="language-math math-inline">aba = bab</code>. Let <code class="language-math math-inline">x, y \in R</code> be such that <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code> act by <code class="language-math math-inline">-q^{-1}</code> on</em></li>
+</ol>
+<pre><code class="language-math math-display">  T = 1 + x\,a + y\,b + xy\,(ab + ba) + xyx\,aba .</code></pre>
+<p><em>Then either both crossings are positive, <code class="language-math math-inline">x = y = -q^{-1}</code> and <code class="language-math math-inline">T = S</code>, or both are negative, <code class="language-math math-inline">x = y = -q</code> and <code class="language-math math-inline">T = q^6 S</code>.</em>
+3. <em>With <code class="language-math math-inline">x = -q^{-1}</code>, the factor of one positive crossing on <code class="language-math math-inline">S</code>, we have <code class="language-math math-inline">c = 1 + 2x^2 + 2x^4 + x^6 = \sum_{w \in S_3} x^{2\ell(w)}</code>.</em></p>
+<p><strong>What this says about the proton's normaliser.</strong> The scaling <code class="language-math math-inline">u\,S</code> closes to <code class="language-math math-inline">u\,c</code>, so the normaliser <code class="language-math math-inline">q^k\,[3]_q!</code> has <code class="language-math math-inline">u = q^{k+3}</code>. Take <code class="language-math math-inline">R = \mathbb{Z}[q, q^{-1}]</code>, which has the map <code class="language-math math-inline">\theta</code>.</p>
+<ul>
+<li>Take a sum over braids that lift the six orderings, with the empty braid counted once. By item 1 it never has <code class="language-math math-inline">k = 0</code>. The signs of the crossings and the weights of the other five braids do not matter. This uses no mass relation. The <a href="../../../../../en/meqou-empirics/#prop:normaliser-power-from-mass-relations">mass relations</a> exclude <code class="language-math math-inline">k = 0</code> by measured inequalities.</li>
+<li>By item 2, if the weight is also a product over crossings, then <code class="language-math math-inline">k = -3</code> with positive crossings and <code class="language-math math-inline">k = 3</code> with negative ones.</li>
+<li>By item 3, the normaliser and the <a href="../../../../../en/meqou-foundations/index.html#def:quantum-planck-constant">Planck constant</a> <code class="language-math math-inline">\hbar_q = 1 - q^{-1} = 1 + x</code> are functions of the one number <code class="language-math math-inline">x</code>. For a negative crossing <code class="language-math math-inline">x</code> is replaced by <code class="language-math math-inline">-q</code>, which gives <code class="language-math math-inline">1 - q</code> and the power <code class="language-math math-inline">k = 3</code>. If both are read from the same crossing, the choice between the two powers is the <a href="../../../../../en/meqou-empirics/#prop:normaliser-at-the-two-roots">choice of root</a>.</li>
+</ul>
+<p><strong>What is still chosen.</strong> Two assumptions remain, and neither is derived here. First, the colour weight of the proton is the sum over the six orderings, not their average <code class="language-math math-inline">c^{-1}S</code>, which the <a href="../../../../../en/meqou-standard-model/index.html#def:labelled-mass-trace">labelled mass trace</a> uses. Second, <code class="language-math math-inline">\hbar_q</code> is read from the same crossing as that sum. The volume form of <code class="language-math math-inline">W</code> does not replace the first assumption: it fixes <code class="language-math math-inline">S</code> only up to a unit.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/singlet-sum-over-orderings.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/singlet-sum-over-orderings.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:singlet-sum-over-orderings</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The colour singlet as a sum over orderings</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet</li><li>papers/meqou-empirics/blocks/prop-normaliser-power-from-mass-relations</li><li>papers/meqou-empirics/blocks/prop-normaliser-at-the-two-roots</li><li>papers/meqou-foundations/blocks/def-quantum-planck-constant</li><li>papers/meqou-standard-model/blocks/def-labelled-mass-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-empirics/blocks/prf-singlet-sum-over-orderings</dd>
+<dt>tags</dt><dd><ul><li>proton-mass</li><li>colour</li><li>hecke</li><li>provable</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.SingletSumOverOrderings.sum_over_orderings</dd>
+<dt>text</dt><dd>singlet-sum-over-orderings.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -30,10 +30,10 @@
       {
        "label": "conj:dilog-pentagon-is-associator",
        "title": "The pentagon coherence descends to the $q$-dilogarithm five-term relation",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/quantum-observable-universes/dilog-pentagon-is-associator.ts",
+       "document": "meqou-foundations",
+       "path": "folio/meqou-foundations/quantum-observable-universes/dilog-pentagon-is-associator.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:dilog-pentagon-is-associator"
+       "href": "en/meqou-foundations/#conj:dilog-pentagon-is-associator"
       }
      ]
     }
@@ -139,17 +139,17 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 5,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding"
     },
     {
-     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/quantum-observable-universes"
     }
    ]
   }

@@ -1,10 +1,638 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 110600,
+ "pages": 110524,
  "unresolved": [
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../en/meqou-annexes/transcription-fibre-rank-two.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/categorical-reeb-derivation.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/reeb-time-loop.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-universes/tau-notation.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/bring-reflection-parity.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/eightfold-way/eightfold-open-problems.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-braid.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/spin-involution.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/binding-scale-catalan.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/em-coupling-projection.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/q-zero-complex-extension.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/energy-scale-planck.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/hadron-half-life.md"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+  },
+  {
+   "page": "ar/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../en/meqou-empirics/uniform-sphere-fcc-charge.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/self-dual-higgs-real-volume.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/pair-skein-mass-formula.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/three-calibration-inputs.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/site-packed-charge.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+  },
+  {
+   "page": "ar/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "ar/meqou-foundations/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register-table3-data.md"
+  },
+  {
+   "page": "ar/meqou-foundations/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/QuantumPlaneYangMills.lean"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/particles-defined/knot-basis-color-content.md"
+  },
+  {
+   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DescendedIntegrand.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/bond-share-is-contact-count.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/k12-barrier-bypass.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/magic-numbers-from-q.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/strutinsky-from-graded-trace.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/q-value-transition-properties.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-fibers.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/chirality-dual-space-derivation.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/markov-z-reconciliation.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/bar-involution-table4-data.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "ar/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/bohr-model-from-scale-balance.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/bohr-model-physical-scale.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-coulomb-first-order.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-coulomb-large-component.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-foundations/dynamics-of-the-vacuum/coaction-defect-composition.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-foundations/quantum-observable-universes/tl-braiding-quadratic.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-geometry-and-mass/brings-surface/bring-orbifold-reflection-quotients.attestations/"
+  },
   {
    "page": "en/cat-harness/processes/atomic-mass-drift-check.html",
    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-build-pipeline"
+  },
+  {
+   "page": "en/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "en/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "en/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "en/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "en/meqou-annexes/index.hydrated.html",
+   "href": "transcription-fibre-rank-two.md"
+  },
+  {
+   "page": "en/meqou-empirics/index.hydrated.html",
+   "href": "uniform-sphere-fcc-charge.md"
   },
   {
    "page": "en/python-api/qou_substrate/particles.html",
@@ -17,118 +645,6 @@
   {
    "page": "en/python-api/qou_substrate/particles.html",
    "href": "../lean/qou/m/BraidKnotOctonion.BraidGroupNStrand/#QOU.BraidKnot.borromeanBraidWord3"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../ar/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../es/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../fr/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../ru/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-0/index.html",
-   "href": "../../zh/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../ar/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../es/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../fr/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../ru/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-i/index.html",
-   "href": "../../zh/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../ar/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../es/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../fr/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../ru/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-ii/index.html",
-   "href": "../../zh/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../ar/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../en/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../es/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../fr/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../ru/quantum-observable-universe/index.html"
-  },
-  {
-   "page": "en/quantum-observable-universe/vol-iii/index.html",
-   "href": "../../zh/quantum-observable-universe/index.html"
   },
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
@@ -203,6 +719,1150 @@
    "href": "qou_ring_mesh.html"
   },
   {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../en/meqou-annexes/transcription-fibre-rank-two.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/categorical-reeb-derivation.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/reeb-time-loop.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-universes/tau-notation.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/bring-reflection-parity.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/eightfold-way/eightfold-open-problems.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-braid.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/spin-involution.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/binding-scale-catalan.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/em-coupling-projection.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/q-zero-complex-extension.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/energy-scale-planck.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/hadron-half-life.md"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+  },
+  {
+   "page": "es/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../en/meqou-empirics/uniform-sphere-fcc-charge.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/self-dual-higgs-real-volume.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/pair-skein-mass-formula.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/three-calibration-inputs.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/site-packed-charge.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+  },
+  {
+   "page": "es/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "es/meqou-foundations/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register-table3-data.md"
+  },
+  {
+   "page": "es/meqou-foundations/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/QuantumPlaneYangMills.lean"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/particles-defined/knot-basis-color-content.md"
+  },
+  {
+   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DescendedIntegrand.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/bond-share-is-contact-count.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/k12-barrier-bypass.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/magic-numbers-from-q.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/strutinsky-from-graded-trace.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/q-value-transition-properties.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-fibers.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/chirality-dual-space-derivation.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/markov-z-reconciliation.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/bar-involution-table4-data.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "es/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../en/meqou-annexes/transcription-fibre-rank-two.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/categorical-reeb-derivation.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/reeb-time-loop.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-universes/tau-notation.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/bring-reflection-parity.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/eightfold-way/eightfold-open-problems.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-braid.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/spin-involution.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/binding-scale-catalan.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/em-coupling-projection.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/q-zero-complex-extension.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/energy-scale-planck.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/hadron-half-life.md"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+  },
+  {
+   "page": "fr/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../en/meqou-empirics/uniform-sphere-fcc-charge.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/self-dual-higgs-real-volume.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/pair-skein-mass-formula.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/three-calibration-inputs.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/site-packed-charge.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+  },
+  {
+   "page": "fr/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "fr/meqou-foundations/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register-table3-data.md"
+  },
+  {
+   "page": "fr/meqou-foundations/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/QuantumPlaneYangMills.lean"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/particles-defined/knot-basis-color-content.md"
+  },
+  {
+   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DescendedIntegrand.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/bond-share-is-contact-count.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/k12-barrier-bypass.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/magic-numbers-from-q.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/strutinsky-from-graded-trace.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/q-value-transition-properties.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-fibers.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/chirality-dual-space-derivation.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/markov-z-reconciliation.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/bar-involution-table4-data.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "fr/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
    "page": "index.html",
    "href": "branches/"
   },
@@ -211,124 +1871,1736 @@
    "href": "decisions/"
   },
   {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../en/meqou-annexes/transcription-fibre-rank-two.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/categorical-reeb-derivation.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/reeb-time-loop.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-universes/tau-notation.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/bring-reflection-parity.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/eightfold-way/eightfold-open-problems.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-braid.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/spin-involution.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/binding-scale-catalan.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/em-coupling-projection.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/q-zero-complex-extension.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/energy-scale-planck.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/hadron-half-life.md"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+  },
+  {
+   "page": "ru/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../en/meqou-empirics/uniform-sphere-fcc-charge.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/self-dual-higgs-real-volume.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/pair-skein-mass-formula.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/three-calibration-inputs.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/site-packed-charge.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+  },
+  {
+   "page": "ru/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "ru/meqou-foundations/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register-table3-data.md"
+  },
+  {
+   "page": "ru/meqou-foundations/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/QuantumPlaneYangMills.lean"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/particles-defined/knot-basis-color-content.md"
+  },
+  {
+   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DescendedIntegrand.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/bond-share-is-contact-count.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/k12-barrier-bypass.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/magic-numbers-from-q.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/strutinsky-from-graded-trace.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/q-value-transition-properties.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-fibers.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/chirality-dual-space-derivation.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/markov-z-reconciliation.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/bar-involution-table4-data.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "ru/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
    "page": "simulators/bach2013-double-slit-sim/index.html",
    "href": "../photon-double-slit/"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+   "page": "v0/papers/meqou-annexes/blocks/conj-os-reflection-positivity-from-reeb/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb/index.html",
-   "href": "../../../../../en/lean/QOU/Core/ThermalCircleNotLine.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-ckm-fibre-is-h1-multiplicity-plane/index.html",
+   "href": "../../../../../en/meqou-annexes/transcription-fibre-rank-two.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/brings-surface/bring-reflection-parity.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/down-quark.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/def-gibbs-weight/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/up-quark.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/down-quark.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/def-vertex-factor/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-ckm-fibre-is-h1-multiplicity-plane/index.html",
-   "href": "../../../../../en/quantum-observable-universe/transcription-fibre-rank-two.md"
+   "page": "v0/papers/meqou-annexes/blocks/prop-quark-word-mass-determinant/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/up-quark.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
-   "href": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
+   "page": "v0/papers/meqou-annexes/blocks/prop-strand-count-from-bring/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
-   "href": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
+   "page": "v0/papers/meqou-annexes/blocks/prop-thermal-reflection-positivity-haar/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
-   "href": "../../../../../en/knots-particles-confinement/down-quark.md"
+   "page": "v0/papers/meqou-annexes/blocks/prop-upstream-mathlib-additions/index.html",
+   "href": "../../../../../en/meqou-annexes/upstream-mathlib-additions.lean"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
-   "href": "../../../../../en/knots-particles-confinement/up-quark.md"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
-   "href": "../../../../../en/knots-particles-confinement/down-quark.md"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
-   "href": "../../../../../en/knots-particles-confinement/up-quark.md"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-thermal-reflection-positivity-haar/index.html",
-   "href": "../../../../../en/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-foundations/quantum-observable-universes/categorical-reeb-derivation.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-three-strand-color-winding-rigidity/index.html",
-   "href": "../../../../../en/quantum-observable-universe/hoefsmit-binding-amplitude.md"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-upstream-mathlib-additions/index.html",
-   "href": "../../../../../en/quantum-observable-universe/upstream-mathlib-additions.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-foundations/quantum-observable-universes/reeb-time-loop.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prop-yang-mills-twisted/index.html",
-   "href": "../../../../../en/lean/QOU/Core/QuantumPlaneYangMills.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-foundations/quantum-universes/tau-notation.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/CoordinationSaturation.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-bloch-wigner-mathlib-filler/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
-   "href": "../../../../../en/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-quantum-dilogarithm-volume-motivation/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-schwinger-measure-unit-canonicity/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/eightfold-way/eightfold-open-problems.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-three-substantive-mathlib-fillers/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/atomic-braid.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-topological-mass-cat-descended-mass-reading/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/DescendedIntegrand.lean"
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/spin-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/em-coupling-projection.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/q-zero-complex-extension.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/energy-scale-planck.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/hadron-half-life.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/prose-notation-collisions/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-bloch-wigner-mathlib-filler/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-clausen-function-mathlib-filler/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-clausen-function-mathlib-filler/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/binding-scale-catalan.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-clausen-function-mathlib-filler/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-clausen-function-mathlib-filler/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-clausen-function-mathlib-filler/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-generation-word-mass-not-fixed/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/rem-three-substantive-mathlib-fillers/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/tbl-notation-register-table3-data/index.html",
+   "href": "../../../../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/tbl-notation-register-table3-data/index.html",
+   "href": "../../../../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/tbl-notation-register-table3-data/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "v0/papers/meqou-annexes/blocks/tbl-notation-register-table3-data/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/conj-bond-share-is-contact-count/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/conj-bond-share-is-contact-count/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/conj-bond-share-is-contact-count/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/conj-magic-numbers-from-q/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/conj-muon-lepton-relation/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-dressed-quark-numerology-at-q0/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-dressed-quark-numerology-at-q0/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-epistemic-status-of-calibrations/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/self-dual-higgs-real-volume.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-fcc-site-sum-ball-limit-conjectures/index.html",
+   "href": "../../../../../en/meqou-empirics/uniform-sphere-fcc-charge.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-fcc-site-sum-ball-limit-conjectures/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/site-packed-charge.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-flavor-split-aether-comparison/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/pair-skein-mass-formula.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-k12-barrier-bypass/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-k12-barrier-bypass/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-mass-comparison-table/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-quantum-dilogarithm-volume-motivation/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-standard-model/mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/three-calibration-inputs.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-recomputed-low-isotope-mass-table/index.html",
+   "href": "../../../../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/rem-three-calibration-discipline-discussion/index.html",
+   "href": "../../../../../meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/sec-entropic-gravity-data/index.html",
+   "href": "../../../../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md"
+  },
+  {
+   "page": "v0/papers/meqou-empirics/blocks/sec-entropic-gravity-data/index.html",
+   "href": "../../../../../meqou-annexes/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "v0/papers/meqou-foundations/blocks/fundamental-knots-operator-basis/index.html",
+   "href": "../../../../../meqou-annexes/notation/notation-register-table3-data.md"
+  },
+  {
+   "page": "v0/papers/meqou-foundations/blocks/prop-three-strand-color-winding-rigidity/index.html",
+   "href": "../../../../../en/meqou-foundations/hoefsmit-binding-amplitude.md"
+  },
+  {
+   "page": "v0/papers/meqou-foundations/blocks/prop-yang-mills-twisted/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Core/QuantumPlaneYangMills.lean"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/conj-whipple-rotation-intertwining/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/prf-bring-harmonic-types/index.html",
+   "href": "../../../../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/prop-bring-cone-2i-action/index.html",
+   "href": "../../../../../meqou-annexes/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/prop-bring-cone-2i-action/index.html",
+   "href": "../../../../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/prop-quaternion-conjugation-orientation/index.html",
+   "href": "../../../../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/prop-quaternion-conjugation-orientation/index.html",
+   "href": "../../../../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-brings-q-hyperbolic-geometry/index.html",
+   "href": "../../../../../meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-channel-rotation-askey-lit/index.html",
+   "href": "../../../../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-color-pair-s5-factorization-derivation/index.html",
+   "href": "../../../../../meqou-standard-model/particles-defined/knot-basis-color-content.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-h3-markov-wenzl-weights-context/index.html",
+   "href": "../../../../../meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-h3-markov-wenzl-weights-context/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-markov-z-reconciliation/index.html",
+   "href": "../../../../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-mass-modulus-em-phase-color-grading/index.html",
+   "href": "../../../../../meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-phi-n-global-section/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-qbeta-per-block-chi-closed-forms-extensions/index.html",
+   "href": "../../../../../meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-quantum-bloch-group-framework-connection/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-quantum-bloch-group-framework-connection/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-quantum-bloch-group-framework-connection/index.html",
+   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
+  },
+  {
+   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-topological-mass-cat-descended-mass-reading/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/MassTheory/DescendedIntegrand.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element/index.html",
+   "href": "../../../../../meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/conj-c-from-color-flavor-swap/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/conj-c-from-color-flavor-swap/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/conj-c-from-color-flavor-swap/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/brings-surface/color-tube-fibers.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/conj-c-from-color-flavor-swap/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mechanics-of-the-aether/bar-involution-table4-data.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-Q-value-transition/index.html",
+   "href": "../../../../../meqou-empirics/predicted-spectra/q-value-transition-properties.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-decay-functional-weight-trace/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-decay-functional-weight-trace/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-gibbs-weight/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/def-vertex-factor/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prf-borromean-h4-categorical-derivation/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prf-borromean-h4-categorical-derivation/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prf-qbeta-z-recursion-to-ck-recursion-bridge/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prf-qbeta-z-recursion-to-ck-recursion-bridge/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-bond-factor-tree-vs-cycle/index.html",
+   "href": "../../../../../meqou-empirics/observations/bond-share-is-contact-count.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-cpt-d6-d7-d8-closure/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-cpt-d6-d7-d8-closure/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-p-from-braid-mirror/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical/index.html",
+   "href": "../../../../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/markov-z-reconciliation.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-borromean-bloch-group-element-significance/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-eigenbasis-structural-lemmas/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-homological-shell-condensation-interpretation/index.html",
+   "href": "../../../../../meqou-empirics/observations/k12-barrier-bypass.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-homological-shell-condensation-interpretation/index.html",
+   "href": "../../../../../meqou-empirics/observations/magic-numbers-from-q.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-homological-shell-condensation-interpretation/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../meqou-empirics/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-physical-role/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew/index.html",
+   "href": "../../../../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew/index.html",
+   "href": "../../../../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew/index.html",
+   "href": "../../../../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-isospin-mass-split-em-localisation/index.html",
+   "href": "../../../../../meqou-geometry-and-mass/mass-endomorphism/chirality-dual-space-derivation.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-magic-A-binding-formula-context/index.html",
+   "href": "../../../../../meqou-empirics/observations/strutinsky-from-graded-trace.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-schwinger-measure-unit-canonicity/index.html",
+   "href": "../../../../../quantum-observable-universe/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-three-calibration-inputs-context/index.html",
+   "href": "../../../../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "v0/papers/meqou-standard-model/blocks/rem-three-calibration-inputs-context/index.html",
+   "href": "../../../../../meqou-annexes/notation/notation-register.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../en/meqou-annexes/transcription-fibre-rank-two.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/categorical-reeb-derivation.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/markov-axioms-primitive.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/reeb-time-loop.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-universes/tau-notation.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/bring-reflection-parity.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/eightfold-way/eightfold-open-problems.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-braid.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/down-quark.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/knot-particle-dictionary.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/spin-involution.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/up-quark.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/binding-scale-catalan.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/em-coupling-projection.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/q-zero-complex-extension.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/energy-scale-planck.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/hadron-half-life.md"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/ThermalCircleNotLine.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/CoordinationSaturation.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+  },
+  {
+   "page": "zh/meqou-annexes/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../en/meqou-empirics/uniform-sphere-fcc-charge.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/casimir-first-q-correction.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/knots-particles-confinement/self-dual-higgs-real-volume.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/calibration-cohomology-alignment.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/per-nucleon-shift-additive-linearity.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/pair-skein-mass-formula.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/three-calibration-inputs.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/site-packed-charge.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+  },
+  {
+   "page": "zh/meqou-empirics/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+  },
+  {
+   "page": "zh/meqou-foundations/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register-table3-data.md"
+  },
+  {
+   "page": "zh/meqou-foundations/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Core/QuantumPlaneYangMills.lean"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/bar-parity-split.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-theory/wedderburn-weight-canonical.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../meqou-standard-model/particles-defined/knot-basis-color-content.md"
+  },
+  {
+   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/DescendedIntegrand.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-collisions.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-annexes/notation/notation-register.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/bond-share-is-contact-count.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/crossing-energy-interpretation.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/k12-barrier-bypass.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/magic-numbers-from-q.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/observations/strutinsky-from-graded-trace.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/hadron-half-life-fermi.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-empirics/predicted-spectra/q-value-transition-properties.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/brings-surface/color-tube-fibers.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/chirality-dual-space-derivation.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/markov-z-reconciliation.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/bar-involution-table4-data.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "zh/meqou-standard-model/index.hydrated.html",
+   "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
   }
  ],
  "selfAddress": [
@@ -8706,6 +11978,6 @@
   }
  ],
  "content": [],
- "diagrams": 194,
+ "diagrams": 192,
  "inDiagrams": []
 }

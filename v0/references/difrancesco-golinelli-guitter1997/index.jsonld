@@ -24,6 +24,8 @@
   "dcterms:issued": "1997",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "186",
+  "bibo:issue": "1",
   "bibo:pages": "1-59",
+  "bibo:doi": "10.1007/BF02885671",
   "dcterms:identifier": "https://arxiv.org/abs/hep-th/9602025"
 }

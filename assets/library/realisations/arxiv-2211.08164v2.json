@@ -30,10 +30,10 @@
       {
        "label": "ex:chi-minus-six-derivation",
        "title": "$\\\\chi_{\\\\mathrm{eu}}(M_0) = -6$: the derivation chain",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/brings-surface/chi-minus-six-chain.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/brings-surface/chi-minus-six-chain.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#ex:chi-minus-six-derivation"
+       "href": "en/meqou-geometry-and-mass/#ex:chi-minus-six-derivation"
       }
      ]
     }
@@ -90,19 +90,19 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/brings-surface",
+     "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     }
    ]
   }

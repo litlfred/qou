@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qns-crow-efolds-probe",
       "title": "Produce qns-crow-efolds-probe.witness.json",
-      "description": "Run the computation `computations/qns_crow_efolds_probe.py`, which writes `computations/qns-crow-efolds-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/fluid-dynamics/crow-approach-amplification.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qns_crow_efolds_probe.py`, which writes `computations/qns-crow-efolds-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/fluid-dynamics/crow-approach-amplification.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-q-tetrahedron-algebra-k4-onsager-hinge-probe",
       "title": "Produce q-tetrahedron-algebra-k4-onsager-hinge.witness.json",
-      "description": "Run the computation `computations/probes/q_tetrahedron_algebra_k4_onsager_hinge_probe.py`, which writes `computations/probes/q-tetrahedron-algebra-k4-onsager-hinge.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/q_tetrahedron_algebra_k4_onsager_hinge_probe.py`, which writes `computations/probes/q-tetrahedron-algebra-k4-onsager-hinge.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

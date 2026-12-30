@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-lattice-statmech-bring-weierstrass-probe",
       "title": "Produce eightfold-lattice-statmech-bring-weierstrass.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_lattice_statmech_bring_weierstrass_probe.py`, which writes `computations/eightfold_way/eightfold-lattice-statmech-bring-weierstrass.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_lattice_statmech_bring_weierstrass_probe.py`, which writes `computations/eightfold_way/eightfold-lattice-statmech-bring-weierstrass.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/quantum-weight-multiplicities.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

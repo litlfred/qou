@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-su3-k0k4-level3-thetaqcd-probe",
       "title": "Produce eightfold-su3-k0k4-level3-thetaqcd.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_su3_k0k4_level3_thetaqcd_probe.py`, which writes `computations/eightfold_way/eightfold-su3-k0k4-level3-thetaqcd.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/sl-n-color-frame-scope.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_su3_k0k4_level3_thetaqcd_probe.py`, which writes `computations/eightfold_way/eightfold-su3-k0k4-level3-thetaqcd.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/sl-n-color-frame-scope.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

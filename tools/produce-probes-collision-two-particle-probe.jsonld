@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-collision-two-particle-probe",
       "title": "Produce collision-two-particle-probe.witness.json",
-      "description": "Run the computation `computations/probes/collision_two_particle_probe.py`, which writes `computations/probes/collision-two-particle-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/collision_two_particle_probe.py`, which writes `computations/probes/collision-two-particle-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/knots-particles-confinement/collision-lagrangian-height.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

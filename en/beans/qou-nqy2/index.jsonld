@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nqy2",
+  "dcterms:title": "Bundle Items 1-3 of prop:chern-simons-orientation (mirror, translate, exists_add_eq, amphichiral)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-30T02:05:00Z",
+  "dcterms:modified": "2026-12-30T11:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nqy2--bundle-items-1-3-of-propchern-simons-orientation-m.md"
+  },
+  "dcterms:description": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/appendix-surreals/chern-simons-orientation.{ts,md}` (`prop:chern-simons-orientation`).\n- **Paper statement (`.md:3-8`):** States three numbered items:\n  1. Complex volume under reflection $\\mathbb{H}^3/\\bar{\\Gamma}$ gives $\\overline{V}$ and under conjugation $\\mathbb{H}^3 / g \\Gamma g^{-1}$ gives $V$;\n  2. An orientation-reversing isometry $M \\to M'$ gives $\\mathrm{CS}(M') = -\\mathrm{CS}(M) \\pmod{\\pi^2}$;\n  3. If $M$ is amphichiral, $2\\,\\mathrm{CS}(M) = 0 \\pmod{\\pi^2}$.\n- **Current `lean.ref` (`.ts`):** `qou:QOU.HyperbolicVolume.Neumann.IsChernSimons.exists_add_eq` (`folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Orientation/ExistsAddEq.lean:27-33`), which formalises Item 2 alone, leaving `IsComplexVolume.mirror`, `IsComplexVolume.translate` (Item 1), and `IsChernSimons.amphichiral` (Item 3) unbundled across sibling `Orientation/*.lean` files.\n\n## Done when\n- [ ] An aggregator theorem in `QOU/Transcendental/HyperbolicVolume/Neumann/Orientation/` bundles Items 1 (`mirror` + `translate`), 2 (`exists_add_eq`), and 3 (`amphichiral`) without `sorry`, and `chern-simons-orientation.ts` points `lean.ref` to it.\n- [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on `prop:chern-simons-orientation`.\n\n## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21715` Opened)\n- Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.\n- Opened Ready PR **[`#21715`](https://github.com/litlfred/qou/pull/21715)** (`Closes #21714`, branch `claude/bundle-wave4-omitted-conjuncts-2026-12-30` @ `a3c1d6d4db36b313a2eb09fffe60e759b0594d78` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`)."
+}

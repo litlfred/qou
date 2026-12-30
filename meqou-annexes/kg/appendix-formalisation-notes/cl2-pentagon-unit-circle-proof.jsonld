@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-cl2-pentagon-unit-circle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cl2-pentagon-unit-circle",
+  "kind": "proof",
+  "title": "Proof: the five-term relation on the unit circle is the duplication formula",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-cl2-pentagon-unit-circle"
+  ],
+  "text": "cl2-pentagon-unit-circle-proof.md",
+  "provenance": "authored"
+}

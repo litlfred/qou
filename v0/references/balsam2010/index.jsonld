@@ -15,10 +15,11 @@
     "fabio:Work",
     "bibo:Article"
   ],
-  "dcterms:title": "TURAEV-VIRO INVARIANTS AS AN EXTENDED TQFT",
+  "dcterms:title": "Turaev-Viro invariants as an extended TQFT",
   "dcterms:creator": [
-    "BALSAM, BENJAMIN",
-    "KIRILLOV, ALEXANDER"
+    "Balsam, Benjamin",
+    "Kirillov, Alexander"
   ],
+  "dcterms:issued": "2010",
   "dcterms:identifier": "https://arxiv.org/abs/1004.1533"
 }

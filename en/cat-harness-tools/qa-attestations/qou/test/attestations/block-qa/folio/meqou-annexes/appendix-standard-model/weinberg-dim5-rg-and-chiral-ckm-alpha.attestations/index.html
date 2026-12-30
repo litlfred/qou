@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-26h6kyzunfk.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-26h6kyzunfk","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha&quot;,
+  &quot;path&quot;: &quot;folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;870f75d4db8e&quot;,
+        &quot;ts&quot;: &quot;4942dd91d0e8&quot;,
+        &quot;lean&quot;: &quot;2df4ff2c7e0c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;proof-narrative-lean-equivalence:ws2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T12:03:00.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;438997c4c352cf4631c15af1994d28d9ecefca4c&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 clause-by-clause correspondence between all 5 items of thm:weinberg-dim5-rg-and-chiral-ckm-alpha / prf:weinberg-dim5-rg-and-chiral-ckm-alpha and weinberg_dim5_rg_and_chiral_quark_ratio_package (plus ordered-ring theorems weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain) in QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field]).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;11b7a84f552b&quot;,
+        &quot;ts&quot;: &quot;4942dd91d0e8&quot;,
+        &quot;lean&quot;: &quot;2df4ff2c7e0c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs1-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:31:29.064825Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Only change since last verdict is substrate-&gt;aether wording (1dcbf0c1248). lean/QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean compiles (lean-direct, EXIT 0); package :583 and companions :136 alpha_and_gamma3_pos, :190 weinberg_dashen_chiral_quark_extraction (eps=1 reductions), :239 kaplan_manohar_..._strict_chain, :529 skewCayley_vub_..._bring_z5 all propext/Classical.choice/Quot.sound only. Items 1-5 match clause by clause (definitions :87-116 equal the stated alpha_k, gamma_k3, Gamma_20t, Gamma_4tau, Gamma_20c; hypotheses identical). Note: the lean.ref package itself omits the positivity, eps=1, KM-inequality and V_ub specialisation clauses; they are proved by the named companions in the same module (cited in the proof status note). Proof .md explains each cancellation and the det-multiplicativity route for item 5. Over CommRing / strict ordered ring, no measured values, not vacuous.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b46938d7a035&quot;,
+        &quot;ts&quot;: &quot;4942dd91d0e8&quot;,
+        &quot;lean&quot;: &quot;2df4ff2c7e0c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-mainreds-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:18:17.373Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Read .md:1-42, -proof.md:1-9, .ts lean.ref = weinberg_dim5_rg_and_chiral_quark_ratio_package, QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean:87-306,316-640. The referenced package (:583-640) proves only part of the statement, though its docstring claims &#39;exact 1-to-1 clause correspondence&#39;. MISSING from the lean.ref declaration: (a) item 1 positivity 0&lt;alpha_kappa, 0&lt;gamma_kappa3 (.md:9) - only in companion weinberg_dim5_alpha_and_gamma3_pos :136; (b) item 3 eps_EM=1 reductions, including M_K+^2 - M_pi+^2 = B(m_s-m_d) (.md:26) - companion weinberg_dashen_chiral_quark_extraction :190, whose 5th conjunct the package discards (obtain ... _ at :629); (c) item 4 strict ordered-ring part: m_u != 0, 0&lt;m_u&lt;m_d, and 0&lt;m_u&lt;m_d&lt;m_s (.md:33) - companion kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain :239; (d) item 5 specializations (c,s)=(0,1) giving Im V_ub = -4 a_u c_d, and Bring Z5 giving 4s^2 = 3+2c with the reduced Re V_ub (.md:42) - companion skewCayley_vub_cleared_interference_and_bring_z5 :499, whose last two conjuncts the package drops (:633). What the package does contain matches the .md exactly: 15 alpha / 15 gamma3 eliminations, the two two-way cancellations, the three general Dashen combinations, both ellipse identities, the two-sector unitarity and det (re = Du^3 Dd^3, im = 0), Re/Im V_ub. The defs match .md:3,11 (:87-114). Every companion is sorry-free with the same hypotheses as the .md (checked each), so the mathematics is formalised; the gap is that the declaration the .ts links does not carry it. Narrative: correct expansions and order arguments (item 4 explains the m_u=0 contradiction and the sign argument; item 5 uses associativity, det multiplicativity, det(A^dagger) = conj det A). Thin on an opening mechanism paragraph, but not a list of Lean facts. Compile: sibling .lean and module lean-direct rc=0; #print axioms package and the four companions = [propext, Classical.choice, Quot.sound]. No measured values in Lean. MINIMAL FIX (Lean only, no statement change): add the four missing clauses as conjuncts of weinberg_dim5_rg_and_chiral_quark_ratio_package (sourced from the companions: keep the 5th conjunct of weinberg_dashen_chiral_quark_extraction and the last two conjuncts of skewCayley_vub_..., and add weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_..._strict_chain under the [LinearOrder R][IsStrictOrderedRing R] binders, e.g. as a second ordered-ring package), then point lean.ref at it.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b46938d7a035&quot;,
+        &quot;ts&quot;: &quot;4942dd91d0e8&quot;,
+        &quot;lean&quot;: &quot;2df4ff2c7e0c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-mainreds-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:18:31.253Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;(Supersedes my previous entry. Same verdict, line references corrected.) Read .md:1-42, -proof.md:1-9, .ts lean.ref = weinberg_dim5_rg_and_chiral_quark_ratio_package, QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean:87-306,529-642. The referenced package (:583-642) proves only part of the statement, though its docstring claims &#39;exact 1-to-1 clause correspondence&#39;. MISSING from the lean.ref declaration: (a) item 1 positivity 0&lt;alpha_kappa, 0&lt;gamma_kappa3 (.md:9) - only in companion weinberg_dim5_alpha_and_gamma3_pos :136; (b) item 3 eps_EM=1 reductions, including M_K+^2 - M_pi+^2 = B(m_s-m_d) (.md:26) - in companion weinberg_dashen_chiral_quark_extraction :190, whose 5th conjunct the package discards (obtain ⟨_, h3u, h3d, h3s, _⟩ :631); (c) item 4 strict ordered-ring part: m_u != 0, 0&lt;m_u&lt;m_d, and 0&lt;m_u&lt;m_d&lt;m_s (.md:33) - companion kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain :239; (d) item 5 specializations (c,s)=(0,1) giving Im V_ub = -4 a_u c_d, and Bring Z5 giving 4s^2 = 3+2c with the reduced Re V_ub (.md:42) - companion skewCayley_vub_cleared_interference_and_bring_z5 :529, whose last two conjuncts the package drops (obtain ⟨h5re, h5im, _, _⟩ :638). What the package does contain matches the .md exactly: 15 alpha / 15 gamma3 eliminations, the two two-way cancellations, the three general Dashen combinations, both ellipse identities, the two-sector unitarity and det (re = Du^3 Dd^3, im = 0), Re/Im V_ub. The defs match .md:3,11 (:87-114). Every companion is sorry-free and has the same hypotheses as the .md (checked each), so the mathematics is formalised; the gap is that the declaration the .ts links does not carry it. Narrative: correct expansions and order arguments (item 4 explains the m_u=0 contradiction and the sign argument; item 5 uses associativity, det multiplicativity, det(A^dagger) = conj det A). Thin on an opening mechanism paragraph, but not a list of Lean facts. Compile: sibling .lean and module lean-direct rc=0; #print axioms package and the four companions = [propext, Classical.choice, Quot.sound]. No measured values in Lean. MINIMAL FIX (Lean only, no statement change): add the four missing clauses as conjuncts of the package (keep the 5th conjunct of weinberg_dashen_chiral_quark_extraction and the last two of skewCayley_vub_...; add weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_..._strict_chain under [LinearOrder R][IsStrictOrderedRing R], e.g. as a second ordered-ring package that lean.ref then points at, or as a universally quantified conjunct over ordered rings), and keep lean.ref on the declaration that contains all of them.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b46938d7a035&quot;,
+        &quot;ts&quot;: &quot;5f12f909923b&quot;,
+        &quot;lean&quot;: &quot;2df4ff2c7e0c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-mainreds-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:24:56.582Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365&quot;,
+      &quot;evidence&quot;: &quot;Re-review after the Lean-only fix (uncommitted worktree diff). .ts lean.ref is now weinberg_dim5_rg_and_chiral_quark_ratio_statement (WeinbergOperatorRgAndChiralQuarkRatio.lean:644-742). It states the full package (items 1-5 identities over CommRing R), plus four parts. (i) Item 3 at eps_EM=1: the three reduced combinations and M_K+^2 - M_pi+^2 = B(m_s-m_d) (.md:26). (ii) Item 5 at (c,s)=(0,1): Re/Im V_ub, with Im V_ub = -4 a_u c_d. On the Bring Z5 pentagon (4c^2+2c-1=0, c^2+s^2=1): 4s^2 = 3+2c and the reduced Re V_ub (.md:42). (iii) For every strict ordered commutative ring K: 0&lt;alpha_kappa under 3g2^2&lt;4lam+6yt^2, 0&lt;=yb^2, 0&lt;=ytau^2, and 0&lt;gamma_kappa3 under 3g2^2+ytau^2&lt;4lam+6yt^2, 0&lt;=yb^2 (.md:9). (iv) Item 4, both ordered-ring clauses with exactly the .md:33 hypotheses: m_u != 0, 0&lt;m_u&lt;m_d; and 0&lt;m_u&lt;m_d&lt;m_s. Each clause is checked against the .md with no extra or missing hypotheses. The defs (:87-114) match .md:3,11. The proof term only assembles sorry-free companions (package, weinberg_dashen_chiral_quark_extraction .2.2.2.2, skewCayley_vub_... .2.2, weinberg_dim5_alpha_and_gamma3_pos, kaplan_manohar_..._strict_chain), so nothing is definitional. The narrative (-proof.md:1-9) explains each item: the expansions and cancellations, the m_u=0 contradiction and sign argument, associativity and det multiplicativity. It cites no Lean names, so none are invalid. No measured values. Compile: module rc=0 (one unnecessarySeqFocus linter warning at :517); sibling .lean rc=0; #print axioms weinberg_dim5_rg_and_chiral_quark_ratio_statement = [propext, Classical.choice, Quot.sound]. Non-blocking doc drift: the sibling weinberg-dim5-rg-and-chiral-ckm-alpha.lean:26-29 still says &#39;matching lean.ref ..._package&#39;, and the .ts status note (:44) does not list the new _statement theorem.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cdc9b9383999&quot;,
+        &quot;ts&quot;: &quot;3ab306c04d74&quot;,
+        &quot;lean&quot;: &quot;4000a7e30afb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rt3-splits&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;976c8e43525881fa4bf5c16d6186a5b906b989ce&quot;,
+      &quot;evidence&quot;: &quot;Narrowed to SU(2)_L elimination, positivity and Higgs-leg cancellation; lean.ref weinberg_dim5_coefficient_identities_statement states the same conjuncts; lean-direct exit 0, standard axioms.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

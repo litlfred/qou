@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-bring-flavour-cartan-folded-yukawa-probe",
       "title": "Produce bring-flavour-cartan-folded-yukawa.witness.json",
-      "description": "Run the computation `computations/eightfold_way/bring_flavour_cartan_folded_yukawa_probe.py`, which writes `computations/eightfold_way/bring-flavour-cartan-folded-yukawa.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/flavor-charge-assignments.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/bring_flavour_cartan_folded_yukawa_probe.py`, which writes `computations/eightfold_way/bring-flavour-cartan-folded-yukawa.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/flavor-charge-assignments.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

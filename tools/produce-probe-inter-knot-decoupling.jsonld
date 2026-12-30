@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probe-inter-knot-decoupling",
       "title": "Produce inter-knot-decoupling.witness.json",
-      "description": "Run the computation `computations/probe_inter_knot_decoupling.py`, which writes `computations/inter-knot-decoupling.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probe_inter_knot_decoupling.py`, which writes `computations/inter-knot-decoupling.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/categorical-chain-convergence-mechanisms.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

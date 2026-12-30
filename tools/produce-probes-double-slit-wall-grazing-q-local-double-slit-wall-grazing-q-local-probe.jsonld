@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-double-slit-wall-grazing-q-local-double-slit-wall-grazing-q-local-probe",
       "title": "Produce double_slit_wall_grazing_q_local_probe.witness.json",
-      "description": "Run the computation `computations/probes/double_slit_wall_grazing_q_local/double_slit_wall_grazing_q_local_probe.py`, which writes `computations/probes/double_slit_wall_grazing_q_local/double_slit_wall_grazing_q_local_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/double-slit-analytical.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/double_slit_wall_grazing_q_local/double_slit_wall_grazing_q_local_probe.py`, which writes `computations/probes/double_slit_wall_grazing_q_local/double_slit_wall_grazing_q_local_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/double-slit-analytical.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

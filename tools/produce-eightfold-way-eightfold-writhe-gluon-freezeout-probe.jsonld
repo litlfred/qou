@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-writhe-gluon-freezeout-probe",
       "title": "Produce eightfold-writhe-gluon-freezeout.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_writhe_gluon_freezeout_probe.py`, which writes `computations/eightfold_way/eightfold-writhe-gluon-freezeout.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/linking-does-not-fix-charge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_writhe_gluon_freezeout_probe.py`, which writes `computations/eightfold_way/eightfold-writhe-gluon-freezeout.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/linking-does-not-fix-charge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

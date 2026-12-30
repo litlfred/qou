@@ -24,5 +24,8 @@
   "dcterms:issued": "1986",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "106",
-  "bibo:pages": "1-40"
+  "bibo:issue": "1",
+  "bibo:pages": "1-40",
+  "bibo:doi": "10.1007/BF01210925",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01210925"
 }

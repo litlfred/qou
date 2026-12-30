@@ -22,6 +22,9 @@
   ],
   "dcterms:issued": "1995",
   "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "349",
+  "bibo:issue": "3",
+  "bibo:pages": "319-328",
   "bibo:doi": "10.1016/0370-2693(95)00099-7",
   "dcterms:identifier": "https://doi.org/10.1016/0370-2693(95)00099-7"
 }

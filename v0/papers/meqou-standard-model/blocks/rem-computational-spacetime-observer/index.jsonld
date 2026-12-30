@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-computational-spacetime-observer",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:computational-spacetime-observer",
+  "kind": "remark",
+  "title": "Computational spacetime and the observer",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/lem-crossing-application-chains",
+    "papers/meqou-foundations/blocks/rem-no-goedel-closed-chains",
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-qou-4tuple",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-information-theoretic-time",
+  "tags": [
+    "computational-time",
+    "observer",
+    "categorical-dynamics",
+    "planck-step",
+    "brings-surface",
+    "interpretation"
+  ],
+  "leanRef": "qou:QOU.computationalDistance",
+  "text": "computational-spacetime-observer.md",
+  "leanSource": "computational-spacetime-observer.lean",
+  "provenance": "authored"
+}

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-h2s-chiral-residue-bar-antisymmetric",
       "title": "Produce h2s-chiral-residue-bar-antisymmetric.witness.json",
-      "description": "Run the computation `computations/h2s_chiral_residue_bar_antisymmetric.py`, which writes `computations/h2s-chiral-residue-bar-antisymmetric.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/h2s_chiral_residue_bar_antisymmetric.py`, which writes `computations/h2s-chiral-residue-bar-antisymmetric.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

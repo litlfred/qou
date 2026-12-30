@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-noether-theorem-callout",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:noether-theorem-callout",
+  "kind": "remark",
+  "title": "Noether's theorem in the $q$-deformed setting: symmetries, conservation, and anomalies",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/prop-variational-equations",
+    "papers/meqou-geometry-and-mass/blocks/def-q-energy",
+    "papers/meqou-foundations/blocks/def-categorical-q-reeb-flow"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-variational-equations",
+  "tags": [
+    "noether",
+    "conservation",
+    "symmetry",
+    "q-deformed",
+    "anomaly",
+    "energy",
+    "momentum",
+    "angular-momentum",
+    "reeb",
+    "gauge"
+  ],
+  "text": "noether-theorem-callout.md",
+  "provenance": "authored"
+}

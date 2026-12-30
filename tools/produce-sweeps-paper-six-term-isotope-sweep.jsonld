@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-sweeps-paper-six-term-isotope-sweep",
       "title": "Produce paper-six-term-isotope-sweep.witness.json",
-      "description": "Run the computation `computations/sweeps/paper_six_term_isotope_sweep.py`, which writes `computations/sweeps/paper-six-term-isotope-sweep.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/sweeps/paper_six_term_isotope_sweep.py`, which writes `computations/sweeps/paper-six-term-isotope-sweep.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-archimedean-realisation/six-term-per-derivation-weights.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-weyl-module-dimension",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weyl-module-dimension",
+  "kind": "proposition",
+  "title": "Dimension of the irreducible $\\mathcal{U}_q(\\mathfrak{gl}_N)$-modules",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-weyl-module-dimension"
+  ],
+  "tags": [
+    "schur-weyl",
+    "hecke-algebra",
+    "quantum-group",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.weyl_module_dimension",
+  "text": "weyl-module-dimension.md",
+  "provenance": "authored"
+}

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-t29tube-3genfilters-qbring-probe",
       "title": "Produce eightfold-t29tube-3genfilters-qbring.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_t29tube_3genfilters_qbring_probe.py`, which writes `computations/eightfold_way/eightfold-t29tube-3genfilters-qbring.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/torus-knot-flavour-labels-prior-art.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_t29tube_3genfilters_qbring_probe.py`, which writes `computations/eightfold_way/eightfold-t29tube-3genfilters-qbring.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/torus-knot-flavour-labels-prior-art.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

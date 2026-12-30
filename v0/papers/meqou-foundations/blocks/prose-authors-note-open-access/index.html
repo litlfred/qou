@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:authors-note-open-access</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-authors-note-open-access",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:authors-note-open-access",
+  "kind": "prose",
+  "text": "authors-note-open-access.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prose-authors-note-open-access/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:authors-note-open-access</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prose-authors-note-open-access</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prose:authors-note-open-access">en/meqou-foundations/#prose:authors-note-open-access</a>.</p>
+<section class="fa-node-text">
+<p><strong>Open-source software.</strong> Every layer of this monograph — its formal proofs, its exact symbolic and high-precision computations, and its publication pipeline — depends directly on open-source software. Formal verification rests on Lean 4 and Mathlib; arbitrary-precision symbolic and numerical certification rests on Python, FLINT, <code>mpmath</code>, and SymPy; exact Hecke-algebra normal-form reductions and certified semidefinite programs rest on Rust and a higher-precision fork of Clarabel; and reproducible authoring, version control, and typesetting rest on LaTeX, Pandoc, Git, and Linux. Because every link in this toolchain is freely licensed and publicly inspectable, no institutional software licence stands between a reader and the work: anyone with an ordinary desktop computer can fetch the repository, read every proof and script, and re-verify every theorem and numerical witness independently.</p>
+<p><strong>Open Access mathematics, physics, and public archives.</strong> The mathematical and empirical content of the paper rests just as heavily on Open Access scholarship. Preprint servers such as arXiv, Diamond and Gold Open Access journals (including <em>SIGMA</em>, <em>SciPost</em>, <em>Physical Review X</em>, <em>Annales de l'Institut Fourier</em>, <em>Bulletin of the American Mathematical Society</em>, and the CERN-coordinated SCOAP3 high-energy physics programme), and public experimental and metrological archives (CODATA, the Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, NIST, and public astrophysical catalogues) allow prior results and benchmark measurements to be read directly at the source. As noted above, Open Access articles and books cited by the monograph can be ingested into the same knowledge-graph library, audited sentence by sentence against the claims made of them, and formalised cleanly in Lean.</p>
+<p><strong>Closed-access references and publisher ownership.</strong> That openness stops where the cited literature remains behind subscription paywalls or commercial purchase walls. Roughly seven in ten of the external works cited across this monograph and its Lean formalisation have their version of record controlled by closed-access commercial or society publishers — led by Springer Nature, Elsevier, the American Physical Society, the American Mathematical Society, Cambridge University Press, Princeton University Press, and Wiley. When a foundational derivation, theorem, or convention sits behind a paywall with no open preprint, readers outside well-funded institutional subscriptions cannot check the citation at the source, and automated verification libraries cannot legally ingest, cross-check, or redistribute the text. Recording the complete list of non-Open-Access references below, grouped by the current publisher or owner of each journal and imprint, makes visible the boundary between the open infrastructure that enabled this work and the closed publishing arrangements that continue to restrict independent verification and the free circulation of mathematical and physical knowledge.</p>
+<p><strong>Notes on scope and corrections.</strong> Classification below applies strictly to the <em>published version of record</em> (publisher DOI or commercial edition), while the final column notes whenever an open arXiv preprint is recorded in the bibliography metadata — a partial remedy where authors have self-archived. Historical works predating 1928 that carry no commercial publisher DOI, public-domain government and collaboration archives, Diamond and Gold Open Access venues, and SCOAP3 (2014 onward) and AAS (2022 onward) Open Access articles are excluded from the closed-access list. If any listed work has since been released under an Open Access licence, or if a publisher or preprint attribution needs correction, please open an issue or pull request in <a href="https://github.com/litlfred/qou">the repository</a>.</p>
+<!-- BEGIN:NON-OA-TABLES (generated by scripts/audit-open-access-bibliography.py) -->
+<p><strong>Scope and summary of the bibliography audit.</strong> Across the repository's <code>3226</code> bibliographic records, <code>1875</code> distinct external works are cited by this monograph and its Lean formalisation (<code>1557</code> in the monograph text and manifests, plus <code>318</code> additional references in Lean source notes). Of those <code>1875</code> cited works, <code>480</code> have an Open Access or public-archive version of record (arXiv preprints, Diamond and Gold Open Access journals, SCOAP3 2014+ articles, public metrological and experimental archives, and non-paywalled historical public-domain editions), while <strong><code>1395</code> (74%)</strong> have a closed-access or commercially restricted version of record (<code>334</code> with a recorded open arXiv preprint; <strong><code>1061</code></strong> with no open preprint recorded in the metadata). The summary below groups all <code>1395</code> non-Open-Access references by current publisher or journal owner (consolidating historical imprints such as Birkhäuser, Kluwer, Academic Press, North-Holland, and Pergamon under their current corporate owners).</p>
+<table>
+<thead>
+<tr>
+<th>Publisher / Owner</th>
+<th align="right">Non-OA References</th>
+<th align="right">Without Open Preprint</th>
+<th>Principal Journals and Imprints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Springer Nature</td>
+<td align="right">345</td>
+<td align="right">253</td>
+<td>Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen</td>
+</tr>
+<tr>
+<td>Elsevier</td>
+<td align="right">246</td>
+<td align="right">181</td>
+<td>Physics Letters B, Nuclear Physics B, Advances in Mathematics</td>
+</tr>
+<tr>
+<td>American Physical Society (APS)</td>
+<td align="right">235</td>
+<td align="right">189</td>
+<td>Physical Review Letters, Physical Review, Physical Review D</td>
+</tr>
+<tr>
+<td>American Mathematical Society (AMS)</td>
+<td align="right">88</td>
+<td align="right">63</td>
+<td>Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society</td>
+</tr>
+<tr>
+<td>Cambridge University Press</td>
+<td align="right">70</td>
+<td align="right">63</td>
+<td>Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics</td>
+</tr>
+<tr>
+<td>Princeton University Press / Annals of Mathematics</td>
+<td align="right">44</td>
+<td align="right">36</td>
+<td>Annals of Mathematics, Annals of Mathematics. Second Series, Linear Inequalities and Related Systems</td>
+</tr>
+<tr>
+<td>Wiley (incl. London Mathematical Society)</td>
+<td align="right">42</td>
+<td align="right">38</td>
+<td>Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English</td>
+</tr>
+<tr>
+<td>IOP Publishing</td>
+<td align="right">30</td>
+<td align="right">17</td>
+<td>Journal of Physics A, Classical and Quantum Gravity, The Astrophysical Journal Letters</td>
+</tr>
+<tr>
+<td>World Scientific</td>
+<td align="right">29</td>
+<td align="right">15</td>
+<td>Journal of Knot Theory and Its Ramifications, Modern Physics Letters A, International Journal of Mathematics</td>
+</tr>
+<tr>
+<td>AIP Publishing</td>
+<td align="right">28</td>
+<td align="right">23</td>
+<td>Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics</td>
+</tr>
+<tr>
+<td>Oxford University Press</td>
+<td align="right">20</td>
+<td align="right">15</td>
+<td>International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA</td>
+</tr>
+<tr>
+<td>Royal Society Publishing</td>
+<td align="right">18</td>
+<td align="right">18</td>
+<td>Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh</td>
+</tr>
+<tr>
+<td>International Press of Boston</td>
+<td align="right">17</td>
+<td align="right">8</td>
+<td>Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics</td>
+</tr>
+<tr>
+<td>De Gruyter</td>
+<td align="right">15</td>
+<td align="right">12</td>
+<td>Journal für die reine und angewandte Mathematik, Journal für die reine und angewandte Mathematik (Crelle's Journal), Algebraic Geometry and Topology: A Symposium in Honor of S. Lefschetz</td>
+</tr>
+<tr>
+<td>Mathematical Sciences Publishers (MSP)</td>
+<td align="right">15</td>
+<td align="right">6</td>
+<td>Geometry &#x26; Topology, Pacific Journal of Mathematics, Algebraic &#x26; Geometric Topology</td>
+</tr>
+<tr>
+<td>Duke University Press</td>
+<td align="right">12</td>
+<td align="right">10</td>
+<td>Duke Mathematical Journal, Journal of Mathematics of Kyoto University</td>
+</tr>
+<tr>
+<td>Société Mathématique de France (SMF)</td>
+<td align="right">12</td>
+<td align="right">9</td>
+<td>Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France</td>
+</tr>
+<tr>
+<td>EMS Press</td>
+<td align="right">11</td>
+<td align="right">5</td>
+<td>Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Publications of the Research Institute for Mathematical Sciences</td>
+</tr>
+<tr>
+<td>Taylor &#x26; Francis</td>
+<td align="right">10</td>
+<td align="right">8</td>
+<td>Communications in Algebra, Philosophical Magazine, The American Mathematical Monthly</td>
+</tr>
+<tr>
+<td>SIAM</td>
+<td align="right">8</td>
+<td align="right">5</td>
+<td>SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis</td>
+</tr>
+<tr>
+<td>AAAS (Science)</td>
+<td align="right">7</td>
+<td align="right">5</td>
+<td>Science</td>
+</tr>
+<tr>
+<td>Pearson / Addison-Wesley</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td>The Feynman Lectures on Physics, Monographs</td>
+</tr>
+<tr>
+<td>Johns Hopkins University Press</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td>American Journal of Mathematics</td>
+</tr>
+<tr>
+<td>American Chemical Society (ACS)</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td>Journal of the American Chemical Society, Chemical Reviews</td>
+</tr>
+<tr>
+<td>Mathematical Society of Japan</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td>Journal of the Mathematical Society of Japan, MSJ Memoirs</td>
+</tr>
+<tr>
+<td>Other Commercial &#x26; Academic Publishers</td>
+<td align="right">73</td>
+<td align="right">62</td>
+<td>Moscow Mathematical Journal, IBM Journal of Research and Development, Michigan Mathematical Journal</td>
+</tr>
+<tr>
+<td><strong>Total non-Open-Access cited references</strong></td>
+<td align="right"><strong>1395</strong></td>
+<td align="right"><strong>1061</strong></td>
+<td><strong>26 publisher groups (<code>334</code> with arXiv preprint)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The complete per-reference index of these works, grouped by publisher or owner, is in <a href="../../../../../en/meqou-annexes/index.html#app:closed-access-index">the closed-access reference index</a>.</p>
+<!-- END:NON-OA-TABLES -->
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/authors-note/authors-note-open-access.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/authors-note/authors-note-open-access.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:authors-note-open-access</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>text</dt><dd>authors-note-open-access.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

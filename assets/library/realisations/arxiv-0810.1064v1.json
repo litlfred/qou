@@ -30,10 +30,10 @@
       {
        "label": "rem:transcendental-accounting",
        "title": "Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/transcendental-accounting.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/transcendental-accounting.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:transcendental-accounting"
+       "href": "en/meqou-annexes/#rem:transcendental-accounting"
       }
      ]
     },
@@ -58,10 +58,10 @@
       {
        "label": "rem:transcendental-accounting",
        "title": "Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/transcendental-accounting.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/transcendental-accounting.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:transcendental-accounting"
+       "href": "en/meqou-annexes/#rem:transcendental-accounting"
       }
      ]
     },
@@ -86,10 +86,10 @@
       {
        "label": "rem:transcendental-accounting",
        "title": "Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/transcendental-accounting.ts",
+       "document": "meqou-annexes",
+       "path": "folio/meqou-annexes/appendix-surreals/transcendental-accounting.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:transcendental-accounting"
+       "href": "en/meqou-annexes/#rem:transcendental-accounting"
       }
      ]
     }
@@ -155,14 +155,14 @@
    "files": 2,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "path": "folio/meqou-annexes/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots"
     }
    ]
   }
@@ -173,6 +173,8 @@
   "authors": [
    "Jianqiang Zhao"
   ],
+  "issued": "2008",
+  "container": "Comptes Rendus Mathématique",
   "url": "https://arxiv.org/abs/0810.1064"
  }
 }

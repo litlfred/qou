@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-hbond-vdw-sdp",
       "title": "Produce hbond-vdw-sdp.witness.json",
-      "description": "Run the computation `computations/hbond_vdw_sdp.py`, which writes `computations/hbond-vdw-sdp.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/information-theory/hopf-link-symmetric-decomposition-van-der-waals-reading.ts`, `folio/quantum-observable-universe/information-theory/hopf-link-symmetric-decomposition.ts`, `folio/quantum-observable-universe/information-theory/van-der-waals-hopf-channel.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/hbond_vdw_sdp.py`, which writes `computations/hbond-vdw-sdp.witness.json`. Wired from 3 content block(s): `folio/meqou-standard-model/information-theory/hopf-link-symmetric-decomposition-van-der-waals-reading.ts`, `folio/meqou-standard-model/information-theory/hopf-link-symmetric-decomposition.ts`, `folio/meqou-standard-model/information-theory/van-der-waals-hopf-channel.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

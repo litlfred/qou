@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:tangent-tower-evaluation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tangent-tower-evaluation",
+  "kind": "remark",
+  "title": "Two ways to split a volume into levels",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation",
+    "papers/meqou-foundations/blocks/prop-twisted-cocycle-lift",
+    "papers/meqou-foundations/blocks/prop-tangent-torsor-lifting",
+    "papers/meqou-foundations/blocks/thm-qu-to-qou"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation",
+  "cites": [
+    "references/thurston1978"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "figure-eight",
+    "dilogarithm",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.MassTheory.WindingSectors.figureEight_windingSectors",
+  "text": "tangent-tower-evaluation-remark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:tangent-tower-evaluation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:tangent-tower-evaluation">en/meqou-geometry-and-mass/#rem:tangent-tower-evaluation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Two ways to split a volume into levels.</strong> The lift by zero sections is the one that belongs to the tower: transition functions at all levels <code class="language-math math-inline">n \ge 1</code> that every coface map preserves are the images under the zero sections of exactly one family in <code class="language-math math-inline">G</code> (<a href="../../../../../en/meqou-foundations/index.html#prop:twisted-cocycle-lift">twisted cocycles lift</a>). The tower also has <a href="../../../../../en/meqou-foundations/index.html#prop:tangent-torsor-lifting">no obstruction classes</a>. So a natural evaluation gets no contribution from the levels above <code class="language-math math-inline">0</code>.</p>
+<p>The same holds for the hyperbolic volume. Near the complete structure the volume is a smooth function of the flat connection, and such a function extends to coefficients with <code class="language-math math-inline">\varepsilon_i^2 = 0</code> by its Taylor expansion. At a point with constant coefficients every derivative term is zero, so the value on the lift by zero sections is the volume itself, and the brane tower does not split it.</p>
+<p>Another way to split a volume is by powers of the shape parameters. The complement of the figure-eight knot consists of two ideal tetrahedra with shape parameter <code class="language-math math-inline">e^{i\pi/3}</code> <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>, and the <code class="language-math math-inline">n</code>-th powers contribute <code class="language-math math-inline">\Psi_n</code> to</p>
+<pre><code class="language-math math-display">  \mathrm{Vol}(4_1) = 2\,\mathrm{Im}\,\mathrm{Li}_2(e^{i\pi/3}) = \sum_{n \ge 1} \Psi_n, \qquad \Psi_n = \frac{2 \sin(n\pi/3)}{n^2}.</code></pre>
+<p>These terms do not follow the Kummer obstruction classes. For the unit tangent circle bundle of <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a>, which has Euler number <code class="language-math math-inline">-6</code>, the obstruction to an <code class="language-math math-inline">n</code>-th root is the class of <code class="language-math math-inline">-6</code> in <code class="language-math math-inline">\mathbb{Z}/n</code>, which is non-zero for every <code class="language-math math-inline">n \nmid 6</code> (<a href="../../../../../en/meqou-foundations/index.html#thm:qu-to-qou">structural properties</a>), whereas <code class="language-math math-inline">\Psi_n = 0</code> whenever <code class="language-math math-inline">3 \mid n</code>. At <code class="language-math math-inline">n = 9</code> the class is non-zero and the contribution is zero, and the same happens at every multiple of <code class="language-math math-inline">3</code> from there on.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/tangent-tower-evaluation-remark.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/tangent-tower-evaluation-remark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:tangent-tower-evaluation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Two ways to split a volume into levels</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation</li><li>papers/meqou-foundations/blocks/prop-twisted-cocycle-lift</li><li>papers/meqou-foundations/blocks/prop-tangent-torsor-lifting</li><li>papers/meqou-foundations/blocks/thm-qu-to-qou</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation</dd>
+<dt>cites</dt><dd>references/thurston1978</dd>
+<dt>tags</dt><dd><ul><li>hyperbolic-volume</li><li>figure-eight</li><li>dilogarithm</li><li>obstruction</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.WindingSectors.figureEight_windingSectors</dd>
+<dt>text</dt><dd>tangent-tower-evaluation-remark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:sm-params-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prose-sm-params-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-params-intro",
+  "kind": "prose",
+  "title": "The 26 parameters of the Standard Model",
+  "uses": [
+    "papers/meqou-foundations/blocks/tbl-intro-sm-26-parameters",
+    "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
+    "papers/meqou-annexes/blocks/prose-sm-intro",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
+    "papers/meqou-annexes/blocks/prop-even-strand-generation",
+    "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
+    "papers/meqou-standard-model/blocks/thm-type-b-muon-equipartition-discharge",
+    "papers/meqou-standard-model/blocks/prop-cottingham-inelastic-breit-darwin",
+    "papers/meqou-standard-model/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+    "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression",
+    "papers/meqou-annexes/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
+    "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/meqou-annexes/blocks/ident-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/meqou-annexes/blocks/prop-strange-ratio-from-kaon-pion-core"
+  ],
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/esteban-nufit2024",
+    "references/weinberg1977-quark-masses",
+    "references/kaplan-manohar1986",
+    "references/antusch-drees-kersten-lindner-ratz2001"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "lagrangian",
+    "parameters",
+    "epistemic-status"
+  ],
+  "text": "sm-params-intro.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prose-sm-params-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:sm-params-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prose-sm-params-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prose:sm-params-intro">en/meqou-annexes/#prose:sm-params-intro</a>.</p>
+<section class="fa-node-text">
+<p><strong>The 26 parameters of the Standard Model.</strong></p>
+<p>This section uses <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:brings-surface"><em>Bring's Surface</em></a>, <a href="../../../../../en/meqou-standard-model/index.html#chap:knots-particles-confinement"><em>Knots, Particles, and Confinement</em></a>, <a href="../../../../../en/meqou-standard-model/index.html#chap:eightfold-way"><em>The Eightfold Way and Flavor Structure</em></a> and <a href="../../../../../en/meqou-standard-model/index.html#chap:mass-archimedean-realisation"><em>Post-Wall Archimedean Period and Three-Calibration Realisation</em></a>.</p>
+<p>The preceding sections compare symmetries and charges. A derivation of the Standard Model must also account for every gauge-invariant term of its Lagrangian and for the free parameters those terms carry. Expanding the covariant derivatives gives <code class="language-math math-inline">27</code> operator terms, the <code class="language-math math-inline">25</code> of the minimal massless-neutrino model plus <code class="language-math math-inline">2</code> right-handed or seesaw neutrino terms, audited in <a href="../../../../../en/meqou-foundations/index.html#tbl:intro-sm-26-parameters">the 27-term Lagrangian ledger</a>. They carry <code class="language-math math-inline">19</code> parameters of the massless-neutrino model (<code class="language-math math-inline">9</code> charged-fermion masses, <code class="language-math math-inline">4</code> quark-mixing parameters, <code class="language-math math-inline">3</code> gauge couplings, <code class="language-math math-inline">2</code> Higgs-sector parameters and the strong-CP angle) and <code class="language-math math-inline">7</code> neutrino-sector parameters, <code class="language-math math-inline">26</code> in all; Majorana neutrinos add <code class="language-math math-inline">2</code> phases.</p>
+<p>This section and the next two take the parameters by sector, under <a href="../../../../../en/meqou-standard-model/index.html#def:three-calibration-discipline">the three-calibration discipline</a> and the tiers of <a href="../../../../../en/meqou-annexes/#prose:sm-intro">the appendix introduction</a>: <em>calibration</em> (a measured input), <em>derived</em> (from framework structure without unproved physical hypotheses or fitted parameters), <em>conditional</em> (under explicit named hypotheses), <em>selected</em> (resting on a discrete carrier choice scanned against data), and <em>open</em>. Derived are the <a href="../../../../../en/meqou-foundations/index.html#prop:transcription-fibre-rank-two">rank-two weak fibre</a>, the <a href="../../../../../en/meqou-annexes/#prop:even-strand-generation">sixteen-state generation</a>, the <a href="../../../../../en/meqou-annexes/#prop:neutral-lepton-fixes-charges">first-generation hypercharges</a> with anomaly cancellation, the <a href="../../../../../en/meqou-standard-model/index.html#thm:type-b-muon-equipartition-discharge">hook muon counterterm</a>, the <a href="../../../../../en/meqou-standard-model/index.html#prop:koide-fibre-generation-weight">post-<code class="language-math math-inline">\tau</code> generation trace</a>, proton stability modulo three, and leading-order neutrino masslessness. Conditional on named conjectures are the fine-structure constant, the electroweak scale and boson masses, the on-shell Weinberg angle, the <a href="../../../../../en/meqou-annexes/#prop:exact-two-loop-qcd-upward-compression">strong coupling</a>, the tree-level strong-CP angle, the Higgs mass, the <a href="../../../../../en/meqou-annexes/#prop:heavy-quark-pendleton-ross-georgi-jarlskog">heavy-quark masses</a>, the <a href="../../../../../en/meqou-standard-model/index.html#prop:cottingham-inelastic-breit-darwin">nucleon mass splitting</a>, <a href="../../../../../en/meqou-standard-model/index.html#thm:electroweak-unitarity-triangle-and-weinberg-rg">CKM mixing</a>, and the <a href="../../../../../en/meqou-annexes/#thm:bring-a4-seesaw-pmns-weinberg-lock">seesaw neutrino sector</a> with its <a href="../../../../../en/meqou-annexes/#ident:bring-a4-seesaw-pmns-weinberg-lock">identification</a>. The kaon-to-pion ratio is <em>selected</em>, and the two-stage running of the Weinberg angle and the continuum Yang--Mills and spinor limits are <a class="refterm" href="../../../../../en/meqou-annexes/#term-estimate-status-open">open</a>. The per-parameter blocks mark many of these entries open, meaning that no closed derivation exists; the conditional values come from the theorems that follow those blocks, each set against measurement in its own comparison remark.</p>
+<p>This section treats the fermions. The blocks on <a href="../../../../../en/meqou-annexes/#prose:sm-params-lepton-masses">charged-lepton masses</a>, <a href="../../../../../en/meqou-annexes/#prose:sm-params-quark-masses">quark masses</a> and <a href="../../../../../en/meqou-annexes/#prose:sm-params-ckm">quark mixing</a> record the status of each parameter. Beside the lepton masses, <a href="../../../../../en/meqou-annexes/#prop:odd-torus-character-bend-strip">a bound on the characters of three odd torus knots</a> excludes a simple character formula for them, and <a href="../../../../../en/meqou-annexes/#rem:tau-dressing-and-mirror-asymmetry-scope">a remark</a> lists what a dressed tau mass would still need. The central result, the <a href="../../../../../en/meqou-annexes/#thm:complex-skew-cayley-full-ckm-jarlskog">complex skew-Cayley CKM theorem</a>, proves that a two-sector product of nearest-neighbour complex rotations is a unitary mixing matrix whose Jarlskog invariant is maximal at a right-angle phase. The <a href="../../../../../en/meqou-annexes/#conj:common-scale-skew-cayley-ckm-texture">common-scale texture</a> conjectures that this product realises the physical CKM basis, and the <a href="../../../../../en/meqou-annexes/#rem:complex-skew-cayley-full-ckm-jarlskog-comparison">comparison</a> sets it against measurement.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-params-intro.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/sm-params-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:sm-params-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>The 26 parameters of the Standard Model</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/tbl-intro-sm-26-parameters</li><li>papers/meqou-standard-model/blocks/def-three-calibration-discipline</li><li>papers/meqou-annexes/blocks/prose-sm-intro</li><li>papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two</li><li>papers/meqou-annexes/blocks/prop-even-strand-generation</li><li>papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges</li><li>papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight</li><li>papers/meqou-standard-model/blocks/thm-type-b-muon-equipartition-discharge</li><li>papers/meqou-standard-model/blocks/prop-cottingham-inelastic-breit-darwin</li><li>papers/meqou-standard-model/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg</li><li>papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression</li><li>papers/meqou-annexes/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog</li><li>papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</li><li>papers/meqou-annexes/blocks/ident-bring-a4-seesaw-pmns-weinberg-lock</li><li>papers/meqou-annexes/blocks/prop-strange-ratio-from-kaon-pion-core</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/pdg2024</li><li>references/esteban-nufit2024</li><li>references/weinberg1977-quark-masses</li><li>references/kaplan-manohar1986</li><li>references/antusch-drees-kersten-lindner-ratz2001</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>lagrangian</li><li>parameters</li><li>epistemic-status</li></ul></dd>
+<dt>text</dt><dd>sm-params-intro.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

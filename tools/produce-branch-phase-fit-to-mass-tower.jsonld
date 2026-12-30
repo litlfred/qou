@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-branch-phase-fit-to-mass-tower",
       "title": "Produce branch-phase-fit-to-mass-tower.witness.json",
-      "description": "Run the computation `computations/branch_phase_fit_to_mass_tower.py`, which writes `computations/branch-phase-fit-to-mass-tower.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/branch-phase-mass-tower-witness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/branch_phase_fit_to_mass_tower.py`, which writes `computations/branch-phase-fit-to-mass-tower.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/nuclear-interactions/branch-phase-mass-tower-witness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

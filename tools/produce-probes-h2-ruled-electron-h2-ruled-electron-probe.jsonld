@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-h2-ruled-electron-h2-ruled-electron-probe",
       "title": "Produce h2-ruled-electron.witness.json",
-      "description": "Run the computation `computations/probes/h2_ruled_electron/h2_ruled_electron_probe.py`, which writes `computations/probes/h2_ruled_electron/h2-ruled-electron.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/ilp-covalent-bond.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/h2_ruled_electron/h2_ruled_electron_probe.py`, which writes `computations/probes/h2_ruled_electron/h2-ruled-electron.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/ilp-covalent-bond.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

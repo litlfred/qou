@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-d0g3",
+  "dcterms:title": "Derive n-p EM self-energy (-0.8854 MeV) from QOU postulates without imported Cloudy-Bag/Cottingham dispersion formula",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-30T13:08:00Z",
+  "dcterms:modified": "2026-12-30T13:08:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d0g3--derive-np-em-self-energy-without-imported-cottingham-dispersion.md"
+  },
+  "dcterms:description": "## Conditional / External Input Audit\n- **Imported component:** PR `#21754` Track 2 eliminates all external PDG numbers (using only QOU-derived moments/polarizabilities to get `-0.8854 MeV`, `+0.72σ` BMW 2015), but still evaluates the **imported continuum Cottingham + Cloudy-Bag/GLR dispersion integral**.\n- **Tracking requirement:** Track as a conditional/external continuum bridge in the F/N table until derived directly from QOU's discrete electromagnetic self-energy operator on the neutron/proton braid states."
+}

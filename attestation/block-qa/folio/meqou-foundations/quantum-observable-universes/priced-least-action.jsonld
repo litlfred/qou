@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-foundations/quantum-observable-universes/priced-least-action.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-foundations/quantum-observable-universes/priced-least-action",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-foundations/quantum-observable-universes/priced-least-action",
+      "description": "The block-qa judgements recorded for block folio/meqou-foundations/quantum-observable-universes/priced-least-action (folio/meqou-foundations/quantum-observable-universes/priced-least-action), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-foundations/quantum-observable-universes/priced-least-action.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

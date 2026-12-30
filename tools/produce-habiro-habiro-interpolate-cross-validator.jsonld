@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-habiro-habiro-interpolate-cross-validator",
       "title": "Produce habiro-interpolate-cross-validation.witness.json",
-      "description": "Run the computation `computations/habiro/habiro_interpolate_cross_validator.py`, which writes `computations/habiro/habiro-interpolate-cross-validation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/habiro/habiro_interpolate_cross_validator.py`, which writes `computations/habiro/habiro-interpolate-cross-validation.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-habiro-plancherel/full-pole-structure-mass-trace.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

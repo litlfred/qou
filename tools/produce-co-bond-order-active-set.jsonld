@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-co-bond-order-active-set",
       "title": "Produce co-bond-order-active-set.witness.json",
-      "description": "Run the computation `computations/co_bond_order_active_set.py`, which writes `computations/co-bond-order-active-set.witness.json`. Wired from 5 content block(s): `folio/quantum-observable-universe/molecular-construction/co-lp-dual-binding.ts`, `folio/quantum-observable-universe/molecular-construction/co-lp-dual-orthogonal-channels.ts`, `folio/quantum-observable-universe/molecular-construction/co-triple-bond-energy.ts`, `folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts`, `folio/quantum-observable-universe/molecular-construction/co2-vsepr-and-per-bond-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/co_bond_order_active_set.py`, which writes `computations/co-bond-order-active-set.witness.json`. Wired from 5 content block(s): `folio/meqou-standard-model/molecular-construction/co-lp-dual-binding.ts`, `folio/meqou-standard-model/molecular-construction/co-lp-dual-orthogonal-channels.ts`, `folio/meqou-standard-model/molecular-construction/co-triple-bond-energy.ts`, `folio/meqou-standard-model/molecular-construction/co2-lp-dual-binding.ts`, `folio/meqou-standard-model/molecular-construction/co2-vsepr-and-per-bond-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

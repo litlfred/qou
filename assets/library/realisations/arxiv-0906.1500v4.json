@@ -30,10 +30,10 @@
       {
        "label": "rem:adjoint-torsion-derivative-duality-prior-art",
        "title": "Prior art: the adjoint torsion as a derivative, with a signed duality",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:adjoint-torsion-derivative-duality-prior-art"
+       "href": "en/meqou-standard-model/#rem:adjoint-torsion-derivative-duality-prior-art"
       }
      ]
     },
@@ -58,10 +58,10 @@
       {
        "label": "rem:adjoint-torsion-derivative-duality-prior-art",
        "title": "Prior art: the adjoint torsion as a derivative, with a signed duality",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:adjoint-torsion-derivative-duality-prior-art"
+       "href": "en/meqou-standard-model/#rem:adjoint-torsion-derivative-duality-prior-art"
       }
      ]
     }
@@ -160,12 +160,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion"
     },
     {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     }
    ]
   }

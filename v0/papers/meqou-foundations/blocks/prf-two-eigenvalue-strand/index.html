@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:two-eigenvalue-strand</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-two-eigenvalue-strand",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-eigenvalue-strand",
+  "kind": "proof",
+  "title": "Proof for the antisymmetriser and the coform",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-eigenvalue-strand",
+    "papers/meqou-foundations/blocks/def-strand-degree"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.exists_unique_coform",
+  "leanVerified": true,
+  "text": "two-eigenvalue-strand-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-two-eigenvalue-strand/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:two-eigenvalue-strand</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-two-eigenvalue-strand</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:two-eigenvalue-strand">en/meqou-foundations/#prf:two-eigenvalue-strand</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>for the antisymmetriser and the coform.</strong> The recursion is the usual one for the <code class="language-math math-inline">q</code>-antisymmetriser. What has to be seen is that its next step is antisymmetric even when <code class="language-math math-inline">\langle j+1 \rangle</code> is not a unit, because this is what gives item 3.</p>
+<p><em>Item 1.</em> We argue by induction on <code class="language-math math-inline">j</code>. Write <code class="language-math math-inline">P = \mathrm{id} \otimes p_j</code> and <code class="language-math math-inline">y = a^j P - \langle j \rangle P \beta_1 P</code>. The crossings <code class="language-math math-inline">\beta_2, \dots, \beta_j</code> multiply <code class="language-math math-inline">P</code> by <code class="language-math math-inline">-b</code> on both sides by induction, so they multiply <code class="language-math math-inline">y</code> by <code class="language-math math-inline">-b</code>. For <code class="language-math math-inline">\beta_1</code>, put <code class="language-math math-inline">Q = \mathrm{id} \otimes \mathrm{id} \otimes p_{j-1}</code>. It commutes with <code class="language-math math-inline">\beta_1</code>, because it does not touch the first two strands, and <code class="language-math math-inline">PQ = QP = P</code>. The recursion one step earlier says <code class="language-math math-inline">\langle j \rangle P = a^{j-1} Q - \langle j-1 \rangle Q \beta_2 Q</code>. Multiplying by <code class="language-math math-inline">\beta_1 P</code> on the right gives</p>
+<pre><code class="language-math math-display">  y = a^j P - a^{j-1} \beta_1 P + \langle j-1 \rangle\, Q\, \beta_2 \beta_1 P .</code></pre>
+<p>Apply <code class="language-math math-inline">\beta_1</code> from the left. In the first two terms the quadratic equation gives <code class="language-math math-inline">a^j \beta_1 P - a^{j-1}\big((a-b)\beta_1 P + ab P\big) = -b\,(a^j P - a^{j-1}\beta_1 P)</code>. In the third term <code class="language-math math-inline">\beta_1 \beta_2 \beta_1 P = \beta_2 \beta_1 \beta_2 P = -b\, \beta_2 \beta_1 P</code> by the braid relation. So <code class="language-math math-inline">\beta_1 y = -b\,y</code>, and the other side is the mirror image. If <code class="language-math math-inline">f</code> is antisymmetric, then <code class="language-math math-inline">f P = f</code> by induction and <code class="language-math math-inline">f y = (a^j + b \langle j \rangle) f = \langle j+1 \rangle f</code>. Division by <code class="language-math math-inline">\langle j+1 \rangle</code> gives item 1.</p>
+<p><em>Item 2.</em> By item 1 the morphism <code class="language-math math-inline">p_k</code> is antisymmetric, so it factors through the universal antisymmetric quotient <code class="language-math math-inline">\pi \colon Y^{\otimes k} \to \Lambda^k Y</code> as <code class="language-math math-inline">p_k = \iota \pi</code>. Then <code class="language-math math-inline">\pi \iota \pi = \pi p_k = \pi</code>, and since maps out of <code class="language-math math-inline">\Lambda^k Y</code> are determined by their composites with <code class="language-math math-inline">\pi</code>, we get <code class="language-math math-inline">\pi \iota = \mathrm{id}</code>. With the isomorphism <code class="language-math math-inline">\Lambda^k Y \cong \varnothing</code> this is <code class="language-math math-inline">\omega \omega^* = \mathrm{id}</code> and <code class="language-math math-inline">\omega^* \omega = p_k</code>. The crossings multiply <code class="language-math math-inline">\omega^*</code> by <code class="language-math math-inline">-b</code> because they do so for <code class="language-math math-inline">p_k</code>.</p>
+<p><em>Item 3.</em> In the proof of item 1 the element <code class="language-math math-inline">y</code> on <code class="language-math math-inline">k + 1</code> strands is antisymmetric without any condition on <code class="language-math math-inline">\langle k+1 \rangle</code>. By assumption it is zero, so <code class="language-math math-inline">a^k P = \langle k \rangle P \beta_1 P</code> with <code class="language-math math-inline">P = \mathrm{id} \otimes p_k</code>. Compose with <code class="language-math math-inline">\mathrm{id} \otimes \omega</code> and <code class="language-math math-inline">\mathrm{id} \otimes \omega^*</code> and use <code class="language-math math-inline">\omega p_k = \omega</code> and <code class="language-math math-inline">p_k \omega^* = \omega^*</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/two-eigenvalue-strand-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/two-eigenvalue-strand-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:two-eigenvalue-strand</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof for the antisymmetriser and the coform</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-two-eigenvalue-strand</li><li>papers/meqou-foundations/blocks/def-strand-degree</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.ForceOfAStrand.exists_unique_coform</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>two-eigenvalue-strand-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

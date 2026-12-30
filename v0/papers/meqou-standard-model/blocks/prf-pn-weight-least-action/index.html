@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:pn-weight-least-action</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-pn-weight-least-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pn-weight-least-action",
+  "kind": "proof",
+  "title": "Proof that the proton-neutron weight has least action",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-pn-weight-least-action"
+  ],
+  "text": "pn-weight-least-action-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-pn-weight-least-action/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:pn-weight-least-action</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-pn-weight-least-action</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:pn-weight-least-action">en/meqou-standard-model/#prf:pn-weight-least-action</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the proton-neutron weight has least action.</strong> The idea is to complete the square. The part of the action that depends on the shares is then a single square, and it vanishes at the centre of mass.</p>
+<p><em>Item 1.</em> Expand the right-hand side: <code class="language-math math-inline">a\,b + a^2x^2 - 2ab\,xy + b^2y^2</code>. The left-hand side is <code class="language-math math-inline">a^2x^2 + ab\,(x^2 + y^2) + b^2y^2</code>. Their difference is <code class="language-math math-inline">ab\,\bigl((x + y)^2 - 1\bigr)</code>, which is zero because <code class="language-math math-inline">x + y = 1</code>.</p>
+<p><em>Item 2.</em> The term <code class="language-math math-inline">a\,b</code> does not depend on the shares, and <code class="language-math math-inline">a + b > 0</code>. If <code class="language-math math-inline">a\,x = b\,y</code>, the square is zero, and no other shares can do better, because a square in an ordered ring is not negative. Conversely, the shares <code class="language-math math-inline">x_0 = b/(a + b)</code> and <code class="language-math math-inline">y_0 = a/(a + b)</code> add up to <code class="language-math math-inline">1</code> and satisfy <code class="language-math math-inline">a\,x_0 = b\,y_0</code>, so they reach the value with square zero. Shares with least action must do as well, so <code class="language-math math-inline">(a\,x - b\,y)^2 \le 0</code>. An ordered ring has no nonzero element with square zero, so <code class="language-math math-inline">a\,x = b\,y</code>.</p>
+<p><em>Item 3.</em> From <code class="language-math math-inline">a\,x = b\,y</code> and <code class="language-math math-inline">x + y = 1</code> one gets <code class="language-math math-inline">(a + b)\,y = a\,x + a\,y = a</code>, using <code class="language-math math-inline">b\,y = a\,x</code>. Hence <code class="language-math math-inline">(a + b)(2 - \delta) = 2(a + b) - 2(b - a) = 4a = (a + b)\,4y</code>. Since <code class="language-math math-inline">a + b</code> is invertible, <code class="language-math math-inline">4y = 2 - \delta</code>, and <code class="language-math math-inline">4x = 4 - 4y = 2 + \delta</code>. Finally, <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code> gives <code class="language-math math-inline">x\,\sigma + y\,\sigma^{-1} = (x + y)\,\sigma - y\,h = \sigma - y\,h</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/pn-weight-least-action-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/pn-weight-least-action-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:pn-weight-least-action</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the proton-neutron weight has least action</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-pn-weight-least-action</dd>
+<dt>text</dt><dd>pn-weight-least-action-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

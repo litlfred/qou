@@ -126,9 +126,9 @@
    "files": 1,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/predictions-and-falsifiers",
+     "path": "folio/meqou-empirics/predictions-and-falsifiers",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/predictions-and-falsifiers"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-empirics/predictions-and-falsifiers"
     }
    ]
   }
@@ -140,7 +140,8 @@
    "Pran Nath",
    "Pavel Fileviez Perez"
   ],
-  "issued": "2006",
+  "issued": "2007",
+  "container": "Physics Reports",
   "url": "https://arxiv.org/abs/hep-ph/0601023"
  }
 }

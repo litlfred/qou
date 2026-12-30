@@ -23,5 +23,8 @@
   "dcterms:issued": "1990",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "127",
-  "bibo:pages": "1-26"
+  "bibo:issue": "1",
+  "bibo:pages": "1-26",
+  "bibo:doi": "10.1007/BF02096491",
+  "dcterms:identifier": "https://doi.org/10.1007/BF02096491"
 }

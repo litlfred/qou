@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:sdp-weak-duality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-sdp-weak-duality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sdp-weak-duality",
+  "kind": "proof",
+  "title": "Proof: weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sdp-weak-duality"
+  ],
+  "leanRef": "qou:MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality",
+  "text": "sdp-weak-duality-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prf-sdp-weak-duality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:sdp-weak-duality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prf-sdp-weak-duality</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:sdp-weak-duality">en/meqou-annexes/#prf:sdp-weak-duality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring.</strong> <em>Part 1.</em> The idea is to complete squares, and to do it without dividing. This removes the rows of <code class="language-math math-inline">S</code> one after the other. Two facts about a matrix <code class="language-math math-inline">M \succeq 0</code> and an index <code class="language-math math-inline">a</code> are needed. Write <code class="language-math math-inline">d = M_{aa}</code>; it is the value of the form at the basis vector <code class="language-math math-inline">e_a</code>, so <code class="language-math math-inline">d \ge 0</code>.</p>
+<p><em>If <code class="language-math math-inline">d = 0</code>, the row <code class="language-math math-inline">a</code> of <code class="language-math math-inline">M</code> is zero.</em> Fix <code class="language-math math-inline">j</code>, put <code class="language-math math-inline">s = M_{aj}</code> and evaluate the form at <code class="language-math math-inline">v = s\,e_j - (M_{jj} + 1)\,e_a</code>. With <code class="language-math math-inline">M_{aa} = 0</code> this gives</p>
+<pre><code class="language-math math-display">  0 \;\le\; s^2 M_{jj} - 2 s^2 (M_{jj} + 1) \;=\; -s^2\,(M_{jj} + 2) .</code></pre>
+<p>As <code class="language-math math-inline">M_{jj} \ge 0</code>, this forces <code class="language-math math-inline">s^2 = 0</code>, and hence <code class="language-math math-inline">s = 0</code>.</p>
+<p><em>If <code class="language-math math-inline">d > 0</code>, the matrix <code class="language-math math-inline">M' = d\,M - r r^{\top}</code>, where <code class="language-math math-inline">r</code> is the row <code class="language-math math-inline">a</code> of <code class="language-math math-inline">M</code>, is positive semidefinite, and its row <code class="language-math math-inline">a</code> is zero.</em> The row <code class="language-math math-inline">a</code> of <code class="language-math math-inline">M'</code> has the entries <code class="language-math math-inline">d\,r_j - r_a r_j = 0</code>. For a vector <code class="language-math math-inline">w</code> let <code class="language-math math-inline">\ell = \sum_j r_j w_j</code>. The value of <code class="language-math math-inline">M</code> at <code class="language-math math-inline">d\,w - \ell\,e_a</code> is</p>
+<pre><code class="language-math math-display">  d^2\, w^{\top} M w - 2 d \ell^2 + d\,\ell^2 \;=\; d\,\bigl(d\, w^{\top} M w - \ell^2\bigr) \;=\; d\; w^{\top} M' w .</code></pre>
+<p>The left side is <code class="language-math math-inline">\ge 0</code> and <code class="language-math math-inline">d > 0</code>, so <code class="language-math math-inline">w^{\top} M' w \ge 0</code>.</p>
+<p>Now let <code class="language-math math-inline">S, X \succeq 0</code>. We show <code class="language-math math-inline">\langle S, X \rangle \ge 0</code> by induction on the number of rows of <code class="language-math math-inline">S</code> that are not zero. If there is none, the pairing is <code class="language-math math-inline">0</code>. Otherwise take a row <code class="language-math math-inline">a</code> that is not zero. By the first fact <code class="language-math math-inline">d = S_{aa} > 0</code>. Put <code class="language-math math-inline">S' = d\,S - r r^{\top}</code>. By the second fact <code class="language-math math-inline">S' \succeq 0</code> and its row <code class="language-math math-inline">a</code> is zero; a row of <code class="language-math math-inline">S</code> that is zero stays zero, because <code class="language-math math-inline">S</code> is symmetric. So the induction hypothesis applies to <code class="language-math math-inline">S'</code>, and</p>
+<pre><code class="language-math math-display">  d\,\langle S, X \rangle \;=\; \langle S', X \rangle + \langle r r^{\top}, X \rangle \;=\; \langle S', X \rangle + r^{\top} X r \;\ge\; 0 .</code></pre>
+<p>Since <code class="language-math math-inline">d > 0</code>, <code class="language-math math-inline">\langle S, X \rangle \ge 0</code>. No eigenvalue and no square root is used, and this is why the result holds over every ordered commutative ring.</p>
+<p><em>Part 2.</em> The whole argument is one identity: the duality gap equals the slack pairing. Substitute the primal constraints into the dual objective and use that <code class="language-math math-inline">\langle \cdot, X \rangle</code> is linear in its first argument:</p>
+<pre><code class="language-math math-display">  \sum_i b_i\, y_i = \sum_i y_i \langle A_i, X \rangle = \Bigl\langle \sum_i y_i A_i,\, X \Bigr\rangle = \langle C - S, X \rangle = \langle C, X \rangle - \langle S, X \rangle .</code></pre>
+<p>The third equality is the dual constraint solved for <code class="language-math math-inline">\sum_i y_i A_i</code>. By part 1, <code class="language-math math-inline">\langle S, X \rangle \ge 0</code>, so subtracting it can only decrease <code class="language-math math-inline">\langle C, X \rangle</code>, which is the claim.</p>
+<p><em>Part 3.</em> The same identity with <code class="language-math math-inline">\langle S, X \rangle = 0</code> gives <code class="language-math math-inline">\sum_i b_i y_i = \langle C, X \rangle</code>. The bound of part 2 then shows that both points are optimal: any primal feasible <code class="language-math math-inline">X'</code> has <code class="language-math math-inline">\langle C, X' \rangle \ge \sum_i b_i y_i = \langle C, X \rangle</code>, and any dual feasible <code class="language-math math-inline">(y', S')</code> has <code class="language-math math-inline">\sum_i b_i y'_i \le \langle C, X \rangle = \sum_i b_i y_i</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-finite-duality/sdp-weak-duality-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-finite-duality/sdp-weak-duality-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:sdp-weak-duality</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring</dd>
+<dt>uses</dt><dd>papers/meqou-annexes/blocks/prop-sdp-weak-duality</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality</dd>
+<dt>text</dt><dd>sdp-weak-duality-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

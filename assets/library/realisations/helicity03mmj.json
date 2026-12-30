@@ -76,38 +76,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
-      "line": 26
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-     "description": {
-      "layer": "L2",
-      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula).\n\nProved in part. Missing: manifolds other than R^3."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     },
@@ -132,10 +104,38 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+     "description": {
+      "layer": "L2",
+      "text": "**Helicity is invariant under volume-preserving diffeomorphisms**, with the potential\ntransported along: `H(φ_* ξ, (φ⁻¹)^* A) = H(ξ, A)`. No integrability hypothesis is needed (both\nsides are Bochner integrals, related by the change-of-variables formula).\n\nProved in part. Missing: manifolds other than R^3."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     },
@@ -160,10 +160,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     }
@@ -188,42 +188,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/KhesinAsymptoticLinking.lean",
-      "line": 79
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking/MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25",
-     "description": {
-      "layer": "L2",
-      "text": "**Theorem 2.5** (with Def. 2.4 and Remark 2.6): the normalised linking numbers converge in\n`L¹(M × M)` to an asymptotic linking function `λ_ξ`, whose integral is the helicity."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-asymptotic-linking-scope",
-       "title": "What the asymptotic linking theorem does not say",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking-scope.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-asymptotic-linking-scope"
-      },
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.KhesinClosed.khesin_theorem_2_5",
      "keyword": "theorem",
      "status": "partial",
@@ -242,18 +206,18 @@
       {
        "label": "rem:helicity-asymptotic-linking-scope",
        "title": "What the asymptotic linking theorem does not say",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking-scope.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-asymptotic-linking-scope.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-asymptotic-linking-scope"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-asymptotic-linking-scope"
       },
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     }
@@ -286,14 +250,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3/QOU.FluidDynamics.KhesinHelicityR3.khesinTheorem22"
      },
      {
-      "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
-     },
-     {
       "name": "QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.OfGauge/QOU.FluidDynamics.KhesinHelicityR3.KhesinTheorem22"
+     },
+     {
+      "name": "QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KhesinHelicityR3.HelicityPushVFPullPot/QOU.FluidDynamics.KhesinHelicityR3.helicity_pushVF_pullPot"
      },
      {
       "name": "MathlibExt.HelicityManifold.khesin_theorem_2_2",
@@ -318,11 +282,6 @@
     "pages": "2-5",
     "block": "thm-sec-001-03",
     "lean": [
-     {
-      "name": "MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking/MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25"
-     },
      {
       "name": "MathlibExt.KhesinClosed.khesin_theorem_2_5",
       "status": "partial",
@@ -428,22 +387,17 @@
    "remark": 15
   },
   "citedBy": {
-   "files": 4,
+   "files": 3,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "path": "folio/meqou-geometry-and-mass/fluid-dynamics",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
     }
    ]
   }

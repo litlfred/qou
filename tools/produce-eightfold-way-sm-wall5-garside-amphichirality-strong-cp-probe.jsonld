@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-sm-wall5-garside-amphichirality-strong-cp-probe",
       "title": "Produce sm-wall5-garside-amphichirality-strong-cp.witness.json",
-      "description": "Run the computation `computations/eightfold_way/sm_wall5_garside_amphichirality_strong_cp_probe.py`, which writes `computations/eightfold_way/sm-wall5-garside-amphichirality-strong-cp.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/sm_wall5_garside_amphichirality_strong_cp_probe.py`, which writes `computations/eightfold_way/sm-wall5-garside-amphichirality-strong-cp.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/garside-amphichirality-and-strong-cp-vanishing.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

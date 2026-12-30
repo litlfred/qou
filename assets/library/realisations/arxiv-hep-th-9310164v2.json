@@ -51,74 +51,6 @@
     ],
     "marked": true
    }
-  },
-  {
-   "claim": "arxiv-hep-th-9310164v2#proposition:3.6",
-   "kind": "proposition",
-   "number": "3.6",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BarrettWestburySpherical.lean",
-      "line": 230
-     },
-     "package": "qou",
-     "module": "BraidKnotOctonion.BarrettWestburySpherical",
-     "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburySpherical/QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36",
-     "description": {
-      "layer": "L2",
-      "text": "**Barrett–Westbury Prop. 3.6**, as its ingredients: for every `A`-module `V` free of finite\nrank over `F`, (i) the pivotal map is a bijective module map `V → V**`, natural in module maps;\n(ii) `w` acts on tensor products as `ρ(w) ⊗ σ(w)`; (iii) for every basis, the categorical traces\nare `tr_L(θ) = tr(θ w)` and `tr_R(θ) = tr(θ w⁻¹)`; and (iv) they agree on `End_A(V)`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.BraidsAndKnots.BarrettWestburySpherical.barrettWestbury_prop36",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BarrettWestburySpherical.lean",
-      "line": 248
-     },
-     "package": "qou",
-     "module": "BraidKnotOctonion.BarrettWestburySpherical",
-     "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburySpherical/QOU.BraidsAndKnots.BarrettWestburySpherical.barrettWestbury_prop36",
-     "description": {
-      "layer": "L2",
-      "text": "**Prop. 3.6 holds.**"
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "13-13",
-   "section": "Page 13",
-   "sectionFile": "sections/page-013.md",
-   "block": "prop-page-013-01",
-   "excerpt": {
-    "text": "If A is a spherical Hopf algebra over F then the category of left A-modules is a spherical category.",
-    "truncated": false,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9310164v2/proposition-3-6.png",
-    "page": 13,
-    "width": 955,
-    "height": 400,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
-   }
   }
  ],
  "overview": {
@@ -205,20 +137,14 @@
    {
     "claim": "arxiv-hep-th-9310164v2#proposition:3.6",
     "kind": "proposition",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "3.6",
     "pages": "13-13",
     "block": "prop-page-013-01",
     "lean": [
      {
-      "name": "QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburySpherical/QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36"
-     },
-     {
-      "name": "QOU.BraidsAndKnots.BarrettWestburySpherical.barrettWestbury_prop36",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburySpherical/QOU.BraidsAndKnots.BarrettWestburySpherical.barrettWestbury_prop36"
+      "name": "barrettWestbury_prop36",
+      "status": "unconfirmed"
      }
     ]
    },
@@ -240,7 +166,8 @@
    }
   ],
   "tally": {
-   "proved": 2,
+   "proved": 1,
+   "ingest-linked": 1,
    "paper-cited": 8,
    "none": 2
   },
@@ -248,22 +175,17 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 4,
+   "files": 3,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "path": "folio/meqou-annexes/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/BraidKnotOctonion"
-    },
-    {
-     "path": "folio/quantum-observable-universe/notation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/notation"
     }
    ]
   }

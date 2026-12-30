@@ -19,7 +19,11 @@
   "dcterms:creator": [
     "Flavour Lattice Averaging Group (FLAG)"
   ],
-  "dcterms:issued": "2024",
+  "dcterms:issued": "2026",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "113",
+  "bibo:issue": "1",
+  "bibo:pages": "014508",
   "bibo:doi": "10.1103/nfzp-p5dn",
   "dcterms:identifier": "https://arxiv.org/abs/2411.04268"
 }

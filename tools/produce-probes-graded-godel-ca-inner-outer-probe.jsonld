@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-graded-godel-ca-inner-outer-probe",
       "title": "Produce graded-godel-ca-inner-outer-probe.witness.json",
-      "description": "Run the computation `computations/probes/graded_godel_ca_inner_outer_probe.py`, which writes `computations/probes/graded-godel-ca-inner-outer-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/information-theory/graded-observational-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/graded_godel_ca_inner_outer_probe.py`, which writes `computations/probes/graded-godel-ca-inner-outer-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/information-theory/graded-observational-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

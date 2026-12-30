@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:ns-obstruction-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/sec-ns-obstruction-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:ns-obstruction-intro",
+  "kind": "prose",
+  "text": "ns-obstruction-intro.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/sec-ns-obstruction-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:ns-obstruction-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/sec-ns-obstruction-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#sec:ns-obstruction-intro">en/meqou-geometry-and-mass/#sec:ns-obstruction-intro</a>.</p>
+<section class="fa-node-text">
+<p>This section uses <a href="../../../../../en/meqou-foundations/index.html#chap:torsion"><em>Lifting and Descent</em></a>, <a href="../../../../../en/meqou-geometry-and-mass/#chap:q-geometry"><em><code class="language-math math-inline">q</code>-Geometry</em></a> and <a href="../../../../../en/meqou-geometry-and-mass/#chap:brings-surface"><em>Bring's Surface</em></a>.</p>
+<p>The <code class="language-math math-inline">q</code>-Navier--Stokes system of the previous section dissipates for every <code class="language-math math-inline">q > 1</code>, and the dissipation vanishes at <code class="language-math math-inline">q = 1</code>. This section asks what topology could stand in the way of regularity as <code class="language-math math-inline">q \to 1^+</code>, and what can be proved about it. Its answer is an internal invariant, not a proof about the classical three-dimensional equations: the <a href="../../../../../en/meqou-geometry-and-mass/#def:ns-obstruction">NS obstruction class</a> <code class="language-math math-inline">\mathrm{NS}(A) = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})</code>, the Euler class of the Reeb bundle on the spectral surface, whose vanishing defines an <a href="../../../../../en/meqou-geometry-and-mass/#def:ns-regular-qou">NS-regular</a> universe.</p>
+<p>The definition needs the observability axiom, so the section first translates that axiom into fluid terms and motivates it independently of Navier--Stokes; the remark on the aether deformation parameter as a <code class="language-math math-inline">\mathbb{G}_m</code>-section explains why the class can be followed to <code class="language-math math-inline">q = 1</code>. Regularity then becomes a lifting problem through an obstruction tower. The two collision-locus statements are <a href="../../../../../en/meqou-geometry-and-mass/#conj:ns-obstruction-tower">conditional</a> on named hypotheses, and they show that every surface class restricts to zero on a one-dimensional locus, so the global Euler class is the invariant that remains. For the Descartes universe the <a href="../../../../../en/meqou-geometry-and-mass/#thm:ns-singularity-descartes">Reeb-bundle theorem</a> proves that the Kummer root levels are exactly <code class="language-math math-inline">n \in \{1, 2, 3, 6\}</code>, with <code class="language-math math-inline">e(\xi) = -6</code> a cited topological input; the <a href="../../../../../en/meqou-geometry-and-mass/#conj:ns-kummer-specialisation">Kummer specialisation</a> is conjectural. The <a href="../../../../../en/meqou-geometry-and-mass/#ex:torus-ns-regular">two-torus</a> gives the contrast <code class="language-math math-inline">\chi(A) = 0</code>, and the <a href="../../../../../en/meqou-geometry-and-mass/#prop:reeb-beltrami-regular-flow">fibre-rotation flow</a> on <code class="language-math math-inline">\mathrm{UT}(\Sigma_4)</code> proves that the Euler number <code class="language-math math-inline">-6</code> does not force every solution to blow up.</p>
+<p>The closing part states <a href="../../../../../en/meqou-geometry-and-mass/#conj:q-ns-wellposedness">global regularity of the <code class="language-math math-inline">q</code>-deformed system</a> as a conjecture and sets out its supports: the <a href="../../../../../en/meqou-geometry-and-mass/#prop:quantum-peter-weyl">quantum Peter--Weyl theorem</a>, a cited result, and the conjectural spectral, nonlinear and Beale--Kato--Majda estimates.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/ns-obstruction-intro.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/ns-obstruction-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:ns-obstruction-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>text</dt><dd>ns-obstruction-intro.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

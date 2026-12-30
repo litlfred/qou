@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-itkakmnqx9.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-itkakmnqx9","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel&quot;,
+  &quot;path&quot;: &quot;folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e69d8c6bd45e&quot;,
+        &quot;ts&quot;: &quot;c0ef67a99719&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;proof-narrative-lean-equivalence:slot14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T01:23:50.020Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;17512756514167e9821596b6258d2fde843b5e85&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field]).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5812bb484cc2&quot;,
+        &quot;ts&quot;: &quot;c0ef67a99719&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;proof-narrative-lean-equivalence:slot14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T01:31:34.440Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;17512756514167e9821596b6258d2fde843b5e85&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field]).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5812bb484cc2&quot;,
+        &quot;ts&quot;: &quot;c0ef67a99719&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;proof-narrative-lean-equivalence:slot14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T05:11:46.582Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a7aef8ad3653ea7803241fd23ec9b586e8699f4e&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field]).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;897f7e6b13a7&quot;,
+        &quot;ts&quot;: &quot;19bd380d7d1e&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-rs2-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:36:57.436228Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;lean-direct exit 0 on QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean; package axioms [propext, Classical.choice, Quot.sound]. Package (l.914) items: (1) thirtyBeta1/sixBeta2/30(b1-b2)/eighteenBetaEM at (3,1) = 123,-19,218,66 = md item 1; (2) GQW cleared running with the three evolution laws plus 3αEM=8αU+11t and αEM sW^2=α2 hyps = md item 2 (checked 9αEM-109t = 24αU-76t by hand); (3) splitBundleMinDeg (n-1)+2a+b &gt;= 3, =3 iff (2,0,2) under 2&lt;=n, 2&lt;=a+b = md item 3; (4) [2]dim_q W(0,2)=[3][4]=[2]+[4]+[6], [4]!=[2]!([3][4]), q-(1+G(0,ħ))=qħ^2 = md item 4. qDimSl3U branch (a+1,b+1 odd) matches the proof&#39;s &#39;even parity of a+b+2&#39; step. Proof md walks each computation.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;897f7e6b13a7&quot;,
+        &quot;ts&quot;: &quot;19bd380d7d1e&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-mainreds-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:18:42.864Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Read .md:1-26, -proof.md:1-7, .ts lean.ref = weinberg_rg_and_strange_meson_channel_package, QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean:143-176,270-298,495-512,605-640,720-750,905-951. Items 1, 3, 4 match: thirtyBeta1=40N+3N_H, sixBeta2=-44+8N+N_H, thirtyBeta2=5*sixBeta2, eighteenBetaEM=thirtyBeta1+3*sixBeta2 (:148-174) are the .md:3 definitions, and 123, -19, 218, 66 are proved; splitBundleMinDeg n a b = (n-1)+2a+b (:610), with 3 &lt;= k_min and (k_min=3 iff (n,a,b)=(2,0,2)) under 2&lt;=n, 2&lt;=a+b; [2]_q dim_q W(0,2) = [3][4] = [2]+[4]+[6], [4]! = [2]!([3][4]), q-(1+G_q(0,hbar)) = q hbar^2, with dim_q the division-free Weyl formula (:499) and not the answer. MISMATCH in item 2 (Class C, Lean weaker than the .md): .md:12 asserts 6 alpha_EM^-1 = 16 alpha_U^-1 + 22t from the three evolution laws alone, and adds 3 alpha_EM^-1 = 8 alpha_U^-1 + 11t and alpha_EM^-1 s_W^2 = alpha_2^-1 only for the s_W^2 identities. The package (:929-937) takes all five hypotheses before every conclusion, so its first conjunct 6*invAEM = 16*invAU + 22*t carries two extra hypotheses (hem3, hsin). Over a general CommRing, hem3 does not follow from the three laws, since 2 need not cancel. The underlying georgi_quinn_weinberg_cleared_running (:276) has the right shape; the package flattens it. Minor and unproved: the .md:10 gloss &#39;over Q, b1 = 41/10, b2 = -19/6, b1-b2 = 109/15, b_EM = 11/3&#39; is not in the package (trivial division, but stated). Narrative explains the eliminations: the linear combination for item 2, the summand-wise lower bounds forcing equality for item 3, the q q^-1 = 1 reductions for item 4. No Lean names cited. Compile: sibling .lean and the 21-module cone lean-direct rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry. No measured values in this package (the conditional strange-meson class is outside lean.ref). MINIMAL FIX (Lean only): restate the item-2 conjunct of the package as ∀ invAU invA1 invA2 invAEM sinSqW t, h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)), proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running. Optionally move the Q gloss to a remark or add it over a field.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;897f7e6b13a7&quot;,
+        &quot;ts&quot;: &quot;19bd380d7d1e&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-mainreds-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:19:06.102Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;(Supersedes my previous entry. Same verdict, package line reference corrected to :920-928.) Read .md:1-26, -proof.md:1-7, .ts lean.ref = weinberg_rg_and_strange_meson_channel_package, QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean:143-176,270-298,495-512,605-640,720-750,905-951. Items 1, 3, 4 match: thirtyBeta1=40N+3N_H, sixBeta2=-44+8N+N_H, thirtyBeta2=5*sixBeta2, eighteenBetaEM=thirtyBeta1+3*sixBeta2 (:148-174) are the .md:3 definitions, and 123, -19, 218, 66 are proved; splitBundleMinDeg n a b = (n-1)+2a+b (:610), with 3 &lt;= k_min and (k_min=3 iff (n,a,b)=(2,0,2)) under 2&lt;=n, 2&lt;=a+b; [2]_q dim_q W(0,2) = [3][4] = [2]+[4]+[6], [4]! = [2]!([3][4]), q-(1+G_q(0,hbar)) = q hbar^2, with dim_q the division-free Weyl formula (:499) and not the answer. MISMATCH in item 2 (Class C, Lean weaker than the .md): .md:12 asserts 6 alpha_EM^-1 = 16 alpha_U^-1 + 22t from the three evolution laws alone, and adds 3 alpha_EM^-1 = 8 alpha_U^-1 + 11t and alpha_EM^-1 s_W^2 = alpha_2^-1 only for the s_W^2 identities. The package item-2 conjunct (:920-928) takes all five hypotheses before every conclusion, so 6*invAEM = 16*invAU + 22*t carries two extra hypotheses (hem3, hsin). Over a general CommRing, hem3 does not follow from the three laws, since 2 need not cancel. The underlying georgi_quinn_weinberg_cleared_running (:276-285) has the right shape; the package flattens it. Minor and unproved: the .md:10 gloss &#39;over Q, b1 = 41/10, b2 = -19/6, b1-b2 = 109/15, b_EM = 11/3&#39; is not in the package. Narrative explains the eliminations: the linear combination for item 2, the summand-wise lower bounds forcing equality for item 3, the q q^-1 = 1 reductions for item 4. No Lean names cited. Compile: sibling .lean and the 21-module cone lean-direct rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry. No measured values in this package. MINIMAL FIX (Lean only): restate the item-2 conjunct as ∀ invAU invA1 invA2 invAEM sinSqW t, h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)), proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running. Optionally move the Q gloss to a remark or add it over a field.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;897f7e6b13a7&quot;,
+        &quot;ts&quot;: &quot;19bd380d7d1e&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-mainreds-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T16:24:56.609Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365&quot;,
+      &quot;evidence&quot;: &quot;Re-review after the Lean-only fix (uncommitted worktree diff, WeinbergAngleRgAndStrangeMesonChannel.lean:920-928,942-944). The item-2 conjunct of weinberg_rg_and_strange_meson_channel_package now reads h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)). That matches .md:12 exactly: the first identity uses the three evolution laws only, and the s_W^2 identities add the two extra hypotheses. Proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running (:276). Items 1, 3 and 4 are unchanged and match, as in my previous entry: the beta defs (:148-174) are the .md:3 polynomials; splitBundleMinDeg = (n-1)+2a+b; the Weyl qDimSl3U is division-free (:499); the q-integer, factorial and formal-glide identities hold over R with q in R^×. The narrative (-proof.md:1-7) explains the linear combination for item 2, the summand lower bounds forcing equality for item 3, and the q q^-1 = 1 reductions for item 4. It cites no Lean names. No measured values in the package. Non-blocking: the &#39;over Q, b1 = 41/10 ...&#39; gloss at .md:10 is read as an interpretation of the cleared values, not a separate claim. Compile: module rc=0, sibling .lean rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry (the only &#39;sorry&#39; match is the &#39;0 sorry&#39; docstring).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;22b808b8e5c1&quot;,
+        &quot;ts&quot;: &quot;19bd380d7d1e&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T20:13:30.552Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7e496d03c9f27e43e5694b0a55c515f915cd38a8&quot;,
+      &quot;notes&quot;: &quot;Term only: x+y-xy is the multiplicative formal group; the Lean glide definition is unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4d5fa4948851&quot;,
+        &quot;ts&quot;: &quot;577193151c84&quot;,
+        &quot;lean&quot;: &quot;bde3a2c63c30&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s1-independent-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7940de33e3dedbef0f53e558242d0249ad0b4abb&quot;,
+      &quot;evidence&quot;: &quot;Independent review 2026-12-25. Only change is the units sentence y_f = 6Y_f (Q = T3 + Y). Checked against the cited Lean: Charges are 6-cleared (yL=-3yQ, ye=6yQ, yu=-4yQ, yd=2yQ; yH=3yQ), so yQ=1 &lt;-&gt; Y_Q=1/6 and yH=3 &lt;-&gt; Y_H=1/2; y_H^2=9y_Q^2=9 holds; sum of squares 120 matches. Beta coefficients are convention-free (30b1=123, 6b2=-19). Statement, proof and Lean agree. Non-blocking: the Lean docstring of genClearedY2Sum says &#39;Y_f = 6 y_f&#39;, the reverse letter roles of the new prose.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-alpha-alpha-em-q-difference-fourier",
       "title": "Produce alpha-em-q-difference-fourier.witness.json",
-      "description": "Run the computation `computations/alpha/alpha_em_q_difference_fourier.py`, which writes `computations/alpha/alpha-em-q-difference-fourier.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/alpha-em-habiro-bar-involution.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/alpha/alpha_em_q_difference_fourier.py`, which writes `computations/alpha/alpha-em-q-difference-fourier.witness.json`. Wired from 1 content block(s): `folio/meqou-foundations/braids-and-knots/alpha-em-habiro-bar-involution.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

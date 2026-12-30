@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:volume-form-stationary</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-volume-form-stationary",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:volume-form-stationary",
+  "kind": "theorem",
+  "title": "The volume form as a stationary action",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fundamental-object"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-volume-form-stationary"
+  ],
+  "tags": [
+    "fundamental-strand",
+    "volume-form",
+    "action",
+    "noether"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.volume_form_stationary",
+  "text": "volume-form-stationary.md",
+  "leanSource": "volume-form-stationary.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/thm-volume-form-stationary/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:volume-form-stationary</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/thm-volume-form-stationary</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#thm:volume-form-stationary">en/meqou-foundations/#thm:volume-form-stationary</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 5.6</span> <strong>The volume form as a stationary action.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">M</code> a free <code class="language-math math-inline">R</code>-module of finite rank, <code class="language-math math-inline">k \ge 2</code> and <code class="language-math math-inline">\omega \in M^{\otimes k}</code>. For <code class="language-math math-inline">m \le k</code> let <code class="language-math math-inline">P_m \subseteq M^{\otimes m}</code> be the span of the mixed partials of <code class="language-math math-inline">\omega</code> of length <code class="language-math math-inline">m</code> taken from both ends: apply functionals on <code class="language-math math-inline">M</code> to some first factors of <code class="language-math math-inline">\omega</code> and to some last factors, <code class="language-math math-inline">k - m</code> factors in all. So <code class="language-math math-inline">P_k</code> is spanned by <code class="language-math math-inline">\omega</code>, and the elements of <code class="language-math math-inline">P_2</code> are the <em>laws</em> of <code class="language-math math-inline">\omega</code>. Under the condition of item 5 they are the partials of length two taken from the first factors only.</p>
+<p>A <em>point</em> of <code class="language-math math-inline">\omega</code> in an <code class="language-math math-inline">R</code>-algebra <code class="language-math math-inline">B</code> is a linear map <code class="language-math math-inline">x \colon M \to B</code>. The value <code class="language-math math-inline">t(x) \in B</code> of <code class="language-math math-inline">t \in M^{\otimes m}</code> at <code class="language-math math-inline">x</code> is <code class="language-math math-inline">t</code>, followed by <code class="language-math math-inline">x</code> on every factor and by the product of <code class="language-math math-inline">B</code>. The <em>action</em> is <code class="language-math math-inline">\omega(x)</code>. Call <code class="language-math math-inline">t</code> <em>stationary at <code class="language-math math-inline">x</code></em> if every partial of <code class="language-math math-inline">t</code> in its first factor, and every partial in its last factor, has the value <code class="language-math math-inline">0</code> at <code class="language-math math-inline">x</code>. Go down in stages. At stage <code class="language-math math-inline">0</code>, ask that <code class="language-math math-inline">\omega(x) = 0</code>. At stage <code class="language-math math-inline">i + 1</code>, ask in addition that every element of <code class="language-math math-inline">P_{k-i}</code> is stationary at <code class="language-math math-inline">x</code>.</p>
+<ol>
+<li><em><strong>(One stage.)</strong></em> For <code class="language-math math-inline">m &#x3C; k</code>, all elements of <code class="language-math math-inline">P_m</code> have the value <code class="language-math math-inline">0</code> at <code class="language-math math-inline">x</code> if and only if all elements of <code class="language-math math-inline">P_{m+1}</code> are stationary at <code class="language-math math-inline">x</code>.</li>
+<li><em><strong>(Stationary points.)</strong></em> A point <code class="language-math math-inline">x</code> passes stage <code class="language-math math-inline">k - 2</code> if and only if every law has the value <code class="language-math math-inline">0</code> at <code class="language-math math-inline">x</code>. This holds if and only if <code class="language-math math-inline">x</code> extends to an algebra map <code class="language-math math-inline">\mathsf{T}(M)/(P_2) \to B</code>, and the extension is unique.</li>
+<li><em><strong>(No scale, no chart.)</strong></em> Multiplying <code class="language-math math-inline">\omega</code> by a unit of <code class="language-math math-inline">R</code> changes no <code class="language-math math-inline">P_m</code>. An isomorphism <code class="language-math math-inline">g \colon M \to M'</code> carries each <code class="language-math math-inline">P_m</code> of <code class="language-math math-inline">\omega</code> to that of <code class="language-math math-inline">g^{\otimes k}(\omega)</code>.</li>
+<li><em><strong>(Noether identities.)</strong></em> Let <code class="language-math math-inline">(e_a)</code> be a basis of <code class="language-math math-inline">M</code>. For every <code class="language-math math-inline">t \in M^{\otimes (m+1)}</code>, with partials <code class="language-math math-inline">\partial_a t</code> in the first factor and <code class="language-math math-inline">t \partial_a</code> in the last,</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_a x(e_a)\, (\partial_a t)(x) = \sum_a (t \partial_a)(x)\, x(e_a) .</code></pre>
+<ol start="5">
+<li><em><strong>(What exactness adds.)</strong></em> Let <code class="language-math math-inline">\omega \ne 0</code>, and let <code class="language-math math-inline">\partial_m\omega</code> be the span of the mixed partials of length <code class="language-math math-inline">m</code> taken from the first factors only. Suppose that for <code class="language-math math-inline">2 \le m \le k</code> a tensor <code class="language-math math-inline">t \in M^{\otimes (m+1)}</code> lies in <code class="language-math math-inline">\partial_{m+1}\omega</code> exactly when <code class="language-math math-inline">t \in M \otimes \partial_m\omega</code> and <code class="language-math math-inline">t \in \partial_2\omega \otimes M^{\otimes (m-1)}</code>, where <code class="language-math math-inline">\partial_{k+1}\omega = 0</code>. Then:
+<ul>
+<li><code class="language-math math-inline">P_m = \partial_m\omega</code> for <code class="language-math math-inline">2 \le m \le k</code>;</li>
+<li>every <code class="language-math math-inline">\omega' \in M^{\otimes k}</code> with the same laws as <code class="language-math math-inline">\omega</code> is <code class="language-math math-inline">c\,\omega</code> with <code class="language-math math-inline">c \in R</code> and <code class="language-math math-inline">c \ne 0</code>, so over a field a unit multiple;</li>
+<li>no nonzero <code class="language-math math-inline">t \in M^{\otimes (k+1)}</code> has <code class="language-math math-inline">t \in M^{\otimes i} \otimes P_2 \otimes M^{\otimes (k-1-i)}</code> for all <code class="language-math math-inline">0 \le i \le k - 1</code>.</li>
+</ul>
+</li>
+<li><em><strong>(It can fail without exactness.)</strong></em> On two letters <code class="language-math math-inline">x, y</code> over <code class="language-math math-inline">\mathbb{Z}</code>, the forms <code class="language-math math-inline">x \otimes x \otimes x + y \otimes y \otimes y</code> and <code class="language-math math-inline">x \otimes x \otimes x - y \otimes y \otimes y</code> have the same laws, and neither is a multiple of the other.</li>
+<li><em><strong>(The exact chain gives the condition.)</strong></em> Let <code class="language-math math-inline">R</code> be a field, <code class="language-math math-inline">\omega \ne 0</code>, let <code class="language-math math-inline">B_t</code> be the part of degree <code class="language-math math-inline">t</code> of <code class="language-math math-inline">\mathsf{T}(M)/(\partial_2\omega)</code>, and consider the chain with the maps</li>
+</ol>
+<pre><code class="language-math math-display">  B_t \otimes \partial_{m+1}\omega \to B_{t+1} \otimes \partial_m\omega , \qquad b \otimes t \mapsto \sum_a b\, e_a \otimes \partial_a t .</code></pre>
+<p>If it is exact in every positive total degree, then the condition in item 5 holds.</p>
+<p>For a <a href="../../../../../en/meqou-foundations/#def:fundamental-object">fundamental strand</a> <code class="language-math math-inline">Y</code> of degree <code class="language-math math-inline">k</code> with coform <code class="language-math math-inline">\eta</code>, whose fibre <code class="language-math math-inline">\tau(Y)</code> is free of finite rank, take for <code class="language-math math-inline">R</code> a residue field <code class="language-math math-inline">\kappa</code> of the counting ring, <code class="language-math math-inline">M = \tau(Y) \otimes \kappa</code> and for <code class="language-math math-inline">\omega</code> the image of <code class="language-math math-inline">\tau(\eta)</code>. Axiom N2 says that the chain in item 7 is exact, so the condition in item 5 holds. Items 1 to 4 hold for every form, and over each residue field N2 is what makes the laws determine the action.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/volume-form-stationary.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/volume-form-stationary.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:volume-form-stationary</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The volume form as a stationary action</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-fundamental-object</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-volume-form-stationary</dd>
+<dt>tags</dt><dd><ul><li>fundamental-strand</li><li>volume-form</li><li>action</li><li>noether</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.volume_form_stationary</dd>
+<dt>text</dt><dd>volume-form-stationary.md</dd>
+<dt>leanSource</dt><dd>volume-form-stationary.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

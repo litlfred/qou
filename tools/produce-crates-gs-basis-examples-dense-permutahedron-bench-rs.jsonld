@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-crates-gs-basis-examples-dense-permutahedron-bench-rs",
       "title": "Produce dense-permutahedron-sweep.witness.json",
-      "description": "Run the computation `crates/gs-basis/examples/dense_permutahedron_bench.rs`, which writes `computations/probes/permutahedron_sweep/dense-permutahedron-sweep.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `crates/gs-basis/examples/dense_permutahedron_bench.rs`, which writes `computations/probes/permutahedron_sweep/dense-permutahedron-sweep.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

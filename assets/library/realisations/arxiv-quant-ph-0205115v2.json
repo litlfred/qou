@@ -175,19 +175,19 @@
    "files": 3,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/information-theory",
+     "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/information-theory"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/mechanics-of-the-aether"
+    },
+    {
+     "path": "folio/meqou-standard-model/information-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/information-theory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/InformationTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/InformationTheory"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/InformationTheory"
     }
    ]
   }

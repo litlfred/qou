@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-hh-vertex-volume",
       "title": "Produce hh-vertex-volume.witness.json",
-      "description": "Run the computation `computations/hh-vertex-volume.py`, which writes `computations/hh-vertex-volume.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/hh-vertex-volume.py`, which writes `computations/hh-vertex-volume.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/h2-molecular-braid.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:time-difference-by-parts</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-time-difference-by-parts",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:time-difference-by-parts",
+  "kind": "proposition",
+  "title": "Integration by parts for the time difference",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-time-difference",
+    "papers/meqou-foundations/blocks/prop-time-difference-calculus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-time-difference-by-parts"
+  ],
+  "tags": [
+    "category-theory",
+    "braid",
+    "twist",
+    "time"
+  ],
+  "leanRef": "qou:MathlibExt.TimeDifference.by_parts_statement",
+  "text": "time-difference-by-parts.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-time-difference-by-parts/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:time-difference-by-parts</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-time-difference-by-parts</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:time-difference-by-parts">en/meqou-foundations/#prop:time-difference-by-parts</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 3.28</span> <strong>Integration by parts for the time difference.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> and <code class="language-math math-inline">T</code> be as in the definition of the <a href="../../../../../en/meqou-foundations/#def:time-difference">time difference</a>. Let <code class="language-math math-inline">A</code> be an object with a pairing <code class="language-math math-inline">A \otimes A \to \emptystrand</code>, written <code class="language-math math-inline">a \otimes b \mapsto \int ab</code>. For morphisms <code class="language-math math-inline">a \colon X \to A</code> and <code class="language-math math-inline">b \colon Y \to A</code> the symbol <code class="language-math math-inline">\int ab</code> is the pairing composed with <code class="language-math math-inline">a \otimes b</code>.</p>
+<ol>
+<li>
+<p><em><strong>(Total differences.)</strong></em> For every morphism <code class="language-math math-inline">I \colon A \to \emptystrand</code>, <code class="language-math math-inline">I \circ d_T = 0</code>. Written as an integral, <code class="language-math math-inline">\int d_T a = 0</code>.</p>
+</li>
+<li>
+<p><em><strong>(By parts for time.)</strong></em> If <code class="language-math math-inline">\int (Ta)\, b = \int a\, (Tb)</code>, then</p>
+</li>
+</ol>
+<pre><code class="language-math math-display">  \int (d_T a)\, b \;=\; \int a\, (d_T b) .</code></pre>
+<ol start="3">
+<li><em><strong>(By parts for a step that preserves the pairing.)</strong></em> Let <code class="language-math math-inline">\varphi \colon A \to A</code> satisfy <code class="language-math math-inline">\int \varphi(a)\, \varphi(b) = \int ab</code>, and put <code class="language-math math-inline">d_\varphi = \varphi - \mathrm{id}_A</code>. Then</li>
+</ol>
+<pre><code class="language-math math-display">  \int (d_\varphi a)\, \varphi(b) \;=\; - \int a\, (d_\varphi b) .</code></pre>
+<ol start="4">
+<li><em><strong>(When time is visible.)</strong></em> Suppose that the pairing is nondegenerate, so that <code class="language-math math-inline">f = g \colon A \to A</code> whenever <code class="language-math math-inline">\int f(a)\, b = \int g(a)\, b</code>. Suppose also that <code class="language-math math-inline">\int</code> does not change when the first factor makes one turn and is then braided past the second. Then <code class="language-math math-inline">d_T = 0</code> on <code class="language-math math-inline">A</code> if and only if the pairing is symmetric for the braiding, that is, does not change when its factors are only braided past each other.</li>
+</ol>
+<p>The sign records which property of the step is used. In the familiar rule <code class="language-math math-inline">\int f'g = -\int fg'</code> the minus sign belongs to a first-order operator, and it appears here for a step that preserves the pairing, such as a <a href="../../../../../en/meqou-foundations/#def:categorical-reeb-derivation">Reeb step</a> <code class="language-math math-inline">\varphi_u</code> with the pairing <code class="language-math math-inline">\varTheta(ab)</code>. Under the hypothesis of item 2 time moves across the pairing with a plus sign, as the Laplacian does in <code class="language-math math-inline">\int (\Delta f)\, g = \int f\, (\Delta g)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/time-difference-by-parts.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/time-difference-by-parts.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:time-difference-by-parts</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Integration by parts for the time difference</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-time-difference</li><li>papers/meqou-foundations/blocks/prop-time-difference-calculus</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-time-difference-by-parts</dd>
+<dt>tags</dt><dd><ul><li>category-theory</li><li>braid</li><li>twist</li><li>time</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.TimeDifference.by_parts_statement</dd>
+<dt>text</dt><dd>time-difference-by-parts.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

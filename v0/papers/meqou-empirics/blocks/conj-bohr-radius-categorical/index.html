@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:bohr-radius-categorical</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/conj-bohr-radius-categorical",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bohr-radius-categorical",
+  "kind": "conjecture",
+  "title": "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-curvature-rank-no-gb-stratification",
+    "papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance",
+    "papers/meqou-empirics/blocks/cor-bohr-model-physical-scale",
+    "papers/meqou-empirics/blocks/conj-bohr-model-closure",
+    "papers/meqou-empirics/blocks/cor-bohr-kinetic-scale-from-dirac"
+  ],
+  "tags": [
+    "bohr-radius",
+    "virial-theorem",
+    "categorical-length",
+    "alpha-em",
+    "dimensional-analysis",
+    "hartree-energy",
+    "transport-sketch",
+    "derivation-open"
+  ],
+  "leanRef": "qou:QOU.Archimedean.bohr_radius_categorical",
+  "text": "bohr-radius-categorical.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/conj-bohr-radius-categorical/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:bohr-radius-categorical</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/conj-bohr-radius-categorical</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#conj:bohr-radius-categorical">en/meqou-empirics/#conj:bohr-radius-categorical</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture 1.28</span> <strong>Categorical Bohr radius <code class="language-math math-inline">a_0^{\mathrm{cat}} = \hbar/(m_e c\,\alpha_{EM})</code> (transported from QED virial-balance; categorical derivation open).</strong> <strong>Proposition.</strong> The dressed atomic <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:transfer-matrix-operator">transfer matrix</a> <code class="language-math math-inline">T^{\mathrm{dressed}} \in H_n(q)</code> with eigenvalues <code class="language-math math-inline">(q^{2k+1}, -q^{-(2k+1)})</code> at electronic shell <code class="language-math math-inline">k</code> admits a candidate categorical length scale</p>
+<pre><code class="language-math math-display">  a_{0}^{\mathrm{cat}}
+  \;=\;
+  \frac{\hbar}{m_{e}\,c\,\alpha_{EM}}</code></pre>
+<p>at which a postulated kinetic Markov-trace contribution <code class="language-math math-inline">\Phi_{1}^{\mathrm{kin}}</code> and a postulated EM-coupling Coulomb contribution <code class="language-math math-inline">\Phi_{1}^{\mathrm{Coul}}</code> are equal:</p>
+<pre><code class="language-math math-display">  \Phi_{1}^{\mathrm{kin}}(a_{0}^{\mathrm{cat}})
+  \;=\;
+  \Phi_{1}^{\mathrm{Coul}}(a_{0}^{\mathrm{cat}}).</code></pre>
+<p>Evaluating this candidate uses <code class="language-math math-inline">\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)</code> as the operator-selection LP weight of the EM force-carrier (<a href="../../../../../en/meqou-standard-model/index.html#prop:em-coupling-projection">electromagnetic coupling from antisymmetric braiding</a>). The dressed transfer matrix eigenvalues derive from the <code class="language-math math-inline">B_3</code> dressing of the bare <code class="language-math math-inline">pe</code> crossing. Evaluating <code class="language-math math-inline">a_{0}^{\mathrm{cat}}</code> at <code class="language-math math-inline">q_0 \approx 1.11</code> yields <code class="language-math math-inline">5.29 \times 10^{-11}</code> m.</p>
+<p>This formulation identifies the structural layer of Bohr-virial physics. It establishes the relationship between the dressed transfer matrix eigenvalue structure and the archimedean energy scale. The absence of a per-generator additive decomposition into kinetic and Coulomb components constitutes a Hecke-algebraic gap. This obstructs immediate categorical closure.</p>
+<p>A full categorical derivation requires defining <code class="language-math math-inline">\Phi_{1}^{\mathrm{kin}}</code> and <code class="language-math math-inline">\Phi_{1}^{\mathrm{Coul}}</code> as Hecke-algebraic objects. Five algebraic strategies exist:</p>
+<ol>
+<li><strong>Symbolic crossing-type tracking.</strong> Compute <code class="language-math math-inline">V_i</code> symbolically in <code class="language-math math-inline">q</code>. Track the contributions of intra-atomic dressed versus inter-atomic bare crossings as distinct monomials.</li>
+<li><strong>Spectral-gap matching.</strong> Define purely Hecke-algebraic spectral gaps <code class="language-math math-inline">\Delta_{\mathrm{kin}}(k) := \log|q^{2k+1}/q^{-(2k+1)}| = (4k+2)\log q</code> and <code class="language-math math-inline">\Delta_{\mathrm{Coul}} := \log|q/q^{-1}| = 2\log q</code>.</li>
+<li><strong>Length-grading of the Hecke algebra.</strong> Introduce an axiomatic length grading on <code class="language-math math-inline">H_n(q)</code>. Assign length <code class="language-math math-inline">\ell_b</code> to bare generators <code class="language-math math-inline">\sigma_{i,\mathrm{bare}}</code> and <code class="language-math math-inline">\ell_d \cdot (2k+1)</code> to dressed generators <code class="language-math math-inline">\sigma_{i,\mathrm{dressed},k}</code>.</li>
+<li><strong>Gröbner–Shirshov spectral sequence decomposition.</strong> Decompose the molecular Markov trace via the spectral sequence (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:spectral-sequence-collapse">collapse of the Gröbner–Shirshov spectral sequence</a>). The <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:curvature-rank">curvature-rank</a> does not split it further, since <a href="../../../../../en/meqou-standard-model/index.html#prop:curvature-rank-no-gb-stratification">every standard basis word has rank <code class="language-math math-inline">\infty</code></a>, so the kinetic and Coulomb contributions are not separated by curvature rank.</li>
+<li><strong>Functorial uniqueness from <code class="language-math math-inline">q \to 1</code> smoothness.</strong> Demand the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:archimedean-realization-functor">archimedean realization functor</a> commutes smoothly with the <code class="language-math math-inline">q \to 1</code> limit. This recovers the standard Hartree formula <code class="language-math math-inline">E_h = m_e c^2 \alpha_{EM}^2</code>.</li>
+</ol>
+<p>The Gröbner–Shirshov spectral sequence and symbolic crossing-type tracking are the primary paths to resolving the multiplicative mixing of the transfer-matrix update.</p>
+<p><strong>Reduction to the scale balance.</strong> The balance above holds once the two components are read off <a href="../../../../../en/meqou-empirics/#prop:bohr-model-from-scale-balance">the Bohr model from the scale balance</a>: take <code class="language-math math-inline">\Phi_{1}^{\mathrm{kin}}(s) = 2\tau/s^{2}</code>, twice the kinetic term, and <code class="language-math math-inline">\Phi_{1}^{\mathrm{Coul}}(s) = \kappa/s</code>, minus the Coulomb term. At the minimising radius <code class="language-math math-inline">r_1</code>, with <code class="language-math math-inline">\kappa r_1 = 2\tau</code>, the virial identity <code class="language-math math-inline">2T + V = 0</code> of that proposition is the equality <code class="language-math math-inline">\Phi_{1}^{\mathrm{kin}}(r_1) = \Phi_{1}^{\mathrm{Coul}}(r_1)</code>. Under the two scale hypotheses <code class="language-math math-inline">2 m_e \tau = \hbar^{2}</code> and <code class="language-math math-inline">\kappa = \alpha_{EM}\,\hbar c</code>, <a href="../../../../../en/meqou-empirics/#cor:bohr-model-physical-scale">the physical reading</a> gives <code class="language-math math-inline">m_e\,\alpha_{EM}\,c\,r_1 = \hbar</code>, so <code class="language-math math-inline">r_1 = a_{0}^{\mathrm{cat}}</code>. These components come from the scale balance, not from the dressed transfer matrix. The first scale hypothesis follows from the Dirac operator, whose mass for the electron is the calibration unit <code class="language-math math-inline">\mathrm{Cal}_e = m_e</code> (<a href="../../../../../en/meqou-empirics/#cor:bohr-kinetic-scale-from-dirac">kinetic scale from the Dirac operator</a>). What stays open is the rest of the list of premises in <a href="../../../../../en/meqou-empirics/#conj:bohr-model-closure">the closure of the Bohr model</a>: the form of the balance, the kinetic coefficient <code class="language-math math-inline">\tau n^{2}</code>, and the Coulomb scale <code class="language-math math-inline">\kappa = \alpha_{EM}\hbar c</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/bohr-radius-categorical.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/bohr-radius-categorical.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:bohr-radius-categorical</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Categorical Bohr radius $a_0^{\mathrm{cat}} = \hbar/(m_e c\,\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-curvature-rank-no-gb-stratification</li><li>papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance</li><li>papers/meqou-empirics/blocks/cor-bohr-model-physical-scale</li><li>papers/meqou-empirics/blocks/conj-bohr-model-closure</li><li>papers/meqou-empirics/blocks/cor-bohr-kinetic-scale-from-dirac</li></ul></dd>
+<dt>tags</dt><dd><ul><li>bohr-radius</li><li>virial-theorem</li><li>categorical-length</li><li>alpha-em</li><li>dimensional-analysis</li><li>hartree-energy</li><li>transport-sketch</li><li>derivation-open</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.bohr_radius_categorical</dd>
+<dt>text</dt><dd>bohr-radius-categorical.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

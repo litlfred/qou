@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:reeb-time-loop</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/def-reeb-time-loop",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:reeb-time-loop",
+  "kind": "definition",
+  "title": "Time loop of the Reeb grading",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+    "papers/meqou-foundations/blocks/def-reeb-thermal-circle",
+    "papers/meqou-foundations/blocks/def-categorical-time"
+  ],
+  "tags": [
+    "reeb",
+    "u1-action",
+    "time-loop",
+    "grading"
+  ],
+  "defines": [
+    "reeb-time-loop"
+  ],
+  "leanRef": "qou:QOU.Core.ReebStepReadings.chargeStep",
+  "text": "reeb-time-loop.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/def-reeb-time-loop/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:reeb-time-loop</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/def-reeb-time-loop</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#def:reeb-time-loop">en/meqou-foundations/#def:reeb-time-loop</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition 5.109</span> <strong>Time loop of the Reeb grading.</strong> Let <code class="language-math math-inline">A = \bigoplus_{n \in \mathbb{Z}} A_n</code> be the grading by the right weight <code class="language-math math-inline">r</code> of the <a class="refterm" href="../../../../../en/meqou-foundations/#term-maximal-torus">maximal torus</a> alone, <code class="language-math math-inline">n = r</code>, and let <code class="language-math math-inline">\varphi_u</code> be its Reeb step, which multiplies <code class="language-math math-inline">A_n</code> by <code class="language-math math-inline">u^n</code>. This is the circle action whose quotient is the Hopf fibration. The <a href="../../../../../en/meqou-foundations/#def:reeb-thermal-circle">thermal circle</a> uses a different grading, <code class="language-math math-inline">(\ell + r)/2</code> with <code class="language-math math-inline">\ell</code> the left weight.</p>
+<p>The <strong><dfn class="defterm" id="term-reeb-time-loop">time loop</dfn></strong> of the Reeb grading is the cyclic group of <strong>loop steps</strong></p>
+<pre><code class="language-math math-display">  \chi_\zeta \;=\; \varphi_\zeta, \qquad \chi_\zeta(a) = \zeta^{n}\,a \quad (a \in A_n),</code></pre>
+<p>for a unit <code class="language-math math-inline">\zeta</code> of finite order <code class="language-math math-inline">\Omega</code>, <code class="language-math math-inline">\zeta^{\Omega} = 1</code>. Then <code class="language-math math-inline">\chi_\zeta^{\Omega} = \mathrm{id}_A</code>, and the <strong>loop weight</strong> of a nonzero <code class="language-math math-inline">a \in A_n</code> is <code class="language-math math-inline">n</code>, the eigenvalue of the weight derivation <code class="language-math math-inline">\xi</code>; it does not depend on <code class="language-math math-inline">\zeta</code>.</p>
+<p>Conversely, if some step <code class="language-math math-inline">\varphi_u</code> returns a nonzero <code class="language-math math-inline">a \in A_n</code> to itself after <code class="language-math math-inline">\Omega</code> applications, then <code class="language-math math-inline">(u^{\Omega})^{n} = 1</code>, so periodicity on an element of loop weight <code class="language-math math-inline">1</code> forces finite order.</p>
+<p><strong>Reading.</strong> The loop is the shadow of time after transcription. Time itself is the time operator <code class="language-math math-inline">T</code>, the <a href="../../../../../en/meqou-foundations/#def:categorical-time">clock</a> of the category, which needs no fibre. The fibre functor turns objects into spaces, and the diagonal <code class="language-math math-inline">U(1)</code> that acts along the Hopf fibre is what is then seen of the clock. This identification and the length of the loop are not derived here. The loop weight is not read as electric charge; which part of the structure carries charge is open.</p>
+<p><strong>Relation to the thermal circle.</strong> Loop steps and the thermal step commute, because the left and right torus actions do. They belong to independent gradings: the loop weight is <code class="language-math math-inline">r</code>, and the thermal step reads <code class="language-math math-inline">(\ell + r)/2</code>. On <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> the generators <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">\gamma</code> have loop weight <code class="language-math math-inline">-1</code> and <code class="language-math math-inline">1</code> but thermal weight <code class="language-math math-inline">0</code>, so the thermal step fixes them, while <code class="language-math math-inline">\alpha\beta</code> has loop weight <code class="language-math math-inline">0</code> and thermal weight <code class="language-math math-inline">1</code>. Neither weight is a function of the other, and the left weight is the second grading that separates temperature from the loop.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/reeb-time-loop.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/reeb-time-loop.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:reeb-time-loop</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Time loop of the Reeb grading</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-categorical-reeb-derivation</li><li>papers/meqou-foundations/blocks/def-reeb-thermal-circle</li><li>papers/meqou-foundations/blocks/def-categorical-time</li></ul></dd>
+<dt>tags</dt><dd><ul><li>reeb</li><li>u1-action</li><li>time-loop</li><li>grading</li></ul></dd>
+<dt>defines</dt><dd>reeb-time-loop</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.ReebStepReadings.chargeStep</dd>
+<dt>text</dt><dd>reeb-time-loop.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

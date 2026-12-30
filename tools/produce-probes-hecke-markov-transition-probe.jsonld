@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-hecke-markov-transition-probe",
       "title": "Produce hecke-markov-transition-probe.witness.json",
-      "description": "Run the computation `computations/probes/hecke_markov_transition_probe.py`, which writes `computations/probes/hecke-markov-transition-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/hecke-markov-transition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/hecke_markov_transition_probe.py`, which writes `computations/probes/hecke-markov-transition-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-theory/hecke-markov-transition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

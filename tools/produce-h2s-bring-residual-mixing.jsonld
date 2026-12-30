@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-h2s-bring-residual-mixing",
       "title": "Produce h2s-bring-residual-mixing.witness.json",
-      "description": "Run the computation `computations/h2s_bring_residual_mixing.py`, which writes `computations/h2s-bring-residual-mixing.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/h2s_bring_residual_mixing.py`, which writes `computations/h2s-bring-residual-mixing.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

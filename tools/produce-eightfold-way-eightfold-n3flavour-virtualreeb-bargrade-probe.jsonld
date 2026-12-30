@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-n3flavour-virtualreeb-bargrade-probe",
       "title": "Produce eightfold-n3flavour-virtualreeb-bargrade.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_n3flavour_virtualreeb_bargrade_probe.py`, which writes `computations/eightfold_way/eightfold-n3flavour-virtualreeb-bargrade.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/flavoured-quantum-observable-universe.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_n3flavour_virtualreeb_bargrade_probe.py`, which writes `computations/eightfold_way/eightfold-n3flavour-virtualreeb-bargrade.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/flavoured-quantum-observable-universe.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

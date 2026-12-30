@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-the-free-energy-reading-has-no-energy-spectrum-probe",
       "title": "Produce the_free_energy_reading_has_no_energy_spectrum_probe.witness.json",
-      "description": "Run the computation `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.py`, which writes `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/bond-log-ratio-is-a-free-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.py`, which writes `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/mass-archimedean-realisation/bond-log-ratio-is-a-free-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

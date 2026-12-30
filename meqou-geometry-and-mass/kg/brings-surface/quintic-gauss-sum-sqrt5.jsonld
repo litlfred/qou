@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/lem-quintic-gauss-sum-sqrt5",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:quintic-gauss-sum-sqrt5",
+  "kind": "lemma",
+  "title": "The quadratic Gauss sum of $\\mathbb{Z}_5$ is $+\\sqrt5$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-quintic-gauss-sum-sqrt5"
+  ],
+  "cites": [
+    "references/washington1997"
+  ],
+  "tags": [
+    "zeta5",
+    "quintic",
+    "sqrt5",
+    "gauss-sum"
+  ],
+  "leanRef": "qou:QOU.BringChiralCinquefoil.quintic_gauss_sum_statement",
+  "text": "quintic-gauss-sum-sqrt5.md",
+  "provenance": "authored"
+}

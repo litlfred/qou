@@ -24,5 +24,8 @@
   "dcterms:issued": "1991",
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "106",
-  "bibo:pages": "335-388"
+  "bibo:issue": "2",
+  "bibo:pages": "335-388",
+  "bibo:doi": "10.1007/BF01231456",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01231456"
 }

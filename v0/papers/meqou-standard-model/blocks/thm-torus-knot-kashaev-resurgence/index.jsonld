@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-resurgence",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:torus-knot-kashaev-resurgence",
+  "kind": "theorem",
+  "title": "The conjecture of Costin and Garoufalidis for torus knots",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion",
+    "papers/meqou-standard-model/blocks/thm-torus-knot-coloured-jones"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-torus-knot-kashaev-resurgence"
+  ],
+  "cites": [
+    "references/crew2023"
+  ],
+  "tags": [
+    "resurgence",
+    "median-resummation",
+    "kashaev",
+    "torus-knot",
+    "partial-theta",
+    "habiro-ring",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
+  "text": "torus-knot-kashaev-resurgence.md",
+  "provenance": "authored"
+}

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "appendix-standard-model",
  "hashes": {
-  "ar": "211505c0a0d0e33e",
-  "es": "61b207fa3f0545a7",
-  "fr": "c06338d54d7d167f",
-  "ru": "6eb13d0f6a7293b6",
-  "zh": "b9b16ae01b63bb22"
+  "ar": "44777c09b559fb1a",
+  "es": "c4b950659e2a19ec",
+  "fr": "f9d21d3c26a7012f",
+  "ru": "db401f532b2fc396",
+  "zh": "d99c4406fec641eb"
  },
  "strings": [
   {
@@ -17,7 +17,7 @@
    "msgid": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
    "hash": "cb1df26083ab5604",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -57,7 +57,7 @@
    "msgid": "Scope and categorical gauge symmetry",
    "hash": "a0e29a01d50f763f",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -97,7 +97,7 @@
    "msgid": "Hecke realization and hypercharge invariant",
    "hash": "3b65f4fe0ccdc6e0",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -137,7 +137,7 @@
    "msgid": "Archimedean truncation, Fermi sign channel, and five-strand Bring count",
    "hash": "32f32dcaa70ab545",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -177,7 +177,7 @@
    "msgid": "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing",
    "hash": "87ae02d915a4c40d",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -217,7 +217,7 @@
    "msgid": "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates",
    "hash": "37d3e701559b599d",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +257,7 @@
    "msgid": "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing",
    "hash": "c8332c51dfb7b45d",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -297,7 +297,7 @@
    "msgid": "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running",
    "hash": "4dd067dd7680e8e1",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -337,7 +337,7 @@
    "msgid": "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock",
    "hash": "e1c12d606b9148c4",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {
@@ -377,7 +377,7 @@
    "msgid": "Results surface, gating objects, and open problems",
    "hash": "ab7422855b390da3",
    "sources": [
-    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+    "folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts"
    ],
    "locales": {
     "ar": {

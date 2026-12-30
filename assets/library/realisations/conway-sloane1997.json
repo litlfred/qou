@@ -4,59 +4,6 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
-   "claim": "conway-sloane1997#equation:3.7",
-   "kind": "equation",
-   "number": "3.7",
-   "rung": "proved",
-   "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.RootLatticeA.coordinator",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean",
-      "line": 286
-     },
-     "package": "qou",
-     "module": "MathlibExt.RootLatticeGrowthA",
-     "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.coordinator",
-     "description": {
-      "layer": "L2",
-      "text": "**The coordinator polynomial of `A_n`**: the generating function of the spheres is\n`(∑ₖ C(n, k)² xᵏ) / (1 - x)ⁿ`, for every `n`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.RootLatticeA.card_sphere",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean",
-      "line": 329
-     },
-     "package": "qou",
-     "module": "MathlibExt.RootLatticeGrowthA",
-     "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.card_sphere",
-     "description": {
-      "layer": "L2",
-      "text": "**The coordination sequence of `A_n`** for `n = d + 1`:\n`S(m) = ∑_{k ≤ m} C(n, k)² C(m - k + n - 1, n - 1)`."
-     },
-     "usedBy": []
-    }
-   ],
-   "pages": "2377-2378 (journal)",
-   "block": "equ-f12-3-7",
-   "excerpt": {
-    "text": "Coordination sequence of the root lattice A_d: S(x) = Σ_k C(d,k)² x^k / (1−x)^d (coordinator polynomial with coefficients C(d,k)²) (3.7); equivalently S(n) = Σ_k C(d,k)² C(n−k+d−1, d−1) (3.8), proof due to C. L. Mallows. For d = 3: (1+9x+9x²+x³)/(1−x)³, S(n) = 10n²+2.",
-    "truncated": false,
-    "layer": "L1"
-   }
-  },
-  {
    "claim": "conway-sloane1997#theorem:2.4",
    "kind": "theorem",
    "number": "2.4",
@@ -263,44 +210,42 @@
    {
     "claim": "conway-sloane1997#equation:3.7",
     "kind": "equation",
-    "status": "proved",
+    "status": "ingest-linked",
     "number": "3.7",
     "pages": "2377-2378 (journal)",
     "block": "equ-f12-3-7",
     "lean": [
      {
-      "name": "MathlibExt.RootLatticeA.coordinator",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.coordinator"
+      "name": "coordinator",
+      "status": "unconfirmed"
      },
      {
-      "name": "MathlibExt.RootLatticeA.card_sphere",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.card_sphere"
+      "name": "card_sphere",
+      "status": "unconfirmed"
      }
     ]
    }
   ],
   "tally": {
-   "proved": 2,
-   "ingest-linked": 2,
+   "proved": 1,
+   "ingest-linked": 3,
    "none": 11
   },
   "notListed": {
    "remark": 2
   },
   "citedBy": {
-   "files": 3,
+   "files": 2,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt"
+     "path": "folio/meqou-empirics/observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-empirics/observations"
     },
     {
-     "path": "folio/quantum-observable-universe/observations",
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

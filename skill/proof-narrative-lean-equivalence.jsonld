@@ -10,7 +10,7 @@
       "title": "Proof Narrative and Lean Equivalence (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `proof-narrative-lean-equivalence` skill: check that a narrative proof and its Lean proof say the same thing. Holds only the owner's rulings on explanatory proofs, the `Nonempty` kernel class and qou's commands and record.",
       "instructionsPath": "skills/local/proof-narrative-lean-equivalence.md",
-      "instructionLines": 151,
+      "instructionLines": 192,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

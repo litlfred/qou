@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-chirality-residue-mass-term",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chirality-residue-mass-term",
+  "kind": "proof",
+  "title": "Proof of the split by content sum",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term"
+  ],
+  "text": "chirality-residue-mass-term-proof.md",
+  "provenance": "authored"
+}

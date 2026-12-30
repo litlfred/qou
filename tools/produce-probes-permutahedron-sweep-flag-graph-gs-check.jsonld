@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-permutahedron-sweep-flag-graph-gs-check",
       "title": "Produce flag-graph-gs.witness.json",
-      "description": "Run the computation `computations/probes/permutahedron_sweep/flag_graph_gs_check.py`, which writes `computations/probes/permutahedron_sweep/flag-graph-gs.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/permutahedron_sweep/flag_graph_gs_check.py`, which writes `computations/probes/permutahedron_sweep/flag-graph-gs.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

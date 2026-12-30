@@ -30,10 +30,10 @@
       {
        "label": "prop:gluing-criterion",
        "title": "Shapes that solve the gluing equations give a hyperbolic structure",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/q-geometry/gluing-criterion.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
+       "href": "en/meqou-geometry-and-mass/#prop:gluing-criterion"
       }
      ]
     }
@@ -307,22 +307,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "path": "folio/meqou-annexes/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-mass-binding-algorithms"
     },
     {
-     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "path": "folio/meqou-empirics/predicted-spectra",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-empirics/predicted-spectra"
     },
     {
-     "path": "folio/quantum-observable-universe/q-geometry",
+     "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/q-geometry"
     }
    ]
   }

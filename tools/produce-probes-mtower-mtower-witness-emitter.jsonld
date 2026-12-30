@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-mtower-mtower-witness-emitter",
       "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/probes/mtower/mtower_witness_emitter.py`, which writes `computations/probes/mtower/f3c-h3-massive-chain-probe.witness.json`, `computations/probes/mtower/f6b-colour-tower-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain.ts`, `folio/quantum-observable-universe/braids-and-knots/colour-tower-ladder.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/mtower/mtower_witness_emitter.py`, which writes `computations/probes/mtower/f3c-h3-massive-chain-probe.witness.json`, `computations/probes/mtower/f6b-colour-tower-probe.witness.json`. Wired from 2 content block(s): `folio/meqou-foundations/braids-and-knots/colour-ladder-massive-kenyon-chain.ts`, `folio/meqou-foundations/braids-and-knots/colour-tower-ladder.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

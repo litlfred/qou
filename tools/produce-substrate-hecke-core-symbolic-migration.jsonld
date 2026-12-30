@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-substrate-hecke-core-symbolic-migration",
       "title": "Produce hecke-core-symbolic-migration.witness.json",
-      "description": "Run the computation `computations/substrate/hecke_core_symbolic_migration.py`, which writes `computations/substrate/hecke-core-symbolic-migration.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/substrate/hecke_core_symbolic_migration.py`, which writes `computations/substrate/hecke-core-symbolic-migration.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

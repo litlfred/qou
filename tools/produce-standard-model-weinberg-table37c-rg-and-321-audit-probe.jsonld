@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-weinberg-table37c-rg-and-321-audit-probe",
       "title": "Produce weinberg_table37c_rg_and_321_audit_probe.witness.json",
-      "description": "Run the computation `computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.py`, which writes `computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.py`, which writes `computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

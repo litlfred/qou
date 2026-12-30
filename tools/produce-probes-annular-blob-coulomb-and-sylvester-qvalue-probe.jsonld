@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-annular-blob-coulomb-and-sylvester-qvalue-probe",
       "title": "Produce annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json",
-      "description": "Run the computation `computations/probes/annular_blob_coulomb_and_sylvester_qvalue_probe.py`, which writes `computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.ts`, `folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/annular_blob_coulomb_and_sylvester_qvalue_probe.py`, which writes `computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json`. Wired from 2 content block(s): `folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.ts`, `folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

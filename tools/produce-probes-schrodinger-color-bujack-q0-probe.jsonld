@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-schrodinger-color-bujack-q0-probe",
       "title": "Produce schrodinger-color-bujack-q0.witness.json",
-      "description": "Run the computation `computations/probes/schrodinger_color_bujack_q0_probe.py`, which writes `computations/probes/schrodinger-color-bujack-q0.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/schrodinger-color-falsifiability.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/schrodinger_color_bujack_q0_probe.py`, which writes `computations/probes/schrodinger-color-bujack-q0.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/predicted-spectra/schrodinger-color-falsifiability.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

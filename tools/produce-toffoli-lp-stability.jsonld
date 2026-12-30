@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-toffoli-lp-stability",
       "title": "Produce toffoli-lp-stability.witness.json",
-      "description": "Run the computation `computations/toffoli-lp-stability.py`, which writes `computations/toffoli-lp-stability.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/information-theory/toffoli-lp-stability.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/toffoli-lp-stability.py`, which writes `computations/toffoli-lp-stability.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/information-theory/toffoli-lp-stability.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

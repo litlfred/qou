@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-low-isotope-sign-flip-diagnostic",
       "title": "Produce low-isotope-sign-flip-diagnostic.witness.json",
-      "description": "Run the computation `computations/low_isotope_sign_flip_diagnostic.py`, which writes `computations/low-isotope-sign-flip-diagnostic.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/low_isotope_sign_flip_diagnostic.py`, which writes `computations/low-isotope-sign-flip-diagnostic.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/knots-particles-confinement/inter-nucleon-channel-color-tube.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

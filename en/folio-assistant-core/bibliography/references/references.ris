@@ -125,7 +125,10 @@ T2  - Physical Review Letters
 PY  - 2025
 DA  - 2025
 VL  - 135
+IS  - 26
 SP  - 262501
+DO  - 10.1103/jkf6-48j8
+UR  - https://arxiv.org/abs/2406.11438
 ER  - 
 
 TY  - JOUR
@@ -962,8 +965,11 @@ T2  - Communications in Mathematical Physics
 PY  - 1986
 DA  - 1986
 VL  - 106
+IS  - 1
 SP  - 1
 EP  - 40
+DO  - 10.1007/BF01210925
+UR  - https://doi.org/10.1007/BF01210925
 ER  - 
 
 TY  - JOUR
@@ -1745,8 +1751,11 @@ T2  - Inventiones Mathematicae
 PY  - 1991
 DA  - 1991
 VL  - 106
+IS  - 2
 SP  - 335
 EP  - 388
+DO  - 10.1007/BF01231456
+UR  - https://doi.org/10.1007/BF01231456
 ER  - 
 
 TY  - JOUR
@@ -2559,9 +2568,11 @@ ER  -
 
 TY  - JOUR
 ID  - balsam2010
-AU  - BALSAM, BENJAMIN
-AU  - KIRILLOV, ALEXANDER
-TI  - TURAEV-VIRO INVARIANTS AS AN EXTENDED TQFT
+AU  - Balsam, Benjamin
+AU  - Kirillov, Alexander
+TI  - Turaev-Viro invariants as an extended TQFT
+PY  - 2010
+DA  - 2010
 UR  - https://arxiv.org/abs/1004.1533
 ER  - 
 
@@ -4478,6 +4489,9 @@ TI  - Tableau posets and the fake degrees of coinvariant algebras
 T2  - Advances in Mathematics
 PY  - 2020
 DA  - 2020
+VL  - 371
+SP  - 107252
+DO  - 10.1016/j.aim.2020.107252
 UR  - https://arxiv.org/abs/1809.07386
 ER  - 
 
@@ -4679,6 +4693,7 @@ IS  - 4
 SP  - 1107
 EP  - 1120
 DO  - 10.1215/S0012-7094-83-05046-9
+UR  - https://doi.org/10.1215/S0012-7094-83-05046-9
 ER  - 
 
 TY  - JOUR
@@ -5445,21 +5460,6 @@ PB  - W. A. Benjamin
 ER  - 
 
 TY  - JOUR
-ID  - bohr1913
-AU  - Bohr, N.
-TI  - On the Constitution of Atoms and Molecules
-T2  - Philosophical Magazine
-PY  - 1913
-DA  - 1913
-VL  - 26
-IS  - 151
-SP  - 1
-EP  - 25
-DO  - 10.1080/14786441308634955
-UR  - https://doi.org/10.1080/14786441308634955
-ER  - 
-
-TY  - JOUR
 ID  - bohr-wheeler1939
 AU  - Bohr, N.
 AU  - Wheeler, J. A.
@@ -5471,6 +5471,21 @@ VL  - 56
 SP  - 426
 EP  - 450
 DO  - 10.1103/PhysRev.56.426
+ER  - 
+
+TY  - JOUR
+ID  - bohr1913
+AU  - Bohr, Niels
+TI  - On the Constitution of Atoms and Molecules
+T2  - Philosophical Magazine
+PY  - 1913
+DA  - 1913
+VL  - 26
+IS  - 151
+SP  - 1
+EP  - 25
+DO  - 10.1080/14786441308634955
+UR  - https://doi.org/10.1080/14786441308634955
 ER  - 
 
 TY  - JOUR
@@ -5877,8 +5892,8 @@ ER  -
 
 TY  - JOUR
 ID  - borsanyi-et-al-2015
-AU  - Borsanyi, Sz.
-AU  - Durr, S.
+AU  - Borsányi, Sz.
+AU  - Dürr, S.
 AU  - Fodor, Z.
 AU  - Hoelbling, C.
 AU  - Katz, S. D.
@@ -5886,11 +5901,17 @@ AU  - Krieg, S.
 AU  - Lellouch, L.
 AU  - Lippert, T.
 AU  - Portelli, A.
-AU  - Szabo, K. K.
-AU  - Toth, B. C.
+AU  - Szabó, K. K.
+AU  - Tóth, B. C.
 TI  - Ab initio calculation of the neutron-proton mass difference
+T2  - Science
 PY  - 2015
 DA  - 2015
+VL  - 347
+IS  - 6229
+SP  - 1452
+EP  - 1455
+DO  - 10.1126/science.1257050
 UR  - https://arxiv.org/abs/1406.4088
 ER  - 
 
@@ -7232,13 +7253,17 @@ ER  -
 
 TY  - JOUR
 ID  - cabibbo1963
-AU  - Cabibbo, N.
-TI  - Unitary symmetry and leptonic decays
+AU  - Cabibbo, Nicola
+TI  - Unitary Symmetry and Leptonic Decays
 T2  - Physical Review Letters
 PY  - 1963
 DA  - 1963
 VL  - 10
+IS  - 12
 SP  - 531
+EP  - 533
+DO  - 10.1103/PhysRevLett.10.531
+UR  - https://doi.org/10.1103/PhysRevLett.10.531
 ER  - 
 
 TY  - JOUR
@@ -7596,6 +7621,10 @@ TI  - Haploid algebras in C*-tensor categories and the Schellekens list
 T2  - Communications in Mathematical Physics
 PY  - 2023
 DA  - 2023
+VL  - 402
+IS  - 1
+SP  - 169
+EP  - 212
 DO  - 10.1007/s00220-023-04722-9
 UR  - https://arxiv.org/abs/2211.12790
 ER  - 
@@ -8896,19 +8925,6 @@ UR  - https://doi.org/10.1512/iumj.2010.59.4097
 ER  - 
 
 TY  - JOUR
-ID  - cirigliano-et-al2022
-AU  - Cirigliano et al.
-TI  - Pion-induced radiative corrections to neutron beta decay
-T2  - Physical Review Letters
-PY  - 2022
-DA  - 2022
-VL  - 129
-SP  - 121801
-DO  - 10.1103/PhysRevLett.129.121801
-UR  - https://doi.org/10.1103/PhysRevLett.129.121801
-ER  - 
-
-TY  - JOUR
 ID  - cirigliano2022
 AU  - Cirigliano, V.
 AU  - Vries, J. de
@@ -8922,6 +8938,24 @@ DA  - 2022
 VL  - 129
 SP  - 121801
 UR  - https://arxiv.org/abs/2202.10439
+ER  - 
+
+TY  - JOUR
+ID  - cirigliano-et-al2022
+AU  - Cirigliano, Vincenzo
+AU  - de Vries, Jordy
+AU  - Hayen, Leendert
+AU  - Mereghetti, Emanuele
+AU  - Walker-Loud, André
+TI  - Pion-induced radiative corrections to neutron beta decay
+T2  - Physical Review Letters
+PY  - 2022
+DA  - 2022
+VL  - 129
+IS  - 12
+SP  - 121801
+DO  - 10.1103/PhysRevLett.129.121801
+UR  - https://doi.org/10.1103/PhysRevLett.129.121801
 ER  - 
 
 TY  - JOUR
@@ -9858,6 +9892,7 @@ IS  - 3
 SP  - 535
 EP  - 552
 DO  - 10.1112/jlms/s2-39.3.535
+UR  - https://doi.org/10.1112/jlms/s2-39.3.535
 ER  - 
 
 TY  - UNPB
@@ -11188,8 +11223,10 @@ T2  - Communications in Mathematical Physics
 PY  - 1997
 DA  - 1997
 VL  - 186
+IS  - 1
 SP  - 1
 EP  - 59
+DO  - 10.1007/BF02885671
 UR  - https://arxiv.org/abs/hep-th/9602025
 ER  - 
 
@@ -12789,6 +12826,22 @@ UR  - https://doi.org/10.1016/S0370-1573(00)00077-6
 ER  - 
 
 TY  - JOUR
+ID  - einsiedlerkapranovlind2006
+AU  - Einsiedler, M.
+AU  - Kapranov, M.
+AU  - Lind, D.
+TI  - Non-archimedean amoebas and tropical varieties
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 2006
+DA  - 2006
+VL  - 601
+SP  - 139
+EP  - 157
+DO  - 10.1515/CRELLE.2006.097
+UR  - https://arxiv.org/abs/math/0408311
+ER  - 
+
+TY  - JOUR
 ID  - einstein1925
 AU  - Einstein, Albert
 TI  - Einheitliche Feldtheorie von Gravitation und Elektrizität
@@ -13134,6 +13187,7 @@ VL  - 13
 IS  - 3
 SP  - 391
 EP  - 463
+DO  - 10.1007/s00029-007-0048-2
 UR  - https://arxiv.org/abs/math/0408035
 ER  - 
 
@@ -13931,9 +13985,11 @@ T2  - Probability Theory and Related Fields
 PY  - 2012
 DA  - 2012
 VL  - 152
+IS  - 3-4
 SP  - 589
 EP  - 624
 DO  - 10.1007/s00440-010-0331-6
+UR  - https://arxiv.org/abs/1001.2180
 ER  - 
 
 TY  - JOUR
@@ -14435,8 +14491,12 @@ TY  - JOUR
 ID  - flag2024
 AU  - Flavour Lattice Averaging Group (FLAG)
 TI  - FLAG Review 2024
-PY  - 2024
-DA  - 2024
+T2  - Physical Review D
+PY  - 2026
+DA  - 2026
+VL  - 113
+IS  - 1
+SP  - 014508
 DO  - 10.1103/nfzp-p5dn
 UR  - https://arxiv.org/abs/2411.04268
 ER  - 
@@ -19314,6 +19374,7 @@ VL  - 44
 IS  - 1
 SP  - 1
 EP  - 34
+DO  - 10.1007/s00454-009-9148-4
 UR  - https://arxiv.org/abs/0902.0350
 ER  - 
 
@@ -19924,8 +19985,14 @@ ID  - heckenberger-kolb2003
 AU  - Heckenberger, István
 AU  - Kolb, Stefan
 TI  - De Rham complex for quantized irreducible flag manifolds
-PY  - 2003
-DA  - 2003
+T2  - Journal of Algebra
+PY  - 2006
+DA  - 2006
+VL  - 305
+IS  - 2
+SP  - 704
+EP  - 741
+DO  - 10.1016/j.jalgebra.2006.02.001
 UR  - https://arxiv.org/abs/math/0307402
 ER  - 
 
@@ -20497,6 +20564,8 @@ ID  - hodgson2012
 AU  - Hodgson, Craig
 AU  - Masai, Hidetoshi
 TI  - On the number of hyperbolic 3-manifolds of a given volume
+PY  - 2012
+DA  - 2012
 UR  - https://arxiv.org/abs/1203.6551
 ER  - 
 
@@ -21118,6 +21187,8 @@ VL  - 64
 IS  - 1
 SP  - 313
 EP  - 319
+DO  - 10.2307/2371685
+UR  - https://doi.org/10.2307/2371685
 ER  - 
 
 TY  - JOUR
@@ -22479,8 +22550,8 @@ ID  - kantorovich1939
 AU  - Kantorovich, Leonid Vitaliyevich
 TI  - Mathematical methods of organizing and planning production
 T2  - Management Science
-PY  - 1939
-DA  - 1939
+PY  - 1960
+DA  - 1960
 VL  - 6
 IS  - 4
 SP  - 366
@@ -23121,8 +23192,13 @@ AU  - Bialynicki-Birula, Iwo
 AU  - Peralta-Salas, Daniel
 AU  - Irvine, William T. M.
 TI  - Tying knots in light fields
+T2  - Physical Review Letters
 PY  - 2013
 DA  - 2013
+VL  - 111
+IS  - 15
+SP  - 150404
+DO  - 10.1103/PhysRevLett.111.150404
 UR  - https://arxiv.org/abs/1302.0342
 ER  - 
 
@@ -23716,6 +23792,7 @@ VL  - 171
 IS  - 2
 SP  - 183
 EP  - 227
+DO  - 10.1006/aima.2002.2072
 UR  - https://arxiv.org/abs/math/0101219
 ER  - 
 
@@ -23862,6 +23939,9 @@ TY  - THES
 ID  - klein-fewbody
 AU  - Klein, Nico
 TI  - Few-body systems in lattice effective field theory
+PY  - 2019
+DA  - 2019
+PB  - Rheinische Friedrich-Wilhelms-Universität Bonn
 ER  - 
 
 TY  - BOOK
@@ -25511,6 +25591,10 @@ TI  - Infra-red fixed points revisited
 T2  - Physics Letters B
 PY  - 1995
 DA  - 1995
+VL  - 349
+IS  - 3
+SP  - 319
+EP  - 328
 DO  - 10.1016/0370-2693(95)00099-7
 UR  - https://doi.org/10.1016/0370-2693(95)00099-7
 ER  - 
@@ -26818,6 +26902,21 @@ EP  - 266
 ER  - 
 
 TY  - JOUR
+ID  - litvinov2007
+AU  - Litvinov, G. L.
+TI  - Maslov dequantization, idempotent and tropical mathematics: a brief introduction
+T2  - Journal of Mathematical Sciences
+PY  - 2007
+DA  - 2007
+VL  - 140
+IS  - 3
+SP  - 426
+EP  - 444
+DO  - 10.1007/s10958-007-0450-5
+UR  - https://arxiv.org/abs/math/0507014
+ER  - 
+
+TY  - JOUR
 ID  - liu2008
 AU  - Liu, Qihou
 TI  - On the cable expansion formula
@@ -27244,6 +27343,10 @@ TI  - A complete survey of texture zeros in general and symmetric quark mass mat
 T2  - Physics Letters B
 PY  - 2015
 DA  - 2015
+VL  - 744
+SP  - 38
+EP  - 42
+DO  - 10.1016/j.physletb.2015.03.033
 UR  - https://arxiv.org/abs/1501.04942
 ER  - 
 
@@ -30672,8 +30775,14 @@ ID  - nath2006
 AU  - Nath, Pran
 AU  - Fileviez Perez, Pavel
 TI  - Proton Stability in Grand Unified Theories, in Strings and in Branes
-PY  - 2006
-DA  - 2006
+T2  - Physics Reports
+PY  - 2007
+DA  - 2007
+VL  - 441
+IS  - 5-6
+SP  - 191
+EP  - 317
+DO  - 10.1016/j.physrep.2007.02.010
 UR  - https://arxiv.org/abs/hep-ph/0601023
 ER  - 
 
@@ -30846,8 +30955,11 @@ T2  - Physics Letters B
 PY  - 1984
 DA  - 1984
 VL  - 136
+IS  - 5-6
 SP  - 387
 EP  - 391
+DO  - 10.1016/0370-2693(84)92025-2
+UR  - https://doi.org/10.1016/0370-2693(84)92025-2
 ER  - 
 
 TY  - JOUR
@@ -32029,6 +32141,12 @@ TI  - P.L. homeomorphic manifolds are equivalent by elementary shellings
 T2  - European Journal of Combinatorics
 PY  - 1991
 DA  - 1991
+VL  - 12
+IS  - 2
+SP  - 129
+EP  - 145
+DO  - 10.1016/S0195-6698(13)80080-7
+UR  - https://doi.org/10.1016/S0195-6698(13)80080-7
 ER  - 
 
 TY  - JOUR
@@ -34041,8 +34159,11 @@ T2  - Communications in Mathematical Physics
 PY  - 1990
 DA  - 1990
 VL  - 127
+IS  - 1
 SP  - 1
 EP  - 26
+DO  - 10.1007/BF02096491
+UR  - https://doi.org/10.1007/BF02096491
 ER  - 
 
 TY  - JOUR
@@ -35345,8 +35466,14 @@ ID  - savrasov1996
 AU  - Savrasov, Sergey Y.
 AU  - Savrasov, Dmitry Y.
 TI  - Electron-phonon interactions and related physical properties of metals from linear-response theory
+T2  - Physical Review B
 PY  - 1996
 DA  - 1996
+VL  - 54
+IS  - 23
+SP  - 16487
+EP  - 16501
+DO  - 10.1103/PhysRevB.54.16487
 UR  - https://arxiv.org/abs/cond-mat/9604124
 ER  - 
 
@@ -37402,14 +37529,6 @@ EP  - 239
 ER  - 
 
 TY  - JOUR
-ID  - susskind-thorlacius1993
-AU  - Susskind, Leonard
-AU  - Thorlacius, Larus
-TI  - Gedanken Experiments Involving Black Holes
-UR  - https://arxiv.org/abs/hep-th/9308100
-ER  - 
-
-TY  - JOUR
 ID  - susskind2018
 AU  - Susskind, Leonard
 TI  - Three Lectures on Complexity and Black Holes
@@ -37425,6 +37544,22 @@ TI  - The stretched horizon and black hole complementarity
 PY  - 1993
 DA  - 1993
 UR  - https://arxiv.org/abs/hep-th/9306069
+ER  - 
+
+TY  - JOUR
+ID  - susskind-thorlacius1993
+AU  - Susskind, Leonard
+AU  - Thorlacius, Lárus
+TI  - Gedanken experiments involving black holes
+T2  - Physical Review D
+PY  - 1994
+DA  - 1994
+VL  - 49
+IS  - 2
+SP  - 966
+EP  - 974
+DO  - 10.1103/PhysRevD.49.966
+UR  - https://arxiv.org/abs/hep-th/9308100
 ER  - 
 
 TY  - GEN
@@ -38155,7 +38290,12 @@ TI  - Gamma functions for function fields and Drinfeld modules
 T2  - Annals of Mathematics (2)
 PY  - 1991
 DA  - 1991
-VL  - 133
+VL  - 134
+IS  - 1
+SP  - 25
+EP  - 64
+DO  - 10.2307/2944332
+UR  - https://doi.org/10.2307/2944332
 ER  - 
 
 TY  - BOOK
@@ -39870,8 +40010,12 @@ AU  - Walker-Loud, André
 AU  - Carlson, Carl E.
 AU  - Miller, Gerald A.
 TI  - Cottingham formula for the electromagnetic self-energy contribution to Mp − Mn
+T2  - Proceedings of Science
 PY  - 2012
 DA  - 2012
+VL  - LATTICE2012
+SP  - 136
+DO  - 10.22323/1.164.0136
 UR  - https://arxiv.org/abs/1210.7777
 ER  - 
 
@@ -40790,7 +40934,11 @@ T2  - American Journal of Mathematics
 PY  - 1935
 DA  - 1935
 VL  - 57
+IS  - 3
+SP  - 534
+EP  - 538
 DO  - 10.2307/2371183
+UR  - https://doi.org/10.2307/2371183
 ER  - 
 
 TY  - JOUR
@@ -41528,6 +41676,11 @@ TI  - Rings with Auslander Dualizing Complexes
 T2  - Journal of Algebra
 PY  - 1999
 DA  - 1999
+VL  - 213
+IS  - 1
+SP  - 1
+EP  - 51
+DO  - 10.1006/jabr.1998.7657
 UR  - https://arxiv.org/abs/math/9804005
 ER  - 
 
@@ -41627,6 +41780,10 @@ TI  - Twisted Deformation Quantization of Algebraic Varieties
 T2  - Advances in Mathematics
 PY  - 2015
 DA  - 2015
+VL  - 268
+SP  - 241
+EP  - 305
+DO  - 10.1016/j.aim.2014.09.003
 UR  - https://arxiv.org/abs/0905.0488
 ER  - 
 
@@ -42136,6 +42293,14 @@ TY  - JOUR
 ID  - zhao2008-mpl-roots-of-unity
 AU  - Zhao, Jianqiang
 TI  - Multiple polylogarithm values at roots of unity
+T2  - Comptes Rendus Mathématique
+PY  - 2008
+DA  - 2008
+VL  - 346
+IS  - 19-20
+SP  - 1029
+EP  - 1032
+DO  - 10.1016/j.crma.2008.09.011
 UR  - https://arxiv.org/abs/0810.1064
 ER  - 
 

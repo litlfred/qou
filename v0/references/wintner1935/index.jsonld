@@ -22,5 +22,8 @@
   "dcterms:issued": "1935",
   "dcterms:isPartOf": "American Journal of Mathematics",
   "bibo:volume": "57",
-  "bibo:doi": "10.2307/2371183"
+  "bibo:issue": "3",
+  "bibo:pages": "534-538",
+  "bibo:doi": "10.2307/2371183",
+  "dcterms:identifier": "https://doi.org/10.2307/2371183"
 }

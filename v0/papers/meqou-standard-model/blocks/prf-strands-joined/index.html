@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:strands-joined</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-strands-joined",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strands-joined",
+  "kind": "proof",
+  "title": "Proof of When two strands are parts of one",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strands-joined",
+    "papers/meqou-foundations/blocks/def-independent-strands"
+  ],
+  "leanRef": "qou:MathlibExt.StrandsJoined.joined_crossing",
+  "leanVerified": true,
+  "text": "strands-joined-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-strands-joined/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:strands-joined</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-strands-joined</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:strands-joined">en/meqou-standard-model/#prf:strands-joined</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of When two strands are parts of one.</strong> <em>Item 1.</em> By independence every map <code class="language-math math-inline">X \to Y</code> is a sum of composites <code class="language-math math-inline">X \to \varnothing \to Y</code>. Each of them is zero, because one of its two factors is.</p>
+<p><em>Item 2.</em> Start with <code class="language-math math-inline">X \otimes Y</code>, enter <code class="language-math math-inline">Z \otimes Z</code> by <code class="language-math math-inline">i \otimes j</code>, apply a map of <code class="language-math math-inline">Z \otimes Z</code>, and leave to <code class="language-math math-inline">Y \otimes X</code> by <code class="language-math math-inline">r \otimes p</code>. Do this with the three terms of the equation.</p>
+<ul>
+<li>For <code class="language-math math-inline">\beta_{Z,Z}</code>, naturality of the crossing gives <code class="language-math math-inline">\beta_{X,Y}</code>.</li>
+<li>For <code class="language-math math-inline">\beta_{Z,Z}^2</code>, naturality twice gives a map that contains the factor <code class="language-math math-inline">r\,i = 0</code>.</li>
+<li>For <code class="language-math math-inline">\mathrm{id}</code>, the result contains the same factor <code class="language-math math-inline">r\,i = 0</code>.</li>
+</ul>
+<p>So <code class="language-math math-inline">a\,\beta_{X,Y} = 0</code>. The crossing is invertible, so <code class="language-math math-inline">a \cdot \mathrm{id}_{X \otimes Y} = 0</code>.</p>
+<p><em>Item 3.</em> For <code class="language-math math-inline">a &#x3C; b</code>, the square on <code class="language-math math-inline">z_a \otimes z_b</code> is <code class="language-math math-inline">\beta(z_b \otimes z_a) + (q - q^{-1})\,\beta(z_a \otimes z_b) = z_a \otimes z_b + (q - q^{-1})\,\beta(z_a \otimes z_b)</code>. For <code class="language-math math-inline">z_b \otimes z_a</code> it is <code class="language-math math-inline">\beta(z_a \otimes z_b) = z_b \otimes z_a + (q - q^{-1})\,z_a \otimes z_b</code>. For equal letters it is <code class="language-math math-inline">q^2 = (q - q^{-1})\,q + 1</code>. This is the equation. Putting <code class="language-math math-inline">\beta(z_a \otimes z_b)</code> into the first line gives the full turn, and its part along <code class="language-math math-inline">z_b \otimes z_a</code> vanishes only if <code class="language-math math-inline">q = q^{-1}</code>.</p>
+<p><em>Item 4.</em> A colour letter with a weak dual letter gives <code class="language-math math-inline">3 \cdot 2</code> pairs, and a weak letter with a colour dual letter gives <code class="language-math math-inline">2 \cdot 3</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/strands-joined-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/strands-joined-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:strands-joined</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of When two strands are parts of one</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-strands-joined</li><li>papers/meqou-foundations/blocks/def-independent-strands</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.StrandsJoined.joined_crossing</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>strands-joined-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -57,10 +57,10 @@
       {
        "label": "thm:q-plancherel-row-law",
        "title": "Rows of a $q$-Plancherel random diagram: law of large numbers with a rate",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/observations/q-plancherel-row-law.ts",
+       "document": "meqou-empirics",
+       "path": "folio/meqou-empirics/observations/q-plancherel-row-law.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#thm:q-plancherel-row-law"
+       "href": "en/meqou-empirics/#thm:q-plancherel-row-law"
       }
      ]
     }
@@ -102,18 +102,18 @@
       {
        "label": "conj:q-plancherel-asymptotic-skeleton",
        "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/observations/q-plancherel-asymptotic-skeleton.ts",
+       "document": "meqou-empirics",
+       "path": "folio/meqou-empirics/observations/q-plancherel-asymptotic-skeleton.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:q-plancherel-asymptotic-skeleton"
+       "href": "en/meqou-empirics/#conj:q-plancherel-asymptotic-skeleton"
       },
       {
        "label": "thm:q-plancherel-row-law",
        "title": "Rows of a $q$-Plancherel random diagram: law of large numbers with a rate",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/observations/q-plancherel-row-law.ts",
+       "document": "meqou-empirics",
+       "path": "folio/meqou-empirics/observations/q-plancherel-row-law.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#thm:q-plancherel-row-law"
+       "href": "en/meqou-empirics/#thm:q-plancherel-row-law"
       }
      ]
     }
@@ -170,27 +170,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Probability",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
-     "path": "folio/quantum-observable-universe/observations",
+     "path": "folio/meqou-empirics/observations",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-empirics/observations"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/MassTheory"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }
@@ -204,6 +204,6 @@
   ],
   "issued": "2012",
   "container": "Probability Theory and Related Fields",
-  "url": "https://doi.org/10.1007/s00440-010-0331-6"
+  "url": "https://arxiv.org/abs/1001.2180"
  }
 }

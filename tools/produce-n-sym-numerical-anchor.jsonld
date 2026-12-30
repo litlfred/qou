@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-n-sym-numerical-anchor",
       "title": "Produce n-sym-numerical-anchor.witness.json",
-      "description": "Run the computation `computations/n_sym_numerical_anchor.py`, which writes `computations/n-sym-numerical-anchor.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/g-action-on-substrate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/n_sym_numerical_anchor.py`, which writes `computations/n-sym-numerical-anchor.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/knots-particles-confinement/g-action-on-substrate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

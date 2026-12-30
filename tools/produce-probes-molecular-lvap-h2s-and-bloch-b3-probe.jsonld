@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-molecular-lvap-h2s-and-bloch-b3-probe",
       "title": "Produce molecular-lvap-h2s-and-bloch-b3-probe.witness.json",
-      "description": "Run the computation `computations/probes/molecular_lvap_h2s_and_bloch_b3_probe.py`, which writes `computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/molecular_lvap_h2s_and_bloch_b3_probe.py`, which writes `computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-ew-higgs-sdp-probe",
       "title": "Produce ew-higgs-sdp-probe.witness.json",
-      "description": "Run the computation `computations/probes/ew_higgs_sdp_probe.py`, which writes `computations/probes/ew-higgs-sdp-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/ew_higgs_sdp_probe.py`, which writes `computations/probes/ew-higgs-sdp-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

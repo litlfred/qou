@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-standard-model-heavy-quark-unification-rg-probe",
       "title": "Produce heavy-quark-unification-rg.witness.json",
-      "description": "Run the computation `computations/standard_model/heavy_quark_unification_rg_probe.py`, which writes `computations/standard_model/heavy-quark-unification-rg.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.ts`, `folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/standard_model/heavy_quark_unification_rg_probe.py`, which writes `computations/standard_model/heavy-quark-unification-rg.witness.json`. Wired from 2 content block(s): `folio/meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.ts`, `folio/meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

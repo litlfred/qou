@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-kashaev-remainder-omega-grade-probe",
       "title": "Produce kashaev-remainder-omega-grade.witness.json",
-      "description": "Run the computation `computations/qbeta/kashaev_remainder_omega_grade_probe.py`, which writes `computations/qbeta/kashaev-remainder-omega-grade.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/kashaev-surreal.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/kashaev_remainder_omega_grade_probe.py`, which writes `computations/qbeta/kashaev-remainder-omega-grade.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-surreals/kashaev-surreal.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

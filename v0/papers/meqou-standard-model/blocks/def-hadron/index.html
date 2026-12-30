@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:hadron</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/def-hadron",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:hadron",
+  "kind": "definition",
+  "title": "Hadron (stable knot composite)",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-exceptional-divisor",
+    "papers/meqou-standard-model/blocks/def-crossing-energy"
+  ],
+  "examples": [
+    "papers/meqou-standard-model/blocks/rem-hadron-operations",
+    "papers/meqou-standard-model/blocks/rem-knot-factorization",
+    "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary"
+  ],
+  "tags": [
+    "hadron",
+    "knot",
+    "composite",
+    "stable",
+    "crossing-energy"
+  ],
+  "defines": [
+    "hadron",
+    "crossing-stable-hadron"
+  ],
+  "leanRef": "qou:QOU.Hadron",
+  "text": "hadron.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/def-hadron/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:hadron</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/def-hadron</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#def:hadron">en/meqou-standard-model/#def:hadron</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition 1.66</span> <strong>Hadron (stable knot composite).</strong> Let <code class="language-math math-inline">\beta</code> be a braid word on <code class="language-math math-inline">n \ge 2</code> strands that is <strong>pure</strong>: each crossing <code class="language-math math-inline">\sigma_i^{\pm 1}</code> exchanges the strands in positions <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i + 1</code>, and <code class="language-math math-inline">\beta</code> is pure when, after all its crossings, every strand is back in the position where it started. A <strong><dfn class="defterm" id="term-hadron">hadron</dfn></strong> is such a word <code class="language-math math-inline">\beta</code> together with its closure</p>
+<pre><code class="language-math math-display">  \mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L} = \widehat{\beta},</code></pre>
+<p>where the closure is required to be <strong>non-split</strong>: no <code class="language-math math-inline">2</code>-sphere in <code class="language-math math-inline">S^3 \setminus \mathfrak{H}_p</code> separates its components into two nonempty groups. The subscript <code class="language-math math-inline">p</code> specifies the localization point, and <code class="language-math math-inline">\mathcal{L}</code> records how the constituents are linked; the operator <code class="language-math math-inline">\oplus</code> denotes linking.</p>
+<p>Because <code class="language-math math-inline">\beta</code> is pure, each strand closes onto itself, so <code class="language-math math-inline">\widehat{\beta}</code> has exactly <code class="language-math math-inline">n</code> components, one for each strand. Each component, taken alone, is the closure of a braid on one strand, which is an unknot. The constituents <code class="language-math math-inline">K_1, \ldots, K_n</code> are therefore <code class="language-math math-inline">n</code> unknots, and all of the structure of a hadron lies in their linking <code class="language-math math-inline">\mathcal{L}</code>, which is recorded by <code class="language-math math-inline">\beta</code>.</p>
+<p>Non-splitness is the confinement condition: no constituent, and no group of constituents, can be pulled free of the rest. A hadron is <strong><dfn class="defterm" id="term-crossing-stable-hadron">crossing-stable</dfn></strong> if, in addition, its <a class="refterm" href="../../../../../en/meqou-standard-model/#term-crossing-energy">crossing energy</a> is negative, <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) &#x3C; 0</code>.</p>
+<p><strong>Examples.</strong> The mass word <code class="language-math math-inline">\sigma_0^{\pm 2}</code> of a charged <a href="../../../../../en/meqou-standard-model/#def:categorical-meson">meson</a> is pure, since its two crossings exchange the two strands twice, and it closes to the Hopf link, which is non-split, so this closure is a hadron. The Borromean word <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> of the <a href="../../../../../en/meqou-standard-model/#def:categorical-proton">proton</a> and the <a href="../../../../../en/meqou-standard-model/#def:categorical-neutron">neutron</a> is pure: <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> moves the three strands cyclically, and three such moves return each strand to its place. It closes to the Borromean rings, which are non-split although no two of their components are linked, so the nucleons are hadrons. They are not crossing-stable: the word has three positive and three negative crossings, so <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = 3(q - q^{-1}) > 0</code> for <code class="language-math math-inline">q > 1</code>.</p>
+<p><strong>Leptons are not hadrons.</strong> The word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code> of the <a href="../../../../../en/meqou-standard-model/#def:electron-knot">electron</a>, the generation-<code class="language-math math-inline">1</code> lepton, is not pure: it exchanges the strands in positions <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code> and fixes the middle one. Its closure, the Hopf link, is non-split, so the electron is excluded by the purity of its word, not by confinement.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/hadron.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/hadron.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:hadron</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Hadron (stable knot composite)</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-exceptional-divisor</li><li>papers/meqou-standard-model/blocks/def-crossing-energy</li></ul></dd>
+<dt>examples</dt><dd><ul><li>papers/meqou-standard-model/blocks/rem-hadron-operations</li><li>papers/meqou-standard-model/blocks/rem-knot-factorization</li><li>papers/meqou-standard-model/blocks/rem-knot-particle-dictionary</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hadron</li><li>knot</li><li>composite</li><li>stable</li><li>crossing-energy</li></ul></dd>
+<dt>defines</dt><dd><ul><li>hadron</li><li>crossing-stable-hadron</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Hadron</dd>
+<dt>text</dt><dd>hadron.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

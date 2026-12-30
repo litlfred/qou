@@ -29,19 +29,19 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/eightfold-way",
+     "path": "folio/meqou-standard-model/eightfold-way",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/eightfold-way"
     },
     {
-     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/quantum-observable-universes"
     },
     {
-     "path": "folio/quantum-observable-universe/quantum-universes",
+     "path": "folio/meqou-foundations/quantum-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/quantum-universes"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/quantum-universes"
     }
    ]
   }

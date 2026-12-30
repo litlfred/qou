@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-molecular-braid-angle-table",
       "title": "Produce molecular-braid-angle-table.witness.json",
-      "description": "Run the computation `computations/molecular_braid_angle_table.py`, which writes `computations/molecular-braid-angle-table.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts`, `folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/molecular_braid_angle_table.py`, which writes `computations/molecular-braid-angle-table.witness.json`. Wired from 2 content block(s): `folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts`, `folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

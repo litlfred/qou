@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:bring-and-exceptional-divisor</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-bring-and-exceptional-divisor",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-and-exceptional-divisor",
+  "kind": "remark",
+  "title": "Bring's surface and the exceptional divisors",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-exceptional-divisor",
+    "papers/meqou-geometry-and-mass/blocks/prop-brings-smoothness-resolution",
+    "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-intrinsic-resolution",
+    "papers/meqou-geometry-and-mass/blocks/def-bring-cone-tetraplectic-structure",
+    "papers/meqou-geometry-and-mass/blocks/rem-bring-cone-link-unit-tangent-bundle"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-brings-smoothness-resolution",
+  "tags": [
+    "brings-surface",
+    "exceptional-divisor",
+    "blow-up",
+    "bring-cone"
+  ],
+  "text": "bring-and-exceptional-divisor.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/rem-bring-and-exceptional-divisor/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:bring-and-exceptional-divisor</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/rem-bring-and-exceptional-divisor</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:bring-and-exceptional-divisor">en/meqou-geometry-and-mass/#rem:bring-and-exceptional-divisor</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.21</span> <strong>Bring's surface and the exceptional divisors.</strong> Several blow-ups appear in this chapter, and each has its own <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:exceptional-divisor">exceptional divisor</a>. This remark says how <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a> <code class="language-math math-inline">\mathcal{B}</code> is related to them.</p>
+<p><strong>A point of the curve.</strong> Blowing up a point of a smooth curve changes nothing: the exceptional divisor is one point, not a sphere. The branch points of the colour projection are smooth points of the <a href="../../../../../en/meqou-geometry-and-mass/#prop:color-elliptic">colour cubic</a>, so the curve needs no resolution.</p>
+<p><strong>A point of the plane.</strong> The colour cubic is a curve in the plane with coordinates <code class="language-math math-inline">(X, z)</code>. Blowing up that plane at a branch point <code class="language-math math-inline">z_c</code> gives a sphere <code class="language-math math-inline">\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})</code>, whose points are the directions in the plane at that point. Near the branch point the curve is <code class="language-math math-inline">z - z_c = c\,(X - X_c)^2 + \cdots</code> with <code class="language-math math-inline">c \neq 0</code> (<a href="../../../../../en/meqou-geometry-and-mass/#rem:brings-intrinsic-resolution">intrinsic resolution</a>), so it meets <code class="language-math math-inline">\mathcal{S}_c</code> in one point, the direction along which <code class="language-math math-inline">z</code> does not change to first order. There are six such spheres, one for each branch point.</p>
+<p><strong>The vertex of the cone.</strong> The affine cone <code class="language-math math-inline">C(\mathcal{B})</code> has one singular point, its vertex. Blowing up the vertex replaces it by the set of lines of the cone, which is <code class="language-math math-inline">\mathcal{B}</code> itself. So <code class="language-math math-inline">\mathcal{B}</code> is the exceptional divisor of its own cone, with self-intersection <code class="language-math math-inline">-6</code>, the Euler number of <a href="../../../../../en/meqou-geometry-and-mass/#rem:bring-cone-link-unit-tangent-bundle">the link</a>.</p>
+<p><strong>The two together.</strong> The equation <code class="language-math math-inline">\sum x_i^2 = 0</code> on <code class="language-math math-inline">\sum x_i = 0</code> defines the cone of <code class="language-math math-inline">2 \times 2</code> matrices of determinant <code class="language-math math-inline">0</code>. Blowing up its vertex gives <code class="language-math math-inline">\mathbb{P}^1 \times \mathbb{P}^1</code>, and <code class="language-math math-inline">\mathcal{B}</code> lies in it as a curve of bidegree <code class="language-math math-inline">(3,3)</code>. Each line <code class="language-math math-inline">\{a\} \times \mathbb{P}^1</code> is a sphere that meets <code class="language-math math-inline">\mathcal{B}</code> in three points, counted with multiplicity, and sending a point of <code class="language-math math-inline">\mathcal{B}</code> to the line through it is a map <code class="language-math math-inline">\mathcal{B} \to \mathbb{P}^1</code> of degree <code class="language-math math-inline">3</code>. Pulled back along this map, the lines form the product <code class="language-math math-inline">\mathcal{B} \times \mathbb{P}^1</code>, with <code class="language-math math-inline">\mathcal{B}</code> as the base and a sphere as each fibre.</p>
+<p>These three points are not the three colours over <code class="language-math math-inline">z = x_0/x_1</code>. The coordinates <code class="language-math math-inline">x_0</code> and <code class="language-math math-inline">x_1</code> have no common zero on <code class="language-math math-inline">\mathcal{B}</code>, so <code class="language-math math-inline">z</code> has degree <code class="language-math math-inline">6</code> there, and the colour cubic is a quotient of <code class="language-math math-inline">\mathcal{B}</code> of genus one.</p>
+<p>That the sphere <code class="language-math math-inline">\mathcal{S}_p</code> of <a href="../../../../../en/meqou-foundations/index.html#ex:c-quantum-universe">the state bundle</a> is one of these lines is not claimed.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-and-exceptional-divisor.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/bring-and-exceptional-divisor.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:bring-and-exceptional-divisor</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Bring's surface and the exceptional divisors</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-exceptional-divisor</li><li>papers/meqou-geometry-and-mass/blocks/prop-brings-smoothness-resolution</li><li>papers/meqou-geometry-and-mass/blocks/prop-color-elliptic</li><li>papers/meqou-geometry-and-mass/blocks/rem-brings-intrinsic-resolution</li><li>papers/meqou-geometry-and-mass/blocks/def-bring-cone-tetraplectic-structure</li><li>papers/meqou-geometry-and-mass/blocks/rem-bring-cone-link-unit-tangent-bundle</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/prop-brings-smoothness-resolution</dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>exceptional-divisor</li><li>blow-up</li><li>bring-cone</li></ul></dd>
+<dt>text</dt><dd>bring-and-exceptional-divisor.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

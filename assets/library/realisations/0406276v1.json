@@ -30,10 +30,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     }
@@ -75,10 +75,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     }
@@ -120,10 +120,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     },
@@ -148,150 +148,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/NormBound.lean",
-      "line": 27
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
-     "description": {
-      "layer": "L2",
-      "text": "**DeTurck–Gluck Thm 7, the `ℝ³` clause**: `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/HelicityBound.lean",
-      "line": 27
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
-     "description": {
-      "layer": "L2",
-      "text": "**DeTurck–Gluck Thm 7, the helicity bound on `ℝ³`**: `|H(V)| ≤ R |V|²_{L²(Ω)}`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/DeTurckGluck.lean",
-      "line": 40
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3",
-     "description": {
-      "layer": "L2",
-      "text": "**DeTurck–Gluck, Theorem 7, for `H³`**: `|BS(V)| ≤ sinh R · |V|` in `L²(Ω)`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/HelicityBound.lean",
-      "line": 24
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.HyperbolicSpace3.HelicityBound",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3",
-     "description": {
-      "layer": "L2",
-      "text": "**DeTurck–Gluck, Theorem 7, the helicity bound on `H³`.** On a compact `Ω` with the volume of a\nball of radius `R`, `BS(V)` is square integrable and `|H(V)| ≤ sinh R · |V|²`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/DeTurckGluck.lean",
-      "line": 41
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3",
-     "description": {
-      "layer": "L2",
-      "text": "**DeTurck–Gluck, Theorem 7, for `S³`**: `|BS(V)| ≤ N(R) |V|` in `L²(Ω)`, with\n`N(R) = (2 (1 - cos R) + (π - R) sin R)/π`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:helicity-physical",
-       "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     },
@@ -316,10 +176,150 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/DeTurckGluck.lean",
+      "line": 41
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck, Theorem 7, for `S³`**: `|BS(V)| ≤ N(R) |V|` in `L²(Ω)`, with\n`N(R) = (2 (1 - cos R) + (π - R) sin R)/π`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/HelicityBound.lean",
+      "line": 24
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.HyperbolicSpace3.HelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck, Theorem 7, the helicity bound on `H³`.** On a compact `Ω` with the volume of a\nball of radius `R`, `BS(V)` is square integrable and `|H(V)| ≤ sinh R · |V|²`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/DeTurckGluck.lean",
+      "line": 40
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck, Theorem 7, for `H³`**: `|BS(V)| ≤ sinh R · |V|` in `L²(Ω)`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/HelicityBound.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck Thm 7, the helicity bound on `ℝ³`**: `|H(V)| ≤ R |V|²_{L²(Ω)}`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/NormBound.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck Thm 7, the `ℝ³` clause**: `|BS(V)|_{L²(Ω)} ≤ R |V|_{L²(Ω)}`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     },
@@ -344,10 +344,10 @@
       {
        "label": "rem:helicity-physical",
        "title": "Helicity as quantised topological charge",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "document": "meqou-geometry-and-mass",
+       "path": "folio/meqou-geometry-and-mass/fluid-dynamics/helicity-physical.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+       "href": "en/meqou-geometry-and-mass/#rem:helicity-physical"
       }
      ]
     }
@@ -453,24 +453,9 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3"
      },
      {
-      "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
+      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_S3",
       "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3"
-     },
-     {
-      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le"
-     },
-     {
-      "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3"
-     },
-     {
-      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3"
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.Sphere3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_S3"
      },
      {
       "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3",
@@ -478,9 +463,24 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.Sphere3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3"
      },
      {
-      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_S3",
+      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3",
       "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.Sphere3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_S3"
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le_H3"
+     },
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.HyperbolicSpace3.DeTurckGluck/QOU.FluidDynamics.DeTurckGluck.deTurckGluckH3"
+     },
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.abs_helicity_le",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound/QOU.FluidDynamics.DeTurckGluck.abs_helicity_le"
+     },
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckR3.NormBound/QOU.FluidDynamics.DeTurckGluck.deTurckGluckR3"
      },
      {
       "name": "QOU.FluidDynamics.DeTurckGluck.deTurckGluckS3H3",
@@ -513,67 +513,67 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 105,
+   "files": 100,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport",
      "files": 27,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport",
      "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume",
      "files": 14,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric",
-     "files": 12,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric"
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric",
-     "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric"
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3"
     },
     {
-     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "path": "folio/meqou-geometry-and-mass/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
     }
    ]
   }

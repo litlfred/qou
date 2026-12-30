@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-eightfold-baryon-triality-n6-cocasimir-probe",
       "title": "Produce eightfold-baryon-triality-n6-cocasimir.witness.json",
-      "description": "Run the computation `computations/eightfold_way/eightfold_baryon_triality_n6_cocasimir_probe.py`, which writes `computations/eightfold_way/eightfold-baryon-triality-n6-cocasimir.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/eightfold_baryon_triality_n6_cocasimir_probe.py`, which writes `computations/eightfold_way/eightfold-baryon-triality-n6-cocasimir.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/borromean-decuplet-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

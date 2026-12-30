@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-casimir-q-zeta-probe",
       "title": "Produce casimir-q-zeta-probe.witness.json",
-      "description": "Run the computation `computations/probes/casimir_q_zeta_probe.py`, which writes `computations/probes/casimir-q-zeta-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/casimir_q_zeta_probe.py`, which writes `computations/probes/casimir-q-zeta-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

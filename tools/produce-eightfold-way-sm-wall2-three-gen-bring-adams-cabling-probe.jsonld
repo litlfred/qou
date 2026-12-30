@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-sm-wall2-three-gen-bring-adams-cabling-probe",
       "title": "Produce sm-wall2-three-gen-bring-adams-cabling.witness.json",
-      "description": "Run the computation `computations/eightfold_way/sm_wall2_three_gen_bring_adams_cabling_probe.py`, which writes `computations/eightfold_way/sm-wall2-three-gen-bring-adams-cabling.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/sm_wall2_three_gen_bring_adams_cabling_probe.py`, which writes `computations/eightfold_way/sm-wall2-three-gen-bring-adams-cabling.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/eightfold-way/bring-genus-adams-cabling-three-generations.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-ontological-transcription-counting-tower-probe",
       "title": "Produce ontological-transcription-counting-tower-probe.witness.json",
-      "description": "Run the computation `computations/probes/ontological_transcription_counting_tower_probe.py`, which writes `computations/probes/ontological-transcription-counting-tower-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/ontological_transcription_counting_tower_probe.py`, which writes `computations/probes/ontological-transcription-counting-tower-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

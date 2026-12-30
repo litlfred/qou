@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-mu-substrate-tension-audit-100dps",
       "title": "Produce mu-substrate-tension-audit-100dps.witness.json",
-      "description": "Run the computation `computations/mu_substrate_tension_audit_100dps.py`, which writes `computations/mu-substrate-tension-audit-100dps.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/mu_substrate_tension_audit_100dps.py`, which writes `computations/mu-substrate-tension-audit-100dps.witness.json`. Wired from 2 content block(s): `folio/meqou-empirics/observations/epistemic-status-of-calibrations.ts`, `folio/meqou-empirics/observations/mu-p-residual-two-readings.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-hbond-categorical-action",
       "title": "Produce hbond-categorical-action.witness.json",
-      "description": "Run the computation `computations/hbond_categorical_action.py`, which writes `computations/hbond-categorical-action.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/hbond_categorical_action.py`, which writes `computations/hbond-categorical-action.witness.json`. Wired from 1 content block(s): `folio/meqou-standard-model/information-theory/molecular-hbond-phase-transition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

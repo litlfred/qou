@@ -23,6 +23,8 @@
   "dcterms:issued": "2012",
   "dcterms:isPartOf": "Probability Theory and Related Fields",
   "bibo:volume": "152",
+  "bibo:issue": "3-4",
   "bibo:pages": "589-624",
-  "bibo:doi": "10.1007/s00440-010-0331-6"
+  "bibo:doi": "10.1007/s00440-010-0331-6",
+  "dcterms:identifier": "https://arxiv.org/abs/1001.2180"
 }

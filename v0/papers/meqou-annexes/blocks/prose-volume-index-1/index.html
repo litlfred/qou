@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:volume-index-1</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prose-volume-index-1",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:volume-index-1",
+  "kind": "prose",
+  "title": "Volume 1: Geometry and Mass",
+  "tags": [
+    "notation",
+    "index",
+    "generated",
+    "meqou-volume"
+  ],
+  "text": "volume-index-1.md",
+  "meta": {
+    "indexType": "volume",
+    "volume": "1"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prose-volume-index-1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:volume-index-1</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prose-volume-index-1</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prose:volume-index-1">en/meqou-annexes/#prose:volume-index-1</a>.</p>
+<section class="fa-node-text">
+<p><strong>Volume 1: Geometry and Mass.</strong></p>
+<!-- Generated by scripts/gen-volume-indices.ts. Do not edit by hand; re-run the script. -->
+<p>This volume covers <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:q-geometry"><code class="language-math math-inline">q</code>-Geometry</a>, <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:brings-surface">Bring's Surface</a>, <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:mass-endomorphism">The Mass Endomorphism</a>, <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:climax-volume-mass">q-Hyperbolic Geometry</a>, <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:mechanics-of-the-aether">Mechanics of the Aether</a>, <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:fluid-dynamics">Fluid Dynamics of the Brane</a>, <a href="../../../../../en/meqou-annexes/#app:surreals">Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</a>. It has 66 definitions and 5 notation blocks. The <a href="../../../../../en/meqou-annexes/#sec:glossary-monoidal">glossary</a> and the <a href="../../../../../en/meqou-annexes/#sec:definition-index">index of definitions</a> cover the whole paper.</p>
+<h4>Definitions</h4>
+<table>
+<thead>
+<tr>
+<th>Definition</th>
+<th>Title</th>
+<th>Chapter</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:qbeta-d-frame-ck-ladder">def:qbeta-d-frame-ck-ladder</a></td>
+<td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> product ladder at the canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code></td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.DFrameCkLadderExact/QOU.QBeta.DFrameCkLadder.sixRungs"><code>QOU.QBeta.DFrameCkLadder.sixRungs</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:q-angular-momentum">def:q-angular-momentum</a></td>
+<td><code class="language-math math-inline">q</code>-Angular momentum from the <code class="language-math math-inline">\mathrm{SU}_q(2)</code> Casimir</td>
+<td>q-Hyperbolic Geometry</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QAngularMomentum/QOU.Archimedean.QAngularMomentum"><code>QOU.Archimedean.QAngularMomentum</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:q-energy">def:q-energy</a></td>
+<td><code class="language-math math-inline">q</code>-Deformed Energy</td>
+<td>q-Hyperbolic Geometry</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QEnergy/QOU.Archimedean.QEnergy"><code>QOU.Archimedean.QEnergy</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:q-navier-stokes">def:q-navier-stokes</a></td>
+<td><code class="language-math math-inline">q</code>-deformed Navier--Stokes equation</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.QNavierStokes/QNavierStokes"><code>QNavierStokes</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:q-momentum">def:q-momentum</a></td>
+<td><code class="language-math math-inline">q</code>-Momentum from the braid writhe</td>
+<td>q-Hyperbolic Geometry</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.QMomentum/QOU.Archimedean.QMomentum"><code>QOU.Archimedean.QMomentum</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:algebraic-quantum-volume">def:algebraic-quantum-volume</a></td>
+<td>Algebraic quantum volume <code class="language-math math-inline">\mathrm{Vol}_q(K)</code></td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.AlgebraicQuantumVolume/AlgebraicQuantumVolume"><code>AlgebraicQuantumVolume</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:mass-identity-C">def:mass-identity-C</a></td>
+<td>Archimedean realisation: nonabelian multiplicative integration</td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.ArchimedeanMassIdentity/QOU.Torsion.MassIdentityC"><code>QOU.Torsion.MassIdentityC</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:big-bang-state">def:big-bang-state</a></td>
+<td>Big bang state (degree-<code class="language-math math-inline">0</code> trivial configuration)</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.BigBangState"><code>QOU.BigBangState</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:birthday-grading">def:birthday-grading</a></td>
+<td>Birthday grading on a surreal-coefficient category</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BirthdayGrading/QOU.AppendixSurreals.BirthdayGrading"><code>QOU.AppendixSurreals.BirthdayGrading</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:boltzmann-constant">def:boltzmann-constant</a></td>
+<td>Boltzmann constant in QOU natural units</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.BoltzmannConstant/QOU.Information.thermalEnergy"><code>QOU.Information.thermalEnergy</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:colour-tube-casimir-monodromy">def:colour-tube-casimir-monodromy</a></td>
+<td>Branch-point monodromy of the colour tube</td>
+<td>Bring's Surface</td>
+<td><code>QOU.ColourTubeCasimirMonodromy</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:briggs-klein-chart">def:briggs-klein-chart</a></td>
+<td>Briggs--Klein affine chart</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BringsSurfaceRoot/QOU.BringsSurface.BriggsKleinChart"><code>QOU.BringsSurface.BriggsKleinChart</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:classical-riemann-zeta">def:classical-riemann-zeta</a></td>
+<td>Classical Riemann zeta function as adelic limit</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.ClassicalRiemannZeta/QOU.AlgebraicSubstrate.ClassicalRiemannZeta"><code>QOU.AlgebraicSubstrate.ClassicalRiemannZeta</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:color-sector-coords">def:color-sector-coords</a></td>
+<td>Color sector coordinates <code class="language-math math-inline">\mathfrak{r},\mathfrak{g},\mathfrak{b}</code></td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.ColorSectorCoords/QOU.ColorSectorCoords"><code>QOU.ColorSectorCoords</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:color-tube-coordinates">def:color-tube-coordinates</a></td>
+<td>Color tube coordinates</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BringsSurfaceRoot/QOU.BringsSurface.ColorTubeCoordinates"><code>QOU.BringsSurface.ColorTubeCoordinates</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:color-tube-fibers">def:color-tube-fibers</a></td>
+<td>Color tube fibers</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.ColorTubeFibers/QOU.ColorTubeFibers"><code>QOU.ColorTubeFibers</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:depth-one-transseries">def:depth-one-transseries</a></td>
+<td>Depth-one transseries: perturbative and instanton sectors in one Hahn series</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.TransseriesDepthOne/QOU.Observations.TransseriesDepthOne.Trans"><code>QOU.Observations.TransseriesDepthOne.Trans</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:archimedean-condition">def:archimedean-condition</a></td>
+<td>Descartes condition</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.ArchimedeanCondition/QOU.ArchimedeanCondition"><code>QOU.ArchimedeanCondition</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:leray-profile">def:leray-profile</a></td>
+<td>Discretely self-similar Leray profile</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.LerayProfile/QOU.FluidDynamics.LerayProfile.DSSLerayProfile"><code>QOU.FluidDynamics.LerayProfile.DSSLerayProfile</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:ecalle-borel-resummation">def:ecalle-borel-resummation</a></td>
+<td>Écalle–Borel resummation</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><code>Borel.borelCoeff</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:frobenius-dual-h3">def:frobenius-dual-h3</a></td>
+<td>Frobenius dual <code class="language-math math-inline">K^\vee</code> in <code class="language-math math-inline">H_3(q)</code></td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.FrobeniusDualH3/QOU.Archimedean.frobeniusDual"><code>QOU.Archimedean.frobeniusDual</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:frobenius-self-pairing-chirality">def:frobenius-self-pairing-chirality</a></td>
+<td>Frobenius self-pairing chirality factor <code class="language-math math-inline">a_K(\beta) = \tau(\beta\beta^{\ast})/\tau(1)</code></td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ChiralityWritheRibbon/QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor"><code>QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:gravitational-constant">def:gravitational-constant</a></td>
+<td>Gravitational constant from information geometry</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.MathConstants/QOU.Information.gravitationalConstant"><code>QOU.Information.gravitationalConstant</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:habiro-ring">def:habiro-ring</a></td>
+<td>Habiro ring <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code></td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.MarkovTracePoleStructure/QOU.MassTheory.MarkovTracePoleStructure.habiroRing"><code>QOU.MassTheory.MarkovTracePoleStructure.habiroRing</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:information-bandwidth">def:information-bandwidth</a></td>
+<td>Information bandwidth per Planck time</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.InformationBandwidth/QOU.Information.informationBandwidth"><code>QOU.Information.informationBandwidth</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:categorical-mordell-weil">def:categorical-mordell-weil</a></td>
+<td>Invariant Hom-group, finite-place Euler product, and monoidal localisation kernel</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.QBirchSwinnertonDyer/QOU.CategoricalMordellWeil"><code>QOU.CategoricalMordellWeil</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:knot-operator-energy">def:knot-operator-energy</a></td>
+<td>Knot operator energy (LP-dual shadow price)</td>
+<td>q-Hyperbolic Geometry</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.KnotOperatorEnergy/QOU.BraidKnot.KnotOperatorEnergy"><code>QOU.BraidKnot.KnotOperatorEnergy</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:facet-lids">def:facet-lids</a></td>
+<td>Lids over a face of Bring's surface</td>
+<td><code class="language-math math-inline">q</code>-Geometry</td>
+<td><code>QOU.FacetLids</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:local-cohomology-group">def:local-cohomology-group</a></td>
+<td>Local cohomology at the unit defect</td>
+<td>Bring's Surface</td>
+<td><code>LocalCohomologyPrincipal.H1</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:local-shadow-ordering">def:local-shadow-ordering</a></td>
+<td>Local shadow-price ordering <code class="language-math math-inline">\preceq_q</code></td>
+<td>q-Hyperbolic Geometry</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.LocalShadowOrdering/QOU.BraidKnot.LocalShadowOrdering"><code>QOU.BraidKnot.LocalShadowOrdering</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:mass-identity">def:mass-identity</a></td>
+<td>Mass (Frobenius form of the mass integrand)</td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassTraceIdentity/QOU.Torsion.MassTraceIdentity.massIntegrand"><code>QOU.Torsion.MassTraceIdentity.massIntegrand</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:levi-form-defect">def:levi-form-defect</a></td>
+<td>Matter as Frobenius failure via the Levi form</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.LeviFormDefect/QOU.AlgebraicSubstrate.LeviFormDefect"><code>QOU.AlgebraicSubstrate.LeviFormDefect</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:maximal-ideal-defect">def:maximal-ideal-defect</a></td>
+<td>Maximal ideal at the unit coordinate</td>
+<td>Bring's Surface</td>
+<td><code>LocalCohomologyPrincipal.ker_evalOne</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:ns-obstruction">def:ns-obstruction</a></td>
+<td>NS obstruction class <code class="language-math math-inline">\mathrm{NS}(A)</code></td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.NsObstruction/NSObstruction"><code>NSObstruction</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:ns-regular-qou">def:ns-regular-qou</a></td>
+<td>NS-regular quantum observable universe</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.GaugeFieldFluidDynamics/QOU.GaugeFieldFluidDynamics.BoundaryObservability"><code>QOU.GaugeFieldFluidDynamics.BoundaryObservability</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:observable-mtc">def:observable-mtc</a></td>
+<td>Observable modular tensor category at <code class="language-math math-inline">q = e^{i\pi/N}</code></td>
+<td>Fluid Dynamics of the Brane</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.TLGluedMonoidal/QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj"><code>QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:one-dim-qou-channel">def:one-dim-qou-channel</a></td>
+<td>One-dimensional QOU channel (optical fibre)</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.OneDimQouChannel/QOU.Information.OneDimChannel"><code>QOU.Information.OneDimChannel</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:operational-entropy">def:operational-entropy</a></td>
+<td>Operational entropy of the Reeb dynamics</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.MathConstants/QOU.Information.operationalEntropy"><code>QOU.Information.operationalEntropy</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:orientation-annulus-index">def:orientation-annulus-index</a></td>
+<td>Orientation-annulus index of a two-component link</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.Topology.PL.Seifert.OrientationIndex/QOU.MathlibExt.PL.annulusIndex"><code>QOU.MathlibExt.PL.annulusIndex</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:planck-time">def:planck-time</a></td>
+<td>Planck Time</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.PlanckTime/QOU.planckTime"><code>QOU.planckTime</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quantum-bloch-group">def:quantum-bloch-group</a></td>
+<td>Quantum Bloch group and the pentagon identity</td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.QuantumBlochGroup/QOU.QuantumBlochGroup"><code>QOU.QuantumBlochGroup</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quantum-dilogarithm-disambiguation">def:quantum-dilogarithm-disambiguation</a></td>
+<td>Quantum dilogarithm disambiguation</td>
+<td>The Mass Endomorphism</td>
+<td><code>QOU.BraidKnot.QuantumDilogarithm</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quantum-entropy">def:quantum-entropy</a></td>
+<td>Quantum entropy</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Information.QuantumEntropyThermo/QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp"><code>QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quantum-pressure">def:quantum-pressure</a></td>
+<td>Quantum pressure</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Information.QuantumPressureWellFormed/QOU.Information.QuantumPressureWellFormed.partitionZ"><code>QOU.Information.QuantumPressureWellFormed.partitionZ</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quantum-temperature">def:quantum-temperature</a></td>
+<td>Quantum temperature</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.QuantumIdealGasLaw/QOU.Information.quantumTemperature"><code>QOU.Information.quantumTemperature</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quantum-volume">def:quantum-volume</a></td>
+<td>Quantum volume</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.QuantumVolume/QOU.Information.quantumVolume"><code>QOU.Information.quantumVolume</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:quaternionic-spectral-resolvents">def:quaternionic-spectral-resolvents</a></td>
+<td>Quaternionic spectral resolvents</td>
+<td>Bring's Surface</td>
+<td><code>QOU.QuaternionicSpectralResolvents</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:reeb-residue">def:reeb-residue</a></td>
+<td>Reeb step on forms, the Reeb residue and observer traces</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.ReebResidue/MathlibExt.ReebResidue.res"><code>MathlibExt.ReebResidue.res</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:thermal-reflection-positivity">def:thermal-reflection-positivity</a></td>
+<td>Reflection positivity on the thermal circle</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ThermalReflectionPositivity/QOU.Core.ThermalReflectionPositivity.ReflectedFlow.ReflectionPositive"><code>QOU.Core.ThermalReflectionPositivity.ReflectedFlow.ReflectionPositive</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:sign-sequence-of-braid">def:sign-sequence-of-braid</a></td>
+<td>Sign-sequence functor <code class="language-math math-inline">B_n \to \mathbf{No}</code> via Hecke eigenspaces</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.SignSequence/QOU.AppendixSurreals.signSequenceOfBraid"><code>QOU.AppendixSurreals.signSequenceOfBraid</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:skein-resolution-obstruction">def:skein-resolution-obstruction</a></td>
+<td>Skein resolution obstruction <code class="language-math math-inline">\kappa_c^{\mathrm{comp}}(L, q)</code></td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.SkeinResolutionObstruction/QOU.SkeinResolutionObstruction"><code>QOU.SkeinResolutionObstruction</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:special-singular-frame-field">def:special-singular-frame-field</a></td>
+<td>Special singular frame fields and the Chern–Simons invariant</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.FrameField/QOU.HyperbolicVolume.Neumann.FrameField"><code>QOU.HyperbolicVolume.Neumann.FrameField</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:standard-part-functor">def:standard-part-functor</a></td>
+<td>standard-part map <code class="language-math math-inline">\mathrm{st} : \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}</code></td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.StandardPart/QOU.AppendixSurreals.standardPart"><code>QOU.AppendixSurreals.standardPart</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:information-theoretic-time">def:information-theoretic-time</a></td>
+<td>Step Count (Information-Theoretic Time)</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.InformationTheoreticTime/QOU.informationTheoreticTime"><code>QOU.informationTheoreticTime</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:surreal-blowup-calculus">def:surreal-blowup-calculus</a></td>
+<td>Surreal blow-up calculus: named infinite surreals for renormalisation</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><code>QOU.AppendixSurreals.BlowupCalculus</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:bring-cone-tetraplectic-structure">def:bring-cone-tetraplectic-structure</a></td>
+<td>Tetraplectic structure on the affine cone <code class="language-math math-inline">C(\mathcal{B})</code> over Bring's curve</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BringCone/QOU.Tetraplectic.BringCone"><code>QOU.Tetraplectic.BringCone</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:two-q-adic-valuation">def:two-q-adic-valuation</a></td>
+<td>The <code class="language-math math-inline">\{2\}_q</code>-adic valuation on the Skein module</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixSurreals.TwoQAdicValuation/QOU.AlgebraicSubstrate.TwoQAdicValuation"><code>QOU.AlgebraicSubstrate.TwoQAdicValuation</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:kz-connection-sl2">def:kz-connection-sl2</a></td>
+<td>The <code class="language-math math-inline">\mathfrak{sl}_2</code> Knizhnik--Zamolodchikov connection and its flatness</td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.KzConnectionSl2/QOU.Mass.KZConnectionSl2.kzResidue"><code>QOU.Mass.KZConnectionSl2.kzResidue</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:q-fourier-model">def:q-fourier-model</a></td>
+<td>The <code class="language-math math-inline">q</code>-Fourier model of the <code class="language-math math-inline">q</code>-Laplacian on the circle</td>
+<td>Mechanics of the Aether</td>
+<td><code>QOU.QFourierModel</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:q-reeb-flow-on-color-coords">def:q-reeb-flow-on-color-coords</a></td>
+<td>The <code class="language-math math-inline">q</code>-Reeb flow in color-sector coordinates</td>
+<td>Bring's Surface</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QReebFlowOnColorCoords/QOU.CategoricalReeb.QReebFlowOnColorCoords"><code>QOU.CategoricalReeb.QReebFlowOnColorCoords</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:vortex-q-rotor">def:vortex-q-rotor</a></td>
+<td>The <code class="language-math math-inline">q</code>-rotor and the energy of a vortex</td>
+<td>Fluid Dynamics of the Brane</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.VortexRotorSpectrum/QOU.FluidDynamics.VortexRotorSpectrum.IsQRotor"><code>QOU.FluidDynamics.VortexRotorSpectrum.IsQRotor</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:hyperelliptic-quintic">def:hyperelliptic-quintic</a></td>
+<td>The hyperelliptic quintic <code class="language-math math-inline">\mathcal{X}_5 \colon y^2 = x^5 - 1</code></td>
+<td><code class="language-math math-inline">q</code>-Geometry</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QGeometry.HyperellipticQuintic/QOU.HyperellipticQuintic"><code>QOU.HyperellipticQuintic</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:unit-particle-state">def:unit-particle-state</a></td>
+<td>The unit particle state <code class="language-math math-inline">\mathrm{Li}_q(z)</code></td>
+<td>Bring's Surface</td>
+<td><code>UnitParticlePrincipalPart.unitForm</code></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:qns-unit-layers">def:qns-unit-layers</a></td>
+<td>Unit layers of the <code class="language-math math-inline">q</code>-NS classical limit</td>
+<td>Mechanics of the Aether</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.QnsUnitLayers/QOU.FluidDynamics.qns_unit_layers"><code>QOU.FluidDynamics.qns_unit_layers</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-annexes/#def:weight-two-dilogarithm-model">def:weight-two-dilogarithm-model</a></td>
+<td>Weight-two dilogarithm model over a commutative ring</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.DepthTwoModel"><code>MathlibExt.DepthTwoModel</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#def:phi-q-piece">def:phi-q-piece</a></td>
+<td>Φ<code class="language-math math-inline">_q</code>-piece sub-link <code class="language-math math-inline">K_S</code> of a braid closure</td>
+<td>The Mass Endomorphism</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.PhiQPiece/PhiQPiece.subLink"><code>PhiQPiece.subLink</code></a></td>
+</tr>
+</tbody>
+</table>
+<h4>Notation</h4>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Where</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The three Euler characteristics, and the trace that is not one</td>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#rem:three-euler-characteristics">rem:three-euler-characteristics</a></td>
+<td><code class="language-math math-inline">q</code>-Geometry</td>
+</tr>
+<tr>
+<td>Scope, Borromean corollary, chirality, and notation for the <code class="language-math math-inline">H_3</code> Wenzl weights</td>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#rem:h3-markov-wenzl-weights-context">rem:h3-markov-wenzl-weights-context</a></td>
+<td>The Mass Endomorphism</td>
+</tr>
+<tr>
+<td>Saturation, and notation for the full-twist and mass endomorphism</td>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#rem:categorical-neutrality-saturated-shells-notation">rem:categorical-neutrality-saturated-shells-notation</a></td>
+<td>The Mass Endomorphism</td>
+</tr>
+<tr>
+<td>Surreal notation — quick cheat sheet (formal development in appendix)</td>
+<td><a href="../../../../../en/meqou-geometry-and-mass/index.html#rem:surreal-notation-cheat-sheet">rem:surreal-notation-cheat-sheet</a></td>
+<td>Mechanics of the Aether</td>
+</tr>
+<tr>
+<td>Conway normal form unifies Big-O / little-o / <code class="language-math math-inline">\Theta</code> / <code class="language-math math-inline">\sim</code></td>
+<td><a href="../../../../../en/meqou-annexes/#rem:conway-normal-form">rem:conway-normal-form</a></td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/notation/volume-index-1.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/notation/volume-index-1.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:volume-index-1</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Volume 1: Geometry and Mass</dd>
+<dt>tags</dt><dd><ul><li>notation</li><li>index</li><li>generated</li><li>meqou-volume</li></ul></dd>
+<dt>text</dt><dd>volume-index-1.md</dd>
+<dt>meta</dt><dd><code>{&quot;indexType&quot;:&quot;volume&quot;,&quot;volume&quot;:&quot;1&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

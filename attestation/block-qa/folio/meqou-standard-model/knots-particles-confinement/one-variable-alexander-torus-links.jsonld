@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links",
+      "description": "The block-qa judgements recorded for block folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links (folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

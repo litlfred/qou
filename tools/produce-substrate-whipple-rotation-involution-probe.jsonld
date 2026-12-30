@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-substrate-whipple-rotation-involution-probe",
       "title": "Produce whipple-rotation-involution-probe.witness.json",
-      "description": "Run the computation `computations/substrate/whipple_rotation_involution_probe.py`, which writes `computations/substrate/whipple-rotation-involution-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/whipple-rotation-intertwining.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/substrate/whipple_rotation_involution_probe.py`, which writes `computations/substrate/whipple-rotation-involution-probe.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/whipple-rotation-intertwining.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

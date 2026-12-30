@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hook-block-of-three-strands</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-hook-block-of-three-strands",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hook-block-of-three-strands",
+  "kind": "proof",
+  "title": "Proof that the (2,1) block is the algebra of all 2 × 2 matrices",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-hook-block-of-three-strands"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.HookBlock.hook_block_of_three_strands",
+  "text": "hook-block-of-three-strands-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-hook-block-of-three-strands/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hook-block-of-three-strands</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-hook-block-of-three-strands</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:hook-block-of-three-strands">en/meqou-standard-model/#prf:hook-block-of-three-strands</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the (2,1) block is the algebra of all 2 × 2 matrices.</strong> <em>Item 1.</em> The two matrices satisfy <code class="language-math math-inline">\rho(\sigma_i)^2 = h\rho(\sigma_i) + 1</code> and the braid relation, so they define a representation. In coordinates, write <code class="language-math math-inline">x = x_\emptyset + x_0\sigma_0 + x_1\sigma_1 + x_{01}\sigma_0\sigma_1 + x_{10}\sigma_1\sigma_0 + x_{010}\sigma_0\sigma_1\sigma_0</code>. Using <code class="language-math math-inline">qq^{-1} = 1</code>,</p>
+<pre><code class="language-math math-display">\rho(x) = \begin{pmatrix}
+x_\emptyset - q^{-1}x_0 + q x_1 - x_{10} &#x26; -x_0 + q^{-1}x_{01} - q x_{10} + x_{010} \\
+-x_1 - q x_{01} + q^{-1}x_{10} + x_{010} &#x26; x_\emptyset + q x_0 - q^{-1}x_1 - x_{01}
+\end{pmatrix}.</code></pre>
+<p><em>Item 2.</em> The element <code class="language-math math-inline">e</code> should collapse everything that <code class="language-math math-inline">\rho</code> does not see, because it is orthogonal to the trivial and the sign element. The formula that makes this visible is the one for the matrix coefficients of <code class="language-math math-inline">\rho</code>: let <code class="language-math math-inline">\beta(M)</code> be the element whose coefficient at the basis element of a permutation <code class="language-math math-inline">w</code> is <code class="language-math math-inline">\operatorname{tr}(M\rho(\sigma_{w^{-1}}))</code>, that is,</p>
+<pre><code class="language-math math-display">\begin{aligned}
+\beta(M) ={}&#x26; (M_{00} + M_{11}) + (-q^{-1}M_{00} - M_{10} + qM_{11})\,\sigma_0 + (qM_{00} - M_{01} - q^{-1}M_{11})\,\sigma_1 \\
+&#x26;+ (-M_{00} + q^{-1}M_{01} - qM_{10})\,\sigma_0\sigma_1 + (-qM_{01} + q^{-1}M_{10} - M_{11})\,\sigma_1\sigma_0 + (M_{01} + M_{10})\,\sigma_0\sigma_1\sigma_0 .
+\end{aligned}</code></pre>
+<p>Multiplying <code class="language-math math-inline">e</code> by a normal form <code class="language-math math-inline">x</code> and comparing the six coefficients with those of <code class="language-math math-inline">\beta(\rho(x))</code> gives <code class="language-math math-inline">e\,x = \beta(\rho(x))</code>. Putting <code class="language-math math-inline">\beta(M)</code> into the matrix of item 1 gives <code class="language-math math-inline">[3]_q M</code>. With <code class="language-math math-inline">x = 1</code>, <code class="language-math math-inline">\rho(e) = \rho(\beta(1)) = [3]_q</code>.</p>
+<p><em>Item 3.</em> If <code class="language-math math-inline">e\,x = [3]_q x</code>, then <code class="language-math math-inline">x = [3]_q^{-1}\beta(\rho(x))</code> by item 2, so <code class="language-math math-inline">x</code> is determined by <code class="language-math math-inline">\rho(x)</code>. Conversely, given <code class="language-math math-inline">M</code>, put <code class="language-math math-inline">x = [3]_q^{-1}\beta(M)</code>. Then <code class="language-math math-inline">\rho(x) = M</code> by item 2, and <code class="language-math math-inline">e\,x = \beta(\rho(x)) = \beta(M) = [3]_q x</code>. The solutions of <code class="language-math math-inline">e\,x = [3]_q x</code> are the elements of <code class="language-math math-inline">eH_3</code>, because <code class="language-math math-inline">e^2 = [3]_q e</code> and <code class="language-math math-inline">x = e\,([3]_q^{-1}x)</code>. Since <code class="language-math math-inline">\rho</code> is multiplicative, the bijection is one of algebras.</p>
+<p><em>Item 4.</em> The vectors <code class="language-math math-inline">(1,0)</code> and <code class="language-math math-inline">(1,-[2]_q)</code> are eigenvectors of <code class="language-math math-inline">\rho(\sigma_0)</code> with eigenvalues <code class="language-math math-inline">-q^{-1}</code> and <code class="language-math math-inline">q</code>. The matrix with these columns has determinant <code class="language-math math-inline">-[2]_q</code>, so they form a basis. Applying <code class="language-math math-inline">\rho(\sigma_1)</code> to them gives the second matrix of the statement: for example <code class="language-math math-inline">\rho(\sigma_1)(1,0) = (q,-1) = q^2u\,(1,0) + u\,(1,-[2]_q)</code>, because <code class="language-math math-inline">(q^2+1)u = q</code>.</p>
+<p>The matrix <code class="language-math math-inline">D_1</code> is the one of <a href="../../../../../en/meqou-standard-model/#prf:baryon-octet-decomposition">the octet proof</a>, since <code class="language-math math-inline">q^2 u = q^3/(q^2+1)</code>. It has the same diagonal as the matrix just found, and the same product of the two off-diagonal entries. The trace of a word in the two generators depends only on these data, since <code class="language-math math-inline">D_0</code> is diagonal. So the traces agree. For the six basis elements they are <code class="language-math math-inline">2</code>, <code class="language-math math-inline">q - q^{-1}</code>, <code class="language-math math-inline">q - q^{-1}</code>, <code class="language-math math-inline">-1</code>, <code class="language-math math-inline">-1</code> and <code class="language-math math-inline">0</code> in both models.</p>
+<p>The matrix</p>
+<pre><code class="language-math math-display">P = \begin{pmatrix} -[2]_q^2 &#x26; -[2]_q \\ 0 &#x26; [3]_q \end{pmatrix}</code></pre>
+<p>satisfies <code class="language-math math-inline">P\rho(\sigma_0) = D_0P</code> and <code class="language-math math-inline">P\rho(\sigma_1) = D_1P</code>, and its determinant is <code class="language-math math-inline">-[2]_q^2[3]_q</code>. If <code class="language-math math-inline">[3]_q</code> is a unit, <code class="language-math math-inline">P</code> is invertible and the models are equivalent.</p>
+<p>Conversely, let <code class="language-math math-inline">P</code> be any invertible matrix with these two properties. The lower left entry of <code class="language-math math-inline">P\rho(\sigma_0) = D_0P</code> gives <code class="language-math math-inline">[2]_q P_{10} = 0</code>, so <code class="language-math math-inline">P_{10} = 0</code>. The upper right entry of <code class="language-math math-inline">P\rho(\sigma_1) = D_1P</code> gives <code class="language-math math-inline">P_{11} = -(q^{-1} + q^2u)P_{01} = -[3]_q u P_{01}</code>. Since <code class="language-math math-inline">P</code> is invertible and <code class="language-math math-inline">P_{10} = 0</code>, the entry <code class="language-math math-inline">P_{11}</code> is a unit, and it is a multiple of <code class="language-math math-inline">[3]_q</code>. So <code class="language-math math-inline">[3]_q</code> is a unit. The obstruction can be seen over a field: if <code class="language-math math-inline">[3]_q = 0</code>, then <code class="language-math math-inline">D_0</code> and <code class="language-math math-inline">D_1</code> are both upper triangular, and the line they fix has <code class="language-math math-inline">D_0</code>-eigenvalue <code class="language-math math-inline">-q^{-1}</code>, while the line fixed by <code class="language-math math-inline">\rho</code> has <code class="language-math math-inline">\rho(\sigma_0)</code>-eigenvalue <code class="language-math math-inline">q</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/hook-block-of-three-strands-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/eightfold-way/hook-block-of-three-strands-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hook-block-of-three-strands</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the (2,1) block is the algebra of all 2 × 2 matrices</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/prop-hook-block-of-three-strands</dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.HookBlock.hook_block_of_three_strands</dd>
+<dt>text</dt><dd>hook-block-of-three-strands-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

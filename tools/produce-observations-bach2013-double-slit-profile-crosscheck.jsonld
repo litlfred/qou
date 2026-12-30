@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-observations-bach2013-double-slit-profile-crosscheck",
       "title": "Produce bach2013_double_slit_profile_crosscheck.witness.json",
-      "description": "Run the computation `computations/observations/bach2013_double_slit_profile_crosscheck.py`, which writes `computations/observations/bach2013_double_slit_profile_crosscheck.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/double-slit-massive-pattern.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/observations/bach2013_double_slit_profile_crosscheck.py`, which writes `computations/observations/bach2013_double_slit_profile_crosscheck.witness.json`. Wired from 1 content block(s): `folio/meqou-empirics/observations/double-slit-massive-pattern.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

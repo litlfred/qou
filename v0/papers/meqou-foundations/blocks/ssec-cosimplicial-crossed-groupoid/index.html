@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ssec:cosimplicial-crossed-groupoid</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ssec-cosimplicial-crossed-groupoid",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "ssec:cosimplicial-crossed-groupoid",
+  "kind": "prose",
+  "cites": [
+    "references/yekutieli2010",
+    "references/yekutieli2014-descent"
+  ],
+  "text": "cosimplicial-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/ssec-cosimplicial-crossed-groupoid/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>ssec:cosimplicial-crossed-groupoid</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/ssec-cosimplicial-crossed-groupoid</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#ssec:cosimplicial-crossed-groupoid">en/meqou-foundations/#ssec:cosimplicial-crossed-groupoid</a>.</p>
+<section class="fa-node-text">
+<p>Lifting and descent have so far been treated one level at a time. This section asks whether all transitions of the <a class="refterm" href="../../../../../en/meqou-foundations/#term-recursive-brane-tower">recursive brane tower</a> fit into one higher-categorical object, a cosimplicial crossed groupoid. Prolongation and descent themselves cannot be its cofaces and codegeneracies; inserting a zero tangent vector and adding two tangent vectors can. Yekutieli's cosimplicial crossed groupoids <span class="cite" data-keys="yekutieli2014-descent">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2014-descent/">Yekutieli 2014</a>]</span> and his theory of central extensions of gerbes <span class="cite" data-keys="yekutieli2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>]</span> supply the data.</p>
+<p>The section first fixes the <a href="../../../../../en/meqou-foundations/#def:yekutieli-triple">lifting triples</a> <code class="language-math math-inline">(x, g, a)</code> at each level and the <a href="../../../../../en/meqou-foundations/#def:ccg-cosimplicial-identities">cosimplicial identities</a> the face and degeneracy maps should satisfy. The <a href="../../../../../en/meqou-foundations/#prop:tangent-cosimplicial-group">iterated tangent groups</a> satisfy them. That these maps lift to the gerbes of the tower is the <a href="../../../../../en/meqou-foundations/#conj:cosimplicial-crossed-groupoid">cosimplicial crossed groupoid conjecture</a>; a partial argument supplies the crossed structure at each level, proved separately as a <a href="../../../../../en/meqou-foundations/#lem:ccg-crossed-module-structure">crossed module</a>, and names what the lift still needs. The <a href="../../../../../en/meqou-foundations/#prop:descent-condition">descent condition</a> does not depend on the conjecture: the cocycle deviations at each level are Čech <code class="language-math math-inline">2</code>-cocycles representing the obstruction class <code class="language-math math-inline">\kappa_n</code>, and passing up a level changes them by a coboundary. The recursion for the deviation is taken as a hypothesis, with a remark stating when it holds.</p>
+<p>Two applications follow. Finite-time Navier--Stokes blowup is encoded as a <a href="../../../../../en/meqou-foundations/#def:blowup-yekutieli">finite obstruction level</a> of the tower, a definition that connects it with <a href="../../../../../en/meqou-geometry-and-mass/index.html#chap:fluid-dynamics">Fluid Dynamics of the Brane</a>. <a href="../../../../../en/meqou-foundations/#prop:weak-equiv-invariance">Weak-equivalence invariance</a> shows that vacuum expectation values agree across levels joined by prolongation and descent; it assumes a compatibility hypothesis on observables, so it is conditional. A table closes the section by matching the structures of the tower with Yekutieli's results.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/cosimplicial-intro.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/cosimplicial-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>ssec:cosimplicial-crossed-groupoid</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>cites</dt><dd><ul><li>references/yekutieli2010</li><li>references/yekutieli2014-descent</li></ul></dd>
+<dt>text</dt><dd>cosimplicial-intro.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

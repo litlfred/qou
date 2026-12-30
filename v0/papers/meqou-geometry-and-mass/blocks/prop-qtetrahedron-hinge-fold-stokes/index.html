@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:qtetrahedron-hinge-fold-stokes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-qtetrahedron-hinge-fold-stokes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:qtetrahedron-hinge-fold-stokes",
+  "kind": "proposition",
+  "title": "Hinge folding of a $q$-tetrahedron onto one facet: Yekutieli Stokes relation and folding cost",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-electrical-network"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-qtetrahedron-hinge-fold-stokes"
+  ],
+  "tags": [
+    "electrical-network",
+    "topological-folding",
+    "non-abelian-stokes",
+    "q-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
+  "text": "qtetrahedron-hinge-fold-stokes.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-qtetrahedron-hinge-fold-stokes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:qtetrahedron-hinge-fold-stokes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-qtetrahedron-hinge-fold-stokes</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:qtetrahedron-hinge-fold-stokes">en/meqou-geometry-and-mass/#prop:qtetrahedron-hinge-fold-stokes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 1.3</span> <strong>Hinge folding of a <code class="language-math math-inline">q</code>-tetrahedron onto one facet: Yekutieli Stokes relation and folding cost.</strong> Let <code class="language-math math-inline">\Delta_q^3 = [v_0, v_1, v_2, v_3]</code> be a tetrahedral cell of a braided <a href="../../../../../en/meqou-foundations/index.html#def:electrical-network">electrical network</a> carrying invertible edge transports <code class="language-math math-inline">U_{ij}</code> (<code class="language-math math-inline">U_{ji} = U_{ij}^{-1}</code>) in a group <code class="language-math math-inline">G</code> or orthogonal operators on a finite-dimensional module over an ordered field <code class="language-math math-inline">K</code>. Folding facet <code class="language-math math-inline">F_1 = [v_0, v_1, v_2]</code> across hinge edge <code class="language-math math-inline">e_{12} = (v_1, v_2)</code> onto adjacent facet <code class="language-math math-inline">F_2 = [v_3, v_1, v_2]</code> identifies <code class="language-math math-inline">v_0 \mapsto v_3</code> along spine transport <code class="language-math math-inline">U_{03}</code> and collapses the two lateral cheeks <code class="language-math math-inline">F_L = [v_1, v_0, v_3]</code> and <code class="language-math math-inline">F_R = [v_2, v_0, v_3]</code> onto the two wing edges of a single folded facet <code class="language-math math-inline">\Delta_{\mathrm{fold}}^2 = [v_*, v_1, v_2]</code>:</p>
+<ul>
+<li><strong>Four-facet Yekutieli Stokes hinge relation.</strong> In every group <code class="language-math math-inline">G</code>, the <code class="language-math math-inline">v_1</code>-rooted path-ordered face holonomies <code class="language-math math-inline">H_1 = U_{12} U_{20} U_{01}</code>, <code class="language-math math-inline">H_2 = U_{12} U_{23} U_{31}</code>, <code class="language-math math-inline">K_L = U_{01}^{-1} U_{03} U_{31}</code>, and <code class="language-math math-inline">K_{R, v_1} = U_{12}(U_{20} U_{03} U_{23}^{-1})U_{12}^{-1}</code> satisfy
+<pre><code class="language-math math-display">H_1 \;=\; K_{R, v_1}\, H_2\, K_L^{-1}, \qquad H_1 K_L \;=\; K_{R, v_1} H_2,</code></pre>
+so flat lateral cheeks (<code class="language-math math-inline">K_L = K_R = 1</code>) imply <code class="language-math math-inline">H_1 = H_2</code>.</li>
+<li><strong>Covariant parallel wing frustration and Stokes floor.</strong> Under <code class="language-math math-inline">\psi_0 = T_{03}\psi_3</code> for bilinear-form-preserving transports <code class="language-math math-inline">T_{ij}</code> over any commutative ring <code class="language-math math-inline">R</code>, merging the left wing pair <code class="language-math math-inline">\{(v_1, v_3), (v_1, v_0)\}</code> of conductances <code class="language-math math-inline">(c_{13}, c_{10})</code> satisfies
+<pre><code class="language-math math-display">(c_{13} + c_{10})\bigl(c_{13}\|\psi_1 - T_{13}\psi_3\|^2 + c_{10}\|\psi_1 - T_{10}\psi_0\|^2\bigr)
+\;=\; \bigl\|(c_{13}+c_{10})\psi_1 - (c_{13}T_{13}\psi_3 + c_{10}T_{10}\psi_0)\bigr\|^2
++ c_{13}c_{10}\bigl\|(I - K_L)T_{13}\psi_3\bigr\|^2,</code></pre>
+and symmetrically on the right wing with <code class="language-math math-inline">K_R</code>. On unit-conductance <code class="language-math math-inline">K_4</code>, the folded single-facet conductances become <code class="language-math math-inline">(1, 2, 2)</code> (<code class="language-math math-inline">1</code> on hinge <code class="language-math math-inline">e_{12}</code> and <code class="language-math math-inline">2</code> on each folded wing), and for orthogonal matrix transports the Frobenius hinge-folding cost <code class="language-math math-inline">\Delta E_{\mathrm{hinge}} = \frac{1}{2}\bigl(\|I - K_L\|_F^2 + \|I - K_R\|_F^2\bigr)</code> satisfies the spine-gauge-invariant bound
+<pre><code class="language-math math-display">\Delta E_{\mathrm{hinge}} \;\ge\; \frac{1}{4}\,\|I - H_1 H_2^{\mathsf{T}}\|_F^2,</code></pre>
+which is strictly positive whenever <code class="language-math math-inline">H_1 \ne H_2</code>. For the rational Cayley <code class="language-math math-inline">\mathrm{SO}(2)</code> connection driven by <code class="language-math math-inline">h_q = q - q^{-1}</code> (<code class="language-math math-inline">q q^{-1} = 1</code>) with opposite wing chiralities <code class="language-math math-inline">\pm h_q</code>, <code class="language-math math-inline">\Delta E_{\mathrm{hinge}}(1) = 0</code> at <code class="language-math math-inline">q = 1</code>, whereas for <code class="language-math math-inline">q > 1</code>
+<pre><code class="language-math math-display">\Delta E_{\mathrm{hinge}}(q) \;=\; \frac{128\,(q - q^{-1})^2}{(q + q^{-1})^4} \;>\; 0.</code></pre>
+</li>
+</ul>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/qtetrahedron-hinge-fold-stokes.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/qtetrahedron-hinge-fold-stokes.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:qtetrahedron-hinge-fold-stokes</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Hinge folding of a $q$-tetrahedron onto one facet: Yekutieli Stokes relation and folding cost</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-electrical-network</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-qtetrahedron-hinge-fold-stokes</dd>
+<dt>tags</dt><dd><ul><li>electrical-network</li><li>topological-folding</li><li>non-abelian-stokes</li><li>q-tetrahedron</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound</dd>
+<dt>text</dt><dd>qtetrahedron-hinge-fold-stokes.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

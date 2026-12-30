@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-eightfold-way-bring-ngen3-pmns-overlap-probe",
       "title": "Produce bring-ngen3-pmns-overlap.witness.json",
-      "description": "Run the computation `computations/eightfold_way/bring_ngen3_pmns_overlap_probe.py`, which writes `computations/eightfold_way/bring-ngen3-pmns-overlap.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/eightfold_way/bring_ngen3_pmns_overlap_probe.py`, which writes `computations/eightfold_way/bring-ngen3-pmns-overlap.witness.json`. Wired from 1 content block(s): `folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

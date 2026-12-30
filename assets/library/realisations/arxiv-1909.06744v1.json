@@ -30,18 +30,18 @@
       {
        "label": "prop:delta-lambda-dt-index-unification",
        "title": "$\\\\Delta_\\\\lambda = (-1)^{n(\\\\lambda)}\\\\dim V_\\\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/delta-lambda-dt-index-unification.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-habiro-plancherel/delta-lambda-dt-index-unification.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:delta-lambda-dt-index-unification"
+       "href": "en/meqou-standard-model/#prop:delta-lambda-dt-index-unification"
       },
       {
        "label": "rem:springer-fibre-convention-scope",
        "title": "Prior art: Springer",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/springer-fibre-convention-scope.ts",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-habiro-plancherel/springer-fibre-convention-scope.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#rem:springer-fibre-convention-scope"
+       "href": "en/meqou-standard-model/#rem:springer-fibre-convention-scope"
       }
      ]
     }
@@ -327,19 +327,19 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-habiro-plancherel"
+    },
+    {
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     }
    ]
   }

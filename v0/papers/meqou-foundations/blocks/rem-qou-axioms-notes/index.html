@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:qou-axioms-notes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-qou-axioms-notes",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qou-axioms-notes",
+  "kind": "remark",
+  "title": "Reading the axioms",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/prop-weight-model",
+    "papers/meqou-foundations/blocks/thm-comodule-universe"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/zhang1998",
+    "references/walton-wang2016",
+    "references/bichon2003",
+    "references/noether1918",
+    "references/noether1921"
+  ],
+  "tags": [
+    "quantum",
+    "observable",
+    "category-theory"
+  ],
+  "text": "qou-axioms-notes.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/rem-qou-axioms-notes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:qou-axioms-notes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/rem-qou-axioms-notes</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#rem:qou-axioms-notes">en/meqou-foundations/#rem:qou-axioms-notes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 5.2</span> <strong>Reading the axioms.</strong> These notes explain the axioms of a <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-observable-universe">quantum observable universe</a>, in the notation of the <a href="../../../../../en/meqou-foundations/#def:quantum-observable-universe">definition</a>. No Hilbert space, dagger or unitarity is assumed.</p>
+<p><strong>One strand and the whole aether.</strong> N0 to N2, W2 and W3 speak of one strand at a time, and they are the conditions on a <a class="refterm" href="../../../../../en/meqou-foundations/#term-fundamental-strand">fundamental strand</a>. W0 and W1 speak of the aether and of the whole category. The universe has at least one fundamental strand, of degree two. Any further fundamental strand obeys the same five conditions. Its degree is a separate datum, and <a href="../../../../../en/meqou-foundations/#prop:fundamental-strand-degree">its rank is at most its degree</a>.</p>
+<p><strong>Remembering N0 and N2.</strong> <em>Few states, one form.</em> The vacuum states of many copies of a strand grow slowly, and all of its laws are partial derivatives of one form. For the strand <code class="language-math math-inline">V</code> of degree two this leaves exactly two internal states, and the symmetry that preserves the volume form is then a quantum form of <code class="language-math math-inline">\mathrm{SL}(2)</code> and nothing larger. The names recall Noether's theorem on symmetry <span class="cite" data-keys="noether1918">[<a href="../../../../../en/folio-assistant-core/bibliography/references/noether1918/">Noether 1918</a>]</span>: every continuous symmetry of the action of a conservative system has a conservation law, and identities among the equations of motion come from symmetries that vary from place to place. N0 is the continuum in which such symmetries live. N2 says that the volume form plays the part of the action, and that its partial derivatives give every law and every identity. Her finiteness condition on ideals <span class="cite" data-keys="noether1921">[<a href="../../../../../en/folio-assistant-core/bibliography/references/noether1921/">Noether 1921</a>]</span> is a different statement, and none of the axioms asks for it. This reading is a guide, and nothing below uses it.</p>
+<p><strong>Rank two (N0 and N2).</strong> The transcribed vacuum algebra is <code class="language-math math-inline">R\langle V\rangle/(\tau(\eta))</code>, with <code class="language-math math-inline">\tau(\eta) \in V \otimes V</code> the transcribed coform. For a non-degenerate <code class="language-math math-inline">\tau(\eta)</code> in rank <code class="language-math math-inline">n \ge 2</code> its degree-<code class="language-math math-inline">t</code> ranks grow polynomially exactly when <code class="language-math math-inline">n = 2</code> (<a href="../../../../../en/meqou-foundations/#prop:transcription-fibre-rank-two">rank two</a>); over a field these are the Artin–Schelter regular algebras of global dimension two <span class="cite" data-keys="zhang1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zhang1998/">Zhang 1998</a>]</span> <span class="cite" data-keys="walton-wang2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/walton-wang2016/">Walton and Wang 2016</a>]</span>. So N0 bounds the fibre rank by two. Rank one is <a href="../../../../../en/meqou-foundations/#prop:fundamental-strand-degree">excluded by N2</a>, and also by two-strand chirality (W3). This fixes the fibre rank two and the simple-object ranks <code class="language-math math-inline">\mathrm{rank}_R\,\tau(V_k) = k + 1</code> <span class="cite" data-keys="bichon2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>. Over a Noetherian ring <code class="language-math math-inline">R</code> the vacuum algebra of <code class="language-math math-inline">V</code> is then Noetherian.</p>
+<p><strong>No hidden symmetry (N1).</strong> The states of <code class="language-math math-inline">Y \otimes Y^*</code> that do not annihilate into the vacuum carry the symmetry that the strand sees. An invariant state among them would be a charge inside <code class="language-math math-inline">Y</code> that nothing else changes. By the pattern of Noether's theorem it would be a conserved charge separate from the rest. N1 says that there is a symmetry to be seen, <code class="language-math math-inline">\mathrm{Ad}(Y) \neq 0</code>, and that no such charge is in it. This reading is a guide, and nothing below uses it. The condition is asked of each fundamental strand and not of the whole aether. A universe may contain a line, an object <code class="language-math math-inline">L</code> with <code class="language-math math-inline">L \otimes L^* \cong \varnothing</code>, whose charge every other object leaves unchanged. A line is not a fundamental strand, and N1 does not exclude it.</p>
+<p><strong>What N1 rules out: the weight model.</strong> Give each of the two states <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> of <code class="language-math math-inline">V</code> a whole number, its weight: <code class="language-math math-inline">+1</code> for <code class="language-math math-inline">x</code> and <code class="language-math math-inline">-1</code> for <code class="language-math math-inline">y</code>. Allow only maps that keep the weight, and let two states pick up a power of <code class="language-math math-inline">q</code> when they cross. With a finite group for the aether this <a href="../../../../../en/meqou-foundations/#prop:weight-model">satisfies every axiom except N1</a>. There <code class="language-math math-inline">V</code> looks like one strand with two states, but it is two lines side by side. The map that is <code class="language-math math-inline">+1</code> on <code class="language-math math-inline">x</code> and <code class="language-math math-inline">-1</code> on <code class="language-math math-inline">y</code> keeps the weights, and its closed loop has the value <code class="language-math math-inline">1 - 1 = 0</code>. So it is a hidden charge. In <a href="../../../../../en/meqou-foundations/#thm:comodule-universe">quantum <code class="language-math math-inline">\mathrm{SU}(2)</code></a> the symmetry mixes the two states, the only endomorphisms of <code class="language-math math-inline">V</code> are scalars, and N1 holds.</p>
+<p><strong>Duals (W0).</strong> The duals <code class="language-math math-inline">W^{\vee}</code> come with an evaluation <code class="language-math math-inline">W \otimes W^{\vee} \to \emptystrand_R</code> and a coevaluation <code class="language-math math-inline">\emptystrand_R \to W^{\vee} \otimes W</code> satisfying the <a href="../../../../../en/meqou-foundations/#def:snake-identity">snake identities</a>. No other object can have a dual (<a href="../../../../../en/meqou-foundations/#prop:objects-with-duals">objects with duals</a>), so the Hopf--Haar object <code class="language-math math-inline">A_R</code> may have infinite rank.</p>
+<p><strong>The time of an antiparticle (W0).</strong> The rule <code class="language-math math-inline">T_{X^{\vee}} = (T_X)^{\vee}</code> says that one turn can be moved across the evaluation <code class="language-math math-inline">\mathrm{ev} \colon X \otimes X^{\vee} \to \emptystrand</code>. It does not matter whether the particle or the antiparticle makes it:</p>
+<pre><code class="language-math math-display">  \mathrm{ev} \circ (T_X \otimes \mathrm{id}_{X^{\vee}}) \;=\; \mathrm{ev} \circ (\mathrm{id}_X \otimes T_{X^{\vee}}) .</code></pre>
+<p>The axiom asks for this in <code class="language-math math-inline">\mathbf{C}</code>, where the strands and the aether live. Every pairing <code class="language-math math-inline">e \colon X \otimes Z \to \emptystrand</code> with an object <code class="language-math math-inline">X</code> that has a dual is <code class="language-math math-inline">\mathrm{ev} \circ (\mathrm{id}_X \otimes g)</code> for one map <code class="language-math math-inline">g \colon Z \to X^{\vee}</code>, and <code class="language-math math-inline">T</code> is natural. So a turn can be moved across every such pairing, and in the same way when <code class="language-math math-inline">X</code> stands on the right. In particular <code class="language-math math-inline">\int (Ta)\, b = \int a\, (Tb)</code> when <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> lie on strands of the aether that have antiparticles, and there <a href="../../../../../en/meqou-foundations/#prop:left-trace-equals-right-trace">a loop has one value</a>. In the literature a balanced category with duals and this rule is called a <em>ribbon</em> category <span class="cite" data-keys="reshetikhin-turaev1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/">Reshetikhin and Turaev 1990</a>]</span>. The rule does not follow from the <a href="../../../../../en/meqou-foundations/#rem:axiom-independence">axioms of a quantum universe</a>.</p>
+<p><strong>The integral and its pairing (W1).</strong> An integral is part of the axiom, since the <a href="../../../../../en/meqou-foundations/#rem:haar-integral-hypotheses">axioms of a quantum universe</a> do not provide one. Transcription is strong monoidal, so it carries <code class="language-math math-inline">\int</code> and <code class="language-math math-inline">\mu</code> to <code class="language-math math-inline">A_R</code>. The axiom says that the transcribed pairing <code class="language-math math-inline">\tau(\mathrm{ev}_A) \colon \tau(A) \otimes_R \tau(A) \to R</code>, <code class="language-math math-inline">(a, b) \mapsto \int_{A_R} ab</code>, has trivial left radical, <code class="language-math math-inline">\ker \tau(\mathrm{ev}_A)^{\flat} = 0</code>. On a finite truncation where <code class="language-math math-inline">\int ab</code> is perfect, the <a href="../../../../../en/meqou-foundations/#def:snake-identity">snake identities</a> give the self-dual Frobenius isomorphism <code class="language-math math-inline">A_{\le J} \xrightarrow{\sim} A_{\le J}^{\vee}</code>.</p>
+<p><strong>The volume form (W2).</strong> Write <code class="language-math math-inline">\epsilon \colon \Lambda^2 V \xrightarrow{\ \sim\ } \emptystrand_R</code> for the isomorphism; by strong monoidality <code class="language-math math-inline">\tau(\Lambda^2 V_{\mathrm f}) \cong \tau(\emptystrand) \cong R</code>. Every monoidal gauge automorphism <code class="language-math math-inline">g</code> preserves it, because <code class="language-math math-inline">\epsilon</code> is a morphism of <code class="language-math math-inline">\mathcal{D}_R</code>, so <code class="language-math math-inline">g</code> is natural along it, and <code class="language-math math-inline">g_{\emptystrand_R} = \mathrm{id}</code>:</p>
+<div class="fa-tex"><a id="eq:categorical-volume-constraint"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:categorical-volume-constraint}
+\begin{tikzcd}[row sep=2.5em, column sep=3em]
+  \Lambda^2 V \ar[r, &quot;\Lambda^2 g_V&quot;]
+              \ar[d, &quot;\epsilon&quot;', two heads]
+  &amp; \Lambda^2 V \ar[d, &quot;\epsilon&quot;, two heads]
+  \\
+  \varnothing_R \ar[r, &quot;g_{\varnothing_R} = \mathrm{id}&quot;']
+  &amp; \varnothing_R
+\end{tikzcd}
+\end{equation}</pre></details></div></div>
+<p>The scalar <code class="language-math math-inline">-s^{-1}</code> in W2 is one the balancing axiom allows: since <code class="language-math math-inline">\Lambda^2 V \cong \emptystrand_R</code> and <code class="language-math math-inline">T_{\emptystrand_R} = \mathrm{id}</code>, balancing forces <code class="language-math math-inline">s^2 c^2 = 1</code> for any braiding scalar <code class="language-math math-inline">c</code> on the quotient, and the antisymmetric choice is <code class="language-math math-inline">c = -s^{-1}</code>. The antisymmetry pin excludes the trivial choice <code class="language-math math-inline">V = \emptystrand_R</code>, <code class="language-math math-inline">\Lambda^2 V = \emptystrand_R \otimes \emptystrand_R</code>: there <code class="language-math math-inline">c = s = 1</code>, so <code class="language-math math-inline">\pi = -\pi</code>, which makes <code class="language-math math-inline">\pi</code> zero whenever <code class="language-math math-inline">2</code> is invertible in <code class="language-math math-inline">R</code>.</p>
+<p>A volume form in degree two gives <code class="language-math math-inline">\mathrm{SL}(2)</code>. In degree <code class="language-math math-inline">k</code> a crossing of two neighbours acts by <code class="language-math math-inline">c</code> with <code class="language-math math-inline">(-c)^{k-1}s = 1</code>. Balancing alone gives <code class="language-math math-inline">(c^{k-1}s)^k = 1</code>, and the axiom fixes the root of unity that this leaves open.</p>
+<p><strong>Chirality (W3).</strong> The braiding is invertible, so the condition says the same as <code class="language-math math-inline">\tau(\beta_{V_{\mathrm f},V_{\mathrm f}}) \neq \tau(\beta_{V_{\mathrm f},V_{\mathrm f}}^{-1})</code>: a crossing differs from its mirror image <span class="cite" data-keys="reshetikhin-turaev1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/">Reshetikhin and Turaev 1990</a>]</span>.</p>
+<p>Causal chirality descent is not an axiom here: it is condition (3) on <a href="../../../../../en/meqou-foundations/#def:quantum-universe-model">models of a quantum universe</a>, and a model of a quantum observable universe inherits it. It is needed because components that are disconnected at one stage and joined at a later one cannot be merged by the forward inclusions alone: a ring map from <code class="language-math math-inline">A_1 \times A_2</code> to a domain kills a factor (<a href="../../../../../en/meqou-foundations/#prop:component-chirality-gluing">component gluing</a>).</p>
+<p><strong>Canonical two-layer scalar readout.</strong> A model <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> of a quantum observable universe carries two canonical <code class="language-math math-inline">R</code>-valued scalar readouts determined by the layer in which an operator lives: on closed pre-transcription diagrams <code class="language-math math-inline">e \in \mathrm{End}_{\mathbf{C}}(\emptystrand)</code>, unit coherence and unit simplicity evaluate <code class="language-math math-inline">e</code> directly in <code class="language-math math-inline">R</code> via <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\emptystrand) \to \mathrm{End}_{\mathcal{D}_R}(\emptystrand_R) \xrightarrow{\sim} R</code>; on post-transcription module endomorphisms <code class="language-math math-inline">T \in \mathrm{End}_R(\tau(W))</code> of finite-rank free fibres <code class="language-math math-inline">\tau(W) \cong R^n</code>, the standard module trace <code class="language-math math-inline">\mathrm{tr}_R(T) \in R</code> supplies the unique normalized tracial linear functional.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/qou-axioms-notes.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/qou-axioms-notes.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:qou-axioms-notes</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Reading the axioms</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-observable-universe</li><li>papers/meqou-foundations/blocks/def-quantum-universe</li><li>papers/meqou-foundations/blocks/def-snake-identity</li><li>papers/meqou-foundations/blocks/def-fundamental-object</li><li>papers/meqou-foundations/blocks/prop-weight-model</li><li>papers/meqou-foundations/blocks/thm-comodule-universe</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-foundations/blocks/def-quantum-observable-universe</dd>
+<dt>cites</dt><dd><ul><li>references/reshetikhin-turaev1990</li><li>references/zhang1998</li><li>references/walton-wang2016</li><li>references/bichon2003</li><li>references/noether1918</li><li>references/noether1921</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum</li><li>observable</li><li>category-theory</li></ul></dd>
+<dt>text</dt><dd>qou-axioms-notes.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

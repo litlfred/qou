@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:beyond-by-relation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-beyond-by-relation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:beyond-by-relation",
+  "kind": "remark",
+  "title": "Beyond the Standard Model: which assumption changes",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strands-joined",
+    "papers/meqou-standard-model/blocks/prop-further-line",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-annexes/blocks/prop-one-more-strand-symmetry"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "cites": [
+    "references/georgi-glashow1974",
+    "references/pati-salam1974",
+    "references/fritzsch-minkowski1975",
+    "references/frampton-glashow1987",
+    "references/kobayashi-maskawa1973",
+    "references/artin-tate-vandenbergh1991"
+  ],
+  "tags": [
+    "assumptions",
+    "scope",
+    "beyond-standard-model"
+  ],
+  "text": "beyond-by-relation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-beyond-by-relation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:beyond-by-relation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-beyond-by-relation</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:beyond-by-relation">en/meqou-standard-model/#rem:beyond-by-relation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.9</span> <strong>Beyond the Standard Model: which assumption changes.</strong> The axioms S0 to S2 of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a> say which strands there are, that they are independent, and how many copies there are. They leave some coefficients free. Each theory in this table changes one or more of them. None is claimed to be true, and none is excluded by a proof: S0 excludes joined strands and further strands by assumption. The comparison with experiment is in Volume III.</p>
+<p><strong>Two strands become one.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>What replaces S0, mathematically</th>
+<th>Physics it predicts</th>
+<th>Status of the mathematics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mathrm{SU}(5)</code>, Georgi and Glashow <span class="cite" data-keys="georgi-glashow1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/georgi-glashow1974/">Georgi and Glashow 1974</a>]</span></td>
+<td>One strand <code class="language-math math-inline">Z</code> of degree <code class="language-math math-inline">5</code>. It takes the place of <code class="language-math math-inline">W</code>, <code class="language-math math-inline">V</code> and <code class="language-math math-inline">L</code>, and after breaking it becomes <code class="language-math math-inline">(W \otimes L^{x}) \oplus (V \otimes L^{y})</code>. Its volume form then gives <code class="language-math math-inline">3x + 2y = 0</code>.</td>
+<td><code class="language-math math-inline">12</code> force carriers that turn quarks into leptons, and so proton decay. One coupling at high energy, with <code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code>. Magnetic monopoles.</td>
+<td><a href="../../../../../en/meqou-standard-model/#prop:strands-joined">Proved</a>: <code class="language-math math-inline">Z</code> is not a sum of two strands while its crossing lasts. The rest is cited.</td>
+</tr>
+<tr>
+<td>Pati and Salam <span class="cite" data-keys="pati-salam1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pati-salam1974/">Pati and Salam 1974</a>]</span>, row F19</td>
+<td>One strand <code class="language-math math-inline">U</code> of degree <code class="language-math math-inline">4</code>, which becomes <code class="language-math math-inline">(W \otimes N) \oplus N'</code> for two lines with charges <code class="language-math math-inline">B - L = \tfrac13</code> and <code class="language-math math-inline">-1</code>, and a second strand <code class="language-math math-inline">V_R</code> of degree <code class="language-math math-inline">2</code>. Matter is <code class="language-math math-inline">(U \otimes V) \oplus (U^* \otimes V_R)</code>.</td>
+<td><code class="language-math math-inline">6</code> carriers that turn a quark into a lepton, for example in <code class="language-math math-inline">K_L \to \mu e</code>. A <code class="language-math math-inline">W_R</code> boson.</td>
+<td>The same proposition covers <code class="language-math math-inline">U</code>. <a href="../../../../../en/meqou-standard-model/#prop:further-line">The charges</a> are proved. The rest is cited.</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{SO}(10)</code> <span class="cite" data-keys="fritzsch-minkowski1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fritzsch-minkowski1975/">Fritzsch and Minkowski 1975</a>]</span></td>
+<td>One strand of rank <code class="language-math math-inline">10</code> with a pairing with itself, which becomes <code class="language-math math-inline">Z \oplus Z^*</code>. The sixteen matter states, the even part of <code class="language-math math-inline">\Lambda Z</code>, become one elementary strand, a half-spinor.</td>
+<td>Everything in the two rows above, and a right-handed neutrino as part of the same multiplet.</td>
+<td>Cited, for <code class="language-math math-inline">q = 1</code>. A strand of rank <code class="language-math math-inline">10</code> that is its own antistrand <a href="../../../../../en/meqou-foundations/index.html#prop:fundamental-strand-degree">is not a fundamental strand</a>, because the ring of its pairing grows exponentially. So this theory needs a weaker axiom N0 as well.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One more strand.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>What is added, mathematically</th>
+<th>Physics it predicts</th>
+<th>Status of the mathematics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left and right, row F6</td>
+<td>An independent strand <code class="language-math math-inline">V_R</code> of degree <code class="language-math math-inline">2</code>. The line then counts <code class="language-math math-inline">B - L</code>, and hypercharge is <code class="language-math math-inline">\tfrac12(j - 1) + \tfrac12(B - L)</code>. After breaking, <code class="language-math math-inline">V_R</code> becomes two lines.</td>
+<td>A <code class="language-math math-inline">W_R</code> boson, a second <code class="language-math math-inline">Z</code> boson, and heavy neutrinos.</td>
+<td><a href="../../../../../en/meqou-standard-model/#prop:further-line">The charges</a> are proved, and so is <a href="../../../../../en/meqou-standard-model/#prop:strands-joined">the change of the crossing</a> when <code class="language-math math-inline">V_R</code> breaks.</td>
+</tr>
+<tr>
+<td>Chiral colour <span class="cite" data-keys="frampton-glashow1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/frampton-glashow1987/">Frampton and Glashow 1987</a>]</span></td>
+<td>A second strand <code class="language-math math-inline">W'</code> of degree <code class="language-math math-inline">3</code>: the left-handed quarks carry <code class="language-math math-inline">W</code> and the right-handed quarks carry <code class="language-math math-inline">W'</code>. After breaking, <code class="language-math math-inline">W' = W</code>.</td>
+<td>Eight heavy partners of the gluons. New quarks as well, because each generation has two triplets of <code class="language-math math-inline">W</code> and their anomaly has to cancel.</td>
+<td>Cited. The count of two triplets is the level <code class="language-math math-inline">(1, 1)</code> of S1.</td>
+</tr>
+<tr>
+<td>A further line</td>
+<td>An independent line <code class="language-math math-inline">L'</code>. It is neutral on all matter, or it is without anomalies and then <a href="../../../../../en/meqou-standard-model/#prop:further-line">a combination of hypercharge and <code class="language-math math-inline">B - L</code></a>.</td>
+<td>A hidden photon in the first case, a <code class="language-math math-inline">Z'</code> boson in the second.</td>
+<td>Proved, for the same charges in every generation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The relations inside one strand change.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>What changes, mathematically</th>
+<th>Physics it predicts</th>
+<th>Status of the mathematics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elliptic colour</td>
+<td>The volume form of <code class="language-math math-inline">W</code> becomes the one of Sklyanin's algebra, with the relations <code class="language-math math-inline">a\,x_i x_{i+1} + b\,x_{i+1} x_i + c\,x_{i+2}^2 = 0</code>, indices modulo <code class="language-math math-inline">3</code> and <code class="language-math math-inline">c \neq 0</code> <span class="cite" data-keys="artin-tate-vandenbergh1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/artin-tate-vandenbergh1991/">Artin et al. 1991</a>]</span>. This breaks two clauses of S0: the crossing of <code class="language-math math-inline">W</code> has no longer two eigenvalues, and <code class="language-math math-inline">W</code> is not <a href="../../../../../en/meqou-foundations/index.html#def:elementary-strand">elementary</a>, because its full turn has order three. <code class="language-math math-inline">V</code> has too few letters for this.</td>
+<td>Two strands of different colours can become two of the third colour. The total number of colour strands is conserved, but the amount of each colour only modulo <code class="language-math math-inline">3</code>. Then no continuous symmetry protects eight massless gluons.</td>
+<td>Expected. That S0 excludes an elliptic <code class="language-math math-inline">W</code> is a consequence of its clause on two eigenvalues, over <code class="language-math math-inline">\mathbb C</code> and by hand. For generic <code class="language-math math-inline">a, b, c</code> the ring has the size of the polynomial ring in three letters <span class="cite" data-keys="artin-tate-vandenbergh1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/artin-tate-vandenbergh1991/">Artin et al. 1991</a>]</span>. The conservation modulo <code class="language-math math-inline">3</code> is read off the relations. One fixed crossing satisfies N0, N2, W2 and W3 of a <a href="../../../../../en/meqou-foundations/index.html#def:fundamental-object">fundamental strand</a> for generic <code class="language-math math-inline">a, b, c</code>, by a computer check and not by a proof. Whether it lies in a full <a href="../../../../../en/meqou-foundations/index.html#def:quantum-observable-universe">quantum observable universe</a> is open. The statement on the gluons is a physical reading.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Another number.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>What changes, mathematically</th>
+<th>Physics it predicts</th>
+<th>Status of the mathematics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A fourth generation</td>
+<td>The <code class="language-math math-inline">3</code> in S2 becomes <code class="language-math math-inline">4</code>. No relation changes. The phases of the mixing matrix, <code class="language-math math-inline">\tfrac12(n-1)(n-2)</code> for <code class="language-math math-inline">n</code> generations <span class="cite" data-keys="kobayashi-maskawa1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kobayashi-maskawa1973/">Kobayashi and Maskawa 1973</a>]</span>, go from <code class="language-math math-inline">1</code> to <code class="language-math math-inline">3</code>.</td>
+<td>Two more quarks and two more leptons.</td>
+<td>Each generation is free of anomalies <a href="../../../../../en/meqou-standard-model/#prop:sm-anomalies">by itself</a>, so any number is allowed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Only a coefficient.</strong> Here S0 to S2 stay as they are.</p>
+<table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>What is chosen, mathematically</th>
+<th>Physics it predicts</th>
+<th>Status of the mathematics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heavy neutrino mass, row F10</td>
+<td>A nonzero element of <code class="language-math math-inline">\mathrm{Hom}(\varnothing, \varnothing) = R</code> for the state at <code class="language-math math-inline">(0, 0)</code>, as <a href="../../../../../en/meqou-standard-model/#rem:beyond-standard-model">explained below</a>.</td>
+<td>Double beta decay without neutrinos.</td>
+<td>Follows from S1. The physics is cited.</td>
+</tr>
+<tr>
+<td>A second Higgs doublet</td>
+<td>Two copies of the doublet instead of one. Every mass term then has two coefficients.</td>
+<td>One charged and two more neutral scalar particles.</td>
+<td>Follows from <a href="../../../../../en/meqou-standard-model/#prop:sm-charge">the charges</a>. The physics is cited.</td>
+</tr>
+<tr>
+<td>Equal weights, row F8</td>
+<td>One rule for the norms of the colour and the weak charges, <a href="../../../../../en/meqou-annexes/index.html#prop:one-more-strand-symmetry">the exchange of a colour strand with a weak strand</a>.</td>
+<td><code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code> at the energy where the rule holds.</td>
+<td>Proved from the rule. The rule is not derived.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/beyond-by-relation.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-forces-and-charges/beyond-by-relation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:beyond-by-relation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Beyond the Standard Model: which assumption changes</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-strands-joined</li><li>papers/meqou-standard-model/blocks/prop-further-line</li><li>papers/meqou-foundations/blocks/prop-fundamental-strand-degree</li><li>papers/meqou-standard-model/blocks/prop-sm-anomalies</li><li>papers/meqou-standard-model/blocks/prop-sm-charge</li><li>papers/meqou-annexes/blocks/prop-one-more-strand-symmetry</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-standard-model</dd>
+<dt>cites</dt><dd><ul><li>references/georgi-glashow1974</li><li>references/pati-salam1974</li><li>references/fritzsch-minkowski1975</li><li>references/frampton-glashow1987</li><li>references/kobayashi-maskawa1973</li><li>references/artin-tate-vandenbergh1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>assumptions</li><li>scope</li><li>beyond-standard-model</li></ul></dd>
+<dt>text</dt><dd>beyond-by-relation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

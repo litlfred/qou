@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-light-nuclei-a2-a3-bond-generic-z-probe",
       "title": "Produce bond-generic-z.witness.json",
-      "description": "Run the computation `computations/probes/light_nuclei_a2_a3/bond_generic_z_probe.py`, which writes `computations/probes/light_nuclei_a2_a3/bond-generic-z.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/light-nuclei-a2-bond-tail.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/light_nuclei_a2_a3/bond_generic_z_probe.py`, which writes `computations/probes/light_nuclei_a2_a3/bond-generic-z.witness.json`. Wired from 1 content block(s): `folio/meqou-geometry-and-mass/mass-endomorphism/light-nuclei-a2-bond-tail.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

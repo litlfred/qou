@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:annulus-index-classification</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-annulus-index-classification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:annulus-index-classification",
+  "kind": "proof",
+  "title": "Proof of the classification by the orientation-annulus index",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-annulus-index-classification",
+    "papers/meqou-geometry-and-mass/blocks/def-orientation-annulus-index",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "text": "annulus-index-classification-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-annulus-index-classification/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:annulus-index-classification</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-annulus-index-classification</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:annulus-index-classification">en/meqou-geometry-and-mass/#prf:annulus-index-classification</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the classification by the orientation-annulus index.</strong> Three facts give the result. The twisted band shows that <code class="language-math math-inline">T(2,2k)</code> bounds an annulus when its two components run in opposite directions. The degree of the Conway polynomial shows that, when they run in the same direction, this happens only for <code class="language-math math-inline">k = 1</code>. And a link with an unknotted component that bounds an annulus is always some <code class="language-math math-inline">T(2,2k)</code>, because the annulus holds the second component close to the first one. All links are polygonal, and a surface is an embedded oriented triangulated surface whose oriented boundary is the link.</p>
+<p><strong>Step 1: opposite directions.</strong> The two strands of the closed braid <code class="language-math math-inline">\sigma^{2k}</code> are joined by a band that follows them around and makes one half twist at each crossing. The number of half twists is even, so the band is an annulus. Its oriented boundary runs along one strand forwards and along the other backwards. So this orientation of <code class="language-math math-inline">T(2,2k)</code> bounds an annulus, for each <code class="language-math math-inline">k \ge 1</code>.</p>
+<p><strong>Step 2: equal directions.</strong> Suppose a connected surface <code class="language-math math-inline">S</code> has the closed braid <code class="language-math math-inline">\sigma^{2k}</code> as its boundary, both strands running the same way. Then <a href="../../../../../en/meqou-foundations/index.html#prop:positive-braid-genus">the degree of the Conway polynomial is at most <code class="language-math math-inline">1 - \chi(S)</code></a>. For the closure of <code class="language-math math-inline">\sigma^{n}</code> the skein relation gives <code class="language-math math-inline">\nabla_{n+2} = z\,\nabla_{n+1} + \nabla_n</code> with <code class="language-math math-inline">\nabla_0 = 0</code> and <code class="language-math math-inline">\nabla_1 = 1</code>, so <code class="language-math math-inline">\nabla_{2k}</code> is monic of degree <code class="language-math math-inline">2k - 1</code>. Hence <code class="language-math math-inline">\chi(S) \le 2 - 2k</code>. An annulus has <code class="language-math math-inline">\chi = 0</code>, which leaves <code class="language-math math-inline">k = 1</code>. For <code class="language-math math-inline">k = 1</code> the two discs of the closed braid, joined by its two bands, form a connected surface with <code class="language-math math-inline">\chi = 0</code> and two boundary circles, which is an annulus. The mirror image changes nothing in either step.</p>
+<p><strong>Step 3: an annulus with an unknotted boundary circle.</strong> Let <code class="language-math math-inline">L = K_1 \cup K_2</code>, in some orientation, bound an annulus <code class="language-math math-inline">A</code>, and let <code class="language-math math-inline">K_1</code> be unknotted.</p>
+<p><em>Make <code class="language-math math-inline">K_1</code> a triangle.</em> An isotopy of <code class="language-math math-inline">K_1</code> to a triangle can be extended to the surface, one triangle move at a time, so one may assume that <code class="language-math math-inline">K_1</code> is a plane triangle. Near a corner the annulus may still wind around <code class="language-math math-inline">K_1</code>. Folding space along planes removes this: afterwards, at each corner, some plane that separates the two sides at this corner meets the nearby part of <code class="language-math math-inline">A</code> in a single ray.</p>
+<p><em>Bring <code class="language-math math-inline">K_2</code> close to <code class="language-math math-inline">K_1</code>.</em> The annulus is a union of triangles with <code class="language-math math-inline">\chi = 0</code>. Removing triangles from the side of <code class="language-math math-inline">K_2</code>, one at a time, moves <code class="language-math math-inline">K_2</code> by an isotopy across the removed triangle, and it never crosses <code class="language-math math-inline">K_1</code>. The count of vertices, edges and triangles shows that this can go on until only the triangles that touch <code class="language-math math-inline">K_1</code> are left. Now <code class="language-math math-inline">K_2</code> lies in a thin collar of <code class="language-math math-inline">K_1</code>, and it runs once along <code class="language-math math-inline">K_1</code>, side by side with it.</p>
+<p><em>Read off a braid.</em> Along each side of the triangle the collar can be straightened, so that <code class="language-math math-inline">K_2</code> always moves forward with respect to the axis through the centre of the triangle <code class="language-math math-inline">K_1</code>; at the corners the separating planes of the first step keep it moving forward. If <code class="language-math math-inline">K_2</code> has the opposite direction, reverse it, which only changes the orientation of <code class="language-math math-inline">L</code>. Each half-plane bounded by the axis is now crossed once by <code class="language-math math-inline">K_1</code> and once by <code class="language-math math-inline">K_2</code>. So <code class="language-math math-inline">L</code>, in this orientation, is a closed braid with two strands.</p>
+<p><em>Two strands leave no choice.</em> The group <code class="language-math math-inline">B_2</code> is infinite cyclic, so the braid is <code class="language-math math-inline">\sigma^{n}</code> for an integer <code class="language-math math-inline">n</code>. If <code class="language-math math-inline">n</code> is odd, the closure is a knot, but <code class="language-math math-inline">L</code> has two components. So <code class="language-math math-inline">n = \pm 2k</code>. If <code class="language-math math-inline">n = 0</code>, the closure consists of two circles that a plane separates, and <code class="language-math math-inline">L</code> would be split. Therefore <code class="language-math math-inline">L = T(2,2k)</code> with <code class="language-math math-inline">k \ge 1</code>.</p>
+<p><strong>Conclusion.</strong> If <code class="language-math math-inline">L = T(2,2k)</code>, then exactly one of its two relative orientations has equal directions, and the other one has opposite directions. By Steps 1 and 2 both bound an annulus for <code class="language-math math-inline">k = 1</code>, and only the second one does for <code class="language-math math-inline">k \ge 2</code>. So the index is <code class="language-math math-inline">0</code> or <code class="language-math math-inline">1</code>. If <code class="language-math math-inline">L</code> is no <code class="language-math math-inline">T(2,2k)</code>, then by Step 3 no orientation bounds an annulus, and the index is <code class="language-math math-inline">2</code>. The three cases exclude each other because their indices differ.</p>
+<p><strong>Three-strand braids.</strong> The components of a closed braid are the cycles of its permutation. A permutation of three points with two cycles is a transposition. It fixes one point, and the length of the braid is odd. The strand at the fixed point goes around the axis once, so its closure is unknotted.</p>
+<p><strong>The three values.</strong> The Hopf link and <code class="language-math math-inline">T(2,4)</code> are closures of three-strand braids: add a third strand to <code class="language-math math-inline">\sigma_1^{2k}</code> by the letter <code class="language-math math-inline">\sigma_2</code>. They have index <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>. For the Whitehead link <code class="language-math math-inline">W</code>, the closure of <code class="language-math math-inline">\sigma_1^2\sigma_2^{-1}\sigma_1\sigma_2^{-1}</code>, change one letter of <code class="language-math math-inline">\sigma_1^2</code> to its inverse: the closure becomes the Hopf link with <code class="language-math math-inline">\nabla = -z</code>. Leave the letter out: it becomes the figure-eight knot with <code class="language-math math-inline">\nabla = 1 - z^2</code>. So <code class="language-math math-inline">\nabla_W = -z + z\,(1 - z^2) = -z^3</code>.</p>
+<p>Suppose that some orientation of <code class="language-math math-inline">W</code> bounds an annulus. By Step 3, <code class="language-math math-inline">W</code> is some <code class="language-math math-inline">T(2,2k)</code> or the split link with <code class="language-math math-inline">k = 0</code>, up to the orientation of its components. If the given orientation of <code class="language-math math-inline">W</code> has the two strands running in opposite directions, then <code class="language-math math-inline">W</code> itself bounds an annulus by Step 1, whose band also exists for <code class="language-math math-inline">k = 0</code>, and by the bound of Step 2 the degree of <code class="language-math math-inline">\nabla_W</code> is at most <code class="language-math math-inline">1</code>, which is false. If they run in the same direction, then <code class="language-math math-inline">\nabla_W</code> is <code class="language-math math-inline">\nabla_{2k}(z)</code> or <code class="language-math math-inline">\nabla_{2k}(-z)</code>. The recursion of Step 2 shows that the coefficient of <code class="language-math math-inline">z</code> in <code class="language-math math-inline">\nabla_{2k}</code> is <code class="language-math math-inline">k</code>, the linking number. In <code class="language-math math-inline">\nabla_W</code> this coefficient is <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">k = 0</code> and <code class="language-math math-inline">\nabla_W = 0</code>, which is false as well. Hence <code class="language-math math-inline">W</code> has index <code class="language-math math-inline">2</code>.</p>
+<p>None of the three links is split, because a split link has <code class="language-math math-inline">\nabla = 0</code>. To see this, look at a split link along a direction parallel to the plane that separates it. Its diagram has two parts without a common crossing. The Conway polynomial is, up to a power of <code class="language-math math-inline">q</code>, the determinant of the equations for the colours of the strands, where one strand has the colour <code class="language-math math-inline">0</code> and <code class="language-math math-inline">z = q - q^{-1}</code>. The colouring that is <code class="language-math math-inline">0</code> on the part with this strand and <code class="language-math math-inline">1</code> on the other part satisfies all equations, so the determinant is <code class="language-math math-inline">0</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/annulus-index-classification-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/annulus-index-classification-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:annulus-index-classification</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the classification by the orientation-annulus index</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-annulus-index-classification</li><li>papers/meqou-geometry-and-mass/blocks/def-orientation-annulus-index</li><li>papers/meqou-foundations/blocks/prop-positive-braid-genus</li></ul></dd>
+<dt>text</dt><dd>annulus-index-classification-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

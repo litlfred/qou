@@ -40,19 +40,19 @@
    "files": 4,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/introduction",
+     "path": "folio/meqou-foundations/introduction",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/introduction"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/introduction"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
+     "path": "folio/meqou-annexes/appendix-formalisation-notes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-formalisation-notes"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-annexes/appendix-formalisation-notes"
     },
     {
-     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "path": "folio/meqou-geometry-and-mass/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/fluid-dynamics"
     }
    ]
   }

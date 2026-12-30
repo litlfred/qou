@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:sm-constituents-complete</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-sm-constituents-complete",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-constituents-complete",
+  "kind": "proof",
+  "title": "Proof that the list of constituents is complete",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/prop-phase-or-force",
+    "papers/meqou-foundations/blocks/prop-sector-independence",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-foundations/blocks/prop-elementary-strand-force",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Axioms.complete",
+  "leanVerified": true,
+  "text": "sm-constituents-complete-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-sm-constituents-complete/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:sm-constituents-complete</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-sm-constituents-complete</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:sm-constituents-complete">en/meqou-standard-model/#prf:sm-constituents-complete</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>that the list of constituents is complete.</strong> The idea is that the crossing sorts the strands. A long product of <code class="language-math math-inline">L</code>, <code class="language-math math-inline">V</code>, <code class="language-math math-inline">W</code> and their duals can be reordered until all the <code class="language-math math-inline">L</code> stand together, then all the <code class="language-math math-inline">V</code>, then all the <code class="language-math math-inline">W</code>. After that each sector can be studied alone, and in each sector the determinant stops the ladder.</p>
+<p><em>Item 1.</em> Call an object <em>spread</em> when it is a direct summand of a finite sum of products <code class="language-math math-inline">A \otimes B \otimes E</code> as in the statement. The empty strand <code class="language-math math-inline">\emptystrand</code>, the strands and their duals are spread, because two of the three factors may be <code class="language-math math-inline">\emptystrand</code>. A summand of a finite sum of spread objects is spread. For a tensor product, the braiding moves the middle factors past each other,</p>
+<pre><code class="language-math math-display">  (A \otimes B \otimes E) \otimes (A' \otimes B' \otimes E') \;\cong\; (A \otimes A') \otimes (B \otimes B') \otimes (E \otimes E'),</code></pre>
+<p>and each bracket on the right lies in its own sector. The tensor product distributes over sums, so the product of two spread objects is spread. Everything built from the strands is reached by these steps. For the second claim, the objects transparent to a fixed <code class="language-math math-inline">Z</code> contain <code class="language-math math-inline">\emptystrand</code> and are closed under duals, tensor products and summands, as in <a href="../../../../../en/meqou-foundations/index.html#prop:sector-independence">the proof for a single sector</a>. If they contain <code class="language-math math-inline">L</code>, <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code>, they contain all that is built from them.</p>
+<p><em>Item 2.</em> The strands <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are elementary and have volume forms, so <a href="../../../../../en/meqou-foundations/index.html#prop:elementary-strand-force">they exert a force on themselves</a>, and by the same proposition no power of the elementary line <code class="language-math math-inline">L</code> is <code class="language-math math-inline">\emptystrand</code>. The three strands are independent, <code class="language-math math-inline">L</code> of <code class="language-math math-inline">V</code>, and <code class="language-math math-inline">L</code> with <code class="language-math math-inline">V</code> of <code class="language-math math-inline">W</code>, and <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> have only scalar endomorphisms, so <a href="../../../../../en/meqou-foundations/index.html#prop:independent-strands-meet">between the sectors there is only a phase</a>, and <a href="../../../../../en/meqou-foundations/index.html#prop:phase-or-force">a phase is no force</a>. The charges are those of <a href="../../../../../en/meqou-standard-model/#prop:sm-charge">the proposition on charge</a>: by S1 the odd half of the grid is the antiparticles of the even half, and <code class="language-math math-inline">k \neq 0</code> because <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> are not both zero.</p>
+<p><em>Item 3.</em> The volume forms of <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are their top exterior powers. So, by the definition of degree, every antisymmetric morphism on <code class="language-math math-inline">V^{\otimes 3}</code> and on <code class="language-math math-inline">W^{\otimes 4}</code> is zero. Bending one factor to the target turns an antisymmetric morphism on one more factor into one on these, so it is zero as well, and so on for every higher level.</p>
+<p><em>Items 4 to 6</em> are finite checks. There are twelve positions. The sum <code class="language-math math-inline">i + j</code> is even at the six listed, with <code class="language-math math-inline">1 + 1 + 6 + 3 + 3 + 2 = 16</code> states and hypercharges <code class="language-math math-inline">0, 1, \tfrac16, -\tfrac23, \tfrac13, -\tfrac12</code>, all different. The sum <code class="language-math math-inline">(3 - i) + (2 - j) = 5 - (i + j)</code> has the opposite parity, and <code class="language-math math-inline">-\tfrac{3-i}{3} + \tfrac{2-j}{2} = \tfrac{i}{3} - \tfrac{j}{2}</code>. For the masses, the doublets have <code class="language-math math-inline">i = 1</code> and <code class="language-math math-inline">i = 3</code>. The partner of <code class="language-math math-inline">i = 1</code> needs <code class="language-math math-inline">i' = 2</code>, and the partner of <code class="language-math math-inline">i = 3</code> needs <code class="language-math math-inline">i' = 0</code>, since <code class="language-math math-inline">i' = 3</code> occurs in matter only with a doublet. In both cases <code class="language-math math-inline">j'</code> is <code class="language-math math-inline">0</code> or <code class="language-math math-inline">2</code>. The four sums of hypercharges are <code class="language-math math-inline">\tfrac16 - \tfrac23 = -\tfrac12</code>, <code class="language-math math-inline">\tfrac16 + \tfrac13 = \tfrac12</code>, <code class="language-math math-inline">-\tfrac12 + 0 = -\tfrac12</code> and <code class="language-math math-inline">-\tfrac12 + 1 = \tfrac12</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/sm-constituents-complete-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/sm-constituents-complete-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:sm-constituents-complete</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the list of constituents is complete</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-sm-constituents-complete</li><li>papers/meqou-foundations/blocks/prop-phase-or-force</li><li>papers/meqou-foundations/blocks/prop-sector-independence</li><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-sm-charge</li><li>papers/meqou-foundations/blocks/prop-elementary-strand-force</li><li>papers/meqou-foundations/blocks/prop-independent-strands-meet</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.Axioms.complete</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>sm-constituents-complete-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
