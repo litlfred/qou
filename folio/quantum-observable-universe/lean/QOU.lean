@@ -6064,6 +6064,7 @@ import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
 import QOU.Nuclear.WeightSpaceWordIsospin
+import QOU.Nuclear.WhiteDwarfChandrasekharVirialInstabilityBridge
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.WignerContactLaneCoefficient
 import QOU.Nuclear.WignerContentOrdering
