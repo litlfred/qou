@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T12:23:08Z",
- "generatedBy": "preview-index.yml run 52748942915",
+ "generatedAt": "2026-12-30T12:26:07Z",
+ "generatedBy": "preview-index.yml run 52749360082",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 21741,
+   "title": "scripts,scorecard: fix post-#21664 /en/lean/ dead link, meqou-* generator paths, and 3 db095685eb1 witness stamps",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "df05c7d363e7683efa0bfc54fa76774f6b1b20b9",
+   "branch": "claude/post-split-site-and-scorecard-generator-2026-12-30",
+   "updatedAt": "2026-12-30T12:23:45Z",
+   "createdAt": "2026-12-30T12:23:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
   {
    "number": 21740,
    "title": "chore(qa): retire 137 orphaned block-qa attestation stores to fsh-guts and relocate sdp-weak-duality-proof (qou-vstf)",
@@ -754,23 +771,6 @@
    }
   },
   {
-   "number": 21709,
-   "title": "chore(qa): post-#21664 meqou-* audit scopes, 3 retired orphaned attestation stores, and 5 cold QA reviews (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a2b06defe881065d506ea7a86a4372ac4008fcb6",
-   "branch": "claude/post-meqou-split-audit-and-qa-hygiene-2026-12-30",
-   "updatedAt": "2026-12-30T04:37:10Z",
-   "createdAt": "2026-12-30T04:37:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21654,
    "title": "Drain SCRIPT_MISSING 8->0, lock in saddle-exactness drains, and clear fmin false-fits (qou-7aum, qou-sdx0)",
    "stage": "merge",
@@ -969,23 +969,6 @@
    }
   },
   {
-   "number": 21658,
-   "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cea0ec05262eaea8b15e2e0bee2aaa28837c4d5f",
-   "branch": "claude/stabilize-f29-and-ratchet-shrinks-2026-12-29",
-   "updatedAt": "2026-12-30T04:08:42Z",
-   "createdAt": "2026-12-30T00:16:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
    "number": 21647,
    "title": "qa(sm3f): independent cold reviews of prop:sm-pair-terms and prop:sm-constituents-complete",
    "stage": "merge",
@@ -1049,23 +1032,6 @@
    }
   },
   {
-   "number": 21701,
-   "title": "lean(sm3f): prove 3 letters from degree 3 under N0+N2 and add S0/S2 clauses to StandardModel.Axioms",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1717082e6f8769ac21523cb812ad352177d77711",
-   "branch": "claude/sm3f-degree3-letters-axioms-2026-12-30",
-   "updatedAt": "2026-12-30T02:55:37Z",
-   "createdAt": "2026-12-30T02:55:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
-  },
-  {
    "number": 21699,
    "title": "chore(computations): Wave-5 zero-drift precision/cwd fixes & short-decimal-padding shrink (qou-rlqb)",
    "stage": "merge",
@@ -1097,40 +1063,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21696,
-   "title": "scripts(qou-ghia): fix .{u} universe-param indexing, MathlibContrib ref check, and primed lean.ref regex",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9b220da7cd674d39161fa0f46749e62d59fa801b",
-   "branch": "claude/ghia-fix-lean-ref-universe-prime-scripts-2026-12-30",
-   "updatedAt": "2026-12-30T02:27:47Z",
-   "createdAt": "2026-12-30T02:27:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
-   "number": 21692,
-   "title": "scripts(lean): support Lean v4.35.0 .olean.server/.private/.ir/.ir.sig in overlay and cache helpers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fc6468e30cfb28e4a6bf5975435d0a192deace39",
-   "branch": "claude/stabilize-lean-overlay-v435-olean-server-2026-12-30",
-   "updatedAt": "2026-12-30T02:03:29Z",
-   "createdAt": "2026-12-30T02:03:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d"
    }
   },
   {
