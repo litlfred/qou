@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T17:04:19Z
+updated_at: 2026-12-30T05:09:35Z
 parent: qou-5vkl
 ---
 
@@ -76,3 +76,11 @@ Not touched, and why: never-raises-dps on he4_dropped_row_probe and the dps-15 p
 
 ## 2026-12-29 slice 4 (PR 21530, branch claude/rlqb-docstring-labels-2026-12-29)
 Measured on main fad554921d. Cleared: docstring labels 12 -> 0 (retired-label record §F), mpf json encoder 15 -> 0, q0 refill 4 -> 0 (lamb stages independent; qanalog-of-twelve muon, asserted equal to the canonical pin; stage 3 re-run pending). Left: raw-float64 5 (eig_bound_max is a numpy float64 bound in deformed_oscillator_dn2.eig_bound; fix at producer), scriptFile 1 (markov-trace-two-row-tower names a --out-only probe; see qou-7aum). np_polarizability probe fails pre-existing (KeyError alpha_EM_FormB_85dps).
+
+### checkpoint: 2026-12-30T05:09:35Z — Swarm `qou-sw29` Worker S1 Wave 1–6 Zero-Drift Ready Stack (`#21645`, `#21654`, `#21663`, `#21673`, `#21699`, `#21713`)
+
+- **Wave 1 (`#21645` @ `52ce122c0e7c`) & Wave 2 (`#21654` @ `bab8c169b627`):** Cleared `witness_provenance_audit.py` (`NOT_A_PRODUCER: 1 -> 0`, `SCRIPT_MISSING: 8 -> 0`), shrank `provenance-missing-baseline.json` (`682 -> 645`) and `q0-undeclared-producers-baseline.json` (`2 -> 1`), and shrank `saddle-exactness-baseline.json` to `0` across all 3 scopes.
+- **Wave 3 (`#21663` @ `a531ff3efd6d`) & Wave 4 (`#21673` @ `2774e07b1c15`):** Stamped top-level `q0Anchor: "proton"` + `q0Value` on 10 disjoint witnesses (`q0-anchor-missing-baseline.json` `976 -> 793`), shrank `nonexact-compute-baseline.json` (`-1`) and `measured-input-baseline.json` (`270 -> 265` files, `2,071 -> 1,969` findings), and drained the post-hoc PDG `MIX` regression in `n20_f5_koszul_totality_and_weinberg_period_probe.py` (`3 -> 2`, `0` numerical drift).
+- **Wave 5 (`#21699` @ `dbe8ec78ffa6`):** Turned blocking Gate 16 (`q0_value_drift_audit.py --strict`) GREEN (`STALE: 0`, `rc=0`), fixed `overlong_float_literal_audit.py --strict` `TypeError` and drained all `4` live overlong binary64 literals across `8,526` files (`0` live hits, `rc=0`), stamped `strand-recoil-ruled-unit.witness.json` (`-1 NEW` on `q0_anchor_ratchet`), rooted 14 CWD-relative witness writers in `Path(__file__).resolve().parent` (`20 -> 6`), and shrank `short-decimal-padding-baseline.json` (`14 -> 4` witnesses, `27 -> 11` fields).
+- **Wave 6 (`#21713` @ `73e9566ba9c4`, post-`#21664` 5-vol tree):** Stamped `heavy-second-term-literature.witness.json` (`-1 NEW` on `q0_anchor_ratchet`, `0` numerical drift), rooted all 3 remaining non-`ACCURACY.md` CWD-relative witness writers (`helium_breit_pauli/expvals.py`, `helium_hylleraas/{hylleraas,certify}.py` — `0` non-scorecard CWD-relative writers remain once `#21699` + `#21713` merge), fixed `scripts/mirror-drift-audit.py` to scan `folio/meqou-*` after `#21664` and shrank `mirror-drift-baseline.json` (`live: 55 -> 29`, `live_drifted: 6 -> 0`), shrank `vacuous-prop-carrier-baseline.json` (`15 -> 1`), and lowered `scripts/lint-baseline.json` (`lean-axiom: 45 -> 1`, `lean-bp:QOU: 933 -> 839`, `references-bib: 0`).
+- **Remaining after `#21530` + Wave 1–6 stack merge:** `never_raises_dps` `5 NEW` (`dps=15 -> 60` moves published witness digits), `codata_truncation` `2 NEW` (`fine_structure_bound/{a4star,q0_numbers}.py`, tied to preregistered 11-digit `q0-rules.md`), `witness_value_copy` `2 NEW` (CODATA eV constants in `#21663`'s 2 scripts), and cold `>25 min` FLINT probes `strand_harmonic_zpe_probe.py` / `strand_recoil_site_spread_probe.py`.
