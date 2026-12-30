@@ -24,7 +24,6 @@ zero floating-point literals, zero root-finding, zero quadrature, zero fitted pa
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
@@ -296,11 +295,11 @@ def main() -> None:
             all(int(d) == int(n) + 1 for d in dmap) for n, dmap in bideg.items()
         )
         assert all_on_diagonal
-        koszul_betti = [math.comb(r, k) for k in range(r + 1)]
+        koszul_betti = [int(sp.binomial(r, k)) for k in range(r + 1)]
         anick_counts = [1] + [len(chains_q[n]) for n in range(r)]
         assert anick_counts == koszul_betti
         hilb_counts = normal_word_hilbert_counts(alpha, obs_q, max_deg=6)
-        expected_hilb = [math.comb(d + r - 1, r - 1) for d in range(7)]
+        expected_hilb = [int(sp.binomial(d + r - 1, r - 1)) for d in range(7)]
         assert hilb_counts == expected_hilb
         regime1[label] = {
             "rank": r,
@@ -335,7 +334,7 @@ def main() -> None:
         regime2_nc[f"NC_{n}"] = {
             "n": n,
             "top_coxeter_length": n * (n - 1) // 2,
-            "factorial_dim": math.factorial(n),
+            "factorial_dim": int(sp.factorial(n)),
             "obstruction_count": len(obs),
             "obstructions_by_degree": {
                 str(deg): sum(1 for w in obs if len(w) == deg)
@@ -460,7 +459,14 @@ def main() -> None:
         tolerance=0,
         source="Exact SymPy verification over Z[delta,c,b,bp] on lambda=(2,1)",
     )
-    out_path = wb.save()
+    out_path = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "exact integer and SymPy polynomial Anick-Koszul and Nil-Coxeter combinatorics; never reads q0"
+            ),
+        }
+    )
     print(f"Wrote exact witness: {out_path}")
 
 
