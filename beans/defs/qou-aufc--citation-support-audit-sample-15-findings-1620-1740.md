@@ -32,3 +32,6 @@ Disjoint CSL-JSON metadata defects discovered across Samples 14 & 15 (`23` files
 
 - [ ] `folio/meqou-standard-model/mass-archimedean-realisation/hecke-monodromy-step-two.md:12` drops `drinfeld1985` from `\cite{kohno1987,drinfeld1985,drinfeld1990}` -> `\cite{kohno1987,drinfeld1990}`.
 - [ ] Public `library/` directory pointers on `woronowicz1987-twisted-su2.json` and `gangl2016-weight4.json` are reconciled with the referenced-source manifest.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

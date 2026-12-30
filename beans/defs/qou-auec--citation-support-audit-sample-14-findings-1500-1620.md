@@ -40,3 +40,6 @@ Disjoint CSL-JSON metadata defects discovered in Samples 14 & 15 (`23` files, in
 
 - [ ] `nuclear-regimes-shadow-price-kinks-prior-art.md:7` credits L.-S. Shiao alongside L. A. Bokut and distinguishes $q = 1$ Coxeter vs $H_n(q)$ GS reduction.
 - [ ] Duplicate pair `garoufalidis-zagier2021` / `garoufalidis-zagier-2024` is consolidated via `scripts/retire-to-fsh-guts.sh`, and `lipkin-nogami-shared-core-qbeta-qalpha-comparison.md:5` co-cites Fermi/Dirac/Scott alongside `thomas1927-tf`.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

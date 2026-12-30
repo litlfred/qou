@@ -32,3 +32,6 @@ Cold primary-source round-trip citation audit **Sample 32 (`[3663:3783]` of `4,7
 
 ## Done When
 - [ ] `w-boson-mass-discrepancy-table1-data.md:3` updated from `CODATA \cite{codata2022} $m_\mu/m_e$` to `CODATA \cite{codata2022} $m_p/m_e$`.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

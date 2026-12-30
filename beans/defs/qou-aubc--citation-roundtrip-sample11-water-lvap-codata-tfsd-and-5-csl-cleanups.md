@@ -44,3 +44,6 @@ All 5 disjoint CSL-JSON cleanups surfaced in Sample 11 (plus `borsanyi-et-al-201
 - Ready PR `#21730` merges (closing the 5 CSL-JSON metadata items);
 - `scripts/generate-accuracy-scorecard.py` and regenerated `accuracy-dashboard.md:32` cite IAPWS-95 (`wagner-pruss2002`) rather than `codata2022` for water's $40.66\;\mathrm{kJ/mol}$ enthalpy of vaporization (tracked with `qou-au8c` Item 3);
 - `coupled-qou-beyond-sm-predictive-system.md:18` includes `schwinger1981` (and/or Dirac 1930) alongside `thomas1927-tf,scott1952`.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

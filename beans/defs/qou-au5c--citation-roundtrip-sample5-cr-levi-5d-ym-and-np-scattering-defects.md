@@ -55,3 +55,6 @@ Cold round-trip citation verification Sample 5 (`[420:540]` of `4,709` external 
 - `self-dual-curvature.md:3-5` states the Bogomolny identity accurately ($\int (\lVert F_A^+ \rVert^2 - \lVert F_A^- \rVert^2)$, plus the $5\mathrm{D}$ basic/transverse contact-instanton hypothesis and literature citation);
 - `accuracy-dashboard.md:37` and `miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md:7` cite the empirical $np$ scattering-length source alongside `\cite{pdg2024}` for proton polarizabilities;
 - `rho-k-graded-expansion-accuracy.md:15` clarifies legacy muon-anchored table wording vs `CAL-1/2/3`, and `murakami2004a.json`, `morita2011.json`, `morita2012.json` carry `"issued"` and normalized casing (**`murakami2004a.json`, `morita2011.json`, and `morita2012.json` queued with Crossref publisher metadata in Ready PR [`litlfred/qou#21711`](https://github.com/litlfred/qou/pull/21711) @ `bd4543ac254b`**).
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

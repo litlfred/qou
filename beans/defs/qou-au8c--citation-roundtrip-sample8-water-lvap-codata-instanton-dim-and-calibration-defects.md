@@ -48,3 +48,6 @@ Cold round-trip citation verification Sample 8 (`[780:900]` of `4,706` external 
 - `instanton.md:1` states the $\dim_{\mathbb{R}} H = 4$ ($5\mathrm{D}$ contact/CR) dimension hypothesis for $F_A|_H = *_H F_A|_H$ (with owner card if prose scope is narrowed, per `ask-owner-before-changing.md`);
 - `recomputed-low-isotope-mass-table.md:22` distinguishes $m_n$ (fourth unpermitted input) from $\mathrm{Cal}_q$-pinned $m_p/m_e$;
 - `intro-model-and-measurement.md:6` cites `\cite{pdg2024}` and `heat-step-and-reflection-form-scope.md:3` cites Hughes (1980/1981) and Nielsen (1981).
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

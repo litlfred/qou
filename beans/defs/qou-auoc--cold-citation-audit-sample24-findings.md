@@ -37,3 +37,6 @@ Cold primary-source round-trip citation audit **Sample 24 (`[2700:2820]` of `4,7
 
 - [ ] `folio/meqou-foundations/arithmetic/motivic-cocenter-bridge.md:14` repointed from `[Ch. 2, Summary]` to `[Ch. 3, Summary]` with accurate $g=1$ scope.
 - [ ] `folio/meqou-standard-model/mass-archimedean-realisation/one-loop-prefactor-provenance-context.md:13` updated to cite `Thms. 1.3--1.4, Prop. 1.7` (noting Epstein–Penner refinement / open Questions 1.5–1.6) and `[Rem. 1.10, §5.4]`.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

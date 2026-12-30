@@ -39,3 +39,6 @@ Cold primary-source round-trip citation audit **Sample 29 (`[3303:3423]` of `4,7
 ## Done When
 - [ ] `q-local-system-remark.md:1` page locator updated from `p.~204` to `§30, Thm.~30.4, pp.~229--230`.
 - [ ] `nuclear-regimes-shadow-price-kinks-prior-art.md:7` author names corrected to `Leonid A. Bokut and L.-S. Shiao` and `Seok-Jin Kang, In-Sok Lee, Kyu-Hwan Lee, and Hyekyung Oh` (and duplicate `\;\text{s}\;\mathrm{s}` cleaned at `two-stage-weinberg-chiral-threshold-conjecture.md:4`).
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

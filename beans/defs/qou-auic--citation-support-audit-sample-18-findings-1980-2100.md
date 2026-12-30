@@ -35,3 +35,6 @@ Disjoint CSL-JSON metadata defects discovered across Samples 18 & 19 (`24` files
 
 - [ ] `folio/meqou-standard-model/knots-particles-confinement/knotted-particles-history.md:46` corrects `Joel Avrin` -> `Jack S. Avrin`.
 - [ ] Public `library/` directory pointers on `ram1997.json`, `garbaczewski-kondrat-olkiewicz1997.json`, and `le-murakami1996.json` are reconciled with the referenced-source manifest.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

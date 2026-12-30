@@ -48,3 +48,6 @@ Cold round-trip citation verification Sample 6 (`[540:660]` of `4,706` external 
 - `hadron-half-life-fermi.md:34` aligns $q_0$ with the `CAL-1/2/3` proton calibration and states $-0.155\%$ for $\alpha^{-1} = q[9]_q[10]_q$ (or $+0.156\%$ for $\alpha$);
 - `chiral-relations-leave-pion-decay-constant-free.md:16` and `fcc-discrete-poisson-coulomb.md:3` replace raw parenthetical citations with registered `\cite{...}` keys (including primary Goldberger–Treiman 1958 and Witten / Veneziano 1979 keys);
 - Ready PR [`#21711`](https://github.com/litlfred/qou/pull/21711) (`zhang1998.json`, `nogga2003.json`, `crampe-poulain-dandecy2020.json`, `sniady2006asymptotics.json`) merges onto `main`.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

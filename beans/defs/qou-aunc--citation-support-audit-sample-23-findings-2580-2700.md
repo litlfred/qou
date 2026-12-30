@@ -31,3 +31,6 @@ Cold round-trip primary-source audit of `qou-au9r` **Sample 23 (`[2580:2700]`)**
 ## Done when
 
 - [ ] `folio/meqou-empirics/observations/alpha-decay-gamow-tunneling.md:44` cites `\cite{haxel-jensen-suess1949}` alongside `\cite{mayer1949}` under an owner-approved content card.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

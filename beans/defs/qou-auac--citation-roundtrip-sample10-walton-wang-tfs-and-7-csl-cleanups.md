@@ -51,3 +51,6 @@ All 7 disjoint CSL-JSON cleanups surfaced in Sample 10 are packaged and verified
 - `qou-axioms-notes.md:7` separates the $n = 2$ Artin–Schelter regular case (`zhang1998`) from the $n \ge 3$ non-Noetherian global-dimension-2 case (`walton-wang2016`, tracked with `qou-au2c` Item 1);
 - `isobaric-qbeta-wigner-tfs-conjecture.md:3` (and `lipkin-nogami-shared-core-qbeta-qalpha-comparison.md:5`) cite `scott1952` / `schwinger1981` / Roberts (1968) alongside `thomas1927-tf`;
 - `epistemic-status-of-calibrations.md:1` updates the opening link text and sentence from $m_\mu/m_e$ to the active proton pin $m_{\mathfrak{p}}/m_e$.
+
+## Wave-29 Batch-1 Remediation (`2026-12-30`)
+- Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).
