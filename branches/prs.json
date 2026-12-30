@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:12:38Z",
- "generatedBy": "preview-index.yml run 52777723565",
+ "generatedAt": "2026-12-30T15:15:27Z",
+ "generatedBy": "preview-index.yml run 52778107584",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,30 +110,52 @@
  },
  "prs": [
   {
-   "number": 21825,
-   "title": "Core(Gravity/Cosmo): Generic d-dim & (r_V,r_W) Gravity, Planck-Hierarchy, Koszul-Supertrace/N73/ker(eps_0) CC, Dark-Energy & Sphaleron/ADM Pullback",
+   "number": 21817,
+   "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "7b02559c7103c20ba1a69b56b681346a9cbc5845",
-   "branch": "antigravity/w11-generic-gravity-cosmo-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T15:12:21Z",
-   "createdAt": "2026-12-30T15:08:39Z",
+   "head": "545391068992766ce72ebbeb6882844b7ab017df",
+   "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
+   "updatedAt": "2026-12-30T15:15:03Z",
+   "createdAt": "2026-12-30T14:33:25Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21803,
-   "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8d74b2db069248e356b03633b8d1492a86d831e0",
-   "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
-   "updatedAt": "2026-12-30T15:10:01Z",
-   "createdAt": "2026-12-30T14:06:03Z",
+   "number": 21828,
+   "title": "alpha(qou-afb4): symmetric Tropp Matrix-Gaussian & Chebyshev layer-cake unconditional window (0.0723 / 78.8% of t_phys, 1.545e6x gain)",
+   "stage": "ready",
+   "labels": [],
+   "head": "87dcc99227e0ed147cd426201f1921de63b602a2",
+   "branch": "antigravity/alpha-tropp-matrix-gaussian-unconditional-tphys-2026-12-30",
+   "updatedAt": "2026-12-30T15:14:51Z",
+   "createdAt": "2026-12-30T15:14:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21827,
+   "title": "lean,comp(sm): Level-5 Gamma_0(5) A_4*/A_4 modular theta bridge, Epstein-zeta golden-ratio determinant ratio, Jacobi-theta Koide Q=2/3 cone & proton -12/muon audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "e522fed286b995e3b7d2c919f03177ec0c8acf17",
+   "branch": "antigravity/w12-a4star-modular-theta-mass-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T15:14:21Z",
+   "createdAt": "2026-12-30T15:14:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21826,
+   "title": "beta(m6): native pion/a1 axial dressing of K3 (g_A & tau_n), exact relativistic MuCap (g_P, Lambda_S), & superallowed delta_NS Cabibbo-Angle-Anomaly audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "75c6045e890823f6d7c98845030c2686addd7047",
+   "branch": "antigravity/w4-m6-pion-axial-mucap-gp-and-superallowed-dns-2026-12-30",
+   "updatedAt": "2026-12-30T15:12:50Z",
+   "createdAt": "2026-12-30T15:12:50Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -153,20 +175,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
    }
-  },
-  {
-   "number": 21817,
-   "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4f2ed2b344e76937af1846384208b4f777742da8",
-   "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
-   "updatedAt": "2026-12-30T14:53:52Z",
-   "createdAt": "2026-12-30T14:33:25Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21811,
