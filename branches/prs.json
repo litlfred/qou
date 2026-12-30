@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:05:20Z",
- "generatedBy": "preview-index.yml run 52858479961",
+ "generatedAt": "2026-12-30T23:10:27Z",
+ "generatedBy": "preview-index.yml run 52859269797",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,110 @@
   }
  },
  "prs": [
+  {
+   "number": 21866,
+   "title": "feat(standard_model,lean): strong-CP real-q orientation lock, SM EDMs (d_n, d_e, d_199Hg) & complex-q CP-phase bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bdf575b3ebb95c9586f37c7fcb58e00260157f17",
+   "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
+   "updatedAt": "2026-12-30T23:10:01Z",
+   "createdAt": "2026-12-30T18:04:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22072,
+   "title": "feat(nuclear,lean,docs): F24 nuclear-pasta 5-phase virial sequence (Sphere\u2192Rod\u2192Slab\u2192Tube\u2192Bubble) & F25 15-emitter superallowed \u03b4_C CVC bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a9b4f70d61fe02eda4352de6f1314dda314a641b",
+   "branch": "antigravity/w9-f24-pasta-f25-delta-c-2026-12-30",
+   "updatedAt": "2026-12-30T23:09:48Z",
+   "createdAt": "2026-12-30T23:09:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22071,
+   "title": "StandardModel: F9 Hodge-dual phase retirement, lift-arm separation, & F23 Group-B zero-fit NLO tightening",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6252947678d5891e113ea7a52dcdf176a39487a6",
+   "branch": "antigravity/w5-f9-arms-f23-groupb-tightening-2026-12-30",
+   "updatedAt": "2026-12-30T23:09:45Z",
+   "createdAt": "2026-12-30T23:09:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22070,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 17)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "103bec0047b6e3e81a27a41927515aaa023ce668",
+   "branch": "claude/vstf-batch17-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T23:09:34Z",
+   "createdAt": "2026-12-30T23:09:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22069,
+   "title": "docs(q-geometry,predicted-spectra): wire Koszul Slice K6 Hilbert-Bring-theta and A_d* small-t bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "df99b9fc79f0462b709d5fcb5632b0f7bb8adcd0",
+   "branch": "claude/koszul-slice-k6-paper-wiring-2026-12-30",
+   "updatedAt": "2026-12-30T23:08:56Z",
+   "createdAt": "2026-12-30T23:08:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 22068,
+   "title": "feat(standard-model): Deep obstruction bridge for F8 (UV S5 strand equality), F33 (Vol(4_1) vs T(2,4)), & F45 (unit Stokes S_inst=1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1c6848ad086951d843bb50d449d48ab26dfb8428",
+   "branch": "antigravity/w6-f8-f33-f45-strand-volume-stokes-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T23:07:58Z",
+   "createdAt": "2026-12-30T23:07:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22067,
+   "title": "feat(nuclear): close F28 (bag-free Zemach/21-cm HFS, severing F20/R_Bor) & F37 (lattice Helmholtz-Yukawa Green's function & FCC second moment)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "95f5e0e2dea9a8d24508501416fc512011ef7b51",
+   "branch": "antigravity/w8-f28-f37-zemach-yukawa-2026-12-30",
+   "updatedAt": "2026-12-30T23:05:42Z",
+   "createdAt": "2026-12-30T23:05:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22066,
    "title": "feat(ftable-f1-f2-f4-deep): Koszul screening sign s=-1, BPS lambda_0=1/8 pullback & higher-genus seesaw ladder",
@@ -667,23 +771,6 @@
    "createdAt": "2026-12-30T20:14:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22016,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 13)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4cf6c64f02edbcc79d88c8ba00a9ed108603908d",
-   "branch": "claude/vstf-batch13-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T20:11:51Z",
-   "createdAt": "2026-12-30T20:11:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 22015,
@@ -1511,20 +1598,6 @@
    "branch": "antigravity/w11-standard-siren-gw-damping-2026-12-30",
    "updatedAt": "2026-12-30T19:08:19Z",
    "createdAt": "2026-12-30T19:08:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21866,
-   "title": "feat(standard_model,lean): strong-CP real-q orientation lock, SM EDMs (d_n, d_e, d_199Hg) & complex-q CP-phase bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2d416bf2315626f8c08c21c086909c1edf4f93a2",
-   "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
-   "updatedAt": "2026-12-30T19:06:00Z",
-   "createdAt": "2026-12-30T18:04:21Z",
    "author": "litlfred",
    "thread": {}
   },
