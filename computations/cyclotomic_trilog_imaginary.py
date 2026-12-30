@@ -84,7 +84,7 @@ def main() -> None:
             "closed_form_str": str(closed),
             "direct_polylog_str": str(direct),
             "residual_str": str(residual),
-            "residual_below_1e_45": float(residual) < 1e-45,
+            "residual_below_1e_45": bool(residual < mpf("1e-45")),
         })
         print(f"{n:>4}  {mp.nstr(closed, 12):>50s}  {mp.nstr(residual, 4):>15s}")
 
@@ -104,7 +104,7 @@ def main() -> None:
             "closed_form_str": str(closed),
             "direct_sum_str": str(direct),
             "residual_str": str(residual),
-            "residual_below_1e_45": float(residual) < 1e-45,
+            "residual_below_1e_45": bool(residual < mpf("1e-45")),
         })
         print(f"{N:>4}  {mp.nstr(closed, 12):>50s}  {mp.nstr(residual, 4):>15s}")
 
@@ -112,7 +112,7 @@ def main() -> None:
     print(f"max residual (Theorem A): {max_residual_a}")
     print(f"max residual (Theorem B): {max_residual_b}")
     print(f"both below 1e-45: "
-          f"{float(max_residual_a) < 1e-45 and float(max_residual_b) < 1e-45}")
+          f"{bool(max_residual_a < mpf('1e-45') and max_residual_b < mpf('1e-45'))}")
 
     witness = {
         "computation": "cyclotomic-trilog-imaginary",
@@ -133,7 +133,7 @@ def main() -> None:
             "claim": "Im Li_3(zeta_n) = (n - 1)(n - 2) pi^3 / (3 n^3)",
             "rows": rows_a,
             "max_residual_str": str(max_residual_a),
-            "all_below_1e_45": float(max_residual_a) < 1e-45,
+            "all_below_1e_45": bool(max_residual_a < mpf("1e-45")),
         },
         "theorem_b": {
             "claim": (
@@ -141,7 +141,7 @@ def main() -> None:
             ),
             "rows": rows_b,
             "max_residual_str": str(max_residual_b),
-            "all_below_1e_45": float(max_residual_b) < 1e-45,
+            "all_below_1e_45": bool(max_residual_b < mpf("1e-45")),
         },
     }
     builder = WitnessBuilder.wrap_legacy(
@@ -168,7 +168,10 @@ def main() -> None:
         str(max_residual_b), "0", tolerance="1e-45",
         source=f"max |sum_k Cl_3(2 pi k/N) + (N^2-1)/N^2 zeta(3)| over N in {TARGET_NS}",
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Im Li_3(zeta_n) and Cl_3(2*pi*k/N) closed-form cyclotomic identities; never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 
