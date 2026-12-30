@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T13:37:20Z",
- "generatedBy": "preview-index.yml run 52760627678",
+ "generatedAt": "2026-12-30T13:51:58Z",
+ "generatedBy": "preview-index.yml run 52763597963",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,153 @@
  },
  "prs": [
   {
+   "number": 21758,
+   "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
+   "stage": "draft",
+   "labels": [],
+   "head": "376ed9541cfc967834824ff3267dce2b23f6427e",
+   "branch": "claude/imported-formula-ledger-2026-12-30",
+   "updatedAt": "2026-12-30T13:51:25Z",
+   "createdAt": "2026-12-30T13:04:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 21776,
+   "title": "Target 5 heavy-A synthesis: N44 edge-share hinges + Slater exchange + Pauli-switch PS1 + Canted-AFM (0 fit, 0 CM recoil)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "afac3af4eb1a4888841c41cda49f13935a3e8481",
+   "branch": "antigravity/binding-target5-heavy-a-2026-12-30",
+   "updatedAt": "2026-12-30T13:50:39Z",
+   "createdAt": "2026-12-30T13:30:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21754,
+   "title": "feat(beta): wire #18902/#18907/#18908 into ACCURACY.md Table 3.4a and close pure-QOU Cloudy-Bag n-p EM & 1u quenching",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3ab21917342b005cee920eaad10dc206e31bc87",
+   "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
+   "updatedAt": "2026-12-30T13:49:54Z",
+   "createdAt": "2026-12-30T12:51:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21788,
+   "title": "bib(references): enrich 24 disjoint CSL-JSON records from cold citation audit samples 18\u201319 (qou-au9r, qou-auic, qou-aujc)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "953b4a886ccc4b49dbfd8ecaab5f49eb377a680e",
+   "branch": "claude/bibliography-csl-hygiene-batch6-2026-12-30",
+   "updatedAt": "2026-12-30T13:49:49Z",
+   "createdAt": "2026-12-30T13:49:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21777,
+   "title": "feat(beta,lean): pure-QOU two-sector dm_np (cavity g_S + Cloudy-Bag EM), Stage-T2 1u Lean 4.35, Unimodular-Cup Ft/tau_n & qou-d0g1 discrete-N obstruction",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "83f6f25a90379fbb22bd0a7b7b9f29e5c8e3ad50",
+   "branch": "antigravity/beta-two-sector-dmnp-and-1u-lean-2026-12-30",
+   "updatedAt": "2026-12-30T13:49:49Z",
+   "createdAt": "2026-12-30T13:31:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21784,
+   "title": "alpha(qou-afb4): generic A_d* pullback (d>=2) & certified small-t analytic window (0 < t < t_*)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f277ec98732d4667c22691a0ab60324f5256f767",
+   "branch": "antigravity/alpha-qou-afb4-small-t-window-and-adstar-generic-2026-12-30",
+   "updatedAt": "2026-12-30T13:44:34Z",
+   "createdAt": "2026-12-30T13:41:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21783,
+   "title": "MassTheory(F31): Coupled (V, W) Koszul Bicomplex, Degree-0 Augmentation Kernel & r_W in {0, 3} Uniqueness for Proton -12",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "89000d267b40b7509e1b313cca2d200965e6f5de",
+   "branch": "antigravity/w7-proton-12-koszul-exact-sequence",
+   "updatedAt": "2026-12-30T13:44:15Z",
+   "createdAt": "2026-12-30T13:40:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21782,
+   "title": "foundations(f-table): register conditional continuum bridges F41-F49 & extensive-search QA audit (qou-d0g1..d0g8)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "833f2931553f395f2794727cb2ae803ae41feaee",
+   "branch": "antigravity/fn-table-conditional-inputs-d0g1-d0g8-2026-12-30",
+   "updatedAt": "2026-12-30T13:43:39Z",
+   "createdAt": "2026-12-30T13:40:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21781,
+   "title": "fix(provenance,witnesses): Wave-8 zero-drift Category-3 qou-ad4t, q0Anchor drain, and worktree root guard",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cca42f46a8ea63c120656e9be2465508ac4bbd13",
+   "branch": "claude/stabilize-witness-assertions-q0-wave8-2026-12-30",
+   "updatedAt": "2026-12-30T13:39:47Z",
+   "createdAt": "2026-12-30T13:39:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21779,
+   "title": "qa(qou-d0g8): conceptual 10-orbit reason-bearing proof of A4* L<=7 spin-1/2 loop positivity",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b7e618fc705cf28566ad8dfb998de6722e2ab181",
+   "branch": "antigravity/alpha-qou-d0g8-ten-orbit-reason-proof-2026-12-30",
+   "updatedAt": "2026-12-30T13:37:47Z",
+   "createdAt": "2026-12-30T13:34:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21778,
    "title": "sm(charge): SO(10) Weinberg-Hall threshold sensitivity, simultaneous (sin\u00b2\u03b8_W, \u03b1_s) closure at \u03b1_MSbar\u207b\u00b9(M_Z)=127.9533, & Super-K proton-decay audit",
    "stage": "merge",
@@ -162,42 +309,6 @@
    "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
    "updatedAt": "2026-12-30T13:35:04Z",
    "createdAt": "2026-12-30T13:29:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21779,
-   "title": "qa(qou-d0g8): conceptual 10-orbit reason-bearing proof of A4* L<=7 spin-1/2 loop positivity",
-   "stage": "ready",
-   "labels": [],
-   "head": "b7e618fc705cf28566ad8dfb998de6722e2ab181",
-   "branch": "antigravity/alpha-qou-d0g8-ten-orbit-reason-proof-2026-12-30",
-   "updatedAt": "2026-12-30T13:34:06Z",
-   "createdAt": "2026-12-30T13:34:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21777,
-   "title": "feat(beta,lean): pure-QOU two-sector dm_np (cavity g_S + Cloudy-Bag EM), Stage-T2 1u Lean 4.35, Unimodular-Cup Ft/tau_n & qou-d0g1 discrete-N obstruction",
-   "stage": "ready",
-   "labels": [],
-   "head": "83f6f25a90379fbb22bd0a7b7b9f29e5c8e3ad50",
-   "branch": "antigravity/beta-two-sector-dmnp-and-1u-lean-2026-12-30",
-   "updatedAt": "2026-12-30T13:31:55Z",
-   "createdAt": "2026-12-30T13:31:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21776,
-   "title": "Target 5 heavy-A synthesis: N44 edge-share hinges + Slater exchange + Pauli-switch PS1 + Canted-AFM (0 fit, 0 CM recoil)",
-   "stage": "ready",
-   "labels": [],
-   "head": "11c8dd8f030354911a521776461fb1b53bf4a51f",
-   "branch": "antigravity/binding-target5-heavy-a-2026-12-30",
-   "updatedAt": "2026-12-30T13:30:45Z",
-   "createdAt": "2026-12-30T13:30:45Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -274,18 +385,6 @@
    "branch": "antigravity/alpha-f36-two-copy-woronowicz-haar-2026-12-30",
    "updatedAt": "2026-12-30T13:28:30Z",
    "createdAt": "2026-12-30T13:25:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21754,
-   "title": "feat(beta): wire #18902/#18907/#18908 into ACCURACY.md Table 3.4a and close pure-QOU Cloudy-Bag n-p EM & 1u quenching",
-   "stage": "ready",
-   "labels": [],
-   "head": "b600a2f973878d44c408ce1c664feacaf358aad2",
-   "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
-   "updatedAt": "2026-12-30T13:28:04Z",
-   "createdAt": "2026-12-30T12:51:37Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -400,18 +499,6 @@
    "branch": "claude/wave-bridges-review-2026-12-30",
    "updatedAt": "2026-12-30T13:07:35Z",
    "createdAt": "2026-12-30T13:07:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21758,
-   "title": "Imported formulas on the accuracy page: per-row ledger of the 84 Bridge-module rows",
-   "stage": "draft",
-   "labels": [],
-   "head": "004610727ecb6e030182b6fbb1aba6b33c89bcb9",
-   "branch": "claude/imported-formula-ledger-2026-12-30",
-   "updatedAt": "2026-12-30T13:04:19Z",
-   "createdAt": "2026-12-30T13:04:19Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1204,23 +1291,6 @@
    }
   },
   {
-   "number": 21671,
-   "title": "qa(stabilization): cold 3-round-trip independent attestations on 9 Dec 27-29 propositions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b2e9d06edf628d64a84362dc34069d23a11b124a",
-   "branch": "claude/stabilize-wave3-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T04:09:23Z",
-   "createdAt": "2026-12-30T01:01:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21707,
    "title": "fix(lean): resolve MathlibExt SL2ClebschGordan vs Sl2ClebschGordan case collision (SL2GroupClebschGordan & Sl2LieClebschGordan)",
    "stage": "merge",
@@ -1299,40 +1369,6 @@
    "branch": "claude/stabilize-measured-input-ratchet-2026-12-30",
    "updatedAt": "2026-12-30T01:04:18Z",
    "createdAt": "2026-12-30T01:04:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21663,
-   "title": "Stabilize q0_anchor_ratchet strict witnesses, ablation workdps hygiene, and drained baselines (qou-fl0a, qou-po7i, qou-sdx0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a531ff3efd6dd6be175e8b44a5009ba6785de448",
-   "branch": "claude/stabilize-q0-anchor-strict-witnesses-2026-12-29",
-   "updatedAt": "2026-12-30T00:44:34Z",
-   "createdAt": "2026-12-30T00:44:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21645,
-   "title": "Stabilize witness provenance and q0-anchor producer ratchets (qou-7aum, qou-po7i)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "52ce122c0e7ca41b5198c4dba45d08db3ad5c9a6",
-   "branch": "claude/stabilize-provenance-q0-ratchets-2026-12-29",
-   "updatedAt": "2026-12-29T23:20:41Z",
-   "createdAt": "2026-12-29T23:20:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
