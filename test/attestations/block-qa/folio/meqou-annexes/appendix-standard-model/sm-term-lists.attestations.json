@@ -22,6 +22,22 @@
         },
         "reviewed_tree": "480002da2a8be3ffd5ec0f097ba974bcea050c70",
         "evidence": "Three independent read-only reviewers (separate subagents, 2026-12-29). The first asked for the settling of both parts in item 5, which was done; the second and third compared all seven items with the conjuncts and passed them. The third asked for two wording changes (which items use the alternating sum; item 4 is an example, not the smallest), made afterwards. No reviewer compiled the Lean; the authoring session did (v4.35.0; axioms propext, Classical.choice, Quot.sound)."
+      },
+      {
+        "field_hash": {
+          "md": "36b120f82d9e",
+          "ts": "ac661596f261",
+          "lean": "a39e5d1e5a70",
+          "lean_statement": "5a88f87860e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave2-20261229",
+          "version": "v1"
+        },
+        "reviewed_tree": "312bb416055ea7e63f93f771ae4f017ab35647bc",
+        "evidence": "Cold 3-round-trip independent review against QOU.StandardModel.TermLists.term_lists (QOU/StandardModel/TermLists.lean:326-365). All 7 numbered items match the 7 conjuncts of term_lists: (1) elementary_mass_list classifies colour-free pairs on the 6 matter positions with 0 Higgs ((0,0)+(0,0)), 1 Higgs (the 4 Dirac pairs), and 2 Higgs on two doublets ((3,1)+(3,1)); (2) link_two and link_three over any AddCommGroup M with O(empty)=0; (3) binding_list for localSum C N g with c subseteq N(c), Mobius expansion over c subseteq T subseteq N(c), vanishing outside neighbourhoods, and collapse to g_T(T) on cells when constant on T; (4) cap_term_four giving 0 for |B| in {2,3} and f(4) - 4w for |B| = 4 when f(k) = k*w for k <= 3; (5) release_list + release_pairs giving a + b - B(A union D) = -sum_{T meets A,D} cellTerm B T + (a - B(A)) + (b - B(D)) and 2*(|A union D| - 2) cross-pairs when |A| = 2; (6) odd_loop over CommRing R with IsAddTorsionFree R for involutive antiparticle pairing flipping Q and fixing w; (7) charge_sums giving odd power sums 0, chargePower 2 = 192 (16/3), and chargePower 4 = 4224 (88/27). Narrative proof matches Lean step by step; 0 sorry."
       }
     ]
   }
