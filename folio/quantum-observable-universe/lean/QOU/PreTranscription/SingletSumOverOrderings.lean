@@ -343,16 +343,16 @@ theorem uniform (H : IsHecke q p a b C) (hqp : q ≠ p) {s t : Bool} {x y : R}
     simp only [stateSum, alt]
     module
 
-/-- Both facts together. The first excludes the odd powers `u = q ^ n` and `u = p ^ n`, the second
-leaves `u = 1` and `u = q ^ 6`. The last clause writes the value `c` of the singlet through the
-weight `-p` of one positive crossing. -/
-theorem sum_over_orderings (H : IsHecke q p a b C) (hqp : q ≠ p) :
+/-- Both facts together. The first excludes the odd powers `u = q ^ n` and `u = p ^ n` for every
+unit `q`, the second (under `q ≠ p`) leaves `u = 1` and `u = q ^ 6`. The last clause writes the
+value `c` of the singlet through the weight `-p` of one positive crossing. -/
+theorem sum_over_orderings (H : IsHecke q p a b C) :
     (∀ θ : R →+* R, θ q = -q → ∀ w : Fin 6 → A, (∀ i, w i ∈ braids q p a b) → w 0 = 1 →
       (∀ c d : Fin 6 → R, ∑ i, c i • w i = ∑ i, d i • w i → c = d) →
       ∀ (c : Fin 6 → R) (u : R), c 0 = 1 →
       u • alt (-p) a b = ∑ i, c i • w i →
       θ u = u ∧ ∀ n : ℕ, Odd n → u = q ^ n ∨ u = p ^ n → (2 : R) = 0) ∧
-    (∀ (s t : Bool) (x y : R),
+    (q ≠ p → ∀ (s t : Bool) (x y : R),
       cr q p s a * cr q p t b * cr q p s a = cr q p t b * cr q p s a * cr q p t b →
       a * stateSum x y (cr q p s a) (cr q p t b)
         = (-p) • stateSum x y (cr q p s a) (cr q p t b) →
@@ -364,7 +364,8 @@ theorem sum_over_orderings (H : IsHecke q p a b C) (hqp : q ≠ p) :
           stateSum x y (cr q p s a) (cr q p t b) = q ^ 6 • alt (-p) a b)) ∧
     alt (-p) a b * alt (-p) a b
       = (1 + 2 * (-p) ^ 2 + 2 * (-p) ^ 4 + (-p) ^ 6) • alt (-p) a b := by
-  refine ⟨fun θ hq w hw w0 hi c u c0 h => ?_, fun s t x y hbr h1 h2 => uniform H hqp hbr h1 h2, ?_⟩
+  refine ⟨fun θ hq w hw w0 hi c u c0 h => ?_,
+    fun hqp s t x y hbr h1 h2 => uniform H hqp hbr h1 h2, ?_⟩
   · have e := scale_even H hq hw w0 hi c0 h
     refine ⟨e, fun n hn hu => ?_⟩
     rcases hu with rfl | rfl

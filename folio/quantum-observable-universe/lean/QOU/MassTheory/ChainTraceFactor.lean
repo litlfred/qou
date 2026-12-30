@@ -152,6 +152,60 @@ theorem markovZ_mul_mirror (q : K) (hq : q ≠ 0) :
     + (-a^2*c^2*q^6*v^2 - a^2*c^2*q^5*v - 2*a^2*c^2*q^4*v^2 + c^2*q^2*v^2 + c^2*q*v + c^2) * ev
     + (a*c^2*q^5*v^3 + a*c^2*q^3*v^3 + c^2*q^3*v^3) * ea
 
+/-- The bar involution `q ↦ q⁻¹` sends `z(q)` to `z₋(q) = z(q) - (q - q⁻¹)`. -/
+theorem markovZ_inv (q : K) (hq : q ≠ 0) :
+    markovZ q⁻¹ = markovZ q - heckeH q := by
+  rw [markovZ_sub_heckeH q hq]
+  unfold markovZ
+  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hb : q⁻¹ ^ 2 + 1 ≠ 0 := by positivity
+  rw [div_eq_div_iff hb (mul_ne_zero hq h1)]
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  linear_combination (q⁻¹ ^ 2 * (q ^ 2 + 1) + q * q⁻¹ + 1) * ev
+
+/-- The bar involution `q ↦ q⁻¹` sends `z₋(q)` back to `z(q)`. -/
+theorem markovZ_sub_heckeH_inv (q : K) (hq : q ≠ 0) :
+    markovZ q⁻¹ - heckeH q⁻¹ = markovZ q := by
+  have h := markovZ_inv q⁻¹ (inv_ne_zero hq)
+  rw [inv_inv] at h
+  exact h.symm
+
+/-- The loop product `w(q) = z(q) · z₋(q)` is invariant under `q ↦ q⁻¹`. -/
+theorem markovZ_mul_mirror_inv (q : K) (hq : q ≠ 0) :
+    markovZ q⁻¹ * (markovZ q⁻¹ - heckeH q⁻¹) = markovZ q * (markovZ q - heckeH q) := by
+  rw [markovZ_sub_heckeH_inv q hq, markovZ_inv q hq, mul_comm]
+
+/-- Toroidal coordinate identity `1 / (2 w(q)) - 1 = (q² + (q⁻¹)²) / 2` for `w(q) = z(q) · z₋(q)`. -/
+theorem inv_two_mul_markovZ_mul_mirror_sub_one (q : K) (hq : q ≠ 0) :
+    1 / (2 * (markovZ q * (markovZ q - heckeH q))) - 1 = (q ^ 2 + q⁻¹ ^ 2) / 2 := by
+  rw [markovZ_mul_mirror q hq]
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have e2 : (2 : K) * (2 : K)⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, one_mul]
+  generalize (2 : K)⁻¹ = t at e2 ⊢
+  generalize q⁻¹ = v at ev ⊢
+  linear_combination (2 * t) * ev + e2
+
+/-- **Bundled statement of `prop:markov-loop-product-inverse-square`.** For `q ≠ 0` in an ordered
+field `K`, with `z(q) = markovZ q = q³ / (q² + 1)` and negative loop value
+`z₋(q) = markovZ q - heckeH q = z(q) - (q - q⁻¹)`:
+1. `z₋(q) = 1 / (q (q² + 1))`;
+2. `z(q) · z₋(q) = 1 / (q + q⁻¹)²`;
+3. the bar involution `q ↦ q⁻¹` exchanges `z` and `z₋` (`z(q⁻¹) = z₋(q)` and `z₋(q⁻¹) = z(q)`),
+   so the product `w(q) = z(q) · z₋(q)` is bar-invariant (`w(q⁻¹) = w(q)`);
+4. `1 / (2 w(q)) - 1 = (q² + (q⁻¹)²) / 2`. -/
+theorem markov_loop_product_inverse_square (q : K) (hq : q ≠ 0) :
+    markovZ q - heckeH q = 1 / (q * (q ^ 2 + 1)) ∧
+    markovZ q * (markovZ q - heckeH q) = 1 / (q + q⁻¹) ^ 2 ∧
+    (markovZ q⁻¹ = markovZ q - heckeH q ∧
+      markovZ q⁻¹ - heckeH q⁻¹ = markovZ q ∧
+      markovZ q⁻¹ * (markovZ q⁻¹ - heckeH q⁻¹) = markovZ q * (markovZ q - heckeH q)) ∧
+    1 / (2 * (markovZ q * (markovZ q - heckeH q))) - 1 = (q ^ 2 + q⁻¹ ^ 2) / 2 :=
+  ⟨markovZ_sub_heckeH q hq,
+   markovZ_mul_mirror q hq,
+   ⟨markovZ_inv q hq, markovZ_sub_heckeH_inv q hq, markovZ_mul_mirror_inv q hq⟩,
+   inv_two_mul_markovZ_mul_mirror_sub_one q hq⟩
+
 theorem markovZ_pos {q : K} (hq : 0 < q) : 0 < markovZ q := by
   unfold markovZ
   positivity
