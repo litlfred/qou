@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:53:19Z",
- "generatedBy": "preview-index.yml run 52856388208",
+ "generatedAt": "2026-12-30T22:56:24Z",
+ "generatedBy": "preview-index.yml run 52856912146",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 22054,
+   "title": "StandardModel: F9 Skew-Cayley CKM chart pullback & F23 non-perturbative QCD lattice audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c41b69f754132193b8956cdee384ce6c8a26f4b9",
+   "branch": "antigravity/w5-f9-f23-ckm-lattice-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:55:34Z",
+   "createdAt": "2026-12-30T22:55:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22053,
+   "title": "feat(ftable): Stage-T2 unified closure bridge for F7 delta IR/UV sensitivity, F8 Cartan domains & F16 Hecke JM tower",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "df76759706bbba61dacb151d021a643dcabb5118",
+   "branch": "antigravity/w6-f7-f8-f16-gauge-cartan-vertex-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:55:02Z",
+   "createdAt": "2026-12-30T22:55:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22052,
    "title": "feat(ftable-f1-f2-f4): pure Stage-T2 [CommRing R] closures & obstructions for F1, F2, F4",
@@ -1104,23 +1132,6 @@
    "createdAt": "2026-12-30T19:32:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21960,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 10)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "24a37ae813cc47689a21a85638ce915906df8625",
-   "branch": "claude/vstf-batch10-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T19:32:00Z",
-   "createdAt": "2026-12-30T19:31:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21959,
