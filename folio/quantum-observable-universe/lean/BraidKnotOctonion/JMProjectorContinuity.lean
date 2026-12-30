@@ -46,12 +46,8 @@ variable {X : Type*} [TopologicalSpace X] {S : Set X}
 
 theorem continuousOn_list_prod {M : Type*} [TopologicalSpace M] [Monoid M] [ContinuousMul M]
     {α : Type*} (l : List α) (F : α → X → M) (hF : ∀ a ∈ l, ContinuousOn (F a) S) :
-    ContinuousOn (fun x => (l.map fun a => F a x).prod) S := by
-  induction l with
-  | nil => simpa using continuousOn_const
-  | cons a l ih =>
-      simp only [List.map_cons, List.prod_cons]
-      exact (hF a (by simp)).mul (ih (fun b hb => hF b (by simp [hb])))
+    ContinuousOn (fun x => (l.map fun a => F a x).prod) S :=
+  _root_.continuousOn_list_prod l hF
 
 /-! ## Continuity in the parameter -/
 

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/sim-knot-exceptional-divisor",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:knot-exceptional-divisor",
+  "kind": "simulator",
+  "title": "A knot in the exceptional divisor",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/sec-approach-to-exceptional-divisor",
+    "papers/meqou-foundations/blocks/def-exceptional-divisor"
+  ],
+  "tags": [
+    "exceptional-divisor",
+    "blow-up",
+    "braid",
+    "hopf-link",
+    "electron",
+    "schematic-base",
+    "simulation"
+  ],
+  "text": "knot-exceptional-divisor-sim.md",
+  "provenance": "authored"
+}

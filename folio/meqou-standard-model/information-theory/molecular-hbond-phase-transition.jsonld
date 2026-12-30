@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-molecular-hbond-phase-transition",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:molecular-hbond-phase-transition",
+  "kind": "remark",
+  "title": "Molecular phase transitions: the hydrogen-bond network as the boundary action",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-phase-transition-boundary",
+    "papers/meqou-standard-model/blocks/prop-quantum-ideal-gas-law",
+    "papers/meqou-standard-model/blocks/prop-symmetric-block-domain-weight",
+    "papers/meqou-standard-model/blocks/def-covalent-bond-shared-trefoil",
+    "papers/meqou-standard-model/blocks/prop-tetrahedral-hbond-directions",
+    "papers/meqou-geometry-and-mass/blocks/def-boltzmann-constant",
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-temperature",
+    "papers/meqou-standard-model/blocks/def-van-der-waals-hopf-channel"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-phase-transition-boundary",
+  "tags": [
+    "phase-transition",
+    "hydrogen-bond",
+    "boiling-point",
+    "latent-heat",
+    "hbond-cohesion",
+    "sp3-flip",
+    "q-ideal-gas",
+    "water"
+  ],
+  "text": "molecular-hbond-phase-transition.md",
+  "provenance": "authored"
+}

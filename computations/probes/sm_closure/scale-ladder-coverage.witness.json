@@ -4,8 +4,8 @@
  "scriptFile": "computations/probes/sm_closure/scale_ladder_coverage_probe.py",
  "scriptHash": "c3630136cfca",
  "inputs": {
-  "weinberg-two-stage-chiral-threshold.witness.json": "64afc6a6ac9f",
-  "seesaw-pmns-weinberg-lock.witness.json": "4dcb9535dc07"
+  "weinberg-two-stage-chiral-threshold.witness.json": "e634e6ff8a04",
+  "seesaw-pmns-weinberg-lock.witness.json": "0fc7a2600f45"
  },
  "ladder": {
   "single_step_ratio": "4.3093704981088130808",
@@ -19,55 +19,55 @@
   "max": "0.253098690698027286",
   "p10": "0.23008692428719519229",
   "p90": "0.24968701659514102599",
-  "comparison_value_from_witness": "0.23122",
+  "comparison_value_from_witness": "0.23129",
   "within_counts": {
-   "0.1pct": 1,
-   "0.5pct": 11,
+   "0.1pct": 2,
+   "0.5pct": 10,
    "1pct": 16
   },
   "best_cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k14_7hop__MU_Lambda_EWB_cubic",
-  "observed_best_rel": "0.00033606937812320018235",
-  "flat_density_expected_best_rel": "0.00054478247349495193853",
+  "observed_best_rel": "0.00063861801897897162075",
+  "flat_density_expected_best_rel": "0.00054461759488738288395",
   "top10": [
    {
     "cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k14_7hop__MU_Lambda_EWB_cubic",
-    "rel": "0.000336069"
+    "rel": "0.000638618"
    },
    {
     "cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k14_7hop__MU_Sweedler_k21",
-    "rel": "0.00107998"
-   },
-   {
-    "cell": "LR_Doublet_DParity__NH2__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
-    "rel": "0.0015615"
+    "rel": "0.000777007"
    },
    {
     "cell": "LR_Doublet_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Lambda_EWB_cubic",
-    "rel": "0.0015975"
+    "rel": "0.00129436"
    },
    {
-    "cell": "LR_Bidoublet_Core__NH1__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
-    "rel": "0.00212312"
+    "cell": "LR_Doublet_DParity__NH2__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
+    "rel": "0.00186368"
    },
    {
     "cell": "LR_Triplet_Seesaw_DParity__NH2__MR_Sweedler_k15_color_bring__MU_Sweedler_k20_lcm45",
-    "rel": "0.00238408"
-   },
-   {
-    "cell": "LR_Triplet_Seesaw_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Sweedler_k20_lcm45",
-    "rel": "0.00250629"
+    "rel": "0.00208071"
    },
    {
     "cell": "LR_Doublet_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Sweedler_k21",
-    "rel": "0.00271011"
+    "rel": "0.00240664"
+   },
+   {
+    "cell": "LR_Bidoublet_Core__NH1__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
+    "rel": "0.00242513"
    },
    {
     "cell": "LR_Bidoublet_Core__NH2__MR_Sweedler_k15_color_bring__MU_Seesaw_Sweedler12",
-    "rel": "0.00276726"
+    "rel": "0.00246377"
+   },
+   {
+    "cell": "LR_Triplet_Seesaw_DParity__NH1__MR_Sweedler_k15_color_bring__MU_Sweedler_k20_lcm45",
+    "rel": "0.00280819"
    },
    {
     "cell": "LR_Triplet_Seesaw_DParity__NH1__MR_Sweedler_k14_7hop__MU_Sweedler_k21",
-    "rel": "0.00348437"
+    "rel": "0.00378597"
    }
   ]
  },
@@ -104,6 +104,6 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T14:12:11.786057+00:00",
- "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
+ "computedAt": "2026-12-29T19:37:52.459632+00:00",
+ "commitSha": "7bdb5d2590eee2a8e3f664be4bcdcce49e6b820c"
 }

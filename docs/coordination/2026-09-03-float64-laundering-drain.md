@@ -138,7 +138,7 @@ siblings add **10 new witnesses**; a dirty one would land as ratchet `NEW` on
 #7318 and force an attribution. All 10 carry **0** raw floats.
 
 **§2-bis does not bind #7318.** The appendix
-`content/quantum-observable-universe/appendix-mass-binding-algorithms/` (89
+`content/meqou-annexes/appendix-mass-binding-algorithms/` (89
 files) references **none** of the 24 producers it touches — verified against a
 positive control (`binding_canonical.py`, `canonical_mass.py`,
 `lp_dual_solver.py` *are* referenced there). The changes alter no algorithm,

@@ -307,6 +307,7 @@ folio/*/lean/blocks-shadow/
 /cat-harness-tools/beans/marks/**
 /cat-harness-tools/health/**
 /cat-harness/subscribed-harnesses/**
+/folio-assistant-core/linked-data-records/**
 /folio-assistant-core/test/health/results/**
 /fsh-guts/**
 /issue-marks/**

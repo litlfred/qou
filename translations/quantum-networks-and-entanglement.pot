@@ -14,37 +14,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "Quantum Networks and Entanglement"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "Electrical networks and Kron reduction"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "Network collisions, rebound forces, and current rerouting"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "Huygens $q$-geodesics and tetrahedral belt folding"
 msgstr ""
 
-#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
 msgctxt "title"
 msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
 msgstr ""

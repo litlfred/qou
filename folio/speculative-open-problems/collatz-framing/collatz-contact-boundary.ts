@@ -6,8 +6,8 @@ export default remark({
   uses: [
     "conj:q-collatz",
     "def:collatz-contact-boundary",
-    "quantum-observable-universe:def:two-q-adic-valuation",
-    "quantum-observable-universe:def:reeb-bundle",
+    "meqou-annexes:def:two-q-adic-valuation",
+    "meqou-foundations:def:reeb-bundle",
   ],
   tags: ["collatz", "contact-boundary", "counterexample"],
   authorNotes: [

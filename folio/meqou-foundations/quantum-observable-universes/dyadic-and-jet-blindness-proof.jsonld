@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-dyadic-and-jet-blindness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dyadic-and-jet-blindness",
+  "kind": "proof",
+  "title": "Proof of dyadic and jet blindness",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-dyadic-and-jet-blindness"
+  ],
+  "tags": [
+    "aether",
+    "jet-ring"
+  ],
+  "leanRef": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.dyadic_and_jet_blindness",
+  "leanVerified": true,
+  "text": "dyadic-and-jet-blindness-proof.md",
+  "provenance": "authored"
+}

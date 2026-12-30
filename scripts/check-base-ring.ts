@@ -55,7 +55,37 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
  *  resolves to nothing (bean qou-i2ed). */
 configureLeanPackages(LEAN_PACKAGES);
 
+/** Extract `lean.ref` from a `.ts` block manifest without truncating primed
+ *  Lean identifiers (`VacuumEpsilon'`, `IsStrictlyNoncommutative'`) on a
+ *  mismatched quote class `["']([^"']+)["']` (bean qou-ghia). */
+export function extractManifestLeanRef(src: string): string | undefined {
+  const leanObj = src.match(/\blean\s*:\s*\{([^}]*)\}/s);
+  if (!leanObj) return undefined;
+  const m = leanObj[1].match(/\bref\s*:\s*(["'`])([^\r\n]+?)\1/);
+  return m?.[2];
+}
+
+function runSelfTest(): void {
+  const cases: Array<[string, string | undefined]> = [
+    [`export default conjecture({ lean: { ref: "qou:QOU.AppendixSurreals.VacuumEpsilon'", validation: "stub" } });`, "qou:QOU.AppendixSurreals.VacuumEpsilon'"],
+    [`export default definition({ lean: { ref: "leitner2005:Leitner2005.Thesis.IsStrictlyNoncommutative'", validation: "leanok" } });`, "leitner2005:Leitner2005.Thesis.IsStrictlyNoncommutative'"],
+    [`export default proposition({\n  lean: {\n    validation: "leanok",\n    ref: "qou:QOU.AetherParameterAlgebra.aether_parameter_unique'",\n  },\n});`, "qou:QOU.AetherParameterAlgebra.aether_parameter_unique'"],
+    [`export default proposition({ lean: { ref: 'qou:QOU.Foo.bar', validation: 'leanok' } });`, "qou:QOU.Foo.bar"],
+    [`export default remark({ authorNotes: [{ body: 'ref: "qou:Decoy.outsideLean"' }] });`, undefined],
+  ];
+  for (const [src, want] of cases) {
+    const got = extractManifestLeanRef(src);
+    if (got !== want) {
+      console.error(`selftest FAIL: got=${JSON.stringify(got)} want=${JSON.stringify(want)}`);
+      process.exit(1);
+    }
+  }
+  console.log("selftest ok");
+  process.exit(0);
+}
+
 const argv = process.argv.slice(2);
+if (argv.includes("--selftest")) runSelfTest();
 if (argv.length === 0) {
   console.error(
     "usage: bun run scripts/check-base-ring.ts <block.lean> [...]\n" +
@@ -79,9 +109,9 @@ function resolveLeanFromManifest(tsPath: string): string | undefined {
   const sibling = `${base}.lean`;
   if (existsSync(sibling)) return sibling;
   const src = readFileSync(tsPath, "utf-8");
-  const m = src.match(/ref:\s*"([^"]+)"/);
-  if (!m) return undefined;
-  return resolveCanonicalLean(m[1], REPO_ROOT, LAKE_CACHE) ?? undefined;
+  const ref = extractManifestLeanRef(src);
+  if (!ref) return undefined;
+  return resolveCanonicalLean(ref, REPO_ROOT, LAKE_CACHE) ?? undefined;
 }
 
 /** A flag whose required argument is missing must say so, not crash. */

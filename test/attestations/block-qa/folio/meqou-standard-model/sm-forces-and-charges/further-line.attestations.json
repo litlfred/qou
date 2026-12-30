@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/sm-forces-and-charges/further-line",
+    "path": "folio/meqou-standard-model/sm-forces-and-charges/further-line"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "884bdbfb7e63",
+          "ts": "bc2b8ce98db1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-agent",
+          "version": "v1"
+        },
+        "reviewed_tree": "effa9b90ffcd78b19aed3b31fca962ce9da47d6d",
+        "evidence": "Recorded by the authoring agent, not by an independent reviewer. Item 1 is further_line (gravitational, strong, weak, cubic), item 2 is further_line_span, item 3 is left_right_charge. The sentences after the items, with 2 and 3 units, are read off from items 1 and 2."
+      }
+    ]
+  }
+}

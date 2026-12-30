@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-recursive-atom-atlas-registry",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:recursive-atom-atlas-registry",
+  "kind": "remark",
+  "title": "Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-recursive-atom-atlas",
+    "papers/meqou-standard-model/blocks/def-confined-particle",
+    "papers/meqou-standard-model/blocks/prop-confinement-sdp",
+    "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/def-recursive-atom-atlas",
+  "cites": [
+    "references/wenzl1988",
+    "references/ame2020",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "atlas",
+    "registry",
+    "atom-word",
+    "particle-registry",
+    "q0",
+    "braid-word",
+    "markov-closure",
+    "hyperbolic-knot",
+    "per-element",
+    "appendix"
+  ],
+  "text": "recursive-atom-atlas-registry.md",
+  "provenance": "authored"
+}

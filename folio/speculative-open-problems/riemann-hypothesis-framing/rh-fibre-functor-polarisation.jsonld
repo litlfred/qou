@@ -15,7 +15,7 @@
   "title": "Periods and positivity: the fibre functor versus the polarisation",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
-    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
+    "papers/meqou-foundations/blocks/thm-hasse-weil-bound",
     "papers/speculative-open-problems/blocks/rem-rh-mertens-convolution-form",
     "papers/speculative-open-problems/blocks/rem-rh-cech-patching"
   ],
@@ -29,7 +29,7 @@
     "references/kohnen-zagier1984",
     "references/pasol-popa2013",
     "references/jones1983",
-    "references/wenzl1987",
+    "references/wenzl1987-projections",
     "references/goodman-delaharpe-jones1989",
     "references/kleiman1968",
     "references/grothendieck1969-standard"

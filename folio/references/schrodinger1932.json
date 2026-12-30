@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schrodinger1932",
+  "type": "article-journal",
+  "title": "Diracsches Elektron im Schwerefeld I",
+  "author": [
+    {
+      "family": "Schrödinger",
+      "given": "Erwin"
+    }
+  ],
+  "container-title": "Sitzungsberichte der Preußischen Akademie der Wissenschaften, Physikalisch-mathematische Klasse",
+  "page": "105",
+  "issued": {
+    "date-parts": [
+      [
+        1932
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1906.10765",
+  "note": "Checked 2026-12-29 against the editorial note to its republication (arXiv:1906.10765), which says the formula appears here first and recommends the name Schrödinger-Lichnerowicz. First page only is recorded there."
+}

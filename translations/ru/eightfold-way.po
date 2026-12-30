@@ -6,42 +6,42 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "The Eightfold Way and Flavor Structure"
 msgstr "Восьмеричный путь и ароматовая структура"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "The $A_2$ root system from three-strand braiding"
 msgstr "Система корней $A_2$ из трёхнитевого сплетения"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
 msgstr "$q$-деформированная решётка весов и распределение ароматовых зарядов"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "The meson octet via tensor decomposition"
 msgstr "Мезонный октет через тензорное разложение"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "Алгебра цвета из октонионной стабилизации"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
 msgstr "Квантовая двойственность Шура–Вейля, борромеев декуплет и барионный октет"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
 msgstr "Конституэнтные магнитные моменты, аксиальная константа связи и смешивание в кольцевом нонете"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
 msgstr "Словарь «аромат–взаимодействие», замыкание поляризуемости и открытые структурные задачи"

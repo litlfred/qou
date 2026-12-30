@@ -15,11 +15,11 @@
   "title": "Ordered-patch monotonicity, $n = 1$ versus $n \\ge 2$ Temperley--Lieb shift, Bogomolny flatness, and simplicial $2$-Stokes",
   "uses": [
     "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap",
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
-    "papers/quantum-observable-universe/blocks/prop-vacuum-state",
-    "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
+    "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/meqou-foundations/blocks/prop-crossing-energy-gap",
+    "papers/meqou-foundations/blocks/prop-vacuum-state",
+    "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
   ],
   "interprets": "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap",
   "tags": [

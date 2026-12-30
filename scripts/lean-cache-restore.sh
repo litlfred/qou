@@ -207,4 +207,7 @@ if [ "$q" -eq 0 ]; then
   exit 1
 fi
 apply_addons
+# MathlibContrib lives in litlfred/mathlib4; lean-direct needs its oleans too.
+"$(dirname "$0")/lean-mathlib-contrib-direct.sh" \
+  || echo "lean-cache-restore: MathlibContrib not built; files that import it will not compile." >&2
 echo "lean-cache-restore: verify a file with  scripts/lean-verify.sh <file.lean>"

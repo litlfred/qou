@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/chern-simons-exact-constant-proof",
+    "path": "folio/meqou-annexes/appendix-surreals/chern-simons-exact-constant-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "63862c6fee2c",
+          "ts": "983ac899a285"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "b071751867cc1f6bd80a1d2e877a0a79f14c864c",
+        "evidence": "The mod 3 part (exists_sum_faces, orderNumber) and the mod 2 part (GluingSignParity.total, Signs.sum_eq_number) are the steps of the Lean proof."
+      }
+    ]
+  }
+}

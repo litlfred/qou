@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-leray-profile-exclusions",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:leray-profile-exclusions",
+  "kind": "remark",
+  "title": "Exclusions for discretely self-similar Leray profiles",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-leray-profile",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-geometry-and-mass/blocks/thm-ns-singularity-descartes"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-leray-profile",
+  "cites": [
+    "references/necas-ruzicka-sverak1996",
+    "references/tsai1998",
+    "references/seregin2012",
+    "references/chae2013adss",
+    "references/chae-wolf2016dss",
+    "references/bradshaw-tsai2018survey"
+  ],
+  "tags": [
+    "leray",
+    "discretely-self-similar",
+    "blowup-profile",
+    "literature"
+  ],
+  "text": "leray-profile-exclusions.md",
+  "provenance": "authored"
+}

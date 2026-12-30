@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "litvinov2007",
+  "type": "article-journal",
+  "title": "Maslov dequantization, idempotent and tropical mathematics: a brief introduction",
+  "author": [
+    { "family": "Litvinov", "given": "G. L." }
+  ],
+  "container-title": "Journal of Mathematical Sciences",
+  "volume": 140,
+  "issue": 3,
+  "page": "426-444",
+  "issued": { "date-parts": [[2007]] },
+  "DOI": "10.1007/s10958-007-0450-5",
+  "URL": "https://arxiv.org/abs/math/0507014"
+}

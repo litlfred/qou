@@ -128,6 +128,47 @@ evidence for drift). The [`result-completeness`](result-completeness.md)
 ratchet reads that verdict: a result proved here needs a current `pass`, and a
 change to its statement makes the old one stale.
 
+> **🟥 Always pass `--preload ./scripts/preload-registry.ts` when running `qa-agent-entry.ts` (`2026-12-30`).**
+> Workspace packages under `node_modules/@litlfred/*` symlink into the mounted
+> `cat-harness-tools` and `folio-assistant-sci` layers, whose `LEAN_PACKAGES`
+> registry is configured only when `scripts/preload-registry.ts` runs
+> `configureLeanPackages(LEAN_PACKAGES)`. Invoking `qa-agent-entry.ts` (via
+> `./folio/pipeline/qa-agent-entry.ts` or
+> `./node_modules/@litlfred/cat-harness-tools/pipeline/qa-agent-entry.ts`)
+> **without** `--preload ./scripts/preload-registry.ts` silently omits the `lean`
+> and `lean_statement` hashes, writing a 2-key `field_hash: { md, ts }`
+> attestation that `scripts/result-completeness-ratchet.py` rejects as missing
+> `lean_statement` (`agreement` stale/unreviewed):
+>
+> ```bash
+> nice -n 15 bun run --preload ./scripts/preload-registry.ts \
+>   ./folio/pipeline/qa-agent-entry.ts \
+>   --block folio/meqou-<vol>/<chapter>/<stem>.ts \
+>   --criterion proof-narrative-lean-equiv \
+>   --verdict pass \
+>   --reviewer agent:cold-reviewer-<id> \
+>   --rationale "<evidence>"
+> ```
+>
+> *(Note: `#check`-only block-sibling `.lean` files with zero declarations
+> legitimately emit 3 keys `{ lean, md, ts }`.)*
+>
+> **Two companion attestation-store traps (`2026-12-30`):**
+> 1. **Clear derived `test/results/block-qa/` before testing the ratchet:**
+>    `qa-agent-entry.ts` writes both the committed attestation
+>    (`test/attestations/block-qa/folio/.../<stem>.attestations.json`) and a
+>    gitignored derived report (`test/results/block-qa/folio/.../<stem>.qa.json`),
+>    and `result-completeness-ratchet.py` reads both. Run
+>    `rm -rf test/results/block-qa/folio` before
+>    `python3 scripts/result-completeness-ratchet.py --paths ...` so local caches
+>    never mask missing committed `test/attestations/block-qa/` files.
+> 2. **`bun run cat qa:attestations:migrate` is corpus-wide:** `qa-agent-entry.ts`
+>    exits `4` (`attestation store conflict`) if a legacy `<stem>.qa.json` exists
+>    beside the block, and `qa:attestations:migrate` migrates **every** legacy
+>    `.qa.json` repo-wide (ignoring path arguments). Revert unowned
+>    `test/attestations/` files immediately and `git rm` only the legacy
+>    `<stem>.qa.json` files belonging to your branch.
+
 A result block with no Lean sibling is a `conj:` with beans or cites an
 external paper; otherwise flag it
 ([`qou-content-architecture`](qou-content-architecture.md) §3).

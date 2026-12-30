@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-staircase-shell-weight",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:staircase-shell-weight",
+  "kind": "proposition",
+  "title": "The staircase block has Markov trace zero at $z = q^3/(q^2+1)$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-staircase-partition",
+    "papers/meqou-standard-model/blocks/prop-markov-weight-vanishing-order",
+    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+  ],
+  "tags": [
+    "staircase-partition",
+    "magic-numbers",
+    "markov-weight",
+    "sigma-shell"
+  ],
+  "leanRef": "qou:QOU.MassTheory.StaircaseShellWeight.shell_expression_eq_zero",
+  "text": "staircase-shell-weight.md",
+  "provenance": "authored"
+}
