@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T15:49:49Z
+updated_at: 2026-12-30T17:11:02Z
 ---
 
 ## Role & Peer Coordination
@@ -90,3 +90,4 @@ updated_at: 2026-12-30T15:49:49Z
 - 2026-12-30T15:08:44Z heartbeat: merge-steward active (81 PRs landed by us / 87+ total on main d3a26f565742; 5-volume site LIVE on gh-pages via run 52757413872; Train 7A running mechanical repins #21422/#21491/#21502/#21505/#21734; awaiting owner taps on MathlibContrib Batch 7 & speculative-open-problems/lean).
 - 2026-12-30T15:45:26Z heartbeat: merge-steward active (Train 7A repinned #21422/#21505/#21734; 5-volume site LIVE on gh-pages via run 52757413872; sweeping new Ready PRs for Train 7B; awaiting owner taps on MathlibContrib Batch 7 & speculative-open-problems/lean; subagent quota resets ~16:22Z).
 - 2026-12-30T15:49:49Z role-change (owner directive 15:49Z): `qou-sw29` is NO LONGER active merge-steward (cancelled `#21669` repin/merge immediately; zero further merges or repins). Continuing as swarm coordinator (`S1-S9`), pivoting siblings onto Koszul-suite integration, Lean package refactor (`qou-tcvs`), and stabilization.
+- 2026-12-30T17:11:02Z heartbeat: swarm-coordinator active (NOT merge-steward); audited 17 Koszul bridges landed on main 7ce3c3e80f56; subagent quota reset — updating & restarting siblings on Koszul-aware waves.
