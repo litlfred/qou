@@ -49,3 +49,11 @@ Chapters: gravity-spacetime, fluid-dynamics, stochastic-mechanics, information-t
 ## Trap
 
 `gauge-conformal-invariance.lean` and `spectrahedral-phase-collapse.lean` are in `docs/audits/matrix-use-baseline.json`, so they cannot move; `gabriels-horn-differential-redshift` waits on them.
+
+## 2026-12-30 progress (session_0151ZZK1YzyWT358HR3L4nFR)
+- PR 21640: fluid dynamics to Vol 1 (draft).
+- PR 21674 (issue 21670): gravity + stochastic general results into aether chapter, 25 blocks (draft). Head d62ffbf459e.
+- PR 21682 (issue 21681): measurement chapter to Vol 0 Foundations (draft).
+- PR 21687 (issue 21686): pull-ups: hq-bi-filtration, joint-galois-braid-cells (+proof) to mass-endomorphism; reeb-exceptional-divisor to brings-surface; figure-8 section to aether (draft).
+- All stacked on 21664 (volume split). Drafts until 21664 lands.
+- Still blocked: information chapter (waits on PRs 21452, 21460); def:crossing-energy (cites prop:nuclear-groebner-reduction, prop:pairwise-interaction-decomposition in Vol 2); gauge-conformal-invariance and spectrahedral-phase-collapse (matrix-use baseline keyed by chapter path); gabriels-horn waits on those.
