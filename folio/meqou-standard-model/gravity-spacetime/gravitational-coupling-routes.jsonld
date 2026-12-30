@@ -15,6 +15,7 @@
   "title": "Routes to a gravitational coupling",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-gravitational-coupling-fefferman",
+    "papers/meqou-standard-model/blocks/thm-generic-gravity-planck-and-koszul-supertrace-pullback",
     "papers/meqou-foundations/blocks/def-q-yang-mills-levi",
     "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
     "papers/meqou-geometry-and-mass/blocks/def-gravitational-constant",
