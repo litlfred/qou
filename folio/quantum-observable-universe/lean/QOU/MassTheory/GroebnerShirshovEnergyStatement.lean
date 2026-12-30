@@ -1,7 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -241,36 +241,59 @@ theorem heckeStep_can_lower_energy :
 /-! ## Generic `[CommRing R]` Hecke Skein Trace Invariance (`tr_M` Well-Definedness on `H_n(R, q)`) -/
 
 /-- **Hecke Skein Trace Invariance (`[CommRing R]`):**
-For any `R`-module `M`, `R`-linear trace functional `τ : M →ₗ[R] R`, and elements
-`w_sq w_lin w_id : M` related by the Hecke quadratic skein relation `w_sq = h • w_lin + w_id`,
+For any `R`-algebra `H`, `R`-linear functional `τ : H →+ R` (`∀ r x, τ (r • x) = r * τ x`), and elements
+`w_sq w_lin w_id : H` related by the Hecke quadratic skein relation `w_sq = h • w_lin + w_id`,
 `τ` takes identical values on the unreduced and reduced sides: `τ w_sq = h * τ w_lin + τ w_id`. -/
-theorem trace_hecke_skein_invariance {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-    (τ : M →ₗ[R] R) (h : R) (w_sq w_lin w_id : M)
+theorem trace_hecke_skein_invariance {R H : Type*} [CommRing R] [Ring H] [Algebra R H]
+    (τ : H →+ R) (hlin : ∀ (r : R) (x : H), τ (r • x) = r * τ x)
+    (h : R) (w_sq w_lin w_id : H)
     (hskein : w_sq = h • w_lin + w_id) :
     τ w_sq = h * τ w_lin + τ w_id := by
-  rw [hskein, map_add, LinearMap.map_smul, smul_eq_mul]
+  rw [hskein, map_add, hlin]
 
 /-- **Single-Generator & Braid-Word Markov Trace Identities (`[CommRing R]`):**
-Under the normalized Markov trace rules `τ(1) = 1`, `τ(σ_i) = z`, and `τ(σ_1 σ_2) = z²`:
-1. The Hecke reduction of a single square `σ_i² ↦ h σ_i + 1` evaluates to `h * z + 1`;
-2. Both `σ₁² σ₂ ↦ h (σ₁ σ₂) + σ₂` and the cyclically conjugate reduced word `σ₁ σ₂ σ₁` evaluate
-   to `z * (1 + h * z)` (`h * z² + z = z * (1 + h * z)`), whereas at unit basis weight `z ↦ 1`
-   the reduced normal-form coefficient sums of `σ₁² σ₂` (`h + 1`) and `σ₁ σ₂ σ₁` (`1`) differ by `h`. -/
-theorem hecke_markov_braid_word_invariance {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-    (τ : M →ₗ[R] R) (h z : R) (e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ : M)
-    (he : τ e = 1) (hs₁ : τ s₁ = z) (hs₂ : τ s₂ = z) (hs₁₂ : τ s₁₂ = z ^ 2)
-    (hsq₁ : w_sq₁ = h • s₁ + e)
-    (hs₁sq_s₂ : w_s₁sq_s₂ = h • s₁₂ + s₂)
-    (hcyc : τ s₁₂₁ = τ w_s₁sq_s₂) :
-    τ w_sq₁ = h * z + 1 ∧
-      τ w_s₁sq_s₂ = z * (1 + h * z) ∧
-      τ s₁₂₁ = z * (1 + h * z) := by
-  have h1 : τ w_sq₁ = h * z + 1 := by
-    rw [trace_hecke_skein_invariance τ h w_sq₁ s₁ e hsq₁, hs₁, he]
-  have h2 : τ w_s₁sq_s₂ = z * (1 + h * z) := by
-    rw [trace_hecke_skein_invariance τ h w_s₁sq_s₂ s₁₂ s₂ hs₁sq_s₂, hs₁₂, hs₂]
+Over any `R`-algebra `H`, for any `R`-linear trace `τ : H →+ R` satisfying `τ(xy) = τ(yx)`,
+`τ(1) = 1`, `τ(σ₁) = z`, `τ(σ₂) = z`, and `τ(σ₁ σ₂) = z²`, whenever `σ₁² = h • σ₁ + 1`:
+1. Two-sided skein invariance: for every `u v s : H` with `s² = h • s + 1`,
+   `τ(u s² v) = h * τ(u s v) + τ(u v)`;
+2. A single square evaluates to `τ(σ₁²) = h * z + 1`;
+3. Both `σ₁² σ₂` and the cyclically conjugate reduced word `σ₁ σ₂ σ₁` evaluate to
+   `z * (1 + h * z)` (with `τ(σ₁ σ₂ σ₁) = τ(σ₁² σ₂)` derived from trace cyclicity
+   `τ(σ₁ (σ₂ σ₁)) = τ((σ₂ σ₁) σ₁)`), whereas the normal-form coefficient sums `1 + h` and `1`
+   differ by `h`. -/
+theorem hecke_markov_braid_word_invariance {R H : Type*} [CommRing R] [Ring H] [Algebra R H]
+    (τ : H →+ R) (hlin : ∀ (r : R) (x : H), τ (r • x) = r * τ x)
+    (hcyc : ∀ x y : H, τ (x * y) = τ (y * x))
+    (h z : R) (s₁ s₂ : H)
+    (he : τ 1 = 1) (hs₁ : τ s₁ = z) (hs₂ : τ s₂ = z) (hs₁₂ : τ (s₁ * s₂) = z ^ 2)
+    (hsq₁ : s₁ * s₁ = h • s₁ + 1) :
+    (∀ u v s : H, s * s = h • s + 1 →
+      τ (u * (s * s) * v) = h * τ (u * s * v) + τ (u * v)) ∧
+    τ (s₁ * s₁) = h * z + 1 ∧
+      τ ((s₁ * s₁) * s₂) = z * (1 + h * z) ∧
+      τ (s₁ * s₂ * s₁) = z * (1 + h * z) ∧
+      (1 + h : R) - 1 = h := by
+  have htwo : ∀ u v s : H, s * s = h • s + 1 →
+      τ (u * (s * s) * v) = h * τ (u * s * v) + τ (u * v) := by
+    intro u v s hs
+    have hmul : u * (s * s) * v = h • (u * s * v) + u * v := by
+      rw [hs, mul_add, add_mul, mul_one, mul_smul_comm, smul_mul_assoc]
+    exact trace_hecke_skein_invariance τ hlin h _ _ _ hmul
+  have h1 : τ (s₁ * s₁) = h * z + 1 := by
+    rw [trace_hecke_skein_invariance τ hlin h (s₁ * s₁) s₁ 1 hsq₁, hs₁, he]
+  have h2 : τ ((s₁ * s₁) * s₂) = z * (1 + h * z) := by
+    have hmul₂ : (s₁ * s₁) * s₂ = h • (s₁ * s₂) + s₂ := by
+      rw [hsq₁, add_mul, one_mul, smul_mul_assoc]
+    rw [trace_hecke_skein_invariance τ hlin h ((s₁ * s₁) * s₂) (s₁ * s₂) s₂ hmul₂, hs₁₂, hs₂]
     ring
-  exact ⟨h1, h2, hcyc.trans h2⟩
+  have h3 : τ (s₁ * s₂ * s₁) = z * (1 + h * z) := by
+    calc τ (s₁ * s₂ * s₁)
+        = τ (s₁ * (s₂ * s₁)) := by rw [mul_assoc]
+      _ = τ ((s₂ * s₁) * s₁) := hcyc s₁ (s₂ * s₁)
+      _ = τ (s₂ * (s₁ * s₁)) := by rw [mul_assoc]
+      _ = τ ((s₁ * s₁) * s₂) := hcyc s₂ (s₁ * s₁)
+      _ = z * (1 + h * z) := h2
+  exact ⟨htwo, h1, h2, h3, by ring⟩
 
 /-! ## Part 1 (isolated terms), Part 2 (path independence), headline -/
 
@@ -455,11 +478,18 @@ theorem groebner_shirshov_energy_statement :
       wordEnergy (r + (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c))
         - wordEnergy (r + Finsupp.single (u ++ [i, i] ++ v) c)
         = |c| * (|h| * ((u ++ [i, i] ++ v).length - 1) - 2)) ∧
-    (∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
-      (τ : M →ₗ[R] R) (h z : R) (e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ : M),
-      τ e = 1 → τ s₁ = z → τ s₂ = z → τ s₁₂ = z ^ 2 →
-      w_sq₁ = h • s₁ + e → w_s₁sq_s₂ = h • s₁₂ + s₂ → τ s₁₂₁ = τ w_s₁sq_s₂ →
-      τ w_sq₁ = h * z + 1 ∧ τ w_s₁sq_s₂ = z * (1 + h * z) ∧ τ s₁₂₁ = z * (1 + h * z)) ∧
+    (∀ {R H : Type} [CommRing R] [Ring H] [Algebra R H]
+      (τ : H →+ R), (∀ (r : R) (x : H), τ (r • x) = r * τ x) →
+      (∀ x y : H, τ (x * y) = τ (y * x)) →
+      ∀ (h z : R) (s₁ s₂ : H),
+      τ 1 = 1 → τ s₁ = z → τ s₂ = z → τ (s₁ * s₂) = z ^ 2 →
+      s₁ * s₁ = h • s₁ + 1 →
+      (∀ u v s : H, s * s = h • s + 1 →
+        τ (u * (s * s) * v) = h * τ (u * s * v) + τ (u * v)) ∧
+      τ (s₁ * s₁) = h * z + 1 ∧
+      τ ((s₁ * s₁) * s₂) = z * (1 + h * z) ∧
+      τ (s₁ * s₂ * s₁) = z * (1 + h * z) ∧
+      (1 + h : R) - 1 = h) ∧
     (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) := by
   refine ⟨fun r w w' c hw hw' hl => lengthPreserving_step_energy_eq r w w' c hw hw' hl,
     energyPath_telescopes, fun n hn hq f => ?_, heckeStep_energy_change_of_isolated, ?_,
@@ -470,8 +500,7 @@ theorem groebner_shirshov_energy_statement :
       fun p hp => ⟨QOU.GrobnerShirshov.Hecke.heckeCompleted_normalForm_unique hn hq f _ nf
         ⟨multiStep_getLast f p hp.1, hp.2⟩ hnf,
         energyPathChange_completePath hn hq f nf p hp hnf⟩⟩
-  · intro R M _ _ _ τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
-    exact hecke_markov_braid_word_invariance τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂
-      he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
+  · intro R H _ _ _ τ hlin hcyc h z s₁ s₂ he hs₁ hs₂ hs₁₂ hsq
+    exact hecke_markov_braid_word_invariance τ hlin hcyc h z s₁ s₂ he hs₁ hs₂ hs₁₂ hsq
 
 end QOU.MassTheory.Archimedean

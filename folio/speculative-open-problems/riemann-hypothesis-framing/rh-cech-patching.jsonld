@@ -32,7 +32,7 @@
     "brings-surface",
     "speculative"
   ],
-  "leanRef": "qou:MathlibExt.QuantumModularCech.cechOfGroup_defect",
+  "leanRef": "qou:QuantumModular.Cech.cechOfGroup_defect",
   "text": "rh-cech-patching.md",
   "provenance": "authored"
 }
