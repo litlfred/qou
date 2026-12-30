@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-27T18:46:08Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -255,3 +255,6 @@ scriptFile is added, the producer must also call
 - `one-density-three-radii`: its `coulomb_ball` arm called `coulomb_energy_mev(Z, A)`, whose
   default became the FCC site sum on 2026-12-07, so the "ball" arm read the site sum scaled by
   q0^2/c. Fixed with `cell="q0sq"` (E_C(208Pb) back at 556.02 MeV).
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
+- **Ruling & landed state (`origin/main` @ `1416b836a58e`):** Canonical `scriptFile` provenance migration is ruled (`docs/coordination/owner-rulings.md:301,2066`) and merged via PRs `#20785`, `#20831` (`0d29dd84dd`), and `#21510`. Remaining ~11 non-Python/external/unresolvable witness rows and `min-rule-simplex-cap` are mechanical tooling/provenance hygiene, not waiting on an owner ruling.

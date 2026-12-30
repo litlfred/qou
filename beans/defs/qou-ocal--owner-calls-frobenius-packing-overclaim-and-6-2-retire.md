@@ -2,15 +2,14 @@
 # qou-ocal
 $schema: bean/1.0.0
 title: 'OWNER CALLS (arc bk-crossing): re-scope frobenius-packing-density over-claim + retire/flag 6₂ deuteron'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
-    - needs-owner
     - compute-accuracy
 created_at: 2026-08-21T16:25:00Z
-updated_at: 2026-11-27T14:18:39Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-v2om
 ---
 
@@ -90,3 +89,8 @@ Both items of this bean are now executed; ready for owner close.
 ## Parented 2026-11-15 (owner-approved bean triage)
 
 Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.
+
+## 2026-12-30 — Verification Block (Wave-2 `qou-5vkl` owner-rulings reconciliation)
+- **Owner ruling:** Both in-session owner-authorised edits (`2026-08-21` & `2026-08-22`) verified 100% live on `origin/main` (`1416b836a58e`):
+  1. `folio/meqou-standard-model/mass-archimedean-realisation/frobenius-packing-density.md:75-77` re-scopes the CPT mechanism to a candidate refuted under the canonical colour-weighted convention (`y_[1^12] = 0`).
+  2. `folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md:73-75,136-137` flags `6_2` (plus `8_11` and `L_6a4`) as `manual-historical-volume-match`, **not a prediction**, and AME-inverted / UNDETERMINED.

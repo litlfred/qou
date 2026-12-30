@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-27T23:30:00Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-wxhi
 targets:
     - 'conj:binding-qbeta-complex-volume'
@@ -9012,3 +9012,6 @@ Ingested arXiv:1309.4434 (library/arxiv-1309.4434v1) and nucl-th/0105043 (librar
 
 ## 2026-12-27 23:30Z owner chose Preregister the CVC reading
 Commit 23188bc8b2 on PR #20785: Lean class QOU.Nuclear.CVCWard.CVCWardReading (no instance) and conj:qbeta-cvc-ward-reading. Open input is now named: the model quark-mass splitting dmq (and whether R2's split is total or strong-only). Bean stays open.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
+- **Rulings & landed state (`origin/main` @ `1416b836a58e`):** Owner tapped *"Ingest first"* and *"Preregister the CVC reading"* (`2026-12-27 23:15-23:30Z`, merged PR `#20785` @ `23188bc8b2` landing `QOU.Nuclear.CVCWard.CVCWardReading` and `conj:qbeta-cvc-ward-reading`). Remains open under Rule 13a for deriving the model quark-mass splitting `dmq`, not waiting on an owner card.

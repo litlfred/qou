@@ -2,14 +2,13 @@
 # qou-dap4
 $schema: bean/1.0.0
 title: 'Q-D-module symbol calculus infra — the keystone geometric prolongation-symbol identification (conj:qdifference-kernel-prolongation-symbol) needs it; builds on the QuantumTorus q-Weyl algebra (NT-T2)'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
-    - needs-owner
 created_at: 2026-07-20T13:48:00Z
-updated_at: 2026-11-29T10:25:54Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-n4nr
 targets:
     - 'conj:qdifference-kernel-prolongation-symbol'
@@ -32,3 +31,6 @@ No change; see `qou-p6m1`: the symbol calculus is present (`Machinery/QuantumTor
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-30 — Verification Block (Wave-2 `qou-5vkl` owner-rulings reconciliation)
+- **Applicability & landing verification on `origin/main` (`1416b836a58e`):** Confirmed `ALREADY-DONE` per `2026-11-22` owner-instructed applicability review (`qou-p6m1`): the $q$-$D$-module symbol calculus infrastructure lives on `origin/main` at `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QuantumTorusSymbol.lean`, and the downstream keystone conjecture `conj:qdifference-kernel-prolongation-symbol` is tracked in `qou-d8as`.

@@ -2,14 +2,13 @@
 # qou-gl58
 $schema: bean/1.0.0
 title: 30 files use the CLASSICAL q-integer (q^n-1)/(q-1) under names q_int/qint — check each consumer expects it, not the symmetric one; several are in deltalambda/ (Track A)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
-    - needs-owner
     - reorg-2026-10-04
 created_at: 2026-09-07T14:02:18Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-4cu3
 targets:
     - 'prop:q-heat-kernel-peter-weyl'
@@ -311,3 +310,7 @@ This factor is the same for λ and its transpose λ'. So the script's own check 
 Defects found so far: 0 bracket defects. The weight is stale against the restated block.
 
 2026-12-26 16:10Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18667 merged (1a6b2bf700): chirality_avg_content_atomic.py uses the paper Markov weights y_lambda. That one owner choice is closed.
+
+## 2026-12-30 — Verification Block (Wave-2 `qou-5vkl` owner-rulings reconciliation)
+- **Owner ruling:** `docs/coordination/owner-rulings.md:139` (`2026-12-24`, *"The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_\lambda of the paper's statement"*).
+- **Landed on `origin/main` (`1416b836a58e`):** Merged PR `#14644` (declaring the remaining 3 classical-bracket scripts) and PR `#18667` (`1a6b2bf700b`, moving `computations/chirality_avg_content_atomic.py` to canonical Markov weights `y_lambda`). Zero unresolved files remain.

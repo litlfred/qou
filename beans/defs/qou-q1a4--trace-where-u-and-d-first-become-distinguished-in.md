@@ -6,10 +6,9 @@ status: todo
 type: task
 priority: high
 tags:
-    - needs-owner
     - convention-d
 created_at: 2026-11-15T18:54:18Z
-updated_at: 2026-12-22T11:44:55Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-avtq
 targets:
     - 'def:down-quark'
@@ -88,3 +87,7 @@ _2026-12-22T11:35:39Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
 Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation (`needs-owner` removed; Rule-13a `ScaleHypothesis` research remains)
+- **Owner rulings landed on `origin/main` (`1416b836a58e`):** PR `#15808` (`5f97689444`, `2026-12-19` *"Restate on weights"* live in `folio/meqou-standard-model/mass-theory/neutron-proton-mass-splitting.md:35-58`) and `docs/coordination/owner-rulings.md:2317` (`2026-12-26`, commit `a979596ee53` retiring `rem:neutron-proton-splitting` and `QOU/LiftingDescent/neutron_proton_splitting.lean` to `fsh-guts`).
+- **Remaining Rule-13a open research (not blocked on an owner card):** Deriving the zero-instance MeV scale conjecture `ScaleHypothesis` (`(H_alpha)`).

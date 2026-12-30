@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:57Z
-updated_at: 2026-12-30T11:45:00Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-5vkl
 ---
 
@@ -191,3 +191,11 @@ Reconciled every bean named in `qou-fs4r` / `docs/coordination/2026-09-05-owner-
 3. **Card 3 — `conj:three-calibration-inputs` Value-Ring Alignment (`qou-ro86`):** Drains `1` live `da-non-sequitur` fail by choosing between widening `Z[q_0^{+-1/2}]` to `Q(q_0^{1/2})` + closed periods (`pi, G, Vol(4_1), Li_s`) with zero new fits, vs scoping `conj:three-calibration-inputs` strictly to cleared-denominator Hecke/Laurent invariants.
 4. **Card 4 — Observer-Intent Remarks Coordinated with Open PRs `#21350` & `#21682` (`qou-tzxt`):** Drains `4` live `da-false-claim` / `da-physical-implausibility` fails on `rem:observation-braid` and `rem:observation-intent-energy` (`5` `da-*` fails drained across Cards 3+4).
 5. **Card 5 — Zero-Compute 3-Item Reader-Accuracy Cleanup (`qou-1xck` + `qou-1jw9` + `qou-ep6t`):** Fixes `noether-theorem-callout.md:6` Markov II vs writhe row, retires the disclosed `4.478/18.753`-calibrated eV readout in `co-triple-bond-energy.md:22`, and aligns `60Co`/`137Cs` endpoint vs ground-to-ground `Q_beta` in the unscored six-decay skein baseline.
+
+## 2026-12-30 Wave-2 Execution Summary (`origin/main` @ `1416b836a58e`)
+
+Executed Wave-2 tracker reconciliation across all already-ruled `*owner*`-tagged beans and reclassified `qou-fs4r` beans:
+- **`17` ruled beans verified 100% landed on `origin/main` and marked `status: completed` (`needs-owner` removed):** `qou-0ylb` (`F29`), `qou-5qyl` (`F24`), `qou-tvtd` (`F23`), `qou-2laq` (`F18`), `qou-r4q4` (`F30`), `qou-znn7` (`F22/F25`), `qou-vcai` (`N43`), `qou-ef5s` (`N66`), `qou-4ty0` (`N63`), `qou-yu95` (`N20`), `qou-iuhz` (`N44`), `qou-qfdt` (`N69`), `qou-gl58` (`#18667`), `qou-ocal`, `qou-dap4`, `qou-7p7d` (`60348f56932`), plus **`qou-ep6t`** (verified 100% landed via `owner-rulings.md:1929`, `e721623f341`, `a9e444d5a90`, and `ACCURACY.md:963,965,1015,1017` — removed from Card 5 to prevent a duplicate ask).
+- **`5` ruled beans untagged from `needs-owner` / `needs-owner-ok` (kept `todo`/`in-progress` for mechanical or Rule-13a follow-up):** `qou-sq2r` (mechanical `ACCURACY.md:1012,1014-1018` footnote cleanup), `qou-q1a4` (Rule-13a `ScaleHypothesis` / `(H_alpha)`), `qou-slfm` (Rule-13a `LCQHorizonCorpusAreaConjecture`), `qou-99qc` (Rule-13a decay functional), `qou-1f1w` (`qou-cr35` / `qou-lpc1` Lean cache infra).
+- **`7` reclassified `qou-fs4r` beans annotated with Wave-2 verification notes (`0` `*owner*` tags):** `qou-agvb`, `dgpc`, `qou-e9pp`, `qou-fq0f`, `qou-cds1`, `qou-48is`, `qou-r4ya`.
+- **Card-4 (`qou-tzxt`) overlap note:** Open Draft PR `#21350` (*"Define intention and observation in the category"*, wording approved `2026-12-28 17:00Z`) already rewrites `observation-braid.md` and `observation-intent-energy.md` (renaming `intent` -> `[probe increment](#def:probe-increment)` / `[intention](#def:observation)`), while open Draft PR `#21682` renames `measurement-observation/*` from `folio/meqou-standard-model/` to `folio/meqou-foundations/`; coordinate `#21350` rebase + line-5 `observation-braid.md` check rather than asking a duplicate standalone card.

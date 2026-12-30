@@ -5,10 +5,8 @@ title: Length/Time Reconciliation (Reeb Flow, Computation Time, E = m c_q^2, L_c
 status: in-progress
 type: feature
 priority: high
-tags:
-    - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-12-29T08:40:00Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-s028
 ---
 
@@ -78,3 +76,7 @@ Scope-(a) negative, class now has content. `QOU/Core/HorizonCorpusArea.lean` (so
 
 ## 2026-12-29T08:40Z — old class retired (owner card 08:24Z "Retire old class to fsh-guts")
 LCQHorizonPunctureAreaConjecture and bekenstein_hawking_and_puncture_lock_of_lcq are removed from QOU/Core/ReebLengthTimeAndLightConeEntropy.lean. The bin copy is fsh-guts/retired-lean/core/ReebLengthTimeAndLightConeEntropy.lean (fsh-guts ad686e2c2c2). Lean-direct exit 0 on both edited files. Ships on PR #21492. Still open (Rule 13a): a corpus area larger than q per puncture, for LCQHorizonCorpusAreaConjecture.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation (`needs-owner-ok` removed; Rule-13a `LCQHorizonCorpusAreaConjecture` research remains)
+- **Owner rulings landed on `origin/main` (`1416b836a58e`):** `docs/coordination/owner-rulings.md:206` (`2026-12-23`, PR `#18223`), `docs/coordination/owner-rulings.md:2573,2580` (`2026-12-27`, PR `#20935` landing `QOU/Core/HorizonCorpusArea.lean`), and `docs/coordination/owner-rulings.md:2579` (`2026-12-29`, PR `#21492` retiring `LCQHorizonPunctureAreaConjecture` to `fsh-guts`).
+- **Remaining Rule-13a open research (not waiting on an owner card):** Identifying a derived corpus puncture area `a_0 > q` for zero-instance `LCQHorizonCorpusAreaConjecture` (any future math PR remains subject to the standing math-PR gate).

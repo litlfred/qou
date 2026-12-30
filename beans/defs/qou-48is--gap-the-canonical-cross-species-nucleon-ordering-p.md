@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T04:34:20Z
-updated_at: 2026-11-29T10:25:51Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-v2om
 targets:
     - 'prop:ground-state-ordering'
@@ -442,3 +442,6 @@ Re-measured: production since 2026-12-10 is arm_4 (lipkin_nogami producer). Its 
 
 ## 2026-12-19 — status-lag triage (qou-y48h), stays open
 The "ANSWERED AND DISCLOSED — closing" heading is superseded by this bean's own later sections: the 2026-09-08 reopen (§13a) and the 2026-12-15 note that the derivation question, (a) derive interface-minimality or (b) a derived arrangement average, is math and stays open. Not a status lag. Status unchanged (todo).
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
+- **Rulings & status (`origin/main` @ `1416b836a58e`):** `2026-09-13` D1 disclosure ruling and `2026-12-15` slice-01 ruling (`docs/coordination/owner-rulings.md:1672`) landed; AST walk verified production `arm_4` (`lipkin_nogami`) has zero nucleon-ordering dependence. Remains open (`status: todo`) solely as pure-math research (deriving interface-minimality or an arrangement average on the legacy 1D chain).

@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-19T13:15:18Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-5vkl
 ---
 
@@ -188,3 +188,6 @@ Headline unchanged across six runs: cosmetic = 0, no self-stale witness is safe 
 Caveat: rewritten jumped 55 % -> 91 % because this clone is shallow, so most commitSha values cannot resolve; that split is a property of the checkout, not the corpus. Do not compare substantive % to runs 4-5 without a full-history clone. Witness not written (--witness not passed). Bean stays open as the standing re-measure record.
 
 Claim released after the sixth run (thread "Drain stability beans, slice 2 of 5").
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
+- **Ruling & status (`origin/main` @ `1416b836a58e`):** Owner ask answered by `2026-08-30` proton-pin ruling (`qou-fs4r` Pass 2); kept open (`status: todo`, zero owner ask) as the standing `witness_staleness_triage.py` re-measure ledger.

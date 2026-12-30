@@ -8,9 +8,8 @@ priority: normal
 tags:
     - needs-worker
     - reorg-2026-10-04
-    - needs-owner
 created_at: 2026-08-26T07:35:22Z
-updated_at: 2026-12-24T01:12:14Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-10v9
 targets:
     - 'prop:operator-selection-lp'
@@ -9112,3 +9111,7 @@ Checked on main 34df18fb90d: every PR this item cites is closed (merged or super
 Still an owner call. The item is over 1,000 lines; a decision card needs its own brief first, which this drain lane did not write.
 
 2026-12-24: read by thread "Close mass, binding and spectra gaps": no card needed. The premise "one of the two is wrong" failed on 2026-08-26 (two functionals shared a name); the owner chose the functional on 2026-09-08 and ruled the next routes on 2026-11-27. What is left is a derivation of the rule that fixes the decay functional. Unclaimed. Held for accuracy: ask before any pull request.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation (`needs-owner` removed; Rule-13a decay-functional derivation remains)
+- **Owner rulings landed:** Per the `2026-12-24` review (`"no card needed"`), the `2026-08-26` fork premise failed (two functionals shared a name), and the owner ruled the functional (`2026-09-08`) and routes A+C (`2026-11-27`).
+- **Remaining Rule-13a open research:** Deriving a structural corpus rule that fixes the decay functional (`y_3` / `|eps|`).

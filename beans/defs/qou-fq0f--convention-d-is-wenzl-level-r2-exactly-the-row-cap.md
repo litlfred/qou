@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:24:30Z
-updated_at: 2026-11-29T10:26:50Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-rtxm
 ---
 
@@ -260,3 +260,6 @@ Tracked under carriers M6 and M8 of epic `qou-d8c7` "Mass endomorphism" (issue l
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
+- **Ruling & landed state (`origin/main` @ `1416b836a58e`):** Settled at the ruling level by `2026-09-07` D7 Option-1 channel-scoped ruling (`docs/coordination/2026-09-05-owner-gated-bean-triage.md` §D7), with Wenzl level `r = 2` (`z_2 = q^3/(q^2+1)`) formalised on `origin/main` in `folio/quantum-observable-universe/lean/BraidKnotOctonion/WenzlMarkovLevelR.lean` (`markov_wenzlWeight_two`) and `folio/meqou-foundations/introduction/intro-named-choices.md:46`. Kept open for downstream colour-vs-two-row channel reconciliation (`N34ColourChannelReconciliationPremise`, epic `qou-d8c7` carriers M6/M8), not waiting on an owner ruling.

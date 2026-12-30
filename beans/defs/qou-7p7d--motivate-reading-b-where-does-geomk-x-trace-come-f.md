@@ -2,14 +2,13 @@
 # qou-7p7d
 $schema: bean/1.0.0
 title: 'Motivate reading (B): where does Geom(K) x trace come from, and what in the lit justifies pairing an algebraic invariant with a geometric one?'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
-    - needs-owner
 created_at: 2026-08-26T03:16:39Z
-updated_at: 2026-11-29T10:23:27Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-v2om
 targets:
     - 'conj:kashaev-volume-conjecture'
@@ -63,3 +62,7 @@ Parent `(none)` → `qou-v2om`. The old parent was missing or absent, so the bea
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-30 — Verification Block (Wave-2 `qou-5vkl` owner-rulings reconciliation)
+- **Owner ruling:** `docs/coordination/owner-rulings.md:42` (`2026-12-27`, *"The Geom(K) conjectures are retired; the braid trace is never zero."*).
+- **Landed on `origin/main` (`1416b836a58e`):** Commit `60348f56932` (*"Retire the Geom(K) conjectures; the pipeline keeps its trace steps"*) retired `conj:geom-yekutieli-alignment`, `conj:geom-universality`, and `rem:geometric-invariant-piecewise` and replaced them with `prop:braid-trace-never-zero`, resolving the `Geom(K) x trace` pairing question by retiring `Geom(K)`.

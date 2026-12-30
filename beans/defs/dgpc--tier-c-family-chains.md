@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-30T11:50:00Z
 parent: dgap
 ---
 
@@ -241,3 +241,6 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 ## 2026-12-27 thread "Drain stability epic, second sibling" (PR #20787)
 Claimed. Added a composition chain computations/nuclear/dn2m-stage20-ln.derivation.json for the 20 dn2m-stage20-ln witnesses: 5 script-cited steps and 1 lean-proven step (LN algebraic package). The chain says the nuclear methods are phenomenological and not derived. Categorizer: C-family 34 -> 14. Next families: dn2m_stage8_species_d_scored_probe (3), witness_raw_float64_audit (3, an audit tool: should probably be reclassified, not chained), then the 2s.
 Later the same day: added chains for dn2m stage 8 (3) and stage 19 (2), and for the Tarski sign certificates (2; 3 lean-proven steps). Extended chi-at-q0-sign-only-atomic to chi_4he_via_rust_lossless.py (2). C-family 34 -> 5. The remaining families are weinberg_two_stage_chiral_threshold_probe (2), left alone because the owner has been working on it since 2026-12-26, and witness_raw_float64_audit (3), an audit tool whose witnesses should be reclassified as B rather than chained. Keep open until those two are settled.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
+- **Status (`origin/main` @ `1416b836a58e`):** Reclassified mechanical derivation-chain hygiene (`34 -> 5` on PR `#20787`, `2026-12-27`), not waiting on an owner ruling.

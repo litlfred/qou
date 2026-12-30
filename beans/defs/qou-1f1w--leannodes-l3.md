@@ -8,9 +8,8 @@ priority: normal
 tags:
     - migration
     - leannodes
-    - needs-owner
 created_at: 2026-10-04T16:35:47Z
-updated_at: 2026-12-22T17:20:09Z
+updated_at: 2026-12-30T11:50:00Z
 parent: qou-ahxm
 ---
 
@@ -53,3 +52,6 @@ Ran `scripts/lean-content-sweep.sh -j 3` on main 44cb18e907 (no lake). It found 
 Needed before L3 can run: a full Mathlib cache restore, and a refreshed qou lake-cache snapshot. That is the merge steward's Lean cache lane, the same blocker as qou-lpc1. After that, the rebuild is about 1.4k modules, which on a 4-core sandbox at LEAN_NUM_THREADS=1 takes hours. It is a job for a machine with a fresh cache, or for the Antigravity swarm's larger runners (compare qou-ag7m).
 
 The last full measurement is still docs/audits/2026-10-05-lean-blocks-known-red-baseline.{json,md}. The 2026-09-13 content-sibling sweep was 938/0 red.
+
+## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation (`needs-owner` removed; Lean cache infrastructure dependency)
+- **Status on `origin/main` (`1416b836a58e`):** `[LEANNODES L3]` is an infrastructure build/baseline story blocked on a refreshed full Mathlib v4.35 + `qou` `.olean` cache snapshot (`qou-cr35` / `qou-lpc1`), not on an owner content or mathematics ruling.
