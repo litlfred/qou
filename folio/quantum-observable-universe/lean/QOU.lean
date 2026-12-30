@@ -5488,6 +5488,7 @@ import QOU.MathlibExt.Stepanov.Roots
 import QOU.MathlibExt.Stepanov.Taylor
 import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
+import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 import QOU.Molecular.HundSecondRule
 import QOU.Molecular.OrganicConfinementAndToolbox
 import QOU.Molecular.SigmaPiMixing
