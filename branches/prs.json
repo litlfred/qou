@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T11:18:28Z",
- "generatedBy": "preview-index.yml run 52738740499",
+ "generatedAt": "2026-12-30T12:09:10Z",
+ "generatedBy": "preview-index.yml run 52746714414",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,565 @@
   }
  },
  "prs": [
+  {
+   "number": 21656,
+   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
+   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
+   "updatedAt": "2026-12-30T12:08:34Z",
+   "createdAt": "2026-12-30T00:11:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21651,
+   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
+   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
+   "updatedAt": "2026-12-30T12:08:30Z",
+   "createdAt": "2026-12-29T23:54:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [
+    "needs-repin"
+   ],
+   "head": "7d4243ca161df08042a859c3c10e2471bdd47861",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-30T12:08:29Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21448,
+   "title": "Prove that the Jones polynomial is not zero at odd prime power levels",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
+   "branch": "claude/jones-prime-power-levels",
+   "updatedAt": "2026-12-30T12:08:27Z",
+   "createdAt": "2026-12-28T22:42:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-jones-prime-power-levels"
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2026-12-30T12:08:26Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-statement"
+  },
+  {
+   "number": 21436,
+   "title": "Retire four conjectures that have nothing left to prove",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+   "branch": "claude/retire-four-settled-conjectures",
+   "updatedAt": "2026-12-30T12:08:24Z",
+   "createdAt": "2026-12-28T22:17:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-retire-four-settled-conjectures"
+  },
+  {
+   "number": 21425,
+   "title": "Replace the Borromean duality conjecture by the first homology of link complements",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+   "branch": "claude/link-complement-first-homology",
+   "updatedAt": "2026-12-30T12:08:22Z",
+   "createdAt": "2026-12-28T21:48:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-link-complement-first-homology"
+  },
+  {
+   "number": 21423,
+   "title": "Correct wrong claims on six pages, each fully proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "1e384a33b47b20603941988cf97cf8b30087534b",
+   "branch": "claude/correct-six-pages-fully-proved-g0novz",
+   "updatedAt": "2026-12-30T12:08:20Z",
+   "createdAt": "2026-12-28T21:43:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21418,
+   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
+   "branch": "claude/spin-isospin-in-su4",
+   "updatedAt": "2026-12-30T12:08:18Z",
+   "createdAt": "2026-12-28T21:13:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-spin-isospin-in-su4"
+  },
+  {
+   "number": 21415,
+   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+   "branch": "claude/volume-conjecture-connected-sums-five-two",
+   "updatedAt": "2026-12-30T12:08:16Z",
+   "createdAt": "2026-12-28T21:00:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-connected-sums-five-two"
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "1ea11791234589c65ec0cb249a10c1c42d33940e",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-30T12:08:14Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21395,
+   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
+   "branch": "claude/circle-modes-miss-shells",
+   "updatedAt": "2026-12-30T12:08:13Z",
+   "createdAt": "2026-12-28T20:03:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-circle-modes-miss-shells"
+  },
+  {
+   "number": 21391,
+   "title": "Nine pages: every item proved in Lean, Gram matrices to the q-Game of Life",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
+   "branch": "claude/nine-pages-gram-torus-life-g0novz",
+   "updatedAt": "2026-12-30T12:08:11Z",
+   "createdAt": "2026-12-28T20:00:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21369,
+   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "fd63c84ecb0e174ce26a5252180dd05350d70d26",
+   "branch": "claude/three-pages-every-item-g0novz",
+   "updatedAt": "2026-12-30T12:08:09Z",
+   "createdAt": "2026-12-28T18:31:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21368,
+   "title": "Six pages: every item proved in one Lean theorem, meander determinant for every n",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "aad44e933a4b22febffe1fd0ed84d6eba88b2bcd",
+   "branch": "claude/six-pages-every-item-g0novz",
+   "updatedAt": "2026-12-30T12:08:07Z",
+   "createdAt": "2026-12-28T18:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21340,
+   "title": "Nineteen pages: every item of each page proved in one Lean theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "b08a7b2add2192f9c499ee321579d87aea762144",
+   "branch": "claude/nineteen-pages-every-item-g0novz",
+   "updatedAt": "2026-12-30T12:08:05Z",
+   "createdAt": "2026-12-28T17:06:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21327,
+   "title": "One Lean theorem for every item: 29 pages, from vertex words to the tritangent planes of Bring's curve",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "033b41214d7684ccdca6fdd8fdbbb3d7634bbc8d",
+   "branch": "claude/twenty-nine-pages-every-item-g0novz",
+   "updatedAt": "2026-12-30T12:08:03Z",
+   "createdAt": "2026-12-28T16:41:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21320,
+   "title": "Sixteen pages: one Lean theorem for every item",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "e5f3782fdc492fedaf75265e16f2c8a1f9e1fe94",
+   "branch": "claude/sixteen-pages-every-item-g0novz",
+   "updatedAt": "2026-12-30T12:08:01Z",
+   "createdAt": "2026-12-28T16:17:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21308,
+   "title": "One Lean theorem for every item on 31 more pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "a604f592e5914384b7e5f017ac9c434dd87fc835",
+   "branch": "claude/thirty-one-pages-every-item-g0novz",
+   "updatedAt": "2026-12-30T12:07:59Z",
+   "createdAt": "2026-12-28T15:56:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21275,
+   "title": "One Lean theorem for every item on 147 pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "b0094edef6f24d85f9087956511320ca1532c434",
+   "branch": "claude/every-item-147-pages-g0novz",
+   "updatedAt": "2026-12-30T12:07:57Z",
+   "createdAt": "2026-12-28T13:07:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "800eb75d1c2920cd6f08a12037d448d89491dbb6",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-30T12:07:55Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 21734,
+   "title": "scripts(qou-5vkl,qou-f4ej): migrate 16 disjoint audit/QA scripts to post-#21664 meqou-* paper roots and FQN lookup",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "976a2eb71b4972b68be2d814cbaeadf1ed938d59",
+   "branch": "claude/stabilize-a28x-post-split-census-2026-12-30",
+   "updatedAt": "2026-12-30T12:07:06Z",
+   "createdAt": "2026-12-30T12:07:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
+   }
+  },
+  {
+   "number": 21731,
+   "title": "docs,scripts(qou-c69j): record Dec-30 owner rulings/+12h grant and upgrade lean-validation-sync.py for meqou-* & MathlibContrib",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7ab4546eef59e7512c71fbb18268add508a486cd",
+   "branch": "claude/c69j-sync-tooling-and-merge-grant-2026-12-30",
+   "updatedAt": "2026-12-30T12:01:18Z",
+   "createdAt": "2026-12-30T12:01:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21730,
+   "title": "chore(bib): fix 18 disjoint CSL-JSON metadata defects from citation Samples 9-11",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b219828f7c4741d4baa469f82642607de61838e7",
+   "branch": "claude/bibliography-csl-hygiene-batch2-2026-12-30",
+   "updatedAt": "2026-12-30T11:53:12Z",
+   "createdAt": "2026-12-30T11:52:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21727,
+   "title": "lean,qa(qou-fb5o): bundle Items 1-3 of prop:charm-lock-coefficient-from-bar-even-mass and migrate QA store",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "172ed7aaeb3b75f29dcc7e4866970056078088a0",
+   "branch": "claude/fb5o-charm-lock-bar-even-package-2026-12-30",
+   "updatedAt": "2026-12-30T11:48:09Z",
+   "createdAt": "2026-12-30T11:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21725,
+   "title": "skills/local: document Lean v4.35.0 5-artifact overlays, 4-key QA preload, and post-#21664 ops traps (qou-nu9d)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "90364b3dd347d7cc4aede85b3cabcb2e811fd2a8",
+   "branch": "claude/nu9d-lean-v435-and-split-ops-skills-2026-12-30",
+   "updatedAt": "2026-12-30T11:41:09Z",
+   "createdAt": "2026-12-30T11:40:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21723,
+   "title": "lean,qa(le2r): extend prop:lr-coefficient-hecke Lean proof to include q = 1, 0-strand boundary cases, and both vanishing clauses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fc4b1a948eedc2059c75a57f1f40d8cce6e0d709",
+   "branch": "claude/le2r-hecke-lr-q1-and-vanishing-2026-12-30",
+   "updatedAt": "2026-12-30T11:30:34Z",
+   "createdAt": "2026-12-30T11:30:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21721,
+   "title": "lean,qa(lk0b,rlct): bundle q-ilp-crystal-limit, promote 6 sidecar theorems to library, and repair speculative lean.refs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0d1eac0e1edc8854efb280e61099b35e2f77a3a4",
+   "branch": "claude/lk0b-rlct-repair-stale-lean-refs-2026-12-30",
+   "updatedAt": "2026-12-30T11:30:26Z",
+   "createdAt": "2026-12-30T11:30:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21719,
+   "title": "lean,qa(ub5w,ub6z,6nsn): scope per-item hypotheses (non-vacuous over Z) and bundle 5 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3eb6c171c6d86ad3636768c823278b744e817dcc",
+   "branch": "claude/ub5w-ub6z-scope-and-bundle-lean-2026-12-30",
+   "updatedAt": "2026-12-30T11:27:59Z",
+   "createdAt": "2026-12-30T11:27:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21717,
+   "title": "lean,qa(stabilization): bundle omitted conjuncts, wire meqou-* refs, and record 11 cold 4-key reviews (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b52facc7c1b64161051579e2e8c8e8f65139f8f6",
+   "branch": "claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30",
+   "updatedAt": "2026-12-30T11:27:53Z",
+   "createdAt": "2026-12-30T11:27:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21715,
+   "title": "lean,qa(stabilization): bundle omitted conjuncts, scope hypotheses, and wire 6 propositions (qou-ox30, qou-1u28, qou-i1li, qou-066y, qou-3zu1, qou-nqy2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3c1d6d4db36b313a2eb09fffe60e759b0594d78",
+   "branch": "claude/bundle-wave4-omitted-conjuncts-2026-12-30",
+   "updatedAt": "2026-12-30T11:27:47Z",
+   "createdAt": "2026-12-30T11:27:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 21713,
    "title": "chore(audits): Wave-6 q0Anchor/helium-CWD fixes, 5-vol mirror-drift fix & 3 baseline shrinks (qou-rlqb)",
@@ -558,36 +1117,6 @@
    }
   },
   {
-   "number": 21656,
-   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
-   "stage": "ready",
-   "labels": [],
-   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
-   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
-   "updatedAt": "2026-12-30T00:35:53Z",
-   "createdAt": "2026-12-30T00:11:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21651,
-   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
-   "stage": "ready",
-   "labels": [],
-   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
-   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
-   "updatedAt": "2026-12-30T00:10:18Z",
-   "createdAt": "2026-12-29T23:54:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
    "number": 21645,
    "title": "Stabilize witness provenance and q0-anchor producer ratchets (qou-7aum, qou-po7i)",
    "stage": "merge",
@@ -602,21 +1131,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21627,
-   "title": "MEQOU split step 2: detangle the volumes (108 links cut, 51 blocks moved, 198 to 47 forward)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5ec15c5915e5c6477ddc5c5e5563fd679bbcf144",
-   "branch": "claude/meqou-detangle-2026-12-29",
-   "updatedAt": "2026-12-29T22:49:39Z",
-   "createdAt": "2026-12-29T22:14:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
   },
   {
@@ -650,23 +1164,6 @@
    }
   },
   {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "800eb75d1c2920cd6f08a12037d448d89491dbb6",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-29T18:25:48Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
    "number": 21044,
    "title": "lean refs: point dangling citation keys at existing entries (comment-only, for author review)",
    "stage": "draft",
@@ -689,55 +1186,6 @@
    "createdAt": "2026-12-27T21:54:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21423,
-   "title": "Correct wrong claims on six pages, each fully proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1e384a33b47b20603941988cf97cf8b30087534b",
-   "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-29T13:44:31Z",
-   "createdAt": "2026-12-28T21:43:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1ea11791234589c65ec0cb249a10c1c42d33940e",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-29T13:44:30Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7d4243ca161df08042a859c3c10e2471bdd47861",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T13:44:29Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
-   }
   },
   {
    "number": 21540,
@@ -1849,25 +2297,6 @@
    }
   },
   {
-   "number": 21448,
-   "title": "Prove that the Jones polynomial is not zero at odd prime power levels",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
-   "branch": "claude/jones-prime-power-levels",
-   "updatedAt": "2026-12-28T22:42:27Z",
-   "createdAt": "2026-12-28T22:42:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-jones-prime-power-levels"
-  },
-  {
    "number": 21429,
    "title": "Ideal q-tetrahedron and the figure-eight complement",
    "stage": "draft",
@@ -1900,25 +2329,6 @@
    }
   },
   {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2026-12-28T22:27:39Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement"
-  },
-  {
    "number": 21440,
    "title": "Derive the photon pair loop in a field from a phase on the links",
    "stage": "merge",
@@ -1931,25 +2341,6 @@
    "createdAt": "2026-12-28T22:27:10Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21436,
-   "title": "Retire four conjectures that have nothing left to prove",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "d46197cca6ec6c261e1f49943125781e1e24cbab",
-   "branch": "claude/retire-four-settled-conjectures",
-   "updatedAt": "2026-12-28T22:17:30Z",
-   "createdAt": "2026-12-28T22:17:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-retire-four-settled-conjectures"
   },
   {
    "number": 21431,
@@ -1967,44 +2358,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
    }
-  },
-  {
-   "number": 21425,
-   "title": "Replace the Borromean duality conjecture by the first homology of link complements",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
-   "branch": "claude/link-complement-first-homology",
-   "updatedAt": "2026-12-28T21:48:39Z",
-   "createdAt": "2026-12-28T21:48:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-link-complement-first-homology"
-  },
-  {
-   "number": 21415,
-   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
-   "branch": "claude/volume-conjecture-connected-sums-five-two",
-   "updatedAt": "2026-12-28T21:41:12Z",
-   "createdAt": "2026-12-28T21:00:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-connected-sums-five-two"
   },
   {
    "number": 21364,
@@ -2073,25 +2426,6 @@
    "preview": "claude-borromean-least-action-2026-12-28"
   },
   {
-   "number": 21418,
-   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
-   "branch": "claude/spin-isospin-in-su4",
-   "updatedAt": "2026-12-28T21:13:53Z",
-   "createdAt": "2026-12-28T21:13:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-spin-isospin-in-su4"
-  },
-  {
    "number": 20522,
    "title": "MathlibExt KG backfill: 16 reference blocks (qou-9ckr, batch 1)",
    "stage": "ready",
@@ -2156,23 +2490,6 @@
    "preview": "claude-project-thread-5nyo59"
   },
   {
-   "number": 21391,
-   "title": "Nine pages: every item proved in Lean, Gram matrices to the q-Game of Life",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
-   "branch": "claude/nine-pages-gram-torus-life-g0novz",
-   "updatedAt": "2026-12-28T20:50:52Z",
-   "createdAt": "2026-12-28T20:00:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -2235,42 +2552,6 @@
    "thread": {}
   },
   {
-   "number": 21395,
-   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
-   "branch": "claude/circle-modes-miss-shells",
-   "updatedAt": "2026-12-28T20:03:50Z",
-   "createdAt": "2026-12-28T20:03:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-circle-modes-miss-shells"
-  },
-  {
-   "number": 21369,
-   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fd63c84ecb0e174ce26a5252180dd05350d70d26",
-   "branch": "claude/three-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T19:59:07Z",
-   "createdAt": "2026-12-28T18:31:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21390,
    "title": "State the universe with a given loop value for models with an invariant Haar integral",
    "stage": "ready",
@@ -2318,57 +2599,6 @@
    }
   },
   {
-   "number": 21368,
-   "title": "Six pages: every item proved in one Lean theorem, meander determinant for every n",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aad44e933a4b22febffe1fd0ed84d6eba88b2bcd",
-   "branch": "claude/six-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T18:35:44Z",
-   "createdAt": "2026-12-28T18:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21327,
-   "title": "One Lean theorem for every item: 29 pages, from vertex words to the tritangent planes of Bring's curve",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "033b41214d7684ccdca6fdd8fdbbb3d7634bbc8d",
-   "branch": "claude/twenty-nine-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T18:08:59Z",
-   "createdAt": "2026-12-28T16:41:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21340,
-   "title": "Nineteen pages: every item of each page proved in one Lean theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b08a7b2add2192f9c499ee321579d87aea762144",
-   "branch": "claude/nineteen-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T17:58:11Z",
-   "createdAt": "2026-12-28T17:06:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21357,
    "title": "Non-abelian Stokes for the exchange of strands, and one lattice Stokes proof instead of two",
    "stage": "draft",
@@ -2381,57 +2611,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSzd4XeasocD9Hfv5bKeTjX"
-   }
-  },
-  {
-   "number": 21320,
-   "title": "Sixteen pages: one Lean theorem for every item",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e5f3782fdc492fedaf75265e16f2c8a1f9e1fe94",
-   "branch": "claude/sixteen-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T17:26:21Z",
-   "createdAt": "2026-12-28T16:17:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21308,
-   "title": "One Lean theorem for every item on 31 more pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a604f592e5914384b7e5f017ac9c434dd87fc835",
-   "branch": "claude/thirty-one-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T17:26:00Z",
-   "createdAt": "2026-12-28T15:56:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21275,
-   "title": "One Lean theorem for every item on 147 pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b0094edef6f24d85f9087956511320ca1532c434",
-   "branch": "claude/every-item-147-pages-g0novz",
-   "updatedAt": "2026-12-28T17:25:44Z",
-   "createdAt": "2026-12-28T13:07:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
