@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:24:42Z",
- "generatedBy": "preview-index.yml run 52822457316",
+ "generatedAt": "2026-12-30T19:27:52Z",
+ "generatedBy": "preview-index.yml run 52823099223",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21955,
+   "title": "feat(nuclear): Mission 4 \u2014 Zero-Fit Multi-Multipole Deformation (\u03b24, \u03b3, \u03b23) & Collective ZPE (0.1096% / 9.51 ppm, 1.562 MeV Global RMS, 21 Lean Theorems)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d05e7f8faf7f0372c9cba7975f854452bbeec5ac",
+   "branch": "antigravity/target5-multipole-beta4-gamma-beta3-2026-12-30",
+   "updatedAt": "2026-12-30T19:25:18Z",
+   "createdAt": "2026-12-30T19:25:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21953,
    "title": "Nuclear symmetry energy (J, L, K_sym), S_2n magic shell gaps, & GW170817 r-process waiting-point bridge",
@@ -771,23 +785,6 @@
    "createdAt": "2026-12-30T18:40:44Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21899,
-   "title": "qa(qou-vstf): Batch 6 cold re-review of 25 stale wall/da/expo/trap block-qa stores",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aff68e324de76dbce9ba75e26f499bdd6676ec99",
-   "branch": "claude/vstf-batch6-da-expo-trap-2026-12-30",
-   "updatedAt": "2026-12-30T18:38:21Z",
-   "createdAt": "2026-12-30T18:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21898,
