@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:50:20Z",
- "generatedBy": "preview-index.yml run 52855731354",
+ "generatedAt": "2026-12-30T22:53:19Z",
+ "generatedBy": "preview-index.yml run 52856388208",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,93 @@
   }
  },
  "prs": [
+  {
+   "number": 22052,
+   "title": "feat(ftable-f1-f2-f4): pure Stage-T2 [CommRing R] closures & obstructions for F1, F2, F4",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1f2f1841698bb672598686fa5e988884bb891d0a",
+   "branch": "antigravity/w10-ftable-f1-f2-f4-2026-12-30",
+   "updatedAt": "2026-12-30T22:52:48Z",
+   "createdAt": "2026-12-30T22:52:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22051,
+   "title": "StandardModel: F18 (N_H = 1), F39 (Y = \u00b11/2 & q_R = q Boundary), F40 (Bring-Weyl S_5 \u2245 W(A_4)) & Top-Level N-Table Audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b8af513d3155c71fd02e4792d35e91c3db35435b",
+   "branch": "antigravity/w14h-f18-f39-f40-ntable-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:52:38Z",
+   "createdAt": "2026-12-30T22:52:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22049,
+   "title": "stabilize(witness): Wave 19 zero-drift q0Anchor + float64 drain across 20 pairs (qou-po7i)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "88d39bad780bb63864aec393a83b8267d4e9b497",
+   "branch": "claude/stabilize-witness-assertions-q0-wave19-2026-12-30",
+   "updatedAt": "2026-12-30T22:51:27Z",
+   "createdAt": "2026-12-30T22:51:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 22050,
+   "title": "gravity/hadron: F14 gravity-cell origin, F26 dilation boundary, and F30 native replacement audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dc5138b122bba55ab9265d01244ae9a47735ea30",
+   "branch": "antigravity/w11-f14-f26-f30-gap-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:51:26Z",
+   "createdAt": "2026-12-30T22:51:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22048,
+   "title": "feat(standard-model): QOU BH Seed Mass Distribution dn_seed/dlnM & High-z LRD Comoving Number Density n_LRD(z) (z=2->20)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9c09f4f0bb3e2cefe8f248771c91d2bf7e12801b",
+   "branch": "antigravity/w13-qou-seed-mass-lrd-density-2026-12-30",
+   "updatedAt": "2026-12-30T22:51:17Z",
+   "createdAt": "2026-12-30T22:51:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22047,
+   "title": "feat(standard_model): Unify F3 O(h^4) Koszul Doublet-Mean & F10 Two-Sector Hodge-Dual PMNS + Type-I Seesaw Closure Bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8032bdf5b8f7c584f97107f225cc96faf1045f10",
+   "branch": "antigravity/w4-f3-f10-neutrino-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:51:00Z",
+   "createdAt": "2026-12-30T22:50:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22046,
    "title": "docs(folio): Wave-12 strictly disjoint Vol 3/4 integration (#22014, #22018, #22019, #22020, #22021, #22023, #22024)",
