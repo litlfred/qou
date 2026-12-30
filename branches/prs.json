@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:23:11Z",
- "generatedBy": "preview-index.yml run 52811993828",
+ "generatedAt": "2026-12-30T18:27:48Z",
+ "generatedBy": "preview-index.yml run 52812840286",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,62 @@
   }
  },
  "prs": [
+  {
+   "number": 21891,
+   "title": "feat(standard_model,lean): Starobinsky-Higgs inflation (n_s, r), #21830 vacuum-stability tension & NANOGrav 15-yr / EPTA GW audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4c761094f464e4eef66d3b87e290aa0e20d44e4a",
+   "branch": "antigravity/w12-inflation-primordial-gw-pta-2026-12-30",
+   "updatedAt": "2026-12-30T18:26:13Z",
+   "createdAt": "2026-12-30T18:26:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21890,
+   "title": "mass: pure-glue QCD & SU(7)_dark glueballs, f_0(1500)/f_0(1710) mixing, & exotic multi-quark thresholds Koszul bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1066fa88cd95585c8103c665ddd7cde12f819400",
+   "branch": "antigravity/w6-glueballs-and-exotic-hadrons-2026-12-30",
+   "updatedAt": "2026-12-30T18:25:44Z",
+   "createdAt": "2026-12-30T18:25:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21889,
+   "title": "sm(clock): Th-229 nuclear clock (8.3557 eV JILA/PTB 2024) Coulomb amplification and optical-clock Reeb-clock drift ladder (Lean T2 + 105-dps witness)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bfc7934f7a6d0ea30664d2c7060c08d06192bdcb",
+   "branch": "antigravity/w4-m12-th229-nuclear-clock-2026-12-30",
+   "updatedAt": "2026-12-30T18:25:36Z",
+   "createdAt": "2026-12-30T18:25:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21888,
+   "title": "feat(nuclear,lean): Zero-fit nuclear fission barriers (0.81 MeV RIPL-3), #21820 Bohr-Wheeler fissility (47.98), double-humped isomers & Hill-Wheeler SF half-lives",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7b2836e62c65da025b217704784804577b8f5f97",
+   "branch": "antigravity/w8-nuclear-fission-barriers-sf-2026-12-30",
+   "updatedAt": "2026-12-30T18:24:00Z",
+   "createdAt": "2026-12-30T18:23:58Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21886,
    "title": "feat(standard_model,lean,skills): JWST LRD on-demand DJA data harness, empirical 3x3 Wronskian bounds & Stage-T2 Lean bridge",
@@ -296,23 +352,6 @@
    "createdAt": "2026-12-30T18:07:41Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21871,
-   "title": "refactor(lean): Koszul Slice K1 proof pullbacks + wire 3 missing QOU.lean root imports",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "032d9522bad38ada83c3fb38e577b8c55c795fbd",
-   "branch": "claude/koszul-pullback-slice-k1-muon-proton-hypercharge-2026-12-30",
-   "updatedAt": "2026-12-30T18:07:35Z",
-   "createdAt": "2026-12-30T18:07:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
   },
   {
    "number": 21867,
