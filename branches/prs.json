@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:09:52Z",
- "generatedBy": "preview-index.yml run 52777234537",
+ "generatedAt": "2026-12-30T15:12:38Z",
+ "generatedBy": "preview-index.yml run 52777723565",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -112,52 +112,28 @@
   {
    "number": 21825,
    "title": "Core(Gravity/Cosmo): Generic d-dim & (r_V,r_W) Gravity, Planck-Hierarchy, Koszul-Supertrace/N73/ker(eps_0) CC, Dark-Energy & Sphaleron/ADM Pullback",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "7b02559c7103c20ba1a69b56b681346a9cbc5845",
    "branch": "antigravity/w11-generic-gravity-cosmo-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T15:08:39Z",
+   "updatedAt": "2026-12-30T15:12:21Z",
    "createdAt": "2026-12-30T15:08:39Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21794,
-   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
+   "number": 21803,
+   "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "b680d50cd4b8248050aaefc2857b64e1cd218aa6",
-   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
-   "updatedAt": "2026-12-30T15:08:30Z",
-   "createdAt": "2026-12-30T13:56:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21816,
-   "title": "nuclear: native QOU on-site exclusion spin-orbit & 7/7 magic bridge (N43/N44/N48, 0 external fields)",
-   "stage": "ready",
-   "labels": [],
-   "head": "726d1d9da1834460202c2f1460bf9dc40b814fbe",
-   "branch": "antigravity/n43-n48-nuclear-spin-orbit-2026-12-30",
-   "updatedAt": "2026-12-30T15:08:23Z",
-   "createdAt": "2026-12-30T14:26:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21774,
-   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5522df8fc82a97682371c2ed9341ebac42f11f50",
-   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
-   "updatedAt": "2026-12-30T15:04:53Z",
-   "createdAt": "2026-12-30T13:29:59Z",
+   "head": "8d74b2db069248e356b03633b8d1492a86d831e0",
+   "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
+   "updatedAt": "2026-12-30T15:10:01Z",
+   "createdAt": "2026-12-30T14:06:03Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -189,20 +165,6 @@
    "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
    "updatedAt": "2026-12-30T14:53:52Z",
    "createdAt": "2026-12-30T14:33:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21803,
-   "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "65444d116aa178c5a2006e520fff788263998816",
-   "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
-   "updatedAt": "2026-12-30T14:21:43Z",
-   "createdAt": "2026-12-30T14:06:03Z",
    "author": "litlfred",
    "thread": {}
   },
