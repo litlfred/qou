@@ -2,13 +2,13 @@
 # qou-anx0
 $schema: bean/1.0.0
 title: 'EPIC: Consolidate All 14 Monograph Appendices/Annexes & Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds & CODATA/PDG/AME2020 Errors)'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:30:00Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-30T03:54:00Z
 parent: qou-5vkl
 blocked_by:
     - qou-qzvs
@@ -58,3 +58,8 @@ Audit and consolidate QOU's currently fragmented **14 back-matter appendices (`3
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+## 2026-12-30 — Verified Completed on `origin/main` @ `0eccf6c1084` (Wave-7 Status-Lag Audit, `qou-y48h`)
+Verified on `origin/main` @ `0eccf6c1084`:
+- Consolidated Back-Matter Annexes A–F (`folio/quantum-observable-universe/quantum-observable-universe.ts:193-204`, `folio/values/chapter-profiles.ts:107`) and the uniform 80-dps Fréchet-Jacobian master reference tables (`appendix-knot-periodic-table/master-atlas-calibration-jacobian.ts`, `computations/master-atlas-80dps.witness.json`) merged in PR `#9280` (`837abe80f23`) and PR `#9316` (`52721aa56f3`, `2cc641e792b`).
+- All 4 `blocked_by` items (`qou-qzvs`, `qou-udad`, `qou-h6ef`, `qou-5lct`) and companion beans (`qou-mba8`, `qou-lanx`, `qou-nmjd`) are `completed`; `0` open children and `0` open conjecture references.

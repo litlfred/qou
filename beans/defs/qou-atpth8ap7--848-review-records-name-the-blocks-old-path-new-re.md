@@ -2,11 +2,11 @@
 # qou-atpth8ap7
 $schema: bean/1.0.0
 title: 848 review records name the block's old path; new reviews cannot be written
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T06:49:30Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-30T03:54:00Z
 parent: qou-trd0
 ---
 
@@ -16,3 +16,8 @@ Fix: rewrite `subject.id` and `subject.path` to the file's location, for files w
 
 ## Done when
 The count is 0 and the block-move tool rewrites both fields.
+
+## 2026-12-30 — Verified Completed on `origin/main` @ `0eccf6c1084` (Wave-7 Status-Lag Audit, `qou-y48h`)
+Re-ran `python3 scripts/attestation-subject-paths.py --check` on `origin/main` @ `0eccf6c1084`:
+- `attestation-subject-paths: 0 store(s) name a path other than their own` (`exit 0` across all `4,788` `test/attestations/block-qa/**/*.attestations.json` stores).
+- PR `#18127` (`a9a67ee93b1`) repaired all moved stores and added `scripts/attestation-subject-paths.py` (`--check` / `--fix` rewriting both `subject.id` and `subject.path`), and commit `f40451cda8e` added `--paths` / `--selftest` and wired the subject-path guard into `scripts/check-sidecars.sh`. Both halves of `Done when` are satisfied in full (`0` open conjecture references).

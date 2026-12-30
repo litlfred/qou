@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T01:49:00Z
-updated_at: 2026-12-30T01:49:00Z
+updated_at: 2026-12-30T03:54:00Z
 parent: qou-5vkl
 ---
 
@@ -35,3 +35,10 @@ Done when:
 - `python3 scripts/audit-open-access-bibliography.py --check` exits `0`;
 - `jones-markov-trace` no longer carries the stale July-7 `unexpected token 'section'` `da-*` `fail` verdicts;
 - the 3 orphaned deleted-block `.attestations.json` files are retired to `fsh-guts`.
+
+## 2026-12-30 Wave-7 Expansion (`qsb4` Deep Root-Cause Triage on `origin/main` @ `0eccf6c1084`)
+Line-by-line audit of all `12` live `da-*` fails in `qsb4` identified **two additional blocks (`3` fails)** whose underlying objections were already resolved on `origin/main` in Dec 26–28, expanding Item 2 from `2` to **`5` stale pre-fix `da-*` fails across `3` live blocks** (all clearable by post-`#21664` re-attestation):
+- **`observations/q-plancherel-asymptotic-skeleton` (`conj:q-plancherel-asymptotic-skeleton`, `2` fails: `da-lean-narrative-divergence`, `da-referee-verdict`, dated `2026-12-23T17:25:38Z`, stale `field_hash` `md=02f26d1998c5, ts=a9b3f0d2d4b0` vs live `md=952a0b8e535d, ts=c0888282f23d`):**
+  - The Dec-23 objection cited a `1/sqrt(n-3)` variance-majorant Lean theorem no longer stated on the page. Fixed on `2026-12-26` by commits `c23c2712b7c` (*"Prove the q-Plancherel identities and the law of large numbers for the rows"*) and `c4a8428cb02` (*"Track the open part of the q-Plancherel conjecture in bean qou-qpl2"*), which retired `QOU.Observations.QPlancherelAsymptoticSkeleton` and `QOU.Transcendental.QPlancherelSqrtBridge` to `fsh-guts`, removed `lean.ref` from `q-plancherel-asymptotic-skeleton.ts`, split the proved clauses into `prop:q-plancherel-identities` + `thm:q-plancherel-row-law`, and wired `tracking: ["qou-qpl2"]`.
+- **`speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof` (`prf:q-hecke-eigenvalue`, `1` fail: `da-non-sequitur`, dated `2026-11-15T22:00:14Z`, stale `field_hash` `md=a38fd7674279, ts=640c2c211df6` vs live `md=b102cffa736a, ts=fb2ca912e821`):**
+  - The Nov-15 objection (`issue #8030`) cited false local-system rigidity from fibres and unstated braided Tannaka reconstruction of $\check{G}_q$. Fixed on `2026-12-28` by commit `7326b4092d5` (*"Prove three quantum geometric Langlands sketches: eigenvalues, eigensheaves of points, the rank-one obstruction"*), which rewrote `q-hecke-eigenvalue.{ts,md}` and `q-hecke-eigenvalue-proof.{ts,md}` to drop local-system rigidity, added an explicit Remark that fibres/residues do not determine a local system on $g \ge 1$, and proved `CategoryTheory.Eigenobject.eigenvalue_unique` 0-sorry over `[CommRing R]` in `MathlibContrib/Algebra/CategoryTheory/EigenobjectSkyscraper.lean:77-99`.

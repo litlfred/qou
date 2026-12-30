@@ -10,7 +10,7 @@ tags:
     - lean-proof-progress-table
     - reorg-2026-10-04
 created_at: 2026-07-02T16:43:24Z
-updated_at: 2026-12-30T01:49:00Z
+updated_at: 2026-12-30T03:54:00Z
 parent: qou-5vkl
 targets:
     - 'prop:confinement-phase-stratification'
@@ -61,3 +61,19 @@ Scanned all `4,788` `test/attestations/block-qa/**/*.attestations.json` files an
      - `folio/quantum-observable-universe/mass-theory/unified-iterative-correction-proof`
      - `folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion-proof`
      - `folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge-proof`
+
+## 2026-12-30 Wave-7 Deep Root-Cause Classification on `origin/main` @ `0eccf6c1084` (`12` Live `da-*` Fails = `5` Already Fixed `[A]` + `7` Genuine Live / Owner-Gated `[B]`)
+
+Read the live `.md`, `.ts`, co-located/central `.lean`, `git log`, and `.attestations.json` entries for every one of the `7` live blocks (`12` `da-*` fails, plus the `3` orphaned deleted-block `.attestations.json` files) on `origin/main` @ `0eccf6c1084`:
+
+| # | Block & Label | Live `da-*` Fail Criteria (`12`) | Classification | Exact Root Cause, Commit/File:Line Evidence, & Tracking Bean |
+|---|---|---|---|---|
+| 1–2 | `quantum-observable-universes/jones-markov-trace` (`thm:jones-markov-trace`) | `da-reproducibility`, `da-referee-verdict` (`2026-07-07`) | **(A) Already fixed on `main`** | Stale `fh.md=bdde0d6a9d83` vs live `85b1e5994b10`. July-7 extractor parse artifact (`unexpected token 'section'`); fixed by `bb56b33a231` -> 0-sorry `[CommRing R]` `jones_markov_trace_commRing` in `BraidKnotOctonion/JonesMarkovCommRing.lean`. Re-attest post-`#21664` via **`qou-au2d`**. |
+| 3–4 | `observations/q-plancherel-asymptotic-skeleton` (`conj:q-plancherel-asymptotic-skeleton`) | `da-lean-narrative-divergence`, `da-referee-verdict` (`2026-12-23`) | **(A) Already fixed on `main`** | Stale `fh.md=02f26d1998c5` vs live `952a0b8e535d`. Fixed `2026-12-26` in `c23c2712b7c` & `c4a8428cb02`: `1/sqrt(n-3)` Lean files retired to `fsh-guts`, `lean.ref` removed, proved clauses split to `prop:q-plancherel-identities` + `thm:q-plancherel-row-law`, open Clause 3 wired to `tracking: ["qou-qpl2"]`. Re-attest post-`#21664` via **`qou-au2d`**. |
+| 5 | `speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof` (`prf:q-hecke-eigenvalue`) | `da-non-sequitur` (`2026-11-15`) | **(A) Already fixed on `main`** | Stale `fh.md=a38fd7674279` vs live `b102cffa736a`. Fixed `2026-12-28` in `7326b4092d5`: dropped false local-system rigidity/Tannaka step, added Remark on $g \ge 1$ non-rigidity, proved 0-sorry `[CommRing R]` `CategoryTheory.Eigenobject.eigenvalue_unique` in `MathlibContrib/Algebra/CategoryTheory/EigenobjectSkyscraper.lean:77-99`. Re-attest post-`#21664` via **`qou-au2d`**. |
+| 6 | `mass-theory/three-calibration-inputs-proof` (`prf:three-calibration-inputs-sketch` of `conj:three-calibration-inputs`) | `da-non-sequitur` (`2026-12-23`) | **(B) Live prose + Lean value-ring defect** | `three-calibration-inputs.md:119-121` and `MathlibContrib/LowDimTopology/ThreeCalibrationInputs.lean:48-68` (`halfLaurentEval`) claim $\hat{\mathcal{O}}(q_0) \in \mathbb{Z}[q_0^{\pm 1/2}]$, whereas `.md:137-139` uses $m_e/(q_0(q_0-1)) \in m_e \cdot \mathbb{Q}(q_0)$ and downstream sectors use period constants ($8G, \mathrm{Vol}(4_1), \pi$). Owner value-ring decision, tracked in **`qou-ro86`**. |
+| 7–8 | `measurement-observation/observation-braid` (`rem:observation-braid`) | `da-false-claim`, `da-physical-implausibility` (`2026-12-23`) | **(B) Live owner-gated interpretive prose** | `observation-braid.md:5` (*"three Planck steps of intentional interaction with the state bundle"*). Owner interpretive prose call (coordinated with `#21350` & `#21682` behind `#21664`), tracked in **`qou-tzxt`**. |
+| 9–10 | `measurement-observation/observation-intent-energy` (`rem:observation-intent-energy`) | `da-false-claim`, `da-physical-implausibility` (`2026-12-23`) | **(B) Live owner-gated interpretive prose** | `observation-intent-energy.md:3-7` (`fh` matches live `.md`/`.ts`; *"An observation is done with intent. Physically, intent increases the quantum energy..."*). Coordinated with `#21350` & `#21682` behind `#21664`, tracked in **`qou-tzxt`**. |
+| 11–12 | `observations/n-v-tower-depth-ninety` (`conj:n-v-tower-depth-ninety`) | `da-hidden-dof`, `da-empirical-fragility` (`2026-12-23`) | **(B) Live empirical-residual selection + unconstrained carrier** | `n-v-tower-depth-ninety.md:20` (*"The integer $L = 90$ closure minimizes the residual"*) and `n-v-tower-depth-ninety.lean:16-38` (`BraneTower.depth : C -> C -> Nat` unconstrained field). Owner-gated conjecture settlement/retirement, tracked in **`qou-aw45`**. |
+
+*(Plus the `3` orphaned `.attestations.json` stores for deleted proof blocks `unified-iterative-correction-proof`, `wedderburn-bratteli-recursion-proof`, and `q-beta-spectral-bridge-proof` — tracked for `fsh-guts` retirement in **`qou-au2d`**; `100%` of the `12 + 3` `da-*` fail verdicts now have surgical disposition beans.)*

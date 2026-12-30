@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-30T03:54:00Z
 parent: qou-5vkl
 ---
 
@@ -106,3 +106,14 @@ Swept remaining open `qou-5vkl` descendants (including newly frontmatter-repaire
   3. `qou-elwh` — PR `#21305` merged (`8b1fbbed226`, Issue `#21298`, `jvw_tractable_orders_every_item` + 8 Jones easy points live on `main`).
   4. `qou-hvti` — PR `#20851` merged (`dd94f8551ed`, Issue `#20825`, `QOU.HyperbolicVolume.volume_eq_of_homeomorph` + `thm:hyperbolic-volume-topological-invariant` live on `main`).
 - Verified genuinely partial / open PRs kept open (`qou-aue6` `#21414` open, `qou-1bug` `#20368` open + `pre-transcription-audit.py --check` rc=1, `qou-4jbd`/`qou-9hrk`/`qou-jv66`/`qou-kvok` `#21410` open, `qou-lpf6` `#20255` open, `qou-uf8n` `#20933` open, `qou-8bxv` `#20353`/`#20395` open).
+
+## 2026-12-30 — Batch 3 Verified Status-Lag Closures & Full `qou-5vkl` Descendant Reconcile (Worker S6, `qou-sw29`)
+Audited all `156` open direct and indirect descendants of `qou-5vkl` against live `origin/main` (`0eccf6c1084`), GitHub PR states (including cross-repo `cat-harness`, `cat-harness-tools`, `folio-assistant-core`, `folio-assistant-sci`), live gate runs, and Rule §13a (`0` open conjecture references):
+- Closed **5** additional 100%-verified-landed status-lag beans (`18` total across Batches 1–3, clearing `1` stale `critical` and `3` stale `high` items):
+  1. `qou-atpth8ap7` (`high`) — `scripts/attestation-subject-paths.py --check` exits `0` (`0 / 4,788` store mismatches; PR `#18127` `a9a67ee93b1` + `check-sidecars.sh` guard `f40451cda8e`).
+  2. `qou-oumk` (`normal`) — upstream `folio-assistant-core` Tools (`#1019..#1021`), `PR #18601` script retirement, and commit `b1d2fa0201e` listing all 5 unlisted blocks (`0` `no-unlisted-block` issues in live `run-validate.ts`).
+  3. `qou-qzvs` (`high` epic) — `18 / 18` children closed (`17` `completed`, `1` `scrapped`), `0` conjecture `class` declarations across all 10 referencing Lean modules.
+  4. `qou-anx0` (`high` epic) — PR `#9280` (`837abe80f23`) & PR `#9316` (`52721aa56f3`, `2cc641e792b`) merged Annexes A–F and 80-dps Fréchet-Jacobian master tables; all `blocked_by` & companion beans `completed`.
+  5. `qou-hksc` (`critical` session epic) — `2026-11-23` session container with `8 / 8` direct children `completed`, ongoing topical epics re-homed to milestones (`2026-12-03`), `0` `folio/` refs.
+- Verified genuinely partial / open-PR descendants kept open: `qou-vstf` (`cat-harness-tools#2756` open), `qou-ghum` (`cat-harness-tools#2750` & `folio-assistant-sci#373` open), `qou-spr1` (`cat-harness#1518` open), `qou-nr6r` (`cat-harness#1519` open), `qou-feso` (`P2/P5/Q2/Q4` open after `sci#360` & `core#1017`), `qou-mh27` (`7 / 30` PRs still open), `qou-m8zb` (`#21690` open), `qou-en18` (`#21703` open, reparented to `qou-tcvs`), `qou-2b8w` (`#21707` open), `qou-sm3f` (`#21701` open), `qou-w3yy` (`check-bean-parents.ts` now `0` violations; waiting only on `#21688` merge for `check-beans.sh`).
+- Accounted for `100%` (`8 / 8`) of non-(#21658 + #21669) `result-completeness` `NEW` blocks under `qou-5vkl`: `qou-fw9n`, `qou-hfb3`, `qou-otpr`, `qou-2b8w` (`#21707`), `qou-fb5o` (`BarEvenVertexConjugateMass.lean` pure-Lean package), and `qou-ksa9` (`3` verified-equivalent `agreement:stale` blocks).

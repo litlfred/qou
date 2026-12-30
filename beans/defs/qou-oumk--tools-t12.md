@@ -2,7 +2,7 @@
 # qou-oumk
 $schema: bean/1.0.0
 title: '[TOOLS T12] Upstream library/bib/uses tooling to folio-assistant-core, and beans/QA/SDLC hooks to cat-harness'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-27T14:45:00Z
+updated_at: 2026-12-30T03:54:00Z
 parent: qou-k3er
 targets:
     - 'prop:cup-eigenspace-vacuum-algebra'
@@ -54,3 +54,8 @@ block-manifest-audit.ts needs no port: the platform validator has the check no-u
 Working what can be done without an owner call; re-measured on main 801f7d798f.
 
 2026-12-27 recount (thread "Drain stability epic, third sibling"): run-validate on main 801f7d798f reports 5 unlisted blocks (was 18): prop/prf cup-eigenspace-vacuum-algebra (quantum-observable-universes), sim:torus-at-q (brings-surface), tbl:forces-as-double-braid-channels-table-data (knots-particles-confinement), sim:lrd-throat (predicted-spectra). Placing them is an owner call, asked on a card.
+
+## 2026-12-30 — Verified Completed on `origin/main` @ `0eccf6c1084` (Wave-7 Status-Lag Audit, `qou-y48h`)
+Verified both halves of `qou-oumk` on `origin/main` @ `0eccf6c1084`:
+- Upstreamed library/bib/uses platform Tools (`folio-assistant-core#1019`, `#1020`, `#1021`) and Recycle-Bin script retirement (`PR #18601`, `bb3d4bbb8bd` / `10f8e21dccc`) merged `2026-12-24`.
+- The sole remaining item from the `2026-12-27` recount (5 unlisted blocks in `run-validate`) landed on `origin/main` in commit `b1d2fa0201e` (*"List the five unlisted blocks in their chapters (qou-oumk)"*), and re-running `bun run --preload ./scripts/preload-registry.ts scripts/run-validate.ts folio/quantum-observable-universe` on `0eccf6c1084` confirms **`0` `no-unlisted-block` issues** (`0` open conjecture references).
