@@ -13,7 +13,7 @@
       "given": "Konrad"
     }
   ],
-  "container-title": "J. Reine Angew. Math.",
+  "container-title": "Journal für die reine und angewandte Mathematik",
   "issued": {
     "date-parts": [
       [
@@ -22,5 +22,9 @@
     ]
   },
   "URL": "https://arxiv.org/abs/q-alg/9707032",
-  "note": "arXiv:q-alg/9707032. Main theorem (label t-main) and irreducibility corollary read from the arXiv TeX source 2026-12-18; venue from the arXiv comment (to appear in J. reine angew. Math.). UNVERIFIED: volume, year of print and pages."
+  "note": "arXiv:q-alg/9707032. Main theorem (label t-main) and irreducibility corollary read from the arXiv TeX source 2026-12-18; venue from the arXiv comment (to appear in J. reine angew. Math.). UNVERIFIED: volume, year of print and pages.",
+  "volume": "502",
+  "page": "141-162",
+  "publisher": "Walter de Gruyter",
+  "DOI": "10.1515/crll.1998.084"
 }
