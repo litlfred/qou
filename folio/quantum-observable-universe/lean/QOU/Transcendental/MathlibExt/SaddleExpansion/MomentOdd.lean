@@ -1,27 +1,9 @@
-import QOU.Transcendental.MathlibExt.SaddleExpansion.Moment
+import MathlibContrib.Analysis.SaddleExpansion.MomentOdd
 
 /-!
-# The odd Gaussian moments vanish
+# `QOU.Transcendental.MathlibExt.SaddleExpansion.MomentOdd` (import shim)
 
-Bean qou-vlow. So the saddle point expansion has only half-integer powers.
-
-Archimedean step: T3 moment_odd
+This module moved to `MathlibContrib.Analysis.SaddleExpansion.MomentOdd` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SaddleExpansion.MomentOdd` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace GaussianSaddle
-
-open MeasureTheory
-
-/-- The odd moments vanish. -/
-theorem moment_odd (k : ℕ) : moment (2 * k + 1) = 0 := by
-  have h := integral_neg_eq_self (fun x : ℝ => x ^ (2 * k + 1) * Real.exp (-x ^ 2)) volume
-  have h2 : ∀ x : ℝ, (-x) ^ (2 * k + 1) * Real.exp (-(-x) ^ 2)
-      = -(x ^ (2 * k + 1) * Real.exp (-x ^ 2)) := fun x => by
-    rw [Odd.neg_pow ⟨k, rfl⟩, neg_sq, neg_mul]
-  simp only [h2, integral_neg] at h
-  unfold moment
-  linarith
-
-end GaussianSaddle

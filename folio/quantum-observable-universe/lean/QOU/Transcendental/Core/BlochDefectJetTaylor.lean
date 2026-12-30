@@ -1,10 +1,9 @@
-import QOU.Core.BlochDefectJet
-import QOU.Transcendental.Realisation.FactorialDividedPowerRealisation
+import MathlibContrib.LowDimTopology.Hyperbolic.BlochDefectJetTaylor
 
 /-!
-# Taylor coefficients of the two-loop Bloch defect jet (ℚ-valued factorial-division reading)
+# `QOU.Transcendental.Core.BlochDefectJetTaylor` (import shim)
 
-Re-exports `QOU.Core.BlochDefectJet` (`dpJetCoeff`) and its factorial-division realisation in
-`QOU.Transcendental.Realisation.FactorialDividedPowerRealisation` (`jetCoeff` and its properties,
-namespace `QOU.Core.BlochDefectJet` preserved).
+This module moved to `MathlibContrib.LowDimTopology.Hyperbolic.BlochDefectJetTaylor` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Core.BlochDefectJetTaylor` lines keep working.
 -/

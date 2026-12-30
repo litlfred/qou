@@ -1,28 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Pi
-import MathlibExt.InjectionPairs
-import MathlibExt.TruncatedEdgeProduct
+import MathlibContrib.MeasureTheory.InjectionStrongLaw.IntegrableEdgeProd
 
 /-!
-# Sums over injections: the strong law
+# `QOU.Transcendental.MathlibExt.InjectionStrongLaw.IntegrableEdgeProd` (import shim)
 
-Archimedean step: T3 `integrable_edgeProd`
-
--- Ref: [blitvic2012-clt] §3, proof of Theorem 2 (arXiv:1205.4003v1)
+This module moved to `MathlibContrib.MeasureTheory.InjectionStrongLaw.IntegrableEdgeProd` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.InjectionStrongLaw.IntegrableEdgeProd` lines keep working.
 -/
-
-open MeasureTheory Filter Topology
-open InjectionPairs
-
-namespace InjectionStrongLaw
-
-variable {I : Type*} [Fintype I] [LinearOrder I]
-variable {f : Edge I → Bool → ℝ → ℝ}
-variable {ν : MeasureTheory.Measure ℝ} [IsProbabilityMeasure ν]
-
-/-- The edge product is integrable. -/
-theorem integrable_edgeProd (hi : ∀ e b, MeasureTheory.Integrable (f e b) ν) (g : I ↪ ℕ) :
-    MeasureTheory.Integrable (edgeProd f g) (Measure.pi fun _ : Edge I => ν) :=
-  Integrable.fintype_prod (f := fun e => f e (decide (g e.1.1 < g e.1.2))) fun e => hi e _
-
-end InjectionStrongLaw

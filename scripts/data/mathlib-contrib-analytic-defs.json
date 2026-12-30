@@ -31,6 +31,9 @@
  "QOU/Transcendental/BraidKnotOctonion/KeystoneHabiroRootFamily.lean": [
   "QOU.BraidKnot.KeystoneHabiroRootFamily.foldValue"
  ],
+ "QOU/Transcendental/BraidKnotOctonion/QGaussianObstruction/IntegralTwoGaussians.lean": [
+  "BraidKnotOctonion.QGaussian.twoGaussians"
+ ],
  "QOU/Transcendental/BraidKnotOctonion/QRogersPentagonArchimedeanReal.lean": [
   "QOU.BraidKnot.rogersLogCorrection"
  ],
@@ -92,6 +95,9 @@
  "QOU/Transcendental/MassTheory/FigureEightConeVolume/CriticalGap.lean": [
   "QOU.Mass.FigureEightConeVolume.IsPotential"
  ],
+ "QOU/Transcendental/MassTheory/KZHolonomy/Cabling/IsClosedDiscAlgebra.lean": [
+  "KZHolonomy.Cabling.discAlgebra"
+ ],
  "QOU/Transcendental/MassTheory/NuclearNormalForms.lean": [
   "QOU.NuclearNormalForms.s_skein",
   "QOU.NuclearNormalForms.d_ud",
@@ -102,13 +108,45 @@
  "QOU/Transcendental/MassTheory/SlotSinhHornSplit/OneLeSinhc.lean": [
   "QOU.Transcendental.SlotSinhHornSplit.sinhc"
  ],
+ "QOU/Transcendental/MathlibExt/BesselAiryReal.lean": [
+  "MathlibExt.BesselAiry.besselSeries",
+  "MathlibExt.BesselAiry.airyF",
+  "MathlibExt.BesselAiry.airyG"
+ ],
+ "QOU/Transcendental/MathlibExt/BesselAiryReal/BesselSeriesSummable.lean": [
+  "MathlibExt.BesselAiry.airyAiZero",
+  "MathlibExt.BesselAiry.airyAiPrimeZero"
+ ],
  "QOU/Transcendental/MathlibExt/BesselAiryReal/OneLeGammaOfTwoLe.lean": [
   "MathlibExt.BesselAiry.besselSeriesTerm"
+ ],
+ "QOU/Transcendental/MathlibExt/BorelResummation/BorelTransformValueAdd.lean": [
+  "Borel.instBorelTransformConverges_add"
+ ],
+ "QOU/Transcendental/MathlibExt/BorelWatsonSectorTransport.lean": [
+  "Borel.sectorTransport"
+ ],
+ "QOU/Transcendental/MathlibExt/BostConnes/Existence.lean": [
+  "BostConnes.pw",
+  "BostConnes.smoothSum"
  ],
  "QOU/Transcendental/MathlibExt/BostConnes/KMSStrip.lean": [
   "BostConnes.IsKMSFor",
   "BostConnes.joinsSub",
   "BostConnes.orbitSub"
+ ],
+ "QOU/Transcendental/MathlibExt/BostConnes/LowTemperature.lean": [
+  "BostConnes.partition",
+  "BostConnes.IsUnitState",
+  "BostConnes.gibbs",
+  "BostConnes.roughInd"
+ ],
+ "QOU/Transcendental/MathlibExt/BostConnes/Periodic.lean": [
+  "BostConnes.shift",
+  "BostConnes.Scales"
+ ],
+ "QOU/Transcendental/MathlibExt/BostConnes/Roots.lean": [
+  "BostConnes.rt"
  ],
  "QOU/Transcendental/MathlibExt/CauchyHeine/BorelDefs.lean": [
   "Complex.CauchyHeine.IsBorelSum"
@@ -119,8 +157,17 @@
   "Complex.CauchyHeine.sectorBdry",
   "Complex.CauchyHeine.bdry"
  ],
+ "QOU/Transcendental/MathlibExt/CauchyTransformUnique/Ext.lean": [
+  "MeasureTheory.CauchyTransform.resAlg"
+ ],
  "QOU/Transcendental/MathlibExt/CauchyTransformUnique/Resolvent.lean": [
   "MeasureTheory.CauchyTransform.res"
+ ],
+ "QOU/Transcendental/MathlibExt/CechChernClassReal/PostcompApply.lean": [
+  "CentralExtension.postcomp"
+ ],
+ "QOU/Transcendental/MathlibExt/CechChernClassReal/ToAddIntToReal.lean": [
+  "CentralExtension.intToReal"
  ],
  "QOU/Transcendental/MathlibExt/ChartCellNhds.lean": [
   "MathlibExt.ChartCellNhds.chartCells"
@@ -140,21 +187,68 @@
  "QOU/Transcendental/MathlibExt/ConvergentSeries/Evals.lean": [
   "ConvergentSeries.Evals"
  ],
+ "QOU/Transcendental/MathlibExt/ConvergentSeries/Exp.lean": [
+  "ConvergentSeries.expS"
+ ],
  "QOU/Transcendental/MathlibExt/ConvergentSeries/SummableEv.lean": [
   "ConvergentSeries.ev"
+ ],
+ "QOU/Transcendental/MathlibExt/CoveringHomotopyGroup/ScaleZero.lean": [
+  "Cube.scale"
  ],
  "QOU/Transcendental/MathlibExt/Dbar/InChart.lean": [
   "MathlibExt.Dbar.dbarIn"
  ],
+ "QOU/Transcendental/MathlibExt/DirichletL.lean": [
+  "DirichletL.beta3IsLChi4_3"
+ ],
+ "QOU/Transcendental/MathlibExt/DiscreteLinearGroup/SumCoord.lean": [
+  "MathlibExt.DiscreteLinearGroup.extend"
+ ],
  "QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean": [
   "EDCoherentLocality.overlap"
+ ],
+ "QOU/Transcendental/MathlibExt/EllipticDivisorDegree.lean": [
+  "EllipticDivisorDegree.IsElliptic"
+ ],
+ "QOU/Transcendental/MathlibExt/EquivariantForms/IsClosedForms.lean": [
+  "MathlibExt.EquivariantForms.forms"
+ ],
+ "QOU/Transcendental/MathlibExt/FaddeevIntegral/Defs.lean": [
+  "Complex.Faddeev.LineBelow",
+  "Complex.Faddeev.KernelFamily",
+  "Complex.Faddeev.expPeriod",
+  "Complex.Faddeev.regIntegrand",
+  "Complex.Faddeev.regDomain",
+  "Complex.Faddeev.singleIntegral",
+  "Complex.Faddeev.faddeevIntegral",
+  "Complex.Faddeev.expNegIntegral",
+  "Complex.Faddeev.expMul",
+  "Complex.Faddeev.nome",
+  "Complex.Faddeev.dualNome",
+  "Complex.Faddeev.height",
+  "Complex.Faddeev.stripValue",
+  "Complex.Faddeev.shiftRight",
+  "Complex.Faddeev.halfPlaneValue",
+  "Complex.Faddeev.shiftLeft",
+  "Complex.Faddeev.extension",
+  "Complex.Faddeev.sqrtBranch"
  ],
  "QOU/Transcendental/MathlibExt/FibreRestrictTrivial.lean": [
   "MathlibExt.FibreRestrictTrivial.restrict"
  ],
+ "QOU/Transcendental/MathlibExt/GaussPoly/AbsPowMulExpLe.lean": [
+  "MathlibExt.gaussPowBound"
+ ],
+ "QOU/Transcendental/MathlibExt/GelfondSchneider/ExistsProdFactor.lean": [
+  "MathlibExt.GelfondSchneider.entire"
+ ],
  "QOU/Transcendental/MathlibExt/GermStabiliserCyclicReal.lean": [
   "GermStabiliserCyclic.GermAction",
   "GermStabiliserCyclic.ofAnalytic"
+ ],
+ "QOU/Transcendental/MathlibExt/HilbertSchmidt/FredholmCompression.lean": [
+  "MathlibExt.fredholmCompression"
  ],
  "QOU/Transcendental/MathlibExt/HilbertSchmidt/FredholmMinor.lean": [
   "MathlibExt.fredholmMinor",
@@ -176,6 +270,15 @@
  "QOU/Transcendental/MathlibExt/ImplicitScalar/StraightenApply.lean": [
   "MathlibExt.straighten"
  ],
+ "QOU/Transcendental/MathlibExt/ImplicitScalar/StraightenEquivApply.lean": [
+  "MathlibExt.straightenEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/ImplicitScalar/UnstraightenApply.lean": [
+  "MathlibExt.unstraighten"
+ ],
+ "QOU/Transcendental/MathlibExt/InjectionStrongLaw/Defs.lean": [
+  "InjectionStrongLaw.arrayLaw"
+ ],
  "QOU/Transcendental/MathlibExt/InvariantFrames/Basic.lean": [
   "MathlibExt.InvariantFrames.structureFn",
   "MathlibExt.InvariantFrames.stab",
@@ -185,11 +288,24 @@
   "MathlibExt.InvariantFrames.Geometry",
   "MathlibExt.InvariantFrames.IsLocalAut"
  ],
+ "QOU/Transcendental/MathlibExt/InvariantFrames/FrameFieldApply.lean": [
+  "MathlibExt.InvariantFrames.frameField",
+  "MathlibExt.InvariantFrames.frames"
+ ],
+ "QOU/Transcendental/MathlibExt/InvariantFrames/Transition.lean": [
+  "MathlibExt.InvariantFrames.IsHomothetyAt"
+ ],
  "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": [
   "KZHolonomy.eArc",
   "KZHolonomy.eArc'",
   "KZHolonomy.genPath",
   "KZHolonomy.genPath'"
+ ],
+ "QOU/Transcendental/MathlibExt/Kesten/Norm.lean": [
+  "MathlibExt.WeightedGraph.toL2"
+ ],
+ "QOU/Transcendental/MathlibExt/Kesten/Operator.lean": [
+  "MathlibExt.WeightedGraph.l2op"
  ],
  "QOU/Transcendental/MathlibExt/KhesinAsymptoticLinking.lean": [
   "MathlibExt.KhesinAsymptoticLinking.Flow",
@@ -258,6 +374,17 @@
  "QOU/Transcendental/MathlibExt/LaplaceTest/IntegrableMulExp.lean": [
   "LaplaceTest.IsLaplace"
  ],
+ "QOU/Transcendental/MathlibExt/LatticeGreen/Basic.lean": [
+  "LatticeGreen.character",
+  "LatticeGreen.torusEval",
+  "LatticeGreen.zoneMean",
+  "LatticeGreen.scLambda",
+  "LatticeGreen.bccLambda",
+  "LatticeGreen.diamondLambda"
+ ],
+ "QOU/Transcendental/MathlibExt/LatticeGreen/Symbol.lean": [
+  "LatticeGreen.green"
+ ],
  "QOU/Transcendental/MathlibExt/LevyContinuity/TrigPolyApprox.lean": [
   "TrigPoly.eval"
  ],
@@ -271,8 +398,17 @@
   "MathlibExt.LocalAction.fieldDeriv",
   "MathlibExt.LocalAction.mixed"
  ],
+ "QOU/Transcendental/MathlibExt/LocalCocycleTransport.lean": [
+  "MathlibExt.LocalCocycle",
+  "MathlibExt.core",
+  "MathlibExt.fib",
+  "MathlibExt.pt"
+ ],
  "QOU/Transcendental/MathlibExt/LogDerivMaurerCartan.lean": [
   "MathlibExt.logDeriv"
+ ],
+ "QOU/Transcendental/MathlibExt/ManifoldForms.lean": [
+  "ManifoldForms.pullback"
  ],
  "QOU/Transcendental/MathlibExt/MeromorphicFunctionRing/EventuallyNonzeroGerm.lean": [
   "MeroRing.NonzeroGerm",
@@ -295,9 +431,29 @@
   "MobiusEnergy.IsOpenCurve",
   "MobiusEnergy.ChordRelatedOn"
  ],
+ "QOU/Transcendental/MathlibExt/MobiusEnergy/LoopDefs.lean": [
+  "MobiusEnergy.loopIntegrand",
+  "MobiusEnergy.loopEnergy",
+  "MobiusEnergy.IsLoop",
+  "MobiusEnergy.ptolemy",
+  "MobiusEnergy.roundCircle"
+ ],
+ "QOU/Transcendental/MathlibExt/ModularInvariantOrbits/Lattice/IsLatticeFinite.lean": [
+  "MathlibExt.ModularInvariantOrbits.IsLattice"
+ ],
+ "QOU/Transcendental/MathlibExt/ModularInvariantOrbits/Lattice/IsLatticeIsOpenOff.lean": [
+  "MathlibExt.ModularInvariantOrbits.wp"
+ ],
  "QOU/Transcendental/MathlibExt/MultipleZetaReal.lean": [
   "MZV.compConst",
   "MZV.mzv"
+ ],
+ "QOU/Transcendental/MathlibExt/NumberFieldPlaces/NormComponent.lean": [
+  "MathlibExt.GeneralLinear.",
+  "MathlibExt.GeneralLinear."
+ ],
+ "QOU/Transcendental/MathlibExt/OddDistribution/HasDerivAtGen.lean": [
+  "OddDistribution.gen"
  ],
  "QOU/Transcendental/MathlibExt/OsgoodLemma/Defs.lean": [
   "Complex.CircleParam",
@@ -305,6 +461,12 @@
   "Complex.isFiniteMeasure_circleParam_prod",
   "Complex.circleKernel",
   "Complex.torusPairing"
+ ],
+ "QOU/Transcendental/MathlibExt/PadicPolylog/ExistsHasMoment.lean": [
+  "MathlibExt.PadicPolylog.HasMoment"
+ ],
+ "QOU/Transcendental/MathlibExt/ParametricIntegralSmooth/ContinuousOnSlice.lean": [
+  "MathlibExt.fderivFst"
  ],
  "QOU/Transcendental/MathlibExt/PathGeneration/UnitIntervalSeg.lean": [
   "unitInterval.seg"
@@ -314,6 +476,14 @@
   "MathlibExt.pathHom",
   "MathlibExt.subPath",
   "MathlibExt.Subgroupoid.conjAnchor"
+ ],
+ "QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadCells.lean": [
+  "MathlibExt.PiecewiseSmooth.Pieces"
+ ],
+ "QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadIndices.lean": [
+  "MathlibExt.PiecewiseSmooth.IsPiecewiseSmooth",
+  "MathlibExt.PiecewiseSmooth.good",
+  "MathlibExt.PiecewiseSmooth.bad"
  ],
  "QOU/Transcendental/MathlibExt/PiecewiseSmooth/Restrict.lean": [
   "MathlibExt.PiecewiseSmooth.pull",
@@ -328,9 +498,25 @@
   "MathlibExt.PoincareSphere.jonesStar",
   "MathlibExt.PoincareSphere.surgeryInvariant"
  ],
+ "QOU/Transcendental/MathlibExt/Polylog/Basic.lean": [
+  "Polylog.polylog",
+  "Polylog.realPolylog"
+ ],
+ "QOU/Transcendental/MathlibExt/PolylogAtRoots/Span.lean": [
+  "polylogSpan",
+  "DeligneGoncharovBound"
+ ],
+ "QOU/Transcendental/MathlibExt/PolylogarithmReal.lean": [
+  "Polylogarithm.imLi3ZetaPredictedReal",
+  "Polylogarithm.beta3Real",
+  "Polylogarithm.TheoremAReal"
+ ],
  "QOU/Transcendental/MathlibExt/PrincipalBundle.lean": [
   "PrincipalBundle.IsPrincipalBundle",
   "PrincipalBundle.LiftsOn"
+ ],
+ "QOU/Transcendental/MathlibExt/PrincipalBundle/SmoothSection/IsPrincipalBundle.lean": [
+  "PrincipalBundle.IsSmoothPrincipalBundle"
  ],
  "QOU/Transcendental/MathlibExt/PrincipalBundle/Smoothing/Twisted.lean": [
   "LieSmoothing.Twisted"
@@ -339,6 +525,45 @@
   "MathlibExt.PuncturedSphere.radial",
   "MathlibExt.PuncturedSphere.incl",
   "MathlibExt.PuncturedSphere.homotopyEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/QAlien/Intertwiner.lean": [
+  "MathlibExt.QAlien.IsWeight"
+ ],
+ "QOU/Transcendental/MathlibExt/QAlien/Joint/Mono.lean": [
+  "MathlibExt.QAlien.Joint"
+ ],
+ "QOU/Transcendental/MathlibExt/QDiffSummation/LaurentCoeff.lean": [
+  "MathlibExt.QDiffSummation.laurentCoeff"
+ ],
+ "QOU/Transcendental/MathlibExt/QDiffSummation/PoleBound.lean": [
+  "MathlibExt.QDiffSummation.PoleBound"
+ ],
+ "QOU/Transcendental/MathlibExt/QGevreyOrder.lean": [
+  "QGevreyOrder.logb",
+  "QGevreyOrder.IsQGevreyOrder"
+ ],
+ "QOU/Transcendental/MathlibExt/QPochhammerTheta.lean": [
+  "MathlibExt.QPochhammerTheta.qPochInf",
+  "MathlibExt.QPochhammerTheta.jacobiTheta",
+  "MathlibExt.QPochhammerTheta.JacobiTripleProduct"
+ ],
+ "QOU/Transcendental/MathlibExt/QuotientMeasure/SmulInvariantMeasure.lean": [
+  "MathlibExt.QuotientMeasure.quotientMeasure"
+ ],
+ "QOU/Transcendental/MathlibExt/Rado/Cover/ExistsChartRadius.lean": [
+  "MathlibExt.Rado.RPlane"
+ ],
+ "QOU/Transcendental/MathlibExt/Rado/Triangulation.lean": [
+  "MathlibExt.Rado.vertexPt",
+  "MathlibExt.Rado.HasVertices",
+  "MathlibExt.Rado.BranchTriangulable"
+ ],
+ "QOU/Transcendental/MathlibExt/Rado/Triangulation/VertexVecMemRealization.lean": [
+  "MathlibExt.Rado.vertexVec",
+  "MathlibExt.Rado.simplex",
+  "MathlibExt.Rado.realization",
+  "MathlibExt.Rado.FiniteTriangulation",
+  "MathlibExt.Rado.eulerChar"
  ],
  "QOU/Transcendental/MathlibExt/RamanujanMaster/Defs.lean": [
   "Complex.RamanujanMaster.Admissible",
@@ -351,6 +576,9 @@
   "MathlibExt.BoxIsotopy.Flows",
   "MathlibExt.BoxIsotopy.Path"
  ],
+ "QOU/Transcendental/MathlibExt/ReebFlow/TimeSlots/HasDerivAtClock.lean": [
+  "MathlibExt.TimeSlots.σ"
+ ],
  "QOU/Transcendental/MathlibExt/ResidueTheorem/ClosedCurve.lean": [
   "Complex.ResidueTheorem.IsClosedCurve",
   "Complex.ResidueTheorem.curveIntegral",
@@ -358,6 +586,20 @@
  ],
  "QOU/Transcendental/MathlibExt/ResidueTheorem/PrincipalPart.lean": [
   "Complex.ResidueTheorem.IsResidue"
+ ],
+ "QOU/Transcendental/MathlibExt/ResidueTheorem/SumZero.lean": [
+  "Complex.ResidueTheorem.HolomorphicAtInfinity"
+ ],
+ "QOU/Transcendental/MathlibExt/RiemannHurwitzHolomorphic/FibreCharts.lean": [
+  "MathlibExt.RiemannHurwitzHolomorphic.FibreCharts"
+ ],
+ "QOU/Transcendental/MathlibExt/RiemannSphere/Charts.lean": [
+  "MathlibExt.RiemannSphere.inversionHomeo",
+  "MathlibExt.RiemannSphere.chartInfinity",
+  "MathlibExt.RiemannSphere."
+ ],
+ "QOU/Transcendental/MathlibExt/RiemannSphere/IsManifold.lean": [
+  "MathlibExt.RiemannSphere.isManifold"
  ],
  "QOU/Transcendental/MathlibExt/RiemannSurfaceField/MapChart.lean": [
   "RiemannSurfaceField.MeroAt"
@@ -377,11 +619,36 @@
  "QOU/Transcendental/MathlibExt/SchlafliBessel/SinhLeMulCosh.lean": [
   "MathlibExt.BesselAiry.rayDir"
  ],
+ "QOU/Transcendental/MathlibExt/SiegelHaar.lean": [
+  "LatticeReduction.stdB",
+  "LatticeReduction.frameMap",
+  "LatticeReduction.SLR",
+  "LatticeReduction.SLR.toEnd",
+  "LatticeReduction.",
+  "LatticeReduction.",
+  "LatticeReduction.",
+  "LatticeReduction.coneFrames",
+  "LatticeReduction.scale",
+  "LatticeReduction.toSLR",
+  "LatticeReduction.actFrame",
+  "LatticeReduction.coneMeasure",
+  "LatticeReduction.siegelSLR"
+ ],
+ "QOU/Transcendental/MathlibExt/SiegelVolume.lean": [
+  "LatticeReduction.siegelFrames"
+ ],
  "QOU/Transcendental/MathlibExt/SingularModuli/Series/HasSumIte.lean": [
   "MathlibExt.SingularModuli.IsSer"
  ],
+ "QOU/Transcendental/MathlibExt/SmoothVectors/ContDiffAtOrbit.lean": [
+  "MathlibExt.SmoothVectors.smoothVectors"
+ ],
  "QOU/Transcendental/MathlibExt/SmoothVectors/OrbitCoe.lean": [
   "MathlibExt.SmoothVectors.orbit"
+ ],
+ "QOU/Transcendental/MathlibExt/SphereChart/CoordSq.lean": [
+  "MathlibExt.SphereChart.chart",
+  "MathlibExt.SphereChart.pole"
  ],
  "QOU/Transcendental/MathlibExt/SphereChart/Sphere.lean": [
   "MathlibExt.SphereChart.S3"
@@ -394,11 +661,37 @@
   "MathlibExt.StarConvexRadial.ray",
   "MathlibExt.StarConvexRadial.complEquiv"
  ],
+ "QOU/Transcendental/MathlibExt/StateHeight/Defs.lean": [
+  "Complex.StateHeight.heightDer",
+  "Complex.StateHeight.height",
+  "Complex.StateHeight.action",
+  "Complex.StateHeight.actionDer"
+ ],
+ "QOU/Transcendental/MathlibExt/StokesJump.lean": [
+  "Borel.StokesJump",
+  "Borel.StokesJumpBound"
+ ],
  "QOU/Transcendental/MathlibExt/StripRecursionN/Defs.lean": [
   "Complex.StripRecursionN.Good"
  ],
+ "QOU/Transcendental/MathlibExt/SurfaceStokes/AlongEq.lean": [
+  "SurfaceStokes.along"
+ ],
+ "QOU/Transcendental/MathlibExt/SurfaceStokes/PullDeriv.lean": [
+  "SurfaceStokes.pull",
+  "SurfaceStokes.pull'"
+ ],
  "QOU/Transcendental/MathlibExt/SurfaceStokes/Transport.lean": [
   "SurfaceStokes.IsTransport"
+ ],
+ "QOU/Transcendental/MathlibExt/Tauberian/PrimePairs.lean": [
+  "Tauberian.primeWindow",
+  "Tauberian.IsPairs"
+ ],
+ "QOU/Transcendental/MathlibExt/Tauberian/WindowBound.lean": [
+  "Tauberian.wave",
+  "Tauberian.windowSum",
+  "Tauberian.vline"
  ],
  "QOU/Transcendental/MathlibExt/TopologicalSimplex.lean": [
   "SimplexCategory.toTopObjOneHomeo",
@@ -435,8 +728,25 @@
  "QOU/Transcendental/MathlibExt/UpperPrimitive/DecayingBound.lean": [
   "UpperPrimitive.Decaying"
  ],
+ "QOU/Transcendental/MathlibExt/UpperPrimitive/HasDerivAtArc.lean": [
+  "UpperPrimitive.arc'"
+ ],
+ "QOU/Transcendental/MathlibExt/UpperPrimitive/PtReIm.lean": [
+  "UpperPrimitive.arc"
+ ],
+ "QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean": [
+  "VanDerPutReversat.Prop1_3_part2",
+  "VanDerPutReversat.Prop1_3_part3"
+ ],
+ "QOU/Transcendental/MathlibExt/WatsonFCC/CubeFactor.lean": [
+  "MathlibExt.WatsonFCC.rootPlus",
+  "MathlibExt.WatsonFCC.rootMinus"
+ ],
  "QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate.lean": [
   "WeierstrassFactorEstimate.weierstrassFactor"
+ ],
+ "QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate/WeierstrassFactorOne.lean": [
+  "WeierstrassFactorEstimate.weierstrassFactorR"
  ],
  "QOU/Transcendental/Molecular/SturmianDiagonalStep.lean": [
   "QOU.Transcendental.Molecular.SturmianDiagonalStep.g",

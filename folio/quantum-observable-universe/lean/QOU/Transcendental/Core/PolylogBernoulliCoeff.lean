@@ -1,14 +1,9 @@
-import QOU.Core.PolylogZetaNeg
-import QOU.Transcendental.Realisation.FactorialDividedPowerRealisation
-
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
+import MathlibContrib.QSeries.PolylogBernoulliCoeff
 
 /-!
-# The Bernoulli coefficients `ζ(−m)` and the terms of the Bernoulli tail
+# `QOU.Transcendental.Core.PolylogBernoulliCoeff` (import shim)
 
-Re-exports `QOU.Core.PolylogZetaNeg` (`zetaNeg`, `zetaNeg_even_eq_zero`, `abs_zetaNeg`) and the
-factorial-division reading (`tailTerm`, `tailTerm_succ_zero`, `tailTerm_zero_odd`) in
-`QOU.Transcendental.Realisation.FactorialDividedPowerRealisation` (namespace `Polylog.BernoulliJet`
-preserved).
+This module moved to `MathlibContrib.QSeries.PolylogBernoulliCoeff` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Core.PolylogBernoulliCoeff` lines keep working.
 -/

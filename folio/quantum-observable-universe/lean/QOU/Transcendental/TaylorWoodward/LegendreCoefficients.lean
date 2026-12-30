@@ -1,8 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import QOU.Transcendental.TaylorWoodward.LegendreCoefficients.TendstoGcShift
+import MathlibContrib.Analysis.TaylorWoodward.LegendreCoefficients
 
 /-!
-# The coefficients of `(1 - x) ^ (-1/2)`
+# `QOU.Transcendental.TaylorWoodward.LegendreCoefficients` (import shim)
+
+This module moved to `MathlibContrib.Analysis.TaylorWoodward.LegendreCoefficients` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.TaylorWoodward.LegendreCoefficients` lines keep working.
 -/

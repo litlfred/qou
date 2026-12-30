@@ -1,6 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import QOU.Transcendental.TaylorWoodward.UniformTaylor.QuadraticBound
+import MathlibContrib.Analysis.TaylorWoodward.UniformTaylor
 
-/-! # Uniform second-order bounds near a compact set of parameters -/
+/-!
+# `QOU.Transcendental.TaylorWoodward.UniformTaylor` (import shim)
+
+This module moved to `MathlibContrib.Analysis.TaylorWoodward.UniformTaylor` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.TaylorWoodward.UniformTaylor` lines keep working.
+-/

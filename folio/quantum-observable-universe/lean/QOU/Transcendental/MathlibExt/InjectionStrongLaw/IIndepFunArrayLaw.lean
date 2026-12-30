@@ -1,25 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Probability.Independence.InfinitePi
-import MathlibExt.InjectionPairs
-import QOU.Transcendental.MathlibExt.InjectionStrongLaw.Defs
+import MathlibContrib.Probability.InjectionStrongLaw.IIndepFunArrayLaw
 
 /-!
-# Sums over injections: the strong law
+# `QOU.Transcendental.MathlibExt.InjectionStrongLaw.IIndepFunArrayLaw` (import shim)
 
-Archimedean step: T3 `iIndepFun_arrayLaw`
-
--- Ref: [blitvic2012-clt] §3, proof of Theorem 2 (arXiv:1205.4003v1)
+This module moved to `MathlibContrib.Probability.InjectionStrongLaw.IIndepFunArrayLaw` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.InjectionStrongLaw.IIndepFunArrayLaw` lines keep working.
 -/
-
-open MeasureTheory ProbabilityTheory Filter Topology
-open InjectionPairs
-
-namespace InjectionStrongLaw
-
-variable (ν : MeasureTheory.Measure ℝ) [IsProbabilityMeasure ν]
-
-/-- The coordinates of the array are independent. -/
-theorem iIndepFun_arrayLaw : iIndepFun (fun (s : OffDiagPair) (y : OffDiagPair → ℝ) => y s) (arrayLaw ν) :=
-  iIndepFun_infinitePi (X := fun _ x => x) fun _ => measurable_id
-
-end InjectionStrongLaw

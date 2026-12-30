@@ -1,24 +1,9 @@
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.Analysis.Complex.RemovableSingularity
+import MathlibContrib.QSeries.QDiffSummation.OrderEqOne
 
 /-!
-# A simple zero has order one
+# `QOU.Transcendental.MathlibExt.QDiffSummation.OrderEqOne` (import shim)
 
-Archimedean step: T1 order_eq_one_of_deriv_ne_zero
+This module moved to `MathlibContrib.QSeries.QDiffSummation.OrderEqOne` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.QDiffSummation.OrderEqOne` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace MathlibExt.QDiffSummation
-
-theorem order_eq_one_of_deriv_ne_zero {f : ℂ → ℂ} {x : ℂ} {s : Set ℂ} (hs : IsOpen s) (hx : x ∈ s)
-    (hf : DifferentiableOn ℂ f s) (h0 : f x = 0) (h1 : deriv f x ≠ 0) :
-    meromorphicOrderAt f x = 1 := by
-  have hs' := hs.mem_nhds hx
-  refine (meromorphicOrderAt_eq_int_iff (n := 1) (hf.analyticAt hs').meromorphicAt).2
-    ⟨dslope f x, ((Complex.differentiableOn_dslope hs').2 hf).analyticAt hs', ?_, ?_⟩
-  · rwa [dslope_same]
-  · refine Filter.Eventually.of_forall fun z => ?_
-    rw [zpow_one, sub_smul_dslope, h0, sub_zero]
-
-end MathlibExt.QDiffSummation

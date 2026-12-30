@@ -70,7 +70,21 @@ def topics(m,depth=0):
         if x in mods:
             for k,v in topics(x).items(): c[k]+=v/3
     memo[m]=c; return c
+_GREEK = {
+    "α": "Alpha", "β": "Beta", "γ": "Gamma", "δ": "Delta", "ε": "Epsilon",
+    "ζ": "Zeta", "η": "Eta", "θ": "Theta", "ι": "Iota", "κ": "Kappa",
+    "λ": "Lambda", "μ": "Mu", "ν": "Nu", "ξ": "Xi", "π": "Pi", "ρ": "Rho",
+    "σ": "Sigma", "ς": "Sigma", "τ": "Tau", "υ": "Upsilon", "φ": "Phi",
+    "χ": "Chi", "ψ": "Psi", "ω": "Omega",
+    "Α": "Alpha", "Β": "Beta", "Γ": "Gamma", "Δ": "Delta", "Ε": "Epsilon",
+    "Ζ": "Zeta", "Η": "Eta", "Θ": "Theta", "Ι": "Iota", "Κ": "Kappa",
+    "Λ": "Lambda", "Μ": "Mu", "Ν": "Nu", "Ξ": "Xi", "Π": "Pi", "Ρ": "Rho",
+    "Σ": "Sigma", "Τ": "Tau", "Υ": "Upsilon", "Φ": "Phi", "Χ": "Chi",
+    "Ψ": "Psi", "Ω": "Omega",
+}
 def camel(s):
+    if any(ch in _GREEK for ch in s):
+        s = "".join(("_" + _GREEK[ch] + "_") if ch in _GREEK else ch for ch in s)
     if '_' in s or s[:1].islower():
         return ''.join(w[:1].upper()+w[1:] for w in s.split('_') if w)
     return s
@@ -89,7 +103,16 @@ THEMEKW={"LowDimTopology":[("Braids",r"Braid"),("Knots",r"Knot|Jones|Writhe|Skei
    ("Homotopy",r"Kan|Singular|Horn|Path|Loop|Covering|Cover|Excision|Fibration|Plus")],
  "QuantumAlgebra":[("Hecke",r"Hecke|Iwahori|ArikiKoike|Yokonuma|Markov|Plancherel|Wenzl|Ocneanu"),("TemperleyLieb",r"TemperleyLieb|TL|JonesWenzl"),
    ("HopfAlgebras",r"Hopf|Comodule|Antipode|Bialgebra|Frobenius|Drinfeld"),("Crystals",r"Crystal|KLR|PBW|MisraMiwa|Kashiwara"),
-   ("QuantumGroups",r"Quantum|SixJ|Casimir|SchurWeyl|SkewHowe|Tilting|KZ|Cluster")]}
+   ("SchurWeyl",r"SchurWeyl|SkewHowe|SixJ|ClebschGordan|Casimir|Tilting|KZ|Cluster"),
+   ("QuantumPlanes",r"QuantumPlane|QuantumAffine|QuantumSpace|QuantumTorus|QuantumMatrix|QuantumSL"),
+   ("QuantumWeights",r"QuantumWeight|QuantumModular"),
+   ("QuantumGroups",r"Quantum")],
+ "ArithmeticGeometry":[("EllipticAndModular",r"Elliptic|Weierstrass|Tate|Modular|Eisenstein|Siegel|Theta|Bring|Curve|Jacobian"),
+   ("ZetaAndPolylog",r"Zeta|Dirichlet|Polylog|Coleman|Padic|BostConnes|Gelfond|Hermite|Lindemann|Frobenius|Galois")],
+ "ElectricalNetworks":[("KronAndResistance",r"Kron|Schur|Laplacian|Conductance|Effective|Resistance|Rayleigh|Kirchhoff|Thomson|Harmonic"),
+   ("PlanarNetworks",r"YDelta|StarMesh|Tet|Planar|Circular|Network|Graph|Grid|Ladder")],
+ "QSeries":[("PochhammerAndBinomial",r"Pochhammer|Binomial|Gaussian|QInt|QFactorial|Jackson|Thomae"),
+   ("ThetaAndRogers",r"Theta|Rogers|Ramanujan|Habiro|Dilogarithm|Faddeev|Partition|Lambert")]}
 def content(m):
     b=open(mods[m]).read()
     sc={(a,t):len(re.findall(rx,b)) for a,t,rx in CONTENT}

@@ -1,20 +1,9 @@
-import Mathlib.Probability.Independence.InfinitePi
-import MathlibExt.InjectionPairs
+import MathlibContrib.Probability.InjectionStrongLaw.Defs
 
 /-!
-# Sums over injections: the strong law
+# `QOU.Transcendental.MathlibExt.InjectionStrongLaw.Defs` (import shim)
 
--- Ref: [blitvic2012-clt] §3, proof of Theorem 2 (arXiv:1205.4003v1)
+This module moved to `MathlibContrib.Probability.InjectionStrongLaw.Defs` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.InjectionStrongLaw.Defs` lines keep working.
 -/
-
-open MeasureTheory ProbabilityTheory Filter Topology
-open InjectionPairs
-
-namespace InjectionStrongLaw
-
-variable (ν : MeasureTheory.Measure ℝ) [IsProbabilityMeasure ν]
-
-/-- The law of an array of i.i.d. variables indexed by unordered pairs. -/
-noncomputable abbrev arrayLaw : MeasureTheory.Measure (OffDiagPair → ℝ) := Measure.infinitePi fun _ : OffDiagPair => ν
-
-end InjectionStrongLaw

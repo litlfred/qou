@@ -1,27 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import MathlibExt.InjectionPairs
-import MathlibExt.TruncatedEdgeProduct
+import MathlibContrib.MeasureTheory.InjectionStrongLaw.IntegrableAbsBound
 
 /-!
-# Sums over injections: the strong law
+# `QOU.Transcendental.MathlibExt.InjectionStrongLaw.IntegrableAbsBound` (import shim)
 
-Archimedean step: T3 `integrable_absBound`
-
--- Ref: [blitvic2012-clt] §3, proof of Theorem 2 (arXiv:1205.4003v1)
+This module moved to `MathlibContrib.MeasureTheory.InjectionStrongLaw.IntegrableAbsBound` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.InjectionStrongLaw.IntegrableAbsBound` lines keep working.
 -/
-
-open MeasureTheory Filter Topology
-open InjectionPairs
-
-namespace InjectionStrongLaw
-
-variable {I : Type*} [Fintype I] [LinearOrder I]
-variable {f : Edge I → Bool → ℝ → ℝ}
-variable {ν : MeasureTheory.Measure ℝ} [IsProbabilityMeasure ν]
-
-omit [Fintype I] [IsProbabilityMeasure ν] in
-/-- The common bound is integrable. -/
-theorem integrable_absBound (hi : ∀ e b, MeasureTheory.Integrable (f e b) ν) (e : Edge I) : MeasureTheory.Integrable (absBound f e) ν :=
-  (hi e true).abs.add (hi e false).abs
-
-end InjectionStrongLaw

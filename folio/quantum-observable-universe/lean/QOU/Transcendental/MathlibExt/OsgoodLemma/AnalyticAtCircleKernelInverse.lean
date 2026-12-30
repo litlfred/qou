@@ -1,29 +1,9 @@
-/-
-Copyright (c) 2026 Frederick Leitner. All rights reserved.
-Released under CC BY 4.0 as described in the repository LICENSE.
--/
-import QOU.Transcendental.MathlibExt.OsgoodLemma.Defs
-import QOU.Transcendental.MathlibExt.OsgoodLemma.CircleKernelInverse
+import MathlibContrib.Analysis.OsgoodLemma.AnalyticAtCircleKernelInverse
 
 /-!
-# The Cauchy kernel, as an element of the Banach algebra of continuous functions, is analytic in `z`
+# `QOU.Transcendental.MathlibExt.OsgoodLemma.AnalyticAtCircleKernelInverse` (import shim)
 
-Archimedean step: T3 `analyticAt_circleKernel_inverse`
+This module moved to `MathlibContrib.Analysis.OsgoodLemma.AnalyticAtCircleKernelInverse` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.OsgoodLemma.AnalyticAtCircleKernelInverse` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open MeasureTheory Set Filter Topology Metric
-
-namespace Complex
-
-/-- The Cauchy kernel, as an element of the Banach algebra of continuous functions, is analytic in `z`. -/
-theorem analyticAt_circleKernel_inverse {c z : ℂ} {r : ℝ} (hz : z ∈ ball c r) :
-    AnalyticAt ℂ (fun z => Ring.inverse (circleKernel c r - algebraMap ℂ C(CircleParam, ℂ) z)) z := by
-  obtain ⟨u, hu⟩ := (circleKernel_inverse hz).1
-  have h1 : AnalyticAt ℂ Ring.inverse (circleKernel c r - algebraMap ℂ C(CircleParam, ℂ) z) := by
-    rw [← hu]; exact analyticAt_inverse u
-  refine h1.comp (f := fun z => circleKernel c r - algebraMap ℂ C(CircleParam, ℂ) z) (analyticAt_const.sub ?_)
-  exact (Algebra.linearMap ℂ C(CircleParam, ℂ)).toContinuousLinearMap.analyticAt z
-
-end Complex

@@ -1,24 +1,9 @@
-import QOU.Transcendental.MathlibExt.LocalActionJet.HasFDerivAtField
+import MathlibContrib.Analysis.LocalActionJet.FderivField
 
 /-!
-# The vector fields of a local group action at one point, step 3 of 11: `fderiv_field`
+# `QOU.Transcendental.MathlibExt.LocalActionJet.FderivField` (import shim)
 
-The overview is in `QOU.Transcendental.MathlibExt.LocalActionJet`.
-
-Archimedean step: T3 `MathlibExt.LocalAction.fderiv_field`
+This module moved to `MathlibContrib.Analysis.LocalActionJet.FderivField` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.LocalActionJet.FderivField` lines keep working.
 -/
-
-namespace MathlibExt.LocalAction
-
-open Filter Topology
-
-variable {V E F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup E]
-  [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-variable {A : V × E → E} {m : V × V → V} {o : E}
-
-theorem fderiv_field (hA : ContDiffAt ℝ 2 A (0, o)) (a : V) (v : E) :
-    fderiv ℝ (field A a) o v = fieldDeriv A o a v := by
-  rw [(hasFDerivAt_field hA a).fderiv]; rfl
-
-end MathlibExt.LocalAction

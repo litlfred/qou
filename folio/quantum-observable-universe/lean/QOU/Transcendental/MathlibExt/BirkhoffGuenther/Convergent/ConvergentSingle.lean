@@ -1,26 +1,9 @@
-import QOU.Transcendental.MathlibExt.BirkhoffGuenther.Convergent.ConvergentAdd
+import MathlibContrib.QSeries.BirkhoffGuenther.Convergent.ConvergentSingle
 
 /-!
-# The scalar equation of the Birkhoff–Guenther reduction: `Convergent.single`
+# `QOU.Transcendental.MathlibExt.BirkhoffGuenther.Convergent.ConvergentSingle` (import shim)
 
-A step of `Convergent`.
-
-Archimedean step: T2 Convergent.single
+This module moved to `MathlibContrib.QSeries.BirkhoffGuenther.Convergent.ConvergentSingle` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.BirkhoffGuenther.Convergent.ConvergentSingle` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace MathlibExt.BirkhoffGuenther
-
-open Filter Topology
-
-variable {R E : Type*} [NormedCommRing R] [NormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
-
-omit [Module R E] [IsBoundedSMul R E] in
-theorem Convergent.single (m : ℤ) (e : E) : Convergent fun n => if n = m then e else 0 := by
-  refine ⟨⟨m, fun n hn => if_neg hn.ne⟩, ‖e‖, 1, one_pos, fun n => ?_⟩
-  simp only [one_zpow, mul_one]
-  split_ifs
-  exacts [le_rfl, by simp]
-
-end MathlibExt.BirkhoffGuenther

@@ -1,24 +1,9 @@
-import QOU.Transcendental.MathlibExt.LaplaceTest.Mul
+import MathlibContrib.Analysis.LaplaceTest.Pow
 
 /-!
-# Powers of transforms
+# `QOU.Transcendental.MathlibExt.LaplaceTest.Pow` (import shim)
 
-Step of Weil's criterion, `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity`.
-
-Archimedean step: T3 IsLaplace.pow
+This module moved to `MathlibContrib.Analysis.LaplaceTest.Pow` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.LaplaceTest.Pow` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace LaplaceTest
-
-open MeasureTheory Set Filter Topology Complex ComplexConjugate
-
-/-- Positive powers of transforms are transforms. -/
-theorem IsLaplace.pow {F : ℂ → ℂ} (hF : IsLaplace F) (n : ℕ) :
-    IsLaplace fun z => F z ^ (n + 1) := by
-  induction n with
-  | zero => simpa using hF
-  | succ n ih => simpa only [pow_succ _ (n + 1)] using ih.mul hF
-
-end LaplaceTest

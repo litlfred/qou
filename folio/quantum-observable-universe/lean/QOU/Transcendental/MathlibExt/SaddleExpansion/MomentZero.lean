@@ -1,19 +1,9 @@
-import QOU.Transcendental.MathlibExt.SaddleExpansion.Moment
+import MathlibContrib.Analysis.SaddleExpansion.MomentZero
 
 /-!
-# The zeroth Gaussian moment
+# `QOU.Transcendental.MathlibExt.SaddleExpansion.MomentZero` (import shim)
 
-Bean qou-vlow. The leading constant of the saddle point expansion.
-
-Archimedean step: T2 moment_zero
+This module moved to `MathlibContrib.Analysis.SaddleExpansion.MomentZero` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SaddleExpansion.MomentZero` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace GaussianSaddle
-
-/-- The zeroth moment is `√π`. -/
-theorem moment_zero : moment 0 = Real.sqrt Real.pi := by
-  simpa [moment] using integral_gaussian 1
-
-end GaussianSaddle

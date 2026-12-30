@@ -1,24 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import QOU.Transcendental.MathlibExt.RiemannSurfaceField.PuncturedNeBot
-
-set_option autoImplicit false
+import MathlibContrib.ComplexGeometry.RiemannSurfaceField.CoordFunChart
 
 /-!
-# Meromorphic functions on a Riemann surface, in the charts: `coordFun_chart`
+# `QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordFunChart` (import shim)
 
-Archimedean step: T3 `coordFun_chart`
+This module moved to `MathlibContrib.ComplexGeometry.RiemannSurfaceField.CoordFunChart` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordFunChart` lines keep working.
 -/
-
-open Filter Topology
-
-namespace RiemannSurfaceField
-
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
-
-theorem coordFun_chart (p : X) (f : X → ℂ) : coordFun p f ∘ chartAt ℂ p =ᶠ[𝓝 p] f := by
-  filter_upwards [(chartAt ℂ p).open_source.mem_nhds (mem_chart_source ℂ p)] with x hx
-  exact congrArg f ((chartAt ℂ p).left_inv hx)
-
-end RiemannSurfaceField

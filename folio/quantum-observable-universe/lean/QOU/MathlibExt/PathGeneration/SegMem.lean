@@ -1,18 +1,9 @@
-import QOU.Transcendental.MathlibExt.PathGeneration.UnitIntervalSeg
+import MathlibContrib.Topology.PathGeneration.SegMem
 
 /-!
-# PathGeneration: `unitInterval.seg_mem`
+# `QOU.MathlibExt.PathGeneration.SegMem` (import shim)
 
-* `unitInterval.seg_mem`
+This module moved to `MathlibContrib.Topology.PathGeneration.SegMem` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.MathlibExt.PathGeneration.SegMem` lines keep working.
 -/
-
-open unitInterval Topology
-
-universe u
-
-theorem unitInterval.seg_mem {a b : I} (h : a ≤ b) (t : I) : seg a b t ∈ Set.Icc a b := by
-  have ht := t.2.1; have ht' := t.2.2
-  have h' : (a : ℝ) ≤ b := h
-  constructor
-  · change (a : ℝ) ≤ (1 - (t : ℝ)) * a + t * b; nlinarith
-  · change (1 - (t : ℝ)) * a + t * b ≤ (b : ℝ); nlinarith

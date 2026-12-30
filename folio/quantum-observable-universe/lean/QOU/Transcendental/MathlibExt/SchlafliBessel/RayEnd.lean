@@ -1,31 +1,9 @@
-/-
-Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-import QOU.Transcendental.MathlibExt.SchlafliBessel.RayLenPos
-import QOU.Transcendental.MathlibExt.SchlafliBessel.SinhLeMulCosh
-import QOU.Transcendental.MathlibExt.SchlafliBessel.SqrtThreeMulRayLen
+import MathlibContrib.LowDimTopology.SchlafliBessel.RayEnd
 
 /-!
-# `ray_end`
+# `QOU.Transcendental.MathlibExt.SchlafliBessel.RayEnd` (import shim)
 
-Part of the proof of Johansson's Lemma 3.9: bending the contour. The overview is in
-`QOU/Transcendental/MathlibExt/SchlafliBessel.lean`.
-
-Archimedean step: T2 `ray_end`
+This module moved to `MathlibContrib.LowDimTopology.SchlafliBessel.RayEnd` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SchlafliBessel.RayEnd` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace MathlibExt.BesselAiry
-
-open Complex MeasureTheory Set Filter Topology
-
-theorem ray_end (x : ℝ) :
-    (x + rayLen * rayDir : ℂ) = ((x + rayLen / 2 : ℝ) : ℂ) + Real.pi * I := by
-  have h := sqrt_three_mul_rayLen
-  apply Complex.ext
-  · simp [rayDir]; ring
-  · simp [rayDir]; linarith
-
-end MathlibExt.BesselAiry

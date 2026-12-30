@@ -1,28 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordFunChart
-
-set_option autoImplicit false
+import MathlibContrib.ComplexGeometry.RiemannSurfaceField.EventuallyCoord
 
 /-!
-# Meromorphic functions on a Riemann surface, in the charts: `eventually_coord`
+# `QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyCoord` (import shim)
 
-Archimedean step: T3 `eventually_coord`
+This module moved to `MathlibContrib.ComplexGeometry.RiemannSurfaceField.EventuallyCoord` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyCoord` lines keep working.
 -/
-
-open Filter Topology
-
-namespace RiemannSurfaceField
-
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
-
-/-- A property of the values near `p` can be read in the coordinate. -/
-theorem eventually_coord {p : X} {f : X → ℂ} {Q : ℂ → Prop} :
-    (∀ᶠ z in 𝓝[≠] (chartAt ℂ p p), Q (coordFun p f z)) ↔ ∀ᶠ x in 𝓝[≠] p, Q (f x) := by
-  rw [← map_chart, eventually_map]
-  refine eventually_congr ?_
-  filter_upwards [nhdsWithin_le_nhds (coordFun_chart p f)] with x hx
-  rw [← hx]; rfl
-
-end RiemannSurfaceField

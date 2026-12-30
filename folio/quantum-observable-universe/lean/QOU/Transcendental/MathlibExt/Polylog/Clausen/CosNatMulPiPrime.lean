@@ -1,21 +1,9 @@
-import Mathlib.NumberTheory.ZetaValues
-import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
-import QOU.Core.BernoulliFunLowDegree
+import MathlibContrib.QSeries.Polylog.Clausen.CosNatMulPiPrime
 
 /-!
-# `Clausen`, step 1 of 15: `cos_nat_mul_pi'`
+# `QOU.Transcendental.MathlibExt.Polylog.Clausen.CosNatMulPiPrime` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.Polylog.Clausen` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `Clausen.lean`.
-
-Archimedean step: T1 cos_nat_mul_pi'
+This module moved to `MathlibContrib.QSeries.Polylog.Clausen.CosNatMulPiPrime` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.Polylog.Clausen.CosNatMulPiPrime` lines keep working.
 -/
-
-namespace Polylog.Clausen
-open Real Set
-open scoped Nat
-
-lemma cos_nat_mul_pi' (n : ℕ) : Real.cos (n * π) = (-1 : ℝ) ^ n := by
-  simpa using Real.cos_nat_mul_pi_sub 0 n
-
-end Polylog.Clausen

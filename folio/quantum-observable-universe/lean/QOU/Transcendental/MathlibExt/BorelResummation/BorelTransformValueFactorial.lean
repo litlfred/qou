@@ -1,27 +1,9 @@
-import QOU.Transcendental.MathlibExt.BorelResummation.BorelTransformConvergesFactorial
+import MathlibContrib.Analysis.BorelResummation.BorelTransformValueFactorial
 
 /-!
-# `BorelResummation`, step 3 of 11: `borelTransformValue_factorial`
+# `QOU.Transcendental.MathlibExt.BorelResummation.BorelTransformValueFactorial` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.BorelResummation` so that each module carries one archimedean step (owner card
-2026-12-11, "Core moves, then split per precedent"). The overview is in the root file.
-Names and namespaces are unchanged.
-
-Archimedean step: T2 borelTransformValue_factorial
+This module moved to `MathlibContrib.Analysis.BorelResummation.BorelTransformValueFactorial` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.BorelResummation.BorelTransformValueFactorial` lines keep working.
 -/
-
-namespace Borel
-
-open scoped Nat
-open Filter
-
-/-- The Borel-transform value of the factorial series is `(1 − z)⁻¹` on the
-    unit disc, confirming `borelTransformValue` computes the geometric sum. -/
-theorem borelTransformValue_factorial {z : ℝ} (hz : |z| < 1) :
-    @borelTransformValue (fun k => (k ! : ℝ)) z (instBorelTransformConverges_factorial hz)
-      = (1 - z)⁻¹ :=
-  tendsto_nhds_unique
-    (@borelTransform_tendsto _ z (instBorelTransformConverges_factorial hz))
-    (borelTransform_factorial_tendsto hz)
-
-end Borel

@@ -1,24 +1,9 @@
-import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
-import Mathlib.Analysis.SpecialFunctions.NonIntegrable
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import QOU.Transcendental.MathlibExt.MobiusEnergy.LoopDefs
-import QOU.Transcendental.MathlibExt.MobiusEnergy.NormCoeEqMin
+import MathlibContrib.LowDimTopology.MobiusEnergy.DistCircle
 
 /-!
-# The Möbius energy of a rectifiable loop: `dist_circle`
+# `QOU.Transcendental.MathlibExt.MobiusEnergy.DistCircle` (import shim)
 
-Archimedean step: T3 `dist_circle`
-
--- Ref: [bryson-freedman-he-wang1993] Theorem A
+This module moved to `MathlibContrib.LowDimTopology.MobiusEnergy.DistCircle` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.MobiusEnergy.DistCircle` lines keep working.
 -/
-
-open Filter Set Topology MeasureTheory
-open scoped RealInnerProductSpace ENNReal
-
-namespace MobiusEnergy
-
-theorem dist_circle {ℓ t s : ℝ} (hs : s ∈ Icc t (t + ℓ)) :
-    ‖((s - t : ℝ) : AddCircle ℓ)‖ = min (s - t) (ℓ - (s - t)) :=
-  norm_coe_eq_min (by linarith [hs.1]) (by linarith [hs.2])
-
-end MobiusEnergy

@@ -1,26 +1,9 @@
-import QOU.Transcendental.MathlibExt.SingularModuli.Series.CoeffZero
+import MathlibContrib.Analysis.SingularModuli.Series.IsSerZeroMem
 
 /-!
-# Power series with coefficients in a ring: `IsSer.zero_mem`
+# `QOU.Transcendental.MathlibExt.SingularModuli.Series.IsSerZeroMem` (import shim)
 
-One step towards the integrality of singular moduli; see `SingularModuli.lean`.
-
-Archimedean step: T2 `IsSer.zero_mem`
+This module moved to `MathlibContrib.Analysis.SingularModuli.Series.IsSerZeroMem` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SingularModuli.Series.IsSerZeroMem` lines keep working.
 -/
-
-set_option autoImplicit false
-open Filter Topology Finset
-
-namespace MathlibExt.SingularModuli
-
-noncomputable section
-
-variable {A : Subring ℂ} {f g : ℂ → ℂ}
-
-theorem IsSer.zero_mem (h : IsSer A f) : f 0 ∈ A := by
-  obtain ⟨a, ha, h⟩ := h
-  exact coeff_zero (h 0 (by simp)) ▸ ha 0
-
-end
-
-end MathlibExt.SingularModuli

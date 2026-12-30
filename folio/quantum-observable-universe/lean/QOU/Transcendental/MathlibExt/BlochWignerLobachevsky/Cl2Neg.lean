@@ -1,24 +1,9 @@
-import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.SummableClausen
+import MathlibContrib.LowDimTopology.BlochWignerLobachevsky.Cl2Neg
 
 /-!
-# `BlochWignerLobachevsky`, step 2 of 16: `Cl_2_neg`
+# `QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.Cl2Neg` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.BlochWignerLobachevsky` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `BlochWignerLobachevsky.lean`.
-
-Archimedean step: T1 Cl_2_neg
+This module moved to `MathlibContrib.LowDimTopology.BlochWignerLobachevsky.Cl2Neg` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.Cl2Neg` lines keep working.
 -/
-
-namespace BlochWignerLobachevsky
-open _root_.ClausenFunctionMathlibFiller
-open Complex
-
-/-- **`Cl₂` is odd.** Termwise from `sin(−x) = −sin x`. -/
-theorem Cl_2_neg (θ : ℝ) : Cl_2 (-θ) = -Cl_2 θ := by
-  unfold Cl_2
-  rw [← tsum_neg]
-  congr 1
-  funext k
-  rw [mul_neg, Real.sin_neg, neg_div]
-
-end BlochWignerLobachevsky

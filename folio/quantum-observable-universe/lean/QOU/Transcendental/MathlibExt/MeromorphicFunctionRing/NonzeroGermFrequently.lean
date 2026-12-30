@@ -1,25 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import QOU.Transcendental.MathlibExt.MeromorphicFunctionRing.NonzeroGermOne
-
-set_option autoImplicit false
+import MathlibContrib.ComplexGeometry.MeromorphicFunctionRing.NonzeroGermFrequently
 
 /-!
-# Germs of meromorphic functions: `NonzeroGerm.frequently`
+# `QOU.Transcendental.MathlibExt.MeromorphicFunctionRing.NonzeroGermFrequently` (import shim)
 
--- Ref: [garoufalidis-wheeler-modular] Theorem 1.2 (c).
-
-Archimedean step: T3 `NonzeroGerm.frequently`
+This module moved to `MathlibContrib.ComplexGeometry.MeromorphicFunctionRing.NonzeroGermFrequently` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.MeromorphicFunctionRing.NonzeroGermFrequently` lines keep working.
 -/
-
-open Filter Topology
-
-namespace MeroRing
-
-variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup E'] [NormedSpace ℂ E']
-
-/-- A nonvanishing germ is nonzero at points arbitrarily close by. -/
-theorem NonzeroGerm.frequently {h : E → ℂ} {p : E} (hh : NonzeroGerm h p) : ∃ᶠ x in 𝓝 p, h x ≠ 0 := fun h0 => hh.2 (h0.mono fun _ => not_not.1)
-
-end MeroRing

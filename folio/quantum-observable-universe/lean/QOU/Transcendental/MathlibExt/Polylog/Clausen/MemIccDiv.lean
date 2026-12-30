@@ -1,22 +1,9 @@
-import QOU.Transcendental.MathlibExt.Polylog.Clausen.CosNatMulPiPrime
+import MathlibContrib.QSeries.Polylog.Clausen.MemIccDiv
 
 /-!
-# `Clausen`, step 2 of 15: `mem_Icc_div`
+# `QOU.Transcendental.MathlibExt.Polylog.Clausen.MemIccDiv` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.Polylog.Clausen` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `Clausen.lean`.
-
-Archimedean step: T1 mem_Icc_div
+This module moved to `MathlibContrib.QSeries.Polylog.Clausen.MemIccDiv` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.Polylog.Clausen.MemIccDiv` lines keep working.
 -/
-
-namespace Polylog.Clausen
-open Real Set
-open scoped Nat
-
-/-! ### The Bernoulli Fourier series in the angle variable -/
-
-lemma mem_Icc_div (θ : ℝ) (hθ : θ ∈ Icc 0 (2 * π)) : θ / (2 * π) ∈ Icc (0 : ℝ) 1 := by
-  have hπ : 0 < 2 * π := by positivity
-  refine ⟨div_nonneg hθ.1 hπ.le, (div_le_one hπ).2 hθ.2⟩
-
-end Polylog.Clausen

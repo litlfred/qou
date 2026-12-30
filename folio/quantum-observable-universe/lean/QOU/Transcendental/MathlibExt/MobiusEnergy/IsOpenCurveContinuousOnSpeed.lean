@@ -1,43 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.Darboux
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.LHopital
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Convex.StrictConvexBetween
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Convex
-import Mathlib.Analysis.Normed.Affine.Isometry
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.OpenPos
-import QOU.Transcendental.MathlibExt.MobiusEnergy.Defs
-import QOU.Transcendental.MathlibExt.MobiusEnergy.IsOpenCurveContDiffOnDeriv
+import MathlibContrib.LowDimTopology.MobiusEnergy.IsOpenCurveContinuousOnSpeed
 
 /-!
-# The Möbius energy of a closed curve: `continuousOn_speed`
+# `QOU.Transcendental.MathlibExt.MobiusEnergy.IsOpenCurveContinuousOnSpeed` (import shim)
 
-Archimedean step: T3 `continuousOn_speed`
-
--- Ref: [freedman1994] §2, Theorem 2.1 and Corollary 2.2
+This module moved to `MathlibContrib.LowDimTopology.MobiusEnergy.IsOpenCurveContinuousOnSpeed` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.MobiusEnergy.IsOpenCurveContinuousOnSpeed` lines keep working.
 -/
-
-open Filter Set Topology MeasureTheory
-open scoped RealInnerProductSpace
-
-namespace MobiusEnergy
-
-variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-
-namespace IsOpenCurve
-variable {η : ℝ → F} {a b : ℝ} (h : IsOpenCurve η a b)
-include h
-
-theorem continuousOn_speed : ContinuousOn (fun s => ‖deriv η s‖) (Ioo a b) := h.contDiffOn_deriv.continuousOn.norm
-
-end IsOpenCurve
-end MobiusEnergy

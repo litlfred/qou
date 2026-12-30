@@ -1,32 +1,9 @@
-/-
-Copyright (c) 2026 Frederick Leitner. All rights reserved.
-Released under CC BY 4.0 as described in the repository LICENSE.
--/
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import QOU.Transcendental.MathlibExt.LineResidue.Defs
+import MathlibContrib.ComplexGeometry.LineResidue.BernoulliFactorZero
 
 /-!
-# Residues along horizontal lines
+# `QOU.Transcendental.MathlibExt.LineResidue.BernoulliFactorZero` (import shim)
 
-Archimedean step: T3 `bernoulliFactor_zero`
+This module moved to `MathlibContrib.ComplexGeometry.LineResidue.BernoulliFactorZero` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.LineResidue.BernoulliFactorZero` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open MeasureTheory Set Filter Topology Polynomial Asymptotics
-open scoped Real
-
-namespace Complex.LineResidue
-
-/-- Its value at `0` is `1/2`. -/
-theorem bernoulliFactor_zero (α : ℂ) : bernoulliFactor α 0 = 1 / 2 := by
-  have hd : HasDerivAt (fun x : ℂ => 1 - exp (-2 * x)) 2 0 := by
-    have := (((hasDerivAt_id (0:ℂ)).const_mul (-2)).cexp).const_sub 1
-    simpa using this
-  rw [bernoulliFactor, dslope_same, hd.deriv]; simp
-
-end Complex.LineResidue

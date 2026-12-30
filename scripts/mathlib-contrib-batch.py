@@ -108,15 +108,123 @@ def resolve(rows: dict, x: str) -> str:
     return x
 
 
-def select(plan: dict, size: int) -> list[str]:
+def _load_naming_audit():
+    import importlib.util
+    p = os.path.join(REPO, "scripts", "mathlib-contrib-naming-audit.py")
+    spec = importlib.util.spec_from_file_location("_mcna", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_MATH_AREAS = {
+    "Algebra", "RingTheory", "LinearAlgebra", "GroupTheory", "RepresentationTheory",
+    "FieldTheory", "NumberTheory", "Analysis", "MeasureTheory", "Probability",
+    "Topology", "AlgebraicTopology", "Geometry", "AlgebraicGeometry", "CategoryTheory",
+    "Combinatorics", "Data", "Order", "Logic", "SetTheory", "Dynamics", "Computability",
+}
+_SKIP_TOP = {"Basic", "Defs", "Lemmas", "Instances", "Tactic", "Notation"}
+
+
+def _is_naming_clean(mcna, new_mod: str, src: str) -> bool:
+    """True when moving `src` to `new_mod` introduces no mathlib-contrib-naming-audit finding."""
+    seg = new_mod.split(".")
+    kept = [s for s in seg[1:] if s not in mcna.PAPER_FOLDERS]
+    if any(mcna.model_words(s) for s in kept):
+        return False
+    if any(n == "QOU" or n.startswith("QOU.") for n in mcna.NS_RX.findall(mcna.strip(src))):
+        return False
+    imps = mcna.IMP_RX.findall(src)
+    if not any(i.startswith("Mathlib.Data.") for i in imps):
+        if seg[1] == "Data":
+            return False
+        mid = [s for s in seg[2:-1] if s not in mcna.PAPER_FOLDERS]
+        if not mid and seg[1] in _MATH_AREAS:
+            has_topic = any(
+                (q := i.split("."))[0] == "Mathlib" and len(q) >= 4
+                and q[1] in _MATH_AREAS and q[2] not in _SKIP_TOP
+                for i in imps
+            )
+            if not has_topic:
+                return False
+    return True
+
+
+_DECL_RX = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
+    r"(?:def|abbrev|theorem|lemma|structure|inductive|class|opaque|axiom)\s+([A-Za-z_α-ωΑ-Ω][\w'.α-ωΑ-Ω]*)"
+)
+_PRIV_RX = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:\w+\s+)*?private\b")
+_NS_STACK_RX = re.compile(r"^\s*namespace\s+([\w.α-ωΑ-Ω]+)")
+_SEC_RX = re.compile(r"^\s*section\b")
+_END_RX = re.compile(r"^\s*end(?:\s+([\w.α-ωΑ-Ω]+))?\b")
+_LINE_CMT_RX = re.compile(r"--.*$")
+
+
+def _public_fqns(mcna, src: str) -> set[str]:
+    out = set()
+    stack: list[tuple[str, str]] = []
+    for raw in mcna.strip(src).splitlines():
+        ln = _LINE_CMT_RX.sub("", raw)
+        if not ln.strip():
+            continue
+        if (m := _NS_STACK_RX.match(ln)):
+            for part in m.group(1).split("."):
+                stack.append(("ns", part))
+            continue
+        if _SEC_RX.match(ln) and not _DECL_RX.match(ln):
+            parts = ln.strip().split()
+            stack.append(("sec", parts[1] if len(parts) > 1 else ""))
+            continue
+        if (m := _END_RX.match(ln)) and stack:
+            ename = m.group(1) or ""
+            for _ in (ename.split(".") if "." in ename else [""]):
+                if stack:
+                    stack.pop()
+            continue
+        if (m := _DECL_RX.match(ln)) and not _PRIV_RX.match(ln):
+            ns = ".".join(x for kind, x in stack if kind == "ns")
+            out.add(f"{ns}.{m.group(1)}" if ns else m.group(1))
+    return out
+
+
+def select(plan: dict, size: int, *, clean_names: bool = True,
+           exclude: set[str] | None = None,
+           fork_pkg: str | None = None) -> list[str]:
     rows = plan["modules"]
+    mcna = _load_naming_audit() if (clean_names or fork_pkg) else None
+    excl = exclude or set()
+    taken_fqns: set[str] = set()
+    if fork_pkg and os.path.isdir(os.path.join(fork_pkg, "MathlibContrib")):
+        for dp, _, fs in os.walk(os.path.join(fork_pkg, "MathlibContrib")):
+            for fn in fs:
+                if fn.endswith(".lean"):
+                    taken_fqns |= _public_fqns(
+                        mcna, open(os.path.join(dp, fn), errors="replace").read()
+                    )
     movable = {m for m, r in rows.items()
                if r["target"] not in ("QOU", "shim") and "collision" not in r
                and os.path.exists(path_of(m))}
-    deps, blocked = {}, set()
+    deps, blocked, untidy, excluded, fqn_clash = {}, set(), 0, 0, 0
+    mod_fqns: dict[str, set[str]] = {}
     for m in movable:
+        rel_lean = os.path.relpath(path_of(m), REPO)
+        src = open(path_of(m)).read()
+        if m in excl or rel_lean in excl:
+            blocked.add(m)
+            excluded += 1
+        elif clean_names and mcna is not None and not _is_naming_clean(mcna, rows[m]["new"], src):
+            blocked.add(m)
+            untidy += 1
+        elif fork_pkg and mcna is not None:
+            fq = _public_fqns(mcna, src)
+            if fq & taken_fqns:
+                blocked.add(m)
+                fqn_clash += 1
+            else:
+                mod_fqns[m] = fq
         ds = set()
-        for x in imports(open(path_of(m)).read()):
+        for x in imports(src):
             if x.split(".")[0] in BASE:
                 continue
             x = resolve(rows, x)
@@ -128,7 +236,7 @@ def select(plan: dict, size: int) -> list[str]:
             else:
                 blocked.add(m)
         deps[m] = ds
-    # A module importing a held one cannot move; nor can anything above it.
+    # A module importing a held/excluded/untidy one cannot move; nor can anything above it.
     changed = True
     while changed:
         changed = False
@@ -148,10 +256,25 @@ def select(plan: dict, size: int) -> list[str]:
             layer[m] = depth
         todo -= ready
         depth += 1
-    order = sorted(ok, key=lambda m: (layer[m], rows[m]["target"], rows[m]["new"]))
-    if blocked:
-        print(f"held back (import a module that stays): {len(blocked)}", file=sys.stderr)
-    return order[:size]
+    candidates = sorted(ok, key=lambda m: (layer[m], rows[m]["target"], rows[m]["new"]))
+    selected: list[str] = []
+    selected_set: set[str] = set()
+    for m in candidates:
+        if len(selected) >= size:
+            break
+        if not (deps[m] <= selected_set):
+            continue
+        fq = mod_fqns.get(m, set())
+        if fq & taken_fqns:
+            fqn_clash += 1
+            continue
+        taken_fqns |= fq
+        selected.append(m)
+        selected_set.add(m)
+    if blocked or fqn_clash:
+        print(f"held back: {len(blocked)} total (untidy={untidy}, excluded={excluded}, "
+              f"fqn_clash={fqn_clash}); clean import-closed pool: {len(ok)}", file=sys.stderr)
+    return selected
 
 
 def record_moved_analytic_defs(batch, path_of) -> None:
@@ -164,13 +287,16 @@ def record_moved_analytic_defs(batch, path_of) -> None:
     spec = importlib.util.spec_from_file_location(
         "ptt", os.path.join(root, "scripts/transcendental-per-theorem-audit.py"))
     ptt = importlib.util.module_from_spec(spec); spec.loader.exec_module(ptt)
-    defrx = ptt._defrx(ptt.analytic_def_names())
     data = ptt.moved_defs()
-    for m in batch:
+    todo_tr = [m for m in batch
+               if (rel := m.replace(".", "/") + ".lean").startswith("QOU/Transcendental/")
+               and rel not in data]
+    if not todo_tr:
+        return
+    defrx = ptt._defrx(ptt.analytic_def_names())
+    for m in todo_tr:
         p = Path(path_of(m)).resolve()
         rel = m.replace(".", "/") + ".lean"
-        if not rel.startswith("QOU/Transcendental/") or rel in data:
-            continue
         ns = ptt.NAMESPACE.search(p.read_text(encoding="utf-8", errors="replace"))
         full = [(ns.group(1) + "." if ns else "") + d["name"]
                 for d in ptt.scan_module(p, defrx)["decls"] if d["side"] == "def-analytic"]
@@ -179,17 +305,34 @@ def record_moved_analytic_defs(batch, path_of) -> None:
     ptt.MOVED_DEFS.write_text(json.dumps(dict(sorted(data.items())), indent=1, ensure_ascii=False) + "\n")
 
 
+def _load_excludes(path: str | None) -> set[str]:
+    if not path:
+        return set()
+    raw = open(path).read().strip()
+    if not raw:
+        return set()
+    if raw.startswith("{") or raw.startswith("["):
+        obj = json.loads(raw)
+        return set(obj.keys() if isinstance(obj, dict) else obj)
+    return {ln.strip() for ln in raw.splitlines() if ln.strip() and not ln.strip().startswith("#")}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fork", required=True, help="litlfred/mathlib4 checkout")
     ap.add_argument("--size", type=int, default=1000)
     ap.add_argument("--names", default="/dev/stdout")
+    ap.add_argument("--exclude", default=None,
+                    help="Optional JSON/text list of qou module names or repo-relative .lean paths to skip")
+    ap.add_argument("--allow-untidy", action="store_true",
+                    help="Do not filter out modules that would trigger mathlib-contrib-naming-audit findings")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     pkg = os.path.join(a.fork, "MathlibContrib")
     plan = json.load(open(PLAN))
     rows = plan["modules"]
-    batch = select(plan, a.size)
+    batch = select(plan, a.size, clean_names=not a.allow_untidy,
+                   exclude=_load_excludes(a.exclude), fork_pkg=pkg)
     print(f"batch {len(batch)} modules: " + ", ".join(
         f"{t} {n}" for t, n in collections.Counter(rows[m]["target"] for m in batch).most_common()),
         file=sys.stderr)

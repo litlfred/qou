@@ -1,25 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import QOU.Transcendental.TaylorWoodward.LightConeIntegral.MeasurePreservingCoord
-
-set_option autoImplicit false
+import MathlibContrib.MeasureTheory.TaylorWoodward.LightConeIntegral.LintegralCoord
 
 /-!
-# Integration over a cone in the light cone: `lintegral_coord`
+# `QOU.Transcendental.TaylorWoodward.LightConeIntegral.LintegralCoord` (import shim)
+
+This module moved to `MathlibContrib.MeasureTheory.TaylorWoodward.LightConeIntegral.LintegralCoord` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.TaylorWoodward.LightConeIntegral.LintegralCoord` lines keep working.
 -/
-
-namespace MathlibExt.LightCone
-
-open MeasureTheory Set
-
-open scoped ENNReal
-
-theorem lintegral_coord {G : ℝ × ℝ × ℂ → ℝ≥0∞} (hG : Measurable G) :
-    ∫⁻ v : Fin 4 → ℝ, G (coord v) = ∫⁻ u : ℝ, ∫⁻ w : ℝ, ∫⁻ z : ℂ, G (u, w, z) := by
-  rw [measurePreserving_coord.lintegral_comp hG, Measure.volume_eq_prod, lintegral_prod _ hG.aemeasurable]
-  refine lintegral_congr fun u => ?_
-  have m : Measurable fun y : ℝ × ℂ => G (u, y) := hG.comp measurable_prodMk_left
-  rw [Measure.volume_eq_prod, lintegral_prod _ m.aemeasurable]
-
-end MathlibExt.LightCone

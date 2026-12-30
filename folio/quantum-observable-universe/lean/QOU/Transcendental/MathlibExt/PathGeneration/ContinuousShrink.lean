@@ -1,18 +1,9 @@
-import QOU.MathlibExt.PathGeneration.SegMem
+import MathlibContrib.Topology.PathGeneration.ContinuousShrink
 
 /-!
-# PathGeneration: `unitInterval.continuous_shrink`
+# `QOU.Transcendental.MathlibExt.PathGeneration.ContinuousShrink` (import shim)
 
-* `unitInterval.continuous_shrink`
-
-Archimedean step: T3 `unitInterval.continuous_shrink`
+This module moved to `MathlibContrib.Topology.PathGeneration.ContinuousShrink` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.PathGeneration.ContinuousShrink` lines keep working.
 -/
-
-open unitInterval Topology
-
-universe u
-
-theorem unitInterval.continuous_shrink {Z : Type*} [TopologicalSpace Z] {f g : Z → I}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun z => σ (f z) * g z :=
-  Continuous.subtype_mk ((continuous_subtype_val.comp (continuous_symm.comp hf)).mul
-    (continuous_subtype_val.comp hg)) _

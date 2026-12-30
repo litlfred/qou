@@ -1,24 +1,9 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import QOU.Transcendental.MathlibExt.PolylogAtRoots.Span
+import MathlibContrib.QSeries.PolylogAtRoots.OneValue
 
 /-!
-# One value
+# `QOU.Transcendental.MathlibExt.PolylogAtRoots.OneValue` (import shim)
 
-If all words of a level and a weight have the same value, the span has dimension at most one.
-
-Archimedean step: T3 `finrank_polylogSpan_le_one`: the values are limits.
+This module moved to `MathlibContrib.QSeries.PolylogAtRoots.OneValue` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.PolylogAtRoots.OneValue` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open Filter Topology
-
-/-- If all words have the value `c`, the span has dimension at most one. -/
-theorem finrank_polylogSpan_le_one {w N : ℕ} (c : ℂ)
-    (h : ∀ l v, IsPolylogWord N w l → Tendsto (polylogSum l) atTop (𝓝 v) → v = c) :
-    (Module.finrank ℚ (polylogSpan w N) : ℤ) ≤ 1 := by
-  haveI : FiniteDimensional ℚ (Submodule.span ℚ (Set.range fun _ : Unit => c)) :=
-    FiniteDimensional.span_of_finite ℚ (Set.finite_range _)
-  have hle : polylogSpan w N ≤ Submodule.span ℚ (Set.range fun _ : Unit => c) :=
-    Submodule.span_le.2 fun v ⟨l, hl, hv⟩ => Submodule.subset_span ⟨(), (h l v hl hv).symm⟩
-  exact_mod_cast (Submodule.finrank_mono hle).trans (finrank_range_le_card fun _ : Unit => c)

@@ -1,27 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+import MathlibContrib.MeasureTheory.UpperPrimitive.PtReIm
 
 /-!
-# The coordinates of the point `pt x t`
+# `QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm` (import shim)
 
-Step of Haberland's formula, `QOU.Transcendental.Zeta.HaberlandPairing.HaberlandFormula`.
-
-Archimedean step: T3 pt_re_im
+This module moved to `MathlibContrib.MeasureTheory.UpperPrimitive.PtReIm` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.UpperPrimitive.PtReIm` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace UpperPrimitive
-open Complex MeasureTheory Set Filter Topology ComplexConjugate
-
-/-- The height of the unit circle over `x`. -/
-noncomputable def arc (x : ℝ) : ℝ := √(1 - x ^ 2)
-
-/-- The point at height `t` above the arc. -/
-noncomputable def pt (x t : ℝ) : ℂ := x + (arc x + t : ℝ) * I
-
-/-- The coordinates of `pt x t`. -/
-theorem pt_re_im (x t : ℝ) : (pt x t).re = x ∧ (pt x t).im = arc x + t := by simp [pt]
-
-end UpperPrimitive

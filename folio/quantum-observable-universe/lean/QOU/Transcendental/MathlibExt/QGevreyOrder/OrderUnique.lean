@@ -1,25 +1,9 @@
-import QOU.Transcendental.MathlibExt.QGevreyOrder
+import MathlibContrib.QSeries.QGevreyOrder.OrderUnique
 
 /-!
-# `QGevreyOrder`, step 2 of 41: `order_unique`
+# `QOU.Transcendental.MathlibExt.QGevreyOrder.OrderUnique` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.QGevreyOrder` so that each module carries one archimedean step
-(strangler ratchet `transcendental-per-theorem`). The overview is in the root file,
-which holds step 1. Names and namespaces are unchanged.
-
-Archimedean step: T2 order_unique
+This module moved to `MathlibContrib.QSeries.QGevreyOrder.OrderUnique` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.QGevreyOrder.OrderUnique` lines keep working.
 -/
-
-namespace QGevreyOrder
-
-open Filter Topology
-variable {K : Type*} [NormedField K]
-
-/-- **Order is a well-defined invariant.**  When the q-Gevrey order exists it is
-    unique — two witnessed orders of the same sequence agree.  (Uniqueness of a
-    limit in a Hausdorff space.) -/
-theorem order_unique {q s t : ℝ} {a : ℕ → K}
-    (hs : IsQGevreyOrder q s a) (ht : IsQGevreyOrder q t a) : s = t :=
-  tendsto_nhds_unique hs ht
-
-end QGevreyOrder

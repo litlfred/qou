@@ -1,19 +1,9 @@
-import QOU.Transcendental.MathlibExt.CoveringHomotopyGroup.ScaleZero
+import MathlibContrib.LowDimTopology.CoveringHomotopyGroup.ScaleOne
 
 /-!
-# CoveringHomotopyGroup: `scale_one`
+# `QOU.Transcendental.MathlibExt.CoveringHomotopyGroup.ScaleOne` (import shim)
 
-* `scale_one`
-
-Archimedean step: T3 `scale_one`
+This module moved to `MathlibContrib.LowDimTopology.CoveringHomotopyGroup.ScaleOne` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.CoveringHomotopyGroup.ScaleOne` lines keep working.
 -/
-
-open Topology unitInterval
-
-variable {N E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
-
-namespace Cube
-
-theorem scale_one (y : I^N) : scale y 1 = y := funext fun _ => one_mul _
-
-end Cube

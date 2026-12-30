@@ -1,21 +1,9 @@
-import QOU.Transcendental.MathlibExt.CechChernClassReal.ToAddIntToReal
+import MathlibContrib.ComplexGeometry.CechChernClassReal.ContinuousIntToReal
 
 /-!
-# `CechChernClassReal`, step 3 of 13: `continuous_intToReal`
+# `QOU.Transcendental.MathlibExt.CechChernClassReal.ContinuousIntToReal` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.CechChernClassReal` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `CechChernClassReal.lean`.
-
-Archimedean step: T1 continuous_intToReal
+This module moved to `MathlibContrib.ComplexGeometry.CechChernClassReal.ContinuousIntToReal` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.CechChernClassReal.ContinuousIntToReal` lines keep working.
 -/
-
-set_option autoImplicit false
-universe w' w v u
-open CategoryTheory Opposite TopologicalSpace
-namespace CentralExtension
-namespace Cech
-
-theorem continuous_intToReal : Continuous intToReal := continuous_of_discreteTopology
-
-end Cech
-end CentralExtension

@@ -1,23 +1,9 @@
-import QOU.Transcendental.MathlibExt.SmoothVectors.OrbitCoe
+import MathlibContrib.Analysis.SmoothVectors.IsOpenIsUnit
 
 /-!
-# The smooth vectors of a representation of the group of units of a Banach algebra, step 2 of 16: `isOpen_isUnit`
+# `QOU.Transcendental.MathlibExt.SmoothVectors.IsOpenIsUnit` (import shim)
 
-The overview is in `QOU.Transcendental.MathlibExt.SmoothVectors`.
-
-Archimedean step: T3 `SmoothVectors.isOpen_isUnit`
+This module moved to `MathlibContrib.Analysis.SmoothVectors.IsOpenIsUnit` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SmoothVectors.IsOpenIsUnit` lines keep working.
 -/
-
-namespace MathlibExt.SmoothVectors
-
-open Set Function
-open scoped ContDiff Topology
-
-variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormedAddCommGroup H]
-  [NormedSpace ℝ H] (π : Aˣ →* (H →L[ℝ] H))
-
-variable (A) in
-omit [NormedAlgebra ℝ A] in
-theorem isOpen_isUnit : IsOpen {x : A | IsUnit x} := Units.isOpen
-
-end MathlibExt.SmoothVectors

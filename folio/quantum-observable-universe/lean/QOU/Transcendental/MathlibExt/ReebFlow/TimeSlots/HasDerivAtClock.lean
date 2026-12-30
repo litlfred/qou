@@ -1,32 +1,9 @@
-import QOU.Transcendental.MathlibExt.ReebFlow.TimeSlots.HasDerivAtF
+import MathlibContrib.ComplexGeometry.ReebFlow.TimeSlots.HasDerivAtClock
 
 /-!
-# TimeSlots, step 2 of 10: `hasDerivAt_σ`
+# `QOU.Transcendental.MathlibExt.ReebFlow.TimeSlots.HasDerivAtClock` (import shim)
 
-The overview is in the first step, `QOU.Transcendental.MathlibExt.ReebFlow.TimeSlots.HasDerivAtF`.
-
-Archimedean step: T3 hasDerivAt_σ
+This module moved to `MathlibContrib.ComplexGeometry.ReebFlow.TimeSlots.HasDerivAtClock` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.ReebFlow.TimeSlots.HasDerivAtClock` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open Set MeasureTheory Complex
-
-open scoped ContDiff
-
-noncomputable section
-
-namespace MathlibExt.TimeSlots
-
-/-- The clock of the `j`-th slot. -/
-def σ (n j : ℕ) (θ : ℝ) : ℝ := ∫ x in (0 : ℝ)..θ, b n j (cexp (x * I))
-
-theorem hasDerivAt_σ (n j : ℕ) (θ : ℝ) : HasDerivAt (σ n j) (b n j (cexp (θ * I))) θ := by
-  have h : Continuous fun x : ℝ => b n j (cexp (x * I)) :=
-    (contDiff_b n j).continuous.comp (by fun_prop)
-  exact intervalIntegral.integral_hasDerivAt_right (h.intervalIntegrable _ _)
-    (h.stronglyMeasurableAtFilter _ _) h.continuousAt
-
-end MathlibExt.TimeSlots
-
-end

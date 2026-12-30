@@ -1,24 +1,9 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap.N1Comp
+import MathlibContrib.LowDimTopology.KhesinClosed.MeanErgodicMap.IntegrableBav
 
 /-!
-# The mean ergodic theorem in `L¹` for two measure-preserving maps: `integrable_bav`
+# `QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap.IntegrableBav` (import shim)
 
-One step towards `exists_tendsto_bav₂`; see `MeanErgodicMap.lean`.
-
-Archimedean step: T3 integrable_bav
+This module moved to `MathlibContrib.LowDimTopology.KhesinClosed.MeanErgodicMap.IntegrableBav` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap.IntegrableBav` lines keep working.
 -/
-
-set_option autoImplicit false
-open MeasureTheory Filter Topology Set
-open scoped ENNReal
-
-namespace MathlibExt.KhesinClosed
-
-open AsymptoticLinking
-variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {φ : Ω → Ω} {f h : Ω → ℝ}
-
-lemma integrable_bav (hφ : MeasurePreserving φ μ μ) (hf : Integrable f μ) (n : ℕ) :
-    Integrable (bav φ n f) μ :=
-  (integrable_finset_sum _ fun k _ => (hφ.iterate k).integrable_comp_of_integrable hf).const_mul _
-
-end MathlibExt.KhesinClosed

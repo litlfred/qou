@@ -1,10 +1,9 @@
-import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry.HasDerivAtEArc
+import MathlibContrib.LowDimTopology.KZHolonomy.BraidGeometry.ContinuousEArcPrime
 
-/-! Chain step of `QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry`: `continuous_eArc'`. Statement and proof unchanged. -/
+/-!
+# `QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry.ContinuousEArcPrime` (import shim)
 
-namespace KZHolonomy
-open Set Complex
-
-lemma continuous_eArc' : Continuous eArc' := by unfold eArc'; fun_prop
-
-end KZHolonomy
+This module moved to `MathlibContrib.LowDimTopology.KZHolonomy.BraidGeometry.ContinuousEArcPrime` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry.ContinuousEArcPrime` lines keep working.
+-/
