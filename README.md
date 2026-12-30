@@ -1407,7 +1407,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SL2ChebyshevTrace` | `SL2ChebyshevTrace.lean` |
 | `MathlibExt.Sl2Classification` | `Sl2Classification.lean` |
 | `MathlibExt.Sl2ClebschGordan` | `Sl2ClebschGordan.lean` |
-| `MathlibExt.SL2ClebschGordan` | `SL2ClebschGordan.lean` |
+| `MathlibExt.SL2GroupClebschGordan` | `SL2GroupClebschGordan.lean` |
 | `MathlibExt.Sl2HighestWeight` | `Sl2HighestWeight.lean` |
 | `MathlibExt.Sl2Modules` | `Sl2Modules.lean` |
 | `MathlibExt.Sl2SymSquareSpinOne` | `Sl2SymSquareSpinOne.lean` |
