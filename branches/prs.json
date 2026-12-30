@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T17:21:38Z",
- "generatedBy": "preview-index.yml run 52800963605",
+ "generatedAt": "2026-12-30T17:34:20Z",
+ "generatedBy": "preview-index.yml run 52803402166",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,64 +110,52 @@
  },
  "prs": [
   {
-   "number": 21841,
-   "title": "Core(Hilbert/Bring): Generic Aether Hilbert-Poincare Series, Bring H_{H_3}/(1-t)^2 Factorization & Loop-Koszul Jacobi Triple-Product Theta Bridge",
-   "stage": "ready",
-   "labels": [],
-   "head": "2be14c2c5dd9f80787590028df74e401ddba4b5d",
-   "branch": "antigravity/w11-hilbert-bring-theta-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T15:46:24Z",
-   "createdAt": "2026-12-30T15:46:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21840,
    "title": "mass: chiral cubic & 3-body GMO breaking (qou-d0g6) + closed-EW W/Z precision widths & SU(r_W) exclusions",
-   "stage": "ready",
-   "labels": [],
-   "head": "159c92d3dc082253fa38ed18d7bfff5f7ca28100",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a00db9c119ef5ac6dc3c2b62167b022280b4b30d",
    "branch": "antigravity/gmo-chiral-3body-and-wz-precision-2026-12-30",
-   "updatedAt": "2026-12-30T15:44:12Z",
+   "updatedAt": "2026-12-30T17:33:46Z",
    "createdAt": "2026-12-30T15:44:12Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21839,
-   "title": "alpha: historic unconditional all-field crossing of t_phys = 4\u03c0 \u03b1 = 0.09170 on 4\u2074 A\u2084* (qou-afb4)",
-   "stage": "ready",
-   "labels": [],
-   "head": "783b4f347b454aea039b047c2326008ccdfccd09",
-   "branch": "antigravity/alpha-unconditional-crossing-tphys-a4star-2026-12-30",
-   "updatedAt": "2026-12-30T15:43:26Z",
-   "createdAt": "2026-12-30T15:43:26Z",
+   "number": 21847,
+   "title": "tools,kg(lint): add Process_PrecommitContentLint KG process and folio/**/*.ts string escape linter",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3d4fd05ee501c4c8741a5e8c318faf30fe876c9",
+   "branch": "claude/precommit-content-lint-kg-ts-escapes-2026-12-30",
+   "updatedAt": "2026-12-30T17:29:38Z",
+   "createdAt": "2026-12-30T17:29:33Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_089bf59b1787483691b927633a75a81b"
+   }
   },
   {
-   "number": 21838,
-   "title": "feat(grobner-shirshov): full Anick\u2013Koszul homological unification, Bring\u2013Hecke Hilbert factorization & 5 cubic-braid spectral theorems (Stage-T2 Lean v4.35.0)",
-   "stage": "ready",
-   "labels": [],
-   "head": "617bb41581d52f2e90f525f80483eb3ebd0e74c2",
-   "branch": "antigravity/w10-anick-koszul-gs-unification-2026-12-30",
-   "updatedAt": "2026-12-30T15:42:37Z",
-   "createdAt": "2026-12-30T15:42:37Z",
+   "number": 21844,
+   "title": "bib(references): enrich 35 disjoint CSL-JSON records from Samples 20-21 and Koszul suite (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6853ed90c5c4f3a2bc994e02a73cc24feb5f5086",
+   "branch": "claude/bibliography-csl-hygiene-batch7-2026-12-30",
+   "updatedAt": "2026-12-30T17:26:46Z",
+   "createdAt": "2026-12-30T17:26:44Z",
    "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21837,
-   "title": "feat(qed-hadron): Complete Lamb shift & Rydberg suite, individual nucleon moments (mu_p, mu_n via J_z = S_z + L_z = 1/2), and discrete Regge HVP attack on qou-d0g7 (F47)",
-   "stage": "ready",
-   "labels": [],
-   "head": "cd5f5b6859e19343825b4199985a25413a8de7d9",
-   "branch": "antigravity/lamb-rydberg-nucleon-moments-and-discrete-hvp-f47-2026-12-30",
-   "updatedAt": "2026-12-30T15:40:38Z",
-   "createdAt": "2026-12-30T15:40:38Z",
-   "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
   },
   {
    "number": 21811,
