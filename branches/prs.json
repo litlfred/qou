@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:32:49Z",
- "generatedBy": "preview-index.yml run 52770639660",
+ "generatedAt": "2026-12-30T14:36:08Z",
+ "generatedBy": "preview-index.yml run 52770885210",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,30 @@
   }
  },
  "prs": [
+  {
+   "number": 21818,
+   "title": "mass: chiral-partner q-Weinberg sum rules, d0g2/d0g7 propagation & HQET chromomagnetic bridge",
+   "stage": "ready",
+   "labels": [],
+   "head": "3274cec9d50c518da343b3d6a20e8a1a91c4226f",
+   "branch": "antigravity/koszul-weinberg-chromo-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T14:34:56Z",
+   "createdAt": "2026-12-30T14:34:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21817,
+   "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4f2ed2b344e76937af1846384208b4f777742da8",
+   "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
+   "updatedAt": "2026-12-30T14:33:25Z",
+   "createdAt": "2026-12-30T14:33:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21815,
    "title": "StandardModel: Bag-Free Nucleon EM/Axial Radii, Weinberg 2:3:4 Hierarchy & SU(6)xSU(3) Octet Charge-Radius Sum Rules",
@@ -292,23 +316,6 @@
    "createdAt": "2026-12-30T14:17:05Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21808,
-   "title": "qa(attestations): qou-vstf Batch 4D drain final 21 demoted + 14 standalone proof blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "debc068361029b55c3f0e0f4604d5b0f7122f28c",
-   "branch": "claude/vstf-batch4d-demoted-proof-qa-drain-2026-12-30",
-   "updatedAt": "2026-12-30T14:14:49Z",
-   "createdAt": "2026-12-30T14:14:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21807,
