@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T02:27:32Z",
- "generatedBy": "preview-index.yml run 52662743850",
+ "generatedAt": "2026-12-30T02:46:41Z",
+ "generatedBy": "preview-index.yml run 52665376429",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,40 @@
   }
  },
  "prs": [
+  {
+   "number": 21697,
+   "title": "lean(citations): repoint 760 dangling -- Ref: comments to canonical keys (qou-au3d)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ca31cae62b1ed25e433dd0b52961cd9573e1bd0b",
+   "branch": "claude/au3d-repoint-dangling-lean-ref-comments-2026-12-30",
+   "updatedAt": "2026-12-30T02:43:18Z",
+   "createdAt": "2026-12-30T02:43:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21696,
+   "title": "scripts(qou-ghia): fix .{u} universe-param indexing, MathlibContrib ref check, and primed lean.ref regex",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9b220da7cd674d39161fa0f46749e62d59fa801b",
+   "branch": "claude/ghia-fix-lean-ref-universe-prime-scripts-2026-12-30",
+   "updatedAt": "2026-12-30T02:27:47Z",
+   "createdAt": "2026-12-30T02:27:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
   {
    "number": 21692,
    "title": "scripts(lean): support Lean v4.35.0 .olean.server/.private/.ir/.ir.sig in overlay and cache helpers",
