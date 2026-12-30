@@ -56,6 +56,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Lean unchanged: ref QOU.QBeta.CKRecursion.CKRecursion is the data structure (depth, kernel : Fin depth -> R), never asserted, so neither the depth-d recursion c_{k+1} = sum a_j c_{k+1-j} nor its derivation from the q-difference equation F(q xi) = R F(xi) is stated or proved. The md change replaces 'We formally prove that' with 'Consequently' (removing a false formal-proof claim, an improvement) and adds the reason that a_j = e_j of j bar-odd rates alternates parity. That reason rests on the same false premise as before: r_lambda = (q-1) mu_lambda is not bar-odd, since q-1 maps to (1-q)/q under q -> 1/q, so the alternation is unsupported. The constant-coefficient recursion from a q-difference equation is still asserted without argument, and 'the recursion generates c_3..c_8 automatically' is unproved. No photon/electron ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "4304e0287ddd",
+          "ts": "da1b8c1289df",
+          "lean": "1dbf49b9cddd",
+          "lean_statement": "83f3ca64cc32"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:q-beta-c-k-recursion-from-habiro-q-difference); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

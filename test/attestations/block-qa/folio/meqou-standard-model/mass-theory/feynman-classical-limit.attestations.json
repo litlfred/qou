@@ -75,6 +75,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: label citation replaced by title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean.ref is the structure ClassicalLimitDegeneration; none of items 1-5 is a theorem. The block is conditional on conj:classical-limit-stpart but carries no class hypothesis (sec 3b-cond). I checked item 2 by hand: at z=1/2 the normalised permutation character 2^{c(w)-n} satisfies the Markov property."
+      },
+      {
+        "field_hash": {
+          "md": "eec5a02fc5a6",
+          "ts": "ad9f1a815865",
+          "lean": "66982c84ddb3",
+          "lean_statement": "f69fba4eedbc"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:feynman-classical-limit, renamed from prop:feynman-classical-limit); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [
