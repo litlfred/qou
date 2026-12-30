@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-30T11:26:34Z
+updated_at: 2026-12-30T11:39:44Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -712,3 +712,4 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 - 2026-12-30T10:52:48Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-30T11:09:46Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-30T11:26:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- **Handover (2026-12-30T11:39:44Z):** Active `merge-steward` lane transferred to `qou-sw29` (`session_92bff8c9777d458aa3808dd5bf5cc0f3`) per owner directive (`2026-12-30T11:31:44Z`).

@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T11:24:38Z
+updated_at: 2026-12-30T11:39:44Z
 ---
 
 ## Role & Peer Coordination
@@ -76,3 +76,5 @@ updated_at: 2026-12-30T11:24:38Z
 - `2026-12-30T05:03:06Z` heartbeat (`#never-self-merge`): `22` `CLEAN` Ready PRs (`#21645`..`#21709`) + `#21711` (`bd4543ac254`, 15 CSL-JSON fixes + 3 disjoint `-- Ref:` comments) opening `merge:guard` now (`23` Ready PRs). Staged end-to-end post-`#21664` proposition-bundling branches: S4 (`a3c1d6d4db36`, 6 props), S5 (`b52facc7c1b`, 11 props), and S3 (`3eb6c171c6d`, 4 props + `qou-6nsn` Item 1) finalizing for one combined owner card; S1 (`4276dcc494d`) rebased & in fast 20s ratchet check; S4 on Wave 5 (`qou-lk0b` + `qou-rlct`). Load `4.88`, RAM `53%` free, `/` at `4.8 GB` free.
 
 - `2026-12-30T11:24:38Z` heartbeat (`#never-self-merge`): **`24 / 24` Ready PRs (`#21645`..`#21713`) `MERGEABLE / CLEAN` (`9/9 PASS`)** handed to `qou-ho13` (added `#21711` @ `bd4543ac254` and `#21713` @ `73e9566ba9c4`), PLUS owner just approved `A1` for Batches A (`a3c1d6d4db36`), B (`b52facc7c1b6`), and C (`3eb6c171c6d8`) — S2 is opening those 3 Ready PRs (`22` propositions across `13` beans -> `27` Ready PRs) right now! Three more verified end-to-end branches staged (`qou-sm3f` paper/TS @ `be0b5a78fc8d`, `qou-lk0b+rlct` @ `0d1eac0e1edc`, `qou-le2r` @ `fc4b1a948eed`) for next owner card. `/` at `6.2 GB` free.
+
+- **Heartbeat & Merge-Steward Takeover (2026-12-30T11:39:44Z):** Owner appointed `qou-sw29` (`session_92bff8c9777d458aa3808dd5bf5cc0f3`) active Merge Manager (`merge-steward`) + Swarm Coordinator. Queue audited: `60` `ready-to-merge` PRs (`29/29` verified `9/9 PASS` `CLEAN` swarm stabilization PRs `#21645..#21723` + `31` peer `ready-to-merge` PRs). `9/9` workers active; awaiting owner merge-window tap.
