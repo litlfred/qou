@@ -17994,3 +17994,4 @@ import QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge
 import QOU.BraidsAndKnots.CupKoszul
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
+import QOU.StandardModel.CMBSoundHorizonRecombinationAndHubbleTensionBridge
