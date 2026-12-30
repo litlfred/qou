@@ -6446,6 +6446,7 @@ import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.EWHiggsTorusLinkTripletReduction
 import QOU.StandardModel.EWQuotientFibreTilingN12
 import QOU.StandardModel.EddingtonLuminosityAndStellarMassBoundsBridge
+import QOU.StandardModel.ElectronGMinus2AndKoszulRhoHvpBridge
 import QOU.StandardModel.ElectronTwoOneInvolution
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakCarrierBarParts
