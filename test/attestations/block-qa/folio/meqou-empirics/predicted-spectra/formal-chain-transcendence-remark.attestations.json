@@ -373,6 +373,21 @@
         "severity": "minor",
         "evidence": "'It does not depend on whether $\\mathrm{Vol}(K)$ is transcendental, algebraic, or irrational.' - a three-item list whose items are not alternatives: 'algebraic' and 'irrational' overlap (sqrt(2) is both) and 'transcendental' entails 'irrational', so the three do not partition anything. The genuine trichotomy is rational / irrational-algebraic / transcendental, and the sentence needs only two of the terms to say what it means. The list was padded to three at the cost of being logically ill-formed.",
         "notes": "Structural (a correctness fix, not a register fix), not edited. Proposed fix: 'It does not depend on whether $\\mathrm{Vol}(K)$ is algebraic or transcendental.' - two mutually exclusive, jointly exhaustive alternatives, which is exactly the claim intended. A separate four-item substantive list in the same block (Hecke algebra, Skein relations, Groebner--Shirshov normal forms, transfer matrices) is genuine and passes."
+      },
+      {
+        "field_hash": {
+          "md": "54a06e1b1ecd",
+          "ts": "3fd0b2083f4e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/formal-chain-transcendence-remark.md:3 still uses the overlapping three-item list 'whether Vol(K) is transcendental, algebraic, or irrational.'"
       }
     ],
     "trap-closing-aphorism": [

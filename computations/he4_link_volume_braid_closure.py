@@ -235,7 +235,10 @@ def main() -> int:
         computed=str(closure["3H"]["geometric_volume"]), expected="0.0", tolerance="1e-2",
         source=("³H closure admits no geometric (positively-oriented) triangulation "
                 "⇒ non-hyperbolic (Vol→0), vs the hyperbolic 8_11 (Vol=8.286)."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "baked SnapPy Markov braid-closure link topology vs hyperbolic binding links; never reads q0",
+    })
     print(f"\nWitness: {out}")
     return 0
 

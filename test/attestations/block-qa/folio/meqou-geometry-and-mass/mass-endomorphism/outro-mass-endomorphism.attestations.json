@@ -180,6 +180,21 @@
         "severity": "minor",
         "evidence": "Block-final sentence: 'This table drives **every** numerical mass prediction downstream.' Unqualified universal. Not established: absolute nucleon/atomic values route through the canonical_mass facade (muon-anchored Hecke energy m_p = 2(m_mu*F_Bor - 6 m_e)), and per-isotope binding routes through the Delta_lambda / tr_M stack -- neither is driven by the alpha_k table. AGENTS.md also excises absolute mass as a prediction (2026-08-11), so 'every numerical mass prediction' has no well-defined referent set.",
         "notes": "PROPOSED (not applied -- scope claim, meaning at stake): 'This table drives every numerical mass prediction downstream.' -> 'This table feeds the numerical mass predictions downstream.' or name the actual consumers."
+      },
+      {
+        "field_hash": {
+          "md": "c75d1e642e2f",
+          "ts": "d01c3f53074f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of outro-mass-endomorphism.md: rewritten into two concise chapter-bridge paragraphs; 'This table drives every numerical mass prediction downstream.' removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

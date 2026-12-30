@@ -700,6 +700,8 @@ export default chapter({
         "proton-identity-second-mass-functional",
         "proton-identity-second-mass-functional-proof",
         "proton-twelve-weight-zero-search",
+        "proton-twelve-koszul-augmentation-and-cusp-neutrality",
+        "proton-twelve-koszul-augmentation-and-cusp-neutrality-proof",
       ],
       subsections: [
         section({

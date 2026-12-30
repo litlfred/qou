@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:32:53.121987+00:00",
-  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:32:30.049358+00:00",
+  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "assertions": [
     {
       "name": "hessian_is_sqrt3_torsion",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 30,
+  "durationMs": 8,
   "computation": "qbeta-odd-channel-saddle-crosslink",
   "scriptFile": "qbeta_odd_channel_saddle_crosslink_check.py",
-  "scriptHash": "a6e4feeb89e6",
-  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
+  "scriptHash": "a1e517b579ae",
+  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -66,5 +69,7 @@
     "torsion_modulus": "1.7320508075688772935274463415058723669428052538104",
     "im_V_saddle": "2.0298832128193072500424051085490405718833786150606",
     "vol_4_1_over_4pi": "0.16153297360972525704681825536190319703612092039029"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "figure-8 z*=exp(i*pi/3) dilogarithm saddle Hessian sqrt(3) torsion and Vol(4_1)/(4*pi); never reads q0"
 }
