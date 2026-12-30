@@ -24,6 +24,20 @@
         "reviewed_at": "2026-12-07T23:46:52.833Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "KronGroebnerElimination.lean kron_groebner_elimination_full, sorry-free: item 1 spoly in kclIdeal, all phi0-monomial coeffs zero, = clearedKronPoly (sum (d0*c_ij + c_i0*c_0j)(phi_i - phi_j) - d0*I_i) over CommRing without symmetry; item 2 C(d0)^-1 * spoly = normalizedKronPoly with kronConductance := c i j + ci0 i * c0 j / d0; item 3 series and star cleared polynomials over R plus field forms incl. Kennelly c'_ab = x; item 4 block elimination with any left inverse M. Narrative explains the cancellation of leading phi0 terms and the degree identity. The closing Hecke/Groebner-Shirshov table is interpretive framing, not a numbered claim."
+      },
+      {
+        "field_hash": {
+          "md": "6f01fbd86bbd",
+          "ts": "d33ef384ddb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (1d7741bba7a3) is unchanged since prior pass (agent:rc-review-B-2026-12-07, md=ee4493ff74d4), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

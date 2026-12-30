@@ -58,6 +58,22 @@
         },
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "notes": "Fresh referee 2026-12-25: conjuncts match each clause; non-vacuous coefficient extraction. Note: item 3 relation is a hypothesis in Lean; prose 'so that' reads as derived."
+      },
+      {
+        "field_hash": {
+          "md": "0d5c775586ac",
+          "ts": "1295e8d26ee8",
+          "lean": "75a795b595a9",
+          "lean_statement": "ca8aea79b3ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (ca8aea79b3ca) is unchanged since prior pass (fresh-referee-2026-12-25, md=b5c94ff85391), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

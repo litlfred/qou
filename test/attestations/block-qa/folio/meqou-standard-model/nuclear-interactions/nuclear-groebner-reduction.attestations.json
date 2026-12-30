@@ -410,6 +410,21 @@
         "reviewed_at": "2026-12-11T16:32:16.563Z",
         "reviewed_sha": "df06f768d4addf5b42801a4d7923f7d0fecfdbed",
         "evidence": "NuclearGroebnerReductionStatement.lean:22-34 compiled, axioms propext/Classical.choice/Quot.sound. New conjunct forall f, exists nf, ReducesToNF ... by normal_form_exists (UGB Basic.lean:1025, a theorem with hlc unit-lc hypothesis, proved by well-founded induction on reduction_well_founded) = statement 'every element reduces modulo G to a normal form in finitely many steps'; uniqueness coefficientwise = heckeCompleted_normalForm_unique; A>=2 <-> n=A-1>0. Proof step 2 explains termination (multiset extension, unit lc, no confluence) as the Lean does. Scope remark now only the ground ring Z[q^+-1]."
+      },
+      {
+        "field_hash": {
+          "md": "4787734b7ad3",
+          "ts": "831d05427d08",
+          "lean": "d295e84da4ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:rc-independent-review-rr-vol56-2026-12-11, md=8230176ee923), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-rater-strategy-clarity": [

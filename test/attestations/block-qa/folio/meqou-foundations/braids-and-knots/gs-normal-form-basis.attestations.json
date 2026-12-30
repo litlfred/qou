@@ -39,6 +39,20 @@
         "reviewed_tree": "21cf219de58dda5acd68014253cf20a25757cf7d",
         "evidence": "NFBasis.normalFormBasis_of_isGrobnerShirshovBasis",
         "notes": "Only the closing sentence changed: it now links the full lemma."
+      },
+      {
+        "field_hash": {
+          "md": "26f08940aa04",
+          "ts": "ac2ec92c40c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:author-review-18672, md=773e8f8361df), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

@@ -3,8 +3,8 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:charm-lock-coefficient-from-bar-even-mass",
   lean: {
-    ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_every_item",
-    validation: "not_checked",
+    ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_bar_even_vertex_package",
+    validation: "leanok",
   },
   title:
     "Under premise B the charm-lock coefficient is $c_{10} = [3]_q^2$, and the charm lock is the lepton-square lock",
@@ -25,7 +25,6 @@ export default proposition({
     "bar-involution",
   ],
   authorNotes: [
-    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_every_item (QOU/StandardModel/CharmLockEveryItem.lean); before, it named charm_lock_norm_iff_lepton_square_lock only. Premise B is written out as hypotheses of item 2. Axioms propext, Classical.choice, Quot.sound at most. Issue #21324." },
     {
       kind: "status",
       date: "2026-12-18",

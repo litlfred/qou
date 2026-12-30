@@ -109,6 +109,22 @@
         "reviewed_at": "2026-12-26T13:48:22.440288Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Parts 1-3 of the statement match the 25 conjuncts of lean/QOU/MassTheory/Backing/CategoricalPolyjetsAndQPerturbations.lean categorical_polyjets_and_q_perturbations (category composite (MN,Q(t)P(Mt)), Delta2^r Li_w eigenvalue, lin. indep., Eisenstein/non-Eisenstein list, log/exp transcendence, remainder transfer, eps=0 lift, q-factorial eps-coeffs, q-Bessel eps^1 mode cleared, little q-Jacobi coeffs). Hand-checked little q-Jacobi eps^2 coefficient n(n+1)(2n^2+2n-1)/6 and closed form q[n][n+1] (narrative paragraph; Lean jacobiEigenvalue_exact in QOU/Core/ExactJetRemainders.lean L157, outside lean.ref). Proof .md explains every part. Compiled against a rebuilt overlay of changed deps (CategoricalPolyJets, QBesselAndQJacobiPerturbationJets): exit 0, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "b7c7080915a5",
+          "ts": "ebef910b36b4",
+          "lean": "3d092335f0ed",
+          "lean_statement": "2d0018a00820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (2d0018a00820) is unchanged since prior pass (agent:restale-review-r5-2026-12-26, md=0a0d7994673c), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }
