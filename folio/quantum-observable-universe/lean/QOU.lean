@@ -6000,6 +6000,7 @@ import QOU.Nuclear.SuperallowedFermiBetaCVCAndVudBridge
 import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
 import QOU.Nuclear.SuperheavyMagicAndChargeRadii
 import QOU.Nuclear.SymmetryContentIdentities
+import QOU.Nuclear.SymmetryEnergyAndRProcessWaitingPointBridge
 import QOU.Nuclear.SymmetryEnergyShape
 import QOU.Nuclear.T1InterfacePairing
 import QOU.Nuclear.T3BondCountStrandReuse
