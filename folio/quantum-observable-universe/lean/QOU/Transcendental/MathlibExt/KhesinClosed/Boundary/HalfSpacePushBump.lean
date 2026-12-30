@@ -47,7 +47,7 @@ noncomputable def pushB (ε c : ℝ) (χ : E3 → ℝ) (x : E3) : E3 :=
 
 lemma pushB_two (ε c : ℝ) (χ : E3 → ℝ) (x : E3) :
     pushB ε c χ x 2 = x 2 + χ (tang x) * ψ ε c (x 2) := by
-  simp [pushB, EuclideanSpace.single_apply]
+  simp [pushB, PiLp.single_apply]
 
 lemma tang_pushB (ε c : ℝ) (χ : E3 → ℝ) (x : E3) : tang (pushB ε c χ x) = tang x :=
   tang_add_smul x _

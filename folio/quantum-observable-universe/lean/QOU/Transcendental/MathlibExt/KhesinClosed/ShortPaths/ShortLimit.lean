@@ -72,7 +72,7 @@ theorem meanLimit_of_box [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Fie
   have hsum := hsp.small.add hbox
   rw [add_zero] at hsum
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [tpos, hN] with T hT hn
   have hTT : 0 < T.1 * T.2 := mul_pos hT.1 hT.2
   set D := (Icc 0 (T.1 + 1) ×ˢ Icc 0 (T.2 + 1)) \ (Icc (0 : ℝ) T.1 ×ˢ Icc (0 : ℝ) T.2)
@@ -89,9 +89,9 @@ theorem meanLimit_of_box [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Fie
             (boxInt K ξ g T p / (T.1 * T.2) - Q p)‖ₑ := by congr 1; ring
       _ ≤ _ := enorm_add_le _ _
       _ ≤ _ := by
-        refine add_le_add_right ?_ _
+        gcongr ?_ + _
         rw [enorm_mul, Real.enorm_of_nonneg (inv_nonneg.2 hTT.le), ENNReal.ofReal_inv_of_pos hTT]
-        exact mul_le_mul_right' e _
+        exact mul_le_mul_left e _
   have hB : AEMeasurable (fun p => ‖boxInt K ξ g T p / (T.1 * T.2) - Q p‖ₑ) (ν.prod ν) :=
     (((hbm T).aemeasurable.div_const _).sub hQ.aemeasurable).enorm
   refine (lintegral_mono_ae pt).trans (le_of_eq ?_)

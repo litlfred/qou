@@ -98,7 +98,7 @@ theorem box_frac {f : M × M → ℝ} (hf : Integrable f (ν.prod ν)) (hfm : Me
   calc _ ≤ ∫⁻ p, (∫⁻ q in A \ B, ‖fbox f g p q‖ₑ) ∂(ν.prod ν) := by
         refine lintegral_mono_ae ?_
         filter_upwards [hint] with p hp
-        rw [← integral_diff hB hp hBA]
+        rw [← setIntegral_sdiff hB hp hBA]
         exact enorm_integral_le_lintegral_enorm _
     _ = volume (A \ B) * ∫⁻ w, ‖f w‖ₑ ∂(ν.prod ν) := lintegral_box hfm gm pr _
     _ ≤ _ := by gcongr; exact volume_box_diff h₁ h₂

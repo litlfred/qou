@@ -33,6 +33,7 @@ lemma map_aff {k : ℝ} (hk : k ≠ 0) (d : ℝ) :
     have e : (fun s : ℝ => k * s + d) = (· + d) ∘ (k * ·) := rfl
     rw [e, ← Measure.map_map (measurable_add_const d) (measurable_const_mul _),
       Real.map_volume_mul_left hk, Measure.map_smul, map_add_right_eq_self]
+    exact (measurable_add_const d).aemeasurable
   have e2 : aff k d = Prod.map (fun s : ℝ => k * s + d) id := rfl
   rw [e2, Measure.volume_eq_prod, ← Measure.map_prod_map _ _ (by fun_prop) measurable_id, h1,
     Measure.map_id, Measure.prod_smul_left]
@@ -124,6 +125,7 @@ lemma kint_congr_left {K : Kernel I M} {a a' b : ℝ → M} {q : ℝ × ℝ} (h 
 lemma kint_affine (K : Kernel I M) (a b : ℝ → M) {k : ℝ} (d : ℝ) (hk : k ≠ 0) (q : ℝ × ℝ) :
     kint K (fun s => a (k * s + d)) b q = k * kint K a b (aff k d q) := by
   simp only [kint, aff, vel_affine hk, map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rfl
 
 /-- **Exchanging the curves**, with the flipped kernel. -/
 lemma kint_flip (K : Kernel I M) (a b : ℝ → M) :

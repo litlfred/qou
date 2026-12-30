@@ -44,8 +44,8 @@ lemma exists_lipschitz_coord {ξ : Field I M} (hξ : SmoothField 1 ξ) (x₀ : M
   refine Convex.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
     (f' := fderivWithin ℝ (coord ξ x₀) T) (fun u hu => ?_) (fun u hu => ?_)
     ((convex_closedBall v _).inter I.convex_range)
-  · exact (((hξ x₀).differentiableOn le_rfl u (hST hu)).hasFDerivWithinAt).mono hST
-  · rw [← NNReal.coe_le_coe, coe_nnnorm]; exact hD u hu
+  · exact (((hξ x₀).differentiableOn one_ne_zero u (hST hu)).hasFDerivWithinAt).mono hST
+  · exact NNReal.coe_le_coe.1 (hD u hu)
 
 /-- **Integral curves are unique**, also through boundary points. -/
 theorem curve_eq_of_smooth [T2Space M] {ξ : Field I M} (hξ : SmoothField 1 ξ) {c d : ℝ → M}

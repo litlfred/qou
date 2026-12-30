@@ -114,7 +114,7 @@ theorem box_orbit_mean (hK : IsLinkingForm μ ν K) (hξ : SmoothField 0 ξ) (hf
     _ ≤ ENNReal.ofReal (1 + T₁ + T₂) * nF ν f + (2 * ENNReal.ofReal (1 + T₁ + T₂) * nB ν ΦF +
           2 * ENNReal.ofReal (1 + T₁ + T₂) * nB ν ΦG + 4 * (ENNReal.ofReal (1 + T₁ + T₂) * nB ν ΦH)) := by
         gcongr
-        exact le_mul_of_one_le_left (zero_le _) h1
+        exact le_mul_of_one_le_left zero_le h1
     _ = S * ENNReal.ofReal (1 + T₁ + T₂) := by simp only [S]; ring
 
 end

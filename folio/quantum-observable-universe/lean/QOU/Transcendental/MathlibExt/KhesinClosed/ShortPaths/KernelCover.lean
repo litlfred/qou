@@ -52,7 +52,7 @@ theorem exists_kernel_cover (hI : ∀ x : M, extChartAt I x x ∈ interior (rang
   gcongr
   · exact Finset.single_le_sum (f := C) (fun j _ => hC0 j) hi
   · exact Finset.single_le_sum (f := fun j => kap (k j) (nrm (k j j) + 1 + 1) x y)
-      (fun _ _ => zero_le _) hi
+      (fun _ _ => zero_le) hi
 
 end
 

@@ -55,8 +55,7 @@ noncomputable def ψ (ε c s : ℝ) : ℝ := c * sqPos (ε - s)
 
 lemma hasDerivAt_ψ (ε c s : ℝ) : HasDerivAt (ψ ε c) (-(c * (2 * max (ε - s) 0))) s := by
   have h := ((hasDerivAt_sqPos (ε - s)).comp s ((hasDerivAt_id s).const_sub ε)).const_mul c
-  convert h using 1
-  ring
+  exact h.congr_deriv (by ring)
 
 lemma contDiff_ψ (ε c : ℝ) : ContDiff ℝ 1 (ψ ε c) := by
   rw [contDiff_one_iff_deriv]
@@ -101,7 +100,7 @@ noncomputable def push (ε c : ℝ) (x : E3) : E3 := x + ψ ε c (x 2) • Eucli
 
 lemma push_apply (ε c : ℝ) (x : E3) (i : Fin 3) :
     push ε c x i = x i + (if i = 2 then ψ ε c (x 2) else 0) := by
-  simp [push, EuclideanSpace.single_apply]
+  simp [push, PiLp.single_apply]
 
 lemma contDiff_push (ε c : ℝ) : ContDiff ℝ 1 (push ε c) := by
   have hp : ContDiff ℝ 1 fun x : E3 => x 2 := by
@@ -116,7 +115,7 @@ lemma push_of_le {ε c : ℝ} {x : E3} (h : ε ≤ x 2) : push ε c x = x := by
 /-- The push maps the closed half-space into the open half-space. -/
 lemma push_pos {ε c : ℝ} (hε : 0 < ε) (hc : 0 < c) {x : E3} (hx : 0 ≤ x 2) :
     0 < push ε c x 2 := by
-  rw [push_apply, if_pos rfl]
+  rw [push_apply, ite_eq_left_iff.2 (fun h => (h rfl).elim)]
   rcases hx.lt_or_eq with hx | hx
   · linarith [ψ_nonneg (ε := ε) hc.le (x 2)]
   · rw [← hx]

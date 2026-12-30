@@ -40,7 +40,7 @@ lemma pushBox_subset_closedBall {ε c r : ℝ} {χ : E3 → ℝ} {p : E3} (hp : 
   have hx : x - p = (tang x - tang p) + x 2 • e₂ := by
     simp only [tang, hp, zero_smul, sub_zero]; abel
   have hn : ‖x 2 • e₂‖ = x 2 := by
-    rw [norm_smul, EuclideanSpace.norm_single, norm_one, mul_one, Real.norm_eq_abs,
+    rw [norm_smul, PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs,
       abs_of_nonneg h0]
   have ht := hχ h2
   rw [mem_closedBall, dist_eq_norm] at ht ⊢

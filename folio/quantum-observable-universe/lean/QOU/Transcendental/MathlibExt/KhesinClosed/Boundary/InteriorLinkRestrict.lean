@@ -53,6 +53,7 @@ lemma edgeSign_congr (μ : ThreeForm I M) {G₁ G₂ : ℂ → M} {e : ℝ → M
     (h : G₁ =ᶠ[𝓝 w] G₂) : edgeSign μ G₁ e w t = edgeSign μ G₂ e w t := by
   simp only [edgeSign]
   rw [h.mfderiv_eq, h.eq_of_nhds]
+  rfl
 
 /-- **A disc inside `U` computes the linking number in `U`.** -/
 theorem link_restrict (μ : ThreeForm I M) {a b : ℝ → U} {n : ℤ} {G : ℂ → M}

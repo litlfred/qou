@@ -59,8 +59,8 @@ theorem exists_gauge_le_len_on (hK : IsCompact K) (hKi : K ⊆ interiorPoints I 
     rw [chartMetric_apply] at h3
     simp only [w] at h2 h3
     rw [hk.symm_comp hs] at h2 h3
-    rw [gauge_congr ℓ (k.left_inv hs)] at h2
-    rw [metric_congr G (k.left_inv hs)] at h3
+    erw [gauge_congr ℓ (k.left_inv hs)] at h2
+    erw [metric_congr G (k.left_inv hs)] at h3
     have h4 : √m * ‖w‖ ≤ len G x v := by
       refine Real.le_sqrt_of_sq_le ?_
       rw [mul_pow, Real.sq_sqrt hm.le]

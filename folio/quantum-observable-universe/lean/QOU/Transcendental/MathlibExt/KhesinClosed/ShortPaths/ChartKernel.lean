@@ -30,7 +30,7 @@ lemma abs_mul_sq_le {a e C₀ l : ℝ} {L : ℝ≥0∞} (he : 0 ≤ e) (hl : 0 �
     |a| * e ^ 2 ≤ max C₀ 0 * l := by
   have h1 : ENNReal.ofReal (|a| * e ^ 2) ≤ ENNReal.ofReal (C₀ * l) := by
     rw [ENNReal.ofReal_mul (abs_nonneg _), ENNReal.ofReal_pow he]
-    exact le_trans (mul_le_mul_left' (pow_le_pow_left₀ (zero_le _) hL 2) _) hK
+    exact le_trans (mul_le_mul_right (pow_le_pow_left₀ zero_le hL 2) _) hK
   rcases ENNReal.ofReal_le_ofReal_iff'.1 h1 with h | h
   · exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hl)
   · have h0 : |a| * e ^ 2 = 0 := le_antisymm h (by positivity)

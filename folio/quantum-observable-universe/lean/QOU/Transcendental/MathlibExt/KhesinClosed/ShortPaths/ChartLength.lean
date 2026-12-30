@@ -64,7 +64,7 @@ lemma exists_chart_speed_le_len (hG : IsMetric G) (hk : SmoothChart I k) {x₀ :
   rw [chartMetric_apply] at h3
   simp only [w] at h3
   rw [hk.symm_comp hs] at h3
-  rw [metric_congr G (k.left_inv hs)] at h3
+  erw [metric_congr G (k.left_inv hs)] at h3
   refine Real.le_sqrt_of_sq_le ?_
   rw [mul_pow, Real.sq_sqrt hc.le]
   exact h3

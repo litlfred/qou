@@ -61,14 +61,23 @@ theorem edge_mean {F G H : M × M → ℝ} (hF : Measurable F) (hG : Measurable 
   have ms : ∀ (n : ℕ) (f : ℕ → M × M → ℝ≥0∞), (∀ i, Measurable (f i)) →
       Measurable fun p => ∑ i ∈ Finset.range n, f i p := fun n f hm =>
     Finset.measurable_sum _ fun i _ => hm i
-  rw [lintegral_add_left (((ms _ _ fun i => (me i N₂ hF).add (me i 0 hF)).add
-      (ms _ _ fun j => (me N₁ j hG).add (me 0 j hG)))),
-    lintegral_add_left (ms _ _ fun i => (me i N₂ hF).add (me i 0 hF)),
-    lintegral_finset_sum _ fun (i : ℕ) _ => (me (i : ℝ) (N₂ : ℝ) hF).add (me (i : ℝ) 0 hF),
-    lintegral_finset_sum _ fun (j : ℕ) _ => (me (N₁ : ℝ) (j : ℝ) hG).add (me 0 (j : ℝ) hG),
-    lintegral_add_left (((me N₁ N₂ hH).add (me N₁ 0 hH)).add (me 0 N₂ hH)),
-    lintegral_add_left ((me N₁ N₂ hH).add (me N₁ 0 hH)),
-    lintegral_add_left (me N₁ N₂ hH)]
+  have mF : Measurable fun p => ∑ i ∈ Finset.range N₁, (e i N₂ F p + e i 0 F p) :=
+    ms _ (fun i p => e i N₂ F p + e i 0 F p) fun i =>
+      show Measurable fun p => e i N₂ F p + e i 0 F p from (me i N₂ hF).add (me i 0 hF)
+  have mG : Measurable fun p => ∑ j ∈ Finset.range N₂, (e N₁ j G p + e 0 j G p) :=
+    ms _ (fun j p => e N₁ j G p + e 0 j G p) fun j =>
+      show Measurable fun p => e N₁ j G p + e 0 j G p from (me N₁ j hG).add (me 0 j hG)
+  have mFG : Measurable fun p => ∑ i ∈ Finset.range N₁, (e i N₂ F p + e i 0 F p) +
+      ∑ j ∈ Finset.range N₂, (e N₁ j G p + e 0 j G p) := mF.add mG
+  have mH2 : Measurable fun p => e N₁ N₂ H p + e N₁ 0 H p := (me N₁ N₂ hH).add (me N₁ 0 hH)
+  have mH3 : Measurable fun p => e N₁ N₂ H p + e N₁ 0 H p + e 0 N₂ H p :=
+    mH2.add (me 0 N₂ hH)
+  rw [lintegral_add_left mFG, lintegral_add_left mF,
+    lintegral_finset_sum (f := fun (i : ℕ) p => e i N₂ F p + e i 0 F p) _
+      fun (i : ℕ) _ => (me (i : ℝ) (N₂ : ℝ) hF).add (me (i : ℝ) 0 hF),
+    lintegral_finset_sum (f := fun (j : ℕ) p => e N₁ j G p + e 0 j G p) _
+      fun (j : ℕ) _ => (me (N₁ : ℝ) (j : ℝ) hG).add (me 0 (j : ℝ) hG),
+    lintegral_add_left mH3, lintegral_add_left mH2, lintegral_add_left (me N₁ N₂ hH)]
   have hFi : ∀ i : ℕ, ∫⁻ a, e i N₂ F a + e i 0 F a ∂(ν.prod ν) = 2 * nF ν F := fun i => by
     rw [lintegral_add_left (me _ _ hF), ie _ _ hF, ie _ _ hF]; ring
   have hGj : ∀ j : ℕ, ∫⁻ a, e N₁ j G a + e 0 j G a ∂(ν.prod ν) = 2 * nF ν G := fun j => by
@@ -120,14 +129,23 @@ theorem edge_mean_dom {F G H : M × M → ℝ} {ΦF ΦG ΦH : M × M → ℝ≥0
   have ms : ∀ (n : ℕ) (f : ℕ → M × M → ℝ≥0∞), (∀ i, Measurable (f i)) →
       Measurable fun p => ∑ i ∈ Finset.range n, f i p := fun n f hm =>
     Finset.measurable_sum _ fun i _ => hm i
-  rw [lintegral_add_left (((ms _ _ fun i => (me i N₂ hF).add (me i 0 hF)).add
-      (ms _ _ fun j => (me N₁ j hG).add (me 0 j hG)))),
-    lintegral_add_left (ms _ _ fun i => (me i N₂ hF).add (me i 0 hF)),
-    lintegral_finset_sum _ fun (i : ℕ) _ => (me (i : ℝ) (N₂ : ℝ) hF).add (me (i : ℝ) 0 hF),
-    lintegral_finset_sum _ fun (j : ℕ) _ => (me (N₁ : ℝ) (j : ℝ) hG).add (me 0 (j : ℝ) hG),
-    lintegral_add_left (((me N₁ N₂ hH).add (me N₁ 0 hH)).add (me 0 N₂ hH)),
-    lintegral_add_left ((me N₁ N₂ hH).add (me N₁ 0 hH)),
-    lintegral_add_left (me N₁ N₂ hH)]
+  have mF : Measurable fun p => ∑ i ∈ Finset.range N₁, (e i N₂ ΦF p + e i 0 ΦF p) :=
+    ms _ (fun i p => e i N₂ ΦF p + e i 0 ΦF p) fun i =>
+      show Measurable fun p => e i N₂ ΦF p + e i 0 ΦF p from (me i N₂ hF).add (me i 0 hF)
+  have mG : Measurable fun p => ∑ j ∈ Finset.range N₂, (e N₁ j ΦG p + e 0 j ΦG p) :=
+    ms _ (fun j p => e N₁ j ΦG p + e 0 j ΦG p) fun j =>
+      show Measurable fun p => e N₁ j ΦG p + e 0 j ΦG p from (me N₁ j hG).add (me 0 j hG)
+  have mFG : Measurable fun p => ∑ i ∈ Finset.range N₁, (e i N₂ ΦF p + e i 0 ΦF p) +
+      ∑ j ∈ Finset.range N₂, (e N₁ j ΦG p + e 0 j ΦG p) := mF.add mG
+  have mH2 : Measurable fun p => e N₁ N₂ ΦH p + e N₁ 0 ΦH p := (me N₁ N₂ hH).add (me N₁ 0 hH)
+  have mH3 : Measurable fun p => e N₁ N₂ ΦH p + e N₁ 0 ΦH p + e 0 N₂ ΦH p :=
+    mH2.add (me 0 N₂ hH)
+  rw [lintegral_add_left mFG, lintegral_add_left mF,
+    lintegral_finset_sum (f := fun (i : ℕ) p => e i N₂ ΦF p + e i 0 ΦF p) _
+      fun (i : ℕ) _ => (me (i : ℝ) (N₂ : ℝ) hF).add (me (i : ℝ) 0 hF),
+    lintegral_finset_sum (f := fun (j : ℕ) p => e N₁ j ΦG p + e 0 j ΦG p) _
+      fun (j : ℕ) _ => (me (N₁ : ℝ) (j : ℝ) hG).add (me 0 (j : ℝ) hG),
+    lintegral_add_left mH3, lintegral_add_left mH2, lintegral_add_left (me N₁ N₂ hH)]
   have hFi : ∀ i : ℕ, ∫⁻ a, e i N₂ ΦF a + e i 0 ΦF a ∂(ν.prod ν) = 2 * nB ν ΦF := fun i => by
     rw [lintegral_add_left (me _ _ hF), ie _ _ hF, ie _ _ hF]; ring
   have hGj : ∀ j : ℕ, ∫⁻ a, e N₁ j ΦG a + e 0 j ΦG a ∂(ν.prod ν) = 2 * nB ν ΦG := fun j => by

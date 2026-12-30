@@ -64,10 +64,10 @@ theorem isInteriorPoint_of_chart {x₀ y : M} (hy : y ∈ (extChartAt I x₀).so
     exact extChartAt_target_subset_range y (f.map_source b)
   -- derivatives
   set D := fderiv ℝ (f ∘ e.symm) v
-  have hD : HasFDerivAt (f ∘ e.symm) D v := (h1a.differentiableAt le_rfl).hasFDerivAt
+  have hD : HasFDerivAt (f ∘ e.symm) D v := (h1a.differentiableAt one_ne_zero).hasFDerivAt
   set L := fderivWithin ℝ (e ∘ f.symm) (range I) (f y)
   have hL : HasFDerivWithinAt (e ∘ f.symm) L (range I) ((f ∘ e.symm) v) := by
-    rw [hτv]; exact (h2.differentiableWithinAt le_rfl).hasFDerivWithinAt
+    rw [hτv]; exact (h2.differentiableWithinAt one_ne_zero).hasFDerivWithinAt
   have hcomp : HasFDerivAt ((e ∘ f.symm) ∘ (f ∘ e.symm)) (L.comp D) v := by
     have := hL.comp v hD.hasFDerivWithinAt (s := {w | (f ∘ e.symm) w ∈ range I})
       (fun w hw => hw)
@@ -79,7 +79,7 @@ theorem isInteriorPoint_of_chart {x₀ y : M} (hy : y ∈ (extChartAt I x₀).so
     simpa [← ContinuousLinearMap.comp_apply, hLD] using this
   have hsurj : LinearMap.range (D : KhesinCorrected.E3 →ₗ[ℝ] KhesinCorrected.E3) = ⊤ :=
     LinearMap.range_eq_top.2 (LinearMap.injective_iff_surjective.1 hinj)
-  have hmap := (h1a.hasStrictFDerivAt' hD le_rfl).map_nhds_eq_of_surj hsurj
+  have hmap := (h1a.hasStrictFDerivAt' hD one_ne_zero).map_nhds_eq_of_surj hsurj
   rw [hτv] at hmap
   rw [mem_interior_iff_mem_nhds, ← hmap]
   exact hin

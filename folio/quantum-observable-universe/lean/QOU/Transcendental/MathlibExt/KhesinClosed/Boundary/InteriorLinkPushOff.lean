@@ -38,7 +38,7 @@ theorem link_comp_pushOff (μ : ThreeForm I M) {a b : ℝ → M} {φ : M → M}
     (hX : MCross μ G b 1 X) :
     IsDisc I (φ ∘ G) ∧ Spans (φ ∘ G) a ∧ MCross μ (φ ∘ G) b 1 X ∧
       mSum μ (φ ∘ G) b X = mSum μ G b X := by
-  have hφd : ∀ x, MDifferentiableAt I I φ x := fun x => hφ.mdifferentiableAt le_rfl
+  have hφd : ∀ x, MDifferentiableAt I I φ x := fun x => hφ.mdifferentiableAt one_ne_zero
   have hs : ∀ p ∈ X, edgeSign μ (φ ∘ G) b p.1 p.2 = edgeSign μ G b p.1 p.2 := fun p hp => by
     have hin := hX.inner p hp
     have hcross : G p.1 = b p.2 :=

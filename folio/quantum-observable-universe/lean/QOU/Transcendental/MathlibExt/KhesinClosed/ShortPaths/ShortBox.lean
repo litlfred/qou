@@ -50,6 +50,7 @@ lemma kint_congr (K : Kernel I M) {a a' b b' : ℝ → M} {q : ℝ × ℝ} (ha :
     (hb : b =ᶠ[𝓝 q.2] b') : kint K a b q = kint K a' b' q := by
   unfold kint vel
   rw [ha.mfderiv_eq, hb.mfderiv_eq, ha.eq_of_nhds, hb.eq_of_nhds]
+  rfl
 
 variable [MeasurableSpace M] {μ : ThreeForm I M} {ν : Measure M} {K : Kernel I M}
   {ξ : Field I M} {g : ℝ → M → M} {c : M → M → ℝ → M}

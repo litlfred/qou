@@ -22,6 +22,41 @@ namespace MathlibExt.KhesinClosed
 
 noncomputable section
 
+section Statements
+
+variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ KhesinCorrected.E3 H)
+  (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [MeasurableSpace M]
+
+/-- **The theorem for short paths**, given a linking form with the bound `1/r²` for some
+Riemannian metric. The limit does not depend on the paths. This is `ShortPathsTheorem` with the
+bound added to the hypotheses (owner ruling 2026-12-27, bean `qou-uw6v`): `IsLinkingForm` alone
+allows any integrable singularity, and the proof compares `K` with a kernel built from a fixed
+system of paths, which is short for `K` only under such a bound. `GeodesicsAreShort` carries the
+same bound. -/
+def ShortPathsTheoremBound : Prop :=
+  ∀ (μ : ThreeForm I M) (ν : Measure M) (ξ : Field I M) (g : ℝ → M → M) (K : Kernel I M)
+    (G : Metric2 I M),
+    IsSetting μ ν ξ g → IsLinkingForm μ ν K → IsMetric G → HasInverseSquareBound G K →
+    ∃ lam : M × M → ℝ, Integrable lam (ν.prod ν) ∧
+      (∀ α, IsPotential μ ξ α → ∫ p, lam p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
+      ∀ (c : M → M → ℝ → M) (N : ℝ × ℝ → M × M → ℤ), IsShortPaths ν K g c →
+        (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) → MeanLimit ν N lam
+
+/-- **The limit does not depend on the linking form or on the paths**, among linking forms with
+the bound `1/r²` (as in `ShortPathsTheoremBound`). This is `LimitsAgree` with the bound added. -/
+def LimitsAgreeBound : Prop :=
+  ∀ (μ : ThreeForm I M) (ν : Measure M) (ξ : Field I M) (g : ℝ → M → M) (K K' : Kernel I M)
+    (G : Metric2 I M) (c c' : M → M → ℝ → M) (N N' : ℝ × ℝ → M × M → ℤ) (lam lam' : M × M → ℝ),
+    IsSetting μ ν ξ g → IsLinkingForm μ ν K → IsLinkingForm μ ν K' → IsMetric G →
+    HasInverseSquareBound G K → HasInverseSquareBound G K' →
+    IsShortPaths ν K g c → IsShortPaths ν K' g c' →
+    (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) →
+    (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c' T p (N' T p)) →
+    Integrable lam (ν.prod ν) → Integrable lam' (ν.prod ν) →
+    MeanLimit ν N lam → MeanLimit ν N' lam' → lam =ᵐ[ν.prod ν] lam'
+
+end Statements
+
 /-- Large times, outside a null set, are a proper filter. -/
 instance : NeBot large := by
   rw [large, inf_neBot_iff]
@@ -47,7 +82,7 @@ theorem meanLimit_ae_eq {N : ℝ × ℝ → M × M → ℤ} {lam lam' : M × M �
   have hs := h1.2.add h2.2
   rw [add_zero] at hs
   have key : ∫⁻ p, ‖lam p - lam' p‖ₑ ∂(ν.prod ν) = 0 := by
-    refine le_antisymm (ge_of_tendsto hs ?_) (zero_le _)
+    refine le_antisymm (ge_of_tendsto hs ?_) zero_le
     filter_upwards [h1.1] with T hm
     have A : AEMeasurable (fun p => ‖(N T p : ℝ) / (T.1 * T.2) - lam p‖ₑ) (ν.prod ν) :=
       ((hm.aemeasurable.div_const _).sub hl.aemeasurable).enorm
@@ -71,7 +106,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
 
 /-- The theorem for short paths on a closed simply connected `3`-manifold with a metric. -/
 theorem shortPaths_metric (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) :
-    ShortPathsTheorem I M := by
+    ShortPathsTheoremBound I M := by
   intro μ ν ξ g K G hs hK hG hKb
   have h : IsFieldOn I μ ξ := ⟨hs.volume, hs.smooth, hs.potential, hI⟩
   haveI := isFiniteMeasure_volume hI hs.volume hs.measure
@@ -79,7 +114,7 @@ theorem shortPaths_metric (hI : ∀ x : M, extChartAt I x x ∈ interior (range 
 
 /-- The limit does not depend on the linking form or on the short paths. -/
 theorem limitsAgree_metric (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) :
-    LimitsAgree I M := by
+    LimitsAgreeBound I M := by
   intro μ ν ξ g K K' G c c' N N' lam lam' hs hK hK' hG hKb hKb' hsp hsp' hN hN' hl hl' h1 h2
   have h : IsFieldOn I μ ξ := ⟨hs.volume, hs.smooth, hs.potential, hI⟩
   haveI := isFiniteMeasure_volume hI hs.volume hs.measure
@@ -99,7 +134,7 @@ end
 /-- **The theorem for short paths, and the independence of the limit**, on every closed simply
 connected `3`-manifold. -/
 theorem short_paths_closed :
-    OnClosed fun _ M _ I _ _ _ => ShortPathsTheorem I M ∧ LimitsAgree I M := by
+    OnClosed fun _ M _ I _ _ _ => ShortPathsTheoremBound I M ∧ LimitsAgreeBound I M := by
   intro H M _ I _ _ _ _ _ _ _ _ hI
   haveI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   letI := TopologicalSpace.metrizableSpaceMetric M

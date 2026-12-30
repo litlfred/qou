@@ -53,7 +53,7 @@ theorem exists_kernel_cover_on {K₀ : Set M} (hK₀ : IsCompact K₀)
   gcongr
   · exact Finset.single_le_sum (f := C) (fun j _ => hC0 j) hi
   · exact Finset.single_le_sum (f := fun j => kap (k j) (nrm (k j j) + 1 + 1) x y)
-      (fun _ _ => zero_le _) hi
+      (fun _ _ => zero_le) hi
 
 end
 
