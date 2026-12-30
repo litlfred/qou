@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-q-ilp-crystal-limit"
   ],
   "leanRef": "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state",
+  "leanVerified": true,
   "text": "q-ilp-crystal-limit-proof.md",
   "provenance": "authored"
 }

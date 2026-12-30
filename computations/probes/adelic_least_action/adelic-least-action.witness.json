@@ -1718,13 +1718,15 @@
    }
   }
  },
- "allPassed": false,
+ "preregistered_all_claims_held": false,
+ "scriptFile": "computations/probes/adelic_least_action/adelic_least_action_probe.py",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-29T23:13:49.314973+00:00",
- "scriptFile": "adelic_least_action_probe.py",
- "scriptHash": "33e647b57c1b",
- "commitSha": "310c99cf10cdc0947a6fd1b4b0aeea71555889c6",
- "q0AnchorReason": "q stays symbolic; the bond feasible sets read reading3_every_level flags from h2-ruled-electron.witness.json, computed at the proton pin"
+ "computedAt": "2026-12-30T11:52:00.853183+00:00",
+ "scriptHash": "95a3c2b185f3",
+ "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "q0AnchorReason": "q stays symbolic; the bond feasible sets read reading3_every_level flags from h2-ruled-electron.witness.json, computed at the proton pin",
+ "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "durationMs": 0
 }

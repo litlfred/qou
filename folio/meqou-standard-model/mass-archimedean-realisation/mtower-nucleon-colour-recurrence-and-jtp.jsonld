@@ -35,6 +35,5 @@
   ],
   "leanRef": "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_tower_statement",
   "text": "mtower-nucleon-colour-recurrence-and-jtp.md",
-  "leanSource": "mtower-nucleon-colour-recurrence-and-jtp.lean",
   "provenance": "authored"
 }

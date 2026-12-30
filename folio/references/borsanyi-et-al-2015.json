@@ -14,11 +14,11 @@
   "title": "Ab initio calculation of the neutron-proton mass difference",
   "author": [
     {
-      "family": "Borsanyi",
+      "family": "Borsányi",
       "given": "Sz."
     },
     {
-      "family": "Durr",
+      "family": "Dürr",
       "given": "S."
     },
     {
@@ -50,14 +50,18 @@
       "given": "A."
     },
     {
-      "family": "Szabo",
+      "family": "Szabó",
       "given": "K. K."
     },
     {
-      "family": "Toth",
+      "family": "Tóth",
       "given": "B. C."
     }
   ],
+  "container-title": "Science",
+  "volume": "347",
+  "issue": "6229",
+  "page": "1452-1455",
   "issued": {
     "date-parts": [
       [
@@ -65,6 +69,7 @@
       ]
     ]
   },
+  "DOI": "10.1126/science.1257050",
   "URL": "https://arxiv.org/abs/1406.4088",
-  "note": "arXiv:1406.4088v2 [hep-lat] (7 Apr 2015). Journal reference not on page 1 and not added. Ingested 2026-11-18 and held at library/arxiv-1406.4088v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  "note": "Science 347(6229) (2015), 1452-1455, DOI 10.1126/science.1257050; arXiv:1406.4088v2 [hep-lat] held at library/arxiv-1406.4088v2/ (ingested 2026-11-18, epic qou-s4ws; publisher metadata verified 2026-12-30)."
 }

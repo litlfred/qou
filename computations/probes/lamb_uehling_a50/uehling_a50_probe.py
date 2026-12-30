@@ -7,8 +7,17 @@ No measured value enters P2. P3 converts to MHz with comparison-scale constants,
 error bound is proved.
 """
 import json
+from pathlib import Path
+import sys
 import sympy as sp
 from sympy.physics.hydrogen import R_nl
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+_SUBSTRATE_PY = ROOT / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 u, r, s, th, k = sp.symbols("u r s theta kappa", positive=True)
 w = (1 + 1 / (2 * u**2)) * sp.sqrt(u**2 - 1)
@@ -86,7 +95,12 @@ out["P2_held"] = (J == 5 * sp.pi / 64 and A == sp.pi / 16 and B == sp.pi / 32 an
                   and all(co[n][4] == sp.Rational(-4, 15) for n in ("1S", "2S", "3S"))
                   and co["2P"][4] == 0 and co["2P"][5] == 0)
 out["P3_held"] = bool(abs(dE5 - arb("0.2425")) <= arb("0.0005"))
+out["scriptFile"] = "computations/probes/lamb_uehling_a50/uehling_a50_probe.py"
+out["q0AnchorReason"] = (
+    "exact SymPy Uehling moments plus comparison-scale CODATA/Form-C MHz conversion; never reads q0"
+)
+WitnessBuilder.stamp_staleness_metadata(
+    out, script_path=__file__, engine="sympy", q0_anchor=False
+)
 print(json.dumps(out, indent=2, ensure_ascii=False))
-with open(__file__.replace("uehling_a50_probe.py", "uehling-a50.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=2, ensure_ascii=False)
-    fh.write("\n")
+atomic_write_json(HERE / "uehling-a50.witness.json", out, indent=2, ensure_ascii=False)
