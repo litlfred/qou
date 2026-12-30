@@ -4998,6 +4998,7 @@ import QOU.MassTheory.KZHolonomy.HAdicHolonomyCutBridge
 import QOU.MassTheory.KZPullbackHypothesis
 import QOU.MassTheory.KeystoneBridgeC1Binding
 import QOU.MassTheory.KeystoneTailDerivation
+import QOU.MassTheory.KoszulCuspTorusAndElectroweakBosonMassBridge
 import QOU.MassTheory.KuperbergA2FrobeniusProtonTwelveBridge
 import QOU.MassTheory.LPActiveSetDimension
 import QOU.MassTheory.LagrangeResolventCyclicEigenvalue
