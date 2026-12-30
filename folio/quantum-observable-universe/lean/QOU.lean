@@ -5969,6 +5969,7 @@ import QOU.Nuclear.SimplicialRegimeBoundary
 import QOU.Nuclear.SiteCentredThreeFour
 import QOU.Nuclear.SiteRegionWall
 import QOU.Nuclear.SixOneShapeDiscriminant
+import QOU.Nuclear.SolarLuminosityCNOAndSNONeutralCurrentBridge
 import QOU.Nuclear.SpacingFromOneOperator
 import QOU.Nuclear.SpectralDualityTransfer
 import QOU.Nuclear.SpectralDualityTransferThree
