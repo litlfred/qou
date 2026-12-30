@@ -5505,6 +5505,7 @@ import QOU.Nuclear.AdmissibleAgreementDeterminesClass
 import QOU.Nuclear.AfreeThetaConstraint
 import QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry
 import QOU.Nuclear.AlphaClusterFccSaturationAndPeak
+import QOU.Nuclear.AlphaDecayPauliSwitchAndMacroMicroQAlphaBridge
 import QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge
 import QOU.Nuclear.AlphaFormationCeiling
 import QOU.Nuclear.AlphaHolePair
