@@ -6952,6 +6952,7 @@ import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TauPositivityThreshold
+import QOU.StandardModel.Th229NuclearClockAndOpticalClockQDriftBridge
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.ThetaFunctionFlavorAndBringModularBridge
 import QOU.StandardModel.ThetaQcdFramingCp
