@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:52:07Z",
- "generatedBy": "preview-index.yml run 52817122949",
+ "generatedAt": "2026-12-30T18:55:05Z",
+ "generatedBy": "preview-index.yml run 52817483680",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21916,
+   "title": "docs(vol1,vol3,vol4): Wave-3 disjoint integration of active N-table (#21902) & empirical closures (#21897, #21900, #21904, #21905, #21906)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "84e93d87f78f383ce98a79a883804928a41fa86a",
+   "branch": "antigravity/w7-vol134-wave3-ntable-empirics-2026-12-30",
+   "updatedAt": "2026-12-30T18:53:53Z",
+   "createdAt": "2026-12-30T18:53:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21915,
    "title": "qa(qou-vstf): Batch 7 cold re-review of 30 disjoint stale trap-* block-qa stores",
@@ -516,20 +530,6 @@
    "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
    "updatedAt": "2026-12-30T18:18:29Z",
    "createdAt": "2026-12-30T18:18:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21881,
-   "title": "sm(apv-clock): Optical-clock King-plot linearity (Ca+, Yb+, Sr+), heavy-atom APV (133Cs, 205Tl, 223Fr, Yb), and neutron-skin bridge (Lean T2 + 105-dps witness)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3f0fa8eb4769b77ba18dee1c1f78f7861cb92c51",
-   "branch": "antigravity/w4-m11-king-plot-apv-nskin-2026-12-30",
-   "updatedAt": "2026-12-30T18:16:44Z",
-   "createdAt": "2026-12-30T18:16:43Z",
    "author": "litlfred",
    "thread": {}
   },
