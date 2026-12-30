@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:27:52Z",
- "generatedBy": "preview-index.yml run 52823099223",
+ "generatedAt": "2026-12-30T19:32:24Z",
+ "generatedBy": "preview-index.yml run 52824011328",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 21959,
+   "title": "gravity: Hawking cubic-lifetime PBH survival window, SU(7)_dark boost, and GRAVITY 2020 S2 precession",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "67d3095945111949651815867f39687ae25bbb86",
+   "branch": "antigravity/w11-hawking-pbh-s2-precession-2026-12-30",
+   "updatedAt": "2026-12-30T19:29:41Z",
+   "createdAt": "2026-12-30T19:29:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21957,
+   "title": "QED vacuum birefringence (PVLAS / IXPE), Euler\u2013Heisenberg light-by-light (ATLAS / CMS Pb\u2013Pb), & Schwinger critical field closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "be9456e92d0422473d5ec17cc1bea2ee8d41568e",
+   "branch": "antigravity/w14c-euler-heisenberg-schwinger-2026-12-30",
+   "updatedAt": "2026-12-30T19:28:52Z",
+   "createdAt": "2026-12-30T19:28:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21955,
    "title": "feat(nuclear): Mission 4 \u2014 Zero-Fit Multi-Multipole Deformation (\u03b24, \u03b3, \u03b23) & Collective ZPE (0.1096% / 9.51 ppm, 1.562 MeV Global RMS, 21 Lean Theorems)",
@@ -754,23 +782,6 @@
    "createdAt": "2026-12-30T18:41:44Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21901,
-   "title": "Wire Koszul molecular hybridization & bond-angle bridge into Vol II/III",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "65039eee86e10ee8fb2b9fc36817e65d94999140",
-   "branch": "claude/koszul-slice-k2-molecular-hybridization-2026-12-30",
-   "updatedAt": "2026-12-30T18:40:47Z",
-   "createdAt": "2026-12-30T18:40:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
   },
   {
    "number": 21900,
