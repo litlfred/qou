@@ -10,8 +10,8 @@
     "sections": 12,
     "arxiv": "2211.08164v2"
   },
-  "type": "article",
-  "title": "INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE WEIERSTRASS POINTS",
+  "type": "article-journal",
+  "title": "Infinitely many Riemann surfaces with a transitive action on the Weierstrass points",
   "author": [
     {
       "family": "Reyes-Carocca",
@@ -25,10 +25,15 @@
   "issued": {
     "date-parts": [
       [
-        2022
+        2024
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/2211.08164",
-  "note": "PDF library/arxiv-2211.08164v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  "note": "Bull. London Math. Soc. 56(8) (2024), 2625-2633, DOI 10.1112/blms.13088 (verified 2026-12-30 against Crossref); arXiv:2211.08164v2 held at library/arxiv-2211.08164v2/.",
+  "container-title": "Bulletin of the London Mathematical Society",
+  "volume": "56",
+  "issue": "8",
+  "page": "2625-2633",
+  "DOI": "10.1112/blms.13088"
 }

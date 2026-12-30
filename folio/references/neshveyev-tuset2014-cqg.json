@@ -16,9 +16,13 @@
   "issued": {
     "date-parts": [
       [
-        2014
+        2013
       ]
     ]
   },
-  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Incomplete preliminary version, last updated 2014-01-17, 134 pp (Univ. of Oslo). UNVERIFIED: published edition (recalled Cours Spécialisés 20, Société Mathématique de France, 2014). Compact quantum groups, Haar state, Tannaka-Krein duality for their representation categories."
+  "note": "Cours Spécialisés 20, Société Mathématique de France, Paris, 2013, ISBN 978-2-85629-777-3. ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied Univ. of Oslo preliminary copy (rev. 2014-01-17, 134 pp, qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). Compact quantum groups, Haar state, Tannaka-Krein duality for their representation categories.",
+  "publisher": "Société Mathématique de France",
+  "collection-title": "Cours Spécialisés",
+  "volume": "20",
+  "ISBN": "978-2-85629-777-3"
 }

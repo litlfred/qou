@@ -1168,6 +1168,23 @@
         "severity": "minor",
         "evidence": "Surviving final sentence 'Expressing the relationship as a trace ratio on the q-dimension layer reformulates existing projection identities.' restates the boxed identity in words, and sits under the '### Numerical verification' heading while saying nothing about verification.",
         "notes": "proposed: delete the sentence (the .ts docstring already carries the significance note), or move it under a '### Significance' heading; not fixed inline because it is the section's only remaining prose and removal changes the section structure."
+      },
+      {
+        "field_hash": {
+          "md": "baa73e6ba7d6",
+          "ts": "f671a490d8c6",
+          "lean": "9fa3ef90b6ff",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio.md:37 still ends with 'Expressing the relationship as a trace ratio on the q-dimension layer reformulates existing projection identities.' under Numerical verification."
       }
     ],
     "trap-performed-warmth": [

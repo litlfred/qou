@@ -44,6 +44,8 @@
     "ruff:F82": 201,
     "rustfmt:files": 109,
     "shellcheck:error": 2,
-    "term-links:unlinked": 138
+    "term-links:unlinked": 138,
+    "ts-string-escapes": 0,
+    "ts-string-escapes:title": 0
   }
 }

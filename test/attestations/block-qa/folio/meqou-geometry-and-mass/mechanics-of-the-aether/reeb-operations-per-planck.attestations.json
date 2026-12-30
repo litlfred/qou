@@ -223,6 +223,23 @@
         "severity": "minor",
         "notes": "Proposition contains interpretative physics text.",
         "evidence": "Proposition contains interpretative physics text."
+      },
+      {
+        "field_hash": {
+          "md": "14140aae4525",
+          "ts": "0cd5315d7c5d",
+          "lean": "8febfa87efb3",
+          "lean_statement": "cce95dca80e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): reeb-operations-per-planck.md contains only the bare italicised mathematical statement (lines 1-9), with the regime table and information-rate remarks separated into reeb-operations-per-planck-proof.md."
       }
     ],
     "fit-section-chapter": [
@@ -358,6 +375,23 @@
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Missing proof.",
         "evidence": "Missing proof."
+      },
+      {
+        "field_hash": {
+          "md": "14140aae4525",
+          "ts": "0cd5315d7c5d",
+          "lean": "8febfa87efb3",
+          "lean_statement": "cce95dca80e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement and reeb-operations-per-planck-proof.md explicitly prove the algebraic identities n_R*(q-1) = q and n_R = q*(q-1)^-1 = hbar_q^-1 = t_P(q) over any commutative ring R with q, q-1 in R^x by unit multiplication alone, using ordering strictly in the declared final real q > 1 inequality 0 < hbar_q < 1 < n_R(q)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -254,6 +254,23 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-standard-model/mass-theory/schur-weyl-mass-decomposition.lean:1 — folio/meqou-standard-model/mass-theory/schur-weyl-mass-decomposition.lean:33:27: error: unexpected token 'λ'; expected ')'",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "41b33cf47d6a",
+          "ts": "cb36847027e5",
+          "lean": "a6ec75775d1c",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement and both derivations in schur-weyl-mass-decomposition-proof.md are pure algebraic q-integer, Hoefsmit seminormal, and U_q(gl_2) representation theory over Q(q) / [CommRing R], with zero archimedean machinery."
       }
     ],
     "proof-rater-strategy-clarity": [

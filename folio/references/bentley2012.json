@@ -16,11 +16,15 @@
   "issued": {
     "date-parts": [
       [
-        2012
+        2013
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1202.2795",
-  "note": "arXiv:1202.2795. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 88, 014322 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
-  "DOI": "10.1103/PhysRevC.88.014322"
+  "note": "Phys. Rev. C 88(1) (2013), 014322, DOI 10.1103/PhysRevC.88.014322 (verified 2026-12-30 via doi.org CSL-JSON); arXiv:1202.2795. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1103/PhysRevC.88.014322",
+  "container-title": "Physical Review C",
+  "volume": "88",
+  "issue": "1",
+  "page": "014322"
 }

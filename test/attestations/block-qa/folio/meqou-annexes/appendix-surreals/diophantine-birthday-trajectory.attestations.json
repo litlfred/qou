@@ -205,6 +205,23 @@
         "severity": "minor",
         "evidence": "16 spaced em-dashes in ~940 words (~1 per 59) - the highest density in this batch; many append clauses a comma or full stop would carry ('- the path -', '- and *every* real is approximable to order 1 for free', '- and returns the **additive-combinatorics** result')",
         "notes": "proposed: the appositive glosses can stay; recast the appending dashes. Not applied: it is a whole-block pass, beyond the 2-sentence inline limit"
+      },
+      {
+        "field_hash": {
+          "md": "035514980b46",
+          "ts": "8e9a99478533",
+          "lean": "b6c8efa9a5f7",
+          "lean_statement": "9fbcf9e26b09"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-surreals/diophantine-birthday-trajectory.md retains high spaced em-dash density across ~940 words, including clause-appending dashes ('— and *every* real is approximable to order 1 for free', '— and returns the **additive-combinatorics** result')."
       }
     ],
     "trap-triples": [

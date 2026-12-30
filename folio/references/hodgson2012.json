@@ -10,7 +10,7 @@
     "sections": 11,
     "arxiv": "1203.6551v1"
   },
-  "type": "article",
+  "type": "chapter",
   "title": "On the number of hyperbolic 3-manifolds of a given volume",
   "author": [
     {
@@ -25,11 +25,17 @@
   "issued": {
     "date-parts": [
       [
-        2012
+        2013
       ]
     ]
   },
   "number": "arXiv:1203.6551",
   "URL": "https://arxiv.org/abs/1203.6551",
-  "note": "PDF library/arxiv-1203.6551v1/ — arXiv:1203.6551v1 [math.GT] (Mar 2012; page locators in citing blocks refer to this held 25-page preprint). Published in Geometry and Topology Down Under, Contemporary Mathematics vol. 597, American Mathematical Society (2013), pp. 295-320, DOI 10.1090/conm/597/11767 (verified 2026-12-30)."
+  "note": "PDF library/arxiv-1203.6551v1/ — arXiv:1203.6551v1 [math.GT] (Mar 2012; page locators in citing blocks refer to this held 25-page preprint). Published in Geometry and Topology Down Under, Contemporary Mathematics vol. 597, American Mathematical Society (2013), pp. 295-320, DOI 10.1090/conm/597/11767 (verified 2026-12-30).",
+  "container-title": "Geometry and Topology Down Under",
+  "volume": "597",
+  "page": "295-320",
+  "publisher": "American Mathematical Society",
+  "DOI": "10.1090/conm/597/11767",
+  "ISBN": "978-0-8218-8480-5"
 }
