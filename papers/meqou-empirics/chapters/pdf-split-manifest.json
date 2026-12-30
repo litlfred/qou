@@ -1,0 +1,57 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 141,
+  "outputs": [
+    {
+      "slug": "predicted-spectra",
+      "title": "Predicted Particle Spectra",
+      "pages": [
+        4,
+        51
+      ],
+      "path": "predicted-spectra.pdf"
+    },
+    {
+      "slug": "observations",
+      "title": "Physical Observations",
+      "pages": [
+        52,
+        125
+      ],
+      "path": "observations.pdf"
+    },
+    {
+      "slug": "predictions-and-falsifiers",
+      "title": "Pre-Registered Predictions and Falsifiers",
+      "pages": [
+        126,
+        133
+      ],
+      "path": "predictions-and-falsifiers.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        134,
+        141
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          3
+        ]
+      ],
+      "bundled_chapters": [
+        "glossary"
+      ]
+    }
+  ]
+}

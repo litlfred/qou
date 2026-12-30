@@ -1,0 +1,112 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 642,
+  "outputs": [
+    {
+      "slug": "introduction",
+      "title": "Introduction",
+      "pages": [
+        1,
+        114
+      ],
+      "path": "introduction.pdf"
+    },
+    {
+      "slug": "authors-note",
+      "title": "Author's Note",
+      "pages": [
+        115,
+        120
+      ],
+      "path": "authors-note.pdf"
+    },
+    {
+      "slug": "quantum-universes",
+      "title": "Quantum Universes",
+      "pages": [
+        121,
+        173
+      ],
+      "path": "quantum-universes.pdf"
+    },
+    {
+      "slug": "dynamics-of-the-vacuum",
+      "title": "Dynamics of the Vacuum",
+      "pages": [
+        174,
+        214
+      ],
+      "path": "dynamics-of-the-vacuum.pdf"
+    },
+    {
+      "slug": "quantum-observable-universes",
+      "title": "Quantum Observable Universes",
+      "pages": [
+        215,
+        418
+      ],
+      "path": "quantum-observable-universes.pdf"
+    },
+    {
+      "slug": "models-of-qous",
+      "title": "Models of QOUs",
+      "pages": [
+        419,
+        431
+      ],
+      "path": "models-of-qous.pdf"
+    },
+    {
+      "slug": "lifting-and-descent",
+      "title": "Lifting and Descent",
+      "pages": [
+        432,
+        500
+      ],
+      "path": "lifting-and-descent.pdf"
+    },
+    {
+      "slug": "braids-and-knots",
+      "title": "Braids and Knots",
+      "pages": [
+        501,
+        600
+      ],
+      "path": "braids-and-knots.pdf"
+    },
+    {
+      "slug": "quantum-networks-and-entanglement",
+      "title": "Quantum Networks and Entanglement",
+      "pages": [
+        601,
+        625
+      ],
+      "path": "quantum-networks-and-entanglement.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        626,
+        642
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          114
+        ]
+      ],
+      "bundled_chapters": [
+        "introduction",
+        "glossary"
+      ]
+    }
+  ]
+}

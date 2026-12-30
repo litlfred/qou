@@ -1,0 +1,84 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 455,
+  "outputs": [
+    {
+      "slug": "q-geometry",
+      "title": "q-Geometry",
+      "pages": [
+        4,
+        90
+      ],
+      "path": "q-geometry.pdf"
+    },
+    {
+      "slug": "brings-surface",
+      "title": "Bring's Surface",
+      "pages": [
+        91,
+        200
+      ],
+      "path": "brings-surface.pdf"
+    },
+    {
+      "slug": "mass-endomorphism",
+      "title": "The Mass Endomorphism",
+      "pages": [
+        201,
+        311
+      ],
+      "path": "mass-endomorphism.pdf"
+    },
+    {
+      "slug": "climax-volume-mass",
+      "title": "q-Hyperbolic Geometry",
+      "pages": [
+        312,
+        330
+      ],
+      "path": "climax-volume-mass.pdf"
+    },
+    {
+      "slug": "mechanics-of-the-aether",
+      "title": "Mechanics of the Aether",
+      "pages": [
+        331,
+        409
+      ],
+      "path": "mechanics-of-the-aether.pdf"
+    },
+    {
+      "slug": "fluid-dynamics",
+      "title": "Fluid Dynamics of the Brane",
+      "pages": [
+        410,
+        441
+      ],
+      "path": "fluid-dynamics.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        442,
+        455
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          3
+        ]
+      ],
+      "bundled_chapters": [
+        "glossary"
+      ]
+    }
+  ]
+}

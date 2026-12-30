@@ -1,0 +1,192 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 982,
+  "outputs": [
+    {
+      "slug": "particles-defined",
+      "title": "Particles",
+      "pages": [
+        8,
+        56
+      ],
+      "path": "particles-defined.pdf"
+    },
+    {
+      "slug": "sm-forces-and-charges",
+      "title": "Forces and Charges",
+      "pages": [
+        57,
+        63
+      ],
+      "path": "sm-forces-and-charges.pdf"
+    },
+    {
+      "slug": "sm-qed",
+      "title": "QED",
+      "pages": [
+        64,
+        65
+      ],
+      "path": "sm-qed.pdf"
+    },
+    {
+      "slug": "sm-qcd",
+      "title": "QCD",
+      "pages": [
+        66,
+        67
+      ],
+      "path": "sm-qcd.pdf"
+    },
+    {
+      "slug": "sm-weak-force",
+      "title": "The Weak Force",
+      "pages": [
+        68,
+        69
+      ],
+      "path": "sm-weak-force.pdf"
+    },
+    {
+      "slug": "sm-one-generation",
+      "title": "One Generation",
+      "pages": [
+        70,
+        72
+      ],
+      "path": "sm-one-generation.pdf"
+    },
+    {
+      "slug": "knots-particles-confinement",
+      "title": "Knots, Particles, and Confinement",
+      "pages": [
+        73,
+        174
+      ],
+      "path": "knots-particles-confinement.pdf"
+    },
+    {
+      "slug": "eightfold-way",
+      "title": "The Eightfold Way and Flavor Structure",
+      "pages": [
+        175,
+        246
+      ],
+      "path": "eightfold-way.pdf"
+    },
+    {
+      "slug": "mass-theory",
+      "title": "Mass Analysis",
+      "pages": [
+        247,
+        330
+      ],
+      "path": "mass-theory.pdf"
+    },
+    {
+      "slug": "mass-habiro-plancherel",
+      "title": "Habiro Completion, Plancherel\u2013Wenzl Measure and the Crystal Tower",
+      "pages": [
+        331,
+        455
+      ],
+      "path": "mass-habiro-plancherel.pdf"
+    },
+    {
+      "slug": "mass-archimedean-realisation",
+      "title": "Post-Wall Archimedean Period and Three-Calibration Realisation",
+      "pages": [
+        456,
+        655
+      ],
+      "path": "mass-archimedean-realisation.pdf"
+    },
+    {
+      "slug": "nuclear-interactions",
+      "title": "Nuclear Interactions and Binding",
+      "pages": [
+        656,
+        855
+      ],
+      "path": "nuclear-interactions.pdf"
+    },
+    {
+      "slug": "molecular-construction",
+      "title": "Molecular Construction from Nucleon Braids",
+      "pages": [
+        856,
+        886
+      ],
+      "path": "molecular-construction.pdf"
+    },
+    {
+      "slug": "organic-chemistry",
+      "title": "Organic Chemistry from Hopf Chains",
+      "pages": [
+        887,
+        892
+      ],
+      "path": "organic-chemistry.pdf"
+    },
+    {
+      "slug": "gravity-spacetime",
+      "title": "Gravity and Spacetime Emergence",
+      "pages": [
+        893,
+        899
+      ],
+      "path": "gravity-spacetime.pdf"
+    },
+    {
+      "slug": "stochastic-mechanics",
+      "title": "Stochastic Mechanics",
+      "pages": [
+        900,
+        908
+      ],
+      "path": "stochastic-mechanics.pdf"
+    },
+    {
+      "slug": "information-theory",
+      "title": "Information-Theoretic Perspectives",
+      "pages": [
+        909,
+        947
+      ],
+      "path": "information-theory.pdf"
+    },
+    {
+      "slug": "measurement-observation",
+      "title": "Measurement and Observation",
+      "pages": [
+        948,
+        956
+      ],
+      "path": "measurement-observation.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        957,
+        982
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          7
+        ]
+      ],
+      "bundled_chapters": [
+        "glossary"
+      ]
+    }
+  ]
+}

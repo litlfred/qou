@@ -305,7 +305,7 @@
 
 \title{QOU Visualizer}
 \author{litlfred}
-\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/0eccf6c1084185b80c731c792e131da7762df03b}{\texttt{0eccf6c10}})}
+\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1416b836a58edb38e00fac849ad1028ba4913e71}{\texttt{1416b836a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,7 +324,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries QOU Visualizer}\\[0.8em]
 {\large litlfred}\\[0.4em]
-{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/0eccf6c1084185b80c731c792e131da7762df03b}{\texttt{0eccf6c10}})}
+{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1416b836a58edb38e00fac849ad1028ba4913e71}{\texttt{1416b836a}})}
 \end{center}
 \vfill
 \noindent\begin{minipage}{\textwidth}
@@ -432,7 +432,7 @@ the particle's mass scale.
 \begin{remark}[{Double slit on a finite-ring mesh (Rust/WASM)}]
   \label{sim:viz-double-slit}
   \blockannot{sim:viz-double-slit}{}{visualizer/overview/viz-double-slit-sim.md}
-  \uses{quantum-observable-universe:prop:discrete-quantum-pressure}
+  \uses{meqou-geometry-and-mass:prop:discrete-quantum-pressure}
 Interactive view of a double slit on a finite mesh. The screen is a grid with a wall row and two openings; amplitudes are residues in the integers mod $N$, and each step applies the discrete quantum pressure exactly in that ring. The screen strip counts how many steps each screen site has carried a non-zero amplitude. The same mesh can be read as an electrical network, with currents and effective resistances computed over the same ring.
 \end{remark}
 
@@ -442,7 +442,7 @@ Interactive view of a double slit on a finite mesh. The screen is a grid with a 
 \begin{remark}[{Networks and braid-word reconnection on a finite ring (Rust/WASM)}]
   \label{sim:viz-particle-network}
   \blockannot{sim:viz-particle-network}{}{visualizer/overview/viz-particle-network-sim.md}
-  \uses{quantum-observable-universe:def:electrical-network, quantum-observable-universe:prop:discrete-quantum-pressure}
+  \uses{meqou-foundations:def:electrical-network, meqou-geometry-and-mass:prop:discrete-quantum-pressure}
 Interactive view of networks and vortex reconnection over a finite ring. Graphs (a grid, the complete graph on four vertices, Bring's graph) are Kirchhoff networks over the integers mod $N$: a unit current enters at one site and leaves at another, and the page shows potentials, edge currents, effective resistance (exact as a fraction when the graph is small) and Foster's sum. A braid word is run strand by strand to give the signed crossing count of each pair of strands; flipping one letter is the reconnection move, which changes one pair's linking number by one. The two Hecke crossing projectors are shown as residues.
 \end{remark}
 
@@ -452,7 +452,7 @@ Interactive view of networks and vortex reconnection over a finite ring. Graphs 
 \begin{remark}[{Ring Mesh Stepper}]
   \label{sim:ring-mesh-stepper}
   \blockannot{sim:ring-mesh-stepper}{}{visualizer/overview/ring-mesh-stepper-sim.md}
-  \uses{quantum-observable-universe:prop:kron-reduction}
+  \uses{meqou-foundations:prop:kron-reduction}
 A mesh carries one amplitude per site, a residue in the integers modulo $N$. A step replaces each amplitude by a ring expression in its neighbours and $q$; there is no clock, no decimal arithmetic and no measured constant. The scenes are a square grid, the fold ribbon of tetrahedra, a double slit, the tetrahedron and the Bring map graph. In the electrical model each scene is a Kirchhoff network over the same ring, and a site can be eliminated by the star-mesh (Kron) rule of \hyperref[prop:kron-reduction]{Kron reduction}. The two step rules offered are readings, not theorems.
 
 The page exports the canvas together with its provenance record. \hyperref[fig:ring-mesh-slit-steps]{Figure} was made this way.

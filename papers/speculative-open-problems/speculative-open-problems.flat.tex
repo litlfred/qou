@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/0eccf6c1084185b80c731c792e131da7762df03b}{\texttt{0eccf6c10}})}
+\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1416b836a58edb38e00fac849ad1028ba4913e71}{\texttt{1416b836a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/0eccf6c1084185b80c731c792e131da7762df03b}{\texttt{0eccf6c10}})}
+{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/1416b836a58edb38e00fac849ad1028ba4913e71}{\texttt{1416b836a}})}
 \end{center}
 
 \vspace{0.8em}
@@ -449,7 +449,7 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
 \phantomsection\label{rem:collatz-substrate-and-kummer-clearance}\begin{conjecture}[{The $q$-Collatz conjecture on domain-stable Laurent polynomials}]
   \label{conj:q-collatz}
   \blockannot[drafted]{conj:q-collatz}{QOU.Observations.collatz_syracuse_lift}{speculative-open-problems/collatz-framing/q-collatz-conjecture.md}
-  \uses{sec:collatz-intro, rem:collatz-substrate-and-kummer-clearance, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:def:reeb-bundle, quantum-observable-universe:prop:q-syracuse-lift, quantum-observable-universe:prop:balanced-holonomy-exclusion, quantum-observable-universe:conj:qou-obstruction-reduction}
+  \uses{sec:collatz-intro, rem:collatz-substrate-and-kummer-clearance, meqou-geometry-and-mass:rem:aether-gm-torsion, meqou-foundations:def:reeb-bundle, meqou-annexes:prop:q-syracuse-lift, meqou-annexes:prop:balanced-holonomy-exclusion, meqou-geometry-and-mass:conj:qou-obstruction-reduction}
 \emph{Every domain-stable nonzero element $P \in \mathbb{Z}[q^{\pm 1}]$ under the partial map $\mathcal{C}_q$ eventually reaches one of the periodic orbits $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ (a $q$-analogue of the classical $3x+1$ conjecture \cite{collatz1937,lagarias2010}).}
 
 \textbf{Direction of implication with classical Collatz.} By the Syracuse-lift theorem of the main monograph, evaluating a domain-stable orbit at $q = 1$ produces the exact classical Syracuse trajectory of $n_0 = P(1)$, and eventual periodicity of that integer trajectory forces $P$ onto one of the three Laurent cycles above. Accordingly, classical Collatz convergence implies this conjecture on all domain-stable lifts with $P(1) > 0$, whereas proving this conjecture would yield classical convergence only for the sparse subset of integers $n_0$ that admit a domain-stable Laurent lift (\hyperref[sec:collatz-intro]{chapter introduction}).
@@ -460,7 +460,7 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
 \begin{definition}[{Orbit $[2]_q$-contact average and heuristic contact locus}]
   \label{def:collatz-contact-boundary}
   \blockannot[compiled]{def:collatz-contact-boundary}{QOU.Core.collatz_contact_boundary}{speculative-open-problems/collatz-framing/collatz-contact-boundary-defn.md}
-  \uses{conj:q-collatz, quantum-observable-universe:def:two-q-adic-valuation}
+  \uses{conj:q-collatz, meqou-annexes:def:two-q-adic-valuation}
 For a domain-stable element $P \in \mathbb{Z}[q^{\pm 1}]$ whose forward $\mathcal{C}_q$-orbit takes odd steps at indices $i_1 < i_2 < \cdots$, define the \textbf{orbit $[2]_q$-contact average} (when the limit exists) by
 \[
 \langle v_{[2]} \rangle(P) := \lim_{M \to \infty} \frac{1}{M} \sum_{m=1}^{M} v_{[2]}\!\bigl(\mathcal{C}_q(P_{i_m})\bigr),
@@ -531,7 +531,7 @@ This section uses \hyperref[chap:collatz-framing]{\emph{Collatz Problem Framing 
 \begin{conjecture}[{Speculative dictionary: $\mathrm{P} \neq \mathrm{NP}$ as skein computational-boundary non-emptiness}]
   \label{conj:p-vs-np-boundary}
   \blockannot[drafted]{conj:p-vs-np-boundary}{QOU.InformationTheory.PvsNPBoundary.boundary_dichotomy}{speculative-open-problems/p-vs-np-framing/p-vs-np-boundary.md}
-  \uses{sec:p-vs-np-boundary-intro, quantum-observable-universe:conj:p-bandwidth-bound, quantum-observable-universe:def:polynomial-observable-subcategory, quantum-observable-universe:def:computational-boundary, quantum-observable-universe:rem:aether-gm-torsion}
+  \uses{sec:p-vs-np-boundary-intro, meqou-standard-model:conj:p-bandwidth-bound, meqou-standard-model:def:polynomial-observable-subcategory, meqou-standard-model:def:computational-boundary, meqou-geometry-and-mass:rem:aether-gm-torsion}
 \emph{Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971} (cf. the topological model of quantum computation \cite{freedman2003}), and let $\mathcal{H}_c(L, q) =\allowbreak{} \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence}
 \[
   \mathrm{P} = \mathrm{NP} \Longleftrightarrow \mathcal{H}_c(L, q) = \varnothing \text{ for every NP link family } L,
@@ -626,7 +626,7 @@ To connect skein-trace complexity honestly to classical decision complexity, Run
 \phantomsection\label{rem:pnp-hochschild-two-axis-split}\phantomsection\label{rem:pnp-toda-valiant-counting-barriers}\phantomsection\label{rem:pnp-transseries-grade-vs-cancelled-surreal}\begin{identification}[{Observation-return cost-model identification: exact degree-zero trace oracle versus Born-rule sampling}]
   \label{ident:pnp-cost-model-identification}
   \blockannot[drafted]{ident:pnp-cost-model-identification}{}{speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.md}
-  \uses{rem:pnp-hochschild-two-axis-split, rem:pnp-toda-valiant-counting-barriers, rem:pnp-transseries-grade-vs-cancelled-surreal, quantum-observable-universe:prop:bounded-width-trace-cost, quantum-observable-universe:prop:flw-jones-wenzl-density}
+  \uses{rem:pnp-hochschild-two-axis-split, rem:pnp-toda-valiant-counting-barriers, rem:pnp-transseries-grade-vs-cancelled-surreal, meqou-standard-model:prop:bounded-width-trace-cost, meqou-geometry-and-mass:prop:flw-jones-wenzl-density}
 Mapping internal QOU braid evaluation onto a classical or quantum complexity class requires an explicit \textbf{observation-return identification} specifying what a single physical measurement of a $c$-crossing braid $\beta \in B_n$ returns and at what operational resource cost:
 
 \begin{itemize}
@@ -638,7 +638,7 @@ Mapping internal QOU braid evaluation onto a classical or quantum complexity cla
 \begin{conjecture}[{Speculative obstruction-residue formulation of $\mathrm{P} \neq \mathrm{NP}$ at non-torsion $q$}]
   \label{conj:qou-p-neq-np}
   \blockannot[drafted]{conj:qou-p-neq-np}{QOU.InformationTheory.QouPNeqNp}{speculative-open-problems/p-vs-np-framing/qou-p-neq-np.md}
-  \uses{conj:p-vs-np-boundary, rem:pnp-hochschild-two-axis-split, rem:pnp-toda-valiant-counting-barriers, ident:pnp-cost-model-identification, quantum-observable-universe:conj:wigner-axiom, quantum-observable-universe:prop:jvw-tractable-orders, quantum-observable-universe:conj:qou-obstruction-reduction}
+  \uses{conj:p-vs-np-boundary, rem:pnp-hochschild-two-axis-split, rem:pnp-toda-valiant-counting-barriers, ident:pnp-cost-model-identification, meqou-geometry-and-mass:conj:wigner-axiom, meqou-geometry-and-mass:prop:jvw-tractable-orders, meqou-geometry-and-mass:conj:qou-obstruction-reduction}
 \emph{Conditional on an unproved faithfulness postulate linking the resolution-tree residue $\mathrm{res}_{\mathcal{R}}(\chi(A))$ to the classical decision boundary, non-vanishing $\mathrm{res}_{\mathcal{R}}(\chi(A)) \neq\allowbreak{} 0$ at a non-torsion real parameter $q_0 > 1$ is proposed as a QOU-internal counterpart of $\mathrm{P} \neq \mathrm{NP}$ \cite{cook1971} (\hyperref[conj:p-vs-np-boundary]{boundary conjecture}).}
 
 \textbf{Cited complexity theorems versus speculative gaps.} For the Jones polynomial $V_L(t)$, exact evaluation is $\#\mathrm{P}$-hard outside eight roots of unity of orders $\{1, 2, 3, 4, 6\}$ \cite{jaeger1990,vertigan2005}, while additive approximation of the Jones polynomial of the plat closure of a braid at a primitive root of unity $e^{2\pi i/k}$ with $k \ge 5$, $k \ne 6$, to within the additive error normalised as in \cite{aharonov2009}, is $\mathrm{BQP}$-complete \cite{freedman2003,aharonov2009}. Three structural gaps separate those theorems from the conjecture above:
@@ -653,7 +653,7 @@ Mapping internal QOU braid evaluation onto a classical or quantum complexity cla
 \begin{conjecture}[{Speculative Reeb--surreal non-compressibility formulation of $\mathbf{P} \neq \mathbf{NP}$}]
   \label{conj:p-vs-np-qou}
   \blockannot[stubbed]{conj:p-vs-np-qou}{QOU.BringsSurface.PvsNPQou}{speculative-open-problems/p-vs-np-framing/p-vs-np-conjecture.md}
-  \uses{conj:qou-p-neq-np, quantum-observable-universe:def:reeb-epsilon, quantum-observable-universe:def:q-from-epsilon, quantum-observable-universe:prop:surreal-rate-calculus, quantum-observable-universe:lem:surreal-squeeze, quantum-observable-universe:rem:conway-normal-form, quantum-observable-universe:rem:calculus-up-to-epsilon}
+  \uses{conj:qou-p-neq-np, meqou-foundations:def:reeb-epsilon, meqou-foundations:def:q-from-epsilon, meqou-annexes:prop:surreal-rate-calculus, meqou-annexes:lem:surreal-squeeze, meqou-annexes:rem:conway-normal-form, meqou-annexes:rem:calculus-up-to-epsilon}
 \emph{Let $\varepsilon > 0$ be the positive infinitesimal in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$ \cite{conway1976} with $q = 1 + \varepsilon$, and let $\mathrm{BQP}_q$ denote a posited class of decision problems solvable using polynomial skein resources over a Reeb period $\Omega_q \asymp \varepsilon^{-1}$ \cite{freedman2003}. This speculative formulation posits $\mathbf{P} \neq \mathbf{NP}$ as the failure of $\mathrm{BQP}_q$ computations to compress under the standard-part map $\mathrm{st}_{\varepsilon \to 0}$ into $\mathbf{P}$ (\hyperref[conj:qou-p-neq-np]{obstruction-residue counterpart}).}
 
 \textbf{Heuristic motivation and why it is not a proof.} Positing a simulation cost $2^n \delta_n^2 \Omega_q \asymp 2^n \delta_n^2 \varepsilon^{-1}$ against a dissipation budget $2^n \Delta_q \asymp 2^n \varepsilon^3$ invokes $\delta_n^2 \varepsilon^{-1} >\allowbreak{} \varepsilon^3$ in $\mathbb{R}(\varepsilon)$. Neither the inclusion $\mathbf{NP} \subseteq \mathrm{BQP}_q$ nor the lower bound $2^n \delta_n^2 \Omega_q$ on classical deterministic simulation is derived from Turing-machine semantics, and multiplying both sides of $\delta_n^2 \varepsilon^{-1} >\allowbreak{} \varepsilon^3$ by $2^n$ cancels $2^n$ immediately, leaving a purely algebraic inequality in $\varepsilon$ with no dependence on input size $n$ or circuit depth.
@@ -694,7 +694,7 @@ The Frobenius eigenvalues of $\mathcal{B}$ build $L(E, s)$, whereas $\zeta(s)$ e
 \begin{conjecture}[{Classical Riemann hypothesis}]
   \label{conj:classical-riemann-hypothesis}
   \blockannot[stubbed]{conj:classical-riemann-hypothesis}{BraidKnotOctonion.ClassicalRiemannHypothesis}{speculative-open-problems/riemann-hypothesis-framing/classical-riemann-hypothesis.md}
-  \uses{quantum-observable-universe:def:classical-riemann-zeta}
+  \uses{meqou-geometry-and-mass:def:classical-riemann-zeta}
 \emph{Every non-trivial zero $s$ of the Riemann zeta function $\zeta(s)$ satisfies $\mathrm{Re}(s) = \tfrac{1}{2}$.}
 
 The statement is the classical Millennium Problem, which remains open. Neither the main monograph nor this paper proves any step toward it or assumes a proof of it. Weil's bound gives $\mathrm{Re}(\rho_i) = 1/2$ for the local Frobenius exponents of Bring's curve at each prime of good reduction separately, but those exponents assemble into $L(E, s)$ for the elliptic curve $50\mathrm{a}1$ rather than into $\zeta(s)$.
@@ -703,7 +703,7 @@ The statement is the classical Millennium Problem, which remains open. Neither t
 \begin{conjecture}[{Adelic persistence of critical-line alignment for $L(E, s)$}]
   \label{conj:adelic-critical-line-persistence}
   \blockannot[stubbed]{conj:adelic-critical-line-persistence}{QOU.Transcendental.BringsSurface.AdelicPersistenceL}{speculative-open-problems/riemann-hypothesis-framing/adelic-critical-line-persistence.md}
-  \uses{conj:classical-riemann-hypothesis, quantum-observable-universe:def:classical-riemann-zeta, quantum-observable-universe:thm:hasse-weil-bound, quantum-observable-universe:prop:bring-frobenius-traces}
+  \uses{conj:classical-riemann-hypothesis, meqou-geometry-and-mass:def:classical-riemann-zeta, meqou-foundations:thm:hasse-weil-bound, meqou-foundations:prop:bring-frobenius-traces}
 \emph{Let $E$ be the elliptic curve $y^2 + xy + y = x^3 - x - 2$ (Cremona $50\mathrm{a}1$), whose fourth power $E^4$ is isogenous to the Jacobian of Bring's curve. Suppose that at every prime $p \nmid 10$ of good reduction the Frobenius trace $a_p =\allowbreak{} p +\allowbreak{} 1 -\allowbreak{} \vert E(\mathbb{F}_p)\vert $ satisfies $a_p^2 \le 4p$. Then every zero $s$ of the Hasse--Weil $L$-function $L(E, s)$ in the critical strip $\tfrac{1}{2} <\allowbreak{} \mathrm{Re}(s) <\allowbreak{} \tfrac{3}{2}$ satisfies $\mathrm{Re}(s) = 1$.}
 
 \textbf{Why the statement targets $L(E, s)$ rather than $\zeta(s)$.} At each good prime $p$, the local zeta numerator of Bring's curve is $(1 - a_p T + pT^2)^4$, and multiplying the local curve zeta functions over primes gives $\zeta(s)\zeta(s - 1)/L(E, s)^4$ up to bad Euler factors. The Frobenius traces $a_p$ enter only through $L(E, s) = \sum_{n \ge 1} a_n n^{-s}$. Concluding the \hyperref[conj:classical-riemann-hypothesis]{classical Riemann hypothesis} for $\zeta(s)$ from local exponent alignment fails because $\zeta(s)$ is the $H^0$ factor and shares no Frobenius data with the antecedent; on any aligned input such a statement reduces to asserting the classical Riemann hypothesis outright.
@@ -714,7 +714,7 @@ The statement is the classical Millennium Problem, which remains open. Neither t
 \begin{conjecture}[{Conjectural equivalence between Chebyshev error bounds, critical-line zeros, and Reeb spectral alignment}]
   \label{conj:macroscopic-stability-equivalence}
   \blockannot[drafted]{conj:macroscopic-stability-equivalence}{QOU.Transcendental.StochasticMechanics.MacroscopicStabilityEquivalence}{speculative-open-problems/riemann-hypothesis-framing/macroscopic-stability-equivalence.md}
-  \uses{conj:classical-riemann-hypothesis, quantum-observable-universe:thm:quantum-gap-collapse}
+  \uses{conj:classical-riemann-hypothesis, meqou-foundations:thm:quantum-gap-collapse}
 \emph{Fix one coupled spectral datum $D = (\zeta_D, \psi_D, \rho_D)$ consisting of a candidate zeta function $\zeta_D$, its Chebyshev counting function $\psi_D$, and an indexed family of spectral exponents $\rho_D(n, i)$. The conjecture posits the pairwise equivalence of:}
 
 \begin{enumerate}
@@ -765,7 +765,7 @@ Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in th
 \phantomsection\label{rem:bsd-bring-h1-and-kummer-torsion-wall}\begin{identification}[{Representation-fibre invariant rank versus arithmetic Mordell--Weil and Selmer rank}]
   \label{ident:bsd-fibre-rank-identification}
   \blockannot[drafted]{ident:bsd-fibre-rank-identification}{}{speculative-open-problems/birch-swinnerton-dyer-framing/bsd-fibre-rank-identification.md}
-  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, quantum-observable-universe:def:categorical-mordell-weil, quantum-observable-universe:prop:descartes-elliptic-curve}
+  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, meqou-annexes:def:categorical-mordell-weil, meqou-geometry-and-mass:prop:descartes-elliptic-curve}
 The speculative $q$-BSD dictionary compares three representation-theoretic constructions on categorical Mordell--Weil data against classical arithmetic invariants \cite{tate1974}:
 
 \begin{itemize}
@@ -778,7 +778,7 @@ The speculative $q$-BSD dictionary compares three representation-theoretic const
 \begin{conjecture}[{Speculative $q$-deformed Birch and Swinnerton-Dyer conjecture}]
   \label{conj:q-birch-swinnerton-dyer}
   \blockannot[spec]{conj:q-birch-swinnerton-dyer}{QOU.Observations.QBirchSwinnertonDyer}{speculative-open-problems/birch-swinnerton-dyer-framing/q-birch-swinnerton-dyer.md}
-  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, ident:bsd-fibre-rank-identification, quantum-observable-universe:def:categorical-mordell-weil}
+  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, ident:bsd-fibre-rank-identification, meqou-annexes:def:categorical-mordell-weil}
 \emph{Let $\mathbf{C}$ be the category of a quantum observable universe with aether deformation parameter $q$ and Descartes elliptic curve $\mathcal{E}_q$. Let $\mathcal{E}_q(\mathbf{1}) =\allowbreak{} \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, E_q)$ be the invariant Hom-group of categorical rank $r_q =\allowbreak{} \mathrm{rank}\,\mathcal{E}_q(\mathbf{1})$, let $L(\mathcal{E}_q, s)$ be the formal Euler product over places of Bring's coordinate ring, and let $\mathrm{Sha}_q(\mathcal{E}_q)$ be the monoidal localisation kernel. By analogy with classical BSD \cite{tate1974}, the speculative $q$-BSD conjecture posits:}
 
 \begin{enumerate}
@@ -858,7 +858,7 @@ This section fixes the objects on which the rest of the chapter is stated. The a
 \begin{definition}[{$q$-Local system}]
   \label{def:q-local-system}
   \blockannot[compiled]{def:q-local-system}{QOU.QLanglands.gaugeAction}{speculative-open-problems/q-geometric-langlands/q-local-system.md}
-  \uses{quantum-observable-universe:def:aether-parameter}
+  \uses{meqou-foundations:def:aether-parameter}
 Let $q \in \mathbb{C}^\times$ with $\vert q\vert  \neq 1$ (aether deformation parameter). Let $\mathcal{O}$ be the ring of holomorphic functions on $\mathbb{C}^\times$, and let $\sigma_q$ be the ring automorphism $(\sigma_q f)(z) = f(qz)$, applied entrywise to vectors and matrices.
 
 A \textbf{\defterm{q-local-system}{$q$-local system}} of rank $n$ on $\mathbb{C}^\times$ is a matrix $A \in \mathrm{GL}_n(\mathcal{O})$. It is read as the $q$-difference equation
@@ -891,7 +891,7 @@ Its kernel is the space of solutions of the equation $s(qz) = A(z)s(z)$, its fla
 \phantomsection\label{rem:q-flat-connection}\begin{conjecture}[{Bring periods from the $S_5$ action on the quantum character variety of Bring's surface}]
   \label{conj:bring-factorization-homology-s5-action}
   \blockannot[drafted]{conj:bring-factorization-homology-s5-action}{}{speculative-open-problems/q-geometric-langlands/bring-factorization-homology-s5-action.md}
-  \uses{quantum-observable-universe:def:brings-surface, quantum-observable-universe:lem:brings-riemann-hurwitz}
+  \uses{meqou-foundations:def:brings-surface, meqou-geometry-and-mass:lem:brings-riemann-hurwitz}
 Let $\Sigma_4$ be Bring's surface, the genus-four Riemann surface whose group of conformal automorphisms is $S_5$. Let $\mathcal{A}$ be the ind-completion of the finite-dimensional type-one $U_q(\mathfrak{sl}_2)$-modules, with $q > 1$, so that $q$ is not a root of unity. Two facts come first.
 
 \begin{itemize}
@@ -923,7 +923,7 @@ Building on the moduli of $q$-local systems, the $q$-Hecke operator is construct
 \begin{definition}[{$q$-Hecke operator}]
   \label{def:q-hecke-operator}
   \blockannot[compiled]{def:q-hecke-operator}{QOU.QHeckeOperator}{speculative-open-problems/q-geometric-langlands/q-hecke-operator.md}
-  \uses{quantum-observable-universe:prop:braid-action-tensor, def:q-local-system}
+  \uses{meqou-foundations:prop:braid-action-tensor, def:q-local-system}
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with brane curve $X$ and quantum gauge group $G_q$ (quantum gauge group). Let $x \in X$ be a closed point and $\lambda$ a dominant coweight of $G_q$. The \textbf{\defterm{q-hecke-operator}{$q$-Hecke operator}} $\mathbf{T}_{x,\lambda}^{(q)}$ is the integral transform
 \[
   \mathbf{T}_{x,\lambda}^{(q)} \colon
@@ -1032,7 +1032,7 @@ normalising object represents.
 \begin{definition}[{$q$-Langlands dual group}]
   \label{def:q-langlands-dual}
   \blockannot[compiled]{def:q-langlands-dual}{QOU.QLanglandsDual}{speculative-open-problems/q-geometric-langlands/q-langlands-dual.md}
-  \uses{quantum-observable-universe:def:quantum-gauge-group, quantum-observable-universe:def:quantum-su2}
+  \uses{meqou-foundations:def:quantum-gauge-group, meqou-foundations:def:quantum-su2}
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with quantum gauge group $G_q$. The \textbf{\defterm{q-langlands-dual}{$q$-Langlands dual group}} of $G_q$ is
 \[
   \check{G}_q = G_{q^{-1}}^{\vee},
@@ -1550,7 +1550,7 @@ Tannaka--Krein duality bridges these two perspectives. The category of localized
 \begin{definition}[{The $q$-von Mangoldt function}]
   \label{def:q-von-mangoldt-function}
   \blockannot[compiled]{def:q-von-mangoldt-function}{QOU.BringsSurface.QVonMangoldtFunction}{speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md}
-  \uses{quantum-observable-universe:def:brings-coordinate-ring, quantum-observable-universe:def:aether-parameter-planck}
+  \uses{meqou-foundations:def:brings-coordinate-ring, meqou-foundations:def:aether-parameter-planck}
 To measure the arithmetic weight of fundamental defects in a quantum observable universe, the classical von Mangoldt function is deformed.
 
 Define the \defterm{q-von-mangoldt-function}{$q$-von Mangoldt function} over the maximal ideals $\mathfrak{m}$ of the coordinate ring $\mathcal{O}_q(\mathcal{B})$. Let $N(\mathfrak{m})$ denote the norm of $\mathfrak{m}$, given by the cardinality of its residue field. Set:
@@ -1578,7 +1578,7 @@ function} over the geometry:
 \phantomsection\label{rem:q-chebyshev-function-remark}\begin{conjecture}[{Tannaka--Krein duality for the aether}]
   \label{conj:tannaka-krein-isomorphism}
   \blockannot[spec]{conj:tannaka-krein-isomorphism}{QOU.AlgebraicSubstrate.IsTannakaKreinDual}{speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md}
-  \uses{quantum-observable-universe:def:categorical-reeb-derivation, quantum-observable-universe:def:local-cohomology-group}
+  \uses{meqou-foundations:def:categorical-reeb-derivation, meqou-geometry-and-mass:def:local-cohomology-group}
 Tannaka--Krein duality establishes a self-duality between two perspectives on the aether:
 \[
 \mathrm{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
@@ -1670,7 +1670,7 @@ For Bring's genus-four curve $\mathcal{B}$, the Jacobian is isogenous to $E^4$ f
 \begin{corollary}[{All fundamental Reeb modes lie on the critical line}]
   \label{cor:spectral-half-line}
   \blockannot[compiled]{cor:spectral-half-line}{QOU.AlgebraicSubstrate.spectral_half_line_package}{speculative-open-problems/q-geometric-langlands/spectral-half-line.md}
-  \uses{quantum-observable-universe:thm:hasse-weil-bound, quantum-observable-universe:def:categorical-reeb-derivation, quantum-observable-universe:def:local-q-zeta-function}
+  \uses{meqou-foundations:thm:hasse-weil-bound, meqou-foundations:def:categorical-reeb-derivation, meqou-foundations:def:local-q-zeta-function}
 \emph{Let $Z$ be a local $q$-zeta datum with real $q > 1$ and eight Frobenius eigenvalues $\alpha_1, \ldots, \alpha_8$, satisfying the two Weil inputs of the Hasse--Weil bound: the functional equation pairs each $\alpha_i$ with $q/\alpha_i$, and the Castelnuovo--Severi inequality gives $\vert \alpha_i\vert ^2 \le q$. Let $\rho_1, \ldots, \rho_8 \in \mathbb{C}$ be the eigenvalues of eight eigenvectors of a linear operator $\xi_q$, the intended instance being the Reeb derivation, and write $\mathrm{Spec}(\xi_q) =\allowbreak{} \{\rho_1, \ldots, \rho_8\}$. Assume the} \textbf{Reeb identification hypothesis}
 \[
 \alpha_i = q^{\rho_i} \qquad (i = 1, \ldots, 8).
@@ -1691,7 +1691,7 @@ Item 2 is weaker than item 1. Real parts $\{0.3, 0.7\}$ satisfy the reflection s
 \begin{proof}[{Proof that the fundamental Reeb modes lie on the critical line}]
   \label{prf:spectral-half-line}
   \blockannot[drafted]{prf:spectral-half-line}{}{speculative-open-problems/q-geometric-langlands/spectral-half-line-proof.md}
-  \uses{cor:spectral-half-line, quantum-observable-universe:thm:hasse-weil-bound}
+  \uses{cor:spectral-half-line, meqou-foundations:thm:hasse-weil-bound}
 Everything rests on one fact about real powers: for real $q > 0$ and complex $\rho$, the modulus of $q^{\rho}$ sees only the real part of the exponent,
 \[
 |q^{\rho}| = q^{\mathrm{Re}(\rho)}.
@@ -1725,7 +1725,7 @@ spectral / automorphic interchange.
 \begin{proposition}[{Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\beta(3) = \pi^3/32$ as a corollary}]
   \label{prop:cyclotomic-l-value-decomposition}
   \blockannot[drafted]{prop:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.charPolylog_eq_zeta_add_gauss}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md}
-  \uses{quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}
+  \uses{meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality}
 For $K$ prime and $n \geq 2$, the cyclotomic Clausen values $\mathrm{Cl}_n(2\pi a/K)$, $1 \leq a \leq K - 1$, span the same $F_{K,n}$-linear space as Dirichlet $L$-values $L(\chi, n)$ for Dirichlet characters $\chi$ mod $K$ with $\chi(-1) = (-1)^{n+1}$, together with $\zeta(n)$ when $n$ is odd. Here $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, \varepsilon_n)$ is the field generated by the $K(K-1)$-th roots of unity and the constant $\varepsilon_n$ below, so $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)})$ for odd $n$ and $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, i)$ for even $n$. This field suffices: the characters mod $K$ take $(K-1)$-th roots of unity as values, so the Gauss sums lie in $\mathbb{Q}(\zeta_K, \zeta_{K-1}) =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)})$. It need not be the smallest field (at odd $n$ only even characters enter, and for $K = 5$ the coefficients lie in $\mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5)$), but $\mathbb{Q}(\zeta_K)$ alone does not suffice in general (the quartic character mod $5$ at even $n$; $K = 3$, $n = 2$).
 
 Here $\mathrm{Cl}_n$ is the standard Clausen function: $\mathrm{Cl}_n(\theta) =\allowbreak{} \sum_{m \geq 1} \cos(m\theta)/m^n$ for odd $n$ and $\sum_{m \geq 1} \sin(m\theta)/m^n$ for even $n$. Let $K \geq 3$ be prime, $n \geq 2$, and let $\chi$ be a non-trivial character mod $K$ with $\chi(-1) = (-1)^{n+1}$. Then
@@ -1758,7 +1758,7 @@ The numerical verification, the $N=5$ instance, the analytic-number-theory bridg
 \begin{proof}[{Proof: Gauss-sum Fourier coefficients of a character, termwise summation against $m^{-n}$, parity split, and character orthogonality}]
   \label{prf:cyclotomic-l-value-decomposition}
   \blockannot[drafted]{prf:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-proof.md}
-  \uses{prop:cyclotomic-l-value-decomposition, quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}
+  \uses{prop:cyclotomic-l-value-decomposition, meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality}
 Write $\zeta = \zeta_K = e^{2\pi i/K}$ and let $\chi$ be a non-trivial character mod the prime $K$. The whole argument rests on one finite fact: the function $a \mapsto \chi(a)$ on $\mathbb{Z}/K$ has Fourier coefficients that are multiples of the single Gauss sum $G(\chi)$.
 
 \emph{The finite step.} For $m$ prime to $K$, the map $a \mapsto b = am$ permutes the non-zero residues, and $\chi(a) =\allowbreak{} \chi(b)\,\overline{\chi}(m)$, so
@@ -1791,7 +1791,7 @@ and inserting the three cases (trivial $\chi$; non-trivial $\chi$ of matching pa
 \phantomsection\label{rem:cyclotomic-l-value-decomposition-details}\begin{conjecture}[{3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories}]
   \label{conj:mirror-3d-3d-correspondence}
   \blockannot[spec]{conj:mirror-3d-3d-correspondence}{QOU.BraidsAndKnots.Mirror3d3dCorrespondence}{speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md}
-  \uses{quantum-observable-universe:conj:borromean-bloch-group-element, quantum-observable-universe:conj:kashaev-volume-conjecture}
+  \uses{meqou-standard-model:conj:borromean-bloch-group-element, meqou-standard-model:conj:kashaev-volume-conjecture}
 The Dimofte–Gaiotto–Gukov 3d–3d correspondence maps a hyperbolic 3-manifold $M^3$ to a 3d $\mathcal{N}{=}2$ gauge theory $T[M^3]$. The partition function $Z_{T[M^3]}(q)$ on a squashed 3-sphere $S^3_b$ equals the state-integral invariant of $M^3$ constructed from the quantum dilogarithm $\Phi_q$. Applied to the Borromean rings complement $\mathbf{S}^3 \setminus \mathcal{B}_3$, the 3d–3d theory $T[\mathbf{S}^3 \setminus \mathcal{B}_3]$ yields a partition function whose $h^4$ coefficient matches the framework's Markov-trace coefficient $h^4 = -3/4$.
 
 \textbf{Significance}
@@ -1883,7 +1883,7 @@ formalisation it would require has not been developed.
 \begin{conjecture}[{Modular $S$-transform $q \leftrightarrow \tilde q = \exp(-2\pi i / \tau)$ for Hecke parameter analytic continuation}]
   \label{conj:modular-s-transform-q-q-tilde}
   \blockannot[spec]{conj:modular-s-transform-q-q-tilde}{QOU.BraidsAndKnots.ModularSTransformQQTilde}{speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md}
-  \uses{quantum-observable-universe:def:bar-involution, quantum-observable-universe:def:hecke-normal-form, quantum-observable-universe:rem:vol-as-motivic-period, quantum-observable-universe:prop:descartes-elliptic-curve, quantum-observable-universe:conj:borromean-bloch-group-element, quantum-observable-universe:conj:kashaev-volume-conjecture}
+  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:hecke-normal-form, meqou-standard-model:rem:vol-as-motivic-period, meqou-geometry-and-mass:prop:descartes-elliptic-curve, meqou-standard-model:conj:borromean-bloch-group-element, meqou-standard-model:conj:kashaev-volume-conjecture}
 The framework's $H_n(q)$ Hecke algebra carries a small-$q$
 $\leftrightarrow$ root-of-unity duality, and the conjecture below
 supplies its modular mechanism.
@@ -2035,7 +2035,7 @@ The Jones polynomial is blind to knot mutation: the Kinoshita–Terasaka and Con
 \begin{conjecture}[{Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\!A_{n-1}$)}]
   \label{conj:quantum-langlands-dual}
   \blockannot[drafted]{conj:quantum-langlands-dual}{QOU.Core.QuantumLanglandsDual}{speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.md}
-  \uses{quantum-observable-universe:prop:diagram-fold-fixed-subgroup, quantum-observable-universe:prop:reverse-crystal-bar-image}
+  \uses{meqou-standard-model:prop:diagram-fold-fixed-subgroup, meqou-standard-model:prop:reverse-crystal-bar-image}
 The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1})$ obtained by inverting the deformation parameter, by analogy with the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) \simeq\allowbreak{} W_{t,q}(\mathfrak{g})$, which holds for simply-laced $\mathfrak{g}$, where ${}^L\mathfrak{g} = \mathfrak{g}$; for non-simply-laced $\mathfrak{g}$, $W_{q,t}(\mathfrak{g})$ is not isomorphic to $W_{t,q}({}^L\mathfrak{g})$ \cite[§1, §4.1]{frenkel-reshetikhin1998}. Under Cartan-folding, we conjecture that a duality of this kind satisfies:
 
 \begin{enumerate}
@@ -2102,7 +2102,7 @@ algebraically derives the two-strand Temperley--Lieb projector shift $[2]_{q(x)}
 \begin{proposition}[{Commutative-ring derivation of the two-strand skein gradient and crossing-energy gap from bulk quantum pressure}]
   \label{prop:ym-two-strand-quantum-pressure-gap}
   \blockannot[compiled]{prop:ym-two-strand-quantum-pressure-gap}{QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.quantum_pressure_determines_skein_and_mass_gap}{speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap.md}
-  \uses{sec:yang-mills-framing-intro, quantum-observable-universe:prop:discrete-quantum-pressure, quantum-observable-universe:thm:gqou-multiindex-transfer-and-quantum-pressure-unification, quantum-observable-universe:prop:crossing-energy-gap}
+  \uses{sec:yang-mills-framing-intro, meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-annexes:thm:gqou-multiindex-transfer-and-quantum-pressure-unification, meqou-foundations:prop:crossing-energy-gap}
 Let $R$ be a commutative ring and let $q, q^{-1} \in R$ satisfy $q \cdot q^{-1} = 1$. Define the chiral quantum-pressure elements $\hbar_q := 1 - q^{-1}$ and $\bar{\hbar}_q := 1 - q$, the discrete Madelung bulk quantum pressure $Q_{\mathrm{bulk}} :=\allowbreak{} 2 -\allowbreak{} (q +\allowbreak{} q^{-1})$, the positive pressure excess $P_{\mathrm{press}} :=\allowbreak{} (q +\allowbreak{} q^{-1}) -\allowbreak{} 2$, the two-strand Hecke skein step $h_q := q - q^{-1}$, and the factor-of-$2$-cleared crossing-energy gap $\Delta_q^{(2)} := h_q (q - 1)^2$. Then the following eight polynomial identities hold in $R$:
 
 \begin{enumerate}
@@ -2131,7 +2131,7 @@ For item 4, substituting $(q -\allowbreak{} 1)^2 =\allowbreak{} q \cdot P_{\math
 \phantomsection\label{rem:ym-quantum-pressure-and-bogomolny}\begin{identification}[{Categorical quantum-pressure objects versus four-dimensional Wightman Yang--Mills data}]
   \label{ident:ym-categorical-dictionary}
   \blockannot[drafted]{ident:ym-categorical-dictionary}{}{speculative-open-problems/yang-mills-framing/ym-categorical-dictionary-identification.md}
-  \uses{rem:ym-quantum-pressure-and-bogomolny, quantum-observable-universe:prop:vacuum-state, quantum-observable-universe:prop:crossing-energy-gap}
+  \uses{rem:ym-quantum-pressure-and-bogomolny, meqou-foundations:prop:vacuum-state, meqou-foundations:prop:crossing-energy-gap}
 Comparing QOU's local $q(x) > 1$ categorical kinematics against the classical four-dimensional Wightman formulation on flat $\mathbb{R}^4$ \cite{jaffe2006} rests on four interpretive identifications:
 
 \begin{itemize}
@@ -2145,7 +2145,7 @@ Comparing QOU's local $q(x) > 1$ categorical kinematics against the classical fo
 \begin{conjecture}[{Continuum transfer-operator and Hilbert-completion conjecture over $q(x) > 1$ patches}]
   \label{conj:yang-mills-mass-gap}
   \blockannot[drafted]{conj:yang-mills-mass-gap}{QOU.LiftingDescent.MassGap.YangMillsMassGap}{speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.md}
-  \uses{rem:ym-quantum-pressure-and-bogomolny, ident:ym-categorical-dictionary, quantum-observable-universe:prop:vacuum-state, quantum-observable-universe:prop:crossing-energy-gap, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:rem:kummer-filtration-obstruction, quantum-observable-universe:conj:qou-obstruction-reduction}
+  \uses{rem:ym-quantum-pressure-and-bogomolny, ident:ym-categorical-dictionary, meqou-foundations:prop:vacuum-state, meqou-foundations:prop:crossing-energy-gap, meqou-geometry-and-mass:rem:aether-gm-torsion, meqou-foundations:rem:kummer-filtration-obstruction, meqou-geometry-and-mass:conj:qou-obstruction-reduction}
 \emph{Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe over a commutative ring $R$ evaluated on a spatial patch with local deformation parameter $q(x) > 1$. Let $\nabla$ be a categorical connection on the Frobenius--Hopf object $A$ with curvature $F_\nabla = \nabla^2$, let $\mathfrak{S}_{q(x)}[\nabla]$ be the $q(x)$-weighted curvature--Levi functional, and let $\Omega_0 \colon R \to\allowbreak{} \mathrm{End}_{\mathbf{C}}(A)$ be the $G_{q(x)}$-invariant vacuum functional on the direct-limit algebra $\mathcal{A}_\infty =\allowbreak{} \varinjlim \mathrm{End}_{\mathbf{C}}(A_n)$. The continuum target-operator conjecture posits:}
 
 \begin{enumerate}
@@ -2248,7 +2248,7 @@ Navier--Stokes ($q$-model) & Fixed enstrophy rate (no $\delta$) & $\asymp \varep
 \begin{conjecture}[{Speculative $q$-deformed Rédei triple symbol from continued-fraction links}]
   \label{conj:q-redei-triple-symbol}
   \blockannot[drafted]{conj:q-redei-triple-symbol}{}{speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.md}
-  \uses{quantum-observable-universe:prop:stern-brocot-lawvere-cuts}
+  \uses{meqou-annexes:prop:stern-brocot-lawvere-cuts}
 For coprime integers $p_1, p_2 \ge 2$, the continued fraction of $p_2/p_1$ is a word in the Stern–Brocot generators of the Stern–Brocot Lawvere-cut proposition; closing the associated rational tangle gives the two-bridge link $b(p_2, p_1)$, whose double branched cover is the lens space $L(p_2, p_1)$. The tridiagonal matrix of partial quotients has determinant $\pm p_2$, its inverse gives the linking form $\pm p_1^{\pm 1}/p_2$ of $L(p_2, p_1)$, and for odd primes this form determines the Legendre symbol $(p_1/p_2)$; exchanging $p_1$ and $p_2$ recovers quadratic reciprocity. All of this is classical.
 
 \textbf{Conjecture (speculative).} \emph{Let $D$ be a fixed diagram of a three-component link with three distinguished crossings, one between each pair of components. For distinct primes $p_1, p_2, p_3 \equiv 1 \pmod 4$ with $(p_i/p_j) = 1$ for all $i \ne j$, let $\Lambda(p_1, p_2, p_3)$ be $D$ with the three distinguished crossings replaced by the rational tangles of $p_2/p_1$, $p_3/p_2$ and $p_1/p_3$. Then there is such a $D$ for which every $\Lambda(p_1, p_2, p_3)$ is algebraically split and its Jones polynomial satisfies $V_{\Lambda}(i) = 2\,[p_1, p_2, p_3]$, and whose $q$-dependence away from $q = i$ refines the Rédei symbol.}
@@ -2269,7 +2269,7 @@ so the unlink gives $2$ and the Borromean rings give $-2$. With the dictionary o
 \begin{conjecture}[{Shell-averaged volume of two-bridge links with fixed numerator}]
   \label{conj:two-bridge-shell-volume}
   \blockannot[drafted]{conj:two-bridge-shell-volume}{}{speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.md}
-  \uses{quantum-observable-universe:prop:stern-brocot-lawvere-cuts}
+  \uses{meqou-annexes:prop:stern-brocot-lawvere-cuts}
 For coprime integers $1 \le q < N$ let $b(N, q)$ be the two-bridge link whose rational tangle has slope $N/q$, i.e. whose continued fraction $N/q = [a_1; a_2, \dots, a_n]$ is a word in the Stern–Brocot generators of the Stern–Brocot Lawvere-cut proposition. Write $\mathrm{Vol}(b(N,q))$ for the hyperbolic volume of its complement, set to $0$ when the complement is not hyperbolic, and define the \emph{shell average}
 \[
 \overline{\mathcal{V}}(N) \;=\; \frac{1}{N} \sum_{\substack{1 \le q < N \\ \gcd(q, N) = 1}} \mathrm{Vol}\bigl(b(N, q)\bigr).

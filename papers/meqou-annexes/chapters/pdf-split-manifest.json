@@ -1,0 +1,140 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 497,
+  "outputs": [
+    {
+      "slug": "appendix-knot-periodic-table",
+      "title": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
+      "pages": [
+        5,
+        21
+      ],
+      "path": "appendix-knot-periodic-table.pdf"
+    },
+    {
+      "slug": "appendix-mass-binding-algorithms",
+      "title": "Computational and Dual-Certificate Algorithms",
+      "pages": [
+        22,
+        28
+      ],
+      "path": "appendix-mass-binding-algorithms.pdf"
+    },
+    {
+      "slug": "appendix-standard-model",
+      "title": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "pages": [
+        29,
+        134
+      ],
+      "path": "appendix-standard-model.pdf"
+    },
+    {
+      "slug": "appendix-surreals",
+      "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
+      "pages": [
+        135,
+        218
+      ],
+      "path": "appendix-surreals.pdf"
+    },
+    {
+      "slug": "appendix-formalisation-notes",
+      "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
+      "pages": [
+        219,
+        228
+      ],
+      "path": "appendix-formalisation-notes.pdf"
+    },
+    {
+      "slug": "notation",
+      "title": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "pages": [
+        229,
+        249
+      ],
+      "path": "notation.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of monoidal, rigid, and enriched categorical notions",
+      "pages": [
+        250,
+        254
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "index-of-definitions",
+      "title": "Index of definitions, theorems, and per-volume notation indices",
+      "pages": [
+        255,
+        306
+      ],
+      "path": "index-of-definitions.pdf"
+    },
+    {
+      "slug": "appendix-classical-results",
+      "title": "Classical Results Used by Reference",
+      "pages": [
+        307,
+        307
+      ],
+      "path": "appendix-classical-results.pdf"
+    },
+    {
+      "slug": "appendix-knot-stokes-data",
+      "title": "The q-Series Stokes Data of 41 and 52",
+      "pages": [
+        308,
+        350
+      ],
+      "path": "appendix-knot-stokes-data.pdf"
+    },
+    {
+      "slug": "appendix-finite-duality",
+      "title": "Finite Duality over Ordered Rings",
+      "pages": [
+        351,
+        362
+      ],
+      "path": "appendix-finite-duality.pdf"
+    },
+    {
+      "slug": "appendix-transfer-matrices",
+      "title": "Transfer Matrices, Interaction Matrices and Pauli Witnesses",
+      "pages": [
+        363,
+        381
+      ],
+      "path": "appendix-transfer-matrices.pdf"
+    },
+    {
+      "slug": "appendix-closed-access-index",
+      "title": "Index of Closed-Access References",
+      "pages": [
+        382,
+        497
+      ],
+      "path": "appendix-closed-access-index.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          4
+        ]
+      ],
+      "bundled_chapters": [
+        "notation",
+        "glossary",
+        "index-of-definitions"
+      ]
+    }
+  ]
+}
