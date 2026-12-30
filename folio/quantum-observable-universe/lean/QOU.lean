@@ -4916,6 +4916,7 @@ import QOU.MassTheory.CouplerChartCancellation
 import QOU.MassTheory.CrossTermFixedPointCount
 import QOU.MassTheory.CrossTermOrderZeroComponentCount
 import QOU.MassTheory.CrossingCountAffine
+import QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge
 import QOU.MassTheory.DampingNonMonotoneWall
 import QOU.MassTheory.DeckRealityEquivariance
 import QOU.MassTheory.DeficitRecursionReduction
