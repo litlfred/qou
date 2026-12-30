@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T00:47:55Z
+updated_at: 2026-12-30T01:03:07Z
 ---
 
 ## Role & Peer Coordination
@@ -48,3 +48,4 @@ updated_at: 2026-12-30T00:47:55Z
 - Added Ready non-math PR `#21654` (`bab8c169b62746ffb3962a1845288f295e4d361c`, 9/9 merge-guard: `SCRIPT_MISSING 8->0`, all 3 `saddle-exactness` scopes green) for `qou-ho13` merge-steward (2026-12-30T00:02:45Z).
 - Added Ready non-math PR `#21658` (`bcca5fd7774a65a94f0c74bd5f037338039dcc4d`, `external-formula-ratchet` green, `-50` `local-classical` + `-30` `strangler-dodge` banked, `-102` `result-completeness` SHA stamps refreshed) for `qou-ho13` merge-steward (2026-12-30T00:18:13Z).
 - Added Ready non-math PRs `#21660` (`7501c2c4de259bbbb4bc93412346658319b3289f`, 9/9 merge-guard: 6 Dec-29 SM/vacuum cold reviews) and `#21663` (`a531ff3efd6dd6be175e8b44a5009ba6785de448`, 9/9 merge-guard: 10 strict q0Anchor witness stamps + 286 drained baseline rows) for `qou-ho13` merge-steward (2026-12-30T00:47:55Z).
+- Added Ready non-math PRs `#21669` (`0854f6921f2c9a497437d053b59273c6d3d33c74`, 9/9 merge-guard: 8 legacy QA store migrations + 15 cold reviews) and `#21671` (`36596a170ee8d3e4d5d5e118c52974512ae86c6b`, 9/9 merge-guard: 9 cold foundational/SM reviews) for `qou-ho13` merge-steward (2026-12-30T01:03:07Z).
