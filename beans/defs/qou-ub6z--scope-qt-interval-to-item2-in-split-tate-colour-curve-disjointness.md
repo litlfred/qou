@@ -2,7 +2,7 @@
 # qou-ub6z
 $schema: bean/1.0.0
 title: "Scope 0 < qT < 1 to Item 2 of split_tate_and_colour_curve_disjoint_from_negative_rational_j so Items 1 and 3 are non-vacuous over Z"
-status: todo
+status: in-progress
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -13,7 +13,7 @@ tags:
 targets:
   - "prop:split-tate-colour-curve-negative-j-disjointness"
 created_at: 2026-12-30T01:26:00Z
-updated_at: 2026-12-30T01:26:00Z
+updated_at: 2026-12-30T11:35:00Z
 ---
 
 ## Defect (surfaced during S2 Wave-5 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -24,3 +24,7 @@ updated_at: 2026-12-30T01:26:00Z
 ## Done when
 - [ ] `split_tate_and_colour_curve_disjoint_from_negative_rational_j` moves `∀ (qT : R), 0 < qT → qT < 1 → ∀ (M : Nat), ...` inside its second conjunct (and `∀ s : R` inside its third conjunct, checking any callers in the same file).
 - [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on `prop:split-tate-colour-curve-negative-j-disjointness`.
+
+## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21719` Opened)
+- Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
+- Opened Ready PR **[`#21719`](https://github.com/litlfred/qou/pull/21719)** (`Closes #21718`, branch `claude/ub5w-ub6z-scope-and-bundle-lean-2026-12-30` @ `3eb6c171c6d86ad3636768c823278b744e817dcc` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).

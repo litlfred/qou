@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T05:01:00Z
+updated_at: 2026-12-30T11:35:00Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -153,3 +153,11 @@ Ran all five repository bibliography/citation gates read-only on `origin/main` @
     4. **Context of `[881]` (`meqou-foundations/introduction/intro-model-and-measurement.md:6`) & `[807]` (`meqou-annexes/appendix-standard-model/heat-step-and-reflection-form-scope.md:3`):** missing `\cite{pdg2024}` on *"the Particle Data Group tables"* and un-cited attribution *"due to Nielsen and Hughes"* (Hughes 1980/1981; Nielsen 1981).
   - **Syntax note for `qou-au9r` Item 1 completeness:** In addition to the `4,706` LaTeX `\cite{...}` occurrences across `folio/meqou-*` and `folio/speculative-open-problems/`, there are **`237` lines** using Folio's Pandoc `[@key]` citation syntax (e.g. `oq-su2-haar-*.md`, `ihara-bass-formula.md`, `kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md`); schedule a dedicated `237`-line `[@key]` cold round-trip pass alongside the `\cite` slices.
   - **Defect bean filed:** **`qou-au8c`**.
+
+- **Sample 9 (`[900:1020]`, `120` occurrences: `QOU = 113`, `Speculations = 7`, `104` distinct keys; `[900] = 3218f47ced195c1d` .. `[1019] = 388594d53018f28d`; cumulative audited `1,020 / 4,706` = `21.7%`; Sample 10 continues at `[1020:1140]`):**
+  - **`118 / 120` (`98.3%`) sampled occurrences verified as supported** (including direct primary-source checks in `/Users/litlfred/space_cats/qou/library/` on `domagala-lewandowski-2004` `[901]`, `dolega-feray2014` `[905]`, `yekutieli2010` `[907]`, `gavrilik2001` §5 `[913]` confirming the $q$-Casimir difference $[Y/2]_q[Y/2+1]_q - [I]_q[I+1]_q$, `garoufalidis-gu-marino2023peacock` §1.4 & §3.1 `[914, 922]`, `sauloy2000` §§0.1–0.2 `[929]`, `arxiv-hep-th-9506138v1` `[937]`, `sniady2006asymptotics` §3.1 Prop. 3.4 `[963]`, `li2026-two-sphere` Thm. 1.0.8 `[997]`, and `feray-meliot2012` Thms. 1 & 2 `[1014]`).
+  - **`2 / 120` (`1.7%`) in-slice citation/scope defects + `4` `folio/references/*.json` metadata cleanups:**
+    1. `[909]` `folio/meqou-standard-model/gravity-spacetime/cr-structure-lorentzian-lift.md:12-32` & `FeffermanLorentzianHorizonEntropy.lean:23-24` (`\cite{fefferman1976,lee1986}`, `misattributed / CR-rank-1-Levi-eigenvalue-contradiction`) — asserts that a strictly pseudoconvex contact CR $3$-manifold $(M^3, H, J, \theta)$ has Levi form $L_\theta$ *"of principal eigenvalues $\ell_1, \ell_2 > 0$"* ($\det G_{\mathrm{Feff}} = -\ell_1 \ell_2$), whereas in dimension $2n+1=3$ ($n=1$, $\dim_{\mathbb{R}} H = 2$), $J$-invariance $G_\theta(JX, JY) = G_\theta(X, Y)$ forces a single repeated scalar eigenvalue $\ell_1 = \ell_2 = \ell > 0$ (directly contradicting Volume I `core-levi-form.md:46`: *"there is no pair of Levi eigenvalues and no Levi condition number in dimension $3$"*).
+    2. `[1011]` `folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4` (`\cite{thomas1927-tf}`, `narrow`, companion to `qou-au2c` Item 2 & `qou-au7c` Item 4) — cites `thomas1927-tf` alone on the three-term `TFSD` expression $B_e^{\mathrm{TFSD}}(Z)$, omitting Scott (1952), Schwinger (1980/1981), and Roberts (1968).
+    3. **4 bibliography JSON metadata cleanups:** `susskind-thorlacius1993.json` (`[927]`, missing `issued`), `feray-meliot2012.json` (`[1014]`, garbled mid-word splice `"on Young PDF library/arxiv-1001.2180v2/ ... diagrams"` in `note` + missing volume/pages), `andersen-hansen2006.json` (`[910, 995]`, missing volume/pages & `note` spacing), and `pachner1991.json` / `birman-lubotzky-mccarthy1983.json` / `bohr1913.json` (`[953, 908, 996]`, missing Crossref volume/pages/DOI).
+  - **Defect bean filed:** **`qou-au9c`**.

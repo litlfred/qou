@@ -8,7 +8,7 @@ priority: normal
 tags:
     - standard-model
 created_at: 2026-12-29T20:20:00Z
-updated_at: 2026-12-30T03:05:00Z
+updated_at: 2026-12-30T11:35:00Z
 parent: qou-x2v3
 ---
 
@@ -30,3 +30,7 @@ Not an open item: an axiom S3 for hadrons. The owner chose "Keep it in N26, not 
   1. `folio/quantum-observable-universe/lean/MathlibExt/NoetherAxioms.lean`: Constructively proves over `[CommRing R] [Nontrivial R]` (`0` `sorry`, `0` classical axioms) that degree $3$ forces $3$ letters under `N0 + N2` alone (`three_letters_of_degree_three` / graded derivation-quotient rank).
   2. `folio/quantum-observable-universe/lean/QOU/StandardModel/StandardModelComplete.lean`: Formalises the two-eigenvalue clause of `S0` (`HasTwoEigenvalues`) and `S2` (`nGen = 3`, `Axioms.three_generations_complete` bundling `3 * 16 = 48` constituents across three generations).
 - **Independent review of `prop:sm-pair-terms` & `prop:sm-constituents-complete`:** Cold 3-round-trip `proof-narrative-lean-equiv` review and 4-key `.attestations.json` signoff queued in Ready PR **[`litlfred/qou#21647`](https://github.com/litlfred/qou/pull/21647)** (`Closes #21646`, `466c0b0507a4`, `9/9 PASS`).
+
+## Pre-Approved Post-`#21701` Trigger (`2026-12-30T11:35Z` — Owner Card `A1` Tap #2)
+- Owner approved Card `A1` (`2026-12-30 ~11:28Z`) to open the staged post-`#21664` paper-prose & TypeScript wiring branch **`origin/claude/sm3f-post-split-paper-ts-wiring-2026-12-30`** (`be0b5a78fc8da010d071962c23a8a8e57bae6c22`, wiring `folio/meqou-standard-model/standard-model/standard-model.{md,ts}` and `letters-of-degree-three.{md,ts,-proof.md,.attestations.json}`) as a Ready PR **immediately after Ready PR `#21701` (`1717082e6f87`) merges onto `main`**.
+- **Action on `#21701` merge:** Rebase `claude/sm3f-post-split-paper-ts-wiring-2026-12-30` onto post-`#21701` `origin/main` so the patch-identical `#21701` Lean cherry-pick drops cleanly (`0` duplicate Lean diff), verify `kg-update-check.sh --check` + `result-completeness-ratchet.py --check`, open Ready PR (`ready-to-merge`), and verify `merge-guard.ts` `9/9 PASS`.

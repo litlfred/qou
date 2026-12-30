@@ -2,7 +2,7 @@
 # qou-rlct
 $schema: bean/1.0.0
 title: "Repair stale/dangling corpus lean.refs (8 sidecar-only Tier-d refs, conj:p-vs-np-qou, poisoned/2-key QA hashes)"
-status: todo
+status: in-progress
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -16,7 +16,7 @@ targets:
   - "prop:mobius-energy"
   - "prop:quantum-peter-weyl"
 created_at: 2026-12-30T02:05:00Z
-updated_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-30T11:35:00Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` audit on `origin/main @ 6e5cfaac6633`; sequence after `#21664` and `qou-f4ej`)
@@ -51,3 +51,8 @@ Even after `resolveCanonicalFormal` (`qou-f4ej`), `qou-2b8w` (`SL2ClebschGordan`
 ## Done when
 - [ ] Sequenced after `#21664` (5-volume `folio/` split) and `qou-f4ej`: `conj:p-vs-np-qou`, the 8 Tier-`(d)` sidecar-vs-library refs, and the 5 `speculative-open-problems` namespace prefixes are reconciled.
 - [ ] `prop:mobius-energy`, `prop:quantum-peter-weyl`, `thm:two-component-seifert-orbital-and-spin-stats`, and the 138 2-key/0-key attestation blocks carry fresh 4-key (`md, ts, lean, lean_statement`) hashes against their true target declarations.
+
+## Progress (`2026-12-30T11:35Z` — Owner Card `A2` Approved, Ready PR `#21721` Opened + Post-`#21658` Follow-Up Pre-Approved)
+- Owner approved Card `A2` (`2026-12-30 ~11:28Z`, Options 1 & 2).
+- **Option 1 (Opened Now):** Ready PR **[`#21721`](https://github.com/litlfred/qou/pull/21721)** (`Refs #21720` / `Closes #21720` for `qou-lk0b`, branch `claude/lk0b-rlct-repair-stale-lean-refs-2026-12-30` @ `0d1eac0e1edc8854efb280e61099b35e2f77a3a4` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`), repairing `prop:q-ilp-crystal-limit` (`qou-lk0b`), all 6 disjoint Tier-`(a)`/`(b)`/`(c)` stale `lean.ref` propositions, and 4 Tier-`(d)` sidecar-only propositions.
+- **Option 2 (Pre-Approved Post-`#21658` Trigger):** Immediately after overlapping PR **`#21658`** merges onto `main`, open the pre-approved follow-up Ready PR promoting the remaining 2 Tier-`(d)` sidecar-only propositions (`two-component-seifert-orbital-and-spin-stats` and `qbeta-convention-d-bar-parity`) into `folio/quantum-observable-universe/lean/` library modules and updating their `.ts` `lean.ref` fields.

@@ -2,7 +2,7 @@
 # qou-066y
 $schema: bean/1.0.0
 title: "Bundle Item 1 and restore 20*q <= 23 domain on Item 3 in prop:proton-identity-second-mass-functional"
-status: todo
+status: in-progress
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -13,7 +13,7 @@ tags:
 targets:
   - "prop:proton-identity-second-mass-functional"
 created_at: 2026-12-30T02:05:00Z
-updated_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-30T11:35:00Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)
@@ -30,3 +30,7 @@ updated_at: 2026-12-30T02:05:00Z
 ## Done when
 - [ ] `ProtonSecondFunctional.lean` exposes a sorry-free bundled theorem covering all three items with `(hq21 : 20 * q ≤ 21)` scoped to Item 2 and `(hq23 : 20 * q ≤ 23)` on Item 3 (`twelve_tower_sized`), and `proton-identity-second-mass-functional.ts` points `lean.ref` to it.
 - [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on `prop:proton-identity-second-mass-functional`.
+
+## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21715` Opened)
+- Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
+- Opened Ready PR **[`#21715`](https://github.com/litlfred/qou/pull/21715)** (`Closes #21714`, branch `claude/bundle-wave4-omitted-conjuncts-2026-12-30` @ `a3c1d6d4db36b313a2eb09fffe60e759b0594d78` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
