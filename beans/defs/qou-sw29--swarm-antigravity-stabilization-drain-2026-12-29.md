@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T12:02:41Z
+updated_at: 2026-12-30T12:17:41Z
 ---
 
 ## Role & Peer Coordination
@@ -79,3 +79,4 @@ updated_at: 2026-12-30T12:02:41Z
 
 - **Heartbeat & Merge-Steward Takeover (2026-12-30T11:39:44Z):** Owner appointed `qou-sw29` (`session_92bff8c9777d458aa3808dd5bf5cc0f3`) active Merge Manager (`merge-steward`) + Swarm Coordinator. Queue audited: `60` `ready-to-merge` PRs (`29/29` verified `9/9 PASS` `CLEAN` swarm stabilization PRs `#21645..#21723` + `31` peer `ready-to-merge` PRs). `9/9` workers active; awaiting owner merge-window tap.
 - **Heartbeat (2026-12-30T12:02:41Z):** Active `merge-steward` (`+12h` grant `11:44Z-23:44Z`, recorded in Ready PR `#21731`). `qou-fb5o` Ready PR `#21727` + CSL-JSON Batch 2 `#21730` opened (`9/9 PASS`). Train 1 (`task-32560`) executing `#21707` non-fast strangler check before landing 9-PR Train 1. `26` dirty peer PRs triaged (`4` M1, `4` M2, `18` S incl. 10 superseded by `#21501`); `9/9` siblings active.
+- **Heartbeat (2026-12-30T12:17:41Z):** Train 1A (`task-32635`, 8 post-#21664 PRs) in gated strangler/preflight check. Ready PRs `#21734` (`S8`, 16 post-split scripts) & `#21738` (`S6`, Batch-4 15 cold reviews) opened (`9/9 PASS`). `S5` fixing `site-step.sh:352` + scorecard template post-`#21664` publish blockers. `S9` closed `#21627`, posted 19 Bucket-S `needs-repin` notes, promoted `#21651/#21656`, and audited 23 unlabelled PRs (`0` new peer Ready PRs).
