@@ -6772,6 +6772,7 @@ import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
+import QOU.StandardModel.PhotonTwistedKoszulGammaWBoxAndSpinJBarParityBridge
 import QOU.StandardModel.PhotonWaveTangent
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
