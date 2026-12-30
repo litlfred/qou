@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Order.Monoid.WithTop
 import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Order.Ring.Defs
@@ -519,7 +518,10 @@ structure MarkovTrace3Data (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebr
     extends Hecke3Data R A where
   z : R
   hz : (q ^ 2 + 1) * z = q ^ 3
-  τ : A →ₗ[R] R
+  τ : A → R
+  τ_add : ∀ x y : A, τ (x + y) = τ x + τ y
+  τ_sub : ∀ x y : A, τ (x - y) = τ x - τ y
+  τ_smul : ∀ (r : R) (x : A), τ (r • x) = r * τ x
   τ_one : τ 1 = 1
   τ_T1 : τ T1 = z
   τ_T2 : τ T2 = z
@@ -534,7 +536,7 @@ over every `[CommRing R]` (cleared by `(q² + 1)²`). -/
 theorem trace_E111_vanishes (M : MarkovTrace3Data R A) :
     (M.q ^ 2 + 1) ^ 2 * M.τ M.E111 = 0 := by
   unfold Hecke3Data.E111
-  simp only [map_sub, map_add, map_smul, smul_eq_mul,
+  simp only [M.τ_sub, M.τ_add, M.τ_smul,
     M.τ_one, M.τ_T1, M.τ_T2, M.τ_T12, M.τ_T21, M.τ_T121]
   have hz2 : (M.q ^ 2 + 1) ^ 2 * M.z ^ 2 = M.q ^ 6 := by
     calc (M.q ^ 2 + 1) ^ 2 * M.z ^ 2 = ((M.q ^ 2 + 1) * M.z) ^ 2 := by ring
@@ -591,7 +593,7 @@ theorem trace_X_pow (M : MarkovTrace3Data R A) :
   have h2 : (M.q ^ 2 + 1) ^ 2 * M.τ (M.X ^ 2) =
       M.q ^ (2 * 2 + 4) + M.q ^ (2 * 2) + c3 R 2 * M.q ^ 2 := by
     rw [M.toHecke3Data.X_sq_eq]
-    simp only [map_add, map_smul, smul_eq_mul, M.τ_T121, M.τ_T21, c3]
+    simp only [M.τ_add, M.τ_smul, M.τ_T121, M.τ_T21, c3]
     norm_num
     linear_combination
       ((M.q - M.u) ^ 2 + 1) * hz2 +
@@ -610,7 +612,7 @@ theorem trace_X_pow (M : MarkovTrace3Data R A) :
       have ihm2 := ih (m + 2) (by omega)
       have hrec := congrArg (fun a => (M.q ^ 2 + 1) ^ 2 * M.τ a)
         (M.toHecke3Data.X_pow_recurrence m)
-      simp only [map_add, map_smul, smul_eq_mul] at hrec
+      simp only [M.τ_add, M.τ_smul] at hrec
       have he0 : (M.q ^ 2 + 1) ^ 2 * (((M.u ^ 3 - M.u) * M.u ^ (2 * m)) * M.τ M.E111) = 0 := by
         calc (M.q ^ 2 + 1) ^ 2 * (((M.u ^ 3 - M.u) * M.u ^ (2 * m)) * M.τ M.E111)
             = ((M.u ^ 3 - M.u) * M.u ^ (2 * m)) * ((M.q ^ 2 + 1) ^ 2 * M.τ M.E111) := by ring
@@ -644,7 +646,7 @@ theorem trace_X_pow (M : MarkovTrace3Data R A) :
 theorem trace_T1_sq (M : MarkovTrace3Data R A) :
     (M.q ^ 2 + 1) * M.τ (M.T1 ^ 2) = M.q ^ 4 + 1 := by
   rw [show M.T1 ^ 2 = M.T1 * M.T1 from pow_two M.T1, M.T1_sq,
-    map_add, map_smul, smul_eq_mul, M.τ_T1, M.τ_one]
+    M.τ_add, M.τ_smul, M.τ_T1, M.τ_one]
   linear_combination (M.q - M.u) * M.hz - M.q ^ 2 * M.qu
 
 /-- Exact 2-strand fourth-power trace `q² * (q² + 1) * (τ(T₁⁴) + 1) = (q⁴ + 1)²`
@@ -668,7 +670,7 @@ theorem trace_T1_pow_four (M : MarkovTrace3Data R A) :
             have hp3 : (M.q - M.u) ^ 2 * (M.q - M.u) = (M.q - M.u) ^ 3 := by ring
             rw [hp3]
             abel
-  rw [hT4, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, M.τ_T1, M.τ_one]
+  rw [hT4, M.τ_add, M.τ_smul, M.τ_smul, M.τ_T1, M.τ_one]
   linear_combination
     (M.q ^ 2 * ((M.q - M.u) ^ 3 + 2 * (M.q - M.u))) * M.hz +
     (1 + M.q * M.u - 2 * M.q ^ 2 - M.q ^ 4 - M.q ^ 4 * M.u ^ 2 +
