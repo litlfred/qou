@@ -27,6 +27,8 @@ export default chapter({
         "qou-axioms-notes",
         "fundamental-strand-degree",
         "fundamental-strand-degree-proof",
+        "letters-of-degree-three",
+        "letters-of-degree-three-proof",
         "fundamental-strand-degree-scope",
         "volume-form-stationary",
         "volume-form-stationary-proof",

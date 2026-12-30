@@ -38,7 +38,7 @@ export default chapter({
     section({
       title: "What follows, and other forces",
       label: "sec:sm-fc-assumptions",
-      blocks: ["sm-axioms-account", "sm-fc-other-forces"],
+      blocks: ["sm-three-generations-complete", "sm-three-generations-complete-proof", "sm-axioms-account", "sm-fc-other-forces"],
     }),
     section({
       title: "Beyond the Standard Model",
