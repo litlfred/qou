@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-30T03:54:00Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qou-5vkl
 ---
 
@@ -117,3 +117,19 @@ Audited all `156` open direct and indirect descendants of `qou-5vkl` against liv
   5. `qou-hksc` (`critical` session epic) — `2026-11-23` session container with `8 / 8` direct children `completed`, ongoing topical epics re-homed to milestones (`2026-12-03`), `0` `folio/` refs.
 - Verified genuinely partial / open-PR descendants kept open: `qou-vstf` (`cat-harness-tools#2756` open), `qou-ghum` (`cat-harness-tools#2750` & `folio-assistant-sci#373` open), `qou-spr1` (`cat-harness#1518` open), `qou-nr6r` (`cat-harness#1519` open), `qou-feso` (`P2/P5/Q2/Q4` open after `sci#360` & `core#1017`), `qou-mh27` (`7 / 30` PRs still open), `qou-m8zb` (`#21690` open), `qou-en18` (`#21703` open, reparented to `qou-tcvs`), `qou-2b8w` (`#21707` open), `qou-sm3f` (`#21701` open), `qou-w3yy` (`check-bean-parents.ts` now `0` violations; waiting only on `#21688` merge for `check-beans.sh`).
 - Accounted for `100%` (`8 / 8`) of non-(#21658 + #21669) `result-completeness` `NEW` blocks under `qou-5vkl`: `qou-fw9n`, `qou-hfb3`, `qou-otpr`, `qou-2b8w` (`#21707`), `qou-fb5o` (`BarEvenVertexConjugateMass.lean` pure-Lean package), and `qou-ksa9` (`3` verified-equivalent `agreement:stale` blocks).
+
+## 2026-12-30T11:55Z — Round 3 Post-#21664 Verified Status-Lag Closures (Worker S7, `qou-sw29`)
+Re-audited `qou-5vkl` descendants and store-wide high-priority / merge-handoff candidates against post-`#21664` `origin/main` (`1416b836a58edb38e00fac849ad1028ba4913e71`), GitHub PR/Issue states, live baselines, and Rule §13a (`0` open `conj:` `tracking:` or Lean conjecture-class references):
+- Closed **6** additional 100%-verified-landed status-lag beans (`24` total across Batches 1–3 + Round 3, clearing `1` stale `critical` task and `1` stale `high` epic blocking `qou-xip2`):
+  1. `qou-da6d` (`critical` task, parent `qou-ncxf`) — `4 / 4` children `completed`, `1,099 / 1,099` blocks swept through Pass 56, and all Ranks 1–6 + tidy PRs merged on `origin/main` through `#21624` (`aa6860268017`), `#21643` (`4728ad9a8394`), and `#21649` (`cd6a176610f8`, *"Ranked list fully drained"*).
+  2. `qou-1scg` (`high` epic, parent `qou-10v9`, `blocking: [qou-xip2]`) — `13 / 13` child beans (`qou-y7ek` `#9864` through `qou-w1u2`, incl. `qou-q0rf` `#9293`, `qou-sogb` `#10062`, `qou-j540` `#8048`, `qou-5c64` `#10145`) `completed`, `0` open YAML children, `0` `folio/` refs.
+  3. `qou-dwya` (`normal` task, parent `qou-uisz`) — PR `#21173` merged (`5793ff10b3b1`, `MathlibExt/ColouredBraidRetract.lean`, `HeckeTemperleyLieb/ColouredHeckeTrace.lean`, `folio/meqou-standard-model/mass-theory/embedding-independence.{ts,md}`).
+  4. `qou-sbgk` (`normal` task, parent `qou-10v9`) — PR `#20448` merged (`3852f24e4c2a`, `PureBraidFlavourFirstOrder.lean`, `WeakVertexCellRange.lean`, `WeakVertexElectronTraces.lean`, `RESULTS-electron-words.md`).
+  5. `qou-w14g` (`normal` bug, parent `qou-d4kh`) — PR `#21208` merged (`788d70f22b34`, `folio/meqou-foundations/quantum-universes/quantum-universe-su2.ts`).
+  6. `qou-kzjb` (`normal` task, parent `qou-o9ge`) — PR `#18138` merged (`5844ef16e294`, `HAdicDrinfeld/ConjugacyAllLevels.lean`, `BMWFormalConjugacy.lean`), discharging the split Drinfeld–Kohno / Jimbo braid-conjugacy target.
+- Verified genuinely partial / blocked items kept open (including 1 false-closure trap disarmed):
+  - `qcz15` (**false-close trap disarmed**): its `2026-12-27` note said *"litlfred/qou#20684 is open ... Close this bean when it merges"*, and `#20684` merged (`2231ac0249ca`), but `#20684` only converted `conj:collatz-contact-boundary` to a remark (bookkeeping) while `qcz15`'s core `Done when` ($H_n(q)$ lift + zero-instance `MarkovTraceConvergence` in `collatz_three_forms.lean`) remains open under Rule §13a — recorded guard note on `qcz15`.
+  - `qou-mvsp`: `#21664` merged (`1416b836a58`), but `cat-harness-tools#2777` repin (2 simulator refs + qualified refterms), per-paper site/PDF build, Vol 1/2 intros, and README links remain open.
+  - `qou-w3yy`: `check-bean-parents.ts` at `0` violations and `0` real bean warnings in `check-beans.sh`; awaiting open PR `#21688` (`beans/defs/README.md` skip).
+  - `qou-vstf`: post-`#21664` census recorded (`862 / 872` `fail` verdicts stale, `24` refreshed in open PRs `#21658..#21723`); awaiting upstream `cat-harness-tools#2756`.
+  - `qou-tnz5` (`43` Drinfeld/KZ/Kohno modules / `286` debt still in `transcendental-per-theorem-baseline.json`) and `qou-9f1c` (Issues `#8010` & `#9104` still open under `qou-rlqb`).

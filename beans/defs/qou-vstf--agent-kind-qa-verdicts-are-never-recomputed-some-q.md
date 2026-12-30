@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-27T17:20:00Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qou-5vkl
 ---
 
@@ -218,3 +218,47 @@ Read at the platform pin on disk. Detection is already there for every reviewer 
 
 ## 2026-12-27T17:40Z (thread "Link drafts board from banner and navbar")
 The cat-harness-tools write is in PR https://github.com/litlfred/cat-harness-tools/pull/2756 (handed to the merge thread). qa-sweep now adds `needs_agent: true` to the latest agent entry when it is a non-fresh fail or warn, and keeps the verdict. The schema change (TS, zod, JSON, Python) is additive. Close this bean once 2756 merges and a sweep has run on qou.
+
+## 2026-12-30T11:55Z — Post-#21664 5-Volume Live Attestation Census & Open-PR Cross-Reference (Worker S7, `qou-sw29`)
+
+Measured live on post-`#21664` `origin/main` (`1416b836a58edb38e00fac849ad1028ba4913e71`) across `test/attestations/block-qa/folio/{meqou-foundations,meqou-geometry-and-mass,meqou-standard-model,meqou-empirics,meqou-annexes,speculative-open-problems}` using `folio-assistant-sci/pipeline/lean-formal-ref.ts` + `LEAN_PACKAGES` (`formal_ref_configured: true`, `2,093` Lean-resolved blocks) and `cat-harness-tools/pipeline/qa-utils.ts` (`entryIsFresh` over `freshnessKeys(def) = depends_on ∪ also_invalidated_by` with `lean_statement` signature hashing):
+
+### 1. Store Inventory & Post-Move Orphaned Attestation Files
+- **Total `.attestations.json` stores across the 6 active paper folders:** **`4,717`** = **`4,582` live blocks** + **`135` orphaned stores** whose `.md` and `.ts` no longer exist at that block root (`3` `meqou-foundations`, `12` `meqou-geometry-and-mass`, `85` `meqou-standard-model`, `21` `meqou-empirics`, `10` `meqou-annexes`, `4` `speculative-open-problems`).
+- **Legacy pre-split directory (`test/attestations/block-qa/folio/quantum-observable-universe/`):** **`6` additional orphaned stores** (`3` under `q-geometric-langlands/*` — retired in open Ready PR `#21709` — and `3` under `appendix-qvalues/{proton-mass-substrate-identity,qbeta-ck-truncation-canonical,qvalue-derivation-chain}.attestations.json`).
+
+### 2. Per-Paper Breakdown of Latest `agent`-Kind Verdicts Across `4,582` Live Blocks
+Total latest `agent`-kind verdicts: **`92,338`** (`90,098` `pass`, `872` `fail`, `508` `warn`, `859` `n/a`, `1` `advisory`).
+
+| Paper | Att Stores | Live Blocks | Orphan Stores | `pass` Total | `pass` No `field_hash` | `pass` Stale `.md` | `pass` Stale `.lean` (eff / raw) | `pass` Quote Absent `.md` | `fail` Total | `fail` No `field_hash` | `fail` Stale `.md` | `fail` Stale `.lean` (eff / raw) | `fail` Platform Stale / Fresh | `fail` Quote Absent `.md` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `meqou-foundations` | 1,012 | 1,009 | 3 | 21,180 | 11,369 | 8,877 | 6,202 / 1,619 | 604 | 99 | 0 | 95 | 17 / 20 | 96 / 3 | 51 |
+| `meqou-geometry-and-mass` | 872 | 860 | 12 | 16,767 | 8,672 | 7,342 | 4,628 / 925 | 437 | 88 | 0 | 87 | 12 / 16 | 88 / 0 | 32 |
+| `meqou-standard-model` | 1,892 | 1,807 | 85 | 37,072 | 19,563 | 16,035 | 11,419 / 2,607 | 1,200 | 505 | 3 | 490 | 31 / 60 | 499 / 6 | 206 |
+| `meqou-empirics` | 435 | 414 | 21 | 8,164 | 3,831 | 3,724 | 880 / 187 | 188 | 101 | 0 | 95 | 5 / 4 | 100 / 1 | 32 |
+| `meqou-annexes` | 443 | 433 | 10 | 5,383 | 2,358 | 2,649 | 964 / 147 | 91 | 28 | 0 | 28 | 3 / 3 | 28 / 0 | 11 |
+| `speculative-open-problems` | 63 | 59 | 4 | 1,532 | 939 | 578 | 453 / 74 | 44 | 51 | 0 | 51 | 0 / 0 | 51 / 0 | 28 |
+| **Total** | **4,717** | **4,582** | **135** | **90,098** | **46,732** | **39,205** | **24,546 / 5,559** | **2,564** | **872** | **3** | **846** | **68 / 103** | **862 / 10** | **360** |
+
+Key findings:
+- **98.9% (`862 / 872`) of live agent `fail` verdicts (and `507 / 508` `warn` verdicts) are platform-stale under `entryIsFresh`**; only **`10`** agent `fail` verdicts across all 6 papers are fresh against current `.md`/`.lean` hashes (`3` `proof-narrative-lean-equiv`, `1` each on `proof-no-false-premise`, `proof-statement-integrity`, `proof-substantive`, `trap-nonspeakable`, `trap-superlative`, `trap-thesis-restatement`, `trap-triples`).
+- **`.ts`-only `#21664` split churn vs platform `freshnessKeys`:** `2,051` `pass` and `14` `fail` entries have `fh.ts != current.ts` with unchanged `.md` and `.lean`; platform `entryIsFresh` properly keeps `md`-only criteria fresh on `.ts`-only edits (whereas `scripts/qa-stale-agent-verdicts.py` checks `ts` indiscriminately and misses library `lean.ref`s).
+- **Missing `field_hash` entirely:** `46,732` legacy `pass` verdicts (`da-*`, `voice-branch-jargon`, `milnor-*`, `proof-rater-*`), `169` `warn` verdicts, and exactly **`3` `fail` verdicts** — all three on `proof-no-false-premise`: `folio/meqou-standard-model/mass-habiro-plancherel/jet-filtration-binding-extensive`, `folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula`, and `folio/meqou-standard-model/mass-theory/three-calibration-inputs`.
+- **Quoted snippets absent from live `.md` (staleness triage signal per `2026-09-05` ruling above — `0` confirmed fabricated quotes):** `360` `fail` (`355` with stale/missing `field_hash.md`, `5` fresh-`md` reviewer commentary; `423` when double-quoted runs are included) and `2,564` `pass` (`3,164` with double quotes). By `fail` criterion: `trap-superlative` (`133`), `trap-nonspeakable` (`55`), `trap-thesis-restatement` (`52`), `trap-closing-aphorism` (`42`), `trap-meta-commentary` (`17`), `proof-narrative-lean-equiv` (`15`), `trap-em-dash` (`13`), `trap-negation-contrast` (`12`), `trap-triples` (`7`), `proof-substantive` (`5`), `trap-rhetorical-pivot` (`4`), `expo-milnor-clarity` (`3`), `proof-statement-integrity` (`1`), `wall-side-proof` (`1`).
+
+### 3. Cross-Reference Against Open PRs (`#21645..#21725`)
+- **Upstream blocker `litlfred/cat-harness-tools#2756` (`qa-sweep: mark a stale agent fail/warn as needs_agent`):** Still `state: "open"`, `merged: false` (`qou` `index.lock.json` currently pins `cat-harness-tools` @ `02dbc5a5580b`). Keeping `qou-vstf` `in-progress` per the `2026-12-27T17:40Z` close gate.
+- **In-flight `litlfred/qou` Ready PRs touching `.attestations.json` (`13` open PRs):**
+  - `#21658` (`96` stores / `95` live blocks): refreshes **`8`** stale `fail` and **`618`** stale `pass` verdicts;
+  - `#21669` (`25` stores / `24` live blocks): refreshes **`9`** stale `fail` and **`354`** stale `pass` verdicts;
+  - `#21678` (`23` stores / `10` live blocks): refreshes **`1`** stale `fail` and **`112`** stale `pass` verdicts;
+  - `#21688` (`23` stores / `16` live blocks): refreshes **`1`** stale `fail` and **`81`** stale `pass` verdicts;
+  - `#21709` (`8` stores / `5` live blocks): retires **`3 / 6`** legacy `quantum-observable-universe/q-geometric-langlands/*` orphan stores and refreshes **`3`** stale `fail` + **`66`** stale `pass` verdicts;
+  - `#21715` (`6` stores): **`44`** stale `pass`; `#21717` (`11` stores): **`2`** stale `fail` + **`44`** stale `pass`; `#21721` (`7` stores): **`3`** stale `fail` + **`123`** stale `pass`; `#21723` (`1` store): **`2`** stale `fail` + **`38`** stale `pass`; `#21647/#21660/#21671/#21680/#21684/#21719` (`53` stores): `4` stale `pass` + fresh cold reviews.
+  - **Deduplicated union refreshed by open Ready PRs:** **`24 / 862`** stale `fail` verdicts, **`1,233 / 87,778`** stale `pass` verdicts, and **`3 / 141`** orphan stores — leaving **`838` genuinely remaining stale `fail` verdicts** and **`138` unretired orphan `.attestations.json` files**.
+
+### 4. Actionable Drain Batches
+1. **Batch 1 (Merge `cat-harness-tools#2756` + repin + `qa-sweep`):** Merge `litlfred/cat-harness-tools#2756`, repin `index.lock.json`, and run `qa-sweep` across the 5 `meqou-*` papers + `speculative-open-problems` to stamp `needs_agent: true` on all `838` remaining stale `fail` and `507` stale `warn` verdicts (satisfying `qou-vstf`'s mechanism gate).
+2. **Batch 2 (Orphaned `.attestations.json` retirement — `138` files):** Remove the `135` blockless `.attestations.json` stores across `meqou-*` + `speculative-open-problems` and the `3` remaining `quantum-observable-universe/appendix-qvalues/*.attestations.json` stores (after `#21709` removes `q-geometric-langlands/*`).
+3. **Batch 3 (Stale `trap-*` / exposition `fail` re-adjudication — `715` stale `fail`s incl. `338` quote-absent):** Cold-review drained `trap-superlative` (`301`), `trap-nonspeakable` (`117`), `trap-thesis-restatement` (`98`), `trap-closing-aphorism` (`64`), `trap-em-dash` (`37`), `trap-meta-commentary` (`33`), `trap-negation-contrast` (`29`), `trap-triples` (`20`), `trap-rhetorical-pivot` (`9`), `expo-milnor-clarity` (`5`), `voice-statement-no-interpretation` (`2`).
+4. **Batch 4 (Stale `proof-*` & missing-`field_hash` `fail` re-adjudication — `131` stale `fail`s):** Cold-review the remaining stale `proof-narrative-lean-equiv` (`86` gross, `~65` net of open PRs), `wall-side-proof` (`17`), `proof-statement-integrity` (`14`), `proof-substantive` (`12`), and the `3` missing-`field_hash` `proof-no-false-premise` fails (`jet-filtration-binding-extensive`, `magic-A-binding-formula`, `three-calibration-inputs`).

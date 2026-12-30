@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:10:00Z
-updated_at: 2026-12-27T12:26:08Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qcz14
 ---
 
@@ -100,3 +100,6 @@ Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" amon
 
 ## 2026-12-27 12:26Z
 litlfred/qou#20684 is open with the merge manager. Close this bean when it merges.
+
+## 2026-12-30T11:55Z — Status-Lag Triage Guard (`qou-y48h` Round 3, Worker S7 `qou-sw29`)
+PR `#20684` merged onto `origin/main` at `2231ac0249caa11e032d52575f6cec8978d18a32` (*"Turn the refuted q-Collatz contact threshold into a remark"*), resolving the **Bookkeeping** item (`conj:collatz-contact-boundary`) above. Contrary to the `2026-12-27 12:26Z` one-liner, **do NOT close `qcz15` yet**: this bean's **Done when** (defining a compatible $H_n(q)$ lift and proving/refuting iterated Markov-trace convergence, i.e. zero-instance `MarkovTraceConvergence` in `collatz_three_forms.lean`) remains genuinely open under Rule §13a. Keeping `status: todo`.

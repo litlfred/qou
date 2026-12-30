@@ -1,11 +1,11 @@
 ---
 # qou-sbgk
 title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-27T04:52:04Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qou-10v9
 ---
 
@@ -68,3 +68,6 @@ Claimed by 'Derive shell closures and magic numbers': Lean for R(1) = 3/4 for bo
 
 ## 2026-12-27 04:52Z
 The owner approved it. litlfred/qou#20448 is with the merge manager; close this bean when it merges.
+
+## 2026-12-30T11:55Z — Status-Lag Closure (`qou-y48h` Round 3, Worker S7 `qou-sw29`)
+Verified PR `#20448` merged onto `origin/main` at `3852f24e4c2a195ff083c00a2cd065f81a952202` (`QOU/MassTheory/PureBraidFlavourFirstOrder.lean`, `QOU/Nuclear/WeakVertexCellRange.lean`, `QOU/Nuclear/WeakVertexCountingBound.lean`, `QOU/Nuclear/WeakVertexElectronTraces.lean`, `computations/probes/neutron_weak_vertex/RESULTS-electron-words.md`) with `0` Rule §13a conjecture references, fulfilling the `2026-12-27 04:52Z` close condition. Flipping `in-progress -> completed`.

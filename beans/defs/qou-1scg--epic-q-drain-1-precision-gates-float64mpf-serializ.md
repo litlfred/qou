@@ -2,13 +2,13 @@
 # qou-1scg
 $schema: bean/1.0.0
 title: 'EPIC [Q-Drain-1]: Precision Gates, Float64/mpf Serialization & Witness Provenance Hygiene'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:45Z
-updated_at: 2026-12-22T09:31:14Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qou-10v9
 blocking:
     - qou-xip2
@@ -53,3 +53,6 @@ Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old p
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-10v9.
+
+## 2026-12-30T11:55Z — Status-Lag Closure (`qou-y48h` Round 3, Worker S7 `qou-sw29`)
+Verified against `origin/main` (`1416b836a58`) and `origin/cat/cat-harness/beans`: all `13 / 13` child beans (`qou-y7ek` `#9864`, `qou-f64g`, `qou-ke35`, `qou-lz8f`, `qou-qrsp`, `qou-w3dm`, `qou-q0rf` `#9293`, `qou-sogb` `#10062`, `qou-j540` `#8048`, `qou-5c64` `#10145`, `qou-brkp`, `qou-jdrx`, `qou-w1u2`) are `completed`, `0` open YAML children remain, and `0` `folio/` / Rule-13a conjecture references cite `qou-1scg`. Flipping `in-progress -> completed`.
