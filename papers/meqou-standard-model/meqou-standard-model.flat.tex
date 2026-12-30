@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/cb9556410d7bcc59da8f19ea13703f97448f7db3}{\texttt{cb9556410}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/326636c573eebbfad692e78e22e5bd193a49d450}{\texttt{326636c57}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/cb9556410d7bcc59da8f19ea13703f97448f7db3}{\texttt{cb9556410}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/326636c573eebbfad692e78e22e5bd193a49d450}{\texttt{326636c57}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1787,7 +1787,7 @@ No step uses an inequality, a limit or a measured value; division is by the unit
 
 \begin{proposition}[{The cone-sum Bloch mass satisfies the pre-archimedean lepton relation}]
   \label{prop:muon-cone-bloch-mass}
-  \blockannot[stubbed]{prop:muon-cone-bloch-mass}{QOU.MassTheory.MuonRelation.coneBlochMass_relation}{meqou-standard-model/particles-defined/muon-cone-bloch-mass.md}
+  \blockannot[stubbed]{prop:muon-cone-bloch-mass}{QOU.MassTheory.MuonRelation.muon_cone_bloch_mass}{meqou-standard-model/particles-defined/muon-cone-bloch-mass.md}
   \uses{prop:muon-lepton-relation-pre-archimedean, rem:vol41-from-connector}
 Let $R$ be a commutative ring and let $R[[p]]$ be the formal power series in one variable $p$, which stands for $q^{-1}$. The \textbf{cone sum} is
 \[
@@ -1811,7 +1811,7 @@ The limit that turns the cone sum into $\hbar_q^{-2}$ is taken in powers of $q^{
 
 \begin{proof}[{Proof that the cone-sum Bloch mass satisfies the pre-archimedean relation}]
   \label{prf:muon-cone-bloch-mass}
-  \blockannot[drafted]{prf:muon-cone-bloch-mass}{QOU.MassTheory.MuonRelation.one_sub_X_sq_mul_coneSeries}{meqou-standard-model/particles-defined/muon-cone-bloch-mass-proof.md}
+  \blockannot[drafted]{prf:muon-cone-bloch-mass}{QOU.MassTheory.MuonRelation.muon_cone_bloch_mass}{meqou-standard-model/particles-defined/muon-cone-bloch-mass-proof.md}
   \uses{prop:muon-cone-bloch-mass, prop:muon-lepton-relation-pre-archimedean}
 Everything rests on one fact about the geometric series $G(p) = \sum_{a \ge 0} p^a$: in $R[[p]]$ it is the inverse of $1 - p$, because $(1 - p)G(p)$ telescopes to $1$ coefficient by coefficient. The cone sum is $G(p)^2$, so it inverts $(1 - p)^2$.
 
@@ -8778,7 +8778,7 @@ On the primary electron braid $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B
 
 \begin{proof}[{Proof (cited; Lean verified) of direct braid-word Seifert orbital readout, Chebyshev eigenvalues, and Reshetikhin–Turaev spin–statistics}]
   \label{prf:two-component-seifert-orbital-and-spin-stats}
-  \blockannot[compiled]{prf:two-component-seifert-orbital-and-spin-stats}{QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.electron_hopf_and_excited_shells_fermionic}{meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats-proof.md}
+  \blockannot[compiled]{prf:two-component-seifert-orbital-and-spin-stats}{QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete}{meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats-proof.md}
   \uses{thm:two-component-seifert-orbital-and-spin-stats}
 \textbf{Part (1): Braid-group permutation homomorphism and two-cycle induction.}
 Adjacent transpositions $\tau_i =\allowbreak{} (i, i+\allowbreak{}1) \in \mathfrak{S}_{m+1}$ satisfy $\tau_i^2 = 1$, commute whenever $\lvert i - j\rvert \ge 2$ because $\{i, i+\allowbreak{}1\} \cap \{j, j+\allowbreak{}1\} =\allowbreak{} \varnothing$, and map both sides of the Artin relation $\sigma_i\sigma_{i+1}\sigma_i =\allowbreak{} \sigma_{i+1}\sigma_i\sigma_{i+1}$ to $(i, i+2)$ \cite{kassel2008}, descending to $\pi \colon B_{m+1} \to\allowbreak{} \mathfrak{S}_{m+1}$. At $n = 1$, $\pi(e_1) =\allowbreak{} (0, 1)(1, 2)(0, 1) =\allowbreak{} (0, 2)$, fixing $1$ and swapping $0 \leftrightarrow 2$ with sign $-1$. Inducting from $n$ to $n + 1$, right-multiplying the embedded word $e_n$ by $\sigma_{n+1} = (n+1, n+2)$ leaves $1$ fixed, maps $0 \mapsto 2$ and $k \mapsto k + 1$ for $2 \le k \le n$, sends $n + 1 \mapsto n + 2 \mapsto n + 2$, and sends $n + 2 \mapsto n + 1 \mapsto 0$. Hence $\{1\}$ is the unique fixed point, $\{0, 2, \dots, n+1\}$ forms a single $(n+1)$-cycle, $\mathrm{sgn}\,\pi(e_n) =\allowbreak{} (-1)^{n+2} =\allowbreak{} (-1)^n$, and right-multiplying by $\sigma_{i_r}^2$ multiplies $\pi(e_n)$ by $\tau_{i_r}^2 = 1$.
@@ -22897,7 +22897,7 @@ Multiplying by $4$ gives $4w^2(4w-\allowbreak{}1) f_{ww} +\allowbreak{} 16w^2 f_
 
 \begin{proposition}[{The product of the two Markov loop values is $1/[2]_q^2$}]
   \label{prop:markov-loop-product-inverse-square}
-  \blockannot[compiled]{prop:markov-loop-product-inverse-square}{QOU.MassTheory.ChainTraceFactor.markovZ_mul_mirror}{meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square.md}
+  \blockannot[compiled]{prop:markov-loop-product-inverse-square}{QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square}{meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square.md}
   \uses{meqou-foundations:def:bar-involution}
 \emph{Let $q \neq 0$ in an ordered field, let $z = \frac{q^3}{q^2+1}$ be the Markov parameter, and let $z_- = z - (q - q^{-1})$ be the negative loop value. Then}
 \[
@@ -22914,7 +22914,7 @@ For $q = e^{\eta}$ this is $\cosh 2\eta$, which is the coordinate of the \hyperr
 
 \begin{proof}[{Proof (Lean verified) that the product of the two Markov loop values is $1/[2]_q^2$}]
   \label{prf:markov-loop-product-inverse-square}
-  \blockannot[drafted]{prf:markov-loop-product-inverse-square}{QOU.MassTheory.ChainTraceFactor.markovZ_mul_mirror}{meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square-proof.md}
+  \blockannot[drafted]{prf:markov-loop-product-inverse-square}{QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square}{meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square-proof.md}
   \uses{prop:markov-loop-product-inverse-square, meqou-foundations:def:bar-involution, prop:toroidal-harmonics-delta-lambda}
 The product is invariant under the bar involution because the involution swaps its two factors, and a function of $q$ with that symmetry is a function of $q^2 + q^{-2}$. Steps 1 and 2 compute the two factors and their product; Step 3 reads off the coordinate.
 
@@ -40612,7 +40612,7 @@ Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$. The conjectu
 \begin{proposition}[{Bar-parity obstruction of the $\mathfrak{Q}_\beta$ cumulant ladder at $z = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation}]
   \label{prop:qbeta-convention-d-bar-parity}
   \blockannot[compiled]{prop:qbeta-convention-d-bar-parity}{QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete}{meqou-standard-model/nuclear-interactions/qbeta-convention-d-bar-parity.md}
-  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:quantum-planck-constant, prop:q-beta-cos-resummation}
+  \uses{meqou-foundations:def:bar-involution, meqou-foundations:def:quantum-planck-constant, meqou-geometry-and-mass:prop:h3-markov-wenzl-weights, prop:q-beta-cos-resummation}
 Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$, and write $h := q - q^{-1}$ and $\hbar_q := 1 - q^{-1}$ (quantum Planck constant). Under the \refterm{meqou-foundations:bar-involution}{bar involution} $q \mapsto q^{-1}$, the two-row Temperley--Lieb / Jones Markov parameter $z(q) := q^3/(q^2 + 1)$ (\hyperref[prop:q-beta-cos-resummation]{$\mathfrak{Q}_\beta$ cos-resummation}), in the normalisation of this paper (cf. \cite{jones1985} and \cite[§3]{wenzl1988}), satisfies the following cleared-denominator identities over $R$:
 
 \begin{enumerate}
@@ -40646,7 +40646,8 @@ so $z(s^2) > z_{\mathrm{sym}}(s)$ throughout $s > 1$ and passing from $z_{\mathr
 
 \begin{proof}[{Proof (Lean verified)}]
   \label{prf:qbeta-convention-d-bar-parity}
-  \blockannot[drafted]{prf:qbeta-convention-d-bar-parity}{QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_package}{meqou-standard-model/nuclear-interactions/qbeta-convention-d-bar-parity-proof.md}
+  \blockannot[compiled]{prf:qbeta-convention-d-bar-parity}{QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete}{meqou-standard-model/nuclear-interactions/qbeta-convention-d-bar-parity-proof.md}
+  \uses{prop:qbeta-convention-d-bar-parity, meqou-geometry-and-mass:prop:h3-markov-wenzl-weights}
 \emph{Item 1.} Using $q\,q^{-1} = 1$, cross-multiplying $z(q^{-1}) = q^{-3}/(q^{-2} + 1)$ against $z(q) = q^3/(q^2 + 1)$ gives $q^{-3}(q^2 +\allowbreak{} 1) =\allowbreak{} q^{-4}\bigl(q^3(q^{-2} +\allowbreak{} 1)\bigr)$, and clearing $q(q^2 + 1)(q^{-2} + 1)$ in $z(q^{-1}) - z(q)$ gives $q(q^{-3}(q^2 +\allowbreak{} 1) -\allowbreak{} q^3(q^{-2} +\allowbreak{} 1)) =\allowbreak{} -(q^2 -\allowbreak{} 1)(q^2 +\allowbreak{} 1)(q^{-2} +\allowbreak{} 1)$. Writing $q^3 = q^2 \cdot q$ factors $z(q) = q^2\,\zeta_{\mathrm{cov}}(q)$ with $\zeta_{\mathrm{cov}}(q) =\allowbreak{} q/(q^2 +\allowbreak{} 1)$. Cross-multiplying $\zeta_{\mathrm{cov}}(q^{-1})$ and $\zeta_{\mathrm{cov}}(q)$ yields $q^{-1}(q^2 + 1) = q(q^{-2} + 1)$ from $(q - q^{-1})(q q^{-1} - 1) = 0$. Since $\zeta_{\mathrm{cov}}(q) -\allowbreak{} 1 =\allowbreak{} -(q^2 -\allowbreak{} q +\allowbreak{} 1)/(q^2 +\allowbreak{} 1)$ is bar-even and $h(q^{-1}) = -h(q)$ is bar-odd, their product $\alpha_{\mathrm{cov}}(q)$ satisfies $\alpha_{\mathrm{cov}}(q^{-1}) =\allowbreak{} -\alpha_{\mathrm{cov}}(q)$.
 
 \emph{Item 2.} Clearing denominators by $2q^2(q^2 + 1)$ in $\alpha_M(q) + \alpha_M(q^{-1})$ gives $q(q^3 -\allowbreak{} q^2 -\allowbreak{} 1)(q^2 -\allowbreak{} 1) +\allowbreak{} (1 -\allowbreak{} q -\allowbreak{} q^3)(1 -\allowbreak{} q^2) =\allowbreak{} (q^2 +\allowbreak{} 1)(q^2 -\allowbreak{} 1)^2$, which divides by $2q^2(q^2 + 1)$ to $(q^2 - 1)^2/(2q^2) = h^2/2$. Clearing $4q^2(q^2 + 1)$ in $\alpha_M(q) - h^2/4$ gives $2q(q^3 -\allowbreak{} q^2 -\allowbreak{} 1)(q^2 -\allowbreak{} 1) -\allowbreak{} (q^2 +\allowbreak{} 1)(q^2 -\allowbreak{} 1)^2 =\allowbreak{} (q^2 -\allowbreak{} 1)(q^4 -\allowbreak{} 2q^3 -\allowbreak{} 2q +\allowbreak{} 1)$, whose palindromic quartic factor $q^4 - 2q^3 - 2q + 1$ makes $\alpha_M^{\mathrm{odd}}$ bar-odd, and subtracting $2q(q - q^2 - 1)(q^2 - 1)$ leaves $(q^2 -\allowbreak{} 1)(q^4 -\allowbreak{} 2q^2 +\allowbreak{} 1) =\allowbreak{} (q^2 -\allowbreak{} 1)^3$. The quadratic shift identity, the cubic $\hbar_q^3$ product $-2(-(q +\allowbreak{} 1)\hbar_q)((q +\allowbreak{} 1)^2\hbar_q^2) =\allowbreak{} 2(q +\allowbreak{} 1)^3\hbar_q^3$, the binomial expansion of $((\alpha_{\mathrm{odd}} -\allowbreak{} u_2) +\allowbreak{} \delta)^m$, and the two-anchor identity follow directly in $R$.
