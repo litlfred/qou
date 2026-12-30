@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-atomic-q-reeb-mirror-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:atomic-q-reeb-mirror-comparison",
+  "kind": "remark",
+  "title": "The $A = 3$ mirror comparison for the universal-$\\rho$ conjecture",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-atomic-q-reeb-universal-rho",
+    "papers/meqou-standard-model/blocks/prop-no-free-scale"
+  ],
+  "cites": [
+    "references/ame2020",
+    "references/ame2020tables"
+  ],
+  "tags": [
+    "mass-theory",
+    "q-reeb",
+    "binding",
+    "comparison"
+  ],
+  "text": "atomic-q-reeb-mirror-comparison.md",
+  "provenance": "authored"
+}

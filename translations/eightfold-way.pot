@@ -14,42 +14,42 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "The Eightfold Way and Flavor Structure"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "The $A_2$ root system from three-strand braiding"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "The meson octet via tensor decomposition"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
 msgstr ""
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts
 msgctxt "title"
 msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
 msgstr ""

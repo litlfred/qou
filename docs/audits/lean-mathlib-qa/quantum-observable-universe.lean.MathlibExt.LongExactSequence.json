@@ -1,0 +1,32 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/LongExactSequence.lean",
+  "verdicts": {
+    "comp_eq_zero": {
+      "hash": "64835737e58b",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `CategoryTheory.ShortComplex.Exact.comp_eq_zero` (Mathlib/Algebra/Homology/ShortComplex/Exact.lean:247); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    },
+    "injective_of_subsingleton": {
+      "hash": "dffe5581da40",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `Function.injective_of_subsingleton` (Mathlib/Logic/Function/Basic.lean:119); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

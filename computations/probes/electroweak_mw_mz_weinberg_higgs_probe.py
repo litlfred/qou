@@ -24,6 +24,9 @@ STRICT PRECISION & ANTI-FIT DISCIPLINE:
   targets; every candidate arm (hits and misses alike) is reported side-by-side (`selected = none`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -64,11 +67,11 @@ PDG_GF_GEV_INV2 = mpf("1.1663787e-5")
 PDG_GF_SIG_GEV_INV2 = mpf("0.0000006e-5")
 PDG_MW_GEV = mpf("80.3692")
 PDG_MW_SIG_GEV = mpf("0.0133")
-PDG_MZ_GEV = mpf("91.1876")
-PDG_MZ_SIG_GEV = mpf("0.0021")
+PDG_MZ_GEV = mpf(_NI.str("M_Z_GEV_PDG2024"))
+PDG_MZ_SIG_GEV = mpf(_NI.uncertainty("M_Z_GEV_PDG2024"))
 PDG_MH_GEV = mpf("125.20")
 PDG_MH_SIG_GEV = mpf("0.11")
-PDG_SIN2_MSBAR_MZ = mpf("0.23122")
+PDG_SIN2_MSBAR_MZ = mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))
 PDG_SIN2_MSBAR_SIG = mpf("0.00004")
 M_PI_PM_ERR_MEV = mpf("0.00018")
 
@@ -688,7 +691,7 @@ def main() -> int:
         "while the physical Bring-Schwinger fixed-point couplings and radiative threshold matching "
         "live inside §3b-cond ElectroweakBosonThresholdSystemClass (0 global instances). "
         "(2) Self-consistent 1-loop Sirlin thresholds straddle PDG (M_W = 80.3692 GeV, "
-        "M_Z = 91.1876 GeV) between QOU's baryonic threshold mu_had = m_p(q_0) "
+        "M_Z = 91.1880 GeV) between QOU's baryonic threshold mu_had = m_p(q_0) "
         "(M_W = 80.2471 GeV [-0.152%], M_Z = 91.0650 GeV [-0.134%]) and mesonic pair threshold "
         "mu_had = 2*m_pi (M_W = 80.5362 GeV [+0.208%], M_Z = 91.3931 GeV [+0.225%]), reflecting "
         "non-perturbative rho-resonance dispersion in Delta alpha_had^(5)(M_Z) and 2-loop EW "

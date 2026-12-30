@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/conj-brane-boundary-exceptional-object",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:brane-boundary-exceptional-object",
+  "kind": "conjecture",
+  "title": "Exceptional object and monodromy fixed points on the defining boundary",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-brane-boundary",
+    "papers/meqou-foundations/blocks/def-brane-boundary",
+    "papers/meqou-foundations/blocks/def-descent-involution",
+    "papers/meqou-foundations/blocks/def-quantum-characteristic-classes"
+  ],
+  "tags": [
+    "brane-boundary",
+    "blow-up",
+    "exceptional-divisor",
+    "monodromy"
+  ],
+  "text": "brane-boundary-exceptional-object.md",
+  "provenance": "authored"
+}

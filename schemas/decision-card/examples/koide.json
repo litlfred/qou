@@ -13,7 +13,7 @@
       },
       {
         "label": "Koide generation-weight block",
-        "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
+        "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/meqou-standard-model/mass-theory/koide-fibre-generation-weight.md",
         "what": "two paragraphs (options A, B, C)"
       },
       {
@@ -33,7 +33,7 @@
       },
       {
         "label": "Named choices in the introduction",
-        "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/quantum-observable-universe/introduction/intro-named-choices.md",
+        "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/meqou-foundations/introduction/intro-named-choices.md",
         "what": "N14 removed (option C)"
       }
     ],
@@ -80,7 +80,7 @@
       "conditionalOn": [
         {
           "label": "N14: the generation weight is the post-transcription trace",
-          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
+          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/meqou-standard-model/mass-theory/koide-fibre-generation-weight.md"
         }
       ],
       "cardLine": "Adds sorry-free theorems for the 2/3 vs curve link and rewords 11 sites; the tau ratio stays Conditional; no number moves."
@@ -97,7 +97,7 @@
       "conditionalOn": [
         {
           "label": "N14: the generation weight is the post-transcription trace",
-          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
+          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/meqou-standard-model/mass-theory/koide-fibre-generation-weight.md"
         }
       ],
       "cardLine": "Adds the theorems; the 11 old wording sites stay and disagree with the block; the tau ratio stays Conditional."
@@ -131,7 +131,7 @@
       "conditionalOn": [
         {
           "label": "N14: the generation weight is the post-transcription trace",
-          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
+          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/meqou-standard-model/mass-theory/koide-fibre-generation-weight.md"
         }
       ],
       "cardLine": "Nothing changes; the tau ratio stays Conditional on N14."
@@ -168,7 +168,7 @@
       "conditionalOn": [
         {
           "label": "N14: the generation weight is the post-transcription trace",
-          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md"
+          "url": "https://github.com/litlfred/qou/blob/0f4ff77810/folio/meqou-standard-model/mass-theory/koide-fibre-generation-weight.md"
         }
       ]
     },

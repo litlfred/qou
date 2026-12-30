@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-five-two-complement",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:five-two-complement",
+  "kind": "proof",
+  "title": "Proof that the complement of the knot $5_2$ is three ideal tetrahedra",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-five-two-complement",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-criterion",
+    "papers/meqou-geometry-and-mass/blocks/prop-five-two-volume-constant",
+    "papers/meqou-geometry-and-mass/blocks/prop-five-two-four-ideal-tetrahedra",
+    "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume"
+  ],
+  "text": "five-two-complement-proof.md",
+  "provenance": "authored"
+}

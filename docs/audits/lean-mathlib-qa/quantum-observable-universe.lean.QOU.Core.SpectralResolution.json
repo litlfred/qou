@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/SpectralResolution.lean",
+  "verdicts": {
+    "eval_basis_self": {
+      "hash": "17cc650d080d",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `Lagrange.eval_basis_self` (Mathlib/LinearAlgebra/Lagrange.lean:222); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

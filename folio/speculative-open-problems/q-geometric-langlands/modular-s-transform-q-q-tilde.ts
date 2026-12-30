@@ -9,12 +9,12 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "quantum-observable-universe:def:bar-involution",
-    "quantum-observable-universe:def:hecke-normal-form",
-    "quantum-observable-universe:rem:vol-as-motivic-period",
-    "quantum-observable-universe:prop:descartes-elliptic-curve",
-    "quantum-observable-universe:conj:borromean-bloch-group-element",
-    "quantum-observable-universe:conj:kashaev-volume-conjecture",
+    "meqou-foundations:def:bar-involution",
+    "meqou-foundations:def:hecke-normal-form",
+    "meqou-standard-model:rem:vol-as-motivic-period",
+    "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
+    "meqou-standard-model:conj:borromean-bloch-group-element",
+    "meqou-standard-model:conj:kashaev-volume-conjecture",
   ],
   cites: [
     "garoufalidis2013",

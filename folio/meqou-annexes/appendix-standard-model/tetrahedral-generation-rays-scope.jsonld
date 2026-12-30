@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-tetrahedral-generation-rays-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tetrahedral-generation-rays-scope",
+  "kind": "remark",
+  "title": "Three generation vectors from the four-sheet tetrahedron, and what they leave open",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-s3-symmetric-generation-operators",
+    "papers/meqou-annexes/blocks/prop-tm1-mixing-laws"
+  ],
+  "tags": [
+    "standard-model",
+    "generations",
+    "brings-surface",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.lowdin_three_gen_basis_orthonormal_cleared36",
+  "text": "tetrahedral-generation-rays-scope.md",
+  "provenance": "authored"
+}

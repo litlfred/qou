@@ -6,67 +6,67 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Molecular Construction from Nucleon Braids"
 msgstr "Построение молекул из нуклонных кос"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "The molecular Hecke algebra"
 msgstr "Молекулярная алгебра Гекке"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Assembly projectors from symmetry"
 msgstr "Проекторы сборки из симметрии"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling"
 msgstr "Электронные оболочки, ёмкость самоквадрата $2n^2$ и $\\Phi_1$-заполнение оболочек"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Quotient-atom Hecke normal forms and Bruhat palindromicity"
 msgstr "Нормальные формы Гекке факторатомов и палиндромность Брюа"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Hydrogen molecule $H_2$: the covalent bond prototype"
 msgstr "Молекула водорода $H_2$: прототип ковалентной связи"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Carbon monoxide: heteronuclear bonding"
 msgstr "Монооксид углерода: гетероядерная связь"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Carbon dioxide: linear triatomic molecule"
 msgstr "Диоксид углерода: линейная трёхатомная молекула"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Methane: tetrahedral bonding from braid optimization"
 msgstr "Метан: тетраэдрическая связь из оптимизации кос"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions"
 msgstr "Вода: изогнутая геометрия $C_{2v}$ и тетраэдральные направления водородных связей"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy"
 msgstr "Взвешенные по доменам углы ОЭПВО, регибридизация Кутцельнигга и энтропия льда Полинга"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Benzene: delocalization from threading links"
 msgstr "Бензол: делокализация из продетых зацеплений"
 
-#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+#: folio/meqou-standard-model/molecular-construction/molecular-construction.ts
 msgctxt "title"
 msgid "Iterated confinement layers and toric chemical stoichiometry"
 msgstr "Итерированные слои конфайнмента и торическая химическая стехиометрия"

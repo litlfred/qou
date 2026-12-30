@@ -14,112 +14,112 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring's Surface"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring's surface from symmetry constraints and algebraic substructure"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring's surface as a QOU"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Color tube coordinates and elliptic fibration"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bundle structures and smoothness"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The Descartes condition $\\\\chi = -6$"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Descartes condition: leptons and chirality"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Torus-knot generators and the Hecke photon vertex"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The genus-ideal filtration"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The unit particle as a cohomological defect"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The Descartes theorem"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Two-photon Hecke normal-form channels and colour content"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Задачи: Bring's surface as a concrete genus-4 curve"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Compléments sur la surface de Bring: Complements on Bring's Surface"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Compléments sur le cône tétraplectique: Complements on Bring's Cone"
 msgstr ""
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
 msgstr ""

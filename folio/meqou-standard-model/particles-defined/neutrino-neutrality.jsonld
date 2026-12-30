@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-neutrino-neutrality",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:neutrino-neutrality",
+  "kind": "remark",
+  "title": "Why the neutrino is neutral",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-neutrino-knot",
+    "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-neutrino-knot",
+  "text": "neutrino-neutrality.md",
+  "provenance": "authored"
+}

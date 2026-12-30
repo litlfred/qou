@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-higgs-pair-bottom-tau",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-pair-bottom-tau",
+  "kind": "remark",
+  "title": "Comparison: the mixing angle if the bottom and tau masses fix the partner's coupling",
+  "uses": [
+    "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+    "papers/meqou-annexes/blocks/rem-higgs-pair-fermion-masses",
+    "papers/meqou-annexes/blocks/rem-higgs-pair-scale-comparison"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+  "cites": [
+    "references/hall-harigaya2019",
+    "references/huang2021",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "left-right",
+    "higgs",
+    "fermion-masses",
+    "comparison"
+  ],
+  "text": "higgs-pair-bottom-tau.md",
+  "provenance": "authored"
+}

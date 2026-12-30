@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/qtetrahedron-hinge-fold-stokes",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/qtetrahedron-hinge-fold-stokes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "05472e805088",
+          "ts": "04731bb90612"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Statement matches qtetrahedron_hinge_fold_stokes_statement (projection of the bundle conjuncts); lean-direct exit 0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "05472e805088",
+          "ts": "8e0b76db9432"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba09d7e5459f6f22a089f81573f069aa8a37838e",
+        "evidence": "Hinge relation, wing frustration, Stokes floor, Cayley closed form and folded conductances match conjuncts 0, 3, 7, 10, 11 and 22 of high_energy_impact_folding_rebound (lean.ref); lean-direct exit 0, standard axioms."
+      }
+    ]
+  }
+}

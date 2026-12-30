@@ -367,7 +367,7 @@ def _emit_witness(records, qclt, obs, findings):
         )
         if hasattr(wb, "set_audit_only"):
             wb.set_audit_only(
-                "folio/quantum-observable-universe/predicted-spectra/"
+                "folio/meqou-empirics/predicted-spectra/"
                 "noble-gas-characterization.md"
             )
         if hasattr(wb, "add_parameter"):

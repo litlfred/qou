@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-weight-identification-consequences",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weight-identification-consequences",
+  "kind": "remark",
+  "title": "Consequences of the weight identification",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-x5-bring-prym-jacobian",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification",
+    "papers/meqou-standard-model/blocks/rem-u1-phase-tube"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
+  "tags": [
+    "weight-grading",
+    "z5",
+    "consolidation",
+    "interpretation"
+  ],
+  "text": "weight-identification-consequences.md",
+  "provenance": "authored"
+}

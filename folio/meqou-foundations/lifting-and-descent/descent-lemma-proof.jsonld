@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-descent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:descent",
+  "kind": "proof",
+  "title": "Proof of Descent along the brane tower",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-descent",
+    "papers/meqou-foundations/blocks/prop-jet-prolongation"
+  ],
+  "leanRef": "qou:QOU.descent_lemma_every_item",
+  "text": "descent-lemma-proof.md",
+  "provenance": "authored"
+}

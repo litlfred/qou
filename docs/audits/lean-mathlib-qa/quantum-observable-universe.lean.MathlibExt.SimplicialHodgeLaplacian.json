@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/SimplicialHodgeLaplacian.lean",
+  "verdicts": {
+    "sign_mul_self": {
+      "hash": "68cef9904d69",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `sign_mul_self` (Mathlib/Data/Sign/Basic.lean:106); the statements differ: local `theorem sign_mul_self (τ : Finset α) (v : α) : sign R τ v * sign R τ v = 1`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

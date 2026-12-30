@@ -26,13 +26,13 @@ formalized in `QOU/Nuclear/FccGamowTellerSelection.lean`:
 3. **Zero-Fit Conditional Nuclear Beta Half-Lives & Superallowed `Ft(0+ -> 0+)` (`85-dps`)**:
    - Uses Bring-Schwinger fixed-point `G_F(q_0)`, unitary Cayley `|V_ud(q_0)|`, reflection-depleted
      `g_A^(0)(q_0)`, Form-C `alpha_EM(q_0)`, and canonical FCC nuclear radius `r_0^FCC = 1.17206 fm`:
-       * Superallowed `Ft(0+ -> 0+)` (`|M_F|^2 = 2`): `3113.46 s` vs Hardy-Towner `3072.27 +/- 0.72 s`
+       * Superallowed `Ft(0+ -> 0+)` (`|M_F|^2 = 2`): `3113.46 s` vs Hardy-Towner `3072.24 +/- 1.85 s`
          (`+1.34%` / `+0.0058 dex`).
        * `3H -> 3He` (`mirrorHalf`, `18.59202 keV`): `3.7712e8 s` vs `3.8878e8 s` (`-3.00%` / `-0.0132 dex`).
-       * `137Cs -> 137Ba*` (`1u`, `1h_{11/2} -> 1g_{7/2}`, `S_MJ = 1/96`): `2.0782e9 s` vs `9.490e8 s`
-         (`+118.99%` / `+0.3404 dex`).
-       * `90Sr -> 90Y` (`1u`, `2d_{5/2} -> 2p_{1/2}`, `S_MJ = 1/12`): `5.4048e8 s` vs `9.085e8 s`
-         (`-40.51%` / `-0.2255 dex`).
+       * `137Cs -> 137Ba*` (`1u`, `1h_{11/2} -> 1g_{7/2}`, `S_MJ = 1/96`): `2.0782e9 s` vs NUBASE2020 `9.480e8 s`
+         (`+119.22%` / `+0.3409 dex`).
+       * `90Sr -> 90Y` (`1u`, `2d_{5/2} -> 2p_{1/2}`, `S_MJ = 1/12`): `5.4048e8 s` vs NUBASE2020 `9.123e8 s`
+         (`-40.76%` / `-0.2274 dex`).
        * `14C -> 14N` (`allowedGT`, `(P_q^coll)^3`): `5.1297e11 s` vs `1.7988e11 s` (`+0.455 dex`).
        * `60Co -> 60Ni**` (`allowedGT` belt-crossed, `1f_{5/2} -> 1f_{7/2}`, `S_MJ = 1/48`, `P_q^coll`):
          `8.8747e7 s` vs `1.6635e8 s` (`-0.273 dex`).
@@ -463,8 +463,8 @@ def main() -> int:
 
     # ── 3. Superallowed 0+ -> 0+ Ft Value ───────────────────────────────
     ft_00_pred_s = k_beta_s / (two * v_ud_sq)
-    ft_00_exp_s = mp.mpf("3072.27")
-    ft_00_unc_s = mp.mpf("0.72")
+    ft_00_exp_s = mp.mpf("3072.24")
+    ft_00_unc_s = mp.mpf("1.85")
     ft_00_rel_err = (ft_00_pred_s - ft_00_exp_s) / ft_00_exp_s
     ft_00_dex = mp.log10(ft_00_pred_s / ft_00_exp_s)
     ft_00_pull = (ft_00_pred_s - ft_00_exp_s) / ft_00_unc_s
@@ -624,8 +624,9 @@ def main() -> int:
             "s_mj_frac": Fraction(1, 12),
             "b_eff": (g_a_zero ** 2) * (one / mp.mpf(12)),
             "phase_space": unique_1u_coulomb_integral(39, 90, q_90sr_mev),
-            "t_half_exp_s": mp.mpf("9.085e8"),
-            "t_half_unc_s": mp.mpf("0.009e8"),
+            # NUBASE2020 (Kondev et al. 2021): 28.91(3) y, with 1 y = 31556926 s
+            "t_half_exp_s": mp.mpf("28.91") * mp.mpf("31556926"),
+            "t_half_unc_s": mp.mpf("0.03") * mp.mpf("31556926"),
             "expected_sector": "firstForbiddenUnique",
             "expected_grade": "firstForbiddenParityFlip",
         },
@@ -642,8 +643,9 @@ def main() -> int:
             "s_mj_frac": Fraction(1, 96),
             "b_eff": (g_a_zero ** 2) * (one / mp.mpf(96)),
             "phase_space": unique_1u_coulomb_integral(56, 137, q_137cs_1u_mev),
-            "t_half_exp_s": mp.mpf("9.490e8"),
-            "t_half_unc_s": mp.mpf("0.009e8"),
+            # NUBASE2020 (Kondev et al. 2021): 30.04(4) y, with 1 y = 31556926 s
+            "t_half_exp_s": mp.mpf("30.04") * mp.mpf("31556926"),
+            "t_half_unc_s": mp.mpf("0.04") * mp.mpf("31556926"),
             "expected_sector": "firstForbiddenUnique",
             "expected_grade": "firstForbiddenParityFlip",
         },

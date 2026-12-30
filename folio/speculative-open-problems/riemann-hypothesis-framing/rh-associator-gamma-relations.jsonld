@@ -19,8 +19,9 @@
   "cites": [
     "references/drinfeld1991",
     "references/enriquez2006",
-    "references/enriquez2007",
-    "references/deligne-mostow1986"
+    "references/enriquez2007-cyclotomic",
+    "references/deligne-mostow1986",
+    "references/lang1978-distributions"
   ],
   "tags": [
     "riemann-hypothesis",

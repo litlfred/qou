@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/ex-terminal-morphism-brings",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:terminal-morphism-brings",
+  "kind": "example",
+  "title": "Constructive terminal morphism to Bring's QOU",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-is-qou-passage"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+  "tags": [
+    "brings-surface",
+    "terminal-object",
+    "constructive",
+    "archimedean-universe"
+  ],
+  "text": "terminal-morphism-brings.md",
+  "provenance": "authored"
+}

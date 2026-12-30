@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-h1-mod-two",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-h1-mod-two",
+  "kind": "proof",
+  "title": "Proof of the first cohomology of the Bring map over a ring with 2 = 0",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-mod-two"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringH1ModTwo.bring_h1_mod_two_every_item",
+  "text": "bring-h1-mod-two-proof.md",
+  "provenance": "authored"
+}

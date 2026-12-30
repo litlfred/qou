@@ -1,0 +1,144 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-29T21:14:59.530424+00:00",
+  "commitSha": "ae4d865f5b862d9bb65068fe5221a3499fa656ac",
+  "assertions": [
+    {
+      "name": "P1_S1_constant_in_minus12_0",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "P2_S1_heavy_below_0p12",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "P3_S1_light_no_worse_than_L1",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "P4_constant_window_stable_2MeV",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "P5_S1_all_below_L1",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 3,
+  "computation": "smoothed-constant-term",
+  "scriptFile": "smoothed_constant_term_probe.py",
+  "scriptHash": "c5f0daa662ba",
+  "scriptCommitSha": "1ee7b14c6b0ea1faaa13f802670d77838c4d3698",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/smoothed_constant_term_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/smoothed_constant_term_probe.py"
+  },
+  "description": "Target 5 step 5 (preregistered): constant term of the radial fill smoothed over every A in [68,340]; arms S1-S3, no recoil.",
+  "contentBlock": "prop:tetrahedral-simplicial-network-saturation",
+  "parameters": {
+    "work_dps": 95,
+    "duration_ms": 23478
+  },
+  "data": {
+    "preregistration": "computations/nuclear/PREREGISTRATION_smoothed_constant_term.md",
+    "anti_fit_protocol": {
+      "fitted_parameters_to_data": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "note": "least squares is over the model's own channel sums, never over AME"
+    },
+    "total_constant_term_MeV": {
+      "S1": "-769.2546894",
+      "S3": "1943.88419",
+      "W44": "-892.3076229",
+      "W300": "948.7163994"
+    },
+    "arms": {
+      "L1_no_recoil": {
+        "band_A_2_16_median_pct": "8.288602515065703562603944695168757629496411058698447450460395131579877706350426595180",
+        "band_A_17_56_median_pct": "1.011381964889431849294557290132382030155758470694005316476820450183320824453748160411",
+        "band_A_57_150_median_pct": "0.6452933807914347467170569365654864511260239734204514679200274798170557978419646326900",
+        "band_A_151_270_median_pct": "0.3900679965537417196470269199518234403918470221675020157574669254666763910343553442111",
+        "binding_2542_median_pct": "0.5079847472498657242834974728466460001096418014188899344277726524892335636989212726126",
+        "binding_2542_mean_pct": "0.9411061918269794274831947568853907128355694519122893554904950768381672942176407456667",
+        "bound_2542_count": 2542
+      },
+      "S1_smoothed_four_term": {
+        "band_A_2_16_median_pct": "164.4571579173909675295439349360387305436980499860688818862744234003104483467674189868",
+        "band_A_17_56_median_pct": "6.844620082272845072342102726897022337922814700610178532927249837671074969357176168605",
+        "band_A_57_150_median_pct": "0.8544429183463803781281287772546841455928777673000460836920985329752405859766606393658",
+        "band_A_151_270_median_pct": "0.3427621143320485247393983676495219997557524157281965945521948323861811886715949374278",
+        "binding_2542_median_pct": "0.6071967326126466837093317567298477453750766446495249884149723653591399994261551759762",
+        "binding_2542_mean_pct": "7.913982282695758384425132327647339955382682452484166766061550072608052754222835420537",
+        "bound_2542_count": 2492
+      },
+      "S2_smoothed_three_term": {
+        "band_A_2_16_median_pct": "5.753532022024600428778692067157201186574682954588466358934538270888393991228820119448",
+        "band_A_17_56_median_pct": "2.217737874008894077502529747262312729226748569494666611127989266633371830206979721547",
+        "band_A_57_150_median_pct": "0.7570011157544828252228597789112780415364655809764051049760337265192271522960296081072",
+        "band_A_151_270_median_pct": "0.4597264343109278835603833419703593353566052784903631164483707463262822509486836146715",
+        "binding_2542_median_pct": "0.5856620896508498434484997177443021085753966116931726087846814234614368923595713756396",
+        "binding_2542_mean_pct": "1.128500948485732629149213670428171901884521536218347969888842393109156169429915093977",
+        "bound_2542_count": 2542
+      },
+      "S3_closures_four_term": {
+        "band_A_2_16_median_pct": "518.0116978550493722381082823864340308309339269404624729736674502087966142007057580647",
+        "band_A_17_56_median_pct": "33.08698391585959846564310463186181506305302318962549990178741878639022319104433394381",
+        "band_A_57_150_median_pct": "0.8615283661409348554986354309542524798604256638947539242260974188292933818297225972668",
+        "band_A_151_270_median_pct": "0.3731050014524693390594932218859173842814017968802655442058664114898694978174162003329",
+        "binding_2542_median_pct": "0.6597515287492263183920903270706379253184425573624205828102806285593180428356633202353",
+        "binding_2542_mean_pct": "24.71450768311942636410928482734185800963645797053197539661380111204406797214994409828",
+        "bound_2542_count": 2542
+      }
+    },
+    "predictions": {
+      "P1_S1_constant_in_minus12_0": false,
+      "P2_S1_heavy_below_0p12": false,
+      "P3_S1_light_no_worse_than_L1": false,
+      "P4_constant_window_stable_2MeV": false,
+      "P5_S1_all_below_L1": false
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"
+    }
+  }
+}
