@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:17:43Z",
- "generatedBy": "preview-index.yml run 52811041746",
+ "generatedAt": "2026-12-30T18:23:11Z",
+ "generatedBy": "preview-index.yml run 52811993828",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,79 @@
  },
  "prs": [
   {
+   "number": 21886,
+   "title": "feat(standard_model,lean,skills): JWST LRD on-demand DJA data harness, empirical 3x3 Wronskian bounds & Stage-T2 Lean bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7abc376b88a5d58a04920c0becbb106fb7a63715",
+   "branch": "antigravity/w13-jwst-lrd-wronskian-harness-2026-12-30",
+   "updatedAt": "2026-12-30T18:22:27Z",
+   "createdAt": "2026-12-30T18:22:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21885,
+   "title": "feat(gravity,a4star): Discrete A_4* horizon entropy, Bekenstein-Hawking matching, Kerr-Newman Smarr/First Law, & Hawking merger/graybody bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c31c3afd018ad307f14cbc103246505d89f35d97",
+   "branch": "antigravity/w11-a4star-bh-entropy-hawking-2026-12-30",
+   "updatedAt": "2026-12-30T18:21:25Z",
+   "createdAt": "2026-12-30T18:21:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21884,
+   "title": "stabilize(witnesses): Wave 13 zero-drift q0-anchor and float64/math hygiene drain (14 pairs)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f4850d53dc7d769ddd2ab5c6f1ceda2977c5c829",
+   "branch": "claude/stabilize-witness-assertions-q0-wave13-2026-12-30",
+   "updatedAt": "2026-12-30T18:20:09Z",
+   "createdAt": "2026-12-30T18:20:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21883,
+   "title": "feat(hvp,lean): Poisson / Fricke S-duality discrete-to-continuum hadronic VP bridge (qou-d0g7 / F47)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd1ab6821c424039f98b2058ce20dff91ae1d862",
+   "branch": "antigravity/poisson-fricke-sduality-hvp-f47-2026-12-30",
+   "updatedAt": "2026-12-30T18:18:51Z",
+   "createdAt": "2026-12-30T18:18:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21882,
+   "title": "docs(vol1): integrate Option C Anick\u2013Koszul spine & 17:41Z time-terminology cleanup",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e7f1c691c6691edef3e6db6caa03e590dcf75554",
+   "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
+   "updatedAt": "2026-12-30T18:18:29Z",
+   "createdAt": "2026-12-30T18:18:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21881,
    "title": "sm(apv-clock): Optical-clock King-plot linearity (Ca+, Yb+, Sr+), heavy-atom APV (133Cs, 205Tl, 223Fr, Yb), and neutron-skin bridge (Lean T2 + 105-dps witness)",
    "stage": "merge",
@@ -209,23 +282,6 @@
    "createdAt": "2026-12-30T18:09:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21874,
-   "title": "stabilize(witnesses): Wave 12 Train-9/10 q0Anchor/float64 fixes and 10 zero-drift q0-anchor drains",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fd87579b000ba7a16aa145ec3e55a761e34dd094",
-   "branch": "claude/stabilize-witness-assertions-q0-wave12-2026-12-30",
-   "updatedAt": "2026-12-30T18:08:05Z",
-   "createdAt": "2026-12-30T18:08:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
   },
   {
    "number": 21872,
