@@ -3,13 +3,12 @@ Copyright (c) 2026 Quantum Observable Universe. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import QOU.MassTheory.BorromeanPhotonFactorisation
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -235,7 +234,7 @@ theorem vertexBar_eq_conj_vertexInv (H : HeckeH3Rel h a b) :
   unfold vertexBar vertexInv genAInv
   calc (a - h • 1) * b
       = (a - h • 1) * b * 1 := (mul_one _).symm
-    _ = (a - h • 1) * b * ((a - h • 1) * a) := by rw [← ha]
+    _ = (a - h • 1) * b * ((a - h • 1) * a) := by congr 1; exact ha.symm
     _ = (a - h • 1) * (b * (a - h • 1)) * a := by simp only [mul_assoc]
 
 /-- **`B₃`-Conjugacy Invariance of the Annihilated 3-Cycle Law:**
@@ -269,7 +268,7 @@ theorem vertexBar_three_cycle_annihilated (H : HeckeH3Rel h a b) :
     (vertexBar h a b - 1) *
         (1 + vertexBar h a b + vertexBarInv h a b + (h ^ 2) • (1 : A)) = 0 := by
   have ha : (a - h • 1) * a = 1 := genA_inv_mul H
-  have hswap := vertex_three_cycle_annihilated H.swap
+  have hswap := vertex_three_cycle_annihilated (HeckeH3Rel.swap H)
   have hv_swap : vertex h b a = vertexInv h a b := rfl
   have hvi_swap : vertexInv h b a = vertex h a b := rfl
   rw [hv_swap, hvi_swap] at hswap
@@ -279,7 +278,7 @@ theorem vertexBar_three_cycle_annihilated (H : HeckeH3Rel h a b) :
     unfold vertexBarInv vertex genAInv
     calc (b - h • 1) * a
         = 1 * ((b - h • 1) * a) := (one_mul _).symm
-      _ = ((a - h • 1) * a) * ((b - h • 1) * a) := by rw [← ha]
+      _ = ((a - h • 1) * a) * ((b - h • 1) * a) := by congr 1; exact ha.symm
       _ = (a - h • 1) * (a * (b - h • 1)) * a := by simp only [mul_assoc]
   rw [hbar, hbarInv]
   exact conj_three_cycle_annihilated (genA_inv_mul H) (genA_mul_inv H) hswap
@@ -294,8 +293,8 @@ theorem photon_cross_four_topology_eq_neg_h_sq (H : HeckeH3Rel h a b) :
   have _ := H
   unfold vertex vertexBar genAInv genBInv
   simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul,
-    smul_smul, pow_two]
-  module
+    smul_sub, smul_smul, pow_two, neg_smul]
+  abel
 
 /-- **Photon Doublet `V_{(2,1)}` Extraction of the Form-B Bar-Odd Scalar `-h²`:**
 Whenever `V - 1` is left-regular (i.e. on the 2D photon doublet `V_{(2,1)}`, projecting out the
@@ -332,7 +331,7 @@ theorem photon_doublet_theta_casimir_and_gap (H : HeckeH3Rel h a b)
   set V := vertex h a b
   set Vi := vertexInv h a b
   have hexp : -((V - 1) * (Vi - 1)) = (1 + V + Vi) - (3 : R) • (1 : A) := by
-    rw [sub_mul, mul_sub, mul_sub, hv, one_mul, mul_one]
+    rw [sub_mul, mul_sub, mul_sub, hv, one_mul, mul_one, mul_one]
     have h3s : (3 : R) • (1 : A) = (1 : A) + 1 + 1 := by
       rw [show (3 : R) = 1 + 1 + 1 by norm_num, add_smul, add_smul, one_smul]
     rw [h3s]
@@ -351,18 +350,92 @@ section ConcreteDoubletModel
 
 variable {R : Type*} [CommRing R]
 
-/-- The 2D endomorphism algebra `Module.End R (Fin 2 → R)` for the photon doublet
-`V_{(2,1)}` (zero matrix-type imports, zero `matrix-use` strangler debt). -/
-abbrev End2 (R : Type*) [CommRing R] := Module.End R (Fin 2 → R)
+/-- Pure Stage-`T2` associative `R`-algebra realization `End2 R` of the 2D photon doublet
+`V_{(2,1)}` (zero `Module.End` / `LinearMap` / `Matrix` imports). -/
+@[ext]
+structure End2 (R : Type*) where
+  a11 : R
+  a12 : R
+  a21 : R
+  a22 : R
 
-/-- Construct an `R`-linear endomorphism of `R²` from its four entries `[[a11, a12], [a21, a22]]`. -/
-def lin2 (a11 a12 a21 a22 : R) : End2 R :=
-  { toFun := fun v => ![a11 * v 0 + a12 * v 1, a21 * v 0 + a22 * v 1]
-    map_add' := fun v w => by funext i; fin_cases i <;> simp <;> ring
-    map_smul' := fun c v => by funext i; fin_cases i <;> simp <;> ring }
+namespace End2
 
-@[simp] theorem lin2_apply (a11 a12 a21 a22 : R) (v : Fin 2 → R) :
-    lin2 a11 a12 a21 a22 v = ![a11 * v 0 + a12 * v 1, a21 * v 0 + a22 * v 1] := rfl
+instance : Zero (End2 R) := ⟨⟨0, 0, 0, 0⟩⟩
+instance : One (End2 R) := ⟨⟨1, 0, 0, 1⟩⟩
+instance : Add (End2 R) :=
+  ⟨fun x y => ⟨x.a11 + y.a11, x.a12 + y.a12, x.a21 + y.a21, x.a22 + y.a22⟩⟩
+instance : Neg (End2 R) := ⟨fun x => ⟨-x.a11, -x.a12, -x.a21, -x.a22⟩⟩
+instance : Sub (End2 R) :=
+  ⟨fun x y => ⟨x.a11 - y.a11, x.a12 - y.a12, x.a21 - y.a21, x.a22 - y.a22⟩⟩
+instance : Mul (End2 R) :=
+  ⟨fun x y =>
+    ⟨x.a11 * y.a11 + x.a12 * y.a21, x.a11 * y.a12 + x.a12 * y.a22,
+     x.a21 * y.a11 + x.a22 * y.a21, x.a21 * y.a12 + x.a22 * y.a22⟩⟩
+instance : SMul R (End2 R) :=
+  ⟨fun c x => ⟨c * x.a11, c * x.a12, c * x.a21, c * x.a22⟩⟩
+
+@[simp] theorem zero_a11 : (0 : End2 R).a11 = 0 := rfl
+@[simp] theorem zero_a12 : (0 : End2 R).a12 = 0 := rfl
+@[simp] theorem zero_a21 : (0 : End2 R).a21 = 0 := rfl
+@[simp] theorem zero_a22 : (0 : End2 R).a22 = 0 := rfl
+@[simp] theorem one_a11 : (1 : End2 R).a11 = 1 := rfl
+@[simp] theorem one_a12 : (1 : End2 R).a12 = 0 := rfl
+@[simp] theorem one_a21 : (1 : End2 R).a21 = 0 := rfl
+@[simp] theorem one_a22 : (1 : End2 R).a22 = 1 := rfl
+@[simp] theorem add_a11 (x y : End2 R) : (x + y).a11 = x.a11 + y.a11 := rfl
+@[simp] theorem add_a12 (x y : End2 R) : (x + y).a12 = x.a12 + y.a12 := rfl
+@[simp] theorem add_a21 (x y : End2 R) : (x + y).a21 = x.a21 + y.a21 := rfl
+@[simp] theorem add_a22 (x y : End2 R) : (x + y).a22 = x.a22 + y.a22 := rfl
+@[simp] theorem neg_a11 (x : End2 R) : (-x).a11 = -x.a11 := rfl
+@[simp] theorem neg_a12 (x : End2 R) : (-x).a12 = -x.a12 := rfl
+@[simp] theorem neg_a21 (x : End2 R) : (-x).a21 = -x.a21 := rfl
+@[simp] theorem neg_a22 (x : End2 R) : (-x).a22 = -x.a22 := rfl
+@[simp] theorem sub_a11 (x y : End2 R) : (x - y).a11 = x.a11 - y.a11 := rfl
+@[simp] theorem sub_a12 (x y : End2 R) : (x - y).a12 = x.a12 - y.a12 := rfl
+@[simp] theorem sub_a21 (x y : End2 R) : (x - y).a21 = x.a21 - y.a21 := rfl
+@[simp] theorem sub_a22 (x y : End2 R) : (x - y).a22 = x.a22 - y.a22 := rfl
+@[simp] theorem mul_a11 (x y : End2 R) : (x * y).a11 = x.a11 * y.a11 + x.a12 * y.a21 := rfl
+@[simp] theorem mul_a12 (x y : End2 R) : (x * y).a12 = x.a11 * y.a12 + x.a12 * y.a22 := rfl
+@[simp] theorem mul_a21 (x y : End2 R) : (x * y).a21 = x.a21 * y.a11 + x.a22 * y.a21 := rfl
+@[simp] theorem mul_a22 (x y : End2 R) : (x * y).a22 = x.a21 * y.a12 + x.a22 * y.a22 := rfl
+@[simp] theorem smul_a11 (c : R) (x : End2 R) : (c • x).a11 = c * x.a11 := rfl
+@[simp] theorem smul_a12 (c : R) (x : End2 R) : (c • x).a12 = c * x.a12 := rfl
+@[simp] theorem smul_a21 (c : R) (x : End2 R) : (c • x).a21 = c * x.a21 := rfl
+@[simp] theorem smul_a22 (c : R) (x : End2 R) : (c • x).a22 = c * x.a22 := rfl
+
+instance : Ring (End2 R) where
+  add_assoc := fun a b c => by ext <;> simp <;> ring
+  zero_add := fun a => by ext <;> simp
+  add_zero := fun a => by ext <;> simp
+  add_comm := fun a b => by ext <;> simp <;> ring
+  nsmul := nsmulRec
+  zsmul := zsmulRec
+  neg_add_cancel := fun a => by ext <;> simp
+  sub_eq_add_neg := fun a b => by ext <;> simp [sub_eq_add_neg]
+  mul_assoc := fun a b c => by ext <;> simp <;> ring
+  one_mul := fun a => by ext <;> simp
+  mul_one := fun a => by ext <;> simp
+  zero_mul := fun a => by ext <;> simp
+  mul_zero := fun a => by ext <;> simp
+  left_distrib := fun a b c => by ext <;> simp <;> ring
+  right_distrib := fun a b c => by ext <;> simp <;> ring
+
+instance : Algebra R (End2 R) where
+  algebraMap :=
+    { toFun := fun c => ⟨c, 0, 0, c⟩
+      map_one' := rfl
+      map_mul' := fun a b => by ext <;> simp
+      map_zero' := rfl
+      map_add' := fun a b => by ext <;> simp }
+  smul := (· • ·)
+  commutes' := fun c x => by ext <;> simp <;> ring
+  smul_def' := fun c x => by ext <;> simp
+
+end End2
+
+/-- Construct an element of `End2 R` from its four entries `a11, a12, a21, a22`. -/
+def lin2 (a11 a12 a21 a22 : R) : End2 R := ⟨a11, a12, a21, a22⟩
 
 /-- Skein parameter `h(q) = q - q⁻¹` for a unit `q : Rˣ`. -/
 def hOfUnit (q : Rˣ) : R := (q : R) - (↑q⁻¹ : R)
@@ -385,23 +458,15 @@ unit `q : Rˣ`. -/
 theorem doublet_rel (q : Rˣ) :
     HeckeH3Rel (hOfUnit q) (doubletS0 q) (doubletS1 q) where
   quad_a := by
-    have hq := unit_mul_inv_val q
-    ext v i
-    fin_cases i <;> simp [doubletS0, hOfUnit, Module.End.mul_apply]
-    · linear_combination (v 0) * hq
-    · linear_combination (v 1) * hq
+    have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+    have hq' : (↑q⁻¹ : R) * (q : R) = 1 := Units.inv_mul q
+    ext <;> simp [doubletS0, lin2, hOfUnit] <;> ring_nf <;> simp [hq, hq']
   quad_b := by
-    have hq := unit_mul_inv_val q
-    ext v i
-    fin_cases i <;> simp [doubletS1, hOfUnit, Module.End.mul_apply]
-    · linear_combination (v 0) * hq
-    · linear_combination (v 1) * hq
+    have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+    have hq' : (↑q⁻¹ : R) * (q : R) = 1 := Units.inv_mul q
+    ext <;> simp [doubletS1, lin2, hOfUnit] <;> ring_nf <;> simp [hq, hq']
   braid := by
-    have hq := unit_mul_inv_val q
-    ext v i
-    fin_cases i <;> simp [doubletS0, doubletS1, Module.End.mul_apply]
-    · linear_combination ((q : R) * v 0 + (↑q⁻¹ : R) * v 0 + v 1) * hq
-    · linear_combination (-(q : R) * v 1 - (↑q⁻¹ : R) * v 1 - v 0) * hq
+    ext <;> simp [doubletS0, doubletS1, lin2]
 
 /-- **Unconditional Form-B `-h²` and `θ`-Graph `-[3]_q` Evaluation on `V_{(2,1)}`:**
 Directly on the concrete 2D photon doublet `V_{(2,1)}` over any `[CommRing R]` with `q : Rˣ`
@@ -418,17 +483,21 @@ theorem doublet_photon_vertex_exact_scalars (q : Rˣ) (α : R) :
     ((1 : End2 R) + α • (1 + V + Vi) = (1 - h ^ 2 * α) • (1 : End2 R)) ∧
     (-((V - 1) * (Vi - 1)) = -(3 + h ^ 2) • (1 : End2 R)) ∧
     ((V - 1) * doubletVSubOneAdj q = (3 + h ^ 2) • (1 : End2 R)) := by
-  have hq := unit_mul_inv_val q
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  have hq' : (↑q⁻¹ : R) * (q : R) = 1 := Units.inv_mul q
+  have hq2 : (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2 = 1 := by
+    calc (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2 = ((q : R) * (↑q⁻¹ : R)) ^ 2 := by ring
+      _ = 1 := by rw [hq, one_pow]
+  have hq2' : (↑q⁻¹ : R) ^ 2 * (q : R) ^ 2 = 1 := by
+    calc (↑q⁻¹ : R) ^ 2 * (q : R) ^ 2 = ((↑q⁻¹ : R) * (q : R)) ^ 2 := by ring
+      _ = 1 := by rw [hq', one_pow]
   dsimp only
   have h1 :
       1 + vertex (hOfUnit q) (doubletS0 q) (doubletS1 q) +
           vertexInv (hOfUnit q) (doubletS0 q) (doubletS1 q) =
         -(hOfUnit q ^ 2) • (1 : End2 R) := by
-    ext v i
-    fin_cases i <;>
-      simp [vertex, vertexInv, doubletS0, doubletS1, hOfUnit, Module.End.mul_apply]
-    · linear_combination (-2 * v 0) * hq
-    · linear_combination (-2 * v 1) * hq
+    ext <;> simp [vertex, vertexInv, doubletS0, doubletS1, lin2, hOfUnit] <;> ring_nf <;>
+      simp [hq, hq']
   have h2 :
       (1 : End2 R) +
           α • (1 + vertex (hOfUnit q) (doubletS0 q) (doubletS1 q) +
@@ -445,7 +514,7 @@ theorem doublet_photon_vertex_exact_scalars (q : Rˣ) (α : R) :
     set V := vertex (hOfUnit q) (doubletS0 q) (doubletS1 q)
     set Vi := vertexInv (hOfUnit q) (doubletS0 q) (doubletS1 q)
     have hexp : -((V - 1) * (Vi - 1)) = (1 + V + Vi) - (3 : R) • (1 : End2 R) := by
-      rw [sub_mul, mul_sub, mul_sub, hv, one_mul, mul_one]
+      rw [sub_mul, mul_sub, mul_sub, hv, one_mul, mul_one, mul_one]
       have h3s : (3 : R) • (1 : End2 R) = (1 : End2 R) + 1 + 1 := by
         rw [show (3 : R) = 1 + 1 + 1 by norm_num, add_smul, add_smul, one_smul]
       rw [h3s]
@@ -454,11 +523,13 @@ theorem doublet_photon_vertex_exact_scalars (q : Rˣ) (α : R) :
   have h4 :
       (vertex (hOfUnit q) (doubletS0 q) (doubletS1 q) - 1) * doubletVSubOneAdj q =
         (3 + hOfUnit q ^ 2) • (1 : End2 R) := by
-    ext v i
-    fin_cases i <;>
-      simp [vertex, doubletS0, doubletS1, doubletVSubOneAdj, hOfUnit, Module.End.mul_apply]
-    · linear_combination ((q : R) * (↑q⁻¹ : R) * v 0 + 3 * v 0) * hq
-    · linear_combination ((q : R) * (↑q⁻¹ : R) * v 1 + 3 * v 1) * hq
+    ext <;> simp [vertex, doubletS0, doubletS1, doubletVSubOneAdj, lin2, hOfUnit] <;>
+      ring_nf <;>
+      simp [hq, hq', hq2, hq2',
+        show (↑q⁻¹ : R) ^ 2 * (q : R) = (↑q⁻¹ : R) by
+          calc (↑q⁻¹ : R) ^ 2 * (q : R) = (↑q⁻¹ : R) * ((↑q⁻¹ : R) * (q : R)) := by ring
+            _ = (↑q⁻¹ : R) := by rw [hq', mul_one]] <;>
+      ring
   exact ⟨h1, h2, h3, h4⟩
 
 end ConcreteDoubletModel
@@ -605,9 +676,9 @@ theorem formC_minus_formB_secant_bracket_cleared {T₀ H h2H c₂ A_B A_C U : R}
     have hAB_nn : 0 ≤ A_B := hT0.trans hAB_lo
     have hAC_nn : 0 ≤ A_C := hT0.trans hAC_lo
     have hU_nn : 0 ≤ U := hAC_nn.trans hAC_hi
-    have h1 : A_C ^ 2 ≤ U ^ 2 := mul_le_mul hAC_hi hAC_hi hAC_nn hU_nn
-    have h2 : A_B ^ 2 ≤ U ^ 2 := mul_le_mul hAB_hi hAB_hi hAB_nn hU_nn
-    have h3 : A_C * A_B ≤ U ^ 2 := mul_le_mul hAC_hi hAB_hi hAB_nn hU_nn
+    have h1 : A_C ^ 2 ≤ U ^ 2 := by rw [sq, sq]; exact mul_le_mul hAC_hi hAC_hi hAC_nn hU_nn
+    have h2 : A_B ^ 2 ≤ U ^ 2 := by rw [sq, sq]; exact mul_le_mul hAB_hi hAB_hi hAB_nn hU_nn
+    have h3 : A_C * A_B ≤ U ^ 2 := by rw [sq]; exact mul_le_mul hAC_hi hAB_hi hAB_nn hU_nn
     have h4 : 2 * T₀ ^ 2 ≤ T₀ * (A_C + A_B) := by
       nlinarith [mul_nonneg hT0 (sub_nonneg.2 hAB_lo), mul_nonneg hT0 (sub_nonneg.2 hAC_lo)]
     linarith
