@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:33:43Z",
- "generatedBy": "preview-index.yml run 52813705002",
+ "generatedAt": "2026-12-30T18:38:35Z",
+ "generatedBy": "preview-index.yml run 52814699480",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,49 @@
   }
  },
  "prs": [
+  {
+   "number": 21899,
+   "title": "qa(qou-vstf): Batch 6 cold re-review of 25 stale wall/da/expo/trap block-qa stores",
+   "stage": "ready",
+   "labels": [],
+   "head": "aff68e324de76dbce9ba75e26f499bdd6676ec99",
+   "branch": "claude/vstf-batch6-da-expo-trap-2026-12-30",
+   "updatedAt": "2026-12-30T18:38:04Z",
+   "createdAt": "2026-12-30T18:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21898,
+   "title": "docs(vol3,vol4): Wave-2 disjoint integration of 16 Dec 30 empirical closures & open boundaries",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5672239dc0c660db157289c8c644582b990c6bb6",
+   "branch": "antigravity/w7-vol34-wave2-empirical-integration-2026-12-30",
+   "updatedAt": "2026-12-30T18:37:53Z",
+   "createdAt": "2026-12-30T18:37:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21897,
+   "title": "gravity: PPN precision gravity, binary-pulsar quadrupole decay, and GW170817 4D A4* lattice dispersion bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "169ab4e16cafc9c442c9ee7a32b5a3889965a6b4",
+   "branch": "antigravity/w11-ppn-pulsar-gw170817-a4star-2026-12-30",
+   "updatedAt": "2026-12-30T18:35:12Z",
+   "createdAt": "2026-12-30T18:35:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21895,
    "title": "bib(references): fix wrong Brown-Zhang DOI and enrich 24 disjoint CSL-JSON records from Samples 26-27 (qou-au9r)",
@@ -434,20 +477,6 @@
    "branch": "antigravity/w8-aether-fluid-solitons-2026-12-30",
    "updatedAt": "2026-12-30T17:59:01Z",
    "createdAt": "2026-12-30T17:59:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21861,
-   "title": "sm(beta): Pure-vector pion beta decay (PIBETA), Solar pp fusion S_11(0) axial lift, and COHERENT CEvNS weak scattering",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8a443710c533de9c2f80e3516491643c871f951a",
-   "branch": "antigravity/w4-m9-pibeta-solar-pp-cevns-2026-12-30",
-   "updatedAt": "2026-12-30T17:53:58Z",
-   "createdAt": "2026-12-30T17:53:57Z",
    "author": "litlfred",
    "thread": {}
   },
