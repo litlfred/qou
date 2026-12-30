@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T01:49:00Z
-updated_at: 2026-12-30T01:49:00Z
+updated_at: 2026-12-30T02:02:00Z
 parent: qou-5vkl
 ---
 
@@ -28,6 +28,7 @@ Uncovered during cold round-trip citation verification Sample 2 (`[60:180]`, `12
 - **Files:**
   - `folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3`
   - `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4`
+  - `folio/quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md:3` (`B_e^{\mathrm{TFS}}(Z)` with `-\tfrac{1}{2}Z^2` Scott term citing only `thomas1927-tf`, missing `scott1952`; found in Sample 3 `[189]`)
 - **Current text:**
   - `isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3`: `c_{\mathrm{TF}}^{\mathrm{var}} = \frac{1225}{144(12\pi)^{2/3}} = 0.756635 (a variational Thomas--Fermi constant \cite{thomas1927-tf})`
   - `lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4`: `Combining the variational Thomas--Fermi--Dirac--Schwinger neutral-atom electron binding $B_e^{\mathrm{TFSD}}(Z) = m_e \alpha_{\mathrm{EM}}(q_0)^2\bigl(\tfrac{1225}{144(12\pi)^{2/3}} Z^{7/3} - \tfrac{1}{2} Z^2 + \tfrac{22}{9\pi^2}(4/3)^{1/3} Z^{5/3}\bigr)$ \cite{thomas1927-tf}`
@@ -42,7 +43,9 @@ Uncovered during cold round-trip citation verification Sample 2 (`[60:180]`, `12
 - **Defect:** (i) **$n \ge 2$ is required**: at $n = 1$, $k[x_1]/(e_{11} x_1^2) \cong k[x]/(x^2)$ is Noetherian and has *infinite* global dimension, falsifying both "of global dimension two" and "Noetherian exactly when $n = 2$"; (ii) Artin–Schelter regularity (Artin–Schelter 1987) includes finite Gelfand–Kirillov dimension (polynomial growth), which holds only at $n = 2$ — for $n \ge 3$ these algebras have exponential growth and are Zhang's (1998) and Walton–Wang's (2016, Thms. 0.2–0.3, over an algebraically closed field $k$) *non-Noetherian global-dimension-two regular algebras*.
 
 ### 4. `[177]` `codata2022` in `sdp-regime-switch-interpretation.md:15` — retired muon-anchor `$m_\mu/m_e$` attribution for `$q_0$`
-- **File:** `folio/quantum-observable-universe/observations/sdp-regime-switch-interpretation.md:15`
+- **Files:**
+  - `folio/quantum-observable-universe/observations/sdp-regime-switch-interpretation.md:15`
+  - `folio/quantum-observable-universe/information-theory/swampland-island-of-consistency.md:14` (`"Calibration against the muon-to-electron mass ratio fixes q_0, not the S_5 selection."`; found in Sample 3 `[259]`)
 - **Current text:**
   > `- As $q$ is held fixed at $q_0$ (the :refterm[aether deformation parameter]{#aether-parameter} from SnapPy $\mathrm{Vol}(4_1)$ and CODATA \cite{codata2022} $m_\mu/m_e$), the $(Z, N)$ scan functions as a categorical probe of the Standard Model's discrete nuclear-structure hierarchy.`
 - **Defect:** Identical to the retired muon-anchor prose class: `#def:aether-parameter` $q_0$ is pinned in the current framework from the proton Borromean relation (`m_p/m_e`, row F35 of `intro-named-choices.md`), not from `Vol(4_1)` and `m_\mu/m_e` (or, if `tbl:sdp-regime-switch-table-data` was evaluated at the legacy muon-anchored $q_0 \approx 1.11$, the prose must state that historical evaluation point rather than equating it with `#aether-parameter`).

@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T01:49:00Z
+updated_at: 2026-12-30T02:02:00Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -66,3 +66,22 @@ Ran all five repository bibliography/citation gates read-only on `origin/main` @
     4. `[177]` `observations/sdp-regime-switch-interpretation.md:15` (`\cite{codata2022}`) — surviving retired muon-anchor prose equating `#aether-parameter` $q_0$ with `SnapPy Vol(4_1) and CODATA m_\mu/m_e` instead of the proton Borromean calibration (`m_p/m_e`, F35) or distinguishing a legacy muon-anchored table evaluation point.
     5. `[179]` `q-geometry/huygens-q-geodesic-caustic-and-belt-folding.md:36` (`\cite{mayer1949,haxel-jensen-suess1949}`) — citation placed after `with heavy belt carriers (T_{2,9}, T_{3,4}) at 82 and (T_{2,9}, T_{3,5}) at 126`, visually attributing torus-knot belt carriers to Mayer and Haxel–Jensen–Suess instead of placing the citation immediately after `$[2, 8, 20, 28, 50, 82, 126]$`.
   - **Defect bean filed:** **`qou-au2c`** (plus **`qou-au2d`** for post-`#21664` OA table sync).
+
+## 2026-12-30 02:02Z — Sample 3 (`[180:300]`, 120 `\cite` occurrences) + Complete `910`-Site (`144`-Key) Dangling `.lean` Citation Map (`origin/main` @ `6e5cfaac6633`)
+
+### Item 1 — Sample 3 (`[180:300]`, `120` `\cite` uses across `115` distinct keys) Cold Round-Trip Verification
+- **Sampling slice:** `[180:300]` of the exact same `4,709`-element `sha256(f"{rel_path}:{occ_idx_in_file}:{cite_key}")` array (`111` QOU + `9` Speculations; cumulative cold-audited across Samples 1–3 = **`300 / 4,709` occurrences**; Sample 4 continues at `[300:420]`).
+- **Verdict breakdown (`120` uses):**
+  - **`117 / 120` (`97.5%`) `supported`** (including direct held-library verification on `hikami2001` §5.3 eq. `(5.20)` `[225]`, `yekutieli2014-descent` Def. 1.2 & Rem. 1.3 `[295]`, `donagi1997` §§2–3 `[299]`, `geck-lambropoulou-2004` [Crelle 1997] + `orellana1998` [Crelle 1999] `[224]`, `hadji-morton-2009` `[190]`, `bigelow2001` `[186]`, `garoufalidis-thurston-zickert2011` `[193]`, `fock-goncharov2009` `[198]`, `garoufalidis-zagier-2024` `[200]`, `yekutieli2008` `[205]`, `garoufalidis2013` `[206]`, `kenyon2002` `[212]`, `baseilhac-benedetti2007` `[220]`, `furey2016` `[222]`, `deturck-gluck-electrodynamics2008` `[234]`, `yekutieli2015` `[247]`, `bghl-2017` `[250]`, `fothleitner2003` `[251]`, `reshetikhin-turaev1990` `[260]`, `wu1957parity` `[277]`, `gorbounov-talalaev2019` `[283]`, `francaviglia2003` `[285]`).
+  - **`1 / 120` (`0.8%`) `misattributed / CR-rank-and-structure-group-error`:**
+    1. `[276]` `quantum-observable-universes/archimedean-realisations.md:3` (`\cite{webster1978,dragomir-tomassini2006}`) — claims $L_\varTheta$ is non-degenerate on a **rank-$4$** distribution $H = \ker\varTheta$ and that *"the induced Hodge star forces the structure group to be $\mathrm{SU}(2)$"*, whereas every `ex:c-quantum-observable-universe` CR model in the paper (`brings-qou-4tuple.md:13`, `ale.md:3`, `calabi-yau.md:3`) is $3$-dimensional with real **rank-$2$** $H$ (knock-on of Q23), and even in real rank $4$ ($n = 2$) a positive-definite Levi form reduces the frame group to $\mathrm{U}(2)$, not $\mathrm{SU}(2)$.
+  - **`2 / 120` (`1.7%`) `narrow / scope-drift`:**
+    2. `[204]` `mechanics-of-the-aether/classical-shadow-of-the-substrate.md:3` (`\cite{cartan1956}`) — parenthetical `(or its dual, the coordinate ring of the group)` before $HH^n(\mathcal{U}(\mathfrak{g}), M) \cong H^n(\mathfrak{g}, M^{\mathrm{ad}})$ is false for algebra Hochschild cohomology of $\mathcal{O}(G)$ ($HH^2(\mathcal{O}(G), \mathcal{O}(G)) \cong \Gamma(G, \bigwedge^2 TG) \neq 0$ by HKR; for $\mathcal{O}(G)$ it is coalgebra/Cartier cohomology that vanishes).
+    3. `[269]` `speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.md:4` (`\cite{freedman2003, aharonov2009}`) — omits plat-closure / $d^{n/2}$ additive-error normalisation and primitive root of unity $e^{2\pi i/k}$ with $k \ge 5, k \ne 6$ (knock-on of Q38).
+  - **Defect bean filed:** **`qou-au3c`** (plus two Sample-3 context-window knock-on sites appended to **`qou-au2c`** Items 2 & 4: `nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md:3` and `information-theory/swampland-island-of-consistency.md:14`).
+
+### Complete `910`-Site (`144`-Distinct-Key) Dangling `.lean` Citation Diagnosis
+- Filed complete execution-ready `144`-row mapping table in **`qou-au3d`** (`parent: qou-5vkl`):
+  - **Category A (`18` keys, `750` sites = `82.4%`):** Already in `folio/references/` under canonical keys (`0406276v1` [`681`] -> `deturck-gluck2008`, `arxiv-math-0408078v2` [`29`] -> `hadji-morton-2009`, `arxiv-math-0102098v1` [`9`] -> `morton-2001-skein-murphy`, `reyes-carocca-2022` [`9`] -> `reyescarocca2022`, `arxiv-math-0305113v3` [`7`] -> `taylor-woodward2005`, `feng-rowell-ming2022` [`2`] -> `feng-rowell-ming2022-braided-su-n-k`, `sumino2009` [`2`] -> `sumino2009family`, plus `11` 1-site keys).
+  - **Category C (`1` key, `10` sites = `1.1%`):** Promoted internal block label `conj:pentagon-uv-commutation` [`10`] -> `prop:pentagon-uv-commutation`.
+  - **Category B (`125` keys, `150` sites = `16.5%`):** Genuinely missing `folio/references/<key>.json` entries (with all `-- Ref:` bibliographic metadata extracted and `13` false-friend near-collision guards documented).
