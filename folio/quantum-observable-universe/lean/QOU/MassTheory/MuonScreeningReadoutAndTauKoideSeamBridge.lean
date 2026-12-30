@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 # QOU.MassTheory.MuonScreeningReadoutAndTauKoideSeamBridge
 
 Pure Stage-`T2` (`[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`, zero `[Field]`,
-zero `ℝ`/`ℂ`/`ℚ`, zero `Matrix`, zero `Classical`, zero measured values) algebraic bridge
+zero `ℝ`/`ℂ`/`ℚ`, zero `Matrix`, zero `Classical`, zero empirical literals) algebraic bridge
 investigating the microscopic mechanism of the muon modular-saddle screening factor `(1 - E_ħ)`
 and its exact propagation across the charged-lepton Koide (`Q = 2/3`) and tau mass seam:
 
@@ -29,7 +29,7 @@ and its exact propagation across the charged-lepton Koide (`Q = 2/3`) and tau ma
    Readout Dichotomy:**
    Starting from QOU's vacuum-ring Koszul resolution `(1 - p)² · m₀ = m_R`, multiplicative dressing
    `(1 + E) · (1 - p)² · m_scr = m_R` forces `(1 + E) · m_scr = m₀` with unit coefficient `S_inst = 1`
-   and exact truncation remainder `(1 + E) · (m_scr - m₀(1 - E)) = E² · m₀`. In contrast, every
+   and exact first-order remainder `(1 + E) · (m_scr - m₀(1 - E)) = E² · m₀`. In contrast, every
    continuous log-derivative readout (`V · δ_log = A · E` with `0 < A < V`), backward `p`-Jackson
    readout (`V · ħ · δ_{Dp} = p · τ · (1 - ρ_p) · E`), and forward `q`-Jackson readout
    (`V · ħ · δ_{Dq} = τ · (ρ_q - 1) · E`) obeys strict quantitative separation theorems
@@ -162,7 +162,7 @@ section Pillar2ReadoutDichotomy
     if the bare muon satisfies `(1 - p)² · m₀ = m_R` (`MuonPoleFromVacuumRing`) and the dressed
     denominator carries `(1 + E) · (1 - p)² · m_scr = m_R`, then after cancelling `(1 - p)² > 0`
     we obtain `(1 + E) · m_scr = m₀` with exact unit coefficient `S_inst = 1`, exact shift
-    `(1 + E) · (m₀ - m_scr) = E · m₀`, and exact linear-truncation remainder
+    `(1 + E) · (m₀ - m_scr) = E · m₀`, and exact first-order remainder
     `(1 + E) · (m_scr - m₀ · (1 - E)) = E² · m₀`. -/
 theorem koszul_dressed_screening_identity {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {p E m0 m_scr mR : R}
