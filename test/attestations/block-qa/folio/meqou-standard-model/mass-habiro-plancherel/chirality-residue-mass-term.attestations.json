@@ -673,6 +673,22 @@
         "severity": "minor",
         "evidence": "'rigidly isolates' and 'spans specifically' place intensifiers on a set-theoretic partition, which is either exact or not.",
         "notes": "proposed: drop 'rigidly' and 'specifically' as part of the rewrite above."
+      },
+      {
+        "field_hash": {
+          "md": "911d74a247d1",
+          "ts": "b449a561ee1b",
+          "lean": "3f709fc7c96f",
+          "lean_statement": "1d2865520730"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: restated and proved (content_split); 'rigidly isolates' and 'spans specifically' removed."
       }
     ],
     "trap-nonspeakable": [
@@ -692,6 +708,22 @@
         "severity": "minor",
         "evidence": "Two garbled verb phrases: 'The mass tower rigidly isolates into chirality and non-chirality segments' and 'The chirality branch spans specifically over $c_\\lambda = 0$ Wedderburn blocks'. Neither 'isolates into' nor 'spans specifically over' is idiomatic; both stall on reading.",
         "notes": "proposed: 'The mass tower splits into chirality and non-chirality parts according to the signed Young content $c_\\lambda$' and 'The chirality branch runs over the $c_\\lambda = 0$ Wedderburn blocks'. Not applied: both sit inside the italic proposition statement, so the wording is claim-bearing."
+      },
+      {
+        "field_hash": {
+          "md": "911d74a247d1",
+          "ts": "b449a561ee1b",
+          "lean": "3f709fc7c96f",
+          "lean_statement": "1d2865520730"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: non-idiomatic 'isolates into' and 'spans specifically over' removed."
       }
     ]
   }
