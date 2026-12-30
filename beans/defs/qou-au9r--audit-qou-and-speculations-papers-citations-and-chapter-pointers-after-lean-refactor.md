@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T19:19:00Z
+updated_at: 2026-12-30T23:27:30Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -258,3 +258,12 @@ Ran all five repository bibliography/citation gates read-only on `origin/main` @
 ## Wave-29 Batch-1 Remediation (`2026-12-30`)
 - Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).
 - **Wave-30 Batch-2 Remediation (`2026-12-30`):** Queued Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`) remediating **17** additional verified defects across **19** disjoint blocks in all 6 papers (**34** mechanical/factual defects remediated across Batch 1 `#22037` + Batch 2 `#22060`; plus 3 logged blocks `motivic-cocenter-bridge.md`, `frobenius-cocenter-trace-bridge.md`, and `ds-ads-sign-flip-obstruction-context.md` confirmed already retired upstream on `origin/main`). Remaining open items are cleanly isolated to: (i) open-PR-overlapping files (`intro-named-choices.md` `#21745`; `color-elliptic-proof.md`, `chiral-relations-leave-pion-decay-constant-free.{md,ts}`, `coxeter-parabolic-transversal-proof.{md,ts}` `#21501`; `pnp-cost-model-identification.{md,ts}` `#19735`; new keys gated on `folio/schema/references.ts` `#22027`), (ii) attested theorem/proposition `.md` files needing paired `proof-narrative-lean-equiv` re-attestation (`coupled-qou-beyond-sm-predictive-system.md`, `huygens-q-geodesic-caustic-and-belt-folding.md`, `fivetwo-stokes-connection.md`, `state-integral-residue-holomorphic-blocks.md`), (iii) generator-owned `accuracy-dashboard.{md,ts}` (`scripts/generate-accuracy-scorecard.py`), and (iv) substantive mathematical-scope questions (CR $2n+1=3$ vs $5\mathrm{D}$ rank/Levi-eigenvalue blocks in `qou-au3c`/`qou-au4c`/`qou-au5c`/`qou-au8c`/`qou-au9c` and legacy muon-anchored table exposition in `atomic-mass-gb-nf-interpretation.md` / `rho-k-graded-expansion-accuracy.md`).
+
+### Wave 31 Remediation Update (2026-12-30T23:27Z — S2)
+- Opened Ready PR **[`#22093`](https://github.com/litlfred/qou/pull/22093)** (`Closes #22079`, `claude/fix-cold-audit-citations-oa-and-attested-2026-12-30` @ `fe4cfe7690099e71682a1087a57139dad926f4b3`, `merge-guard: 9/9 PASS`, `4/4 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`, `0` open-PR overlap):
+  - **`qou-au2d`:** Regenerated `authors-note-open-access.md` and `closed-access-reference-index.md` (`1,484` non-OA / `1,874` cited; `audit-open-access-bibliography.py --check` exits `0`) and repaired the post-`#21664` `#meqou-annexes:app:closed-access-index` cross-paper anchor in `scripts/audit-open-access-bibliography.py:1193`.
+  - **`qou-aubc` Item 2:** Added `schwinger1981` alongside `thomas1927-tf` and `scott1952` on `coupled-qou-beyond-sm-predictive-system.{md,ts,jsonld}` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **`qou-au2c` Item 5:** Moved `\cite{mayer1949,haxel-jensen-suess1949}` directly onto `[2, 8, 20, 28, 50, 82, 126]` in `huygens-q-geodesic-caustic-and-belt-folding.md` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **`qou-au7c` Item 3 / `qou-auyc`:** Replaced `garoufalidis2013` with `garoufalidis-kashaev2017` in `fivetwo-stokes-connection.{md,ts,jsonld}` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **`qou-au7c` Item 2:** Clarified single-tetrahedron $\Phi_b$ simple-pole residues vs two-tetrahedron $4_1$ double-pole residues under `\cite[§1.3, §2.1]{garoufalidis-kashaev2017}` in `state-integral-residue-holomorphic-blocks.md` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **Deferred due to active open-PR overlap:** `accuracy-dashboard.md` template citation placement (`scripts/generate-accuracy-scorecard.py` / `ACCURACY.md` touched by open PRs `#21758` and `#21406`).

@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T01:49:00Z
-updated_at: 2026-12-30T17:35:00Z
+updated_at: 2026-12-30T23:27:30Z
 parent: qou-5vkl
 ---
 
@@ -54,3 +54,12 @@ Line-by-line audit of all `12` live `da-*` fails in `qsb4` identified **two addi
 
 ## Progress Reconciliation (`2026-12-30T17:35Z`)
 - Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): PR `#21709` (`0e6f65bc278`) **landed** (5-volume `audit-open-access-bibliography.py` root update, 3 orphaned `.attestations.json` stores retired to `fsh-guts @ 32e23eb7dd1`, and 3 `da-*` re-attestations) and PR `#21669` (`50ff25cfb8c`) **landed**. **Still open:** prose-authorized `audit-open-access-bibliography.py --write-md` refresh + `jones-markov-trace` July-7 `da-*` re-attestation.
+
+### Wave 31 Remediation Update (2026-12-30T23:27Z — S2)
+- Opened Ready PR **[`#22093`](https://github.com/litlfred/qou/pull/22093)** (`Closes #22079`, `claude/fix-cold-audit-citations-oa-and-attested-2026-12-30` @ `fe4cfe7690099e71682a1087a57139dad926f4b3`, `merge-guard: 9/9 PASS`, `4/4 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`, `0` open-PR overlap):
+  - **`qou-au2d`:** Regenerated `authors-note-open-access.md` and `closed-access-reference-index.md` (`1,484` non-OA / `1,874` cited; `audit-open-access-bibliography.py --check` exits `0`) and repaired the post-`#21664` `#meqou-annexes:app:closed-access-index` cross-paper anchor in `scripts/audit-open-access-bibliography.py:1193`.
+  - **`qou-aubc` Item 2:** Added `schwinger1981` alongside `thomas1927-tf` and `scott1952` on `coupled-qou-beyond-sm-predictive-system.{md,ts,jsonld}` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **`qou-au2c` Item 5:** Moved `\cite{mayer1949,haxel-jensen-suess1949}` directly onto `[2, 8, 20, 28, 50, 82, 126]` in `huygens-q-geodesic-caustic-and-belt-folding.md` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **`qou-au7c` Item 3 / `qou-auyc`:** Replaced `garoufalidis2013` with `garoufalidis-kashaev2017` in `fivetwo-stokes-connection.{md,ts,jsonld}` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **`qou-au7c` Item 2:** Clarified single-tetrahedron $\Phi_b$ simple-pole residues vs two-tetrahedron $4_1$ double-pole residues under `\cite[§1.3, §2.1]{garoufalidis-kashaev2017}` in `state-integral-residue-holomorphic-blocks.md` + cold `proof-narrative-lean-equiv` re-attestation.
+  - **Deferred due to active open-PR overlap:** `accuracy-dashboard.md` template citation placement (`scripts/generate-accuracy-scorecard.py` / `ACCURACY.md` touched by open PRs `#21758` and `#21406`).
