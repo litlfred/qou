@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:muon-lepton-relation-pre-archimedean",
   title: "The lepton relation for the muon before the archimedean step",
-  lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonBlochRelation.toLeptonRelation" },
+  lean: { ref: "qou:QOU.MassTheory.MuonRelation.muon_lepton_relation_pre_archimedean" },
   uses: [
     "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class",
     "rem:vol41-from-connector",
