@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:16:19Z",
- "generatedBy": "preview-index.yml run 52850980779",
+ "generatedAt": "2026-12-30T22:19:16Z",
+ "generatedBy": "preview-index.yml run 52851458279",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -285,23 +285,6 @@
    "createdAt": "2026-12-30T20:14:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22017,
-   "title": "fix(computations): Wave 17 q0Anchor stamp + float64 cleanup across 19 probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "edc0c9a2f2790e86d640825a1c26c21bc6019fe3",
-   "branch": "claude/stabilize-witness-assertions-q0-wave17-2026-12-30",
-   "updatedAt": "2026-12-30T20:12:31Z",
-   "createdAt": "2026-12-30T20:12:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
   },
   {
    "number": 22016,
@@ -778,23 +761,6 @@
    "thread": {}
   },
   {
-   "number": 21977,
-   "title": "fix(computations): Wave 16 q0Anchor='independent' stamp + float64 cleanup across 19 probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f62d8b05b4a2421fae3781cb6d23cd8f56d3998b",
-   "branch": "claude/stabilize-witness-assertions-q0-wave16-2026-12-30",
-   "updatedAt": "2026-12-30T19:42:35Z",
-   "createdAt": "2026-12-30T19:42:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
    "number": 21976,
    "title": "feat(casimir): Stage-T2 Casimir vacuum energy (\u03c0\u00b2/240), PFA sphere-plate (\u03c0\u00b3/360), 300 K thermal crossover & 4D A_4* UV clearance",
    "stage": "merge",
@@ -1227,23 +1193,6 @@
    "thread": {}
   },
   {
-   "number": 21940,
-   "title": "stabilize(witness): Wave 15 drain 11 NEW q0_anchor_ratchet --strict failures + 2 q0-independent pairs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aee790b04e3084c56ea032e71be511865a114b0b",
-   "branch": "claude/stabilize-witness-assertions-q0-wave15-2026-12-30",
-   "updatedAt": "2026-12-30T19:11:11Z",
-   "createdAt": "2026-12-30T19:11:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
    "number": 21872,
    "title": "feat(f26,a4star): Exact 4D A_4* simplicial Regge-Einstein-Hilbert hinge action vs CFL Wilson plaquette action & non-fitted UV prefactor census",
    "stage": "merge",
@@ -1458,23 +1407,6 @@
    "createdAt": "2026-12-30T18:55:56Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21918,
-   "title": "stabilize(witness): Wave 14 q0-anchor-missing drain (-15) + float64/import-math cleanup (-48 sites)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0cd9fd23474ed03f53e1f2a76d1337bf26a12fe7",
-   "branch": "claude/stabilize-witness-assertions-q0-wave14-2026-12-30",
-   "updatedAt": "2026-12-30T18:55:28Z",
-   "createdAt": "2026-12-30T18:55:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
   },
   {
    "number": 21916,
