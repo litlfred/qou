@@ -16,11 +16,13 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/cor-letters-of-degree-three",
     "papers/meqou-foundations/blocks/prop-strand-dimension-duality",
     "papers/meqou-foundations/blocks/thm-crossing-from-loop-value",
     "papers/meqou-standard-model/blocks/prop-sm-charge",
     "papers/meqou-standard-model/blocks/prop-sm-anomalies",
     "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete",
     "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
     "papers/meqou-foundations/blocks/prop-independent-strands-meet",
     "papers/meqou-foundations/blocks/prop-elementary-strand-force",
