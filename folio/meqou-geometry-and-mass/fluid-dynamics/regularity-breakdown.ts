@@ -31,6 +31,12 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Vol 2/3 Koszul consolidation (#21842 blueprint): clarified that fixed-viscosity classical Navier-Stokes emerges on the 4th-rank-isotropic A4* Voronoi stencil 3*S_1(A4*) + S_2(A4*) (c_s^2 = 1/6) via ensemble pullback and Chapman-Enskog viscosity (QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge, #21836), separating the single-sector nu_q -> 0 Euler collapse from fixed-viscosity flow while leaving the Clay classical 3D NS global smoothness problem open (fake_retirements = 0).",
+      see: "docs/audits/2026-12-30-a4star-fluid-isotropy-and-ensemble-ns-viscosity-bridge.md",
+    },
+    {
       kind: "refined-framing",
       date: "2026-11-27",
       body: "Owner ruling (Carl): Part A's data are held fixed in the substrate layer. Data fixed in the physical layer satisfy Part A with exponent 2 by the unit conversion alone (`physical_layer_conversion_diverges`). Over the weakened `QNsWellposednessContext` (modal balance with a free transfer term) Part A is trivially satisfiable (`partA_trivial_over_weakened_class`), so a Lean carrier for Part A needs a modal model of the actual nonlinearity; it is not encoded yet.",

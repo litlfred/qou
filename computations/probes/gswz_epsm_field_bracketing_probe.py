@@ -55,6 +55,7 @@ the collapse a finding rather than a broken class function.
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -76,6 +77,7 @@ except SystemExit:
     pass
 finally:
     os.chdir(_cwd)
+    shutil.rmtree(_tmp, ignore_errors=True)
 checks["m3_probe_green"] = all(m3.checks.values())
 
 R, AL, Z1, Z2 = m3.R, m3.alpha_F, m3.z1, m3.z2
@@ -212,7 +214,12 @@ from qou_substrate.witness import WitnessBuilder as _WB
 import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
+    witness,
+    script_path=__file__,
+    engine=None,
+    q0_anchor="independent",
+    q0_anchor_reason="exact p-adic unit-class bracketing over Q_5(mu_1872); never reads q0",
+)
 from qou_substrate.witness import atomic_write_json as _atomic_write_json
 _atomic_write_json(
     HERE / "gswz_epsm_field_bracketing.witness.json",
