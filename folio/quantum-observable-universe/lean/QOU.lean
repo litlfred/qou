@@ -9752,6 +9752,7 @@ import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
 import QOU.Core.FigureEightCusp
 import QOU.Core.FigureEightSigns
+import QOU.Core.NonAbelianKoszulAsymptoticFreedomAndDarkBaryonBridge
 import QOU.Core.GluingOrder
 import QOU.Core.GluingSignParity.Reference
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
