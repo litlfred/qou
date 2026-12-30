@@ -7,6 +7,109 @@
     "path": "folio/meqou-standard-model/mass-archimedean-realisation/jucys-murphy-central-elements-qou"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1ce0a136acbf",
+          "ts": "61633f609464",
+          "lean": "7f0f4c4a97b3",
+          "lean_statement": "aa9bb5860894"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:31.549Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "jucys-murphy-central-elements-qou.lean:90-94 `theorem jm_esymm_central … := sp.esymmJM_central ℓ x` projects field :64 `esymmJM_central : ∀ ℓ x, esymmJM ℓ * x = x * esymmJM ℓ`; spectrum is field :73-75; `algebra : Type*` arbitrary (:44), J_k never defined",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "a4652d02e79c",
+          "lean": "11aa6cfabc42",
+          "lean_statement": "8f5d2a41ba62"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:08:35.259Z",
+        "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
+        "severity": "major",
+        "evidence": "Self-assuming: jm_esymm_central returns sp.esymmJM_central, a field of HeckeJMSpectrum. Commutation of the J_k, centrality of e_l(J) and the content eigenvalues q^{2c} (Murphy 1992) are assumed, not proved."
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "b9ee8d05dd81",
+          "lean": "8b7605c58826",
+          "lean_statement": "be2806036cd5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:55:17.895Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref jm_esymm_central_hecke derives centrality of e_d(J_0..J_n) in the presented Hecke algebra (and jm_elements_commute_hecke the commutation), but the third clause (P_l acts on V_lambda as e_l of the q^{2c} contents) is only the structure field spectrum_theorem of HeckeJMSpectrum: assumed, not proved. Partial backing only."
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "fcc1678c623f",
+          "lean": "af5174890048",
+          "lean_statement": "be2806036cd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:57:22.122Z",
+        "reviewed_sha": "e2a96a68ebe0063d0003f4a365c8c28a7e4047a7",
+        "evidence": "jm_commute_central_spectrum: Step 1 is heckeJM_comm, Step 2 heckeJM_elemSymm_central, Steps 3-4 the diagonal action and the reindexing by cells"
+      },
+      {
+        "field_hash": {
+          "md": "1dd801a83aee",
+          "ts": "ba49f67efa60",
+          "lean": "2dc31a769c54",
+          "lean_statement": "be2806036cd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): lean.ref QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum (BraidKnotOctonion/JucysMurphySpectrum.lean:137-147) proves sorry-free over [CommRing R] (q*qi = 1, GenericUnits q) all three clauses: pairwise commutation of multiplicative Jucys-Murphy elements heckeJMFin, centrality of elementary symmetric polynomials heckeJMElemSymm in Hecke R q qi n, and scalar action (contentMultiset q mu).esymm d • 1 on every seminormal block mu |- n+1."
+      }
+    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
@@ -217,75 +320,6 @@
         "reviewed_at": "2026-07-07T14:26:56.901335Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Reviewed and passes without major issues."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "1ce0a136acbf",
-          "ts": "61633f609464",
-          "lean": "7f0f4c4a97b3",
-          "lean_statement": "aa9bb5860894"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:57:31.549Z",
-        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "jucys-murphy-central-elements-qou.lean:90-94 `theorem jm_esymm_central … := sp.esymmJM_central ℓ x` projects field :64 `esymmJM_central : ∀ ℓ x, esymmJM ℓ * x = x * esymmJM ℓ`; spectrum is field :73-75; `algebra : Type*` arbitrary (:44), J_k never defined",
-        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
-      },
-      {
-        "field_hash": {
-          "md": "1dd801a83aee",
-          "ts": "a4652d02e79c",
-          "lean": "11aa6cfabc42",
-          "lean_statement": "8f5d2a41ba62"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-16T07:08:35.259Z",
-        "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
-        "severity": "major",
-        "evidence": "Self-assuming: jm_esymm_central returns sp.esymmJM_central, a field of HeckeJMSpectrum. Commutation of the J_k, centrality of e_l(J) and the content eigenvalues q^{2c} (Murphy 1992) are assumed, not proved."
-      },
-      {
-        "field_hash": {
-          "md": "1dd801a83aee",
-          "ts": "b9ee8d05dd81",
-          "lean": "8b7605c58826",
-          "lean_statement": "be2806036cd5"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lean-backing-mass-theory",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T18:55:17.895Z",
-        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
-        "severity": "major",
-        "evidence": "Ref jm_esymm_central_hecke derives centrality of e_d(J_0..J_n) in the presented Hecke algebra (and jm_elements_commute_hecke the commutation), but the third clause (P_l acts on V_lambda as e_l of the q^{2c} contents) is only the structure field spectrum_theorem of HeckeJMSpectrum: assumed, not proved. Partial backing only."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -13,8 +13,8 @@
       "stateintegralsqseries"
     ]
   },
-  "type": "article",
-  "title": "FROM STATE INTEGRALS TO q-SERIES",
+  "type": "article-journal",
+  "title": "From state integrals to q-series",
   "author": [
     {
       "family": "Garoufalidis",
@@ -28,10 +28,15 @@
   "issued": {
     "date-parts": [
       [
-        2013
+        2017
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1304.2705",
-  "note": "PDF library/arxiv-1304.2705v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  "note": "PDF library/arxiv-1304.2705v1/ — arXiv:1304.2705v1 (2013), published in Math. Res. Lett. 24(3) (2017), 781–801.",
+  "container-title": "Mathematical Research Letters",
+  "volume": "24",
+  "issue": "3",
+  "page": "781-801",
+  "DOI": "10.4310/MRL.2017.v24.n3.a8"
 }
