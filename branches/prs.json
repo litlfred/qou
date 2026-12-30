@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:15:27Z",
- "generatedBy": "preview-index.yml run 52778107584",
+ "generatedAt": "2026-12-30T15:18:24Z",
+ "generatedBy": "preview-index.yml run 52778608458",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -144,18 +144,6 @@
    "branch": "antigravity/w12-a4star-modular-theta-mass-bridge-2026-12-30",
    "updatedAt": "2026-12-30T15:14:21Z",
    "createdAt": "2026-12-30T15:14:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21826,
-   "title": "beta(m6): native pion/a1 axial dressing of K3 (g_A & tau_n), exact relativistic MuCap (g_P, Lambda_S), & superallowed delta_NS Cabibbo-Angle-Anomaly audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "75c6045e890823f6d7c98845030c2686addd7047",
-   "branch": "antigravity/w4-m6-pion-axial-mucap-gp-and-superallowed-dns-2026-12-30",
-   "updatedAt": "2026-12-30T15:12:50Z",
-   "createdAt": "2026-12-30T15:12:50Z",
    "author": "litlfred",
    "thread": {}
   },
