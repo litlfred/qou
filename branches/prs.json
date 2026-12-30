@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T17:34:20Z",
- "generatedBy": "preview-index.yml run 52803402166",
+ "generatedAt": "2026-12-30T17:37:46Z",
+ "generatedBy": "preview-index.yml run 52803717802",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,21 @@
  },
  "prs": [
   {
-   "number": 21840,
-   "title": "mass: chiral cubic & 3-body GMO breaking (qou-d0g6) + closed-EW W/Z precision widths & SU(r_W) exclusions",
+   "number": 21848,
+   "title": "stabilize(witnesses): Wave 10 zero-drift drain of 12 qou-ad4t / q0-anchor-missing / bare-json.dumps pairs",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "a00db9c119ef5ac6dc3c2b62167b022280b4b30d",
-   "branch": "antigravity/gmo-chiral-3body-and-wz-precision-2026-12-30",
-   "updatedAt": "2026-12-30T17:33:46Z",
-   "createdAt": "2026-12-30T15:44:12Z",
+   "head": "aaf5ebeb3df01956aa2d2267f13a4941e170e729",
+   "branch": "claude/stabilize-witness-assertions-q0-wave10-2026-12-30",
+   "updatedAt": "2026-12-30T17:34:18Z",
+   "createdAt": "2026-12-30T17:34:15Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
   },
   {
    "number": 21847,
@@ -138,23 +141,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_089bf59b1787483691b927633a75a81b"
-   }
-  },
-  {
-   "number": 21844,
-   "title": "bib(references): enrich 35 disjoint CSL-JSON records from Samples 20-21 and Koszul suite (qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6853ed90c5c4f3a2bc994e02a73cc24feb5f5086",
-   "branch": "claude/bibliography-csl-hygiene-batch7-2026-12-30",
-   "updatedAt": "2026-12-30T17:26:46Z",
-   "createdAt": "2026-12-30T17:26:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
