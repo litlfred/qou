@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T00:43:45Z",
- "generatedBy": "preview-index.yml run 52647598110",
+ "generatedAt": "2026-12-30T00:47:16Z",
+ "generatedBy": "preview-index.yml run 52648648764",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,20 @@
  },
  "prs": [
   {
-   "number": 21661,
-   "title": "No photon field raises the determinant of a spin 1/2 strand (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "767e99398478b848540d84a4460508f54c7ccc47",
-   "branch": "claude/near-one-loop-lean-2026-12-29",
-   "updatedAt": "2026-12-30T00:37:34Z",
-   "createdAt": "2026-12-30T00:37:32Z",
+   "number": 21663,
+   "title": "Stabilize q0_anchor_ratchet strict witnesses, ablation workdps hygiene, and drained baselines (qou-fl0a, qou-po7i, qou-sdx0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a531ff3efd6dd6be175e8b44a5009ba6785de448",
+   "branch": "claude/stabilize-q0-anchor-strict-witnesses-2026-12-29",
+   "updatedAt": "2026-12-30T00:44:34Z",
+   "createdAt": "2026-12-30T00:44:32Z",
    "author": "litlfred",
    "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLoRjnhC2Viod8g53XmQRoC"
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
    }
   },
   {
