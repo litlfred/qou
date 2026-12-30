@@ -79,6 +79,22 @@
       },
       {
         "field_hash": {
+          "md": "d146e9548d68",
+          "ts": "50014c46d709",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (4cc1e7884022) is unchanged since prior pass (agent:w9p5-slice-e-drain, md=7d53b112eb23), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
           "md": "35a3f92f5f68",
           "ts": "983305dca2c1",
           "lean": "399f06f405a1",
@@ -95,19 +111,19 @@
       },
       {
         "field_hash": {
-          "md": "d146e9548d68",
-          "ts": "50014c46d709",
-          "lean": "3b6e8445423d",
-          "lean_statement": "4cc1e7884022"
+          "md": "466a043bb57a",
+          "ts": "e7c055e1f69e",
+          "lean": "9cbc466f2ddc"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "id": "agent:independent-review-2026-12-30",
           "version": "v1"
         },
-        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
-        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (4cc1e7884022) is unchanged since prior pass (agent:w9p5-slice-e-drain, md=7d53b112eb23), and the .md diff is purely non-mathematical citation/attribution prose."
+        "reviewed_at": "2026-12-30T13:30:00Z",
+        "reviewed_tree": "d644974c866913a8672ff467a378b5b647c77adb",
+        "evidence": "Independent review 2026-12-30: two_component_seifert_every_item covers items 1-4 (closure permutation, two components, genus l and rank 2l+1, selection rule as an iff, the 2x2 transfer data, ribbon sign (-1)^2j); Lean is at least as general as the page; same route."
       }
     ],
     "proof-substantive": [

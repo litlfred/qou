@@ -58,6 +58,20 @@
       },
       {
         "field_hash": {
+          "md": "ab0711b9bb2a",
+          "ts": "7774b1537113"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:author-session, md=6e750f0975b6), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
           "md": "e086602b27c9",
           "ts": "f77fd3132577",
           "lean": "a7e9246609dc",
@@ -74,17 +88,18 @@
       },
       {
         "field_hash": {
-          "md": "ab0711b9bb2a",
-          "ts": "7774b1537113"
+          "md": "bfa733ed7602",
+          "ts": "f77fd3132577"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "id": "agent:independent-review-2026-12-30",
           "version": "v1"
         },
-        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
-        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:author-session, md=6e750f0975b6), and the .md diff is purely non-mathematical citation/attribution prose."
+        "reviewed_at": "2026-12-30T13:30:00Z",
+        "reviewed_tree": "d644974c866913a8672ff467a378b5b647c77adb",
+        "evidence": "Independent review 2026-12-30: braid_trace_never_zero_every_item gives mass = 1 at a root of q^2-q+1, mass and trace nonzero under any hom to a nontrivial ring with that root, and the loop-ring and Z/7 examples; the narrative argument (map the mass to 1) is the Lean proof."
       }
     ],
     "proof-substantive": [
