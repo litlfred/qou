@@ -255,7 +255,14 @@ def main() -> int:
             source="every loaded SparsityPattern naming a prime knot in H_2/H_3 "
                    "(3_1, 4_1, 6_2) has closure_components == 1 (bean qou-k3te)",
         )
-        .save()
+        .save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "structural GB-filtration jet-order sparsity pattern reader; never reads q0"
+                ),
+            }
+        )
     )
     print(f"\n  Wrote {out_path.name}")
     return 0
