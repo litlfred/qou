@@ -25,7 +25,7 @@ spanning two coupled mass-sector targets:
      `H₁(q) = -q · ħ_q²`, and strict monotone divergence `habiroModSq n < habiroModSq (n + 1)`
      once `1 < u^{n+1} - ui^{n+1}` (obstructing finite Habiro partial sums at real `q > 1`).
    - Proves the **Exact Uniqueness Theorem** (`koszul_eta_dressing_uniqueness`): under cleared
-     Dedekind `S`-duality `sτ · η_p = s2π · η_dual`, discrete measure `sτ · J = sħ`, and coherent
+     Dedekind `S`-duality `sτ · η_p = s2π · η_dual`, discrete weight `sτ · J = sħ`, and coherent
      `4_1` two-saddle torsion `r3 · E₀ = 2 · η_dual`, the dressing coefficient `λ` in
      `λ · η_p = E₀ · J` is **uniquely** forced to `s2π · r3 · λ = 2 · sħ` (`λ₁ = λ₂` for any
      two solutions).
@@ -243,7 +243,7 @@ section Pillar2DressingUniqueness
 
 /-- **Exact Uniqueness Theorem for the `4_1` cusp-torus Koszul dressing coefficient (`qou-d0g5`):**
     given `sτ, s2π, r3, η_p > 0` satisfying Dedekind `S`-duality `sτ · η_p = s2π · η_dual`,
-    chart-Jacobian discrete measure `sτ · J = sħ`, and coherent `4_1` two-saddle torsion
+    chart-Jacobian discrete weight `sτ · J = sħ`, and coherent `4_1` two-saddle torsion
     `r3 · E₀ = 2 · η_dual`, ANY coefficient `λ` with `λ · η_p = E₀ · J` satisfies the exact
     cleared equation `s2π · r3 · λ = 2 · sħ`, and ANY two such coefficients are equal (`λ₁ = λ₂`). -/
 theorem koszul_eta_dressing_uniqueness {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -509,7 +509,7 @@ section Pillar4Premises
 
 /-- **Honest 1-bit `§3b-cond` premise (`qou-d0g5`, ZERO global instances):**
     given `koszul_eta_dressing_uniqueness` (which uniquely fixes `λ = √(2 ħ_q / (π √3))` from
-    Dedekind `S`-duality, discrete measure, and `4_1` two-saddle torsion), the sole unproved
+    Dedekind `S`-duality, discrete weight, and `4_1` two-saddle torsion), the sole unproved
     physical hypothesis is that the cusp-torus Koszul Euler characteristic couples additively
     to the unit-weight coherent `S`-dual channel `χ_full = (1 - p)² + (1 - p)² · E_ħ`. -/
 class CuspTorusKoszulChannelCouplingAxiom {R : Type*} [CommRing R]
