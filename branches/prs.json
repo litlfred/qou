@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:02:06Z",
- "generatedBy": "preview-index.yml run 52807859710",
+ "generatedAt": "2026-12-30T18:17:43Z",
+ "generatedBy": "preview-index.yml run 52811041746",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,183 @@
  },
  "prs": [
   {
+   "number": 21881,
+   "title": "sm(apv-clock): Optical-clock King-plot linearity (Ca+, Yb+, Sr+), heavy-atom APV (133Cs, 205Tl, 223Fr, Yb), and neutron-skin bridge (Lean T2 + 105-dps witness)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3f0fa8eb4769b77ba18dee1c1f78f7861cb92c51",
+   "branch": "antigravity/w4-m11-king-plot-apv-nskin-2026-12-30",
+   "updatedAt": "2026-12-30T18:16:44Z",
+   "createdAt": "2026-12-30T18:16:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21878,
+   "title": "feat(standard_model,lean): cosmological constant Koszul vacuum audit, #21770 neutrino coincidence & DESI w(z) Reeb-clock bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5f4b6cef8f88416daf7a69efa4b202dc858ce0ea",
+   "branch": "antigravity/w12-cosmological-constant-koszul-audit-2026-12-30",
+   "updatedAt": "2026-12-30T18:15:37Z",
+   "createdAt": "2026-12-30T18:15:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21877,
+   "title": "qa(attestations): qou-vstf Batch 5 cold re-review 20 stale proof-*, wall-side-proof, and voice-* blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d794d2b7a912d969901ed82ebb306df79f70d9d5",
+   "branch": "claude/vstf-batch5-cold-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T18:15:17Z",
+   "createdAt": "2026-12-30T18:15:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21860,
+   "title": "mass: quarkonia (J/\u03c8\u2013\u03b7_c, \u03a5\u2013\u03b7_b, 2S\u20131S), Witten\u2013Veneziano FKS \u03b7\u2013\u03b7' mixing, & proton spin \u0394\u03a3 Koszul bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "986f977becab01352dc0be21219624923dd0af0a",
+   "branch": "antigravity/w6-quarkonia-etaprime-proton-spin-2026-12-30",
+   "updatedAt": "2026-12-30T18:13:25Z",
+   "createdAt": "2026-12-30T17:53:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21876,
+   "title": "mass: excited hadron resonances (Roper N*(1440), \u0394(1232), \u039b(1405)) & heavy-light/doubly-heavy baryons Koszul bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b7b9674935672d260380a4856ce6bca6c803fc59",
+   "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
+   "updatedAt": "2026-12-30T18:13:10Z",
+   "createdAt": "2026-12-30T18:13:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21859,
+   "title": "feat(f26): Two-stage QCD dimensional transmutation (M_GUT/m_p) & non-fitted Stage-2 induced-gravity/spectral-action/aether-cell UV census (M_Pl/M_GUT)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5cd7202907b1dbe5b115fb8b3477f513c83fafc9",
+   "branch": "antigravity/w11-gn-mpl-dimensional-transmutation-and-induced-gravity-2026-12-30",
+   "updatedAt": "2026-12-30T18:10:32Z",
+   "createdAt": "2026-12-30T17:52:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21875,
+   "title": "feat(standard_model,lean,docs): General QOU calibration-count theorem N_cal = 2 + k_conf^(light-quark) + (m_irr - 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f0bd1bbfc36ab8d9af3db5369c5c7690429677fc",
+   "branch": "antigravity/w7-general-qou-calibration-count-2026-12-30",
+   "updatedAt": "2026-12-30T18:09:33Z",
+   "createdAt": "2026-12-30T18:09:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21874,
+   "title": "stabilize(witnesses): Wave 12 Train-9/10 q0Anchor/float64 fixes and 10 zero-drift q0-anchor drains",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fd87579b000ba7a16aa145ec3e55a761e34dd094",
+   "branch": "claude/stabilize-witness-assertions-q0-wave12-2026-12-30",
+   "updatedAt": "2026-12-30T18:08:05Z",
+   "createdAt": "2026-12-30T18:08:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21872,
+   "title": "feat(f26,a4star): Exact 4D A_4* simplicial Regge-Einstein-Hilbert hinge action vs CFL Wilson plaquette action & non-fitted UV prefactor census",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9ee89c4c41148ad71f965f92c3e1e95c4e6b0e26",
+   "branch": "antigravity/w11-f26-a4star-regge-action-2026-12-30",
+   "updatedAt": "2026-12-30T18:07:42Z",
+   "createdAt": "2026-12-30T18:07:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21871,
+   "title": "refactor(lean): Koszul Slice K1 proof pullbacks + wire 3 missing QOU.lean root imports",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "032d9522bad38ada83c3fb38e577b8c55c795fbd",
+   "branch": "claude/koszul-pullback-slice-k1-muon-proton-hypercharge-2026-12-30",
+   "updatedAt": "2026-12-30T18:07:35Z",
+   "createdAt": "2026-12-30T18:07:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21867,
+   "title": "sm(neutrino): Long-baseline oscillations (T2K, NOvA, Hyper-K, DUNE), reactor JUNO mass ordering, and Solar MSW upturn (Lean T2 + 105-dps witness)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9f2f114a3d05f03fbe8518b329921552c18ff138",
+   "branch": "antigravity/w4-m10-neutrino-msw-dune-juno-2026-12-30",
+   "updatedAt": "2026-12-30T18:06:33Z",
+   "createdAt": "2026-12-30T18:06:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21866,
+   "title": "feat(standard_model,lean): strong-CP real-q orientation lock, SM EDMs (d_n, d_e, d_199Hg) & complex-q CP-phase bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "68cbd42c059280792c4e8029eae01ab0e96ee0f2",
+   "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
+   "updatedAt": "2026-12-30T18:04:22Z",
+   "createdAt": "2026-12-30T18:04:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21864,
    "title": "feat(nuclear): Mission 3 \u2014 Pure Tier-1 N48 K_4 quartet pairing, U_q(sl_2) Wigner cusp, native HVH & 2pi-diffuseness, 1.61 MeV RMS & Z=2..118 dripline atlas",
    "stage": "merge",
@@ -162,34 +339,6 @@
    "branch": "antigravity/w4-m9-pibeta-solar-pp-cevns-2026-12-30",
    "updatedAt": "2026-12-30T17:53:58Z",
    "createdAt": "2026-12-30T17:53:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21860,
-   "title": "mass: quarkonia (J/\u03c8\u2013\u03b7_c, \u03a5\u2013\u03b7_b, 2S\u20131S), Witten\u2013Veneziano FKS \u03b7\u2013\u03b7' mixing, & proton spin \u0394\u03a3 Koszul bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ce425d01b05f0bf50bbcfa470d85c1062adc4107",
-   "branch": "antigravity/w6-quarkonia-etaprime-proton-spin-2026-12-30",
-   "updatedAt": "2026-12-30T17:53:35Z",
-   "createdAt": "2026-12-30T17:53:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21859,
-   "title": "feat(f26): Two-stage QCD dimensional transmutation (M_GUT/m_p) & non-fitted Stage-2 induced-gravity/spectral-action/aether-cell UV census (M_Pl/M_GUT)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "95add6286e9cfc1bbeb8a4393e937fe05c054f3f",
-   "branch": "antigravity/w11-gn-mpl-dimensional-transmutation-and-induced-gravity-2026-12-30",
-   "updatedAt": "2026-12-30T17:52:35Z",
-   "createdAt": "2026-12-30T17:52:33Z",
    "author": "litlfred",
    "thread": {}
   },
