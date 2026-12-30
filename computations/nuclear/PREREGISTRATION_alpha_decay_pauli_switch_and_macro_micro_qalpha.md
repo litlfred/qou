@@ -73,3 +73,14 @@ All arms use QOU's closed-$T_d$ FCC simplicial projection + Walecka QHD-I RMF `C
 3. **Explicit Tier-1 vs Tier-2 Formula Classification (`data["tier_classification"]`):**
    - Every algebraic/continuum ingredient in the witness is explicitly labeled as **Tier-1 (Exact QOU Algebra)** or **Tier-2 (Imported Continuum / Effective Model)** so conditional external formulas (Gamow–WKB & Fröman 1957 barrier, 45-subshell BCS, Slater Coulomb exchange, Walecka QHD-I RMF `C_SO`, Hermite-4 Strutinsky–Nilsson + LDM `(B_S, B_C)`, Roberts–Dirac–Schwinger TFSD screening, HO CM recoil) are transparently tracked alongside exact Tier-1 QOU invariants (`q_0`, `[2]_{q_0}`, `[3]_{q_0}`, `c_1(q_0)`, `#21604` `w_S1`/`w_S2`/`P_PS1`, `Sh_n44` N44 edge-gluing share `z_m q_0^{-k/2}`, FCC closed-$T_d$ simplicial weights, `D_Thomas(q_0)`, `C_K(q_0)`).
 
+## Addendum 2 (2026-12-30, post-rebase onto `#21820` & `#21816`): Direct Landed-Main Benchmarks
+
+1. **Direct Benchmark Against Landed `#21820` (`arm_4` / `arm_5`, `cm = 0`, Turaev–Viro `N44` Hinge Gluing + Capped $A \ge 16$ Zero-Mean Binomial Kramers):**
+   - `gapB_arm7_21820_arm4_capped_a16_sym_binom_no_ps1_cm0` (matching `#21820` `arm_4`: `proj3(A>=16)`, `Sh_n44`, Canted AFM `x2`, `(1/4, 1/2, 1/4)` symmetric binomial Kramers, `3 w_tet / sqrt(A)`, no `PS1`, `cm = 0`) and `gapB_arm8_21820_arm5_capped_a16_sym_binom_ps1_cm0` (matching `#21820` `arm_5`: adding `#21604` `PS1`).
+   - Direct end-to-end pure-QOU derived-$Q_\alpha$ WKB arms `gapA_arm7_pure_qou_21820_arm4_qalpha` and `gapA_arm8_pure_qou_21820_arm5_qalpha` across all `507` measured ground-state emitters and `Canon-6`, benchmarking directly against `gapB_arm1` (`W3_MM`, `11.7%`) and `gapB_arm6` (`#21776`, `12.90%`).
+   - **Preregistered Prediction B6 (`B6_21820_arm4_arm5_cm0_qalpha_lt_13pct_binding_lt_0p15pct`):** Both `gapB_arm7` and `gapB_arm8` achieve `< 13.0%` median bare $Q_\alpha$ across all `1,051` emitters (`~12.59%` / `~12.66%`) and `< 0.15%` median binding across `2,542` nuclides with `cm = 0` and zero fitted parameters.
+2. **Direct Benchmark Against Landed `#21816` (Tier-1 Native `N43/N48` On-Site Exclusion Spin-Orbit $C_{\mathrm{SO}}^{\mathrm{native}} = 0.071101$, ZERO Walecka Fields):**
+   - `gapA_arm4b_bcs45_native_21816_tfsd_ps1_spherical`: replaces Tier-2 Walecka RMF `C_SO^N43` in `gapA_arm2` with `#21816`'s Tier-1 native $C_{\mathrm{SO}}^{\mathrm{native}}$ across Bench-7, Canon-6, Cohort-12, Flagship-17, and all `507` NUBASE2020 emitters.
+   - **Preregistered Prediction A4b (`A4b_native_21816_below_0p45_dex`):** Using `#21816`'s Tier-1 native $C_{\mathrm{SO}}^{\mathrm{native}}$ with zero Walecka fields achieves `< 0.45 dex` median across all `507` measured ground-state $\alpha$-emitters and agrees with `gapA_arm2` within `0.03 dex`.
+
+
