@@ -6007,6 +6007,7 @@ import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.Nuclear.StrandWeightSplit
 import QOU.Nuclear.StrongBondFlavourBlind
 import QOU.Nuclear.StrongVolumeDeficitAssertions
+import QOU.Nuclear.StrutinskyRenormalizedCollectiveZPEAndSub15MeVBridge
 import QOU.Nuclear.SubstratePeriodsIndependent
 import QOU.Nuclear.SuperBerezinianA3Magnitude
 import QOU.Nuclear.SuperallowedFermiBetaCVCAndVudBridge
