@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T01:01:01Z",
- "generatedBy": "preview-index.yml run 52650591171",
+ "generatedAt": "2026-12-30T01:19:14Z",
+ "generatedBy": "preview-index.yml run 52653293708",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,113 @@
  },
  "prs": [
   {
+   "number": 21680,
+   "title": "qa(stabilization): cold 3-round-trip independent attestations on 11 results",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dfe846fef76733ce294db23d44c9ba6f105ca957",
+   "branch": "claude/stabilize-wave4-cold-qa-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T01:17:42Z",
+   "createdAt": "2026-12-30T01:17:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21674,
+   "title": "Move gravity and stochastic mechanics general results into the aether chapter",
+   "stage": "draft",
+   "labels": [],
+   "head": "bd9303d2f799f00516581bd037c08d65ef00646e",
+   "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
+   "updatedAt": "2026-12-30T01:16:54Z",
+   "createdAt": "2026-12-30T01:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21664,
+   "title": "Split MEQOU into five papers: meqou-foundations, -geometry-and-mass, -standard-model, -empirics, -annexes",
+   "stage": "draft",
+   "labels": [],
+   "head": "2999670b2ae621846d06f0dcba11af476fffa780",
+   "branch": "claude/meqou-paper-folders-2026-12-29",
+   "updatedAt": "2026-12-30T01:13:35Z",
+   "createdAt": "2026-12-30T00:49:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21678,
+   "title": "qa(attestations): migrate and cold-review 15 legacy .qa.json proved blocks to 4-key attestations (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "478b342cd576885e3b6ebd663891c8a943a9a256",
+   "branch": "claude/stabilize-qa-store-migrations-batch2-2026-12-30",
+   "updatedAt": "2026-12-30T01:11:06Z",
+   "createdAt": "2026-12-30T01:11:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21677,
+   "title": "Target 5 step 10b: Coulomb premise holds; heavy over-binding is ~29 MeV with exchange",
+   "stage": "ready",
+   "labels": [],
+   "head": "fcdc608228ffa192257d9ba556b840de5fba803a",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-30T01:09:28Z",
+   "createdAt": "2026-12-30T01:09:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21673,
+   "title": "Drain disjoint post-hoc comparison MIX regression in n20_f5 Weinberg period probe (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2774e07b1c15ee290d91aa06d98eedd3785be6aa",
+   "branch": "claude/stabilize-measured-input-ratchet-2026-12-30",
+   "updatedAt": "2026-12-30T01:04:18Z",
+   "createdAt": "2026-12-30T01:04:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21671,
+   "title": "qa(stabilization): cold 3-round-trip independent attestations on 9 Dec 27-29 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "36596a170ee8d3e4d5d5e118c52974512ae86c6b",
+   "branch": "claude/stabilize-wave3-cold-qa-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T01:01:38Z",
+   "createdAt": "2026-12-30T01:01:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
    "number": 21669,
    "title": "qa(attestations): migrate 8 legacy .qa.json stores and cold-review 15 result-completeness blocks (qou-5vkl)",
    "stage": "merge",
@@ -125,18 +232,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
    }
-  },
-  {
-   "number": 21664,
-   "title": "Split MEQOU into five papers: meqou-foundations, -geometry-and-mass, -standard-model, -empirics, -annexes",
-   "stage": "draft",
-   "labels": [],
-   "head": "4abd1107573cc61249e743d1de1bdb1227270349",
-   "branch": "claude/meqou-paper-folders-2026-12-29",
-   "updatedAt": "2026-12-30T00:49:59Z",
-   "createdAt": "2026-12-30T00:49:59Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21663,
