@@ -5633,6 +5633,7 @@ import QOU.Nuclear.DeformedShellQuadrupole
 import QOU.Nuclear.DeltaSTwoRowCharacterVanishes
 import QOU.Nuclear.DeuteronAndHallPostThreeBody
 import QOU.Nuclear.DeuteronBondDrop
+import QOU.Nuclear.DifferentialSeparationEnergiesShellGapsAndOddEvenStaggeringBridge
 import QOU.Nuclear.DilogTheory
 import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4
 import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
