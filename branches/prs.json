@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T01:19:14Z",
- "generatedBy": "preview-index.yml run 52653293708",
+ "generatedAt": "2026-12-30T02:11:33Z",
+ "generatedBy": "preview-index.yml run 52660531461",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,134 @@
  },
  "prs": [
   {
+   "number": 21692,
+   "title": "scripts(lean): support Lean v4.35.0 .olean.server/.private/.ir/.ir.sig in overlay and cache helpers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fc6468e30cfb28e4a6bf5975435d0a192deace39",
+   "branch": "claude/stabilize-lean-overlay-v435-olean-server-2026-12-30",
+   "updatedAt": "2026-12-30T02:03:29Z",
+   "createdAt": "2026-12-30T02:03:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d"
+   }
+  },
+  {
+   "number": 21687,
+   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "46d6b2e37374bed01d0e878aa5873ecbe989079d",
+   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
+   "updatedAt": "2026-12-30T01:53:04Z",
+   "createdAt": "2026-12-30T01:43:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21682,
+   "title": "Move the measurement chapter to Volume 0 (Foundations)",
+   "stage": "draft",
+   "labels": [],
+   "head": "507e1200d314b11279015da005f15e34d15f2e39",
+   "branch": "claude/measurement-to-foundations-2026-12-30",
+   "updatedAt": "2026-12-30T01:53:03Z",
+   "createdAt": "2026-12-30T01:24:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21674,
+   "title": "Move gravity and stochastic mechanics general results into the aether chapter",
+   "stage": "draft",
+   "labels": [],
+   "head": "14f7abe4d669882017f3dffa711f291aa729d024",
+   "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
+   "updatedAt": "2026-12-30T01:53:03Z",
+   "createdAt": "2026-12-30T01:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21690,
+   "title": "lean(m8zb): attach @[deprecated] to remaining duplicate cellContent and axialDistance helpers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1459e14594a64436d55d5df91e3aaea46fa92061",
+   "branch": "claude/m8zb-deprecate-cellcontent-copies-2026-12-30",
+   "updatedAt": "2026-12-30T01:50:08Z",
+   "createdAt": "2026-12-30T01:50:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d"
+   }
+  },
+  {
+   "number": 21688,
+   "title": "chore(qa,beans): skip beans/defs/README.md in check-beans.sh and cold-review 15 Wave-4 proved blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "daaf47773ca3dabe86ce2294f03d8ce14b0d211c",
+   "branch": "claude/stabilize-check-beans-readme-and-qa-batch3-2026-12-30",
+   "updatedAt": "2026-12-30T01:44:07Z",
+   "createdAt": "2026-12-30T01:44:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21664,
+   "title": "Split MEQOU into five papers: meqou-foundations, -geometry-and-mass, -standard-model, -empirics, -annexes",
+   "stage": "ready",
+   "labels": [],
+   "head": "5fc6a431d0884a55de77469f5d0ed95e57700254",
+   "branch": "claude/meqou-paper-folders-2026-12-29",
+   "updatedAt": "2026-12-30T01:39:38Z",
+   "createdAt": "2026-12-30T00:49:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzNFJ6cv7xjqSpYxUk"
+   }
+  },
+  {
+   "number": 21684,
+   "title": "qa(stabilization): cold 3-round-trip independent attestations on 14 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b866cff0ecd09be9b279befc8b79c6f3be313ec9",
+   "branch": "claude/stabilize-wave5-cold-qa-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T01:32:51Z",
+   "createdAt": "2026-12-30T01:32:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
    "number": 21680,
    "title": "qa(stabilization): cold 3-round-trip independent attestations on 11 results",
    "stage": "merge",
@@ -125,33 +253,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
-  },
-  {
-   "number": 21674,
-   "title": "Move gravity and stochastic mechanics general results into the aether chapter",
-   "stage": "draft",
-   "labels": [],
-   "head": "bd9303d2f799f00516581bd037c08d65ef00646e",
-   "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
-   "updatedAt": "2026-12-30T01:16:54Z",
-   "createdAt": "2026-12-30T01:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21664,
-   "title": "Split MEQOU into five papers: meqou-foundations, -geometry-and-mass, -standard-model, -empirics, -annexes",
-   "stage": "draft",
-   "labels": [],
-   "head": "2999670b2ae621846d06f0dcba11af476fffa780",
-   "branch": "claude/meqou-paper-folders-2026-12-29",
-   "updatedAt": "2026-12-30T01:13:35Z",
-   "createdAt": "2026-12-30T00:49:59Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21678,
