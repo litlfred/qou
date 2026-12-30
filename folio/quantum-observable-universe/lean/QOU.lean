@@ -5860,6 +5860,7 @@ import QOU.Nuclear.CountEnergyMaps
 import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.NativeOnSiteExclusionSpinOrbitMagicBridge
+import QOU.Nuclear.N48QuartetWignerPairingAndNativeSpinOrbit
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
