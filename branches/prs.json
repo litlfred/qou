@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:36:08Z",
- "generatedBy": "preview-index.yml run 52770885210",
+ "generatedAt": "2026-12-30T14:39:06Z",
+ "generatedBy": "preview-index.yml run 52771773689",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -112,11 +112,13 @@
   {
    "number": 21818,
    "title": "mass: chiral-partner q-Weinberg sum rules, d0g2/d0g7 propagation & HQET chromomagnetic bridge",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "3274cec9d50c518da343b3d6a20e8a1a91c4226f",
    "branch": "antigravity/koszul-weinberg-chromo-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T14:34:56Z",
+   "updatedAt": "2026-12-30T14:37:12Z",
    "createdAt": "2026-12-30T14:34:56Z",
    "author": "litlfred",
    "thread": {}
@@ -472,20 +474,6 @@
    "thread": {}
   },
   {
-   "number": 21791,
-   "title": "MassTheory(F31): Cusp-Neutrality Derivation of ker(eps_0), 4-Sector (V, W) Scan & Zero-F30 Heavy-Hadron Spectroscopy",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6c9ee75023f372afefc6254f2a65b0fd50349b93",
-   "branch": "antigravity/w7-vw-koszul-cusp-neutrality-and-hadrons",
-   "updatedAt": "2026-12-30T13:55:58Z",
-   "createdAt": "2026-12-30T13:53:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21758,
    "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
    "stage": "draft",
@@ -499,160 +487,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
-  },
-  {
-   "number": 21776,
-   "title": "Target 5 heavy-A synthesis: N44 edge-share hinges + Slater exchange + Pauli-switch PS1 + Canted-AFM (0 fit, 0 CM recoil)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "afac3af4eb1a4888841c41cda49f13935a3e8481",
-   "branch": "antigravity/binding-target5-heavy-a-2026-12-30",
-   "updatedAt": "2026-12-30T13:50:39Z",
-   "createdAt": "2026-12-30T13:30:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21754,
-   "title": "feat(beta): wire #18902/#18907/#18908 into ACCURACY.md Table 3.4a and close pure-QOU Cloudy-Bag n-p EM & 1u quenching",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a3ab21917342b005cee920eaad10dc206e31bc87",
-   "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
-   "updatedAt": "2026-12-30T13:49:54Z",
-   "createdAt": "2026-12-30T12:51:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21777,
-   "title": "feat(beta,lean): pure-QOU two-sector dm_np (cavity g_S + Cloudy-Bag EM), Stage-T2 1u Lean 4.35, Unimodular-Cup Ft/tau_n & qou-d0g1 discrete-N obstruction",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "83f6f25a90379fbb22bd0a7b7b9f29e5c8e3ad50",
-   "branch": "antigravity/beta-two-sector-dmnp-and-1u-lean-2026-12-30",
-   "updatedAt": "2026-12-30T13:49:49Z",
-   "createdAt": "2026-12-30T13:31:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21784,
-   "title": "alpha(qou-afb4): generic A_d* pullback (d>=2) & certified small-t analytic window (0 < t < t_*)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f277ec98732d4667c22691a0ab60324f5256f767",
-   "branch": "antigravity/alpha-qou-afb4-small-t-window-and-adstar-generic-2026-12-30",
-   "updatedAt": "2026-12-30T13:44:34Z",
-   "createdAt": "2026-12-30T13:41:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21783,
-   "title": "MassTheory(F31): Coupled (V, W) Koszul Bicomplex, Degree-0 Augmentation Kernel & r_W in {0, 3} Uniqueness for Proton -12",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "89000d267b40b7509e1b313cca2d200965e6f5de",
-   "branch": "antigravity/w7-proton-12-koszul-exact-sequence",
-   "updatedAt": "2026-12-30T13:44:15Z",
-   "createdAt": "2026-12-30T13:40:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21782,
-   "title": "foundations(f-table): register conditional continuum bridges F41-F49 & extensive-search QA audit (qou-d0g1..d0g8)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "833f2931553f395f2794727cb2ae803ae41feaee",
-   "branch": "antigravity/fn-table-conditional-inputs-d0g1-d0g8-2026-12-30",
-   "updatedAt": "2026-12-30T13:43:39Z",
-   "createdAt": "2026-12-30T13:40:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21779,
-   "title": "qa(qou-d0g8): conceptual 10-orbit reason-bearing proof of A4* L<=7 spin-1/2 loop positivity",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b7e618fc705cf28566ad8dfb998de6722e2ab181",
-   "branch": "antigravity/alpha-qou-d0g8-ten-orbit-reason-proof-2026-12-30",
-   "updatedAt": "2026-12-30T13:37:47Z",
-   "createdAt": "2026-12-30T13:34:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21778,
-   "title": "sm(charge): SO(10) Weinberg-Hall threshold sensitivity, simultaneous (sin\u00b2\u03b8_W, \u03b1_s) closure at \u03b1_MSbar\u207b\u00b9(M_Z)=127.9533, & Super-K proton-decay audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d4c047d09188d4995b5c47b67bfeb9fcfe965e63",
-   "branch": "antigravity/so10-heavy-threshold-and-weinberg-alphas-closure-2026-12-30",
-   "updatedAt": "2026-12-30T13:36:42Z",
-   "createdAt": "2026-12-30T13:33:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21766,
-   "title": "alpha(qou-afb4): all-orders A4* operator-norm convergence (||T(A)||<=5<delta_f), walk-norm no-go & heavy-strand closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9f427ddac3e448c07d3c8c8603682a59c63038a5",
-   "branch": "antigravity/alpha-qou-afb4-all-orders-operator-tail-2026-12-30",
-   "updatedAt": "2026-12-30T13:29:27Z",
-   "createdAt": "2026-12-30T13:16:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21770,
-   "title": "StandardModel: All-Six-Quark Unified Mass Bridge (m_u, m_d, m_d-m_u, m_t), Dirac Scalar-Axial-Tensor Sum Rule & 3-Flavor Neutrino r_nu / 0nu-beta-beta No-Cancellation",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6a346a8305ce87a119675647ac491e79458b7ec0",
-   "branch": "antigravity/w7-light-top-quarks-and-neutrino-mass-bridge",
-   "updatedAt": "2026-12-30T13:29:20Z",
-   "createdAt": "2026-12-30T13:26:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21769,
-   "title": "alpha(F36): two-copy Woronowicz Haar selection of q^-1/([9]_q [10]_q), Form-B doublet link & Form-C residual audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d5d456e836c14854eaa5abc7d2c69944a68fa11b",
-   "branch": "antigravity/alpha-f36-two-copy-woronowicz-haar-2026-12-30",
-   "updatedAt": "2026-12-30T13:28:30Z",
-   "createdAt": "2026-12-30T13:25:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21765,
@@ -685,20 +519,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
-  },
-  {
-   "number": 21767,
-   "title": "sm(charge): zero-fit QOU alpha_MSbar(M_Z) hadronic VP closure (128.505 -> 127.953, +0.26sigma) & 2-loop 3-stage Weinberg audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "08a1bb3f9a2e022168ee3918aa831c70794f6d96",
-   "branch": "antigravity/alpha-mz-hadronic-vp-and-weinberg-closure-2026-12-30",
-   "updatedAt": "2026-12-30T13:20:23Z",
-   "createdAt": "2026-12-30T13:17:11Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21761,
@@ -3478,27 +3298,6 @@
    "createdAt": "2026-12-26T23:19:02Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20129,
-   "title": "Core KG backfill shards 4-6: 7 blocks (qou-whlc)",
-   "stage": "ready",
-   "labels": [],
-   "head": "fa73a041b0e94a32d120c4dac849c302bcdf78bf",
-   "branch": "claude/core-kg-backfill-s456-2026-12-26",
-   "updatedAt": "2026-12-26T21:11:53Z",
-   "createdAt": "2026-12-26T21:11:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
