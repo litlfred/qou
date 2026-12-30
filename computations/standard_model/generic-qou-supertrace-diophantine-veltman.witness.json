@@ -1,0 +1,624 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:48:07.300009+00:00",
+  "commitSha": "d9a6c0f0be09fc5652ff4799b028dd33f5436af5",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of generic Str(1) Diophantine & Veltman identities (8/8)"
+    },
+    {
+      "name": "su7_dark_nf1_exact_str1_zero_and_unique_in_80_grid",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 80-configuration Diophantine census across r_D in {3,5,7,9}, nf in {0..4}"
+    },
+    {
+      "name": "parity_mod4_graviton_nuR_zero_solutions",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact parity-mod-4 obstruction: r_D(r_D - 2 nf) = 34 has 0 integer solutions"
+    },
+    {
+      "name": "ew_and_planck_veltman_strictly_negative_both_qou_and_pdg",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2-loop SM RG Veltman function f_V(mu) stays < 0 up to M_Pl_unred for QOU & PDG 2024"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "4.21227e-128",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 27 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 380,
+  "computation": "generic-qou-supertrace-diophantine-veltman",
+  "scriptFile": "generic_qou_supertrace_diophantine_veltman_probe.py",
+  "scriptHash": "ec6e2ce9c549",
+  "scriptCommitSha": "d9a6c0f0be09fc5652ff4799b028dd33f5436af5",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_qou_supertrace_diophantine_veltman_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_qou_supertrace_diophantine_veltman_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/GenericQOUSupertraceDiophantineAndVeltmanExhaustionBridge.lean",
+    "pillar": "Track-2 Pillar 12 — Generic-QOU Str(1) Diophantine Exhaustion & Veltman Str(M^2) Audit",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 8,
+    "defects": {
+      "visible_boson_dof_closed_form": "0",
+      "visible_fermion_nuR_increment": "0",
+      "sm_nuR_nograv_diophantine_factorization": "0",
+      "sm_nuR_grav_diophantine_factorization": "0",
+      "su7_dark_nf1_exact_zero": "0",
+      "generic_rV_veltman_mass_to_coupling_equiv": "0",
+      "parity_even_divisible_by_4": "0",
+      "parity_odd_stays_odd": "0"
+    }
+  },
+  "pillar1_supertrace1_diophantine_census": {
+    "sm_visible_non_cancellation": {
+      "N_B_vis_no_grav": 28,
+      "N_B_vis_with_grav": 30,
+      "N_F_vis_no_nuR": 90,
+      "N_F_vis_with_nuR": 96,
+      "Str1_nuR1_grav0": -68,
+      "Str1_nuR0_grav0": -62,
+      "Str1_nuR1_grav2": -66,
+      "Str1_nuR0_grav2": -60
+    },
+    "su7_swap_duality": {
+      "N_B_dark_SU7": 96,
+      "N_F_vis_SM_nuR": 96,
+      "N_F_dark_SU7_nf1": 28,
+      "N_B_vis_SM": 28,
+      "Str1_SU7_nf1_nuR1_grav0": 0,
+      "Str1_SU7_nf1_nuR1_grav2": 2
+    },
+    "census_grid_count": 80,
+    "exact_zeros_in_80_grid": [
+      {
+        "r_D": 7,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 124,
+        "N_F_total": 124,
+        "Str1": 0
+      }
+    ],
+    "global_zeros_rD_2_to_50": {
+      "nuR0_grav0": [
+        {
+          "r_D": 8,
+          "nf_dark": 2
+        },
+        {
+          "r_D": 16,
+          "nf_dark": 7
+        }
+      ],
+      "nuR0_grav2": [
+        {
+          "r_D": 31,
+          "nf_dark": 15
+        }
+      ],
+      "nuR1_grav0": [
+        {
+          "r_D": 7,
+          "nf_dark": 1
+        },
+        {
+          "r_D": 35,
+          "nf_dark": 17
+        }
+      ],
+      "nuR1_grav2": []
+    },
+    "parity_mod4_nuR1_grav2_zero_solutions_in_Z": true,
+    "census_rows_nuR1_grav0": [
+      {
+        "r_D": 3,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 44,
+        "N_F_total": 96,
+        "Str1": -52
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 44,
+        "N_F_total": 108,
+        "Str1": -64
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 44,
+        "N_F_total": 120,
+        "Str1": -76
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 44,
+        "N_F_total": 132,
+        "Str1": -88
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 44,
+        "N_F_total": 144,
+        "Str1": -100
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 76,
+        "N_F_total": 96,
+        "Str1": -20
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 76,
+        "N_F_total": 116,
+        "Str1": -40
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 76,
+        "N_F_total": 136,
+        "Str1": -60
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 76,
+        "N_F_total": 156,
+        "Str1": -80
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 76,
+        "N_F_total": 176,
+        "Str1": -100
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 124,
+        "N_F_total": 96,
+        "Str1": 28
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 124,
+        "N_F_total": 124,
+        "Str1": 0
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 124,
+        "N_F_total": 152,
+        "Str1": -28
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 124,
+        "N_F_total": 180,
+        "Str1": -56
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 124,
+        "N_F_total": 208,
+        "Str1": -84
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 188,
+        "N_F_total": 96,
+        "Str1": 92
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 188,
+        "N_F_total": 132,
+        "Str1": 56
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 188,
+        "N_F_total": 168,
+        "Str1": 20
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 188,
+        "N_F_total": 204,
+        "Str1": -16
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 0,
+        "N_B_total": 188,
+        "N_F_total": 240,
+        "Str1": -52
+      }
+    ],
+    "census_rows_nuR1_grav2": [
+      {
+        "r_D": 3,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 46,
+        "N_F_total": 96,
+        "Str1": -50
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 46,
+        "N_F_total": 108,
+        "Str1": -62
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 46,
+        "N_F_total": 120,
+        "Str1": -74
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 46,
+        "N_F_total": 132,
+        "Str1": -86
+      },
+      {
+        "r_D": 3,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 46,
+        "N_F_total": 144,
+        "Str1": -98
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 78,
+        "N_F_total": 96,
+        "Str1": -18
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 78,
+        "N_F_total": 116,
+        "Str1": -38
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 78,
+        "N_F_total": 136,
+        "Str1": -58
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 78,
+        "N_F_total": 156,
+        "Str1": -78
+      },
+      {
+        "r_D": 5,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 78,
+        "N_F_total": 176,
+        "Str1": -98
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 126,
+        "N_F_total": 96,
+        "Str1": 30
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 126,
+        "N_F_total": 124,
+        "Str1": 2
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 126,
+        "N_F_total": 152,
+        "Str1": -26
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 126,
+        "N_F_total": 180,
+        "Str1": -54
+      },
+      {
+        "r_D": 7,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 126,
+        "N_F_total": 208,
+        "Str1": -82
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 0,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 190,
+        "N_F_total": 96,
+        "Str1": 94
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 1,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 190,
+        "N_F_total": 132,
+        "Str1": 58
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 2,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 190,
+        "N_F_total": 168,
+        "Str1": 22
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 3,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 190,
+        "N_F_total": 204,
+        "Str1": -14
+      },
+      {
+        "r_D": 9,
+        "nf_dark": 4,
+        "has_nuR": 1,
+        "N_grav": 2,
+        "N_B_total": 190,
+        "N_F_total": 240,
+        "Str1": -50
+      }
+    ]
+  },
+  "pillar2_veltman_2loop_rg": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "veltman_qou_native": {
+      "Delta_Veltman_EW_r3_GeV2": "-246496.2449914028196876768119105340221652000000000000000000000000000000000000000000000",
+      "Delta_Veltman_EW_r5_GeV2": "-484583.6138009997716019910660225340221652000000000000000000000000000000000000000000000",
+      "Delta_Veltman_EW_r7_GeV2": "-722670.9826105967235163053201345340221652000000000000000000000000000000000000000000000",
+      "M_H_critical_Veltman_EW_r3_GeV": "312.7917825957036788146825972208579102480655883810020820909127924104036085581154733483",
+      "fV_at_mt": "-3.432228170052125291580000000000000000000000000000000000000000000000000000000000000000",
+      "fV_at_M_GUT_2e16": "-0.3418343854986574220875466643816370098187445144594814301207987704119886057217793607743",
+      "fV_at_M_Pl_red_2p435e18": "-0.2245149131494983988694407998726697738851373696799764418973301351121906937006349696765",
+      "fV_at_M_Pl_unred_1p221e19": "-0.1878727917261093471261332516758843991648832531961268339591187321298276130023205853673",
+      "lambda_at_M_Pl_red": "-0.01126648144660771656076559008403606178995130657656399601173623835657005940027702592416",
+      "yt_at_M_Pl_red": "0.3886485630420690708053365089317400746957560421487709330660667843777894660800836912249",
+      "mu_V_2loop_zero_crossing_GeV": "89533634668193090369412.97183501941521185291787282871165674234809261296407373926356662",
+      "log10_mu_V_GeV": "22.95198621527922814504681944517281402335768880760050986081542906709434932750935259491",
+      "mu_V_over_M_Pl_red": "36764.02448434444614735109874310960811208729628179353839134351721823999904479800258139",
+      "stays_negative_up_to_M_Pl_unred": true
+    },
+    "veltman_pdg_2024": {
+      "Delta_Veltman_EW_r3_GeV2": "-246638.9537668800000000000000000000000000000000000000000000000000000000000000000000000",
+      "Delta_Veltman_EW_r5_GeV2": "-484882.1929668800000000000000000000000000000000000000000000000000000000000000000000000",
+      "Delta_Veltman_EW_r7_GeV2": "-723125.4321668800000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_H_critical_Veltman_EW_r3_GeV": "312.8706195681531231879622877144692027190155537949147329058686404937987913296845716498",
+      "fV_at_mt": "-3.436139353275000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fV_at_M_GUT_2e16": "-0.3479226474947488170611699962433316676997605628372011074697399812510712119973762171664",
+      "fV_at_M_Pl_red_2p435e18": "-0.2303681362187811401327941946502550044470946198002113447557763325867842664478654712279",
+      "fV_at_M_Pl_unred_1p221e19": "-0.1936404576592021183923565360832415734399278087662144458101410725752274598773501402803",
+      "lambda_at_M_Pl_red": "-0.01188617219946583925983237242544385186001868148152733426766545708578961969378519804787",
+      "yt_at_M_Pl_red": "0.3891059703339963065762636787967939640815688932012376721292468227872402285925509128544",
+      "mu_V_2loop_zero_crossing_GeV": "115901341320201485221769.8646628889369297757167051444899045997561588108935003884338469",
+      "log10_mu_V_GeV": "23.06408846206015487779432995313282321217864262448888236839816775751438661470542710880",
+      "mu_V_over_M_Pl_red": "47591.05073590823747691095553137480164319678269543085617920954444468616282618932471870",
+      "stays_negative_up_to_M_Pl_unred": true
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 27,
+    "max_abs_diff": "4.88133e-105",
+    "max_rel_diff": "4.21227e-128",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "qou_delta_r3": "5.90911e-126",
+      "qou_delta_r5": "1.18182e-125",
+      "qou_delta_r7": "2.36364e-125",
+      "qou_mH_crit_r3": "5.77061e-129",
+      "qou_fV_mt": "0.0",
+      "qou_fV_gut": "3.8884e-130",
+      "qou_fV_pl_red": "2.14144e-130",
+      "qou_fV_pl_unred": "4.81824e-130",
+      "qou_lam_pl_red": "2.37742e-131",
+      "qou_yt_pl_red": "2.25415e-131",
+      "qou_mu_V": "3.73338e-105",
+      "qou_log10_mu_V": "1.80332e-128",
+      "qou_ratio_muV_to_MPl": "1.53267e-123",
+      "pdg_delta_r3": "2.95455e-126",
+      "pdg_delta_r5": "5.90911e-126",
+      "pdg_delta_r7": "0.0",
+      "pdg_mH_crit_r3": "0.0",
+      "pdg_fV_mt": "4.50829e-131",
+      "pdg_fV_gut": "3.43757e-130",
+      "pdg_fV_pl_red": "2.08508e-130",
+      "pdg_fV_pl_unred": "7.60774e-130",
+      "pdg_lam_pl_red": "8.80525e-133",
+      "pdg_yt_pl_red": "3.94475e-131",
+      "pdg_mu_V": "4.88133e-105",
+      "pdg_log10_mu_V": "1.83938e-128",
+      "pdg_ratio_muV_to_MPl": "2.00466e-123"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "PDG 2024 (Phys. Rev. D 110, 030001) & Buttazzo et al. 2013 JHEP 12 (2013) 089",
+    "M_H_GeV": "125.20",
+    "M_H_unc_GeV": "0.11",
+    "M_W_GeV": "80.3692",
+    "M_W_unc_GeV": "0.0133",
+    "M_Z_GeV": "91.1876",
+    "M_Z_unc_GeV": "0.0021",
+    "m_t_pole_GeV": "172.57",
+    "m_t_pole_unc_GeV": "0.29",
+    "v_GeV": "246.21965",
+    "alpha_s_MZ": "0.1180",
+    "gp_at_mt": "0.35830",
+    "g2_at_mt": "0.64779",
+    "g3_at_mt": "1.16660",
+    "yt_at_mt": "0.93390",
+    "lam_at_mt": "0.12607"
+  },
+  "honest_quarantine_verdict": {
+    "str1_diophantine_finding": "Visible SM alone has Str(1) = -68 (nu_R, no grav), -62 (no nu_R, no grav), -66 (nu_R, grav), or -60 (no nu_R, grav) < 0, proving boson-fermion cancellation is impossible in the visible SM alone. Including SU(r_D)_dark with n_f^{dark} Dirac flavors yields exact Str(1) = 2(r_D(r_D - 2 n_f^{dark}) - 35) for (nu_R=1, N_grav=0), uniquely selecting QOU's (r_D = 7, n_f^{dark} = 1) for all 2 <= r_D < 35 (exact cross-sector swap 96 dark gluons <-> 96 visible fermions & 28 dark fermions <-> 28 visible bosons). With graviton helicities (N_grav = 2) alongside nu_R = 1, parity mod 4 (r_D(r_D - 2 n_f) = 34 == 2 mod 4) proves ZERO integer solutions exist in Z x Z (SU(7)_dark at n_f=1 leaves Str(1) = +2).",
+    "veltman_finding": "At the EW scale, top dominance forces Delta_Veltman(3) = -246496 GeV^2 (QOU) / -246639 GeV^2 (PDG 2024) < 0 (f_V(m_t) = -3.4322 / -3.4361; tree cancellation would require M_H = 312.79 / 312.87 GeV). Under 2-loop SM RG running, f_V(mu) rises monotonically to -0.2245 (QOU) / -0.2304 (PDG) at M_Pl_red (2.435e18 GeV), remaining strictly negative past M_Pl_unred (1.221e19 GeV) and crossing zero only at super-Planckian mu_V = 8.95e22 GeV (QOU) / 1.16e23 GeV (PDG 2024).",
+    "open_problems_honest_status": "Neither 1-loop Str(1) = 0 nor 1-loop Str(M^2) = 0 retires the all-orders a_0 cosmological constant (#21878 OPEN) or a_2 quadratic Higgs hierarchy (OPEN); fake_retirements = 0."
+  }
+}
