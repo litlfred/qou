@@ -5165,6 +5165,7 @@ import QOU.MassTheory.ProtonTraceNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
+import QOU.MassTheory.ProtonTwelveKoszulAugmentationBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
 import QOU.MassTheory.PureBraidFlavourFirstOrder
