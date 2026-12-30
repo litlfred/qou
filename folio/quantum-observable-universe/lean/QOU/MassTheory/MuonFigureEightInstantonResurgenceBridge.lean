@@ -16,7 +16,7 @@ set_option autoImplicit false
 Pure Stage-`T2` constructive formalization over `[CommRing R]` and
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0 sorry`, `0` custom axioms,
 `0 [Field]`, `0 ℝ`/`ℂ`/`ℚ`, `0 Matrix`, `0 Classical` / standard axioms only, `0` global premise
-instances, `fake_retirements = 0`, zero measured values in any theorem) certifying the exact
+instances, `fake_retirements = 0`, zero empirical literals in any theorem) certifying the exact
 algebraic and ordered-ring structure of the muon-side $4_1$ non-perturbative instanton sector
 (keeping the proton offset `c = 12` and Form-C `1/α` completely untouched):
 
@@ -52,7 +52,7 @@ algebraic and ordered-ring structure of the muon-side $4_1$ non-perturbative ins
    - For multiplicative vacuum screening `m_scr (1 + δ) = m₀` (`m₀ > 0, δ > 0`), proves
      `m₀ (1 - δ) < m_scr < m₀` with exact quadratic gap `m_scr - m₀ (1 - δ) = m_scr δ²`.
 
-4. **Section 4 — Constructive Ordered-Ring Window Brackets (Zero Measured Inputs):**
+4. **Section 4 — Constructive Ordered-Ring Window Brackets (Zero Empirical Inputs):**
    - On the pure mathematical window `1/10 < τ < 11/100` (`10 < 100 τ < 11`), proves constructively:
      * 2-loop $4_1$ saddle fluctuation ceiling: `4000 * τ² < 54` (`τ²/54 < 0.025%`), proving pure
        $4_1$ loop fluctuations cannot bridge a `~2.4%` envelope offset.
@@ -242,13 +242,13 @@ theorem log_readout_strict_negative_shift_and_screening_order
 
 end SignAndScreening
 
-/-! ## §4. Constructive Ordered-Ring Window Brackets (Zero Measured Inputs) -/
+/-! ## §4. Constructive Ordered-Ring Window Brackets (Zero Empirical Inputs) -/
 
 section OrderedRingWindowBrackets
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Constructive Window Separation & Action Hierarchy Theorem (Zero Measured Inputs):**
+/-- **Constructive Window Separation & Action Hierarchy Theorem (Zero Empirical Inputs):**
 Over ANY strictly ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
 1. On the pure mathematical window `1/10 < τ < 11/100` (`10 < 100 τ < 11`, covering `ln q₀`):
    - **2-loop $4_1$ saddle fluctuation ceiling:** `0 < τ²` and `4000 * τ² < 54` (`τ²/54 < 0.025%`),
@@ -366,7 +366,7 @@ theorem muon_mass_lowered_of_screening_premise {R : Type*} [CommRing R] [LinearO
 
 /-- **Master Capstone (`muon_41_instanton_resurgence_capstone`):**
 Bundles all four algebraic & ordered-ring pillars over any strictly ordered commutative ring
-`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with zero measured inputs:
+`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with zero empirical inputs:
 1. Exact divided-power chart-Jacobian half-density identities (`J² = (1 - e^{-τ})/τ` and
    `((1 - e^{-τ})/τ)² = e^{-τ} Â(τ)^{-2}` through degree `4`).
 2. Exact $4_1$ complex-saddle conjugation parity (`a₁ = a₃ = 0` and cleared `a₂ = -1/54`).
