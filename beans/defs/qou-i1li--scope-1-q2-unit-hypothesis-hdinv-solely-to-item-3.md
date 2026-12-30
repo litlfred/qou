@@ -1,0 +1,27 @@
+---
+# qou-i1li
+$schema: bean/1.0.0
+title: "Scope (1 + q^2) unit hypothesis hdinv solely to Item 3 in thm:markov-trace-ring-level-unique"
+status: todo
+type: bug
+priority: normal
+parent: qou-5vkl
+tags:
+  - stabilization
+  - lean-equivalence
+  - quantum-observable-universes
+targets:
+  - "thm:markov-trace-ring-level-unique"
+created_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-30T02:05:00Z
+---
+
+## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)
+
+- **Content block:** `folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level-unique.{ts,md}` (`thm:markov-trace-ring-level-unique`).
+- **Paper statement (`.md:1-9`):** States Items 1 (*Decomposition*) and 2 (*Uniqueness for any $z \in R$*) unconditionally over any commutative ring $R$ and unit $q \in R^{\times}$, and explicitly scopes *"If $1 + q^2$ is a unit in $R$"* solely to Item 3 (*Normalised uniqueness / Jones parameter*).
+- **Current `lean.ref` (`.ts`):** `qou:HeckeTemperleyLieb.MarkovTraceUniqueness.markov_trace_ring_level_uniqueness` (`folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceUniqueness.lean:273-295`) places `(hdinv : (1 + q ^ 2) * dinv = 1)` as a top-level theorem hypothesis scoping over all three conjuncts, even though the underlying proofs `span_eq_top` (line 159) and `markov_trace_unique` (line 225) do not depend on `hdinv` (a Class-B extra-hypothesis scope leak on Items 1 and 2).
+
+## Done when
+- [ ] `markov_trace_ring_level_uniqueness` in `HeckeTemperleyLieb/MarkovTraceUniqueness.lean` moves `(hdinv : (1 + q ^ 2) * dinv = 1)` inside the third conjunct `(∀ dinv, (1 + q ^ 2) * dinv = 1 → ...)` so Items 1 and 2 hold without assuming $1 + q^2 \in R^{\times}$, matching `.md:1-9` (verify zero downstream callers break).
+- [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on `thm:markov-trace-ring-level-unique`.

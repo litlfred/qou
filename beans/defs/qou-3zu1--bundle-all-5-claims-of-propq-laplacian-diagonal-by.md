@@ -1,0 +1,32 @@
+---
+# qou-3zu1
+$schema: bean/1.0.0
+title: "Bundle all 5 claims of prop:q-laplacian-diagonal-by-degree in QuantumPlaneCovariant"
+status: todo
+type: bug
+priority: normal
+parent: qou-5vkl
+tags:
+  - stabilization
+  - lean-equivalence
+  - dynamics-of-the-vacuum
+targets:
+  - "prop:q-laplacian-diagonal-by-degree"
+created_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-30T02:05:00Z
+---
+
+## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)
+
+- **Content block:** `folio/quantum-observable-universe/dynamics-of-the-vacuum/q-laplacian-diagonal-by-degree.{ts,md}` (`prop:q-laplacian-diagonal-by-degree`).
+- **Paper statement (`.md:1-5`):** Asserts five distinct mathematical claims:
+  1. Monomial action formula for $\Delta_q(v^a u^b)$;
+  2. The monomials $v^a u^b$ span $\mathcal{O}_q$;
+  3. $\Delta_q$ acts by the stated scalar on the homogeneous degree-$k$ part;
+  4. The homogeneous degree-$k$ parts exhaust $\mathcal{O}_q$;
+  5. $\Delta_q$ acts by the same scalar on the $(k+1)$-dimensional irreducible representation.
+- **Current `lean.ref` (`.ts`):** `qou:QOU.QuantumGroup.QuantumPlaneCovariant.casimir_on_degree` (`folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumPlaneCovariantEnd.lean:456-462`), which states claim (3) alone, leaving `casimir_monomial` (line 393, claim 1), `monomial_span` (line 445, claim 2), `iSup_Q` (line 465, claim 4), and `CovariantQLaplacian.casimir_irrep` (`QuantumSl2CovariantLaplacianEnd.lean`, claim 5) unbundled.
+
+## Done when
+- [ ] A single sorry-free bundled theorem combines `casimir_monomial`, `monomial_span`, `casimir_on_degree`, `iSup_Q`, and `casimir_irrep` matching all 5 claims of `.md:1-5`, and `q-laplacian-diagonal-by-degree.ts` points `lean.ref` to it.
+- [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on `prop:q-laplacian-diagonal-by-degree`.

@@ -15,7 +15,7 @@ targets:
   - "prop:vacuum-volume-scale-not-mass"
   - "def:mass-identity"
 created_at: 2026-12-30T00:46:00Z
-updated_at: 2026-12-30T00:46:00Z
+updated_at: 2026-12-30T02:05:00Z
 ---
 
 ## Defect (surfaced during S2 Wave-2 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -35,7 +35,14 @@ updated_at: 2026-12-30T00:46:00Z
    - `folio/quantum-observable-universe/mass-theory/vacuum-volume-scale-not-mass.{ts,md}` (`prop:vacuum-volume-scale-not-mass`):
      * `.md` writes $\mathfrak{m}([\beta]) = [2]_q^{n-c} q^{-2w(\beta)} \operatorname{tr}_M(\rho_n(\beta))$ with $[2]_q^{n-c}$, while `QOU.Torsion.VacuumVolumeScaleNotMass.vacuum_volume_scale_not_mass` (`folio/quantum-observable-universe/lean/QOU/Torsion/VacuumVolumeScaleNotMass.lean:51-57`) applies `MT.massClass` (`[2]_q^n`).
 
+3. **Additional omitted general-ring clause on `prop:vacuum-volume-scale-not-mass` (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`):**
+   - `folio/quantum-observable-universe/mass-theory/vacuum-volume-scale-not-mass.md:1` states two clauses in the italic Proposition:
+     (i) *"If $v \in R$ has $\mathrm{ev}(v) \neq 0$, then no element of $R$ equals $v/\hbar_q^2$ in $L$."*
+     (ii) *"In particular, no braid class has mass $v/\hbar_q^2$."*
+   - `folio/quantum-observable-universe/mass-theory/vacuum-volume-scale-not-mass.ts` sets `lean.ref` to `qou:QOU.Torsion.MassTraceMarkovClass.massClass_ne_vacuumVolumeScale` (`folio/quantum-observable-universe/lean/BraidKnotOctonion/MassClassNotVacuumVolumeScale.lean:21-27`), which states only clause (ii) (for braid mass classes), leaving the general ring clause (i) (`QCalculus.VolumeScale.ne_vacuumVolumeScale` in `folio/quantum-observable-universe/lean/QCalculus/VacuumVolumeScaleNotMass.lean`) unbundled from the `lean.ref` target.
+
 ## Done when
 - [ ] `massClass` (or a component-normalised mass-class definition parameterized by closure cycle count `c = closureCycles n b`) and the prose/Lean statements of `prop:braid-trace-never-zero` and `prop:vacuum-volume-scale-not-mass` match `def:mass-identity` identically on `[2]_q^{n-c}` vs `[2]_q^n` (consulting owner per `skills/local/ask-owner-before-changing.md` if any prose formula changes).
 - [ ] `braid-trace-never-zero.ts` points `lean.ref` to a single sorry-free bundled theorem covering all stated clauses of `prop:braid-trace-never-zero` for all $n \ge 1$.
+- [ ] `vacuum-volume-scale-not-mass.ts` `lean.ref` bundles both the general ring clause (`ne_vacuumVolumeScale`) and the braid mass-class corollary (`massClass_ne_vacuumVolumeScale`) in a single sorry-free theorem.
 - [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on both blocks.
