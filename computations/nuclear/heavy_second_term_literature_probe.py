@@ -41,11 +41,13 @@ def main() -> int:
         "            sgn_pct = (bp - b_ame) / b_ame * hundred\n"
         "            RESID.setdefault(arm_id, []).append((z, n, a, bp, b_ame, in_2542))\n",
     )
+    hooks.append(("    coul_c0, coul_c2 = _project_two_term_95dps(u2s_td, ys_coul)\n",
+                  "    coul_c0, coul_c2 = _project_two_term_95dps(u2s_td, ys_coul)\n    COUL.update(c0=coul_c0, c2=coul_c2)\n"))
     for old, new in hooks:
         if text.count(old) != 1:
             raise SystemExit(f"hook anchor matched {text.count(old)} times: {old[:60]!r}")
         text = text.replace(old, new)
-    ns: dict = {"__name__": "wave2_hooked", "__file__": str(diag.base.SRC), "LH_ARMS": ARMS, "RESID": {}, "DUMP": {}}
+    ns: dict = {"__name__": "wave2_hooked", "__file__": str(diag.base.SRC), "LH_ARMS": ARMS, "RESID": {}, "DUMP": {}, "COUL": {}}
     exec(compile(text, str(diag.base.SRC) + " [hooked]", "exec"), ns)
     ns["LH_ARMS"] = ARMS
     ns["main"]()
@@ -99,6 +101,15 @@ def main() -> int:
         mp.fsum((x - mx) ** 2 for x in xs) * mp.fsum((y - my) ** 2 for y in ys))
     e1_pb = e1((82, 126, 208))
 
+    coul_c0 = ns["COUL"]["c0"]
+
+    def signed_mean(fn, lo, hi):
+        xs = [r[3] - fn(r) - r[4] for r in rows if lo <= r[2] <= hi]
+        return mp.fsum(xs) / len(xs)
+    band_lims = [("A_2_16", 2, 16), ("A_17_56", 17, 56), ("A_57_150", 57, 150), ("A_151_270", 151, 270)]
+    signed = {nm: {b: mp.nstr(signed_mean(fn, lo, hi), 6) for b, lo, hi in band_lims}
+              for nm, fn in (("L1", lambda r: 0), ("L1+E1", e1))}
+
     def v(k, b):
         return mp.mpf(table[k][b])
     arms = [k for k in table if k != "L1"]
@@ -109,6 +120,8 @@ def main() -> int:
         "H3_no_arm_meets_P4": not p4,
         "H4_residual_anticorrelates_with_exchange_shape": pear < 0,
         "H5_surface_symmetry_needed_coefficient_positive": mp.mpf(needed["I^2 A^2/3"]) > 0,
+        "H6_model_coulomb_c0_within_2pct_of_c1": abs(coul_c0 - c1) / c1 < mp.mpf("0.02"),
+        "H7_with_E1_heavy_signed_mean_above_20MeV": signed_mean(e1, 151, 270) > 20,
     }
 
     from witness_base import WitnessBuilder  # noqa: E402
@@ -129,6 +142,9 @@ def main() -> int:
     wb.add_data("r0_fm", mp.nstr(r0, 15))
     wb.add_data("c1_MeV", mp.nstr(c1, 15))
     wb.add_data("c4_MeV", mp.nstr(c4, 15))
+    wb.add_data("model_coul_c0_MeV", mp.nstr(coul_c0, 15))
+    wb.add_data("model_coul_c2_MeV", mp.nstr(ns["COUL"]["c2"], 15))
+    wb.add_data("mean_signed_residual_MeV", signed)
     wb.add_data("E1_at_208Pb_MeV", mp.nstr(e1_pb, 10))
     wb.add_data("median_abs_error_pct", table)
     wb.add_data("needed_coefficient_A_ge_50_MeV", needed)
@@ -146,6 +162,7 @@ def main() -> int:
     print("c1", c1, "c4", c4, "E1(208Pb)", e1_pb, "pearson", pear)
     print(needed)
     print(rms_after)
+    print("coul_c0", coul_c0, signed)
     print(preds, p4)
     return 0
 

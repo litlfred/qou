@@ -215,3 +215,37 @@ correction the rms residual is 5.88 MeV.
    term over-counted in the cells (beans qou-brng, qou-o16c).
 
 Target 5 stays open. Nothing is wired.
+
+### Step 10b: the Coulomb premise checked (owner choice "Check the Coulomb premise first")
+
+The addendum to the preregistration (H6, H7) was pushed as c241d9077f before the re-run.
+
+**The premise holds.** The producer's Coulomb term is a uniform-site sum over the FCC sites with weight
+`Z(Z−1)/(A(A−1))`, projected over 12 closed shells to `Z(Z−1)(c0 − c2 A^{-2/3}) A^{-1/3}`. Its
+`coul_c0 = 0.73291` MeV, against the uniform-sphere `c1 = 0.73715` MeV: 0.58 % apart (H6 held). So the
+model's Coulomb is the direct term, self-pairs removed, with no exchange.
+
+**Mean signed residual (MeV, + = over-bound):**
+
+| | A 2–16 | A 17–56 | A 57–150 | A 151–270 |
+|---|---|---|---|---|
+| L1 | −4.59 | +2.49 | +5.98 | +5.33 |
+| L1 + Coulomb exchange | −3.99 | +6.09 | +18.22 | **+28.87** |
+
+H7 held.
+
+**What changes.**
+- With the Coulomb energy completed by the textbook exchange term, the strong part over-binds heavy
+  nuclei by about 29 MeV, not 6.
+- The gap is also no longer flat. It grows with A, roughly like the exchange term
+  `c4 Z^{4/3}A^{-1/3}` that removed the cancellation.
+- So the "constant +6 MeV" of steps 4 to 10 is, to a large extent, a cancellation: the missing Coulomb
+  exchange (attractive) offsets a larger, A-growing over-binding of the strong part.
+- This agrees with the 2026-12-04 binding-error anatomy (`docs/audits/2026-12-04-binding-error-anatomy.md`),
+  which found the production model's accuracy to be a cancellation between terms.
+
+**Consequence for target 5.** The search for a flat A^0 term was aimed at a quantity partly made by a
+missing Coulomb term. The real missing piece is a repulsive term in the strong part that grows from about
+6 MeV at A ≈ 40 to about 29 MeV at A ≈ 200. One candidate is over-counting in the cells at heavy A (the
+other option on the step 10 card). Adding exchange to production is a content change and needs the owner;
+nothing is wired.
