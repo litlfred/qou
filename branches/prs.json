@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:32:24Z",
- "generatedBy": "preview-index.yml run 52824011328",
+ "generatedAt": "2026-12-30T19:35:23Z",
+ "generatedBy": "preview-index.yml run 52824498324",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,121 @@
   }
  },
  "prs": [
+  {
+   "number": 21968,
+   "title": "feat(kaon,ckm,lean): Kaon K_{l3}, Ademollo\u2013Gatto, Callan\u2013Treiman & first-row CKM unitarity (CAA) audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4ccd31522fb58e11f1c0a585c2e35d6938151612",
+   "branch": "antigravity/w5-kaon-kl3-ademollo-gatto-unitarity-2026-12-30",
+   "updatedAt": "2026-12-30T19:34:06Z",
+   "createdAt": "2026-12-30T19:34:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21967,
+   "title": "feat(dis): Callan-Gross spin-1/2 proof, 4-loop Bjorken & GLS sum rules, and Gottfried sea-quark asymmetry",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "214ff2ed205f172112a814fddbede95e1ff630f3",
+   "branch": "antigravity/w6-dis-bjorken-gls-callan-gross-2026-12-30",
+   "updatedAt": "2026-12-30T19:34:01Z",
+   "createdAt": "2026-12-30T19:34:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21966,
+   "title": "feat(standard_model,lean): Etherington distance-duality, axion-free transparency (#21866), Tolman dimming & SN Ia M_B<->H_0 bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "176e54dc71722b64e488effaf98c93e510f537b1",
+   "branch": "antigravity/w12-etherington-tolman-snia-2026-12-30",
+   "updatedAt": "2026-12-30T19:33:47Z",
+   "createdAt": "2026-12-30T19:33:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21965,
+   "title": "docs(folio): Wave-6 strictly disjoint Vol 3/4 integration (#21943, #21945, #21946, #21949, #21950, #21951)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4b63e0c5253306478d50bb17ea4f62ccc5c2ed7d",
+   "branch": "antigravity/w7-vol34-wave6-wep-hqet-cvc-kerr-pin-desi-2026-12-30",
+   "updatedAt": "2026-12-30T19:33:10Z",
+   "createdAt": "2026-12-30T19:33:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21964,
+   "title": "StandardModel: Pion\u2013Pion Scattering (Weinberg 7:-2 Law), Exact Adler Zero, NA48/2 & DIRAC Pionium (A_{2\u03c0}) Lifetime, & f_0(500) Chiral Threshold Audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9690652551cc76b7af9feb42d8796a6572a7479c",
+   "branch": "antigravity/w4-m18-pipi-adler-pionium-2026-12-30",
+   "updatedAt": "2026-12-30T19:33:06Z",
+   "createdAt": "2026-12-30T19:33:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21962,
+   "title": "feat(nuclear): Direct-URCA cooling thresholds, Cas A minimal cooling & SN 1987A neutrino burst bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "607cd832a1094c830da7b82be276e592da833c05",
+   "branch": "antigravity/w8-direct-urca-ns-cooling-sn1987a-2026-12-30",
+   "updatedAt": "2026-12-30T19:32:23Z",
+   "createdAt": "2026-12-30T19:32:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21961,
+   "title": "JWST LRD neutral-H cocoon 3D geometry, pulled-outflow asymmetry, & QOU chromatic trough-center discriminant",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bd7bfe7d4de6afb89b6339e6893c7adb876f7df4",
+   "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
+   "updatedAt": "2026-12-30T19:32:12Z",
+   "createdAt": "2026-12-30T19:32:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21960,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 10)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "24a37ae813cc47689a21a85638ce915906df8625",
+   "branch": "claude/vstf-batch10-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T19:32:00Z",
+   "createdAt": "2026-12-30T19:31:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
   {
    "number": 21959,
    "title": "gravity: Hawking cubic-lifetime PBH survival window, SU(7)_dark boost, and GRAVITY 2020 S2 precession",
@@ -667,23 +782,6 @@
    "createdAt": "2026-12-30T18:50:55Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21911,
-   "title": "bib(references): enrich 29 disjoint CSL-JSON metadata records from cold audit Samples 28-29 (qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a1e4b853e805a624a46582e7d87cfffcc1ae2aa5",
-   "branch": "claude/bibliography-csl-hygiene-batch11-2026-12-30",
-   "updatedAt": "2026-12-30T18:46:38Z",
-   "createdAt": "2026-12-30T18:46:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21909,
