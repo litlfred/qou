@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-decuplet-equal-spacing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:decuplet-equal-spacing",
+  "kind": "remark",
+  "title": "The decuplet equal-spacing rule has no discriminating power",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-borromean-decuplet",
+    "papers/meqou-standard-model/blocks/rem-meson-mass-splitting"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-borromean-decuplet",
+  "cites": [
+    "references/gellmann1962"
+  ],
+  "leanRef": "qou:QOU.Eightfold.DecupletEqualSpacing.equal_spacing_cannot_discriminate",
+  "text": "decuplet-equal-spacing.md",
+  "provenance": "authored"
+}

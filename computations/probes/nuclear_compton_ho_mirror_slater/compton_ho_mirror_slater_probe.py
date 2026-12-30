@@ -12,6 +12,13 @@ Lean companion: QOU/AtomicMass/ComptonHarmonicOscillatorSlaterRatios.lean.
 Zero fitting, zero empirical nuclear radius, zero CODATA alpha, zero float64; proton pin q_0 = q_at(80).
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from fractions import Fraction
@@ -54,10 +61,14 @@ def rat_to_mpf(r: sp.Rational) -> mpf:
     return mpf(int(rr.p)) / mpf(int(rr.q))
 
 
-def alpha_form_b_at(qv: mpf, dps: int = 80) -> mpf:
-    q9 = q_int_at(9, q=qv, dps=dps)
-    q10 = q_int_at(10, q=qv, dps=dps)
-    return mpf(1) / (qv * q9 * q10 + mpf(2) / (mpf(3) * mp.pi))
+def alpha_form_c_at(qv: mpf, dps: int = 80) -> mpf:
+    """Bring-surface alpha_q(q) on the Form C cubic, at dps digits. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+    Was the tree-only Form B (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27."""
+    from alpha_em_form_c import alpha_form_c
+
+    with mp.workdps(dps):
+        a = alpha_form_c(qv)
+    return a
 
 
 def derived_mp_mev(qv: mpf, me: mpf, dps: int = 80) -> mpf:
@@ -161,7 +172,7 @@ def main() -> int:
         me_mev = mpf(M_E_MEV_STR)
         mpi_mev = +M_PI_PM_MEV_VALIDATION
         mp_q0 = derived_mp_mev(q0, me_mev, dps=80)
-        alpha_q0 = alpha_form_b_at(q0, dps=80)
+        alpha_q0 = alpha_form_c_at(q0, dps=80)
 
         # QOU derived Compton nuclear harmonic-oscillator energy scale:
         # E_osc = m_e / (q_0 - 1)^2 = 42.24777... MeV, hbar*omega_0(A) = E_osc * A^(-1/3)

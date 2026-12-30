@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrunnianIsotypeExclusion.lean",
+  "verdicts": {
+    "sign_mul_self": {
+      "hash": "ddd68da4f6d5",
+      "reuse": {
+        "result": "yes",
+        "route": "Int.units_mul_self after push_cast (Mathlib/Data/Sign/Basic.lean:106)",
+        "checked": "read",
+        "evidence": "Local statement `theorem sign_mul_self (σ : Equiv.Perm (Fin 3)) : (Equiv.Perm.sign σ : ℤ) * (Equiv.Perm.sign σ : ℤ) = 1` is Mathlib `sign_mul_self` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

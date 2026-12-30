@@ -36,7 +36,7 @@ Epic `qou-8lxd`:
      cosmic patches `1 < q₁ ≤ q₂`, and isolates the zero-instance premise carrier
      `CoulombAsymmetryQIntegerPremise` (`selected = "none"`).
 
-2. **Bean `qou-o3qr` — `conj:z-eq-n-rho-correction` Stage-`T2` Analysis (Lemma L-3 Settled,
+2. **Bean `qou-o3qr` — the retired `Z = N` correction Stage-`T2` Analysis (Lemma L-3 Settled,
    Discrete Second-Difference Quantum-Pressure Anomaly Law, and Satisfiability/Refutability):**
    - Proves Lemma L-3 (`zeqN_isospin_asymmetry_decoupling_L3`): every `Z ↔ N` odd-factor
      isospin-asymmetry term `(Z - N) · F(Z, N)` — including `(N - Z)²`, `(Z + N)² - 4 Z N`,
@@ -52,7 +52,7 @@ Epic `qou-8lxd`:
      `ρ_struct + A - [A]_q` form without open Lemma L-1), isolating `ZeqNRhoCorrectionPremise`
      (`0` instances, `selected = "none"`).
 
-3. **Bean `qou-fq4l` — `conj:unified-curvature-rank-mass-formula` Stage-`T2` `[CommRing R]`
+3. **Bean `qou-fq4l` — `prop:unified-curvature-rank-mass-formula` Stage-`T2` `[CommRing R]`
    Stratum Partition, Chiral/Non-Chiral Split, Plancherel Collapse, and Two-Premise Independence:**
    - Uplifts the curvature-rank stratum functional and 7-term low/Term-6/Term-7 partition
      (`k ∈ {0,1,2}` + `k = 3` + `k ≥ 4`) to pure Stage-`T2` `[CommRing R]` (`0` `Real.log`).
@@ -396,7 +396,7 @@ class CoulombAsymmetryQIntegerPremise (R : Type*) [CommRing R] where
   /-- Explicit selection of one canonical asymmetry denominator (`1` or `4`). -/
   canonical_scale_choice : asymDenominatorScale = 1 ∨ asymDenominatorScale = 4
 
-/-! ## Section 2: `qou-o3qr` — `conj:z-eq-n-rho-correction` Stage-`T2` Analysis -/
+/-! ## Section 2: `qou-o3qr` — the retired `Z = N` correction Stage-`T2` Analysis -/
 
 /-- Dimensional anomaly polynomial `Δ_dim(q, A) = A - [A]_q` over any `[CommRing R]`. -/
 def dimAnomalyPoly {R : Type*} [CommRing R] (q q_inv : R) (A : ℕ) : R :=
@@ -617,7 +617,7 @@ theorem dimensional_anomaly_and_qfactor_patch_monotonicity {R : Type*}
       mul_le_mul h32_mono h7_pair.2.2.1 (le_of_lt h7_pos) h2_2_nonneg
     exact ⟨h_pos, h_mono⟩
 
-/-- Non-tautological Stage-`T2` `[CommRing R]` model for `conj:z-eq-n-rho-correction`:
+/-- Non-tautological Stage-`T2` `[CommRing R]` model for the retired `Z = N` correction:
 separates an independently specified binding functional `B_actual q q_inv` satisfying the
 classical `q = 1` integer Kashaev limit from the conjectural finite-`q` anomaly law. -/
 structure ZeqNRhoAnomalyModel (R : Type*) [CommRing R] where
@@ -679,7 +679,7 @@ theorem zeqN_rho_anomaly_satisfiable_and_refutable :
     rw [hval] at h_at_minus_one
     omega
 
-/-- Zero-instance premise carrier for Bean `qou-o3qr` (`conj:z-eq-n-rho-correction`,
+/-- Zero-instance premise carrier for Bean `qou-o3qr` (the retired `Z = N` correction,
 `selected = "none"`): isolates open Lemma L-1 (Markov-trace derivation of `[A]_q` and
 canonical branch-link selection `K_A`). -/
 class ZeqNRhoCorrectionPremise (R : Type*) [CommRing R] where
@@ -688,7 +688,7 @@ class ZeqNRhoCorrectionPremise (R : Type*) [CommRing R] where
   /-- Finite-`q` anomaly law holds on every `Z = N = k` carrier. -/
   zeqN_anomaly_holds : ∀ k : ℕ, SatisfiesZeqNRhoAnomalyLaw (modelOfHalfA k)
 
-/-! ## Section 3: `qou-fq4l` — `conj:unified-curvature-rank-mass-formula` over `[CommRing R]` -/
+/-! ## Section 3: `qou-fq4l` — `prop:unified-curvature-rank-mass-formula` over `[CommRing R]` -/
 
 /-- Ring-first Wedderburn stratum datum over `[CommRing R]` (`0` `ℝ`, `0` `Real.log`):
 `blockId` names the partition `λ`, `isChiral` records the signed-content chirality predicate
@@ -911,7 +911,7 @@ theorem unit_alpha_collapses_depth_dependence {R : Type*} [CommRing R]
   exact ⟨hm1, hm1.trans hm2.symm⟩
 
 /-- **Theorem (`curvature_rank_two_open_premises_nonvacuous_and_independent`, Bean `qou-fq4l`).**
-Both open premises of `conj:unified-curvature-rank-mass-formula` are non-vacuous and mutually
+Both open premises of `prop:unified-curvature-rank-mass-formula` are non-vacuous and mutually
 independent over `ℤ`:
 1. Under non-uniform stratum prefactors `α_k = k + 1`, two natural `n = 6` partition-depth
    candidates — hook-excess depth `d_row(λ) = 6 - λ₁` versus Frobenius rank `r_F(λ)` — yield
@@ -935,7 +935,7 @@ theorem curvature_rank_two_open_premises_nonvacuous_and_independent :
       ringCurvatureRankMass depth_row alphas_alt [b0] 6 := by
   decide
 
-/-- Zero-instance premise carrier for Bean `qou-fq4l` (`conj:unified-curvature-rank-mass-formula`,
+/-- Zero-instance premise carrier for Bean `qou-fq4l` (`prop:unified-curvature-rank-mass-formula`,
 `selected = "none"`): isolates `(1)` a well-defined GB-filtration central-idempotent depth
 map `idempotentDepth` on partitions `λ ⊢ n` and `(2)` a first-principles derived stratum
 weight sequence `derivedAlpha` (`0` fitted parameters). -/

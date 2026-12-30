@@ -35,7 +35,7 @@ theorem exists_global_log {u : (Fin 3 → ℝ) → SL2C} {M : Set (Fin 3 → ℝ
   let F : C(M, ℂ) := ⟨fun p => columnForm x u p ^ 2, continuous_iff_continuousAt.2 fun ⟨p, hp⟩ => by
     obtain ⟨β, -, h2, h3⟩ := hloc p hp
     have h4 : ContinuousAt (fun q => columnForm x u q ^ 2) p := (h3.continuousAt.pow 2).congr (h2.mono fun q hq => by
-      rcases hsq hq with e | e <;> simp only [e, neg_sq])
+      rcases hsq hq with e | e <;> simp only [Pi.pow_apply, e, neg_sq])
     exact h4.comp (f := Subtype.val) (x := (⟨p, hp⟩ : M)) continuousAt_subtype_val⟩
   obtain ⟨L, hL⟩ := QOU.Transcendental.LiftingDescent.exists_complexLog_of_contractible F fun p => pow_ne_zero 2 (hx p p.2)
   have h1 : ∀ p, ∃ w : ℂ × SL2C, ∀ hp : p ∈ M, w.1 = L ⟨p, hp⟩ / 2 ∧ SameFrame (u p) w.2 ∧ x 0 * w.2 0 1 + x 1 * w.2 1 1 = Complex.exp w.1 := fun p => by
@@ -91,7 +91,7 @@ theorem exists_global_log {u : (Fin 3 → ℝ) → SL2C} {M : Set (Fin 3 → ℝ
       rw [← (hw q h3).2.2, h2]; rfl
     have h2 : Tendsto (fun q => ((w q).1 - (w p).1).im) (𝓝 p) (𝓝 0) := by
       have := Complex.continuous_im.continuousAt.tendsto.comp ((hlc p hp).sub (continuousAt_const (y := (w p).1)))
-      simpa using this
+      simpa [Function.comp_def] using this
     have h3 : (fun q => (w q).1) =ᶠ[𝓝 p] fun q => (w p).1 + Complex.log (columnForm x β q / columnForm x β p) := by
       filter_upwards [hval, h2.eventually (Ioo_mem_nhds (neg_lt_zero.2 Real.pi_pos) Real.pi_pos)] with q b1 b2
       rw [b1, hval.self_of_nhds, ← Complex.exp_sub, Complex.log_exp b2.1 b2.2.le]; ring

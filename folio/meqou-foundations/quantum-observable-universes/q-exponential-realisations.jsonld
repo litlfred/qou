@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-q-exponential-realisations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-exponential-realisations",
+  "kind": "remark",
+  "title": "Realisations of $\\exp_q$: universal property, base rings, the Habiro ring, and the Reeb flow",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-exponential",
+    "papers/meqou-foundations/blocks/def-categorical-laplace"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-exponential",
+  "tags": [
+    "hopf-algebra",
+    "grouplike",
+    "q-exponential",
+    "reeb-flow"
+  ],
+  "text": "q-exponential-realisations.md",
+  "provenance": "authored"
+}

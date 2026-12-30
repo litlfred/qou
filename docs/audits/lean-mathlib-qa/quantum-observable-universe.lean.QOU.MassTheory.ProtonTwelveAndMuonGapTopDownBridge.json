@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonGapTopDownBridge.lean",
+  "verdicts": {
+    "neg_of_mul_neg_left": {
+      "hash": "25f7e8871e9f",
+      "reuse": {
+        "result": "yes",
+        "route": "neg_of_mul_neg_right hax ha.le (Mathlib argument order) (Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean:228)",
+        "checked": "read",
+        "evidence": "Local `private lemma neg_of_mul_neg_left {a x : R} (ha : 0 < a) (hax : a * x < 0) : x < 0` is a direct instance of a Mathlib lemma at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

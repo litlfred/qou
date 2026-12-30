@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-cyclotomic-orbit-sum-all-depths-dimension",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:cyclotomic-orbit-sum-all-depths-dimension",
+  "kind": "remark",
+  "title": "The orbit sum and the dimension count at prime $K$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-cyclotomic-orbit-sum-all-depths",
+    "papers/meqou-standard-model/blocks/conj-cyclotomic-dimension-synthesis-all-depths"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-cyclotomic-orbit-sum-all-depths",
+  "text": "cyclotomic-orbit-sum-all-depths-dimension-remark.md",
+  "provenance": "authored"
+}

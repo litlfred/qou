@@ -61,8 +61,10 @@ namespace QOU.QGeometricLanglands
      `QLocalSystem.{u_1, u_4} ≠ QLocalSystem.{u_1, u_2}` mismatches.
      We pin the universes once and tie every use site explicitly:
      `u` = base type `M`, `v` = local-system fibres, `w` = quantum
-     gauge group carrier, `x` = Langlands-dual group carrier. -/
-universe u v w x
+     gauge group carrier, `x` = Langlands-dual group carrier, `y` = carrier
+     of the q-Hecke algebra (pinned 2026-11-25: Lean 4.35 no longer
+     generalises a universe metavariable in a structure field). -/
+universe u v w x y
 
 /-! ## §1  q-Local Systems -/
 
@@ -185,7 +187,7 @@ structure QHeckeOperator (M : Type u) where
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172, §3.8 (Hecke eigensheaves and the geometric Langlands conjecture) and §6.1 (Hecke eigensheaves, over ℂ)
 structure QHeckeEigensheaf (M : Type u) where
   /-- The q-Hecke operator data. -/
-  heckeOp : QHeckeOperator M
+  heckeOp : QHeckeOperator.{u} M
   /-- The eigenvalue q-local system. -/
   eigenvalue : QLocalSystem.{u, v} M
   /-- Tensor compatibility (encoded as the consistency condition on

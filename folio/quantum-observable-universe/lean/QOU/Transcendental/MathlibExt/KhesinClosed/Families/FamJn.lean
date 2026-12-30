@@ -39,10 +39,10 @@ theorem Fam2.jn (ha : Fam2 I ν₀ ν m a) (hb : Fam2 I ν₀ ν m b) (h : ∀ p
     rcases le_or_gt t (1 / 2) with h3 | h3
     · simp_rw [jn_left _ _ h3]
       refine (h1 p _ ⟨by linarith [ht.1], by linarith⟩).imp id fun h4 A hA => ?_
-      exact (h4 A hA).trans (mul_le_mul_right' (le_max_left _ _) _)
+      exact (h4 A hA).trans (mul_le_mul_left (le_max_left _ _) _)
     · simp_rw [KhesinClosed.jn, if_neg (not_le.2 h3)]
       refine (h2 p _ ⟨by linarith, by linarith [ht.2]⟩).imp id fun h4 A hA => ?_
-      exact (h4 A hA).trans (mul_le_mul_right' (le_max_right _ _) _)
+      exact (h4 A hA).trans (mul_le_mul_left (le_max_right _ _) _)
   misses := fun p e he hem => by
     filter_upwards [ha.misses p e he hem, hb.misses p e he hem] with x h1 h2 using jn_apart h1 h2
   speed := fun ℓ hℓ => by

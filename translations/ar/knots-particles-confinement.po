@@ -6,97 +6,97 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Knots, Particles, and Confinement"
 msgstr "العقد والجسيمات والحبس"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Interactions are pairwise"
 msgstr "التفاعلات زوجية"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Nucleon derivation from pair production"
 msgstr "اشتقاق النويات من إنتاج الأزواج"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Hadron Algebra and Knot Factorisation"
 msgstr "جبر الهادرونات والتحليل إلى عقد"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Skein Generation and Particle Correspondence"
 msgstr "توليد السكين وتقابل الجسيمات"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
 msgstr "قاموس الجسيمات للعقد الأوّلية ومراسلة شور–فايل"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
 msgstr "الحوامل الكهروضعيفة، والمركّبات الباريونية الخفيفة، وسلّم ضفائر اللبتونات"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Borromean Baryons and Reidemeister Invariance"
 msgstr "الباريونات البوروميّة ولا تغيّر رايدمايستر"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Confinement level and the cemetery group"
 msgstr "مستوى الحبس وزمرة المقبرة"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Lepton–meson structural parallel"
 msgstr "التوازي البنيوي بين اللبتونات والميزونات"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
 msgstr "التفاف اللف المغزلي، والروابط الطورية المتبادلة عن بُعد، والمحتوى الكهروضعيف لهوفسميت"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
 msgstr "إسناد الشحنة واللف المغزلي الكهروضعيف، وعوائق المواضع، وعناصر الخلاء المتساوية القوى"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
 msgstr "الجسيمات المحصورة، وفجوات التصادم، وفصل ديريخليه"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
 msgstr "فئة الحصر، والذرات المكسوّة بالأغلفة، والنواظم-$q$ لأزواج الفوتونات"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Atom and isotope words"
 msgstr "كلمات الذرات والنظائر"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Magic shells and the $\\\\kappa$ coupling"
 msgstr "القشرات السحرية والاقتران $\\\\kappa$"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Categorical neutron and meson"
 msgstr "النيوترون والميزون الفئويان"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Задачи: Hecke elements and normal form of the proton and neutron"
 msgstr "Задачи: عناصر هيكه والصيغة الطبيعية للبروتون والنيوترون"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Notes et remarques: quarks, hadrons and binding knots"
 msgstr "Notes et remarques: الكواركات والهادرونات وعقد الارتباط"

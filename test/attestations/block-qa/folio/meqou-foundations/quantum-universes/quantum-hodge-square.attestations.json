@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/quantum-hodge-square",
+    "path": "folio/meqou-foundations/quantum-universes/quantum-hodge-square"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4e40b6531c0e",
+          "ts": "a76a33c7c4ff",
+          "lean": "5b402d86cc19",
+          "lean_statement": "e9386b9b6cc8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b88606d6e36aa8022527e1f5c062e848ea1b329f",
+        "notes": "Statement and narrative match QuantumHodgeSquare.lean (star_spec, star_unique, pairing_nondegenerate, star_star, star_star_eq_self_iff, star_star_classical, star_star_two_four); edited blocks now state the proved square."
+      },
+      {
+        "field_hash": {
+          "md": "4e40b6531c0e",
+          "ts": "abfc00a45080",
+          "lean": "20b8d5d10f3e",
+          "lean_statement": "9fc4657d2470"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      }
+    ]
+  }
+}

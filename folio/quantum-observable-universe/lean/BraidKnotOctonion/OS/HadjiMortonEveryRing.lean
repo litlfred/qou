@@ -82,13 +82,28 @@ theorem map_rel : ((mapU ψ s : R) - (((mapU ψ s)⁻¹ : Rˣ) : R)) * ψ δ = (
 /-- **Change of rings for the Homfly skein of the annulus**, a homomorphism of rings -/
 def bcA : Annulus hδ →+* Annulus (map_rel ψ hδ) :=
   letI := Letters.braided (good hδ); letI := Letters.braided (good (map_rel ψ hδ))
-  { toFun := bcS ψ (𝟙_ _) (𝟙_ _)
-    map_one' := bcS_id ψ
-    map_mul' := fun x y => bcS_comp ψ y x
-    map_zero' := map_zero _
-    map_add' := map_add _ }
+  { toFun := fun x => CategoryTheory.End.of (bcS ψ (𝟙_ _) (𝟙_ _) x.asHom)
+    map_one' := CategoryTheory.End.ext (bcS_id ψ)
+    map_mul' := fun x y => CategoryTheory.End.ext (bcS_comp ψ y.asHom x.asHom)
+    map_zero' := CategoryTheory.End.ext (map_zero _)
+    map_add' := fun x y => CategoryTheory.End.ext (map_add _ x.asHom y.asHom) }
 
-theorem bcA_smul (c : P) (x : Annulus hδ) : bcA ψ hδ (c • x) = ψ c • bcA ψ hδ x := map_smulₛₗ (bcS ψ (𝟙_ _) (𝟙_ _)) c x
+theorem bcA_smul (c : P) (x : Annulus hδ) : bcA ψ hδ (c • x) = ψ c • bcA ψ hδ x :=
+  CategoryTheory.End.ext (map_smulₛₗ (bcS ψ (𝟙_ _) (𝟙_ _)) c x.asHom)
+
+/-- a semilinear map out of the skein factors through the change of rings -/
+theorem bcA_descend {M : Type*} [AddCommGroup M] [Module R M] (l : Annulus hδ →+ M)
+    (hl : ∀ (c : P) x, l (c • x) = ψ c • l x) :
+    ∃ L : Annulus (map_rel ψ hδ) →ₗ[R] M, ∀ x, L (bcA ψ hδ x) = l x := by
+  letI := Letters.braided (good hδ); letI := Letters.braided (good (map_rel ψ hδ))
+  let l₀ : HTr.Skein P (𝟙_ (OSCat (s : P) ((s⁻¹ : Pˣ) : P) ((v⁻¹ : Pˣ) : P) δ))
+      (𝟙_ (OSCat (s : P) ((s⁻¹ : Pˣ) : P) ((v⁻¹ : Pˣ) : P) δ)) →+ M :=
+    { toFun := fun x => l (CategoryTheory.End.of x)
+      map_zero' := map_zero l
+      map_add' := fun x y => map_add l (CategoryTheory.End.of x : Annulus hδ) (CategoryTheory.End.of y : Annulus hδ) }
+  have h₀ : ∀ (c : P) x, l₀ (c • x) = ψ c • l₀ x := fun c x => hl c (CategoryTheory.End.of x)
+  exact ⟨(facS (ψ := ψ) l₀ h₀).comp (CategoryTheory.End.linearEquiv (R := R)).toLinearMap,
+    fun x => facS_bcS (ψ := ψ) l₀ h₀ x.asHom⟩
 
 variable {H : ∀ n, Hecke P (s : P) ((s⁻¹ : Pˣ) : P) n} (hH : RowIdempotents P (s : P) ((s⁻¹ : Pˣ) : P) s.mul_inv H)
   {H' : ∀ n, Hecke R (mapU ψ s : R) (((mapU ψ s)⁻¹ : Rˣ) : R) n}
@@ -103,11 +118,13 @@ theorem map_ext0 {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) {f : �
 
 include hH hH' hc
 
-theorem bcA_h (n : ℤ) : bcA ψ hδ (h hδ H n) = h (map_rel ψ hδ) H' n :=
-  map_ext0 (bcA ψ hδ) (bcS_hh_E ψ (good hδ) hH hH' hc) n
+theorem bcA_h (n : ℤ) : bcA ψ hδ (h hδ H n) = h (map_rel ψ hδ) H' n := by
+  unfold h hZ
+  exact map_ext0 (bcA ψ hδ) (fun n => CategoryTheory.End.ext (bcS_hh_E ψ (good hδ) hH hH' hc n)) n
 
-theorem bcA_h' (n : ℤ) : bcA ψ hδ (h' hδ H n) = h' (map_rel ψ hδ) H' n :=
-  map_ext0 (bcA ψ hδ) (bcS_hh_F ψ (good hδ) hH hH' hc) n
+theorem bcA_h' (n : ℤ) : bcA ψ hδ (h' hδ H n) = h' (map_rel ψ hδ) H' n := by
+  unfold h' hZ
+  exact map_ext0 (bcA ψ hδ) (fun n => CategoryTheory.End.ext (bcS_hh_F ψ (good hδ) hH hH' hc n)) n
 
 /-- **The change of rings maps `Q_{λ,μ}` to `Q_{λ,μ}`.** -/
 theorem bcA_Q (lam mu : YoungDiagram) : bcA ψ hδ (Q hδ H lam mu) = Q (map_rel ψ hδ) H' lam mu := by
@@ -122,19 +139,18 @@ theorem bcA_Q (lam mu : YoungDiagram) : bcA ψ hδ (Q hδ H lam mu) = Q (map_rel
 theorem Q_independent_map (b : Module.Basis (YoungDiagram × YoungDiagram) P (Annulus hδ))
     (hb : ∀ q, b q = Q hδ H q.1 q.2) :
     LinearIndependent R fun q : YoungDiagram × YoungDiagram => Q (map_rel ψ hδ) H' q.1 q.2 := by
-  let l : Annulus hδ →+ ((YoungDiagram × YoungDiagram) →₀ R) :=
-    (Finsupp.mapRange.addMonoidHom (ψ : P →+ R)).comp (b.repr : Annulus hδ →+ _)
-  have hl : ∀ (c : P) x, l (c • x) = ψ c • l x := fun c x => by
-    ext i
-    simp [l]
-  let L : Annulus (map_rel ψ hδ) →ₗ[R] ((YoungDiagram × YoungDiagram) →₀ R) := facS (ψ := ψ) l hl
+  obtain ⟨l, hl, hlb⟩ : ∃ l : Annulus hδ →+ ((YoungDiagram × YoungDiagram) →₀ R),
+      (∀ (c : P) x, l (c • x) = ψ c • l x) ∧ ∀ q, l (b q) = Finsupp.single q 1 := by
+    refine ⟨(Finsupp.mapRange.addMonoidHom (ψ : P →+ R)).comp (b.repr : Annulus hδ →+ _), fun c x => ?_,
+      fun q => ?_⟩
+    · ext i
+      simp
+    · ext i
+      change ψ (b.repr (b q) i) = _
+      rw [b.repr_self, Finsupp.single_apply, Finsupp.single_apply, apply_ite ψ, map_one, map_zero]
+  obtain ⟨L, hL⟩ := bcA_descend ψ hδ l hl
   have h1 : ∀ q : YoungDiagram × YoungDiagram, L (Q (map_rel ψ hδ) H' q.1 q.2) = Finsupp.single q 1 := fun q => by
-    rw [← bcA_Q ψ hδ hH hH' hc]
-    refine (facS_bcS (ψ := ψ) l hl _).trans ?_
-    rw [← hb]
-    ext i
-    change ψ (b.repr (b q) i) = _
-    rw [b.repr_self, Finsupp.single_apply, Finsupp.single_apply, apply_ite ψ, map_one, map_zero]
+    rw [← bcA_Q ψ hδ hH hH' hc, hL, ← hb, hlb]
   refine LinearIndependent.of_comp L ?_
   have : (L ∘ fun q : YoungDiagram × YoungDiagram => Q (map_rel ψ hδ) H' q.1 q.2) = fun q => Finsupp.single q 1 := funext h1
   rw [this]

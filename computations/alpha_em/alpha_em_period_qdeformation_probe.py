@@ -29,14 +29,22 @@ curves match. The dictionary-independent content is ONLY:
 CANDIDATES (pre-stated, closed): 1/q0, |nome(tau0)|, |nome(tau0)|^{1/5},
 1/sqrt(5), e^{-2 pi/5}, 1/phi (golden), 1/phi^2, 1/5.
 
-RESULT (computed below, asserted): q15 = 0.625562447879731667532550949732...
-misses EVERY candidate (nearest: 1/phi at 1.22% relative — a clean miss for
-exact quantities). HONEST NULL: the endpoint-to-distinguished-constant
+RESULT (computed below, asserted). Under convention D (canonical, owner
+2026-08-15) the corpus y_lambda gives r(q) = q^2 + 1 + q^-2, so r(q15) = 15
+means q15 + 1/q15 = 4 and q15 = 2 - sqrt(3) = tan(pi/12) = 0.267949... exactly.
+That value misses EVERY pre-stated candidate (nearest: e^(-2 pi/5), about
+5.9% relative).
+[Re-derived 2026-12-28, bean qou-ad4t. The value 0.625562447879731667... that
+this probe reported until then came from the retired convention-C y_lambda. The
+later exact-root rewrite searched [3, 4] and found 2 + sqrt(3), outside the
+range check, so the witness went red. Under D the root on (0, 1) is
+2 - sqrt(3). Since 2 - sqrt(3) is not in the pre-stated candidate list it is
+recorded, not scored.] HONEST NULL: the endpoint-to-distinguished-constant
 dictionaries are killed at scope-(a); the deformation matching remains
 DICTIONARY-GATED — the identification is neither confirmed beyond
 consistency-1 nor refuted (the true dictionary, if any, does not send the
 t->0 endpoint to a currently-distinguished q). Recorded, not interpreted:
-r(1/q0) = 4.0072 (0.18% from 4; NOT in the pre-stated list, so not scored).
+r(1/q0) (printed in the witness; NOT in the pre-stated list, so not scored).
 
 Scope guard: scope-(a); no fit (candidate list pre-stated, no post-hoc
 additions scored); nothing wired; 1/(8 pi) stays phase-4.
@@ -132,10 +140,16 @@ def main():
     from exact_algebraic import real_root_in  # noqa: E402
     _num15, _ = sp.fraction(sp.together(r_sym - 15))
     _coeffs15 = [int(c) for c in sp.Poly(_num15, q).all_coeffs()]
-    q15 = real_root_in(_coeffs15, 3, 4).approx()
-    v3 = abs(rf(q15) - 15) < mp.mpf(10) ** -25 and mp.mpf("0.6") < q15 < mp.mpf("0.65")
+    # The dictionary sends t -> 0 to the branch below q = 1 (where V2 shows r
+    # decreasing toward 1), so the root is taken on (0, 1). Under convention D,
+    # r = q^2 + 1 + q^-2 and that root is 2 - sqrt(3) exactly (bean qou-ad4t).
+    q15 = real_root_in(_coeffs15, "1/10", 1).approx()
+    q15_closed = 2 - mp.sqrt(3)
+    v3 = (abs(rf(q15) - 15) < mp.mpf(10) ** -25 and 0 < q15 < 1
+          and abs(q15 - q15_closed) < mp.mpf(10) ** -25)
     check("dictionary_endpoint_q15_computed", v3,
-          f"r(q₁₅) = 15 at q₁₅ = {mp.nstr(q15, 25)} (30-dps root of the exact symbolic ratio)")
+          f"r(q₁₅) = 15 at q₁₅ = {mp.nstr(q15, 25)} on (0, 1); equals 2 − √3 = tan(π/12) "
+          "(exact root of the exact symbolic ratio under convention D)")
 
     # V4: pre-stated distinguished-candidate test (the dictionary-free check)
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402 — proton default, by name
@@ -160,7 +174,7 @@ def main():
           f"nearest is {nearest} at {mp.nstr(dists[nearest] * 100, 6)}% relative (a clean miss for exact "
           "quantities). HONEST NULL: endpoint-to-distinguished-constant dictionaries are "
           "killed; the deformation matching stays dictionary-gated. Recorded, not scored "
-          f"(post-hoc): r(1/q0) = {mp.nstr(rf(1/Q0_PROTON), 8)}")
+          f"(post-hoc): r(1/q0) = {mp.nstr(rf(1/Q0_PROTON), 8)}; q₁₅ = 2 − √3 = tan(π/12) itself")
 
     all_passed = all(a["passed"] for a in assertions)
     verdict = (
@@ -168,9 +182,10 @@ def main():
         "canonical geometric heat deformation of the (3,1) isotypic weights spans exactly "
         "[3, 15] (endpoints exact: multiplicity 3 at t→∞ = consistency-1's anchor; 3·area-"
         "ratio 15 at t→0, canonical via the #3934 isogeny-block Grams), and the categorical "
-        "Markov family covers the same range on [q₁₅, 1] — but the dictionary endpoint "
-        "q₁₅ = 0.6255624478… matches NO pre-stated distinguished constant (nearest 1/φ at "
-        "1.22%). Formalize-first pruning made explicit: free-reparameterization curve "
+        f"Markov family covers the same range on [q₁₅, 1] — but the dictionary endpoint "
+        f"q₁₅ = 2 − √3 = {mp.nstr(q15, 10)}… (convention D) matches NO pre-stated distinguished "
+        f"constant (nearest {nearest} at {mp.nstr(dists[nearest] * 100, 4)}%); 2 − √3 = tan(π/12) is "
+        "recorded, not scored, since it is not on the pre-stated list. Formalize-first pruning made explicit: free-reparameterization curve "
         "matching is vacuous; only endpoints + distinguished points are dictionary-free, and "
         "the distinguished-point test returns NULL. The identification survives (nothing "
         "refuted — the true dictionary need not send t→0 to a distinguished q) but gains no "
@@ -195,8 +210,8 @@ def main():
         "description": "Bean qou-tq20 tranche 5: period-side q-deformation check via the #3934 "
                        "theta machinery. Geometric heat family of the (3,1) isotypic weights spans "
                        "[3,15] exactly (endpoints exact); the categorical Markov ratio covers the "
-                       "same range on [q15, 1]; the dictionary endpoint q15 = 0.62556... matches NO "
-                       "pre-stated distinguished constant (nearest 1/phi at 1.22%). Structured "
+                       "same range on [q15, 1]; the dictionary endpoint q15 = 2 - sqrt3 (convention D) "
+                       f"matches NO pre-stated distinguished constant (nearest {nearest}). Structured "
                        "null: endpoint dictionaries killed; identification neither refuted nor "
                        "doubly-confirmed; wall stays open, dictionary-gated. Nothing wired.",
         "auditOnly": "docs/audits/2026-07-18-alpha-em-period-qdeformation.md",
@@ -214,7 +229,7 @@ def main():
             "q15": mp.nstr(q15, 30),
             "candidate_test": {k: mp.nstr(d, 20) for k, d in sorted(dists.items(), key=lambda kv: kv[1])},   # serialised from mpf
             "outcome": "structured null — no distinguished-constant match; dictionary-gated",
-            "recorded_not_scored": "r(1/q0) ~ 4.0072",
+            "recorded_not_scored": f"r(1/q0) = {mp.nstr(rf(1 / Q0_PROTON), 10)}; q15 = 2 - sqrt3 = tan(pi/12) exactly (not a pre-stated candidate)",
             "verdict": verdict,
         },
         "context": {

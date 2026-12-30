@@ -33,11 +33,22 @@ scripts/site-step.sh:
                          /simulators/; any other repository file (a witness .json,
                          a .lean, a .py) links to it on GitHub at this commit.
                          What none of these covers is left for the link check.
+  --figures SITE         on en/<slug>/ and its translations: the picture of every
+                         figure block whose node names an image file (meta.file /
+                         meta.altFile), which the platform's page leaves out, and a
+                         button that opens the live simulator in a side panel on
+                         every such figure made by one and on every sim: block
+                         (simulators/lib/sim-side-panel.js). index.html loads a
+                         block when the reader reaches it, from <slug>/blocks/*.json
+                         (a translation: <slug>/i18n/<loc>/blocks/), so those files
+                         get the same as index.hydrated.html. Idempotent.
   --simulators SITE      every tracked file under simulators/ copied to
                          SITE/simulators/ with its directories (so a page's
                          ./pkg/ WebAssembly and ./three.min.js resolve), and
                          SITE/simulators/index.html listing each page by its
-                         <title>. The landing links it as "Interactive simulators".
+                         <title>; then SITE/en/simulations/index.html, the
+                         Simulations folder (qou.json `simulators/`), listing
+                         the built simulations and every simulator page.
   --lean-roots LAKEFILE  the module roots of one Lake package, comma-separated, for
                          lean-kg-publish --modules (one Lean sub-KG per package).
   --keep-old-root PAGES  a root index.html on the publish checkout that the
@@ -81,9 +92,6 @@ def landing_source(src: Path) -> int:
         return 0
     repo = declaration().get("repository", "")
     items = [
-        '<li><a href="en/simulations/double-slit/">Double-slit simulation, with the measured comparison</a></li>',
-        '<li><a href="en/simulations/photon-double-slit/">Photon double-slit simulator</a></li>',
-        '<li><a href="simulators/">Interactive simulators</a></li>',
         '<li><a href="contributing/">Contributing</a></li>',
         '<li><a href="LICENSE.txt">License (CC BY 4.0)</a></li>',
     ]
@@ -244,6 +252,98 @@ def relink(site: Path) -> int:
     return 0
 
 
+def scene_url(page: str, params: dict) -> str:
+    """The simulator page at a view's parameters, as the viewer's simUrl() writes it."""
+    from urllib.parse import urlencode
+    val = {k: str(v).lower() if isinstance(v, bool) else str(v) for k, v in params.items()}
+    return f"../../{page}" + (f"?{urlencode(val)}" if val else "")
+
+
+def figure_inserts(slug: str) -> dict[str, tuple[str, str | None]]:
+    """block label -> (HTML to put in the block, repository path of its picture)."""
+    sims = {s["ref"]: s for s in json.loads((ROOT / "simulators/index.json").read_text(encoding="utf-8"))["simulators"]
+            if (ROOT / s["page"]).is_file()}
+
+    def button(url: str, title: str) -> str:
+        return (f'<p class="qou-sim"><button type="button" class="qou-sim-open" data-sim-open="{esc(url)}" '
+                f'data-sim-title="{esc(title)}">Open the simulator</button></p>')
+
+    out: dict[str, tuple[str, str | None]] = {}
+    for node in sorted((ROOT / "folio" / slug).rglob("*.jsonld")):
+        d = json.loads(node.read_text(encoding="utf-8"))
+        label, meta = d.get("label"), d.get("meta") or {}
+        if not label:
+            continue
+        if d.get("kind") == "simulator" and label in sims:
+            out[label] = (button("../../" + sims[label]["url"], d.get("title") or label), None)
+        elif d.get("kind") == "diagram":
+            img = next((p for p in (meta.get("altFile"), meta.get("file"))
+                        if p and Path(p).suffix.lower() in {".svg", ".png", ".jpg", ".webp"} and (ROOT / p).is_file()), None)
+            if not img:
+                continue
+            text = (f'<p class="qou-figure"><img src="../../{esc(img)}" alt="{esc(d.get("title") or label)}" loading="lazy" '
+                    f'style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff"></p>')
+            rec = ROOT / (meta.get("provenance") or "-")
+            if rec.is_file():
+                g = json.loads(rec.read_text(encoding="utf-8"))
+                if g["generator"].get("ref") in sims:
+                    text += button(scene_url(g["generator"]["path"], g["params"]), g["generator"].get("title") or label)
+            out[label] = (text, img)
+    return out
+
+
+def figures(site: Path) -> int:
+    shown = buttons = 0
+    tag = '<script src="../../simulators/lib/sim-side-panel.js" defer></script>'
+
+    def add(label: str, body: str, at: int, inserts: dict) -> str:
+        """The block's HTML with its picture and button at `at`, unless it has them."""
+        nonlocal shown, buttons
+        html_, img = inserts.get(label, ("", None))
+        if not html_ or at < 0 or "data-sim-open=" in body or (img and re.search(r'<img [^>]*' + re.escape(Path(img).stem), body)):
+            return body
+        buttons += "data-sim-open=" in html_
+        if img:
+            shown += 1
+            (site / img).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / img, site / img)
+        return body[:at] + "\n" + html_ + body[at:]
+
+    def after_paragraph(body: str) -> int:
+        end = body.find("</p>")
+        return end + 4 if end >= 0 else -1
+
+    for slug, _title in built_papers(site):
+        inserts = figure_inserts(slug)
+        for page in sorted(site.glob(f"*/{slug}/index*.html")):
+            text = page.read_text(encoding="utf-8")
+            # a block runs from its own anchor to the next block's
+            parts = re.split(r'(?=<a id="[a-z]+:[^"]+"></a>)', text)
+            for i, part in enumerate(parts):
+                m = re.match(r'<a id="([^"]+)"></a>', part)
+                if m:
+                    parts[i] = add(m.group(1), part, after_paragraph(part), inserts)
+            new = "".join(parts)
+            # every page of the paper needs the panel: its blocks may come later
+            if tag not in new:
+                at = new.rfind("</body>")
+                new = new[:at] + tag + "\n" + new[at:] if at >= 0 else new + tag + "\n"
+            if new != text:
+                page.write_text(new, encoding="utf-8")
+        for file in sorted([*site.glob(f"{slug}/blocks/*.json"), *site.glob(f"{slug}/i18n/*/blocks/*.json")]):
+            blocks = json.loads(file.read_text(encoding="utf-8"))
+            new_blocks = {}
+            for label, body in blocks.items():
+                box = re.match(r"\s*<div[^>]*>", body)
+                # a figure's picture goes above its text, a simulator's button below its first paragraph
+                at = after_paragraph(body) if label.startswith("sim:") else box.end() if box else 0
+                new_blocks[label] = add(label, body, at, inserts)
+            if new_blocks != blocks:
+                file.write_text(json.dumps(new_blocks, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"site-extras: {shown} figure picture(s) and {buttons} simulator button(s) put on the paper pages")
+    return 0
+
+
 def lean_roots(lakefile: Path) -> int:
     """The module roots of one Lake package: every lean_lib name and the first segment of its globs/roots."""
     import tomllib
@@ -371,7 +471,64 @@ li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
 </html>
 """, encoding="utf-8")
     print(f"site-extras: {len(files)} simulator file(s) copied, {len(rows)} page(s) listed at simulators/")
+    simulations_folder(site, rows)
     return 0
+
+
+# The simulations built as pages of their own by `site-step.sh simulations`,
+# with the line the folder page shows for each.
+BUILT_SIMULATIONS = [
+    ("double-slit", "Double-slit simulation, with the measured comparison"),
+    ("photon-double-slit", "Photon double-slit simulator"),
+]
+
+
+def simulations_folder(site: Path, simulator_rows: list[str]) -> None:
+    """Write SITE/en/simulations/index.html, the Simulations folder.
+
+    Owner, 2026-12-27: "make sure there is a Simulations folder for QOU". qou.json
+    declares `simulators/` as a `simulations` graph whose visualiser is this
+    page, so the navbar lists it under Folders. It lists the built simulations
+    under en/simulations/ that this site holds, then every simulator page.
+    """
+    out = site / "en" / "simulations"
+    out.mkdir(parents=True, exist_ok=True)
+    built = [
+        f'<li><a href="{esc(slug)}/">{esc(title)}</a></li>'
+        for slug, title in BUILT_SIMULATIONS
+        if (out / slug / "index.html").is_file()
+    ]
+    # The simulator rows link from simulators/; from here they are two levels down.
+    sims = [re.sub(r'<a href="', '<a href="../../simulators/', r, count=1) for r in simulator_rows]
+    built_html = f"<h2>Simulations with measured data</h2>\n<ul>\n{chr(10).join(built)}\n</ul>\n" if built else ""
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations | qou</title>
+<style>
+:root {{ color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --fg: #f5f5f7; --bg: #1c1c1e; --muted: #a1a1a6; }} }}
+body {{ margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }}
+main {{ box-sizing: border-box; max-width: 48rem; padding: 1.5rem 1rem 3rem; margin: 0 auto; }}
+li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
+.muted {{ color: var(--muted); font-size: 0.85em; }}
+</style>
+</head>
+<body><main>
+<p><a href="../../">Home</a></p>
+<h1>Simulations</h1>
+<p>Each page runs in your browser and draws one of the paper's models from computed values. What a page draws is explained on the page itself.</p>
+{built_html}<h2>Interactive simulators</h2>
+<p>Also listed with their source files at <a href="../../simulators/">simulators/</a>.</p>
+<ul>
+{chr(10).join(sims)}
+</ul>
+</main></body>
+</html>
+""", encoding="utf-8")
+    print(f"site-extras: Simulations folder written at en/simulations/ ({len(built)} built, {len(sims)} simulator page(s))")
 
 
 def keep_old_root(pages: Path) -> int:
@@ -402,6 +559,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--keep-old-root", type=Path)
     ap.add_argument("--relink", type=Path)
+    ap.add_argument("--figures", type=Path)
     ap.add_argument("--lean-roots", type=Path)
     ap.add_argument("--simulators", type=Path)
     a = ap.parse_args()
@@ -417,6 +575,8 @@ def main() -> int:
         return keep_old_root(a.keep_old_root)
     if a.relink:
         return relink(a.relink)
+    if a.figures:
+        return figures(a.figures)
     if a.simulators:
         return simulators(a.simulators)
     if a.lean_roots:

@@ -2,6 +2,7 @@ import BraidKnotOctonion.JMProjector
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+
 /-!
 # QOU.SchurWeyl.JMProjectorContinuity — the Wedderburn idempotents vary continuously through `q = 1`
 
@@ -45,12 +46,8 @@ variable {X : Type*} [TopologicalSpace X] {S : Set X}
 
 theorem continuousOn_list_prod {M : Type*} [TopologicalSpace M] [Monoid M] [ContinuousMul M]
     {α : Type*} (l : List α) (F : α → X → M) (hF : ∀ a ∈ l, ContinuousOn (F a) S) :
-    ContinuousOn (fun x => (l.map fun a => F a x).prod) S := by
-  induction l with
-  | nil => simpa using continuousOn_const
-  | cons a l ih =>
-      simp only [List.map_cons, List.prod_cons]
-      exact (hF a (by simp)).mul (ih (fun b hb => hF b (by simp [hb])))
+    ContinuousOn (fun x => (l.map fun a => F a x).prod) S :=
+  _root_.continuousOn_list_prod l hF
 
 /-! ## Continuity in the parameter -/
 
@@ -92,7 +89,7 @@ theorem continuousOn_jmProjIn
   refine continuousOn_list_prod _ _ (fun d hd => ?_)
   rw [List.mem_filter] at hd
   have hdc : d ≠ c k := by simpa using hd.2
-  refine ContinuousOn.smul ?_ ?_
+  refine ContinuousOn.fun_smul ?_ ?_
   · refine ((continuousOn_qInt2 hq hq0 _).sub (continuousOn_qInt2 hq hq0 _)).inv₀
       (fun x hx => sub_ne_zero.mpr (fun h => hdc (hsep x hx hd.1 (hc k hk) h.symm)))
   · refine (continuousOn_jmAddIn hq hq0 hg k).sub ?_

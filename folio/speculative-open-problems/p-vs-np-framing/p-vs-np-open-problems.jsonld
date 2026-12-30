@@ -16,12 +16,12 @@
   "uses": [
     "papers/speculative-open-problems/blocks/sec-p-vs-np-boundary-intro",
     "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
-    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
-    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
-    "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
-    "papers/quantum-observable-universe/blocks/def-observation",
-    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
-    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
+    "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
+    "papers/meqou-standard-model/blocks/prop-bounded-width-trace-cost",
+    "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
+    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-standard-model/blocks/prop-q-game-of-life",
+    "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
   "cites": [

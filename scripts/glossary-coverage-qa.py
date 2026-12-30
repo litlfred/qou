@@ -34,7 +34,7 @@ measured value enters the definition.
 
 The term lexicon has two parts: the paper's own glossary (glossary.json, built
 from every block's `defines`) and the standard terms in
-folio/quantum-observable-universe/glossary-lean-links.json (commutative ring,
+folio/meqou-foundations/glossary-lean-links.json (commutative ring,
 category, Hopf algebra, braid group, ...), each with the Mathlib declaration a
 glossary entry for it should link. A term is found in prose, in `:refterm[...]`
 and `:defterm[...]` directives, and outside math, code and link targets.

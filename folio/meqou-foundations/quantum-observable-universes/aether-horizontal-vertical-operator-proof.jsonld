@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-aether-horizontal-vertical-operator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:aether-horizontal-vertical-operator",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-aether-horizontal-vertical-operator"
+  ],
+  "leanVerified": true,
+  "text": "aether-horizontal-vertical-operator-proof.md",
+  "provenance": "authored"
+}

@@ -1,3 +1,0 @@
-This closes the stochastic-mechanics chapter. It computed the Markov closure of $\sigma_1^2$, the bar-invariant square of the Hoefsmit coupling, and the bar intertwining of the braid action on the figure-eight cell. It posed conjectures at the boundary values of $q$: the Lusztig canonical basis at $q = 1$, the $\Phi_q$ / $A_J$ identification, and the reverse limit $q \to \infty$. These are the Hecke-algebra computations behind the Markov-trace dynamics on the :refterm[aether]{#aether}.
-
-The next chapter ([*Information-Theoretic Perspectives*](#chap:info-theory)) recasts this Reeb-driven Markov dynamics in informational terms: Planck-scale operations, information speed $c_q$, reversible braid computation, $q$-statistical mechanics, and computational horizons.

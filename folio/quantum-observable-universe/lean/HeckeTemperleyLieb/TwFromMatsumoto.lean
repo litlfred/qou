@@ -100,13 +100,13 @@ theorem not_braidEquiv_hypothesis (i : B) :
 /-! ## The statement that works: `T_w` from Matsumoto proper -/
 
 /-- A chosen reduced word for each element. -/
-noncomputable def redWord (w : W) : List B := (cs.exists_reduced_word' w).choose
+noncomputable def redWord (w : W) : List B := (cs.exists_isReduced w).choose
 
 theorem redWord_isReduced (w : W) : cs.IsReduced (redWord cs w) :=
-  (cs.exists_reduced_word' w).choose_spec.1
+  (cs.exists_isReduced w).choose_spec.1
 
 theorem wordProd_redWord (w : W) : cs.wordProd (redWord cs w) = w :=
-  ((cs.exists_reduced_word' w).choose_spec.2).symm
+  ((cs.exists_isReduced w).choose_spec.2).symm
 
 variable {R : Type*} [CommRing R] (q : R)
 

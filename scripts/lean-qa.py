@@ -116,6 +116,9 @@ GATES = [
     g("proof-pullback", "Agent audit: proofs that could be pulled back to an earlier stage or made simpler",
       [PY, S + "proof-pullback-audit.py", "--check"], "census", clean=r"\b0 open proposals\b",
       because="owner 2026-12-23: \"Set up qa agentic audit for proofs if they could be pulled back or simpler\""),
+    g("mathlib-qa", "Agent audit: Lean theorems that could reuse Mathlib or should go upstream",
+      [PY, S + "lean-mathlib-qa-audit.py", "--check"], "census", clean=r"\b0 open proposals\b",
+      because="owner 2026-12-28: \"can this proof use mathlib core/contrib results or contribute to them? should be on each lean block\""),
     # ── vacuity and self-assumption ────────────────────────────────────────────
     g("vacuity-ledger", "Vacuity candidates carry a fresh agent verdict (review ledger)",
       ["bun", "run", "folio/pipeline/lean-vacuity-axiom-audit.ts", "--check-ledger", "--quiet"], "warn"),
@@ -148,8 +151,8 @@ GATES = [
       sci("assertion", "wide-axiom"), "census", clean=r"^wide-axiom: 0 strong, 0 medium"),
     g("borrowed-name", "Theorems named after an external result they do not prove",
       sci("local-definition", "borrowed-name"), "census", clean=r"^borrowed-name: 0 strong, 0 medium"),
-    g("cited-not-proved", "Cited results stated as hypotheses, not proved",
-      [PY, S + "lean-cited-not-proved-audit.py"], "census"),
+    g("cited-not-proved", "Cited results stated as hypotheses, not proved (classes with no instance)",
+      sci("assertion", "uninhabited-class"), "census", clean=r"^uninhabited-class: 0 strong, 0 medium"),
     g("structure-word", "Names asserting a structure the declaration lacks",
       sci("assertion", "structure-word"), "census", clean=r"^structure-word: 0 strong, 0 medium"),
     # ── conventions, names, coverage ──────────────────────────────────────────

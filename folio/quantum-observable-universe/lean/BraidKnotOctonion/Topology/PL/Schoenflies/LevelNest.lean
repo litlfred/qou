@@ -55,7 +55,7 @@ lemma isClosed_bd (h : IsTriDisc D J) : IsClosed J := by
   obtain ⟨T, _, _, Δ, hΔ, rfl, rfl⟩ := h
   refine Set.Finite.isClosed_biUnion (Finset.finite_toSet _) fun e _ => ?_
   rw [← convexHull_pair]
-  exact (Set.toFinite _).isClosed_convexHull
+  exact (Set.toFinite _).isClosed_convexHull ℝ
 
 lemma isPreconnected_bd (h : IsTriDisc D J) : IsPreconnected J := by
   obtain ⟨T, _, _, Δ, hΔ, rfl, rfl⟩ := h

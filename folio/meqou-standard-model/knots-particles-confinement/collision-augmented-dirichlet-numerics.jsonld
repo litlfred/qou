@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-collision-augmented-dirichlet-numerics",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:collision-augmented-dirichlet-numerics",
+  "kind": "remark",
+  "title": "The augmented height on the two- and three-particle chains",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-collision-augmented-dirichlet-separation",
+    "papers/meqou-standard-model/blocks/rem-collision-lagrangian-height",
+    "papers/meqou-standard-model/blocks/def-confined-particle"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-collision-augmented-dirichlet-separation",
+  "tags": [
+    "confinement",
+    "collision",
+    "lp-dual",
+    "augmented-lagrangian",
+    "computation"
+  ],
+  "text": "collision-augmented-dirichlet-numerics.md",
+  "provenance": "authored"
+}

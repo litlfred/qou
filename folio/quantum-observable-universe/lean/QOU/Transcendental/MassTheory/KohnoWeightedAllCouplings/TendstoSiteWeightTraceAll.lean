@@ -39,7 +39,7 @@ theorem tendsto_siteWeight_trace_all (w : Fin 2 → ℂ) (ℓ : List (Fin m × B
   have h := QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo_all c κ w (heckeWord κ ℓ)
   simp only [QOU.Mass.KohnoWeighted.kzEnd, QOU.Mass.KohnoWeighted.jimboEnd, AlgHom.comp_apply,
     AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
-  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul, QOU.Mass.KohnoWeighted.trace_toEnd_mul] at h
+  erw [QOU.Mass.KohnoWeighted.trace_toEnd_mul, QOU.Mass.KohnoWeighted.trace_toEnd_mul] at h
   rw [← h]
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 

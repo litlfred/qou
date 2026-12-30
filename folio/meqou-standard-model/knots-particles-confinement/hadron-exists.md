@@ -1,0 +1,3 @@
+Let the aether deformation parameter $q$ be realised as a positive element of an ordered commutative ring (in particular as a real number $q > 0$). Then there exists a :refterm[crossing-stable]{#crossing-stable-hadron} [hadron](#def:hadron) $\mathfrak{H}_p = [K_1, K_2]_p \oplus \mathcal{L}$: the closure of the pure braid word $\sigma_0^{-2} \in B_2$, the negative Hopf link. Its constituents $K_1, K_2$ are two unknots, one for each strand. Its closure has two components, with linking number $\mathrm{lk}(\mathfrak{H}_p) = -1$, so the link is non-split, and $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} < 0$.
+
+Uniqueness of the :refterm[hadron]{#hadron} at a given crossing partition is established subsequently.

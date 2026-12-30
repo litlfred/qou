@@ -41,9 +41,9 @@ theorem measure_image_eq_zero [OpensMeasurableSpace M] [SecondCountableTopology 
   have hm : AEMeasurable e (ν.restrict e.source) :=
     (continuousOn_extChartAt x).aemeasurable ho.measurableSet
   have h2 : ν.restrict e.source (e ⁻¹' A) = 0 :=
-    le_antisymm ((Measure.le_map_apply hm A).trans (hν x hA).le) (zero_le _)
+    le_antisymm ((Measure.le_map_apply hm A).trans (hν x hA).le) zero_le
   refine measure_mono_null ?_ (le_antisymm ((Measure.le_restrict_apply _ _).trans h2.le)
-    (zero_le _))
+    zero_le)
   rintro _ ⟨⟨z, hz, rfl⟩, h3⟩
   exact ⟨⟨z, ⟨hz, h3⟩, rfl⟩, h3⟩
 

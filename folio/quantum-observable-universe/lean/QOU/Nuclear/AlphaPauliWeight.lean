@@ -84,7 +84,7 @@ theorem multinomial_eq_sum (n : ι → ℕ) (hn : ∑ i, n i ≠ 0) :
       ∑ i, if n i = 0 then 0 else Nat.multinomial univ (n - Pi.single i 1) := by
   obtain ⟨N, hN⟩ := Nat.exists_eq_succ_of_ne_zero hn
   have key : ∀ k : ι → ℕ, (Nat.multinomial univ k : ℤ) =
-      coeff (Finsupp.equivFunOnFinite.symm k) ((∑ i, X i : MvPolynomial ι ℤ) ^ ∑ i, k i) := fun k =>
+      ((∑ i, X i : MvPolynomial ι ℤ) ^ ∑ i, k i).coeff (Finsupp.equivFunOnFinite.symm k) := fun k =>
     (coeff_sum_pow (S := ℤ) (Finsupp.equivFunOnFinite.symm k)).symm
   have : (Nat.multinomial univ n : ℤ) =
       ∑ i, if n i = 0 then 0 else (Nat.multinomial univ (n - Pi.single i 1) : ℤ) := by
@@ -156,7 +156,9 @@ theorem weight_alpha :
 /-- At 22 quanta less than one part in 116 of the α survives. -/
 theorem weight_alpha_lt : 116 * weight alphaShells 22 < 4 ^ 22 := by
   have h := weight_alpha
-  norm_num [Nat.factorial] at h ⊢
+  rw [show Nat.factorial 5 = 120 by rfl, show Nat.factorial 6 = 720 by rfl,
+    show Nat.factorial 22 = 1124000727777607680000 by rfl] at h
+  rw [show (4 : ℕ) ^ 22 = 17592186044416 by norm_num]
   omega
 
 end QOU.Nuclear.AlphaNormOperator

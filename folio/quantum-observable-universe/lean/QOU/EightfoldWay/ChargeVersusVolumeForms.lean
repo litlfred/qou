@@ -2,6 +2,7 @@ import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Which electric charges the two volume forms allow
@@ -99,5 +100,19 @@ theorem state_neutral (F : C ⥤ D) (g : F ⟶ F) (hg : g.app (𝟙_ C) = 𝟙 _
   rw [g.naturality, hg, Category.id_comp]
 
 end States
+
+/-- **Separate volume forms and the nucleon charges.** The four items of the proposition: the charges
+of the rank-two form, the charge of a colour, the charges of the proton and the neutron, and the
+weights that preserve only the joint form. -/
+theorem separate_volume_forms :
+    (∀ q' : K, (∀ x, (1 - q') * x = 0 → x = 0) → ∀ X : Fin 2 → Fin 2 → K,
+      (Preserves q' X ↔ X 1 0 = 0 ∧ X 0 1 = 0 ∧ X 1 1 = -X 0 0)) ∧
+    (∀ c : K, ∑ _i : Fin 3, c = 0 → 3 * c = 0) ∧
+    (∀ t c : K, 3 * c = 0 →
+      ((t + c) + (t + c) + (-t + c) = t ∧ (t + c) + (-t + c) + (-t + c) = -t) ∧
+      ((t + c) + (-t + c) + (-t + c) = 0 ↔ (t + c) + (t + c) + (-t + c) = 0)) ∧
+    ∀ y : K, (∑ _i : Fin 2, 3 * y) + (∑ _i : Fin 3, -2 * y) = 0 ∧ (∑ _i : Fin 2, 3 * y) = 6 * y :=
+  ⟨fun _ hq X => fibre_charge hq X, fun _ h => colour_charge h,
+    fun _ _ hc => ⟨nucleon_charges hc, neutron_neutral_iff hc⟩, hypercharge_not_separate⟩
 
 end QOU.EightfoldWay.ChargeVersusVolumeForms

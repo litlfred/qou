@@ -24,7 +24,8 @@ lemma lintegral_cube_le {e : ℝ} (he : 0 < e) :
       rw [uIcc_of_le zero_le_one] at ht
       have h0 : e + t ≠ 0 := by linarith [ht.1]
       have h1 : HasDerivAt (fun t => (e + t) ^ 2) (2 * (e + t)) t := by
-        simpa using ((hasDerivAt_id t).const_add e).pow 2
+        refine HasDerivAt.congr_deriv (f := fun t => (e + t) ^ 2) (((hasDerivAt_id t).const_add e).pow 2) ?_
+        simp
       refine ((h1.inv (pow_ne_zero 2 h0)).neg.div_const 2).congr_deriv ?_
       field_simp
   have hc : ContinuousOn (fun t => ((e + t) ^ 3)⁻¹) (uIcc 0 1) :=

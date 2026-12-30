@@ -5,8 +5,8 @@ export default identification({
   title: "Categorical quantum-pressure objects versus four-dimensional Wightman Yang--Mills data",
   uses: [
     "rem:ym-quantum-pressure-and-bogomolny",
-    "quantum-observable-universe:prop:vacuum-state",
-    "quantum-observable-universe:prop:crossing-energy-gap",
+    "meqou-foundations:prop:vacuum-state",
+    "meqou-foundations:prop:crossing-energy-gap",
   ],
   cites: ["jaffe2006", "leitner2026"],
   authorNotes: [

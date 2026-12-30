@@ -1,5 +1,6 @@
 {
   "computation": "chi-helium-4-h12-at-qinv-50dps",
+  "scriptFile": "computations/chi_at_q_inv_via_native_mpfr.py",
   "description": "Numerical chi^lambda_q(beta_atomic(2, 2)) = helium-4 per partition lambda |- 12, evaluated at q = q_0^-1 ~ 0.900918 at 50 dps via the pyhecke-native MPFR kernel (PR #1748).  p-n convention: averaged-crossings.  Bar-image cache for the mirror pairing chi(q_0)*chi(q_0^-1).  Same partition order as the sibling chi-helium-4-h12-at-q0-50dps.witness.json.",
   "convention": "averaged-crossings",
   "convention_derived_from": "the classified braid word, by counting crossings whose d matches -h_0*(1/2 - delta/4); NOT inferred from the filename",

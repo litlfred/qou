@@ -220,7 +220,7 @@ theorem nonempty_invAlt_equiv (hD : 0 ∈ D) (hA : LinearMap.id ∈ A) (n : ℕ)
   have hl : HasCount R {(0 : Submodule.span R {z} →ₗ[R] Submodule.span R {z})} {LinearMap.id} n
       (1 + PowerSeries.X) := hasCount_line h.spanEquiv
   have e'' := fun a : Finset.antidiagonal n =>
-    hl a.1.1 (Finset.antidiagonal.fst_le a.2) (invAlt R (restrictSet D τ) (restrictSet A τ) a.1.2 M)
+    hl a.1.1 (Finset.HasAntidiagonal.antidiagonal.fst_le a.2) (invAlt R (restrictSet D τ) (restrictSet A τ) a.1.2 M)
   exact ⟨e.trans (e'.trans (LinearEquiv.piCongrRight fun a => (e'' a).some.trans
     (LinearEquiv.piCongrRight fun _ => (h.basicEquiv M a.1.2).symm)))⟩
 
@@ -238,7 +238,8 @@ theorem HasCount.finrank_basicAlt [IsDomain R] [IsPrincipalIdealRing R] {S : Typ
     (h.nonempty_invAlt_equiv hD hA)
     (fun n hn => by
       obtain ⟨h₁, h₂, -⟩ := hc.finrank_invAlt hn F
-      exact ⟨h₂, inferInstance⟩)
+      exact ⟨h₂, noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr m hm =>
+        Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hr) (show r • m = r • 0 by rw [hm, smul_zero])⟩)
     (fun n hn => (hc.finrank_invAlt hn F).2.2) hn
 
 end LieCohomology

@@ -1,6 +1,9 @@
 import QOU.MathlibExt.BringGenus.LowDegree
 import QOU.MathlibExt.Hyperelliptic.Rebase
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A function in `L(W)`, `W` effective of degree `≤ d`, has degree `≤ d`
 

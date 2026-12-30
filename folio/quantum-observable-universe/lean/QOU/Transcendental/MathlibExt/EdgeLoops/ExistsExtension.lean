@@ -58,6 +58,8 @@ theorem exists_extension {b : FundamentalGroupoid Z} (W₀ : ∀ v : K _⦋0⦌,
     rw [hw, hw]
     have := mapClass_eq (along φ x) δ
     change _ ≫ pathClass (δ.map (along φ x).continuous) = _
-    rw [this, simplexSection, simplexSection, Category.assoc, Category.assoc, mapClass_comp]
+    rw [this, simplexSection, simplexSection]
+    exact (Category.assoc _ _ _).trans <| congrArg (W₀ (vert x 0) ≫ ·) <|
+      (Category.assoc _ _ _).trans <| congrArg (eqToHom _ ≫ ·) (mapClass_comp (along φ x) _ a b)
 
 end SSet

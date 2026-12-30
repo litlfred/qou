@@ -1,0 +1,88 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hotqcd2019",
+  "type": "article-journal",
+  "title": "Chiral crossover in QCD at zero and non-zero chemical potentials",
+  "author": [
+    {
+      "family": "Bazavov",
+      "given": "Alexei"
+    },
+    {
+      "family": "Ding",
+      "given": "Heng-Tong"
+    },
+    {
+      "family": "Hegde",
+      "given": "Prasad"
+    },
+    {
+      "family": "Kaczmarek",
+      "given": "Olaf"
+    },
+    {
+      "family": "Karsch",
+      "given": "Frithjof"
+    },
+    {
+      "family": "Karthik",
+      "given": "Nikhil"
+    },
+    {
+      "family": "Laermann",
+      "given": "Edwin"
+    },
+    {
+      "family": "Lahiri",
+      "given": "Anirban"
+    },
+    {
+      "family": "Larsen",
+      "given": "Rasmus"
+    },
+    {
+      "family": "Li",
+      "given": "S.-T."
+    },
+    {
+      "family": "Mukherjee",
+      "given": "Swagato"
+    },
+    {
+      "family": "Ohno",
+      "given": "Hiroshi"
+    },
+    {
+      "family": "Petreczky",
+      "given": "Péter"
+    },
+    {
+      "family": "Sandmeyer",
+      "given": "Hauke"
+    },
+    {
+      "family": "Schmidt",
+      "given": "Christian"
+    },
+    {
+      "family": "Sharma",
+      "given": "Sayantan"
+    },
+    {
+      "family": "Steinbrecher",
+      "given": "Patrick"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "795",
+  "page": "15-21",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2019.05.013",
+  "note": "HotQCD Collaboration. Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

@@ -10,7 +10,7 @@
     "sections": 6,
     "arxiv": "math/0603217v3"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "A version of the volume conjecture",
   "author": [
     {
@@ -19,5 +19,17 @@
     }
   ],
   "URL": "https://arxiv.org/abs/math/0603217",
-  "note": "PDF library/arxiv-math-0603217v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-math-0603217v3/ — registered from library intake; arXiv:math/0603217 (2006). Bibliographic fields verified 2026-12-29 against Crossref (DOI 10.1016/j.aim.2006.09.005): Adv. Math. 211(2) 678-683 (2007).",
+  "container-title": "Advances in Mathematics",
+  "volume": "211",
+  "issue": "2",
+  "page": "678-683",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aim.2006.09.005"
 }

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lipparini1989",
+  "type": "article-journal",
+  "title": "Sum rules and giant resonances in nuclei",
+  "author": [
+    {
+      "family": "Lipparini",
+      "given": "E."
+    },
+    {
+      "family": "Stringari",
+      "given": "S."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "volume": "175",
+  "page": "103-261",
+  "issue": "3-4",
+  "DOI": "10.1016/0370-1573(89)90029-X",
+  "URL": "https://doi.org/10.1016/0370-1573(89)90029-X",
+  "note": "verified 2026-12-27 on the OUCI record (title, authors, issue, pages, 1989, DOI). Volume 175 is from the Lean site."
+}

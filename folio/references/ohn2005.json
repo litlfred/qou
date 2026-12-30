@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ohn2005",
+  "type": "chapter",
+  "title": "Quantum SL(3,C)'s: the missing case",
+  "author": [
+    {
+      "family": "Ohn",
+      "given": "Christian"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "container-title": "Hopf algebras in noncommutative geometry",
+  "collection-title": "Lecture Notes in Pure and Applied Mathematics",
+  "volume": "239",
+  "page": "245-255",
+  "publisher": "Marcel Dekker",
+  "URL": "https://arxiv.org/abs/math/0210244",
+  "note": "Read in arXiv:math/0210244v1: Theorem B (the quantum three-space of a quantum SL(3) over C is never a Sklyanin algebra). Journal data from the arXiv record, which gives the book title as \"Hopf algebras in noncommutative geometry\"."
+}

@@ -105,7 +105,7 @@
     "reproduce": "python3 -u computations/chirality_avg_content_atomic.py"
   },
   "description": "Average content ⟨c⟩_β and ribbon-framed chirality factor a_K^fr(β) of prop:chirality-writhe-ribbon-derivation for the atomic braids D (H_6), T (H_9), ³He (H_9) at q_0, with the Markov weights y_λ at z = q³/(q²+1). ⁴He (H_12) is not computed. The braid words are those of term7-alpha5-crystal-derivation.witness.json.",
-  "auditOnly": "folio/quantum-observable-universe/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual at atomic level)",
+  "auditOnly": "folio/meqou-foundations/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual at atomic level)",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "q_0_str": "1.1099785827513808075916690956107688798744991218736",

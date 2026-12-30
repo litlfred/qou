@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-surreal-rate-calculus-setup",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:surreal-rate-calculus-setup",
+  "kind": "remark",
+  "title": "Surreal rate calculus — infinitesimal setup and classical-limit rate table",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+    "papers/meqou-foundations/blocks/def-reeb-epsilon",
+    "papers/meqou-foundations/blocks/def-q-from-epsilon",
+    "papers/meqou-foundations/blocks/thm-quantum-gap-collapse"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+  "tags": [
+    "surreal",
+    "reeb-infinitesimal",
+    "rate-table",
+    "classical-limit",
+    "appendix"
+  ],
+  "text": "surreal-rate-calculus-setup.md",
+  "provenance": "authored"
+}

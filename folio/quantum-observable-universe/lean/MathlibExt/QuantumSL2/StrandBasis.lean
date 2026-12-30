@@ -66,6 +66,8 @@ theorem strandCap_eq_capMap {Y : ModuleCat.{u} R} (b : Module.Basis (Fin 2) R Y)
   simp only [map_add, k0, k1, k2, k3]
   abel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 theorem strandMap_arcHom (coev : 𝟙_ C ⟶ X ⊗ X) {w : Fin 2 × Fin 2 → R}
     (hw : (fibreCoform F X coev).hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l)) : ∀ {m k : ℕ} (D : Arc m k),
     (strandMap F X (arcHom coev D)).hom = (strandTower b).arcMap w D
@@ -76,6 +78,8 @@ theorem strandMap_arcHom (coev : 𝟙_ C ⟶ X ⊗ X) {w : Fin 2 × Fin 2 → R}
       strandMap_arcHom coev hw D, strandCup_eq_cupMap b _ hw]
     rfl
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 theorem strandMap_diagramHom (coev : 𝟙_ C ⟶ X ⊗ X) (ev : X ⊗ X ⟶ 𝟙_ C) {w : Fin 2 × Fin 2 → R}
     (hw : (fibreCoform F X coev).hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l)) :
     ∀ (n m N : ℕ) (h : n + m = N) (D : Arc N 0), (strandMap F X (diagramHom coev ev n m N h D)).hom =

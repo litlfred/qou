@@ -60,6 +60,7 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "besideRender": ["site:accuracy", "site:beans", "site:qa", ["site:lean", "site:python-api", "site:rust-api"], "site:realisations", "site:repo-files", "site:simulations"],
           "finalSteps": [
             "site:deploy-exclude"
           ],
@@ -77,7 +78,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
+          "ref": "2e375a946a92d113590461bd1426ca34ca5ef1f5",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -101,9 +102,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-23",
-              "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
-              "evidence": "science PRs 360, 362 to 366, 368 and 369 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 354 was merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 356 on the one at 15:56Z. Earlier commits up to 25ca06a3ec8f are merges litlfred approved there the same day: PR 342 (09:10Z), 344, 346 and 348 (12:15Z, 12:28Z, 12:46Z), 350 (12:51Z) and 352 (13:52Z)."
+              "on": "2026-12-27",
+              "ref": "2e375a946a92d113590461bd1426ca34ca5ef1f5",
+              "evidence": "folio-assistant-sci PR 382 was merged on the card litlfred answered in the QOU project thread \"Fix proof and formula layout\" on 2026-12-27 at 19:09Z with \"Merge, label all 57\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgPqMfczKMW2E46xMpwXpEeT), which also covers the move of qou to that version. PR 375 was merged on litlfred's choice \"Land 2752, then sci 375\" on 2026-12-27 at 21:02Z in the thread \"Merge the queue of ready qou PRs\". PRs 371 and 326 were merged on 2026-12-23 at 17:50Z and 18:07Z, inside the 12 hours of litlfred's message of that day at 15:59Z (\"Merge all that is green and ready for the next 12 hours\"). Nothing else changed since ef35bbc5c8d6."
             }
           }
         }
@@ -114,7 +115,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "70c29b957f9d9613c94f93f6db34399200f6c142",
+          "ref": "b937f197767a4e9534e877d42931a14b5002f930",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +136,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-27",
-              "ref": "70c29b957f9d9613c94f93f6db34399200f6c142",
-              "evidence": "folio-assistant-core PR 1024 was merged on the card litlfred answered in the QOU project thread \"Clear the stabilization platform chores\" on 2026-12-27 at 00:16Z with \"Yes, merge all four\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgWWmB3kka5aqbzaPZYpLBD6), which also covers the move of qou to that version. The previous version of this entry records the consent for a44c815c1816 (PRs 1017 and 1019 to 1022, on litlfred's message of 2026-12-23 15:59Z)."
+              "on": "2026-12-29",
+              "ref": "b937f197767a4e9534e877d42931a14b5002f930",
+              "evidence": "litlfred, QOU project thread \"Show related bugs on content blocks\": relayed request 2026-12-27 \"Make any harness changes that are necessary and repin and republish site\"; 2026-12-29 08:17Z \"go\" (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu3AXgypfoQs7x6m7gPKvB3p). folio-assistant-core moves to main in the same re-pin so the lock is fresh (lock:freshness)."
             }
           }
         }
@@ -148,7 +149,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "000d2be12299f447a124a26727910e942a8e2db3",
+          "ref": "16096b42d8fd95ae923bf41d56599fdd2311742b",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -163,9 +164,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-18",
-              "ref": "000d2be12299f447a124a26727910e942a8e2db3",
-              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus): merge the ready harness PRs, then repin qou to the new heads."
+              "on": "2026-12-29",
+              "ref": "16096b42d8fd95ae923bf41d56599fdd2311742b",
+              "evidence": "litlfred, QOU project thread \"Show related bugs on content blocks\": relayed request 2026-12-27 \"Make any harness changes that are necessary and repin and republish site\"; on 2026-12-29 08:17Z replied \"go\" (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu3AXgypfoQs7x6m7gPKvB3p) to the request to merge cat-harness#1532. Brings cat-harness-tools #2747 (block work-items panel and badge), #2748, #2763, #2767 and cat-harness #1530, #1531, #1532."
             }
           }
         }
@@ -176,7 +177,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "aaf3272bff6b4ea72eb7bb4f454965e430bee4b9",
+          "ref": "02dbc5a5580b4a235624b374db230843add4b5b7",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +195,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-27",
-              "ref": "aaf3272bff6b4ea72eb7bb4f454965e430bee4b9",
-              "evidence": "cat-harness-tools PR 2745 was merged on the card litlfred answered in the QOU project thread \"Clear the stabilization platform chores\" on 2026-12-27 at 00:16Z with \"Yes, merge all four\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgWWmB3kka5aqbzaPZYpLBD6), which also covers the move of qou to that version. PR 2743 was merged on the card answered there on 2026-12-26 at 21:17Z with \"Yes, open and merge all\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgQRZJGza3U3QssME98RvKzD). The previous version of this entry records the consent for 101a18511785 (PR 2739, card cmsg_01CLiYvjTLE97k3bqmy2GDQM6i23V5qptyETSjRzxSni5r, \"Yes, merge and repin\")."
+              "on": "2026-12-29",
+              "ref": "02dbc5a5580b4a235624b374db230843add4b5b7",
+              "evidence": "litlfred, QOU project thread \"Show related bugs on content blocks\": relayed request 2026-12-27 \"Make any harness changes that are necessary and repin and republish site\"; on 2026-12-29 08:17Z replied \"go\" (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu3AXgypfoQs7x6m7gPKvB3p) to the request to merge cat-harness#1532. Brings cat-harness-tools #2747 (block work-items panel and badge), #2748, #2763, #2767 and cat-harness #1530, #1531, #1532."
             }
           }
         }

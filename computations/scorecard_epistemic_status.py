@@ -70,7 +70,7 @@ PER_OBS = "computations/per-observable-100x-status.witness.json"
 MK_AUDIT = "docs/audits/2026-11-20-mk-mpi-derivation-status.md"
 RULINGS = "docs/coordination/owner-rulings.md"
 KOIDE = "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json"
-KOIDE_FIBRE_PROP = "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md"
+KOIDE_FIBRE_PROP = "folio/meqou-standard-model/mass-archimedean-realisation/koide-fibre-generation-weight.md"
 COLLISION_NET = "computations/obs/collision_and_network_predictions_scorecard.py"
 CUSHION_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean"
 FOLDING_REBOUND_LEAN = "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean"
@@ -90,6 +90,8 @@ WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraC
 DLP_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean"
 QS_STAGGER_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/QuasiSpinSeniorityStaggering.lean"
 FCC_POISSON_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
+LAMB_SE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/LambSelfEnergyRealState.lean"
+LAMB_HO_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/LambHigherOrderTerms.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
@@ -407,6 +409,18 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                    "zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), "
                                    "lattice Green function s (G(0) - 1) with Watson's origin value; "
                                    "conditional on FccDiscretePoissonCoulombClass"),
+    # Owner card 2026-12-27 16:22Z ("Full math PR"): the H Lamb shift along the derived chain,
+    # leading order plus 5 pi/48 (Uehling premises) plus the real-state self-energy term. Never Derived.
+    # Owner card 2026-12-27 16:51Z ("A. Full math PR"): the derived chain plus every higher-order
+    # term of the CODATA 2010 hydrogen theory, cited coefficients named as Lean classes. Never Derived.
+    "h_lamb_all_orders": ("Conditional", LAMB_HO_LEAN, "class TabulatedLambCoefficients",
+                          "derived chain plus recoil, (Z alpha)^6 self-energy and vacuum polarisation, two-loop "
+                          "and finite size (model r_E^p); closed-form and tabulated coefficients cited from CODATA 2010, "
+                          "conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients"),
+    "h_lamb_derived_chain": ("Conditional", LAMB_SE_LEAN, "class RealStateCutMoment",
+                             "leading-order Bethe term plus the alpha(Z alpha)^5 vacuum-polarisation 5 pi/48 "
+                             "(Uehling premises U-a..U-d) and self-energy (139/32 - 2 ln 2) pi; "
+                             "conditional on RealStateCutMoment; higher orders not added"),
     # 2026-12-07 owner card 13:37Z ("Coulomb only, show binding cost", issue #12889): production
     # Coulomb is the FCC site sum for A >= 5 and the 0s q-Hankel ball at c = q0^2 for A <= 4.
     "mirror_coulomb": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
@@ -418,7 +432,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
     # count two is the conjecture). Non-blind: a comparison had pointed at c ~ q0^2.07. Issue #11005.
     # 2026-12-17 audit: Conditional -> Selected. The block itself says the value is a choice and not blind.
-    "mirror_coulomb_cell_q0sq": ("Selected", "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+    "mirror_coulomb_cell_q0sq": ("Selected", "folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md",
                                  "it is not blind",
                                  "selected: stated as conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
                                  "step holonomy q proved, step count two assumed; c = q0^2 not blind"),
@@ -549,9 +563,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                       "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
                       "NeutronLifetimeWeakBridgeClass"),
     "tau_n_inner_sym3": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_inner_sharedg": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_outer": ("Conditional", OUTER_RC_LEAN, "class OuterRadiativeDressingClass",
                     "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the "
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
@@ -685,6 +699,8 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb": ["conj:site-packed-charge", "conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
+    "h_lamb_derived_chain": ["conj:lamb-self-energy-real-state"],
+    "h_lamb_all_orders": ["conj:lamb-higher-order-terms", "conj:lamb-self-energy-real-state"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
     "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
@@ -964,7 +980,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "alpha_form_b": [("alpha_form_c", True, "rival zero-defect statement of Form C")],
     "rydberg_form_b": [("alpha_form_b", True, "uses the Form B alpha")],
     "rydberg_form_c": [("alpha_form_c", True, "uses the Form C alpha")],
-    "be8_wkb_width": [("alpha_form_b", True, "uses the Form B fine-structure constant")],
+    "be8_wkb_width": [("alpha_form_c", True, "uses the Form C fine-structure constant (moved from Form B, owner tap 2026-12-26)")],
     "q_beta_tritium_15_strand": [("q_beta_free_neutron", True, "tritium Q-value is the neutron Q-value minus a Coulomb term"),
                                  ("coulomb_3h_3he_watson_fcc", False, "the Coulomb term is presumed to be this row; the basis does not name it")],
     "v_weak": [("m_p", False, "the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it")],
@@ -976,17 +992,17 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "tau_n_inner_sharedg": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"),
                     ("g_a_shared_g", True, "the shared-G axial coupling")],
     "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
-                    ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
+                    ("alpha_form_c", True, "outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)")],
     "ft_00_superallowed": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
                            ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
     "t_half_3h_mirror": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
                          ("g_a_zero", True, "axial coupling at the base point"),
                          ("v_ud_cayley", True, "Cabibbo matrix element at the base point"),
-                         ("alpha_form_b", False, "Dirac-Coulomb phase space uses the one-loop Form B alpha")],
+                         ("alpha_form_c", True, "Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)")],
     "t_half_137cs_1u": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"),
                         ("g_a_zero", True, "axial coupling at the base point"),
                         ("v_ud_cayley", True, "Cabibbo matrix element at the base point"),
-                        ("alpha_form_b", False, "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha")],
+                        ("alpha_form_c", True, "Behrens-Buhring 1u Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)")],
     "mu_p_mu_n": [("g_a_zero", True, "shares the coupling G with the axial coupling")],
     "nuclear_rest_mass_3d": [("m_p", True, "Z proton masses plus N neutron masses minus the 3D binding"), ("m_n", True, "Z proton masses plus N neutron masses minus the 3D binding"),
                              ("tetrahedral_3d_simplicial", False, "the 3D binding is presumed to be this row; the basis does not name it")],
@@ -1011,7 +1027,7 @@ NAMES: dict[str, str] = {
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
-    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale", "sin2_thetaw_msbar_kappa_hat": "MS-bar weak mixing angle (kappa-hat route)",
+    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "h_lamb_derived_chain": "hydrogen Lamb shift, derived chain", "h_lamb_all_orders": "hydrogen Lamb shift, all orders", "v_weak": "electroweak scale", "sin2_thetaw_msbar_kappa_hat": "MS-bar weak mixing angle (kappa-hat route)",
     "g_a_zero": "nucleon axial coupling", "g_a_shared_g": "nucleon axial coupling, shared-G form", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
     "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction", "tau_n_inner_sym3": "neutron lifetime with inner box, 5/3 arm", "tau_n_inner_sharedg": "neutron lifetime with inner box, shared-G arm",
     "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",

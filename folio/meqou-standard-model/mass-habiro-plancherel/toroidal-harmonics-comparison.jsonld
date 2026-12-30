@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-toroidal-harmonics-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:toroidal-harmonics-comparison",
+  "kind": "remark",
+  "title": "Toroidal harmonics compared with the measured shell-filling fraction",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-toroidal-harmonics-delta-lambda",
+    "papers/meqou-standard-model/blocks/prop-markov-loop-product-inverse-square"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-toroidal-harmonics-delta-lambda",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "toroidal-harmonics",
+    "comparison",
+    "delta-lambda"
+  ],
+  "text": "toroidal-harmonics-comparison.md",
+  "provenance": "authored"
+}

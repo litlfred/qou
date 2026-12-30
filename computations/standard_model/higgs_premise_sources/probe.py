@@ -47,4 +47,4 @@ with mp.workdps(60):
     }
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe.out.json")
 json.dump(out, open(path, "w"), indent=1, sort_keys=True, default=_mpf_strict_json_default)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

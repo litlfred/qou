@@ -3,8 +3,8 @@ import QOU.Transcendental.MassTheory.CrewPartialTheta.Theorem12.TendstoDivSector
 /-!
 # Resurgence of partial theta series: Theorem 1.2
 
--- Ref: [crew-fantini-goswami-osburn-wheeler2023] S. Crew, A. Fantini, A. Goswami, R. Osburn,
--- C. Wheeler, *Resurgence and partial theta series*, arXiv:2304.07001v3, Theorem 1.2.
+-- Ref: [crew2023] S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence, Habiro
+-- elements and strange identities*, arXiv:2304.07001v3, Theorem 1.2.
 
 The source computes the median sum by a contour deformation from the explicit Borel transform. The
 proof here goes the other way. The theta series of `f` and its transformation formula give each
@@ -38,10 +38,10 @@ namespace QOU.MassTheory.CrewPartialTheta
 
 variable {M k₁ k₂ : ℕ} {c : ℝ}
 
-/-- **Theorem 1.2** of S. Crew, A. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence and
-partial theta series*. Here `f = ggen M k₁ k₂ c`, `f̃ = ftilde M k₁ k₂`, `pts ν a b g` is the
-    partial
-theta series `θ^{(ν)}_{a,b,g}`, and `formalSeries M b f` is the series `𝓕_f`, in powers of `1/x`.
+/-- **Theorem 1.2** of S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence,
+Habiro elements and strange identities*.
+Here `f = ggen M k₁ k₂ c`, `f̃ = ftilde M k₁ k₂`, `pts ν a b g` is the
+partial theta series `θ^{(ν)}_{a,b,g}`, and `formalSeries M b f` is the series `𝓕_f`, in powers of `1/x`.
 
 The source assumes a strange identity `Φ_f(q) "=" θ^{(1)}_{a,b,f}(q)`. The proof uses only one
 consequence of it, the hypothesis `hlim`: at every rational number `α ≠ 0` the series

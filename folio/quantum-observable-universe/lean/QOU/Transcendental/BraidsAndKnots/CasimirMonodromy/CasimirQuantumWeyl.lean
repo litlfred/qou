@@ -52,7 +52,7 @@ theorem casimir_quantumWeyl (hx : GLRelations x) (σ' : QWt qO (cartanA m) (fun 
       ∀ (j : Fin m) z, U (formalAct (casimirFormal hx (σ j) : (Module.End ℂ V)⟦X⟧) z) = σ'.lusztigT N j (U z) := by
   let b := Module.finBasis ℂ V
   let c : Module.Basis (Fin (Module.finrank ℂ V)) ℂ⟦X⟧ W := Module.finBasisOfFinrankEq ℂ⟦X⟧ W (finrank_eq_of_weights hx σ' hwt)
-  let e : Module.End ℂ⟦X⟧ W ≃ₐ[ℂ⟦X⟧] Module.End ℂ⟦X⟧ (Fin (Module.finrank ℂ V) → ℂ⟦X⟧) := c.equivFun.algConj ℂ⟦X⟧
+  let e : Module.End ℂ⟦X⟧ W ≃ₐ[ℂ⟦X⟧] Module.End ℂ⟦X⟧ (Fin (Module.finrank ℂ V) → ℂ⟦X⟧) := c.equivFun.conjAlgEquiv ℂ⟦X⟧
   have hx' := relations_map (coordV b : Module.End ℂ V →+* Module.End ℂ (Fin (Module.finrank ℂ V) → ℂ)) hx
   obtain ⟨ρ, hE, hF, hP⟩ := exists_qwt hx'
   let τ : QWt _ (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ (Fin (Module.finrank ℂ V) → ℂ⟦X⟧)) := σ'.map (RingHom.id ℂ⟦X⟧) (e : Module.End ℂ⟦X⟧ W →+* Module.End ℂ⟦X⟧ (Fin (Module.finrank ℂ V) → ℂ⟦X⟧)) (fun a T => map_smul e a T)

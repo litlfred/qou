@@ -42,6 +42,9 @@ All external literature and experimental measurements live strictly in
 `comparison_boundary_experimental` with `"role": "experimental_comparison_target_only"`.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -97,7 +100,7 @@ EXPERIMENTAL_AND_LITERATURE_BENCHMARKS: dict[str, Any] = {
     ],
     "PDG_2024_mH_GeV": {"value": "125.20", "unc": "0.11", "source": "ATLAS+CMS / PDG 2024"},
     "PDG_2024_GF_GeV_m2": {"value": "1.1663788e-5", "unc": "0.0000006e-5", "source": "MuLan / PDG 2024"},
-    "PDG_2024_MZ_GeV": {"value": "91.1876", "unc": "0.0021", "source": "LEP / PDG 2024"},
+    "PDG_2024_MZ_GeV": {"value": _NI.str("M_Z_GEV_PDG2024"), "unc": _NI.uncertainty("M_Z_GEV_PDG2024"), "source": "LEP / PDG 2024"},
     "CODATA_2022_alpha_inv": {"value": "137.035999177", "unc": "0.000000021", "source": "CODATA 2022"},
     "CCM_2007_top_dominance_mH_GeV": {
         "value": "170",

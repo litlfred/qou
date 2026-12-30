@@ -80,7 +80,7 @@ theorem not_invariant_of_one_lt {V I : Type*} [Fintype I] [DecidableEq I] {G : G
           hS.trans (Finset.card_le_card h4), rfl⟩
         exact Finset.mem_filter.2 ⟨Finset.mem_univ _, ((half_pos hε).trans_le (h3 k hk)).ne'⟩
     rw [e]
-    exact (isCompact_stdSimplex I).inter_right ((Set.toFinite _).isClosed_biUnion fun S _ =>
+    exact (isCompact_stdSimplex ℝ I).inter_right ((Set.toFinite _).isClosed_biUnion fun S _ =>
       isClosed_biInter fun k _ => isClosed_le continuous_const (continuous_apply k))
   have ht : Continuous H3.t := continuous_snd.comp H3.isOpenEmbedding_coords.continuous
   obtain ⟨B, hB⟩ := (hK.image (ht.comp hφ)).bddAbove

@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/HuygensTautochroneAndAbelCatalanBridge.lean",
+  "verdicts": {
+    "succ_mul_catalan_eq_centralBinom": {
+      "hash": "fc4e9a280063",
+      "reuse": {
+        "result": "done",
+        "route": "succ_mul_catalan_eq_centralBinom (Mathlib/Combinatorics/Enumerative/Catalan.lean:127)",
+        "evidence": "Proof body replaced by `_root_.succ_mul_catalan_eq_centralBinom` (local name and statement kept so call sites are unchanged); lean-direct exit 0, sorry-free, 2026-12-29. Owner chose 'Only the exact copies' on the card of 2026-12-29 08:20Z.",
+        "checked": "lean"
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Already in Mathlib core with the same name and statement; nothing to upstream."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

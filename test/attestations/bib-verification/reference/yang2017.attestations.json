@@ -25,8 +25,8 @@
               "statement": "The automorphism group of the configuration of 120 tritangent planes of Bring's curve is W(E_8)/{\u00b11}, of order 2^13\u00b73^5\u00b75^2\u00b77.",
               "useForFolio": "The one classical, citable statement tying Bring's curve to E_8. Belongs as a remark next to the folio's unproven E_8-Coxeter-marks coincidence, explicitly flagged as a DIFFERENT E_8 appearance, so the coincidence is not silently upgraded by association.",
               "targets": [
-                "folio/quantum-observable-universe/mass-theory/cyclotomic-boundary-at-keystone.md",
-                "folio/quantum-observable-universe/brings-surface/klein-bring-icosahedral-bridge.md"
+                "folio/meqou-standard-model/mass-theory/cyclotomic-boundary-at-keystone.md",
+                "folio/meqou-geometry-and-mass/brings-surface/klein-bring-icosahedral-bridge.md"
               ]
             },
             {
@@ -34,7 +34,7 @@
               "statement": "Self-contained account of the classical icosahedron -> E_8 root lattice construction, listing Bring's curve and Fricke's octavic curve among E_8's appearances and their common origin in the resolution of the quintic.",
               "useForFolio": "A single citable source for the icosahedron/quintic/Bring nexus the folio's klein-bring-icosahedral-bridge narrates without references.",
               "targets": [
-                "folio/quantum-observable-universe/brings-surface/klein-bring-icosahedral-bridge.md"
+                "folio/meqou-geometry-and-mass/brings-surface/klein-bring-icosahedral-bridge.md"
               ]
             }
           ],
@@ -48,7 +48,7 @@
             {
               "action": "new-remark",
               "rationale": "Not a cite-in-block on the coincidence itself: attaching this citation directly to the E_8-marks paragraph would read as evidence for a claim it does not support. The honest artifact is a remark recording the classical Bring/W(E_8) fact and stating explicitly that it is a distinct E_8 appearance from the quantum-dimension coincidence.",
-              "target": "folio/quantum-observable-universe/mass-theory/cyclotomic-boundary-at-keystone.md",
+              "target": "folio/meqou-standard-model/mass-theory/cyclotomic-boundary-at-keystone.md",
               "bean": "qou-ry2s"
             }
           ],

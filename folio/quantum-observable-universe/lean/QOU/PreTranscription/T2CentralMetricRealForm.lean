@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FinCases
 
 set_option autoImplicit false
 
@@ -30,6 +31,8 @@ Proved here, ring-first, over any commutative ring:
   `(3, 1)` with `v` the odd direction and `θ` on the majority side (`SU_q(1,1)`).
   By Sylvester's law the signature does not depend on the basis; this holds for every `q > 0`,
   not only near `q = 1`.
+* `split_eq_compact_twist`, `twist_preserves_metric`: the two involutions differ by the torus
+  conjugation `η_kl ↦ s_k s_l η_kl`, which preserves every invariant metric.
 -/
 
 namespace QOU.PreTranscription.T2CentralMetricRealForm
@@ -81,6 +84,20 @@ theorem gram_split :
     Hs vv e21 = 0 ∧ Hs e21 vv = 0 ∧ Hs e12 e21 = 0 ∧ Hs e21 e12 = 0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [Hform, gp, sS, th, vv, e12, e21, Fin.sum_univ_two] <;> ring
+
+/-- The torus conjugation `η_kl ↦ s_k s_l η_kl`, `s = (1, −1)`. -/
+def twist (y : Fin 2 → Fin 2 → R) : Fin 2 → Fin 2 → R := fun k l => sS k * sS l * y k l
+
+/-- The two involutions differ by the torus conjugation: the split Hermitian form is the compact
+one with its second argument conjugated. This holds for every invariant metric. -/
+theorem split_eq_compact_twist (q α β : R) (x y : Fin 2 → Fin 2 → R) :
+    Hform sS q α β x y = Hform sC q α β x (twist y) := by
+  simp [Hform, sC, twist, sS, Fin.sum_univ_two]
+
+/-- The torus conjugation preserves every invariant metric. -/
+theorem twist_preserves_metric (q α β : R) (i j k l : Fin 2) :
+    (sS i * sS j) * (sS k * sS l) * gp q α β i j k l = gp q α β i j k l := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp [gp, sS]
 
 /-- The `(θ, v)` block of the central metric (bilinear, before the involution) has
 determinant `−q⁸ α²`: the block is indefinite for every invertible `q`, `α`. -/
@@ -134,3 +151,5 @@ end QOU.PreTranscription.T2CentralMetricRealForm
 #print axioms QOU.PreTranscription.T2CentralMetricRealForm.diag_block_det
 #print axioms QOU.PreTranscription.T2CentralMetricRealForm.compact_lorentzian_theta_timelike
 #print axioms QOU.PreTranscription.T2CentralMetricRealForm.split_lorentzian_theta_spacelike
+#print axioms QOU.PreTranscription.T2CentralMetricRealForm.split_eq_compact_twist
+#print axioms QOU.PreTranscription.T2CentralMetricRealForm.twist_preserves_metric

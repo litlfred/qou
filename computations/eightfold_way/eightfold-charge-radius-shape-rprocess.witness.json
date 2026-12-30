@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T22:06:45.523386+00:00",
-  "commitSha": "6bda500bf8b0a6e9760eeeeeb00c09bdf1263a9e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:22:59.943157+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "qou_jogb_usft_three_route_moments_and_classical_shape_ordering_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 11,
   "computation": "eightfold-charge-radius-shape-rprocess",
   "scriptFile": "eightfold_charge_radius_shape_rprocess_probe.py",
   "scriptHash": "282221ccbdfb",
-  "scriptCommitSha": "6bda500bf8b0a6e9760eeeeeb00c09bdf1263a9e",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -126,7 +123,7 @@
         }
       },
       "proton_radius_puzzle_block_audit": {
-        "block": "folio/quantum-observable-universe/observations/proton-radius-puzzle.ts",
+        "block": "folio/meqou-empirics/observations/proton-radius-puzzle.ts",
         "kind": "remark",
         "status": "Qualitative O(hbar_q) Reeb harmonic interpretation remark; carries zero numeric radius claim, zero Lean claim, and does not gate nuclear charge-radius work."
       },
