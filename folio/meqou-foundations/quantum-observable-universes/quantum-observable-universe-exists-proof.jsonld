@@ -19,7 +19,6 @@
     "papers/meqou-foundations/blocks/thm-comodule-universe",
     "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame"
   ],
-  "leanRef": "qou:QOU.CartanUniverse.universe_exists_every_item",
   "text": "quantum-observable-universe-exists-proof.md",
   "provenance": "authored"
 }

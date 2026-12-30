@@ -15,14 +15,16 @@
   "title": "Reflection parity of the harmonics of Bring's surface",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-harmonic-types",
-    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic"
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-weierstrass-point-orbits"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-bring-reflection-parity"
   ],
   "cites": [
     "references/edge1978",
-    "references/riera-rodriguez-1992"
+    "references/riera-rodriguez-1992",
+    "references/beardon1983"
   ],
   "tags": [
     "brings-surface",
@@ -32,7 +34,7 @@
     "reflection",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.Brings.ReflectionParity.reflection_parity_statement",
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringReflection.bring_reflection_parity_every_item",
   "text": "bring-reflection-parity.md",
   "provenance": "authored"
 }

@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form",
+  "leanRef": "qou:QOU.BraidKnot.BorromeanTrace.borromean_trace_every_item",
   "text": "borromean-markov-trace-closed-form-remarks.md",
   "provenance": "authored"
 }

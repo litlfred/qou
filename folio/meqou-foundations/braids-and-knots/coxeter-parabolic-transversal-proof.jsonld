@@ -12,16 +12,17 @@
   ],
   "label": "prf:coxeter-parabolic-transversal",
   "kind": "proof",
-  "title": "Proof of the dihedral parabolic transversal",
+  "title": "Proof of the parabolic transversal",
   "uses": [
     "papers/meqou-foundations/blocks/prop-coxeter-parabolic-transversal",
-    "papers/meqou-foundations/blocks/prop-coxeter-strong-exchange"
+    "papers/meqou-foundations/blocks/prop-coxeter-strong-exchange",
+    "papers/meqou-foundations/blocks/prop-coxeter-geometric-representation"
   ],
   "cites": [
     "references/humphreys1990",
     "references/bjornerbrenti2005"
   ],
-  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.braid_at_pair",
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolicPair.coxeter_parabolic_every_item",
   "text": "coxeter-parabolic-transversal-proof.md",
   "provenance": "authored"
 }

@@ -14,7 +14,7 @@
   "kind": "lemma",
   "title": "Riemann--Hurwitz count for a degree-4 covering $\\Sigma_4 \\to \\mathbb{P}^1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
+    "papers/meqou-foundations/blocks/lem-riemann-hurwitz"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-brings-riemann-hurwitz"

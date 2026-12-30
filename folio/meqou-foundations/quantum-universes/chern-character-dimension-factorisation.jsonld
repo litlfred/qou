@@ -16,9 +16,11 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-chern-character",
     "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
-    "papers/meqou-foundations/blocks/def-categorical-trace"
+    "papers/meqou-foundations/blocks/def-categorical-trace",
+    "papers/meqou-annexes/blocks/rem-glossary-pivotal-category"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-chern-character",
+  "leanRef": "qou:MathlibExt.ChernCharacterDimension.chern_dimension_every_item",
   "text": "chern-character-dimension-factorisation.md",
   "provenance": "authored"
 }

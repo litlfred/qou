@@ -17,7 +17,8 @@
     "papers/meqou-foundations/blocks/def-categorical-fourier",
     "papers/meqou-foundations/blocks/def-categorical-laplace",
     "papers/meqou-foundations/blocks/prop-tannaka-krein-reconstruction",
-    "papers/meqou-foundations/blocks/rem-laplace-fourier-wick-rotation"
+    "papers/meqou-foundations/blocks/rem-laplace-fourier-wick-rotation",
+    "papers/meqou-foundations/blocks/ex-p-adic-realisation"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-categorical-fourier",
   "tags": [

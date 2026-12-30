@@ -14,13 +14,15 @@
   "kind": "example",
   "title": "$\\mathbb{Q}_\\pp$ realisation",
   "uses": [
-    "papers/meqou-foundations/blocks/ex-irreducible-connection",
-    "papers/meqou-foundations/blocks/rem-q-torsion-existence"
+    "papers/meqou-foundations/blocks/ex-c-quantum-universe",
+    "papers/meqou-foundations/blocks/thm-comodule-universe",
+    "papers/meqou-foundations/blocks/rem-haar-integral-hypotheses"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
   "cites": [
     "references/andre-baldassarri2002"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.PAdicUniverse.p_adic_every_item",
   "text": "p-adic-realisation.md",
   "provenance": "authored"
 }

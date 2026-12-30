@@ -14,12 +14,14 @@
   "kind": "remark",
   "title": "Base-ring independence",
   "uses": [
-    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/ex-p-adic-realisation"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
   "tags": [
     "foundations"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.PAdicUniverse.p_adic_every_item",
   "text": "base-field-independence.md",
   "provenance": "authored"
 }

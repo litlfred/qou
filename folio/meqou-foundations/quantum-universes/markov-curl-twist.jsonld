@@ -14,14 +14,10 @@
   "kind": "remark",
   "title": "The curl is the time operator in a ribbon category",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities"
+    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities",
+    "papers/meqou-foundations/blocks/thm-curl-is-twist"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities",
-  "cites": [
-    "references/turaev1994",
-    "references/kassel1995",
-    "references/egno2015"
-  ],
   "tags": [
     "category-theory",
     "braid",

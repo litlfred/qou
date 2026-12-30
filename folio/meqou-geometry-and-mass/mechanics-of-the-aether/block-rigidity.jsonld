@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Derivations and automorphisms respect the blocks",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent"
+    "papers/meqou-geometry-and-mass/blocks/prop-explicit-central-idempotent"
   ],
   "tags": [
     "inner-automorphism",
