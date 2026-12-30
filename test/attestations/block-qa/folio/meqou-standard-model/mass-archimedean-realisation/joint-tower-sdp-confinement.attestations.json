@@ -38,6 +38,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "lean/QOU/BraidKnot/joint_tower_sdp_confinement.lean:4 'intentionally empty'; sibling `def WedderburnBlockPositivity … := vars.n_0 ≥ 1`, `def JointTowerSdpFeasible … := sdp.registry ≠ []` replace md:9 'ρ_λ(T_w(𝔥)) ⪰ 0'; md states an SDP (design spec), no proposition",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "7cfb0025a37a",
+          "ts": "43dc49ee7a6d",
+          "lean": "6cf7da9a8180",
+          "lean_statement": "25f59d2508a7"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:joint-tower-sdp-confinement); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

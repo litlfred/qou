@@ -44,6 +44,39 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "two-component-seifert-orbital-and-spin-stats.lean two_component_seifert_orbital_and_spin_stats_complete bundles all four items (permutation cycle partition, cellular Seifert genus/Betti + n^2 orbital sum, dipole selection & transfer matrix, iterated Clebsch-Gordan ribbon 2pi sign) matching statement and proof (0 sorry).",
         "notes": "Created co-located complete bundle and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "d146e9548d68",
+          "ts": "50014c46d709",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (4cc1e7884022) is unchanged since prior pass (agent:w9p5-slice-e-drain, md=7d53b112eb23), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "d146e9548d68",
+          "ts": "bb805e2a97f7",
+          "lean": "641773d78c3b",
+          "lean_statement": "9e9a095cc2ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-wave8-rlct-reviewer-a7cd21b3-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c7dc49d1663e3a4718e6b0930ec226609be20da",
+        "evidence": "Cold 4-key review (qou-rlct, Classes A-E PASS): QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete (promoted to Stage-T2 QOU/BraidsAndKnots/TwoComponentSeifertOrbitalAndSpinStatsComplete.lean) proves all 4 items of thm:two-component-seifert-orbital-and-spin-stats over [CommRing R], q : R^x, n >= 1: (1) explicit orbitalPermNat (n+1)-cycle formula, unique fixed strand 1, two-orbit partition, sign (-1)^n, full-twist triviality, writhe n+2+2*ell, and decorated-word permutation invariance; (2) cellular bordered SeifertDiskBandComplex derivation of g = ell and b_1 = 2*ell+1, canonicalOrbitalSeifertComplex (including ell=0 annulus), n^2/2n^2 orbital sums, and |c'-c|=2 <-> |g'-g|=1 dipole selection with parity flip; (3) T_{gamma e}(q) det=-1, trace=q-q^-1, square discriminant, Cayley-Hamilton, factored Hecke annihilator, and Chebyshev recurrence; (4) pairwise and inductive IteratedClebschGordanSpin 2pi-ribbon sign (-1)^{m_matter}, V_{1/2} & V_{3/2} realisations on V_{1/2}^{x3}, excited-shell invariance, and integer species catalog. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound], 0 sorry).",
+        "notes": "Cold Wave-8 review after Stage-T2 library promotion under Lean v4.35.0."
       }
     ],
     "proof-substantive": [

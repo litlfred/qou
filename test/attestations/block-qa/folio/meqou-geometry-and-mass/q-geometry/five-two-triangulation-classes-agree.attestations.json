@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/quantum-observable-universes/five-two-triangulation-classes-agree",
-    "path": "folio/meqou-foundations/quantum-observable-universes/five-two-triangulation-classes-agree"
+    "id": "folio/meqou-geometry-and-mass/q-geometry/five-two-triangulation-classes-agree",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/five-two-triangulation-classes-agree"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

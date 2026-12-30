@@ -33,7 +33,7 @@
     "conditional",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_norm_iff_lepton_square_lock",
+  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_bar_even_vertex_package",
   "text": "charm-lock-coefficient-from-bar-even-mass.md",
   "leanSource": "charm-lock-coefficient-from-bar-even-mass.lean",
   "provenance": "authored"

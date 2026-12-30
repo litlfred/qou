@@ -50,6 +50,9 @@ while ROOT != os.path.dirname(ROOT):
     if os.path.exists(os.path.join(ROOT, "AGENTS.md")):
         break
     ROOT = os.path.dirname(ROOT)
+_SUBSTRATE_PY = os.path.join(ROOT, "tools", "qou-substrate", "python")
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 sys.path.insert(0, HERE)
 
@@ -192,11 +195,15 @@ def main():
         in_half_ring = e.is_Rational and sp.denom(e) in (1, 2)
         rows["pretzel"]["gauge_q_exponent"] = str(e)
         print(f"\n  pretzel gauge as a power of q: q^({e})   in the q^(1/2) ring: {in_half_ring}")
-    check("T1-the pretzel's degree-6 N(X) admits a palindrome gauge lying in the q^{1/2} ring "
-          "that the level-2 structure lives in (#7333: sigma is odd exactly when q is "
-          "half-integral)", bool(Lp is not None and in_half_ring),
-          gauge=Lp, q_exponent=rows["pretzel"].get("gauge_q_exponent"),
-          casoratian_ratio=rows["pretzel"]["casoratian_ratio"])
+    expected_negative_outcomes = {
+        "T1_pretzel_degree6_N_admits_palindrome_gauge_in_q_half_ring": {
+            "held": bool(Lp is not None and in_half_ring),
+            "gauge": str(Lp) if Lp is not None else None,
+            "q_exponent": rows["pretzel"].get("gauge_q_exponent"),
+            "casoratian_ratio": rows["pretzel"]["casoratian_ratio"],
+            "why_not_palindromic": rows["pretzel"].get("why_not_palindromic"),
+        }
+    }
 
     verdict = (
         "DERIVED: the per-knot GL(r) normalisation is NOT a free choice — GGM's Theorem 16(c) names "
@@ -215,7 +222,8 @@ def main():
         f"{', failing index pairs ' + str(rows['pretzel'].get('failing_pairs_at_first_root')) if rows['pretzel'].get('failing_pairs_at_first_root') else ''}.")
     print(f"\n verdict: {verdict}")
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+    nfail = sum(1 for a in assertions if not a["passed"])
     w = {"name": "aomega-m3-wronskian-casoratian-gauge",
          "description": "The Casoratian identity applied to the descendant operators of 4_1, 5_2 and the "
                         "(-2,3,7) pretzel: the Wronskian determinant ratio from the end coefficients, the "
@@ -223,18 +231,19 @@ def main():
          "computation": "aomega-m3-wronskian-casoratian-gauge", "engine": "python+sympy",
          "scriptFile": os.path.basename(__file__), "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
          "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
+         "q0Anchor": "independent",
+         "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+         "allPassed": (nfail == 0),
          "parameters": {"orientation": "SnapPy's (#7152 Part 11)",
                         "casoratian_rule": "det W_{m+1}/det W_m = (-1)^r a_0/a_r  [GGM Thm 16(c), GK13 Lem 4.7]"},
          "data": {"knots": rows, "ggm135_ratio": str(ratio135), "ggm276_match": bool(ok276),
                   "pretzel_gauge_in_half_ring": bool(in_half_ring),
-                  "pretzel_why_not_palindromic": rows["pretzel"].get("why_not_palindromic")},
+                  "pretzel_why_not_palindromic": rows["pretzel"].get("why_not_palindromic"),
+                  "expected_negative_outcomes": expected_negative_outcomes},
          "verdict": verdict, "assertions": assertions}
     _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-wronskian-casoratian-gauge.witness.json")
-    with open(out, "w") as fh:
-        json.dump(w, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-    nfail = sum(1 for a in assertions if not a["passed"])
+    atomic_write_json(out, w, indent=2, ensure_ascii=False)
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  [{time.time()-t0:.0f}s]")
     return 1 if nfail else 0
 

@@ -120,6 +120,7 @@ universe u
 /-! ## Step 1: Partition data -/
 
 /-- Content c(i, j) := j - i for the cell at row i, column j (1-indexed). -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- Canonical `cdup` bridge onto `QOU.MathlibExt.YoungDiagramCells.content`. -/

@@ -281,6 +281,20 @@
         },
         "reviewed_tree": "255cebff061f5a0e14f706b72a8d6d3cdf9786bb",
         "evidence": "Re-review after PR 20540 corrected the illustrative star-form spectrum to 0, 0.752702^x4, 4.230339 and named the null direction as the q-antisymmetriser, per rem:frobenius-gram-matrix-spectra (char poly lambda(lambda-a)^4(lambda-b), null vector (-q^3,q^2,q^2,-q,-q,1)) and prop:frobenius-gram-matrix. The proved statement is unchanged and still matches connes_sup_unbounded (L subadditive, homogeneous, L k = 0, phi k != psi k => unbounded |phi b - psi b| on L b <= 1)."
+      },
+      {
+        "field_hash": {
+          "md": "ffb66a046aad",
+          "ts": "4fef058d3a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (d3da4d48f295) is unchanged since prior pass (agent:rt3-followon-review-2026-12-27, md=f2192b93f2e5), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

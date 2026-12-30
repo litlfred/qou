@@ -100,6 +100,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Improved: md:3 now scopes the pieces honestly - only LO is claimed proved, the single-generator piece is labelled an empirical model with alpha chosen against the mass table, the pair piece open; the 'single-generator (proved)' claim is gone. Lean unchanged: rhoKGradedExpansion (rho-k-graded-expansion.lean:80-84) is the class field GradedRhoKExpansion.graded_decomp 'lifted to a theorem' (its own docstring, :78-79); with higherPieces a free class function the decomposition holds for any data, so it is self-assuming and encodes nothing; rhoK_LO_when_no_binding (:96-102) is a division under hypotheses that the corrections vanish. ref 'QOU.BraidKnot.rhoKGradedExpansion' omits the GradedRhoKExpansion namespace (check). The md's LO 'proof' still rests on 'mass additivity for free constituents' (a physical premise, not Markov multiplicativity) and on m_p, m_n as inputs; the single-generator section still cites 0.18 % mean / 0.35 % max against data (md:~55), i.e. an empirical fit inside a block labelled a proposition with a Proof section - anti-fit discipline (no fitting except CAL-1/2/3). Absolute masses Z m_p + N m_n are also the excised absolute-mass target (owner 2026-08-11). No photon/electron/quark ruling conflicts."
+      },
+      {
+        "field_hash": {
+          "md": "fc6eaff850b2",
+          "ts": "3bf3a987f6d6",
+          "lean": "47433e838386",
+          "lean_statement": "2f3de13203c6"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:rho-k-graded-expansion); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

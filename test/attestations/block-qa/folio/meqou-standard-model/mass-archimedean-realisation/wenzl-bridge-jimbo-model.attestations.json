@@ -40,6 +40,22 @@
         },
         "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
         "notes": "Read against wenzl_bridge_jimbo_model: weighted trace with [d] a unit, uniqueness by induction on strands, Wenzl weights with 1-q^m units; same steps."
+      },
+      {
+        "field_hash": {
+          "md": "667a07f8612d",
+          "ts": "a74d1f6e8e98",
+          "lean": "913dd6e61d39",
+          "lean_statement": "ac8752ec5974"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:wenzl-bridge-jimbo-model (.md, -proof.md, and co-located .lean): QOU.MassTheory.WenzlBridgeJimboModel.wenzl_bridge_jimbo_model bundles all 3 numbered clauses over [CommRing R] for d >= 1 ([NeZero d]) and q * qi = 1 — existence and uniqueness of the normalised Markov trace family jimboTraceOf at parameter z_d when [d]_{q^2} is a unit, equality of every Markov trace at z_d with Wenzl's wtraceWOf (wenzlWeightR d (q^2)) under GenericUnits q, and specialization of jimboTraceOf to the Wenzl trace."
       }
     ]
   }

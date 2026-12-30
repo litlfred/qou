@@ -70,6 +70,20 @@
         },
         "reviewed_tree": "4fd1ec1dfa92023e1f014c066f262e036fc80f76",
         "evidence": "Re-review after the 2026-12-29 edit: '{3,5,7}' is now called the three cabling-indecomposable indices, and a sentence scopes their reading as generations to the retired odd ladder N39. The mathematical content (genus-4 window, Adams semigroup, partition {3,5,7} u {9} with |{3,5,7}| = 3) is unchanged and matches bring_seifert_adams_primitive_generations_eq_three."
+      },
+      {
+        "field_hash": {
+          "md": "596c8dbd5f42",
+          "ts": "54763b9e28b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (52cf402ab5bf) is unchanged since prior pass (agent:rt3-rank2-review-2026-12-29, md=d1d11887cf0e), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

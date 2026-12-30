@@ -82,6 +82,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Title and text say \"Proposition (Conjecture …)\"; no proof exists. Lean ref is the class `HomologicalConjecture` (sibling) whose field `collapse` is the claim; `EInfty` is a free type family not tied to A_n, the filtration or any spectral sequence, and `EInftyZero` is an arbitrary element, not the group zero. The \"equivalently\" clause (trace supported on the diagonal, residues vanish for ℓ ≥ 2) is unencoded and unargued. Narrative: a \"ℂ^×-action induced by the descent involution\" — an involution gives a ℤ/2-action, not a ℂ^×-action, so the Białynicki-Birula stratification is not set up"
+      },
+      {
+        "field_hash": {
+          "md": "41cd8f4d6e88",
+          "ts": "3ccdb72b53a4",
+          "lean": "d91346df00ef",
+          "lean_statement": "5e38edd44515"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:homological-shell-condensation); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

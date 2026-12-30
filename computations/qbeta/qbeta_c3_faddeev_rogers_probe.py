@@ -43,8 +43,15 @@ import datetime
 import hashlib
 import json
 import os
+import pathlib as _qou_pl
 import subprocess
 import sys
+
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 

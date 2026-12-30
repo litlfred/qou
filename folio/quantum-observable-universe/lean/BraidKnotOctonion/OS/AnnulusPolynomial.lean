@@ -19,7 +19,7 @@ The proof goes from the rows to the turns by Newton's identities over the univer
 inverted. The universal ring without these inverses embeds into it, and a basis over the universal ring gives one
 over every ring.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3 (the theorem of
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3 (the theorem of
 Turaev, The Conway and Kauffman modules of a solid torus)
 -/
 

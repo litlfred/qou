@@ -87,6 +87,22 @@
         },
         "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
         "evidence": "Carried over, not a fresh review. The pass by agent:authoring-agent (md 7c5c174bb5f2) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "6accdfa3279e",
+          "ts": "7fa744759a4b",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-sm3f-20261229",
+          "version": "v1"
+        },
+        "reviewed_tree": "34655002f6d43af4cb690f535b8e0560322ab2cc",
+        "evidence": "Cold independent review (bean qou-sm3f item 1, 2026-12-29) comparing sm-constituents-complete.md and sm-constituents-complete-proof.md line-by-line against QOU.StandardModel.Axioms.complete (StandardModelComplete.lean:41-80), SplitStrands (StandardModelStrands.lean:59-66), StrandGrid.lean, and StandardModelCharges.lean. Every hypothesis of Axioms.complete (R-linear braided monoidal category, ExactPairing, Carrier V V' and Carrier W W', SplitStrands with trivial determinants in degrees 2 and 3, elementary strands, separated strand families, x != 0 or y != 0, and odd-half antiparticle kind matching) is supplied by def:standard-model (S0, S1, and its opening paragraph). Items 1-6 match the conjuncts of Axioms.complete (generated_spread and generated_transparent; self_force, no_force_between, line_powers, and charges_of_neutral giving (x, y) = (-2k, 3k) with k != 0 and charge_eq; antisymm_zero_of_lt for m > 2 on V and m > 3 on W; matter_complete 6 positions, sum size = 16, hypercharge injectivity; antimatter involution (3-i, 2-j) and charge sign reversal; mass_pairs 4 colour-free doublet-nondoublet pairs with charge sum +-3k, hypercharge +-1/2). Post-statement prose honestly notes that the categorical exterior-power state counts 1,3,3,1 and 1,2,1 use a finite-rank free fibre and the two-eigenvalue clause of S0 (rem:sm-axioms-account). All 12-position finite arithmetic redone by hand; zero overclaim."
       }
     ]
   }

@@ -326,6 +326,23 @@
         "reviewed_at": "2026-11-21T08:18:24.694Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: unified-iterative-correction.lean:245-249 'theorem unified_iterative_correction ... (hL0 : L 0 = (2 : F))' — single-scale instance, L 0 = 2 not ln 2"
+      },
+      {
+        "field_hash": {
+          "md": "77ca82f7c45e",
+          "ts": "a288b3034308",
+          "lean": "1c2b9b19ef1c",
+          "lean_statement": "158775f19e1a"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:unified-iterative-correction, renamed from prop:unified-iterative-correction); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-no-decide-masking": [

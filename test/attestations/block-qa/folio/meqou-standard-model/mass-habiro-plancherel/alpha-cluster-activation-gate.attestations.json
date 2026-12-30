@@ -242,6 +242,22 @@
         },
         "reviewed_tree": "bc1d14134ccf5d25f3fa097253c384ba61872e9e",
         "evidence": "Items 1-4 match alpha_cluster_activation_gate; the definedness modulo Delta and the sign rule now rest on prop:milnor-triple-number (milnor_triple_number)"
+      },
+      {
+        "field_hash": {
+          "md": "9c9cd977800a",
+          "ts": "462691b08f65",
+          "lean": "35f2568eabfe",
+          "lean_statement": "e97c4d987cad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (e97c4d987cad) is unchanged since prior pass (agent:session, md=e880bf64266c), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

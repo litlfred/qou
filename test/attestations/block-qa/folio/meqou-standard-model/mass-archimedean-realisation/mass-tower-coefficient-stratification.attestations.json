@@ -72,6 +72,23 @@
         "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
         "evidence": "mass_tower_coefficient_stratification",
         "notes": "Statement and proof agree with the Lean, with the same hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "c4db16b75964",
+          "ts": "8acf7e05dd87",
+          "lean": "cffbee847974",
+          "lean_statement": "7f369ae85275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave5-lk0b-rlct-s4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
+        "evidence": "Cold 4-key review (qou-rlct): QOU.MassTheory.StratifiedMass.mass_tower_coefficient_stratification (promoted to QOU/MassTheory/MassTowerCoefficientStratification.lean) proves all claims of prop:mass-tower-coefficient-stratification over [CommRing R]: existence of stratum-isolating algebra probes t_k with block values c_k on stratum d(i)=k and 1 elsewhere, single-stratum evaluation alpha_k * (L(c_k) * W_k), and existence + uniqueness of alpha realising any target sequence v_k < n when L(c_k)*W_k is a unit. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
+        "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
       }
     ],
     "milnor-amalgamated-flow": [

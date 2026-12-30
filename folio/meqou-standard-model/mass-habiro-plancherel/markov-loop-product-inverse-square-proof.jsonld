@@ -22,7 +22,7 @@
     "markov-trace",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.MassTheory.ChainTraceFactor.markovZ_mul_mirror",
+  "leanRef": "qou:QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square",
   "leanVerified": true,
   "text": "markov-loop-product-inverse-square-proof.md",
   "provenance": "authored"

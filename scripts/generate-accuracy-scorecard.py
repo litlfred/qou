@@ -238,7 +238,11 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/bring-curve-pmns-closure.witness.json", "§3.1a, §4 (zero-fit Bring-curve A_4 3x3 skew-Cayley PMNS F10 with all 3 angles < 1 sigma & F3 neutrino mass-ratio Delta m^2_21/Delta m^2_31 = 0.02991 +0.13 sigma vs NuFIT 6.0, zero N40 / external masses, F10 branch selected by the reactor angle)"),
     ("computations/standard_model/neutrino-juno-comparison.witness.json", "§4 (seesaw scale, F3 ratio and F10 solar angle against JUNO 2026, comparison only)"),
     ("computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json", "§3.4a, §4 (zero-fit unified free-neutron lifetime tau_n = 878.26 s -0.0158% / -0.28 sigma vs PDG bottle & Pathway A1 phase-space closure f_sym = 1.69197, 579x collapse vs single-scale R2, selected = none, conditional)"),
+    ("computations/standard_model/nucleon-relativistic-dirac-quenching.witness.json", "§3.4a, §4 (zero-fit Borromean 1S_{1/2} Dirac-cavity axial coupling g_A^(0) = 1.26562 (+0.26 sigma FLAG, m_q=M_p/3) & 1.26332 (+0.03 sigma, m_q=M_p/[3]_{q_0}), 147.7x-1221x collapse vs static covariant, retiring [3]/[2]^2, selected = none, conditional)"),
+    ("computations/probes/low-q2-f3-chiral-vmd-probe.witness.json", "§3.4a, §4 (LowQ2HadronicF3Box + Option4FermiDensityOfStates zero-fit Delta_R^V = 0.024522 Weinberg ln 3 / 0.024577 Reeb k=2 within <1 sigma of Seng 2018, Cirigliano 2023 & Ma 2024 Lattice, Option-4 tau_n = 878.42 s +0.035 sigma bottle, selected = none, conditional)"),
+    ("computations/standard_model/beta-decay-unified-closure-cottingham-em-and-1u-quenching.witness.json", "§3.4a, §4 (zero-fit unified beta closure combining Bring 3A/3B |V_ud| x Dirac-cavity g_A^(0) x LowQ2HadronicF3Box Delta_R^V x Option-4 recoil, pure-QOU Cloudy-Bag GLR n-p EM self-energy -0.885 MeV +0.72 sigma BMW2015 inside [-1.30,-0.58] MeV, & exact 1u Wigner-9j tetrahedral + HO + Landau-Migdal quenching, selected = none, conditional)"),
     ("computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json", "§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit Wave-2 HO CM recoil + deformed Nilsson AM-GM + Bohr-Wheeler Coulomb + 2-body Casimir 2,542/2,548 binding 0.1145% med / 9.87 ppm rest-mass, bare two-mass 1,009 Q_beta 13.28% & 1,051 Q_alpha 14.73%, S_2n 3.24%, S_2p 5.62%, 37-mirror Coulomb 3.73% & 0.0 strong mirror, selected = none, conditional)"),
+    ("computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json", "§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch PS1 + Canted AFM (1-I^2) + all3 FCC + consistent RMF C_SO(15.818 MeV/A); closes +28.87 MeV heavy over-binding by 98.4%-99.0% with 0.2199% / 0.1981% binding, 13.64% bare Q_beta, 12.90% bare Q_alpha, 1.92% mirror Coulomb & 0.0 strong mirror, selected = none, conditional)"),
     ("computations/nuclear/superheavy-magic-and-charge-radii.witness.json", "§3.2c, §3.3a, §4 (zero-fit continuum 2pi-diffuseness nuclear charge radii 0.628% med across 15 Angeli-Marinova benchmarks, 48Ca neutron skin +0.29 sigma CREX, 208Pb -1.26 sigma PREX-2, & superheavy 45-subshell Z=126/N=184 island with universal Z=120 exclusion, selected = none, conditional)"),
     ("computations/standard_model/muon-lepton-radiative-bridge.witness.json", "§3.1a, §4 (zero-fit three-pin (m_p, m_mu, 1/alpha) obstruction triangle refuting Route I at -3520.5 sigma & Route II at +520.1 sigma, isolating Route III decoupled muon shift -211.21 ppb, & Koide pole-mass radiative bridge R2a +0.44 sigma PDG24, selected = none, conditional)"),
     ("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json", "§3.1a, §3.4a, §4 (zero-fit Bring-curve CKM CP & Unitarity Triangle |V_td/V_ts| +0.01 sigma, |V_td| +0.08 sigma, |V_cb| +0.48 sigma, J_CP -0.86 sigma, gamma -0.50 sigma, alpha_UT -0.32 sigma, & heavy-quark 2-loop GBGS m_t^pole -0.195 sigma / m_c(m_c) +0.589 sigma F11 bridge, selected = none, conditional)"),
@@ -1469,6 +1473,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     njun = loaded["computations/standard_model/neutrino-juno-comparison.witness.json"]["data"]
     bcpm = loaded["computations/standard_model/bring-curve-pmns-closure.witness.json"]["data"]
     ntpc = loaded["computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json"]["data"]
+    nrdq = loaded["computations/standard_model/nucleon-relativistic-dirac-quenching.witness.json"]["data"]
+    lqfb = loaded["computations/probes/low-q2-f3-chiral-vmd-probe.witness.json"]["data"]
+    bduc = loaded["computations/standard_model/beta-decay-unified-closure-cottingham-em-and-1u-quenching.witness.json"]["data"]
     w2cb = loaded["computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json"]["data"]
     _w2_a1 = w2cb["arms"]["arm_1_cm_sph_a1_tfsd"]
     _w2_a3 = w2cb["arms"]["arm_3_cm_deformed_amgm_bohr_wheeler"]
@@ -1476,6 +1483,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _w2_a5 = w2cb["arms"]["arm_5_x2_kramers_qbeta"]
     _w2_a6 = w2cb["arms"]["arm_6_kenyon_reeb_cm_bohr_wheeler"]
     _w2_vc = w2cb["verification_checks"]
+    t5nh = loaded["computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json"]["data"]
+    _t5_a1 = t5nh["arms"]["arm_1_L1_slater_coulomb_exchange"]
+    _t5_a2 = t5nh["arms"]["arm_2_n44_edge_share_hinges_heavy2"]
+    _t5_a3 = t5nh["arms"]["arm_3_all3_canted_afm_x2_kramers"]
+    _t5_a5 = t5nh["arms"]["arm_5_all3_canted_afm_dedup_p3_ps1"]
+    _t5_a6 = t5nh["arms"]["arm_6_all3_canted_afm_6v_hinge_p3_ps1"]
+    _t5_vc = t5nh["verification_checks"]
+    _t5_dc = t5nh["derived_constants_85dps"]
     shcr = loaded["computations/nuclear/superheavy-magic-and-charge-radii.witness.json"]["data"]
     mlrb = loaded["computations/standard_model/muon-lepton-radiative-bridge.witness.json"]["data"]
     bccp = loaded["computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json"]["data"]
@@ -1911,6 +1926,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"binding **`{_fmt_fixed(_m(_w2_a3['binding_2542_median_pct']), 4)}%`** med (`{int(_w2_a3['within_0p5pct_2542_count'])}/{int(_w2_a3['n_2542'])}` $\\le 0.5\\%$, **`{_fmt_fixed(_m(_w2_vc['collapse_factor_binding_wave1_to_arm3']), 2)}x`** beyond `0.434%`); "
         f"exact mirror strong symmetry `{_w2_vc['max_mirror_strong_diff_MeV_all_7_arms']}` across `{_w2_vc['n_mirror_doublets_checked']}` $T=\\tfrac{{1}}{{2}}$ doublets, "
         f"mirror Coulomb **`{_fmt_fixed(_m(_w2_a3['mirror_37_coulomb_median_pct']), 2)}%`** med) |"
+    )
+    mass_band_rows.append(
+        f"| Zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + 3-term FCC (`0` fit, `0` CM recoil, `selected = none`; "
+        f"Arm 6 6-vertex bitetrahedron `{_fmt_fixed(_m(_t5_a6['rest_mass_2542_median_ppm']), 2)} ppm`, "
+        f"Arm 5 Kramers-dedup + `PS1` shown; [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)) | `{int(_t5_a5['n_2542'])}` | "
+        f"— | **`{_fmt_fixed(_m(_t5_a5['rest_mass_2542_median_pct']), 5)}%`** (**`{_fmt_fixed(_m(_t5_a5['rest_mass_2542_median_ppm']), 2)} ppm`**) | "
+        f"`{_fmt_ppq(_m(_t5_a5['rest_mass_2542_median_pct']) / HUNDRED)}` | — | — | "
+        f"**[Conditional](folio/meqou-annexes/notation/glossary-estimate-status.md)** (`0` fitted/selected parameters, `QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`; "
+        f"`2,548`-nuclide median `{_fmt_fixed(_m(_t5_a5['rest_mass_2548_median_pct']), 5)}%`; "
+        f"binding **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** med (Arm 6 **`{_fmt_fixed(_m(_t5_a6['binding_2542_median_pct']), 4)}%`**); "
+        f"closes `+28.87 MeV` heavy-$A$ exchange over-binding by **`{_fmt_fixed(_m(_t5_vc['heavy_overbinding_closure_pct_arm3']), 1)}%`**; "
+        f"exact mirror strong symmetry `{_t5_vc['max_mirror_strong_diff_MeV_all_8_arms']}` across `{_t5_vc['n_mirror_doublets_checked']}` $T=\\tfrac{{1}}{{2}}$ doublets, "
+        f"mirror Coulomb **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** med) |"
     )
 
     cond_ledger_rows: list[str] = []
@@ -2446,6 +2474,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"bare two-mass `1,009` $Q_{{\\beta^-}}$ **`{_fmt_fixed(_m(_w2_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Arm 5) / **`{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Arm 4) & `1,051` $Q_\\alpha$ **`{_fmt_fixed(_m(_w2_a1['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 1)) | `{int(_w2_a3['n_2542'])}` | — | — | "
         f"**`{_fmt_fixed(_m(_w2_a3['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_w2_a3['binding_2542_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(_w2_a3['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding`, [witness](computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json)) |"
+    )
+    binding_3d_band_rows.append(
+        f"| **Zero-recoil Target 5 heavy-$A$ synthesis: N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + 3-term FCC (`2,548` nuclides)** (`0` fit, `0` CM recoil, `selected = none`; "
+        f"applying N44 edge-share $s_4 = 1/[2]_{{q_0}}$ uniformly to edge-hinges lowers bulk saturation `{_fmt_fixed(_m(_t5_dc['a_vol_old_MeV']), 3)}` $\\to$ **`{_fmt_fixed(_m(_t5_dc['a_vol_n44_MeV']), 3)}\\;\\mathrm{{MeV}}/A`** and closes the `+{_fmt_fixed(_m(_t5_a1['mean_signed_residual_A_151_270_MeV']), 2)}\\;\\mathrm{{MeV}}` heavy-$A$ Slater-exchange over-binding by **`{_fmt_fixed(_m(_t5_vc['heavy_overbinding_closure_pct_arm3']), 1)}%`** (`+{_fmt_fixed(_m(_t5_a3['mean_signed_residual_A_151_270_MeV']), 2)}\\;\\mathrm{{MeV}}` Arm 3, `{_fmt_fixed(_m(_t5_a2['mean_signed_residual_A_151_270_MeV']), 2, signed=True)}\\;\\mathrm{{MeV}}` Arm 2 with $A=2\\text{{--}}16$ `{_fmt_fixed(_m(_t5_a2['band_A_2_16_median_pct']), 2)}%` & $151\\text{{--}}270$ **`{_fmt_fixed(_m(_t5_a2['band_A_151_270_median_pct']), 3)}%`**) while collapsing $\\mathrm{{RMS}}_{{A\\ge 50}}$ **`{_fmt_fixed(_m(_t5_vc['rms_A_ge_50_collapse_factor_arm1_to_arm5']), 2)}x`** (`{_fmt_fixed(_m(_t5_a1['rms_residual_A_ge_50_MeV']), 2)}` $\\to$ **`{_fmt_fixed(_m(_t5_a5['rms_residual_A_ge_50_MeV']), 2)}\\;\\mathrm{{MeV}}`**); "
+        f"Arm 5 Kramers-dedup + `PS1` **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** (`2,548` med `{_fmt_fixed(_m(_t5_a5['binding_2548_median_pct']), 4)}%`, **`{int(_t5_a5['within_0p5pct_2542_count'])}/{int(_t5_a5['n_2542'])}` $\\le 0.5\\%$**), "
+        f"Arm 6 6-vertex bitetrahedron **`{_fmt_fixed(_m(_t5_a6['binding_2542_median_pct']), 4)}%`** (sub-`0.20%` zero-recoil!); "
+        f"bare two-mass `1,009` $Q_{{\\beta^-}}$ **`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`**, `1,051` $Q_\\alpha$ **`{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`**, $S_{{2p}}$ **`{_fmt_fixed(_m(_t5_a5['s2p_median_pct']), 2)}%`**, "
+        f"exact `{_t5_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5_vc['n_mirror_doublets_checked']}` doublets) | `{int(_t5_a5['n_2542'])}` | — | — | "
+        f"**`{_fmt_fixed(_m(_t5_a5['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** | "
+        f"`{_fmt_ppq(_m(_t5_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)) |"
     )
     _sh_rmf = shcr["superheavy_island_of_stability_45_subshells"]["walecka_qhd1_C_SO_RMF"]
     _sh_ck = shcr["superheavy_island_of_stability_45_subshells"]["kenyon_reeb_C_K_q0"]
@@ -5307,6 +5345,48 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{saog_cond_link}: [`thm:shared-cluster-octupole-alpha-and-spin-projected-beta`](folio/meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.md) "
             f"(cuts 6-emitter ground-state endpoint median error from `88.47%` 1D TM and `{_fmt_fixed(_m(saog_b34['derived_3D_arm6_vs_gs_median_pct']), 2)}%` sub-centroid control to **`{_fmt_fixed(saog_b34_med * HUNDRED, 2)}%`**, led by ${{}}^{{137}}\\mathrm{{Cs}}$ `{_fmt_fixed(_m(saog_b34['emitters']['137Cs']['rel_err_3D_arm7_vs_gs_pct']), 2, signed=True)}%`, **`{_fmt_fixed(_m(saog_b34['emitters']['137Cs']['abs_dex_at_Qexp']), 4)} dex`** at $Q_{{\\mathrm{{exp}}}}$ / `{_fmt_fixed(_m(saog_b34['emitters']['137Cs']['abs_dex_at_Q3D']), 3)} dex` 3D, and ${{}}^3\\mathrm{{H}}$ **`{_fmt_fixed(_m(saog_b34['emitters']['3H']['abs_dex_at_Qexp']), 4)} dex`** / `{_fmt_fixed(_m(saog_b34['emitters']['3H']['abs_dex_at_Q3D']), 3)} dex`, `0` fit) |"
         ),
+        (
+            f"| Relativistic $1S_{{1/2}}$ Borromean Dirac-cavity axial coupling $g_A^{{(0)}}$ (retiring `[3]/[2]^2`) | "
+            f"$Q_A G_{{\\mathrm{{cov}}}}(q_0)$ on `mirror_fixed_unique` ($Q_A = 1 - \\tfrac{{4}}{{3}}P_L$, $R_{{\\mathrm{{Bor}}}} = 4 G_q(q_0)\\bar\\lambda_p$) | "
+            f"`{_fmt_fixed(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_3']['beta_observables']['g_A_bare_85dps']), 5)}` ($m_q=M_p/3$) | "
+            f"`1.2630 ± 0.0100` (FLAG 2024 QCD) | "
+            f"**`{_fmt_rel_human(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_3']['beta_observables']['rel_pct_vs_flag2024']) / HUNDRED)}`** | "
+            f"`{_fmt_ppq(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_3']['beta_observables']['rel_pct_vs_flag2024']) / HUNDRED)}` | "
+            f"**`{_fmt_fixed(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_3']['beta_observables']['pull_sigma_vs_flag2024']), 2, signed=True)}σ`** | "
+            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, **conditional/external continuum input:** imported spherical Dirac-cavity BC for $P_L$, `QOU.StandardModel.NucleonRelativisticDiracQuenching`, [witness](computations/standard_model/nucleon-relativistic-dirac-quenching.witness.json)): "
+            f"cuts static covariant `+30.65%` residual **`{_fmt_fixed(_m(nrdq['axial_gap_closure_summary']['error_reduction_factor_borromean_Gq_over_3']), 1)}x`** at $m_q = M_p/3$ (`{_fmt_fixed(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_3']['beta_observables']['g_A_bare_85dps']), 5)}`, **`+0.26σ`**) and to **`{_fmt_fixed(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_q3']['beta_observables']['g_A_bare_85dps']), 5)}`** (**`{_fmt_fixed(_m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_q3']['beta_observables']['pull_sigma_vs_flag2024']), 2, signed=True)}σ`**, `1,221x` collapse) at $m_q = M_p/[3]_{{q_0}}$, retiring both classical `5/3` and underived `[3]/[2]^2`; agreement {_ag(None, _m(nrdq['dirac_cavity_1s_zero_fit_arms']['borromean_Gq_mass_over_3']['beta_observables']['pull_sigma_vs_flag2024']))} |"
+        ),
+        (
+            f"| Low-$Q^2$ hadronic $F_3^{{(0)}}$ inner $\\gamma W$ box $\\Delta_R^V$ & Option-4 $\\tau_n$ | "
+            f"Weinberg $V\\text{{–}}A$ two-pole ($\\ln 3$) & Reeb dipole $k=2$ ($2\\ln q_0 + 1$) + `Option4FermiDensityOfStates` | "
+            f"`{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['Delta_R_V_shared_g']), 6)}` ($\\ln 3$) | "
+            f"`0.02439 ± 0.00019` (Ma 2024 Lattice) | "
+            f"**`{_fmt_rel_human((_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['Delta_R_V_shared_g']) - mpf('0.02439')) / mpf('0.02439'))}`** | "
+            f"`{_fmt_ppq((_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['Delta_R_V_shared_g']) - mpf('0.02439')) / mpf('0.02439'))}` | "
+            f"**`{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['pull_sigma_ma2024_lattice']), 2, signed=True)}σ`** | "
+            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, **conditional/external continuum input:** imported VMD/dipole low-$Q^2$ dispersive ansatz, `QOU.StandardModel.LowQ2HadronicF3Box` & `Option4FermiDensityOfStates`, [witness](computations/probes/low-q2-f3-chiral-vmd-probe.witness.json)): "
+            f"both zero-fit arms land **`< 1σ`** of all three modern benchmarks — Weinberg $\\ln 3$ `{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['Delta_R_V_shared_g']), 6)}` (`{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['pull_sigma_seng2018']), 2, signed=True)}σ` Seng 2018, `{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['pull_sigma_cirigliano2023']), 2, signed=True)}σ` Cirigliano 2023, `{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['pull_sigma_ma2024_lattice']), 2, signed=True)}σ` Ma 2024) & Reeb $k=2$ `{_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm2_reeb_dipole_k2_complement']['Delta_R_V_shared_g']), 6)}` (`-0.42σ`/`+0.99σ`/`+0.98σ`); Option-4 $\\tau_n = {_fmt_fixed(_m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['tau_n_bare_plus_rwm_s']), 2)}\\;\\mathrm{{s}}$ (**`+0.035σ`** bottle on CODATA endpoint), retiring old `0.023138` inner box & external `F25` SGPR; agreement {_ag(None, _m(lqfb['low_q2_f3_arms']['arm1_weinberg_va_two_pole_ln3']['pull_sigma_ma2024_lattice']))} |"
+        ),
+        (
+            f"| Pure-QOU Cloudy-Bag GLR $n\\text{{–}}p$ EM self-energy $\\Delta m_{{np}}^{{\\mathrm{{EM}}}}$ & zero-`Selected` $\\overline{{\\mathcal{{F}}t}} / \\tau_n$ closure | "
+            f"QOU Cloudy-Bag $(\\mu_p, \\mu_n, \\Delta\\beta_{{M1}})$ GLR spin-2-free Cottingham + Bring `3A/3B` $\\times$ Dirac-cavity $g_A$ $\\times$ Weinberg/Reeb $\\Delta_R^V$ | "
+            f"`{_fmt_fixed(_m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_Bor__fpi_GT_cav__Reeb_LambdaD']['dm_EM_GLR_spin2_free_total_MeV_85dps']), 4)} MeV` | "
+            f"`-1.00 ± 0.16 MeV` (BMW 2015 QED) | "
+            f"**`{_fmt_rel_human((_m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_Bor__fpi_GT_cav__Reeb_LambdaD']['dm_EM_GLR_spin2_free_total_MeV_85dps']) - mpf('-1.00')) / mpf('-1.00'))}`** | "
+            f"`{_fmt_ppq((_m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_Bor__fpi_GT_cav__Reeb_LambdaD']['dm_EM_GLR_spin2_free_total_MeV_85dps']) - mpf('-1.00')) / mpf('-1.00'))}` | "
+            f"**`{_fmt_fixed(_m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_Bor__fpi_GT_cav__Reeb_LambdaD']['pull_sigma_BMW2015_lattice']), 2, signed=True)}σ`** | "
+            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, **conditional/external continuum input:** imported Cloudy-Bag/Cottingham dispersion integral, [witness](computations/standard_model/beta-decay-unified-closure-cottingham-em-and-1u-quenching.witness.json)): "
+            f"all `4` pure-QOU Cloudy-Bag GLR arms (`{_fmt_fixed(_m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_Bor__fpi_GT_cav__Reeb_LambdaD']['dm_EM_GLR_spin2_free_total_MeV_85dps']), 4)}` to `{_fmt_fixed(_m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_4__fpi_hbar_q__4Compton_LambdaD']['dm_EM_GLR_spin2_free_total_MeV_85dps']), 4)} MeV`, zero external moments/polarizabilities) land inside the [radiative inventory](docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md) `[-1.30, -0.58] MeV` band and **`< 0.86σ`** BMW 2015; zero-`Selected` Bring `3A/3B` $\\times$ Dirac-cavity $g_A^{{(0)}}$ $\\times$ Weinberg/Reeb $\\Delta_R^V$ gives $\\overline{{\\mathcal{{F}}t}} = {_fmt_fixed(_m(bduc['track1_unified_zero_fit_neutron_beta_closure']['bring_3A_ribbon__borromean_m3__weinberg_va_ln3']['Ft_pred_s_85dps']), 2)}\\;\\mathrm{{s}}$ (`{_fmt_fixed(_m(bduc['track1_unified_zero_fit_neutron_beta_closure']['bring_3A_ribbon__borromean_m3__weinberg_va_ln3']['Ft_pull_sigma_vs_HT2020']), 2, signed=True)}σ`) & $\\tau_n^{{\\mathrm{{Born}}}} = {_fmt_fixed(_m(bduc['track1_unified_zero_fit_neutron_beta_closure']['bring_3A_ribbon__borromean_m3__weinberg_va_ln3']['tau_n_Born_s_85dps']), 2)}\\;\\mathrm{{s}}$ (`-0.87σ` beam, explicit pion-loop $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda,\\pi}}$ band); agreement {_ag(None, _m(bduc['track2_pure_qou_cloudy_bag_glr_np_em_self_energy']['R_Bor__fpi_GT_cav__Reeb_LambdaD']['pull_sigma_BMW2015_lattice']))} |"
+        ),
+        (
+            f"| Exact first-forbidden unique ($1\\mathrm{{u}}$) Wigner-9j tetrahedral + 3D-HO + QOU Landau–Migdal quenching (`137Cs, 90Sr, 90Y, 89Sr`) | "
+            f"$144\\binom{{l+1}}{{3}}/((2l-1)(2l+1))$ + $(n_r+l+\\tfrac{{1}}{{2}})b_{{\\mathrm{{osc}}}}^2$ + Racah seniority + $q_\\Delta/(1 + G_0'^{{\\mathrm{{QOU}}}})$ | "
+            f"`{_fmt_fixed(_m(bduc['track3_first_forbidden_unique_1u_quenching']['cohort_summary_4_nuclides']['arm3b_delta_plus_LM_bulk']['median_abs_dex']), 3)} dex` med | "
+            f"`NUBASE2020` (`4` $1\\mathrm{{u}}$ decays, `F30` $Q$) | "
+            f"`-52.1 %` (`90Y`) | `—` | `—` | "
+            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, **conditional/external continuum input:** imported Landau–Migdal RPA quenching model, [witness](computations/standard_model/beta-decay-unified-closure-cottingham-em-and-1u-quenching.witness.json)): "
+            f"replaces placeholder `S_MJ = 1/96, 1/12` with exact $1\\mathrm{{u}}$ matrix elements, proving bare SP is strictly too fast (`{_fmt_fixed(_m(bduc['track3_first_forbidden_unique_1u_quenching']['cohort_summary_4_nuclides']['arm1_bare_exact_SP']['median_abs_dex']), 3)} dex` med; diagnosing legacy ${{}}^{{137}}\\mathrm{{Cs}}$ `+119%` as an `S_MJ` artifact) while zero-fit $\\Delta$-hole + Landau–Migdal ($G_0'^{{\\mathrm{{QOU}}}} = {_fmt_fixed(_m(bduc['q0_and_nuclear_scales_85dps']['G0p_total_QOU']), 4)}$) halves bare error (`1.254 -> 0.591 dex` bulk / `0.690 dex` Helm; ${{}}^{{90}}\\mathrm{{Y}}$ `-0.320 dex`, ${{}}^{{89}}\\mathrm{{Sr}}$ `-0.454 dex`, isolating residual multi-orbital configuration mixing) |"
+        ),
     ])
 
     beta_records: list[dict[str, Any]] = []
@@ -5552,6 +5632,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"HO CM recoil + Kramers + TFSD atomic electron binding pushes bare two-mass `1,009` $Q_{{\\beta^-}}$ from `18.18%` down to **`{_fmt_fixed(_m(_w2_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
         f"(Arm 5, signed med `{_fmt_fixed(_m(_w2_a5['qbeta_1009_bare_two_mass_signed_median_keV']), 1, signed=True)} keV`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ `{_fmt_fixed(_m(_w2_a5['qbeta_oo_to_ee_median_pct']), 2)}%`) and **`{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
         f"(Arm 4 2-body Casimir, `{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$, `0.1823%` binding) with exact `0.0` mirror strong symmetry |"
+    )
+    beta_band_rows.append(
+        f"| **Zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ bare two-mass $Q_{{\\beta^-}}$ ($A \\ge 2$, `0` fit, `0` CM recoil, `selected = none`)** | `1009` | "
+        f"**`{int(_t5_a5['qbeta_1009_bare_two_mass_exothermic_count'])}/1009`** (`{int(_t5_a3['qbeta_1009_bare_two_mass_exothermic_count'])}/1009` Arm 3) | `—` | "
+        f"**`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Arm 3 **`{_fmt_fixed(_m(_t5_a3['qbeta_1009_bare_two_mass_median_pct']), 2)}%`**) | `{_fmt_ppq(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
+        f"**[Conditional]({gl_rel})** (`0` fitted/selected parameters, `QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)): "
+        f"zero-recoil synthesis (N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + Kramers deduplication) collapses `L1+exchange` `{_fmt_fixed(_m(_t5_a1['qbeta_1009_bare_two_mass_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
+        f"(Arm 5, signed med `{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_signed_median_keV']), 1, signed=True)} keV`, $\\mathrm{{ee}}\\to\\mathrm{{oo}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_ee_to_oo_median_pct']), 2)}%`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_oo_to_ee_median_pct']), 2)}%`, odd-$A$ `{_fmt_fixed(_m(_t5_a5['qbeta_odd_A_median_pct']), 2)}%`) alongside **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** binding & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb (`0.0` strong) |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
@@ -5937,6 +6025,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**Med `{_fmt_fixed(_m(_w2_a1['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 4 `{_fmt_fixed(_m(_w2_a4['qalpha_1051_bare_two_mass_median_pct']), 2)}%`, Arm 3 `{_fmt_fixed(_m(_w2_a3['qalpha_1051_bare_two_mass_median_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(_w2_a1['qalpha_1051_bare_two_mass_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`0` fitted/selected parameters, `QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding`, [witness](computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json)): "
         f"exact 3D harmonic-oscillator CM recoil + TFSD atomic electron binding + Bohr–Wheeler Coulomb improves bare two-mass `1,051` $Q_\\alpha$ to **`{_fmt_fixed(_m(_w2_a1['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 1) / **`{_fmt_fixed(_m(_w2_a4['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 4 2-body Casimir) alongside **`0.1145%`** binding |"
+    )
+    alpha_derived_rows.append(
+        f"| **Zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + 3-term FCC bare two-mass $Q_\\alpha$ (`0` fit, `0` CM recoil, `selected = none`)** | `N = 1051` | "
+        f"**`{int(_t5_a5['qalpha_1051_bare_two_mass_exothermic_count'])}/1051`** exo | "
+        f"Med $\\lvert\\Delta Q_\\alpha\\rvert = {_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_abs_MeV']), 3)}\\;\\mathrm{{MeV}}$ (signed `{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_signed_median_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}}`, actinides $A\\ge 217$: **`{_fmt_fixed(_m(_t5_a5['qalpha_actinides_A_ge_217_median_pct']), 2)}%`**) | "
+        f"**Med `{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 6 `{_fmt_fixed(_m(_t5_a6['qalpha_1051_bare_two_mass_median_pct']), 2)}%`, Arm 3 `{_fmt_fixed(_m(_t5_a3['qalpha_1051_bare_two_mass_median_pct']), 2)}%`) | "
+        f"`{_fmt_ppq(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`0` fitted/selected parameters, `QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)): "
+        f"3-term FCC leptodermous curvature + N44 edge-share hinges + consistent RMF $C_{{\\mathrm{{SO}}}}(15.818\\;\\mathrm{{MeV}}/A)$ + Slater Coulomb exchange + Kramers-dedup `PS1` cuts bare two-mass `1,051` $Q_\\alpha$ to **`{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (`-23 keV` signed bias; Arm 6 `{_fmt_fixed(_m(_t5_a6['qalpha_1051_bare_two_mass_median_pct']), 2)}%` / `-11 keV`) with zero CM recoil |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
@@ -7510,7 +7606,74 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "zpole_sin2_theta_eff_l_world_sigma": _hv(abs(_m(zpas["zpole_arms_85dps"]["Arm2_QOU_DGG_GambinoSirlin"]["sin2_eff_l_pull_world_sigma"]))),
     })
 
+    dashboard = _qualify_dashboard_cross_paper_links(dashboard)
+
     return rendered, dashboard, errors
+
+
+_DASHBOARD_PAPER = "meqou-foundations"
+_MEQOU_PAPERS = (
+    "meqou-foundations",
+    "meqou-geometry-and-mass",
+    "meqou-standard-model",
+    "meqou-empirics",
+    "meqou-annexes",
+)
+_CROSS_PAPER_MAP_CACHE: tuple[dict[str, str], dict[str, str]] | None = None
+
+
+def _cross_paper_maps() -> tuple[dict[str, str], dict[str, str]]:
+    """Return `(label_to_paper, slug_to_paper)` across the 5 split `meqou-*` papers."""
+    global _CROSS_PAPER_MAP_CACHE
+    if _CROSS_PAPER_MAP_CACHE is not None:
+        return _CROSS_PAPER_MAP_CACHE
+    label_to_paper: dict[str, str] = {}
+    slug_to_paper: dict[str, str] = {}
+    for p in _MEQOU_PAPERS:
+        pdir = REPO_ROOT / "folio" / p
+        if not pdir.is_dir():
+            continue
+        for ts in sorted(pdir.glob("*/*.ts")):
+            src = ts.read_text(encoding="utf-8", errors="replace")
+            lm = re.search(r'\blabel:\s*"([^"]+)"', src)
+            if lm:
+                label_to_paper.setdefault(lm.group(1), p)
+            dm = re.search(r"\bdefines:\s*\[([^\]]*)\]", src, re.S)
+            if dm:
+                for slug in re.findall(r'"([^"]+)"', dm.group(1)):
+                    slug_to_paper.setdefault(slug, p)
+    _CROSS_PAPER_MAP_CACHE = (label_to_paper, slug_to_paper)
+    return _CROSS_PAPER_MAP_CACHE
+
+
+def _qualify_dashboard_cross_paper_links(dashboard: str) -> str:
+    """Qualify `](#<label>)` and `{#<slug>}` targets inside `meqou-foundations` `accuracy-dashboard.md`
+    that live in sibling `meqou-*` volumes after the `#21664` five-paper split."""
+    label_to_paper, slug_to_paper = _cross_paper_maps()
+
+    def repl_label(m: re.Match[str]) -> str:
+        target = m.group(1)
+        if target.startswith("meqou-"):
+            return m.group(0)
+        owner = label_to_paper.get(target)
+        if owner and owner != _DASHBOARD_PAPER:
+            return f"](#{owner}:{target})"
+        return m.group(0)
+
+    def repl_slug(m: re.Match[str]) -> str:
+        slug = m.group(1)
+        if ":" in slug:
+            return m.group(0)
+        if slug.startswith("estimate-status-"):
+            return f"{{#meqou-annexes:{slug}}}"
+        owner = slug_to_paper.get(slug)
+        if owner and owner != _DASHBOARD_PAPER:
+            return f"{{#{owner}:{slug}}}"
+        return m.group(0)
+
+    out = re.sub(r"\]\(#([A-Za-z0-9_.:-]+)\)", repl_label, dashboard)
+    out = re.sub(r"\{#([A-Za-z0-9_.:-]+)\}", repl_slug, out)
+    return out
 
 
 _DEP_SLUGS: list[str] = []  # glossary slugs row-<id>, set by render_all (the dashboard defines them)
@@ -7531,7 +7694,7 @@ def dashboard_manifest() -> str:
         "export default prose({\n"
         '  label: "prose:accuracy-dashboard",\n'
         '  title: "Accuracy dashboard",\n'
-        '  uses: ["rem:glossary-estimate-status"],\n'
+        '  uses: ["meqou-annexes:rem:glossary-estimate-status"],\n'
         "  defines: [\n" + defs + "  ],\n"
         "});\n"
     )

@@ -91,6 +91,22 @@
         },
         "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
         "evidence": "Item 2 states the k-dependent offset and that the flat-offset sum (Delta^2/gamma) S_2 is a comparison sum, not S_w; matches the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "3e411350eea4",
+          "ts": "37c13de9aadf",
+          "lean": "6d494aae5f98",
+          "lean_statement": "eef72003c54d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (eef72003c54d) is unchanged since prior pass (agent:rt3-rank3, md=e3a5ca38a596), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

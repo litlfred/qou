@@ -184,6 +184,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "calibration-cohomology-alignment.lean:45-50 fields `align1 : cal1 = hodgeScale`, `align2`, `align3`; :53-55 theorem `calibrations_eq_cohomology` is `rw [A.align1, A.align2, A.align3]` (self-assuming)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "48dba67db88d",
+          "ts": "e5ccd531735e"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:calibration-cohomology-alignment, demoted 2026-11-20 from prop:calibration-cohomology-alignment); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -27,5 +27,8 @@
     ]
   },
   "note": "arXiv:0905.0488. PDF library/arxiv-0905.0488v5/0905.0488v5.pdf (ingested 2026-09-05, owner upload a7d6a3b5). Twisted associative / Poisson deformations as stack-like deformations; canonical bijective twisted quantization map. Full paper behind the yekutieli2008 survey.",
-  "URL": "https://arxiv.org/abs/0905.0488"
+  "URL": "https://arxiv.org/abs/0905.0488",
+  "volume": "268",
+  "page": "241-305",
+  "DOI": "10.1016/j.aim.2014.09.003"
 }

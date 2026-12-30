@@ -66,9 +66,9 @@ def slack(x, y):
     w, f = wf(x, y)
     assert sum(w) == 0
     worst = None
-    fmin = min(f)
+    f_min = min(f)
     for j in range(9):
-        if f[j] == fmin:      # t <= min f gives G = fmin * Sum w = 0 identically
+        if f[j] == f_min:     # t <= min f gives G = f_min * Sum w = 0 identically
             continue
         G = sum(w[i]*min(f[i], f[j]) for i in range(9))
         r = Fraction(-G, sum(abs(v) for v in w) * max(f))

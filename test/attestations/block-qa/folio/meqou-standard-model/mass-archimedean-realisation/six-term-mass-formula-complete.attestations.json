@@ -72,6 +72,22 @@
         "severity": "critical",
         "evidence": "lean/QOU/BraidKnot/six_term_mass_formula_complete.lean does not establish the .md claim. Before this branch: SixTermMassFormulaContext carried cat_mass and term1..term6 as opaque fields plus a field claim_six_term_sum asserting the sum, and six_term_mass_formula_complete returned that field (AGENTS.md 3b-cond item 5). Now the file declares six_term_mass_formula_complete as a Prop-valued def over caller-supplied data and proves nothing about it. None of the six terms the .md names (|tr_M(T_w)|, the Phi_q vertex sums, m_e*tau(C_dim_q), a_K*C_K, the cyclotomic residue sum) is encoded anywhere in the file.",
         "notes": "Repaired on this branch to AGENTS.md 1a disposition 3 (name the claim, assert nothing). A sorry (disposition 2) would have been WRONG here and that is proved in-file rather than argued: not_sixTermSplit_of_independent refutes the schema at free data (1 != 0+...+0), so a sorry would read as \"true, not yet proved\" over a refutable statement; sixTermSplit_sum shows the schema constrains nothing about the terms. Verdict stays fail because the block kind is theorem and the .md claim is still unencoded - the repair made the gap visible, it did not close it. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "77aba34e7419",
+          "ts": "dbbce2efd232",
+          "lean": "3ea6e3904f38"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): restated 2026-12-07 (owner card 2026-12-07 17:19Z, bean qou-z4ti) to kind definition (def:six-term-mass-expression); proof-statement-integrity has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-no-self-assuming-projection": [

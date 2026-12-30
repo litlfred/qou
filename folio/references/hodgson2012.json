@@ -22,6 +22,14 @@
       "given": "Hidetoshi"
     }
   ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "number": "arXiv:1203.6551",
   "URL": "https://arxiv.org/abs/1203.6551",
-  "note": "PDF library/arxiv-1203.6551v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-1203.6551v1/ — arXiv:1203.6551v1 [math.GT] (Mar 2012; page locators in citing blocks refer to this held 25-page preprint). Published in Geometry and Topology Down Under, Contemporary Mathematics vol. 597, American Mathematical Society (2013), pp. 295-320, DOI 10.1090/conm/597/11767 (verified 2026-12-30)."
 }

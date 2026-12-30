@@ -30,7 +30,7 @@
     "chern-simons",
     "chirality"
   ],
-  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.IsChernSimons.exists_add_eq",
+  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.chern_simons_orientation",
   "text": "chern-simons-orientation.md",
   "provenance": "authored"
 }

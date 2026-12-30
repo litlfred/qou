@@ -1,0 +1,215 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:14:06.976901+00:00",
+  "commitSha": "a3eff7b9cac583fa0755de2bc32ff358276c3245",
+  "assertions": [
+    {
+      "name": "walk_gram_multiplicativity_no_go_rate_exceeds_delta_f_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "r_walk=6.61176740295155743 > delta_f(q_p)=5.16505201231068269; exact step-by-step Gram multiplicativity rules out all finite-k walk-norm bounds at q_0"
+    },
+    {
+      "name": "heavy_strand_all_orders_walk_closure_thresholds_and_lean_margin",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "delta_c(1x)=16.7568412600 < 17, delta_c(2x worst-case)=19.0132295861 < 20, Lean cleared margin > 0 for all delta_f >= 20"
+    },
+    {
+      "name": "operator_norm_unitary_axis_bound_beats_walk_barrier_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "||T(A)||<=5 < delta_f(q_p)=5.16505201231068269, r_op=5/delta_f=0.968044462685509 < 1, ||D(A)^-1||<=6.05869620128"
+    },
+    {
+      "name": "uniform_operator_tail_beats_short_loop_positive_sector_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At N=200: W_pos(L<=7)=0.0211028521441 vs uniform operator tail=0.000945246090688 (22.325247x smaller)"
+    },
+    {
+      "name": "exact_free_field_traces_4_to_8_match_clifford_dfs",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 4D Laurent recurrence matches Cl(A4*) exhaustive DFS to the last bit for L=4..8"
+    },
+    {
+      "name": "exact_infinite_volume_free_field_net_positivity_through_L23_first_flip_at_L24",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ALL 20 lengths L=4..23 have tr(T(0)^L)/V < 0 (w_L > 0); first positive net trace is L=24 (W_pos(L<=23)/|w_24|=114096.2261)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 160,
+  "computation": "alpha-em-qou-afb4-all-orders-operator-tail-probe",
+  "scriptFile": "alpha_em_qou_afb4_all_orders_operator_tail_probe.py",
+  "scriptHash": "f23511bd90f5",
+  "scriptCommitSha": "a3eff7b9cac583fa0755de2bc32ff358276c3245",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_qou_afb4_all_orders_operator_tail_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_qou_afb4_all_orders_operator_tail_probe.py"
+  },
+  "description": "All-Orders Operator-Norm Convergence (||T(A)||<=5<delta_f), Walk-by-Walk Gram Multiplicativity No-Go, Heavy-Strand Closure (delta_f>=20), and Exact Free-Field Trace Census L=4..24 on A4*",
+  "auditOnly": "docs/audits/2026-12-30-alpha-qou-afb4-all-orders-operator-tail.md",
+  "data": {
+    "q0Comparison": {
+      "r_op_5_over_delta_f": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.9680444592391105918303873519636003504220550850129361",
+          "proton": "0.9680444626855086439831949072609826370679769021290803"
+        },
+        "q0AnchorReason": "Uniform all-orders operator geometric ratio r_op = 5/delta_f(q_0) at proton vs muon pin"
+      },
+      "uniform_resolvent_bound_inv_gap": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "6.058695526278850712454958264327399877562495927724506",
+          "proton": "6.058696201277861322214628717050142283456742675112824"
+        },
+        "q0AnchorReason": "Uniform resolvent bound ||D(A)^-1||_op <= 1/(delta_f - 5) at proton vs muon pin"
+      },
+      "W_pos_le7_over_operator_tail_N200": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "22.32526460511273355421130070487007615392552974939026",
+          "proton": "22.32524667597327297553351957182971041641236413528238"
+        },
+        "q0AnchorReason": "Short-loop positive sector W_pos(L<=7) over uniform operator tail at N=200"
+      }
+    },
+    "allOrdersBenchmarks": {
+      "r_walk": "6.611767402951557430196177619138609925685502619981887",
+      "delta_c_walk_undressed": "16.75684126001505583455809416206505110337571268908178",
+      "delta_c_walk_worst_2x": "19.01322958614345803079775901155456667237299820990552",
+      "delta_f_proton": "5.165052012310682687360109893735670583013727596028619",
+      "delta_f_muon": "5.165052030699120351149894150811891695214543292100039",
+      "r_op_proton": "0.9680444626855086439831949072609826370679769021290803",
+      "inv_gap_proton": "6.058696201277861322214628717050142283456742675112824",
+      "W_pos_le7_proton": "0.02110285214411861584675759710050175857679578784176472",
+      "W_pos_le23_proton": "0.02530167160187876246146483704437459238726578499870390",
+      "W_neg_24_proton": "0.0000002217573048552191931012122571278056246648179749580664",
+      "tail_op_115_proton": "0.02598819473140313126544590994980493403691800678807484",
+      "tail_op_200_proton": "0.0009452460906884305846740141865732505854393485178265077",
+      "ratio_le7_over_tail_200_proton": "22.32524667597327297553351957182971041641236413528238",
+      "ratio_le23_over_w24_proton": "114096.2261351332085561554666924398598086300364345409"
+    },
+    "exactFreeFieldTracesL4ToL24": {
+      "4": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-75/2"
+      },
+      "5": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-285/8"
+      },
+      "6": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-2175/4"
+      },
+      "7": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-26775/32"
+      },
+      "8": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-923475/128"
+      },
+      "9": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-1893375/128"
+      },
+      "10": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-24536775/256"
+      },
+      "11": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-60361125/256"
+      },
+      "12": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-164109675/128"
+      },
+      "13": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-58117407075/16384"
+      },
+      "14": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-560194637625/32768"
+      },
+      "15": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-1665761913375/32768"
+      },
+      "16": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-117059945893875/524288"
+      },
+      "17": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-180099503533125/262144"
+      },
+      "18": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-1453415188186875/524288"
+      },
+      "19": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-2216075389520625/262144"
+      },
+      "20": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-515011924479793875/16777216"
+      },
+      "21": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-1428738640803833625/16777216"
+      },
+      "22": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-8222245352189293425/33554432"
+      },
+      "23": {
+        "sign": "neg_trace_pos_weight",
+        "exactFraction": "-101143349173864751325/268435456"
+      },
+      "24": {
+        "sign": "pos_trace_neg_weight",
+        "exactFraction": "185661492294406574625/268435456"
+      }
+    }
+  }
+}

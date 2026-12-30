@@ -522,6 +522,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added.",
         "notes": "Gap: lean.ref CategoricalProton.unique_up_to_isotopy is structure extensionality under a class ProtonSameHeckeNF whose fields are the four field equalities (self-assuming). No H3(q), normal form or closure isotopy. A genuine theorem needs the H3 normal-form and Borromean-closure infrastructure; not added."
+      },
+      {
+        "field_hash": {
+          "md": "3f9fa312e8bf",
+          "ts": "30527cf0d06d"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:categorical-proton-unique, companion proof block for prop:categorical-proton-unique); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

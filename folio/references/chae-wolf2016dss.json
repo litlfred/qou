@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "chae-wolf2016dss",
-  "type": "article",
+  "type": "article-journal",
   "title": "Removing discretely self-similar singularities for the 3D Navier-Stokes equations",
   "author": [
     {
@@ -16,10 +16,15 @@
   "issued": {
     "date-parts": [
       [
-        2016
+        2017
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1610.09464",
-  "note": "arXiv:1610.09464 (year of the preprint). Journal version not verified. Added 2026-11-21 for the regularity-breakdown restatement (issue #8864)."
+  "note": "arXiv:1610.09464 (preprint year 2016 retained in key); published in Comm. Partial Differential Equations 42(9) (2017), 1359-1374, DOI 10.1080/03605302.2017.1358275. Added 2026-11-21 for the regularity-breakdown restatement (issue #8864).",
+  "container-title": "Communications in Partial Differential Equations",
+  "volume": "42",
+  "issue": "9",
+  "page": "1359-1374",
+  "DOI": "10.1080/03605302.2017.1358275"
 }
