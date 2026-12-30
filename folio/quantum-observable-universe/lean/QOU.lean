@@ -4587,6 +4587,7 @@ import QOU.FluidDynamics.surreal_enstrophy_finite_modes
 import QOU.FluidDynamics.vorticity_lower_bound
 import QOU.FluidDynamics.yekutieli_levi_unification
 import QOU.FluidDynamics.yekutieli_obstruction_level
+import QOU.Foundations.GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge
 import QOU.GaussManin.TwistedLegendrePicardFuchs
 import QOU.GaussManin.WeierstrassConnection
 import QOU.Gravity.EinsteinBianchiHalf
