@@ -6796,6 +6796,7 @@ import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.StandardModel.PhotonWave
 import QOU.StandardModel.PhotonWaveInvariant
 import QOU.StandardModel.PhotonWeightsForced
+import QOU.StandardModel.PibetaSolarPPAndCoherentCevnsBridge
 import QOU.StandardModel.PionAnomalyDecaysAndScatteringBridge
 import QOU.StandardModel.PionAxialDressingMuCapGPAndSuperallowedDNSBridge
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
