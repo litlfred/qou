@@ -24,5 +24,7 @@
       ]
     ]
   },
-  "note": "The cohomology of the small quantum group u_q at an odd root of unity is the coordinate ring of the nilpotent cone; in particular Ext^1 is nonzero, unlike generic q. Cited by rem:rh-cech-patching (2026-12-04)."
+  "note": "The cohomology of the small quantum group u_q at an odd root of unity is the coordinate ring of the nilpotent cone; in particular Ext^1 is nonzero, unlike generic q. Cited by rem:rh-cech-patching (2026-12-04).",
+  "DOI": "10.1215/S0012-7094-93-06909-8",
+  "URL": "https://doi.org/10.1215/S0012-7094-93-06909-8"
 }
