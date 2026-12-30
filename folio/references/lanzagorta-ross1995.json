@@ -23,5 +23,8 @@
   },
   "DOI": "10.1016/0370-2693(95)00099-7",
   "URL": "https://doi.org/10.1016/0370-2693(95)00099-7",
-  "note": "arXiv:hep-ph/9501394. Verified from arXiv abs 2026-12-18 (T6-lit); journal inferred from DOI prefix; volume/pages UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  "note": "arXiv:hep-ph/9501394; Phys. Lett. B 349(3) (1995), 319-328, DOI 10.1016/0370-2693(95)00099-7 (verified 2026-12-30 against Crossref/publisher record). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md).",
+  "volume": "349",
+  "issue": "3",
+  "page": "319-328"
 }
