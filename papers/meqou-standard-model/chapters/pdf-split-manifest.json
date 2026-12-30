@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 988,
+  "total_pages": 993,
   "outputs": [
     {
       "slug": "particles-defined",
@@ -97,7 +97,7 @@
       "title": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "pages": [
         460,
-        659
+        661
       ],
       "path": "mass-archimedean-realisation.pdf"
     },
@@ -105,8 +105,8 @@
       "slug": "nuclear-interactions",
       "title": "Nuclear Interactions and Binding",
       "pages": [
-        660,
-        859
+        662,
+        861
       ],
       "path": "nuclear-interactions.pdf"
     },
@@ -114,8 +114,8 @@
       "slug": "molecular-construction",
       "title": "Molecular Construction from Nucleon Braids",
       "pages": [
-        860,
-        892
+        862,
+        894
       ],
       "path": "molecular-construction.pdf"
     },
@@ -123,8 +123,8 @@
       "slug": "organic-chemistry",
       "title": "Organic Chemistry from Hopf Chains",
       "pages": [
-        893,
-        898
+        895,
+        900
       ],
       "path": "organic-chemistry.pdf"
     },
@@ -132,8 +132,8 @@
       "slug": "gravity-spacetime",
       "title": "Gravity and Spacetime Emergence",
       "pages": [
-        899,
-        905
+        901,
+        910
       ],
       "path": "gravity-spacetime.pdf"
     },
@@ -141,8 +141,8 @@
       "slug": "stochastic-mechanics",
       "title": "Stochastic Mechanics",
       "pages": [
-        906,
-        914
+        911,
+        919
       ],
       "path": "stochastic-mechanics.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "information-theory",
       "title": "Information-Theoretic Perspectives",
       "pages": [
-        915,
-        953
+        920,
+        958
       ],
       "path": "information-theory.pdf"
     },
@@ -159,8 +159,8 @@
       "slug": "measurement-observation",
       "title": "Measurement and Observation",
       "pages": [
-        954,
-        962
+        959,
+        967
       ],
       "path": "measurement-observation.pdf"
     },
@@ -168,8 +168,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        963,
-        988
+        968,
+        993
       ],
       "path": "glossary.pdf"
     },

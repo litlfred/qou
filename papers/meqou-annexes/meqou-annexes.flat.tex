@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Annexes}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/f26333ebed4193fb6f1a5849d6c31dbfcf9edc40}{\texttt{f26333ebe}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/99f98adac46deea456981e30c140742d90b609f1}{\texttt{99f98adac}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Annexes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/f26333ebed4193fb6f1a5849d6c31dbfcf9edc40}{\texttt{f26333ebe}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/99f98adac46deea456981e30c140742d90b609f1}{\texttt{99f98adac}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1445,7 +1445,7 @@ This section uses \emph{Knots, Particles, and Confinement}.
 
 The Standard Model organises the observable interactions around the gauge group $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ acting on point-like fields. The present framework is built instead on extended objects, knots and braids, whose natural symmetries are not group actions on points but the reversible deformations, braidings and cobordism moves that connect one topological state to another. These form a gauge action groupoid, with an additive action functional set by the \refterm{meqou-foundations:categorical-lagrangian}{categorical Lagrangian}. This appendix measures how far that groupoid reaches toward the Standard Model: its gauge group, the charges of one generation, and the twenty-six free parameters.
 
-This first section fixes the starting point. The \hyperref[rem:sm-lagrangian-selection-rules]{selection-rule remark} proves three consequences of the groupoid structure and reads each physically: reversing a gauge transformation refunds its action; allowed processes are reachability in the groupoid, so conserved quantities are functions constant on gauge orbits; and the zero-action automorphisms of a state form its residual symmetry monoid. Two such invariants exist without fitted parameters, the \refterm{meqou-standard-model:coulomb-charge}{Coulomb charge} $Q = w/2$ and the writhe-to-isospin map. Hypercharge is not among them, and supplying it is the problem the following sections take up.
+This first section fixes the starting point. The \hyperref[rem:sm-lagrangian-selection-rules]{selection-rule remark} proves three consequences of the groupoid structure and reads each physically: reversing a gauge transformation refunds its action; allowed processes are reachability in the groupoid, so conserved quantities are functions constant on gauge orbits; and the zero-action automorphisms of a state form its residual symmetry monoid. \hyperref[thm:photon-twisted-koszul-and-generic-bsm-pullback]{The photon-twisted Koszul and parametric $Z$-width theorem} complements those selection rules by separating Abelian photon self-neutrality from charged-doublet Koszul shifts, non-Abelian commutator defects, spinor axial hierarchies, and the parametric $Z$-width quadratic across arbitrary colour and generation ranks. Two conserved invariants exist without fitted parameters, the \refterm{meqou-standard-model:coulomb-charge}{Coulomb charge} $Q = w/2$ and the writhe-to-isospin map. Hypercharge is not among them, and supplying it is the problem the following sections take up.
 
 Status is stated block by block with four tiers: \emph{proved}, \emph{derived} (from framework structure without fitted parameters), \emph{conjectural}, and \emph{open}. The groupoid lemmas are proved, and the fibre gauge group $\mathrm{SU}(2)$ is a theorem of the framework. The \refterm{hecke-algebra}{Hecke} realization of the gauge symmetry and the containment of the Standard Model group in its archimedean image are conjectural. The charges of one generation are fixed by proved propositions once five strands and a neutral lepton are assumed, and their overall sign is tied to the orientation of Bring's surface. No section derives the Standard Model; the appendix records how far the derivation reaches and closes with a \hyperref[sec:sm-open-problems]{ledger of open problems}.
 
@@ -1458,7 +1458,87 @@ The \hyperref[sec:sm-gauge-symmetry]{gauge-symmetry section} sets the starting p
 
 With the charges in place, the twenty-six parameters are taken by sector: \hyperref[sec:sm-parameters]{fermion masses and quark mixing}, \hyperref[sec:sm-parameters-electroweak-rg]{gauge couplings and their running}, and \hyperref[sec:sm-parameters-strong-cp-neutrino-higgs]{strong CP, neutrinos and the Higgs}. Most values there are conditional on named identifications and are compared with measurement. Whether the formulas behind these values have every term they should is the subject of the \hyperref[sec:sm-complete-terms]{term-list section}: it gives each term an address, a sector and a cluster of bodies, and says which formulas have a complete list. The \hyperref[sec:sm-open-problems]{closing section} collects the status of every result, traces the open parameters to three missing objects, and compares the framework's operator catalogue with the Standard Model's.
 
-\phantomsection\label{rem:sm-lagrangian-selection-rules}\section{Hecke realization and hypercharge invariant}
+\phantomsection\label{rem:sm-lagrangian-selection-rules}\begin{theorem}[{Photon-twisted Koszul gauge dichotomy, unified axial exact-sequence hierarchy, and parametric $Z$-width square completion}]
+  \label{thm:photon-twisted-koszul-and-generic-bsm-pullback}
+  \blockannot[compiled]{thm:photon-twisted-koszul-and-generic-bsm-pullback}{QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package}{meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback.md}
+  \uses{rem:sm-lagrangian-selection-rules, meqou-foundations:def:gauge-action-groupoid, meqou-standard-model:def:coulomb-charge}
+\emph{Twisting the two-letter Koszul Euler combination by an invertible gauge generator separates tree-level Abelian self-neutrality from charged-matter $h^2$ and $h^4$ shifts and from non-Abelian commutator defects inside the gauge action groupoid, while unifying spinor axial \refterm{exact-sequence}{exact sequences} and the parametric $Z$-boson decay-width quadratic over every \refterm{commutative-ring}{commutative ring}, associative \refterm{algebra}, and strict linearly ordered commutative \refterm{ring}:}
+
+\begin{enumerate}
+  \item (\emph{Associative-algebra photon-twisted Koszul gap, tree-level Abelian self-neutrality, virtual $h^4$ square, and non-Abelian commutator criterion.}) \emph{Let $R$ be a commutative ring, let $A$ be an associative $R$-algebra, and for $p \in R$ and $g, g', x \in A$ define the twisted two-letter Koszul product $K_\gamma(p; g, g') :=\allowbreak{} (1 -\allowbreak{} p \cdot g)(1 -\allowbreak{} p \cdot g')$, the adjoint conjugation $\mathrm{Ad}(g, g'; x) := g x g'$, the adjoint shift Laplacian $L_{\mathrm{Ad}}(g, g'; x) :=\allowbreak{} 2 \cdot x -\allowbreak{} (\mathrm{Ad}(g, g'; x) +\allowbreak{} \mathrm{Ad}(g', g; x))$, and the adjoint-twisted Koszul operator $K_{\mathrm{Ad}}(p; g, g'; x) :=\allowbreak{} (1 +\allowbreak{} p^2) \cdot x -\allowbreak{} p \cdot (\mathrm{Ad}(g, g'; x) +\allowbreak{} \mathrm{Ad}(g', g; x))$ [@yang-mills1954]. Let the letter weight and skein step $p, h \in R$, the \refterm{photon} generator pair $V_\gamma, V_\gamma^{-1} \in A$, and gauge elements $a, a^{-1}, b \in A$ satisfy $V_\gamma^{-1} V_\gamma = 1$, $V_\gamma V_\gamma^{-1} = 1$, $1 +\allowbreak{} V_\gamma +\allowbreak{} V_\gamma^{-1} +\allowbreak{} h^2 \cdot 1 =\allowbreak{} 0$, $a^{-1} a = 1$, and $a a^{-1} = 1$. Then $K_\gamma(p; 1, 1) =\allowbreak{} (1 -\allowbreak{} p)^2 \cdot 1$,}
+\[
+  K_\gamma(p; V_\gamma, V_\gamma^{-1}) \;=\; \bigl((1 - p)^2 + (3 + h^2) p\bigr) \cdot 1,
+  \qquad
+  K_\gamma(p; V_\gamma, V_\gamma^{-1}) - K_\gamma(p; 1, 1) \;=\; (3 + h^2) p \cdot 1,
+\]
+\emph{while $L_{\mathrm{Ad}}(V_\gamma, V_\gamma^{-1}; V_\gamma) =\allowbreak{} 0$, $K_{\mathrm{Ad}}(p; V_\gamma, V_\gamma^{-1}; V_\gamma) =\allowbreak{} (1 -\allowbreak{} p)^2 \cdot V_\gamma$, $(1 +\allowbreak{} V_\gamma +\allowbreak{} V_\gamma^{-1})^2 =\allowbreak{} h^4 \cdot 1$, and}
+\[
+  \mathrm{Ad}(a, a^{-1}; b) - b \;=\; (a b - b a) a^{-1},
+  \qquad
+  \mathrm{Ad}(a, a^{-1}; b) = b \;\Longleftrightarrow\; a b = b a.
+\]
+  \item (\emph{Charge-covariant strand laws, universal $1/r_W$ quark splitting, $r_W$-independent meson shift, vacuum-polarization trace sum rule, and strict electromagnetic ordering.}) \emph{Let $R$ be a commutative ring, and for $p, h, Q \in R$ write $K_{\mathrm{ch}}(p, h, Q) :=\allowbreak{} (1 -\allowbreak{} p)^2 +\allowbreak{} Q^2 h^2 p$ for the charge-covariant Koszul factor at Coulomb charge $Q$. Let $Q_1, Q_2 \in R$ be arbitrary charges, let $r_W, N_{\mathrm{gen}} \in R$ be the colour-strand rank and generation count, and let the anomaly-free doublet \refterm{quark} charges $Q_u, Q_d \in R$ satisfy $2 r_W Q_u = r_W + 1$ and $2 r_W Q_d = -(r_W - 1)$. Then $(1 +\allowbreak{} p^2) -\allowbreak{} p(2 -\allowbreak{} Q^2 h^2) =\allowbreak{} K_{\mathrm{ch}}(p, h, Q)$, $K_{\mathrm{ch}}(p, h, -Q) =\allowbreak{} K_{\mathrm{ch}}(p, h, Q)$, $K_{\mathrm{ch}}(p, h, 0) =\allowbreak{} (1 -\allowbreak{} p)^2$, $K_{\mathrm{ch}}(p, h, Q_1) -\allowbreak{} K_{\mathrm{ch}}(p, h, Q_2) =\allowbreak{} (Q_1^2 -\allowbreak{} Q_2^2) h^2 p$, $2 r_W(Q_u - Q_d) = 2 r_W$, $4 r_W^2(Q_u^2 - Q_d^2) = 4 r_W$, $K_{\mathrm{ch}}(p, h, 1) -\allowbreak{} K_{\mathrm{ch}}(p, h, 0) =\allowbreak{} h^2 p$, and}
+\[
+  4 r_W^2\bigl(N_{\mathrm{gen}}(r_W(Q_u^2 + Q_d^2) + 1) h^2 p\bigr)
+  \;=\;
+  2 r_W\bigl(N_{\mathrm{gen}}(r_W + 1)^2 h^2 p\bigr).
+\]
+\emph{Moreover, if $R$ is a strict linearly ordered commutative ring with $0 < p$, $h \neq 0$, and $Q_2^2 < Q_1^2$, then $0 < (3 + h^2) p$ and $K_{\mathrm{ch}}(p, h, Q_2) <\allowbreak{} K_{\mathrm{ch}}(p, h, Q_1)$.}
+  \item (\emph{Unified axial-scalar-tensor exact-sequence law, strict charge hierarchy, and homological parity screening dichotomy.}) \emph{Let $R$ be a commutative ring, and let the lower-channel flip weights $a_0, b_0 \in R$, upper and lower spinor weights $P_U, P_L \in R$, and vector, scalar, axial, and tensor charges $Q_V, Q_S, Q_A, Q_T \in R$ satisfy $Q_V = P_U + P_L$, $Q_S = P_U - P_L$, $a_0 Q_A = a_0 P_U - b_0 P_L$, and $a_0 Q_T = a_0 P_U + b_0 P_L$. Then}
+\[
+  a_0 Q_A + (a_0 + b_0) P_L \;=\; a_0 Q_V,
+  \qquad
+  (a_0 + b_0)(Q_V - Q_S) \;=\; 2 a_0(Q_V - Q_A),
+  \qquad
+  a_0(Q_T - Q_A) \;=\; 2 b_0 P_L.
+\]
+\emph{Moreover, if $R$ is a strict linearly ordered commutative ring with $0 < a_0$, $0 < b_0$, $b_0 < a_0$, $0 < P_L$, and the screening parameter and bare, even-shifted, and odd-shifted scales $E, m_{\mathrm{bare}}, m_{\mathrm{even}}, m_{\mathrm{odd}} \in R$ satisfy $0 < E$, $E < 1$, $0 < m_{\mathrm{bare}}$, $(1 +\allowbreak{} E) m_{\mathrm{even}} =\allowbreak{} m_{\mathrm{bare}}$, and $(1 -\allowbreak{} E) m_{\mathrm{odd}} =\allowbreak{} m_{\mathrm{bare}}$, then $Q_S < Q_A < Q_V$, $0 <\allowbreak{} m_{\mathrm{even}} <\allowbreak{} m_{\mathrm{bare}} <\allowbreak{} m_{\mathrm{odd}}$, and $(1 -\allowbreak{} E^2)(m_{\mathrm{odd}} -\allowbreak{} m_{\mathrm{even}}) =\allowbreak{} 2 E m_{\mathrm{bare}}$.}
+  \item (\emph{Parametric $Z$-boson width square completion, strict global minimum, extra-generation monotonicity, and sterile dark-sector offsets.}) \emph{Let $R$ be a strict linearly ordered commutative ring, let $r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W, p, h, d_{\mathrm{cov}} \in R$ be the colour rank, active generation count, decoupled heavy up-type count, weak-mixing variable, letter weight, skein step, and covering degree, and define the cleared active $Z$-width \refterm{polynomial} [@lep-ewg2006; @pdg2024]}
+\[
+  W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)
+  \;:=\;
+  N_{\mathrm{gen}}\bigl(4(r_W + 1)(r_W - 2 r_W s_W + 2(r_W + 1) s_W^2)\bigr) \;-\;
+    k_{\mathrm{top}}\bigl(2 r_W^2 - 4 r_W(r_W + 1) s_W + 4(r_W + 1)^2 s_W^2\bigr).
+\]
+\emph{Whenever $0 <\allowbreak{} 2 N_{\mathrm{gen}} -\allowbreak{} k_{\mathrm{top}}$, $2(r_W + 1) s_W \neq r_W$, and $0 < r_W$, one has}
+\[
+  W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)
+  \;=\;
+  (2 N_{\mathrm{gen}} - k_{\mathrm{top}})\bigl(2(r_W + 1) s_W - r_W\bigr)^2 \;+\;
+    r_W\bigl(2 N_{\mathrm{gen}}(r_W + 2) - k_{\mathrm{top}} r_W\bigr),
+\]
+\emph{$r_W\bigl(2 N_{\mathrm{gen}}(r_W +\allowbreak{} 2) -\allowbreak{} k_{\mathrm{top}} r_W\bigr) <\allowbreak{} W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)$, $W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W) <\allowbreak{} W_{8 r_W}(r_W, N_{\mathrm{gen}} +\allowbreak{} 1, k_{\mathrm{top}}, s_W)$, $K_{\mathrm{ch}}(p, h, 0) -\allowbreak{} (1 -\allowbreak{} p)^2 =\allowbreak{} 0$, $0 \cdot r_W(r_W +\allowbreak{} 1) =\allowbreak{} 2 d_{\mathrm{cov}} \cdot 0 \cdot r_W$, and $2(2 d_{\mathrm{cov}} -\allowbreak{} 1)\bigl((2 d_{\mathrm{cov}} -\allowbreak{} 1) +\allowbreak{} 1\bigr) =\allowbreak{} 2 d_{\mathrm{cov}} \cdot 2(2 d_{\mathrm{cov}} -\allowbreak{} 1)$.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified): Symmetric inverse-sum expansion, commutator right-cancellation, and parametric Weinberg square completion}]
+  \label{prf:photon-twisted-koszul-and-generic-bsm-pullback}
+  \blockannot[drafted]{prf:photon-twisted-koszul-and-generic-bsm-pullback}{QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package}{meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback-proof.md}
+  \uses{thm:photon-twisted-koszul-and-generic-bsm-pullback, rem:sm-lagrangian-selection-rules}
+The four assertions reduce gauge-twisted Koszul operators and multi-generation decay sums to symmetric \refterm{polynomial} and commutator completions over a \refterm{commutative-ring}{commutative ring} and associative \refterm{algebra}: expanding $(1 - p g)(1 - p g^{-1})$ converts any unit pair into $(1 + p^2) - p(g + g^{-1})$, right-multiplying by an inverse isolates $[a, b]$ as the sole obstruction to adjoint invariance, linear elimination across upper and lower spinor components orders scalar, axial, and vector charges, and completing the square in $2(r_W + 1) s_W - r_W$ pins the global $Z$-width minimum over any strict linearly ordered commutative \refterm{ring}.
+
+For Item 1, expanding $(1 - p \cdot g)(1 - p \cdot g')$ when $g g' = 1$ gives $(1 + p^2)\cdot 1 - p \cdot (g + g')$. At $g = g' = 1$, this equals $(1 -\allowbreak{} 2 p +\allowbreak{} p^2)\cdot 1 =\allowbreak{} (1 -\allowbreak{} p)^2 \cdot 1$. When $1 +\allowbreak{} V_\gamma +\allowbreak{} V_\gamma^{-1} +\allowbreak{} h^2 \cdot 1 =\allowbreak{} 0$, one has $V_\gamma +\allowbreak{} V_\gamma^{-1} =\allowbreak{} -(1 +\allowbreak{} h^2)\cdot 1$, so
+\[
+  K_\gamma(p; V_\gamma, V_\gamma^{-1})
+  \;=\; \bigl((1 + p^2) + p(1 + h^2)\bigr)\cdot 1
+  \;=\; \bigl((1 - p)^2 + (3 + h^2) p\bigr)\cdot 1,
+\]
+and subtracting $K_\gamma(p; 1, 1) =\allowbreak{} (1 -\allowbreak{} p)^2 \cdot 1$ leaves $(3 + h^2) p \cdot 1$. Because $V_\gamma V_\gamma^{-1} =\allowbreak{} V_\gamma^{-1} V_\gamma =\allowbreak{} 1$, $\mathrm{Ad}(V_\gamma, V_\gamma^{-1}; V_\gamma) =\allowbreak{} V_\gamma$ and $\mathrm{Ad}(V_\gamma^{-1}, V_\gamma; V_\gamma) =\allowbreak{} V_\gamma$, whence $L_{\mathrm{Ad}}(V_\gamma, V_\gamma^{-1}; V_\gamma) =\allowbreak{} 2 V_\gamma -\allowbreak{} 2 V_\gamma =\allowbreak{} 0$ and $K_{\mathrm{Ad}}(p; V_\gamma, V_\gamma^{-1}; V_\gamma) =\allowbreak{} (1 +\allowbreak{} p^2 -\allowbreak{} 2 p)\cdot V_\gamma =\allowbreak{} (1 -\allowbreak{} p)^2 \cdot V_\gamma$. Likewise $1 +\allowbreak{} V_\gamma +\allowbreak{} V_\gamma^{-1} =\allowbreak{} -h^2 \cdot 1$ squares to $h^4 \cdot 1$. For $a^{-1} a = a a^{-1} = 1$, writing $b = b a a^{-1}$ gives $a b a^{-1} - b = (a b - b a) a^{-1}$; multiplying on the right by $a$ shows $(a b -\allowbreak{} b a) a^{-1} =\allowbreak{} 0 \iff a b -\allowbreak{} b a =\allowbreak{} 0 \iff a b =\allowbreak{} b a$.
+
+For Item 2, direct ring expansion gives $(1 +\allowbreak{} p^2) -\allowbreak{} p(2 -\allowbreak{} Q^2 h^2) =\allowbreak{} (1 -\allowbreak{} p)^2 +\allowbreak{} Q^2 h^2 p =\allowbreak{} K_{\mathrm{ch}}(p, h, Q)$, $(-Q)^2 = Q^2$, $K_{\mathrm{ch}}(p, h, 0) =\allowbreak{} (1 -\allowbreak{} p)^2$, $K_{\mathrm{ch}}(p, h, Q_1) -\allowbreak{} K_{\mathrm{ch}}(p, h, Q_2) =\allowbreak{} (Q_1^2 -\allowbreak{} Q_2^2) h^2 p$, and $K_{\mathrm{ch}}(p, h, 1) -\allowbreak{} K_{\mathrm{ch}}(p, h, 0) =\allowbreak{} h^2 p$. Subtracting $2 r_W Q_d = -(r_W - 1)$ from $2 r_W Q_u = r_W + 1$ yields $2 r_W(Q_u - Q_d) = 2 r_W$, while squaring both relations gives $4 r_W^2 Q_u^2 = (r_W + 1)^2$ and $4 r_W^2 Q_d^2 = (r_W - 1)^2$; their difference is $4 r_W^2(Q_u^2 - Q_d^2) = 4 r_W$, and their sum $4 r_W^2(Q_u^2 +\allowbreak{} Q_d^2) =\allowbreak{} 2 r_W^2 +\allowbreak{} 2$ yields
+\[
+  4 r_W^2\bigl(r_W(Q_u^2 + Q_d^2) + 1\bigr)
+  \;=\; r_W(2 r_W^2 + 2) + 4 r_W^2
+  \;=\; 2 r_W(r_W + 1)^2,
+\]
+which multiplies by $N_{\mathrm{gen}} h^2 p$ to give the trace identity. Over a strict linearly ordered commutative ring with $0 < p$, $h \neq 0$, and $Q_2^2 < Q_1^2$, positivity $0 < h^2$ gives $0 < 3 + h^2$, hence $0 < (3 + h^2) p$, and $0 <\allowbreak{} (Q_1^2 -\allowbreak{} Q_2^2) h^2 p =\allowbreak{} K_{\mathrm{ch}}(p, h, Q_1) -\allowbreak{} K_{\mathrm{ch}}(p, h, Q_2)$.
+
+For Item 3, substituting $P_U = Q_V - P_L$ into $a_0 Q_A = a_0 P_U - b_0 P_L$ gives $a_0 Q_A + (a_0 + b_0) P_L = a_0 Q_V$; since $Q_V - Q_S = 2 P_L$, multiplying by $a_0 + b_0$ gives $(a_0 +\allowbreak{} b_0)(Q_V -\allowbreak{} Q_S) =\allowbreak{} 2(a_0 +\allowbreak{} b_0) P_L =\allowbreak{} 2 a_0(Q_V -\allowbreak{} Q_A)$, and subtracting $a_0 Q_A$ from $a_0 Q_T$ yields $a_0(Q_T - Q_A) = 2 b_0 P_L$. Under $0 < b_0 < a_0$ and $0 < P_L$, one has $a_0(Q_A -\allowbreak{} Q_S) =\allowbreak{} (a_0 -\allowbreak{} b_0) P_L >\allowbreak{} 0$ and $a_0(Q_V -\allowbreak{} Q_A) =\allowbreak{} (a_0 +\allowbreak{} b_0) P_L >\allowbreak{} 0$, so canceling $0 < a_0$ yields $Q_S < Q_A < Q_V$. For $0 < E < 1$ and $0 < m_{\mathrm{bare}}$, both $1 + E > 0$ and $1 - E > 0$, so $(1 +\allowbreak{} E) m_{\mathrm{even}} =\allowbreak{} m_{\mathrm{bare}} =\allowbreak{} (1 -\allowbreak{} E) m_{\mathrm{odd}}$ forces $0 < m_{\mathrm{even}}$, $0 < m_{\mathrm{odd}}$, $m_{\mathrm{bare}} -\allowbreak{} m_{\mathrm{even}} =\allowbreak{} E m_{\mathrm{even}} >\allowbreak{} 0$, $m_{\mathrm{odd}} -\allowbreak{} m_{\mathrm{bare}} =\allowbreak{} E m_{\mathrm{odd}} >\allowbreak{} 0$, and $(1 +\allowbreak{} E)(1 -\allowbreak{} E)(m_{\mathrm{odd}} -\allowbreak{} m_{\mathrm{even}}) =\allowbreak{} (1 +\allowbreak{} E) m_{\mathrm{bare}} -\allowbreak{} (1 -\allowbreak{} E) m_{\mathrm{bare}} =\allowbreak{} 2 E m_{\mathrm{bare}}$.
+
+For Item 4, expanding $(2 N_{\mathrm{gen}} -\allowbreak{} k_{\mathrm{top}})(2(r_W +\allowbreak{} 1) s_W -\allowbreak{} r_W)^2 +\allowbreak{} r_W(2 N_{\mathrm{gen}}(r_W +\allowbreak{} 2) -\allowbreak{} k_{\mathrm{top}} r_W)$ reproduces $W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)$ term by term. When $0 <\allowbreak{} 2 N_{\mathrm{gen}} -\allowbreak{} k_{\mathrm{top}}$ and $2(r_W + 1) s_W \neq r_W$, the squared deviation $(2(r_W + 1) s_W - r_W)^2$ is strictly positive, establishing the strict lower bound, while incrementing $N_{\mathrm{gen}} \mapsto\allowbreak{} N_{\mathrm{gen}} +\allowbreak{} 1$ adds $2(2(r_W +\allowbreak{} 1) s_W -\allowbreak{} r_W)^2 +\allowbreak{} 2 r_W(r_W +\allowbreak{} 2) >\allowbreak{} 0$ whenever $0 < r_W$. Direct ring arithmetic gives $K_{\mathrm{ch}}(p, h, 0) -\allowbreak{} (1 -\allowbreak{} p)^2 =\allowbreak{} 0$, $0 \cdot r_W(r_W +\allowbreak{} 1) =\allowbreak{} 0 =\allowbreak{} 2 d_{\mathrm{cov}} \cdot 0 \cdot r_W$, and $2(2 d_{\mathrm{cov}} -\allowbreak{} 1)(2 d_{\mathrm{cov}}) =\allowbreak{} 2 d_{\mathrm{cov}} \cdot 2(2 d_{\mathrm{cov}} -\allowbreak{} 1)$.
+\end{proof}
+
+\section{Hecke realization and hypercharge invariant}
 \label{sec:sm-hecke-realization}
 \sectionannot{sec:sm-hecke-realization}
 \phantomsection\label{prose:intro-sm-hecke-realization}
@@ -11647,7 +11727,13 @@ The following sections define the standard mathematical terms this paper uses wi
 \textbf{\defterm{ring}{Ring}.} A ring is a semiring whose additive monoid is a group: every element $a$ has an additive inverse $-a$.
 \end{remark}
 
-\phantomsection\label{rem:glossary-commutative-ring}\phantomsection\label{rem:glossary-integral-domain}\phantomsection\label{rem:glossary-local-ring}\phantomsection\label{rem:glossary-ideal}\phantomsection\label{rem:glossary-subring}\phantomsection\label{rem:glossary-ring-homomorphism}\phantomsection\label{rem:glossary-valuation}\section{Glossary of standard terms: polynomials, series and algebras}
+\begin{remark}[{Commutative ring}]
+  \label{rem:glossary-commutative-ring}
+  \blockannot[drafted]{rem:glossary-commutative-ring}{}{meqou-annexes/notation/glossary-commutative-ring.md}
+\textbf{\defterm{commutative-ring}{Commutative ring}.} A commutative ring is a ring whose multiplication is commutative: $ab = ba$ for all $a, b$.
+\end{remark}
+
+\phantomsection\label{rem:glossary-integral-domain}\phantomsection\label{rem:glossary-local-ring}\phantomsection\label{rem:glossary-ideal}\phantomsection\label{rem:glossary-subring}\phantomsection\label{rem:glossary-ring-homomorphism}\phantomsection\label{rem:glossary-valuation}\section{Glossary of standard terms: polynomials, series and algebras}
 \label{sec:glossary-std-polynomials-algebras}
 \sectionannot{sec:glossary-std-polynomials-algebras}
 \phantomsection\label{prose:intro-glossary-std-polynomials-algebras}
@@ -11722,7 +11808,13 @@ Categories, functors, and natural transformations organize mathematical structur
 \textbf{\defterm{cochain-complex}{Cochain complex}.} A cochain complex is a sequence of objects $C^n$ with morphisms $d^n \colon C^n \to C^{n+1}$ such that $d^{n+1} \circ d^n = 0$.
 \end{remark}
 
-\phantomsection\label{rem:glossary-cohomology}\phantomsection\label{rem:glossary-spectral-sequence}\phantomsection\label{rem:glossary-exact-sequence}\phantomsection\label{rem:glossary-presheaf}\phantomsection\label{rem:glossary-sheaf}\phantomsection\label{rem:glossary-scheme}\phantomsection\label{rem:glossary-reshetikhin-turaev-functor}\phantomsection\label{rem:glossary-modified-trace}\section{Glossary of standard terms: topology, geometry, probability and knots}
+\phantomsection\label{rem:glossary-cohomology}\phantomsection\label{rem:glossary-spectral-sequence}\begin{remark}[{Exact sequence}]
+  \label{rem:glossary-exact-sequence}
+  \blockannot[drafted]{rem:glossary-exact-sequence}{}{meqou-annexes/notation/glossary-exact-sequence.md}
+\textbf{\defterm{exact-sequence}{Exact sequence}.} A sequence $A \xrightarrow{f} B \xrightarrow{g} C$ with $g \circ f = 0$ is an exact sequence at $B$ when the image of $f$ equals the kernel of $g$, that is, when its homology at $B$ vanishes.
+\end{remark}
+
+\phantomsection\label{rem:glossary-presheaf}\phantomsection\label{rem:glossary-sheaf}\phantomsection\label{rem:glossary-scheme}\phantomsection\label{rem:glossary-reshetikhin-turaev-functor}\phantomsection\label{rem:glossary-modified-trace}\section{Glossary of standard terms: topology, geometry, probability and knots}
 \label{sec:glossary-std-topology}
 \sectionannot{sec:glossary-std-topology}
 \phantomsection\label{prose:intro-glossary-std-topology}
