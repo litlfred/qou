@@ -213,6 +213,88 @@
     "lap"
    ],
    "adjoinroot": 0
+  },
+  "HeckeTemperleyLieb/BurauUnitary.lean": {
+   "recursion": [
+    "qNat"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean": {
+   "recursion": [
+    "uSeq"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Nuclear/NPSecondOrderObstructions.lean": {
+   "recursion": [
+    "chebyshevTrace"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/EWHiggsTorusLinkTripletReduction.lean": {
+   "recursion": [
+    "lucasTrace"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/F18HiggsDoubletCount.lean": {
+   "recursion": [
+    "lucas"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/F7N70BringTrilogarithmUnification.lean": {
+   "recursion": [
+    "qBalInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/F7N70HeatKernelAndSzegoContourBridge.lean": {
+   "recursion": [
+    "qBalInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/N70BringSzegoKernelAndN18LogDetBridge.lean": {
+   "recursion": [
+    "qBalInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/N32N34RibbonDualityAndSUq5UnimodularityAttack.lean": {
+   "recursion": [
+    "qInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/N64A4StarUniquenessAndCasimirLockAttack.lean": {
+   "recursion": [
+    "reebPoly"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/PositiveTransferResponse.lean": {
+   "recursion": [
+    "wave"
+   ],
+   "adjoinroot": 0
+  }
+ },
+ "admitted_2026_12_30": {
+  "why": "carriers added between 2026-12-17 and 2026-12-30 while the lint had no baseline; each is bridged in QOU/StandardModel/VacuumRingCarrierBridgesRecent.lean or carries a reason",
+  "entries": {
+   "HeckeTemperleyLieb/BurauUnitary.lean :: qNat": "real-typed copy of u_n(d); no Lean bridge yet, to keep a real-typed statement out of the bridge module",
+   "QOU/BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean :: uSeq": "(q - qi) * u_n(q^2 + qi^2): uSeq_eq_mul_chebU",
+   "QOU/Nuclear/NPSecondOrderObstructions.lean :: chebyshevTrace": "s_n(2 - c): chebyshevTrace_eq_chebS",
+   "QOU/StandardModel/EWHiggsTorusLinkTripletReduction.lean :: lucasTrace": "s_n(7) over the integers: lucasTrace_eq_chebS",
+   "QOU/StandardModel/F18HiggsDoubletCount.lean :: lucas": "s_n(7) over the integers: lucas_eq_chebS",
+   "QOU/StandardModel/F7N70BringTrilogarithmUnification.lean :: qBalInt": "u_n(q + qi): qBalInt_trilogarithm_eq_chebU",
+   "QOU/StandardModel/F7N70HeatKernelAndSzegoContourBridge.lean :: qBalInt": "u_n(q + qi): qBalInt_heatKernel_eq_chebU",
+   "QOU/StandardModel/N70BringSzegoKernelAndN18LogDetBridge.lean :: qBalInt": "u_n(q + qi): qBalInt_szego_eq_chebU",
+   "QOU/StandardModel/N32N34RibbonDualityAndSUq5UnimodularityAttack.lean :: qInt": "u_n(delta): qInt_n32_eq_chebU",
+   "QOU/StandardModel/N64A4StarUniquenessAndCasimirLockAttack.lean :: reebPoly": "not a copy: inhomogeneous recursion (x_{n+2} = (Q+2) x_{n+1} - x_n + 2); the detector matches its shape",
+   "QOU/StandardModel/PositiveTransferResponse.lean :: wave": "first-kind Chebyshev T_n(c); 2 * wave c n = s_n(2c): two_mul_wave_eq_chebS"
   }
  }
 }
