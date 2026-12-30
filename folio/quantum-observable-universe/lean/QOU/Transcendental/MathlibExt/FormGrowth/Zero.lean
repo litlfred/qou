@@ -25,7 +25,7 @@ theorem zero : Growth a ha o H e (0 : smoothForms F U n) := fun j =>
   ⟨0, le_rfl, fun x => by
     rw [map_zero, zero_mul]
     change ‖iteratedFDeriv ℝ j (fun _ => 0) o‖ ≤ 0
-    rw [iteratedFDeriv_zero_fun, Pi.zero_apply, norm_zero]⟩
+    rw [← Pi.zero_def, iteratedFDeriv_zero, Pi.zero_apply, norm_zero]⟩
 
 end Growth
 

@@ -59,7 +59,7 @@ theorem system_unique (hl : IsLogBranch log)
       obtain ⟨d', h1', h2'⟩ := h'.deriv n z hz
       have : d = d' := mul_left_cancel₀ h0 (by rw [h2, h2', ih z hz])
       subst this
-      simpa using h1.sub h1'
+      simpa using h1.fun_sub h1'
     -- constants on the residue discs
     have hz0 (z : K) (hz : ‖z‖ < 1) : C z = 0 :=
       sub_eq_zero.2 ((h.series (n + 1) z hz).unique (h'.series (n + 1) z hz))

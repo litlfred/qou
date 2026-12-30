@@ -47,7 +47,8 @@ theorem phase_eq (H : IsPhase Φ) {x : ℝ} {q : ℝ × ℝ × ℝ} (h : toEdge 
   have l3 : Tendsto g (𝓝[>] 0) (𝓝 0) := by
     have := l1.sub l2
     rw [flatPhase_zero] at this
-    simpa [toEdge] using this
+    change Tendsto g (𝓝[>] 0) (𝓝 (Real.pi * (q.1 + q.2.1 + q.2.2) - Real.pi * (q.1 + q.2.1 + q.2.2))) at this
+    rwa [sub_self] at this
   have l4 : Tendsto g (𝓝[>] 0) (𝓝 (g x)) := by
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [Ioc_mem_nhdsGT x0] with t ht

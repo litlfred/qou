@@ -10,8 +10,8 @@
     "sections": 31,
     "arxiv": "0812.2426v1"
   },
-  "type": "article",
-  "title": "CATEGORICAL CENTERS AND RESHETIKHIN-TURAEV INVARIANTS",
+  "type": "article-journal",
+  "title": "Categorical centers and Reshetikhin-Turaev invariants",
   "author": [
     {
       "family": "Bruguières",
@@ -23,5 +23,16 @@
     }
   ],
   "URL": "https://arxiv.org/abs/0812.2426",
-  "note": "PDF library/arxiv-0812.2426v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-0812.2426v1/ — registered from library intake; Bibliographic fields verified 2026-12-29 against zbMATH Zbl 1226.57018: Acta Math. Vietnam. 33(3) 255-277 (2008).",
+  "container-title": "Acta Mathematica Vietnamica",
+  "volume": "33",
+  "issue": "3",
+  "page": "255-277",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  }
 }

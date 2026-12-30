@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "landauer1961",
+  "type": "article-journal",
+  "title": "Irreversibility and Heat Generation in the Computing Process",
+  "author": [
+    {
+      "family": "Landauer",
+      "given": "Rolf"
+    }
+  ],
+  "container-title": "IBM Journal of Research and Development",
+  "volume": "5",
+  "issue": "3",
+  "page": "183-191",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  },
+  "DOI": "10.1147/rd.53.0183",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

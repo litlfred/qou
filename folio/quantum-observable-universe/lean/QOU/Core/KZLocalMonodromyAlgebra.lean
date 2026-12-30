@@ -143,7 +143,6 @@ theorem formalSol_sym (P : A) (hP : P * P = 1) (M : ℕ → A)
   have hG : IsFormalGauge M H' := by
     intro k
     have e := congrArg (fun x => ((-1 : K) ^ k) • (P * x * P)) (hH k)
-    simp only at e
     rw [mul_add, add_mul, hcast, hconj, hM0, Finset.mul_sum, Finset.sum_mul,
       Finset.smul_sum] at e
     simp only [H']

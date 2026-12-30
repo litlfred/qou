@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-self-dual-higgs-real-volume",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:self-dual-higgs-real-volume",
+  "kind": "proposition",
+  "title": "The Higgs mass mechanism ($4_1$) has a real complex volume ($\\mathrm{CS}=0$)",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-figure-eight-chern-simons-zero"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-self-dual-higgs-real-volume"
+  ],
+  "cites": [
+    "references/witten2011",
+    "references/neumann-reid",
+    "references/nguyen-tran-2021",
+    "references/stokman2005",
+    "references/kashaev1997",
+    "references/murakami-murakami2001",
+    "references/murakami-murakami-okamoto-takata-yokota2002"
+  ],
+  "tags": [
+    "figure-eight",
+    "higgs",
+    "amphichiral",
+    "self-duality",
+    "complex-volume",
+    "chern-simons",
+    "aj-conjecture",
+    "askey-wilson",
+    "keystone"
+  ],
+  "leanRef": "qou:QOU.Knot.SelfDuality.figure_eight_self_dual_real_volume",
+  "text": "self-dual-higgs-real-volume.md",
+  "provenance": "authored"
+}

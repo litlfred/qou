@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/categorical-trace-is-the-markov-trace",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/categorical-trace-is-the-markov-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cb40cc861d50",
+          "ts": "26885fbec393",
+          "lean": "c072b4d6b6e8",
+          "lean_statement": "ecd3d97ceb65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6d70241a6c876f2d5af32647b99f57c16ffa38b4",
+        "evidence": "Read against BraidClosureQuantumTrace.braid_closure_is_quantum_trace: state sum = trace, stabilisations, Markov trace."
+      }
+    ]
+  }
+}

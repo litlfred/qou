@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/super-time-meeting",
+    "path": "folio/meqou-foundations/quantum-observable-universes/super-time-meeting"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "156e03ee6715",
+          "ts": "db751533b8aa",
+          "lean": "7c5a3a9b73a1",
+          "lean_statement": "a689defd9637"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
+        "evidence": "The three conjuncts of super_time_meeting are items 1, 2, 3, with the K of the spin strand kept as K E F H as in the text; its value 3 is two_mul_symbol. The Lean assumes less for items 1 and 2 (no particle relations are used)."
+      },
+      {
+        "field_hash": {
+          "md": "156e03ee6715",
+          "ts": "db751533b8aa",
+          "lean": "fd1981a7001d",
+          "lean_statement": "4985aab9dd3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6924be6182630aabdec294e1525ef93fd3b5dc5",
+        "evidence": "The three conjuncts of super_time_meeting are items 1, 2, 3, with the K of the spin strand kept as K E F H as in the text; its value 3 is two_mul_symbol. The Lean assumes less for items 1 and 2 (no particle relations are used)."
+      },
+      {
+        "field_hash": {
+          "md": "156e03ee6715",
+          "ts": "db751533b8aa",
+          "lean": "5bb36f004d0e",
+          "lean_statement": "4985aab9dd3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave5-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 3 items of super-time-meeting.md match QOU.QuantumGroup.SuperTime.super_time_meeting (SuperTime.lean:312-325) for commuting particles (e_1,f_1,h_1) and (e_2,f_2,h_2) apart from SpinStrand E F H: (1) symbol additivity, (2) anticommutator A_1 A_2 + A_2 A_1 = K_{1+2} - K_1 - K_2, and (3) 2 A_1 = K_{1+S} - K_1 - K_S (with K E F H = 3 in two_mul_symbol); -proof.md matches symbol_mul and casimir_diag (0 sorry)."
+      }
+    ]
+  }
+}

@@ -110,7 +110,7 @@ lemma dominant {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) (ha 
     (mem_S (P_word hv _) (hne (ht lam + B + 1).toNat)))
   have h2 := ht_wtOf (lam := lam) hht (List.replicate (ht lam + B + 1).toNat i)
   rw [List.length_replicate] at h2
-  dsimp only at h1
+  (try dsimp only at h1)
   omega
 
 omit [CharZero k] in

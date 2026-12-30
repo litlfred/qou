@@ -1,19 +1,9 @@
-import Mathlib.Tactic
+import MathlibContrib.Data.Real.MinAbsLeHalf
 
 /-!
-# `min |x| (1 − |x|) ≤ 1/2`
+# `QOU.Core.MinAbsLeHalf` (import shim)
 
-Moved out of `QOU.Transcendental.BraidKnotOctonion.PLParamBiLip` by the per-theorem strangler
-(name and namespace unchanged): an order fact on the reals.
+This module moved to `MathlibContrib.Data.Real.MinAbsLeHalf` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.MinAbsLeHalf` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace QOU.MathlibExt.PL.Polygon
-
-lemma min_abs_le_half (x : ℝ) : min |x| (1 - |x|) ≤ 1 / 2 := by
-  rcases le_total |x| (1 / 2) with h | h
-  · exact (min_le_left _ _).trans h
-  · exact (min_le_right _ _).trans (by linarith)
-
-end QOU.MathlibExt.PL.Polygon

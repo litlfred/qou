@@ -58,17 +58,20 @@ theorem deg₁_divOfIdeal_differentIdeal_galois {R S : Type*} [CommRing R] [IsDe
     [∀ v : HeightOneSpectrum S, FiniteDimensional k (S ⧸ v.asIdeal)] [IsGalois F E]
     [Module.Finite R S]
     (htame : ∀ P : HeightOneSpectrum S,
-      ((ramificationIdx (algebraMap R S) (below R P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
+      ((ramificationIdx' (below R P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
     (T : Finset (HeightOneSpectrum R))
     (hT : ∀ P : HeightOneSpectrum S, below R P ∉ T →
-      ramificationIdx (algebraMap R S) (below R P).asIdeal P.asIdeal = 1) :
+      ramificationIdx' (below R P).asIdeal P.asIdeal = 1) :
     (deg₁ k (divOfIdeal (differentIdeal R S)) : ℚ) =
       Module.finrank F E * ∑ v ∈ T, (1 - 1 / (ramificationIdxIn v.asIdeal S : ℚ)) * primeDeg k v := by
   rw [divOfIdeal_differentIdeal_eq F E htame T hT, deg₁_finset_sum, Int.cast_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
   have h := ramificationIdxIn_mul_deg₁_reducedLift (k := k) (B := S) F E v
   have he : (ramificationIdxIn v.asIdeal S : ℚ) ≠ 0 := by
-    exact_mod_cast ramificationIdxIn_ne_zero (K := F) (L := E) v.ne_bot
+    haveI := v.isMaximal
+    letI := IsIntegralClosure.MulSemiringAction R F E S
+    haveI : IsGaloisGroup Gal(E/F) R S := IsGaloisGroup.of_isFractionRing _ _ _ F E
+    exact_mod_cast ramificationIdxIn_ne_zero (B := S) (p := v.asIdeal) Gal(E/F)
   have hq : (ramificationIdxIn v.asIdeal S : ℚ) * (deg₁ k (reducedLift (B := S) v) : ℚ) =
       Module.finrank F E * primeDeg k v := by exact_mod_cast h
   rw [deg₁_zsmul, show (Module.finrank F E : ℚ) *
@@ -85,15 +88,15 @@ theorem riemannHurwitz_galois [IsGalois F E] (cF : ℤ) (hχF : ∀ D : Divisor 
     (cE : ℤ) (hχE : ∀ D : Divisor S₁ S₂, EulerChar k E cE D)
     (hL0E : L k E (0 : Divisor S₁ S₂) = Submodule.span k {1}) (Q : HeightOneSpectrum S₁)
     (htame₁ : ∀ P : HeightOneSpectrum S₁,
-      ((ramificationIdx (algebraMap R₁ S₁) (below R₁ P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
+      ((ramificationIdx' (below R₁ P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
     (htame₂ : ∀ P : HeightOneSpectrum S₂,
-      ((ramificationIdx (algebraMap R₂ S₂) (below R₂ P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
+      ((ramificationIdx' (below R₂ P).asIdeal P.asIdeal : ℕ) : k) ≠ 0)
     (T₁ : Finset (HeightOneSpectrum R₁))
     (hT₁ : ∀ P : HeightOneSpectrum S₁, below R₁ P ∉ T₁ →
-      ramificationIdx (algebraMap R₁ S₁) (below R₁ P).asIdeal P.asIdeal = 1)
+      ramificationIdx' (below R₁ P).asIdeal P.asIdeal = 1)
     (T₂ : Finset (HeightOneSpectrum R₂))
     (hT₂ : ∀ P : HeightOneSpectrum S₂, below R₂ P ∉ T₂ →
-      ramificationIdx (algebraMap R₂ S₂) (below R₂ P).asIdeal P.asIdeal = 1) :
+      ramificationIdx' (below R₂ P).asIdeal P.asIdeal = 1) :
     (-2 * cE : ℚ) = Module.finrank F E * (-2 * cF +
       ∑ v ∈ T₁, (1 - 1 / (ramificationIdxIn v.asIdeal S₁ : ℚ)) * primeDeg k v +
       ∑ v ∈ T₂, (1 - 1 / (ramificationIdxIn v.asIdeal S₂ : ℚ)) * primeDeg k v) := by

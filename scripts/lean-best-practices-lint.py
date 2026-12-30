@@ -208,10 +208,12 @@ def lint_file(
     is_pre_wall_sibling = False
     in_isolated_comm_dir = False
     parts = Path(rel_path).parts
-    if len(parts) >= 3 and parts[0] == "folio" and parts[1] == "quantum-observable-universe":
+    if len(parts) >= 3 and parts[0] == "folio" and (
+        parts[1] == "quantum-observable-universe" or parts[1].startswith("meqou-")
+    ):
         if parts[2] in PRE_WALL_CHAPTERS:
             is_pre_wall_sibling = True
-        elif len(parts) >= 4 and parts[2] == "lean":
+        elif parts[1] == "quantum-observable-universe" and len(parts) >= 4 and parts[2] == "lean":
             top_entry = parts[3].removesuffix(".lean")
             if top_entry in COMMUNITY_TOP_DIRS:
                 in_isolated_comm_dir = True

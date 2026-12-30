@@ -21,7 +21,7 @@ from the symmetry of the functional equation. Assembled, this expansion equates 
 to the spectral trace (over Reeb eigenvalues) — the Tannaka--Krein
 self-duality of the spectral-geometric space, realized as a discrete Fourier
 transform. This formula is the non-commutative analog of the classical
-explicit formula of prime number theory \cite{reshetikhin1991}.
+explicit formula of prime number theory \cite{weil1952}.
 
 The identity is stated for a single $q$-zeta datum --- the maximal ideals and the
 Reeb spectrum *of one geometry*, together with its constants. That bundling is

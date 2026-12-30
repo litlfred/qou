@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-17 (N46 Option-4 intrinsic modular-clock / [process x clock] CSCO tomographic completeness & SL_3(Z[q,q^-1]) independence witness upgrade in intro-named-choices.md:5, DR-1101, 1 segment). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 5,
    "segment": "S01",
    "locale": "es",

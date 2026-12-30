@@ -3,6 +3,9 @@ import BraidKnotOctonion.SpechtWedderburnGeneral
 import BraidKnotOctonion.SnWedderburnPartitionBridge
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.SnIsotypicSpechtSplitInstance — the keystone class, inhabited
 
@@ -47,6 +50,16 @@ open QOU.BraidKnot.SpechtClassification
 open Equiv (Perm)
 
 variable {k : Type} [Field k] [CharZero k]
+
+noncomputable local instance instAddCommGroupEndSpecht (μ : YoungDiagram) :
+    AddCommGroup (Module.End k (SpechtSubmodule (k := k) μ)) :=
+  @LinearMap.addCommGroup k k (SpechtSubmodule (k := k) μ) (SpechtSubmodule (k := k) μ) _ _ _
+    (Submodule.addCommGroup _) _ (Submodule.module _) (RingHom.id k)
+
+noncomputable local instance instFreeSpecht (μ : YoungDiagram) :
+    Module.Free k (SpechtSubmodule (k := k) μ) := by
+  letI : AddCommGroup (SpechtSubmodule (k := k) μ) := Submodule.addCommGroup _
+  exact Module.Free.of_divisionRing k _
 
 /-- Each Specht block, as a matrix algebra of its own rank. -/
 noncomputable def blockMatrix (μ : YoungDiagram) :

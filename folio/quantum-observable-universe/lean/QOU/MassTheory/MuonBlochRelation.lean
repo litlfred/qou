@@ -45,6 +45,8 @@ is used.
 -- Ref: [zagier-dilogarithm] Zagier, The dilogarithm function, in Frontiers in Number Theory, Physics, and Geometry II (2007) 3-65.
 -/
 
+set_option autoImplicit false
+
 namespace QOU.MassTheory.MuonRelation
 
 open QOU.Archimedean.PreArchimedeanBloch
@@ -108,6 +110,32 @@ theorem muonBlochRelation_of_isUnit {q mE : K} {ζ : F} (ι : PreBloch F →+ E)
   phi6 := hζ
   relation := by
     rw [← mul_assoc, ← map_mul, ← mul_assoc, Ring.mul_inverse_cancel _ (hu.pow 2), one_mul]
+
+/-- **Bundled pre-archimedean muon–lepton relation**
+(`prop:muon-lepton-relation-pre-archimedean`):
+1. *Readout:* every `K`-homogeneous additive readout `reg : E →+ K` sends `MuonBlochRelation` to
+   `MuonLeptonRelation` with volume `reg (ι (2[ζ]))`;
+2. *Nothing is lost:* for `E = K` and `ζ² - ζ + 1 = 0`, `MuonLeptonRelation` with volume
+   `ι (2[ζ])` holds if and only if `MuonBlochRelation` holds;
+3. *Consistency:* whenever `ħ_q` is a unit and `ζ² - ζ + 1 = 0`,
+   `μ = ħ_q⁻² m_e · ι (2[ζ])` satisfies `MuonBlochRelation`. -/
+theorem muon_lepton_relation_pre_archimedean (q mE : K) (ζ : F) :
+    (∀ (ι : PreBloch F →+ E) (μ : E),
+      MuonBlochRelation q mE ζ ι μ →
+      ∀ (reg : E →+ K),
+        (∀ (k : K) (x : E), reg (algebraMap K E k * x) = k * reg x) →
+        MuonLeptonRelation q (reg (ι (fig8Class ζ))) (reg μ) mE) ∧
+    (ζ ^ 2 - ζ + 1 = 0 →
+      ∀ (ι : PreBloch F →+ K) (mMu : K),
+        MuonLeptonRelation q (ι (fig8Class ζ)) mMu mE ↔ MuonBlochRelation q mE ζ ι mMu) ∧
+    (IsUnit (hbarQ q) → ζ ^ 2 - ζ + 1 = 0 →
+      ∀ (ι : PreBloch F →+ E),
+        MuonBlochRelation q mE ζ ι
+          (algebraMap K E (Ring.inverse (hbarQ q ^ 2) * mE) * ι (fig8Class ζ))) := by
+  refine ⟨fun ι μ h reg hreg => h.toLeptonRelation reg hreg,
+    fun hζ ι mMu => ⟨MuonBlochRelation.of_leptonRelation hζ, fun h => ?_⟩,
+    fun hu hζ ι => muonBlochRelation_of_isUnit ι hu hζ⟩
+  simpa using h.toLeptonRelation (AddMonoidHom.id K) (fun k x => by simp)
 
 end
 

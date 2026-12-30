@@ -76,6 +76,8 @@ theorem fil_zero_le : fil (k := k) N 0 ≤ Submodule.span k {(1 : m.Hopf)} := by
   rw [fil_zero, gr_zero m.e]
   exact le_rfl
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 omit [Algebra ℚ k] [Subsingleton (N _⦋0⦌)] in
 theorem filtration : Convolution.IsCoalgebraFiltration (k := k) (C := m.Hopf) (fil N) :=
   isCoalgebraFiltration_fil N
@@ -203,8 +205,8 @@ theorem exists_map (E : SimplicialObject (ModuleCat.{u} k))
     ((SimplicialObject.whiskering _ _).obj (ModuleCat.free k)).obj X
   obtain ⟨F, hF⟩ := exists_homologyMap_eq (K := K) (E := E) χ
   let f : X ⟶ toSSet.obj E :=
-    { app := fun Δ z => F.app Δ (Finsupp.single z (1 : k))
-      naturality := fun Δ Δ' g => funext fun z => by
+    { app := fun Δ => TypeCat.ofHom fun z => F.app Δ (Finsupp.single z (1 : k))
+      naturality := fun Δ Δ' g => ConcreteCategory.hom_ext _ _ fun z => by
         refine Eq.trans ?_ (ConcreteCategory.congr_hom (F.naturality g) (Finsupp.single z (1 : k)))
         exact congrArg (F.app Δ') Finsupp.mapDomain_single.symm }
   refine ⟨f, fun n z => ?_⟩
@@ -224,19 +226,19 @@ omit [Algebra ℚ k] [IsSemisimpleRing k]
 
 /-- The addition of a simplicial module. -/
 def add : toSSet.obj Y ⊗ toSSet.obj Y ⟶ toSSet.obj Y where
-  app Δ z := (fun a b : Y.obj Δ => a + b) z.1 z.2
-  naturality _ _ g := funext fun z => ((Y.map g).hom.map_add (z.1 : Y.obj _) (z.2 : Y.obj _)).symm
+  app Δ := TypeCat.ofHom fun z => (fun a b : Y.obj Δ => a + b) z.1 z.2
+  naturality _ _ g := ConcreteCategory.hom_ext _ _ fun z => ((Y.map g).hom.map_add (z.1 : Y.obj _) (z.2 : Y.obj _)).symm
 
 theorem diag_add : diag _ ≫ add Y = toSSet.map (scal 2 Y) :=
-  NatTrans.ext (funext fun Δ => funext fun z => (two_smul k (M := Y.obj Δ) z).symm)
+  NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z => (two_smul k (M := Y.obj Δ) z).symm)
 
 theorem atRight_add : atRight _ (origin Y) ≫ add Y = 𝟙 _ :=
-  NatTrans.ext (funext fun Δ => funext fun z => by
+  NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z => by
     refine (congrArg (fun a : Y.obj Δ => (fun a b : Y.obj Δ => a + b) z a) (pt_origin Y Δ.unop.len)).trans ?_
     exact add_zero (M := Y.obj Δ) z)
 
 theorem atLeft_add : atLeft _ (origin Y) ≫ add Y = 𝟙 _ :=
-  NatTrans.ext (funext fun Δ => funext fun z => by
+  NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z => by
     refine (congrArg (fun a : Y.obj Δ => (fun a b : Y.obj Δ => a + b) a z) (pt_origin Y Δ.unop.len)).trans ?_
     exact zero_add (M := Y.obj Δ) z)
 

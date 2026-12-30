@@ -82,7 +82,7 @@ abbrev ShapedTabloid (n : ℕ) := Σ μ : PartOf n, Specht.Tabloid μ.1
 def murphyLex (n : ℕ) : ShapedTabloid n → ShapedTabloid n → Prop :=
   Sigma.Lex (lexGtOn n) (fun μ => domGtOn (μ := μ.1))
 
-instance instIsIrreflMurphyLex (n : ℕ) : IsIrrefl (ShapedTabloid n) (murphyLex n) := by
+instance instIsIrreflMurphyLex (n : ℕ) : Std.Irrefl (murphyLex n) := by
   refine ⟨fun x hx => ?_⟩
   cases hx with
   | left _ _ h => exact (instIsIrreflLexGtOn n).irrefl _ h

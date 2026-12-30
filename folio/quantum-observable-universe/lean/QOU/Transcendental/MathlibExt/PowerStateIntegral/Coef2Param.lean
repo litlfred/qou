@@ -24,12 +24,12 @@ theorem coef2_param {F : ℂ → ℂ → ℂ} {b₀ : ℂ} (hF : AnalyticAt ℂ 
       AnalyticAt ℂ (fun b => coef2 (F b)) b₀ := by
   have cur : ∀ {G : ℂ → ℂ → ℂ}, AnalyticAt ℂ (fun p : ℂ × ℂ => G p.1 p.2) (b₀, 0) →
       AnalyticAt ℂ (fun b => G b 0) b₀ := fun h =>
-    AnalyticAt.comp' (f := fun b : ℂ => (b, (0 : ℂ))) h (analyticAt_id.prod analyticAt_const)
+    AnalyticAt.fun_comp (f := fun b : ℂ => (b, (0 : ℂ))) h (analyticAt_id.prod analyticAt_const)
   have der : ∀ {G : ℂ → ℂ → ℂ}, AnalyticAt ℂ (fun p : ℂ × ℂ => G p.1 p.2) (b₀, 0) →
       AnalyticAt ℂ (fun p : ℂ × ℂ => deriv (G p.1) p.2) (b₀, 0) := by
     intro G h
     have h1 : AnalyticAt ℂ (fun p : ℂ × ℂ => fderiv ℂ (fun p : ℂ × ℂ => G p.1 p.2) p (0, 1)) (b₀, 0) :=
-      AnalyticAt.comp' ((ContinuousLinearMap.apply ℂ ℂ ((0 : ℂ), (1 : ℂ))).analyticAt _) h.fderiv
+      AnalyticAt.fun_comp ((ContinuousLinearMap.apply ℂ ℂ ((0 : ℂ), (1 : ℂ))).analyticAt _) h.fderiv
     refine h1.congr ?_
     filter_upwards [h.eventually_analyticAt] with p hp
     have h2 : HasDerivAt (fun s : ℂ => (p.1, s)) ((0 : ℂ), (1 : ℂ)) p.2 :=

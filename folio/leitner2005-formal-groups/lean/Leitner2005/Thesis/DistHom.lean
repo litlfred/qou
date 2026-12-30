@@ -3,6 +3,7 @@ import Leitner2005.Thesis.DistPresentation
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.Data.Finite.Sum
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Homomorphisms of formal group laws and maps of distribution algebras
@@ -61,7 +62,7 @@ lemma constantCoeff_embed {τ : Type*} (e : ι → τ) (P : MvPowerSeries ι R) 
     have h2 : (Finsupp.mapDomain e c).degree = c.degree := by
       change (Finsupp.mapDomain e c).sum (fun _ n => n) = c.sum (fun _ n => n)
       exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-    rw [h2, Finsupp.degree_zero, eq_comm, Finsupp.degree_eq_zero_iff] at h1
+    rw [h2, map_zero, eq_comm, Finsupp.degree_eq_zero_iff] at h1
     rw [h1]
 
 lemma hasSubst_dbl {φ : κ → MvPowerSeries ι R} (h : NoConst φ) : HasSubst (dbl φ) :=
@@ -267,7 +268,7 @@ def comul (G : FormalGroupLaw R ι) : DistConvAlg G →ₐ[R] DistConvAlg G ⊗[
     (by
       classical
       change comulLin R ι (Finsupp.single 0 1) = _
-      rw [comulLin_single, Finset.antidiagonal_zero, Finset.sum_singleton]
+      rw [comulLin_single, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]
       rfl)
     (by
       classical
@@ -284,9 +285,11 @@ def comul (G : FormalGroupLaw R ι) : DistConvAlg G →ₐ[R] DistConvAlg G ⊗[
         change comulLin R ι (conv G (Finsupp.single d 1) (Finsupp.single e 1)) = u d * u e
         refine ext_coeff2 fun A B => ?_
         rw [coeff2_comulLin, conv_single_single_add, hu, hu, Finset.sum_mul_sum]
-        rw [map_sum, Finsupp.finset_sum_apply]
+        refine Eq.trans ?_ (((DFunLike.congr_fun (map_sum (coeff2 R ι) _ _) (A, B)).trans
+          (Finsupp.finsetSum_apply _ _ _)).symm)
         refine Finset.sum_congr rfl fun x _ => ?_
-        rw [map_sum, Finsupp.finset_sum_apply]
+        refine Eq.trans ?_ (((DFunLike.congr_fun (map_sum (coeff2 R ι) _ _) (A, B)).trans
+          (Finsupp.finsetSum_apply _ _ _)).symm)
         refine Finset.sum_congr rfl fun y _ => ?_
         rw [Algebra.TensorProduct.tmul_mul_tmul]
         exact (coeff2_tmul (conv G (Finsupp.single x.1 1) (Finsupp.single y.1 1))

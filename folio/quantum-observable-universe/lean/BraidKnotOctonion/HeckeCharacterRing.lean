@@ -155,7 +155,10 @@ theorem markovTrace_existsUnique_heckeCharOf (q qi : R) (hqi : q * qi = 1)
   have hli := heckeCharOf_linearIndependent q qi hqi hq2 m hsep
   have h0 : ∑ lam, (y lam - ocneanuWeight q z (partitionShape lam))
       • heckeCharOf q qi hqi hq2 m lam = 0 := by
-    rw [Finset.sum_congr rfl (fun lam _ => sub_smul (y lam) _ _), Finset.sum_sub_distrib, ← hy, ← markovTrace_eq_sum_heckeCharOf q qi hqi hq2 T m, sub_self]
+    have e := fun lam => sub_smul (y lam) (ocneanuWeight q z (partitionShape lam))
+      (heckeCharOf q qi hqi hq2 m lam)
+    simp only [e]
+    rw [Finset.sum_sub_distrib, ← hy, ← markovTrace_eq_sum_heckeCharOf q qi hqi hq2 T m, sub_self]
   funext lam
   exact sub_eq_zero.mp (Fintype.linearIndependent_iff.mp hli _ h0 lam)
 

@@ -1,16 +1,9 @@
-import QOU.Transcendental.FluidDynamics.FiniteRankFlow.SolvesMono
+import MathlibContrib.Analysis.FiniteRankFlow.SolvesContinuousOn
 
 /-!
-# A solution is continuous
+# `QOU.Transcendental.FluidDynamics.FiniteRankFlow.SolvesContinuousOn` (import shim)
+
+This module moved to `MathlibContrib.Analysis.FiniteRankFlow.SolvesContinuousOn` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.FiniteRankFlow.SolvesContinuousOn` lines keep working.
 -/
-
-open Set
-
-namespace QOU.FluidDynamics.FiniteRankFlow
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-lemma Solves.continuousOn {F : E → E} {v : ℝ → E} {s : Set ℝ} (h : Solves F v s) :
-    ContinuousOn v s := fun t ht => (h t ht).continuousWithinAt
-
-end QOU.FluidDynamics.FiniteRankFlow

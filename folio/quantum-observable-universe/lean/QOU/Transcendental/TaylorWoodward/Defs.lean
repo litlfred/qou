@@ -13,7 +13,7 @@ set_option autoImplicit false
 Spins `j_ab` on the edges of a tetrahedron are written as `n a b = 2 j_ab`. The spins `k j_ab` are taken
 at `q = exp (π / r(k))` with `r(k) = k (r - 2) + 2`.
 
--- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6
+-- Ref: [taylor-woodward2005] Taylor, Woodward, Theorem 9.0.6
 -/
 
 namespace QOU.TaylorWoodward

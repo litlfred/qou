@@ -65,10 +65,10 @@ theorem exceptional_algebras_local_modules (T : MarkovTower δ ε) (hε : δ * �
     letI := braidedCategory (T := T) (hε := hε) hq hδ hι
     (∀ hg : ∀ j ≤ 10, IsUnit (qint δ (j + 1)), qint δ (10 + 2) = 0 → (-q ^ 2) ^ (10 + 2) = -1 →
       IsUnit (2 * (((10 : ℕ) : K) + 2)) →
-      ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin 6 → Mod_ (TLMonObj T hε) B),
+      ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin 6 → Mod (TLMonObj T hε) B),
         IsSumOf (fun l : Fin (10 + 1) => obj T hε hg l (by omega)) B
           (fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 6 then 1 else 0) ∧
-        IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod_.regular B) ∧
+        IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod.regular B) ∧
         IsSumOf (fun l : Fin (10 + 1) => obj T hε hg l (by omega)) (M 4).X
           (fun l => if (l : ℕ) = 4 ∨ (l : ℕ) = 10 then 1 else 0) ∧
         IsSumOf (fun l : Fin (10 + 1) => obj T hε hg l (by omega)) (M 5).X
@@ -76,10 +76,10 @@ theorem exceptional_algebras_local_modules (T : MarkovTower δ ε) (hε : δ * �
         IsModuleList K M fun c => c = 0 ∨ c = 4 ∨ c = 5) ∧
     ∀ hg : ∀ j ≤ 28, IsUnit (qint δ (j + 1)), qint δ (28 + 2) = 0 → (-q ^ 2) ^ (28 + 2) = -1 →
       IsUnit (2 * (((28 : ℕ) : K) + 2)) →
-      ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin 8 → Mod_ (TLMonObj T hε) B),
+      ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin 8 → Mod (TLMonObj T hε) B),
         IsSumOf (fun l : Fin (28 + 1) => obj T hε hg l (by omega)) B
           (fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 10 ∨ (l : ℕ) = 18 ∨ (l : ℕ) = 28 then 1 else 0) ∧
-        IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod_.regular B) ∧
+        IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod.regular B) ∧
         IsSumOf (fun l : Fin (28 + 1) => obj T hε hg l (by omega)) (M 6).X
           (fun l => if (l : ℕ) = 6 ∨ (l : ℕ) = 12 ∨ (l : ℕ) = 16 ∨ (l : ℕ) = 22 then 1 else 0) ∧
         IsModuleList K M fun c => c = 0 ∨ c = 6 :=

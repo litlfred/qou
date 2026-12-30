@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "heckenberger-kolb2003",
-  "type": "article",
+  "type": "article-journal",
   "title": "De Rham complex for quantized irreducible flag manifolds",
   "author": [
     {
@@ -16,11 +16,15 @@
   "issued": {
     "date-parts": [
       [
-        2003
+        2006
       ]
     ]
   },
-  "number": "arXiv:math/0307402",
   "URL": "https://arxiv.org/abs/math/0307402",
-  "note": "arXiv:math/0307402 (submitted 2003-07-31). Title and arXiv id verified from the arXiv listing 2026-12-10. UNVERIFIED: journal venue. Cited in rem:braiding-dirac-transcription."
+  "note": "arXiv:math/0307402 (submitted 2003-07-31); published in J. Algebra 305(2) (2006), 704-741, DOI 10.1016/j.jalgebra.2006.02.001 (verified 2026-12-30 against Crossref/publisher record). Cited in rem:braiding-dirac-transcription.",
+  "container-title": "Journal of Algebra",
+  "volume": "305",
+  "issue": "2",
+  "page": "704-741",
+  "DOI": "10.1016/j.jalgebra.2006.02.001"
 }

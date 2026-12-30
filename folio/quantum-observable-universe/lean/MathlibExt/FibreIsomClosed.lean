@@ -60,7 +60,7 @@ theorem exists_extend_point {R : Type*} [CommRing R] (hR : IsField R) (hr : HasR
   let I := Ideal.span {a | a ∈ D ∧ p a = 0}
   let π : L →ₐ[R] L ⧸ I := Ideal.Quotient.mkₐ R I
   let A := Algebra.adjoin R (π '' T)
-  haveI : Nontrivial (L ⧸ I) := Ideal.Quotient.nontrivial fun h => hI ((Ideal.eq_top_iff_one _).1 h)
+  haveI : Nontrivial (L ⧸ I) := Ideal.Quotient.nontrivial_iff.2 fun h => hI ((Ideal.eq_top_iff_one _).1 h)
   haveI : Algebra.FiniteType R A :=
     (Subalgebra.fg_iff_finiteType _).1 (Subalgebra.fg_def.2 ⟨_, hT.image _, rfl⟩)
   obtain ⟨g⟩ := exists_point hR hr (A := A)
@@ -218,7 +218,7 @@ theorem nonempty_algHom (hR : IsField R) (hr : HasRoots R) (hF : F.IsExact) (hG 
         rw [← Algebra.algebraMap_eq_smul_one]; exact congrArg Prod.fst hs
       have h3 : s = r := congrArg Prod.snd hs
       rw [← h3]
-      exact (smul_eq_zero.1 h2).resolve_right h01
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_right h01
     · rintro _ ⟨x, h, rfl⟩
       obtain ⟨s, rfl⟩ := Algebra.mem_bot.1 h
       refine ⟨𝟙_ C, good_unit, F.unit.symm.toLinearMap, G.unit s, ?_⟩

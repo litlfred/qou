@@ -2,6 +2,8 @@ import Leitner2005.Thesis.LazardCommutativity
 import Leitner2005.Thesis.DistIntegration
 import Mathlib.Algebra.CharP.Lemmas
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Lazard's theorem, and products of one-dimensional laws
 
@@ -60,7 +62,7 @@ lemma smul_pow_add {A : Type*} [CommRing A] [hp : Fact p.Prime] {e : A} (h1 : (p
     obtain ⟨n, hn⟩ : ∃ n, p = n + 1 := ⟨p - 1, (Nat.succ_pred_prime hp.out).symm⟩
     rw [hn, pow_succ', ← mul_assoc, ← mul_assoc, h2, zero_mul, zero_mul]
   rw [hr, hs]
-  linear_combination h3 + (r + s) * h1
+  linear_combination h3 + ((x + y) * (e * w) * r + x * y * s) * h1
 
 /-- The non-commutative law `X + Y + ε X Y^p`, for `p ε = 0` and `ε² = 0`. -/
 def twisted [hp : Fact p.Prime] (h1 : (p : R) * ε = 0) (h2 : ε * ε = 0) : FormalGroupLaw R Unit where

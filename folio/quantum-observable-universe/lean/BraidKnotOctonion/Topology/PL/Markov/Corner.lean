@@ -47,7 +47,7 @@ structure Corner (R : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))) (a b m d z : Fin
 /-- Four points close to a triangle span a tetrahedron close to it. -/
 lemma exists_thin {K : Set (Fin 3 → ℝ)} (hK : IsClosed K) (h : Disjoint (convexHull ℝ {m, b, d}) K) :
     ∃ η, 0 < η ∧ ∀ p q, dist p b < η → dist q b < η → ∀ w, Bary w → bc p q m d w ∉ K := by
-  have hT := (Set.toFinite {m, b, d}).isCompact_convexHull
+  have hT := (Set.toFinite {m, b, d}).isCompact_convexHull (𝕜 := ℝ)
   obtain ⟨δ, hδ, hs⟩ := hT.exists_thickening_subset_open hK.isOpen_compl
     (disjoint_left.1 h)
   refine ⟨δ / 2, by positivity, fun p q hp hq w hw => hs ?_⟩

@@ -1,4 +1,4 @@
-import MathlibExt.Rado.Punctured
+import QOU.Transcendental.MathlibExt.Rado.Punctured
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
 

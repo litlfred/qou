@@ -145,8 +145,8 @@ lemma exists_body [Nonempty ι] [DecidableEq ι] :
 omit [IsStrictOrderedRing 𝕜] in
 /-- A translation. -/
 lemma isPLHomeo_addRight (c : E) : IsPLHomeo 𝕜 (Equiv.addRight c) :=
-  ⟨by simpa using (IsPL.affine 𝕜 (AffineMap.id 𝕜 E + AffineMap.const 𝕜 E c)),
-    by simpa [sub_eq_add_neg] using (IsPL.affine 𝕜 (AffineMap.id 𝕜 E + AffineMap.const 𝕜 E (-c)))⟩
+  ⟨IsPL.affine 𝕜 (AffineMap.id 𝕜 E + AffineMap.const 𝕜 E c),
+    IsPL.affine 𝕜 (AffineMap.id 𝕜 E + AffineMap.const 𝕜 E (-c))⟩
 
 variable {b}
 
@@ -210,7 +210,7 @@ theorem isBallPair_of_coords {n : ℕ} {Z : Set E} (p : Option (Fin n) → E)
       (N⁻¹ • (p (some i) - p none))).toAffineMap + AffineMap.const 𝕜 _ (f₀ 0)
   have hf : ∀ x, f x = f₀ x := fun x => by
     simp only [f, f₀, μ, AffineMap.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
-      LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply, LinearMap.proj_apply,
+      LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.proj_apply,
       AffineMap.const_apply, Fintype.sum_option, Option.elim_none, Option.elim_some, Pi.zero_apply,
       Finset.sum_const_zero, sub_zero, zero_add, mul_one]
     have e : ∀ i : Fin n, (N⁻¹ * (x i + 1)) • p (some i) =
@@ -249,7 +249,7 @@ theorem isBallPair_of_coords {n : ℕ} {Z : Set E} (p : Option (Fin n) → E)
   have hsph : ∀ x, x ∈ stdSphere 𝕜 n ↔ (∀ j, 0 ≤ μ x j) ∧ ∃ j, μ x j = 0 := fun x => by
     have hform : ∀ j, stdForm 𝕜 n j x / 1 = 1 - N * μ x j := by
       rintro (_ | i)
-      · simp only [stdForm, μ, Option.elim_none, div_one, LinearMap.coeFn_sum, Finset.sum_apply,
+      · simp only [stdForm, μ, Option.elim_none, div_one, LinearMap.sum_apply,
           LinearMap.proj_apply]
         linear_combination (1 - ∑ i, x i) * hNi
       · simp only [stdForm, μ, Option.elim_some, div_one, LinearMap.neg_apply, LinearMap.proj_apply]

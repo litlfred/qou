@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Reverse
 import BraidKnotOctonion.Topology.PL.Braided
+import Mathlib.Algebra.NoZeroSMulDivisors.Pi
 
 set_option autoImplicit false
 

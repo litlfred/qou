@@ -24,6 +24,7 @@ namespace QOU.Eightfold.ButruilleNK.SU2
 open scoped ContDiff Topology
 open MathlibExt.DotCross
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem fderiv_coframe : fderiv ℝ coframe 0 = -crossL := by
   have h0 : (1 : ℝ) + dotL (0 : V3) 0 ≠ 0 := by simp
   have h1 : HasFDerivAt (fun u : V3 => 1 + dotL u u) (0 : V3 →L[ℝ] ℝ) 0 := by

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-loop-parameter-lift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:loop-parameter-lift",
+  "kind": "proposition",
+  "title": "Lifting a loop value to a parameter, and the branch points",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-trace",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/rem-q-generic-ground-ring"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-loop-parameter-lift"
+  ],
+  "tags": [
+    "aether-parameter",
+    "ground-ring",
+    "pre-transcription",
+    "branch-point"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2LoopParameterLift.loop_parameter_lift",
+  "text": "loop-parameter-lift.md",
+  "provenance": "authored"
+}

@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "rem:bsd-bring-h1-and-kummer-torsion-wall",
     "ident:bsd-fibre-rank-identification",
-    "quantum-observable-universe:def:categorical-mordell-weil",
+    "meqou-annexes:def:categorical-mordell-weil",
   ],
   cites: ["tate1974"],
   tags: [

@@ -90,7 +90,7 @@ theorem θval_flip (he : m % 2 = 0) (hι : ι ^ 2 = -1) (hz : (-q ^ 2) ^ (2 * m 
 
 /-- The twists are units. -/
 theorem isUnit_θval (hι : ι ^ 2 = -1) (hq : IsUnit q) (i : ℕ) : IsUnit (θval ι q i) :=
-  ((isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)).pow _).mul (hq.pow _)
+  ((IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)).pow _).mul (hq.pow _)
 
 /-- The power of `ι q` that decides the twist of `V_{2m}` is `1`. -/
 theorem top_pow (he : m % 2 = 0) (hι : ι ^ 2 = -1) (hz : (-q ^ 2) ^ (2 * m + 2) = -1) :
@@ -174,10 +174,10 @@ theorem modules_D (T : MarkovTower δ ε) (hε : δ * ε = 1) (hm : 2 ≤ m) (he
     (hδ : δ = q ^ 2 + Ring.inverse q ^ 2) (hι : ι ^ 2 = -1) (h0 : qint δ (2 * m + 2) = 0)
     (hz : (-q ^ 2) ^ (2 * m + 2) = -1) (hℓ : IsUnit (2 * (((2 * m : ℕ) : K) + 2))) :
     letI := braidedCategory (T := T) (hε := hε) hq hδ hι
-    ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin (m + 2) → Mod_ (TLMonObj T hε) B),
+    ∃ (B : TLMonObj T hε) (_ : MonObj B) (M : Fin (m + 2) → Mod (TLMonObj T hε) B),
       IsSumOf (fun l : Fin (2 * m + 1) => obj T hε hg l (by omega)) B
         (fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 2 * m then 1 else 0) ∧
-      IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod_.regular B) ∧
+      IsCommMonObj B ∧ Separable B ∧ Nonempty (M 0 ≅ Mod.regular B) ∧
       (∀ c : Fin (m + 2), (c : ℕ) < m → (c : ℕ) % 2 = 0 →
         IsSumOf (fun l : Fin (2 * m + 1) => obj T hε hg l (by omega)) (M c).X
           fun l => if (l : ℕ) = c ∨ (l : ℕ) + c = 2 * m then 1 else 0) ∧
@@ -220,8 +220,7 @@ theorem modules_D (T : MarkovTower δ ε) (hε : δ * ε = 1) (hm : 2 ≤ m) (he
     rcases h4 with h4 | h4
     · rw [h4]; exact Nat.zero_le _
     · rw [if_pos (by omega)]; exact hle c l
-  · dsimp only at hc hne ⊢
-    by_cases h : (c : ℕ) < m
+  · by_cases h : (c : ℕ) < m
     · rw [if_pos h]
       by_cases h' : i = c
       · rw [h']
@@ -236,13 +235,11 @@ theorem modules_D (T : MarkovTower δ ε) (hε : δ * ε = 1) (hm : 2 ≤ m) (he
         have := endD_end (not_lt.1 h) i
         omega
       rw [h']
-  · have hcm : (c : ℕ) < m := by have := c.2; dsimp only at hc; omega
+  · have hcm : (c : ℕ) < m := by have := c.2; omega
     refine ⟨2 * m, le_rfl, fun i _ => hle c i, c, by omega, 2 * m - c, by omega, ?_, ?_, ?_⟩
     · have := endD_arm hcm c
-      dsimp only
       omega
     · have := endD_arm hcm (2 * m - c)
-      dsimp only
       omega
     · rw [θval_flip he hι hz hcm.le, Odd.neg_one_pow (Nat.odd_iff.2 (by omega))]
       have := h2.mul (isUnit_θval hι hq c)

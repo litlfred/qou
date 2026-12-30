@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-chain-ring-open-problems",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chain-ring-open-problems",
+  "kind": "remark",
+  "title": "Open problems: molecular-scale $q$, Hückel's rule, heteroatoms",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-chain-ring-comparison",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-standard-model/blocks/def-threading-link"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-chain-ring-comparison",
+  "tags": [
+    "open-problems",
+    "aromaticity",
+    "huckel-rule",
+    "heteroatoms",
+    "substrate-parameter",
+    "alexander-polynomial"
+  ],
+  "text": "chain-ring-open-problems.md",
+  "provenance": "authored"
+}

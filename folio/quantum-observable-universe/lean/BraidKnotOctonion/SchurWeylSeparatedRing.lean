@@ -93,9 +93,6 @@ theorem wed_apply (h : QIntUnits q (m + 1)) (x : Hecke R (q : R) ((q⁻¹ : Rˣ)
     wed h x lam S T = rep h (partitionShape lam) x (Pi.single T 1) S := by
   show LinearMap.toMatrixAlgEquiv' (rep h (partitionShape lam) x) S T = _
   rw [LinearMap.toMatrixAlgEquiv'_apply]
-  have e : (fun U => if U = T then (1 : R) else 0) = Pi.single T 1 :=
-    funext fun U => (Pi.single_apply T 1 U).symm
-  rw [e]
 
 /-- The action of `H_{m+1}(q)` on `(R^d)^{⊗(m+1)}`. -/
 def act (d m : ℕ) (q : Rˣ) :
@@ -199,7 +196,7 @@ def colSum {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1)) : ℕ := �
 theorem colSum_lt {μ : YoungDiagram} (T S : SeminormalGeneral.SYT μ (m + 1)) (a : Fin m)
     (hS : S.1 = T.1 ∘ Equiv.swap a.castSucc a.succ)
     (hc : (T.1 a.succ).1.2 < (T.1 a.castSucc).1.2) : colSum T < colSum S := by
-  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   unfold colSum
   zify
   rw [← sub_pos, ← Finset.sum_sub_distrib,
@@ -274,7 +271,7 @@ theorem gen_single_self {μ : YoungDiagram} (T : SeminormalGeneral.SYT μ (m + 1
   unfold gen
   rw [Pi.single_eq_same, mul_one]
   split_ifs with hs
-  · rw [Pi.single_eq_of_ne, mul_zero, add_zero]
+  · refine (congrArg (fun y : R => _ + _ * y) (Pi.single_eq_of_ne ?_ _)).trans (by rw [mul_zero, add_zero])
     intro he
     have h1 := congrFun (congrArg Subtype.val he) i
     simp only [Function.comp_apply, Equiv.swap_apply_left] at h1
@@ -347,7 +344,8 @@ theorem block_eq_bot (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Partition (m 
           have hlt := colSum_lt T S a hS' (lt_of_le_of_ne hca hne)
           have := colSum_le S
           rw [ih _ (by omega) S (Nat.sub_add_cancel this), mul_zero]
-        · rw [Pi.single_eq_of_ne hST, mul_zero, zero_mul]
+        · refine (congrArg (fun y : R => _ * y * _) (Pi.single_eq_of_ne hST _)).trans ?_
+          rw [mul_zero, zero_mul]
       · rw [zero_mul]
     · simp
   rw [block, idem_eq_sum, map_sum, LinearMap.range_eq_bot]

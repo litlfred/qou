@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:proton-identity-second-mass-functional",
+  "kind": "proposition",
+  "title": "The proton identity is a second mass functional",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-standard-model/blocks/rem-calibration-inputs"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-proton-identity-second-mass-functional"
+  ],
+  "tags": [
+    "proton-mass",
+    "muon-mass",
+    "mass-tower"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional",
+  "text": "proton-identity-second-mass-functional.md",
+  "provenance": "authored"
+}

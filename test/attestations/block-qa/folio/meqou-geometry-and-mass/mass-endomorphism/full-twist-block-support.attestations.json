@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/full-twist-block-support",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/full-twist-block-support"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "65ad460e4451",
+          "ts": "c839a5ac4ee0",
+          "lean": "365da51491ed",
+          "lean_statement": "167d52367074"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-braid-pullback-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:41:51.251Z",
+        "reviewed_sha": "a2118e6345efed237d7a38c80c7746a0867a2bed",
+        "notes": "Two independent cold reviews (first failed: q hypothesis stated as non-zero-divisor, false no-division sentence, missing semisimplicity step; all fixed, Lean hypotheses hgen/hne now derived from hd). Second review pass: statement matches fullTwist_fixed_iff (Nontrivial R, Hoefsmit hd) and twoStrand_fixed_eq_zero; combinatorics re-checked by script (first kappa=0 non-self-conjugate at n=15; n=20 examples; size-2 kappa=+-1). Axioms propext/choice/Quot.sound (twoStrand: propext only). No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "65ad460e4451",
+          "ts": "21699de879e0",
+          "lean": "932f1ca90e9b",
+          "lean_statement": "4cc55d161f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-equiv-reviewer-d1778431",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
+        "evidence": "Taking only {R : Type*} [CommRing R] as its ambient hypothesis, QOU.BraidKnot.FullTwistBlockSupport.fullTwist_block_support_complete proves both parts of full-twist-block-support.md sorry-free without hypothesis leakage: (1) under scoped [Nontrivial R], (q : Rˣ), and Hoefsmit unit witnesses hd, fullTwistBlocks sh n q hd Φ = Φ ↔ ∀ i, kappa (sh i) ≠ 0 → Φ i = 0 (fullTwist_fixed_iff); and (2) over any [CommRing R] and R-algebra A with zero Hoefsmit assumptions, σ * σ = h • σ + 1 → (∀ x : A, h • x = 0 → x = 0) → σ * σ * Φ₂ = Φ₂ → Φ₂ = 0 (twoStrand_fixed_eq_zero).",
+        "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
+      }
+    ]
+  }
+}

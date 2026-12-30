@@ -41,12 +41,12 @@ theorem powLine_eq_arc {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 
     obtain ⟨u, v⟩ := hz
     constructor <;> rw [hQ] <;> nlinarith
   have an : AnalyticOnNhd ℂ (fun z => powLine A D (-(3 / 4 * b.re)) b z + 2 * Real.pi * coef2 (powNumer A D b z)) S :=
-    fun z hz => (AnalyticAt.comp' (g := fun p : ℂ × ℂ => powLine A D (-(3 / 4 * b.re)) p.2 p.1) (f := fun z => (z, b))
+    fun z hz => (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => powLine A D (-(3 / 4 * b.re)) p.2 p.1) (f := fun z => (z, b))
       (powLine_analyticAt r (goodLine_left r (by linarith) (by linarith) (by linarith)) (inS z hz))
       (analyticAt_id.prod analyticAt_const)).fun_add (analyticAt_const.fun_mul
         (coef2_param (F := fun z s => powNumer A D b z s) (by
           have R : AnalyticAt ℂ (fun p : ℂ × ℂ => regExtension b p.2) (z, 0) :=
-            AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun p : ℂ × ℂ => (b, p.2))
+            AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun p : ℂ × ℂ => (b, p.2))
               (regExtension_analyticAt r (by simpa using r) (by simpa [hbi] using r)) (analyticAt_const.prod analyticAt_snd)
           unfold powNumer
           exact ((R.fun_pow _).fun_mul (AnalyticAt.cexp' (analyticAt_const.fun_mul (analyticAt_const.fun_mul

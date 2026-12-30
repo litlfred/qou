@@ -1,0 +1,95 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T14:01:14.589372+00:00",
+  "commitSha": "23804c824889b987631d31c91ff918bc05dacee8",
+  "assertions": [
+    {
+      "name": "disjoint_link_schatten_crosses_t_phys_through_eta_0p20_on_4to4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "t_*^Sch(eta=0)=0.56461095 (6.16x t_phys), t_*^Sch(eta=0.10)=0.30005741 (3.27x t_phys), t_*^Sch(eta=0.20)=0.14800937 > t_phys=0.091701237 (crosses through eta_max=0.261352)"
+    },
+    {
+      "name": "antiperiodic_r4_resolvent_norm_beats_r_inf_squared_by_over_157x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "R_4=0.48299789 vs R_inf=6.0586962 ((R_inf/R_4)^2=157.35041x)"
+    },
+    {
+      "name": "unconditional_all_field_window_beats_pr21784_by_over_170000x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "t_*^uncond(4^4, eta=0.49)=0.0081366599 (173882.01x sharper than PR #21784, 11.2701x below t_phys)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 27,
+  "computation": "alpha-em-cyclic-wick-schatten-and-gaussian-tail-probe",
+  "scriptFile": "alpha_em_cyclic_wick_schatten_and_gaussian_tail_probe.py",
+  "scriptHash": "7cfa9f27b81e",
+  "scriptCommitSha": "23804c824889b987631d31c91ff918bc05dacee8",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_cyclic_wick_schatten_and_gaussian_tail_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_cyclic_wick_schatten_and_gaussian_tail_probe.py"
+  },
+  "description": "Disjoint-Link Cyclic Schatten Crossing of t_phys (6.16x at eta=0, 3.27x at eta=0.10, 1.61x at eta=0.20) & Unconditional All-Field Gaussian Tail Window (173,882x Sharper)",
+  "auditOnly": "docs/audits/2026-12-30-alpha-cyclic-wick-schatten-and-gaussian-tail.md",
+  "data": {
+    "q0Comparison": {
+      "t_star_Schatten_eta_0p20_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.1480093763052022947362145871726624466075332974843837",
+          "proton": "0.1480093737110388111276983347858775008510715836292202"
+        },
+        "q0AnchorReason": "Disjoint-link perturbative Schatten threshold at eta=0.20 on 4^4 AP (> t_phys)"
+      },
+      "t_star_unconditional_all_field_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.008136660175440950689544974857422748547160269471661390",
+          "proton": "0.008136659863003658481081986032762953047282984804114032"
+        },
+        "q0AnchorReason": "Unconditional all-field weak+large-field Gaussian tail threshold on 4^4 AP"
+      }
+    },
+    "crossingAndTailBenchmarks": {
+      "t_phys_4pi_alpha_CODATA22": "0.09170123682703297573264479816314457824992458548985929",
+      "R4_antiperiodic_proton": "0.4829978949589045025623590152740729029103217634218687",
+      "R_inf_proton": "6.058696201277861322214628717050142283456742675112824",
+      "R_inf_over_R4_sq_proton": "157.3504092604913852891029117920347156041639235590196",
+      "t_sup_old_PR21784_proton": "0.00000004679414356855947770679410658848015613477760340867767",
+      "t_sch_eta0_4to4_proton": "0.5646109531823685116870816604075527223627913804215248",
+      "t_sch_eta0p10_4to4_proton": "0.3000574095701911042194943646886502263252042140025956",
+      "t_sch_eta0p20_4to4_proton": "0.1480093737110388111276983347858775008510715836292202",
+      "eta_max_crossing_t_phys_4to4_proton": "0.2613517911399528679744356962520090289938558798221430",
+      "t_uncond_all_field_4to4_proton": "0.008136659863003658481081986032762953047282984804114032",
+      "uncond_gain_vs_PR21784_proton": "173882.0126301146747681181024699587779803717572681727",
+      "t_phys_over_t_uncond_proton": "11.27013275361142427113082822163009848711570340290899"
+    }
+  }
+}

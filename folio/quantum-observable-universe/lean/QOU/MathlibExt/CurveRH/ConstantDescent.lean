@@ -189,7 +189,7 @@ theorem pointCount_scale {P P' : Type*} {deg : P → ℕ} {deg' : P' → ℕ} (e
     rw [Nat.mem_divisors] at hd
     rw [Finset.mem_coe, Nat.mem_divisors]
     exact ⟨Nat.dvd_of_mul_dvd_mul_left hc hd.1, hs.ne'⟩
-  · dsimp only; rw [hcard, mul_assoc]
+  · (try dsimp only); rw [hcard, mul_assoc]
 
 /-- `N_{c s}(F / k) = c N_s(F / K)`, `c = [K : k]`. -/
 theorem placeCount_mul_finrank (hX : algebraMap K[X] F X = algebraMap k[X] F X) (s : ℕ) :

@@ -1,0 +1,7 @@
+The **:defterm[categorical Fourier transform]{#categorical-fourier}** is the linear map
+
+$$
+  \mathcal{F}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, \xi \mapsto \mathcal{F}[f](\xi) \in \mathrm{End}(\emptystrand) \,\bigr\}, \qquad \mathcal{F}[f](\xi) \;=\; \operatorname{tr}\bigl(\exp_q(i\xi\cdot) \cdot f\bigr),
+$$
+
+given by the pairing against the grouplike [$q$-exponential](#def:q-exponential) $\exp_q(i\xi\cdot)$, with $\operatorname{tr}$ the [categorical trace](#def:categorical-trace) assuming the ground ring contains a square root $i$ of $-1$. The spectral variable $\xi$ is formal, and $\mathcal{F}[f]$ is a power series in it. As for the :refterm[categorical Laplace transform]{#categorical-laplace}, each coefficient is a scalar in $\mathrm{End}(\emptystrand)$. Like $\mathcal{L}$ it depends on $f$ only through the moments, and on [sequences of moments](#prop:categorical-laplace-dual) it turns the dual product $\ast_q$ into the pointwise product.

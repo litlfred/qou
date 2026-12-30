@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cms2022-wr-heavy-neutrino",
+  "type": "article-journal",
+  "title": "Search for a right-handed W boson and a heavy neutrino in proton-proton collisions at $\\sqrt{s} = 13$ TeV",
+  "author": [
+    {
+      "family": "CMS Collaboration"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "volume": "2022",
+  "issue": "4",
+  "page": "47",
+  "DOI": "10.1007/JHEP04(2022)047",
+  "note": "arXiv:2112.03949 [hep-ex]"
+}

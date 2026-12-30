@@ -993,7 +993,7 @@ def main() -> int:
         "in favour of `ppn`), which is itself part of the finding.")
     w.add_data("references", {
         "prop:ground-state-ordering":
-            "folio/quantum-observable-universe/mass-theory/"
+            "folio/meqou-standard-model/mass-theory/"
             "ground-state-ordering.md",
         "predecessor_audit":
             "docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md",

@@ -1,0 +1,10 @@
+The [mass tower](#ident:mass-endomorphism-tower), [read on the letters of a braid word](#rem:phi-q-tower-algebraic-stratification), attaches to one letter the term $-\mathrm{Li}_2^q(-x)$ and to a pair of letters the term $-z^2\, \mathrm{Li}_2^q(-x)$. Here $x \ge 0$ is a norm, $z = q^3/(q^2+1)$ is the Markov parameter, and $\mathrm{Li}_2^q(x) = \sum_{m \ge 1} x^m / (m\, [m]_q)$ is the [symmetric $q$-dilogarithm](#meqou-geometry-and-mass:def:quantum-dilogarithm-disambiguation). For a set $S$ of letters let $L_S$ be the closure of the word that is left when the letters outside $S$ are smoothed, that is, deleted. This proposition shows that for $0 < x < \max(q, q^{-1})$ such a term is not a multiple of the volume of $L_S$.
+
+**Statement.**
+
+1. *Let $\beta$ be a product of powers $\sigma_i^{k_i}$ with $k_i \in \mathbb{Z}$, in any order, with at most one factor for each $i$. Then the closure $\overline{\beta}$ has [simplicial volume](#meqou-geometry-and-mass:thm:closed-braid-simplicial-volume) $0$, so $\operatorname{Vol}(\overline{\beta}) = 0$.*
+2. *In particular $\operatorname{Vol}(L_S) = 0$ for every braid word and every set $S$ of at most two of its letters. The same holds for a set $S$ of any size if all its letters are $\sigma_i^{\pm 1}$ with the same $i$.*
+3. *Let $q > 0$ be real and $0 < x < \max(q, q^{-1})$. Then the series $\mathrm{Li}_2^q(-x)$ converges absolutely, and $-\mathrm{Li}_2^q(-x) > 0$.*
+4. *So for $x$ as in 3 and every real $c \ne 0$, no real number $\rho$ satisfies $-c\, \mathrm{Li}_2^q(-x) = \rho \cdot \operatorname{Vol}(L_S)$ with $|S| \le 2$. In the tower $c = 1$ for one letter and $c = z^2 > 0$ for two.*
+
+The bound on the letters is needed in 2. The word $(\sigma_1 \sigma_2^{-1})^3$ has six letters, and its closure, the Borromean rings, has [volume $8G$](#meqou-geometry-and-mass:thm:closed-braid-simplicial-volume). The terms for one and for two letters do not see such links. For generators in place of letters only the terms of a single generator are covered: the [$\Phi_q$-piece](#meqou-geometry-and-mass:def:phi-q-piece) of two generators keeps all their letters, and can be the Borromean rings.

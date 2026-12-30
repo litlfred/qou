@@ -50,7 +50,7 @@ theorem levelRed [CompleteSpace R] {q : Rˣ} (hq : ‖(↑q⁻¹ : R)‖ < 1) (h
         ((q ^ (m - D) : Rˣ) : R) * blockMul (X (m - D)) a i j - blockMul a (X m) i j = w m i j :=
             fun m hm i j => by
       have h := congrArg (fun x => blockMul x a) (hXe m hm)
-      simp only at h
+      beta_reduce at h
       rw [blockMul_assoc, h2, mul_blockOne] at h
       rw [← h]
       have e : ∀ x y : ι → ι → R, blockMul (x - y) a i j = blockMul x a i j - blockMul y a i j :=
@@ -104,7 +104,7 @@ theorem levelRed [CompleteSpace R] {q : Rˣ} (hq : ‖(↑q⁻¹ : R)‖ < 1) (h
         by_cases c : μ j - μ i = D
         · have h3 := congrArg (fun f : convLaurent R => (f : HahnSeries ℤ R).coeff (m + μ i))
             (h i j c)
-          simp only at h3
+          beta_reduce at h3
           rw [AddSubgroupClass.coe_sub, Subring.coe_neg, coeff_sub, coeff_neg,
               coeff_shift_mul q ha _ _ _ _ c, coeff_diag_mul,
             hV i j (m + μ i) (by omega), neg_zero, sub_eq_zero] at h3

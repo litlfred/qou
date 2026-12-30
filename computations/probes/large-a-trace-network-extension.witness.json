@@ -138,5 +138,6 @@
    "tr_markov_d": "-0.00000111369018222330944886508394912425428840338079162183931220578",
    "elapsed_sec": 451.9
   }
- ]
+ ],
+ "scriptFile": "large_a_trace_structure_probe.py"
 }

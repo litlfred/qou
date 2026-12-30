@@ -6,27 +6,27 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Organic Chemistry from Hopf Chains"
 msgstr "Органическая химия из цепочек Хопфа"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Covalent bonding as shared sub-Hopf links"
 msgstr "Ковалентная связь как общие подзацепления Хопфа"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Molecular Hopf chains and rings"
 msgstr "Молекулярные цепочки и кольца Хопфа"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
 msgstr "Линейный $\\mathrm{C}_6$, бензол и барьер циклизации"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Organic chain taxonomy and the four-strand confinement toolbox"
 msgstr "Таксономия органических цепей и четырёхнитевой инструментарий конфайнмента"

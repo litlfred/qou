@@ -923,48 +923,48 @@
    "type": 23,
    "literal": 3
   },
-  "lean/MathlibExt/Electrical/BorderedInverse.lean": {
+  "lean/ElectricalNetworks/BorderedInverse.lean": {
    "type": 46
   },
-  "lean/MathlibExt/Electrical/BraidMoveSpectrum.lean": {
+  "lean/ElectricalNetworks/BraidMoveSpectrum.lean": {
    "type": 18
   },
   "lean/MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean": {
    "type": 51,
    "literal": 1
   },
-  "lean/MathlibExt/Electrical/CellDiracBridge.lean": {
+  "lean/ElectricalNetworks/CellDiracBridge.lean": {
    "type": 85
   },
-  "lean/MathlibExt/Electrical/CellDiracDuality.lean": {
+  "lean/ElectricalNetworks/CellDiracDuality.lean": {
    "type": 29,
    "literal": 3
   },
   "lean/MathlibExt/Electrical/ConstructiveStrataClassification.lean": {
    "type": 19
   },
-  "lean/MathlibExt/Electrical/KronGroebnerElimination.lean": {
+  "lean/ElectricalNetworks/KronGroebnerElimination.lean": {
    "type": 9
   },
-  "lean/MathlibExt/Electrical/MovedPoles.lean": {
+  "lean/ElectricalNetworks/MovedPoles.lean": {
    "type": 28,
    "literal": 4
   },
-  "lean/MathlibExt/Electrical/NonabelianKron.lean": {
+  "lean/ElectricalNetworks/NonabelianKron.lean": {
    "type": 2,
    "literal": 6
   },
-  "lean/MathlibExt/Electrical/RingFoster.lean": {
+  "lean/ElectricalNetworks/RingFoster.lean": {
    "type": 4
   },
-  "lean/MathlibExt/Electrical/StarTriangleDuality.lean": {
+  "lean/ElectricalNetworks/StarTriangleDuality.lean": {
    "type": 3,
    "literal": 1
   },
   "lean/MathlibExt/Electrical/TetFlipWindow.lean": {
    "type": 8
   },
-  "lean/MathlibExt/Electrical/WeightedK4Spectrum.lean": {
+  "lean/ElectricalNetworks/WeightedK4Spectrum.lean": {
    "type": 14,
    "literal": 2
   },
@@ -3383,7 +3383,7 @@
   "knots-particles-confinement/qem-cartan-line-projection.lean": {
    "type": 6
   },
-  "quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.lean": {
+  "mechanics-of-the-aether/reeb-hodge-continuum-maxwell-limit.lean": {
    "type": 2
   },
   "quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.lean": {

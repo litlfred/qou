@@ -7,8 +7,8 @@ export default remark({
   interprets: "prop:cyclotomic-l-value-decomposition",
   uses: [
     "prop:cyclotomic-l-value-decomposition",
-    "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality",
-    "quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths",
+    "meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality",
+    "meqou-standard-model:conj:cyclotomic-dimension-synthesis-all-depths",
   ],
   cites: ["bloch2000", "zagier1986"],
   tags: [

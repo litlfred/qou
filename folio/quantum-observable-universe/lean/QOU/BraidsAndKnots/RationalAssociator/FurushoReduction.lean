@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.RationalAssociator.AssociatorRealign
 
+
 /-!
 # Pentagon implies hexagon: the reduction to the Lie-algebra statement
 
@@ -141,7 +142,7 @@ theorem pentagon_trunc (hMN : M ≤ N)
     (hp : Pentagon Φ (t N 0) (t N 1) (t N 3) (t N 4) (t N 5)) :
     Pentagon Φ (t M 0) (t M 1) (t M 3) (t M 4) (t M 5) := by
   have := congrArg (truncU4 hMN) hp
-  simpa only [map_mul, map_eval, map_add, truncU4_t] using this
+  simpa only [Pentagon, map_mul, map_eval, map_add, truncU4_t] using this
 
 /-- Associators descend along truncation. -/
 theorem AssocU4.trunc (hMN : M ≤ N) (h : AssocU4 N E Φ) : AssocU4 M E Φ where

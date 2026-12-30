@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/Realisation/PolynomialCutRealisation.lean",
+  "verdicts": {
+    "exists_rat_near": {
+      "hash": "79bd2c38ade9",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `exists_rat_near` (Mathlib/Algebra/Order/Archimedean/Basic.lean:492); the statements differ: local `theorem exists_rat_near {a b : ℚ} {x η : ℝ} (ha : (a : ℝ) ≤ x) (hb : x ≤ b) (hη : 0 < η) : ∃ y : ℚ, a ≤ y ∧ y ≤ b ∧ |(y `. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

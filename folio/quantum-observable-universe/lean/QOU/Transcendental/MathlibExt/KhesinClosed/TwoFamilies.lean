@@ -106,7 +106,7 @@ theorem link_families (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) 
   choose σ hσ using h3
   filter_upwards [hy σ hσ fun s hs => hym s hs 0 ⟨le_rfl, zero_le_one⟩] with x hx n hn
   exact (hx n hn).trans (Finset.single_le_sum (f := fun σ => F σ p q (x, y))
-    (fun _ _ => zero_le _) (Finset.mem_univ σ))
+    (fun _ _ => zero_le) (Finset.mem_univ σ))
 
 end
 

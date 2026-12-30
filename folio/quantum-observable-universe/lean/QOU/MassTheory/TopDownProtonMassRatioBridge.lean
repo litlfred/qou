@@ -653,7 +653,7 @@ theorem frobenius_invariants_borromean_muon_electron {q qi : R} (hq : q * qi = 1
   have hq3 := (qDim_identities hq).2.1
   simp only [frobPair_eq, wordV1_eq, wordV2_eq, wordV3_eq, wordBe, tauCan, cFrob, b5]
   rw [hq3]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> dsimp only <;> ring
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (try dsimp only) <;> ring
 
 /-- **Exact Frobenius–Markov Defect Bridge (`markov_minus_frob_cleared`):**
 Cleared of `[2]_q²`, the convention-D Markov trace numerator `trM_num = [2]_q² - h⁴ [3]_q`

@@ -54,7 +54,7 @@ theorem pow_state_neg_eq {A D : ℕ} (hAD : A + D = 3) (hA : 1 ≤ A) (hD : 1 �
     ring_nf
   have dK : ∀ w : ℂ, 0 < w.re ∨ 0 < w.im → DifferentiableAt ℂ (powKernel A D b 0) w := by
     intro w hw
-    refine (AnalyticAt.comp' (g := fun p : ℂ × ℂ × ℂ => powKernel A D p.2.1 p.1 p.2.2)
+    refine (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ × ℂ => powKernel A D p.2.1 p.1 p.2.2)
       (f := fun w : ℂ => (0, (b : ℂ), w)) (powKernel_analyticAt hbc fun m n e => ?_)
       (analyticAt_const.prod (analyticAt_const.prod analyticAt_id))).differentiableAt
     have e2 : w * (b : ℂ) = ((-(m + n * (b * b)) : ℝ) : ℂ) := by rw [e]; push_cast; ring
@@ -75,7 +75,7 @@ theorem pow_state_neg_eq {A D : ℕ} (hAD : A + D = 3) (hA : 1 ≤ A) (hD : 1 �
     (C := 8 * K * Real.exp (4 * Real.pi * ((A + D) * g) * v))
     (A := 2 * Real.pi * (D * g)) (B := 2 * Real.pi * (A * (g + b⁻¹))) (B' := 2 * Real.pi * (A * g))
     (δ := 2 * Real.pi * g) (by linarith) (by positivity) (by positivity) (by positivity) (by positivity)
-    (fun z => AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z / (2 * Real.pi * I), (b : ℂ)))
+    (fun z => AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z / (2 * Real.pi * I), (b : ℂ)))
       (hG.ana _ _ hbc hbn) ((analyticAt_id.div analyticAt_const c2).prod analyticAt_const))
     (fun z hz => ?_) ?_ (fun s s1 s2 s3 => (dK s (Or.inr (by linarith))))
     (fun s s1 s2 s3 => (up s s1 s2 (hv.trans s3)).trans ?_)
@@ -88,7 +88,6 @@ theorem pow_state_neg_eq {A D : ℕ} (hAD : A + D = 3) (hA : 1 ≤ A) (hD : 1 �
         div_lt_iff₀ (by positivity)]
       linarith
     have z2 := abs_lt.1 z1
-    simp only
     rw [isPower_eq hG hbc hbn h0 (by
       rw [InStrip, Q, ← hg]; exact ⟨by linarith [mu A A1], by linarith [mu D D1]⟩), powLine]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)

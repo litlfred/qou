@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-qou-axioms-notes",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qou-axioms-notes",
+  "kind": "remark",
+  "title": "Reading the axioms",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/prop-weight-model",
+    "papers/meqou-foundations/blocks/thm-comodule-universe"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/zhang1998",
+    "references/walton-wang2016",
+    "references/bichon2003",
+    "references/noether1918",
+    "references/noether1921"
+  ],
+  "tags": [
+    "quantum",
+    "observable",
+    "category-theory"
+  ],
+  "text": "qou-axioms-notes.md",
+  "provenance": "authored"
+}

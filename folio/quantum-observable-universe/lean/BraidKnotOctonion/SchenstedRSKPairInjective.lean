@@ -1,6 +1,9 @@
 import BraidKnotOctonion.SchenstedRSKPairSurjective
 import MathlibExt.SchenstedRSKInjective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Mathlib.SchenstedRSKPairInjective — `rskPair` is injective
 
@@ -93,7 +96,8 @@ theorem rskPair_injective {n : ℕ} : Function.Injective (rskPair (n := n)) := b
     · rw [shiftT_shape, shiftT_shape, insertWordRec_shape_eq_P, insertWordRec_shape_eq_P, hshape]
     · have h2 := congrArg (fun X : Σ μ : YoungDiagram, QOU.Mathlib.StandardYoungTableau μ ×
         QOU.Mathlib.StandardYoungTableau μ => X.2.2.entry i j) heq
-      simpa only [rskPair, rskPairWord, entry_cast] using h2
+      simp only [rskPair, rskPairWord, entry_cast] at h2
+      exact h2
   have hrec : insertWordRec (wordOfPerm σ) = insertWordRec (wordOfPerm τ) := by
     refine Prod.ext_iff.mpr ⟨?_, shiftT_injective hQs⟩
     rw [insertWordRec_fst, insertWordRec_fst, hP]

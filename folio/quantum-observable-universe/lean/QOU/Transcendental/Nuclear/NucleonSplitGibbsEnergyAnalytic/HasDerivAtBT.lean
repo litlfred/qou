@@ -16,9 +16,8 @@ namespace QOU.QBeta.NucleonSplitGibbsEnergy
 open Real
 
 theorem hasDerivAt_bT (q : ℝ) : HasDerivAt (fun x => x * (x - 1)) (2 * q - 1) q := by
-  have := (hasDerivAt_id q).mul ((hasDerivAt_id q).sub_const 1)
-  convert this using 1
-  simp only [id]
+  have := (hasDerivAt_id q).fun_mul ((hasDerivAt_id q).sub_const 1)
+  convert this using 1 <;> simp only [id]
   ring
 
 end QOU.QBeta.NucleonSplitGibbsEnergy

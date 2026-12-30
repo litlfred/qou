@@ -648,7 +648,7 @@ theorem pow_mul_bond_prod_conventionD {q z : K} (hD : (q ^ 2 + 1) * z = q ^ 3) :
         (bonds.map fun b => b.1 * q ^ 3 + b.2 * (q ^ 2 + 1)).prod
   | [] => by simp
   | (c, d) :: rest => by
-    dsimp only [List.length_cons, List.map_cons, List.prod_cons]
+    simp only [List.length_cons, List.map_cons, List.prod_cons]
     rw [pow_succ (q ^ 2 + 1) rest.length]
     have h1 : (q ^ 2 + 1) * (c * z + d) = c * q ^ 3 + d * (q ^ 2 + 1) := by
       linear_combination c * hD

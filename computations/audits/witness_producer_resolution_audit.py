@@ -74,6 +74,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+_SUBSTRATE_PY = ROOT / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
 sys.path.insert(0, str(ROOT / "computations"))
 
 # Candidate keys, union of every spelling any detector in this repo has used
@@ -82,51 +85,60 @@ sys.path.insert(0, str(ROOT / "computations"))
 CANDIDATE_KEYS = (
     "scriptFile", "script", "scriptPath", "scriptName",
     "computation", "producer", "source", "generated_by", "source_script",
+    "command",
 )
 
-_PY = re.compile(r"[\w./-]+\.py")
+_PRODUCER_PATH = re.compile(r"[\w./-]+\.(?:py|sage|rs|c|lean)\b")
+_INDEX_GLOBS = ("*.py", "*.sage", "*.rs", "*.c", "*.lean")
 
 
 def candidate_values(d: dict) -> dict:
-    """Every candidate field's value, top-level or nested under `witness`."""
+    """Every candidate field's value, top-level or nested under `witness` or `provenance`."""
     out = {}
     for k in CANDIDATE_KEYS:
         v = d.get(k)
         if v in (None, "", {}, []) and isinstance(d.get("witness"), dict):
             v = d["witness"].get(k)
+        if v in (None, "", {}, []) and isinstance(d.get("provenance"), dict):
+            v = d["provenance"].get(k)
         if v not in (None, "", {}, []):
             out[k] = v
     return out
 
 
 def py_names(value) -> list[str]:
-    """Every `.py` path mentioned in a field value, whatever its shape."""
+    """Every producer source path (`.py`, `.sage`, `.rs`, `.c`, `.lean`) mentioned in a field value."""
     text = value if isinstance(value, str) else json.dumps(value)
-    return _PY.findall(text)
+    return _PRODUCER_PATH.findall(text)
 
 
 def build_index(root: Path) -> tuple[set[str], set[str]]:
-    """(relative posix paths, bare basenames) of every .py in the tree."""
+    """(relative posix paths, bare basenames) of every indexed producer source file in the tree."""
     paths, names = set(), set()
-    for p in root.rglob("*.py"):
-        if any(part in (".git", ".claude", "node_modules", ".lake") for part in p.parts):
-            continue
-        paths.add(p.relative_to(root).as_posix())
-        names.add(p.name)
+    for pat in _INDEX_GLOBS:
+        for p in root.rglob(pat):
+            if any(part in (".git", ".claude", "node_modules", ".lake", "target") for part in p.parts):
+                continue
+            paths.add(p.relative_to(root).as_posix())
+            names.add(p.name)
     return paths, names
 
 
 def resolve(cand: str, paths: set[str], names: set[str]) -> bool:
     c = cand.lstrip("./")
+    if c.startswith("content/"):
+        folio_c = "folio/" + c[len("content/"):]
+        if folio_c in paths:
+            return True
     return c in paths or Path(c).name in names
 
 
 _WRITE = re.compile(r"WitnessBuilder|json\.dump|write_text|\.save\(|write_witness"
                     r"|atomic_write_json|open\([^)]*[\"']w[\"']")
-# Producers that are not Python. Measured 2026-12-19 (qou-cdvx): two Sage
-# scripts and one Rust example write live witnesses, and a .py-only index
-# reported all three as ORPHAN.
-_OTHER_LANGS = ("*.sage", "*.rs")
+# Producers that are not Python. Measured 2026-12-19 (qou-cdvx) & 2026-12-30 (qou-agvb):
+# Sage scripts, Rust binaries, and C scanners write live witnesses, and a .py-only index
+# reported them as ORPHAN.
+_OTHER_LANGS = ("*.sage", "*.rs", "*.c")
 # A Rust/other producer that prints its witness names its id in the
 # `computation` field of the JSON it emits (escaped inside a format string).
 _EMITS_ID = re.compile(r'computation\\?"\s*:\s*\\?"([\w.-]+)')
@@ -294,6 +306,22 @@ def selftest(root: Path) -> int:
     v, _ = classify({"witness": {"scriptFile": "witness_provenance_audit.py"}},
                     paths, names)
     chk("nested witness.scriptFile is read", v == "RESOLVED")
+    # nested provenance.producer is read (42 live witnesses use provenance.producer, qou-agvb)
+    v, _ = classify({"provenance": {"producer": "computations/witness_provenance_audit.py"}},
+                    paths, names)
+    chk("nested provenance.producer is read", v == "RESOLVED")
+    # Lean 4 producer under provenance.producer (even across legacy content/ -> folio/ move)
+    v, _ = classify(
+        {"provenance": {"producer": "content/quantum-observable-universe/lean/QOU/ParticleInteractions/WeakIsospinT3Grading.lean"}},
+        paths, names,
+    )
+    chk("a Lean producer under provenance.producer resolves", v == "RESOLVED")
+    # C producer cited in command resolves
+    v, _ = classify(
+        {"command": "cc -O2 -o /tmp/s1scan computations/cyclotomic_boundary_s1_scan.c"},
+        paths, names,
+    )
+    chk("a C producer cited in command resolves", v == "RESOLVED")
     # non-Python and atomic_write_json producers are found (qou-cdvx)
     producers, _ = index_scripts(root)
     chk("a Sage producer is found",
@@ -399,7 +427,7 @@ def main() -> int:
         "decides_by": "value (a .py path that resolves in the tree)",
         "not_by": "key presence",
         "candidate_keys": list(CANDIDATE_KEYS),
-        "reads_nested": "witness.<key> as well as top-level",
+        "reads_nested": "witness.<key> and provenance.<key> as well as top-level",
         "resolution": "exact repo-relative path OR bare basename match",
     })
     w.add_assertion("scan_non_empty", total > 0, True)

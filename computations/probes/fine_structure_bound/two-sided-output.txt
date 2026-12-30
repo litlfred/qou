@@ -1,0 +1,23 @@
+delta 4.2: coefficients in 209s
+delta 4.2 one plaquette t=0.01 lo_R 0.013324  lo_r 0.0133241  P 0.0133206  X_nu 0.0133259  X 0.0134077  tail 0.00014  ok=True
+delta 4.2 one plaquette t=0.1  lo_R 0.012601  lo_r 0.012602  P 0.0125998  X_nu 0.0126181  X 0.0134077  tail 0.00014  ok=True
+delta 4.2 one plaquette t=0.5  lo_R 0.00992577  lo_r 0.00992844  P 0.00992825  X_nu 0.00998063  X 0.0134077  tail 0.00014  ok=True
+delta 4.2 one plaquette t=1.0  lo_R 0.00747368  lo_r 0.00747654  P 0.00747669  X_nu 0.00754351  X 0.0134077  tail 0.00014  ok=True
+delta 4.2 one plaquette t=2.0  lo_R 0.00434876  lo_r 0.0043517  P 0.00435213  X_nu 0.00442203  X 0.0134077  tail 0.00014  ok=True
+delta 4.2 uniform       t=0.01 lo_R 0.015235  lo_r 0.0152367  P 0.0152322  X_nu 0.015239  X 0.0153438  tail 0.00016  ok=True
+delta 4.2 uniform       t=0.1  lo_R 0.0143009  lo_r 0.0143161  P 0.0143132  X_nu 0.0143366  X 0.0153438  tail 0.00016  ok=True
+delta 4.2 uniform       t=0.5  lo_R 0.0109511  lo_r 0.0110007  P 0.0110003  X_nu 0.0110644  X 0.0153438  tail 0.00016  ok=True
+delta 4.2 uniform       t=1.0  lo_R 0.00802552  lo_r 0.00808992  P 0.00808996  X_nu 0.0081683  X 0.0153438  tail 0.00016  ok=True
+delta 4.2 uniform       t=2.0  lo_R 0.00449262  lo_r 0.00456248  P 0.00456293  X_nu 0.00464028  X 0.0153438  tail 0.00016  ok=True
+delta 5.0: coefficients in 263s
+delta 5.0 one plaquette t=0.01 lo_R 0.00511255  lo_r 0.00511256  P 0.00511236  X_nu 0.00511282  X 0.00514167  tail 2.0e-5  ok=True
+delta 5.0 one plaquette t=0.1  lo_R 0.00485892  lo_r 0.00485901  P 0.00485888  X_nu 0.00486139  X 0.00514167  tail 2.0e-5  ok=True
+delta 5.0 one plaquette t=0.5  lo_R 0.00389259  lo_r 0.00389285  P 0.00389284  X_nu 0.0039008  X 0.00514167  tail 2.0e-5  ok=True
+delta 5.0 one plaquette t=1.0  lo_R 0.00297199  lo_r 0.00297226  P 0.00297227  X_nu 0.00298273  X 0.00514167  tail 2.0e-5  ok=True
+delta 5.0 one plaquette t=2.0  lo_R 0.00175756  lo_r 0.00175781  P 0.00175784  X_nu 0.00176912  X 0.00514167  tail 2.0e-5  ok=True
+delta 5.0 uniform       t=0.01 lo_R 0.00559601  lo_r 0.00559626  P 0.00559603  X_nu 0.00559658  X 0.00563092  tail 2.2e-5  ok=True
+delta 5.0 uniform       t=0.1  lo_R 0.00529349  lo_r 0.0052958  P 0.00529564  X_nu 0.00529861  X 0.00563092  tail 2.2e-5  ok=True
+delta 5.0 uniform       t=0.5  lo_R 0.00416537  lo_r 0.00417311  P 0.00417309  X_nu 0.00418222  X 0.00563092  tail 2.2e-5  ok=True
+delta 5.0 uniform       t=1.0  lo_R 0.00312557  lo_r 0.00313583  P 0.00313583  X_nu 0.00314747  X 0.00563092  tail 2.2e-5  ok=True
+delta 5.0 uniform       t=2.0  lo_R 0.00180402  lo_r 0.00181528  P 0.00181531  X_nu 0.00182738  X 0.00563092  tail 2.2e-5  ok=True
+all ok: True

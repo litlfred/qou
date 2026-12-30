@@ -56,7 +56,7 @@ theorem heatBath_variance_limit {N : E → P → ℕ} {hol : P → (E → G) →
     exact mul_le_mul_of_nonneg_left (hc n U) (abs_nonneg _)
   have h1 := lim Fs F C hlim hC
   have h2 := lim (fun n => Fs n * Fs n) (fun U => F U ^ 2) (C * C)
-    (fun U => by simpa only [sq] using (hlim U).mul (hlim U)) (fun n U => by
+    (fun U => by simp only [sq]; exact (hlim U).mul (hlim U)) (fun n U => by
       change |Fs n U * Fs n U| ≤ _
       rw [abs_mul]; exact mul_le_mul (hC n U) (hC n U) (abs_nonneg _) hC0)
   exact le_of_tendsto' (h2.sub (h1.pow 2)) fun n =>

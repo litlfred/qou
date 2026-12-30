@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arnold-gusein-zade-varchenko1985",
+  "type": "book",
+  "title": "Singularities of Differentiable Maps, Volume I: The Classification of Critical Points, Caustics and Wave Fronts",
+  "author": [
+    {
+      "family": "Arnold",
+      "given": "V. I."
+    },
+    {
+      "family": "Gusein-Zade",
+      "given": "S. M."
+    },
+    {
+      "family": "Varchenko",
+      "given": "A. N."
+    }
+  ],
+  "publisher": "Birkhäuser Boston",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "ISBN": "9781461295891",
+  "DOI": "10.1007/978-1-4612-5154-5",
+  "publisher-place": "Boston, MA",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON); volume title, series and series number from zbMATH Zbl 0554.58001.",
+  "collection-title": "Monographs in Mathematics",
+  "volume": "82"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-blowup-cohomological-address",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:blowup-cohomological-address",
+  "kind": "remark",
+  "title": "Cohomological address of an NS counter-example",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-blowup-yekutieli"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-blowup-yekutieli",
+  "tags": [
+    "blowup",
+    "cohomology",
+    "singular-set",
+    "hausdorff-dimension"
+  ],
+  "text": "blowup-cohomological-address.md",
+  "provenance": "authored"
+}

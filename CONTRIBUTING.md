@@ -31,7 +31,7 @@ The knowledge-graph tooling, schemas and the validation rules that content block
 
 If you are not the owner and a pull request of yours is **merged** into `main`, you will be **listed among the authors of the paper**, with the PR cited. Concretely:
 
-- your name (as you give it in the PR, or your GitHub login) is added to the author list in [`folio/quantum-observable-universe/identity.ts`](folio/quantum-observable-universe/identity.ts) and to [`CONTRIBUTORS.md`](CONTRIBUTORS.md) in the same release;
+- your name (as you give it in the PR, or your GitHub login) is added to the author list in [`folio/meqou-foundations/identity.ts`](folio/meqou-foundations/identity.ts) and to [`CONTRIBUTORS.md`](CONTRIBUTORS.md) in the same release;
 - the authors' note of the paper describes this policy;
 - a closed-unmerged PR, an issue, or a review comment does not by itself earn authorship, but issues that lead to a merged correction are acknowledged.
 

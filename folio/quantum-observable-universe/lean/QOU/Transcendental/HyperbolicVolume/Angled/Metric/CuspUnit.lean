@@ -85,7 +85,7 @@ theorem sq_eq_one_of_invariant {V : Type*} {G : Glue V (Fin 4)} {i : V}
         · change z₀.re ^ 2 + z₀.im ^ 2 + s ^ 2 = Complex.normSq z₀ + s ^ 2 * Complex.normSq 1
           rw [Complex.normSq_apply, map_one]
           ring
-        · simp [HermitianCone.lift, rk, vecHomeo, p]
+        · simp [HermitianCone.lift, rk, vecHomeo, p]; rfl
         · simp [HermitianCone.lift, rk]
       have hin : ∀ k, 0 ≤ T.l k (HermitianCone.lift (poincareExt P (vecHomeo p).1)) := fun k => by
         refine nonneg_of_mul_nonneg_right (a := r) ?_ hr
