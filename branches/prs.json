@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T13:54:47Z",
- "generatedBy": "preview-index.yml run 52764069722",
+ "generatedAt": "2026-12-30T13:57:41Z",
+ "generatedBy": "preview-index.yml run 52764086860",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,60 @@
  },
  "prs": [
   {
+   "number": 21793,
+   "title": "sm(charge): generic SU(r_V)\u00d7SU(r_W) discrete q0-ladder VP (qou-d0g7 audit) & downstream EWPO closure (M_W, M_Z, hat_rho, Delta_r, Gamma_Z)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e26ce7f2fea5b7d461d8a54d8a2c10c0f9e54d74",
+   "branch": "antigravity/discrete-vp-qou-d0g7-and-ewpo-closure-2026-12-30",
+   "updatedAt": "2026-12-30T13:57:17Z",
+   "createdAt": "2026-12-30T13:54:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21794,
+   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
+   "stage": "ready",
+   "labels": [],
+   "head": "63ddcfa1a7576ac19f73da9632436ac5844dc7ca",
+   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
+   "updatedAt": "2026-12-30T13:56:17Z",
+   "createdAt": "2026-12-30T13:56:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21791,
+   "title": "MassTheory(F31): Cusp-Neutrality Derivation of ker(eps_0), 4-Sector (V, W) Scan & Zero-F30 Heavy-Hadron Spectroscopy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6c9ee75023f372afefc6254f2a65b0fd50349b93",
+   "branch": "antigravity/w7-vw-koszul-cusp-neutrality-and-hadrons",
+   "updatedAt": "2026-12-30T13:55:58Z",
+   "createdAt": "2026-12-30T13:53:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21790,
+   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd247409cfc84396302b54444009cbf790b7ae72",
+   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
+   "updatedAt": "2026-12-30T13:55:46Z",
+   "createdAt": "2026-12-30T13:52:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21792,
    "title": "lean,qa(qou-rlct): promote remaining 2 Tier-(d) sidecar theorems to Stage-T2 library modules",
    "stage": "merge",
@@ -118,37 +172,13 @@
    ],
    "head": "dfe9c6e3ea8da4e28857700395941764b2c6a543",
    "branch": "claude/rlct-promote-remaining-2-sidecars-2026-12-30",
-   "updatedAt": "2026-12-30T13:54:32Z",
+   "updatedAt": "2026-12-30T13:54:33Z",
    "createdAt": "2026-12-30T13:54:30Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
    }
-  },
-  {
-   "number": 21791,
-   "title": "MassTheory(F31): Cusp-Neutrality Derivation of ker(eps_0), 4-Sector (V, W) Scan & Zero-F30 Heavy-Hadron Spectroscopy",
-   "stage": "ready",
-   "labels": [],
-   "head": "6c9ee75023f372afefc6254f2a65b0fd50349b93",
-   "branch": "antigravity/w7-vw-koszul-cusp-neutrality-and-hadrons",
-   "updatedAt": "2026-12-30T13:53:05Z",
-   "createdAt": "2026-12-30T13:53:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21790,
-   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
-   "stage": "ready",
-   "labels": [],
-   "head": "dd247409cfc84396302b54444009cbf790b7ae72",
-   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
-   "updatedAt": "2026-12-30T13:52:58Z",
-   "createdAt": "2026-12-30T13:52:57Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21789,
