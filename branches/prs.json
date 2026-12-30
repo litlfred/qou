@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:42:18Z",
- "generatedBy": "preview-index.yml run 52815407981",
+ "generatedAt": "2026-12-30T18:45:26Z",
+ "generatedBy": "preview-index.yml run 52815847702",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,62 @@
   }
  },
  "prs": [
+  {
+   "number": 21907,
+   "title": "nuclear: GDR E_GDR(A), TRK sum rule, Migdal-Droplet dipole polarizability (48Ca..208Pb), & prolate splitting (Lean T2 + 115/95-dps witness)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1ccfe7b85bb3be1d2af96d7b7158572f32979397",
+   "branch": "antigravity/w9-nuclear-gdr-dipole-polarizability-2026-12-30",
+   "updatedAt": "2026-12-30T18:44:51Z",
+   "createdAt": "2026-12-30T18:44:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21906,
+   "title": "feat(jwst): scaled 254-spectrum DJA v4.5 all-sky, dense-patch, and Paschen 3x3 Wronskian bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "388a46358358de4a5dc270db79437c4437b20e99",
+   "branch": "antigravity/w13b-jwst-dja-population-150-sweep-2026-12-30",
+   "updatedAt": "2026-12-30T18:44:29Z",
+   "createdAt": "2026-12-30T18:44:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21905,
+   "title": "feat(standard_model,lean): SU(7)_dark ADM direct detection (LZ/XENONnT/DarkSide-50/CRESST-III/8B fog) & Bullet-Cluster SIDM audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "01df347b36097b85cdd5917de4d8fe59d77cc60d",
+   "branch": "antigravity/w12-su7-dark-dm-direct-detection-2026-12-30",
+   "updatedAt": "2026-12-30T18:43:09Z",
+   "createdAt": "2026-12-30T18:43:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21904,
+   "title": "feat(hvp,hlbl,lean): ABJ chiral anomaly two-photon widths & Knecht\u2013Nyffeler pseudoscalar-pole HLbL muon (g-2) zero-fit bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0ccc1354f55fe7bcb0dfc7be881b30ac3dbf634a",
+   "branch": "antigravity/w5-chiral-anomaly-hlbl-g2-2026-12-30",
+   "updatedAt": "2026-12-30T18:43:00Z",
+   "createdAt": "2026-12-30T18:42:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21902,
    "title": "feat(ntable,lean): active counted N-table reduction (N69, N28, N47, N5, N18(1)) in pure Stage-T2 [CommRing R]",
@@ -482,20 +538,6 @@
    "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
    "updatedAt": "2026-12-30T18:04:22Z",
    "createdAt": "2026-12-30T18:04:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21864,
-   "title": "feat(nuclear): Mission 3 \u2014 Pure Tier-1 N48 K_4 quartet pairing, U_q(sl_2) Wigner cusp, native HVH & 2pi-diffuseness, 1.61 MeV RMS & Z=2..118 dripline atlas",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ac86f2f61499d5c88cd2a5851a836d0d912ca1a1",
-   "branch": "antigravity/target5-n48-wigner-k4-dripline-2026-12-30",
-   "updatedAt": "2026-12-30T18:00:02Z",
-   "createdAt": "2026-12-30T17:59:59Z",
    "author": "litlfred",
    "thread": {}
   },
