@@ -3328,7 +3328,6 @@ import MathlibExt.StrandAntisymmetriser
 import MathlibExt.StrandDimension
 import MathlibExt.ExteriorStatesOfASum
 import MathlibExt.StrandDuality
-import MathlibExt.HiddenCharge
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
@@ -17986,6 +17985,7 @@ import QOU.MassTheory.MetaplecticEtaAndHiggsElectroweakClosureBridge
 import QOU.MassTheory.ChiralWeinbergAndChromomagneticBridge
 import QOU.MassTheory.HiggsTopWidthsAndBaryonKoszulBridge
 import QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge
+import QOU.StandardModel.F26DimensionalTransmutationAndInducedGravityBridge
 import QOU.MassTheory.ChiralThreeBodyGMOAndWZPrecisionBridge
 import QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge
 import QOU.BraidsAndKnots.CupKoszul
