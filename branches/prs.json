@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:48:17Z",
- "generatedBy": "preview-index.yml run 52816237632",
+ "generatedAt": "2026-12-30T18:52:07Z",
+ "generatedBy": "preview-index.yml run 52817122949",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,51 @@
  },
  "prs": [
   {
+   "number": 21915,
+   "title": "qa(qou-vstf): Batch 7 cold re-review of 30 disjoint stale trap-* block-qa stores",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d79749d44e72aad1daecb8397a0d99edc20f94ca",
+   "branch": "claude/vstf-batch7-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T18:51:39Z",
+   "createdAt": "2026-12-30T18:51:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21914,
+   "title": "StandardModel: Rare Electroweak FCNC Benchmarks \u2014 NA62 2024 5\u03c3 K\u207a\u2192\u03c0\u207a\u03bd\u03bd\u0304, KOTO Grossman\u2013Nir Ceiling, Belle II 2024 B\u207a\u2192K\u207a\u03bd\u03bd\u0304, & LHCb/CMS/ATLAS B_{s,d}\u2192\u2113\u207a\u2113\u207b + Exact GIM",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4b5d99fc8e35ccbd85096455dd7ef8bf851799dc",
+   "branch": "antigravity/w4-m14-rare-fcnc-na62-belle2-2026-12-30",
+   "updatedAt": "2026-12-30T18:50:56Z",
+   "createdAt": "2026-12-30T18:50:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21863,
+   "title": "docs,lean(vol2,vol3): consolidate confinement levels & Vol 2/3 Koszul applications (#21842 blueprint)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6dddf0aab25ecc84a6518aa89c22b43557361254",
+   "branch": "antigravity/w7-vol23-koszul-consolidation-2026-12-30",
+   "updatedAt": "2026-12-30T18:49:21Z",
+   "createdAt": "2026-12-30T17:59:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21911,
    "title": "bib(references): enrich 29 disjoint CSL-JSON metadata records from cold audit Samples 28-29 (qou-au9r)",
    "stage": "merge",
@@ -137,20 +182,6 @@
    "branch": "antigravity/w11-bh-qnm-shadow-echo-spectroscopy-2026-12-30",
    "updatedAt": "2026-12-30T18:46:35Z",
    "createdAt": "2026-12-30T18:46:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21863,
-   "title": "docs,lean(vol2,vol3): consolidate confinement levels & Vol 2/3 Koszul applications (#21842 blueprint)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6dddf0aab25ecc84a6518aa89c22b43557361254",
-   "branch": "antigravity/w7-vol23-koszul-consolidation-2026-12-30",
-   "updatedAt": "2026-12-30T18:46:15Z",
-   "createdAt": "2026-12-30T17:59:29Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -513,20 +544,6 @@
    "branch": "antigravity/w12-cosmological-constant-koszul-audit-2026-12-30",
    "updatedAt": "2026-12-30T18:15:37Z",
    "createdAt": "2026-12-30T18:15:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21860,
-   "title": "mass: quarkonia (J/\u03c8\u2013\u03b7_c, \u03a5\u2013\u03b7_b, 2S\u20131S), Witten\u2013Veneziano FKS \u03b7\u2013\u03b7' mixing, & proton spin \u0394\u03a3 Koszul bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "986f977becab01352dc0be21219624923dd0af0a",
-   "branch": "antigravity/w6-quarkonia-etaprime-proton-spin-2026-12-30",
-   "updatedAt": "2026-12-30T18:13:25Z",
-   "createdAt": "2026-12-30T17:53:34Z",
    "author": "litlfred",
    "thread": {}
   },
