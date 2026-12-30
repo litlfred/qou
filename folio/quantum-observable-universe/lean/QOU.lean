@@ -5835,6 +5835,7 @@ import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
 import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
 import QOU.Nuclear.NuclearRotationalBandsAndBCSCrankingBridge
+import QOU.Nuclear.NuclearRotationalBandsSuperfluidInertiaAndGrodzinsBridge
 import QOU.Nuclear.NucleonChargeSumsSectorOnly
 import QOU.Nuclear.NucleonContactGeometry
 import QOU.Nuclear.NucleonEMMagneticSign
