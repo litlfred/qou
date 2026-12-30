@@ -17987,3 +17987,4 @@ import QOU.MassTheory.ChiralWeinbergAndChromomagneticBridge
 import QOU.MassTheory.HiggsTopWidthsAndBaryonKoszulBridge
 import QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge
 import QOU.MassTheory.ChiralThreeBodyGMOAndWZPrecisionBridge
+import QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge
