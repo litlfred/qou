@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:34:13Z",
- "generatedBy": "preview-index.yml run 52853798754",
+ "generatedAt": "2026-12-30T22:38:18Z",
+ "generatedBy": "preview-index.yml run 52854473897",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,40 @@
   }
  },
  "prs": [
+  {
+   "number": 22038,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 15)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "432e883e29b48a02bd9c3e220d5fc2049c39f67a",
+   "branch": "claude/vstf-batch15-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T22:38:01Z",
+   "createdAt": "2026-12-30T22:38:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22037,
+   "title": "citations(stabilization): remediate Batch 1 of 17 primary-source cold-audit citation defects (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5458136bacc6f856c2d52dfd08c78fb42a1b8cde",
+   "branch": "claude/fix-cold-audit-citation-defects-batch1-2026-12-30",
+   "updatedAt": "2026-12-30T22:37:52Z",
+   "createdAt": "2026-12-30T22:37:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 22036,
    "title": "fix(computations): Wave 18 q0Anchor stamp + 100-hit float64 cleanup across 20 probes",
@@ -633,23 +667,6 @@
    "createdAt": "2026-12-30T19:54:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21990,
-   "title": "bib(references): Batch-15 CSL-JSON Crossref metadata hygiene & wenzl1990 DOI repair (qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6a3a3204641d07860a240cb25b1f8a179ccfbfcb",
-   "branch": "claude/bibliography-csl-hygiene-batch15-2026-12-30",
-   "updatedAt": "2026-12-30T19:53:23Z",
-   "createdAt": "2026-12-30T19:53:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21989,
