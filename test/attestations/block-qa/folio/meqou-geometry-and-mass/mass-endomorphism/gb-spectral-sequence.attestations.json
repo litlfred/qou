@@ -112,6 +112,20 @@
         },
         "reviewed_tree": "16215fb626386c0509789fe6f0ce7edc1903a65a",
         "notes": "Read against gb_spectral_sequence_full: convergence over any ring, and hecke_split_abutment for H_n(R,q) isomorphic to a product of endomorphism algebras of R^d over a commutative ring; the averaging over matrix units in the split case is the Lean argument."
+      },
+      {
+        "field_hash": {
+          "md": "01e2520f9a15",
+          "ts": "9f1b55406f69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (07f846b6b662) is unchanged since prior pass (agent:session, md=c1b83131c6ba), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "voice-branch-jargon": [

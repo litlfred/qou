@@ -152,9 +152,11 @@ for _lb in "${QOU_LIBS[@]}"; do
       { echo "  hardlink failed; falling back to a real copy" >&2
         rm -rf "$SHADOW/$_lb"; cp -a "$OLEANS/$_lb" "$SHADOW/$_lb"; }
   fi
-  if [ -f "$OLEANS/$_lb.olean" ] && [ ! -e "$SHADOW/$_lb.olean" ]; then
-    ln "$OLEANS/$_lb.olean" "$SHADOW/$_lb.olean" 2>/dev/null || cp -a "$OLEANS/$_lb.olean" "$SHADOW/$_lb.olean"
-  fi
+  for _ext in olean olean.server olean.private ir ir.sig; do
+    if [ -f "$OLEANS/$_lb.$_ext" ] && [ ! -e "$SHADOW/$_lb.$_ext" ]; then
+      ln "$OLEANS/$_lb.$_ext" "$SHADOW/$_lb.$_ext" 2>/dev/null || cp -a "$OLEANS/$_lb.$_ext" "$SHADOW/$_lb.$_ext"
+    fi
+  done
 done
 
 # UGB too: once a UGB module is rebuilt into $SHADOW/UGB, the shadow answers
@@ -164,8 +166,10 @@ UGB_OLEANS="${UGB_OLEANS:-$ROOT/folio/unital-groebner-bases/lean/.lake/build/lib
 if [ -d "$UGB_OLEANS/UGB" ] && [ ! -d "$SHADOW/UGB" ]; then
   cp -al "$UGB_OLEANS/UGB" "$SHADOW/UGB" 2>/dev/null ||
     { rm -rf "$SHADOW/UGB"; cp -a "$UGB_OLEANS/UGB" "$SHADOW/UGB"; }
-  [ -f "$UGB_OLEANS/UGB.olean" ] && { ln "$UGB_OLEANS/UGB.olean" "$SHADOW/UGB.olean" 2>/dev/null ||
-    cp -a "$UGB_OLEANS/UGB.olean" "$SHADOW/UGB.olean"; }
+  for _ext in olean olean.server olean.private ir ir.sig; do
+    [ -f "$UGB_OLEANS/UGB.$_ext" ] && { ln "$UGB_OLEANS/UGB.$_ext" "$SHADOW/UGB.$_ext" 2>/dev/null ||
+      cp -a "$UGB_OLEANS/UGB.$_ext" "$SHADOW/UGB.$_ext"; }
+  done
 fi
 export UGB_OLEANS
 
@@ -434,8 +438,11 @@ rebuild_one() {
   local out="$SHADOW/${m//./\/}.olean"
   local log="$SHADOW/.rb/$m.log"
   mkdir -p "$(dirname "$out")" "$SHADOW/.rb"
-  # See property 1 above -- do not hoist, do not drop.
-  rm -f "$out" "${out%.olean}.olean.hash" "${out%.olean}.ilean"
+  # See property 1 above -- do not hoist, do not drop. Also drop v4.35+ multi-part
+  # hardlinks (.olean.server, .olean.private, .ir) before `lean -o`.
+  rm -f "$out" "$out.server" "$out.private" \
+        "${out%.olean}.olean.hash" "${out%.olean}.olean.private.hash" \
+        "${out%.olean}.ir" "${out%.olean}.ir.sig" "${out%.olean}.ilean"
   # Lean refuses an input outside its working directory ("must be contained in
   # root directory"), so a module from outside the QOU package compiles from
   # its own directory.
@@ -447,7 +454,7 @@ rebuild_one() {
       # A content block that fails is itself a sweep TARGET and is reported
       # red there; its importers then fail naming its missing olean.  Aborting
       # the whole rebuild on it would turn one red block into zero coverage.
-      rm -f "$out"
+      rm -f "$out" "$out.server" "$out.private" "${out%.olean}.ir" "${out%.olean}.ir.sig"
       echo "  REBUILD FAILED (content block, non-fatal) $m -- see $log"
       return 0
     fi

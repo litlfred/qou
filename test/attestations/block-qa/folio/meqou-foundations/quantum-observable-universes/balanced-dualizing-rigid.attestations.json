@@ -39,6 +39,22 @@
         },
         "result": "pass",
         "evidence": "Statement and Lean agree: L left noetherian, IsConn (graded, zero in negative degrees, L_0 = R), projective parts, X balanced dualizing; conclusion: X is isomorphic to an IsPerfect complex, and IsRigidDualizing. No further hypothesis on R. Part 1 is the proof read at 98d8cfbf09. Part 2 checked by hand, step by step. (a) R = L/L_{>0} is noetherian and every L_n is finitely generated (IsConn.noetherian, finite_part). (b) The parts of I are injective over R, by Baer, with L (x) J = LJ from flatness of L (injective_part). (c) Facts 1 and 2 hold for the bimodule R in place of N and do not use the complex F of part 1, so there is no circularity; the degree 0 part of Hom_L(R, Gamma I) is a bounded complex of injective R-modules isomorphic to R (IsGen.extendsBase, IsGen.repBase, exists_good). (d) K (x) E = Hom(Hom(K, R), E) gives Tor_i(V, E) = Hom(Ext^i(V, R), E), so injective modules have flat dimension at most m; the Lean proves this with syzygies (good_of_injective). (e) The induction for the partial resolution: the kernel is zero in the same degrees, and F^p = F_1^(p+1) + P_0^p is projective for p > b - (k+1) (exists_partial_resolution). (f) With q = a - m - 2, C -> Y is a quasi-isomorphism; the cone has terms of flat dimension at most m for p >= q, flat below a; the flat dimension of Z^(a-i) is at most max(m - i, 0), so Z^q is flat, and it equals the part of Z because Y^q = Y^(q+1) = 0 (exists_tail, good_cocycles, good_cyc_of_cone). (g) The downward construction of s: du = hd, W is finitely generated, the lift exists because C^p is projective, and s = 0 works at p = q (exists_finite_homotopy). (h) C^q is a retract of C^(q+1) + R^k, hence projective (projective_of_flat). (i) The last paragraph is correct: for y = dx with x in K^(q-1) the homotopy gives dsy = y, so ds is a retraction of K^q onto dK^(q-1); the Lean does not need this paragraph, because IsPerfect is stated with the homotopy, which is equivalent. The 86 library files behind the blocks have oleans built from source at this commit (files unaffected since 98d8cfbf09 kept from the previous build), and the block file compiles with direct lean; #print axioms gives propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "e49bf6f5b9fb",
+          "ts": "f8a25de3812e",
+          "lean": "8fa520ee4120",
+          "lean_statement": "51d58c7dd361"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review PASS: thm:balanced-dualizing-rigid (.md + proof .md) matches QOU.QuantumObservableUniverses.balanced_dualizing_rigid (balanced-dualizing-rigid.lean:197-200) 1-to-1 over [CommRing R] and left-noetherian connected graded projective R-algebra L (degreewise perfection over R + rigid dualizing complex)."
       }
     ]
   }

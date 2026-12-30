@@ -3,8 +3,8 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:charm-lock-coefficient-from-bar-even-mass",
   lean: {
-    ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_norm_iff_lepton_square_lock",
-    validation: "not_checked",
+    ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_bar_even_vertex_package",
+    validation: "leanok",
   },
   title:
     "Under premise B the charm-lock coefficient is $c_{10} = [3]_q^2$, and the charm lock is the lepton-square lock",
