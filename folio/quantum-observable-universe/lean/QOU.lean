@@ -6652,6 +6652,7 @@ import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
 import QOU.StandardModel.LeftRightOneCoupling
 import QOU.StandardModel.LeptonAnomalousMagneticMomentBridge
+import QOU.StandardModel.LeptonFlavorUniversalityAndCLFVBridge
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
 import QOU.StandardModel.LeptonGFactorTree
