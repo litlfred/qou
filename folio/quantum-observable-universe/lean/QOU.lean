@@ -5837,6 +5837,7 @@ import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
 import QOU.Nuclear.NuclearRotationalBandsAndBCSCrankingBridge
 import QOU.Nuclear.NucleonChargeSumsSectorOnly
 import QOU.Nuclear.NucleonContactGeometry
+import QOU.Nuclear.NuclearFissionBarriersAndSpontaneousFissionBridge
 import QOU.Nuclear.NucleonEMMagneticSign
 import QOU.Nuclear.NucleonEMSharedCell
 import QOU.Nuclear.NucleonFlavourIsDetermined
