@@ -35,13 +35,14 @@ for _rel in (
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 100
 OUT_DPS = 85
 FLINT_PREC_BITS = 384
 
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 flint.ctx.dps = WORK_DPS
 
 
