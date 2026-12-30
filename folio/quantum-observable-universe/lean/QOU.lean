@@ -5823,6 +5823,7 @@ import QOU.Nuclear.NeutronRadiativeSplitFreedom
 import QOU.Nuclear.NeutronRateDoubled
 import QOU.Nuclear.NeutronReleaseClassical
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
+import QOU.Nuclear.NeutronStarEOSTOVAndGW170817Bridge
 import QOU.Nuclear.NuclearGDRAndDipolePolarizabilityBridge
 import QOU.Nuclear.NeutronStarFModeAsteroseismologyAndFPeakBridge
 import QOU.Nuclear.NeutronStarRMFEosAndCausality
