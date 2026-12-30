@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:56:24Z",
- "generatedBy": "preview-index.yml run 52856912146",
+ "generatedAt": "2026-12-30T22:59:58Z",
+ "generatedBy": "preview-index.yml run 52857647402",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,51 @@
   }
  },
  "prs": [
+  {
+   "number": 22057,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 16)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5ff117f46368961dea0e31649ed7f8b44942274a",
+   "branch": "claude/vstf-batch16-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T22:58:39Z",
+   "createdAt": "2026-12-30T22:58:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22056,
+   "title": "feat(nuclear,lean,docs): Close open F-table nuclear seams F38 (even bond split), F24 (pure QOU outer-crust BPS & drip) & F25 (weak radiative/matrix audit)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3e71c5a90cb8fada9903681ceb5994fd495ba69d",
+   "branch": "antigravity/w9-f24-f25-f38-nuclear-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:57:06Z",
+   "createdAt": "2026-12-30T22:57:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22055,
+   "title": "F22 first-principles two-loop electroweak Delta r / M_W and F27 cosmological epoch-invariance closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fb4d8c0be3f8ce842e3a02643074fc9df3a47697",
+   "branch": "antigravity/w12-f22-f27-closure-2026-12-30",
+   "updatedAt": "2026-12-30T22:56:27Z",
+   "createdAt": "2026-12-30T22:56:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22054,
    "title": "StandardModel: F9 Skew-Cayley CKM chart pullback & F23 non-perturbative QCD lattice audit",
@@ -835,23 +880,6 @@
    "createdAt": "2026-12-30T19:51:44Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21988,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 11)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2ba4d1d20b7f72b991c7f8f32ea5923cd37d02d3",
-   "branch": "claude/vstf-batch11-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T19:50:37Z",
-   "createdAt": "2026-12-30T19:50:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21986,
