@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:09:58Z",
- "generatedBy": "preview-index.yml run 52766277798",
+ "generatedAt": "2026-12-30T14:12:47Z",
+ "generatedBy": "preview-index.yml run 52767041490",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,56 @@
  },
  "prs": [
   {
+   "number": 21807,
+   "title": "StandardModel: SU(6)xSU(3) Goldstone Baryon Cloud, Recoil Obstruction Breaking & F31 Functorial Unit-Weight Bridge",
+   "stage": "ready",
+   "labels": [],
+   "head": "3b8622f97253a885f14efac4b60a54b7748efcc4",
+   "branch": "antigravity/w7-su3-goldstone-cloud-and-f31-unit-weight",
+   "updatedAt": "2026-12-30T14:11:40Z",
+   "createdAt": "2026-12-30T14:11:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21806,
+   "title": "core(photon-koszul,bsm): photon-twisted Koszul on (V,W,W*), photon-vs-itself dichotomy, simplification pullbacks, & 85-dps BSM sandbox",
+   "stage": "ready",
+   "labels": [],
+   "head": "096ba62bc0e1024b27d7f0cb206cd0dfc05181a2",
+   "branch": "antigravity/w11-bsm-sandbox-and-pullbacks-2026-12-30",
+   "updatedAt": "2026-12-30T14:11:29Z",
+   "createdAt": "2026-12-30T14:11:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21804,
+   "title": "mass: self-dual W\u2297W* Koszul shift-Laplacian & squared-mass bridge for qqbar mesons",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6041bfe7cf93bf78f828437f12780cec953dc19d",
+   "branch": "antigravity/koszul-self-dual-qqbar-mesons-2026-12-30",
+   "updatedAt": "2026-12-30T14:11:23Z",
+   "createdAt": "2026-12-30T14:09:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21805,
+   "title": "sm(charge): generic SU(r_V) nonet HVP sum rules (qou-d0g7) & zero-fit QOU muon g-2 (a_\u03bc^{HVP,LO} = 713.62\u00d710\u207b\u00b9\u2070, +0.07\u03c3 WP2025 Lattice)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5233fefbf41a98f07aeab69edd9f39e64af7ce45",
+   "branch": "antigravity/hvp-spectral-weight-qou-d0g7-and-muon-g2-2026-12-30",
+   "updatedAt": "2026-12-30T14:10:12Z",
+   "createdAt": "2026-12-30T14:10:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21803,
    "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
    "stage": "merge",
@@ -120,18 +170,6 @@
    "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
    "updatedAt": "2026-12-30T14:09:28Z",
    "createdAt": "2026-12-30T14:06:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21804,
-   "title": "mass: self-dual W\u2297W* Koszul shift-Laplacian & squared-mass bridge for qqbar mesons",
-   "stage": "ready",
-   "labels": [],
-   "head": "6041bfe7cf93bf78f828437f12780cec953dc19d",
-   "branch": "antigravity/koszul-self-dual-qqbar-mesons-2026-12-30",
-   "updatedAt": "2026-12-30T14:09:03Z",
-   "createdAt": "2026-12-30T14:09:03Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -420,20 +458,6 @@
    "thread": {}
   },
   {
-   "number": 21747,
-   "title": "StandardModel: EM/isospin nucleon moments (\u03bc_p/\u03bc_n), #21053/F8 Weinberg criterion & v_weak Arakelov-Hodge tail closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5dd903805ff4723cc78cd8761176be28043374f2",
-   "branch": "antigravity/charge-isospin-weinberg-arakelov-closure-2026-12-30",
-   "updatedAt": "2026-12-30T13:35:09Z",
-   "createdAt": "2026-12-30T12:32:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21774,
    "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
    "stage": "merge",
@@ -667,20 +691,6 @@
    "thread": {}
   },
   {
-   "number": 21750,
-   "title": "sm(ckm-mass): Unimodular quantum-cup CKM closure (all 13 PDG <=1.12\u03c3, zero N40), #20201 GMO nonet lift, & #20164/#21339 BD-1 x SO(10) bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c2a75188b1a6d876c0c366f6679265c42cdb6add",
-   "branch": "antigravity/w7-ckm-mass-derivation",
-   "updatedAt": "2026-12-30T12:45:37Z",
-   "createdAt": "2026-12-30T12:41:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21513,
    "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
    "stage": "ready",
@@ -795,23 +805,6 @@
    "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
    "updatedAt": "2026-12-30T12:31:55Z",
    "createdAt": "2026-12-30T00:11:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21651,
-   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
-   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
-   "updatedAt": "2026-12-30T12:31:51Z",
-   "createdAt": "2026-12-29T23:54:42Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -1177,23 +1170,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
-   }
-  },
-  {
-   "number": 21719,
-   "title": "lean,qa(ub5w,ub6z,6nsn): scope per-item hypotheses (non-vacuous over Z) and bundle 5 propositions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3eb6c171c6d86ad3636768c823278b744e817dcc",
-   "branch": "claude/ub5w-ub6z-scope-and-bundle-lean-2026-12-30",
-   "updatedAt": "2026-12-30T11:27:59Z",
-   "createdAt": "2026-12-30T11:27:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
