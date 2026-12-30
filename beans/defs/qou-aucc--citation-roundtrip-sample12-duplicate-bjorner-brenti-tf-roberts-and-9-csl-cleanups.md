@@ -46,3 +46,6 @@ All 9 disjoint CSL-JSON metadata defects surfaced in Sample 12 are fixed and ver
 ## Done when
 - Ready PR `#21736` merges (closing the 9 CSL-JSON metadata items);
 - Duplicate keys `bjorner-brenti2005` and `bjornerbrenti2005` are consolidated onto a single canonical key and `isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3` cites Roberts (1968) alongside `thomas1927-tf` (with `qou-au2c` Item 2).
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

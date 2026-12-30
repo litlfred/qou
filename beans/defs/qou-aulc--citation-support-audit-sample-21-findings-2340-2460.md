@@ -30,3 +30,6 @@ Cold round-trip primary-source audit of `qou-au9r` **Sample 21 (`[2340:2460]`)**
 
 Done when:
 - the referenced-only `"library"` pointer convention across `ito-terwilliger2007.json`, `turaev1994.json`, `wenzl1988.json`, `vojta2007.json`, and `gorbounov-talalaev2019.json` is reconciled with the corpus private-library policy, and PR `#21844` merges.
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

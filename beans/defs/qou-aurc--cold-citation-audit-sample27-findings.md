@@ -26,3 +26,6 @@ Cold primary-source round-trip citation audit **Sample 27 (`[3060:3180]` of `4,7
 
 ## Done When
 - [ ] Optional LaTeX locator bracket polish `\cite[§2.3, §4.1]{arxiv-1803.04009v2}` applied at `mirror-3d-3d-correspondence.md:61` during next speculative-open-problems prose pass.
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

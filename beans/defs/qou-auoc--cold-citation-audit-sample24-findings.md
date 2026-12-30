@@ -40,3 +40,6 @@ Cold primary-source round-trip citation audit **Sample 24 (`[2700:2820]` of `4,7
 
 ## Wave-29 Batch-1 Remediation (`2026-12-30`)
 - Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).
+
+## Wave-30 Verification (`2026-12-30`)
+- Item 2 (`one-loop-prefactor-provenance-context.md:11,13`) queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037); Item 1 (`motivic-cocenter-bridge.md`) was retired upstream on `origin/main` (`malkin2021` now appears solely in `qou-infra-discharges-goncharov-zeta5.md:15` on $\mathbb{P}^1 \setminus \{0, \infty, \mu_5\}$, where `[Ch. 2, Summary]` is verified accurate).

@@ -28,3 +28,6 @@ Cold primary-source round-trip citation audit **Sample 28 (`[3183:3303]` of `4,7
 
 ## Done When
 - [ ] Optional LaTeX locator polish / `stage: "referenced"` full-text ingestion reviewed during next `qou-au9r` consolidation pass.
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

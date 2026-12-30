@@ -43,3 +43,6 @@ Uncovered during cold round-trip citation verification Sample 3 (`[180:300]`, `1
 
 Done when:
 - All 3 items above (and the `hikami2001.json` `issued` field) are updated after PR `#21664` lands (with owner card where block prose scope/meaning is narrowed, per `ask-owner-before-changing.md`).
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

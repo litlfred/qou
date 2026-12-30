@@ -41,3 +41,6 @@ Cold round-trip citation verification Sample 4 (`[300:420]` of `4,709` external 
 - `accuracy-dashboard.md:34` and `organic-gb-confinement-toolbox-comparison.md` cite the gas-phase thermochemistry reference backing `NIST_GAS_PHASE_COMPARATORS` rather than `pauling1931`;
 - `levi-generalisation.md:2` distinguishes $n \ge 2$ ($2n + 1 \ge 5$) intrinsic Kohn $\bar\partial_b$ finite-dimensionality ($0 < j < n$) from the $n = 1$ ($3$-dimensional) CR models of `ex:c-quantum-observable-universe`;
 - `folio/references/takata2004.json` carries `"issued": {"date-parts": [[2004]]}` and normalized author/title casing (**queued in Ready PR [`litlfred/qou#21711`](https://github.com/litlfred/qou/pull/21711) @ `bd4543ac254b`**).
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

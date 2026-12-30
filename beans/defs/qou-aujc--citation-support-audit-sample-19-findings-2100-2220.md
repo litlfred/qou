@@ -30,3 +30,6 @@ Disjoint CSL-JSON metadata defects discovered across Samples 18 & 19 (`24` files
 
 - [ ] `folio/meqou-foundations/quantum-universes/quantum-universe-model.md:8` folds trailing `, C2.1` into `\cite[§C2.1]{johnstone2002}`.
 - [ ] Public `library/` directory pointers on `blitvic2012-clt.json`, `doyle-snell1984.json`, `turaev2010.json`, `bichon-derijdt-vaes2006.json`, and `kuperberg1996.json` are reconciled with the referenced-source manifest.
+
+## Wave-30 Batch-2 Remediation (`2026-12-30`)
+- Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).

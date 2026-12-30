@@ -35,3 +35,6 @@ Cold primary-source round-trip citation audit **Sample 25 (`[2820:2940]` of `4,7
 
 - [ ] `folio/meqou-foundations/arithmetic/frobenius-cocenter-trace-bridge.md:19` repointed from `besser2000` to dedicated rigid-cohomology / Frobenius-torsor bibliography entries with verified locators.
 - [ ] Optional cleanup: convert raw inline `(Strominger, JHEP 0110 (2001) 034, ...)` at `ds-ads-sign-flip-obstruction-context.md:19` to a registered `\cite{...}` key.
+
+## Wave-30 Verification (`2026-12-30`)
+- Verified on `origin/main @ f07fd65a0f41` that both `frobenius-cocenter-trace-bridge.md` and `ds-ads-sign-flip-obstruction-context.md` were retired upstream (`besser2000` now appears solely in `q-dilog-three-contexts.md:3`, where `[§2, Prop. 2.1]` and `[Cor. 2.2]` on finite/$p$-adic polylogarithms are primary-source verified; `0` `.md` occurrences of raw `(Strominger, JHEP 0110 (2001) ...)` remain).
