@@ -38,11 +38,18 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
-import math
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
+
+
+def _fact(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
@@ -75,7 +82,7 @@ def specht_dim(lam):
             arm = lam[i] - 1 - j
             leg = sum(1 for k in range(i + 1, L) if lam[k] > j)
             prod *= arm + leg + 1
-    return math.factorial(n) // prod
+    return _fact(n) // prod
 
 
 def main() -> int:
@@ -101,7 +108,7 @@ def main() -> int:
     print()
     print(f"  Targets:")
     for t in TARGETS:
-        print(f"    {t}  ({float(t):.4f})")
+        print(f"    {t}  ({Decimal(t.numerator) / Decimal(t.denominator):.4f})")
     print()
 
     # ─────────────────────────────────────────────────────────────────
@@ -174,7 +181,7 @@ def main() -> int:
         sum_f = sum(specht_dim(p) for p in parts)
         sum_f_sq = sum(specht_dim(p) ** 2 for p in parts)
         # sum_f_sq = n! by Schur-Weyl
-        if sum_f_sq == math.factorial(n):
+        if sum_f_sq == _fact(n):
             schur_weyl_ok += 1
         for d in [1, 2, 3, 4, 5, 6]:
             for name, val in [("Σf^λ", Fraction(sum_f, d)),
@@ -227,7 +234,6 @@ def main() -> int:
     print(f"  map §5.")
     print()
 
-    from decimal import Decimal
     builder.add_data("targets",
                      [{"numerator": t.numerator, "denominator": t.denominator,
                        "decimal": str(Decimal(t.numerator) / Decimal(t.denominator))} for t in TARGETS])
@@ -276,7 +282,10 @@ def main() -> int:
         "has_independent_expected_value": False,
     })
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "classical q=1 Specht dimension hook-length and Schur-Weyl sum enumeration; never reads q0",
+    })
     print(f"  Witness: mass-side-q1-anchor-hunt-probe.witness.json")
     return 0
 

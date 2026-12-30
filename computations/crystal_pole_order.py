@@ -54,7 +54,10 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps()
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -515,7 +518,10 @@ def main() -> int:
         },
     )
 
-    out_path = builder.save()
+    out_path = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "combinatorial SYT axial-distance pole-order enumeration for torus-knot braids; never reads q0",
+    })
 
     print(f"✓ {len(rows)} interface rows checked", file=sys.stderr)
     print(f"  AXKIA chain: T_{{2,9}}={pole_t29}, T_{{3,5}}={pole_t35} "
