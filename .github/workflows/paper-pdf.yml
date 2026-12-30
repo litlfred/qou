@@ -156,6 +156,22 @@ jobs:
               printf '%s\tfailed\t%s\n' "$slug" "${why:-the build stopped before the PDF gate; see the build log}" >> "$RESULTS"
             fi
           done
+          for f in folio/compilations/*.ts; do
+            [ -f "$f" ] || continue
+            slug=$(basename "$f" .ts)
+            echo "::group::composite $slug"
+            plog=$(mktemp)
+            if bash scripts/publish-paper-pdf.sh --composite "$slug" --stage "$STAGE" 2>&1 | tee "$plog"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+              echo "::endgroup::"
+              printf '%s\tpublished\t\n' "$slug" >> "$RESULTS"
+            else
+              echo "::endgroup::"
+              echo "::warning::composite $slug did not build or publish; gh-pages keeps its last good PDF (see papers/status.html)"
+              failed="$failed $slug"
+              why=$(grep -E '^refusing to publish|^==> pages=' "$plog" | tail -1 | tr '\t' ' ')
+              printf '%s\tfailed\t%s\n' "$slug" "${why:-the build stopped before the PDF gate; see the build log}" >> "$RESULTS"
+            fi
+          done
           # The site says which PDF is current and which build failed (qou-uist).
           python3 -I scripts/paper-pdf-status.py --stage "$STAGE" --results "$RESULTS" \
             --commit "$(git rev-parse HEAD)" --commit-date "$(git log -1 --format=%cI HEAD)" \
