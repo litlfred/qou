@@ -50,6 +50,8 @@ export default chapter({
         "gabriels-horn-differential-redshift-proof",
         "generic-gravity-planck-and-koszul-supertrace-pullback",
         "generic-gravity-planck-and-koszul-supertrace-pullback-proof",
+        "f26-dynamical-transmutation-and-bring-a4star-closure",
+        "f26-dynamical-transmutation-and-bring-a4star-closure-proof",
         "outro-gravity-spacetime",
       ],
     }),

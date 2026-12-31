@@ -242,4 +242,63 @@ def f26DynamicalClosure_int_model : F26DynamicalClosureSystem ℤ where
   h_aut_lock := rfl
   f26_remains_open_pending_uv_and_1p6ppm_alphas := True
 
+/-- **Bundled Ring-First Package Theorem:** Unites all six unconditional Stage-`T2`
+identities of the `F26` dynamical dimensional-transmutation, `A_4^*` Regge–Hilbert,
+Bring genus-4, and two-wall precision-obstruction bridge over any strictly ordered
+commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
+(`0 sorry`, zero `[Field]` or `Matrix` binders):
+1. Cleared two-stage hierarchy decomposition `α_G * (8 π R̄_UV^2 R_QCD^2) = 1` and
+   Newton-constant vs. Planck-mass differential sensitivity (`G_2 < G_1`);
+2. Exact `A_4^*` / Bring genus-4 combinatorial lock (`det = 5`, `χ = -6`, `|S_5| = 120 = 5 * 24`,
+   `240 = 2 * 120`, `30` Voronoi facets, `2g = 8`), cleared cell-to-bulk & `ℏ_q` lock, and exact
+   two-clock equivalence `M̄_Pl S_cell = √(2π) M_GUT ↔ M_Pl S_cell = 4π M_GUT`;
+3. Wall 1 RG exponential amplification (`b_0 α_1 α_2 (L_1 - L_2) = 2π (α_2 - α_1)` with
+   `L_2 < L_1`) and Wall 2 cleared quadratic tolerance exclusion. -/
+theorem f26_dynamical_transmutation_bring_a4star_and_two_wall_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    ((∀ (alpha_G M_Pl M_bar_Pl M_GUT m_p R_bar_UV R_QCD pi : R),
+        0 < m_p →
+        M_Pl ^ 2 = 8 * pi * M_bar_Pl ^ 2 →
+        M_bar_Pl = R_bar_UV * M_GUT →
+        M_GUT = R_QCD * m_p →
+        alpha_G * M_Pl ^ 2 = m_p ^ 2 →
+        alpha_G * (8 * pi * R_bar_UV ^ 2 * R_QCD ^ 2) = 1)
+      ∧ (∀ (G1 G2 M1 M2 hc : R),
+        0 < hc → 0 < M1 → M1 < M2 →
+        G1 * M1 ^ 2 = hc → G2 * M2 ^ 2 = hc →
+        (G2 - G1) * M2 ^ 2 = G1 * (M1 - M2) * (M1 + M2) ∧ G2 < G1))
+    ∧ (((5 = 4 + 1) ∧ ((2 : ℤ) - 2 * 4 = -6) ∧ (120 = 5 * 24) ∧
+        (240 = 2 * 120) ∧ (2 ^ 5 - 2 = 30) ∧ (2 * 4 = 8))
+      ∧ (∀ (q S_cell Q_abs hbar_q : R),
+        0 < q →
+        q ^ 3 * S_cell = (q - 1) ^ 2 →
+        q * Q_abs = (q - 1) ^ 2 →
+        q * hbar_q = q - 1 →
+        q ^ 2 * S_cell = Q_abs ∧ q * S_cell = hbar_q ^ 2 ∧ Q_abs = q * hbar_q ^ 2)
+      ∧ (∀ (M_Pl M_bar_Pl M_GUT S_cell pi s2pi : R),
+        0 < M_Pl → 0 < M_bar_Pl → 0 < M_GUT →
+        0 < S_cell → 0 < pi → 0 < s2pi →
+        s2pi ^ 2 = 2 * pi →
+        M_Pl ^ 2 = 8 * pi * M_bar_Pl ^ 2 →
+        (M_bar_Pl * S_cell = s2pi * M_GUT ↔ M_Pl * S_cell = 4 * pi * M_GUT)))
+    ∧ ((∀ (b0 alpha1 alpha2 L1 L2 pi : R),
+        0 < b0 → 0 < pi → 0 < alpha1 → alpha1 < alpha2 →
+        b0 * alpha1 * L1 = 2 * pi → b0 * alpha2 * L2 = 2 * pi →
+        b0 * alpha1 * alpha2 * (L1 - L2) = 2 * pi * (alpha2 - alpha1) ∧ L2 < L1)
+      ∧ (∀ (M_pred M_obs eps : R),
+        0 ≤ eps → 0 < M_obs →
+        (eps * M_obs < M_pred - M_obs ∨ eps * M_obs < M_obs - M_pred) →
+        (eps * M_obs) ^ 2 < (M_pred - M_obs) ^ 2)) := by
+  exact ⟨⟨fun _ _ _ _ _ _ _ _ hmp hRed hUV hQCD hAG =>
+      two_stage_f26_alpha_g_decomposition hmp hRed hUV hQCD hAG,
+      fun _ _ _ _ _ hhc hM1 hM12 h1 h2 =>
+      newton_constant_planck_mass_sensitivity hhc hM1 hM12 h1 h2⟩,
+    ⟨a4star_bring_genus4_combinatorial_lock,
+      fun _ _ _ _ hq hSc hQ hh => a4star_cell_bulk_and_hbar_q_lock hq hSc hQ hh,
+      fun _ _ _ _ _ _ hM_Pl hM_bar hM_GUT hSc hpi hs2pi hs2pi_sq hRed =>
+      two_clock_sqrt2pi_equals_4pi_lock hM_Pl hM_bar hM_GUT hSc hpi hs2pi hs2pi_sq hRed⟩,
+    ⟨fun _ _ _ _ _ _ hb0 hpi ha1 ha12 h1 h2 =>
+      rg_exponential_amplification_wall hb0 hpi ha1 ha12 h1 h2,
+      fun _ _ _ heps hM hmiss => f26_tolerance_exclusion_cleared heps hM hmiss⟩⟩
+
 end QOU.Gravity.F26DynamicalDimensionalTransmutationAndBringA4StarClosureBridge

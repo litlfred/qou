@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-f26-dynamical-transmutation-and-bring-a4star-closure",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:f26-dynamical-transmutation-and-bring-a4star-closure",
+  "kind": "theorem",
+  "title": "Two-stage dynamical gravitational hierarchy decomposition, $A_4^*$--Bring genus-$4$ cell-to-bulk lock, and two-wall precision obstructions",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-gravity-planck-and-koszul-supertrace-pullback",
+    "papers/meqou-geometry-and-mass/blocks/def-gravitational-constant",
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-f26-dynamical-transmutation-and-bring-a4star-closure"
+  ],
+  "cites": [
+    "references/regge1961",
+    "references/bring1786",
+    "references/gross-wilczek1973",
+    "references/politzer1973"
+  ],
+  "tags": [
+    "gravity",
+    "dimensional-transmutation",
+    "brings-surface",
+    "a4-lattice",
+    "rg-amplification"
+  ],
+  "leanRef": "qou:QOU.Gravity.F26DynamicalDimensionalTransmutationAndBringA4StarClosureBridge.f26_dynamical_transmutation_bring_a4star_and_two_wall_package",
+  "text": "f26-dynamical-transmutation-and-bring-a4star-closure.md",
+  "leanSource": "f26-dynamical-transmutation-and-bring-a4star-closure.lean",
+  "provenance": "authored"
+}

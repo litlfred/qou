@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-f26-dynamical-transmutation-and-bring-a4star-closure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:f26-dynamical-transmutation-and-bring-a4star-closure",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-f26-dynamical-transmutation-and-bring-a4star-closure"
+  ],
+  "text": "f26-dynamical-transmutation-and-bring-a4star-closure-proof.md",
+  "provenance": "authored"
+}

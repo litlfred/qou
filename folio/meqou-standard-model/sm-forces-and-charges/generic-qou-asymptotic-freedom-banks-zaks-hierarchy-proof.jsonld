@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-generic-qou-asymptotic-freedom-banks-zaks-hierarchy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-qou-asymptotic-freedom-banks-zaks-hierarchy",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-qou-asymptotic-freedom-banks-zaks-hierarchy"
+  ],
+  "text": "generic-qou-asymptotic-freedom-banks-zaks-hierarchy-proof.md",
+  "provenance": "authored"
+}
