@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:26:22Z",
- "generatedBy": "preview-index.yml run 52878421063",
+ "generatedAt": "2026-12-31T01:29:20Z",
+ "generatedBy": "preview-index.yml run 52878717792",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -2353,48 +2353,6 @@
    "branch": "antigravity/w11-standard-siren-gw-damping-2026-12-30",
    "updatedAt": "2026-12-30T19:08:19Z",
    "createdAt": "2026-12-30T19:08:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21934,
-   "title": "feat(qcd-thermo): QCD deconfinement T_c, GMOR chiral condensate, and SU(7)_dark first-order PT & GW peak",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "72bf049f2e0ac013285de5fb5ae3a54309f9f47e",
-   "branch": "antigravity/w6-qcd-tc-chiral-condensate-dark-pt-2026-12-30",
-   "updatedAt": "2026-12-30T19:05:27Z",
-   "createdAt": "2026-12-30T19:05:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21925,
-   "title": "feat(jwst): sub-parsec inner-throat halo subtraction, tau=7.2494 Balmer absorption deblending & broad Paschen bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7c56c809001780c1c48c1859fc2b9d068f3e6417",
-   "branch": "antigravity/w13-jwst-inner-throat-halo-subtraction-2026-12-30",
-   "updatedAt": "2026-12-30T19:03:01Z",
-   "createdAt": "2026-12-30T19:03:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21924,
-   "title": "Strong-field horizon & throat quantum-pressure (\u2207P_Q) & local \u2207q(x) empirical census + horizon-to-parsec radial gradient bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d588cab4c5d8edb901b5eb498d1097a2b1669d44",
-   "branch": "antigravity/w14-strong-field-horizon-qp-census-2026-12-30",
-   "updatedAt": "2026-12-30T19:02:28Z",
-   "createdAt": "2026-12-30T19:02:27Z",
    "author": "litlfred",
    "thread": {}
   },
