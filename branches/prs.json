@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:22:42Z",
- "generatedBy": "preview-index.yml run 52892952543",
+ "generatedAt": "2026-12-31T03:27:32Z",
+ "generatedBy": "preview-index.yml run 52893795921",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -754,34 +754,6 @@
    "branch": "antigravity/w4-m29-hydrogen-1s2s-exotic-qed-2026-12-30",
    "updatedAt": "2026-12-30T23:50:03Z",
    "createdAt": "2026-12-30T23:50:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22119,
-   "title": "feat(standard-model): Generic-(r_V, N_g) 9-channel Higgs decay suite, W-t interference, 9x N_g=4 exclusion & LHC audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "47ca4af8dc19d735e3b0a9221a880e8041105c56",
-   "branch": "antigravity/w6-generic-qou-higgs-decay-lhc-audit-2026-12-30",
-   "updatedAt": "2026-12-30T23:48:36Z",
-   "createdAt": "2026-12-30T23:48:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22116,
-   "title": "feat(standard-model): exceptional Lie chirality exhaustion and GUT leptoquark obstruction",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d136bbb9fecd8ecf664f0e30a504e55c13ac28f5",
-   "branch": "antigravity/w14m-exceptional-lie-gut-obstruction-2026-12-30",
-   "updatedAt": "2026-12-30T23:43:28Z",
-   "createdAt": "2026-12-30T23:43:27Z",
    "author": "litlfred",
    "thread": {}
   },
