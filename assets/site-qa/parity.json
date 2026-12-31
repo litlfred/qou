@@ -11,13 +11,13 @@
   }
  ],
  "current": {
-  "pages": 110586,
+  "pages": 110646,
   "counts": {
    "siteNav": 0,
-   "search": 89027,
-   "navbarRow": 89027,
-   "rail": 95868,
-   "translationMeta": 7872
+   "search": 89064,
+   "navbarRow": 89064,
+   "rail": 95914,
+   "translationMeta": 7876
   },
   "dirs": [
    "about",
@@ -38,6 +38,7 @@
    "folio-assistant-sci",
    "fothleitner2003-quaternionic-flags",
    "fr",
+   "how-to-build",
    "id-lookup",
    "leitner2005-formal-groups",
    "meqou-annexes",
