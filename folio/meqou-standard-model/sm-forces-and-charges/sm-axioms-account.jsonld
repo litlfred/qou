@@ -27,7 +27,8 @@
     "papers/meqou-foundations/blocks/prop-independent-strands-meet",
     "papers/meqou-foundations/blocks/prop-elementary-strand-force",
     "papers/meqou-foundations/blocks/rem-elementary-strand-scope",
-    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder"
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
   "tags": [

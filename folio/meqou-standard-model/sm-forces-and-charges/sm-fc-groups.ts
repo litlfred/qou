@@ -5,4 +5,5 @@ export default prose({
   label: "prose:sm-fc-groups",
   title: "Charges",
   cites: ["tong-sm-lectures", "klute2020-mit-8701"],
+  uses: ["def:standard-model", "meqou-foundations:def:quantum-gauge-group", "meqou-foundations:def:strand-degree", "meqou-foundations:def:strand-sector", "prop:sm-charge"],
 });

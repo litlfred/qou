@@ -4,4 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-fc-beyond-sm-intro",
   title: "A beyond-the-Standard-Model threshold theorem",
+  uses: ["def:standard-model", "rem:beyond-by-relation", "rem:beyond-standard-model", "thm:nonabelian-koszul-and-generic-strand-pullback"],
 });
