@@ -36,8 +36,14 @@ Nat.Partition <-> YoungDiagram carrier bridge (PartitionsOfBridge / SYTEnum).
 from __future__ import annotations
 
 import sys
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 
 import sympy as sp
 

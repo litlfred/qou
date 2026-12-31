@@ -537,11 +537,12 @@ def main() -> int:
 
     # (3) …and that the distinguishing candidate really is separated, not a
     # near-miss inside the 0.1% C2 band.
+    from decimal import Decimal
     _f_row = next((r for r in results
                    if not r["c2_pass_matches_target_at_q0"]), None)
     w.add_assertion(
         name="bar_symmetric_candidate_is_separated_from_target",
-        computed=f"{abs(float(_f_row['error_vs_target_pct'])):.5f}"
+        computed=f"{abs(Decimal(str(_f_row['error_vs_target_pct']))):.5f}"
                  if _f_row else "0",
         expected="4.69586",
         tolerance="1e-4",
