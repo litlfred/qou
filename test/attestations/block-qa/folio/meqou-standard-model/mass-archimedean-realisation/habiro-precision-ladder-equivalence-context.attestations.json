@@ -69,6 +69,20 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.md:1 still opens with the ~57-word concede-then-reframe sentence ('While the existence of the Habiro expansion ... is a standard result in quantum topology, its application here uses...').",
         "notes": "Cold re-review (qou-vstf Batch 14): opening concede-then-reframe pivot remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d832c1d9b714",
+          "ts": "6a3032ff060a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated habiro-precision-ladder-equivalence-context.md:1: replaced 57-word concede-then-reframe opening pivot with two direct declarative sentences."
       }
     ],
     "trap-em-dash": [
@@ -223,6 +237,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.md:1 retains three stacked prepositional layers, abstract subject 'its application here', and dangling participle 'anchoring the observable spectrum directly to...'.",
         "notes": "Cold re-review (qou-vstf Batch 14): 57-word dangling-participle opening sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d832c1d9b714",
+          "ts": "6a3032ff060a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated habiro-precision-ladder-equivalence-context.md:1: eliminated three stacked prepositional layers, abstract subject 'its application here', and dangling participle."
       }
     ]
   }
