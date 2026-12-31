@@ -590,6 +590,23 @@
         "severity": "major",
         "evidence": "Block-final sentence: 'The identity relies on the elementary algebraic factorization 1-q^k = (1-u^k)(1+u^k); its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard q-series identities to the physical structure.' Textbook setup-then-reframe — the first clause concedes the identity is elementary purely so the second can carry the significance claim, and the second clause is what the reader is left with.",
         "notes": "proposed (structural, not applied): delete the sentence, or migrate it to authorNotes per AGENTS.md 4d. This is the softened form of the novelty-closer template the campaign flags; the honest residue ('the factorisation is elementary') is already implied by the proof."
+      },
+      {
+        "field_hash": {
+          "md": "4a344297448c",
+          "ts": "a4cc023da54c",
+          "lean": "e00e3b1ff7f3",
+          "lean_statement": "92605b3e8433"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: habiro-pochhammer-bridge.md:44 still retains the setup-then-reframe closer ('The identity relies on the elementary algebraic factorization ...; its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard q-series identities to the physical structure.')."
       }
     ],
     "trap-em-dash": [
@@ -643,6 +660,23 @@
         "severity": "major",
         "evidence": "Same sentence as the rhetorical-pivot finding — its tail, 'linking standard q-series identities to the physical structure', is a quotable significance closer that nothing in the block derives. One fix discharges both criteria.",
         "notes": "proposed (structural, not applied): as above — drop or migrate to authorNotes."
+      },
+      {
+        "field_hash": {
+          "md": "4a344297448c",
+          "ts": "a4cc023da54c",
+          "lean": "e00e3b1ff7f3",
+          "lean_statement": "92605b3e8433"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: habiro-pochhammer-bridge.md:44 still ends with the unproved significance aphorism 'linking standard q-series identities to the physical structure.'"
       }
     ],
     "trap-meta-commentary": [

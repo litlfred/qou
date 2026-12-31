@@ -1284,6 +1284,21 @@
         "severity": "minor",
         "evidence": "Opening sentence is ungrammatical, not merely hard to say aloud: 'The categorical structure defines over the commutative ring $R = ...$' - 'defines' is transitive here with no object. This is the de-passivisation sweep-damage pattern ('is defined over' -> 'defines over'); the sentence cannot be read aloud at all.",
         "notes": "FIX APPLIED (pure prose, no math and no meaning change): 'The categorical structure defines over the commutative ring' -> 'The categorical structure is defined over the commutative ring'. Math delimiters re-checked after the edit (6 x $$, balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "3d62c80d2bce",
+          "ts": "59834de538e0",
+          "lean": "5b6ceafe6331"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'defines over' in .md:1 was fixed to 'The categorical structure is defined over the commutative ring', and the remaining prose reads naturally."
       }
     ]
   }

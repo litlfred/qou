@@ -577,6 +577,23 @@
         "severity": "minor",
         "evidence": "\"The operator-algebra steps-the GNS state and the bicommutant closure-supply the per-n instances.\" An UNSPACED em-dash pair, which is why the spaced-dash scan missed it. The dashes are carrying an apposition that a comma pair would carry, and the sentence is the block's weakest: it says the open steps \"supply\" the instances, which is the opposite of the .ts author-note, where the GNS state and bicommutant closure are named as \"the substantive open R&D\".",
         "notes": "STRUCTURAL - the sentence needs its claim reversed, not just its punctuation, so a punctuation-only fix would certify a wrong sentence. Proposed: \"The two operator-algebra steps, the GNS state and the bicommutant closure, are what remain open; they are what would supply the per-n instances.\""
+      },
+      {
+        "field_hash": {
+          "md": "83ace5f25dff",
+          "ts": "5b285c7eea06",
+          "lean": "d210f24ba2a7",
+          "lean_statement": "868cb13504b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of markov-trace-operator-construction.md: unspaced em-dash appositive converted to commas (0 em-dashes remain).",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-triples": [

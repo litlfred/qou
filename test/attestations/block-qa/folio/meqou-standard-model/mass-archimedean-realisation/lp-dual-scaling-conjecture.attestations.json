@@ -670,6 +670,22 @@
         "severity": "minor",
         "evidence": "Business register imported into mathematical prose: 'leveraging the Hopf antipode to SECURE mirror-pair invariance', and 'Empirical data on $y_0^*$ VERIFIES mirror-pair invariance' where data can only be consistent with an invariance. 'The Demazure sub-crystal selector empirically picks out specific crystal-graph weights, suggesting the true scaling operates at the Demazure component level rather than as a global structural property' runs three clauses without a breath.",
         "notes": "proposed: 'using the Hopf antipode to give mirror-pair invariance'; 'is consistent with mirror-pair invariance'; split the Demazure sentence at 'suggesting'."
+      },
+      {
+        "field_hash": {
+          "md": "8c2271ec5aba",
+          "ts": "e59da8c1f1b2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/lp-dual-scaling-conjecture.md:1,3 still opens 'Empirical data on y_0^* verifies mirror-pair invariance' and closes with the 3-clause 'The Demazure sub-crystal selector empirically picks out ... suggesting the true scaling operates at...' sentence.",
+        "notes": "Cold re-review (qou-vstf Batch 14): 'Empirical data ... verifies' and 3-clause Demazure sentence remain in live .md."
       }
     ]
   }
