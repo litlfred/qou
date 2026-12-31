@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:05:58Z",
- "generatedBy": "preview-index.yml run 52883398400",
+ "generatedAt": "2026-12-31T02:08:51Z",
+ "generatedBy": "preview-index.yml run 52883727215",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -116,9 +116,9 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "1aac8d674efb4f80969111434692416528fb7e8d",
+   "head": "026094b030ac8085f5415fe4b2fdd6883fd6405f",
    "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
-   "updatedAt": "2026-12-31T01:57:14Z",
+   "updatedAt": "2026-12-31T02:06:55Z",
    "createdAt": "2026-12-30T19:23:13Z",
    "author": "litlfred",
    "thread": {}
@@ -1807,62 +1807,6 @@
    "branch": "antigravity/w11-grav-redshift-shapiro-lpi-2026-12-30",
    "updatedAt": "2026-12-30T20:08:34Z",
    "createdAt": "2026-12-30T20:08:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22009,
-   "title": "feat(standard_model): Quantum Blackbody Stefan-Boltzmann, Wien Peak Asymmetry & Relativistic Fermi/Bose 7/8 Statistics Bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b94f51795b5a2e11a60ebca6b7a4d461709d626b",
-   "branch": "antigravity/w4-m21-blackbody-wien-relstat-2026-12-30",
-   "updatedAt": "2026-12-30T20:06:10Z",
-   "createdAt": "2026-12-30T20:06:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22008,
-   "title": "StandardModel: Bell-CHSH Tsirelson SOS, SU(2) 4\u03c0 Spinor Double-Cover & Local Gauge-Invariant Wilson Loops",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1c640235f1b034a7a1c3568e19251eedbe68ae55",
-   "branch": "antigravity/w14f-bell-chsh-tsirelson-su2-spinor-2026-12-30",
-   "updatedAt": "2026-12-30T20:05:50Z",
-   "createdAt": "2026-12-30T20:05:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22007,
-   "title": "feat(nuclear,lean,docs): Nuclear magnetic dipole moments (Schmidt/Sachs/Arima-Horie) & Bohr-Mottelson electric quadrupole moments (Q0, Qs)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3d076d6882e8b727c76e72ea25df156ac3552bad",
-   "branch": "antigravity/w9-nuclear-moments-schmidt-quadrupole-2026-12-30",
-   "updatedAt": "2026-12-30T20:05:15Z",
-   "createdAt": "2026-12-30T20:05:14Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22002,
-   "title": "feat(bmixing,cp,lean): neutral B_{d,s} oscillations, chi_{d,s}, sin(2 beta) & phi_s zero-fit bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5e33afdb1c68e89ec634841b3193a89f108ffdb4",
-   "branch": "antigravity/w5-b-oscillations-sin2beta-phis-2026-12-30",
-   "updatedAt": "2026-12-30T20:01:11Z",
-   "createdAt": "2026-12-30T20:01:10Z",
    "author": "litlfred",
    "thread": {}
   },
