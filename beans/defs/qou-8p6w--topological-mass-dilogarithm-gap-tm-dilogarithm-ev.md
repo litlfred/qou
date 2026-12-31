@@ -122,3 +122,10 @@ Order: Q10 compute fix, then 2, then 1.
 - #22271 (binding cost + sum rule) MERGED.
 - #22264 ready, head 67ba4f6d86: rem:mass-identity-C (a remark, approved), coupling shift renamed ν. Left for a later card: the c clash in the proposition, the old lean.ref, and the volume-index-i count.
 - K₀-lift naming and the two "rest masses" pages were sent as a question for a card.
+
+## 2027-01-01 ~00:00Z: dilogarithm test #22259 (head e7c0e25e9f), preregistered
+- T2a PASS: −Li₂(−z) is the e₀e₁ (commutator) coefficient of 3-point KZ transport.
+- T2b: it does NOT survive the closed trace (trace independent of z; Tr(K^⊗3[Ω₁₂,Ω₂₃]) = 0; associator constants cancel through κ⁴).
+- T3a PASS (mixed Jackson/ordinary). T3b FAIL (ordinary KZ cannot give Li₂^q). T4: z is an identification.
+- Owner tap "A Replace it": replacement draft in progress (retire the conjecture; add prop:dilogarithm-heisenberg-simplex-integral).
+- #22276 and #22277 marked ready; heads sent.
