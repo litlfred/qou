@@ -23,7 +23,10 @@
     "references/wenzl1988",
     "references/jimbo1986",
     "references/futer-kalfagianni-purcell2010",
-    "references/gueritaud2006"
+    "references/gueritaud2006",
+    "references/ame2020",
+    "references/pdg2024",
+    "references/codata2022"
   ],
   "defines": [
     "named-choice-n1",
