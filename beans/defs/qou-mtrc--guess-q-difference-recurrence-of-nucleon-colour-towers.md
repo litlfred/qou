@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-mtwr
 created_at: 2026-11-30T13:35:00Z
-updated_at: 2026-12-31T15:40:00Z
+updated_at: 2026-12-31T17:30:00Z
 targets:
     - 'rem:colour-tower-ladder'
 ---
@@ -26,3 +26,11 @@ Still open: Guessing the q-difference recurrence in k itself (needs J_k beyond k
 
 ## 2026-12-31 — claimed (6j / q-Askey lane, https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo; swarm item qou-sw31)
 Plan: exact arithmetic only; extend symbolic J_k past k = 6, then guess the recurrence in k with held-out colours. A guessed recurrence is reported as a guess until proved.
+
+- 2026-12-31 17:30Z, branch claude/mtrc-colour-tower-recurrence (head 79f2e570cd, no PR yet), register computations/probes/mtower/briefs/f10p_two_colour_register.md (two amendments). Exact GF(P) only.
+  - New route: colour the two components separately, J_{a,b} (A = strand 0, an unknot; B = strands 1, 2). New engine f10p_two_colour_engine.{py,c}, validated (inverse recoupling pairs, braid relation, Hopf, unknot, diagonal against F12f).
+  - H1 (skein module of the solid torus S^3 minus A; Kauffman-Lins): J_{a,b} = sum_c beta_c(b) (-1)^{a+c} [(a+1)(c+1)], c <= W b. Fixed-annihilator test passes with wrapping number W = 2 (word a), 3 (c, d, e), 4 (b, f); re-tested at every b <= 60 by over-determined solves.
+  - Word a, Habiro basis: J_{a,b}/(Delta_a Delta_b) = sum C_{n,m} h_n(X_a) h_m(X_b), support exactly n <= m <= 2n (n <= 30).
+  - GUESS (accepted by the register's rule, not proved): C_{n,m} of word a obeys one bivariate recursion with shifts {(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,2)}, degree 7 in each of A^{4n}, A^{4m}, 218 monomials; nullity 1 with 625 spare rows at A = 3 and A = 5, same support. Confirmation at A = 7, b <= 80 registered before running; running now.
+  - Negative: no three-term recursion in n with coefficients linear in A^{+-4b} for the polynomial factor of omega_n(b) (n >= 2), so not of the classical q-Askey three-term shape in that variable. No one-direction recursion of order <= 4 for C_{n,n+j}.
+  - Open: words b, f (support ceil(n/2) <= m <= 3n and <= 2n; search running), c, d (odd W); the recursion in the single colour k (the bean's question) is the diagonal a = b = k and is not yet derived from the bivariate one.
