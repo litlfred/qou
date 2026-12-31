@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-31T23:05:08Z
+updated_at: 2026-12-31T23:11:47Z
 parent: b9cj
 ---
 
@@ -112,3 +112,5 @@ Papers obtained through export.arxiv.org (arxiv.org itself is not an allowed hos
 - 2026-12-31: PR #22274 merged into main as 9ce5c0c74d9e1e38950f15359f439b71cc336869 (ckSubgroup_eq_lcs: for a generating family the C_k subgroup is the lower-central-series term). Next: S3 in abstract form, units of a filtered ring (session_01EucfRq5DQ2E9WYR3PV4nNj).
 
 - 2026-12-31: S3 (abstract form) ready as PR #22286, head 91d7d00dd94228451fcb6292c7352762d25c12d7: QOU/BraidsAndKnots/Clasper/FilteredUnits.lean (RingFiltration; lcs_sub_one_mem; CkRel.sub_mem; CkRel.functional_eq). Lean-only; lean-direct exit 0, KG PASS, strangler clean. Left for S3: the augmentation-ideal instance for Z[G]; the closed-braid statement (waits on qou-cr35).
+
+- 2026-12-31: PR #22286 merged into main as ba4d1f91921e7af0f2cbf4a3e53d53ca9cef6b5e (S3 abstract form). On main now: S0, paper intake, S1 group level (CommutatorTree), S3 abstract (FilteredUnits). Next without the cache: the augmentation-ideal instance of RingFiltration for Z[G]; then S4 (three strands) at group level. Closed-braid statements wait on qou-cr35.
