@@ -2,7 +2,7 @@
 # qou-au3c
 $schema: bean/1.0.0
 title: 'Citation round-trip QA (qou-au9r Sample 3): 3 attribution/scope defects (CR rank-4 vs rank-2 & U(2) vs SU(2), Cartan-Eilenberg dual coordinate-ring HKR clash, BQP Jones plat-closure scope)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T02:02:00Z
-updated_at: 2026-12-31T17:19:27Z
+updated_at: 2026-12-31T17:50:06Z
 parent: qou-5vkl
 ---
 
@@ -57,3 +57,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 
 ## PR opened 2026-12-31T17:19:27Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 Draft PR #22240 (`claude/citation-scope-au3c-au4c-2026-12-31` @ `48cadaaf9c76`): item 1 (rank 2; U(2) to SU(2) from the volume form), item 3 (plat closure, k ≥ 5, k ≠ 6) and the `tong-sm-lectures.json` note. Owner tap relayed by the swarm manager: "A Open with all three (Recommended)". KG-UPDATE PASS. With that PR every item of this bean is addressed; close on merge.
+
+## Closed 2026-12-31T17:50:06Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+PR #22240 merged as `0e086a0953`: items 1 and 3 and the `tong-sm-lectures.json` note are on main; item 2 and `hikami2001.json` were fixed earlier (`3477466357`, `85452f008b`). Nothing left open.
