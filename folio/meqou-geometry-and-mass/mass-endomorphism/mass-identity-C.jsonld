@@ -12,20 +12,17 @@
   ],
   "label": "def:mass-identity-C",
   "kind": "definition",
-  "title": "Archimedean realisation: nonabelian multiplicative integration",
+  "title": "Archimedean realisation: traced multiplicative integral of the KZ connection",
   "uses": [
-    "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
-    "papers/meqou-foundations/blocks/def-quantum-flatness"
-  ],
-  "cites": [
-    "references/yekutieli2015"
+    "papers/meqou-geometry-and-mass/blocks/def-kz-connection-sl2",
+    "papers/meqou-geometry-and-mass/blocks/prop-mass-identity-kz-every-coupling"
   ],
   "tags": [
     "archimedean",
     "mass",
     "multiplicative-integral",
-    "yekutieli"
+    "kz-connection"
   ],
   "leanRef": "qou:QOU.Torsion.MassIdentityC",
   "text": "mass-identity-C.md",

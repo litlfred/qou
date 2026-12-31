@@ -14,4 +14,4 @@ The relation $\mathfrak{E} = \mathfrak{m} \cdot c_q^2$ ([rest energy of a braid 
 At $q = q_0$, a braid class with mass $\mathfrak{m}$ has rest energy $\mathfrak{E} = \mathfrak{m}/(q-1)^2 \approx 83\mathfrak{m}$.
 
 **Archimedean realisation.**
-Over $\mathbb{C}$, Yekutieli's nonabelian multiplicative integral \cite{yekutieli2015} realises the holonomy mass ([mass over $\mathbb{C}$](#meqou-geometry-and-mass:def:mass-identity-C)), and $\mathfrak{E}$ rescales that norm by $c_q^2 = 1/(q-1)^2$.
+Over $\mathbb{C}$, the mass of a braid class is the traced loop integral of the Knizhnik--Zamolodchikov connection along the braid ([mass over $\mathbb{C}$](#meqou-geometry-and-mass:def:mass-identity-C)), and $\mathfrak{E}$ rescales it by $c_q^2 = 1/(q-1)^2$.

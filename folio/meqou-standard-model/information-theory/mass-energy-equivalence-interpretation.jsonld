@@ -25,9 +25,6 @@
     "papers/meqou-standard-model/blocks/rem-mass-energy-pair-creation"
   ],
   "interprets": "papers/meqou-standard-model/blocks/cor-braid-rest-energy",
-  "cites": [
-    "references/yekutieli2015"
-  ],
   "text": "mass-energy-equivalence-interpretation.md",
   "provenance": "authored"
 }

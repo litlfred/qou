@@ -3,31 +3,23 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:mass-identity-C",
   lean: { ref: "qou:QOU.Torsion.MassIdentityC", validation: "not_checked" },
-  title: "Archimedean realisation: nonabelian multiplicative integration",
-  tags: ["archimedean", "mass", "multiplicative-integral", "yekutieli"],
+  title: "Archimedean realisation: traced multiplicative integral of the KZ connection",
+  tags: ["archimedean", "mass", "multiplicative-integral", "kz-connection"],
   uses: [
-    "meqou-foundations:ex:c-quantum-observable-universe",
     "def:mass-identity",
-    "meqou-foundations:def:quantum-flatness",
-  ],
-  cites: [
-    "yekutieli2015",
+    "def:kz-connection-sl2",
+    "prop:mass-identity-kz-every-coupling",
   ],
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-07",
-      body: "The realisation of the categorical mass as a multiplicative integral is posited by this definition, not derived from def:mass-identity; the Stokes reduction is stated conditionally on the Kapranov–Yekutieli hypotheses.",
+      date: "2026-12-31",
+      body: "Reworded to the traced loop integral of the KZ connection (owner card, option \"A Draft the replacement (Recommended)\"; draft PR). The equality with def:mass-identity is prop:mass-identity-kz-every-coupling, Lean QOU.Mass.BridgeAMultiplicativeIntegral.exists_tendsto_massClass_all (via tendsto_massClass_all, which holds for every signed word), with hypotheses V = C^2, q = e^{2 pi i kappa}, (1 + q^2) wi = 1, w 0 = 1, w 1 = q^2; its limit is the framing-corrected trace, and the division by [2]^c is not in the Lean. The surface integral of (nabla_A q, L wedge F+) is not recovered by this realisation. Whether the block stays a definition or becomes a remark interpreting the proposition is open for the owner.",
     },
     {
       kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration MassIdentityC is a structure recording archimedean mass data, a CR-compatible cycle and a non-negative integrand as fields; the identification of the categorical mass with Yekutieli's nonabelian multiplicative integral is not formalised.",
-    },
-    {
-      kind: "status",
-      date: "2026-12-07",
-      body: "Stating the Stokes identity in Lean needs the norms derived from a connection and a multiplicative integral. `ArchimedeanMassData` carries the categorical, multiplicative-integral and holonomy norms as independent real fields, so it cannot express the equalities; the relevant Lean declarations are refutations of the naive equalities.",
+      date: "2026-12-31",
+      body: "The sibling Lean file mass-identity-C.lean (structure ArchimedeanMassData and the refutations not_nonabelian_stokes, not_categorical_equals_multiplicative_integral, not_mass_is_holonomy) records the surface-integral reading and does not formalise this block. The proved content of this block is the Lean declaration named in the status note.",
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],
