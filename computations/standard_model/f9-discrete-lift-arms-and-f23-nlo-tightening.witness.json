@@ -1,0 +1,330 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:05:58.576047+00:00",
+  "commitSha": "8742a9ea4975ebc98ed406805ea9263f8a65415c",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic certification of Hodge-dual rephasing, lift-arm & F23 NLO identities"
+    },
+    {
+      "name": "f9_arm6_minus_arm4_quantum_color_gap_residual",
+      "computed": "0e-134",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact 3 q^2 (l_6 - l_4) = v (q^2 - 1)^2 (135-dps FLINT arb)"
+    },
+    {
+      "name": "f9_linear_step_determinant_separation_residual",
+      "computed": "0e-136",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact linear step-determinant separation across arm4 and arm6"
+    },
+    {
+      "name": "f23_gl85_gmo_mu_invariance_residual",
+      "computed": "0e-134",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact GMO renormalization-scale invariance identity in GL85 f_K/f_pi"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "1.37076e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 24 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 62,
+  "computation": "f9-discrete-lift-arms-and-f23-nlo-tightening",
+  "scriptFile": "f9_discrete_lift_arms_and_f23_nlo_tightening_probe.py",
+  "scriptHash": "87c8ad48abf3",
+  "scriptCommitSha": "8742a9ea4975ebc98ed406805ea9263f8a65415c",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f9_discrete_lift_arms_and_f23_nlo_tightening_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f9_discrete_lift_arms_and_f23_nlo_tightening_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F9DiscreteLiftArmsAndF23NloTighteningBridge.lean",
+    "targets": [
+      "F9_discrete_arms_and_hodge_orientation",
+      "F23_groupB_nlo_tightening"
+    ],
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 10,
+    "defects": {
+      "hodge_dual_P_Cayley_Pdag_eq_imag": "0",
+      "hodge_dual_opp_parity_rephasing_equiv": "0",
+      "hodge_dual_conjugation_flips_J_sign": "0",
+      "same_parity_both_real_J_zero": "0",
+      "same_parity_both_imag_same_J_zero": "0",
+      "same_parity_both_imag_opp_J_zero": "0",
+      "f9_arm6_minus_arm4_quantum_color_gap": "0",
+      "f9_linear_step_determinant_separation": "0",
+      "f23_gl85_gmo_mu_invariance": "0",
+      "f23_nlo_hqet_pade_gt_one": "0"
+    }
+  },
+  "tightening_results": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "pillar1_F9_hodge_dual_and_lift_arms": {
+      "hodge_dual_phase_status": "RETIRED_BY_EXACT_DIAGONAL_REPHASING_AND_J_GT_0",
+      "rephasing_matrix": "P = diag(1, -i, 1)",
+      "lift_factors_85dps": {
+        "l3_rank3_volume_inv_JV2": "1.053077444408733050074362489766812596847352014017799429962600961999284664248288300029",
+        "l4_ribbon_v0": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+        "l5_JM_H5_decoupled_aA": "1.059216736001843788547433748999269970288342957635010854930731214779223299232808148564",
+        "l6_qcolor_d3over3_v0": "1.068904178978226580076417603113346025647184013728834868832870862160216668977391386842"
+      },
+      "strict_ordering_l3_lt_l4_lt_l5_lt_l6": true,
+      "structural_classification": {
+        "arm3": "NON_ALGEBRAIC (transcendental ln q_0)",
+        "arm5": "DECOUPLED_FROM_BRING_aA (j=-121945/32 cancels out)",
+        "arm4": "ALGEBRAIC_BRING_COUPLED (classical N_c = 3 ribbon v_0)",
+        "arm6": "ALGEBRAIC_BRING_COUPLED (quantum-color [3]_q/3 * v_0)"
+      },
+      "remaining_discrete_selector": "1-bit algebraic Bring-coupled choice: arm4 (classical N_c=3) vs arm6 (quantum-color [3]_q/3)",
+      "step_determinants_85dps": {
+        "det23_arm3": "0.001605912016535410659083791773491901687644189020558590392313345334055899222785855195271",
+        "det23_arm4": "0.001606640596575002489068574782288059728984227782933041249980768314048922188610908041831",
+        "det23_arm5": "0.001615274254986854220354231088912373435649660951501307677873340690607929076439706375899",
+        "det23_arm6": "0.001630047319558576686778546900342856459413666747360339138934144831745101775204089871358"
+      },
+      "exact_residuals": {
+        "arm6_minus_arm4_quantum_color_gap_res": "0e-134",
+        "arm4_minus_arm3_log_gap_res": "0e-135",
+        "linear_step_determinant_sep_res": "0e-136"
+      },
+      "upstream_arm_fit_metrics": {
+        "arm3_bring_rank3_volume_JW_JV3_unimod": {
+          "label": "Canonical (V->W) pure rank-3 volume lift (a_d=a_B/J_V, a_u=a_A/J_V^3) + E_hat (c_u=q_0 a_u/2, c_d=a_d^2/q_0)",
+          "steps": {
+            "a_u": "0.03217559199337269264221307920932344931200651355635738671997858859861085011351916586164",
+            "c_u": "0.01785710899999524853662296143367373325168437699566755997670662890688675993006327641163",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001605912016535410659083791773491901687644189020558590392313345334055899222785855195271"
+          },
+          "max_abs_pull_sigma_13obs": "1.10766",
+          "sum_sigma_sq_13obs": "4.368682"
+        },
+        "arm4_bring_ribbon_v0_invJV_unimod": {
+          "label": "Canonical (V->W) ribbon half-twist lift (a_d=a_B/J_V, a_u=v_0 a_A/J_V) + E_hat",
+          "steps": {
+            "a_u": "0.03219018961381954427264643466421530017027694160630924750012160532023723381805602303352",
+            "c_u": "0.01786521052302281801209949942012121321793433611091754073362888424590955462426662184831",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001606640596575002489068574782288059728984227782933041249980768314048922188610908041831"
+          },
+          "max_abs_pull_sigma_13obs": "1.10525",
+          "sum_sigma_sq_13obs": "4.2609842"
+        },
+        "arm5_bring_invJV_ad_JM_H5_au_unimod": {
+          "label": "Canonical (V->W) Bring a_d=a_B/J_V + #21750 H_5(q_0) JM ratio a_u=a_d/(q_0 [3]_q) + E_hat",
+          "steps": {
+            "a_u": "0.03236317111443076781004592712212056194882307973524066440463351881140659125424523668844",
+            "c_u": "0.01796121340346814451957719569450023260707628255482084232751061164071262666958401353188",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001615274254986854220354231088912373435649660951501307677873340690607929076439706375898"
+          },
+          "max_abs_pull_sigma_13obs": "1.07701",
+          "sum_sigma_sq_13obs": "3.2493743"
+        },
+        "arm6_bring_qcolor_d3over3_v0_invJV_unimod": {
+          "label": "Canonical (V->W) quantum-color [3]_q/3 ribbon lift (a_d=a_B/J_V, a_u=([3]_q/3) v_0 a_A/J_V) + E_hat",
+          "steps": {
+            "a_u": "0.03265915999380721776892140067451954679670592618548777686129335666787017230526173794517",
+            "c_u": "0.01812548406188836518596248896836863617597322998275952756541780751447295473623181131901",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001630047319558576686778546900342856459413666747360339138934144831745101775204089871357"
+          },
+          "max_abs_pull_sigma_13obs": "1.02968",
+          "sum_sigma_sq_13obs": "2.6553217"
+        }
+      }
+    },
+    "pillar2_F23_groupB_nlo_tightening": {
+      "f_plus_0_Kl3_PROMOTED_TO_GROUP_A": {
+        "sqrt_s0_SVZ_QOU_GeV": "1.387865828615457094671311751547581121849328165482032724815257149200401245100763328715",
+        "f4_EGPR_SVZ_O_p6": "-0.006776336389832023537041548563789594434473624517541714588629615237074111023067860277171",
+        "f_plus_0_1loop_GMO": "0.9776259281086487916904176911444136845152023823115366830288846133004467682508841760423",
+        "f_plus_0_1loop_GMO_pull_sigma": "4.6034871",
+        "f_plus_0_1loop_phys_eta": "0.9780018586450139590118205738697005135472489264358768376098051702752209408167370233607",
+        "f_plus_0_1loop_phys_eta_pull_sigma": "4.8246227",
+        "f_plus_0_NLO_EGPR_SVZ_GMO": "0.9708495917188167681533761425806240900807287577939949684402549980633726572278163157652",
+        "f_plus_0_NLO_EGPR_SVZ_GMO_pull_sigma": "0.61740689",
+        "f_plus_0_NLO_EGPR_SVZ_phys_eta": "0.9712255222551819354747790253059109191127753019183351230211755550381468297936691630835",
+        "f_plus_0_NLO_EGPR_SVZ_phys_eta_pull_sigma": "0.83854250",
+        "le_1sigma_both_eta": true
+      },
+      "hqet_heavy_quark_ratio_PROMOTED_TO_GROUP_A": {
+        "hqet_fB_sqrtMB_over_fD_sqrtMD_QOU_2LPW_1LBG_Pade": "1.511347400557160230668417884773219428203296740685895118378369704796097529018639262631",
+        "hqet_FLAG24_val": "1.50605858912",
+        "hqet_FLAG24_unc": "0.0114417701283",
+        "hqet_QOU_pull_sigma": "0.46223717",
+        "hqet_QOU_le_1sigma": true,
+        "standalone_2L_BG_Z4": "-0.2274543591450022681415174977739247019875373148919357083773042028157347278085974964489",
+        "standalone_2L_BG_nlo_rg": "1.190237708514802507394106031252637505705678381187957828293869857836870891719101396993",
+        "pade_1_over_mQ_ratio": "1.282967719667600168371767092521883632521984414348688041426219513852578236505628301831",
+        "hqet_standalone_nlo_ratio": "1.527036558755625945253805245687922828115701016027359337440495136730940302244794135413",
+        "hqet_standalone_pull_sigma": "1.8334549"
+      },
+      "f_K_over_f_pi_TIGHTENED_REMAINS_GROUP_B": {
+        "L5_EGPR_SVZ_QOU": "0.001121733467984106437291279573822942613494355216289427552019935437055023385381402353497",
+        "gmo_mu_invariance_res": "0e-134",
+        "baseline_21819_4pi_fpi": "1.166341513566973926500642384593556643383266496385033715026377102452026942347078291516",
+        "baseline_rel_err_pct": "-2.2509627",
+        "EGPR_SVZ_at_Koszul_mrho": "1.181714232214503617821954118971866885322102811934376393461585053398638148718509034165",
+        "EGPR_SVZ_at_Koszul_rel_err_pct": "-0.96260206",
+        "EGPR_SVZ_at_Koszul_pull_sigma": "-5.4694132",
+        "EGPR_SVZ_at_KSRF_mrho": "1.197343314695228897933212867542836591755078700487150570511610816839659785724252780431",
+        "EGPR_SVZ_at_KSRF_rel_err_pct": "0.34724394",
+        "EGPR_SVZ_at_KSRF_pull_sigma": "1.9730070",
+        "brackets_FLAG24": true
+      },
+      "hmchpt_control_fBs_over_fB_REMAINS_GROUP_B": {
+        "QOU_cloudy_bag_fBs_over_fB": "1.196017064233443582268835751151077523992376165990739050803442441634713623238502412333",
+        "QOU_cloudy_bag_pull_sigma": "-2.5965872",
+        "bare_1loop_HMChPT_g05_no_counterterm": "1.338141127787958754319293319391305066963135960160820171860703420488015631257300534451",
+        "bare_1loop_HMChPT_pull_sigma": "25.828226"
+      },
+      "updated_group_A_count": 14,
+      "promoted_observables": [
+        "f_plus_0_Kl3",
+        "hqet_fB_sqrtMB_over_fD_sqrtMD"
+      ],
+      "remaining_group_B_honest": [
+        "f_pi_MeV",
+        "f_K_over_f_pi",
+        "f_D_MeV",
+        "f_Ds_MeV",
+        "f_Ds_over_f_D",
+        "f_Bs_MeV",
+        "f_Bs_over_f_B",
+        "fBs_sqrtBBs_MeV",
+        "B_hat_K",
+        "rho_Dstar_sq"
+      ]
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 24,
+    "max_abs_diff": "6.76244e-131",
+    "max_rel_diff": "1.37076e-130",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "l3": "6.76244e-131",
+      "l4": "0.0",
+      "l5": "2.25415e-131",
+      "l6": "0.0",
+      "det_arm3": "2.20131e-133",
+      "det_arm4": "8.80525e-134",
+      "det_arm5": "8.80525e-134",
+      "det_arm6": "1.10066e-133",
+      "f2_gmo": "1.05663e-132",
+      "f2_phys": "7.0442e-133",
+      "f4_svz": "1.76105e-133",
+      "fp0_nlo_gmo": "1.12707e-131",
+      "fp0_nlo_phys": "1.12707e-131",
+      "L5_svz": "2.20131e-134",
+      "fK_fpi_base": "2.25415e-131",
+      "fK_fpi_koszul": "0.0",
+      "fK_fpi_ksrf": "0.0",
+      "hqet_qou": "0.0",
+      "Z4": "1.40884e-131",
+      "nlo_rg": "2.25415e-131",
+      "pade_ratio": "0.0",
+      "hqet_standalone_nlo": "2.25415e-131",
+      "fBs_fB_hmchpt_g05": "0.0"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "FLAG 2024 Review (arXiv:2411.04268), HFLAV 2024 (arXiv:2411.18639), PDG 2024 (PRD 110, 030001)",
+    "m_pi_GeV_PDG24": "0.13957039",
+    "m_K_GeV_PDG24": "0.493677",
+    "m_eta_phys_GeV_PDG24": "0.547862",
+    "M_B_GeV_PDG24": "5.27972",
+    "M_D_GeV_PDG24": "1.86966",
+    "f_plus_0_FLAG24": {
+      "val": "0.9698",
+      "unc": "0.0017"
+    },
+    "f_K_over_f_pi_FLAG24": {
+      "val": "1.1932",
+      "unc": "0.0021"
+    },
+    "f_B_MeV_FLAG24": {
+      "val": "190.0",
+      "unc": "1.3"
+    },
+    "f_D_MeV_FLAG24": {
+      "val": "212.0",
+      "unc": "0.7"
+    },
+    "f_Bs_over_f_B_FLAG24": {
+      "val": "1.209",
+      "unc": "0.005"
+    },
+    "f_pi_MeV_PDG24": {
+      "val": "92.07",
+      "unc": "0.85"
+    },
+    "gamma_HFLAV24_deg": {
+      "val": "65.6",
+      "unc_plus": "0.9",
+      "unc_minus": "2.7"
+    },
+    "note": "External benchmarks are strictly comparison-only; zero fitted parameters."
+  },
+  "honest_epistemic_verdict": {
+    "F9_hodge_dual_phase": "RETIRED unconditionally via P=diag(1,-i,1) diagonal quark rephasing + J_CP > 0.",
+    "F9_discrete_lift_arms": "Reduced to an honest 1-bit discrete selector between algebraic Bring-coupled arm4 (classical N_c=3, l4=v0) and arm6 (quantum-color [3]_q/3 * v0, separated by 3 q^2(l6-l4) = v(q^2-1)^2 > 0); arm3 is transcendental (ln q0) and arm5 decouples Bring's a_A.",
+    "F23_groupB_tightening": "2 genuine zero-fit promotions into Group A (<= 1 sigma, upgrading Group A 12 -> 14): f_+(0) promoted from +4.60/+4.82 sigma to +0.62/+0.84 sigma via O(p^6) EGPR/SVZ at QOU sqrt(s_0), and HQET ratio f_B sqrt(M_B)/(f_D sqrt(M_D)) certified at +0.46 sigma. f_K/f_pi error slashed from -2.25% to [-0.96%, +0.35%] bracketing FLAG 2024, while honestly staying in Group B alongside f_pi, f_D, f_Ds, f_Bs, B_K, rho_D*^2 (fake_retirements = 0)."
+  }
+}

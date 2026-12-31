@@ -19,12 +19,16 @@
       ]
     ]
   },
-  "note": "Journal, volume, pages and year as printed on page 1. Full article held: library/rosso-1988-cmp-117-581/ (owner upload, commit 947381c); it replaced the page-1 publisher preview. No DOI recorded: none is printed and none is guessed. HUMAN-REVIEW: unreviewed.",
+  "note": "Journal, volume, pages and year as printed on page 1. Full article held: library/rosso-1988-cmp-117-581/ (owner upload, commit 947381c); it replaced the page-1 publisher preview. DOI 10.1007/BF01218386 verified via Crossref. HUMAN-REVIEW: unreviewed.",
   "library": {
     "docId": "rosso-1988-cmp-117-581",
     "dir": "library/rosso-1988-cmp-117-581",
     "pdf": "library/rosso-1988-cmp-117-581/rosso-1988-cmp-117-581.pdf",
     "pages": 14,
     "sections": 8
-  }
+  },
+  "DOI": "10.1007/BF01218386",
+  "URL": "https://doi.org/10.1007/BF01218386",
+  "issue": "4",
+  "publisher": "Springer"
 }

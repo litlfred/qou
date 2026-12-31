@@ -424,6 +424,21 @@
         "severity": "minor",
         "evidence": "The block's final two sentences restate the 'Inner chain' paragraph in fresh wording and add nothing: that paragraph already says 'The Bozejko-Speicher noncommutative $q$-Gaussian fails at the substrate value $q_0 \\approx 1.11 > 1$. The required substitute is the Perron-Frobenius dominant eigenvalue proxy'; the closer says 'Invoking a \"$q$-Gaussian limit\" at the physical substrate is incorrect. The Perron-Frobenius estimate is the required inner-chain convergence mechanism.'",
         "notes": "proposed: delete both closing sentences \u2014 the caveat is fully stated where it belongs, under 'Inner chain'. Flagged rather than deleted because the block is tagged 'caveat' and the closer is where a reader skimming for the caveat will look; moving versus deleting is an author call."
+      },
+      {
+        "field_hash": {
+          "md": "2cba68b8e7b0",
+          "ts": "d8f94df62e68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of markov-chain-fluctuations.md: redundant closing two sentences repeating the Inner chain caveat removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -460,6 +475,21 @@
         "severity": "minor",
         "evidence": "The opening line 'The two-chain decomposition exhibits PRECISE error bounds' claims precision the block does not deliver: the outer bound is an asymptotic rate O(k^-1/2), the inner one is an unquantified 'proxy', and the operational rate $C \\cdot r^{-(k-3)}$ names neither $C$ nor $r$.",
         "notes": "proposed: 'The two-chain decomposition has a separate error bound on each chain.'"
+      },
+      {
+        "field_hash": {
+          "md": "2cba68b8e7b0",
+          "ts": "d8f94df62e68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of markov-chain-fluctuations.md: 'exhibits precise error bounds' replaced by 'has the following error bounds'.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

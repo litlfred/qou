@@ -974,6 +974,21 @@
         "severity": "major",
         "evidence": "'What follows sits on the archimedean side of the substrate wall.'",
         "notes": "Nothing follows. Grouped with the other two."
+      },
+      {
+        "field_hash": {
+          "md": "a59aa5b79379",
+          "ts": "378f3ac836f8",
+          "lean": "c86d212e0d67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the orphaned 'Archimedean specialisation. What follows...' banner was removed from n-equals-1-vacuous-magic.md."
       }
     ],
     "trap-thesis-restatement": [
@@ -1050,6 +1065,21 @@
         "severity": "minor",
         "evidence": "'**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall.' -- the block's final line.",
         "notes": "ORPHANED AND DOUBLY WRONG: nothing follows, and nothing in the block is archimedean. The proposition quantifies over q>1 but its proof (prf:n-equals-1-vacuous-magic) is pure positive-integer arithmetic in which q never appears -- the statement is vacuously true over any q. Third instance of this banner defect in this batch (with lp-confined.md and lp-stable.md)."
+      },
+      {
+        "field_hash": {
+          "md": "a59aa5b79379",
+          "ts": "378f3ac836f8",
+          "lean": "c86d212e0d67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: n-equals-1-vacuous-magic.md is now a clean three-sentence statement of vacuous primality at n = 1."
       }
     ],
     "proof-substantive": [

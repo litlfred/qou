@@ -828,6 +828,21 @@
         "severity": "major",
         "evidence": "'Together, the pair (q -> 0, q -> infinity) + the classical limit q = 1 + the substrate q = q_0 form the complete picture of limit dualities on H_n(q).' The root-of-unity specialisation q = e^{2 pi i / N} is a distinct limit regime treated two blocks away in this same chapter (phi-q-aj-machinery-identification, the Phi_q root-of-unity saddle), and Table 4 of notation-register lists zeta_r truncation as its own register entry.",
         "notes": "PROPOSED (structural - not applied): 'form the four limits treated here' or add the root-of-unity row."
+      },
+      {
+        "field_hash": {
+          "md": "4f7da4a04261",
+          "ts": "62337d1b488a",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved over a commutative ring as prop:reverse-crystal-bar-image; 'form the complete picture of limit dualities on H_n(q)' was replaced by '**The four canonical limits of H_n(q)**' (.md:59)."
       }
     ],
     "trap-nonspeakable": [

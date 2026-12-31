@@ -851,6 +851,22 @@
         "reviewed_at": "2026-11-21T19:30:00.000Z",
         "reviewed_sha": "f077b322fe6b71f60c1b9dc8b6ee6d594335d937",
         "evidence": "Re-read at f077b32. The .md is unchanged since the merge base; the .ts uses edge was renamed to conj:confinement-frobenius-reciprocity. The prior finding stands: 'the bulk binding energy calculates directly as' is still in the .md."
+      },
+      {
+        "field_hash": {
+          "md": "f53d493b06ee",
+          "ts": "47781e9bb7a8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-factor-frobenius-pairing.md:1,12 still reads 'the bulk binding energy calculates directly as:' and 'The categorical knot factor identifies as...'.",
+        "notes": "Cold re-review (qou-vstf Batch 14): ungrammatical active-for-passive verbs ('calculates directly as', 'identifies as') remain in live .md."
       }
     ]
   }
