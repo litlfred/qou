@@ -26,7 +26,7 @@ export default theorem({
     status: "verified",
   },
   uses: ["thm:staged-surreal-lawvere-cuts"],
-  cites: ["zagier2010", "bettin-drappeau2019", "lawvere1973", "bugeaud2004"],
+  cites: ["zagier2010", "garoufalidis2018", "bettin-drappeau2019", "lawvere1973", "bugeaud2004"],
   authorNotes: [
     {
       kind: "note",

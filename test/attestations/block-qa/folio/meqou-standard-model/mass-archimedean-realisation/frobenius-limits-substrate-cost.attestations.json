@@ -654,6 +654,21 @@
         "severity": "minor",
         "evidence": "'the substrate's fundamental processing overhead' \u2014 unearned intensifier on an already-interpretive metaphor.",
         "notes": "FIXED: 'the substrate's fundamental processing overhead' -> 'the substrate's processing overhead'."
+      },
+      {
+        "field_hash": {
+          "md": "2c8b67a287b4",
+          "ts": "e7df0c3f36b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of frobenius-limits-substrate-cost.md: unearned intensifier 'fundamental' removed ('measures the aether's processing overhead').",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [
