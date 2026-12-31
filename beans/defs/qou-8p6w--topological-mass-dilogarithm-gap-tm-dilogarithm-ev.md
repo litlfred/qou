@@ -93,3 +93,10 @@ Order: Q10 compute fix, then 2, then 1.
 - Classification (Aczél, not formalised): (i)–(iv) force f − f(1) = λ log, so the qualifying forms are λ Σ λ_k log y_k with multiplicative Markov-invariant charts. Free choices: the charts and λ.
 - M2 is not a function of the coloured traces alone (it also uses the multiplicity traces t_J). Neither M2 nor log|M1| is the mass under the 27–28 Dec rulings.
 - Cards sent to swarm manager #2: rename M2; pursue the log class; pick one composite rule.
+
+## 2026-12-31 ~23:00Z: owner "for mass tower, can we pruse all A B C"; routes on #22260 (head 13147e06ee)
+- A, log: PASS h-adic; conditional at real q (3₁ J₂ zero at q≈1.46557; positive at q₀). Sign carried as a separate ℤ/2 invariant.
+- B, Koszul (Huynh–Lê): reduces to A on knots. The Verma link holds at the level of the module (f is the fermionic log-character of M(−1), the Koszul partner of their 1/det). The relation of the traces is OPEN: it needs the paper's E_N, and arxiv.org is blocked here.
+- C, torsion: PASS classically (Alexander chart); OPEN q-deformed.
+- All three agree in the MMR limit (−log Δ). M2 equals none of them.
+- Free choices sent for a card.
