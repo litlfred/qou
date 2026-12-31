@@ -674,6 +674,23 @@
         "severity": "minor",
         "evidence": "'This bound drastically reduces computational cost' — an unearned intensifier, and one contradicted by the block's own table, where the proton and neutron rows have p(n) = 3 and l + 1 = 3, i.e. no reduction at all.",
         "notes": "FIXED: 'This bound drastically reduces computational cost.' -> 'This bound reduces computational cost.'"
+      },
+      {
+        "field_hash": {
+          "md": "6fd5f1f7fe11",
+          "ts": "1b81d49a7ded",
+          "lean": "ff25d87065ae",
+          "lean_statement": "a92f148f39ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of graded-hecke-energy-truncation-bound.md: restated and proved as thm:graded-hecke-energy-degree-bound over any commutative ring; 'drastically reduces computational cost' removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

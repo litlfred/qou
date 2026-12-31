@@ -518,6 +518,23 @@
         "severity": "minor",
         "evidence": "Nine em-dashes in 667 words, and one pair breaks its sentence outright: 'The cellular GB-depth on $Z(H_n(q))$ — attributed here to [prop:curvature-rank-gb-stratification], though **that proposition stratifies by the curvature rank of *words* and mentions no partition**; the max-hook statistic is QOU.BraidKnot.gbDepth, a definition, and the step joining them is unestablished (see docs/audits/...) — (max hook of partition) is a **separate** filtration ...'. A 60-word interruption leaves '(max hook of partition)' reading as the grammatical subject.",
         "notes": "PROPOSED (structural, not applied): split into two sentences — 'The cellular GB-depth on Z(H_n(q)) (max hook of partition) is a separate filtration from the iterated-integral depth used here.' then 'Its attribution to prop:curvature-rank-gb-stratification is unestablished: that proposition stratifies by the curvature rank of words and mentions no partition, and the max-hook statistic QOU.BraidKnot.gbDepth is a definition, not a theorem joining the two (docs/audits/2026-08-16-three-gb-filtrations-one-name.md).'"
+      },
+      {
+        "field_hash": {
+          "md": "cdcf28ed996d",
+          "ts": "52864f64e3ff",
+          "lean": "38972cdb7764",
+          "lean_statement": "b5146f7d4fcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of gb-depth-period-correspondence.md: 60-word broken em-dash interruption in 'Cellular vs iterated-integral depth' eliminated and prose dash density reduced.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-triples": [
@@ -554,6 +571,23 @@
         "severity": "major",
         "evidence": "Two coined one-liners closing their sections. (i) 'This is the wall-crossing criterion: depth determines what survives.' — restates the two bullets immediately above it and coins a term that appears NOWHERE else in content/ or docs/ (grepped). (ii) 'This makes the *algebraic core survives* mechanism into a quantitative statement: it survives **at the depth at which it lives**.'",
         "notes": "FIXED (i): sentence deleted in full — 'This is the wall-crossing criterion: depth determines what survives.' It named nothing reused and said nothing the preceding two bullets had not. NOT FIXED (ii): 'it survives at the depth at which it lives' is aphoristically phrased but IS the quantitative claim being made, so deletion would lose content; propose 'the depth at which the core lives bounds the period-filtration level of its archimedean image.'"
+      },
+      {
+        "field_hash": {
+          "md": "cdcf28ed996d",
+          "ts": "52864f64e3ff",
+          "lean": "38972cdb7764",
+          "lean_statement": "b5146f7d4fcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of gb-depth-period-correspondence.md: both coined one-liners ('This is the wall-crossing criterion: depth determines what survives.' and 'it survives at the depth at which it lives.') removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -643,6 +677,23 @@
         "severity": "minor",
         "evidence": "The Cellular-vs-iterated-integral bullet cannot be read aloud (see trap-em-dash); its subject and predicate are 60 words apart with a semicolon-joined aside in between.",
         "notes": "TWO CITATION DEFECTS (not fixed — bibliography, not prose): (i) three references appear as bare bracketed keys rather than \\cite{} — '([bloch2000], [suslin1991])' and '([kontsevich1995], ...)' — which is the escaped/bare-bracket citation class the sweep produces, and which renders as broken link syntax rather than a citation; (ii) two references have no key at all, 'Goncharov 2001' and 'the Mikusinski (1959) construction'. POSSIBLE TOKEN SUBSTITUTION: 'See the explicit canonical witness in conj:bring-figure-eight-depth-2-witness' reads as the documented 'canonical' <- 'numerical' substitution ('the explicit numerical witness'); flagged, not changed, since 'canonical witness' is also a phrase this corpus uses legitimately."
+      },
+      {
+        "field_hash": {
+          "md": "cdcf28ed996d",
+          "ts": "52864f64e3ff",
+          "lean": "38972cdb7764",
+          "lean_statement": "b5146f7d4fcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of gb-depth-period-correspondence.md: 'Cellular vs iterated-integral depth' rewritten into clear English and bare bracketed keys converted to \\cite{bloch2000,suslin1991}.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ]
   }

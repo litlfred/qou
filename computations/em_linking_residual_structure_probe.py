@@ -224,7 +224,10 @@ def main() -> None:
         expected=1, tolerance=0, unit="bool",
         source=("Both shell classes carry enough pairs for the "
                 "separation test to be meaningful."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads mirror Coulomb residual series normalized by proton-anchored tanh(ln q0)*B_pp from em-linking-mirror-series.witness.json",
+    })
 
     print(f"pairs analysed: {len(rows)}  "
           f"(magic: {sum(1 for r in rows if r['magic'])})")
