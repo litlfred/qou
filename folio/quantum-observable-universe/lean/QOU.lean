@@ -5537,6 +5537,7 @@ import QOU.Nuclear.BarEvenJet
 import QOU.Nuclear.BarOddAntisymOffDiagonal
 import QOU.Nuclear.BarOddLadderEdgeSuppression
 import QOU.Nuclear.BarOddQOneCentringNonselective
+import QOU.Nuclear.Be8DimerIsovectorOscillatorAndUnifiedSub132MeVBridge
 import QOU.Nuclear.BerezinianBarOddIsolation
 import QOU.Nuclear.BerezinianCrossTermParity
 import QOU.Nuclear.BetaAnalogIsospinSplit
