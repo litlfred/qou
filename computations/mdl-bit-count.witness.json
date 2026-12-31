@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:47.853863+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2026-12-30T23:20:53.476943+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "durationMs": 0,
   "computation": "mdl-bit-count",
   "scriptFile": "mdl_bit_count.py",
-  "scriptHash": "9a716cd5cc52",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "74ce7fce40a4",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -146,5 +146,8 @@
     "C_upper_bound": "1.23468032509078122894980235908661861841142159206054336091898",
     "prior_sensitivity_bits_per_decade": "16.6096404744368117393515971474469508793241569651229030602738",
     "koide_reference": "C ≈ 1 for a lone elegant relation"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "computes MDL information-credit upper bound from proton-anchored per-observable-100x-status.witness.json"
 }

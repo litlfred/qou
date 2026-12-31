@@ -172,6 +172,22 @@
         "severity": "minor",
         "evidence": "'It provides the high-fidelity projection data required to map force-carrier knots into exact Wedderburn components' and 'it cleanly extracts ... directly from the character evaluations'. 'high-fidelity' is promotional register in a definition block, and 'cleanly'+'directly' stack unearned adverbs on an example that is not shown.",
         "notes": "Proposed (structural - the same sentences carry a math defect, so do not fix as pure prose): rewrite as 'The layer records the per-irrep characters chi_lambda that the Markov trace collapses by summing.' and either drop the [9]_q/[10]_q example or restate it correctly - those are the q-deformed crossing numbers of the genus-4 Bring pair T(2,9), T(3,5), not q-dimensions extracted from this layer's character coordinates."
+      },
+      {
+        "field_hash": {
+          "md": "a680a83d68fb",
+          "ts": "ba732e92e853",
+          "lean": "e6010f0b79e2",
+          "lean_statement": "44aaaefa6dd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: trimmed to the single-sentence codomain definition; 'high-fidelity projection data' and 'cleanly extracts ... directly' removed."
       }
     ],
     "trap-nonspeakable": [
@@ -191,6 +207,22 @@
         "severity": "minor",
         "evidence": "'the high-fidelity projection data required to map force-carrier knots into exact Wedderburn components' is a six-noun premodifier chain that parses on the page and stalls read aloud.",
         "notes": "Proposed: 'the per-irrep data needed to place a force-carrier knot in its Wedderburn component'. Folded into the same rewrite proposed under trap-superlative."
+      },
+      {
+        "field_hash": {
+          "md": "a680a83d68fb",
+          "ts": "ba732e92e853",
+          "lean": "e6010f0b79e2",
+          "lean_statement": "44aaaefa6dd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: six-noun premodifier chain removed."
       }
     ]
   }

@@ -180,6 +180,21 @@
         "severity": "minor",
         "evidence": "Block-final sentence: 'The mass spectrum construction resolves any residual ambiguity.' 'Any residual ambiguity' is an unqualified sweep -- it claims exhaustive closure of an unnamed set, in a roadmap paragraph that has just listed four separate things still to be formalised, and nothing in the block bounds what the residual ambiguity is. Checked what it asserts before judging it style: the assertion is unbounded, so it is the carrier rather than decoration.",
         "notes": "PROPOSED (not applied -- the fix must name the ambiguity, which requires the downstream block's content): name it, e.g. 'The mass spectrum construction fixes which of the admissible pairs is produced.'"
+      },
+      {
+        "field_hash": {
+          "md": "379b6c5ca311",
+          "ts": "31e4a899605f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): rewritten into concrete three-step section prose; 'The mass spectrum construction resolves any residual ambiguity.' was removed."
       }
     ],
     "trap-nonspeakable": [
