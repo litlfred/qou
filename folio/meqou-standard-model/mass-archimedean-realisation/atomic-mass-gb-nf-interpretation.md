@@ -7,7 +7,7 @@ Each exposes different structure:
 |---|---|---|
 | **(GB-NF)** $\mathfrak{m} = m_e \cdot \rho_K \cdot \lvert\!\mathrm{tr}_M\!\bigl(\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)\bigr)\!\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $\rho_K$ | algebraic |
 | **(constituent)** $\mathfrak{m} = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e + \alpha \sum_i \ln\lvert\hat{V}_i^{\mathrm{full}}\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $m_\mu$ | $0.18\%$ mean error, $Z\!=\!1\!\dots\!20$, utilizing the exact muon-anchored Hecke energy |
-| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Exact canonical derivation matching CODATA \cite{codata2022} ([unified mass formula](#conj:knot-mass-formula-unified)) |
+| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Reproduces CODATA \cite{codata2022} by construction: $q_0$ is pinned on this identity, and the offset $12 = 2 \cdot 6$ is a [fitted integer](#rem:proton-residual-constant-fitted) |
 
 The (GB-NF) form constitutes the abstract algebraic statement. The
 other two constitute concrete evaluations that fix $\rho_K$ via different

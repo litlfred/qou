@@ -20,7 +20,7 @@ export default remark({
     "sec:atomic-braid-mass-foundations",
     "prop:per-nucleon-shift-additive-linearity",
     "rem:wedderburn-functional-atomic-reading",
-    "conj:knot-mass-formula-unified",
+    "rem:proton-residual-constant-fitted",
   ],
   cites: ["kassel1995", "jones1987", "wenzl1988", "codata2022"],
 });
