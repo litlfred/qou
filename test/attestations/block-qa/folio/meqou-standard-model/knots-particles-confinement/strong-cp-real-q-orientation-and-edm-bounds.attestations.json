@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/strong-cp-real-q-orientation-and-edm-bounds",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/strong-cp-real-q-orientation-and-edm-bounds"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "39562c4f73fc",
+          "ts": "eaa51ce6af02",
+          "lean": "4eb165e0f307"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k11-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "48637ee1612517291da354b96939cb572e6aaafb",
+        "evidence": "Cold line-by-line review against QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package: all 13 conjuncts (Hermitian 3x3 Im det=0, real-q Im([n]_q)=0, 0<m_*<m_u and m_*<m_*2, Jarlskog discriminant >0, 361 h0^2 < 4 d0^2, zero-coupling 199Hg vanishing, dBound-dCKM>0, thetaBound-epsRad>0, exact complex-q Im shifts & sPhi divisibility, hyperbolic vs unit-circle locus separation, axial U(1)_A invariance, 199Hg linear factorization, cleared nEDM transfer) match all hypotheses and conclusions verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

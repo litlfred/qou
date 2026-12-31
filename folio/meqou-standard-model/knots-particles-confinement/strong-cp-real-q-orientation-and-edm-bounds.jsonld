@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-strong-cp-real-q-orientation-and-edm-bounds",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:strong-cp-real-q-orientation-and-edm-bounds",
+  "kind": "theorem",
+  "title": "Strong-CP real-$q$ orientation lock, complex-$q$ phase perturbation hierarchy, and cleared electric dipole moment transfer bounds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-hadron",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-strong-cp-real-q-orientation-and-edm-bounds"
+  ],
+  "cites": [
+    "references/jarlskog1985",
+    "references/ellis-gaillard1979",
+    "references/khriplovich-vainshtein1994-theta-jarlskog",
+    "references/abel2020-nedm"
+  ],
+  "tags": [
+    "strong-cp",
+    "real-q-orientation",
+    "jarlskog",
+    "electric-dipole-moment",
+    "hadron",
+    "yukawa"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package",
+  "text": "strong-cp-real-q-orientation-and-edm-bounds.md",
+  "leanSource": "strong-cp-real-q-orientation-and-edm-bounds.lean",
+  "provenance": "authored"
+}

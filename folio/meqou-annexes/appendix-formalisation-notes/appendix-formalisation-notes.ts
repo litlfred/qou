@@ -27,6 +27,8 @@ export default chapter({
         "mass-side-kernel-formalize-first-gates",
         "mass-tower-deeper-fillers",
         "confinement-nf-structure-forcing-table-data",
+        "strong-cp-real-q-orientation-and-edm-bounds-comparison",
+        "hochschild-koszul-cohomology-deformation-exhaustion-comparison",
       ],
     }),
     section({

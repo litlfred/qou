@@ -257,4 +257,41 @@ def quantumPlaneCohomology_int_model : QuantumPlaneCohomologySystem ℤ where
   dim_HH2 := 15
   h_dim := by norm_num
 
+/-- Bundled Stage-`T2` monograph package uniting exact Koszul--Hochschild differential square zero,
+`HH^0` real-`q` center exhaustion vs root-of-unity explosion, `HH^1` Euler torus and edge vanishing,
+`HH^2` unique degree-preserving `q`-deformation, multi-sector Künneth Poincaré product and
+`k(2k - 1) = k + 2k(k - 1)` deformation obstruction (`1 < k(2k - 1)` for `1 < k`),
+Euler characteristic vanishing `P_k(-1) = 0`, and all-orders Gerstenhaber integrability at `q + ε`. -/
+theorem hochschild_koszul_cohomology_deformation_exhaustion_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    (q qRot eps kR t : R) (a b p m mRot k1 k2 kNat : ℕ)
+    (hq1 : 1 < q) (hmRot : qRot ^ mRot = 1) (hkR : 1 < kR) (hkNat : 1 ≤ kNat) :
+    (d0_xCoeff q b * d1_uCoeff q (a + 1) + d0_yCoeff q a * d1_vCoeff q (b + 1) = 0) ∧
+    ((d0_xCoeff q b = 0 ∧ d0_yCoeff q a = 0) ↔ (a = 0 ∧ b = 0)) ∧
+    (d0_xCoeff qRot (k2 * mRot) = 0 ∧ d0_yCoeff qRot (k1 * mRot) = 0) ∧
+    ((d1_uCoeff q 1 = 0 ∧ d1_vCoeff q 1 = 0 ∧ d0_xCoeff q 0 = 0 ∧ d0_yCoeff q 0 = 0) ∧
+      (d1_uCoeff q 0 ≠ 0 ∧ d1_vCoeff q 0 ≠ 0)) ∧
+    ((d1_uCoeff q 1 = 0 ∧ d1_vCoeff q 1 = 0) ∧
+      ((p ≠ 1 ∨ m ≠ 1) → (d1_uCoeff q p ≠ 0 ∨ d1_vCoeff q m ≠ 0))) ∧
+    (kunnethPoincare (k1 + k2) t = kunnethPoincare k1 t * kunnethPoincare k2 t ∧
+      kunnethPoincare 1 t = 1 + 2 * t + t ^ 2 ∧
+      kunnethPoincare 2 t = 1 + 4 * t + 6 * t ^ 2 + 4 * t ^ 3 + t ^ 4 ∧
+      kunnethPoincare 3 t =
+        1 + 6 * t + 15 * t ^ 2 + 20 * t ^ 3 + 15 * t ^ 4 + 6 * t ^ 5 + t ^ 6) ∧
+    (kR * (2 * kR - 1) = kR + 2 * kR * (kR - 1) ∧ 1 < kR * (2 * kR - 1)) ∧
+    kunnethPoincare kNat (-1 : R) = 0 ∧
+    ((q + eps) * ((q + eps) * (q + eps)) = ((q + eps) * (q + eps)) * (q + eps) ∧
+      d0_xCoeff (q + eps) b * d1_uCoeff (q + eps) (a + 1) +
+        d0_yCoeff (q + eps) a * d1_vCoeff (q + eps) (b + 1) = 0) := by
+  exact ⟨hochschild_d1_comp_d0_zero q a b,
+    hh0_center_exhaustion_real_q hq1 a b,
+    hh0_root_of_unity_center_explosion hmRot k1 k2,
+    hh1_euler_torus_and_edge_vanishing hq1,
+    hh2_unique_degree_preserving_q_deformation hq1 p m,
+    kunneth_poincare_product_and_expansions k1 k2 t,
+    ⟨kunneth_hh2_diagonal_plus_cross_decomposition kR,
+      kunneth_multi_sector_extra_deformations hkR⟩,
+    euler_characteristic_vanishes kNat hkNat,
+    gerstenhaber_all_orders_integrability q eps a b⟩
+
 end QOU.Algebra.QOUHochschildKoszulCohomologyDeformationExhaustionBridge

@@ -105,6 +105,8 @@ export default chapter({
         "qou-motivic-galois-instance-per-cell",
         "anick-koszul-homological-and-cubic-braid-unification",
         "anick-koszul-homological-and-cubic-braid-unification-proof",
+        "hochschild-koszul-cohomology-deformation-exhaustion",
+        "hochschild-koszul-cohomology-deformation-exhaustion-proof",
       ],
     }),
 

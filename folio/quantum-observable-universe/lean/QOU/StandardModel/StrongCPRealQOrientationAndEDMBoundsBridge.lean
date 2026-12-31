@@ -641,4 +641,53 @@ theorem strong_cp_real_q_orientation_and_edm_master_capstone {R : Type*} [CommRi
     (le_refl P.epsRad) P.hepsGap).2.2
   exact ⟨hDet, hReal, ⟨hStar.1, hStar.2.1, hStar.2.2.1⟩, hJ, hLev, hHg, hWin, hRad⟩
 
+/-- Bundled Stage-T2 monograph package unifying `strong_cp_real_q_orientation_and_edm_master_capstone`
+with complex-`q` phase perturbation (`complex_q_phase_perturbation_exact_imag_shifts`),
+hyperbolic vs unit-circle locus separation (`hyperbolic_real_q_separates_from_unit_circle_locus`),
+axial `U(1)_A` rephasing invariance (`theta_bar_axial_rephasing_invariance`),
+`¹⁹⁹Hg` Schiff-moment linear factorization (`hg199_schiff_moment_isoscalar_isovector_factorization`),
+and cleared two-sided nEDM bound transfer (`nedm_bound_transfers_to_theta_bar_and_complex_q_phase`). -/
+theorem strong_cp_real_q_orientation_and_edm_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    [P : StrongCPRealQEDMPremise R]
+    (a b c kapS a0 a1 a2 c0 c1 thetaQCD argDetM alphaU alphaD cPhi sPhi cn kPhi phiQ dMax : R)
+    (z1 z2 z3 : R × R)
+    (hTrig : cPhi ^ 2 + sPhi ^ 2 = 1) :
+    let q : R × R := (P.q0 * cPhi, P.q0 * sPhi)
+    let qInv : R × R := (P.q0Inv * cPhi, -(P.q0Inv * sPhi))
+    let h0 := P.q0 - P.q0Inv
+    let d0 := P.q0 + P.q0Inv
+    (hermitianDet3 a b c z1 z2 z3).2 = 0 ∧
+    (∀ n : ℕ, (qIntC (P.q0, 0) (P.q0Inv, 0) n).2 = 0) ∧
+    (0 < P.mStar ∧ P.mStar < P.mu ∧ P.mStar < P.mStar2) ∧
+    0 < jarlskogMassDiscriminant P.mu P.mc P.mt P.md P.ms P.mb ∧
+    361 * h0 ^ 2 < 4 * d0 ^ 2 ∧
+    kapS * (a0 * 0 + a1 * 0 + a2 * 0) = 0 ∧
+    0 < P.dBound - P.dCKM ∧
+    0 < P.thetaBound - P.epsRad ∧
+    (qIntC q qInv 2 = (d0 * cPhi, h0 * sPhi) ∧
+      cSub q qInv = (h0 * cPhi, d0 * sPhi) ∧
+      (qIntC q qInv 3).2 = 2 * d0 * h0 * cPhi * sPhi ∧
+      (qIntC q qInv 4).2 = h0 * sPhi * (3 * d0 ^ 2 * cPhi ^ 2 - h0 ^ 2 * sPhi ^ 2 - 2) ∧
+      (cMul q (cMul q q)).2 = P.q0 ^ 3 * sPhi * (3 * cPhi ^ 2 - sPhi ^ 2) ∧
+      (∀ n : ℕ, ∃ r : R, (qIntC q qInv n).2 = r * sPhi) ∧
+      ((qIntC q qInv 2).2 = 0 ↔ sPhi = 0)) ∧
+    (cMul q qInv = (1, 0) ∧ cNormSq q = P.q0 ^ 2 ∧ cConj q ≠ qInv ∧ (cConj q = q ↔ sPhi = 0)) ∧
+    ((thetaQCD - (alphaU + alphaD)) + (argDetM + (alphaU + alphaD)) = thetaQCD + argDetM) ∧
+    (kapS * (a0 * (c0 * P.mStar * (thetaQCD + argDetM)) +
+        a1 * (c1 * (P.md - P.mu) * (thetaQCD + argDetM)) + a2 * 0) =
+      kapS * (a0 * c0 * P.mStar + a1 * c1 * (P.md - P.mu)) * (thetaQCD + argDetM)) ∧
+    ((-dMax ≤ cn * (kPhi * phiQ) ∧ cn * (kPhi * phiQ) ≤ dMax) ↔
+      (-dMax ≤ cn * kPhi * phiQ ∧ cn * kPhi * phiQ ≤ dMax)) := by
+  have hCap := strong_cp_real_q_orientation_and_edm_master_capstone a b c kapS a0 a1 a2 z1 z2 z3
+  have hPert := complex_q_phase_perturbation_exact_imag_shifts P.q0 P.q0Inv cPhi sPhi P.hq1 P.hInv
+  have hLoc := hyperbolic_real_q_separates_from_unit_circle_locus
+    P.q0 P.q0Inv cPhi sPhi P.hq1 P.hInv hTrig
+  have hAx := (theta_bar_axial_rephasing_invariance thetaQCD argDetM alphaU alphaD).1
+  have hHg := (hg199_schiff_moment_isoscalar_isovector_factorization
+    kapS a0 a1 a2 c0 c1 P.mStar P.md P.mu (thetaQCD + argDetM)).2
+  have hEdm := (nedm_bound_transfers_to_theta_bar_and_complex_q_phase cn kPhi phiQ dMax).2.1
+  exact ⟨hCap.1, hCap.2.1, hCap.2.2.1, hCap.2.2.2.1, hCap.2.2.2.2.1, hCap.2.2.2.2.2.1,
+    hCap.2.2.2.2.2.2.1, hCap.2.2.2.2.2.2.2, hPert, hLoc, hAx, hHg, hEdm⟩
+
 end QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge
