@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T12:04:05Z",
- "generatedBy": "preview-index.yml run 52961006099",
+ "generatedAt": "2026-12-31T12:07:06Z",
+ "generatedBy": "preview-index.yml run 52961008142",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 22176,
+   "title": "feat(nuclear): discharge WeakAmplitudeIsWeightTrace on H3(q) V^3, C3 NucleonSplitScale for Pathway A1, & +35.37 eV zero-fit residual audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "55275d0774a2cb81858f5e381381ff6b70080b10",
+   "branch": "antigravity/w4-neutron-split-c3-weak-trace-closure",
+   "updatedAt": "2026-12-31T12:04:28Z",
+   "createdAt": "2026-12-31T08:53:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22201,
+   "title": "Refactor F & N tables: shrink Vol 1 intro to 1,671 words and move clean archive to Vol 5 Annex C",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b55419d0ad9763f11bef40a101e10b78201cc623",
+   "branch": "antigravity/w6-fn-table-vol1-shrink-vol5-annex",
+   "updatedAt": "2026-12-31T12:04:00Z",
+   "createdAt": "2026-12-31T10:43:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22206,
    "title": "Deep 2-hop audit: Option B rigor, KG linking, L4 fixes, & Milnor polish for QOU & Vol 1 strand dependencies",
@@ -250,20 +278,6 @@
    "thread": {}
   },
   {
-   "number": 22201,
-   "title": "Refactor F & N tables: shrink Vol 1 intro to 1,671 words and move clean archive to Vol 5 Annex C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bb14aa3c2ae83b5b298132ac5a1b5af889fa3341",
-   "branch": "antigravity/w6-fn-table-vol1-shrink-vol5-annex",
-   "updatedAt": "2026-12-31T10:43:16Z",
-   "createdAt": "2026-12-31T10:43:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22195,
    "title": "Editorial Cleanup (Vol 1 & Vol 2): Remove Audit & Workflow Wording from Reader Prose",
    "stage": "merge",
@@ -274,20 +288,6 @@
    "branch": "antigravity/w5-vol12-editorial-audit-wording-cleanup",
    "updatedAt": "2026-12-31T10:19:42Z",
    "createdAt": "2026-12-31T10:19:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22176,
-   "title": "feat(nuclear): discharge WeakAmplitudeIsWeightTrace on H3(q) V^3, C3 NucleonSplitScale for Pathway A1, & +35.37 eV zero-fit residual audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "30fa0950ff432185b454d89f9a090c77a1913714",
-   "branch": "antigravity/w4-neutron-split-c3-weak-trace-closure",
-   "updatedAt": "2026-12-31T08:53:24Z",
-   "createdAt": "2026-12-31T08:53:23Z",
    "author": "litlfred",
    "thread": {}
   },
