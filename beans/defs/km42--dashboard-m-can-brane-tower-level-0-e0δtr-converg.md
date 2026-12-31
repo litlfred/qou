@@ -29,3 +29,7 @@ substrate derivation** — the binding-closure frontier (`z2bn`/`w5tg`/`thb7`), 
 Only non-gated slice = a *display-only* robustness fix (show T1, label higher orders as
 "divergent/gated"); optional, not the underlying fix. Full scoping:
 `docs/audits/2026-06-29-km42-mcan-tower-scoping.md`. Keep parked unless owner re-scopes.
+
+## 2026-12-31T15:36:45Z — re-check (swarm qou-sw31, mass-tower lane; session https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X)
+
+Still gated, not worked. One premise of the gate has moved: the divergence was attributed to the archimedean Φ_q, and #21133 (2026-12-27) rewrote every tower text with the bounded symmetric q-dilogarithm −Li₂^q(−|V|). Whether T2/T3 still diverge with −Li₂^q is unmeasured. Re-scoping needs the owner (ask-before-changing); raised with swarm manager #2.
