@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:51:06.503457+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:53:18.386204+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "C_galois_nonabelian_S3_structural_fact",
@@ -33,27 +33,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 32,
+  "durationMs": 23,
   "computation": "qbeta-r12-knot-invariant",
   "scriptFile": "qbeta_r12_knot_invariant_probe.py",
-  "scriptHash": "75c220757f3d",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "6e3703439f49",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
-    "compute_dps": 60,
-    "output_dps": 60,
+    "compute_dps": 15,
+    "output_dps": 15,
     "guard_digits": 0,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -77,5 +79,7 @@
     "verdict": "R₁₂ is NOT a constituent-knot invariant, and the net object is not a braid closure (scope (a)). (A) R₁₂ q-span 12 ≫ every constituent-knot Jones span (max 4); it neither equals nor divides any. (B) the net is the isospin difference Δ(n[u,d,d])−Δ(p[u,u,d]) of Hecke-trace amplitudes, differing only in the u/d crossing weights (∈ ℚ[q²]); R₁₂ is even in q ⇒ lives in ℚ[y], y=q²+q⁻², the crossing-weight sector — a representation object, not topological. C(y) has disc -152 ⇒ S₃ Galois, recorded as structure but NOT the separating invariant (the trefoil's own reduced Jones cubic is likewise non-cyclotomic).",
     "constituents_all_cyclotomic": false,
     "galois_note": "C(y) disc -152 ⇒ S_3, but this does NOT separate R_12 from knot invariants (trefoil reduced Jones cubic is also non-cyclotomic); separation is by (A)+(B), not Galois."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic polynomial equality and divisibility tests for R12 knot invariants over Q(q); never evaluates numerical q0"
 }
