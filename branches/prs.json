@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:50:49Z",
- "generatedBy": "preview-index.yml run 53050919625",
+ "generatedAt": "2026-12-31T23:00:54Z",
+ "generatedBy": "preview-index.yml run 53052153304",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,161 @@
  },
  "prs": [
   {
+   "number": 22292,
+   "title": "docs(meqou-standard-model): VSTF Phase-2 remediation Batch R6 (15 non-PROVABLE blocks + 20 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5e5b460418f2fd76e9fd4b55aa31860bd1757686",
+   "branch": "claude/vstf-phase2-remediate-batch-r6-2026-12-31",
+   "updatedAt": "2026-12-31T23:00:06Z",
+   "createdAt": "2026-12-31T23:00:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22291,
+   "title": "feat(meqou): Koszul Slice K12 \u2014 wire permutohedral A_n* lattice geometry & Euler-Heisenberg/Schwinger strong-field QED bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d69f29e0906d03e841896a52adbb00f9ab01b792",
+   "branch": "claude/koszul-slice-k12-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:59:09Z",
+   "createdAt": "2026-12-31T22:59:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22277,
+   "title": "The correct statement behind the dilogarithm conjecture: a Heisenberg multiplicative integral over a simplex (Lean + audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4d93aa9cd4ca790a498050c4801fb5aaa7c38cc2",
+   "branch": "claude/dilogarithm-heisenberg-simplex-2026-12-31",
+   "updatedAt": "2026-12-31T22:59:07Z",
+   "createdAt": "2026-12-31T22:39:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22276,
+   "title": "Card B: log-of-coloured-traces binding cost \u2014 Acz\u00e9l step (Lean), zeros, links, convergence",
+   "stage": "ready",
+   "labels": [],
+   "head": "0a583a6ecc32adad6b018095473be79e523d735b",
+   "branch": "claude/log-coloured-trace-binding-cost-2026-12-31",
+   "updatedAt": "2026-12-31T22:59:05Z",
+   "createdAt": "2026-12-31T22:35:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22259,
+   "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
+   "stage": "draft",
+   "labels": [],
+   "head": "e7c0e25e9f356562876e188c4b4081e4df3c8c62",
+   "branch": "claude/dilogarithm-kz-coefficient-test-2026-12-31",
+   "updatedAt": "2026-12-31T22:58:56Z",
+   "createdAt": "2026-12-31T22:05:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22290,
+   "title": "stabilize(witness): drain 20 Wave-25 q0-anchor-missing probes and 13 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7c32aac1dec6a9732bab5776e1b9291bdbee4751",
+   "branch": "claude/stabilize-witness-q0-wave25-2026-12-31",
+   "updatedAt": "2026-12-31T22:58:33Z",
+   "createdAt": "2026-12-31T22:58:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22289,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A1): promote Annex I finite duality into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b7a59e7bbdc4280664a66c0ba3b160c2ad3c69cb",
+   "branch": "claude/axp1-tranche-a1-finite-duality-vol0-2026-12-31",
+   "updatedAt": "2026-12-31T22:58:09Z",
+   "createdAt": "2026-12-31T22:58:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22285,
    "title": "N5: no linear braid-trace readout of the lepton ladder is Koide for 1 \u2264 q \u2264 3 (Lean, preregistered)",
    "stage": "draft",
    "labels": [],
    "head": "2a27962222defc3f5b034e3dae6a2dfdade391ff",
    "branch": "claude/n5-single-trace-rule-koide-obstruction-2026-12-31",
-   "updatedAt": "2026-12-31T22:50:02Z",
+   "updatedAt": "2026-12-31T22:58:06Z",
    "createdAt": "2026-12-31T22:50:01Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
+  },
+  {
+   "number": 22288,
+   "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
+   "stage": "draft",
+   "labels": [],
+   "head": "0a001462e6e03e3fe5ea30743dad580e1f25387a",
+   "branch": "claude/knot-volume-all-colours-2026-12-31",
+   "updatedAt": "2026-12-31T22:53:20Z",
+   "createdAt": "2026-12-31T22:53:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22287,
+   "title": "docs(meqou-standard-model): VSTF Phase-2 remediation Batch R5 (15 non-PROVABLE blocks + 18 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aaf3bc8f69187ffe659e554c0cc675936f4b3aa3",
+   "branch": "claude/vstf-phase2-remediate-batch-r5-2026-12-31",
+   "updatedAt": "2026-12-31T22:52:49Z",
+   "createdAt": "2026-12-31T22:52:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22286,
+   "title": "Habiro's theorem, stage 3 (abstract): C_k-equivalent elements agree modulo filtration degree k (Lean, qou-q64u)",
+   "stage": "draft",
+   "labels": [],
+   "head": "91d7d00dd94228451fcb6292c7352762d25c12d7",
+   "branch": "claude/habiro-clasper-s3-filtered-units-2026-12-31",
+   "updatedAt": "2026-12-31T22:51:56Z",
+   "createdAt": "2026-12-31T22:51:56Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22284,
@@ -139,21 +281,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22224,
-   "title": "Accuracy page: External formula for 12 further Bridge-module rows (follow-up to #21758)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c24838608de83d00087e88a355591188a399f666",
-   "branch": "claude/imported-formula-ledger-12-more-rows-2026-12-31",
-   "updatedAt": "2026-12-31T22:48:36Z",
-   "createdAt": "2026-12-31T15:50:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
   },
   {
@@ -376,30 +503,6 @@
    "thread": {}
   },
   {
-   "number": 22277,
-   "title": "The correct statement behind the dilogarithm conjecture: a Heisenberg multiplicative integral over a simplex (Lean + audit)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4d93aa9cd4ca790a498050c4801fb5aaa7c38cc2",
-   "branch": "claude/dilogarithm-heisenberg-simplex-2026-12-31",
-   "updatedAt": "2026-12-31T22:39:21Z",
-   "createdAt": "2026-12-31T22:39:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22276,
-   "title": "Card B: log-of-coloured-traces binding cost \u2014 Acz\u00e9l step (Lean), zeros, links, convergence",
-   "stage": "draft",
-   "labels": [],
-   "head": "0a583a6ecc32adad6b018095473be79e523d735b",
-   "branch": "claude/log-coloured-trace-binding-cost-2026-12-31",
-   "updatedAt": "2026-12-31T22:35:04Z",
-   "createdAt": "2026-12-31T22:35:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22275,
    "title": "feat(meqou): Koszul Slice K10 \u2014 wire Generic-QOU supertrace/Veltman & flavor/Yukawa/FCNC/Jarlskog bridges",
    "stage": "merge",
@@ -432,18 +535,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22259,
-   "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "17d59659cb91048e3f4947d614d93f5d3a3ae3af",
-   "branch": "claude/dilogarithm-kz-coefficient-test-2026-12-31",
-   "updatedAt": "2026-12-31T22:30:20Z",
-   "createdAt": "2026-12-31T22:05:56Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22272,
