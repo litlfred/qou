@@ -653,6 +653,20 @@
         "severity": "minor",
         "evidence": "'the q-deformed Skein relation provides a RIGOROUS Mass Sum Rule for composite hadronic states' — an unearned strength word on a two-sentence remark that derives nothing and cites nothing; 'Mass Sum Rule' is also capitalised as a named result without being defined here or linked to a block that defines it.",
         "notes": "PROPOSED: drop 'rigorous' and link 'Mass Sum Rule' to lem:skein-mass-from-linking, which is the formula it appears to name."
+      },
+      {
+        "field_hash": {
+          "md": "0d8d8446e1e8",
+          "ts": "de0fab96b268"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'provides a RIGOROUS Mass Sum Rule' was replaced in .md:1 by 'gives a mass sum rule for composite hadronic states.'"
       }
     ],
     "trap-nonspeakable": [

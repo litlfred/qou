@@ -1,0 +1,342 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:42:01.236322+00:00",
+  "commitSha": "547bac4b1d5dadb46ce4dd21bae2e55dc9b12e75",
+  "assertions": [
+    {
+      "name": "sympy_all_6_bbn_and_lithium_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact polynomial and calculus verification"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "115-dps flint.arb vs 110-dps mpmath cross-check"
+    },
+    {
+      "name": "helium4_cleared_identities_and_log_sensitivity_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact Y_p = 2r/(1+r) and d(ln Y_p)/d(ln r) = 1 - Y_p/2"
+    },
+    {
+      "name": "qou_bbn_Yp_and_He3_within_1sigma_of_Aver2021_and_Bania2002",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit QOU BBN Y_p and 3He/H concordance"
+    },
+    {
+      "name": "qou_bbn_DH_within_2p5sigma_of_Cooke2018_both_FOYY_and_Pitrou",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit QOU BBN D/H vs Cooke et al. 2018"
+    },
+    {
+      "name": "honest_cosmological_lithium_problem_persists_above_2x_no_fake_retirement",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Honest cosmological 7Li overproduction (fake_retirements = 0)"
+    },
+    {
+      "name": "dmnp_and_Yp_constructive_q0_sign_lock_zero_cancellation",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "BMW/QOU constructive sign-lock in Delta m_np and Y_p"
+    },
+    {
+      "name": "bbn_z4e8_q0_ceiling_tighter_than_1e_minus_3_across_all_5_arms",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "z = 4e8 BBN |Delta q / q_0| ceiling < 0.1% across all 5 arms"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 105,
+  "computation": "precision-bbn-light-elements-lithium-and-q-sensitivity",
+  "scriptFile": "precision_bbn_light_elements_lithium_and_q_sensitivity_probe.py",
+  "scriptHash": "cf096d0ba42f",
+  "scriptCommitSha": "547bac4b1d5dadb46ce4dd21bae2e55dc9b12e75",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/precision_bbn_light_elements_lithium_and_q_sensitivity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/precision_bbn_light_elements_lithium_and_q_sensitivity_probe.py"
+  },
+  "description": "115-dps flint.arb + 110-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) certifying Precision BBN light-element abundances (Y_p = 0.2453-0.2455, D/H = 2.588-2.637e-5, 3He/H = 1.081e-5, and honest 2.42-2.81x cosmological 7Li overproduction) from QOU #21777/#21821/#21820 inputs at eta_10 = 6.104 (Delta N_eff = 0), plus the z = 4e8 (t ~ 3 min) BBN |Delta q / q_0| ceiling (7.3e-5 to 5.5e-4).",
+  "parameters": {
+    "flint_work_dps": 115,
+    "mpmath_work_dps": 110,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "planck_eta_10": "6.104",
+    "N_eff_SU7_dark_DeltaNeff_0": "3.044"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.PrecisionBBNLightElementsLithiumAndQSensitivityBridge",
+      "premise_structure": "QOU.Nuclear.PrecisionBBNLightElementsLithiumAndQSensitivityBridge.PrecisionBBNAndLithiumContinuumPremise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] BBN theorems, QOU zero-fit Pathway A1 (Delta m_np, tau_n), FM-3N / #21820 (B_d, B(4He)), and q_0-elasticities vs Tier-2 published BBN network Jacobians (FOYY 2020, Pitrou 2021, Dent+2007, Berengut+2010) and primordial abundance observations (fitted_parameters = 0, fake_retirements = 0, selected = 'none').",
+      "tier1_exact_qou_algebra_and_inputs": [
+        "Stage-T2 Lean 4 theorems (PrecisionBBNLightElementsLithiumAndQSensitivityBridge.lean): Y_p = 2r/(1+r) boundedness & monotonicity, exact log-sensitivity d(ln Y_p)/d(ln r) = 1 - Y_p/2 & deuterium-bottleneck shift, BBN q_0-elasticity chain rule, BMW/QOU dm_np constructive sign-lock, Y_p constructive reinforcement tightening |Delta q/q_0| below EM floor, and honest cosmological 7Li overproduction & >3 sigma pull identities",
+        "Upstream zero-fit QOU inputs: Pathway A1 Delta m_np = 1.293368 MeV (+27.5 ppm), tau_n = 878.261 s (-0.28 sigma vs bottle), FM-3N B_d = 2.182995 MeV (-1.87%), B(4He) = 28.3164 MeV (+21 keV), and 115/110-dps q_0-elasticities (kappa_alpha = -6.8619, kappa_Xq = +20.7871, kappa_bpn/mp = +10.8845, kappa_dmnp = +37.0447)"
+      ],
+      "tier2_continuum_quarantined_premises": [
+        "Zero-global-instance Lean structure PrecisionBBNAndLithiumContinuumPremise quarantining FOYY (2020) / Pitrou (2018/2021) BBN nuclear reaction networks, Aver+2021 Y_p, Cooke+2018 D/H, Bania+2002 3He/H, Sbordone+2010 Spite plateau 7Li/H, and PDG 2024 eta_10 = 6.104 +/- 0.055",
+        "Honest cosmological 7Li problem (~2.42x to 3.39x overproduction) quarantined as open stellar-depletion / nuclear-reaction / BSM physics (fake_retirements = 0)"
+      ]
+    },
+    "sympy_exact_certification": {
+      "identities_checked": 6,
+      "defects": {
+        "helium4_monotone_difference_defect": 0,
+        "helium4_log_sensitivity_1_minus_Yp_over_2_defect": 0,
+        "bbn_q0_chain_rule_defect": 0,
+        "dmnp_constructive_decomp_defect": 0,
+        "lithium_overproduction_ratio_defect": 0,
+        "lithium_pull_identity_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_diff": "3.6513110771058825323e-85",
+      "yp_cleared_identity_resid": "6.3448545932891230582e-117",
+      "sr_log_sensitivity_cleared_resid": "2.5379418373156492233e-116",
+      "per_observable_diffs": {
+        "yp_analytic_2r_over_1pr": "9.53124057003892e-113",
+        "sr_analytic_1_minus_Yp_over_2": "7.83995612965177e-112",
+        "kappa_b_pn_over_mp": "7.03636948922426e-89",
+        "kappa_dmnp_bmw": "3.28689862527485e-110",
+        "arm1_Y_p_4He": "4.32482501733908e-86",
+        "arm1_D_over_H_1e5": "3.65131107710588e-85",
+        "arm1_Li7_over_H_1e10": "3.29270559392113e-85"
+      }
+    },
+    "qou_upstream_zero_fit_bbn_inputs_85dps": {
+      "Delta_m_np_QOU_PathwayA1_MeV": "1.293367883795872363180000000000000000000000000000000000000000000000000000000000000000",
+      "Delta_m_np_PDG2024_MeV": "1.29333236000000",
+      "Delta_m_np_rel_diff_ppm": "27.4668731496",
+      "tau_n_QOU_PathwayA1_s": "878.2608055391220019202137185182477030128422966928155293837381492898395049394388194770",
+      "tau_n_PDG2024_bottle_s": "878.4000000",
+      "tau_n_rel_diff_pct": "-0.0158463639433",
+      "B_d_QOU_FM3N_MeV": "2.182994688043100859597470550182021356744096403768734032333520535896791113917631423594",
+      "B_d_QOU_bare_bpn_MeV": "2.652995326025428446243641044698620155649267998131231623749948558769408823867002881196",
+      "B_d_AME2020_MeV": "2.22456620000000",
+      "B_d_FM3N_rel_diff_pct": "-1.86874690252",
+      "B_4He_QOU_FM3N_MeV": "28.31640745567907825286246007546121502400012805111054569096157383200993521423102547532",
+      "B_4He_QOU_bare_K4_MeV": "28.43578034787456302757332678333381949639544234421126056266179711476966864983558401029",
+      "B_4He_AME2020_MeV": "28.2956624000000",
+      "analytic_freezeout_r_n_over_p": "0.16175695230443145079",
+      "analytic_freezeout_Y_p": "0.27846952322269212522",
+      "analytic_dlnYp_dlnr": "0.86076523838865393739"
+    },
+    "qou_q0_elasticities_for_bbn_85dps": {
+      "kappa_alpha_full": "-6.861933022781511065371888643224525932147238647718808213465250276063579718417305140117",
+      "kappa_mu_full": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_Xq_TypeB": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+      "R_Xq_over_alpha": "-3.029331769564615082076094173277504329977174485923497956676679275724018598726026084274",
+      "kappa_b_pn_fixed_me": "-10.11244362740891040933387178289729516515210937823827836337343183131522965190051119406",
+      "kappa_b_pn_over_mp": "10.88454177648999922525002284784895324140109805578301190101549884377303831491319915562",
+      "kappa_Delta_m_np_BMW_constructive": "37.04468648737562245814576309937547606126932143778162836353367716663623881869907086376"
+    },
+    "precision_bbn_light_element_arms": {
+      "arm1_foyy2020_qou_pathwayA1_fm3n": {
+        "label": "arm1_foyy2020_qou_pathwayA1_fm3n",
+        "description": "FOYY (2020) / PDG 2024 baseline at eta_10 = 6.104, N_eff = 3.044 (Delta N_eff = 0) with QOU Pathway A1 (Delta m_np, tau_n) and FM-3N B_d = 2.1830 MeV",
+        "Y_p_4He": "0.2453193110995802711343345924439296887567801688517658428667957285355776478863715710671",
+        "Y_p_pull_sigma_Aver2021": "0.106437033193",
+        "D_over_H_1e5": "2.640506083697875842196176629990839789894155345711016209158498768050420184394103962946",
+        "D_over_H_pull_sigma_Cooke2018_quad": "1.94661327593",
+        "He3_over_H_1e5": "1.0815899276717172839",
+        "He3_over_H_pull_sigma_Bania2002": "-0.0920503616414",
+        "Li7_over_H_1e10": "3.939954138306545458939192144127699220805762493396328572868463519948808316613708249001",
+        "Li7_overproduction_ratio_R_Li": "2.46247133644159",
+        "Li7_pull_sigma_Spite_quad": "3.18752246144",
+        "Li7_pull_sigma_Spite_obs_only": "7.79984712769"
+      },
+      "arm2_pitrou2021_qou_pathwayA1_fm3n": {
+        "label": "arm2_pitrou2021_qou_pathwayA1_fm3n",
+        "description": "Pitrou et al. (2021) baseline at eta_10 = 6.104, N_eff = 3.044 with QOU Pathway A1 (Delta m_np, tau_n) and FM-3N B_d = 2.1830 MeV",
+        "Y_p_4He": "0.2455180306711473673442449485333941923523709182797543125653512536295716354504755577590",
+        "Y_p_pull_sigma_Aver2021": "0.172676890382",
+        "D_over_H_1e5": "2.590983423708330684740781457760365141001487627734792042426475846223456996578252851111",
+        "D_over_H_pull_sigma_Cooke2018_quad": "1.36537298984",
+        "He3_over_H_1e5": "1.0815899276717172839",
+        "He3_over_H_pull_sigma_Bania2002": "-0.0920503616414",
+        "Li7_over_H_1e10": "4.562938339662708629797098594267549097599836050044465996783562452590286554710747587519",
+        "Li7_overproduction_ratio_R_Li": "2.85183646228919",
+        "Li7_pull_sigma_Spite_quad": "7.71222044582",
+        "Li7_pull_sigma_Spite_obs_only": "9.87646113221"
+      },
+      "arm3_foyy2020_qou_bare_bpn_control": {
+        "label": "arm3_foyy2020_qou_bare_bpn_control",
+        "description": "Diagnostic bare-bond control using #21820 b_pn = 2.6530 MeV (+19.26% B_d, without FM-3N repulsion)",
+        "Y_p_4He": "0.2635900354324388725644165652461684914710301329333871782035303956169436708664596618556",
+        "Y_p_pull_sigma_Aver2021": "6.19667847748",
+        "D_over_H_1e5": "1.461398395723241369254584530291380253430107568370241330465808984341546104586742143300",
+        "D_over_H_pull_sigma_Cooke2018_quad": "-18.2749167459",
+        "He3_over_H_1e5": "0.69402277842034514911",
+        "He3_over_H_pull_sigma_Bania2002": "-2.02988610790",
+        "Li7_over_H_1e10": "27.52023284263923595032900235367706604798807766688960348972935354731976753148213772653",
+        "Li7_overproduction_ratio_R_Li": "17.2001455266495",
+        "Li7_pull_sigma_Spite_quad": "35.3089503076",
+        "Li7_pull_sigma_Spite_obs_only": "86.4007761421"
+      },
+      "arm4_sm_foyy2020_reference": {
+        "label": "arm4_sm_foyy2020_reference",
+        "description": "Pure Standard-Model FOYY (2020) / PDG 2024 baseline at eta_10 = 6.104, N_eff = 3.044",
+        "Y_p_4He": "0.2469000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Y_p_pull_sigma_Aver2021": "0.633333333333",
+        "D_over_H_1e5": "2.506000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "D_over_H_pull_sigma_Cooke2018_quad": "-0.360147028799",
+        "He3_over_H_1e5": "1.0400000000000000000",
+        "He3_over_H_pull_sigma_Bania2002": "-0.300000000000",
+        "Li7_over_H_1e10": "4.680000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Li7_overproduction_ratio_R_Li": "2.92500000000000",
+        "Li7_pull_sigma_Spite_quad": "4.19562461524",
+        "Li7_pull_sigma_Spite_obs_only": "10.2666666667"
+      },
+      "arm5_sm_pitrou2021_reference": {
+        "label": "arm5_sm_pitrou2021_reference",
+        "description": "Pure Standard-Model Pitrou et al. (2021) baseline at eta_10 = 6.104, N_eff = 3.044",
+        "Y_p_4He": "0.2471000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Y_p_pull_sigma_Aver2021": "0.700000000000",
+        "D_over_H_1e5": "2.459000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "D_over_H_pull_sigma_Cooke2018_quad": "-1.45108463924",
+        "He3_over_H_1e5": "1.0400000000000000000",
+        "He3_over_H_pull_sigma_Bania2002": "-0.300000000000",
+        "Li7_over_H_1e10": "5.420000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Li7_overproduction_ratio_R_Li": "3.38750000000000",
+        "Li7_pull_sigma_Spite_quad": "9.94306284024",
+        "Li7_pull_sigma_Spite_obs_only": "12.7333333333"
+      }
+    },
+    "bbn_z4e8_q0_sensitivity_arms": {
+      "bbn_sens1_Yp_analytic_dmnp_channel": {
+        "observable": "Y_p",
+        "description": "Pure Delta m_np freeze-out channel in Y_p (c_alpha = +0.7644, c_Xq = -2.0644; constructive sign-lock)",
+        "c_alpha": "0.764400000000000",
+        "c_Xq_eff": "-2.06440000000000",
+        "S_EM_dlnX_dlnq": "-5.2452616026141870584",
+        "S_strong_dlnX_dlnq": "-42.912830830974122137",
+        "S_total_dlnX_dlnq": "-48.15809243358830919558949202918811887965011786911611687259378031662711046430879212288",
+        "em_and_strong_constructive_same_sign": true,
+        "bbn_2sig_abs_dq_over_q": "0.0005085291937619753215913187616663303245963981250738170099224399163084757490619276846695",
+        "bbn_2sig_abs_dq_over_q_pct": "0.0508529193761975",
+        "bbn_1sig_abs_dq_over_q_pct": "0.0254264596880988",
+        "implied_2sig_abs_dalpha_over_alpha_pct": "0.348949326772376"
+      },
+      "bbn_sens2_Yp_BFD2010_chiral_EFT": {
+        "observable": "Y_p",
+        "description": "Full Y_p sensitivity with Berengut-Flambaum-Dmitriev (2010) chiral-EFT B_d scaling (c_alpha = +1.9, c_Xq = -4.1; constructive)",
+        "c_alpha": "1.90000000000000",
+        "c_Xq_eff": "-4.10000000000000",
+        "S_EM_dlnX_dlnq": "-13.037672743284871024",
+        "S_strong_dlnX_dlnq": "-85.226993996799990681",
+        "S_total_dlnX_dlnq": "-98.26466674008486170556621031529647630759339005723007656872380614018484502387559469670",
+        "em_and_strong_constructive_same_sign": true,
+        "bbn_2sig_abs_dq_over_q": "0.0002492228054173747607057909615216563863944410769424474770210141910986134210542163772491",
+        "bbn_2sig_abs_dq_over_q_pct": "0.0249222805417375",
+        "bbn_1sig_abs_dq_over_q_pct": "0.0124611402708687",
+        "implied_2sig_abs_dalpha_over_alpha_pct": "0.171015019852373"
+      },
+      "bbn_sens3_Yp_QOU_internal_bpn_Bd": {
+        "observable": "Y_p",
+        "description": "Pure QOU internal B_d = b_pn scaling in Y_p (c_alpha = +0.7644, c_Xq_eff = -2.0644 + 0.34 * kappa_bpn/kappa_Xq; constructive)",
+        "c_alpha": "0.764400000000000",
+        "c_Xq_eff": "-1.88636894991983",
+        "S_EM_dlnX_dlnq": "-5.2452616026141870584",
+        "S_strong_dlnX_dlnq": "-39.212086626967522401",
+        "S_total_dlnX_dlnq": "-44.45734822958170945900448426091947477757374453014989282624851070974427743723830440997",
+        "em_and_strong_constructive_same_sign": true,
+        "bbn_2sig_abs_dq_over_q": "0.0005508604739963314421116673497312236580548247026541348455747210681725098564794513740397",
+        "bbn_2sig_abs_dq_over_q_pct": "0.0550860473996331",
+        "bbn_1sig_abs_dq_over_q_pct": "0.0275430236998166",
+        "implied_2sig_abs_dalpha_over_alpha_pct": "0.377996767746050"
+      },
+      "bbn_sens4_DH_BFD2010_chiral_EFT": {
+        "observable": "D/H",
+        "description": "Full D/H sensitivity with Berengut-Flambaum-Dmitriev (2010) chiral-EFT B_d scaling (c_alpha = +3.6, c_Xq = +16.8)",
+        "c_alpha": "3.60000000000000",
+        "c_Xq_eff": "16.8000000000000",
+        "S_EM_dlnX_dlnq": "-24.702958882013439835",
+        "S_strong_dlnX_dlnq": "349.22280466981459596",
+        "S_total_dlnX_dlnq": "324.5198457878011561273055052271365686475453299721832485243907464069408524744854114546",
+        "em_and_strong_constructive_same_sign": false,
+        "bbn_2sig_abs_dq_over_q": "7.316523090383266879107042100265436204051585320094463279539090984909311254180438464041e-5",
+        "bbn_2sig_abs_dq_over_q_pct": "0.00731652309038327",
+        "bbn_1sig_abs_dq_over_q_pct": "0.00365826154519163",
+        "implied_2sig_abs_dalpha_over_alpha_pct": "0.0502054914058444"
+      },
+      "bbn_sens5_DH_QOU_internal_bpn_Bd": {
+        "observable": "D/H",
+        "description": "Pure QOU internal B_d = b_pn scaling in D/H (c_alpha = +3.6, c_Xq_eff = +1.318 - 2.8 * kappa_bpn/kappa_Xq; constructive)",
+        "c_alpha": "3.60000000000000",
+        "c_Xq_eff": "-0.148098059483793",
+        "S_EM_dlnX_dlnq": "-24.702958882013439835",
+        "S_strong_dlnX_dlnq": "-3.0785249820885198508",
+        "S_total_dlnX_dlnq": "-27.78148386410195968612197625054301493672473524425407851008492645281538549431540892382",
+        "em_and_strong_constructive_same_sign": true,
+        "bbn_2sig_abs_dq_over_q": "0.0008546544729607140171931217675745200934789470000128830344719739787529938915198063213394",
+        "bbn_2sig_abs_dq_over_q_pct": "0.0854654472960714",
+        "bbn_1sig_abs_dq_over_q_pct": "0.0427327236480357",
+        "implied_2sig_abs_dalpha_over_alpha_pct": "0.586458175107705"
+      }
+    },
+    "cosmic_dq_over_q_ladder": {
+      "z_0_lab_optical_and_Th229_clocks": "d(ln q)/dt <= 1e-19 to 1e-25 yr^-1 (#21857)",
+      "z_stellar_Hoyle_3alpha_anthropic_window": "|Delta q / q_0| <= 9.1e-4 to 1.73e-3 (0.091%-0.173%, #21926)",
+      "z_1090_CMB_recombination_Planck_W12": "|Delta q / q_0| ~ O(1e-4 to 1e-3) (W12 #21937)",
+      "z_4e8_BBN_3min_Yp_Aver2021_2sig": "|Delta q / q_0| <= 0.024922% (BFD2010 chiral EFT) to 0.055086% (QOU internal b_pn)",
+      "z_4e8_BBN_3min_DH_Cooke2018_2sig": "|Delta q / q_0| <= 0.007316% (BFD2010 chiral EFT, 73 ppm!) to 0.085465% (QOU internal b_pn)"
+    },
+    "runtime_ms": 987
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

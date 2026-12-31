@@ -7,6 +7,7 @@ export default remark({
   uses: [
     "prop:proton-identity-second-mass-functional",
     "prop:proton-borromean-assembly-pre-archimedean",
+    "thm:proton-twelve-koszul-augmentation-and-cusp-neutrality",
     "conj:proton-borromean-assembly",
     "rem:calibration-inputs",
   ],

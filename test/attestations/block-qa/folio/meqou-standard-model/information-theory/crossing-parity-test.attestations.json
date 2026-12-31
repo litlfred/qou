@@ -459,6 +459,22 @@
         "severity": "minor",
         "evidence": "Pervasive intensifier inflation: 'structurally relies','strictly equals','cleanly resolves','structurally predicts','manifests strictly','identically derives','smoothly trivialize','ruthlessly maximize'.",
         "notes": "proposed: strip inflated adverbs block-wide (~10 sentences) — e.g. 'strictly equals'->'is', 'cleanly resolves'->'resolves', 'smoothly trivialize; ruthlessly maximize'->'trivialize; maximize'. Structural: exceeds 2-sentence license."
+      },
+      {
+        "field_hash": {
+          "md": "cb81f755d03a",
+          "ts": "e437e99375c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/information-theory/crossing-parity-test.md still retains all eight flagged intensifiers ('structurally relies', 'strictly equals', 'cleanly resolves', 'structurally predicts', 'manifests strictly', 'identically derives', 'smoothly trivialize', 'ruthlessly maximize').",
+        "notes": "Cold re-review (qou-vstf Batch 12): pervasive adverb inflation remains in live .md."
       }
     ],
     "trap-nonspeakable": [
@@ -478,6 +494,22 @@
         "severity": "minor",
         "evidence": "Broken idioms: 'Liquid H securely exists', 'The shell rests near-closed' (x3), 'acts metallic', 'holds a near-closed shell', 'holds crossing number', 'artificially renders sublimation favorable'.",
         "notes": "proposed: 'securely exists'->'exists'; 'rests near-closed'->'is near-closed'; 'acts metallic'->'is metallic'; 'holds'->'has'; drop 'artificially' (wrong physically). Same de-inflation pass as trap-superlative; not edited (structural)."
+      },
+      {
+        "field_hash": {
+          "md": "cb81f755d03a",
+          "ts": "e437e99375c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/information-theory/crossing-parity-test.md still retains 'The shell rests near-closed' (x3), 'acts metallic', 'holds a near-closed shell', 'holds crossing number', and 'artificially renders sublimation favorable'.",
+        "notes": "Cold re-review (qou-vstf Batch 12): broken idioms remain in live .md."
       }
     ]
   }

@@ -661,6 +661,21 @@
         "severity": "minor",
         "evidence": "'This quantitative magnitude budget **forces** the structural conclusion. The symmetric scalar substrate **cannot** account for the empirical Z<->N-asymmetric mass-formula residuals.' Unqualified maximum-strength framing on a claim the arithmetic supports only weakly: recomputed from the cited witness (root-sum-square over 35 blocks) scalar 3.5169, operator 3.6034, total 5.0352 -- the operator part exceeds the scalar part by only 2.5%, and the scalar share is 48.79% of the SQUARED norm but 69.85% of the norm itself.",
         "notes": "PROPOSED (not applied -- meaning is at stake, math-adjacent): 'forces the structural conclusion' -> 'motivates the structural conclusion'; 'The symmetric scalar substrate cannot account for' -> 'A symmetric scalar substrate alone does not account for'. Rationale: AGENTS.md STRICT 'Before declaring refuted/ruled out' -- a numerical magnitude budget yields a scope-(a) negative ('this construction, alone, does not reproduce the numbers'), never scope-(b) ('cannot appear in any closure'), which requires a cited proved invariant. No invariant is cited here. Also flag: 'recover less than half of the structural Frobenius content' is true only under the squared-norm reading (48.79%) and false under the norm reading (69.85%) -- margin is 1.2 points; recommend stating which."
+      },
+      {
+        "field_hash": {
+          "md": "bb767a8a0537",
+          "ts": "be21cc51c710"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: operator-valued-magnitude-budget.md:21,23 still asserts 'forces the structural conclusion. The symmetric scalar aether cannot account for...' and 'recover less than half' without specifying squared norm vs norm."
       }
     ],
     "trap-nonspeakable": [
@@ -680,6 +695,21 @@
         "severity": "minor",
         "evidence": "Two verb substitutions leave sentences that do not parse: 'the operator-valued residual **holds** Frobenius norm:' (should be 'has'); and the block-final 'We **construct** these residuals to be operator-valued at the per-Wedderburn-block level' (the preceding sentence says the budget FORCES a conclusion, so the intended sense is 'these residuals must be operator-valued' -- 'we construct' inverts a derivation into a construction).",
         "notes": "PROPOSED (not applied -- the second changes epistemic meaning): 'the operator-valued residual holds Frobenius norm' -> 'has Frobenius norm'; 'We construct these residuals to be operator-valued...' -> 'These residuals must therefore be operator-valued...'. Looks like the same de-hedging/verb-substitution sweep artifact seen elsewhere in this chapter."
+      },
+      {
+        "field_hash": {
+          "md": "bb767a8a0537",
+          "ts": "be21cc51c710"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: operator-valued-magnitude-budget.md:23 still closes with synthetic impersonal phrasing ('One constructs these residuals to be operator-valued at the per-Wedderburn-block level.')."
       }
     ]
   }

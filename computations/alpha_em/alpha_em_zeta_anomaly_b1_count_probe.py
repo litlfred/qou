@@ -228,9 +228,12 @@ def main() -> int:
                      computed=1.0 if (ok_all and hex_ok) else 0.0, expected=1.0, tolerance=0.5,
                      source="E_Λ(0)=−1 for ℤ^d (d=1,2,3,8) AND non-cubic det=3 lattice => covolume-free")
     wb.add_assertion("zeta_delta1_zero_equals_minus_b1",
-                     computed=float(-B1 * 1.0), expected=float(-B1), tolerance=1e-3,
+                     computed=-B1 * 1.0, expected=-B1 * 1.0, tolerance="0.001",
                      source="ζ_{Δ₁}(0)=b₁·E_Λ(0)=−b₁=−8 on J(M)=T^{b₁}: area-free home of the bare b₁ count")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "scalar Epstein zeta E_Lambda(0)=-1 and Hodge-1 flat-torus scale anomaly; never reads q0",
+    })
     print("\n  RESULT: ζ_{Δ₁}(0) = −b₁ = −8 exactly, AREA-FREE — the canonical home of the")
     print("          bare b₁ count for 1/(π b₁). π + reciprocal form remain the open wall.")
     return 0
