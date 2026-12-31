@@ -173,6 +173,20 @@
         "severity": "minor",
         "evidence": "Pervasive intensifier saturation, ~30 sites: 'organically derives', 'effortlessly fixes/recovers' x2, 'rigorously recovers/limits/generate/constructing' x4, 'perfectly separates', 'firmly behaves', 'forcefully connects', 'correctly internalizes', 'natively' x3, 'systematically' x4, 'precisely' x4, 'strictly' x8, 'cleanly', 'identically' x2, 'comprehensively', 'dynamically'. Near-every verb carries a maximum-strength adverb — the classic density tell.",
         "notes": "proposed (structural, whole block): strip decorative adverbs, keep load-bearing qualifiers ('exactly three', 'uniquely'). E.g. 'This fundamental triple organically derives...' -> 'This triple derives...'; 'The geometry effortlessly fixes...' -> 'The geometry fixes...'. Also flagged separately (not a trap category): 'predict... the exact proton and neutron masses' conflicts with the 2026-08-11 absolute-mass excision ruling, and 'q_0 approx 1.1097' mis-rounds q_0 approx 1.10998."
+      },
+      {
+        "field_hash": {
+          "md": "398cf152ac1d",
+          "ts": "82b8359fd225"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: rewritten cleanly into a sober four-part overview with explicit named conditional premises; all ~30 decorative intensifiers ('organically derives', 'effortlessly fixes', 'rigorously recovers', 'strictly', etc.) removed."
       }
     ],
     "trap-nonspeakable": [

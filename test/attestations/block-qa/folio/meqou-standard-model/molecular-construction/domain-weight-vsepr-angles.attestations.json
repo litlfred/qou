@@ -661,6 +661,21 @@
         "severity": "minor",
         "evidence": "'This reproduces the angles for CH4, NH3, H2O, C2H4, CO2 within 0.6 deg' is false against the block's own witness: molecular-angle-master-table.witness.json gives miss_deg C2H4 = +0.6322. The witness's own assertion is the looser and true 'all second-row angles ... within 1 deg'. The block tightened its cited tolerance past what the data supports.",
         "notes": "PROPOSED (not applied - numeric): change 'within 0.6 deg' to 'within 1 deg' to match the witness assertion, or to 'within 0.64 deg'. Other rows verified: CH4 -0.029, NH3 -0.120, H2O +0.219, CO2 0.000, H2S -2.100. The +2.1 deg H2S residual quoted in prose is the sign-flipped miss_deg and is used correctly."
+      },
+      {
+        "field_hash": {
+          "md": "349a8c1c0a74",
+          "ts": "56e07d87c777"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: domain-weight-vsepr-angles.md:14 still claims 'This reproduces the angles for CH_4, NH_3, H_2O, C_2H_4, CO_2 within 0.6^\\circ', whereas its own cited witness computations/molecular-angle-master-table.witness.json records C2H4 predicted_deg = 117.2322 vs observed 116.6 (miss_deg = +0.6322 deg > 0.6 deg; witness assertion is < 1.0 deg; also .md:7-12 prints redundant '\\text{deg}^\\circ')."
       }
     ],
     "trap-nonspeakable": [
@@ -680,6 +695,20 @@
         "severity": "minor",
         "evidence": "'We use the self-dual-s versus chiral-p split plus the ns penetration of the (n-1) inner shells, Delta(n) proportional to (n-1) = central-atom size.' - a five-link noun chain ending in an inline appositive that equates a proportionality to a phrase ('= central-atom size'). It parses on the page and stalls aloud.",
         "notes": "PROPOSED (not applied - math-adjacent): split into two sentences and move the proportionality out of the appositive, e.g. 'The flip follows from the self-dual-s versus chiral-p split together with the ns penetration of the (n-1) inner shells. That penetration scales as Delta(n) ~ (n-1), i.e. with the central atom's size.'"
+      },
+      {
+        "field_hash": {
+          "md": "349a8c1c0a74",
+          "ts": "56e07d87c777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the stacked 'self-dual-s versus chiral-p split plus the ns penetration... = central-atom size' sentence was replaced in .md:16 by clear prose describing the spin-1 Koszul projection and inner-p Pauli barrier kappa_p(n, q) = (n - 2)[3]_q."
       }
     ]
   }

@@ -843,6 +843,23 @@
         "severity": "minor",
         "evidence": "'The matter-element ratio evaluates exactly to 1' is offered as a result one line after |M_e|^2 and |M_mu|^2 are DEFINED to be the same quantity - the 'exactly' dresses a tautology as a computation. 'the unique cross-family mediator on the Bring surface' asserts uniqueness that nothing in the block establishes, and the sibling rem:unmapped-torus-knots actively disputes the weak-mediator reading of T_{3,5}.",
         "notes": "proposed: 'The matter-element ratio is 1 by construction in this model' and 'a cross-family mediator'. Not applied - both edits change what the block claims."
+      },
+      {
+        "field_hash": {
+          "md": "373355a2e718",
+          "ts": "1aa2466e1746",
+          "lean": "fddc40946bf1",
+          "lean_statement": "2859a4f86cb0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): while 'unique cross-family mediator' was softened, folio/meqou-empirics/predicted-spectra/tau-leptonic-universality.md:32 still states 'The matrix-element ratio evaluates exactly to 1' immediately after defining |M_e|^2 = |M_mu|^2."
       }
     ],
     "trap-nonspeakable": [
