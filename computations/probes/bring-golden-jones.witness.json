@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-20T22:15:04.684078+00:00",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "computedAt": "2026-12-30T18:48:41.037743+00:00",
+  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
   "assertions": [
     {
       "name": "quantum_dimension_at_r5_is_the_golden_ratio",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 18,
   "computation": "bring-golden-jones",
   "scriptFile": "bring_golden_jones_probe.py",
-  "scriptHash": "236e3d191d89",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "6a86ea54ba69",
+  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -131,5 +131,7 @@
       "why_it_matters": "lr_modulus_identification_sigma235.py carries D_E8hat^2 = 2 D_MTC^2 = 10 +/- 2 sqrt5 and the flat amplitudes A_m(alpha) = +/-(2/sqrt5) sin(alpha m pi/5) for Sigma(2,3,5). The Bring chapter's zeta_5 carrier lands on the bottom of that same tower, which links the torus-knot Jones values to the keystone rather than leaving them a separate coincidence",
       "parallel_not_identical": "this is NOT the c_sigma law. c_sigma is the asymptotic constant of the colored Jones of a CUSPED complement with Vol > 0, power N^{3/2}, growth e^{Vol N/2pi}. Hikami's S_l is a flat-connection amplitude in the WRT invariant of a CLOSED manifold with Vol = 0, power sqrt(N), exponential a pure phase. Both constants are FORCED, by different mechanisms: k = 2^{-1/2} by the Gaussian saddle (the Hessian cancels before evaluation, k_sq_eq_half_of_saddle), and the keystone's sqrt2 by the 2:1 fold D_E8hat^2 = 2 D_MTC^2, a covering multiplicity. They share Q(sqrt5) by cyclotomy, not by mechanism"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact Q(sqrt(5)) fifth-root Jones evaluations of trefoil and cinquefoil torus knots; never reads q0"
 }
