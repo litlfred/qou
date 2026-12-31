@@ -2,14 +2,14 @@
 # qou-nmza
 $schema: bean/1.0.0
 title: 'DRAIN: 71 sites call the f64 Rust engine where an exact MPFR sibling exists'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T13:16:05Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-31T16:28:37Z
 parent: qou-9nnz
 ---
 
@@ -381,3 +381,7 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 ## 2026-12-26 — PR 19988 (thread "Finish mixing and electroweak PRs")
 Live F64_ENGINE_ENTRY census: 28 sites; 6 files deliberate, 14 harmless, 1 actionable. The one actionable site (qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe refusal test, no value kept) is marked `# float64-ok:`. Also fixed a new F64_CAST in delta_lambda_exponent_from_crossings (HA -> HA_MP, counts unchanged). `f64_into_mpmath_audit.py --strict` exits 0 on the branch. Remaining sites are deliberate/harmless per the audit; leave the bean open until PR 19988 merges and the census is re-run on main.
+
+## 2026-12-31 — Verified Closed
+
+Verified closed on `origin/main` (`f5c90ea0fc0a`): PR `#19988` (`49045c09d094`, *f64 gate (qou-nmza): strict mode green on main again*) is merged and confirmed live (`computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py:126` `# float64-ok:` and `computations/delta_lambda_exponent_from_crossings.py:111` `HA_MP`), with `0` new `F64_ENGINE_ENTRY` calls introduced since `49045c09d094`.

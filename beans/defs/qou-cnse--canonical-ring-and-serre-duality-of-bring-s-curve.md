@@ -2,13 +2,13 @@
 # qou-cnse
 $schema: bean/1.0.0
 title: Prove the canonical ring of Bring's curve and Serre duality for its powers in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-24T01:32:00Z
-updated_at: 2026-12-24T02:06:00Z
+updated_at: 2026-12-31T16:28:37Z
 parent: qou-rtxm
 targets:
     - 'prop:aether-classical-limit-canonical-ring'
@@ -21,3 +21,7 @@ Issue #18654. Follow-up of qou-3fxj: prop:aether-classical-limit-canonical-ring 
 
 ## Done when
 Both pull requests are merged.
+
+## 2026-12-31 — Verified Closed
+
+Verified closed on `origin/main` (`f5c90ea0fc0a`): all 16 Lean modules in `CompactQuantumMetrics/BringCanonicalRing/*.lean` (`exists_canonicalEquiv`, `serre_duality`) are present with `0` `sorry`, and the text block `folio/meqou-foundations/lifting-and-descent/bring-canonical-ring-serre-duality.ts` (`QOU.BringCanonicalRing.bring_canonical_ring_serre_duality`) is merged on `origin/main`.

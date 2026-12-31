@@ -2,13 +2,13 @@
 # qou-i7ip
 $schema: bean/1.0.0
 title: Basis-free block determinants on M × M (shears, swap, block-triangular)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-22T15:41:17Z
-updated_at: 2026-12-22T15:44:47Z
+updated_at: 2026-12-31T16:28:37Z
 parent: qou-rtxm
 ---
 
@@ -16,3 +16,7 @@ Unblocks qou-wdkt without a Matrix file. Over a commutative ring and M free fini
 
 
 2026-12-22: done on branch claude/two-term-torsion-2026-12-22 (523d9a84195), QOU/Algebra/BlockDetProd.lean, standard axioms, matrix-use ratchet unchanged. Used by QOU/Algebra/TwoTermTorsion.lean (qou-wdkt).
+
+## 2026-12-31 — Verified Closed
+
+Verified closed on `origin/main` (`f5c90ea0fc0a`): `folio/quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean` is present on `origin/main` with `0` `sorry` and consumed by `QOU/Algebra/TwoTermTorsion.lean` (`qou-wdkt`).

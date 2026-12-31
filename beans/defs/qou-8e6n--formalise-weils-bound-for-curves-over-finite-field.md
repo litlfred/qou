@@ -2,13 +2,13 @@
 # qou-8e6n
 $schema: bean/1.0.0
 title: Formalise Weil's bound for curves over finite fields in Lean (thm:hasse-weil-bound, provedIn weil1948)
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T19:05:00Z
+updated_at: 2026-12-31T16:30:10Z
 parent: qou-pcit
 targets:
     - 'thm:hasse-weil-bound'
@@ -80,3 +80,7 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   in progress. Plan and file map: project folder weil-riemann-roch/PLAN.md.
 
 - 2026-12-24 03:15Z (session_01Qmmkt7CddvgCYLFbNcztr4, thread "Prove all temporarily approved results"): the block's written proof still went through intersection theory and the Hodge index theorem (cited) and kept provedIn weil1948. Branch claude/hasse-weil-every-curve-1798080900 (a94e141bb5, issue #18689): statement for every curve over F_q, proof text replaced by Bombieri's proof as the Lean does it, provedIn removed, new Lean RiemannRoch.hasse_weil / hasse_weil_curve (standard axioms). Owner card out before the PR.
+
+## 2026-12-31 — Verified Closed
+
+Verified closed on `origin/main` (`f5c90ea0fc0a`): GitHub issue `#18689` is CLOSED, `QOU/Transcendental/WeilRH/HasseWeil.lean` (`RiemannRoch.hasse_weil`) and `QOU/Transcendental/WeilRH/HasseWeilCurve.lean` (`RiemannRoch.hasse_weil_curve`) are present with `0` `sorry` (standard axioms only), and `folio/meqou-foundations/braids-and-knots/hasse-weil-bound.ts` points to `qou:RiemannRoch.hasse_weil_curve` with Bombieri's proof in place and `provedIn` removed (all child beans already closed).
