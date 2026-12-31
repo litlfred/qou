@@ -92,3 +92,15 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2026-12-31 — adjudication attempt (main-review session; swarm item qou-sw31)
+Read-only; nothing regenerated, no witness touched. Checked on origin/main 7bce77a761.
+
+**The list of 57 cannot be adjudicated: it no longer exists.** The per-witness report (`scratchpad/wave5.json`) was never committed and the 57 diffs were reverted (qou-gjkv, note of 2026-12-27). Only the 14 witnesses named in the qou-gjkv summary are known.
+
+The three sign flips, as they stand on main today:
+- FLIP 1 `computations/delta-lambda-jsj-phase3.witness.json`: regenerated 2026-12-20, q0 = 1.1099785827513808 (proton pin), allPassed true. The August verdict (anchor migration plus SnapPy tetrahedra drift, not a convention effect) stands; the stale-anchor cause is gone.
+- FLIP 2 `computations/he4-canonical-tr-m-block-fingerprint.witness.json`: regenerated 2026-12-26. `pct_block_10_2` computed 11.46135, expected 11.461, tolerance 0.15, passes. The August move of 0.145 on this field is not present in the current value. Last commit on it (2026-12-26) records three re-runs with no data move.
+- FLIP 3 `computations/probes/qbeta-li2q-spectral-combiner-crossanchor.witness.json`: regenerated 2026-12-27. `cross_anchor_analysis.candidate_swing_abs` is 5.76e-9 now, against the 4.06e+03 move seen in August. **The witness has allPassed = false on main**; which assertion fails was not examined here. That is the one item worth a follow-up.
+
+Status: left as todo. The remaining 54 are superseded by the corpus-level work recorded in qou-gjkv on 2026-12-27 (136 pre-C-to-D witnesses traced, 48 re-run measure-only). Suggest folding this bean into qou-gjkv; not closed here, since no merge commit settles "the 57".
