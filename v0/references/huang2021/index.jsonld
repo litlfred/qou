@@ -21,8 +21,10 @@
     "Zhou, Shun"
   ],
   "dcterms:issued": "2021",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review D",
   "bibo:volume": "103",
+  "bibo:issue": "1",
   "bibo:pages": "016010",
   "bibo:doi": "10.1103/PhysRevD.103.016010",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.103.016010"

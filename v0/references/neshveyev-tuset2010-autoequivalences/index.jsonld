@@ -13,14 +13,19 @@
   "@id": "https://litlfred.github.io/qou/v0/references/neshveyev-tuset2010-autoequivalences",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Autoequivalences of the tensor category of $U_q\\mathfrak{g}$-modules",
   "dcterms:creator": [
     "Neshveyev, Sergey",
     "Tuset, Lars"
   ],
-  "dcterms:issued": "2010",
-  "dcterms:isPartOf": "arXiv",
+  "dcterms:issued": "2012",
+  "dcterms:publisher": "Oxford University Press",
+  "dcterms:isPartOf": "International Mathematics Research Notices",
+  "bibo:volume": "2012",
+  "bibo:issue": "15",
+  "bibo:pages": "3498-3508",
+  "bibo:doi": "10.1093/imrn/rnr151",
   "dcterms:identifier": "https://arxiv.org/abs/1012.4700"
 }

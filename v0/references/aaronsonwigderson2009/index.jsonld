@@ -21,9 +21,11 @@
     "Wigderson, A."
   ],
   "dcterms:issued": "2009",
+  "dcterms:publisher": "Association for Computing Machinery (ACM)",
   "dcterms:isPartOf": "ACM Transactions on Computation Theory",
   "bibo:volume": "1",
   "bibo:issue": "1",
   "bibo:pages": "2:1-2:54",
-  "bibo:doi": "10.1145/1490270.1490272"
+  "bibo:doi": "10.1145/1490270.1490272",
+  "dcterms:identifier": "https://doi.org/10.1145/1490270.1490272"
 }

@@ -21,9 +21,11 @@
     "Wheeler, J. A."
   ],
   "dcterms:issued": "1939",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "56",
   "bibo:issue": "5",
   "bibo:pages": "426-450",
-  "bibo:doi": "10.1103/PhysRev.56.426"
+  "bibo:doi": "10.1103/PhysRev.56.426",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.56.426"
 }

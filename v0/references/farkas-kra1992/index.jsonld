@@ -23,5 +23,6 @@
   "dcterms:issued": "1992",
   "dcterms:publisher": "Springer",
   "bibo:doi": "10.1007/978-1-4612-2034-3",
-  "bibo:isbn": "9780387977034"
+  "bibo:isbn": "9780387977034",
+  "dcterms:identifier": "https://doi.org/10.1007/978-1-4612-2034-3"
 }

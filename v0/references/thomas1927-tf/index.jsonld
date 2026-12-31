@@ -20,9 +20,11 @@
     "Thomas, L. H."
   ],
   "dcterms:issued": "1927",
+  "dcterms:publisher": "Cambridge University Press",
   "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
   "bibo:volume": "23",
   "bibo:issue": "5",
   "bibo:pages": "542-548",
-  "bibo:doi": "10.1017/S0305004100011683"
+  "bibo:doi": "10.1017/S0305004100011683",
+  "dcterms:identifier": "https://doi.org/10.1017/S0305004100011683"
 }

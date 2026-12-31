@@ -20,7 +20,11 @@
     "Majid, Shahn"
   ],
   "dcterms:issued": "2012",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
+  "bibo:volume": "310",
+  "bibo:issue": "3",
+  "bibo:pages": "569-609",
   "bibo:doi": "10.1007/s00220-012-1416-0",
   "dcterms:identifier": "https://arxiv.org/abs/1009.2201"
 }

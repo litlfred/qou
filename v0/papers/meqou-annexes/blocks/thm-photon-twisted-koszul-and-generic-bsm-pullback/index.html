@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:photon-twisted-koszul-and-generic-bsm-pullback</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:photon-twisted-koszul-and-generic-bsm-pullback",
+  "kind": "theorem",
+  "title": "Photon-twisted Koszul gauge dichotomy, unified axial exact-sequence hierarchy, and parametric $Z$-width square completion",
+  "uses": [
+    "papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules",
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-photon-twisted-koszul-and-generic-bsm-pullback"
+  ],
+  "cites": [
+    "references/yang-mills1954",
+    "references/lep-ewg2006",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "koszul-duality",
+    "photon",
+    "electroweak",
+    "z-width",
+    "axial-charge",
+    "bsm-exclusion",
+    "dark-baryon"
+  ],
+  "leanRef": "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package",
+  "text": "photon-twisted-koszul-and-generic-bsm-pullback.md",
+  "leanSource": "photon-twisted-koszul-and-generic-bsm-pullback.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:photon-twisted-koszul-and-generic-bsm-pullback</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#thm:photon-twisted-koszul-and-generic-bsm-pullback">en/meqou-annexes/#thm:photon-twisted-koszul-and-generic-bsm-pullback</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem C.2</span> <strong>Photon-twisted Koszul gauge dichotomy, unified axial exact-sequence hierarchy, and parametric <code class="language-math math-inline">Z</code>-width square completion.</strong> <em>Twisting the two-letter Koszul Euler combination by an invertible gauge generator separates tree-level Abelian self-neutrality from charged-matter <code class="language-math math-inline">h^2</code> and <code class="language-math math-inline">h^4</code> shifts and from non-Abelian commutator defects inside the <a href="../../../../../en/meqou-foundations/index.html#def:gauge-action-groupoid">gauge action groupoid</a>, while unifying spinor axial <a class="refterm" href="../../../../../en/meqou-annexes/#term-exact-sequence">exact sequences</a> and the parametric <code class="language-math math-inline">Z</code>-boson decay-width quadratic over every <a class="refterm" href="../../../../../en/meqou-annexes/#term-commutative-ring">commutative ring</a>, associative <a class="refterm" href="../../../../../en/meqou-annexes/#term-algebra">algebra</a>, and strict linearly ordered commutative <a class="refterm" href="../../../../../en/meqou-annexes/#term-ring">ring</a>:</em></p>
+<ol>
+<li>
+<p>(<em>Associative-algebra photon-twisted Koszul gap, tree-level Abelian self-neutrality, virtual <code class="language-math math-inline">h^4</code> square, and non-Abelian commutator criterion.</em>) <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">A</code> be an associative <code class="language-math math-inline">R</code>-algebra, and for <code class="language-math math-inline">p \in R</code> and <code class="language-math math-inline">g, g', x \in A</code> define the twisted two-letter Koszul product <code class="language-math math-inline">K_\gamma(p; g, g') := (1 - p \cdot g)(1 - p \cdot g')</code>, the adjoint conjugation <code class="language-math math-inline">\mathrm{Ad}(g, g'; x) := g x g'</code>, the adjoint shift Laplacian <code class="language-math math-inline">L_{\mathrm{Ad}}(g, g'; x) := 2 \cdot x - (\mathrm{Ad}(g, g'; x) + \mathrm{Ad}(g', g; x))</code>, and the adjoint-twisted Koszul operator <code class="language-math math-inline">K_{\mathrm{Ad}}(p; g, g'; x) := (1 + p^2) \cdot x - p \cdot (\mathrm{Ad}(g, g'; x) + \mathrm{Ad}(g', g; x))</code> [@yang-mills1954]. Let the letter weight and skein step <code class="language-math math-inline">p, h \in R</code>, the <a class="refterm" href="../../../../../en/meqou-annexes/#term-photon">photon</a> generator pair <code class="language-math math-inline">V_\gamma, V_\gamma^{-1} \in A</code>, and gauge elements <code class="language-math math-inline">a, a^{-1}, b \in A</code> satisfy <code class="language-math math-inline">V_\gamma^{-1} V_\gamma = 1</code>, <code class="language-math math-inline">V_\gamma V_\gamma^{-1} = 1</code>, <code class="language-math math-inline">1 + V_\gamma + V_\gamma^{-1} + h^2 \cdot 1 = 0</code>, <code class="language-math math-inline">a^{-1} a = 1</code>, and <code class="language-math math-inline">a a^{-1} = 1</code>. Then <code class="language-math math-inline">K_\gamma(p; 1, 1) = (1 - p)^2 \cdot 1</code>,</em></p>
+<pre><code class="language-math math-display">  K_\gamma(p; V_\gamma, V_\gamma^{-1}) \;=\; \bigl((1 - p)^2 + (3 + h^2) p\bigr) \cdot 1,
+  \qquad
+  K_\gamma(p; V_\gamma, V_\gamma^{-1}) - K_\gamma(p; 1, 1) \;=\; (3 + h^2) p \cdot 1,</code></pre>
+<p><em>while <code class="language-math math-inline">L_{\mathrm{Ad}}(V_\gamma, V_\gamma^{-1}; V_\gamma) = 0</code>, <code class="language-math math-inline">K_{\mathrm{Ad}}(p; V_\gamma, V_\gamma^{-1}; V_\gamma) = (1 - p)^2 \cdot V_\gamma</code>, <code class="language-math math-inline">(1 + V_\gamma + V_\gamma^{-1})^2 = h^4 \cdot 1</code>, and</em></p>
+<pre><code class="language-math math-display">  \mathrm{Ad}(a, a^{-1}; b) - b \;=\; (a b - b a) a^{-1},
+  \qquad
+  \mathrm{Ad}(a, a^{-1}; b) = b \;\Longleftrightarrow\; a b = b a.</code></pre>
+</li>
+<li>
+<p>(<em>Charge-covariant strand laws, universal <code class="language-math math-inline">1/r_W</code> quark splitting, <code class="language-math math-inline">r_W</code>-independent meson shift, vacuum-polarization trace sum rule, and strict electromagnetic ordering.</em>) <em>Let <code class="language-math math-inline">R</code> be a commutative ring, and for <code class="language-math math-inline">p, h, Q \in R</code> write <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, Q) := (1 - p)^2 + Q^2 h^2 p</code> for the charge-covariant Koszul factor at <a href="../../../../../en/meqou-standard-model/index.html#def:coulomb-charge">Coulomb charge</a> <code class="language-math math-inline">Q</code>. Let <code class="language-math math-inline">Q_1, Q_2 \in R</code> be arbitrary charges, let <code class="language-math math-inline">r_W, N_{\mathrm{gen}} \in R</code> be the colour-strand rank and generation count, and let the anomaly-free doublet <a class="refterm" href="../../../../../en/meqou-annexes/#term-quark">quark</a> charges <code class="language-math math-inline">Q_u, Q_d \in R</code> satisfy <code class="language-math math-inline">2 r_W Q_u = r_W + 1</code> and <code class="language-math math-inline">2 r_W Q_d = -(r_W - 1)</code>. Then <code class="language-math math-inline">(1 + p^2) - p(2 - Q^2 h^2) = K_{\mathrm{ch}}(p, h, Q)</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, -Q) = K_{\mathrm{ch}}(p, h, Q)</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, 0) = (1 - p)^2</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, Q_1) - K_{\mathrm{ch}}(p, h, Q_2) = (Q_1^2 - Q_2^2) h^2 p</code>, <code class="language-math math-inline">2 r_W(Q_u - Q_d) = 2 r_W</code>, <code class="language-math math-inline">4 r_W^2(Q_u^2 - Q_d^2) = 4 r_W</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, 1) - K_{\mathrm{ch}}(p, h, 0) = h^2 p</code>, and</em></p>
+<pre><code class="language-math math-display">  4 r_W^2\bigl(N_{\mathrm{gen}}(r_W(Q_u^2 + Q_d^2) + 1) h^2 p\bigr)
+  \;=\;
+  2 r_W\bigl(N_{\mathrm{gen}}(r_W + 1)^2 h^2 p\bigr).</code></pre>
+<p><em>Moreover, if <code class="language-math math-inline">R</code> is a strict linearly ordered commutative ring with <code class="language-math math-inline">0 &#x3C; p</code>, <code class="language-math math-inline">h \neq 0</code>, and <code class="language-math math-inline">Q_2^2 &#x3C; Q_1^2</code>, then <code class="language-math math-inline">0 &#x3C; (3 + h^2) p</code> and <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, Q_2) &#x3C; K_{\mathrm{ch}}(p, h, Q_1)</code>.</em></p>
+</li>
+<li>
+<p>(<em>Unified axial-scalar-tensor exact-sequence law, strict charge hierarchy, and homological parity screening dichotomy.</em>) <em>Let <code class="language-math math-inline">R</code> be a commutative ring, and let the lower-channel flip weights <code class="language-math math-inline">a_0, b_0 \in R</code>, upper and lower spinor weights <code class="language-math math-inline">P_U, P_L \in R</code>, and vector, scalar, axial, and tensor charges <code class="language-math math-inline">Q_V, Q_S, Q_A, Q_T \in R</code> satisfy <code class="language-math math-inline">Q_V = P_U + P_L</code>, <code class="language-math math-inline">Q_S = P_U - P_L</code>, <code class="language-math math-inline">a_0 Q_A = a_0 P_U - b_0 P_L</code>, and <code class="language-math math-inline">a_0 Q_T = a_0 P_U + b_0 P_L</code>. Then</em></p>
+<pre><code class="language-math math-display">  a_0 Q_A + (a_0 + b_0) P_L \;=\; a_0 Q_V,
+  \qquad
+  (a_0 + b_0)(Q_V - Q_S) \;=\; 2 a_0(Q_V - Q_A),
+  \qquad
+  a_0(Q_T - Q_A) \;=\; 2 b_0 P_L.</code></pre>
+<p><em>Moreover, if <code class="language-math math-inline">R</code> is a strict linearly ordered commutative ring with <code class="language-math math-inline">0 &#x3C; a_0</code>, <code class="language-math math-inline">0 &#x3C; b_0</code>, <code class="language-math math-inline">b_0 &#x3C; a_0</code>, <code class="language-math math-inline">0 &#x3C; P_L</code>, and the screening parameter and bare, even-shifted, and odd-shifted scales <code class="language-math math-inline">E, m_{\mathrm{bare}}, m_{\mathrm{even}}, m_{\mathrm{odd}} \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; E</code>, <code class="language-math math-inline">E &#x3C; 1</code>, <code class="language-math math-inline">0 &#x3C; m_{\mathrm{bare}}</code>, <code class="language-math math-inline">(1 + E) m_{\mathrm{even}} = m_{\mathrm{bare}}</code>, and <code class="language-math math-inline">(1 - E) m_{\mathrm{odd}} = m_{\mathrm{bare}}</code>, then <code class="language-math math-inline">Q_S &#x3C; Q_A &#x3C; Q_V</code>, <code class="language-math math-inline">0 &#x3C; m_{\mathrm{even}} &#x3C; m_{\mathrm{bare}} &#x3C; m_{\mathrm{odd}}</code>, and <code class="language-math math-inline">(1 - E^2)(m_{\mathrm{odd}} - m_{\mathrm{even}}) = 2 E m_{\mathrm{bare}}</code>.</em></p>
+</li>
+<li>
+<p>(<em>Parametric <code class="language-math math-inline">Z</code>-boson width square completion, strict global minimum, extra-generation monotonicity, and sterile dark-sector offsets.</em>) <em>Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, let <code class="language-math math-inline">r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W, p, h, d_{\mathrm{cov}} \in R</code> be the colour rank, active generation count, decoupled heavy up-type count, weak-mixing variable, letter weight, skein step, and covering degree, and define the cleared active <code class="language-math math-inline">Z</code>-width <a class="refterm" href="../../../../../en/meqou-annexes/#term-polynomial">polynomial</a> [@lep-ewg2006; @pdg2024]</em></p>
+<pre><code class="language-math math-display">  W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)
+  \;:=\;
+  N_{\mathrm{gen}}\bigl(4(r_W + 1)(r_W - 2 r_W s_W + 2(r_W + 1) s_W^2)\bigr) \;-\;
+    k_{\mathrm{top}}\bigl(2 r_W^2 - 4 r_W(r_W + 1) s_W + 4(r_W + 1)^2 s_W^2\bigr).</code></pre>
+<p><em>Whenever <code class="language-math math-inline">0 &#x3C; 2 N_{\mathrm{gen}} - k_{\mathrm{top}}</code>, <code class="language-math math-inline">2(r_W + 1) s_W \neq r_W</code>, and <code class="language-math math-inline">0 &#x3C; r_W</code>, one has</em></p>
+<pre><code class="language-math math-display">  W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)
+  \;=\;
+  (2 N_{\mathrm{gen}} - k_{\mathrm{top}})\bigl(2(r_W + 1) s_W - r_W\bigr)^2 \;+\;
+    r_W\bigl(2 N_{\mathrm{gen}}(r_W + 2) - k_{\mathrm{top}} r_W\bigr),</code></pre>
+<p><em><code class="language-math math-inline">r_W\bigl(2 N_{\mathrm{gen}}(r_W + 2) - k_{\mathrm{top}} r_W\bigr) &#x3C; W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)</code>, <code class="language-math math-inline">W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W) &#x3C; W_{8 r_W}(r_W, N_{\mathrm{gen}} + 1, k_{\mathrm{top}}, s_W)</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, 0) - (1 - p)^2 = 0</code>, <code class="language-math math-inline">0 \cdot r_W(r_W + 1) = 2 d_{\mathrm{cov}} \cdot 0 \cdot r_W</code>, and <code class="language-math math-inline">2(2 d_{\mathrm{cov}} - 1)\bigl((2 d_{\mathrm{cov}} - 1) + 1\bigr) = 2 d_{\mathrm{cov}} \cdot 2(2 d_{\mathrm{cov}} - 1)</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:photon-twisted-koszul-and-generic-bsm-pullback</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Photon-twisted Koszul gauge dichotomy, unified axial exact-sequence hierarchy, and parametric $Z$-width square completion</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules</li><li>papers/meqou-foundations/blocks/def-gauge-action-groupoid</li><li>papers/meqou-standard-model/blocks/def-coulomb-charge</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-annexes/blocks/prf-photon-twisted-koszul-and-generic-bsm-pullback</dd>
+<dt>cites</dt><dd><ul><li>references/yang-mills1954</li><li>references/lep-ewg2006</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>photon</li><li>electroweak</li><li>z-width</li><li>axial-charge</li><li>bsm-exclusion</li><li>dark-baryon</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package</dd>
+<dt>text</dt><dd>photon-twisted-koszul-and-generic-bsm-pullback.md</dd>
+<dt>leanSource</dt><dd>photon-twisted-koszul-and-generic-bsm-pullback.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

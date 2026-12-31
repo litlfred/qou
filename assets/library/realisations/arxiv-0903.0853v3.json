@@ -228,52 +228,52 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/meqou-standard-model/eightfold-way",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

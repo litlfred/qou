@@ -20,9 +20,11 @@
     "Zhang, James J."
   ],
   "dcterms:issued": "1998",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
   "bibo:volume": "126",
   "bibo:issue": "6",
   "bibo:pages": "1645-1653",
-  "bibo:doi": "10.1090/S0002-9939-98-04480-3"
+  "bibo:doi": "10.1090/S0002-9939-98-04480-3",
+  "dcterms:identifier": "https://doi.org/10.1090/S0002-9939-98-04480-3"
 }

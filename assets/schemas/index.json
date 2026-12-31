@@ -4085,7 +4085,7 @@
       "instance": "cat-harness-tools",
       "name": "bioc",
       "graphNode": "schema",
-      "summary": "bpmn.io colors for BPMN metamodel (bpmn-moddle@10.4.0)",
+      "summary": "bpmn.io colors for BPMN metamodel (bpmn-moddle@10.5.0)",
       "isTest": false
     },
     {
@@ -4093,7 +4093,7 @@
       "instance": "cat-harness-tools",
       "name": "bpmn",
       "graphNode": "schema",
-      "summary": "BPMN20 metamodel (bpmn-moddle@10.4.0)",
+      "summary": "BPMN20 metamodel (bpmn-moddle@10.5.0)",
       "isTest": false
     },
     {
@@ -4101,7 +4101,7 @@
       "instance": "cat-harness-tools",
       "name": "bpmndi",
       "graphNode": "schema",
-      "summary": "BPMNDI metamodel (bpmn-moddle@10.4.0)",
+      "summary": "BPMNDI metamodel (bpmn-moddle@10.5.0)",
       "isTest": false
     },
     {
@@ -4109,7 +4109,7 @@
       "instance": "cat-harness-tools",
       "name": "dc",
       "graphNode": "schema",
-      "summary": "DC metamodel (bpmn-moddle@10.4.0)",
+      "summary": "DC metamodel (bpmn-moddle@10.5.0)",
       "isTest": false
     },
     {
@@ -4117,7 +4117,7 @@
       "instance": "cat-harness-tools",
       "name": "di",
       "graphNode": "schema",
-      "summary": "DI metamodel (bpmn-moddle@10.4.0)",
+      "summary": "DI metamodel (bpmn-moddle@10.5.0)",
       "isTest": false
     },
     {

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison",
+  "kind": "remark",
+  "title": "Static versus recoil-split $(\\pi, K, \\eta)$ Goldstone baryon cloud benchmarks and tetrahedral unit-weight sensitivity at 85 dps",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/okubo1962",
+    "references/de-rujula-georgi-glashow1975",
+    "references/neumann-zagier1985"
+  ],
+  "tags": [
+    "baryon",
+    "meson",
+    "gell-mann-okubo",
+    "hyperbolic-volume",
+    "proton",
+    "empirical-comparison"
+  ],
+  "text": "su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison">en/meqou-empirics/#rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.190</span> <strong>Static versus recoil-split <code class="language-math math-inline">(\pi, K, \eta)</code> Goldstone baryon cloud benchmarks and tetrahedral unit-weight sensitivity at 85 dps.</strong> Evaluating <a href="../../../../../en/meqou-standard-model/index.html#thm:su3-goldstone-cloud-and-unit-tetrahedron-weight">the <code class="language-math math-inline">\mathrm{SU}(6) \times \mathrm{SU}(3)</code> Goldstone cloud and unit-tetrahedron-weight theorem</a> at the <a class="refterm" href="../../../../../en/meqou-empirics/#term-proton">proton</a>-calibrated <a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> (<code class="language-math math-inline">A_B \approx 46.5410\;\mathrm{MeV}</code>, <code class="language-math math-inline">x_q \approx 0.670024</code>, <code class="language-math math-inline">g_A \approx 1.265621</code>, <code class="language-math math-inline">f_\pi \approx 92.9656\;\mathrm{MeV}</code>, <code class="language-math math-inline">m_\pi = 139.57039\;\mathrm{MeV}</code>, <code class="language-math math-inline">m_K \approx 493.6770\;\mathrm{MeV}</code>, <code class="language-math math-inline">m_{\eta,\mathrm{GMO}} \approx 564.3250\;\mathrm{MeV}</code>) [@codata2022; @pdg2024] tests both parts of the theorem against the eight light baryon masses and the proton-to-<a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:electron-knot">electron</a> mass ratio:</p>
+<ol>
+<li><em>Static <code class="language-math math-inline">(\Delta - N)</code>--Gell-Mann--Okubo tension versus recoil-split <code class="language-math math-inline">8 \leftrightarrow 10</code> breaking.</em> On the bare hyperfine baseline, <code class="language-math math-inline">\Delta - N \approx 279.246\;\mathrm{MeV}</code> sits <code class="language-math math-inline">13.835\;\mathrm{MeV}</code> below the measured <code class="language-math math-inline">293.081\;\mathrm{MeV}</code>, while <code class="language-math math-inline">D_{\mathrm{GMO}}^{\mathrm{bare}} \approx +10.135\;\mathrm{MeV}</code> has the opposite sign from the measured <code class="language-math math-inline">-25.795\;\mathrm{MeV}</code> [@okubo1962; @de-rujula-georgi-glashow1975]. By Item 1, any static <code class="language-math math-inline">56</code>-plet <code class="language-math math-inline">(\pi, K, \eta)</code> <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:categorical-meson">meson</a> cloud with <code class="language-math math-inline">0 \le e_\eta \le e_K</code> that flips <code class="language-math math-inline">D_{\mathrm{GMO}} &#x3C; 0</code> must add more than <code class="language-math math-inline">6 D_{\mathrm{GMO}}^{\mathrm{bare}} \approx 60.811\;\mathrm{MeV}</code> to <code class="language-math math-inline">\Delta - N</code> (<code class="language-math math-inline">4.40\times</code> the available <code class="language-math math-inline">13.835\;\mathrm{MeV}</code> headroom, and <code class="language-math math-inline">215.584\;\mathrm{MeV}</code> or <code class="language-math math-inline">15.58\times</code> headroom to reach <code class="language-math math-inline">-25.795\;\mathrm{MeV}</code>):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Baryon cloud arm</th>
+<th align="right"><code class="language-math math-inline">\Delta - N</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">D_{\mathrm{GMO}}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">C_{\mathrm{dec},1} = C_{\mathrm{dec},2}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">D_{\mathrm{DGG}}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Mean error across <code class="language-math math-inline">7</code> baryons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Bare hyperfine (zero cloud)</td>
+<td align="right"><code class="language-math math-inline">279.246</code> (<code class="language-math math-inline">-4.72\%</code>)</td>
+<td align="right"><code class="language-math math-inline">+10.135</code></td>
+<td align="right"><code class="language-math math-inline">+5.068</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0.838\%</code></td>
+</tr>
+<tr>
+<td align="left">Static rational tripole (<code class="language-math math-inline">\Lambda = M_N / 3</code>)</td>
+<td align="right"><code class="language-math math-inline">293.993</code> (<code class="language-math math-inline">+0.31\%</code>)</td>
+<td align="right"><code class="language-math math-inline">+9.094</code></td>
+<td align="right"><code class="language-math math-inline">+4.547</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0.478\%</code></td>
+</tr>
+<tr>
+<td align="left">Static rational dipole (<code class="language-math math-inline">\Lambda = M_N / 4</code>)</td>
+<td align="right"><code class="language-math math-inline">305.937</code> (<code class="language-math math-inline">+4.39\%</code>)</td>
+<td align="right"><code class="language-math math-inline">+8.979</code></td>
+<td align="right"><code class="language-math math-inline">+4.490</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0.547\%</code></td>
+</tr>
+<tr>
+<td align="left">Discrete single-shell recoil (<code class="language-math math-inline">k_0 = 2\pi f_\pi</code>)</td>
+<td align="right"><code class="language-math math-inline">290.661</code> (<code class="language-math math-inline">-0.83\%</code>)</td>
+<td align="right"><code class="language-math math-inline">-0.058</code></td>
+<td align="right"><code class="language-math math-inline">+6.440</code></td>
+<td align="right"><code class="language-math math-inline">+27.323</code></td>
+<td align="right"><code class="language-math math-inline">2.555\%</code></td>
+</tr>
+<tr>
+<td align="left">Cutoff-free static <code class="language-math math-inline">m^3</code> diagnostic</td>
+<td align="right"><code class="language-math math-inline">134.647</code> (<code class="language-math math-inline">-54.06\%</code>)</td>
+<td align="right"><code class="language-math math-inline">-43.489</code></td>
+<td align="right"><code class="language-math math-inline">-21.745</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">20.120\%</code></td>
+</tr>
+<tr>
+<td align="left">Measured reference [@pdg2024]</td>
+<td align="right"><code class="language-math math-inline">293.081</code></td>
+<td align="right"><code class="language-math math-inline">-25.795</code></td>
+<td align="right"><code class="language-math math-inline">-3.740</code> / <code class="language-math math-inline">-9.780</code></td>
+<td align="right"><code class="language-math math-inline">+29.083</code></td>
+<td align="right">---</td>
+</tr>
+</tbody>
+</table>
+<p>Deriving the finite-range recoil momentum scale <code class="language-math math-inline">k_0</code> and the division between short-range hyperfine exchange and long-range pseudoscalar loops from first-principles skein dynamics remains open.</p>
+<ol start="2">
+<li><em>Tetrahedral unit-weight sensitivity on the twelve-tetrahedron baryon <a class="refterm" href="../../../../../en/meqou-empirics/#term-manifold">manifold</a>.</em> With regular hyperbolic tetrahedron volume <code class="language-math math-inline">v_3 \approx 1.01494160641</code> [@neumann-zagier1985], Borromean factor <code class="language-math math-inline">F_{\mathrm{Bor}}(q_0) \approx 4.46913873577</code>, and bulk ratio <code class="language-math math-inline">B_{\mathrm{bulk}} \approx 1848.152673426</code>, the unital simplicial augmentation <code class="language-math math-inline">\varphi(1) = m_e</code> subtracts <code class="language-math math-inline">12 m_e</code> (<code class="language-math math-inline">R_p = m_p / m_e \approx 1836.152673426</code> at the proton calibration). Replacing unit weight <code class="language-math math-inline">1 \cdot m_e</code> by geometric volume weight <code class="language-math math-inline">v_3 \cdot m_e</code> shifts <code class="language-math math-inline">R_p</code> by <code class="language-math math-inline">12(1 - v_3) \approx -0.17929927692</code> (<code class="language-math math-inline">-97.65\;\mathrm{ppm}</code>, <code class="language-math math-inline">-5.60 \times 10^6\,\sigma</code>, or <code class="language-math math-inline">-2.07 \times 10^5\,\sigma</code> on <code class="language-math math-inline">\alpha_{\mathrm{EM}}^{-1}</code> if <code class="language-math math-inline">q_0</code> is repinned to <code class="language-math math-inline">1.10997342101</code>), while any non-unit integer multiple <code class="language-math math-inline">k \cdot m_e</code> (<code class="language-math math-inline">k \in \mathbb{Z}</code>, <code class="language-math math-inline">k \neq 1</code>) shifts <code class="language-math math-inline">R_p</code> by at least <code class="language-math math-inline">\pm 12</code> (<code class="language-math math-inline">\pm 3.75 \times 10^8\,\sigma</code>); deriving why the physical degree-zero boundary counterterm selects the unital normalization <code class="language-math math-inline">\varphi(1) = m_e</code> remains an explicit dynamical premise.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Static versus recoil-split $(\pi, K, \eta)$ Goldstone baryon cloud benchmarks and tetrahedral unit-weight sensitivity at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/pdg2024</li><li>references/okubo1962</li><li>references/de-rujula-georgi-glashow1975</li><li>references/neumann-zagier1985</li></ul></dd>
+<dt>tags</dt><dd><ul><li>baryon</li><li>meson</li><li>gell-mann-okubo</li><li>hyperbolic-volume</li><li>proton</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

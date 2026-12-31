@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:adstar-generic-homology-rhombus-and-small-t-window</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-adstar-generic-homology-rhombus-and-small-t-window",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:adstar-generic-homology-rhombus-and-small-t-window",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window"
+  ],
+  "text": "adstar-generic-homology-rhombus-and-small-t-window-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-adstar-generic-homology-rhombus-and-small-t-window/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:adstar-generic-homology-rhombus-and-small-t-window</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-adstar-generic-homology-rhombus-and-small-t-window</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:adstar-generic-homology-rhombus-and-small-t-window">en/meqou-geometry-and-mass/#prf:adstar-generic-homology-rhombus-and-small-t-window</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> The three families reduce simplicial walk combinatorics and resolvent bounds to axis-wise parity counting and linear-quadratic inequalities over a strictly linearly ordered <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-commutative-ring">commutative ring</a>: decomposing each directional hop multiplicity into net winding plus balanced opposite pairs fixes the parity and minimum cycle thresholds, summing the <code class="language-math math-inline">d + 1</code> axis norms and factoring <code class="language-math math-inline">(d - 2)(d + 2) = d^2 - 4 \ge 0</code> establish the spectral gap and negative rhombus weight, and multiplying the linear margin <code class="language-math math-inline">c_1 - C_2 t > 0</code> by <code class="language-math math-inline">t > 0</code> dominates the quadratic remainder on <code class="language-math math-inline">(0, t_*)</code>.</p>
+<p>For Item 1, on each axis <code class="language-math math-inline">a \in \{0, \dots, d\}</code>, the integer relation <code class="language-math math-inline">n_+(a) - n_-(a) = k_{\mathrm{w}}</code> implies <code class="language-math math-inline">n_+(a) + n_-(a) = |k_{\mathrm{w}}| + 2 \min\bigl(n_+(a), n_-(a)\bigr)</code> by case analysis on the sign of <code class="language-math math-inline">k_{\mathrm{w}}</code>; summing over the <code class="language-math math-inline">d + 1</code> axes yields <code class="language-math math-inline">(d + 1)|k_{\mathrm{w}}| + 2 \sum_{a=0}^d \min\bigl(n_+(a), n_-(a)\bigr)</code>. When the dimension is odd (<code class="language-math math-inline">2 m_{\mathrm{dim}} + 1</code>), setting <code class="language-math math-inline">l_{\mathrm{even}} := (m_{\mathrm{dim}} + 1) k_{\mathrm{abs}} + P_{\mathrm{pair}} \in \mathbb{N}</code> gives <code class="language-math math-inline">\bigl((2 m_{\mathrm{dim}} + 1) + 1\bigr) k_{\mathrm{abs}} + 2 P_{\mathrm{pair}} = 2 l_{\mathrm{even}}</code>. When the dimension is even (<code class="language-math math-inline">2 m_{\mathrm{dim}}</code>) and <code class="language-math math-inline">L_{\mathrm{walk}} = (2 m_{\mathrm{dim}} + 1) k_{\mathrm{abs}} + 2 P_{\mathrm{pair}}</code> satisfies <code class="language-math math-inline">L_{\mathrm{walk}} \bmod 2 = 1</code>, having <code class="language-math math-inline">k_{\mathrm{abs}} = 0</code> would make <code class="language-math math-inline">L_{\mathrm{walk}} = 2 P_{\mathrm{pair}}</code> even, so <code class="language-math math-inline">1 \le k_{\mathrm{abs}}</code> and therefore <code class="language-math math-inline">2 m_{\mathrm{dim}} + 1 \le (2 m_{\mathrm{dim}} + 1) k_{\mathrm{abs}} \le L_{\mathrm{walk}}</code>. For <code class="language-math math-inline">3 \le d_3</code>, if <code class="language-math math-inline">k_{\mathrm{abs}} = 0</code> then <code class="language-math math-inline">(d_3 + 1) k_{\mathrm{abs}} + 2 P_{\mathrm{pair}} = 2 P_{\mathrm{pair}}</code> is even and cannot equal <code class="language-math math-inline">1</code> or <code class="language-math math-inline">3</code>, whereas if <code class="language-math math-inline">k_{\mathrm{abs}} \ge 1</code> then <code class="language-math math-inline">(d_3 + 1) k_{\mathrm{abs}} + 2 P_{\mathrm{pair}} \ge d_3 + 1 \ge 4</code>, again ruling out <code class="language-math math-inline">1</code> and <code class="language-math math-inline">3</code>. Adding <code class="language-math math-inline">4 \le L_1</code> and <code class="language-math math-inline">4 \le L_2</code> gives <code class="language-math math-inline">8 \le L_1 + L_2</code>, while direct arithmetic gives <code class="language-math math-inline">(2 + 1)\cdot 1 + 2\cdot 0 = 3</code> and <code class="language-math math-inline">3 + 3 = 6</code>.</p>
+<p>For Item 2, summing <code class="language-math math-inline">\nu(a) \le 1</code> across the <code class="language-math math-inline">d + 1</code> elements of <code class="language-math math-inline">\{0, \dots, d\}</code> gives <code class="language-math math-inline">\sum_{a=0}^d \nu(a) \le d + 1</code> in <code class="language-math math-inline">R</code>, so transitivity with <code class="language-math math-inline">T_{\mathrm{norm}} \le \sum_{a=0}^d \nu(a)</code> yields <code class="language-math math-inline">T_{\mathrm{norm}} \le d + 1</code>; combining with <code class="language-math math-inline">d + 1 &#x3C; \delta_f</code> gives <code class="language-math math-inline">0 &#x3C; \delta_f - (d + 1)</code> and <code class="language-math math-inline">T_{\mathrm{norm}} &#x3C; \delta_f</code>. Under either <code class="language-math math-inline">d \cdot c = -1</code> or <code class="language-math math-inline">d \cdot c = 1</code>, one has <code class="language-math math-inline">(d \cdot c)^2 = 1</code> in <code class="language-math math-inline">R</code>, so <code class="language-math math-inline">d^2(4 c^2 - 4) = 4(d \cdot c)^2 - 4 d^2 = 4 - 4 d^2</code>. Because <code class="language-math math-inline">2 \le d</code> implies <code class="language-math math-inline">0 \le d - 2</code> and <code class="language-math math-inline">0 \le d + 2</code> in the ordered <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-ring">ring</a> <code class="language-math math-inline">R</code>, nonnegativity of the product <code class="language-math math-inline">(d - 2)(d + 2) = d^2 - 4 \ge 0</code> gives <code class="language-math math-inline">4 \le d^2</code>, and multiplying by <code class="language-math math-inline">-4</code> gives <code class="language-math math-inline">4 - 4 d^2 \le 4 - 16 = -12 &#x3C; 0</code>.</p>
+<p>For Item 3, since <code class="language-math math-inline">0 &#x3C; r</code> and <code class="language-math math-inline">0 &#x3C; G</code> in <code class="language-math math-inline">R</code>, repeated multiplication gives <code class="language-math math-inline">0 &#x3C; r^k</code> for <code class="language-math math-inline">k \in \{2, 3, 4, 5, 6\}</code> and <code class="language-math math-inline">0 &#x3C; G^2</code>. Because every coefficient of <code class="language-math math-inline">P_2, P_4, P_6</code> is a positive integer, it follows that <code class="language-math math-inline">0 &#x3C; P_2(r)</code>, <code class="language-math math-inline">0 &#x3C; P_4(r)</code>, <code class="language-math math-inline">0 &#x3C; P_6(r)</code>, hence <code class="language-math math-inline">0 &#x3C; P_4(r) P_2(r)</code> and <code class="language-math math-inline">0 &#x3C; P_2(r)^3</code>, and multiplying by <code class="language-math math-inline">G^2 > 0</code> gives <code class="language-math math-inline">0 &#x3C; C_{2,\mathrm{cl}}(r, G)</code>. Next, multiplying <code class="language-math math-inline">t &#x3C; t_*</code> on the left by <code class="language-math math-inline">C_2 > 0</code> and substituting <code class="language-math math-inline">C_2 t_* = c_1</code> gives <code class="language-math math-inline">C_2 t &#x3C; c_1</code>, so <code class="language-math math-inline">c_1 - C_2 t > 0</code>; multiplying by <code class="language-math math-inline">t > 0</code> gives <code class="language-math math-inline">c_1 t - C_2 t^2 = t(c_1 - C_2 t) > 0</code>. Combining this strict margin with <code class="language-math math-inline">R_2 \le C_2 t^2</code> gives <code class="language-math math-inline">X_\nu = X_0 - c_1 t + R_2 \le X_0 - (c_1 t - C_2 t^2) &#x3C; X_0</code>. Subtracting <code class="language-math math-inline">V \ge 0</code> preserves the strict bound <code class="language-math math-inline">P = X_\nu - V \le X_\nu &#x3C; X_0</code>. Multiplying <code class="language-math math-inline">P &#x3C; X_0</code> by <code class="language-math math-inline">\alpha > 0</code> and adding <code class="language-math math-inline">B</code> yields <code class="language-math math-inline">B + \alpha P &#x3C; B + \alpha X_0</code>, so <code class="language-math math-inline">0 &#x3C; (B + \alpha X_0) - (B + \alpha P) = c_{\mathrm{eff}}\,\alpha^2</code>; since <code class="language-math math-inline">\alpha^2 \ge 0</code> and <code class="language-math math-inline">\alpha > 0</code>, cancelling the positive factor <code class="language-math math-inline">\alpha^2</code> in the strictly ordered ring yields <code class="language-math math-inline">0 &#x3C; c_{\mathrm{eff}}</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/adstar-generic-homology-rhombus-and-small-t-window-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/adstar-generic-homology-rhombus-and-small-t-window-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:adstar-generic-homology-rhombus-and-small-t-window</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window</dd>
+<dt>text</dt><dd>adstar-generic-homology-rhombus-and-small-t-window-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -21,7 +21,11 @@
     "Peluso, Ada"
   ],
   "dcterms:issued": "1969",
+  "dcterms:publisher": "Wiley",
   "dcterms:isPartOf": "Communications on Pure and Applied Mathematics",
   "bibo:volume": "22",
-  "bibo:doi": "10.1002/cpa.3160220508"
+  "bibo:issue": "5",
+  "bibo:pages": "683-692",
+  "bibo:doi": "10.1002/cpa.3160220508",
+  "dcterms:identifier": "https://doi.org/10.1002/cpa.3160220508"
 }

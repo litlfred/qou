@@ -24,5 +24,6 @@
   "dcterms:isPartOf": "The Grothendieck Festschrift",
   "bibo:volume": "87",
   "bibo:pages": "111-195",
-  "bibo:doi": "10.1007/978-0-8176-4575-5_3"
+  "bibo:doi": "10.1007/978-0-8176-4575-5_3",
+  "dcterms:identifier": "https://doi.org/10.1007/978-0-8176-4575-5_3"
 }

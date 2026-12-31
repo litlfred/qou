@@ -23,8 +23,11 @@
     "Ketterle, W."
   ],
   "dcterms:issued": "2001",
+  "dcterms:publisher": "American Association for the Advancement of Science",
   "dcterms:isPartOf": "Science",
   "bibo:volume": "292",
+  "bibo:issue": "5516",
   "bibo:pages": "476-479",
-  "bibo:doi": "10.1126/science.1060182"
+  "bibo:doi": "10.1126/science.1060182",
+  "dcterms:identifier": "https://doi.org/10.1126/science.1060182"
 }

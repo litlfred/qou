@@ -20,7 +20,11 @@
     "Rosso, Marc"
   ],
   "dcterms:issued": "1988",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "117",
-  "bibo:pages": "581-593"
+  "bibo:issue": "4",
+  "bibo:pages": "581-593",
+  "bibo:doi": "10.1007/BF01218386",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01218386"
 }

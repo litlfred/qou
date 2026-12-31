@@ -201,42 +201,6 @@
   &quot;path&quot;: &quot;folio/meqou-standard-model/mass-archimedean-realisation/lambda-scale-substrate-form&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;voice-scholarly-default&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;5297bb99d6df&quot;,
-        &quot;ts&quot;: &quot;74438a86f61a&quot;,
-        &quot;lean&quot;: &quot;fc14136005c3&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;one-voice-audit&quot;,
-        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
-      }
-    }
-  ],
-  &quot;voice-ai-slop&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;5297bb99d6df&quot;,
-        &quot;ts&quot;: &quot;74438a86f61a&quot;,
-        &quot;lean&quot;: &quot;fc14136005c3&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;one-voice-audit&quot;,
-        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -303,6 +267,42 @@
       &quot;reviewed_at&quot;: &quot;2026-12-22T23:10:26.210Z&quot;,
       &quot;reviewed_sha&quot;: &quot;2e7a35721695d1840855af7e0c261a86962e2bea&quot;,
       &quot;notes&quot;: &quot;RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement.&quot;
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5297bb99d6df&quot;,
+        &quot;ts&quot;: &quot;74438a86f61a&quot;,
+        &quot;lean&quot;: &quot;fc14136005c3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5297bb99d6df&quot;,
+        &quot;ts&quot;: &quot;74438a86f61a&quot;,
+        &quot;lean&quot;: &quot;fc14136005c3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [
@@ -902,6 +902,23 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;This structurally derives the leading volume-density term.&#39; gives &#39;this&#39; — an unnamed antecedent spanning the two preceding sentences — the role of deriving, and &#39;structurally derives&#39; is not something a sentence can do to a term. The following line, &#39;The evaluation of higher $h^2$ corrections remains an active research direction&#39;, is the same shape and additionally contradicts the block&#39;s own &#39;**exact** closed form&#39;: the identity 5/2 + (3/4)h^2 is exact in h with NO higher-order terms, so within this block there are no &#39;higher $h^2$ corrections&#39; left to evaluate.&quot;,
       &quot;notes&quot;: &quot;proposed: &#39;The half-symmetric count over conjugate pairs gives the leading volume-density term 5/2 without input.&#39; and either delete the higher-corrections sentence or say which OTHER quantity (not $\\lambda_A$) it refers to. Flagged rather than fixed: the second sentence is a scope claim I cannot re-aim without knowing the intended referent.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;47830b001587&quot;,
+        &quot;ts&quot;: &quot;c06177ec3014&quot;,
+        &quot;lean&quot;: &quot;fc14136005c3&quot;,
+        &quot;lean_statement&quot;: &quot;30ab7e3b616d&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch17&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;359291008dcf3777373adcb81df10484300895c8&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: lambda-scale-substrate-form.md:10 still closes with &#39;The evaluation of higher h^2 corrections remains an active research direction.&#39; with no named referent, contradicting the exact degree-2 polynomial identity lambda_A(q) = 5/2 + (3/4)h^2 displayed above it.&quot;
     }
   ]
 }</pre></dd>

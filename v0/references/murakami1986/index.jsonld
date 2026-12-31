@@ -20,8 +20,11 @@
     "Murakami, Hitoshi"
   ],
   "dcterms:issued": "1986",
+  "dcterms:publisher": "Mathematical Society of Japan",
   "dcterms:isPartOf": "Journal of the Mathematical Society of Japan",
   "bibo:volume": "38",
   "bibo:issue": "2",
-  "bibo:pages": "335-338"
+  "bibo:pages": "335-338",
+  "bibo:doi": "10.2969/jmsj/03820335",
+  "dcterms:identifier": "https://doi.org/10.2969/jmsj/03820335"
 }

@@ -22,5 +22,6 @@
   "dcterms:issued": "1986",
   "dcterms:publisher": "Cambridge University Press",
   "bibo:doi": "10.1017/CBO9780511629143",
-  "bibo:isbn": "978-0521312059"
+  "bibo:isbn": "978-0521312059",
+  "dcterms:identifier": "https://doi.org/10.1017/CBO9780511629143"
 }

@@ -1332,6 +1332,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Opening line: &#39;Gröbner--Shirshov reduction in $H_A(q)$ produces a unique normal form representing the lowest-energy state.&#39; And &#39;The nuclear braid word ... $\\mathcal{N}(Z, N) = \\prod_{1 \\leq i &lt; j \\leq A}\\sigma_{i}^{\\epsilon(i, j)}$&#39;.&quot;,
       &quot;notes&quot;: &quot;Two defects. (1) A Gröbner-Shirshov normal form is a canonical representative under a term order; nothing in the block or its proof connects it to an energy minimum, so &#39;representing the lowest-energy state&#39; is unsupported. (2) SYMBOL COLLISION WITHIN THE BLOCK: the display two paragraphs earlier DEFINES N(Z,N) := r(N_raw(Z,N), G) as the REDUCED form and says &#39;By convention, N(Z,N) denotes the reduced normal form unless explicitly stated&#39; -- then the next section says &#39;The unreduced braid word is N(Z,N) = prod...&#39;. The same symbol is given both meanings, and the product itself is malformed: it ranges over pairs (i,j) but its generator index uses only i. Also minor: the prose calls the second Gröbner element &#39;the Yang--Baxter relation&#39; where prf:nuclear-groebner-reduction calls the same element &#39;the braid relation&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4787734b7ad3&quot;,
+        &quot;ts&quot;: &quot;831d05427d08&quot;,
+        &quot;lean&quot;: &quot;d295e84da4ea&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: while .md:1 removed &#39;representing the lowest-energy state&#39;, nuclear-groebner-reduction.md:14-22 defines N(Z, N) := r(N_raw(Z, N), G) as the reduced normal form and then .md:25-32 writes &#39;The unreduced braid word is N(Z, N) = prod_{1 &lt;= i &lt; j &lt;= A} sigma_i^{epsilon(i, j)}&#39; (colliding the reduced symbol with the unreduced word and indexing sigma_i by i alone across pairs (i, j)).&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

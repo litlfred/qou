@@ -20,8 +20,11 @@
     "Mueger, Michael"
   ],
   "dcterms:issued": "2003",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
   "bibo:volume": "180",
+  "bibo:issue": "1-2",
   "bibo:pages": "81-157",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0111204"
+  "bibo:doi": "10.1016/S0022-4049(02)00247-5",
+  "dcterms:identifier": "https://doi.org/10.1016/S0022-4049(02)00247-5"
 }

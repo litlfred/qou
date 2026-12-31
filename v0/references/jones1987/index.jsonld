@@ -20,9 +20,11 @@
     "Jones, V. F. R."
   ],
   "dcterms:issued": "1987",
+  "dcterms:publisher": "JSTOR",
   "dcterms:isPartOf": "Annals of Mathematics",
   "bibo:volume": "126",
   "bibo:issue": "2",
   "bibo:pages": "335-388",
-  "bibo:doi": "10.2307/1971403"
+  "bibo:doi": "10.2307/1971403",
+  "dcterms:identifier": "https://doi.org/10.2307/1971403"
 }

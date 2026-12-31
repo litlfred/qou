@@ -20,9 +20,11 @@
     "Bethe, H. A."
   ],
   "dcterms:issued": "1947",
+  "dcterms:publisher": "American Physical Society (APS)",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "72",
   "bibo:issue": "4",
   "bibo:pages": "339-341",
-  "bibo:doi": "10.1103/PhysRev.72.339"
+  "bibo:doi": "10.1103/PhysRev.72.339",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.72.339"
 }

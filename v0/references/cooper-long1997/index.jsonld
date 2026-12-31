@@ -21,8 +21,11 @@
     "Long, Darren D."
   ],
   "dcterms:issued": "1997",
+  "dcterms:publisher": "Springer Science and Business Media LLC",
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "127",
+  "bibo:issue": "3",
   "bibo:pages": "535-570",
-  "bibo:doi": "10.1007/s002220050130"
+  "bibo:doi": "10.1007/s002220050130",
+  "dcterms:identifier": "https://doi.org/10.1007/s002220050130"
 }

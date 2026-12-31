@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:su3-goldstone-cloud-and-unit-tetrahedron-weight</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "kind": "theorem",
+  "title": "Full $\\mathrm{SU}(6) \\times \\mathrm{SU}(3)$ Goldstone octet cloud sum rules, static $(\\Delta - N)$--Gell-Mann--Okubo no-go, recoil-split $8 \\leftrightarrow 10$ breaking, and functorial unit-weight tetrahedron augmentation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-hadron",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-su3-goldstone-cloud-and-unit-tetrahedron-weight"
+  ],
+  "cites": [
+    "references/okubo1962",
+    "references/de-rujula-georgi-glashow1975",
+    "references/neumann-zagier1985"
+  ],
+  "tags": [
+    "baryon",
+    "meson",
+    "gell-mann-okubo",
+    "chiral-perturbation",
+    "hyperbolic-volume",
+    "proton"
+  ],
+  "leanRef": "qou:QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.su3_goldstone_cloud_and_f31_unit_weight_package",
+  "text": "su3-goldstone-cloud-and-unit-tetrahedron-weight.md",
+  "leanSource": "su3-goldstone-cloud-and-unit-tetrahedron-weight.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:su3-goldstone-cloud-and-unit-tetrahedron-weight</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#thm:su3-goldstone-cloud-and-unit-tetrahedron-weight">en/meqou-standard-model/#thm:su3-goldstone-cloud-and-unit-tetrahedron-weight</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 7.27</span> <strong>Full <code class="language-math math-inline">\mathrm{SU}(6) \times \mathrm{SU}(3)</code> Goldstone octet cloud sum rules, static <code class="language-math math-inline">(\Delta - N)</code>--Gell-Mann--Okubo no-go, recoil-split <code class="language-math math-inline">8 \leftrightarrow 10</code> breaking, and functorial unit-weight tetrahedron augmentation.</strong> <em>Dressing three-<a class="refterm" href="../../../../../en/meqou-standard-model/#term-quark">quark</a> <a href="../../../../../en/meqou-standard-model/#def:hadron">hadrons</a> at the <a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a> by the full <code class="language-math math-inline">56</code>-plet <code class="language-math math-inline">(\pi, K, \eta)</code> pseudoscalar <a class="refterm" href="../../../../../en/meqou-standard-model/#term-categorical-meson">meson</a> cloud and pairing boundary cusp subtraction with additive chain readouts separates exact multiplet invariants, a static <code class="language-math math-inline">(\Delta - N)</code> versus Gell-Mann--Okubo obstruction, recoil-split <code class="language-math math-inline">8 \leftrightarrow 10</code> cancellation, and unital tetrahedral augmentation uniqueness over every <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a> and strict linearly ordered commutative <a class="refterm" href="../../../../../en/meqou-standard-model/#term-ring">ring</a>:</em></p>
+<ol>
+<li>
+<p>(<em>Static <code class="language-math math-inline">\mathrm{SU}(6) \times \mathrm{SU}(3)</code> <code class="language-math math-inline">56</code>-plet <code class="language-math math-inline">(\pi, K, \eta)</code> cloud sum rules, exact multiplet-defect invariance, and static <code class="language-math math-inline">(\Delta - N)</code>--Gell-Mann--Okubo no-go.</em>) <em>Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, and for meson self-energy weights <code class="language-math math-inline">e_\pi, e_K, e_\eta \in R</code> define the meson Gell-Mann--Okubo combination <code class="language-math math-inline">\Delta_M(e_\pi, e_K, e_\eta) := 4 e_K - 3 e_\eta - e_\pi</code>, the static <code class="language-math math-inline">56</code>-plet baryon cloud shifts <code class="language-math math-inline">\delta_N^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(57 e_\pi + 18 e_K + e_\eta)</code>, <code class="language-math math-inline">\delta_\Lambda^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(36 e_\pi + 36 e_K + 4 e_\eta)</code>, <code class="language-math math-inline">\delta_\Sigma^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(20 e_\pi + 44 e_K + 12 e_\eta)</code>, <code class="language-math math-inline">\delta_\Xi^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(9 e_\pi + 50 e_K + 17 e_\eta)</code>, <code class="language-math math-inline">\delta_\Delta^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(33 e_\pi + 18 e_K + 5 e_\eta)</code>, <code class="language-math math-inline">\delta_{\Sigma^*}^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(20 e_\pi + 32 e_K + 4 e_\eta)</code>, <code class="language-math math-inline">\delta_{\Xi^*}^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(9 e_\pi + 38 e_K + 9 e_\eta)</code>, and <code class="language-math math-inline">\delta_\Omega^{\mathrm{st}}(e_\pi, e_K, e_\eta) := -(0 \cdot e_\pi + 36 e_K + 20 e_\eta)</code>, together with the octet defect <code class="language-math math-inline">D_{\mathrm{GMO}}(m_N, m_\Lambda, m_\Sigma, m_\Xi) := 2(m_N + m_\Xi) - (3 m_\Lambda + m_\Sigma)</code>, the decuplet curvatures <code class="language-math math-inline">C_{\mathrm{dec},1}(m_\Delta, m_{\Sigma^*}, m_{\Xi^*}) := (m_{\Xi^*} - m_{\Sigma^*}) - (m_{\Sigma^*} - m_\Delta)</code> and <code class="language-math math-inline">C_{\mathrm{dec},2}(m_{\Sigma^*}, m_{\Xi^*}, m_\Omega) := (m_\Omega - m_{\Xi^*}) - (m_{\Xi^*} - m_{\Sigma^*})</code>, the hyperfine defect <code class="language-math math-inline">D_{\mathrm{DGG}}(m_N, m_\Lambda, m_\Sigma, m_\Delta, m_{\Sigma^*}) := 2(m_{\Sigma^*} - m_\Sigma) + 3(m_\Sigma - m_\Lambda) - 2(m_\Delta - m_N)</code>, and the octet--decuplet difference <code class="language-math math-inline">D_{\mathrm{LFR}}(m_N, m_\Lambda, m_\Sigma, m_\Xi, m_\Delta, m_{\Sigma^*}, m_{\Xi^*}, m_\Omega) := D_{\mathrm{GMO}}(m_N, m_\Lambda, m_\Sigma, m_\Xi) - ((m_\Omega - m_{\Xi^*}) - (m_{\Sigma^*} - m_\Delta))</code> [@okubo1962; @de-rujula-georgi-glashow1975]. Evaluating on <code class="language-math math-inline">\delta^{\mathrm{st}} = (\delta_N^{\mathrm{st}}, \dots, \delta_\Omega^{\mathrm{st}})</code> for any <code class="language-math math-inline">e_\pi, e_K, e_\eta, g_{\mathrm{bare}} \in R</code> with <code class="language-math math-inline">0 \le e_\eta \le e_K</code> yields <code class="language-math math-inline">D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) = 4 \Delta_M(e_\pi, e_K, e_\eta)</code>, <code class="language-math math-inline">C_{\mathrm{dec},1}(\delta^{\mathrm{st}}) = C_{\mathrm{dec},2}(\delta^{\mathrm{st}}) = 2 \Delta_M(e_\pi, e_K, e_\eta)</code>, <code class="language-math math-inline">D_{\mathrm{DGG}}(\delta^{\mathrm{st}}) = 0</code>, <code class="language-math math-inline">D_{\mathrm{LFR}}(\delta^{\mathrm{st}}) = 0</code>, <code class="language-math math-inline">\delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}} = 24 e_\pi - 4 e_\eta</code>,</em></p>
+<pre><code class="language-math math-display">  (\delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}}) + 6 D_{\mathrm{GMO}}(\delta^{\mathrm{st}})
+  \;=\;
+  96(e_K - e_\eta) + 20 e_\eta
+  \;\ge\; 0,</code></pre>
+<p><em>and <code class="language-math math-inline">g_{\mathrm{bare}} + D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) &#x3C; 0 \implies 6 g_{\mathrm{bare}} &#x3C; \delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}}</code>.</em></p>
+</li>
+<li>
+<p>(<em>Cleared discrete-shell algebraic convexity.</em>) <em>Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, and let the squared shell scale and squared <a class="refterm" href="../../../../../en/meqou-standard-model/#term-pion">pion</a> and eta weights <code class="language-math math-inline">s_L, x_\pi, x_\eta \in R</code> satisfy <code class="language-math math-inline">x_\pi \neq x_\eta</code>. Then <code class="language-math math-inline">4 s_L + 3 x_\eta + x_\pi = (s_L + x_\pi) + 3(s_L + x_\eta)</code> and</em></p>
+<pre><code class="language-math math-display">  16(s_L + x_\pi)(s_L + x_\eta) - \bigl(3(s_L + x_\pi) + (s_L + x_\eta)\bigr)(4 s_L + 3 x_\eta + x_\pi)
+  \;=\;
+  -3(x_\eta - x_\pi)^2
+  \;&#x3C;\; 0.</code></pre>
+</li>
+<li>
+<p>(<em>Cleared <code class="language-math math-inline">3\times</code>-scaled recoil-split <code class="language-math math-inline">8 \leftrightarrow 10</code> sum rules, static-limit recovery, and <code class="language-math math-inline">4\!:\!1</code> recoil obstruction breaking.</em>) <em>Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, and for intra-multiplet weights <code class="language-math math-inline">e_0 = (e_{0,\pi}, e_{0,K}, e_{0,\eta})</code>, octet-to-decuplet weights <code class="language-math math-inline">e_+ = (e_{+,\pi}, e_{+,K}, e_{+,\eta})</code>, and decuplet-to-octet weights <code class="language-math math-inline">e_- = (e_{-,\pi}, e_{-,K}, e_{-,\eta})</code> in <code class="language-math math-inline">R^3</code> define the <code class="language-math math-inline">3\times</code>-cleared recoil shifts <code class="language-math math-inline">\delta_N^{(3)}(e_0, e_+) := -(75 e_{0,\pi} + 30 e_{0,K} + 3 e_{0,\eta} + 96 e_{+,\pi} + 24 e_{+,K})</code>, <code class="language-math math-inline">\delta_\Lambda^{(3)}(e_0, e_+) := -(36 e_{0,\pi} + 60 e_{0,K} + 12 e_{0,\eta} + 72 e_{+,\pi} + 48 e_{+,K})</code>, <code class="language-math math-inline">\delta_\Sigma^{(3)}(e_0, e_+) := -(44 e_{0,\pi} + 52 e_{0,K} + 12 e_{0,\eta} + 16 e_{+,\pi} + 80 e_{+,K} + 24 e_{+,\eta})</code>, <code class="language-math math-inline">\delta_\Xi^{(3)}(e_0, e_+) := -(3 e_{0,\pi} + 78 e_{0,K} + 27 e_{0,\eta} + 24 e_{+,\pi} + 72 e_{+,K} + 24 e_{+,\eta})</code>, <code class="language-math math-inline">\delta_\Delta^{(3)}(e_0, e_-) := -(75 e_{0,\pi} + 30 e_{0,K} + 15 e_{0,\eta} + 24 e_{-,\pi} + 24 e_{-,K})</code>, <code class="language-math math-inline">\delta_{\Sigma^*}^{(3)}(e_0, e_-) := -(40 e_{0,\pi} + 80 e_{0,K} + 20 e_{-,\pi} + 16 e_{-,K} + 12 e_{-,\eta})</code>, and <code class="language-math math-inline">\delta_{\Xi^*}^{(3)}(e_0, e_-) := -(15 e_{0,\pi} + 90 e_{0,K} + 15 e_{0,\eta} + 12 e_{-,\pi} + 24 e_{-,K} + 12 e_{-,\eta})</code>. Whenever <code class="language-math math-inline">e_{-,\pi} = 4 e_{+,\pi}</code>, <code class="language-math math-inline">e_{+,K} \le e_{-,K}</code>, <code class="language-math math-inline">0 \le e_{0,\eta}</code>, <code class="language-math math-inline">\Delta_M(e_0) &#x3C; 0</code>, and <code class="language-math math-inline">\Delta_M(e_+) &#x3C; 0</code>, one has <code class="language-math math-inline">D_{\mathrm{GMO}}(\delta_N^{(3)}, \delta_\Lambda^{(3)}, \delta_\Sigma^{(3)}, \delta_\Xi^{(3)}) = 4(\Delta_M(e_0) + 2 \Delta_M(e_+)) &#x3C; 0</code>, <code class="language-math math-inline">C_{\mathrm{dec},1}(\delta_\Delta^{(3)}, \delta_{\Sigma^*}^{(3)}, \delta_{\Xi^*}^{(3)}) = 2(5 \Delta_M(e_0) - 2 \Delta_M(e_-))</code>, <code class="language-math math-inline">\delta_N^{(3)}(e_0, e_0) = 3 \delta_N^{\mathrm{st}}(e_0)</code>, <code class="language-math math-inline">\delta_\Delta^{(3)}(e_0, e_0) = 3 \delta_\Delta^{\mathrm{st}}(e_0)</code>, and</em></p>
+<pre><code class="language-math math-display">  \delta_\Delta^{(3)}(e_0, e_-) - \delta_N^{(3)}(e_0, e_+)
+  \;=\;
+  3\bigl((32 e_{+,\pi} - 8 e_{-,\pi}) + 8(e_{+,K} - e_{-,K}) - 4 e_{0,\eta}\bigr)
+  \;\le\; 0.</code></pre>
+</li>
+<li>
+<p>(<em>Functorial uniqueness of unital tetrahedral augmentation, cleared <a class="refterm" href="../../../../../en/meqou-standard-model/#term-proton">proton</a> identity, and non-unit weight exclusion.</em>) <em>Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, and for <code class="language-math math-inline">v_3, m_e \in R</code> define the additive <a class="refterm" href="../../../../../en/meqou-standard-model/#term-group">group</a> <a class="refterm" href="../../../../../en/meqou-standard-model/#term-group-homomorphism">homomorphisms</a> <code class="language-math math-inline">\mathrm{Vol}_{v_3}, \mathrm{Aug}_{m_e} : \mathbb{Z} \to R</code> on the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-abelian-group">abelian group</a> <code class="language-math math-inline">\mathbb{Z}</code> by <code class="language-math math-inline">\mathrm{Vol}_{v_3}(n) := n \cdot v_3</code> and <code class="language-math math-inline">\mathrm{Aug}_{m_e}(n) := n \cdot m_e</code> [@neumann-zagier1985]. Let the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-electron-knot">electron</a> mass, hyperbolic tetrahedron volume, Borromean factor, reduced step, <a class="refterm" href="../../../../../en/meqou-standard-model/#term-muon">muon</a> and proton masses, and bulk ratio <code class="language-math math-inline">m_e, v_3, F_{\mathrm{Bor}}, \hbar_q, m_\mu, m_p, B_{\mathrm{bulk}} \in R</code>, an additive homomorphism <code class="language-math math-inline">\varphi : \mathbb{Z} \to R</code>, and an integer <code class="language-math math-inline">k \in \mathbb{Z}</code> satisfy <code class="language-math math-inline">\varphi(1) = m_e</code>, <code class="language-math math-inline">\hbar_q^2 m_\mu = \mathrm{Vol}_{v_3}(2)\,m_e</code>, <code class="language-math math-inline">m_p + \varphi(12) = 2 F_{\mathrm{Bor}} m_\mu</code>, <code class="language-math math-inline">1 &#x3C; v_3</code>, and <code class="language-math math-inline">k \neq 1</code>. Then <code class="language-math math-inline">\varphi(n) = \mathrm{Aug}_{m_e}(n)</code> for every <code class="language-math math-inline">n \in \mathbb{Z}</code>, <code class="language-math math-inline">\varphi(12) = 12 m_e</code>, <code class="language-math math-inline">m_p + 12 m_e = 2 F_{\mathrm{Bor}} m_\mu</code>, <code class="language-math math-inline">\hbar_q^2 m_p = m_e(F_{\mathrm{Bor}}\,\mathrm{Vol}_{v_3}(4) - 12 \hbar_q^2)</code>, <code class="language-math math-inline">(B_{\mathrm{bulk}} - 12 v_3) - (B_{\mathrm{bulk}} - 12) = 12(1 - v_3) &#x3C; 0</code>, <code class="language-math math-inline">(B_{\mathrm{bulk}} - 12 k) - (B_{\mathrm{bulk}} - 12) = 12(1 - k)</code>, and <code class="language-math math-inline">12 \le \lvert(B_{\mathrm{bulk}} - 12 k) - (B_{\mathrm{bulk}} - 12)\rvert</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/su3-goldstone-cloud-and-unit-tetrahedron-weight.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/su3-goldstone-cloud-and-unit-tetrahedron-weight.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:su3-goldstone-cloud-and-unit-tetrahedron-weight</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Full $\mathrm{SU}(6) \times \mathrm{SU}(3)$ Goldstone octet cloud sum rules, static $(\Delta - N)$--Gell-Mann--Okubo no-go, recoil-split $8 \leftrightarrow 10$ breaking, and functorial unit-weight tetrahedron augmentation</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-hadron</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-su3-goldstone-cloud-and-unit-tetrahedron-weight</dd>
+<dt>cites</dt><dd><ul><li>references/okubo1962</li><li>references/de-rujula-georgi-glashow1975</li><li>references/neumann-zagier1985</li></ul></dd>
+<dt>tags</dt><dd><ul><li>baryon</li><li>meson</li><li>gell-mann-okubo</li><li>chiral-perturbation</li><li>hyperbolic-volume</li><li>proton</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.su3_goldstone_cloud_and_f31_unit_weight_package</dd>
+<dt>text</dt><dd>su3-goldstone-cloud-and-unit-tetrahedron-weight.md</dd>
+<dt>leanSource</dt><dd>su3-goldstone-cloud-and-unit-tetrahedron-weight.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

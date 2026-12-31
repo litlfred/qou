@@ -20,10 +20,11 @@
     "Bichon, Julien"
   ],
   "dcterms:issued": "2003",
+  "dcterms:publisher": "Informa UK Limited",
   "dcterms:isPartOf": "Communications in Algebra",
   "bibo:volume": "31",
   "bibo:issue": "10",
   "bibo:pages": "4831-4851",
   "bibo:doi": "10.1081/AGB-120023135",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0111114"
+  "dcterms:identifier": "https://doi.org/10.1081/AGB-120023135"
 }

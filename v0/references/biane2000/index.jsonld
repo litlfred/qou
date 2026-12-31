@@ -13,12 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/biane2000",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Approximate factorization and concentration for characters of symmetric groups",
   "dcterms:creator": [
     "Biane, Philippe"
   ],
-  "dcterms:issued": "2000",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0006111"
+  "dcterms:issued": "2001",
+  "dcterms:publisher": "Oxford University Press",
+  "dcterms:isPartOf": "International Mathematics Research Notices",
+  "bibo:volume": "2001",
+  "bibo:issue": "4",
+  "bibo:pages": "179-192",
+  "bibo:doi": "10.1155/S1073792801000113",
+  "dcterms:identifier": "https://doi.org/10.1155/S1073792801000113"
 }

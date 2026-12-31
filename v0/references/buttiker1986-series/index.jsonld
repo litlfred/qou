@@ -20,9 +20,11 @@
     "Büttiker, Markus"
   ],
   "dcterms:issued": "1986",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review B",
   "bibo:volume": "33",
   "bibo:issue": "5",
   "bibo:pages": "3020-3026",
-  "bibo:doi": "10.1103/PhysRevB.33.3020"
+  "bibo:doi": "10.1103/PhysRevB.33.3020",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevB.33.3020"
 }

@@ -1325,6 +1325,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Header: &#39;The value $\\mathfrak{Q}_\\beta(n)$ ($H^2$) is the $\\beta$-decay datum being predicted, not used as input.&#39; Plus &#39;These two forms are not competing predictions; they describe the same observable in two bases.&#39;&quot;,
       &quot;notes&quot;: &quot;The first is assertion-by-denial whose positive half is SUPERSEDED. AGENTS.md&#39;s 2026-06-26 owner ruling states verbatim that &#39;Q_beta is the proxy for CAL-2 (D_beta), not \&quot;derived, not a calibration\&quot;&#39;, explicitly superseding the &#39;three measured masses / Q_beta derived&#39; wording this sentence carries. The same header also labels the inputs H^0/H^1/H^2, which the same cheat-sheet rules out (&#39;not three distinct degrees H^0/H^1/H^2&#39; -- all three are DOF of the single H^1(Bring)=2W). Both need the owner&#39;s current framing, so structural. VERIFIED SOUND separately: the derivation itself is exact -- Delta(net)=h(h-2)/2 follows from the two displayed NFs and times E_0 gives precisely m_e|q^2-2q-1|(q+1)/(2q^3), reproducing 0.7836 MeV, +0.17%, +1.3 keV.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;47af1e318fc7&quot;,
+        &quot;ts&quot;: &quot;638950735c1f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: neutron-qvalue-symbolic.md:2 still asserts &#39;derived symbolically from the categorical three-calibration inputs m_e (H^0) and q_0 (H^1). The value Q_beta(n) (H^2) is the beta-decay datum being predicted, not used as input.&#39; (assertion-by-denial retaining superseded H^0/H^1/H^2 labels and contradicting rem:calibration-inputs).&quot;
     }
   ],
   &quot;trap-rhetorical-pivot&quot;: [
@@ -1477,6 +1492,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;The $L_+$ and $L_-$ contributions cancel exactly because both nucleons share the same Hopf content at single wrap.&#39; and &#39;The entire $Q$-value arises from the vacuum channel and the two crossing channels.&#39;&quot;,
       &quot;notes&quot;: &quot;NO $L_-$ TERM APPEARS ANYWHERE IN THIS BLOCK. The displayed proton NF is L_+ - (h/2)sigma_0 and the neutron NF is L_+ - h*sigma_0 - (h/2)sigma_1 + (h^2/2)gamma; neither contains L_-. So &#39;the L_+ and L_- contributions cancel&#39; names a cancellation between one present term and one absent one. What the algebra actually shows is that the two L_+ coefficients are both 1 and subtract. Also flags a CROSS-BLOCK DISAGREEMENT: this block gives Q_calc = 0.7836 MeV (+0.17%) for n-&gt;p, while prf:parity-regime-selection&#39;s table gives 0.7816 MeV (-0.10%) for the same decay -- 0.25% apart, with opposite error signs. Reported, not resolved.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;47af1e318fc7&quot;,
+        &quot;ts&quot;: &quot;638950735c1f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: neutron-qvalue-symbolic.md:30 still claims &#39;The L_+ and L_- contributions cancel exactly because both nucleons share the same Hopf content at single wrap&#39;, whereas neither the displayed proton normal form (.md:12) nor the neutron normal form (.md:17) contains any L_- term.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

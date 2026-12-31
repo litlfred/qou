@@ -21,8 +21,10 @@
     "et al."
   ],
   "dcterms:issued": "2009",
+  "dcterms:publisher": "IOP Publishing",
   "dcterms:isPartOf": "Journal of Physics: Condensed Matter",
   "bibo:volume": "21",
   "bibo:pages": "395502",
-  "bibo:doi": "10.1088/0953-8984/21/39/395502"
+  "bibo:doi": "10.1088/0953-8984/21/39/395502",
+  "dcterms:identifier": "https://doi.org/10.1088/0953-8984/21/39/395502"
 }

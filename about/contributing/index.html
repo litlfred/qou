@@ -315,7 +315,8 @@
 </h3>
     
 <p>The repository is licensed under <strong><a href="../license/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></strong>. By opening a pull request you agree that your contribution is released under the same license.</p>
-<p>For the deeper architecture, see <a href="https://github.com/litlfred/qou/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>.</p>
+<p>For the deeper architecture, see <a href="https://github.com/litlfred/qou/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>.
+For complete step-by-step instructions to build and independently verify the Lean 4 proofs, typeset PDFs, 80-decimal-place numerical witnesses, and interactive HTML site from scratch without AI tooling, see <strong><a href="https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md"><code>docs/HOW-TO-BUILD.md</code></a></strong> (published at <a href="https://litlfred.github.io/qou/how-to-build/">litlfred.github.io/qou/how-to-build/</a>).</p>
 <h2>
   
   
@@ -324,27 +325,24 @@
   
 </h2>
     
-<pre><code class="language-bash"># 1. Clone + set up
+<pre><code class="language-bash"># 1. Clone + mount pinned Folio Assistant platform layers (verified via index.lock.json) + bun install
 git clone https://github.com/litlfred/qou.git
 cd qou
+bash scripts/setup-folio-assistant.sh
 
-# 1b. Wire up the Folio Assistant platform (separate repo litlfred/folio-assistant).
-#     Clones it as a sibling (../folio-assistant) + symlinks ./folio-assistant -&gt; it,
-#     so the content pipeline + schema imports resolve. Idempotent; re-runnable.
-./scripts/setup-folio-assistant.sh
+# 2. Install Python arbitrary-precision scientific deps (mpmath + python-flint + local packages)
+python3 -m venv .venv &#x26;&#x26; source .venv/bin/activate
+pip install mpmath python-flint scipy sympy numpy pypdf -e tools/qou-substrate -e tools/pyhecke
 
-# 2. Install content-pipeline deps (TypeScript via bun)
-cd content &#x26;&#x26; bun install &#x26;&#x26; cd ..
+# 3. (Optional) Install elan for Lean 4 (v4.35.0) and verify proofs
+curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+python3 scripts/gen-lean-blocks-shadow.py --write
+lake exe cache get &#x26;&#x26; lake build QOU
 
-# 3. Install Python scientific deps (substrate compute)
-pip install --user numpy sympy scipy mpmath pypdf
-
-# 4. (Optional) Set up Lean if you'll touch .lean files
-# Use the lean_setup MCP tool or:
-curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh
-
-# 5. Validate the content pipeline
-cd content &#x26;&#x26; bun run validate
+# 4. Validate Knowledge Graph, content blocks, and 80-dps observational scorecard
+bash scripts/kg-update-check.sh --check
+bun run scripts/run-validate.ts folio/meqou-foundations
+python3 scripts/generate-accuracy-scorecard.py --check
 </code></pre>
 <h2>
   
@@ -363,8 +361,8 @@ cd content &#x26;&#x26; bun run validate
 </thead>
 <tbody>
 <tr>
-<td><code>content/</code></td>
-<td>Authoritative content objects (<code>.ts</code> + <code>.md</code> + <code>.lean</code> triples)</td>
+<td><code>folio/</code></td>
+<td>Authoritative content objects across the 5 MEQOU volumes (<code>folio/meqou-*</code>) and companion papers (<code>.ts</code> + <code>.md</code> + <code>.lean</code> triples + <code>.jsonld</code> KG nodes)</td>
 </tr>
 <tr>
 <td><code>folio-assistant/</code></td>

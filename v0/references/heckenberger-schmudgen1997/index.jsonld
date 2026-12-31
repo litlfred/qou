@@ -21,6 +21,11 @@
     "Schmüdgen, Konrad"
   ],
   "dcterms:issued": "1997",
-  "dcterms:isPartOf": "Comm. Math. Phys.",
-  "dcterms:identifier": "https://arxiv.org/abs/q-alg/9512001"
+  "dcterms:publisher": "Springer",
+  "dcterms:isPartOf": "Communications in Mathematical Physics",
+  "bibo:volume": "185",
+  "bibo:issue": "1",
+  "bibo:pages": "177-196",
+  "bibo:doi": "10.1007/s002200050086",
+  "dcterms:identifier": "https://doi.org/10.1007/s002200050086"
 }

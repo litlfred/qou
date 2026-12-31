@@ -734,6 +734,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Five spaced dashes in one block (line 52 &#39;--&#39;, lines 59, 74, 85, 95 &#39;---&#39;), and three of them are doing sentence structure rather than parenthesis. L52 &#39;It is also what the corpus already does -- `AntiparticleCrossingReversalContext` takes the mirror to be ...&#39; joins two independent clauses where a colon is the mark. L74 &#39;so L jumps from 0 to 1 on the baryon --- violating conservation clause 3 above&#39; appends a participial afterthought. L85 &#39;no function of the state can give them +1 and -1 --- quite apart from sign(0) = 0 != +1&#39; appends a second, independent argument as a trailing clause, which buries it. (L59 and L95 are genuine appositives and would pass on their own; it is the concentration that is the tell.) The block also mixes the two spellings, one &#39;--&#39; against four &#39;---&#39;, so they do not even render alike.&quot;,
       &quot;notes&quot;: &quot;flagged, not fixed — the block is a live refutation record citing four Lean files and two beans, and repunctuating an argument whose clause boundaries carry the logic is not a mechanical edit. Proposed: L52 &#39;... what the corpus already does: `AntiparticleCrossingReversalContext` takes ...&#39;; L74 &#39;... on the baryon, violating conservation clause 3 above&#39;; L85 split into its own sentence, &#39;Quite apart from that, sign(0) = 0 != +1.&#39; — which promotes the second obstruction from an afterthought to a stated one. Leave L59 and L95, and normalise the L52 &#39;--&#39; to &#39;---&#39; if any dash survives. TWO MATH FINDINGS on the same block, not fixed inline. (1) The bullet list under &#39;Each smoothing L_0^{pm} contributes:&#39; says the neutral component is &#39;One neutrino or antineutrino (K_{0_1} or K_{0_1}^{sigma}) with lepton number -1&#39; — flatly -1. That contradicts the assignment table further down, which gives nu_e L = +1 and nu_e^{sigma} L = -1, and contradicts the sentence immediately after the table, &#39;The charged lepton carries L = pm 1. The neutrino carries L = mp 1.&#39; It also contradicts the Lean sibling&#39;s docstring (&#39;Neutrinos (unknot components): L = -1 or +1&#39;). The bullet is right only for beta^-; the table is the correct general statement. Proposed: &#39;One neutrino or antineutrino ... carrying the opposite sign, so the pair sums to zero.&#39; (2) Line 59: &#39;the antiparticles are sigma_1^{-1}, sigma_1^{-3} --- distinct braid words that both close to the unknot&#39;. sigma_1^{-3} closes to the MIRROR TREFOIL, not the unknot; 3_1 is chiral, so sigma_1^3 and sigma_1^{-3} close to different knots. The &#39;mirror acts freely on words while fixing the knot type&#39; point holds only for the amphichiral unknot pair sigma_1 / sigma_1^{-1}, and as written the sentence extends it to the trefoil pair, where it is false. Proposed: restrict the claim to the neutrino pair and state separately that for e^- the mirror moves the knot type as well. THIRD, non-trap: the paragraph &#39;An earlier version of this section asserted ... That is false&#39; narrates the document&#39;s own revision history in scholarly prose; per AGENTS.md 4d that belongs in authorNotes with kind &#39;refined-framing&#39;, not in the .md body.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c759cde10fca&quot;,
+        &quot;ts&quot;: &quot;a792b302be91&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch8&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;f1c404b6c1813347d46ea7de2b23a18c9c1726ad&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/lepton-number-categorical-properties.md:55,72,82,90 still retains four clause-appending &#39;---&#39; em-dashes (&#39;--- violating conservation clause 3 above&#39;, &#39;--- quite apart from sign(0) = 0 != +1&#39;).&quot;
     }
   ],
   &quot;trap-triples&quot;: [

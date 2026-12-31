@@ -20,8 +20,11 @@
     "Wenzl, Hans"
   ],
   "dcterms:issued": "1990",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "133",
+  "bibo:issue": "2",
   "bibo:pages": "383-432",
-  "bibo:doi": "10.1007/BF02097372"
+  "bibo:doi": "10.1007/BF02097374",
+  "dcterms:identifier": "https://doi.org/10.1007/BF02097374"
 }

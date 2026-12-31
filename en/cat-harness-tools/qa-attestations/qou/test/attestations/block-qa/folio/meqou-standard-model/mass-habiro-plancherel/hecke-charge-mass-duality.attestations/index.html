@@ -814,6 +814,20 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Six em-dashes in 425 words (~1 per 70). Two are legitimate parenthetical pairs (\&quot;brane tower -- crossings within V^{otimes n} ... -- the Hecke element\&quot;; \&quot;On the mixture -- when ... -- the result\&quot;). Two were load-bearing: an appositive appended to the mass display, and the block-final \&quot;single Hecke algebra element -- connected by exactly the Frobenius-comultiplication map\&quot;.&quot;,
       &quot;notes&quot;: &quot;FIXED inline (punctuation only, no math touched): \&quot;\\rvert$ / — a **vertical** invariant\&quot; -&gt; \&quot;\\rvert$, / a **vertical** invariant\&quot;; \&quot;single Hecke algebra element — connected by exactly the\&quot; -&gt; \&quot;single Hecke algebra element, connected by exactly the\&quot;. Count 6 -&gt; 4, both survivors being true parenthetical pairs. $$ delimiters re-verified balanced.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8cb0adc597fe&quot;,
+        &quot;ts&quot;: &quot;072090d6f960&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;eefb735db0fb44b824a5a51dcbee46f7acb8b099&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: clause-appending em-dashes converted to commas; remaining 4 dashes across 76 lines form two balanced parenthetical pairs.&quot;
     }
   ],
   &quot;trap-triples&quot;: [
@@ -884,6 +898,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The closing section \&quot;**The Frobenius pairing as mediator.**\&quot; duplicates paragraph 2 nearly verbatim, including the SAME display equation: para 2 already gives \&quot;langle a,b rangle_F = int_A mu(a otimes b) mediates the duality: it pairs mu (horizontal) with int_A (vertical)\&quot;, and the closing section re-derives exactly that (\&quot;which pairs multiplication mu (horizontal: composing crossings) with the Frobenius form int_A (vertical: integrating along the tower)\&quot;).&quot;,
       &quot;notes&quot;: &quot;NOT fixed (math-adjacent, &gt;2 sentences). Proposed fix: delete the paragraph-2 preview sentence (\&quot;The Frobenius pairing $\\langle a,b\\rangle_F = \\int_A \\mu(a\\otimes b)$ mediates the duality: it pairs $\\mu$ (horizontal) with $\\int_A$ (vertical).\&quot;) and let the closing section carry the mediation claim once, with its display; or conversely keep the preview and cut the closing section&#39;s re-display.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8cb0adc597fe&quot;,
+        &quot;ts&quot;: &quot;072090d6f960&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;eefb735db0fb44b824a5a51dcbee46f7acb8b099&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: hecke-charge-mass-duality.md:12-13 and lines 59-72 (&#39;The Frobenius pairing as mediator.&#39;) still duplicate the same &lt;a, b&gt;_F = int_A mu(a otimes b) horizontal/vertical mediation equation and explanation.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [

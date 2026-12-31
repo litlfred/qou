@@ -21,9 +21,11 @@
     "Turaev, V. G."
   ],
   "dcterms:issued": "1991",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "103",
   "bibo:issue": "1",
   "bibo:pages": "547-597",
-  "bibo:doi": "10.1007/BF01239527"
+  "bibo:doi": "10.1007/BF01239527",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01239527"
 }

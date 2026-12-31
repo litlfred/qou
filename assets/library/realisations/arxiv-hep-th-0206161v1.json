@@ -15,17 +15,19 @@
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-geometry-and-mass/brings-surface"
     }
    ]
   }
  },
  "source": {
-  "title": "SEIBERG-WITTEN PREPOTENTIAL FROM INSTANTON COUNTING",
+  "title": "Seiberg–Witten prepotential from instanton counting",
   "reference": "nekrasov2002",
   "authors": [
    "Nikita A. Nekrasov"
   ],
+  "issued": "2003",
+  "container": "Advances in Theoretical and Mathematical Physics",
   "url": "https://arxiv.org/abs/hep-th/0206161"
  }
 }

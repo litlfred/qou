@@ -22,8 +22,10 @@
     "Brukner, Časlav"
   ],
   "dcterms:issued": "2019",
+  "dcterms:publisher": "Springer Nature",
   "dcterms:isPartOf": "Nature Communications",
   "bibo:volume": "10",
   "bibo:pages": "494",
-  "bibo:doi": "10.1038/s41467-018-08155-0"
+  "bibo:doi": "10.1038/s41467-018-08155-0",
+  "dcterms:identifier": "https://doi.org/10.1038/s41467-018-08155-0"
 }

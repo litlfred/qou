@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:photon-twisted-koszul-and-generic-bsm-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-photon-twisted-koszul-and-generic-bsm-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-twisted-koszul-and-generic-bsm-comparison",
+  "kind": "remark",
+  "title": "Photon-twisted Koszul shifts, excluded fourth-generation and Pati--Salam deformations, and open sterile dark-baryon windows at 85 dps",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+  "cites": [
+    "references/codata2022",
+    "references/lep-ewg2006",
+    "references/pdg2024",
+    "references/desi2024-bao"
+  ],
+  "tags": [
+    "koszul-duality",
+    "photon",
+    "z-width",
+    "bsm-exclusion",
+    "dark-baryon",
+    "sterile-neutrino",
+    "empirical-comparison"
+  ],
+  "text": "photon-twisted-koszul-and-generic-bsm-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-photon-twisted-koszul-and-generic-bsm-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:photon-twisted-koszul-and-generic-bsm-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-photon-twisted-koszul-and-generic-bsm-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:photon-twisted-koszul-and-generic-bsm-comparison">en/meqou-empirics/#rem:photon-twisted-koszul-and-generic-bsm-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 3.6</span> <strong>Photon-twisted Koszul shifts, excluded fourth-generation and Pati--Salam deformations, and open sterile dark-baryon windows at 85 dps.</strong> Evaluating the parametric invariants of <a href="../../../../../en/meqou-annexes/index.html#thm:photon-twisted-koszul-and-generic-bsm-pullback">the photon-twisted Koszul and <code class="language-math math-inline">Z</code>-width theorem</a> at the <a class="refterm" href="../../../../../en/meqou-empirics/#term-proton">proton</a>-calibrated <a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> (<code class="language-math math-inline">p_0 = q_0^{-1} \approx 0.90091828</code>, <code class="language-math math-inline">h_0 = q_0 - q_0^{-1} \approx 0.20906030</code>, <code class="language-math math-inline">\hbar_{q_0} = 1 - p_0 \approx 0.09908172</code>) [@codata2022] separates candidate gauge and generation deformations into excluded channels and testable zero-electroweak-footprint windows:</p>
+<ol>
+<li>
+<p><em>Photon-twisted Koszul shifts and virtual light-by-light self-composition.</em> At <code class="language-math math-inline">q_0</code>, the untwisted neutral pole is <code class="language-math math-inline">\hbar_{q_0}^2 \approx 0.00981719</code>, the non-perturbative charged-doublet gap evaluates to <code class="language-math math-inline">(3 + h_0^2) p_0 = [3]_{q_0} p_0 \approx 2.742131</code> (<code class="language-math math-inline">K_\gamma^{\mathrm{ch}} \approx 2.751948</code>), the covariant unit-charge <a class="refterm" href="../../../../../en/meqou-empirics/#term-meson">meson</a> shift (<code class="language-math math-inline">\pi^\pm</code> above <code class="language-math math-inline">\pi^0</code>) is <code class="language-math math-inline">h_0^2 p_0 \approx 0.0393757</code>, the three-colour up--down <a class="refterm" href="../../../../../en/meqou-empirics/#term-quark">quark</a> shift is <code class="language-math math-inline">\tfrac{1}{3} h_0^2 p_0 \approx 0.0131252</code>, and the three-generation vacuum-polarization trace is <code class="language-math math-inline">8 h_0^2 p_0 \approx 0.315006</code>, while tree-level photon-on-photon adjoint scattering vanishes (<code class="language-math math-inline">L_{\mathrm{Ad}} = 0</code>) and virtual charged-doublet composition enters at <code class="language-math math-inline">-h_0^2 \approx -0.0437062</code> (two-photon) and <code class="language-math math-inline">+h_0^4 \approx 0.00191023</code> (four-photon).</p>
+</li>
+<li>
+<p><em>Empirical exclusion versus open-window classification across parametric deformations.</em> Comparing the evaluated invariants against precision <code class="language-math math-inline">Z</code>-pole, collider, and cosmological bounds [@lep-ewg2006; @pdg2024; @desi2024-bao] yields:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Parametric deformation</th>
+<th align="left">Algebraic invariant</th>
+<th align="right">Evaluated observable at <code class="language-math math-inline">q_0</code></th>
+<th align="left">Empirical status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Standard <code class="language-math math-inline">(d{=}4, r_V{=}2, r_W{=}3, N_{\mathrm{gen}}{=}3)</code></td>
+<td align="left"><code class="language-math math-inline">s_* = 3/8</code>, <code class="language-math math-inline">N_{\mathrm{cov}} = N_{\mathrm{ext}} = 12</code></td>
+<td align="right"><code class="language-math math-inline">W_{\mathrm{act}}(s_Z) \approx 3.6504</code>, <code class="language-math math-inline">r_{\mathrm{op}}(A_4^*) \approx 0.9680 &#x3C; 1</code></td>
+<td align="left">Reference baseline</td>
+</tr>
+<tr>
+<td align="left">Fourth active generation <code class="language-math math-inline">(N_{\mathrm{gen}} = 4)</code></td>
+<td align="left"><code class="language-math math-inline">\Delta N_\nu = +1</code>, <code class="language-math math-inline">\Delta W_{8 r_W} > 0</code>, <code class="language-math math-inline">(1 + 2)^2 = 9</code></td>
+<td align="right"><code class="language-math math-inline">N_\nu = 4</code> (<code class="language-math math-inline">+123.9\sigma</code>), <code class="language-math math-inline">\Gamma_Z \approx 3.131</code>--<code class="language-math math-inline">3.425\;\mathrm{GeV}</code> (<code class="language-math math-inline">+276\sigma</code> to <code class="language-math math-inline">+404\sigma</code>), <code class="language-math math-inline">9\times</code> <a class="refterm" href="../../../../../en/meqou-empirics/#term-gluon">gluon</a> fusion (<code class="language-math math-inline">+133.3\sigma</code>)</td>
+<td align="left">Excluded</td>
+</tr>
+<tr>
+<td align="left">Even colour rank <code class="language-math math-inline">(r_V = 2, r_W = 4)</code></td>
+<td align="left"><code class="language-math math-inline">s_* = 2/5</code>, <code class="language-math math-inline">r_W \neq 2 d_{\mathrm{cov}} - 1</code></td>
+<td align="right"><code class="language-math math-inline">N_{\mathrm{cov}} = 16 \neq 20 = N_{\mathrm{ext}}</code> at <code class="language-math math-inline">d_{\mathrm{cov}} = 2</code></td>
+<td align="left">Obstructed on cover rank</td>
+</tr>
+<tr>
+<td align="left">Enlarged weak rank <code class="language-math math-inline">(r_V = 3, r_W = 3)</code></td>
+<td align="left"><code class="language-math math-inline">s_* = 1/4</code> (<code class="language-math math-inline">1 - 4 s_* = 0</code>), <code class="language-math math-inline">N_{\mathrm{cov}} = N_{\mathrm{ext}} = 18</code></td>
+<td align="right"><code class="language-math math-inline">1 - 4 s_Z \approx 0.07484 > 0</code> at <code class="language-math math-inline">M_Z</code></td>
+<td align="left">Open below multi-<code class="language-math math-inline">\mathrm{TeV}</code> pole</td>
+</tr>
+<tr>
+<td align="left">Sterile fourth <a class="refterm" href="../../../../../en/meqou-empirics/#term-lepton">lepton</a> rung (<code class="language-math math-inline">3 + 1</code>)</td>
+<td align="left"><code class="language-math math-inline">\Delta K_\gamma = \Delta \Gamma_Z = \Delta N_\nu = 0</code></td>
+<td align="right"><code class="language-math math-inline">m_4 \approx 286.5\;\mathrm{meV}</code>, <code class="language-math math-inline">\Delta m_{41}^2 \approx 0.0821\;\mathrm{eV}^2</code>, <code class="language-math math-inline">\vert U_{e4}\vert ^2 &#x3C; 0.00138</code></td>
+<td align="left">Open and testable</td>
+</tr>
+<tr>
+<td align="left">Sterile dark colour <code class="language-math math-inline">W_{\mathrm{dark}}</code> (<code class="language-math math-inline">Q = T_3 = 0</code>)</td>
+<td align="left"><code class="language-math math-inline">\Delta K_\gamma = \Delta \Gamma_Z = 0</code>, <code class="language-math math-inline">c_{\mathrm{dark}} \in \{0, 12, 30\}</code></td>
+<td align="right"><code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{dark}}</code>: <code class="language-math math-inline">944.4\;\mathrm{MeV}</code> (<code class="language-math math-inline">c{=}0</code>) or <code class="language-math math-inline">938.3\;\mathrm{MeV}</code> (<code class="language-math math-inline">c{=}12</code>); <code class="language-math math-inline">\mathrm{SU}(5)_{\mathrm{dark}}</code>: <code class="language-math math-inline">1.564</code>--<code class="language-math math-inline">2.346\;\mathrm{GeV}</code></td>
+<td align="left">Open asymmetric dark <a class="refterm" href="../../../../../en/meqou-empirics/#term-hadron">hadron</a> window</td>
+</tr>
+<tr>
+<td align="left">Five-dimensional lattice <code class="language-math math-inline">A_5^*</code> (<code class="language-math math-inline">d = 5, m = 6</code>)</td>
+<td align="left">Operator norm ratio <code class="language-math math-inline">m / \delta_f(q_0)</code></td>
+<td align="right"><code class="language-math math-inline">r_{\mathrm{op}}(A_5^*) \approx 1.1617 > 1</code> (<code class="language-math math-inline">A_3^*</code>: <code class="language-math math-inline">0.7744 &#x3C; 1</code>, bipartite)</td>
+<td align="left"><code class="language-math math-inline">d = 5</code> fails uniform bound</td>
+</tr>
+</tbody>
+</table>
+<p>Whether any sterile <a class="refterm" href="../../../../../en/meqou-empirics/#term-boson">boson</a>, sterile <a class="refterm" href="../../../../../en/meqou-empirics/#term-neutrino">neutrino</a>, or dark-colour sector is realized in nature and how portal dynamics fix its cosmological abundance are empirical questions and conditional premises rather than consequences of the algebra.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/photon-twisted-koszul-and-generic-bsm-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/photon-twisted-koszul-and-generic-bsm-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:photon-twisted-koszul-and-generic-bsm-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Photon-twisted Koszul shifts, excluded fourth-generation and Pati--Salam deformations, and open sterile dark-baryon windows at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/lep-ewg2006</li><li>references/pdg2024</li><li>references/desi2024-bao</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>photon</li><li>z-width</li><li>bsm-exclusion</li><li>dark-baryon</li><li>sterile-neutrino</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>photon-twisted-koszul-and-generic-bsm-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

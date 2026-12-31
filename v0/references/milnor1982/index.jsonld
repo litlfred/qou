@@ -20,9 +20,11 @@
     "Milnor, John W."
   ],
   "dcterms:issued": "1982",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Bulletin of the American Mathematical Society",
   "bibo:volume": "6",
   "bibo:issue": "1",
   "bibo:pages": "9-24",
-  "bibo:doi": "10.1090/S0273-0979-1982-14958-8"
+  "bibo:doi": "10.1090/S0273-0979-1982-14958-8",
+  "dcterms:identifier": "https://doi.org/10.1090/S0273-0979-1982-14958-8"
 }

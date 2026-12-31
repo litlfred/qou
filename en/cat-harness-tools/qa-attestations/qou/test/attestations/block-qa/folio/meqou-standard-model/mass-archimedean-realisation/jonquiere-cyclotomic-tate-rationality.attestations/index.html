@@ -201,6 +201,55 @@
   &quot;path&quot;: &quot;folio/meqou-standard-model/mass-archimedean-realisation/jonquiere-cyclotomic-tate-rationality&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T01:05:41.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;150027a6d84e5f98eba54dcf37e09e7dbbba2bc0&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;45f84eb99aa5&quot;,
+        &quot;ts&quot;: &quot;bb0c041f3d2c&quot;,
+        &quot;lean&quot;: &quot;347432f16777&quot;,
+        &quot;lean_statement&quot;: &quot;4acf75e0db7b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lane2-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T19:24:28.230Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0&quot;,
+      &quot;evidence&quot;: &quot;Narrative derives the formula from the Fourier coefficients of the Bernoulli polynomials and splits the series at k = 0; jonquiere_tate_rationality_complex does the same through Mathlib&#39;s Fourier series of the Bernoulli polynomials, for n &gt;= 2 and K &gt;= 2.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;92269ca6893c&quot;,
+        &quot;ts&quot;: &quot;bb0c041f3d2c&quot;,
+        &quot;lean&quot;: &quot;347432f16777&quot;,
+        &quot;lean_statement&quot;: &quot;4acf75e0db7b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lane2-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T20:27:36.952Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;26f11e1f27f4243029d6026b9762bdd596636714&quot;,
+      &quot;evidence&quot;: &quot;K &gt;= 2 and zeta_K = exp(2 pi i/K) named as in the Lean statement.&quot;
+    }
+  ],
   &quot;voice-scholarly-default&quot;: [
     {
       &quot;field_hash&quot;: {
@@ -419,21 +468,6 @@
       &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.983566Z&quot;,
       &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
       &quot;notes&quot;: &quot;Criteria met. No obvious issues detected during automated analysis.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T01:05:41.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;150027a6d84e5f98eba54dcf37e09e7dbbba2bc0&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1599,6 +1633,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Four de-hedged tokens in two consecutive sentences: &#39;The GENUINELY new period content isolates PRECISELY to the right-parity part. This DICTATES why the depth-2 imaginary Im Li_2 and the depth-3 real Re Li_3 carry the TRUE periods.&#39; &#39;Dictates&#39; asserts an explanatory necessity the block only exhibits, and &#39;true periods&#39; is doing rhetorical rather than technical work (the technical statement is &#39;the right-parity part is the part not killed by the Beilinson regulator&#39;).&quot;,
       &quot;notes&quot;: &quot;proposed: &#39;The new period content is confined to the right-parity part. This is why the depth-2 imaginary part Im Li_2 and the depth-3 real part Re Li_3 carry the period content.&#39;&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;92269ca6893c&quot;,
+        &quot;ts&quot;: &quot;bb0c041f3d2c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: jonquiere-cyclotomic-tate-rationality.md:9 still retains &#39;The genuinely new period content isolates precisely to the right-parity part. This dictates why ... carry the true periods.&#39;&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

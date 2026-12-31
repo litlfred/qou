@@ -374,6 +374,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;&#39;In particular, conj:motivic-perpetual-obstruction **becomes an unconditional theorem** for the QOU substrate.&#39; -- stated three sentences after the same block concedes that the instance&#39;s key field &#39;almost_everywhere_nontrivial **functions as a substrate axiom**, backed by a numerical witness for primes p &lt;= 13&#39;.&quot;,
       &quot;notes&quot;: &quot;REPORT ONLY, not fixed (this is a mathematical-status claim). AGENTS.md sec &#39;Axiomatization is NOT a Proof&#39; is directly on point: an axiom plus a finite numerical witness does not make a conjecture an unconditional theorem, and &#39;sorry-free != derived&#39; applies to the instance too. The parent definition block agrees with me and not with this block -- qou-motivic-galois-instance.md records that the co-located .lean &#39;contained a bare axiom laundering the perpetual obstruction into the MotivicGaloisCharacter class&#39; and &#39;has been deleted&#39;. THE TWO BLOCKS ARE OUT OF SYNC: this one still cites &#39;The instance in qou-motivic-galois-instance.lean&#39;, a file the parent says was deleted and which does not exist on disk. FURTHER: (a) &#39;Galois-norm integrality holds ... yields a rational integer (residual &lt; 1e-7)&#39; is only half true against the cited witness -- galois_trace_num_is_integer is true on every cell I checked, but galois_trace_full_is_integer is FALSE and step2_full_trace_passed is FALSE on every one of them; (b) N vs Tr conflation -- &#39;the trace N(Frob_p) = sum_sigma sigma(Frob_p)&#39; names a trace, writes the norm symbol, and the sibling per-cell block calls it &#39;Galois-norm integrality&#39;; the producer&#39;s own description carries the same conflation, so fixing it means fixing three places; (c) &#39;At larger primes, the spread grows. The QOU motive remains mixed in general&#39; infers mixedness without excluding the alternative the SIBLING block supplies -- that the larger-prime cells run past the on-disk Habiro data (m_max &lt; 2p), so growing spread is exactly what truncation error would look like.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;697b02476605&quot;,
+        &quot;ts&quot;: &quot;09b674e35858&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch12&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ce65a698053de61bffb6891a4e5487333081c5cd&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review of qou-motivic-galois-instance-verification.md: rewritten honestly (&#39;Status: there is no instance. ... That is the intended payoff, not a present fact: the instance is conjectural&#39;); false &#39;becomes an unconditional theorem&#39; claim removed.&quot;,
+      &quot;notes&quot;: &quot;qou-vstf Batch 12 cold re-review.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

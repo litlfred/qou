@@ -848,6 +848,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Substituted-token intensifiers that do not parse: &#39;which is most ACCORDINGLY expressed in the JM / SYT cell basis&#39; and &#39;The pair set P_n ... is ACCORDINGLY cell-indexed&#39; (in both places the word wanted is &#39;naturally&#39;), and &#39;is justified UNIVERSALLY (all k1 &lt; k2, not just adjacent pairs)&#39; where the claim is uniformity over pairs, not universality. Two section headings are also truncated mid-predicate: &#39;Descent structure visible.&#39; and &#39;Multi-level sum structural.&#39;&quot;,
       &quot;notes&quot;: &quot;Proposed: restore &#39;naturally&#39; / &#39;uniformly&#39; and complete the two headings (&#39;Descent structure is visible&#39;, &#39;The multi-level sum is structural&#39;). Not applied inline because these read as substituted tokens, so the original wording should be recovered from history rather than guessed at.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54fa733ae114&quot;,
+        &quot;ts&quot;: &quot;e376dcc1ee35&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;3355d9e957f9e2144fe3acde3eb465147bcb18a3&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: mass-tower-syt-cells.md:35,93,107,112 retains unbacked universal phrasing (&#39;is accordingly cell-indexed&#39;, &#39;is justified universally&#39;) and telegraphic headings (&#39;Descent structure visible.&#39;, &#39;Multi-level sum structural.&#39;).&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [
@@ -867,6 +882,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Sweep damage makes several sentences unparseable, and one cross-reference is structurally broken. (1) BROKEN ANCHOR, twice: both citations point at &#39;#sim:descent-rate-canonical evaluation&#39; — a label containing a SPACE, which cannot resolve. The link texts disagree with each other (&#39;descent rate categorical&#39; vs &#39;descent rate canonical evaluation&#39;), consistent with a &#39;numerical&#39; -&gt; &#39;canonical&#39; substitution having landed inside the label itself. (2) SCRIPT-NAME SUBSTITUTION, twice: &#39;available via hecke_characters.build_seminormal_matrices in THE FORMAL DERIVATION&#39; and &#39;A first-pass implementation (THE FORMAL DERIVATION) computes ...&#39;. (3) &#39;equation\\\\~\\\\ref{eq:syt-cell-tower}&#39; carries an escaped tilde.&quot;,
       &quot;notes&quot;: &quot;Proposed: recover the simulator label (probably sim:descent-rate-numerical) and the two producer names from history; fix &#39;\\\\~\\\\ref&#39; to &#39;~\\\\ref&#39;. THREE MATH FINDINGS, reported not fixed. (a) FORMULA CONTRADICTS ITS OWN PARENT: eq:syt-cell-tower is written with the Faddeev Phi_q and PLUS signs, but prop:mass-endomorphism-tower — which this block says it &#39;matches&#39; — uses the symmetric q-dilogarithm Li_2^q with MINUS signs and negated arguments, and states outright that &#39;The Faddeev Phi_q form was empirically incompatible with isospin symmetry at q_0&#39;. The two cannot both be the mass tower. (b) THE z^2 JUSTIFICATION IS FALSE FOR JM ELEMENTS: &#39;two successive Markov peels of commuting elements each contribute a factor z, so tr_M(L_{k1} L_{k2}) = z^2&#39; requires tr_M(L_k) = z, but L_k is not a generator. L_2 = sigma_1^2 = (q - q^{-1}) sigma_1 + 1, so tr_M(L_2) = h z + 1 = 1.1281 at the proton pin under convention D, not z = 0.6127. Commutativity gives factorisation of the trace only against a peel axiom stated for generators. (c) CALIBRATION CAVEAT on the validation table: &#39;with E_0 calibrated per path on the proton&#39; means each of the two columns carries its own free scale, so the D row (0.120% vs 0.105%) is within the calibration freedom and only the T / 3He rows (18.0% -&gt; 0.277%, 60.1% -&gt; 0.219%) carry signal. Also: this block indexes generators sigma_1..sigma_{n-1} while the rest of the chapter uses sigma_0..sigma_{n-2}.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54fa733ae114&quot;,
+        &quot;ts&quot;: &quot;e376dcc1ee35&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;3355d9e957f9e2144fe3acde3eb465147bcb18a3&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: mass-tower-syt-cells.md:6,60 retains broken space-containing markdown link anchors (&#39;(#sim:descent-rate-canonical evaluation)&#39;).&quot;
     }
   ]
 }</pre></dd>

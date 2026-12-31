@@ -283,22 +283,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/meqou-empirics/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-empirics/observations"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     }
    ]
   }
@@ -309,7 +309,8 @@
   "authors": [
    "Philippe Biane"
   ],
-  "issued": "2000",
-  "url": "https://arxiv.org/abs/math/0006111"
+  "issued": "2001",
+  "container": "International Mathematics Research Notices",
+  "url": "https://doi.org/10.1155/S1073792801000113"
  }
 }

@@ -21,8 +21,11 @@
     "Sarnak, Peter"
   ],
   "dcterms:issued": "1994",
+  "dcterms:publisher": "Taylor & Francis",
   "dcterms:isPartOf": "Experimental Mathematics",
   "bibo:volume": "3",
   "bibo:issue": "3",
-  "bibo:pages": "173-197"
+  "bibo:pages": "173-197",
+  "bibo:doi": "10.1080/10586458.1994.10504289",
+  "dcterms:identifier": "https://doi.org/10.1080/10586458.1994.10504289"
 }

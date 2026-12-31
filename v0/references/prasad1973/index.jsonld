@@ -20,9 +20,11 @@
     "Prasad, Gopal"
   ],
   "dcterms:issued": "1973",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "21",
   "bibo:issue": "4",
   "bibo:pages": "255-286",
-  "bibo:doi": "10.1007/BF01418789"
+  "bibo:doi": "10.1007/BF01418789",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01418789"
 }

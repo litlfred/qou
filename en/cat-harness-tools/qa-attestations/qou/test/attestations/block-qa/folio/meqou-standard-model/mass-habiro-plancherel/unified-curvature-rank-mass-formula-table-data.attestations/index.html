@@ -366,6 +366,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;The table is presented as a stratum-to-legacy-term identification, but its strata are not disjoint, so it cannot be the decomposition the parent block claims: Term 4 is \&quot;all k\&quot;, Term 5 is \&quot;k &gt;= 2\&quot;, Term 6 is \&quot;k = 3\&quot; and Term 7 is \&quot;k &gt;= 4\&quot;, so Term 5 overlaps Terms 6 and 7 entirely and Term 4 overlaps everything. The proof block&#39;s own reading - \&quot;Term 6 = m^(3) and Term 7 = m^{&gt;=4} are two adjacent strata of the same tower\&quot; - holds only for those two rows.&quot;,
       &quot;notes&quot;: &quot;Reported, not edited. Route: mark which rows are strata and which are partial sums or projections (Term 4 and Term 5 read as the latter), so the table stops reading as a partition of k. VERIFIED CORRECT: the Term 4 entry \&quot;sum_lambda w_lambda(1) = 1 (classical Plancherel)\&quot; is right - the Plancherel weights (f^lambda)^2/n! sum to 1 exactly, which I confirmed while recomputing the tower weights for conj:tower-geometric-lower-bound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;db325ab9c6ac&quot;,
+        &quot;ts&quot;: &quot;9dd1ae4afa69&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch19&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: unified-curvature-rank-mass-formula-table-data.md:1-9 still presents seven overlapping index sets under the single column header &#39;Stratum&#39; (k = 0, k = 1, k = 2, all k, k &gt;= 2, k = 3, k &gt;= 4), so Term 4 (&#39;all k&#39;) overlaps every row and Term 5 (&#39;k &gt;= 2&#39;) overlaps Terms 3, 6, and 7 without distinguishing individual strata from partial sums or projections.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

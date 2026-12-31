@@ -1283,8 +1283,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.0.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1299,8 +1299,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.1.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1315,8 +1315,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.2.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1331,8 +1331,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.3.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1347,8 +1347,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.4.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1363,8 +1363,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.5.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1379,8 +1379,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_a.rows.7.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1395,8 +1395,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_b.rows.0.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1411,8 +1411,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_b.rows.1.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1427,8 +1427,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_b.rows.2.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1443,8 +1443,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_b.rows.3.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1459,8 +1459,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_b.rows.4.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {
@@ -1475,8 +1475,8 @@
    "provenance": {
     "file": "computations/cyclotomic-trilog-imaginary.witness.json",
     "path": "theorem_b.rows.6.closed_form_str",
-    "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
-    "scriptHash": "d74ca7050ee7"
+    "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+    "scriptHash": "66d71efbccf4"
    }
   },
   {

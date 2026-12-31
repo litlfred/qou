@@ -25,5 +25,6 @@
   "dcterms:publisher": "Birkhäuser Boston",
   "bibo:volume": "82",
   "bibo:doi": "10.1007/978-1-4612-5154-5",
-  "bibo:isbn": "9781461295891"
+  "bibo:isbn": "9781461295891",
+  "dcterms:identifier": "https://doi.org/10.1007/978-1-4612-5154-5"
 }

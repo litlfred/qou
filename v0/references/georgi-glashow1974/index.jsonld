@@ -21,8 +21,10 @@
     "Glashow, Sheldon L."
   ],
   "dcterms:issued": "1974",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "32",
+  "bibo:issue": "8",
   "bibo:pages": "438-441",
   "bibo:doi": "10.1103/PhysRevLett.32.438",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.32.438"

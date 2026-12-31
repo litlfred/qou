@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:photon-twisted-koszul-and-generic-bsm-pullback</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-photon-twisted-koszul-and-generic-bsm-pullback",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:photon-twisted-koszul-and-generic-bsm-pullback",
+  "kind": "proof",
+  "title": "Symmetric inverse-sum expansion, commutator right-cancellation, and parametric Weinberg square completion",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+    "papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules"
+  ],
+  "leanRef": "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package",
+  "leanVerified": true,
+  "text": "photon-twisted-koszul-and-generic-bsm-pullback-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/prf-photon-twisted-koszul-and-generic-bsm-pullback/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:photon-twisted-koszul-and-generic-bsm-pullback</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/prf-photon-twisted-koszul-and-generic-bsm-pullback</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#prf:photon-twisted-koszul-and-generic-bsm-pullback">en/meqou-annexes/#prf:photon-twisted-koszul-and-generic-bsm-pullback</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified):</span> <strong>Symmetric inverse-sum expansion, commutator right-cancellation, and parametric Weinberg square completion.</strong> The four assertions reduce gauge-twisted Koszul operators and multi-generation decay sums to symmetric <a class="refterm" href="../../../../../en/meqou-annexes/#term-polynomial">polynomial</a> and commutator completions over a <a class="refterm" href="../../../../../en/meqou-annexes/#term-commutative-ring">commutative ring</a> and associative <a class="refterm" href="../../../../../en/meqou-annexes/#term-algebra">algebra</a>: expanding <code class="language-math math-inline">(1 - p g)(1 - p g^{-1})</code> converts any unit pair into <code class="language-math math-inline">(1 + p^2) - p(g + g^{-1})</code>, right-multiplying by an inverse isolates <code class="language-math math-inline">[a, b]</code> as the sole obstruction to adjoint invariance, linear elimination across upper and lower spinor components orders scalar, axial, and vector charges, and completing the square in <code class="language-math math-inline">2(r_W + 1) s_W - r_W</code> pins the global <code class="language-math math-inline">Z</code>-width minimum over any strict linearly ordered commutative <a class="refterm" href="../../../../../en/meqou-annexes/#term-ring">ring</a>.</p>
+<p>For Item 1, expanding <code class="language-math math-inline">(1 - p \cdot g)(1 - p \cdot g')</code> when <code class="language-math math-inline">g g' = 1</code> gives <code class="language-math math-inline">(1 + p^2)\cdot 1 - p \cdot (g + g')</code>. At <code class="language-math math-inline">g = g' = 1</code>, this equals <code class="language-math math-inline">(1 - 2 p + p^2)\cdot 1 = (1 - p)^2 \cdot 1</code>. When <code class="language-math math-inline">1 + V_\gamma + V_\gamma^{-1} + h^2 \cdot 1 = 0</code>, one has <code class="language-math math-inline">V_\gamma + V_\gamma^{-1} = -(1 + h^2)\cdot 1</code>, so</p>
+<pre><code class="language-math math-display">  K_\gamma(p; V_\gamma, V_\gamma^{-1})
+  \;=\; \bigl((1 + p^2) + p(1 + h^2)\bigr)\cdot 1
+  \;=\; \bigl((1 - p)^2 + (3 + h^2) p\bigr)\cdot 1,</code></pre>
+<p>and subtracting <code class="language-math math-inline">K_\gamma(p; 1, 1) = (1 - p)^2 \cdot 1</code> leaves <code class="language-math math-inline">(3 + h^2) p \cdot 1</code>. Because <code class="language-math math-inline">V_\gamma V_\gamma^{-1} = V_\gamma^{-1} V_\gamma = 1</code>, <code class="language-math math-inline">\mathrm{Ad}(V_\gamma, V_\gamma^{-1}; V_\gamma) = V_\gamma</code> and <code class="language-math math-inline">\mathrm{Ad}(V_\gamma^{-1}, V_\gamma; V_\gamma) = V_\gamma</code>, whence <code class="language-math math-inline">L_{\mathrm{Ad}}(V_\gamma, V_\gamma^{-1}; V_\gamma) = 2 V_\gamma - 2 V_\gamma = 0</code> and <code class="language-math math-inline">K_{\mathrm{Ad}}(p; V_\gamma, V_\gamma^{-1}; V_\gamma) = (1 + p^2 - 2 p)\cdot V_\gamma = (1 - p)^2 \cdot V_\gamma</code>. Likewise <code class="language-math math-inline">1 + V_\gamma + V_\gamma^{-1} = -h^2 \cdot 1</code> squares to <code class="language-math math-inline">h^4 \cdot 1</code>. For <code class="language-math math-inline">a^{-1} a = a a^{-1} = 1</code>, writing <code class="language-math math-inline">b = b a a^{-1}</code> gives <code class="language-math math-inline">a b a^{-1} - b = (a b - b a) a^{-1}</code>; multiplying on the right by <code class="language-math math-inline">a</code> shows <code class="language-math math-inline">(a b - b a) a^{-1} = 0 \iff a b - b a = 0 \iff a b = b a</code>.</p>
+<p>For Item 2, direct ring expansion gives <code class="language-math math-inline">(1 + p^2) - p(2 - Q^2 h^2) = (1 - p)^2 + Q^2 h^2 p = K_{\mathrm{ch}}(p, h, Q)</code>, <code class="language-math math-inline">(-Q)^2 = Q^2</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, 0) = (1 - p)^2</code>, <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, Q_1) - K_{\mathrm{ch}}(p, h, Q_2) = (Q_1^2 - Q_2^2) h^2 p</code>, and <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, 1) - K_{\mathrm{ch}}(p, h, 0) = h^2 p</code>. Subtracting <code class="language-math math-inline">2 r_W Q_d = -(r_W - 1)</code> from <code class="language-math math-inline">2 r_W Q_u = r_W + 1</code> yields <code class="language-math math-inline">2 r_W(Q_u - Q_d) = 2 r_W</code>, while squaring both relations gives <code class="language-math math-inline">4 r_W^2 Q_u^2 = (r_W + 1)^2</code> and <code class="language-math math-inline">4 r_W^2 Q_d^2 = (r_W - 1)^2</code>; their difference is <code class="language-math math-inline">4 r_W^2(Q_u^2 - Q_d^2) = 4 r_W</code>, and their sum <code class="language-math math-inline">4 r_W^2(Q_u^2 + Q_d^2) = 2 r_W^2 + 2</code> yields</p>
+<pre><code class="language-math math-display">  4 r_W^2\bigl(r_W(Q_u^2 + Q_d^2) + 1\bigr)
+  \;=\; r_W(2 r_W^2 + 2) + 4 r_W^2
+  \;=\; 2 r_W(r_W + 1)^2,</code></pre>
+<p>which multiplies by <code class="language-math math-inline">N_{\mathrm{gen}} h^2 p</code> to give the trace identity. Over a strict linearly ordered commutative ring with <code class="language-math math-inline">0 &#x3C; p</code>, <code class="language-math math-inline">h \neq 0</code>, and <code class="language-math math-inline">Q_2^2 &#x3C; Q_1^2</code>, positivity <code class="language-math math-inline">0 &#x3C; h^2</code> gives <code class="language-math math-inline">0 &#x3C; 3 + h^2</code>, hence <code class="language-math math-inline">0 &#x3C; (3 + h^2) p</code>, and <code class="language-math math-inline">0 &#x3C; (Q_1^2 - Q_2^2) h^2 p = K_{\mathrm{ch}}(p, h, Q_1) - K_{\mathrm{ch}}(p, h, Q_2)</code>.</p>
+<p>For Item 3, substituting <code class="language-math math-inline">P_U = Q_V - P_L</code> into <code class="language-math math-inline">a_0 Q_A = a_0 P_U - b_0 P_L</code> gives <code class="language-math math-inline">a_0 Q_A + (a_0 + b_0) P_L = a_0 Q_V</code>; since <code class="language-math math-inline">Q_V - Q_S = 2 P_L</code>, multiplying by <code class="language-math math-inline">a_0 + b_0</code> gives <code class="language-math math-inline">(a_0 + b_0)(Q_V - Q_S) = 2(a_0 + b_0) P_L = 2 a_0(Q_V - Q_A)</code>, and subtracting <code class="language-math math-inline">a_0 Q_A</code> from <code class="language-math math-inline">a_0 Q_T</code> yields <code class="language-math math-inline">a_0(Q_T - Q_A) = 2 b_0 P_L</code>. Under <code class="language-math math-inline">0 &#x3C; b_0 &#x3C; a_0</code> and <code class="language-math math-inline">0 &#x3C; P_L</code>, one has <code class="language-math math-inline">a_0(Q_A - Q_S) = (a_0 - b_0) P_L > 0</code> and <code class="language-math math-inline">a_0(Q_V - Q_A) = (a_0 + b_0) P_L > 0</code>, so canceling <code class="language-math math-inline">0 &#x3C; a_0</code> yields <code class="language-math math-inline">Q_S &#x3C; Q_A &#x3C; Q_V</code>. For <code class="language-math math-inline">0 &#x3C; E &#x3C; 1</code> and <code class="language-math math-inline">0 &#x3C; m_{\mathrm{bare}}</code>, both <code class="language-math math-inline">1 + E > 0</code> and <code class="language-math math-inline">1 - E > 0</code>, so <code class="language-math math-inline">(1 + E) m_{\mathrm{even}} = m_{\mathrm{bare}} = (1 - E) m_{\mathrm{odd}}</code> forces <code class="language-math math-inline">0 &#x3C; m_{\mathrm{even}}</code>, <code class="language-math math-inline">0 &#x3C; m_{\mathrm{odd}}</code>, <code class="language-math math-inline">m_{\mathrm{bare}} - m_{\mathrm{even}} = E m_{\mathrm{even}} > 0</code>, <code class="language-math math-inline">m_{\mathrm{odd}} - m_{\mathrm{bare}} = E m_{\mathrm{odd}} > 0</code>, and <code class="language-math math-inline">(1 + E)(1 - E)(m_{\mathrm{odd}} - m_{\mathrm{even}}) = (1 + E) m_{\mathrm{bare}} - (1 - E) m_{\mathrm{bare}} = 2 E m_{\mathrm{bare}}</code>.</p>
+<p>For Item 4, expanding <code class="language-math math-inline">(2 N_{\mathrm{gen}} - k_{\mathrm{top}})(2(r_W + 1) s_W - r_W)^2 + r_W(2 N_{\mathrm{gen}}(r_W + 2) - k_{\mathrm{top}} r_W)</code> reproduces <code class="language-math math-inline">W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)</code> term by term. When <code class="language-math math-inline">0 &#x3C; 2 N_{\mathrm{gen}} - k_{\mathrm{top}}</code> and <code class="language-math math-inline">2(r_W + 1) s_W \neq r_W</code>, the squared deviation <code class="language-math math-inline">(2(r_W + 1) s_W - r_W)^2</code> is strictly positive, establishing the strict lower bound, while incrementing <code class="language-math math-inline">N_{\mathrm{gen}} \mapsto N_{\mathrm{gen}} + 1</code> adds <code class="language-math math-inline">2(2(r_W + 1) s_W - r_W)^2 + 2 r_W(r_W + 2) > 0</code> whenever <code class="language-math math-inline">0 &#x3C; r_W</code>. Direct ring arithmetic gives <code class="language-math math-inline">K_{\mathrm{ch}}(p, h, 0) - (1 - p)^2 = 0</code>, <code class="language-math math-inline">0 \cdot r_W(r_W + 1) = 0 = 2 d_{\mathrm{cov}} \cdot 0 \cdot r_W</code>, and <code class="language-math math-inline">2(2 d_{\mathrm{cov}} - 1)(2 d_{\mathrm{cov}}) = 2 d_{\mathrm{cov}} \cdot 2(2 d_{\mathrm{cov}} - 1)</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:photon-twisted-koszul-and-generic-bsm-pullback</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Symmetric inverse-sum expansion, commutator right-cancellation, and parametric Weinberg square completion</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback</li><li>papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>photon-twisted-koszul-and-generic-bsm-pullback-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

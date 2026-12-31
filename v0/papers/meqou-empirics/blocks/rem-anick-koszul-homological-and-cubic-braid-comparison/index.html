@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:anick-koszul-homological-and-cubic-braid-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-anick-koszul-homological-and-cubic-braid-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:anick-koszul-homological-and-cubic-braid-comparison",
+  "kind": "remark",
+  "title": "Quadratic Anick--Koszul bidegree collapse, nil-Coxeter and $q$-Serre Fröberg obstructions, and cubic-braid $(2, 1)$ spectral quantization benchmarks",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification",
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification",
+  "cites": [
+    "references/bergman1978",
+    "references/bokut2001",
+    "references/polishchuk-positselski2005",
+    "references/geckpfeiffer2000",
+    "references/codata2022"
+  ],
+  "tags": [
+    "grobner-shirshov",
+    "koszul-duality",
+    "anick-resolution",
+    "nil-coxeter",
+    "cubic-braid",
+    "empirical-comparison"
+  ],
+  "text": "anick-koszul-homological-and-cubic-braid-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-anick-koszul-homological-and-cubic-braid-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:anick-koszul-homological-and-cubic-braid-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-anick-koszul-homological-and-cubic-braid-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:anick-koszul-homological-and-cubic-braid-comparison">en/meqou-empirics/#rem:anick-koszul-homological-and-cubic-braid-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 3.7</span> <strong>Quadratic Anick--Koszul bidegree collapse, nil-Coxeter and <code class="language-math math-inline">q</code>-Serre Fröberg obstructions, and cubic-braid <code class="language-math math-inline">(2, 1)</code> spectral quantization benchmarks.</strong> Instantiating <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:anick-koszul-homological-and-cubic-braid-unification">the Anick--Koszul homological and cubic-braid unification theorem</a> across the fundamental strand sectors and low-rank Coxeter quotients pairs exact integer bidegree tables with the <a class="refterm" href="../../../../../en/meqou-empirics/#term-proton">proton</a>-pinned <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> <span class="cite" data-keys="bergman1978 geckpfeiffer2000 bokut2001 polishchuk-positselski2005 codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bergman1978/">Bergman 1978</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bokut2001/">Bokut and Shiao 2001</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/polishchuk-positselski2005/">Polishchuk and Positselski 2005</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>:</p>
+<ol>
+<li>
+<p><em>Quadratic Koszul diagonal collapse across chiral, colour, and coupled five-strand sectors.</em> On monic quadratic presentations (<code class="language-math math-inline">|v| = 2</code> for every <code class="language-math math-inline">v \in O</code>), every Anick <code class="language-math math-inline">n</code>-chain has internal degree <code class="language-math math-inline">d = n + 1</code> with zero off-diagonal entries:</p>
+<ul>
+<li>for <code class="language-math math-inline">r_V = 2</code> (<code class="language-math math-inline">\mathbb{A}_q^2</code>, chiral <a class="refterm" href="../../../../../en/meqou-empirics/#term-lepton">lepton</a> plane, <code class="language-math math-inline">1</code> quadratic obstruction), the Koszul Betti vector is <code class="language-math math-inline">(1, 2, 1)</code> (<code class="language-math math-inline">C_0 = \{1: 2\}</code>, <code class="language-math math-inline">C_1 = \{2: 1\}</code>, <code class="language-math math-inline">C_2 = \varnothing</code>) and the Hilbert dimensions for <code class="language-math math-inline">d = 0, \dots, 6</code> are <code class="language-math math-inline">1, 2, 3, 4, 5, 6, 7</code>;</li>
+<li>for <code class="language-math math-inline">r_W = 3</code> (<code class="language-math math-inline">\mathbb{A}_q^3</code>, colour space, <code class="language-math math-inline">3</code> quadratic obstructions), the Koszul Betti vector is <code class="language-math math-inline">(1, 3, 3, 1)</code> (<code class="language-math math-inline">C_0 = \{1: 3\}</code>, <code class="language-math math-inline">C_1 = \{2: 3\}</code>, <code class="language-math math-inline">C_2 = \{3: 1\}</code>, <code class="language-math math-inline">C_3 = \varnothing</code>) and the Hilbert dimensions for <code class="language-math math-inline">d = 0, \dots, 6</code> are <code class="language-math math-inline">1, 3, 6, 10, 15, 21, 28</code>;</li>
+<li>for <code class="language-math math-inline">N = r_V + r_W = 5</code> (coupled five-strand space, <code class="language-math math-inline">10</code> quadratic obstructions), the Koszul Betti vector is <code class="language-math math-inline">(1, 5, 10, 10, 5, 1)</code> and the Hilbert dimensions for <code class="language-math math-inline">d = 0, \dots, 6</code> are <code class="language-math math-inline">1, 5, 15, 35, 70, 126, 210</code>.</li>
+</ul>
+</li>
+<li>
+<p><em>Off-diagonal nil-Coxeter Anick bidegrees (<code class="language-math math-inline">NC_3, NC_4, NC_5</code>) and Fröberg obstructions.</em> Introducing cubic braid relations breaks quadratic Koszulity while preserving finite Anick resolutions aligned with <a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:gb-spectral-sequence">the length-filtration spectral sequence</a>:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Quotient</th>
+<th align="right">Dimension <code class="language-math math-inline">m!</code></th>
+<th align="right">Top length</th>
+<th align="left">Obstructions by degree</th>
+<th align="right">Degree-<code class="language-math math-inline">3</code> drop vs.\ quadratic quotient</th>
+<th align="left">Lowest off-diagonal Anick chains <code class="language-math math-inline">(n, d : \mathrm{rank})</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">NC_3 / H_3(R, q)</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="left"><code class="language-math math-inline">\{2: 2,\; 3: 1\}</code></td>
+<td align="right"><code class="language-math math-inline">2 - 1 = 1</code></td>
+<td align="left"><code class="language-math math-inline">C_1: (3: 1)</code>;; <code class="language-math math-inline">C_2: (4: 2,\, 5: 1)</code>;; <code class="language-math math-inline">C_3: (5: 3,\, 6: 3,\, 7: 1)</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">NC_4 / H_4(R, q)</code></td>
+<td align="right"><code class="language-math math-inline">24</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="left"><code class="language-math math-inline">\{2: 4,\; 3: 2,\; 4: 1\}</code></td>
+<td align="right"><code class="language-math math-inline">8 - 6 = 2</code></td>
+<td align="left"><code class="language-math math-inline">C_1: (3: 2,\, 4: 1)</code>;; <code class="language-math math-inline">C_2: (4: 5,\, 5: 5,\, 6: 2,\, 7: 1)</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">NC_5 / H_5(R, q)</code></td>
+<td align="right"><code class="language-math math-inline">120</code></td>
+<td align="right"><code class="language-math math-inline">10</code></td>
+<td align="left"><code class="language-math math-inline">\{2: 7,\; 3: 3,\; 4: 2,\; 5: 1\}</code></td>
+<td align="right"><code class="language-math math-inline">18 - 15 = 3</code></td>
+<td align="left"><code class="language-math math-inline">C_1: (3: 3,\, 4: 2,\, 5: 1)</code>;; <code class="language-math math-inline">C_2: (4: 10,\, 5: 10,\, 6: 8,\, 7: 4,\, 8: 2,\, 9: 1)</code></td>
+</tr>
+</tbody>
+</table>
+<p>For <code class="language-math math-inline">NC_3</code>, the signed inverse <a class="refterm" href="../../../../../en/meqou-empirics/#term-polynomial">polynomial</a> series <code class="language-math math-inline">1 / H_{\mathrm{NC}_3}(-t)</code> has coefficients <code class="language-math math-inline">(1, 2, 2, 1, 0, 0, 1, 2, 2, 1, 0, 0, 1)</code> across degrees <code class="language-math math-inline">0, \dots, 12</code> (<code class="language-math math-inline">b_4 = b_5 = 0</code> followed by <code class="language-math math-inline">b_6 = 1 \ne 0</code>, refuting degree-<code class="language-math math-inline">1</code> generation of any quadratic dual), whereas the explicit integer Anick resolution <code class="language-math math-inline">(d_1, d_2, d_3)</code> over <code class="language-math math-inline">\mathbb{Z}</code> achieves full exactness with differential <a class="refterm" href="../../../../../en/meqou-empirics/#term-matrix">matrix</a> ranks <code class="language-math math-inline">(5, 7, 11)</code>. For <code class="language-math math-inline">U_q^+(\mathfrak{sl}_3)</code> (<code class="language-math math-inline">q</code>-Serre), <code class="language-math math-inline">1 / H(-t) = (1 + t)^2(1 - t^2) = 1 + 2t - 2t^3 - t^4</code> exhibits its first negative Fröberg coefficient <code class="language-math math-inline">b_3 = -2 &#x3C; 0</code> at degree <code class="language-math math-inline">3</code>.</p>
+<ol start="3">
+<li><em>Bring--Hecke convolution and <code class="language-math math-inline">(2, 1)</code> cubic-braid spectral quantization.</em> Convolving <code class="language-math math-inline">(1 - 2t + t^2)</code> against the graded section dimensions <code class="language-math math-inline">(1, 4, 9, 15, 21, 27, 33, 39, 45)</code> of <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:brings-surface">Bring's surface</a> (<a href="../../../../../en/meqou-foundations/index.html#def:brings-surface">Bring's surface</a>) across degrees <code class="language-math math-inline">0, \dots, 8</code> collapses identically to <code class="language-math math-inline">(1, 2, 2, 1, 0, 0, 0, 0, 0)</code>, recovering <code class="language-math math-inline">H_{H_3}(t) = 1 + 2t + 2t^2 + t^3</code>. On the two-dimensional <code class="language-math math-inline">(2, 1)</code> sector of <code class="language-math math-inline">H_3(R, q) / TL_3(R, q)</code> with <code class="language-math math-inline">|\delta| = [2]_q</code>, the cubic-braid overlap lock <code class="language-math math-inline">\delta^2 c = 1</code> eliminates the continuous projector band by fixing <code class="language-math math-inline">c = \cos^2\theta = 1 / [2]_{q_0}^2 \approx 0.2472978867</code> and quantizing the normalized <a class="refterm" href="../../../../../en/meqou-empirics/#term-eigenvalue">eigenvalues</a> of <code class="language-math math-inline">(e_1 + e_2)/\delta</code> to <code class="language-math math-inline">1 \pm 1/[2]_{q_0} \approx 1 \pm 0.4972905456</code> with zero free parameters.</li>
+</ol>
+<p>Constructing closed-form all-degree integer contracting homotopies <code class="language-math math-inline">(s_k)_{k \ge 3}</code> for arbitrary <code class="language-math math-inline">m</code>-strand nil-Coxeter <a class="refterm" href="../../../../../en/meqou-empirics/#term-ring">rings</a> <code class="language-math math-inline">NC_m</code> (<code class="language-math math-inline">m \ge 4</code>) beyond the low-degree <code class="language-math math-inline">NC_3</code> chain <a class="refterm" href="../../../../../en/meqou-empirics/#term-homotopy">homotopy</a> <code class="language-math math-inline">(s_0, s_1, s_2)</code> remains an open combinatorial problem.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/anick-koszul-homological-and-cubic-braid-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/anick-koszul-homological-and-cubic-braid-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:anick-koszul-homological-and-cubic-braid-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Quadratic Anick--Koszul bidegree collapse, nil-Coxeter and $q$-Serre Fröberg obstructions, and cubic-braid $(2, 1)$ spectral quantization benchmarks</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification</li><li>papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-foundations/blocks/def-brings-surface</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification</dd>
+<dt>cites</dt><dd><ul><li>references/bergman1978</li><li>references/bokut2001</li><li>references/polishchuk-positselski2005</li><li>references/geckpfeiffer2000</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>grobner-shirshov</li><li>koszul-duality</li><li>anick-resolution</li><li>nil-coxeter</li><li>cubic-braid</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>anick-koszul-homological-and-cubic-braid-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

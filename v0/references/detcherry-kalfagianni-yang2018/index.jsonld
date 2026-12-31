@@ -22,9 +22,11 @@
     "Yang, Tian"
   ],
   "dcterms:issued": "2018",
+  "dcterms:publisher": "European Mathematical Society",
   "dcterms:isPartOf": "Quantum Topology",
   "bibo:volume": "9",
   "bibo:issue": "4",
   "bibo:pages": "775-813",
-  "dcterms:identifier": "https://arxiv.org/abs/1701.07818"
+  "bibo:doi": "10.4171/QT/120",
+  "dcterms:identifier": "https://doi.org/10.4171/QT/120"
 }

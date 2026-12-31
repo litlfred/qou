@@ -127,17 +127,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QuantumCasimir",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/MathlibExt/QuantumCasimir"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/MathlibExt/QuantumCasimir"
     },
     {
      "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-foundations/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-foundations/quantum-observable-universes"
     },
     {
      "path": "folio/meqou-standard-model/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/eightfold-way"
     }
    ]
   }
@@ -149,6 +149,7 @@
    "Marc Rosso"
   ],
   "issued": "1988",
-  "container": "Communications in Mathematical Physics"
+  "container": "Communications in Mathematical Physics",
+  "url": "https://doi.org/10.1007/BF01218386"
  }
 }

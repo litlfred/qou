@@ -13,11 +13,19 @@
   "@id": "https://litlfred.github.io/qou/v0/references/dang-purcell",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Cusp shape and tunnel number",
   "dcterms:creator": [
     "Dang, Vinh",
     "Purcell, Jessica S."
-  ]
+  ],
+  "dcterms:issued": "2019",
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
+  "bibo:volume": "147",
+  "bibo:issue": "3",
+  "bibo:pages": "1351-1366",
+  "bibo:doi": "10.1090/proc/14336",
+  "dcterms:identifier": "https://doi.org/10.1090/proc/14336"
 }

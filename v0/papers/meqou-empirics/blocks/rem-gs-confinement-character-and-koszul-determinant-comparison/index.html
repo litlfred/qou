@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:gs-confinement-character-and-koszul-determinant-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-gs-confinement-character-and-koszul-determinant-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gs-confinement-character-and-koszul-determinant-comparison",
+  "kind": "remark",
+  "title": "Borromean $(2, 1)$ character threshold $[3]_{q_N} = 2 + \\sqrt{3}$, multi-level $q$-regime ordering $q_0 < q_D < q_N$, and four-level Koszul invariants at 85 dps",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification",
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/jones1987",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "koszul-duality",
+    "grobner-shirshov",
+    "confinement-threshold",
+    "borromean-character",
+    "gamow-teller-quenching",
+    "empirical-comparison"
+  ],
+  "text": "gs-confinement-character-and-koszul-determinant-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-gs-confinement-character-and-koszul-determinant-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:gs-confinement-character-and-koszul-determinant-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-gs-confinement-character-and-koszul-determinant-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:gs-confinement-character-and-koszul-determinant-comparison">en/meqou-empirics/#rem:gs-confinement-character-and-koszul-determinant-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 3.2</span> <strong>Borromean <code class="language-math math-inline">(2, 1)</code> character threshold <code class="language-math math-inline">[3]_{q_N} = 2 + \sqrt{3}</code>, multi-level <code class="language-math math-inline">q</code>-regime ordering <code class="language-math math-inline">q_0 &#x3C; q_D &#x3C; q_N</code>, and four-level Koszul invariants at 85 dps.</strong> Evaluating the invariants of <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:gs-confinement-character-and-koszul-determinant-unification">the Koszul--Skein shift, Borromean <code class="language-math math-inline">(2, 1)</code> character, and determinant-bound theorem</a> over <code class="language-math math-inline">\mathbb{R}</code> across four benchmark values of the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code> — the <a class="refterm" href="../../../../../en/meqou-empirics/#term-proton">proton</a>-calibrated point <code class="language-math math-inline">q_0 \approx 1.10997858275</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>, the two-nucleon pair threshold <code class="language-math math-inline">q_D = 1.49375</code>, the three-strand Borromean zero-character boundary <code class="language-math math-inline">q_N \approx 1.51546371216</code>, and a supercritical test point <code class="language-math math-inline">q_{\mathrm{hi}} = 1.6</code> — tests the square-root-free equivalence <code class="language-math math-inline">\chi_{(2,1)}(V_0^3; q, q^{-1}) \ge 0 \iff ([3]_q - 2)^2 \le 3</code> (that is, <code class="language-math math-inline">[3]_q \le 2 + \sqrt{3} \approx 3.73205080757</code>) at <code class="language-math math-inline">85</code> decimal places <span class="cite" data-keys="hoefsmit1974 jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>:</p>
+<ol>
+<li><em>Four-regime numerical scan and cross-engine verification.</em> Cross-certifying <code class="language-math math-inline">400</code>-bit interval arithmetic against <code class="language-math math-inline">120</code>-digit arbitrary-precision evaluation yields maximum discrepancy <code class="language-math math-inline">6.05 \times 10^{-120}</code> across all four regimes:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Regime point</th>
+<th align="right"><code class="language-math math-inline">q</code></th>
+<th align="right">Skein step <code class="language-math math-inline">h = q - q^{-1}</code></th>
+<th align="right"><code class="language-math math-inline">[3]_q</code></th>
+<th align="right">Shift <code class="language-math math-inline">K_{W,W^*} = [2]_q - 2</code></th>
+<th align="right">Character <code class="language-math math-inline">\chi_{(2,1)}(V_0^3)</code></th>
+<th align="right">Chiral factor <code class="language-math math-inline">(1 - q^{-1})^2</code></th>
+<th align="right">Hinge share <code class="language-math math-inline">s_4 = 1/[2]_q</code></th>
+<th align="right">Factor <code class="language-math math-inline">Q_1 = [3]_q/[2]_q^2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Physical <code class="language-math math-inline">q_0</code></td>
+<td align="right"><code class="language-math math-inline">1.1099785828</code></td>
+<td align="right"><code class="language-math math-inline">0.2090602988</code></td>
+<td align="right"><code class="language-math math-inline">3.0437062085</code></td>
+<td align="right"><code class="language-math math-inline">0.0108968667</code></td>
+<td align="right"><code class="language-math math-inline">+1.9941858130</code></td>
+<td align="right"><code class="language-math math-inline">0.0098171865</code></td>
+<td align="right"><code class="language-math math-inline">0.4972905456</code></td>
+<td align="right"><code class="language-math math-inline">0.7527021133</code></td>
+</tr>
+<tr>
+<td align="left">Pair threshold <code class="language-math math-inline">q_D</code></td>
+<td align="right"><code class="language-math math-inline">1.4937500000</code></td>
+<td align="right"><code class="language-math math-inline">0.8242939331</code></td>
+<td align="right"><code class="language-math math-inline">3.6794604881</code></td>
+<td align="right"><code class="language-math math-inline">0.1632060669</code></td>
+<td align="right"><code class="language-math math-inline">+0.3013161528</code></td>
+<td align="right"><code class="language-math math-inline">0.1092592917</code></td>
+<td align="right"><code class="language-math math-inline">0.4622768100</code></td>
+<td align="right"><code class="language-math math-inline">0.7863001509</code></td>
+</tr>
+<tr>
+<td align="left">Critical <code class="language-math math-inline">q_N</code></td>
+<td align="right"><code class="language-math math-inline">1.5154637122</code></td>
+<td align="right"><code class="language-math math-inline">0.8555996772</code></td>
+<td align="right"><code class="language-math math-inline">3.7320508076</code></td>
+<td align="right"><code class="language-math math-inline">0.1753277472</code></td>
+<td align="right"><code class="language-math math-inline">0</code> (<code class="language-math math-inline">\vert \chi_{(2,1)}\vert  &#x3C; 1.5 \times 10^{-120}</code>)</td>
+<td align="right"><code class="language-math math-inline">0.1156924747</code></td>
+<td align="right"><code class="language-math math-inline">0.4597008434</code></td>
+<td align="right"><code class="language-math math-inline">0.7886751346</code></td>
+</tr>
+<tr>
+<td align="left">Supercritical <code class="language-math math-inline">q_{\mathrm{hi}}</code></td>
+<td align="right"><code class="language-math math-inline">1.6000000000</code></td>
+<td align="right"><code class="language-math math-inline">0.9750000000</code></td>
+<td align="right"><code class="language-math math-inline">3.9506250000</code></td>
+<td align="right"><code class="language-math math-inline">0.2250000000</code></td>
+<td align="right"><code class="language-math math-inline">-1.5701319729</code></td>
+<td align="right"><code class="language-math math-inline">0.1406250000</code></td>
+<td align="right"><code class="language-math math-inline">0.4494382022</code></td>
+<td align="right"><code class="language-math math-inline">0.7980053024</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li>
+<p><em>Four-level physical readout at <code class="language-math math-inline">q_0</code>.</em> Because <code class="language-math math-inline">1 &#x3C; q_0 &#x3C; 5/4 = 1.25</code>, Item 4 places <code class="language-math math-inline">q_0</code> strictly inside the confined three-strand <a class="refterm" href="../../../../../en/meqou-empirics/#term-hadron">hadron</a> interior without numerical root extraction, with <a class="refterm" href="../../../../../en/meqou-empirics/#term-determinant">determinant</a> margin <code class="language-math math-inline">(2 + \sqrt{3}) - [3]_{q_0} \approx 0.68834459904 > 0</code> and Plancherel--Koszul excess <code class="language-math math-inline">[3]_{q_0}^2 - 9 \approx 0.26414748386 > 0</code>. Across the four physical scales governed by the pair <code class="language-math math-inline">(K_{W,W^*}, [3]_q)</code>, the colourless <a class="refterm" href="../../../../../en/meqou-empirics/#term-lepton">lepton</a> factor <code class="language-math math-inline">\kappa_0(q_0^{-1}) = (1 - q_0^{-1})^2 \approx 0.00981718645</code> remains strictly positive for every <code class="language-math math-inline">q > 1</code>, the single <a class="refterm" href="../../../../../en/meqou-empirics/#term-borromean-step">Borromean step</a> <code class="language-math math-inline">\chi_{(2,1)}(V_0; q_0) = -([3]_{q_0} - 2) \approx -1.04370620853 &#x3C; 0</code> stays unconfined, the reciprocal share <code class="language-math math-inline">s_4(q_0) \approx 0.49729054560</code> fixes the single-hinge complement <code class="language-math math-inline">Q_1(q_0) = 1 - s_4(q_0)^2 = [3]_{q_0}/[2]_{q_0}^2 \approx 0.75270211325</code>, and the third-row core--valence <a class="refterm" href="../../../../../en/meqou-empirics/#term-polynomial">polynomial</a> barrier <code class="language-math math-inline">(3 - 2)[3]_{q_0} \approx 3.04370620853 > 3</code> exceeds the three-hybrid ceiling while <code class="language-math math-inline">1 + K_{W,W^*}(q_0) = [2]_{q_0} - 1 \approx 1.01089686671</code> sets the four-centre cooperative factor.</p>
+</li>
+<li>
+<p><em>Ordered multi-threshold separation and open thermal bridge.</em> Across <code class="language-math math-inline">q_D &#x3C; q \le q_N</code>, composite multi-core states cross <code class="language-math math-inline">q_D = 1.49375</code> while isolated three-strand Borromean cores retain <code class="language-math math-inline">\chi_{(2,1)}(V_0^3; q) \ge 0</code>, and above <code class="language-math math-inline">q_N \approx 1.5154637122</code> three-strand cores reverse sign (<code class="language-math math-inline">\chi_{(2,1)} &#x3C; 0</code>) while <code class="language-math math-inline">\kappa_0(q^{-1}) > 0</code> persists. While the algebraic ordering <code class="language-math math-inline">q_0 &#x3C; q_D &#x3C; q_N &#x3C; q_{\mathrm{hi}}</code> holds unconditionally in every strictly ordered <a class="refterm" href="../../../../../en/meqou-empirics/#term-ring">ring</a> containing the evaluation points, translating the dimensionless parameter thresholds <code class="language-math math-inline">(q_D, q_N)</code> into physical nuclear-dissociation and quark--gluon crossover temperatures in <code class="language-math math-inline">\mathrm{MeV}</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> requires a dynamical thermal equation-of-state map <code class="language-math math-inline">q(T)</code> that is not yet derived.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/gs-confinement-character-and-koszul-determinant-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predictions-and-falsifiers/gs-confinement-character-and-koszul-determinant-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:gs-confinement-character-and-koszul-determinant-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Borromean $(2, 1)$ character threshold $[3]_{q_N} = 2 + \sqrt{3}$, multi-level $q$-regime ordering $q_0 &lt; q_D &lt; q_N$, and four-level Koszul invariants at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/pdg2024</li><li>references/jones1987</li><li>references/hoefsmit1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>grobner-shirshov</li><li>confinement-threshold</li><li>borromean-character</li><li>gamow-teller-quenching</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>gs-confinement-character-and-koszul-determinant-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

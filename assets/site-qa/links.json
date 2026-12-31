@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 110590,
+ "pages": 110650,
  "unresolved": [
   {
    "page": "ar/meqou-annexes/index.hydrated.html",
@@ -573,6 +573,10 @@
   {
    "page": "ar/meqou-standard-model/index.hydrated.html",
    "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "ar/visualizer/index.html",
+   "href": "../../../docs/HOW-TO-BUILD.md"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -1347,6 +1351,10 @@
    "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
   },
   {
+   "page": "es/visualizer/index.html",
+   "href": "../../../docs/HOW-TO-BUILD.md"
+  },
+  {
    "page": "fr/meqou-annexes/index.hydrated.html",
    "href": "../../en/meqou-annexes/transcription-fibre-rank-two.md"
   },
@@ -1917,6 +1925,10 @@
   {
    "page": "fr/meqou-standard-model/index.hydrated.html",
    "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "fr/visualizer/index.html",
+   "href": "../../../docs/HOW-TO-BUILD.md"
   },
   {
    "page": "index.html",
@@ -2497,6 +2509,10 @@
   {
    "page": "ru/meqou-standard-model/index.hydrated.html",
    "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "ru/visualizer/index.html",
+   "href": "../../../docs/HOW-TO-BUILD.md"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -3657,6 +3673,10 @@
   {
    "page": "zh/meqou-standard-model/index.hydrated.html",
    "href": "../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "zh/visualizer/index.html",
+   "href": "../../../docs/HOW-TO-BUILD.md"
   }
  ],
  "selfAddress": [

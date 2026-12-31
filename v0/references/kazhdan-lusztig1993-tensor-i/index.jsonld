@@ -21,6 +21,7 @@
     "Lusztig, George"
   ],
   "dcterms:issued": "1993",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Journal of the American Mathematical Society",
   "bibo:volume": "6",
   "bibo:issue": "4",

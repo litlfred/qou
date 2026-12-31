@@ -20,9 +20,11 @@
     "Squier, Craig C."
   ],
   "dcterms:issued": "1984",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
   "bibo:volume": "90",
   "bibo:issue": "2",
   "bibo:pages": "199-202",
-  "bibo:doi": "10.1090/S0002-9939-1984-0727232-8"
+  "bibo:doi": "10.1090/S0002-9939-1984-0727232-8",
+  "dcterms:identifier": "https://doi.org/10.1090/S0002-9939-1984-0727232-8"
 }

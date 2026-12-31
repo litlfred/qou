@@ -13,12 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/giustino2017",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Electron-phonon interactions from first principles",
   "dcterms:creator": [
     "Giustino, Feliciano"
   ],
   "dcterms:issued": "2017",
+  "dcterms:publisher": "American Physical Society",
+  "dcterms:isPartOf": "Reviews of Modern Physics",
+  "bibo:volume": "89",
+  "bibo:issue": "1",
+  "bibo:pages": "015003",
+  "bibo:doi": "10.1103/RevModPhys.89.015003",
   "dcterms:identifier": "https://arxiv.org/abs/1603.06965"
 }

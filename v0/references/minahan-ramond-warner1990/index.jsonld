@@ -22,9 +22,11 @@
     "Warner, R. C."
   ],
   "dcterms:issued": "1990",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review D",
   "bibo:volume": "41",
   "bibo:issue": "2",
   "bibo:pages": "715-716",
-  "bibo:doi": "10.1103/PhysRevD.41.715"
+  "bibo:doi": "10.1103/PhysRevD.41.715",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.41.715"
 }

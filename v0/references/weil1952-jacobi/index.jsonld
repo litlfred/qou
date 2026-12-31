@@ -20,7 +20,11 @@
     "Weil, André"
   ],
   "dcterms:issued": "1952",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Transactions of the American Mathematical Society",
   "bibo:volume": "73",
-  "bibo:pages": "487-495"
+  "bibo:issue": "3",
+  "bibo:pages": "487-495",
+  "bibo:doi": "10.1090/S0002-9947-1952-0051263-0",
+  "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-1952-0051263-0"
 }

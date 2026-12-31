@@ -13,7 +13,7 @@
   "@id": "https://litlfred.github.io/qou/v0/references/ariki-terasoma-yamada1993",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Schur–Weyl reciprocity for the Hecke algebra of $(\\mathbb{Z}/r\\mathbb{Z})\\wr S_n$",
   "dcterms:creator": [
@@ -21,6 +21,12 @@
     "Terasoma, Tomohide",
     "Yamada, Hirofumi"
   ],
-  "dcterms:issued": "1993",
+  "dcterms:issued": "1995",
+  "dcterms:publisher": "Elsevier",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "178",
+  "bibo:issue": "2",
+  "bibo:pages": "374-390",
+  "bibo:doi": "10.1006/jabr.1995.1354",
   "dcterms:identifier": "https://arxiv.org/abs/hep-th/9310078"
 }

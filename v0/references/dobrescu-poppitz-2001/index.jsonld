@@ -21,8 +21,11 @@
     "Poppitz, E."
   ],
   "dcterms:issued": "2001",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "87",
+  "bibo:issue": "3",
   "bibo:pages": "031801",
-  "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0102010"
+  "bibo:doi": "10.1103/PhysRevLett.87.031801",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.87.031801"
 }

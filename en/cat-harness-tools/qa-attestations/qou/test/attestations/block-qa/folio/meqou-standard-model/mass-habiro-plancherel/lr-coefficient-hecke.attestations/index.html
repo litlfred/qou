@@ -936,6 +936,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The closing paragraph carries the corpus&#39;s named sweep-damage substitution, twice in two sentences: &#39;THE CANONICAL FORMALISM computes $c^\\lambda_{\\mu\\nu}$ by direct LR-tableau enumeration with Yamanouchi pruning. THE CANONICAL $A=2,3,4$ atomic decompositions rely on precomputed tables.&#39; A formalism does not enumerate tableaux — a script does — so the first sentence has lost the producer name it originally carried, and the second reads as &#39;canonical&#39; substituted over a word like &#39;current&#39;. The block&#39;s .ts declares no computation.script, so the reader has no way to recover what was named. Third sentence in the same paragraph is also agentless: &#39;The skew-SYT primitive $f^{\\lambda/\\mu}$ counts all standard Young tableaux of skew shape and WEIGHTS ALL CHAINS.&#39;&quot;,
       &quot;notes&quot;: &quot;proposed: name the producer explicitly (&#39;computations/… enumerates $c^\\lambda_{\\mu\\nu}$ by LR-tableau enumeration with Yamanouchi pruning&#39;) and restore the intended adjective in the second sentence. Flagged, not fixed: recovering the script name is not something I can do from this block, and guessing it would launder the defect.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2695e48a28a2&quot;,
+        &quot;ts&quot;: &quot;9d23034565d3&quot;,
+        &quot;lean&quot;: &quot;cfa93375064b&quot;,
+        &quot;lean_statement&quot;: &quot;b699781404a3&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;eefb735db0fb44b824a5a51dcbee46f7acb8b099&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: lr-coefficient-hecke.md:21 still retains the token-substitution sweep artefacts &#39;The canonical formalism computes c^lambda_{mu nu} by direct LR-tableau enumeration...&#39;, &#39;The canonical A=2,3,4 atomic decompositions...&#39;, and &#39;weights all chains.&#39;&quot;
     }
   ]
 }</pre></dd>

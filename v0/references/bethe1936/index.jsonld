@@ -21,8 +21,10 @@
     "Bacher, R. F."
   ],
   "dcterms:issued": "1936",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Reviews of Modern Physics",
   "bibo:volume": "8",
+  "bibo:issue": "2",
   "bibo:pages": "82",
   "bibo:doi": "10.1103/RevModPhys.8.82"
 }

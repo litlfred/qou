@@ -849,6 +849,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Three findings, two of them checkable errors. (1) PIN CURRENCY: the block prints \&quot;q_0 = 1.109978595554181... (muon pin, 16 dps)\&quot;. That is the OLD muon value - the current muon pin is 1.10997859555733471, and the two diverge at the 13th significant figure. The old value is arithmetically correct rather than corrupt, so this is a currency defect; and per the 2026-08-07 owner directive the default for compute is now the proton pin 1.1099785827513808. Separately, the AGENTS notation register forbids a specific numerical q_0 outside the introduction and Chapter 7, and this is a mass-theory remark. (2) NOT DIMENSIONLESS: \&quot;dimensionless ratios such as m_mu/m_e and m_n - m_p\&quot; - a mass difference is not a ratio and is not dimensionless; it is exactly the kind of quantity whose value depends on the anchor the sentence claims it is independent of. (3) \&quot;m_e is the most precisely measured particle mass in the Standard Model\&quot; is an unsourced superlative. VERIFIED CORRECT: m_e(natural) = Li_2(q^-2)/hbar_q^2 computes to 111.8955 at the proton pin and 111.8955 at the muon pin, matching the \&quot;approximately 112\&quot; recorded in observations/epistemic-status-of-calibrations.md; [N]_q as written is the standard quantum integer; the anchor values 0.511 MeV, 246 GeV and 1.22e19 GeV are right; and CAL-1 = m_e agrees with the AGENTS calibration doctrine.&quot;,
       &quot;notes&quot;: &quot;Reported, not edited. Route: re-pin the quoted q_0 to the proton value or drop the numeral entirely per the notation register; replace \&quot;m_n - m_p\&quot; with an actual dimensionless quantity (m_n/m_p) or move it to a separate clause about splittings; source or soften the precision claim. NOTE also: \&quot;m(K) = Vol(K) * rho_q with rho_q = 1/hbar_q^2\&quot; drops the per-block density rho(K) from the AGENTS canonical shape m(K) = m_e * Vol(K) * rho(K) / hbar_q^2 - possibly a different (Kashaev) convention, worth confirming against rem:kashaev-volume-density.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a25d52328c28&quot;,
+        &quot;ts&quot;: &quot;65b880487e90&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: two-tier-scaling-pq.md:48-56 still retains unsourced &#39;m_e is the most precisely measured particle mass in the Standard Model&#39; and misclassifies the dimensionful splitting &#39;m_n - m_p&#39; as an anchor-independent dimensionless ratio.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

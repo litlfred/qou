@@ -17,13 +17,17 @@
   ],
   "dcterms:title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
   "dcterms:creator": [
-    "Seng",
-    "Gorchtein",
-    "Patel",
-    "Ramsey-Musolf"
+    "Seng, Chien-Yeah",
+    "Gorchtein, Mikhail",
+    "Patel, Hiren H.",
+    "Ramsey-Musolf, Michael J."
   ],
   "dcterms:issued": "2018",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "121",
-  "bibo:pages": "241804"
+  "bibo:issue": "24",
+  "bibo:pages": "241804",
+  "bibo:doi": "10.1103/PhysRevLett.121.241804",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.121.241804"
 }

@@ -2158,6 +2158,20 @@
       &quot;reviewed_sha&quot;: &quot;3e1f7a5efbebdb61116ff7d6893e8feba6184b47&quot;,
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;computations/n_sym_numerical_anchor.py:116 sorts ansatz rows by float(kv[1] - N_sym_target)/float(N_sym_target) and :128 stores &#39;rel_err_pct&#39;: float(rel_err) * 100 into the witness; :203 &#39;candidate_a_rel_err_pct&#39;: float(rel_a) * 100 likewise. q0 itself is mpf (proton pin, Q_50_DIGIT_STR).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2bff1643953b&quot;,
+        &quot;ts&quot;: &quot;b5a6344ba19a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: computations/n_sym_numerical_anchor.py:147,159,213 sorts and records all candidate evaluations and errors natively in 200-dps mpmath with zero float64 defaults.&quot;
     }
   ],
   &quot;compute_no_mpf_to_float_cast&quot;: [
@@ -2229,6 +2243,20 @@
       &quot;reviewed_sha&quot;: &quot;3e1f7a5efbebdb61116ff7d6893e8feba6184b47&quot;,
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;computations/n_sym_numerical_anchor.py:128 and :203 cast mpf relative errors to float before writing them to the witness (not display-only).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2bff1643953b&quot;,
+        &quot;ts&quot;: &quot;b5a6344ba19a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: computations/n_sym_numerical_anchor.py eliminates all float() casts, formatting values and relative errors directly from 200-dps mpmath via mpmath.nstr(..., 25/30).&quot;
     }
   ],
   &quot;respects_archimedean_wall&quot;: [
@@ -2515,6 +2543,20 @@
       &quot;reviewed_sha&quot;: &quot;3e1f7a5efbebdb61116ff7d6893e8feba6184b47&quot;,
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;computations/n_sym_numerical_anchor.py: no &#39;# Ref: [key]&#39; line (grep 2026-11-21).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2bff1643953b&quot;,
+        &quot;ts&quot;: &quot;b5a6344ba19a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: computations/n_sym_numerical_anchor.py:68 carries explicit &#39;# Ref: [leitner2026] conj:g-action-on-aether (the anchor and why it is not a host trace)&#39;.&quot;
     }
   ],
   &quot;connected_to_ci_pipeline&quot;: [

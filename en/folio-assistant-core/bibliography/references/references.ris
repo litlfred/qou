@@ -32,11 +32,13 @@ TI  - Algebrization: A New Barrier in Complexity Theory
 T2  - ACM Transactions on Computation Theory
 PY  - 2009
 DA  - 2009
+PB  - Association for Computing Machinery (ACM)
 VL  - 1
 IS  - 1
 SP  - 2:1
 EP  - 2:54
 DO  - 10.1145/1490270.1490272
+UR  - https://doi.org/10.1145/1490270.1490272
 ER  - 
 
 TY  - JOUR
@@ -219,10 +221,13 @@ TI  - Observation of vortex lattices in Bose-Einstein condensates
 T2  - Science
 PY  - 2001
 DA  - 2001
+PB  - American Association for the Advancement of Science
 VL  - 292
+IS  - 5516
 SP  - 476
 EP  - 479
 DO  - 10.1126/science.1060182
+UR  - https://doi.org/10.1126/science.1060182
 ER  - 
 
 TY  - CPAPER
@@ -237,7 +242,7 @@ PB  - IEEE
 SP  - 415
 EP  - 425
 DO  - 10.1109/LICS.2004.1319636
-UR  - https://arxiv.org/abs/quant-ph/0402130
+UR  - https://doi.org/10.1109/LICS.2004.1319636
 ER  - 
 
 TY  - JOUR
@@ -587,12 +592,13 @@ TI  - Idempotents of Hecke algebras of type A
 T2  - Journal of Knot Theory and Its Ramifications
 PY  - 1998
 DA  - 1998
+PB  - World Scientific Pub Co Pte Lt
 VL  - 7
 IS  - 4
 SP  - 463
 EP  - 487
 DO  - 10.1142/S0218216598000243
-UR  - https://arxiv.org/abs/q-alg/9702017
+UR  - https://doi.org/10.1142/S0218216598000243
 ER  - 
 
 TY  - BOOK
@@ -835,10 +841,13 @@ TI  - A lemma on systems of knotted curves
 T2  - Proceedings of the National Academy of Sciences
 PY  - 1923
 DA  - 1923
+PB  - National Academy of Sciences
 VL  - 9
+IS  - 3
 SP  - 93
 EP  - 95
 DO  - 10.1073/pnas.9.3.93
+UR  - https://doi.org/10.1073/pnas.9.3.93
 ER  - 
 
 TY  - JOUR
@@ -863,9 +872,12 @@ TI  - On Types of Knotted Curves
 T2  - Annals of Mathematics (2)
 PY  - 1927
 DA  - 1927
+PB  - Annals of Mathematics
 VL  - 28
+IS  - 1/4
 SP  - 562
 EP  - 586
+DO  - 10.2307/1968399
 UR  - https://webhomes.maths.ed.ac.uk/~v1ranick/papers/alexbriggs.pdf
 ER  - 
 
@@ -894,7 +906,9 @@ TI  - Complementarity and nondegeneracy in semidefinite programming
 T2  - Mathematical Programming
 PY  - 1997
 DA  - 1997
+PB  - Springer
 VL  - 77
+IS  - 1
 SP  - 111
 EP  - 128
 DO  - 10.1007/BF02614432
@@ -1029,7 +1043,9 @@ TI  - Quantum-Spacetime Phenomenology
 T2  - Living Reviews in Relativity
 PY  - 2013
 DA  - 2013
+PB  - Springer
 VL  - 16
+IS  - 1
 SP  - 5
 DO  - 10.12942/lrr-2013-5
 ER  - 
@@ -1110,11 +1126,13 @@ TI  - Asymptotics of the quantum invariants for surgeries on the figure 8 knot
 T2  - Journal of Knot Theory and Its Ramifications
 PY  - 2006
 DA  - 2006
+PB  - World Scientific Pub Co Pte Lt
 VL  - 15
 IS  - 4
 SP  - 479
 EP  - 548
 DO  - 10.1142/S0218216506004555
+UR  - https://doi.org/10.1142/S0218216506004555
 ER  - 
 
 TY  - JOUR
@@ -1410,9 +1428,15 @@ AU  - Antusch, Stefan
 AU  - King, Stephen F.
 AU  - Spinrath, Martin
 TI  - GUT predictions for quark-lepton Yukawa coupling ratios with messenger masses from non-singlets
-PY  - 2013
-DA  - 2013
-UR  - https://arxiv.org/abs/1311.0877
+T2  - Physical Review D
+PY  - 2014
+DA  - 2014
+PB  - American Physical Society
+VL  - 89
+IS  - 5
+SP  - 055027
+DO  - 10.1103/PhysRevD.89.055027
+UR  - https://doi.org/10.1103/PhysRevD.89.055027
 ER  - 
 
 TY  - JOUR
@@ -1559,8 +1583,15 @@ AU  - Ariki, Susumu
 AU  - Terasoma, Tomohide
 AU  - Yamada, Hirofumi
 TI  - Schur–Weyl reciprocity for the Hecke algebra of $(\mathbb{Z}/r\mathbb{Z})\wr S_n$
-PY  - 1993
-DA  - 1993
+T2  - Journal of Algebra
+PY  - 1995
+DA  - 1995
+PB  - Elsevier
+VL  - 178
+IS  - 2
+SP  - 374
+EP  - 390
+DO  - 10.1006/jabr.1995.1354
 UR  - https://arxiv.org/abs/hep-th/9310078
 ER  - 
 
@@ -1601,9 +1632,12 @@ TI  - Singular support of coherent sheaves and the geometric Langlands conjectur
 T2  - Selecta Mathematica (N.S.)
 PY  - 2015
 DA  - 2015
+PB  - Springer
 VL  - 21
+IS  - 1
 SP  - 1
 EP  - 199
+DO  - 10.1007/s00029-014-0167-5
 UR  - https://arxiv.org/abs/1201.6343
 ER  - 
 
@@ -1670,6 +1704,7 @@ PB  - Birkhäuser Boston
 VL  - 82
 DO  - 10.1007/978-1-4612-5154-5
 SN  - 9781461295891
+UR  - https://doi.org/10.1007/978-1-4612-5154-5
 ER  - 
 
 TY  - BOOK
@@ -1793,11 +1828,13 @@ TI  - Modular forms in characteristic ℓ and special values of their L-function
 T2  - Duke Mathematical Journal
 PY  - 1986
 DA  - 1986
+PB  - Duke University Press
 VL  - 53
 IS  - 3
 SP  - 849
 EP  - 868
 DO  - 10.1215/S0012-7094-86-05346-9
+UR  - https://doi.org/10.1215/S0012-7094-86-05346-9
 ER  - 
 
 TY  - BOOK
@@ -2344,7 +2381,8 @@ DA  - 2007
 PB  - American Mathematical Society
 SP  - 7
 EP  - 30
-UR  - https://arxiv.org/abs/math/0511710
+DO  - 10.1090/conm/431/08264
+UR  - https://doi.org/10.1090/conm/431/08264
 ER  - 
 
 TY  - JOUR
@@ -2398,12 +2436,13 @@ TI  - A compositional framework for passive linear networks
 T2  - Theory and Applications of Categories
 PY  - 2018
 DA  - 2018
+PB  - Mount Allison University
 VL  - 33
 IS  - 38
 SP  - 1158
 EP  - 1222
 DO  - 10.70930/tac/zdyktmkc
-UR  - https://arxiv.org/abs/1504.05625
+UR  - https://doi.org/10.70930/tac/zdyktmkc
 ER  - 
 
 TY  - JOUR
@@ -2815,11 +2854,13 @@ TI  - Theory of Superconductivity
 T2  - Physical Review
 PY  - 1957
 DA  - 1957
+PB  - American Physical Society (APS)
 VL  - 108
 IS  - 5
 SP  - 1175
 EP  - 1204
 DO  - 10.1103/PhysRev.108.1175
+UR  - https://doi.org/10.1103/PhysRev.108.1175
 ER  - 
 
 TY  - JOUR
@@ -2918,12 +2959,13 @@ TI  - Spherical categories
 T2  - Advances in Mathematics
 PY  - 1999
 DA  - 1999
+PB  - Elsevier BV
 VL  - 143
 IS  - 2
 SP  - 357
 EP  - 375
 DO  - 10.1006/aima.1998.1800
-UR  - https://arxiv.org/abs/hep-th/9310164
+UR  - https://doi.org/10.1006/aima.1998.1800
 ER  - 
 
 TY  - JOUR
@@ -3138,10 +3180,12 @@ TI  - Chiral crossover in QCD at zero and non-zero chemical potentials
 T2  - Physics Letters B
 PY  - 2019
 DA  - 2019
+PB  - Elsevier
 VL  - 795
 SP  - 15
 EP  - 21
 DO  - 10.1016/j.physletb.2019.05.013
+UR  - https://doi.org/10.1016/j.physletb.2019.05.013
 ER  - 
 
 TY  - JOUR
@@ -3377,6 +3421,7 @@ PY  - 2020
 DA  - 2020
 PB  - Springer
 DO  - 10.1007/978-3-030-30294-8
+UR  - https://doi.org/10.1007/978-3-030-30294-8
 ER  - 
 
 TY  - JOUR
@@ -3425,6 +3470,23 @@ UR  - https://doi.org/10.1215/S0012-7094-90-06124-1
 ER  - 
 
 TY  - JOUR
+ID  - beiraodaveiga2002
+AU  - Beirão da Veiga, Hugo
+AU  - Berselli, Luigi C.
+TI  - On the regularizing effect of the vorticity direction in incompressible viscous flows
+T2  - Differential and Integral Equations
+PY  - 2002
+DA  - 2002
+PB  - Khayyam Publishing
+VL  - 15
+IS  - 3
+SP  - 345
+EP  - 356
+DO  - 10.57262/die/1356060864
+UR  - https://doi.org/10.57262/die/1356060864
+ER  - 
+
+TY  - JOUR
 ID  - bekenstein1973
 AU  - Bekenstein, J. D.
 TI  - Black holes and entropy
@@ -3445,11 +3507,13 @@ TI  - Universal Upper Bound on the Entropy-to-Energy Ratio for Bounded Systems
 T2  - Physical Review D
 PY  - 1981
 DA  - 1981
+PB  - American Physical Society (APS)
 VL  - 23
 IS  - 2
 SP  - 287
 EP  - 298
 DO  - 10.1103/PhysRevD.23.287
+UR  - https://doi.org/10.1103/PhysRevD.23.287
 ER  - 
 
 TY  - JOUR
@@ -3584,11 +3648,13 @@ TI  - The p-adic L-functions of evil Eisenstein series
 T2  - Compositio Mathematica
 PY  - 2015
 DA  - 2015
+PB  - Cambridge University Press
 VL  - 151
 IS  - 6
 SP  - 999
 EP  - 1040
-UR  - https://arxiv.org/abs/1208.4352
+DO  - 10.1112/S0010437X1400788X
+UR  - https://doi.org/10.1112/S0010437X1400788X
 ER  - 
 
 TY  - JOUR
@@ -3674,7 +3740,9 @@ TI  - Quantum character varieties and braided module categories
 T2  - Selecta Mathematica, New Series
 PY  - 2018
 DA  - 2018
+PB  - Springer
 VL  - 24
+IS  - 5
 SP  - 4711
 EP  - 4748
 DO  - 10.1007/s00029-018-0426-y
@@ -3778,11 +3846,13 @@ TI  - Logical Reversibility of Computation
 T2  - IBM Journal of Research and Development
 PY  - 1973
 DA  - 1973
+PB  - IBM
 VL  - 17
 IS  - 6
 SP  - 525
 EP  - 532
 DO  - 10.1147/rd.176.0525
+UR  - https://doi.org/10.1147/rd.176.0525
 ER  - 
 
 TY  - JOUR
@@ -3792,11 +3862,13 @@ TI  - An Appraisal of Valence-bond Structures and Hybridization in Compounds of 
 T2  - Chemical Reviews
 PY  - 1961
 DA  - 1961
+PB  - American Chemical Society (ACS)
 VL  - 61
 IS  - 3
 SP  - 275
 EP  - 311
 DO  - 10.1021/cr60211a005
+UR  - https://doi.org/10.1021/cr60211a005
 ER  - 
 
 TY  - JOUR
@@ -3949,11 +4021,13 @@ TI  - The diamond lemma for ring theory
 T2  - Advances in Mathematics
 PY  - 1978
 DA  - 1978
+PB  - Elsevier BV
 VL  - 29
 IS  - 2
 SP  - 178
 EP  - 218
 DO  - 10.1016/0001-8708(78)90010-5
+UR  - https://doi.org/10.1016/0001-8708(78)90010-5
 ER  - 
 
 TY  - JOUR
@@ -4131,7 +4205,9 @@ TI  - Nuclear Physics A. Stationary States of Nuclei
 T2  - Reviews of Modern Physics
 PY  - 1936
 DA  - 1936
+PB  - American Physical Society
 VL  - 8
+IS  - 2
 SP  - 82
 DO  - 10.1103/RevModPhys.8.82
 ER  - 
@@ -4143,11 +4219,13 @@ TI  - The Electromagnetic Shift of Energy Levels
 T2  - Physical Review
 PY  - 1947
 DA  - 1947
+PB  - American Physical Society (APS)
 VL  - 72
 IS  - 4
 SP  - 339
 EP  - 341
 DO  - 10.1103/PhysRev.72.339
+UR  - https://doi.org/10.1103/PhysRev.72.339
 ER  - 
 
 TY  - BOOK
@@ -4344,9 +4422,16 @@ TY  - JOUR
 ID  - biane2000
 AU  - Biane, Philippe
 TI  - Approximate factorization and concentration for characters of symmetric groups
-PY  - 2000
-DA  - 2000
-UR  - https://arxiv.org/abs/math/0006111
+T2  - International Mathematics Research Notices
+PY  - 2001
+DA  - 2001
+PB  - Oxford University Press
+VL  - 2001
+IS  - 4
+SP  - 179
+EP  - 192
+DO  - 10.1155/S1073792801000113
+UR  - https://doi.org/10.1155/S1073792801000113
 ER  - 
 
 TY  - JOUR
@@ -4356,12 +4441,13 @@ TI  - The representation category of the quantum group of a non-degenerate bilin
 T2  - Communications in Algebra
 PY  - 2003
 DA  - 2003
+PB  - Informa UK Limited
 VL  - 31
 IS  - 10
 SP  - 4831
 EP  - 4851
 DO  - 10.1081/AGB-120023135
-UR  - https://arxiv.org/abs/math/0111114
+UR  - https://doi.org/10.1081/AGB-120023135
 ER  - 
 
 TY  - JOUR
@@ -4460,6 +4546,7 @@ PY  - 1993
 DA  - 1993
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511608704
+UR  - https://doi.org/10.1017/CBO9780511608704
 ER  - 
 
 TY  - JOUR
@@ -4641,9 +4728,13 @@ TI  - Locally tame sets are tame
 T2  - Annals of Mathematics
 PY  - 1954
 DA  - 1954
+PB  - Annals of Mathematics
 VL  - 59
+IS  - 1
 SP  - 145
 EP  - 158
+DO  - 10.2307/1969836
+UR  - https://doi.org/10.2307/1969836
 ER  - 
 
 TY  - JOUR
@@ -4756,6 +4847,7 @@ PY  - 1974
 DA  - 1974
 PB  - Princeton University Press
 DO  - 10.1515/9781400881420
+UR  - https://doi.org/10.1515/9781400881420
 ER  - 
 
 TY  - JOUR
@@ -5514,6 +5606,12 @@ TI  - Weak Hopf Algebras I: Integral Theory and C*-structure
 T2  - Journal of Algebra
 PY  - 1999
 DA  - 1999
+PB  - Elsevier
+VL  - 221
+IS  - 2
+SP  - 385
+EP  - 438
+DO  - 10.1006/jabr.1999.7984
 UR  - https://arxiv.org/abs/math/9805116
 ER  - 
 
@@ -5526,11 +5624,13 @@ TI  - Possible Analogy between the Excitation Spectra of Nuclei and Those of the
 T2  - Physical Review
 PY  - 1958
 DA  - 1958
+PB  - American Physical Society
 VL  - 110
 IS  - 4
 SP  - 936
 EP  - 938
 DO  - 10.1103/PhysRev.110.936
+UR  - https://doi.org/10.1103/PhysRev.110.936
 ER  - 
 
 TY  - BOOK
@@ -5551,11 +5651,13 @@ TI  - The Mechanism of Nuclear Fission
 T2  - Physical Review
 PY  - 1939
 DA  - 1939
+PB  - American Physical Society
 VL  - 56
 IS  - 5
 SP  - 426
 EP  - 450
 DO  - 10.1103/PhysRev.56.426
+UR  - https://doi.org/10.1103/PhysRev.56.426
 ER  - 
 
 TY  - JOUR
@@ -5880,11 +5982,13 @@ TI  - Stable real cohomology of arithmetic groups
 T2  - Annales scientifiques de l'École Normale Supérieure
 PY  - 1974
 DA  - 1974
+PB  - Société Mathématique de France
 VL  - 7
 IS  - 2
 SP  - 235
 EP  - 272
 DO  - 10.24033/asens.1269
+UR  - https://doi.org/10.24033/asens.1269
 ER  - 
 
 TY  - JOUR
@@ -5996,12 +6100,13 @@ TI  - Ab initio calculation of the neutron-proton mass difference
 T2  - Science
 PY  - 2015
 DA  - 2015
+PB  - American Association for the Advancement of Science (AAAS)
 VL  - 347
 IS  - 6229
 SP  - 1452
 EP  - 1455
 DO  - 10.1126/science.1257050
-UR  - https://arxiv.org/abs/1406.4088
+UR  - https://doi.org/10.1126/science.1257050
 ER  - 
 
 TY  - JOUR
@@ -6114,12 +6219,13 @@ TI  - Metastability and low lying spectra in reversible Markov chains
 T2  - Communications in Mathematical Physics
 PY  - 2002
 DA  - 2002
+PB  - Springer Science and Business Media LLC
 VL  - 228
 IS  - 2
 SP  - 219
 EP  - 255
 DO  - 10.1007/s002200200609
-UR  - https://arxiv.org/abs/math/0007160
+UR  - https://doi.org/10.1007/s002200200609
 ER  - 
 
 TY  - JOUR
@@ -7343,11 +7449,13 @@ TI  - Role of quantum coherence in series resistors
 T2  - Physical Review B
 PY  - 1986
 DA  - 1986
+PB  - American Physical Society
 VL  - 33
 IS  - 5
 SP  - 3020
 EP  - 3026
 DO  - 10.1103/PhysRevB.33.3020
+UR  - https://doi.org/10.1103/PhysRevB.33.3020
 ER  - 
 
 TY  - JOUR
@@ -7677,8 +7785,16 @@ AU  - Carey, A. L.
 AU  - Rennie, A.
 AU  - Tong, K.
 TI  - Spectral flow invariants and twisted cyclic theory from the Haar state on $SU_q(2)$
-PY  - 2008
-DA  - 2008
+T2  - Journal of Geometry and Physics
+PY  - 2009
+DA  - 2009
+PB  - Elsevier
+VL  - 59
+IS  - 10
+SP  - 1431
+EP  - 1452
+DO  - 10.1016/j.geomphys.2009.07.005
+UR  - https://doi.org/10.1016/j.geomphys.2009.07.005
 ER  - 
 
 TY  - JOUR
@@ -7891,7 +8007,9 @@ TI  - Renormalization-prescription dependence of the quantum-chromodynamic coupl
 T2  - Physical Review D
 PY  - 1979
 DA  - 1979
+PB  - American Physical Society
 VL  - 20
+IS  - 6
 SP  - 1420
 DO  - 10.1103/PhysRevD.20.1420
 UR  - https://doi.org/10.1103/PhysRevD.20.1420
@@ -7930,9 +8048,15 @@ TY  - JOUR
 ID  - chae2013adss
 AU  - Chae, Dongho
 TI  - Remarks on the asymptotically discretely self-similar solutions of the Navier-Stokes and the Euler equations
-PY  - 2013
-DA  - 2013
-UR  - https://arxiv.org/abs/1306.0305
+T2  - Nonlinear Analysis
+PY  - 2015
+DA  - 2015
+PB  - Elsevier
+VL  - 125
+SP  - 251
+EP  - 259
+DO  - 10.1016/j.na.2015.05.026
+UR  - https://doi.org/10.1016/j.na.2015.05.026
 ER  - 
 
 TY  - JOUR
@@ -8044,12 +8168,13 @@ TI  - The spectral action principle
 T2  - Communications in Mathematical Physics
 PY  - 1997
 DA  - 1997
+PB  - Springer Science and Business Media LLC
 VL  - 186
 IS  - 3
 SP  - 731
 EP  - 750
 DO  - 10.1007/s002200050126
-UR  - https://arxiv.org/abs/hep-th/9606001
+UR  - https://doi.org/10.1007/s002200050126
 ER  - 
 
 TY  - JOUR
@@ -8278,7 +8403,7 @@ PY  - 1994
 DA  - 1994
 PB  - Cambridge University Press
 SN  - 978-0-521-55884-6
-UR  - https://doi.org/10.1017/CBO9780511622670
+UR  - https://www.cambridge.org/9780521558846
 ER  - 
 
 TY  - JOUR
@@ -8794,12 +8919,13 @@ TI  - Gelfand-Kirillov dimension of cosemisimple Hopf algebras
 T2  - Proceedings of the American Mathematical Society
 PY  - 2019
 DA  - 2019
+PB  - American Mathematical Society (AMS)
 VL  - 147
 IS  - 11
 SP  - 4665
 EP  - 4672
 DO  - 10.1090/proc/14616
-UR  - https://arxiv.org/abs/1807.01894
+UR  - https://doi.org/10.1090/proc/14616
 ER  - 
 
 TY  - BOOK
@@ -9233,6 +9359,7 @@ DA  - 2017
 PB  - Cambridge University Press
 DO  - 10.1017/9781316219317
 SN  - 978-1-107-10422-8
+UR  - https://doi.org/10.1017/9781316219317
 ER  - 
 
 TY  - JOUR
@@ -9567,6 +9694,23 @@ DA  - 2023
 UR  - https://arxiv.org/abs/2310.18423
 ER  - 
 
+TY  - JOUR
+ID  - constantin1993
+AU  - Constantin, Peter
+AU  - Fefferman, Charles
+TI  - Direction of vorticity and the problem of global regularity for the Navier-Stokes equations
+T2  - Indiana University Mathematics Journal
+PY  - 1993
+DA  - 1993
+PB  - Indiana University Mathematics Journal
+VL  - 42
+IS  - 3
+SP  - 775
+EP  - 789
+DO  - 10.1512/iumj.1993.42.42034
+UR  - https://doi.org/10.1512/iumj.1993.42.42034
+ER  - 
+
 TY  - CPAPER
 ID  - conti-traverso1991
 AU  - Conti, Pasqualina
@@ -9580,6 +9724,7 @@ VL  - 539
 SP  - 130
 EP  - 139
 DO  - 10.1007/3-540-54522-0_102
+UR  - https://doi.org/10.1007/3-540-54522-0_102
 ER  - 
 
 TY  - JOUR
@@ -9738,10 +9883,13 @@ TI  - A presentation for the image of Burau(4) tensor $Z_2$
 T2  - Inventiones Mathematicae
 PY  - 1997
 DA  - 1997
+PB  - Springer Science and Business Media LLC
 VL  - 127
+IS  - 3
 SP  - 535
 EP  - 570
 DO  - 10.1007/s002220050130
+UR  - https://doi.org/10.1007/s002220050130
 ER  - 
 
 TY  - JOUR
@@ -10428,6 +10576,16 @@ ID  - dang-purcell
 AU  - Dang, Vinh
 AU  - Purcell, Jessica S.
 TI  - Cusp shape and tunnel number
+T2  - Proceedings of the American Mathematical Society
+PY  - 2019
+DA  - 2019
+PB  - American Mathematical Society
+VL  - 147
+IS  - 3
+SP  - 1351
+EP  - 1366
+DO  - 10.1090/proc/14336
+UR  - https://doi.org/10.1090/proc/14336
 ER  - 
 
 TY  - JOUR
@@ -10492,9 +10650,13 @@ TI  - Algebraic Gamma monomials and double coverings of cyclotomic fields
 T2  - Transactions of the American Mathematical Society
 PY  - 2000
 DA  - 2000
+PB  - American Mathematical Society
 VL  - 352
+IS  - 8
 SP  - 3557
 EP  - 3594
+DO  - 10.1090/S0002-9947-00-02417-X
+UR  - https://doi.org/10.1090/S0002-9947-00-02417-X
 ER  - 
 
 TY  - JOUR
@@ -10565,11 +10727,14 @@ AU  - Davenport, Harold
 AU  - Hasse, Helmut
 TI  - Die Nullstellen der Kongruenzzetafunktionen in gewissen zyklischen Fällen
 T2  - Journal für die reine und angewandte Mathematik
-PY  - 1934
-DA  - 1934
+PY  - 1935
+DA  - 1935
+PB  - Walter de Gruyter
 VL  - 172
 SP  - 151
 EP  - 182
+DO  - 10.1515/crll.1935.172.151
+UR  - https://doi.org/10.1515/crll.1935.172.151
 ER  - 
 
 TY  - JOUR
@@ -11060,6 +11225,7 @@ VL  - 87
 SP  - 111
 EP  - 195
 DO  - 10.1007/978-0-8176-4575-5_3
+UR  - https://doi.org/10.1007/978-0-8176-4575-5_3
 ER  - 
 
 TY  - JOUR
@@ -11246,11 +11412,13 @@ TI  - Turaev–Viro invariants, colored Jones polynomials, and volume
 T2  - Quantum Topology
 PY  - 2018
 DA  - 2018
+PB  - European Mathematical Society
 VL  - 9
 IS  - 4
 SP  - 775
 EP  - 813
-UR  - https://arxiv.org/abs/1701.07818
+DO  - 10.4171/QT/120
+UR  - https://doi.org/10.4171/QT/120
 ER  - 
 
 TY  - JOUR
@@ -11565,10 +11733,13 @@ TI  - Exact results for perturbative Chern-Simons theory with complex gauge grou
 T2  - Communications in Number Theory and Physics
 PY  - 2009
 DA  - 2009
+PB  - International Press of Boston
 VL  - 3
+IS  - 2
 SP  - 363
 EP  - 443
-UR  - https://arxiv.org/abs/0903.2472
+DO  - 10.4310/CNTP.2009.v3.n2.a4
+UR  - https://doi.org/10.4310/CNTP.2009.v3.n2.a4
 ER  - 
 
 TY  - JOUR
@@ -11742,11 +11913,13 @@ TI  - Representations of Hecke Algebras of General Linear Groups
 T2  - Proceedings of the London Mathematical Society
 PY  - 1986
 DA  - 1986
+PB  - Wiley
 VL  - s3-52
 IS  - 1
 SP  - 20
 EP  - 52
 DO  - 10.1112/plms/s3-52.1.20
+UR  - https://doi.org/10.1112/plms/s3-52.1.20
 ER  - 
 
 TY  - JOUR
@@ -11838,9 +12011,12 @@ TI  - Number of fermion generations derived from anomaly cancellation
 T2  - Physical Review Letters
 PY  - 2001
 DA  - 2001
+PB  - American Physical Society
 VL  - 87
+IS  - 3
 SP  - 031801
-UR  - https://arxiv.org/abs/hep-ph/0102010
+DO  - 10.1103/PhysRevLett.87.031801
+UR  - https://doi.org/10.1103/PhysRevLett.87.031801
 ER  - 
 
 TY  - JOUR
@@ -11904,9 +12080,16 @@ ID  - dolega-sniady2018
 AU  - Dolega, Maciej
 AU  - Sniady, Piotr
 TI  - Gaussian fluctuations of Jack-deformed random Young diagrams
-PY  - 2018
-DA  - 2018
-UR  - https://arxiv.org/abs/1704.02352
+T2  - Probability Theory and Related Fields
+PY  - 2019
+DA  - 2019
+PB  - Springer
+VL  - 174
+IS  - 1-2
+SP  - 133
+EP  - 176
+DO  - 10.1007/s00440-018-0854-9
+UR  - https://doi.org/10.1007/s00440-018-0854-9
 ER  - 
 
 TY  - JOUR
@@ -12165,7 +12348,7 @@ PY  - 1984
 DA  - 1984
 PB  - Mathematical Association of America
 DO  - 10.5948/UPO9781614440222
-UR  - https://arxiv.org/abs/math/0001057
+UR  - https://doi.org/10.5948/UPO9781614440222
 ER  - 
 
 TY  - BOOK
@@ -12435,11 +12618,13 @@ TI  - Multilinear forms and graded algebras
 T2  - Journal of Algebra
 PY  - 2007
 DA  - 2007
+PB  - Elsevier
 VL  - 317
 IS  - 1
 SP  - 198
 EP  - 225
-UR  - https://arxiv.org/abs/math/0604279
+DO  - 10.1016/j.jalgebra.2007.02.007
+UR  - https://doi.org/10.1016/j.jalgebra.2007.02.007
 ER  - 
 
 TY  - JOUR
@@ -12464,6 +12649,7 @@ TI  - Exceptional quantum geometry and particle physics II
 T2  - Nuclear Physics B
 PY  - 2019
 DA  - 2019
+PB  - Elsevier
 VL  - 938
 SP  - 751
 EP  - 761
@@ -12822,6 +13008,23 @@ DA  - 2022
 UR  - https://arxiv.org/abs/2210.09583
 ER  - 
 
+TY  - JOUR
+ID  - ebin-marsden1970
+AU  - Ebin, David G.
+AU  - Marsden, Jerrold E.
+TI  - Groups of Diffeomorphisms and the Motion of an Incompressible Fluid
+T2  - Annals of Mathematics
+PY  - 1970
+DA  - 1970
+PB  - Annals of Mathematics
+VL  - 92
+IS  - 1
+SP  - 102
+EP  - 163
+DO  - 10.2307/1970699
+UR  - https://doi.org/10.2307/1970699
+ER  - 
+
 TY  - BOOK
 ID  - ecalle1981
 AU  - Écalle, Jean
@@ -12897,11 +13100,13 @@ TI  - Bring's curve
 T2  - Journal of the London Mathematical Society
 PY  - 1978
 DA  - 1978
+PB  - Wiley
 VL  - s2-18
 IS  - 3
 SP  - 539
 EP  - 545
 DO  - 10.1112/jlms/s2-18.3.539
+UR  - https://doi.org/10.1112/jlms/s2-18.3.539
 ER  - 
 
 TY  - JOUR
@@ -13334,11 +13539,13 @@ TI  - Collective motion in the nuclear shell model. I. Classification schemes fo
 T2  - Proceedings of the Royal Society of London A
 PY  - 1958
 DA  - 1958
+PB  - The Royal Society
 VL  - 245
 IS  - 1240
 SP  - 128
 EP  - 145
 DO  - 10.1098/rspa.1958.0072
+UR  - https://doi.org/10.1098/rspa.1958.0072
 ER  - 
 
 TY  - JOUR
@@ -13354,6 +13561,23 @@ SP  - 141
 EP  - 162
 DO  - 10.1016/0550-3213(79)90297-9
 UR  - https://doi.org/10.1016/0550-3213(79)90297-9
+ER  - 
+
+TY  - JOUR
+ID  - enciso2017
+AU  - Enciso, Alberto
+AU  - Lucà, Renato
+AU  - Peralta-Salas, Daniel
+TI  - Vortex reconnection in the three dimensional Navier–Stokes equations
+T2  - Advances in Mathematics
+PY  - 2017
+DA  - 2017
+PB  - Elsevier
+VL  - 309
+SP  - 452
+EP  - 486
+DO  - 10.1016/j.aim.2017.01.025
+UR  - https://arxiv.org/abs/1606.06176
 ER  - 
 
 TY  - JOUR
@@ -13525,17 +13749,6 @@ UR  - https://arxiv.org/abs/q-alg/9506005
 ER  - 
 
 TY  - JOUR
-ID  - etingof-nikshych-ostrik2002
-AU  - Etingof, Pavel
-AU  - Nikshych, Dmitri
-AU  - Ostrik, Viktor
-TI  - On fusion categories
-PY  - 2002
-DA  - 2002
-UR  - https://arxiv.org/abs/math/0203060
-ER  - 
-
-TY  - JOUR
 ID  - etingof-moura2002
 AU  - Etingof, Pavel
 AU  - Moura, Adriano
@@ -13569,6 +13782,24 @@ SP  - 103
 EP  - 114
 DO  - 10.4310/MRL.2004.v11.n1.a10
 UR  - https://arxiv.org/abs/math/0302130
+ER  - 
+
+TY  - JOUR
+ID  - etingof-nikshych-ostrik2002
+AU  - Etingof, Pavel
+AU  - Nikshych, Dmitri
+AU  - Ostrik, Viktor
+TI  - On fusion categories
+T2  - Annals of Mathematics
+PY  - 2005
+DA  - 2005
+PB  - Annals of Mathematics
+VL  - 162
+IS  - 2
+SP  - 581
+EP  - 642
+DO  - 10.4007/annals.2005.162.581
+UR  - https://arxiv.org/abs/math/0203060
 ER  - 
 
 TY  - JOUR
@@ -13996,6 +14227,7 @@ DA  - 1992
 PB  - Springer
 DO  - 10.1007/978-1-4612-2034-3
 SN  - 9780387977034
+UR  - https://doi.org/10.1007/978-1-4612-2034-3
 ER  - 
 
 TY  - JOUR
@@ -14406,11 +14638,13 @@ TI  - Space-Time Approach to Non-Relativistic Quantum Mechanics
 T2  - Reviews of Modern Physics
 PY  - 1948
 DA  - 1948
+PB  - American Physical Society
 VL  - 20
 IS  - 2
 SP  - 367
 EP  - 387
 DO  - 10.1103/RevModPhys.20.367
+UR  - https://doi.org/10.1103/RevModPhys.20.367
 ER  - 
 
 TY  - JOUR
@@ -15344,9 +15578,16 @@ AU  - Koroteev, Peter
 AU  - Sage, Daniel S.
 AU  - Zeitlin, Anton M.
 TI  - q-Opers, QQ-Systems, and Bethe Ansatz
-PY  - 2020
-DA  - 2020
-UR  - https://arxiv.org/abs/2002.07344
+T2  - Journal of the European Mathematical Society
+PY  - 2023
+DA  - 2023
+PB  - European Mathematical Society
+VL  - 26
+IS  - 1
+SP  - 355
+EP  - 405
+DO  - 10.4171/JEMS/1268
+UR  - https://doi.org/10.4171/JEMS/1268
 ER  - 
 
 TY  - JOUR
@@ -15810,7 +16051,9 @@ TI  - Young Tableaux: With Applications to Representation Theory and Geometry
 PY  - 1997
 DA  - 1997
 PB  - Cambridge University Press
+DO  - 10.1017/CBO9780511626241
 SN  - 978-0-521-56724-4
+UR  - https://doi.org/10.1017/CBO9780511626241
 ER  - 
 
 TY  - CPAPER
@@ -15871,7 +16114,10 @@ TI  - Charge quantization from a number operator
 T2  - Physics Letters B
 PY  - 2015
 DA  - 2015
+PB  - Elsevier
 VL  - 742
+SP  - 195
+EP  - 199
 DO  - 10.1016/j.physletb.2015.01.023
 UR  - https://doi.org/10.1016/j.physletb.2015.01.023
 ER  - 
@@ -16105,6 +16351,7 @@ TI  - Wall-crossing, Hitchin systems, and the WKB approximation
 T2  - Advances in Mathematics
 PY  - 2013
 DA  - 2013
+PB  - Elsevier
 VL  - 234
 SP  - 239
 EP  - 403
@@ -16344,11 +16591,13 @@ TI  - Complex symmetric operators and applications
 T2  - Transactions of the American Mathematical Society
 PY  - 2005
 DA  - 2005
+PB  - American Mathematical Society
 VL  - 358
 IS  - 3
 SP  - 1285
 EP  - 1315
 DO  - 10.1090/s0002-9947-05-03742-6
+UR  - https://doi.org/10.1090/s0002-9947-05-03742-6
 ER  - 
 
 TY  - JOUR
@@ -16360,7 +16609,9 @@ TI  - Can the QCD running coupling have a causal analyticity structure?
 T2  - Journal of High Energy Physics
 PY  - 1998
 DA  - 1998
+PB  - IOP Publishing
 VL  - 1998
+IS  - 07
 SP  - 007
 DO  - 10.1088/1126-6708/1998/07/007
 UR  - https://doi.org/10.1088/1126-6708/1998/07/007
@@ -17223,18 +17474,6 @@ DO  - 10.1112/S0010437X08003795
 ER  - 
 
 TY  - JOUR
-ID  - geer-patureau-mirand-virelizier2011
-AU  - Geer, Nathan
-AU  - Patureau-Mirand, Bertrand
-AU  - Virelizier, Alexis
-TI  - Traces on ideals in pivotal categories
-T2  - arXiv
-PY  - 2011
-DA  - 2011
-UR  - https://arxiv.org/abs/1103.1660
-ER  - 
-
-TY  - JOUR
 ID  - geer-patureau-mirand-turaev-2013
 AU  - Geer, Nathan
 AU  - Patureau-Mirand, Bertrand
@@ -17243,6 +17482,24 @@ TI  - Modified quantum dimensions and re-normalized link invariants
 PY  - 2013
 DA  - 2013
 UR  - https://arxiv.org/abs/0711.4229
+ER  - 
+
+TY  - JOUR
+ID  - geer-patureau-mirand-virelizier2011
+AU  - Geer, Nathan
+AU  - Patureau-Mirand, Bertrand
+AU  - Virelizier, Alexis
+TI  - Traces on ideals in pivotal categories
+T2  - Quantum Topology
+PY  - 2013
+DA  - 2013
+PB  - European Mathematical Society
+VL  - 4
+IS  - 1
+SP  - 91
+EP  - 124
+DO  - 10.4171/QT/36
+UR  - https://arxiv.org/abs/1103.1660
 ER  - 
 
 TY  - BOOK
@@ -17369,11 +17626,13 @@ TI  - Uniqueness of quark and lepton representations in the standard model from 
 T2  - Physical Review D
 PY  - 1989
 DA  - 1989
+PB  - American Physical Society
 VL  - 39
 IS  - 2
 SP  - 693
 EP  - 696
 DO  - 10.1103/PhysRevD.39.693
+UR  - https://doi.org/10.1103/PhysRevD.39.693
 ER  - 
 
 TY  - JOUR
@@ -17431,7 +17690,9 @@ TI  - Unity of all elementary particle forces
 T2  - Physical Review Letters
 PY  - 1974
 DA  - 1974
+PB  - American Physical Society
 VL  - 32
+IS  - 8
 SP  - 438
 EP  - 441
 DO  - 10.1103/PhysRevLett.32.438
@@ -17577,9 +17838,11 @@ TI  - Quantum mechanics and the covariance of physical laws in quantum reference
 T2  - Nature Communications
 PY  - 2019
 DA  - 2019
+PB  - Springer Nature
 VL  - 10
 SP  - 494
 DO  - 10.1038/s41467-018-08155-0
+UR  - https://doi.org/10.1038/s41467-018-08155-0
 ER  - 
 
 TY  - JOUR
@@ -17599,9 +17862,11 @@ TI  - QUANTUM ESPRESSO: a modular and open-source software project for quantum s
 T2  - Journal of Physics: Condensed Matter
 PY  - 2009
 DA  - 2009
+PB  - IOP Publishing
 VL  - 21
 SP  - 395502
 DO  - 10.1088/0953-8984/21/39/395502
+UR  - https://doi.org/10.1088/0953-8984/21/39/395502
 ER  - 
 
 TY  - JOUR
@@ -17770,8 +18035,14 @@ TY  - JOUR
 ID  - giustino2017
 AU  - Giustino, Feliciano
 TI  - Electron-phonon interactions from first principles
+T2  - Reviews of Modern Physics
 PY  - 2017
 DA  - 2017
+PB  - American Physical Society
+VL  - 89
+IS  - 1
+SP  - 015003
+DO  - 10.1103/RevModPhys.89.015003
 UR  - https://arxiv.org/abs/1603.06965
 ER  - 
 
@@ -18107,6 +18378,7 @@ DA  - 1986
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511629143
 SN  - 978-0521312059
+UR  - https://doi.org/10.1017/CBO9780511629143
 ER  - 
 
 TY  - JOUR
@@ -18773,7 +19045,13 @@ TI  - Measures of simultaneous approximation for quasi-periods of abelian variet
 T2  - Journal of Number Theory
 PY  - 2002
 DA  - 2002
+PB  - Elsevier
 VL  - 94
+IS  - 1
+SP  - 136
+EP  - 176
+DO  - 10.1006/jnth.2001.2733
+UR  - https://doi.org/10.1006/jnth.2001.2733
 ER  - 
 
 TY  - JOUR
@@ -18830,10 +19108,11 @@ TI  - Volume and bounded cohomology
 T2  - Publications mathématiques de l'IHÉS
 PY  - 1982
 DA  - 1982
+PB  - Institut des Hautes Études Scientifiques
 VL  - 56
 SP  - 5
 EP  - 99
-DO  - 10.1007/BF02698693
+DO  - 10.5802/pmihes.3
 UR  - https://www.numdam.org/item/PMIHES_1982__56__5_0/
 ER  - 
 
@@ -18845,10 +19124,13 @@ TI  - Gauss sums and the $p$-adic $\Gamma$-function
 T2  - Annals of Mathematics (2)
 PY  - 1979
 DA  - 1979
+PB  - Annals of Mathematics
 VL  - 109
 IS  - 3
 SP  - 569
 EP  - 581
+DO  - 10.2307/1971226
+UR  - https://doi.org/10.2307/1971226
 ER  - 
 
 TY  - JOUR
@@ -19875,8 +20157,14 @@ AU  - Hammer, H.-W.
 AU  - König, Sebastian
 AU  - van Kolck, U.
 TI  - Nuclear effective field theory: status and perspectives
-PY  - 2019
-DA  - 2019
+T2  - Reviews of Modern Physics
+PY  - 2020
+DA  - 2020
+PB  - American Physical Society
+VL  - 92
+IS  - 2
+SP  - 025004
+DO  - 10.1103/RevModPhys.92.025004
 UR  - https://arxiv.org/abs/1906.12122
 ER  - 
 
@@ -19959,10 +20247,12 @@ TI  - Superallowed $0^+ \to 0^+$ nuclear beta decays: 2020 critical survey, with
 T2  - Physical Review C
 PY  - 2020
 DA  - 2020
+PB  - American Physical Society (APS)
 VL  - 102
 IS  - 4
 SP  - 045501
 DO  - 10.1103/PhysRevC.102.045501
+UR  - https://doi.org/10.1103/PhysRevC.102.045501
 ER  - 
 
 TY  - JOUR
@@ -20298,10 +20588,16 @@ ID  - heckenberger-schmudgen1997
 AU  - Heckenberger, István
 AU  - Schmüdgen, Konrad
 TI  - Levi-Civita connections on the quantum groups $SL_q(N)$, $O_q(N)$ and $Sp_q(N)$
-T2  - Comm. Math. Phys.
+T2  - Communications in Mathematical Physics
 PY  - 1997
 DA  - 1997
-UR  - https://arxiv.org/abs/q-alg/9512001
+PB  - Springer
+VL  - 185
+IS  - 1
+SP  - 177
+EP  - 196
+DO  - 10.1007/s002200050086
+UR  - https://doi.org/10.1007/s002200050086
 ER  - 
 
 TY  - JOUR
@@ -20309,9 +20605,14 @@ ID  - heckenberger-schmudgen1998
 AU  - Heckenberger, István
 AU  - Schmüdgen, Konrad
 TI  - Classification of bicovariant differential calculi on the quantum groups $SL_q(n+1)$ and $Sp_q(2n)$
-T2  - J. Reine Angew. Math.
+T2  - Journal für die reine und angewandte Mathematik
 PY  - 1998
 DA  - 1998
+PB  - Walter de Gruyter
+VL  - 502
+SP  - 141
+EP  - 162
+DO  - 10.1515/crll.1998.084
 UR  - https://arxiv.org/abs/q-alg/9707032
 ER  - 
 
@@ -20392,9 +20693,15 @@ AU  - Mondragón, M.
 AU  - Tracas, N.
 AU  - Zoupanos, G.
 TI  - Reduction of Couplings and its application in Particle Physics
+T2  - Physics Reports
 PY  - 2019
 DA  - 2019
-UR  - https://arxiv.org/abs/1904.00410
+PB  - Elsevier
+VL  - 814
+SP  - 1
+EP  - 43
+DO  - 10.1016/j.physrep.2019.04.002
+UR  - https://doi.org/10.1016/j.physrep.2019.04.002
 ER  - 
 
 TY  - BOOK
@@ -20859,7 +21166,9 @@ TI  - Differential forms on regular affine algebras
 T2  - Transactions of the American Mathematical Society
 PY  - 1962
 DA  - 1962
+PB  - American Mathematical Society
 VL  - 102
+IS  - 3
 SP  - 383
 EP  - 408
 DO  - 10.1090/S0002-9947-1962-0142598-8
@@ -21194,10 +21503,13 @@ TI  - The Arf invariant of a totally proper link
 T2  - Topology and its Applications
 PY  - 1984
 DA  - 1984
+PB  - Elsevier
 VL  - 18
 IS  - 2-3
 SP  - 163
 EP  - 177
+DO  - 10.1016/0166-8641(84)90008-7
+UR  - https://doi.org/10.1016/0166-8641(84)90008-7
 ER  - 
 
 TY  - JOUR
@@ -21231,7 +21543,9 @@ TI  - Precise values of running quark and lepton masses in the standard model
 T2  - Physical Review D
 PY  - 2021
 DA  - 2021
+PB  - American Physical Society
 VL  - 103
+IS  - 1
 SP  - 016010
 DO  - 10.1103/PhysRevD.103.016010
 UR  - https://doi.org/10.1103/PhysRevD.103.016010
@@ -21350,6 +21664,7 @@ PY  - 1990
 DA  - 1990
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511623646
+UR  - https://doi.org/10.1017/CBO9780511623646
 ER  - 
 
 TY  - JOUR
@@ -21401,6 +21716,7 @@ DA  - 2005
 PB  - Springer
 DO  - 10.1007/b137952
 SN  - 978-3-540-21290-4
+UR  - https://doi.org/10.1007/b137952
 ER  - 
 
 TY  - BOOK
@@ -21523,6 +21839,7 @@ TI  - The Systematic Structure-Change into the Molecule-like Structures in the S
 T2  - Progress of Theoretical Physics Supplement
 PY  - 1968
 DA  - 1968
+PB  - Oxford University Press
 VL  - E68
 SP  - 464
 EP  - 475
@@ -21784,6 +22101,7 @@ TI  - Evaluation modules for the $q$-tetrahedron algebra
 T2  - Linear Algebra and its Applications
 PY  - 2014
 DA  - 2014
+PB  - Elsevier
 VL  - 451
 SP  - 107
 EP  - 168
@@ -21969,11 +22287,13 @@ TI  - On the computational complexity of the Jones and Tutte polynomials
 T2  - Mathematical Proceedings of the Cambridge Philosophical Society
 PY  - 1990
 DA  - 1990
+PB  - Cambridge University Press (CUP)
 VL  - 108
 IS  - 1
 SP  - 35
 EP  - 53
 DO  - 10.1017/S0305004100068936
+UR  - https://doi.org/10.1017/S0305004100068936
 ER  - 
 
 TY  - CHAP
@@ -22036,9 +22356,11 @@ TI  - Improved Bhabha cross section at LEP and the number of light neutrino spec
 T2  - Physics Letters B
 PY  - 2020
 DA  - 2020
+PB  - Elsevier BV
 VL  - 803
 SP  - 135319
 DO  - 10.1016/j.physletb.2020.135319
+UR  - https://doi.org/10.1016/j.physletb.2020.135319
 ER  - 
 
 TY  - JOUR
@@ -22283,11 +22605,13 @@ TI  - A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation
 T2  - Letters in Mathematical Physics
 PY  - 1986
 DA  - 1986
+PB  - Springer Science and Business Media LLC
 VL  - 11
 IS  - 3
 SP  - 247
 EP  - 252
 DO  - 10.1007/BF00400222
+UR  - https://doi.org/10.1007/BF00400222
 ER  - 
 
 TY  - JOUR
@@ -22456,11 +22780,13 @@ TI  - A polynomial invariant for knots via von Neumann algebras
 T2  - Bulletin of the American Mathematical Society
 PY  - 1985
 DA  - 1985
+PB  - American Mathematical Society (AMS)
 VL  - 12
 IS  - 1
 SP  - 103
 EP  - 111
 DO  - 10.1090/S0273-0979-1985-15304-2
+UR  - https://doi.org/10.1090/S0273-0979-1985-15304-2
 ER  - 
 
 TY  - JOUR
@@ -22470,11 +22796,13 @@ TI  - Hecke algebra representations of braid groups and link polynomials
 T2  - Annals of Mathematics
 PY  - 1987
 DA  - 1987
+PB  - JSTOR
 VL  - 126
 IS  - 2
 SP  - 335
 EP  - 388
 DO  - 10.2307/1971403
+UR  - https://doi.org/10.2307/1971403
 ER  - 
 
 TY  - JOUR
@@ -22732,8 +23060,12 @@ ID  - kalfagianni-tran2015
 AU  - Kalfagianni, Efstratia
 AU  - Tran, Anh T.
 TI  - Knot Cabling and the Degree of the Colored Jones Polynomial
+T2  - New York Journal of Mathematics
 PY  - 2015
 DA  - 2015
+VL  - 21
+SP  - 905
+EP  - 941
 UR  - https://arxiv.org/abs/1501.01574
 ER  - 
 
@@ -23097,11 +23429,13 @@ TI  - The hyperbolic volume of knots from the quantum dilogarithm
 T2  - Letters in Mathematical Physics
 PY  - 1997
 DA  - 1997
+PB  - Springer Science and Business Media LLC
 VL  - 39
 IS  - 3
 SP  - 269
 EP  - 275
 DO  - 10.1023/A:1007364912784
+UR  - https://doi.org/10.1023/A:1007364912784
 ER  - 
 
 TY  - JOUR
@@ -23222,6 +23556,7 @@ PY  - 1995
 DA  - 1995
 PB  - Springer
 DO  - 10.1007/978-1-4612-0783-2
+UR  - https://doi.org/10.1007/978-1-4612-0783-2
 ER  - 
 
 TY  - BOOK
@@ -23234,6 +23569,7 @@ DA  - 2008
 PB  - Springer
 DO  - 10.1007/978-0-387-68548-9
 SN  - 9780387338415
+UR  - https://doi.org/10.1007/978-0-387-68548-9
 ER  - 
 
 TY  - JOUR
@@ -23541,9 +23877,12 @@ TI  - Reconstructing monoidal categories
 T2  - Advances in Soviet Mathematics
 PY  - 1993
 DA  - 1993
+PB  - American Mathematical Society
 VL  - 16
 SP  - 111
 EP  - 136
+DO  - 10.1090/advsov/016.2/03
+UR  - https://doi.org/10.1090/advsov/016.2/03
 ER  - 
 
 TY  - JOUR
@@ -23554,6 +23893,7 @@ TI  - Tensor structures arising from affine Lie algebras. I
 T2  - Journal of the American Mathematical Society
 PY  - 1993
 DA  - 1993
+PB  - American Mathematical Society
 VL  - 6
 IS  - 4
 SP  - 905
@@ -24188,6 +24528,7 @@ TI  - Dilogarithm identities
 T2  - Progress of Theoretical Physics Supplement
 PY  - 1995
 DA  - 1995
+PB  - Oxford University Press
 VL  - 118
 SP  - 61
 EP  - 142
@@ -25240,9 +25581,12 @@ TI  - The universal ordinary distribution
 T2  - Bulletin de la Société Mathématique de France
 PY  - 1979
 DA  - 1979
+PB  - Société Mathématique de France
 VL  - 107
 SP  - 179
 EP  - 202
+DO  - 10.24033/bsmf.1891
+UR  - https://doi.org/10.24033/bsmf.1891
 ER  - 
 
 TY  - JOUR
@@ -27262,11 +27606,13 @@ TI  - Collective motion in many-particle systems
 T2  - Annals of Physics
 PY  - 1960
 DA  - 1960
+PB  - Elsevier
 VL  - 9
 IS  - 2
 SP  - 272
 EP  - 291
 DO  - 10.1016/0003-4916(60)90032-4
+UR  - https://doi.org/10.1016/0003-4916(60)90032-4
 ER  - 
 
 TY  - JOUR
@@ -28207,9 +28553,13 @@ TI  - Final results of magnetic monopole searches with the MACRO experiment
 T2  - European Physical Journal C
 PY  - 2002
 DA  - 2002
+PB  - Springer
 VL  - 25
+IS  - 4
 SP  - 511
 EP  - 522
+DO  - 10.1140/epjc/s2002-01046-9
+UR  - https://doi.org/10.1140/epjc/s2002-01046-9
 ER  - 
 
 TY  - JOUR
@@ -28286,8 +28636,13 @@ TI  - On a theorem of V. I. Arnol'd
 T2  - Communications on Pure and Applied Mathematics
 PY  - 1969
 DA  - 1969
+PB  - Wiley
 VL  - 22
+IS  - 5
+SP  - 683
+EP  - 692
 DO  - 10.1002/cpa.3160220508
+UR  - https://doi.org/10.1002/cpa.3160220508
 ER  - 
 
 TY  - JOUR
@@ -28407,7 +28762,9 @@ TI  - Noncommutative model with spontaneous time generation and Planckian bound
 T2  - Journal of Mathematical Physics
 PY  - 2005
 DA  - 2005
+PB  - AIP Publishing
 VL  - 46
+IS  - 10
 SP  - 103520
 DO  - 10.1063/1.2084748
 UR  - https://arxiv.org/abs/hep-th/0507271
@@ -28435,6 +28792,11 @@ TI  - Almost commutative Riemannian geometry: wave operators
 T2  - Communications in Mathematical Physics
 PY  - 2012
 DA  - 2012
+PB  - Springer
+VL  - 310
+IS  - 3
+SP  - 569
+EP  - 609
 DO  - 10.1007/s00220-012-1416-0
 UR  - https://arxiv.org/abs/1009.2201
 ER  - 
@@ -29815,11 +30177,13 @@ TI  - Hyperbolic geometry: The first 150 years
 T2  - Bulletin of the American Mathematical Society
 PY  - 1982
 DA  - 1982
+PB  - American Mathematical Society
 VL  - 6
 IS  - 1
 SP  - 9
 EP  - 24
 DO  - 10.1090/S0273-0979-1982-14958-8
+UR  - https://doi.org/10.1090/S0273-0979-1982-14958-8
 ER  - 
 
 TY  - JOUR
@@ -29831,11 +30195,13 @@ TI  - Comment on anomaly cancellation in the standard model
 T2  - Physical Review D
 PY  - 1990
 DA  - 1990
+PB  - American Physical Society
 VL  - 41
 IS  - 2
 SP  - 715
 EP  - 716
 DO  - 10.1103/PhysRevD.41.715
+UR  - https://doi.org/10.1103/PhysRevD.41.715
 ER  - 
 
 TY  - JOUR
@@ -30485,11 +30851,13 @@ TI  - Seifert circles and knot polynomials
 T2  - Mathematical Proceedings of the Cambridge Philosophical Society
 PY  - 1986
 DA  - 1986
+PB  - Cambridge University Press
 VL  - 99
 IS  - 1
 SP  - 107
 EP  - 109
 DO  - 10.1017/S0305004100063982
+UR  - https://doi.org/10.1017/S0305004100063982
 ER  - 
 
 TY  - JOUR
@@ -30594,6 +30962,7 @@ TI  - Quasi-conformal mappings in n-space and the rigidity of hyperbolic space f
 T2  - Publications mathématiques de l'IHÉS
 PY  - 1968
 DA  - 1968
+PB  - Institut des Hautes Études Scientifiques
 VL  - 34
 SP  - 53
 EP  - 104
@@ -30638,10 +31007,13 @@ TI  - From subfactors to categories and topology I. Frobenius algebras in and Mo
 T2  - Journal of Pure and Applied Algebra
 PY  - 2003
 DA  - 2003
+PB  - Elsevier
 VL  - 180
+IS  - 1-2
 SP  - 81
 EP  - 157
-UR  - https://arxiv.org/abs/math/0111204
+DO  - 10.1016/S0022-4049(02)00247-5
+UR  - https://doi.org/10.1016/S0022-4049(02)00247-5
 ER  - 
 
 TY  - JOUR
@@ -30802,10 +31174,13 @@ TI  - A recursive calculation of the Arf invariant of a link
 T2  - Journal of the Mathematical Society of Japan
 PY  - 1986
 DA  - 1986
+PB  - Mathematical Society of Japan
 VL  - 38
 IS  - 2
 SP  - 335
 EP  - 338
+DO  - 10.2969/jmsj/03820335
+UR  - https://doi.org/10.2969/jmsj/03820335
 ER  - 
 
 TY  - JOUR
@@ -31413,9 +31788,12 @@ TI  - A q-deformed Aufbau Prinzip
 T2  - Journal of Physics A: Mathematical and General
 PY  - 1992
 DA  - 1992
+PB  - IOP Publishing
 VL  - 25
+IS  - 4
 SP  - L157
 EP  - L160
+DO  - 10.1088/0305-4470/25/4/002
 UR  - https://arxiv.org/abs/quant-ph/0409177
 ER  - 
 
@@ -31431,7 +31809,16 @@ ER  -
 TY  - JOUR
 ID  - nekrasov2002
 AU  - Nekrasov, Nikita A.
-TI  - SEIBERG-WITTEN PREPOTENTIAL FROM INSTANTON COUNTING
+TI  - Seiberg–Witten prepotential from instanton counting
+T2  - Advances in Theoretical and Mathematical Physics
+PY  - 2003
+DA  - 2003
+PB  - International Press of Boston
+VL  - 7
+IS  - 5
+SP  - 831
+EP  - 864
+DO  - 10.4310/ATMP.2003.v7.n5.a4
 UR  - https://arxiv.org/abs/hep-th/0206161
 ER  - 
 
@@ -31470,9 +31857,15 @@ ID  - neshveyev-tuset2010-autoequivalences
 AU  - Neshveyev, Sergey
 AU  - Tuset, Lars
 TI  - Autoequivalences of the tensor category of $U_q\mathfrak{g}$-modules
-T2  - arXiv
-PY  - 2010
-DA  - 2010
+T2  - International Mathematics Research Notices
+PY  - 2012
+DA  - 2012
+PB  - Oxford University Press
+VL  - 2012
+IS  - 15
+SP  - 3498
+EP  - 3508
+DO  - 10.1093/imrn/rnr151
 UR  - https://arxiv.org/abs/1012.4700
 ER  - 
 
@@ -31649,12 +32042,13 @@ TI  - Geometric connections and geometric Dirac operators on contact manifolds
 T2  - Differential Geometry and its Applications
 PY  - 2005
 DA  - 2005
+PB  - Elsevier
 VL  - 22
 IS  - 3
 SP  - 355
 EP  - 378
-DO  - 10.1016/j.difgeo.2005.01.004
-UR  - https://arxiv.org/abs/math/0101155
+DO  - 10.1016/j.difgeo.2005.03.008
+UR  - https://doi.org/10.1016/j.difgeo.2005.03.008
 ER  - 
 
 TY  - JOUR
@@ -31956,10 +32350,13 @@ TI  - Coulomb energies
 T2  - Annual Review of Nuclear Science
 PY  - 1969
 DA  - 1969
+PB  - Annual Reviews
 VL  - 19
+IS  - 1
 SP  - 471
 EP  - 526
 DO  - 10.1146/annurev.ns.19.120169.002351
+UR  - https://doi.org/10.1146/annurev.ns.19.120169.002351
 ER  - 
 
 TY  - JOUR
@@ -32809,11 +33206,13 @@ TI  - When Hopf algebras are Frobenius algebras
 T2  - Journal of Algebra
 PY  - 1971
 DA  - 1971
+PB  - Elsevier
 VL  - 18
 IS  - 4
 SP  - 588
 EP  - 596
 DO  - 10.1016/0021-8693(71)90141-4
+UR  - https://doi.org/10.1016/0021-8693(71)90141-4
 ER  - 
 
 TY  - JOUR
@@ -32904,11 +33303,13 @@ TI  - Modular forms and period polynomials
 T2  - Proceedings of the London Mathematical Society
 PY  - 2013
 DA  - 2013
+PB  - London Mathematical Society
 VL  - 107
 IS  - 4
 SP  - 713
 EP  - 743
-UR  - https://arxiv.org/abs/1202.5802
+DO  - 10.1112/plms/pdt003
+UR  - https://doi.org/10.1112/plms/pdt003
 ER  - 
 
 TY  - JOUR
@@ -33521,7 +33922,9 @@ TI  - Reliable Perturbative Results for Strong Interactions?
 T2  - Physical Review Letters
 PY  - 1973
 DA  - 1973
+PB  - American Physical Society
 VL  - 30
+IS  - 26
 SP  - 1346
 EP  - 1349
 DO  - 10.1103/PhysRevLett.30.1346
@@ -33726,11 +34129,13 @@ TI  - Strong rigidity of $\mathbb{Q}$-rank 1 lattices
 T2  - Inventiones Mathematicae
 PY  - 1973
 DA  - 1973
+PB  - Springer
 VL  - 21
 IS  - 4
 SP  - 255
 EP  - 286
 DO  - 10.1007/BF01418789
+UR  - https://doi.org/10.1007/BF01418789
 ER  - 
 
 TY  - JOUR
@@ -34430,6 +34835,7 @@ PY  - 2019
 DA  - 2019
 PB  - Springer
 DO  - 10.1007/978-3-030-31597-9
+UR  - https://doi.org/10.1007/978-3-030-31597-9
 ER  - 
 
 TY  - JOUR
@@ -34672,11 +35078,13 @@ TI  - Invariants of 3-Manifolds via Link Polynomials and Quantum Groups
 T2  - Inventiones Mathematicae
 PY  - 1991
 DA  - 1991
+PB  - Springer
 VL  - 103
 IS  - 1
 SP  - 547
 EP  - 597
 DO  - 10.1007/BF01239527
+UR  - https://doi.org/10.1007/BF01239527
 ER  - 
 
 TY  - JOUR
@@ -34934,11 +35342,13 @@ TI  - Solution of the Heawood map-coloring problem
 T2  - Proceedings of the National Academy of Sciences of the USA
 PY  - 1968
 DA  - 1968
+PB  - National Academy of Sciences
 VL  - 60
 IS  - 2
 SP  - 438
 EP  - 445
 DO  - 10.1073/pnas.60.2.438
+UR  - https://doi.org/10.1073/pnas.60.2.438
 ER  - 
 
 TY  - JOUR
@@ -35180,11 +35590,13 @@ TI  - On function sum theorems connected with the series $\sum x^n / n^2$
 T2  - Proceedings of the London Mathematical Society
 PY  - 1907
 DA  - 1907
+PB  - London Mathematical Society
 VL  - 4
 IS  - 1
 SP  - 169
 EP  - 189
 DO  - 10.1112/plms/s2-4.1.169
+UR  - https://doi.org/10.1112/plms/s2-4.1.169
 ER  - 
 
 TY  - BOOK
@@ -35273,8 +35685,15 @@ ID  - ross-serna2008
 AU  - Ross, Graham G.
 AU  - Serna, Mario
 TI  - Unification and fermion mass structure
+T2  - Physics Letters B
 PY  - 2008
 DA  - 2008
+PB  - Elsevier
+VL  - 664
+IS  - 1-2
+SP  - 97
+EP  - 102
+DO  - 10.1016/j.physletb.2008.05.014
 UR  - https://arxiv.org/abs/0704.1248
 ER  - 
 
@@ -35291,9 +35710,13 @@ TI  - Finite dimensional representations of the quantum analog of the enveloping
 T2  - Communications in Mathematical Physics
 PY  - 1988
 DA  - 1988
+PB  - Springer
 VL  - 117
+IS  - 4
 SP  - 581
 EP  - 593
+DO  - 10.1007/BF01218386
+UR  - https://doi.org/10.1007/BF01218386
 ER  - 
 
 TY  - JOUR
@@ -35304,11 +35727,13 @@ TI  - On the invariants of torus knots derived from quantum groups
 T2  - Journal of Knot Theory and Its Ramifications
 PY  - 1993
 DA  - 1993
+PB  - World Scientific
 VL  - 2
 IS  - 1
 SP  - 97
 EP  - 112
 DO  - 10.1142/S0218216593000064
+UR  - https://doi.org/10.1142/S0218216593000064
 ER  - 
 
 TY  - CHAP
@@ -35501,10 +35926,13 @@ TI  - Chebyshev's bias
 T2  - Experimental Mathematics
 PY  - 1994
 DA  - 1994
+PB  - Taylor & Francis
 VL  - 3
 IS  - 3
 SP  - 173
 EP  - 197
+DO  - 10.1080/10586458.1994.10504289
+UR  - https://doi.org/10.1080/10586458.1994.10504289
 ER  - 
 
 TY  - CHAP
@@ -35660,11 +36088,13 @@ TI  - Ueber die geometrischen Isomerien der Hexamethylenderivate
 T2  - Berichte der deutschen chemischen Gesellschaft
 PY  - 1890
 DA  - 1890
+PB  - Wiley
 VL  - 23
 IS  - 1
 SP  - 1363
 EP  - 1370
 DO  - 10.1002/cber.189002301216
+UR  - https://doi.org/10.1002/cber.189002301216
 ER  - 
 
 TY  - BOOK
@@ -36478,6 +36908,11 @@ TI  - Electroweak symmetry breaking and fermion masses from extra dimensions
 T2  - Nuclear Physics B
 PY  - 2003
 DA  - 2003
+PB  - Elsevier
+VL  - 669
+IS  - 1-2
+SP  - 128
+EP  - 158
 DO  - 10.1016/j.nuclphysb.2003.07.013
 UR  - https://doi.org/10.1016/j.nuclphysb.2003.07.013
 ER  - 
@@ -36518,8 +36953,15 @@ ID  - seiberg-witten1994b
 AU  - Seiberg, N.
 AU  - Witten, E.
 TI  - Monopoles, duality and chiral symmetry breaking in N=2 supersymmetric QCD
+T2  - Nuclear Physics B
 PY  - 1994
 DA  - 1994
+PB  - Elsevier
+VL  - 431
+IS  - 3
+SP  - 484
+EP  - 550
+DO  - 10.1016/0550-3213(94)90214-3
 UR  - https://arxiv.org/abs/hep-th/9408099
 ER  - 
 
@@ -36606,9 +37048,12 @@ TI  - Rationale of the chakravala process of Jayadeva and Bhaskara II
 T2  - Historia Mathematica
 PY  - 1975
 DA  - 1975
+PB  - Elsevier
 VL  - 2
+IS  - 2
 SP  - 167
 EP  - 184
+DO  - 10.1016/0315-0860(75)90143-3
 UR  - https://www.ms.uky.edu/~sohum/ma330/files/Rationale-of-the-chakrav-la-process-of-Jayadeva-and-Bh-skara-II_1975_Historia-Mathematica.pdf
 ER  - 
 
@@ -36636,20 +37081,6 @@ DA  - 1985
 VL  - 21
 SP  - 1237
 EP  - 1260
-ER  - 
-
-TY  - JOUR
-ID  - seng-et-al2018
-AU  - Seng
-AU  - Gorchtein
-AU  - Patel
-AU  - Ramsey-Musolf
-TI  - Reduced hadronic uncertainty in the determination of $V_{ud}$
-T2  - Physical Review Letters
-PY  - 2018
-DA  - 2018
-VL  - 121
-SP  - 241804
 ER  - 
 
 TY  - JOUR
@@ -36682,6 +37113,24 @@ IS  - 24
 SP  - 241804
 DO  - 10.1103/PhysRevLett.121.241804
 UR  - https://arxiv.org/abs/1807.10197
+ER  - 
+
+TY  - JOUR
+ID  - seng-et-al2018
+AU  - Seng, Chien-Yeah
+AU  - Gorchtein, Mikhail
+AU  - Patel, Hiren H.
+AU  - Ramsey-Musolf, Michael J.
+TI  - Reduced hadronic uncertainty in the determination of $V_{ud}$
+T2  - Physical Review Letters
+PY  - 2018
+DA  - 2018
+PB  - American Physical Society
+VL  - 121
+IS  - 24
+SP  - 241804
+DO  - 10.1103/PhysRevLett.121.241804
+UR  - https://doi.org/10.1103/PhysRevLett.121.241804
 ER  - 
 
 TY  - JOUR
@@ -37611,9 +38060,13 @@ TI  - Trigonometric Sums, Green Functions of Finite Groups and Representations o
 T2  - Inventiones Mathematicae
 PY  - 1976
 DA  - 1976
+PB  - Springer
 VL  - 36
+IS  - 1
 SP  - 173
 EP  - 207
+DO  - 10.1007/BF01390009
+UR  - https://doi.org/10.1007/BF01390009
 ER  - 
 
 TY  - BOOK
@@ -37635,11 +38088,13 @@ TI  - The Burau representation is unitary
 T2  - Proceedings of the American Mathematical Society
 PY  - 1984
 DA  - 1984
+PB  - American Mathematical Society
 VL  - 90
 IS  - 2
 SP  - 199
 EP  - 202
 DO  - 10.1090/S0002-9939-1984-0727232-8
+UR  - https://doi.org/10.1090/S0002-9939-1984-0727232-8
 ER  - 
 
 TY  - JOUR
@@ -37649,12 +38104,13 @@ TI  - Word problems and a homological finiteness condition for monoids
 T2  - Journal of Pure and Applied Algebra
 PY  - 1987
 DA  - 1987
+PB  - Elsevier
 VL  - 49
 IS  - 1-2
 SP  - 201
 EP  - 217
-DO  - 10.1016/0022-4049(87)90130-1
-UR  - https://doi.org/10.1016/0022-4049(87)90130-1
+DO  - 10.1016/0022-4049(87)90129-0
+UR  - https://doi.org/10.1016/0022-4049(87)90129-0
 ER  - 
 
 TY  - JOUR
@@ -37716,7 +38172,9 @@ TI  - Enumerative Combinatorics, Volume 2
 PY  - 1999
 DA  - 1999
 PB  - Cambridge University Press
+DO  - 10.1017/CBO9780511609589
 SN  - 978-0-521-78987-5
+UR  - https://doi.org/10.1017/CBO9780511609589
 ER  - 
 
 TY  - BOOK
@@ -37848,9 +38306,13 @@ TI  - Ueber eine Verallgemeinerung der Kreistheilung
 T2  - Mathematische Annalen
 PY  - 1890
 DA  - 1890
+PB  - Springer
 VL  - 37
+IS  - 3
 SP  - 321
 EP  - 367
+DO  - 10.1007/BF01721360
+UR  - https://doi.org/10.1007/BF01721360
 ER  - 
 
 TY  - JOUR
@@ -38705,10 +39167,13 @@ TI  - $6j$ symbols for $U_q(\mathfrak{sl}_2)$ and non-Euclidean tetrahedra
 T2  - Selecta Mathematica (N.S.)
 PY  - 2005
 DA  - 2005
+PB  - Springer
 VL  - 11
+IS  - 3-4
 SP  - 539
 EP  - 571
-UR  - https://arxiv.org/abs/math/0305113
+DO  - 10.1007/s00029-005-0014-9
+UR  - https://doi.org/10.1007/s00029-005-0014-9
 ER  - 
 
 TY  - JOUR
@@ -38818,11 +39283,13 @@ TI  - Two linear transformations each tridiagonal with respect to an eigenbasis 
 T2  - Linear Algebra and its Applications
 PY  - 2001
 DA  - 2001
+PB  - Elsevier
 VL  - 330
 IS  - 1-3
 SP  - 149
 EP  - 203
 DO  - 10.1016/S0024-3795(01)00242-7
+UR  - https://doi.org/10.1016/S0024-3795(01)00242-7
 ER  - 
 
 TY  - JOUR
@@ -38994,11 +39461,13 @@ TI  - The calculation of atomic fields
 T2  - Mathematical Proceedings of the Cambridge Philosophical Society
 PY  - 1927
 DA  - 1927
+PB  - Cambridge University Press
 VL  - 23
 IS  - 5
 SP  - 542
 EP  - 548
 DO  - 10.1017/S0305004100011683
+UR  - https://doi.org/10.1017/S0305004100011683
 ER  - 
 
 TY  - JOUR
@@ -39410,9 +39879,12 @@ TI  - Speed of sound from fundamental physical constants
 T2  - Science Advances
 PY  - 2020
 DA  - 2020
+PB  - American Association for the Advancement of Science
 VL  - 6
+IS  - 41
 SP  - eabc8662
 DO  - 10.1126/sciadv.abc8662
+UR  - https://doi.org/10.1126/sciadv.abc8662
 ER  - 
 
 TY  - JOUR
@@ -39943,6 +40415,8 @@ VL  - XVI
 IS  - 3
 SP  - 665
 EP  - 718
+DO  - 10.5802/afst.1164
+UR  - https://doi.org/10.5802/afst.1164
 ER  - 
 
 TY  - JOUR
@@ -40206,11 +40680,13 @@ TI  - The 4-loop quark mass anomalous dimension and the invariant quark mass
 T2  - Physics Letters B
 PY  - 1997
 DA  - 1997
+PB  - Elsevier
 VL  - 405
 IS  - 3-4
 SP  - 327
 EP  - 333
 DO  - 10.1016/s0370-2693(97)00660-6
+UR  - https://doi.org/10.1016/s0370-2693(97)00660-6
 ER  - 
 
 TY  - JOUR
@@ -40478,9 +40954,13 @@ TI  - Certain quantities transcendental over $GF(p^n, x)$
 T2  - Duke Mathematical Journal
 PY  - 1941
 DA  - 1941
+PB  - Duke University Press
 VL  - 8
+IS  - 4
 SP  - 701
 EP  - 720
+DO  - 10.1215/S0012-7094-41-00860-8
+UR  - https://doi.org/10.1215/S0012-7094-41-00860-8
 ER  - 
 
 TY  - JOUR
@@ -40640,8 +41120,10 @@ TI  - On the Cottingham formula and the electromagnetic contribution to the prot
 T2  - Proceedings of Science
 PY  - 2019
 DA  - 2019
+PB  - SISSA
 VL  - CD2018
 SP  - 045
+DO  - 10.22323/1.317.0045
 UR  - https://arxiv.org/abs/1907.05459
 ER  - 
 
@@ -40990,9 +41472,13 @@ TI  - Jacobi sums as "Grössencharaktere"
 T2  - Transactions of the American Mathematical Society
 PY  - 1952
 DA  - 1952
+PB  - American Mathematical Society
 VL  - 73
+IS  - 3
 SP  - 487
 EP  - 495
+DO  - 10.1090/S0002-9947-1952-0051263-0
+UR  - https://doi.org/10.1090/S0002-9947-1952-0051263-0
 ER  - 
 
 TY  - JOUR
@@ -41187,11 +41673,13 @@ TI  - Hecke algebras of type $A_n$ and subfactors
 T2  - Inventiones Mathematicae
 PY  - 1988
 DA  - 1988
+PB  - Springer
 VL  - 92
 IS  - 2
 SP  - 349
 EP  - 383
 DO  - 10.1007/BF01404457
+UR  - https://doi.org/10.1007/BF01404457
 ER  - 
 
 TY  - JOUR
@@ -41224,10 +41712,13 @@ TI  - Quantum groups and subfactors of type B, C, and D
 T2  - Communications in Mathematical Physics
 PY  - 1990
 DA  - 1990
+PB  - Springer
 VL  - 133
+IS  - 2
 SP  - 383
 EP  - 432
-DO  - 10.1007/BF02097372
+DO  - 10.1007/BF02097374
+UR  - https://doi.org/10.1007/BF02097374
 ER  - 
 
 TY  - JOUR
@@ -41634,11 +42125,13 @@ TI  - Quantum field theory and the Jones polynomial
 T2  - Communications in Mathematical Physics
 PY  - 1989
 DA  - 1989
+PB  - Springer
 VL  - 121
 IS  - 3
 SP  - 351
 EP  - 399
 DO  - 10.1007/BF01217730
+UR  - https://doi.org/10.1007/BF01217730
 ER  - 
 
 TY  - JOUR
@@ -42112,9 +42605,13 @@ TI  - On a conjecture of Hasse concerning multiplicative relations of Gaussian s
 T2  - Journal of Combinatorial Theory
 PY  - 1966
 DA  - 1966
+PB  - Elsevier
 VL  - 1
+IS  - 4
 SP  - 476
 EP  - 489
+DO  - 10.1016/S0021-9800(66)80018-2
+UR  - https://doi.org/10.1016/S0021-9800(66)80018-2
 ER  - 
 
 TY  - JOUR
@@ -42396,6 +42893,7 @@ TI  - Twisted Deformation Quantization of Algebraic Varieties
 T2  - Advances in Mathematics
 PY  - 2015
 DA  - 2015
+PB  - Elsevier
 VL  - 268
 SP  - 241
 EP  - 305
@@ -42891,11 +43389,13 @@ TI  - Non-Noetherian regular rings of dimension 2
 T2  - Proceedings of the American Mathematical Society
 PY  - 1998
 DA  - 1998
+PB  - American Mathematical Society
 VL  - 126
 IS  - 6
 SP  - 1645
 EP  - 1653
 DO  - 10.1090/S0002-9939-98-04480-3
+UR  - https://doi.org/10.1090/S0002-9939-98-04480-3
 ER  - 
 
 TY  - JOUR

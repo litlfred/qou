@@ -20,8 +20,10 @@
     "Politzer, H. David"
   ],
   "dcterms:issued": "1973",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "30",
+  "bibo:issue": "26",
   "bibo:pages": "1346-1349",
   "bibo:doi": "10.1103/PhysRevLett.30.1346",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.30.1346"

@@ -21,9 +21,11 @@
     "Popa, Alexandru A."
   ],
   "dcterms:issued": "2013",
+  "dcterms:publisher": "London Mathematical Society",
   "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
   "bibo:volume": "107",
   "bibo:issue": "4",
   "bibo:pages": "713-743",
-  "dcterms:identifier": "https://arxiv.org/abs/1202.5802"
+  "bibo:doi": "10.1112/plms/pdt003",
+  "dcterms:identifier": "https://doi.org/10.1112/plms/pdt003"
 }

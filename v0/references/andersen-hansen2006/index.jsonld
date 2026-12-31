@@ -21,9 +21,11 @@
     "Hansen, Søren Kold"
   ],
   "dcterms:issued": "2006",
+  "dcterms:publisher": "World Scientific Pub Co Pte Lt",
   "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
   "bibo:volume": "15",
   "bibo:issue": "4",
   "bibo:pages": "479-548",
-  "bibo:doi": "10.1142/S0218216506004555"
+  "bibo:doi": "10.1142/S0218216506004555",
+  "dcterms:identifier": "https://doi.org/10.1142/S0218216506004555"
 }

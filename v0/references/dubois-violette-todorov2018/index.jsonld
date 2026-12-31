@@ -21,6 +21,7 @@
     "Todorov, Ivan"
   ],
   "dcterms:issued": "2019",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Nuclear Physics B",
   "bibo:volume": "938",
   "bibo:pages": "751-761",

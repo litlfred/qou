@@ -20,6 +20,11 @@
     "Grinspan, Pierre"
   ],
   "dcterms:issued": "2002",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Number Theory",
-  "bibo:volume": "94"
+  "bibo:volume": "94",
+  "bibo:issue": "1",
+  "bibo:pages": "136-176",
+  "bibo:doi": "10.1006/jnth.2001.2733",
+  "dcterms:identifier": "https://doi.org/10.1006/jnth.2001.2733"
 }

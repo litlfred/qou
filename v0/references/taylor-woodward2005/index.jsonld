@@ -21,8 +21,11 @@
     "Woodward, Christopher T."
   ],
   "dcterms:issued": "2005",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
   "bibo:volume": "11",
-  "bibo:pages": "539–571",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0305113"
+  "bibo:issue": "3-4",
+  "bibo:pages": "539-571",
+  "bibo:doi": "10.1007/s00029-005-0014-9",
+  "dcterms:identifier": "https://doi.org/10.1007/s00029-005-0014-9"
 }

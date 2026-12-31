@@ -23,5 +23,6 @@
   "dcterms:issued": "2008",
   "dcterms:publisher": "Springer",
   "bibo:doi": "10.1007/978-0-387-68548-9",
-  "bibo:isbn": "9780387338415"
+  "bibo:isbn": "9780387338415",
+  "dcterms:identifier": "https://doi.org/10.1007/978-0-387-68548-9"
 }

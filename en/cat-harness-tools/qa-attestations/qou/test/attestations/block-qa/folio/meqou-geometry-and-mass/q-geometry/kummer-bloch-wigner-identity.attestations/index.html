@@ -497,6 +497,24 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;\&quot;The hypothesis Im z &gt; 0 is genuine and not removable\&quot; is an unqualified maximum-strength claim, and the block&#39;s own next sentence undercuts it (\&quot;On real shapes both sides vanish\&quot;). I evaluated the right-hand side Im Li_2(x) + log&quot;,
       &quot;notes&quot;: &quot;x| arg(1-x) at x = 0.3, -1, 2, 5 at 30 dps: it is 0 at all four, and D(x) = 0 for all real x is the neighbouring theorem in this same batch - so as an identity the statement extends to the real axis and the hypothesis is removable. What is genuinely true is narrower: the RHS is branch-sensitive because arg(1-z) jumps across the real axis, and the radial-rigidity proof given here needs Im z &gt; 0.|Reported, not edited (the sentence is a scope claim; meaning is at stake). Proposed: \&quot;The hypothesis Im z &gt; 0 is what the proof uses: arg(1-z) jumps across the real axis, so the radial argument does not transport across it. On real shapes both sides vanish anyway - see the flat-tetrahedron statement.\&quot; The Lean sibling QOU.Knot.KummerRadial.kummer carries hz : 0 &lt; z.im and uses it, which is consistent with the narrower reading.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bfb94b10599c&quot;,
+        &quot;ts&quot;: &quot;19a831f4f4eb&quot;,
+        &quot;lean&quot;: &quot;849e4b1f5d01&quot;,
+        &quot;lean_statement&quot;: &quot;43583f79fb00&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch12&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ce65a698053de61bffb6891a4e5487333081c5cd&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;folio/meqou-geometry-and-mass/q-geometry/kummer-bloch-wigner-identity.md:25 still asserts &#39;The hypothesis Im z &gt; 0 is genuine and not removable&#39; immediately before noting &#39;On real shapes both sides vanish&#39; (Im z &gt; 0 is needed for the radial-derivative proof and branch smoothness, not for truth of the identity on real x).&quot;,
+      &quot;notes&quot;: &quot;Cold re-review (qou-vstf Batch 12): &#39;not removable&#39; overclaim in Scope paragraph remains in live .md.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

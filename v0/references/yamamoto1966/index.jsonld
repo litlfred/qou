@@ -20,7 +20,11 @@
     "Yamamoto, Koichi"
   ],
   "dcterms:issued": "1966",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Combinatorial Theory",
   "bibo:volume": "1",
-  "bibo:pages": "476-489"
+  "bibo:issue": "4",
+  "bibo:pages": "476-489",
+  "bibo:doi": "10.1016/S0021-9800(66)80018-2",
+  "dcterms:identifier": "https://doi.org/10.1016/S0021-9800(66)80018-2"
 }

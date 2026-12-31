@@ -21,8 +21,10 @@
     "Gonsalves, Richard J."
   ],
   "dcterms:issued": "1979",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review D",
   "bibo:volume": "20",
+  "bibo:issue": "6",
   "bibo:pages": "1420",
   "bibo:doi": "10.1103/PhysRevD.20.1420",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.20.1420"

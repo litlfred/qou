@@ -36,8 +36,10 @@
     "Steinbrecher, Patrick"
   ],
   "dcterms:issued": "2019",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "795",
   "bibo:pages": "15-21",
-  "bibo:doi": "10.1016/j.physletb.2019.05.013"
+  "bibo:doi": "10.1016/j.physletb.2019.05.013",
+  "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2019.05.013"
 }

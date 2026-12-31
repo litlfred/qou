@@ -20,9 +20,11 @@
     "Witten, Edward"
   ],
   "dcterms:issued": "1989",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "121",
   "bibo:issue": "3",
   "bibo:pages": "351-399",
-  "bibo:doi": "10.1007/BF01217730"
+  "bibo:doi": "10.1007/BF01217730",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01217730"
 }

@@ -13,11 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/nekrasov2002",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "SEIBERG-WITTEN PREPOTENTIAL FROM INSTANTON COUNTING",
+  "dcterms:title": "Seiberg–Witten prepotential from instanton counting",
   "dcterms:creator": [
     "Nekrasov, Nikita A."
   ],
+  "dcterms:issued": "2003",
+  "dcterms:publisher": "International Press of Boston",
+  "dcterms:isPartOf": "Advances in Theoretical and Mathematical Physics",
+  "bibo:volume": "7",
+  "bibo:issue": "5",
+  "bibo:pages": "831-864",
+  "bibo:doi": "10.4310/ATMP.2003.v7.n5.a4",
   "dcterms:identifier": "https://arxiv.org/abs/hep-th/0206161"
 }

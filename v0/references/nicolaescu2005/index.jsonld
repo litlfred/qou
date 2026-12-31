@@ -20,10 +20,11 @@
     "Nicolaescu, Liviu I."
   ],
   "dcterms:issued": "2005",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Differential Geometry and its Applications",
   "bibo:volume": "22",
   "bibo:issue": "3",
   "bibo:pages": "355-378",
-  "bibo:doi": "10.1016/j.difgeo.2005.01.004",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0101155"
+  "bibo:doi": "10.1016/j.difgeo.2005.03.008",
+  "dcterms:identifier": "https://doi.org/10.1016/j.difgeo.2005.03.008"
 }

@@ -21,9 +21,11 @@
     "Dasgupta, Samit"
   ],
   "dcterms:issued": "2015",
+  "dcterms:publisher": "Cambridge University Press",
   "dcterms:isPartOf": "Compositio Mathematica",
   "bibo:volume": "151",
   "bibo:issue": "6",
   "bibo:pages": "999-1040",
-  "dcterms:identifier": "https://arxiv.org/abs/1208.4352"
+  "bibo:doi": "10.1112/S0010437X1400788X",
+  "dcterms:identifier": "https://doi.org/10.1112/S0010437X1400788X"
 }

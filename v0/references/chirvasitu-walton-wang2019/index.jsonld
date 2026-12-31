@@ -22,10 +22,11 @@
     "Wang, Xingting"
   ],
   "dcterms:issued": "2019",
+  "dcterms:publisher": "American Mathematical Society (AMS)",
   "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
   "bibo:volume": "147",
   "bibo:issue": "11",
   "bibo:pages": "4665-4672",
   "bibo:doi": "10.1090/proc/14616",
-  "dcterms:identifier": "https://arxiv.org/abs/1807.01894"
+  "dcterms:identifier": "https://doi.org/10.1090/proc/14616"
 }

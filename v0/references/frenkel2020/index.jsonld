@@ -13,7 +13,7 @@
   "@id": "https://litlfred.github.io/qou/v0/references/frenkel2020",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "q-Opers, QQ-Systems, and Bethe Ansatz",
   "dcterms:creator": [
@@ -22,6 +22,12 @@
     "Sage, Daniel S.",
     "Zeitlin, Anton M."
   ],
-  "dcterms:issued": "2020",
-  "dcterms:identifier": "https://arxiv.org/abs/2002.07344"
+  "dcterms:issued": "2023",
+  "dcterms:publisher": "European Mathematical Society",
+  "dcterms:isPartOf": "Journal of the European Mathematical Society",
+  "bibo:volume": "26",
+  "bibo:issue": "1",
+  "bibo:pages": "355-405",
+  "bibo:doi": "10.4171/JEMS/1268",
+  "dcterms:identifier": "https://doi.org/10.4171/JEMS/1268"
 }

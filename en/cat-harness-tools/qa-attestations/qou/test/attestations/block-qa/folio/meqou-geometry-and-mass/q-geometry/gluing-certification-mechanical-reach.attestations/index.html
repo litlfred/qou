@@ -201,6 +201,80 @@
   &quot;path&quot;: &quot;folio/meqou-geometry-and-mass/q-geometry/gluing-certification-mechanical-reach&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5a528b697b65&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;a5803bd48c75&quot;,
+        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T19:02:00.519Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;New Backing theorem bundles all 27 listed triangulations: for each, at any complex root t of its minimal polynomial, the shapes Q_j(t) form a ShapedTriangulation (z_j != 0,1 proved by Bezout certificates) satisfying every edge equation of its integer gluing matrix. Old ref covered only 10_100.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;570dee6ff36b&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:02:00.519Z (md hash 5a528b697b65) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
+      &quot;carried_from&quot;: {
+        &quot;reviewer&quot;: &quot;agent:lean-backing-mass-theory&quot;,
+        &quot;reviewed_at&quot;: &quot;2026-12-07T19:02:00.519Z&quot;,
+        &quot;md&quot;: &quot;5a528b697b65&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;598fa1ef94c4&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;5920c3e6876a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-27T14:08:23.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;801f7d798f36cf1c93a8c46d1d0e15833b9c37bf&quot;,
+      &quot;evidence&quot;: &quot;Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach (read from folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GluingCertificationMechanicalReach.lean). Lean: for each listed knot, every root t of the minimal polynomial gives a triangulation satisfying the edge equations. The edit removes &#39;actually&#39;, &#39;entirely&#39;, &#39;genuinely&#39;, retitles the cusp paragraph and drops the sentence on what cusp equations were expected to need, and changes &#39;None of the underlying mathematics is new&#39; to &#39;is classical&#39;; the claims (identities at an arbitrary root, hyperbolicity not established, cusp case reduces to the edge case) are unchanged.&quot;,
+      &quot;notes&quot;: &quot;expo-milnor result-block wording, re-review against Lean (issue #20567)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6691264e1bc0&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;a5803bd48c75&quot;,
+        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-session_0151ZZJyjnZMK9NuavehPVTU&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-19T04:06:56.598Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f3320bb83d0db1962eaf504304f8f3537e2347b7&quot;,
+      &quot;evidence&quot;: &quot;Re-review after PR 15767 exposition edit: meta intro sentence of the cost remark section reworded; theorem statement unchanged. The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree.&quot;
+    }
+  ],
   &quot;trap-negation-contrast&quot;: [
     {
       &quot;field_hash&quot;: {
@@ -235,6 +309,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Six negation-contrast constructions in 4.1k chars, most of them framing rather than content: header \&quot;Two predicted ceilings, neither of which exists\&quot;; header \&quot;Cusp equations were expected to be harder and are not\&quot;; \&quot;Both were expected to bite; both were measured, and neither did.\&quot;; \&quot;It is a limit on the named lemmas, not on the argument\&quot;; \&quot;... a certificate that the triangulation satisfies its gluing system - not merely a pile of separate equations.\&quot;; and the block-final \&quot;None of the underlying mathematics is new. What is contributed is ...\&quot;. The named-lemmas one is substantive; the rest assert by denying.&quot;,
       &quot;notes&quot;: &quot;Structural (headers + math-adjacent), not edited. Proposed: retitle to \&quot;The reach of the exact gluing verification\&quot; and \&quot;Cusp equations reduce to the edge case\&quot;; replace \&quot;Both were expected to bite; both were measured, and neither did.\&quot; with the measured statement (\&quot;Both were measured: certificates grow with degree but cost tracks call count, and the tetrahedron bound is on the named lemmas only.\&quot;); state the net-reach sentence positively.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;598fa1ef94c4&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;5920c3e6876a&quot;,
+        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: gluing-certification-mechanical-reach.md:39,43,45 still retains &#39;Both were expected to bite; both were measured, and neither did.&#39;, &#39;It is a limit on the named lemmas, not on the argument&#39;, and &#39;not merely a pile of separate equations.&#39;&quot;
     }
   ],
   &quot;trap-rhetorical-pivot&quot;: [
@@ -369,6 +460,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Block ends \&quot;None of the underlying mathematics is new. What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks.\&quot; - a quotable two-beat closer. Mid-block \&quot;Wide-but-few is cheap.\&quot; is the same construction closing the Degree paragraph.&quot;,
       &quot;notes&quot;: &quot;Structural (the first sentence is a real novelty disclaimer matching the witness field not_established; meaning is at stake). Proposed: \&quot;The underlying mathematics is standard; the contribution is its exact, mechanically checked form and the measured reach of that form.\&quot; Delete \&quot;Wide-but-few is cheap.\&quot; - the preceding sentence already states the finding.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;598fa1ef94c4&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;5920c3e6876a&quot;,
+        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: gluing-certification-mechanical-reach.md:41,53 still retains the mid-block punchline &#39;Wide-but-few is cheap.&#39; and the two-beat closing aphorism &#39;What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks.&#39;&quot;
     }
   ],
   &quot;trap-meta-commentary&quot;: [
@@ -503,6 +611,23 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Absolutes throughout - \&quot;no numerics enter at any step\&quot;, \&quot;removes the root-selection problem entirely\&quot;, \&quot;Nothing is guessed\&quot;, \&quot;no integer-power machinery appears anywhere\&quot;, \&quot;neither of which exists\&quot; - and they sit beside three quantitative claims the cited witness does not record. Checked computations/qbeta-route75-multiknot-gluing-symbolic.witness.json: it has no certificate sizes and no Lean timings. Of the four numbers: \&quot;single largest certificate is over thirty thousand characters\&quot; CONFIRMED (K10100.edge_7 in GeneratedGluingHigh.lean is 30569 chars); degrees 2-14 and 2-14 tetrahedra CONFIRMED (G8.scaled, 27 entries); \&quot;verifies in about two minutes\&quot; NOT SUPPORTED - the witness records 10_100 at 7.2s total / 0.12s verify; \&quot;emitted size grows fivefold from degree 4 to degree 9\&quot; NOT REPRODUCED - 7_7 (deg 4) 10022 chars -&gt; 7_6 (deg 9) 23094 chars = 2.3x by namespace, 642 -&gt; 2363 = 3.7x by largest single certificate.&quot;,
       &quot;notes&quot;: &quot;Reported, not edited (numeric). Route: if \&quot;two minutes\&quot; is Lean elaboration time it is recorded nowhere in the cited witness - either cite the source or drop it; recheck \&quot;fivefold\&quot; against whatever quantity was measured.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;598fa1ef94c4&quot;,
+        &quot;ts&quot;: &quot;9c498c823f67&quot;,
+        &quot;lean&quot;: &quot;5920c3e6876a&quot;,
+        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: gluing-certification-mechanical-reach.md:3,21,33,41 still asserts &#39;no numerics enter at any step&#39;, &#39;Nothing is guessed&#39;, &#39;no integer-power machinery appears anywhere&#39;, alongside unbacked quantitative claims (&#39;emitted size grows fivefold from degree 4 to degree 9&#39;, &#39;verifies in about two minutes&#39;) not recorded in the cited witness.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [
@@ -536,63 +661,6 @@
       &quot;reviewed_at&quot;: &quot;2026-08-22T05:01:27.988Z&quot;,
       &quot;reviewed_sha&quot;: &quot;e6d36f212c78a12543a1351d1db4ce025309166b&quot;,
       &quot;evidence&quot;: &quot;\&quot;cost tracks the number of ring-normalisation calls far more than the size of any one of them\&quot; is dense but speakable.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;5a528b697b65&quot;,
-        &quot;ts&quot;: &quot;9c498c823f67&quot;,
-        &quot;lean&quot;: &quot;a5803bd48c75&quot;,
-        &quot;lean_statement&quot;: &quot;26dd64bf173b&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:lean-backing-mass-theory&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T19:02:00.519Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;New Backing theorem bundles all 27 listed triangulations: for each, at any complex root t of its minimal polynomial, the shapes Q_j(t) form a ShapedTriangulation (z_j != 0,1 proved by Bezout certificates) satisfying every edge equation of its integer gluing matrix. Old ref covered only 10_100.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;570dee6ff36b&quot;,
-        &quot;ts&quot;: &quot;9c498c823f67&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
-      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:02:00.519Z (md hash 5a528b697b65) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
-      &quot;carried_from&quot;: {
-        &quot;reviewer&quot;: &quot;agent:lean-backing-mass-theory&quot;,
-        &quot;reviewed_at&quot;: &quot;2026-12-07T19:02:00.519Z&quot;,
-        &quot;md&quot;: &quot;5a528b697b65&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;598fa1ef94c4&quot;,
-        &quot;ts&quot;: &quot;9c498c823f67&quot;,
-        &quot;lean&quot;: &quot;5920c3e6876a&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:claude-opus-5-5&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-27T14:08:23.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;801f7d798f36cf1c93a8c46d1d0e15833b9c37bf&quot;,
-      &quot;evidence&quot;: &quot;Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach (read from folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GluingCertificationMechanicalReach.lean). Lean: for each listed knot, every root t of the minimal polynomial gives a triangulation satisfying the edge equations. The edit removes &#39;actually&#39;, &#39;entirely&#39;, &#39;genuinely&#39;, retitles the cusp paragraph and drops the sentence on what cusp equations were expected to need, and changes &#39;None of the underlying mathematics is new&#39; to &#39;is classical&#39;; the claims (identities at an arbitrary root, hyperbolicity not established, cusp case reduces to the edge case) are unchanged.&quot;,
-      &quot;notes&quot;: &quot;expo-milnor result-block wording, re-review against Lean (issue #20567)&quot;
     }
   ]
 }</pre></dd>

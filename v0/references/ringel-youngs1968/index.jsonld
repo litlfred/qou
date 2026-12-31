@@ -21,9 +21,11 @@
     "Youngs, J. W. T."
   ],
   "dcterms:issued": "1968",
+  "dcterms:publisher": "National Academy of Sciences",
   "dcterms:isPartOf": "Proceedings of the National Academy of Sciences of the USA",
   "bibo:volume": "60",
   "bibo:issue": "2",
   "bibo:pages": "438-445",
-  "bibo:doi": "10.1073/pnas.60.2.438"
+  "bibo:doi": "10.1073/pnas.60.2.438",
+  "dcterms:identifier": "https://doi.org/10.1073/pnas.60.2.438"
 }

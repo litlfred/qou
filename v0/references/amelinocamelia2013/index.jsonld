@@ -20,8 +20,10 @@
     "Amelino-Camelia, Giovanni"
   ],
   "dcterms:issued": "2013",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Living Reviews in Relativity",
   "bibo:volume": "16",
+  "bibo:issue": "1",
   "bibo:pages": "5",
   "bibo:doi": "10.12942/lrr-2013-5"
 }

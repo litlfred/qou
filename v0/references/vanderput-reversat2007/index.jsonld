@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "Annales de la Faculté des Sciences de Toulouse",
   "bibo:volume": "XVI",
   "bibo:issue": "3",
-  "bibo:pages": "665-718"
+  "bibo:pages": "665-718",
+  "bibo:doi": "10.5802/afst.1164",
+  "dcterms:identifier": "https://doi.org/10.5802/afst.1164"
 }

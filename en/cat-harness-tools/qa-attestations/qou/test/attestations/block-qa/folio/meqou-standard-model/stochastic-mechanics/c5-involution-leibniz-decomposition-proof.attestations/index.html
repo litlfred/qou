@@ -886,6 +886,20 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;All 24 substantive Lean theorems / definitions in the sibling have narrative proofs above.&#39;&quot;,
       &quot;notes&quot;: &quot;STRUCTURAL - count drift plus THREE mathematical defects found in this block (do not fix inline). (a) The count &#39;24&#39; matches neither the sibling&#39;s 22 theorems nor its 31 total declarations; the universal claim itself holds for the 22 theorems, so only the number is wrong. (b) Step 2 says &#39;The typed neutron braid uses TWO averaged crossings (one at sigma_0, one at sigma_1)&#39; and then writes B_n = (sigma_0 - (h/2)1)(sigma_1 - h 1) = sigma_{0,avg} sigma_1^{-1} - i.e. ONE averaged crossing and ONE INVERTED crossing, since sigma - h = sigma^{-1} by the block&#39;s own Step 1. (c) Step 3&#39;s &#39;The h^2/2 term is the product of TWO averaged-crossing h/2 contributions&#39; is arithmetically impossible: (h/2)(h/2) = h^2/4. I expanded the two braids: B_p = s0 s1 - (h/2) s0, B_n = s0 s1 - h s0 - (h/2) s1 + h^2/2, so B_n - B_p = -(h/2)s0 - (h/2)s1 + h^2/2, which under tr_M(s_i) = tr_M(1) = 1 gives exactly the stated -h + h^2/2 = h(h-2)/2. The FORMULA is right; the h^2/2 comes from (h/2) x h, averaged times inverted - so the prose in (b) and (c) contradicts the algebra it is explaining. (d) &#39;Each averaged crossing contributes a factor of h/2 = 1/2&#39; is false: h = q - q^{-1} equals 2 at the silver ratio this block works at (so h/2 = 1), equals 1 only at the GOLDEN ratio, and is 0.2090602988 at q_0 (h/2 = 0.1045301494). Proposed: &#39;contributes a factor of 1/2 relative to the un-averaged h&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;558825081ce8&quot;,
+        &quot;ts&quot;: &quot;7a72c656327b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: completely rewritten into a concise 15-line proof of c_5^{dec}(q) = -3/2 + 1/[2]_q^2; &#39;All 24 substantive Lean theorems...&#39; and the inconsistent neutron-averaging steps were removed.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

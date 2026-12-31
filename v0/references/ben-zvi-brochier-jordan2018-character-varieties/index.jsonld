@@ -22,8 +22,10 @@
     "Jordan, David"
   ],
   "dcterms:issued": "2018",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Selecta Mathematica, New Series",
   "bibo:volume": "24",
+  "bibo:issue": "5",
   "bibo:pages": "4711-4748",
   "bibo:doi": "10.1007/s00029-018-0426-y",
   "dcterms:identifier": "https://arxiv.org/abs/1606.04769"

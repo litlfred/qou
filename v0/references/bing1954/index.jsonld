@@ -20,7 +20,11 @@
     "Bing, R. H."
   ],
   "dcterms:issued": "1954",
+  "dcterms:publisher": "Annals of Mathematics",
   "dcterms:isPartOf": "Annals of Mathematics",
   "bibo:volume": "59",
-  "bibo:pages": "145-158"
+  "bibo:issue": "1",
+  "bibo:pages": "145-158",
+  "bibo:doi": "10.2307/1969836",
+  "dcterms:identifier": "https://doi.org/10.2307/1969836"
 }

@@ -636,6 +636,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;&#39;## Expected operator sequence -- By the three-regime theory, the 15 inter-nucleon operators follow the predicted pattern.&#39;&quot;,
       &quot;notes&quot;: &quot;A section heading followed by a sentence that names no pattern, states no sequence, and only asserts that a prediction is met. Either the sequence was removed or the section was never written. PROPOSED: give the 15-operator sequence, or delete the section.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c8fd0705e6fd&quot;,
+        &quot;ts&quot;: &quot;cc25172c4b72&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: o16-derived-nf.md:12-14 (&#39;**Expected operator sequence**&#39;) still asserts &#39;By the three-regime theory, the 15 inter-nucleon operators follow the predicted pattern.&#39; without stating the 15-operator sequence.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [
@@ -674,6 +689,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;yield the **closed** $1s^2 2s^2 2p^4$ electron configuration&#39;; &#39;At $A = 16$, the unreduced braid word contains $\\sim 10^{10}$ terms ... reduces this to $\\leq 128$ normal-form terms within $\\leq 480$ Hecke steps&#39;; &#39;the doubly-magic nucleus attains $|\\mathrm{def}| = 0$, indicating **complete stability**&#39;.&quot;,
       &quot;notes&quot;: &quot;THREE unearned claims. (1) $1s^2 2s^2 2p^4$ is an OPEN shell -- 2p holds six electrons and oxygen has four; the electron count 8 is right but &#39;closed&#39; is false (oxygen is not a noble gas, and the block&#39;s own subsidiary conjecture in rem:periodic-table-demand lists the noble gases as Z = 2, 10, 18, 36, 54, 86). (2) The &#39;~10^10 terms&#39; contradicts the chapter&#39;s own bound: rem:nuclear-reduction-algorithm gives O(2^{Z*N}), which at Z=N=8 is 2^64 = 1.8x10^19, nine orders of magnitude larger; and &#39;&lt;= 480 Hecke steps&#39; contradicts that block&#39;s O(A^3) = 4096. (3) &#39;complete stability&#39; at |def| = 0 is contradicted by rem:periodic-table-demand, which reports the only doubly-magic case actually computed, He-4, at |dem| = 0.098 and says explicitly that its stability &#39;arises from action minimization, not demand closure&#39;. Also NOTATION DRIFT: this block writes |def| while its sibling table and rem:periodic-table-demand write |dem| for what appears to be the same quantity -- and ex:li6-derived-nf uses BOTH within one block.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c8fd0705e6fd&quot;,
+        &quot;ts&quot;: &quot;cc25172c4b72&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: o16-derived-nf.md:10,18,22 still calls oxygen&#39;s open 2p^4 shell &#39;the closed 1s^2 2s^2 2p^4 electron configuration&#39;, quotes &#39;~10^{10} terms&#39; for A = 16, and claims &#39;|dem| = 0, indicating complete stability&#39; (contradicted by rem:periodic-table-demand on ^4He).&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

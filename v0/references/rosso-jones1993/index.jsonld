@@ -21,9 +21,11 @@
     "Jones, Vaughan F. R."
   ],
   "dcterms:issued": "1993",
+  "dcterms:publisher": "World Scientific",
   "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
   "bibo:volume": "2",
   "bibo:issue": "1",
   "bibo:pages": "97-112",
-  "bibo:doi": "10.1142/S0218216593000064"
+  "bibo:doi": "10.1142/S0218216593000064",
+  "dcterms:identifier": "https://doi.org/10.1142/S0218216593000064"
 }

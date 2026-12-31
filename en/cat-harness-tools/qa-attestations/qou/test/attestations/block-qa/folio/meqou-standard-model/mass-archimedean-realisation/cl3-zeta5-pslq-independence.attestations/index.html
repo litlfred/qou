@@ -201,24 +201,6 @@
   &quot;path&quot;: &quot;folio/meqou-standard-model/mass-archimedean-realisation/cl3-zeta5-pslq-independence&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;milnor-amalgamated-flow&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.867355Z&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;milnor-editor&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.867355Z&quot;
-      },
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;e62b1fb041be&quot;,
-        &quot;ts&quot;: &quot;b68a6d6ec899&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -267,6 +249,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-22T15:38:58.201Z&quot;,
       &quot;reviewed_sha&quot;: &quot;3327593f2942cc4d7d155694f900f90b143dc432&quot;,
       &quot;notes&quot;: &quot;Commentary only: depth-3 corrected to weight-3, depth 1. The proposition and Lean are unchanged. (RT-3 pass 21, 2026-12-22)&quot;
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.867355Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.867355Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e62b1fb041be&quot;,
+        &quot;ts&quot;: &quot;b68a6d6ec899&quot;
+      }
     }
   ],
   &quot;proof-statement-integrity&quot;: [
@@ -798,6 +798,22 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;&#39;The depth-3 surface for $\\mathbb{Q}(\\zeta_5)$ reduces cleanly to this single, certified real number.&#39; is a placed closing flourish -- &#39;cleanly&#39; and &#39;certified&#39; both do rhetorical rather than mathematical work, and a PSLQ non-detection certifies nothing beyond its coefficient-norm bound.&quot;,
       &quot;notes&quot;: &quot;proposed: delete, or state plainly: &#39;Subject to that bound, $X$ is the only depth-3 generator over $\\mathbb{Q}(\\zeta_5)$ not reducible to $\\zeta(3)$ and Tate periods.&#39;&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0b430a346788&quot;,
+        &quot;ts&quot;: &quot;94e93f7af304&quot;,
+        &quot;lean&quot;: &quot;e062f8aa7e8a&quot;,
+        &quot;lean_statement&quot;: &quot;d98a10bc13b1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: closing flourish (&#39;reduces cleanly to this single, certified real number&#39;) replaced by sober statement of open Q-linear independence and Zhao/Deligne-Goncharov MPV(3,5) dimension bounds.&quot;
     }
   ],
   &quot;trap-meta-commentary&quot;: [
@@ -868,6 +884,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;the negative PSLQ result provides the strongest unconditional canonical evidence that $X$ constitutes a genuinely independent depth-3 period&#39; -- &#39;strongest&#39; is unsupported (no comparison class is given) and &#39;canonical&#39; is a token substitution for &#39;numerical&#39;.&quot;,
       &quot;notes&quot;: &quot;proposed: &#39;the negative PSLQ result is unconditional numerical evidence that $X$ is an independent depth-3 period, within the stated coefficient-norm bound&#39;. Reported separately: the italic statement says PSLQ &#39;certif[ies] that the difference admits no Q-linear relation&#39;, which asserts non-existence -- PSLQ can only report that none was found up to norm 10^8.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0b430a346788&quot;,
+        &quot;ts&quot;: &quot;94e93f7af304&quot;,
+        &quot;lean&quot;: &quot;e062f8aa7e8a&quot;,
+        &quot;lean_statement&quot;: &quot;d98a10bc13b1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: &#39;strongest unconditional canonical evidence&#39; and &#39;certifies that the difference admits no Q-linear relation&#39; replaced by norm-bounded 70-dps PSLQ non-detection wording (&#39;This is not a proof of irreducibility, but it is evidence...&#39;).&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

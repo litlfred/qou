@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:nonabelian-koszul-and-generic-strand-pullback",
+  "kind": "theorem",
+  "title": "Parametric coupled-strand Koszul mapping-cone divisibility, cover-rank uniqueness, non-Abelian Casimir--Koszul screening, and universal asymptotic-freedom thresholds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-nonabelian-koszul-and-generic-strand-pullback"
+  ],
+  "cites": [
+    "references/yang-mills1954",
+    "references/gross-wilczek1973",
+    "references/politzer1973",
+    "references/georgi-quinn-weinberg1974"
+  ],
+  "tags": [
+    "koszul-duality",
+    "asymptotic-freedom",
+    "weinberg-angle",
+    "casimir-operator",
+    "confinement",
+    "dark-baryon"
+  ],
+  "leanRef": "qou:QOU.Core.NonAbelianKoszulAsymptoticFreedomAndDarkBaryonBridge.nonabelian_koszul_and_generic_strand_pullback_package",
+  "text": "nonabelian-koszul-and-generic-strand-pullback.md",
+  "leanSource": "nonabelian-koszul-and-generic-strand-pullback.lean",
+  "provenance": "authored"
+}

@@ -21,9 +21,11 @@
     "Marshak, R. E."
   ],
   "dcterms:issued": "1989",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review D",
   "bibo:volume": "39",
   "bibo:issue": "2",
   "bibo:pages": "693-696",
-  "bibo:doi": "10.1103/PhysRevD.39.693"
+  "bibo:doi": "10.1103/PhysRevD.39.693",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.39.693"
 }

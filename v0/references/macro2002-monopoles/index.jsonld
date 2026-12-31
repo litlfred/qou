@@ -20,7 +20,11 @@
     "MACRO Collaboration"
   ],
   "dcterms:issued": "2002",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "European Physical Journal C",
   "bibo:volume": "25",
-  "bibo:pages": "511-522"
+  "bibo:issue": "4",
+  "bibo:pages": "511-522",
+  "bibo:doi": "10.1140/epjc/s2002-01046-9",
+  "dcterms:identifier": "https://doi.org/10.1140/epjc/s2002-01046-9"
 }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:proton-twelve-koszul-augmentation-and-cusp-neutrality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-proton-twelve-koszul-augmentation-and-cusp-neutrality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:proton-twelve-koszul-augmentation-and-cusp-neutrality",
+  "kind": "proof",
+  "title": "Split cusp-kernel projection, Koszul mapping-cone divisibility, and non-negative degree-zero cancellation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality",
+    "papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional",
+    "papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge.proton_twelve_koszul_augmentation_and_cusp_neutrality_package",
+  "leanVerified": true,
+  "text": "proton-twelve-koszul-augmentation-and-cusp-neutrality-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-proton-twelve-koszul-augmentation-and-cusp-neutrality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:proton-twelve-koszul-augmentation-and-cusp-neutrality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-proton-twelve-koszul-augmentation-and-cusp-neutrality</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:proton-twelve-koszul-augmentation-and-cusp-neutrality">en/meqou-standard-model/#prf:proton-twelve-koszul-augmentation-and-cusp-neutrality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified):</span> <strong>Split cusp-kernel projection, Koszul mapping-cone divisibility, and non-negative degree-zero cancellation.</strong> The four parts link additive splitting in homological algebra to <a class="refterm" href="../../../../../en/meqou-standard-model/#term-polynomial">polynomial</a> factorization in a <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a>: projecting a bulk state onto the kernel of a split cusp-boundary augmentation forces subtraction of the boundary image, applying the two-letter Koszul Euler combination to a mapping cone automatically multiplies any degree-zero cross-syzygy by <code class="language-math math-inline">(1 - p)^2</code> so the double pole cancels without remainder, non-negativity in a strict linearly ordered commutative <a class="refterm" href="../../../../../en/meqou-standard-model/#term-ring">ring</a> forces every positive-degree rank to vanish whenever a Hilbert sum is <code class="language-math math-inline">p</code>-independent while factoring <code class="language-math math-inline">r_W(r_W - 3)</code> selects <code class="language-math math-inline">r_W \in \{0, 3\}</code>, and linear cancellation eliminates heavy-quark and constituent masses across diquark splittings.</p>
+<p>For Item 1, since <code class="language-math math-inline">\varepsilon_0</code> is an additive homomorphism and <code class="language-math math-inline">\varepsilon_0(\sigma(z)) = z</code> for all <code class="language-math math-inline">z \in Z</code>, evaluating <code class="language-math math-inline">\varepsilon_0</code> on <code class="language-math math-inline">p_{\mathrm{phys}}(b) = b - \sigma(\varepsilon_0(b))</code> yields <code class="language-math math-inline">\varepsilon_0(b) - \varepsilon_0(\sigma(\varepsilon_0(b))) = \varepsilon_0(b) - \varepsilon_0(b) = 0</code>, so <code class="language-math math-inline">p_{\mathrm{phys}}(b) \in \ker(\varepsilon_0)</code>, and <code class="language-math math-inline">(b - \sigma(\varepsilon_0(b))) + \sigma(\varepsilon_0(b)) = b</code>. If <code class="language-math math-inline">b = b_0 + \sigma(z)</code> with <code class="language-math math-inline">b_0 \in \ker(\varepsilon_0)</code>, applying <code class="language-math math-inline">\varepsilon_0</code> gives <code class="language-math math-inline">\varepsilon_0(b) = \varepsilon_0(b_0) + \varepsilon_0(\sigma(z)) = 0 + z = z</code>, whence <code class="language-math math-inline">b_0 = b - \sigma(z) = b - \sigma(\varepsilon_0(b)) = p_{\mathrm{phys}}(b)</code>. Applying the additive homomorphism <code class="language-math math-inline">m : B \to_+ E</code> to <code class="language-math math-inline">p_{\mathrm{phys}}(b) = b - \sigma(\varepsilon_0(b))</code> gives <code class="language-math math-inline">m(p_{\mathrm{phys}}(b)) = m(b) - m(\sigma(\varepsilon_0(b)))</code> and <code class="language-math math-inline">m(p_{\mathrm{phys}}(b)) + m(\sigma(\varepsilon_0(b))) = m(b)</code>. When every <code class="language-math math-inline">z \in Z</code> satisfies <code class="language-math math-inline">z = 0</code>, <code class="language-math math-inline">\varepsilon_0(b) = 0</code> and <code class="language-math math-inline">\sigma(0) = 0</code>, so <code class="language-math math-inline">p_{\mathrm{phys}}(b) = b</code> and <code class="language-math math-inline">m(p_{\mathrm{phys}}(b)) = m(b)</code>. Over a strict linearly ordered commutative ring <code class="language-math math-inline">E</code>, <code class="language-math math-inline">0 &#x3C; m(\sigma(z))</code> gives <code class="language-math math-inline">m(b_0) &#x3C; m(b_0) + m(\sigma(z)) = m(b_0 + \sigma(z))</code>.</p>
+<p>For Item 2, for any <code class="language-math math-inline">x \in M</code>, additivity of <code class="language-math math-inline">m</code> and <code class="language-math math-inline">m(s(y)) = p\,m(y)</code> give</p>
+<pre><code class="language-math math-display">  m\bigl(K_V(x)\bigr)
+  \;=\; m(x) - 2\,m(s(x)) + m(s(s(x)))
+  \;=\; (1 - 2 p + p^2)\,m(x)
+  \;=\; (1 - p)^2 m(x).</code></pre>
+<p>Since <code class="language-math math-inline">Z_{VW} = N_{VW} \cdot R_e</code> and <code class="language-math math-inline">m(R_e) = m_e</code>, one has <code class="language-math math-inline">m(Z_{VW}) = N_{VW} m_e</code>, so <code class="language-math math-inline">m(K_V(Z_{VW})) = N_{VW}(1 - p)^2 m_e</code>. Applying <code class="language-math math-inline">m</code> to <code class="language-math math-inline">K_V(B) = K_V(P) + K_V(Z_{VW})</code> and using <code class="language-math math-inline">m(K_V(B)) = m(R_{\mathrm{bar}})</code> yields <code class="language-math math-inline">(1 - p)^2 m(P) + N_{VW}(1 - p)^2 m_e = m(R_{\mathrm{bar}})</code>, which factors as <code class="language-math math-inline">(1 - p)^2(m(P) + N_{VW} m_e) = m(R_{\mathrm{bar}})</code>. Over <code class="language-math math-inline">R</code>, substituting <code class="language-math math-inline">C_{VW} = N_0 P_V + R_{\mathrm{rem}}</code> into <code class="language-math math-inline">P_V m_B + C_{VW} m_e = m_{R,B}</code> gives <code class="language-math math-inline">P_V(m_B + N_0 m_e) = m_{R,B} - R_{\mathrm{rem}} m_e</code>, which equals <code class="language-math math-inline">m_{R,B}</code> if and only if <code class="language-math math-inline">R_{\mathrm{rem}} m_e = 0</code>. Similarly, adding <code class="language-math math-inline">12 \hbar^2 m_e</code> to <code class="language-math math-inline">\hbar^2 m_p = 2 v_{4_1} F_{\mathrm{Bor}} m_e - 12 \hbar^2 m_e</code> gives <code class="language-math math-inline">\hbar^2(m_p + 12 m_e) = 2(v_{4_1} F_{\mathrm{Bor}} m_e)</code>; substituting <code class="language-math math-inline">v_{4_1} m_e = \hbar^2 m_\mu</code> yields <code class="language-math math-inline">\hbar^2(m_p + 12 m_e) = \hbar^2(2 F_{\mathrm{Bor}} m_\mu)</code>, and multiplying by <code class="language-math math-inline">3</code> with <code class="language-math math-inline">v_{4_1} = 2 v_3</code> yields <code class="language-math math-inline">3 \hbar^2(m_p + 12 m_e) = 12 v_3 F_{\mathrm{Bor}} m_e</code>.</p>
+<p>For Item 3, splitting off <code class="language-math math-inline">i = 0</code> writes <code class="language-math math-inline">\sum_{i=0}^{d} c(i)\,p^i = c(0) + \sum_{i \neq 0} c(i)\,p^i</code>. Since <code class="language-math math-inline">0 \le c(i)</code> and <code class="language-math math-inline">0 &#x3C; p</code> imply <code class="language-math math-inline">0 &#x3C; p^i</code> and <code class="language-math math-inline">0 \le c(i)\,p^i</code> for every <code class="language-math math-inline">i</code>, the sum equals <code class="language-math math-inline">c(0)</code> if and only if <code class="language-math math-inline">\sum_{i \neq 0} c(i)\,p^i = 0</code>, which by non-negativity of each summand holds if and only if <code class="language-math math-inline">c(i)\,p^i = 0</code> for every <code class="language-math math-inline">i \neq 0</code>; because <code class="language-math math-inline">p^i > 0</code> is nonzero, no zero factor occurs on <code class="language-math math-inline">p^i</code>, leaving <code class="language-math math-inline">c(i) = 0</code> for every <code class="language-math math-inline">i \neq 0</code>. Next,</p>
+<pre><code class="language-math math-display">  r_V r_W(r_W + 1) - 4 r_V r_W \;=\; r_V r_W(r_W - 3).</code></pre>
+<p>Because <code class="language-math math-inline">0 &#x3C; r_V</code> implies <code class="language-math math-inline">r_V \neq 0</code> in a strict linearly ordered commutative ring, <code class="language-math math-inline">r_V r_W(r_W - 3) = 0</code> holds if and only if <code class="language-math math-inline">r_W(r_W - 3) = 0</code>, which holds if and only if <code class="language-math math-inline">r_W = 0</code> or <code class="language-math math-inline">r_W = 3</code>. Direct ring arithmetic gives <code class="language-math math-inline">(1 - 1)\cdot 2 = 0 = 3 \cdot 0</code> and <code class="language-math math-inline">(4 - 1)\cdot 12 = 36 = 3 \cdot 12</code>.</p>
+<p>For Item 4, expanding the definitions gives <code class="language-math math-inline">m_{\{uu\}_1} - m_{[ud]_0} = (2 m_u + A_B) - (2 m_u - 3 A_B) = 4 A_B</code> and <code class="language-math math-inline">m_\Delta - m_N = (3 m_u + 3 A_B) - (3 m_u - 3 A_B) = 6 A_B</code>, so <code class="language-math math-inline">3(m_{\{uu\}_1} - m_{[ud]_0}) = 12 A_B = 2(m_\Delta - m_N)</code>. In each intra-family difference <code class="language-math math-inline">(m_Q + m_{D'}) - (m_Q + m_D) = m_{D'} - m_D</code> (<code class="language-math math-inline">Q \in \{b, c\}</code>), the heavy-quark mass <code class="language-math math-inline">m_Q</code> cancels identically, while in <code class="language-math math-inline">(m_b + m_{[ud]_0}) - (m_c + m_{[ud]_0}) = m_b - m_c</code> and <code class="language-math math-inline">(m_b + m_u) - (m_c + m_u) = m_b - m_c</code> the light spectator cancels identically. Finally,</p>
+<pre><code class="language-math math-display">  (m_{\{ss\}_1} - m_{\{u{}s\}_1}) - (m_{\{u{}s\}_1} - m_{\{uu\}_1})
+  \;=\; \bigl((2 m_s + A_B x^2) - (m_u + m_s + A_B x)\bigr) - \bigl((m_u + m_s + A_B x) - (2 m_u + A_B)\bigr)
+  \;=\; A_B(1 - 2 x + x^2)
+  \;=\; A_B(1 - x)^2.</code></pre>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/proton-twelve-koszul-augmentation-and-cusp-neutrality-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/proton-twelve-koszul-augmentation-and-cusp-neutrality-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:proton-twelve-koszul-augmentation-and-cusp-neutrality</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Split cusp-kernel projection, Koszul mapping-cone divisibility, and non-negative degree-zero cancellation</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality</li><li>papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional</li><li>papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge.proton_twelve_koszul_augmentation_and_cusp_neutrality_package</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>proton-twelve-koszul-augmentation-and-cusp-neutrality-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

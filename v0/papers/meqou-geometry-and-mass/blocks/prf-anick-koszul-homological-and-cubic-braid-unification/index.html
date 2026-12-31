@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:anick-koszul-homological-and-cubic-braid-unification</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-anick-koszul-homological-and-cubic-braid-unification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:anick-koszul-homological-and-cubic-braid-unification",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification"
+  ],
+  "text": "anick-koszul-homological-and-cubic-braid-unification-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-anick-koszul-homological-and-cubic-braid-unification/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:anick-koszul-homological-and-cubic-braid-unification</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-anick-koszul-homological-and-cubic-braid-unification</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:anick-koszul-homological-and-cubic-braid-unification">en/meqou-geometry-and-mass/#prf:anick-koszul-homological-and-cubic-braid-unification</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> The four families separate quadratic monic rewriting systems from cubic-braid quotients over an arbitrary <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-commutative-ring">commutative ring</a>: minimal overlap bounds force quadratic Anick tails to have unit length and collapse to the braided Koszul complex, cubic and quartic Coxeter overlaps push Anick chains off the Koszul diagonal and create gaps or negative terms in formal Fröberg inverses, enforcing <code class="language-math math-inline">e_1 \circ e_2 \circ e_1 = e_1</code> on rank-<code class="language-math math-inline">1</code> projectors eliminates the continuous overlap parameter via <code class="language-math math-inline">\delta^2 c = 1</code>, and repeated associativity rewrites commute the Jucys--Murphy squares.</p>
+<p>For Item 1, structural induction on <code class="language-math math-inline">\mathrm{IsAnickChain}(O, n, \mathrm{cs})</code> gives <code class="language-math math-inline">|\mathrm{cs}| = 1</code> at <code class="language-math math-inline">n = 0</code> and increments <code class="language-math math-inline">|\mathrm{cs}|</code> by <code class="language-math math-inline">1</code> at each overlap step, while inversion at <code class="language-math math-inline">n = 1</code> shows <code class="language-math math-inline">\mathrm{cs} = [[x], w_{\mathrm{next}}]</code> with <code class="language-math math-inline">v \sqsubseteq_{\mathrm{suf}} [x] \mathbin{+\!+} w_{\mathrm{next}}</code> and <code class="language-math math-inline">|w_{\mathrm{next}}| &#x3C; |v|</code>, forcing the prefix before <code class="language-math math-inline">v</code> to be empty so <code class="language-math math-inline">\mathrm{chainWord}(\mathrm{cs}) = v \in O</code>. When <code class="language-math math-inline">|v| = 2</code> for every <code class="language-math math-inline">v \in O</code>, any minimal overlap step satisfies <code class="language-math math-inline">0 &#x3C; |w_{\mathrm{next}}| &#x3C; 2</code>, hence <code class="language-math math-inline">|w_{\mathrm{next}}| = 1</code>; induction on <code class="language-math math-inline">n</code> then gives <code class="language-math math-inline">|w| = 1</code> for every block <code class="language-math math-inline">w \in \mathrm{cs}</code> and <code class="language-math math-inline">\mathrm{chainDeg}(\mathrm{cs}) = n + 1</code>. On <code class="language-math math-inline">\mathbb{A}_q^2</code>, case analysis on <code class="language-math math-inline">(\alpha, \beta) \in \mathbb{N} \times \mathbb{N}</code> gives <code class="language-math math-inline">((h \cdot y) \cdot_q x)(\alpha, \beta) = q\,((h \cdot_q x) \cdot y)(\alpha, \beta)</code>, so <code class="language-math math-inline">d_1^{(q)}(d_2^{(q)}(h)) = 0</code>, while evaluating <code class="language-math math-inline">d_1^{(q)}(s_0(f))</code> on <code class="language-math math-inline">(\alpha, \beta) \ne (0, 0)</code>, <code class="language-math math-inline">d_2^{(q)}(s_1(f_1, f_2)) + s_0(d_1^{(q)}(f_1, f_2))</code>, and <code class="language-math math-inline">s_1(d_2^{(q)}(h))</code> verifies all three contracting-homotopy identities over the base <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-ring">ring</a> <code class="language-math math-inline">R</code>. In <code class="language-math math-inline">\mathbb{Z}</code>, parity case analysis on <code class="language-math math-inline">d_{\mathrm{deg}}</code> writes each product <code class="language-math math-inline">(d_{\mathrm{deg}} + j + 1)(d_{\mathrm{deg}} + j) = 2 a_j</code> exactly, after which <code class="language-math math-inline">2(a_4 - 3 a_3 + 3 a_2 - a_1) = 0</code> cancels identically.</p>
+<p>For Item 2, finite suffix checks confirm that <code class="language-math math-inline">[1] \mathbin{+\!+} [0, 1] = [1, 0, 1] \in O_{\mathrm{NC}_3}</code> has no obstruction suffix on its proper nonempty prefix <code class="language-math math-inline">[1] \mathbin{+\!+} [0] = [1, 0]</code> (giving an Anick <code class="language-math math-inline">1</code>-chain of degree <code class="language-math math-inline">3</code>), that extending <code class="language-math math-inline">[0, 1]</code> by <code class="language-math math-inline">[1]</code> (via <code class="language-math math-inline">[1, 1] \in O_{\mathrm{NC}_3}</code>) and by <code class="language-math math-inline">[0, 1]</code> (via <code class="language-math math-inline">[1, 0, 1] \in O_{\mathrm{NC}_3}</code>) gives Anick <code class="language-math math-inline">2</code>-chains of degrees <code class="language-math math-inline">4</code> and <code class="language-math math-inline">5</code>, and that <code class="language-math math-inline">[2] \mathbin{+\!+} [1, 0, 2] = [2, 1, 0, 2] \in O_{\mathrm{NC}_4}</code> avoids obstruction suffixes on <code class="language-math math-inline">[2, 1]</code> and <code class="language-math math-inline">[2, 1, 0]</code> (giving an Anick <code class="language-math math-inline">1</code>-chain of degree <code class="language-math math-inline">4</code>). Unrolling the linear recurrence for <code class="language-math math-inline">b_{\mathrm{nc}}</code> at <code class="language-math math-inline">k = 0, 1, 2, 3</code> uniquely yields <code class="language-math math-inline">b_{\mathrm{nc}}(1) = 2</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(2) = 2</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(3) = 1</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(4) = 0</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(5) = 0</code>, and <code class="language-math math-inline">b_{\mathrm{nc}}(6) = 1</code>, while substituting <code class="language-math math-inline">b_{\mathrm{sr}}(0..4) = (1, 2, 0, -2, -1)</code> expands <code class="language-math math-inline">(1 + m_{\mathrm{int}})^2(1 - m_{\mathrm{int}}^2) = 1 + 2 m_{\mathrm{int}} - 2 m_{\mathrm{int}}^3 - m_{\mathrm{int}}^4</code> with <code class="language-math math-inline">b_{\mathrm{sr}}(3) = -2 &#x3C; 0</code> and <code class="language-math math-inline">b_{\mathrm{sr}}(4) = -1 &#x3C; 0</code>. Ring <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-polynomial">polynomial</a> expansion gives <code class="language-math math-inline">(1 - t)^3(1 + 2t + 2t^2 + t^3) = (1 - t)(1 - t^2)(1 - t^3)</code>, and direct evaluation at degrees <code class="language-math math-inline">0, 1, 2, 3</code> together with <code class="language-math math-inline">6(k_{\mathrm{br}} + 4) - 3 - 2(6(k_{\mathrm{br}} + 3) - 3) + (6(k_{\mathrm{br}} + 2) - 3) = 0</code> verifies the <code class="language-math math-inline">h_{\mathrm{Br}}</code> recurrence.</p>
+<p>For Item 3, entrywise evaluation on <code class="language-math math-inline">\{\mathrm{true}, \mathrm{false}\}^2</code> using <code class="language-math math-inline">b b' = c(1 - c)</code> yields <code class="language-math math-inline">e_1 \circ e_1 = \delta \cdot e_1</code>, <code class="language-math math-inline">e_2 \circ e_2 = \delta \cdot e_2</code>, and <code class="language-math math-inline">(e_1 + e_2 - \delta \cdot I_2)^{\circ 2} = (\delta^2 c) \cdot I_2</code>. The <code class="language-math math-inline">(\mathrm{true}, \mathrm{true})</code> entry of <code class="language-math math-inline">e_1 \circ e_2 \circ e_1 - e_1</code> equals <code class="language-math math-inline">\delta^3 c - \delta = \delta(\delta^2 c - 1)</code>; when <code class="language-math math-inline">\delta</code> is left-regular, <code class="language-math math-inline">e_1 \circ e_2 \circ e_1 = e_1</code> implies <code class="language-math math-inline">\delta^2 c = 1</code>, and conversely <code class="language-math math-inline">\delta^2 c = 1</code> together with <code class="language-math math-inline">b b' = c(1 - c)</code> forces all four entries of <code class="language-math math-inline">e_1 \circ e_2 \circ e_1 - e_1</code> and <code class="language-math math-inline">e_2 \circ e_1 \circ e_2 - e_2</code> to vanish, as well as all four entries of <code class="language-math math-inline">\bigl(e_1 + e_2 - (\delta + 1)\cdot I_2\bigr) \circ \bigl(e_1 + e_2 - (\delta - 1)\cdot I_2\bigr)</code>.</p>
+<p>For Item 4, applying <code class="language-math math-inline">T_1 T_2 T_1 = T_2 T_1 T_2</code> three times inside the associative ring <code class="language-math math-inline">A</code> gives <code class="language-math math-inline">(T_1 T_1)(T_2 T_1 T_1 T_2) = T_1(T_1 T_2 T_1)(T_1 T_2) = T_1(T_2 T_1 T_2)(T_1 T_2) = (T_1 T_2 T_1)(T_2 T_1 T_2) = (T_2 T_1 T_2)(T_1 T_2 T_1) = (T_2 T_1)(T_2 T_1 T_2) T_1 = (T_2 T_1)(T_1 T_2 T_1) T_1 = (T_2 T_1 T_1 T_2)(T_1 T_1)</code>, while <code class="language-math math-inline">1^2 + 1^2 + 2^2 = 6 = 1 + 2 + 2 + 1</code> holds by arithmetic.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:anick-koszul-homological-and-cubic-braid-unification</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification</dd>
+<dt>text</dt><dd>anick-koszul-homological-and-cubic-braid-unification-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -20,8 +20,10 @@
     "Majid, Shahn"
   ],
   "dcterms:issued": "2005",
+  "dcterms:publisher": "AIP Publishing",
   "dcterms:isPartOf": "Journal of Mathematical Physics",
   "bibo:volume": "46",
+  "bibo:issue": "10",
   "bibo:pages": "103520",
   "bibo:doi": "10.1063/1.2084748",
   "dcterms:identifier": "https://arxiv.org/abs/hep-th/0507271"

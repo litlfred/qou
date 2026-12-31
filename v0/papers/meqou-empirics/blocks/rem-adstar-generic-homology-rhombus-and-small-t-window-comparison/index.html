@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:adstar-generic-homology-rhombus-and-small-t-window-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-adstar-generic-homology-rhombus-and-small-t-window-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:adstar-generic-homology-rhombus-and-small-t-window-comparison",
+  "kind": "remark",
+  "title": "Dimension-$2$--$6$ $A_d^*$ walk-parity and rhombus scan, $L = 4$ $A_4^*$ Faà di Bruno resolvent bound, and the certified small-$t$ analytic window at 85 dps",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window",
+    "papers/meqou-empirics/blocks/prop-em-coupling-fixed-point",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window",
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "alpha-em",
+    "fine-structure",
+    "a4-star-lattice",
+    "faa-di-bruno",
+    "small-t-window",
+    "comparison-boundary"
+  ],
+  "text": "adstar-generic-homology-rhombus-and-small-t-window-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-adstar-generic-homology-rhombus-and-small-t-window-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:adstar-generic-homology-rhombus-and-small-t-window-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-adstar-generic-homology-rhombus-and-small-t-window-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:adstar-generic-homology-rhombus-and-small-t-window-comparison">en/meqou-empirics/#rem:adstar-generic-homology-rhombus-and-small-t-window-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 1.28</span> <strong>Dimension-<code class="language-math math-inline">2</code>--<code class="language-math math-inline">6</code> <code class="language-math math-inline">A_d^*</code> walk-parity and rhombus scan, <code class="language-math math-inline">L = 4</code> <code class="language-math math-inline">A_4^*</code> Faà di Bruno resolvent bound, and the certified small-<code class="language-math math-inline">t</code> analytic window at 85 dps.</strong> Instantiating <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:adstar-generic-homology-rhombus-and-small-t-window">the generic <code class="language-math math-inline">A_d^*</code> homology, planar rhombus, and Faà di Bruno small-<code class="language-math math-inline">t</code> window theorem</a> over <code class="language-math math-inline">\mathbb{R}</code> across dimensions <code class="language-math math-inline">d \in \{2, 3, 4, 5, 6\}</code> and on the <code class="language-math math-inline">L = 4</code> <code class="language-math math-inline">A_4^*</code> torus at the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:categorical-proton">proton</a>-pinned <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> (with muon-pin comparison <code class="language-math math-inline">q_0^{(\mu)} \approx 1.10997859564</code>) <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> quantifies both the dimension-<code class="language-math math-inline">4</code> lattice structure and the certified analytic contraction interval for <a href="../../../../../en/meqou-empirics/#prop:em-coupling-fixed-point">the electromagnetic fixed-point cubic</a>:</p>
+<ol>
+<li><em>Dimension scan (<code class="language-math math-inline">d = 2, \dots, 6</code>) of <code class="language-math math-inline">A_d^*</code> walk parity, double-winding threshold, and planar rhombus eigenvalues.</em> Evaluating the inter-axis cosine <code class="language-math math-inline">c = -1/d</code> and planar four-step rhombus <a class="refterm" href="../../../../../en/meqou-empirics/#term-eigenvalue">eigenvalue</a> <code class="language-math math-inline">(4 c^2 - 4)/4 = -(d^2 - 1)/(4 d^2) &#x3C; 0</code> across <code class="language-math math-inline">d = 2, \dots, 6</code> exhibits the odd/even bipartiteness alternation and the jump in minimum double-winding length from <code class="language-math math-inline">6</code> at <code class="language-math math-inline">d = 2</code> to <code class="language-math math-inline">8</code> for all <code class="language-math math-inline">d \ge 3</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="right">Dimension <code class="language-math math-inline">d</code></th>
+<th align="right">Simplex axes <code class="language-math math-inline">d + 1</code></th>
+<th align="right">Axis cosine <code class="language-math math-inline">c</code></th>
+<th align="right">Hop bound <code class="language-math math-inline">d + 1</code></th>
+<th align="right">Planar rhombus eigenvalue</th>
+<th align="center">Bipartite</th>
+<th align="right">Shortest odd cycle</th>
+<th align="right">Min.\ double-winding <code class="language-math math-inline">L_1 + L_2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code class="language-math math-inline">2</code></td>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="right"><code class="language-math math-inline">-1/2</code></td>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="right"><code class="language-math math-inline">-3/16</code></td>
+<td align="center">no</td>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="right"><code class="language-math math-inline">-1/3</code></td>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="right"><code class="language-math math-inline">-2/9</code></td>
+<td align="center">yes</td>
+<td align="right">—</td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="right"><code class="language-math math-inline">-1/4</code></td>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="right"><code class="language-math math-inline">-15/64</code></td>
+<td align="center">no</td>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">-1/5</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">-6/25</code></td>
+<td align="center">yes</td>
+<td align="right">—</td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">7</code></td>
+<td align="right"><code class="language-math math-inline">-1/6</code></td>
+<td align="right"><code class="language-math math-inline">7</code></td>
+<td align="right"><code class="language-math math-inline">-35/144</code></td>
+<td align="center">no</td>
+<td align="right"><code class="language-math math-inline">7</code></td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+</tr>
+</tbody>
+</table>
+<p>At <code class="language-math math-inline">d = 4</code> (<code class="language-math math-inline">A_4^*</code>), the exclusion of <code class="language-math math-inline">1</code>-cycles and <code class="language-math math-inline">3</code>-cycles prevents double-winding loop decompositions below eight steps while keeping shortest odd cycles at pentagon length <code class="language-math math-inline">d + 1 = 5</code> and every single-wound planar rhombus eigenvalue strictly negative at <code class="language-math math-inline">-15/64</code>.</p>
+<ol start="2">
+<li>
+<p><em>Certified <code class="language-math math-inline">L = 4</code> <code class="language-math math-inline">A_4^*</code> Faà di Bruno resolvent bound and unconditional small-<code class="language-math math-inline">t</code> window <code class="language-math math-inline">(0, t_*)</code>.</em> On the <code class="language-math math-inline">4^4</code> <code class="language-math math-inline">A_4^*</code> torus at <code class="language-math math-inline">85</code> decimal places, the free-field link and planar-rhombus Gaussian variances evaluate to <code class="language-math math-inline">G_{\mathrm{link}} \approx 0.139872233073</code> and <code class="language-math math-inline">G_{\mathrm{rhombus}} \approx 0.581767703727</code> (<code class="language-math math-inline">\kappa_{\mathrm{rhombus}} = \tfrac{1}{2} G_{\mathrm{rhombus}} \approx 0.290883851863</code>), yielding positive first-order Gaussian contraction slope <code class="language-math math-inline">c_1 \approx 0.00252012662539</code>. At <code class="language-math math-inline">q_0</code>, the uniform resolvent ratio <code class="language-math math-inline">r = R_{\mathrm{res}} \approx 6.05869620128</code> produces Faà di Bruno <a class="refterm" href="../../../../../en/meqou-empirics/#term-polynomial">polynomial</a> values <code class="language-math math-inline">P_2(r) \approx 42.7664958607</code>, <code class="language-math math-inline">P_4(r) \approx 11{,}016.6055051</code>, and <code class="language-math math-inline">P_6(r) \approx 9{,}441{,}164.77279</code>, certifying the uniform second-derivative bound <code class="language-math math-inline">C_2 \approx 53{,}855.5988679</code> (<code class="language-math math-inline">53{,}855.5654788</code> at the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:muon">muon</a> pin <code class="language-math math-inline">q_0^{(\mu)}</code>) and the analytic contraction threshold</p>
+<pre><code class="language-math math-display">t_* = \frac{c_1}{C_2} \approx 4.67941435686 \times 10^{-8}</code></pre>
+<p>(<code class="language-math math-inline">4.67941725797 \times 10^{-8}</code> at <code class="language-math math-inline">q_0^{(\mu)}</code>). Throughout <code class="language-math math-inline">0 &#x3C; t &#x3C; t_*</code>, Item 3 guarantees <code class="language-math math-inline">X_\nu(t) &#x3C; X_0</code>, <code class="language-math math-inline">P(t) &#x3C; X_0</code>, and <code class="language-math math-inline">c_{\mathrm{eff}}(t) > 0</code>, widening an unquantified <code class="language-math math-inline">10^{-12}</code> perturbative threshold by a factor of <code class="language-math math-inline">46{,}794.14\times</code>.</p>
+</li>
+<li>
+<p><em>Remaining non-perturbative gap to physical electromagnetic coupling.</em> At the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-annexes:observed-value">observed value</a> <code class="language-math math-inline">\alpha_{\mathrm{EM}}^{-1} = 137.035999177(21)</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>, the target lattice coupling is <code class="language-math math-inline">t_{\mathrm{phys}} = 4\pi \alpha_{\mathrm{EM}} \approx 0.0917012368270</code>, which exceeds the uniform worst-case Faà di Bruno threshold <code class="language-math math-inline">t_*</code> by a factor of <code class="language-math math-inline">t_{\mathrm{phys}} / t_* \approx 1.959673 \times 10^6</code>. Extending the strict contraction bound <code class="language-math math-inline">P(t) &#x3C; X_0</code> across <code class="language-math math-inline">[t_*, t_{\mathrm{phys}}]</code> (via Ward-identity cancellation or tighter loop-cumulant bounds in the thermodynamic limit <code class="language-math math-inline">L \to \infty</code>) remains an open analytic bridge.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/adstar-generic-homology-rhombus-and-small-t-window-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/adstar-generic-homology-rhombus-and-small-t-window-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:adstar-generic-homology-rhombus-and-small-t-window-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Dimension-$2$--$6$ $A_d^*$ walk-parity and rhombus scan, $L = 4$ $A_4^*$ Faà di Bruno resolvent bound, and the certified small-$t$ analytic window at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window</li><li>papers/meqou-empirics/blocks/prop-em-coupling-fixed-point</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window</dd>
+<dt>cites</dt><dd>references/codata2022</dd>
+<dt>tags</dt><dd><ul><li>alpha-em</li><li>fine-structure</li><li>a4-star-lattice</li><li>faa-di-bruno</li><li>small-t-window</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>adstar-generic-homology-rhombus-and-small-t-window-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

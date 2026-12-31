@@ -11,13 +11,13 @@
   }
  ],
  "current": {
-  "pages": 110556,
+  "pages": 110586,
   "counts": {
    "siteNav": 0,
-   "search": 89002,
-   "navbarRow": 89002,
-   "rail": 95842,
-   "translationMeta": 7871
+   "search": 89027,
+   "navbarRow": 89027,
+   "rail": 95868,
+   "translationMeta": 7872
   },
   "dirs": [
    "about",
@@ -70,13 +70,13 @@
   ]
  },
  "candidate": {
-  "pages": 110581,
+  "pages": 110641,
   "counts": {
    "siteNav": 0,
-   "search": 89022,
-   "navbarRow": 89022,
-   "rail": 95863,
-   "translationMeta": 7867
+   "search": 89059,
+   "navbarRow": 89059,
+   "rail": 95909,
+   "translationMeta": 7871
   },
   "dirs": [
    "about",
@@ -96,6 +96,7 @@
    "folio-assistant-sci",
    "fothleitner2003-quaternionic-flags",
    "fr",
+   "how-to-build",
    "id-lookup",
    "leitner2005-formal-groups",
    "meqou-annexes",

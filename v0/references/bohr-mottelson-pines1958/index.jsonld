@@ -22,9 +22,11 @@
     "Pines, D."
   ],
   "dcterms:issued": "1958",
+  "dcterms:publisher": "American Physical Society",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "110",
   "bibo:issue": "4",
   "bibo:pages": "936-938",
-  "bibo:doi": "10.1103/PhysRev.110.936"
+  "bibo:doi": "10.1103/PhysRev.110.936",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.110.936"
 }

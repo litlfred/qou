@@ -20,9 +20,11 @@
     "Rogers, L. J."
   ],
   "dcterms:issued": "1907",
+  "dcterms:publisher": "London Mathematical Society",
   "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
   "bibo:volume": "4",
   "bibo:issue": "1",
   "bibo:pages": "169-189",
-  "bibo:doi": "10.1112/plms/s2-4.1.169"
+  "bibo:doi": "10.1112/plms/s2-4.1.169",
+  "dcterms:identifier": "https://doi.org/10.1112/plms/s2-4.1.169"
 }

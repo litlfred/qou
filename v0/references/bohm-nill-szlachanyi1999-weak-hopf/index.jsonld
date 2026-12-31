@@ -22,6 +22,11 @@
     "Szlachányi, Kornél"
   ],
   "dcterms:issued": "1999",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "221",
+  "bibo:issue": "2",
+  "bibo:pages": "385-438",
+  "bibo:doi": "10.1006/jabr.1999.7984",
   "dcterms:identifier": "https://arxiv.org/abs/math/9805116"
 }

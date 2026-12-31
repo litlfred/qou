@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1112.0030v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [],
+  "tally": {},
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/meqou-standard-model/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/mass-archimedean-realisation"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Homological Algebra of Knots and BPS States",
+  "reference": "gukov-stosic2012",
+  "authors": [
+   "Sergei Gukov",
+   "Marko Stošić"
+  ],
+  "issued": "2012",
+  "container": "Geometry & Topology Monographs",
+  "url": "https://arxiv.org/abs/1112.0030"
+ }
+}

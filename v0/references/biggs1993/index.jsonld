@@ -21,5 +21,6 @@
   ],
   "dcterms:issued": "1993",
   "dcterms:publisher": "Cambridge University Press",
-  "bibo:doi": "10.1017/CBO9780511608704"
+  "bibo:doi": "10.1017/CBO9780511608704",
+  "dcterms:identifier": "https://doi.org/10.1017/CBO9780511608704"
 }

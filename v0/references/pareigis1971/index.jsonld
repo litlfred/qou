@@ -20,9 +20,11 @@
     "Pareigis, Bodo"
   ],
   "dcterms:issued": "1971",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Algebra",
   "bibo:volume": "18",
   "bibo:issue": "4",
   "bibo:pages": "588-596",
-  "bibo:doi": "10.1016/0021-8693(71)90141-4"
+  "bibo:doi": "10.1016/0021-8693(71)90141-4",
+  "dcterms:identifier": "https://doi.org/10.1016/0021-8693(71)90141-4"
 }

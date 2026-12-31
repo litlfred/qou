@@ -22,8 +22,10 @@
     "Rosenberg, Alex"
   ],
   "dcterms:issued": "1962",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Transactions of the American Mathematical Society",
   "bibo:volume": "102",
+  "bibo:issue": "3",
   "bibo:pages": "383-408",
   "bibo:doi": "10.1090/S0002-9947-1962-0142598-8",
   "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-1962-0142598-8"

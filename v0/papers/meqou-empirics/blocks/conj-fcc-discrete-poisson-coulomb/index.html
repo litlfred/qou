@@ -23,6 +23,13 @@
   "label": "conj:fcc-discrete-poisson-coulomb",
   "kind": "conjecture",
   "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split",
+  "cites": [
+    "references/watson1939-triple",
+    "references/inoue1974",
+    "references/mano1974",
+    "references/joyce1998",
+    "references/nogga2003"
+  ],
   "tags": [
     "coulomb",
     "fcc-lattice",
@@ -65,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-empirics/#conj:fcc-discrete-poisson-coulomb">en/meqou-empirics/#conj:fcc-discrete-poisson-coulomb</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture 2.50</span> <strong>FCC discrete Poisson Coulomb for the helium-3 to tritium split.</strong> The Coulomb part of the <code class="language-math math-inline">{}^3\mathrm{He}</code>–<code class="language-math math-inline">{}^3\mathrm{H}</code> binding difference is the energy of one nearest-neighbour proton pair on the face-centred cubic grid with coordinate unit <code class="language-math math-inline">a</code>, measured by the lattice Green function of the twelve-neighbour discrete Laplacian with no smearing factor: <code class="language-math math-inline">e_{{}^3\mathrm{He}} = s\,G(1,1,0)</code>, where <code class="language-math math-inline">G</code> is the random-walk normalised Green function and <code class="language-math math-inline">s = \alpha\,(\hbar c/a)\,(2\pi/3)</code>. The nuclear length <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:named-choice-n47">N47</a> fixes <code class="language-math math-inline">a</code>: the neighbour <code class="language-math math-inline">(1,1,0)</code> lies at <code class="language-math math-inline">\sqrt2\,a</code>, and the nearest-neighbour spacing is <code class="language-math math-inline">\tfrac32\bar\lambda_\pi</code>, so <code class="language-math math-inline">a = \tfrac{3}{2\sqrt2}\bar\lambda_\pi</code>. With <code class="language-math math-inline">G(x)</code> close to <code class="language-math math-inline">3/(2\pi|x|)</code> far from the origin, the scale <code class="language-math math-inline">s</code> is the one that gives Coulomb's law at large distance.</p>
-<p>The lattice facts are not part of the conjecture. The discrete Poisson equation <code class="language-math math-inline">G(0) - G(1,1,0) = 1</code>, the octahedral symmetry and the Watson normalisation are classical theorems about the lattice Green function (Watson 1939; Inoue 1974; Mano 1974; Joyce 1998). Under the conjecture they eliminate the nearest-neighbour value: <code class="language-math math-inline">e_{{}^3\mathrm{He}} = s\,(G(0) - 1)</code>, so the only lattice input is Watson's origin value <code class="language-math math-inline">G(0) = 9\,\Gamma(1/3)^6/(2^{14/3}\pi^4)</code>.</p>
+<p>The lattice facts are not part of the conjecture. The discrete Poisson equation <code class="language-math math-inline">G(0) - G(1,1,0) = 1</code>, the octahedral symmetry and the Watson normalisation are classical theorems about the lattice Green function <span class="cite" data-keys="watson1939-triple inoue1974 mano1974 joyce1998">[<a href="../../../../../en/folio-assistant-core/bibliography/references/watson1939-triple/">Watson 1939</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/inoue1974/">Inoue 1974</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/mano1974/">Mano 1974</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/joyce1998/">Joyce 1998</a>]</span>. Under the conjecture they eliminate the nearest-neighbour value: <code class="language-math math-inline">e_{{}^3\mathrm{He}} = s\,(G(0) - 1)</code>, so the only lattice input is Watson's origin value <code class="language-math math-inline">G(0) = 9\,\Gamma(1/3)^6/(2^{14/3}\pi^4)</code>.</p>
 <p>The conjecture and the Watson–FCC Thomson-blob reading <a href="../../../../../en/meqou-empirics/#conj:watson-fcc-thomson-blob-coulomb">the watson fcc thomson blob coulomb conjecture</a> rest on the same Green function and differ only in their scale: <code class="language-math math-inline">3s\,e_W = s_W\,q^{-2}\,e_P</code>. What is conjectural is the length (here the spacing <code class="language-math math-inline">\tfrac32\bar\lambda_\pi</code>, there <code class="language-math math-inline">d_{\mathrm{Bor}}</code> with the <code class="language-math math-inline">q^{-2}</code> blob), and that a three-nucleon Coulomb energy is a single rigid pair on the grid. The reading gives only the Coulomb part of the binding difference. In calculations with realistic nuclear forces <span class="cite" data-keys="nogga2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/nogga2003/">Nogga et al. 2003</a>]</span> the Coulomb part is the largest, and proton size, magnetic moments, the neutron–proton mass difference and charge-symmetry breaking supply the rest. This reading neglects all four, so it should not reproduce the whole difference.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
@@ -77,6 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:fcc-discrete-poisson-coulomb</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>FCC discrete Poisson Coulomb for the helium-3 to tritium split</dd>
+<dt>cites</dt><dd><ul><li>references/watson1939-triple</li><li>references/inoue1974</li><li>references/mano1974</li><li>references/joyce1998</li><li>references/nogga2003</li></ul></dd>
 <dt>tags</dt><dd><ul><li>coulomb</li><li>fcc-lattice</li><li>mirror-nuclei</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass</dd>
 <dt>text</dt><dd>fcc-discrete-poisson-coulomb.md</dd>

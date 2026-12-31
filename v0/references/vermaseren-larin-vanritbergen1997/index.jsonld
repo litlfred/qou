@@ -22,9 +22,11 @@
     "van Ritbergen, T"
   ],
   "dcterms:issued": "1997",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "405",
   "bibo:issue": "3-4",
   "bibo:pages": "327-333",
-  "bibo:doi": "10.1016/s0370-2693(97)00660-6"
+  "bibo:doi": "10.1016/s0370-2693(97)00660-6",
+  "dcterms:identifier": "https://doi.org/10.1016/s0370-2693(97)00660-6"
 }

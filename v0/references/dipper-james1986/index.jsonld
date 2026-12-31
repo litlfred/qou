@@ -21,9 +21,11 @@
     "James, Gordon"
   ],
   "dcterms:issued": "1986",
+  "dcterms:publisher": "Wiley",
   "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
   "bibo:volume": "s3-52",
   "bibo:issue": "1",
   "bibo:pages": "20-52",
-  "bibo:doi": "10.1112/plms/s3-52.1.20"
+  "bibo:doi": "10.1112/plms/s3-52.1.20",
+  "dcterms:identifier": "https://doi.org/10.1112/plms/s3-52.1.20"
 }

@@ -20,9 +20,11 @@
     "Sachse, H."
   ],
   "dcterms:issued": "1890",
+  "dcterms:publisher": "Wiley",
   "dcterms:isPartOf": "Berichte der deutschen chemischen Gesellschaft",
   "bibo:volume": "23",
   "bibo:issue": "1",
   "bibo:pages": "1363-1370",
-  "bibo:doi": "10.1002/cber.189002301216"
+  "bibo:doi": "10.1002/cber.189002301216",
+  "dcterms:identifier": "https://doi.org/10.1002/cber.189002301216"
 }

@@ -21,10 +21,11 @@
     "Fong, Brendan"
   ],
   "dcterms:issued": "2018",
+  "dcterms:publisher": "Mount Allison University",
   "dcterms:isPartOf": "Theory and Applications of Categories",
   "bibo:volume": "33",
   "bibo:issue": "38",
   "bibo:pages": "1158-1222",
   "bibo:doi": "10.70930/tac/zdyktmkc",
-  "dcterms:identifier": "https://arxiv.org/abs/1504.05625"
+  "dcterms:identifier": "https://doi.org/10.70930/tac/zdyktmkc"
 }

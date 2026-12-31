@@ -21,9 +21,11 @@
     "Stevens, Glenn"
   ],
   "dcterms:issued": "1986",
+  "dcterms:publisher": "Duke University Press",
   "dcterms:isPartOf": "Duke Mathematical Journal",
   "bibo:volume": "53",
   "bibo:issue": "3",
   "bibo:pages": "849-868",
-  "bibo:doi": "10.1215/S0012-7094-86-05346-9"
+  "bibo:doi": "10.1215/S0012-7094-86-05346-9",
+  "dcterms:identifier": "https://doi.org/10.1215/S0012-7094-86-05346-9"
 }

@@ -20,8 +20,11 @@
     "Alexander, J. W."
   ],
   "dcterms:issued": "1923",
+  "dcterms:publisher": "National Academy of Sciences",
   "dcterms:isPartOf": "Proceedings of the National Academy of Sciences",
   "bibo:volume": "9",
+  "bibo:issue": "3",
   "bibo:pages": "93-95",
-  "bibo:doi": "10.1073/pnas.9.3.93"
+  "bibo:doi": "10.1073/pnas.9.3.93",
+  "dcterms:identifier": "https://doi.org/10.1073/pnas.9.3.93"
 }

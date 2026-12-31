@@ -88,102 +88,107 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 129,
+   "files": 146,
    "places": [
     {
      "path": "folio/meqou-empirics/observations",
-     "files": 58,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-empirics/observations"
+     "files": 66,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
-     "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/mass-archimedean-realisation"
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/meqou-empirics/predicted-spectra",
-     "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-empirics/predicted-spectra"
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-empirics/predicted-spectra"
     },
     {
      "path": "folio/meqou-annexes/appendix-standard-model",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-annexes/appendix-standard-model"
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-annexes/appendix-standard-model"
     },
     {
      "path": "folio/meqou-foundations/introduction",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-foundations/introduction"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-foundations/introduction"
     },
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/meqou-standard-model/mass-theory",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/mass-theory"
+    },
+    {
+     "path": "folio/meqou-annexes/appendix-knot-periodic-table",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-annexes/appendix-knot-periodic-table"
     },
     {
      "path": "folio/meqou-annexes/notation",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-annexes/notation"
-    },
-    {
-     "path": "folio/meqou-annexes/appendix-knot-periodic-table",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-annexes/appendix-knot-periodic-table"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-annexes/notation"
     },
     {
      "path": "folio/meqou-annexes/appendix-mass-binding-algorithms",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-annexes/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-annexes/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/meqou-empirics/predictions-and-falsifiers",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-empirics/predictions-and-falsifiers"
     },
     {
      "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-standard-model/nuclear-interactions",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/nuclear-interactions"
     },
     {
      "path": "folio/meqou-annexes/appendix-formalisation-notes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-annexes/appendix-formalisation-notes"
-    },
-    {
-     "path": "folio/meqou-empirics/predictions-and-falsifiers",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-empirics/predictions-and-falsifiers"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-annexes/appendix-formalisation-notes"
     },
     {
      "path": "folio/meqou-standard-model/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/eightfold-way"
     },
     {
      "path": "folio/meqou-standard-model/information-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/information-theory"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/information-theory"
+    },
+    {
+     "path": "folio/meqou-standard-model/molecular-construction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/molecular-construction"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/QOU/Nuclear"
     }
    ]
   }

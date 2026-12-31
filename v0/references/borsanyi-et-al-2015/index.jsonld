@@ -30,10 +30,11 @@
     "Tóth, B. C."
   ],
   "dcterms:issued": "2015",
+  "dcterms:publisher": "American Association for the Advancement of Science (AAAS)",
   "dcterms:isPartOf": "Science",
   "bibo:volume": "347",
   "bibo:issue": "6229",
   "bibo:pages": "1452-1455",
   "bibo:doi": "10.1126/science.1257050",
-  "dcterms:identifier": "https://arxiv.org/abs/1406.4088"
+  "dcterms:identifier": "https://doi.org/10.1126/science.1257050"
 }

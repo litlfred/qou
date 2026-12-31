@@ -24,5 +24,6 @@
   "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Categories in Algebra, Geometry and Mathematical Physics (Contemporary Mathematics 431)",
   "bibo:pages": "7-30",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0511710"
+  "bibo:doi": "10.1090/conm/431/08264",
+  "dcterms:identifier": "https://doi.org/10.1090/conm/431/08264"
 }

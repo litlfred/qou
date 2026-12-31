@@ -22,9 +22,11 @@
     "Schrieffer, J. R."
   ],
   "dcterms:issued": "1957",
+  "dcterms:publisher": "American Physical Society (APS)",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "108",
   "bibo:issue": "5",
   "bibo:pages": "1175-1204",
-  "bibo:doi": "10.1103/PhysRev.108.1175"
+  "bibo:doi": "10.1103/PhysRev.108.1175",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.108.1175"
 }

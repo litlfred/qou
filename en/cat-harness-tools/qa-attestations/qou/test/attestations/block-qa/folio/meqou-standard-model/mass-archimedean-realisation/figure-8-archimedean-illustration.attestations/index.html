@@ -814,6 +814,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The block&#39;s final sentence restates the boxed identity under an unrelated heading: it sits inside &#39;**Cross-reference: alpha_EM**&#39; yet says &#39;The exact algebraic values :val[Vol_4_1] = 2 Cl_2(pi/3) matches the standard hyperbolic 2-tetrahedra triangulation&#39;, repeating the display given three paragraphs earlier and contributing nothing to the alpha_EM cross-reference it is attached to.&quot;,
       &quot;notes&quot;: &quot;STRUCTURAL - not fixed inline; the sentence also carries two independent defects (below), so it needs an author pass, not a trim. Proposed: delete it, or move the Thurston corroboration up beside the boxed value. DEFECTS IN THE SAME SENTENCE: (a) &#39;The exact algebraic valueS ... matcheS&#39; - number-agreement fault, reads as sweep damage; (b) it calls 2 Cl_2(pi/3) an &#39;exact algebraic value&#39; two paragraphs after the block itself says the number is (conjecturally) TRANSCENDENTAL and lives in the archimedean column - the block contradicts its own central dichotomy in its last line.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;28b64ec2260e&quot;,
+        &quot;ts&quot;: &quot;508101a4987a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch13&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;eefb735db0fb44b824a5a51dcbee46f7acb8b099&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review of figure-8-archimedean-illustration.md: alpha_EM cross-reference relocated to authorNotes and closing sentence rewritten to state Thurston&#39;s two-regular-ideal-tetrahedra volume cleanly without calling 2 Cl_2(pi/3) algebraic.&quot;,
+      &quot;notes&quot;: &quot;qou-vstf Batch 13 cold re-review.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [
@@ -850,6 +865,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Cluster of unqualified maximal characterisations: &#39;serves as the CLEANEST illustration of&#39;, &#39;4_1 has a COMPLETELY rigorous motivic representation&#39;, &#39;lives STRICTLY in the substrate ring R&#39;, &#39;no other archimedean image is admissible&#39;. None is measured; &#39;completely rigorous&#39; in particular de-hedges a claim the block does not demonstrate.&quot;,
       &quot;notes&quot;: &quot;PARTIAL FIX APPLIED INLINE (1 sentence, pure prose, no math or meaning change): &#39;has a completely rigorous motivic representation&#39; -&gt; &#39;has a rigorous motivic representation&#39;. Delimiter balance re-verified after edit. NOT fixed (comparative/claim content, structural): &#39;the cleanest illustration&#39; (proposed: &#39;a clean illustration&#39; or simply &#39;illustrates&#39;), &#39;lives strictly in&#39; (proposed: &#39;lives in&#39;), and &#39;no other archimedean image is admissible&#39; (keep only if prop:archimedean-functor-uniqueness actually proves uniqueness; otherwise scope it). RIGOR (reported, not fixed - two hard errors). (1) BRAID WORD IS ON 3 STRANDS, NOT 4. The block says: &#39;Its braid word sigma_1 sigma_2^{-1} sigma_1 sigma_2^{-1} realises ON 4 STRANDS&#39;, and repeats it as &#39;the four-strand braid word above&#39;. The word uses only sigma_1 and sigma_2, which generate B_3; the figure-eight knot is the closure of (sigma_1 sigma_2^{-1})^2 in B_3. Component count confirms it: the permutation is ((12)(23))^2 = a 3-cycle, one cycle, so the closure is a KNOT. Read in B_4 the same word leaves strand 4 free, and the closure would be a 2-COMPONENT LINK, not 4_1. Proposed: &#39;realises on 3 strands&#39;. (2) THE TRIANGULATION COUNT CONTRADICTS ITSELF. Mid-block: &#39;the figure-8&#39;s THREE ideal-tetrahedron triangulation pins down the specific shape parameter z = e^{i pi/3}&#39;. Last line: &#39;matches the standard hyperbolic 2-TETRAHEDRA triangulation&#39;. The figure-eight complement decomposes into TWO regular ideal tetrahedra - which is exactly the 2 in the block&#39;s own boxed Vol(4_1) = 2 Cl_2(pi/3). Proposed: &#39;two ideal-tetrahedron triangulation&#39;. (3) VERIFIED CORRECT: Vol(4_1) = 2 D(e^{i pi/3}) = 2 Cl_2(pi/3) = 2.02988321282 at 20 dps - the right value under the right name (the corpus&#39;s recurring 2 Lambda(pi/3) mislabel is NOT present here); the witnessed-value directive :val[Vol_4_1]{precision=6} is used rather than a hardcoded numeral; 4_1 is the smallest-volume hyperbolic knot; 4_1 is amphichiral; and 2/(3 pi) = 2g/(4 pi (g-1)) at g = 4 is exact (both 0.2122065908). (4) MINOR: citations are backticked &#39;[thurston1978]&#39; rather than \\\\cite{}.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;28b64ec2260e&quot;,
+        &quot;ts&quot;: &quot;508101a4987a&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch13&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;eefb735db0fb44b824a5a51dcbee46f7acb8b099&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;folio/meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md still retains &#39;serves as the cleanest illustration&#39; (:2), &#39;lives strictly in the aether ring R&#39; (:36), and &#39;no other archimedean image is admissible&#39; (:82, plus &#39;realises on 4 strands&#39; on :10 for a B_3 word).&quot;,
+      &quot;notes&quot;: &quot;Cold re-review (qou-vstf Batch 13): unqualified superlatives (&#39;cleanest illustration&#39;, &#39;lives strictly&#39;, &#39;no other ... admissible&#39;) remain in live .md.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

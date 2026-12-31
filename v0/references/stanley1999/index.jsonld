@@ -21,5 +21,7 @@
   ],
   "dcterms:issued": "1999",
   "dcterms:publisher": "Cambridge University Press",
-  "bibo:isbn": "978-0-521-78987-5"
+  "bibo:doi": "10.1017/CBO9780511609589",
+  "bibo:isbn": "978-0-521-78987-5",
+  "dcterms:identifier": "https://doi.org/10.1017/CBO9780511609589"
 }

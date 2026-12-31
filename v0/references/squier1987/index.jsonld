@@ -20,10 +20,11 @@
     "Squier, Craig C."
   ],
   "dcterms:issued": "1987",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
   "bibo:volume": "49",
   "bibo:issue": "1-2",
   "bibo:pages": "201-217",
-  "bibo:doi": "10.1016/0022-4049(87)90130-1",
-  "dcterms:identifier": "https://doi.org/10.1016/0022-4049(87)90130-1"
+  "bibo:doi": "10.1016/0022-4049(87)90129-0",
+  "dcterms:identifier": "https://doi.org/10.1016/0022-4049(87)90129-0"
 }

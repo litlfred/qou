@@ -1117,6 +1117,20 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;\&quot;The matrix is **maximally sparse**: at most 2 nonzeros per row\&quot; — at most 2 nonzeros per row is sparse, but \&quot;maximally\&quot; is false as an absolute (a diagonal matrix is sparser, and the block&#39;s own 1x1 same-row/same-column cases ARE 1-nonzero rows). Compounded by the all-caps \&quot;the UNIQUE non-degenerate pairing\&quot;, typographic emphasis carrying a uniqueness claim whose argument (\&quot;the rigidity of omega_A\&quot;) is only gestured at.&quot;,
       &quot;notes&quot;: &quot;NOT fixed (the sparsity claim is math-adjacent and the uniqueness claim needs the author). Proposed fix: \&quot;The matrix is sparse: at most 2 nonzeros per row.\&quot; and drop the caps on \&quot;unique\&quot;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b476e66bb2e3&quot;,
+        &quot;ts&quot;: &quot;cfa3ad75d83e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch19&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: rewritten as a clean 3-step remark; &#39;maximally sparse&#39;, all-caps &#39;UNIQUE&#39;, and &#39;tau-image Thurston geometrization&#39; were removed.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [
@@ -1136,6 +1150,20 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Stage 3 of the proof stacks unpronounceable modifier chains: \&quot;its evaluation on the knot complement is determined by **tau-image Thurston geometrization** and the Yekutieli rigid dualizing complex\&quot;. \&quot;tau-image Thurston geometrization\&quot; has no spoken form. The closing paragraph then carries Lean syntax into prose twice — \&quot;real inputs $v_1,v_2,v_3 : \\mathbb{R}$\&quot; and \&quot;over $[\\mathrm{Field}\\ R]$\&quot;.&quot;,
       &quot;notes&quot;: &quot;NOT fixed (bundled with the factual defect in the same paragraph — see findings). Proposed fix: \&quot;...is determined, after applying tau, by Thurston geometrization and the Yekutieli rigid dualizing complex\&quot;; and delete or rewrite the Archimedean paragraph entirely. Separate (non-trap) findings, several verified: (1) KIND/PROSE MISMATCH — the .ts builder is conjecture({label: \&quot;conj:hoefsmit-scattering-pipeline\&quot;}) but the .md opens \&quot;**Proposition (conditional on ...)**\&quot; and then carries a full \&quot;*Proof.*\&quot; with a QED box. (2) DEPENDENCY MISMATCH — the banner conditions on conj:hyperbolic-volume-transcendence and rem:baryon-period-ratio, while uses[] declares a THIRD, unrelated conjecture (conj:geom-yekutieli-alignment) and neither banner item at all. (3) CIRCULAR NORMALISATION — Geom(K) is DEFINED as Vol(K)/hbar_q^2 for hyperbolic K, so the claim that the scalar \&quot;is fixed by requiring Geom(4_1) * hbar_q^2 = Vol(4_1)\&quot; is an identity that fixes nothing; and \&quot;the figure-eight knot defines q_0\&quot; is not the corpus convention (q_0 is pinned by CAL-2 through m_mu/m_e = Vol(4_1)/hbar_q^2, i.e. by the LEPTON RATIO together with the 4_1 volume). (4) PURGED-WRAPPER SHAPE — AGENTS.md purged the opaque Geom_full(K) wrapper in favour of the explicit Vol(K)*rho(K)/hbar_q^2; \&quot;Geom(K)\&quot; is used here in exactly the opaque way, as an unexplained arrow in the pipeline. (5) WEIGHT-FAMILY COLLISION — this block writes J_K(q) = sum_lambda w_lambda chi_lambda(beta)/dim(lambda) with w_lambda = dim_q(lambda)^2/[k]_q!, while every sibling block in this batch (he4-two-row-dominance, hecke-generator-poly-reduction, hoefsmit-V21) writes tr_M = sum_lambda y_lambda chi^lambda with NO division by dim; the notation register warns that y_lambda, w_lambda and tilde-w_lambda are distinct at q != 1. (6) VERIFIED CORRECT: the convergence rate does check — [2]_q = 2.0108968667 and [2]_q^2 = 4.0437062085 at the proton pin, matching \&quot;approximately 4.04 per level\&quot;, and this is also where prop:hecke-convergence-bound&#39;s undefined \&quot;r\&quot; comes from. (7) The closing \&quot;Archimedean specialisation\&quot; paragraph describes a \&quot;scattering-amplitude vanishing test ... over real inputs v_1, v_2, v_3\&quot; that DOES NOT EXIST anywhere in this block; together with the same boilerplate in prop:hecke-mass-trace (\&quot;the R-&gt;R realisation is acknowledged here\&quot;) and prop:hecke-markov-transition (\&quot;What follows...\&quot;, placed last so nothing follows), these three read as a sweep-inserted paragraph that should be audited as a class. (8) The italic \&quot;Formal asymptotic content\&quot; note ends \&quot;see Big-O via ordw and the body asymptotics catalog\&quot; — two cross-references with no labels or links.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b476e66bb2e3&quot;,
+        &quot;ts&quot;: &quot;cfa3ad75d83e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch19&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: Lean syntax (&#39;v_1, v_2, v_3 : \\mathbb{R}&#39;, &#39;[\\mathrm{Field}\\ R]&#39;) and stacked &#39;tau-image Thurston geometrization&#39; noun chains were removed.&quot;
     }
   ]
 }</pre></dd>

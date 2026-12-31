@@ -21,8 +21,11 @@
     "Schiffer, J. P."
   ],
   "dcterms:issued": "1969",
+  "dcterms:publisher": "Annual Reviews",
   "dcterms:isPartOf": "Annual Review of Nuclear Science",
   "bibo:volume": "19",
+  "bibo:issue": "1",
   "bibo:pages": "471-526",
-  "bibo:doi": "10.1146/annurev.ns.19.120169.002351"
+  "bibo:doi": "10.1146/annurev.ns.19.120169.002351",
+  "dcterms:identifier": "https://doi.org/10.1146/annurev.ns.19.120169.002351"
 }

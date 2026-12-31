@@ -21,8 +21,11 @@
     "Briggs, Garland B."
   ],
   "dcterms:issued": "1927",
+  "dcterms:publisher": "Annals of Mathematics",
   "dcterms:isPartOf": "Annals of Mathematics (2)",
   "bibo:volume": "28",
+  "bibo:issue": "1/4",
   "bibo:pages": "562-586",
+  "bibo:doi": "10.2307/1968399",
   "dcterms:identifier": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/alexbriggs.pdf"
 }

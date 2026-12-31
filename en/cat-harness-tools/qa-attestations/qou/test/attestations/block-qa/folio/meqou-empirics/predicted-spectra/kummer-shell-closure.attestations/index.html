@@ -740,6 +740,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;This produces three effects:&#39; followed by a numbered list whose items 2 and 3 are the same statement. The block defines F_Pauli^{(A)} = |tr_alt(N)| / |net(N)| earlier; item 2 is &#39;The alternating trace is suppressed relative to the net amplitude&#39; and item 3 is &#39;The Pauli factor F_Pauli^{(A)} is lower&#39; — item 3 is item 2 with the ratio&#39;s name substituted, so the list is a two-item finding padded to the reflex three. (The block&#39;s opening triple — shell closure, Pauli factor, odd-odd pairing deficit — is by contrast substantive: those are its three actual sections, and it passes.)&quot;,
       &quot;notes&quot;: &quot;flagged, not fixed (numbered-list structure, and the padding straddles a defined quantity). Proposed: &#39;This produces two effects: 1. The normal form has a lower total amplitude ... 2. The alternating trace is suppressed relative to the net amplitude, so the Pauli factor F_Pauli^{(A)} is lower.&#39; TWO SEPARATE COMPUTE FINDINGS on the same block, not fixed inline. (1) The &#39;Computational verification&#39; table&#39;s term counts are non-monotonic and contradict the O(A^3) claim the section asserts: A=8 -&gt; 14256, A=9 -&gt; 234504, A=10 -&gt; 8.7M, then A=12 -&gt; 923319 (FEWER than A=10) and A=16 -&gt; 3.4M. Cubic growth from A=8 to A=9 would be a factor (9/8)^3 = 1.42; the table shows 16.4. Either the counts are measured under different quotient/stripping settings (the v2/v3/v6 engine labels suggest so) and the table is comparing incomparable runs, or one row is wrong. The &#39;Scaling&#39; cell &#39;A^3 = 4096 (matches)&#39; also compares a pure number to a 38 s wall time and matches nothing. (2) &#39;the integer coefficients grow as O(q^{A^2})&#39; confuses degree with coefficient size — q^{A^2} is a statement about the DEGREE of the Laurent polynomial in ZZ[qcheck^{+-1}], not about its integer coefficients. The digit counts quoted afterwards (10^18 at A=16, 10^100 at A=40) are self-consistent with digits proportional to A^2 and are fine; only the O(q^{A^2}) phrasing is wrong. NOTE (not a defect): qcheck = q^{1/2} here is the ring variable for half-integer powers, NOT a Markov parameter, so this block is not convention-C-dependent.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e7a6d9511907&quot;,
+        &quot;ts&quot;: &quot;64a93600daf8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch8&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;f1c404b6c1813347d46ea7de2b23a18c9c1726ad&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 8): the padded &#39;This produces three effects:&#39; list was replaced by the concise paragraph &#39;The pairing deficit is not a character statement&#39;.&quot;
     }
   ],
   &quot;trap-closing-aphorism&quot;: [

@@ -13,7 +13,7 @@
   "@id": "https://litlfred.github.io/qou/v0/references/heinemeyer-mondragon-tracas-zoupanos2019",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Reduction of Couplings and its application in Particle Physics",
   "dcterms:creator": [
@@ -23,5 +23,10 @@
     "Zoupanos, G."
   ],
   "dcterms:issued": "2019",
-  "dcterms:identifier": "https://arxiv.org/abs/1904.00410"
+  "dcterms:publisher": "Elsevier",
+  "dcterms:isPartOf": "Physics Reports",
+  "bibo:volume": "814",
+  "bibo:pages": "1-43",
+  "bibo:doi": "10.1016/j.physrep.2019.04.002",
+  "dcterms:identifier": "https://doi.org/10.1016/j.physrep.2019.04.002"
 }

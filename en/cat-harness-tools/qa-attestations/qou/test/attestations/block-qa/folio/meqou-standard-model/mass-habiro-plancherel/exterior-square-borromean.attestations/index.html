@@ -322,6 +322,40 @@
       &quot;reviewed_sha&quot;: &quot;8f52faea2e8650a1197d1ee9483e2136a185ff02&quot;,
       &quot;evidence&quot;: &quot;ExteriorSquarePermIrreducible.lean:608 exterior_square_nat_decomposition_S10: Hodge decomposition exists+unique (grad V_std + InLam2Std), grad equivariant, both pieces stable, irreducibility as every nonzero IsSubrep inside equals the space (lam2Std_irreducible:255, std_irreducible:340), Lambda^2 = IsSkew shown spanned by wedges (span_e), InLam2Std = span of wedges of std vectors (wedge_mem, lam2Std_wedge_expansion), coordinate bijections to Pairs 10 (45), Fin 9, Pairs 9 (36); compiled, standard axioms; partition labels cited via provedIn (Fulton-Harris Ex. 4.6) with tracking qou-oarv and marked as cited in statement and proof Step 5&quot;,
       &quot;notes&quot;: &quot;Pass as case (c)/(a) hybrid honestly marked: everything but Specht labels proved; dimensions via explicit linear bijections rather than finrank.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7cd6c901f33d&quot;,
+        &quot;ts&quot;: &quot;d56e0509476a&quot;,
+        &quot;lean&quot;: &quot;6592efc8a5f8&quot;,
+        &quot;lean_statement&quot;: &quot;31be83cf666c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt85ToaaBtxQ34JPSN2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T15:46:34.459Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;152b5d8d8b7c2f8d85bac99e43c8db5aa927e8cd&quot;,
+      &quot;notes&quot;: &quot;Read statement, narrative proof Steps 1-5 and the Lean (ExteriorSquarePermIrreducible + HeckeTemperleyLieb.ExteriorSquareSpechtHooks). Step 5 narrative = hook1_specht_equiv / hook2_specht_equiv: tabloid maps, polytabloid images, transposition cancellation (sum_sign_eq_zero), rigidity (colStab_rigid), Specht simplicity for injectivity. lean.ref exterior_square_borromean_S10 states decomposition + both Specht identifications over C.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7cd6c901f33d&quot;,
+        &quot;ts&quot;: &quot;9d03ddd66e91&quot;,
+        &quot;lean&quot;: &quot;6592efc8a5f8&quot;,
+        &quot;lean_statement&quot;: &quot;31be83cf666c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt85ToaaBtxQ34JPSN2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T15:53:39.762Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;26055128f4d0f9432a828057173211f101ea15d6&quot;,
+      &quot;notes&quot;: &quot;Re-review after ring-first restatement: statement and Step 5 narrative match hook1/hook2_specht_equiv; exterior_square_borromean_S10 discharges the unit and Specht-simplicity hypotheses over C.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [
@@ -940,6 +974,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Two decorative intensifiers in a three-sentence block, neither adding content: &#39;it decomposes precisely as&#39; (a decomposition stated with an isomorphism sign is already exact) and &#39;neatly exhaust the 45-dimensional space&#39; (&#39;exhaust&#39; already asserts that the summands are everything; &#39;neatly&#39; is pure decoration).&quot;,
       &quot;notes&quot;: &quot;FIXED INLINE (2 sentences, pure prose, no math or meaning change): &#39;it decomposes precisely as:&#39; -&gt; &#39;it decomposes as:&#39;; &#39;neatly exhaust the 45-dimensional space&#39; -&gt; &#39;exhaust the 45-dimensional space&#39;. Delimiter balance re-verified after edit. RIGOR: the decomposition itself is verified correct (9 + 36 = 45 = C(10,2), V_{(8,1,1)} = Lambda^2 of the standard rep).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7cd6c901f33d&quot;,
+        &quot;ts&quot;: &quot;854c62ee2386&quot;,
+        &quot;lean&quot;: &quot;6592efc8a5f8&quot;,
+        &quot;lean_statement&quot;: &quot;31be83cf666c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch17&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;359291008dcf3777373adcb81df10484300895c8&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: restated cleanly; decorative intensifiers &#39;precisely&#39; and &#39;neatly&#39; removed.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

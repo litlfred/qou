@@ -1123,6 +1123,22 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;\&quot;Every particle interaction in the Descartes universe encodes as a transfer matrix ... with entries that are polynomials in q\&quot; - and the block&#39;s own general formula does not produce the table it is specialised to. Findings, all recomputed: (1) The three table rows ARE mutually consistent and match the identities block - (c,d) = (1,0) gives [[h,1],[1,0]] = T_pp, (1,-h) gives [[0,1],[1,-h]] = T_nn, (1,-h/2) gives [[h/2,1],[1,-h/2]] = T_pn, and via the Hecke relation these are exactly the Hecke elements in the last column (sigma, sigma - h = sigma^-1, sigma - h/2 = (sigma + sigma^-1)/2). So the table is right. (2) c = J_{K1}J_{K2}/J_{K1#K2} is identically 1, since the Jones polynomial is multiplicative under connected sum - consistent with the table but carrying no information. (3) The d formula does NOT reproduce any row. All three rows take unknot inputs (\&quot;quarks as Borromean unknot components\&quot;), so J_{K1} = J_{K2} = 1 in every row and d = -c q s/(1 + J_{K1}J_{K2}) returns the single value -q(q^{1/2} - q^{-1/2})/2 for all three, while the table lists three distinct values 0, -(q - q^-1) and -(q - q^-1)/2 - none of which it equals. (4) The ring is wrong for the mixed row: d = -(q - q^-1)/2 is not in Z[q^{+-1/2}], which has no 1/2. (5) s = q^{1/2} - q^{-1/2} is called \&quot;the Skein amplitude\&quot;, but AGENTS 7a is STRICT that the skein relation is L+ - L- = (q - q^-1) L0.&quot;,
       &quot;notes&quot;: &quot;Reported, not edited (all five are mathematical). Route: the table is the reliable object - derive (c,d) from the Hecke element column, or state the general formula only for the case it was derived in and say so; widen the ring to Z[1/2][q^{+-1/2}]; reconcile s with the 7a skein amplitude. Note the same 1/2-not-in-the-ring defect appears independently in transfer-matrix-identities.md (\&quot;M_2(Z[q^{+-1}])\&quot;).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;643e9148d389&quot;,
+        &quot;ts&quot;: &quot;79cb481b8963&quot;,
+        &quot;lean&quot;: &quot;c5798a7cf58e&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch20&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: transfer-matrix-operator.md:1,20-39 still asserts &#39;Every particle interaction in the Descartes universe encodes as a transfer matrix ... in M_2(Z[q^{+-1/2}]) ... with entries that are polynomials in q&#39;, while its general formula d = -c q s / (1 + J_{K_1} J_{K_2}) returns the single expression -q(q^{1/2} - q^{-1/2})/2 on all three unknot rows instead of the three distinct table values 0, -(q - q^{-1}), -(q - q^{-1})/2 (and 1/2 is not in Z[q^{+-1/2}]).&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

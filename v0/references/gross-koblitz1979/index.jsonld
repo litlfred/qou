@@ -21,8 +21,11 @@
     "Koblitz, Neal"
   ],
   "dcterms:issued": "1979",
+  "dcterms:publisher": "Annals of Mathematics",
   "dcterms:isPartOf": "Annals of Mathematics (2)",
   "bibo:volume": "109",
   "bibo:issue": "3",
-  "bibo:pages": "569-581"
+  "bibo:pages": "569-581",
+  "bibo:doi": "10.2307/1971226",
+  "dcterms:identifier": "https://doi.org/10.2307/1971226"
 }

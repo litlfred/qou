@@ -22,6 +22,7 @@
     "Horiuchi, Hisashi"
   ],
   "dcterms:issued": "1968",
+  "dcterms:publisher": "Oxford University Press",
   "dcterms:isPartOf": "Progress of Theoretical Physics Supplement",
   "bibo:volume": "E68",
   "bibo:pages": "464-475",

@@ -20,7 +20,11 @@
     "Stickelberger, Ludwig"
   ],
   "dcterms:issued": "1890",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Mathematische Annalen",
   "bibo:volume": "37",
-  "bibo:pages": "321-367"
+  "bibo:issue": "3",
+  "bibo:pages": "321-367",
+  "bibo:doi": "10.1007/BF01721360",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01721360"
 }

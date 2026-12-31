@@ -21,5 +21,7 @@
   ],
   "dcterms:issued": "1997",
   "dcterms:publisher": "Cambridge University Press",
-  "bibo:isbn": "978-0-521-56724-4"
+  "bibo:doi": "10.1017/CBO9780511626241",
+  "bibo:isbn": "978-0-521-56724-4",
+  "dcterms:identifier": "https://doi.org/10.1017/CBO9780511626241"
 }

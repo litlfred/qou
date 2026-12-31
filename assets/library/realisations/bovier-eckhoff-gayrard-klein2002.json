@@ -62,12 +62,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/meqou-annexes/appendix-finite-duality",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-annexes/appendix-finite-duality"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-annexes/appendix-finite-duality"
     }
    ]
   }
@@ -83,6 +83,6 @@
   ],
   "issued": "2002",
   "container": "Communications in Mathematical Physics",
-  "url": "https://arxiv.org/abs/math/0007160"
+  "url": "https://doi.org/10.1007/s002200200609"
  }
 }

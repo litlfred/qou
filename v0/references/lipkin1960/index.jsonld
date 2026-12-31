@@ -20,9 +20,11 @@
     "Lipkin, Harry J"
   ],
   "dcterms:issued": "1960",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Annals of Physics",
   "bibo:volume": "9",
   "bibo:issue": "2",
   "bibo:pages": "272-291",
-  "bibo:doi": "10.1016/0003-4916(60)90032-4"
+  "bibo:doi": "10.1016/0003-4916(60)90032-4",
+  "dcterms:identifier": "https://doi.org/10.1016/0003-4916(60)90032-4"
 }

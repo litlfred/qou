@@ -249,6 +249,42 @@
       &quot;reviewed_at&quot;: &quot;2026-11-16T07:07:16.199Z&quot;,
       &quot;reviewed_sha&quot;: &quot;06a3439cc5ff0cdc91182a4199f03868f80ab9b8&quot;,
       &quot;evidence&quot;: &quot;Lean proves sign-flip invariance of eigWord under the class CrystalEigenlineSignBlind, which encodes exactly the md&#39;s stated modelling choice (q=0 actions of sigma and sigma^-1 set equal by definition). Faithful, though the result is a direct consequence of that definition.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1867c89a399e&quot;,
+        &quot;ts&quot;: &quot;225e705f1172&quot;,
+        &quot;lean&quot;: &quot;0160c3282157&quot;,
+        &quot;lean_statement&quot;: &quot;d5ca4dd856a6&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-sm-eightfold&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T17:58:43.198Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c8e583f6521a474bc47194e765900f44e4f0d096&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;hashMap (algebra map, sigma_i -&gt; -sigma_i^{-1}) and #(e_lam)=e_lam&#39; are proved, by the route L_k -&gt; L_k^{-1}, #(pi_T)=pi_{T&#39;}, sum over the bijection T-&gt;T&#39;. Not in Lean: #(sigma_i^{-1}) = -sigma_i and the braid-word formula (stated as &#39;In particular&#39;, though it follows from the definition, not from the display), and the unitalicised partial-inversion claim; the JM paragraph&#39;s &#39;changes its sign pattern&#39; and &#39;e_lam is the Lagrange projector&#39; misdescribe the Lean route.&quot;,
+      &quot;notes&quot;: &quot;Fix: (1) replace &#39;In particular&#39; with &#39;Explicitly, on words,&#39;; add Lean lemma hashMap_sigmaInv : hashMap (sigma_inv i) = -sigma i (or mark the word form as an immediate consequence). (2) Rewrite JM paragraph: &#39;# sends each Jucys-Murphy element L_k to L_k^{-1}, so the Lagrange projector pi_T, a product in L_k with targets q^{2c_k(T)}, goes to the one picking contents -c_k(T), which is pi_{T&#39;} for the transposed tableau T&#39;. Summing over SYT(lam), and T -&gt; T&#39; being a bijection onto SYT(lam&#39;), gives #(e_lam)=e_lam&#39;.&#39;&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b3becebae31a&quot;,
+        &quot;ts&quot;: &quot;225e705f1172&quot;,
+        &quot;lean&quot;: &quot;0160c3282157&quot;,
+        &quot;lean_statement&quot;: &quot;d5ca4dd856a6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-sm-eightfold-2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:01:30.834Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9f13a710cdbfb9df378ed82f089a337fb874b0f9&quot;,
+      &quot;evidence&quot;: &quot;Statement now reads &#39;Explicitly, on words&#39;; hashMap_σInv proves #(σ_i^-1) = -σ_i and is cited; JM paragraph follows the Lean route (IsHash.map_qJM L_k -&gt; L_k^-1, map_proj #π_T = π_T&#39;, map_centralIdem sum over SYT via tr bijection) at generic q (NotRootOfUnity), matching hashMap_centralIdem.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [
@@ -867,6 +903,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;De-hedged triple in the consequence paragraph: &#39;completely masks generator inversions&#39;; &#39;cannot distinguish between proton and neutron structures&#39;; &#39;must originate strictly outside the crystal limit&#39;. &#39;strictly&#39; modifies nothing in &#39;strictly outside&#39;, and the sentence is a structural-exclusion claim carrying it.&quot;,
       &quot;notes&quot;: &quot;Proposed: drop &#39;strictly&#39; (&#39;must originate outside the crystal limit or via an asymmetric interface protocol&#39;). Not applied: the sentence is a scope-(b)-shaped exclusion whose wording the author should own; its own proof block adds a caveat that the physical 3H/3He pair is NOT covered.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b3becebae31a&quot;,
+        &quot;ts&quot;: &quot;ad67b8e3c2fb&quot;,
+        &quot;lean&quot;: &quot;0160c3282157&quot;,
+        &quot;lean_statement&quot;: &quot;d5ca4dd856a6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: restated and proved as the sign-twist proposition sigma_i |-&gt; -sigma_i^{-1}; &#39;completely masks&#39;, &#39;cannot distinguish&#39;, and &#39;strictly outside&#39; removed.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

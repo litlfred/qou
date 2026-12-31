@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:nonabelian-koszul-and-generic-strand-pullback-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-nonabelian-koszul-and-generic-strand-pullback-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:nonabelian-koszul-and-generic-strand-pullback-comparison",
+  "kind": "remark",
+  "title": "Odd-colour cover-rank audit, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and $\\mathrm{SU}(7)_{\\mathrm{dark}}$ asymmetric dark-baryon bracket at 85 dps",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback",
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/gross-wilczek1973",
+    "references/politzer1973",
+    "references/georgi-quinn-weinberg1974"
+  ],
+  "tags": [
+    "koszul-duality",
+    "asymptotic-freedom",
+    "weinberg-angle",
+    "dark-baryon",
+    "empirical-comparison"
+  ],
+  "text": "nonabelian-koszul-and-generic-strand-pullback-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-nonabelian-koszul-and-generic-strand-pullback-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:nonabelian-koszul-and-generic-strand-pullback-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-nonabelian-koszul-and-generic-strand-pullback-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:nonabelian-koszul-and-generic-strand-pullback-comparison">en/meqou-empirics/#rem:nonabelian-koszul-and-generic-strand-pullback-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.105</span> <strong>Odd-colour cover-rank audit, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and <code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> asymmetric dark-baryon bracket at 85 dps.</strong> Evaluating <a href="../../../../../en/meqou-standard-model/index.html#thm:nonabelian-koszul-and-generic-strand-pullback">the parametric coupled-strand Koszul and non-Abelian asymptotic-freedom theorem</a> at the <a class="refterm" href="../../../../../en/meqou-empirics/#term-proton">proton</a>-calibrated <a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> (<code class="language-math math-inline">p_0 = q_0^{-1} \approx 0.90091828</code>, <code class="language-math math-inline">h_0 = q_0 - q_0^{-1} \approx 0.20906030</code>, <code class="language-math math-inline">\hbar_{q_0} \approx 0.09908172</code>, Reeb shift Laplacian <code class="language-math math-inline">\Delta_{\mathrm{sh}}(q_0, q_0^{-1}) \approx -0.01089687</code>) [@codata2022] quantifies how strand ranks, cover degrees, and generation counts behave across candidate gauge sectors:</p>
+<ol>
+<li>
+<p><em>Koszul letter-count trichotomy, Weinberg strand ratios, and non-Abelian matter shifts at <code class="language-math math-inline">q_0</code>.</em> At <code class="language-math math-inline">p_0</code>, the <code class="language-math math-inline">n</code>-letter Koszul factor <code class="language-math math-inline">1 - n p_0 + p_0^2</code> is positive without a <code class="language-math math-inline">p \to 1</code> double pole for <code class="language-math math-inline">n = 1</code> (<code class="language-math math-inline">0.910735</code>), positive with the double pole <code class="language-math math-inline">\hbar_{q_0}^2 \approx 0.00981719</code> for <code class="language-math math-inline">n = 2</code>, and negative (<code class="language-math math-inline">-0.891101</code>) for <code class="language-math math-inline">n = 3</code>. Across fundamental-strand ranks <code class="language-math math-inline">(r_V, r_W)</code>, the <code class="language-math math-inline">q</code>-weighted tree-level weak-mixing ratio lies strictly below its equal-weight value <code class="language-math math-inline">2 r_W / (r_V^2 + r_W(r_V + 2))</code> whenever <code class="language-math math-inline">r_V &#x3C; r_W</code> (<code class="language-math math-inline">0.374152 &#x3C; 3/8 = 0.375</code> at <code class="language-math math-inline">(2, 3)</code>; <code class="language-math math-inline">0.398259 &#x3C; 2/5 = 0.4</code> at <code class="language-math math-inline">(2, 4)</code>; <code class="language-math math-inline">0.414015 &#x3C; 5/12</code> at <code class="language-math math-inline">(2, 5)</code>) and coincides at <code class="language-math math-inline">r_V = r_W = 3</code> (<code class="language-math math-inline">1/4</code>) [@georgi-quinn-weinberg1974]. On a fundamental matter strand, the <code class="language-math math-inline">\mathrm{SU}(r)</code> Koszul factor <code class="language-math math-inline">K_{\mathrm{NA}}(W; p_0) = \hbar_{q_0}^2 + C_2(\mathrm{fund}) h_0^2 p_0</code> grows monotonically with rank: <code class="language-math math-inline">0.00981719</code> (<code class="language-math math-inline">r = 1</code>), <code class="language-math math-inline">0.03934898</code> (<code class="language-math math-inline">r = 2</code>, <code class="language-math math-inline">C_2 = 3/4</code>), <code class="language-math math-inline">0.06231815</code> (<code class="language-math math-inline">r = 3</code>, <code class="language-math math-inline">C_2 = 4/3</code>), <code class="language-math math-inline">0.08364667</code> (<code class="language-math math-inline">r = 4</code>, <code class="language-math math-inline">C_2 = 15/8</code>), <code class="language-math math-inline">0.10431892</code> (<code class="language-math math-inline">r = 5</code>, <code class="language-math math-inline">C_2 = 12/5</code>), and <code class="language-math math-inline">0.14481966</code> (<code class="language-math math-inline">r = 7</code>, <code class="language-math math-inline">C_2 = 24/7</code>).</p>
+</li>
+<li>
+<p><em>Asymptotic-freedom ordering and odd-cover dark-baryon mass ratios.</em> Because <code class="language-math math-inline">6 b_2 = 44 - 8 N_{\mathrm{gen}} - n_H</code> crosses zero before <code class="language-math math-inline">6 b_0 = 66 - 8 N_{\mathrm{gen}} - n_s</code> at <code class="language-math math-inline">r_W = 3</code>, weak <code class="language-math math-inline">\mathrm{SU}(2)_L</code> loses asymptotic freedom at <code class="language-math math-inline">N_{\mathrm{gen}} = 6</code> (<code class="language-math math-inline">6 b_2 = -5 &#x3C; 0</code>, while <code class="language-math math-inline">6 b_0 = +18 > 0</code>), whereas colour <code class="language-math math-inline">\mathrm{SU}(3)_C</code> remains asymptotically free through <code class="language-math math-inline">N_{\mathrm{gen}} = 8</code> (<code class="language-math math-inline">6 b_0 = +2</code>) and turns infrared-free at <code class="language-math math-inline">N_{\mathrm{gen}} = 9</code> (<code class="language-math math-inline">6 b_0 = -6</code>) [@gross-wilczek1973; @politzer1973]. For pure sterile dark colour sectors satisfying the cover-to-exterior match <code class="language-math math-inline">r_{W,\mathrm{dark}} = 2 d_{\mathrm{cov}} - 1</code>, comparing canonical mass ratios against the cosmological dark-to-baryonic density ratio <code class="language-math math-inline">\Omega_{\mathrm{DM}}/\Omega_b = 5.36 \pm 0.08</code> (<code class="language-math math-inline">5.029\;\mathrm{GeV}</code> at symmetric number density <code class="language-math math-inline">\eta_{\mathrm{DM}} = \eta_B</code>) [@pdg2024] yields:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Cover branch <code class="language-math math-inline">(d_{\mathrm{cov}}, r_{W,\mathrm{dark}})</code></th>
+<th align="right"><code class="language-math math-inline">N_{\mathrm{cov}} = N_{\mathrm{ext}}</code></th>
+<th align="right"><code class="language-math math-inline">\dim(\mathrm{adj})</code></th>
+<th align="right">Pure <code class="language-math math-inline">b_0</code></th>
+<th align="right"><code class="language-math math-inline">N_{\mathrm{cov}} / 12</code></th>
+<th align="right"><code class="language-math math-inline">(d_{\mathrm{cov}}/2)([r]_{q_0}/[3]_{q_0})</code></th>
+<th align="right"><code class="language-math math-inline">\dim(\mathrm{adj}) / 8</code></th>
+<th align="left">Brackets <code class="language-math math-inline">5.36 \pm 0.08</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{dark}}</code> <code class="language-math math-inline">(2, 3)</code></td>
+<td align="right"><code class="language-math math-inline">12</code></td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+<td align="right"><code class="language-math math-inline">11</code></td>
+<td align="right"><code class="language-math math-inline">1.0000</code> (<code class="language-math math-inline">0.938\;\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.0000</code> (<code class="language-math math-inline">0.938\;\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.0000</code> (<code class="language-math math-inline">0.938\;\mathrm{GeV}</code>)</td>
+<td align="left">No (<code class="language-math math-inline">-54.5\sigma</code> at <code class="language-math math-inline">\eta_{\mathrm{DM}}{=}\eta_B</code>)</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathrm{SU}(5)_{\mathrm{dark}}</code> <code class="language-math math-inline">(3, 5)</code></td>
+<td align="right"><code class="language-math math-inline">30</code></td>
+<td align="right"><code class="language-math math-inline">24</code></td>
+<td align="right"><code class="language-math math-inline">55/3</code></td>
+<td align="right"><code class="language-math math-inline">2.5000</code> (<code class="language-math math-inline">2.346\;\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">2.5727</code> (<code class="language-math math-inline">2.414\;\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">3.0000</code> (<code class="language-math math-inline">2.815\;\mathrm{GeV}</code>)</td>
+<td align="left">No (<code class="language-math math-inline">-35.8\sigma</code> to <code class="language-math math-inline">-29.5\sigma</code>)</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> <code class="language-math math-inline">(4, 7)</code></td>
+<td align="right"><code class="language-math math-inline">56</code></td>
+<td align="right"><code class="language-math math-inline">48</code></td>
+<td align="right"><code class="language-math math-inline">77/3</code></td>
+<td align="right"><code class="language-math math-inline">14/3 \approx 4.6667</code> (<code class="language-math math-inline">4.379\;\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">5.0106</code> (<code class="language-math math-inline">4.701\;\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">6.0000</code> (<code class="language-math math-inline">5.630\;\mathrm{GeV}</code>)</td>
+<td align="left">Yes (<code class="language-math math-inline">[14/3,\, 6]</code> straddles <code class="language-math math-inline">5.36</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Fixing whether nature populates a sterile dark-colour sector and deriving its relic asymmetry ratio <code class="language-math math-inline">\eta_{\mathrm{DM}} / \eta_B</code> require portal dynamics beyond these algebraic identities.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/nonabelian-koszul-and-generic-strand-pullback-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/nonabelian-koszul-and-generic-strand-pullback-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:nonabelian-koszul-and-generic-strand-pullback-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Odd-colour cover-rank audit, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and $\mathrm{SU}(7)_{\mathrm{dark}}$ asymmetric dark-baryon bracket at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/pdg2024</li><li>references/gross-wilczek1973</li><li>references/politzer1973</li><li>references/georgi-quinn-weinberg1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>asymptotic-freedom</li><li>weinberg-angle</li><li>dark-baryon</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>nonabelian-koszul-and-generic-strand-pullback-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

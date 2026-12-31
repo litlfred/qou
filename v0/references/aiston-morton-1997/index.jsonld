@@ -21,10 +21,11 @@
     "Morton, H. R."
   ],
   "dcterms:issued": "1998",
+  "dcterms:publisher": "World Scientific Pub Co Pte Lt",
   "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
   "bibo:volume": "7",
   "bibo:issue": "4",
   "bibo:pages": "463-487",
   "bibo:doi": "10.1142/S0218216598000243",
-  "dcterms:identifier": "https://arxiv.org/abs/q-alg/9702017"
+  "dcterms:identifier": "https://doi.org/10.1142/S0218216598000243"
 }

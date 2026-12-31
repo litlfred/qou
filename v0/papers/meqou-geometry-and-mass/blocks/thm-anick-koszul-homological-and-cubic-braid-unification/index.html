@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:anick-koszul-homological-and-cubic-braid-unification</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:anick-koszul-homological-and-cubic-braid-unification",
+  "kind": "theorem",
+  "title": "Anick--Koszul quadratic diagonal collapse, non-Koszul nil-Coxeter and $q$-Serre obstructions, and cubic-braid spectral quantization",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence",
+    "papers/meqou-foundations/blocks/def-hecke-normal-form",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-anick-koszul-homological-and-cubic-braid-unification"
+  ],
+  "cites": [
+    "references/bergman1978",
+    "references/shirshov1962",
+    "references/bokut2001",
+    "references/polishchuk-positselski2005",
+    "references/weibel1994",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "grobner-shirshov",
+    "koszul-duality",
+    "anick-resolution",
+    "nil-coxeter",
+    "temperley-lieb",
+    "jucys-murphy"
+  ],
+  "leanRef": "qou:QOU.GrobnerShirshov.AnickKoszulUnification.anick_koszul_homological_and_cubic_braid_package",
+  "text": "anick-koszul-homological-and-cubic-braid-unification.md",
+  "leanSource": "anick-koszul-homological-and-cubic-braid-unification.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:anick-koszul-homological-and-cubic-braid-unification</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#thm:anick-koszul-homological-and-cubic-braid-unification">en/meqou-geometry-and-mass/#thm:anick-koszul-homological-and-cubic-braid-unification</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 3.39</span> <strong>Anick--Koszul quadratic diagonal collapse, non-Koszul nil-Coxeter and <code class="language-math math-inline">q</code>-Serre obstructions, and cubic-braid spectral quantization.</strong> Let <code class="language-math math-inline">\Sigma</code> be an alphabet type and let <code class="language-math math-inline">O</code> be a finite list of obstruction words over <code class="language-math math-inline">\Sigma</code> (<a href="../../../../../en/meqou-foundations/index.html#def:hecke-normal-form">Hecke normal form</a>). Let <code class="language-math math-inline">R</code> be a <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-commutative-ring">commutative ring</a> (hereafter the base <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-ring">ring</a> <code class="language-math math-inline">R</code>) with quantum-plane braiding weight <code class="language-math math-inline">q \in R</code> (<a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a>), grading variable <code class="language-math math-inline">t \in R</code>, Temperley--Lieb loop scalar <code class="language-math math-inline">\delta \in R</code>, projector overlap element <code class="language-math math-inline">c \in R</code>, off-diagonal projector elements <code class="language-math math-inline">b, b' \in R</code> satisfying <code class="language-math math-inline">b b' = c(1 - c)</code>, and degree index <code class="language-math math-inline">d_{\mathrm{deg}} \in \mathbb{N}</code>. Let <code class="language-math math-inline">A</code> be an associative ring equipped with elements <code class="language-math math-inline">T_1, T_2 \in A</code> satisfying the cubic braid relation <code class="language-math math-inline">T_1 T_2 T_1 = T_2 T_1 T_2</code>. Comparing the <a href="../../../../../en/meqou-geometry-and-mass/#prop:gb-spectral-sequence">length-filtration spectral sequence</a> with monic rewriting resolutions yields four algebraic families <span class="cite" data-keys="shirshov1962 bergman1978 weibel1994 geckpfeiffer2000 bokut2001 polishchuk-positselski2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/shirshov1962/">Shirshov 1962</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bergman1978/">Bergman 1978</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/weibel1994/">Weibel 1994</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bokut2001/">Bokut and Shiao 2001</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/polishchuk-positselski2005/">Polishchuk and Positselski 2005</a>]</span>:</p>
+<ol>
+<li>
+<p><em>Anick <code class="language-math math-inline">n</code>-chains, quadratic Koszul diagonal collapse, and braided quantum-plane <code class="language-math math-inline">\mathbb{A}_q^2</code> exactness.</em> For words <code class="language-math math-inline">u, w</code> over <code class="language-math math-inline">\Sigma</code>, write <code class="language-math math-inline">u \sqsubseteq_{\mathrm{suf}} w</code> when <code class="language-math math-inline">u</code> is a suffix of <code class="language-math math-inline">w</code> and <code class="language-math math-inline">u \sqsubseteq_{\mathrm{pre}} w</code> when <code class="language-math math-inline">u</code> is a prefix of <code class="language-math math-inline">w</code>, and write <code class="language-math math-inline">\mathrm{HasObsSuf}(O, w)</code> when some <code class="language-math math-inline">v \in O</code> satisfies <code class="language-math math-inline">v \sqsubseteq_{\mathrm{suf}} w</code>. Define a minimal overlap step <code class="language-math math-inline">\mathrm{MinStep}(O, w_{\mathrm{prev}}, w_{\mathrm{next}})</code> to hold when <code class="language-math math-inline">w_{\mathrm{prev}} \ne []</code>, <code class="language-math math-inline">w_{\mathrm{next}} \ne []</code>, some <code class="language-math math-inline">v \in O</code> satisfies <code class="language-math math-inline">v \sqsubseteq_{\mathrm{suf}} w_{\mathrm{prev}} \mathbin{+\!+} w_{\mathrm{next}}</code> with <code class="language-math math-inline">|w_{\mathrm{next}}| &#x3C; |v|</code>, and every prefix <code class="language-math math-inline">p \sqsubseteq_{\mathrm{pre}} w_{\mathrm{next}}</code> with <code class="language-math math-inline">p \ne []</code> and <code class="language-math math-inline">p \ne w_{\mathrm{next}}</code> satisfies <code class="language-math math-inline">\neg\,\mathrm{HasObsSuf}(O, w_{\mathrm{prev}} \mathbin{+\!+} p)</code>. Define <code class="language-math math-inline">\mathrm{IsAnickChain}(O, n, \mathrm{cs})</code> inductively for <code class="language-math math-inline">n \in \mathbb{N}</code> and lists of words <code class="language-math math-inline">\mathrm{cs}</code> by <code class="language-math math-inline">\mathrm{IsAnickChain}(O, 0, [[x]])</code> for every <code class="language-math math-inline">x \in \Sigma</code>, and <code class="language-math math-inline">\mathrm{IsAnickChain}(O, n + 1, \mathrm{ws} \mathbin{+\!+} [w_{\mathrm{last}}, w_{\mathrm{next}}])</code> whenever <code class="language-math math-inline">\mathrm{IsAnickChain}(O, n, \mathrm{ws} \mathbin{+\!+} [w_{\mathrm{last}}])</code> and <code class="language-math math-inline">\mathrm{MinStep}(O, w_{\mathrm{last}}, w_{\mathrm{next}})</code>; set <code class="language-math math-inline">\mathrm{chainWord}(\mathrm{cs})</code> to the concatenation of <code class="language-math math-inline">\mathrm{cs}</code> and <code class="language-math math-inline">\mathrm{chainDeg}(\mathrm{cs}) := |\mathrm{chainWord}(\mathrm{cs})|</code>. On coefficient maps <code class="language-math math-inline">f, g, h : \mathbb{N} \times \mathbb{N} \to R</code> of <code class="language-math math-inline">\mathbb{A}_q^2</code>, set <code class="language-math math-inline">(f \cdot_q x)(0, \beta) := 0</code>, <code class="language-math math-inline">(f \cdot_q x)(\alpha + 1, \beta) := q^\beta f(\alpha, \beta)</code>, <code class="language-math math-inline">(f \cdot y)(\alpha, 0) := 0</code>, <code class="language-math math-inline">(f \cdot y)(\alpha, \beta + 1) := f(\alpha, \beta)</code>, <code class="language-math math-inline">d_1^{(q)}(f, g)(\alpha, \beta) := (f \cdot_q x)(\alpha, \beta) + (g \cdot y)(\alpha, \beta)</code>, <code class="language-math math-inline">d_2^{(q)}(h) := \bigl(h \cdot y,\; (\alpha, \beta) \mapsto -q\,(h \cdot_q x)(\alpha, \beta)\bigr)</code>, <code class="language-math math-inline">s_0(f) := \bigl((\alpha, \beta) \mapsto \text{if } \beta = 0 \text{ then } f(\alpha + 1, 0) \text{ else } 0,\; (\alpha, \beta) \mapsto f(\alpha, \beta + 1)\bigr)</code>, and <code class="language-math math-inline">s_1(f, g)(\alpha, \beta) := f(\alpha, \beta + 1)</code>. Then:</p>
+<ul>
+<li>
+<p>for every <code class="language-math math-inline">n \in \mathbb{N}</code> and word list <code class="language-math math-inline">\mathrm{cs}</code>, <code class="language-math math-inline">\mathrm{IsAnickChain}(O, n, \mathrm{cs}) \implies |\mathrm{cs}| = n + 1</code>, and <code class="language-math math-inline">\mathrm{IsAnickChain}(O, 1, \mathrm{cs}) \implies \exists v \in O,\; \mathrm{chainWord}(\mathrm{cs}) = v</code>;</p>
+</li>
+<li>
+<p>if <code class="language-math math-inline">|v| = 2</code> for every <code class="language-math math-inline">v \in O</code>, then for every <code class="language-math math-inline">n \in \mathbb{N}</code> and <code class="language-math math-inline">\mathrm{cs}</code> with <code class="language-math math-inline">\mathrm{IsAnickChain}(O, n, \mathrm{cs})</code> one has <code class="language-math math-inline">\mathrm{chainDeg}(\mathrm{cs}) = n + 1</code> and <code class="language-math math-inline">|w| = 1</code> for every <code class="language-math math-inline">w \in \mathrm{cs}</code>;</p>
+</li>
+<li>
+<p>for all <code class="language-math math-inline">h, f : \mathbb{N} \times \mathbb{N} \to R</code>, pairs <code class="language-math math-inline">(f_1, f_2) : (\mathbb{N} \times \mathbb{N} \to R)^2</code>, and bidegrees <code class="language-math math-inline">p_{\mathrm{idx}} \in \mathbb{N} \times \mathbb{N}</code>, one has <code class="language-math math-inline">d_1^{(q)}(d_2^{(q)}(h))(p_{\mathrm{idx}}) = 0</code>, <code class="language-math math-inline">p_{\mathrm{idx}} \ne (0, 0) \implies d_1^{(q)}(s_0(f))(p_{\mathrm{idx}}) = f(p_{\mathrm{idx}})</code>, <code class="language-math math-inline">d_2^{(q)}(s_1(f_1, f_2))_j(p_{\mathrm{idx}}) + s_0(d_1^{(q)}(f_1, f_2))_j(p_{\mathrm{idx}}) = f_j(p_{\mathrm{idx}})</code> for both components <code class="language-math math-inline">j \in \{1, 2\}</code>, and <code class="language-math math-inline">s_1(d_2^{(q)}(h))(p_{\mathrm{idx}}) = h(p_{\mathrm{idx}})</code>;</p>
+</li>
+<li>
+<p>in <code class="language-math math-inline">\mathbb{Z}</code> (casting natural-number quotients <code class="language-math math-inline">\lfloor \cdot / 2 \rfloor</code> into <code class="language-math math-inline">\mathbb{Z}</code>), <code class="language-math math-inline">(d_{\mathrm{deg}} + 3) - 2(d_{\mathrm{deg}} + 2) + (d_{\mathrm{deg}} + 1) = 0</code> and</p>
+<pre><code class="language-math math-display">\left\lfloor \frac{(d_{\mathrm{deg}} + 5)(d_{\mathrm{deg}} + 4)}{2} \right\rfloor - 3\left\lfloor \frac{(d_{\mathrm{deg}} + 4)(d_{\mathrm{deg}} + 3)}{2} \right\rfloor + 3\left\lfloor \frac{(d_{\mathrm{deg}} + 3)(d_{\mathrm{deg}} + 2)}{2} \right\rfloor - \left\lfloor \frac{(d_{\mathrm{deg}} + 2)(d_{\mathrm{deg}} + 1)}{2} \right\rfloor = 0.</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><em>Off-diagonal nil-Coxeter Anick chains, Fröberg power-series obstructions, and Bring--Hecke Hilbert unification.</em> Set <code class="language-math math-inline">O_{\mathrm{NC}_3} := [[0, 0], [1, 1], [1, 0, 1]]</code> over <code class="language-math math-inline">\{0, 1\}</code> and <code class="language-math math-inline">O_{\mathrm{NC}_4} := [[0, 0], [1, 1], [2, 2], [2, 0], [1, 0, 1], [2, 1, 2], [2, 1, 0, 2]]</code> over <code class="language-math math-inline">\{0, 1, 2\}</code>, and define <code class="language-math math-inline">h_{\mathrm{Br}} : \mathbb{N} \to \mathbb{Z}</code> by <code class="language-math math-inline">h_{\mathrm{Br}}(0) := 1</code>, <code class="language-math math-inline">h_{\mathrm{Br}}(1) := 4</code>, and <code class="language-math math-inline">h_{\mathrm{Br}}(k + 2) := 6(k + 2) - 3</code> for <code class="language-math math-inline">k \in \mathbb{N}</code> (<a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a>, <a href="../../../../../en/meqou-foundations/index.html#def:brings-surface">Bring's surface</a>). Then:</p>
+<ul>
+<li><code class="language-math math-inline">\mathrm{IsAnickChain}(O_{\mathrm{NC}_3}, 1, [[1], [0, 1]])</code> with <code class="language-math math-inline">\mathrm{chainDeg}([[1], [0, 1]]) = 3</code>, <code class="language-math math-inline">\mathrm{IsAnickChain}(O_{\mathrm{NC}_3}, 2, [[1], [0, 1], [1]])</code> with <code class="language-math math-inline">\mathrm{chainDeg}([[1], [0, 1], [1]]) = 4</code>, <code class="language-math math-inline">\mathrm{IsAnickChain}(O_{\mathrm{NC}_3}, 2, [[1], [0, 1], [0, 1]])</code> with <code class="language-math math-inline">\mathrm{chainDeg}([[1], [0, 1], [0, 1]]) = 5</code>, and <code class="language-math math-inline">\mathrm{IsAnickChain}(O_{\mathrm{NC}_4}, 1, [[2], [1, 0, 2]])</code> with <code class="language-math math-inline">\mathrm{chainDeg}([[2], [1, 0, 2]]) = 4</code>;</li>
+<li>every sequence <code class="language-math math-inline">b_{\mathrm{nc}} : \mathbb{N} \to \mathbb{Z}</code> satisfying <code class="language-math math-inline">b_{\mathrm{nc}}(0) = 1</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(1) - 2 b_{\mathrm{nc}}(0) = 0</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(2) - 2 b_{\mathrm{nc}}(1) + 2 b_{\mathrm{nc}}(0) = 0</code>, and <code class="language-math math-inline">b_{\mathrm{nc}}(k + 3) - 2 b_{\mathrm{nc}}(k + 2) + 2 b_{\mathrm{nc}}(k + 1) - b_{\mathrm{nc}}(k) = 0</code> for all <code class="language-math math-inline">k \in \mathbb{N}</code> obeys <code class="language-math math-inline">b_{\mathrm{nc}}(1) = 2</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(2) = 2</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(3) = 1</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(4) = 0</code>, <code class="language-math math-inline">b_{\mathrm{nc}}(5) = 0</code>, and <code class="language-math math-inline">b_{\mathrm{nc}}(6) = 1</code>;</li>
+<li>every sequence <code class="language-math math-inline">b_{\mathrm{sr}} : \mathbb{N} \to \mathbb{Z}</code> with <code class="language-math math-inline">b_{\mathrm{sr}}(0) = 1</code>, <code class="language-math math-inline">b_{\mathrm{sr}}(1) = 2</code>, <code class="language-math math-inline">b_{\mathrm{sr}}(2) = 0</code>, <code class="language-math math-inline">b_{\mathrm{sr}}(3) = -2</code>, and <code class="language-math math-inline">b_{\mathrm{sr}}(4) = -1</code> satisfies <code class="language-math math-inline">b_{\mathrm{sr}}(3) &#x3C; 0</code>, <code class="language-math math-inline">b_{\mathrm{sr}}(4) &#x3C; 0</code>, and <code class="language-math math-inline">(1 + m_{\mathrm{int}})^2(1 - m_{\mathrm{int}}^2) = b_{\mathrm{sr}}(0) + b_{\mathrm{sr}}(1) m_{\mathrm{int}} + b_{\mathrm{sr}}(2) m_{\mathrm{int}}^2 + b_{\mathrm{sr}}(3) m_{\mathrm{int}}^3 + b_{\mathrm{sr}}(4) m_{\mathrm{int}}^4</code> for every <code class="language-math math-inline">m_{\mathrm{int}} \in \mathbb{Z}</code>;</li>
+<li>in <code class="language-math math-inline">R</code>, <code class="language-math math-inline">(1 - t)^3(1 + 2t + 2t^2 + t^3) = (1 - t)(1 - t^2)(1 - t^3)</code>, while in <code class="language-math math-inline">\mathbb{Z}</code> one has <code class="language-math math-inline">h_{\mathrm{Br}}(0) = 1</code>, <code class="language-math math-inline">h_{\mathrm{Br}}(1) - 2 h_{\mathrm{Br}}(0) = 2</code>, <code class="language-math math-inline">h_{\mathrm{Br}}(2) - 2 h_{\mathrm{Br}}(1) + h_{\mathrm{Br}}(0) = 2</code>, <code class="language-math math-inline">h_{\mathrm{Br}}(3) - 2 h_{\mathrm{Br}}(2) + h_{\mathrm{Br}}(1) = 1</code>, and <code class="language-math math-inline">h_{\mathrm{Br}}(k_{\mathrm{br}} + 4) - 2 h_{\mathrm{Br}}(k_{\mathrm{br}} + 3) + h_{\mathrm{Br}}(k_{\mathrm{br}} + 2) = 0</code> for every <code class="language-math math-inline">k_{\mathrm{br}} \in \mathbb{N}</code>.</li>
+</ul>
+</li>
+<li>
+<p><em>Two-dimensional <code class="language-math math-inline">(2, 1)</code> Temperley--Lieb overlap lock and cubic-braid spectral <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-polynomial">polynomial</a>.</em> On arrays <code class="language-math math-inline">M, N : \{\mathrm{true}, \mathrm{false}\}^2 \to R</code> with entrywise addition <code class="language-math math-inline">+</code>, subtraction <code class="language-math math-inline">-</code>, scalar product <code class="language-math math-inline">(r \cdot M)(i, j) := r M(i, j)</code>, identity <code class="language-math math-inline">I_2(i, j) := 1</code> for <code class="language-math math-inline">i = j</code> and <code class="language-math math-inline">0</code> for <code class="language-math math-inline">i \ne j</code>, zero array <code class="language-math math-inline">0_2(i, j) := 0</code>, and composition <code class="language-math math-inline">(M \circ N)(i, j) := M(i, \mathrm{true}) N(\mathrm{true}, j) + M(i, \mathrm{false}) N(\mathrm{false}, j)</code>, define <code class="language-math math-inline">e_1(\mathrm{true}, \mathrm{true}) := \delta</code> and <code class="language-math math-inline">e_1(i, j) := 0</code> otherwise, and define <code class="language-math math-inline">e_2(\mathrm{true}, \mathrm{true}) := \delta c</code>, <code class="language-math math-inline">e_2(\mathrm{true}, \mathrm{false}) := \delta b</code>, <code class="language-math math-inline">e_2(\mathrm{false}, \mathrm{true}) := \delta b'</code>, and <code class="language-math math-inline">e_2(\mathrm{false}, \mathrm{false}) := \delta(1 - c)</code>. Then <code class="language-math math-inline">e_1 \circ e_1 = \delta \cdot e_1</code>, <code class="language-math math-inline">e_2 \circ e_2 = \delta \cdot e_2</code>, and <code class="language-math math-inline">(e_1 + e_2 - \delta \cdot I_2) \circ (e_1 + e_2 - \delta \cdot I_2) = (\delta^2 c) \cdot I_2</code>; whenever <code class="language-math math-inline">\delta</code> is left-regular in <code class="language-math math-inline">R</code> (<code class="language-math math-inline">\forall r \in R,\; \delta r = 0 \implies r = 0</code>),</p>
+<pre><code class="language-math math-display">(e_1 \circ e_2 \circ e_1 = e_1 \;\land\; e_2 \circ e_1 \circ e_2 = e_2) \iff \delta^2 c = 1;</code></pre>
+<p>and whenever <code class="language-math math-inline">\delta^2 c = 1</code>,</p>
+<pre><code class="language-math math-display">\bigl(e_1 + e_2 - (\delta + 1)\cdot I_2\bigr) \circ \bigl(e_1 + e_2 - (\delta - 1)\cdot I_2\bigr) = 0_2.</code></pre>
+</li>
+<li>
+<p><em>Jucys--Murphy commutativity and <code class="language-math math-inline">H_3</code> Burnside dimension <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-partition">partition</a>.</em> In the associative ring <code class="language-math math-inline">A</code>, <code class="language-math math-inline">(T_1 T_1)\bigl(T_2 (T_1 T_1) T_2\bigr) = \bigl(T_2 (T_1 T_1) T_2\bigr)(T_1 T_1)</code>, and in <code class="language-math math-inline">\mathbb{N}</code>, <code class="language-math math-inline">1^2 + 1^2 + 2^2 = 6</code> and <code class="language-math math-inline">1 + 2 + 2 + 1 = 6</code>.</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:anick-koszul-homological-and-cubic-braid-unification</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Anick--Koszul quadratic diagonal collapse, non-Koszul nil-Coxeter and $q$-Serre obstructions, and cubic-braid spectral quantization</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence</li><li>papers/meqou-foundations/blocks/def-hecke-normal-form</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-foundations/blocks/def-brings-surface</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-anick-koszul-homological-and-cubic-braid-unification</dd>
+<dt>cites</dt><dd><ul><li>references/bergman1978</li><li>references/shirshov1962</li><li>references/bokut2001</li><li>references/polishchuk-positselski2005</li><li>references/weibel1994</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>grobner-shirshov</li><li>koszul-duality</li><li>anick-resolution</li><li>nil-coxeter</li><li>temperley-lieb</li><li>jucys-murphy</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.GrobnerShirshov.AnickKoszulUnification.anick_koszul_homological_and_cubic_braid_package</dd>
+<dt>text</dt><dd>anick-koszul-homological-and-cubic-braid-unification.md</dd>
+<dt>leanSource</dt><dd>anick-koszul-homological-and-cubic-braid-unification.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

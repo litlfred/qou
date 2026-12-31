@@ -1215,6 +1215,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The block-final sentence &#39;Therefore, the categorical Reeb derivation is unique.&#39; restates what the two preceding sentences have just argued, and duplicates the block&#39;s own .ts title (&#39;Uniqueness of the categorical Reeb derivation&#39;). It is not exempt under either false-positive class: it is not a cross-reference closer and not a QED line. The underlying cause is that this PROPOSITION block is written as a miniature proof (premise, premise, therefore-conclusion) whose two premises are the same argument the sibling prf:categorical-reeb-unique gives at greater length, so the claim arrives last as a conclusion instead of first as a statement.&quot;,
       &quot;notes&quot;: &quot;Proposed (structural: reordering plus a block-boundary decision between the proposition and its proof, so not applied): state the claim first -- &#39;For any quantum observable universe, the categorical Reeb derivation (\\xi, \\varTheta_A) satisfying the vertical-generator and normalisation axioms is unique.&#39; -- and move the two premise sentences into prf:categorical-reeb-unique, where the free-T-action and Maurer-Cartan steps are already spelled out. That removes the restating closer and the proposition/proof duplication in one edit.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;22e62c344cf4&quot;,
+        &quot;ts&quot;: &quot;319bdade8e47&quot;,
+        &quot;lean&quot;: &quot;cdfa07fd8c2e&quot;,
+        &quot;lean_statement&quot;: &quot;66ee91f82504&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch9&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;359291008dcf3777373adcb81df10484300895c8&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 9): restructured (qou-n2un) with the uniqueness claim stated first, followed by an explicit Set counterexample without the torus action and the two open steps at the end; &#39;Therefore, the categorical Reeb derivation is unique.&#39; was removed.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [

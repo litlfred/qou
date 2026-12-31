@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/enciso2017",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Vortex reconnection in the three dimensional Navier–Stokes equations",
+  "dcterms:creator": [
+    "Enciso, Alberto",
+    "Lucà, Renato",
+    "Peralta-Salas, Daniel"
+  ],
+  "dcterms:issued": "2017",
+  "dcterms:publisher": "Elsevier",
+  "dcterms:isPartOf": "Advances in Mathematics",
+  "bibo:volume": "309",
+  "bibo:pages": "452-486",
+  "bibo:doi": "10.1016/j.aim.2017.01.025",
+  "dcterms:identifier": "https://arxiv.org/abs/1606.06176"
+}

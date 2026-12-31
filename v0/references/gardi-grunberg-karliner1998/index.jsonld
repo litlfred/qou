@@ -22,8 +22,10 @@
     "Karliner, Marek"
   ],
   "dcterms:issued": "1998",
+  "dcterms:publisher": "IOP Publishing",
   "dcterms:isPartOf": "Journal of High Energy Physics",
   "bibo:volume": "1998",
+  "bibo:issue": "07",
   "bibo:pages": "007",
   "bibo:doi": "10.1088/1126-6708/1998/07/007",
   "dcterms:identifier": "https://doi.org/10.1088/1126-6708/1998/07/007"

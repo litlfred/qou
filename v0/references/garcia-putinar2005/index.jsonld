@@ -21,9 +21,11 @@
     "Putinar, Mihai"
   ],
   "dcterms:issued": "2005",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Transactions of the American Mathematical Society",
   "bibo:volume": "358",
   "bibo:issue": "3",
   "bibo:pages": "1285-1315",
-  "bibo:doi": "10.1090/s0002-9947-05-03742-6"
+  "bibo:doi": "10.1090/s0002-9947-05-03742-6",
+  "dcterms:identifier": "https://doi.org/10.1090/s0002-9947-05-03742-6"
 }

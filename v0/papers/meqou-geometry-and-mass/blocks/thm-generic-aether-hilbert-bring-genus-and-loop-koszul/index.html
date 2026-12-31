@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:generic-aether-hilbert-bring-genus-and-loop-koszul</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:generic-aether-hilbert-bring-genus-and-loop-koszul",
+  "kind": "theorem",
+  "title": "Generic $(r_V, r_W)$ Hilbert--Poincaré Koszul inversion, uniqueness of Bring's genus-$4$ complete-intersection curve, and loop-Koszul Jacobi prefix cancellation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-generic-aether-hilbert-bring-genus-and-loop-koszul"
+  ],
+  "cites": [
+    "references/bring1786",
+    "references/edge1978",
+    "references/polishchuk-positselski2005"
+  ],
+  "tags": [
+    "koszul-duality",
+    "hilbert-series",
+    "brings-surface",
+    "complete-intersection",
+    "jacobi-triple-product",
+    "q-geometry"
+  ],
+  "leanRef": "qou:QOU.Core.GenericAetherHilbertSeriesAndBringThetaFactorizationBridge.generic_aether_hilbert_bring_genus_and_loop_koszul_package",
+  "text": "generic-aether-hilbert-bring-genus-and-loop-koszul.md",
+  "leanSource": "generic-aether-hilbert-bring-genus-and-loop-koszul.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:generic-aether-hilbert-bring-genus-and-loop-koszul</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#thm:generic-aether-hilbert-bring-genus-and-loop-koszul">en/meqou-geometry-and-mass/#thm:generic-aether-hilbert-bring-genus-and-loop-koszul</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 1.39</span> <strong>Generic <code class="language-math math-inline">(r_V, r_W)</code> Hilbert--Poincaré Koszul inversion, uniqueness of Bring's genus-<code class="language-math math-inline">4</code> complete-intersection curve, and loop-Koszul Jacobi prefix cancellation.</strong> Let <code class="language-math math-inline">R</code> be a <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-commutative-ring">commutative ring</a> (hereafter the base <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-ring">ring</a> <code class="language-math math-inline">R</code>). Fix sector strand ranks <code class="language-math math-inline">r_V, r_W \in \mathbb{N}</code>, geometric-prefix cutoff <code class="language-math math-inline">M \in \mathbb{N}</code>, degree cutoff <code class="language-math math-inline">K \in \mathbb{N}</code> satisfying <code class="language-math math-inline">3 \le K</code>, equation count <code class="language-math math-inline">m \in \mathbb{N}</code>, and product length <code class="language-math math-inline">N \in \mathbb{N}</code>. Let <code class="language-math math-inline">q, \bar{q} \in R</code> be strand deformation weights (<a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a>), <code class="language-math math-inline">t, t_{\mathrm{inv}} \in R</code> be grading elements satisfying <code class="language-math math-inline">t\,t_{\mathrm{inv}} = 1</code>, <code class="language-math math-inline">p, x \in R</code> be Gaussian base and expansion elements, <code class="language-math math-inline">u \in R</code> be a loop-step variable, <code class="language-math math-inline">z, z_{\mathrm{inv}} \in R</code> be loop-twist elements satisfying <code class="language-math math-inline">z\,z_{\mathrm{inv}} = 1</code>, <code class="language-math math-inline">k_{\mathrm{step}}, m_{\mathrm{step}} \in R</code> be finite-difference arguments, and <code class="language-math math-inline">\Theta_{A_4}, \Theta_{A_4^*}, e_A, e_B \in R</code> be level-<code class="language-math math-inline">5</code> lattice-theta and cusp elements satisfying <code class="language-math math-inline">\Theta_{A_4} = e_A + 25 e_B</code> and <code class="language-math math-inline">\Theta_{A_4^*} = e_A + 5 e_B</code>. Then the following four algebraic identities hold <span class="cite" data-keys="bring1786 edge1978 polishchuk-positselski2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bring1786/">Bring 1786</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/edge1978/">Edge 1978</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/polishchuk-positselski2005/">Polishchuk and Positselski 2005</a>]</span>:</p>
+<ol>
+<li>
+<p><em>Universal <code class="language-math math-inline">(r_V, r_W)</code> Koszul Hilbert inversion and <code class="language-math math-inline">(q, \bar{q})</code>-character specialization.</em> For any <code class="language-math math-inline">n \in \mathbb{N}</code> and <code class="language-math math-inline">w \in R</code>, define the exterior Hilbert <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-polynomial">polynomial</a> <code class="language-math math-inline">H_\Lambda(n; w) := (1 + w)^n \in R</code>, the degree-<code class="language-math math-inline">M</code> symmetric geometric prefix <code class="language-math math-inline">S_M(n; w) := \bigl(\sum_{j=0}^M w^j\bigr)^n \in R</code>, and the weighted strand character <code class="language-math math-inline">\chi_{r_V, r_W}(q, \bar{q}; w) := (1 + q w)^{r_V}(1 + \bar{q} w)^{r_W} \in R</code>. Then</p>
+<pre><code class="language-math math-display">H_\Lambda(r_V + r_W; -t)\,S_M(r_V + r_W; t) = (1 - t^{M+1})^{r_V + r_W}, \qquad H_\Lambda(r_V + r_W; t)\,S_M(r_V + r_W; -t) = \bigl(1 - (-t)^{M+1}\bigr)^{r_V + r_W},</code></pre>
+<p>together with the sector factorizations <code class="language-math math-inline">H_\Lambda(r_V + r_W; t) = H_\Lambda(r_V; t)\,H_\Lambda(r_W; t)</code> and <code class="language-math math-inline">S_M(r_V + r_W; t) = S_M(r_V; t)\,S_M(r_W; t)</code>, the undeformed specialization <code class="language-math math-inline">\chi_{r_V, r_W}(1, 1; t) = H_\Lambda(r_V + r_W; t)</code>, and the evaluation <code class="language-math math-inline">\chi_{r_V, r_W}(q, \bar{q}; -1) = (1 - q)^{r_V}(1 - \bar{q})^{r_W}</code>.</p>
+</li>
+<li>
+<p><em>Three-strand Poincaré factorization, all-degree Bring coefficient lock, and genus-<code class="language-math math-inline">4</code> complete-intersection uniqueness.</em> For any <code class="language-math math-inline">w \in R</code>, define the three-strand Poincaré polynomial <code class="language-math math-inline">H_{H_3}(w) := (1 + w)(1 + w + w^2) \in R</code> and, for <code class="language-math math-inline">n \in \mathbb{N}</code>, the <code class="language-math math-inline">n</code>-factor symmetric Poincaré polynomial <code class="language-math math-inline">H_{S_n}(w) := \prod_{j=0}^{n-1}\bigl(\sum_{i=0}^j w^i\bigr) \in R</code>. Define <code class="language-math math-inline">b : \mathbb{N} \to \mathbb{N}</code> by <code class="language-math math-inline">b_0 := 1</code>, <code class="language-math math-inline">b_1 := 4</code>, and <code class="language-math math-inline">b_k := 6k - 3</code> for every integer <code class="language-math math-inline">k \ge 2</code>, matching the graded section dimensions of <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-foundations:brings-surface">Bring's surface</a> (<a href="../../../../../en/meqou-foundations/index.html#def:brings-surface">Bring's surface</a>), and define the cleared complete-intersection curve genus invariant <code class="language-math math-inline">G_{\mathrm{CI}}(n) := 4 + n!\bigl(n(n - 1) - 4\bigr) \in \mathbb{Z}</code> for <code class="language-math math-inline">n \in \mathbb{N}</code>. Then:</p>
+<ul>
+<li>
+<p><code class="language-math math-inline">H_{H_3}(t) = 1 + 2t + 2t^2 + t^3</code>, <code class="language-math math-inline">(1 - t)^3 H_{H_3}(t) = (1 - t)(1 - t^2)(1 - t^3)</code>, <code class="language-math math-inline">H_{S_3}(t) = H_{H_3}(t)</code>, <code class="language-math math-inline">t^3 H_{H_3}(t_{\mathrm{inv}}) = H_{H_3}(t)</code>, and <code class="language-math math-inline">H_{H_3}(1_R) = 6</code>;</p>
+</li>
+<li>
+<p>casting the natural numbers <code class="language-math math-inline">b_k</code>, <code class="language-math math-inline">6K + 3</code>, and <code class="language-math math-inline">6K - 3</code> into <code class="language-math math-inline">R</code>,</p>
+<pre><code class="language-math math-display">(1 - t)^2 \sum_{k=0}^K b_k t^k = H_{H_3}(t) - (6K + 3) t^{K+1} + (6K - 3) t^{K+2};</code></pre>
+</li>
+<li>
+<p><code class="language-math math-inline">(1 - t)^m H_{S_m}(t) = \prod_{j=0}^{m-1}(1 - t^{j+1})</code> and <code class="language-math math-inline">H_{S_m}(1_R) = m!</code> in <code class="language-math math-inline">R</code>;</p>
+</li>
+<li>
+<p>in <code class="language-math math-inline">\mathbb{Z}</code>, one has <code class="language-math math-inline">G_{\mathrm{CI}}(1) = 0</code>, <code class="language-math math-inline">G_{\mathrm{CI}}(2) = 0</code>, <code class="language-math math-inline">G_{\mathrm{CI}}(3) = 16</code>, <code class="language-math math-inline">G_{\mathrm{CI}}(4) = 196</code>, and <code class="language-math math-inline">G_{\mathrm{CI}}(5) = 1924</code>; for every <code class="language-math math-inline">n \in \mathbb{N}</code> with <code class="language-math math-inline">4 \le n</code> one has <code class="language-math math-inline">196 \le G_{\mathrm{CI}}(n)</code>, and for every <code class="language-math math-inline">n \in \mathbb{N}</code> with <code class="language-math math-inline">1 \le n</code> one has both <code class="language-math math-inline">G_{\mathrm{CI}}(n) = 16 \iff n = 3</code> and <code class="language-math math-inline">0 &#x3C; G_{\mathrm{CI}}(n) \iff 3 \le n</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><em>Gaussian <code class="language-math math-inline">p</code>-binomial expansion, loop super-Koszul Jacobi prefix cancellation, and rational-versus-quadratic difference boundary.</em> Define the Gaussian polynomial <code class="language-math math-inline">\binom{n}{k}_p \in R</code> recursively for <code class="language-math math-inline">n, k \in \mathbb{N}</code> by <code class="language-math math-inline">\binom{n}{0}_p := 1</code>, <code class="language-math math-inline">\binom{0}{k+1}_p := 0</code>, and <code class="language-math math-inline">\binom{n+1}{k+1}_p := \binom{n}{k+1}_p + p^{n-k}\binom{n}{k}_p</code> (with truncated natural subtraction <code class="language-math math-inline">n - k = 0</code> when <code class="language-math math-inline">n \le k</code>, where <code class="language-math math-inline">\binom{n}{k}_p = 0</code> for <code class="language-math math-inline">n &#x3C; k</code>), write <code class="language-math math-inline">\tau(k) := \lfloor k(k - 1)/2 \rfloor \in \mathbb{N}</code> for natural-number division by <code class="language-math math-inline">2</code> (so <code class="language-math math-inline">\tau(0) = \tau(1) = 0</code> and <code class="language-math math-inline">\tau(k) = k(k - 1)/2</code>), and define for <code class="language-math math-inline">L \in \mathbb{N}</code> the loop super-Koszul prefix</p>
+<pre><code class="language-math math-display">\mathcal{L}_L(u, z, z_{\mathrm{inv}}) := \prod_{n=0}^{L-1} \bigl(1 - u^{2(n+1)}\bigr)\bigl(1 + z u^{2n+1}\bigr)\bigl(1 + z_{\mathrm{inv}} u^{2n+1}\bigr) \in R.</code></pre>
+<p>Then:</p>
+<ul>
+<li><code class="language-math math-inline">\prod_{j=0}^{N-1}(1 + x p^j) = \sum_{k=0}^N p^{\tau(k)} \binom{N}{k}_p x^k</code>;</li>
+<li><code class="language-math math-inline">\mathcal{L}_1(u, z, z_{\mathrm{inv}}) = 1 + u(z + z_{\mathrm{inv}}) - u^3(z + z_{\mathrm{inv}} + u)</code>, there exists <code class="language-math math-inline">R_2 \in R</code> such that <code class="language-math math-inline">\mathcal{L}_2(u, z, z_{\mathrm{inv}}) = 1 + u(z + z_{\mathrm{inv}}) + u^4(z^2 + z_{\mathrm{inv}}^2) + u^5 R_2</code>, and there exists <code class="language-math math-inline">R_3 \in R</code> such that <code class="language-math math-inline">\mathcal{L}_3(u, z, z_{\mathrm{inv}}) = 1 + u(z + z_{\mathrm{inv}}) + u^4(z^2 + z_{\mathrm{inv}}^2) + u^7 R_3</code>;</li>
+<li>in <code class="language-math math-inline">R</code>, <code class="language-math math-inline">\bigl(6(k_{\mathrm{step}} + 1) - 3\bigr) - (6 k_{\mathrm{step}} - 3) = 6</code>, <code class="language-math math-inline">\bigl(6(k_{\mathrm{step}} + 2) - 3\bigr) - 2\bigl(6(k_{\mathrm{step}} + 1) - 3\bigr) + (6 k_{\mathrm{step}} - 3) = 0</code>, <code class="language-math math-inline">(m_{\mathrm{step}} + 1)^2 - m_{\mathrm{step}}^2 = 2 m_{\mathrm{step}} + 1</code>, and <code class="language-math math-inline">(m_{\mathrm{step}} + 2)^2 - 2(m_{\mathrm{step}} + 1)^2 + m_{\mathrm{step}}^2 = 2</code>.</li>
+</ul>
+</li>
+<li>
+<p><em>Level-<code class="language-math math-inline">5</code> <code class="language-math math-inline">A_4 / A_4^*</code> cusp elimination and Eisenstein cubic discriminant.</em> In <code class="language-math math-inline">R</code>,</p>
+<pre><code class="language-math math-display">\Theta_{A_4} - \Theta_{A_4^*} = 20 e_B, \qquad 5 \Theta_{A_4^*} - \Theta_{A_4} = 4 e_A, \qquad (-4)\cdot 5^3 - 27\cdot (-10)^2 = -2\cdot 40^2.</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/generic-aether-hilbert-bring-genus-and-loop-koszul.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/generic-aether-hilbert-bring-genus-and-loop-koszul.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:generic-aether-hilbert-bring-genus-and-loop-koszul</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Generic $(r_V, r_W)$ Hilbert--Poincaré Koszul inversion, uniqueness of Bring's genus-$4$ complete-intersection curve, and loop-Koszul Jacobi prefix cancellation</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-brings-surface</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-generic-aether-hilbert-bring-genus-and-loop-koszul</dd>
+<dt>cites</dt><dd><ul><li>references/bring1786</li><li>references/edge1978</li><li>references/polishchuk-positselski2005</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>hilbert-series</li><li>brings-surface</li><li>complete-intersection</li><li>jacobi-triple-product</li><li>q-geometry</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.GenericAetherHilbertSeriesAndBringThetaFactorizationBridge.generic_aether_hilbert_bring_genus_and_loop_koszul_package</dd>
+<dt>text</dt><dd>generic-aether-hilbert-bring-genus-and-loop-koszul.md</dd>
+<dt>leanSource</dt><dd>generic-aether-hilbert-bring-genus-and-loop-koszul.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -22,6 +22,7 @@
     "Terwilliger, Paul"
   ],
   "dcterms:issued": "2014",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Linear Algebra and its Applications",
   "bibo:volume": "451",
   "bibo:pages": "107-168",

@@ -22,7 +22,11 @@
     "Silvestrini, L."
   ],
   "dcterms:issued": "2003",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "669",
+  "bibo:issue": "1-2",
+  "bibo:pages": "128-158",
   "bibo:doi": "10.1016/j.nuclphysb.2003.07.013",
   "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2003.07.013"
 }

@@ -22,8 +22,10 @@
     "Overton, Michael L."
   ],
   "dcterms:issued": "1997",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Mathematical Programming",
   "bibo:volume": "77",
+  "bibo:issue": "1",
   "bibo:pages": "111-128",
   "bibo:doi": "10.1007/BF02614432"
 }

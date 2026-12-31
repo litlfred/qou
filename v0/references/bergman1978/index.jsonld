@@ -20,9 +20,11 @@
     "Bergman, George M."
   ],
   "dcterms:issued": "1978",
+  "dcterms:publisher": "Elsevier BV",
   "dcterms:isPartOf": "Advances in Mathematics",
   "bibo:volume": "29",
   "bibo:issue": "2",
   "bibo:pages": "178-218",
-  "bibo:doi": "10.1016/0001-8708(78)90010-5"
+  "bibo:doi": "10.1016/0001-8708(78)90010-5",
+  "dcterms:identifier": "https://doi.org/10.1016/0001-8708(78)90010-5"
 }

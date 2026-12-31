@@ -21,8 +21,11 @@
     "Gaitsgory, Dennis"
   ],
   "dcterms:issued": "2015",
+  "dcterms:publisher": "Springer",
   "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
   "bibo:volume": "21",
+  "bibo:issue": "1",
   "bibo:pages": "1-199",
+  "bibo:doi": "10.1007/s00029-014-0167-5",
   "dcterms:identifier": "https://arxiv.org/abs/1201.6343"
 }

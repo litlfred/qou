@@ -20,9 +20,11 @@
     "Kashaev, Rinat M."
   ],
   "dcterms:issued": "1997",
+  "dcterms:publisher": "Springer Science and Business Media LLC",
   "dcterms:isPartOf": "Letters in Mathematical Physics",
   "bibo:volume": "39",
   "bibo:issue": "3",
   "bibo:pages": "269-275",
-  "bibo:doi": "10.1023/A:1007364912784"
+  "bibo:doi": "10.1023/A:1007364912784",
+  "dcterms:identifier": "https://doi.org/10.1023/A:1007364912784"
 }

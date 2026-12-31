@@ -201,37 +201,6 @@
   &quot;path&quot;: &quot;folio/meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;voice-branch-jargon&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Fixed: \&quot;**Archimedean specialisation (§7c).** This block sits\&quot; is now \&quot;**Archimedean specialisation.** What follows sits\&quot;.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-08-08T12:00:00Z&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/branch-jargon-rereview&quot;,
-        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
-      }
-    }
-  ],
-  &quot;milnor-amalgamated-flow&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Rewrote mass-endomorphism_seq5.md for Milnor standards: improved economy, declarative voice, preserved structure.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.118737Z&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;milnor-editor&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.118737Z&quot;
-      },
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;e0a6e8eb0807&quot;,
-        &quot;ts&quot;: &quot;7f028140218a&quot;,
-        &quot;lean&quot;: &quot;6f1e080f81af&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -431,6 +400,37 @@
       },
       &quot;reviewed_tree&quot;: &quot;c942ae527a57a0b6578eb971eec39a9335621004&quot;,
       &quot;evidence&quot;: &quot;Cold 3-round-trip review of prop:hecke-branching-trace-decomposition (.md, prf:hecke-branching-trace-decomposition, and sibling hecke-branching-trace-decomposition.lean): QOU.MassEndomorphism.hecke_branching_trace_decomposition proves over [CommRing R] (0 sorry) both conjuncts of the proposition under the branched-basis hypothesis (tr ρ_λ(β_1 I β_2) = ∑_p tr(A_p(I) · (ρ_μ(β_1) ⊗ ρ_ν(β_2))) and χ^λ(I) = ∑_p tr A_p(I)), with the post-statement one-strand Pieri and semisimple instantiations also verified in the same module.&quot;
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Fixed: \&quot;**Archimedean specialisation (§7c).** This block sits\&quot; is now \&quot;**Archimedean specialisation.** What follows sits\&quot;.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T12:00:00Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-rereview&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewrote mass-endomorphism_seq5.md for Milnor standards: improved economy, declarative voice, preserved structure.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.118737Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.118737Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e0a6e8eb0807&quot;,
+        &quot;ts&quot;: &quot;7f028140218a&quot;,
+        &quot;lean&quot;: &quot;6f1e080f81af&quot;
+      }
     }
   ],
   &quot;proof-statement-integrity&quot;: [
@@ -1401,6 +1401,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Copular substitution twice in the proposition statement: \&quot;A^lambda_{mu,nu}(I) ... constructs the operator-valued coefficient\&quot; and \&quot;rho_lambda, rho_mu, rho_nu construct the Hoefsmit seminormal representations\&quot;. A coefficient does not construct itself; the verb should be the copula.&quot;,
       &quot;notes&quot;: &quot;FIXED (mechanical, verb only, no math or symbol touched). Before: \&quot;constructs the operator-valued coefficient encoding\&quot; / \&quot;$\\rho_\\lambda, \\rho_\\mu, \\rho_\\nu$ construct the Hoefsmit seminormal representations\&quot;. After: \&quot;is the operator-valued coefficient encoding\&quot; / \&quot;$\\rho_\\lambda, \\rho_\\mu, \\rho_\\nu$ are the Hoefsmit seminormal representations\&quot;. Math delimiters re-checked after the edit: $$ count even, single-$ count 34 (even).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;025146bd33a6&quot;,
+        &quot;ts&quot;: &quot;6875e48bf00b&quot;,
+        &quot;lean&quot;: &quot;1bce39dd8c14&quot;,
+        &quot;lean_statement&quot;: &quot;62e9c0721d27&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch16&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ae8d6599aa79242112be5b9a758bdbddd2059673&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: restated over a commutative ring with branched-basis hypothesis; copular verb substitutions (&#39;constructs the operator-valued coefficient&#39;, &#39;construct the Hoefsmit seminormal representations&#39;) removed.&quot;
     }
   ]
 }</pre></dd>

@@ -20,9 +20,11 @@
     "Bennett, C. H."
   ],
   "dcterms:issued": "1973",
+  "dcterms:publisher": "IBM",
   "dcterms:isPartOf": "IBM Journal of Research and Development",
   "bibo:volume": "17",
   "bibo:issue": "6",
   "bibo:pages": "525-532",
-  "bibo:doi": "10.1147/rd.176.0525"
+  "bibo:doi": "10.1147/rd.176.0525",
+  "dcterms:identifier": "https://doi.org/10.1147/rd.176.0525"
 }

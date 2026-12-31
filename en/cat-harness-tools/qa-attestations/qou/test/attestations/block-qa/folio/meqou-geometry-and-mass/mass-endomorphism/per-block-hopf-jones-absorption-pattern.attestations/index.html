@@ -874,6 +874,24 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;SECOND ENTRY, central numeric claim. &#39;.md: A direct computation gives tr_M(B_n - B_p) approx -0.142, **consistent** with the y_lambda(q_0) chi_lambda(q_0) sum.&#39; The block&#39;s OWN cited witness (computations/qbeta/qbeta-per-block-paper-closed-forms.witness.json) records allPassed=FALSE, and the single failing assertion is exactly this one: &#39;sum_y_lambda_chi_lambda_diff_matches_tau_M&#39;, computed 0.015943095354596763 against expected 0 with tolerance 1e-7 -- a 1.6e5x breach. The same witness records tau_M_diff_at_q_0 = -0.1580160253545967470, not -0.142.&quot;,
       &quot;notes&quot;: &quot;REPORT ONLY, not fixed (math). Recomputed route: solved y_lambda from tr_M(1)=1, tr_M(sigma_1)=z, tr_M(sigma_1 sigma_2)=z^2 against the H_3(q) characters (trivial q; sign -1/q; standard: tr sigma_1 = q-1/q, tr sigma_1 sigma_2 = -1 for all q, derived from the 2-dim Hoefsmit rep with x=1). Under CONVENTION D (z = q^3/(q^2+1), canonical per owner ruling 2026-08-15) the solution is EXACT AND CLEAN: y = ((q^4+1)/(q^2+1)^2, q^2/(q^2+1)^2, 0) -- note y_(1,1,1) vanishes IDENTICALLY, i.e. the trace factors through Temperley-Lieb -- and sum y.chi = -(q-1)(q+1)(q^4+1)(q^4+2q^2+2)/(4q(q^2+1)^2) = -0.158016 at q_0. Under EXCISED CONVENTION C (z = sqrt(q)/(q+1)) the y_lambda are degree-21 rational functions in q^(1/2) and the sum is -0.14207293. So the .md&#39;s -0.142 is the convention-C value and the witness&#39;s -0.158016 is the convention-D value; 0.158016 - 0.142073 = 0.015943 = the witness&#39;s own failing residual EXACTLY. FIX: replace -0.142 with -0.158016 (D) and drop &#39;consistent&#39;, or state the convention. NOTE the block&#39;s q=1 values y=(1/2,1/4,0) are D-consistent (y_(1,1,1)=0 is identically true only under D), so the block already reasons in D and then prints a C number. SEPARATE: the witness itself STRADDLES the two q_0 pins inside one quantity -- its chi_at_q_0 reproduce the MUON pin 1.10997859555733471 to 19 digits while its y_lambda_at_q_0 reproduce the PROTON pin 1.1099785827513808 to 19 digits (pure-proton sum -0.1580160043, pure-muon -0.1580160256, recorded -0.1580160254); layer separation 134 ppb. AGENTS.md &#39;Never straddle the two layers inside one quantity&#39;. Also: -0.142 at 3 s.f. discriminates NO pin -- proton, muon, old-muon and even the erroneous 1.1097 all round to -0.142 under C.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9b40be5e6890&quot;,
+        &quot;ts&quot;: &quot;3957d7953df3&quot;,
+        &quot;lean&quot;: &quot;39c00cf7e34d&quot;,
+        &quot;lean_statement&quot;: &quot;709e4ca0f50f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch12&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ce65a698053de61bffb6891a4e5487333081c5cd&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;folio/meqou-geometry-and-mass/mass-endomorphism/per-block-hopf-jones-absorption-pattern.md:39 still asserts &#39;tr_M(B_n - B_p) approx -0.142, consistent with the y_lambda(q_0) chi_lambda(q_0) sum&#39; (mixing excised convention-C -0.142 with convention-D weights whose sum is -0.158016, and line 8 omits P(q) from V_{(2,1)}).&quot;,
+      &quot;notes&quot;: &quot;Cold re-review (qou-vstf Batch 12): convention-C vs convention-D numerical contradiction (-0.142 vs -0.158016) remains in live .md.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

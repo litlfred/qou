@@ -20,9 +20,11 @@
     "Morton, Hugh R."
   ],
   "dcterms:issued": "1986",
+  "dcterms:publisher": "Cambridge University Press",
   "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
   "bibo:volume": "99",
   "bibo:issue": "1",
   "bibo:pages": "107-109",
-  "bibo:doi": "10.1017/S0305004100063982"
+  "bibo:doi": "10.1017/S0305004100063982",
+  "dcterms:identifier": "https://doi.org/10.1017/S0305004100063982"
 }

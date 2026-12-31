@@ -31,17 +31,17 @@
     {
      "path": "folio/meqou-standard-model/eightfold-way",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-standard-model/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-standard-model/eightfold-way"
     },
     {
      "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-foundations/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-foundations/quantum-observable-universes"
     },
     {
      "path": "folio/meqou-foundations/quantum-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-foundations/quantum-universes"
+     "href": "https://github.com/litlfred/qou/tree/b693a4fb6dc38777951ddada2bb2fadc778b3b9a/folio/meqou-foundations/quantum-universes"
     }
    ]
   }
@@ -54,6 +54,6 @@
   ],
   "issued": "2007",
   "container": "Journal of Algebra",
-  "url": "https://arxiv.org/abs/math/0604279"
+  "url": "https://doi.org/10.1016/j.jalgebra.2007.02.007"
  }
 }

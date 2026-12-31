@@ -20,9 +20,11 @@
     "Dubois-Violette, Michel"
   ],
   "dcterms:issued": "2007",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Journal of Algebra",
   "bibo:volume": "317",
   "bibo:issue": "1",
   "bibo:pages": "198-225",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0604279"
+  "bibo:doi": "10.1016/j.jalgebra.2007.02.007",
+  "dcterms:identifier": "https://doi.org/10.1016/j.jalgebra.2007.02.007"
 }

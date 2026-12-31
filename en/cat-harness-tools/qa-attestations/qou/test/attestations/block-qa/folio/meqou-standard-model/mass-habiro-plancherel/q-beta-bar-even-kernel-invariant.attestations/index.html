@@ -938,6 +938,22 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;The block&#39;s central symbol changes arity mid-paragraph and one of its arguments is never introduced: R is defined as the one-argument &#39;R(u) := prod_k(1 + c_k u^k)&#39;, but the closing recipe says &#39;We compute R(q^{-1}, xi^{-1}) and subtract&#39;. xi appears nowhere else in the .md; it is introduced only in the .ts title (&#39;the kernel R(q, xi)&#39;). A reader of the block alone cannot evaluate the procedure the block prescribes.&quot;,
       &quot;notes&quot;: &quot;PROPOSED (not applied - introducing xi is a mathematical addition, not a rewording): state the kernel&#39;s arguments once at first use, e.g. &#39;the kernel R(q, xi), whose ladder specialisation is R(u) = prod_k(1 + c_k u^k)&#39;, and say what xi ranges over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;84526bddb2f8&quot;,
+        &quot;ts&quot;: &quot;06ea668f8af8&quot;,
+        &quot;lean&quot;: &quot;79170b4c4c4c&quot;,
+        &quot;lean_statement&quot;: &quot;b68b3607f4c0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;eefb735db0fb44b824a5a51dcbee46f7acb8b099&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: restated with consistent single-argument notation R(u) and H(q); undefined two-argument R(q^{-1}, xi^{-1}) arity jump eliminated.&quot;
     }
   ]
 }</pre></dd>

@@ -21,5 +21,6 @@
   ],
   "dcterms:issued": "1974",
   "dcterms:publisher": "Princeton University Press",
-  "bibo:doi": "10.1515/9781400881420"
+  "bibo:doi": "10.1515/9781400881420",
+  "dcterms:identifier": "https://doi.org/10.1515/9781400881420"
 }

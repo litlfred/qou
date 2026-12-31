@@ -23,8 +23,11 @@
     "Zagier, Don"
   ],
   "dcterms:issued": "2009",
+  "dcterms:publisher": "International Press of Boston",
   "dcterms:isPartOf": "Communications in Number Theory and Physics",
   "bibo:volume": "3",
+  "bibo:issue": "2",
   "bibo:pages": "363-443",
-  "dcterms:identifier": "https://arxiv.org/abs/0903.2472"
+  "bibo:doi": "10.4310/CNTP.2009.v3.n2.a4",
+  "dcterms:identifier": "https://doi.org/10.4310/CNTP.2009.v3.n2.a4"
 }

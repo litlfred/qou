@@ -1241,6 +1241,20 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;\&quot;For **any** braid word beta of even length in H_3(q), the eigenvalues of rho_{(2,1)}(beta) lie on the unit circle\&quot; is false, with a two-letter counterexample. Take beta = sigma_1^2, which has even length. On V_{(2,1)} the generator has eigenvalues q and -q^-1, so sigma_1^2 has eigenvalues q^2 and q^-2: at the proton pin those are 1.232052454 and 0.811653754, of modulus 1.232 and 0.812, and the trace is 2.043706209, which exceeds 2. I confirmed this against explicit 2-dimensional H_3(q) matrices satisfying both the braid and Hecke relations. The determinant argument is sound - det = (-1)^n = 1 for even n - but determinant 1 alone gives lambda_1 lambda_2 = 1, which is satisfied by any reciprocal REAL pair; unit modulus needs &quot;,
       &quot;notes&quot;: &quot;tr| &lt;= 2 as an additional hypothesis, and sigma_1^2 is precisely where it fails. The second sentence, that beta_Bor has the degenerate eigenvalue -1, is also wrong - see the finding recorded on the proof block, where the corpus&#39;s own closed form gives +1.994.|Reported, not edited (the statement is false as written, and repairing it is a mathematical decision). Route: add the hypothesis that makes it true - e.g. restrict to words whose (2,1) trace satisfies |tr| &lt;= 2, or characterise the class (the Borromean-type words with balanced exponent sum) - since the Lean sibling QOU.BraidsAndKnots.UnitModulusEigenvalue already treats |tr| &lt;= 2 as an input it does not prove, and its docstring says so explicitly: \&quot;|lambda| = 1 is the narrative reading of lambda_1 lambda_2 = 1 with |tr| &lt;= 2, not a Lean hypothesis here\&quot;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f081f123696f&quot;,
+        &quot;ts&quot;: &quot;f3f5998aa59b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch20&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;notes&quot;: &quot;Cold re-review: completely corrected; &#39;For any braid word beta of even length ... lie on the unit circle&#39; was replaced by the exact |chi_{(2,1)}(beta)| &lt;= 2 criterion, the sigma_1^2 counterexample (chi = q^2 + q^{-2}), and the true Borromean trace rational function.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

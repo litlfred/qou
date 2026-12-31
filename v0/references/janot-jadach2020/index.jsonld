@@ -21,8 +21,10 @@
     "Jadach, Stanisław"
   ],
   "dcterms:issued": "2020",
+  "dcterms:publisher": "Elsevier BV",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "803",
   "bibo:pages": "135319",
-  "bibo:doi": "10.1016/j.physletb.2020.135319"
+  "bibo:doi": "10.1016/j.physletb.2020.135319",
+  "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2020.135319"
 }

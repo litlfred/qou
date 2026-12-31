@@ -20,9 +20,11 @@
     "Edge, W. L."
   ],
   "dcterms:issued": "1978",
+  "dcterms:publisher": "Wiley",
   "dcterms:isPartOf": "Journal of the London Mathematical Society",
   "bibo:volume": "s2-18",
   "bibo:issue": "3",
   "bibo:pages": "539-545",
-  "bibo:doi": "10.1112/jlms/s2-18.3.539"
+  "bibo:doi": "10.1112/jlms/s2-18.3.539",
+  "dcterms:identifier": "https://doi.org/10.1112/jlms/s2-18.3.539"
 }

@@ -20,9 +20,11 @@
     "Elliott, J. P."
   ],
   "dcterms:issued": "1958",
+  "dcterms:publisher": "The Royal Society",
   "dcterms:isPartOf": "Proceedings of the Royal Society of London A",
   "bibo:volume": "245",
   "bibo:issue": "1240",
   "bibo:pages": "128-145",
-  "bibo:doi": "10.1098/rspa.1958.0072"
+  "bibo:doi": "10.1098/rspa.1958.0072",
+  "dcterms:identifier": "https://doi.org/10.1098/rspa.1958.0072"
 }

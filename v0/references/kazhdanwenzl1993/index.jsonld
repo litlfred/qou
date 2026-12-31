@@ -21,7 +21,10 @@
     "Wenzl, Hans"
   ],
   "dcterms:issued": "1993",
+  "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Advances in Soviet Mathematics",
   "bibo:volume": "16",
-  "bibo:pages": "111-136"
+  "bibo:pages": "111-136",
+  "bibo:doi": "10.1090/advsov/016.2/03",
+  "dcterms:identifier": "https://doi.org/10.1090/advsov/016.2/03"
 }

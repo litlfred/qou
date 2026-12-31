@@ -674,6 +674,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Full-context read of rem:confinement-misdp (one display + three sentences). Checked the implementation claim against the tree: the only MISDP / branch-and-cut code in the repo is computations/_deprecated/misdp_cross_channel.py and computations/_deprecated/multi_level_sdp.py, both deprecated, and the block carries no computation field - so &#39;We solve this ... via continuous SDP relaxation combined with branch-and-cut&#39; describes a capability with no live producer. Reported.&quot;,
       &quot;notes&quot;: &quot;Block-final &#39;This strictly matches the confinement framework at every level of the hierarchy.&#39; - &#39;strictly&#39; plus &#39;at every level&#39; is a maximum-strength claim, and nothing in this four-sentence block (or in any live producer) supports it. NOT applied: it is an assertion, not a construction, so removing it changes the claim. Proposed: state which levels were checked and by what, or drop the sentence.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;14984ecb3774&quot;,
+        &quot;ts&quot;: &quot;f5eb0998ef9f&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bbbece046dc05888f210b4aa652fb7522276ad9b&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review: confinement-misdp.md:10 still asserts &#39;Solve this Mixed-Integer Semidefinite Program (MISDP) via continuous SDP relaxation combined with branch-and-cut. This strictly matches the confinement framework at every level of the hierarchy.&#39; with no live producer or witness.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

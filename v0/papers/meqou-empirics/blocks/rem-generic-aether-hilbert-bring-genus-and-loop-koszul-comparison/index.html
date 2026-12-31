@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-generic-aether-hilbert-bring-genus-and-loop-koszul-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison",
+  "kind": "remark",
+  "title": "Complete-intersection genus scan, loop-Koszul Jacobi $\\vartheta_3$ convergence, and level-$5$ $A_4 / A_4^*$ modular benchmarks at 85 dps",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul",
+  "cites": [
+    "references/codata2022",
+    "references/bring1786",
+    "references/edge1978",
+    "references/polishchuk-positselski2005"
+  ],
+  "tags": [
+    "koszul-duality",
+    "hilbert-series",
+    "brings-surface",
+    "jacobi-triple-product",
+    "a4-star-lattice",
+    "empirical-comparison"
+  ],
+  "text": "generic-aether-hilbert-bring-genus-and-loop-koszul-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-generic-aether-hilbert-bring-genus-and-loop-koszul-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-generic-aether-hilbert-bring-genus-and-loop-koszul-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison">en/meqou-empirics/#rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 1.118</span> <strong>Complete-intersection genus scan, loop-Koszul Jacobi <code class="language-math math-inline">\vartheta_3</code> convergence, and level-<code class="language-math math-inline">5</code> <code class="language-math math-inline">A_4 / A_4^*</code> modular benchmarks at 85 dps.</strong> Evaluating the algebraic invariants of <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:generic-aether-hilbert-bring-genus-and-loop-koszul">the generic <code class="language-math math-inline">(r_V, r_W)</code> Hilbert--Poincaré and loop-Koszul theorem</a> over <code class="language-math math-inline">\mathbb{R}</code> at the <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:categorical-proton">proton</a>-calibrated <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> (<code class="language-math math-inline">p_0 = q_0^{-1} \approx 0.900918283956</code>) <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> separates the finite-prefix <a class="refterm" href="../../../../../en/meqou-empirics/#term-polynomial">polynomial</a> identities from their analytic loop and modular continuations <span class="cite" data-keys="bring1786 edge1978 polishchuk-positselski2005">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bring1786/">Bring 1786</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/edge1978/">Edge 1978</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/polishchuk-positselski2005/">Polishchuk and Positselski 2005</a>]</span>:</p>
+<ol>
+<li><em>Symmetric complete-intersection curve scan (<code class="language-math math-inline">m = 1, \dots, 6</code>) and Bring section dimensions.</em> Across <code class="language-math math-inline">N = m + 2</code> fundamental strands (<code class="language-math math-inline">r_V = 2</code> electroweak and <code class="language-math math-inline">r_W = 3</code> colour strands at <code class="language-math math-inline">N = 5</code>), the symmetric complete-intersection curve <code class="language-math math-inline">C_m = \{e_1 = \dots = e_m = 0\} \subset \mathbb{P}^{m+1}</code> has degree <code class="language-math math-inline">m!</code> and cleared genus <code class="language-math math-inline">G_{\mathrm{CI}}(m) = 4 g(C_m) = 4 + m!(m(m - 1) - 4)</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="right">Equations <code class="language-math math-inline">m</code></th>
+<th align="right">Strands <code class="language-math math-inline">N = m + 2</code></th>
+<th align="left">Ambient space</th>
+<th align="right">Degree <code class="language-math math-inline">m!</code></th>
+<th align="right">Cleared genus <code class="language-math math-inline">4 g(C_m)</code></th>
+<th align="right">Genus <code class="language-math math-inline">g(C_m)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code class="language-math math-inline">1</code></td>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="left"><code class="language-math math-inline">\mathbb{P}^2</code></td>
+<td align="right"><code class="language-math math-inline">1</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">2</code></td>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="left"><code class="language-math math-inline">\mathbb{P}^3</code></td>
+<td align="right"><code class="language-math math-inline">2</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">3</code></td>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="left"><code class="language-math math-inline">\mathbb{P}^4</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">16</code></td>
+<td align="right"><code class="language-math math-inline">4</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="left"><code class="language-math math-inline">\mathbb{P}^5</code></td>
+<td align="right"><code class="language-math math-inline">24</code></td>
+<td align="right"><code class="language-math math-inline">196</code></td>
+<td align="right"><code class="language-math math-inline">49</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="right"><code class="language-math math-inline">7</code></td>
+<td align="left"><code class="language-math math-inline">\mathbb{P}^6</code></td>
+<td align="right"><code class="language-math math-inline">120</code></td>
+<td align="right"><code class="language-math math-inline">1924</code></td>
+<td align="right"><code class="language-math math-inline">481</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+<td align="left"><code class="language-math math-inline">\mathbb{P}^7</code></td>
+<td align="right"><code class="language-math math-inline">720</code></td>
+<td align="right"><code class="language-math math-inline">18{,}724</code></td>
+<td align="right"><code class="language-math math-inline">4681</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only <code class="language-math math-inline">m = 3</code> (<code class="language-math math-inline">N = 5</code>, <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:brings-surface">Bring's surface</a> <code class="language-math math-inline">\Sigma_4</code>, <a href="../../../../../en/meqou-foundations/index.html#def:brings-surface">Bring's surface</a>) achieves <code class="language-math math-inline">g = 4</code>, and it is simultaneously the minimal positive-genus curve in the symmetric tower. Its graded Hilbert quotient <code class="language-math math-inline">H_{\mathrm{Bring}}(t) = H_{H_3}(t) / (1 - t)^2</code> pairs the three-strand <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-annexes:hecke-algebra">Hecke</a> numerator <code class="language-math math-inline">H_{H_3}(t) = 1 + 2t + 2t^2 + t^3</code> against the two-strand linear denominator <code class="language-math math-inline">(1 - t)^2</code>, locking <code class="language-math math-inline">h^0(\mathcal{O}_B(k)) = 1, 4, 9, 15, 21, 27, 33, 39, 45, 51, 57</code> across <code class="language-math math-inline">k = 0, \dots, 10</code> (<code class="language-math math-inline">6k - 3 = 6k + 1 - g</code> for every <code class="language-math math-inline">k \ge 2</code>).</p>
+<ol start="2">
+<li>
+<p><em>Infinite loop-Koszul super-product convergence to Jacobi <code class="language-math math-inline">\vartheta_3</code> at <code class="language-math math-inline">p_0 = q_0^{-1}</code>.</em> While Bring's rational Hilbert dimensions <code class="language-math math-inline">6k - 3</code> have vanishing second difference <code class="language-math math-inline">\Delta^2 = 0</code>, the quadratic theta exponents <code class="language-math math-inline">m^2</code> carry constant second difference <code class="language-math math-inline">\Delta^2 = 2</code> and arise only upon passing to the infinite loop product <code class="language-math math-inline">\lim_{L \to \infty} \mathcal{L}_L(u, z, z^{-1})</code>. Cross-certifying <code class="language-math math-inline">400</code>-bit ball arithmetic against <code class="language-math math-inline">120</code>-digit arbitrary-precision evaluation (maximum cross-engine relative discrepancy <code class="language-math math-inline">2.53 \times 10^{-117}</code>) confirms that at <code class="language-math math-inline">u = p_0^{1/2}</code> (<code class="language-math math-inline">|p_0| &#x3C; 1</code>), the infinite loop super-Koszul product converges to <code class="language-math math-inline">\vartheta_3(1; p_0) \approx 5.4871650172233</code> within <code class="language-math math-inline">4.13 \times 10^{-119}</code> and to <code class="language-math math-inline">\mathrm{Re}\,\vartheta_3(e^{i\pi/6}; p_0) \approx 0.39649476587733</code> within <code class="language-math math-inline">3.30 \times 10^{-119}</code>.</p>
+</li>
+<li>
+<p><em>Bring Jacobian <code class="language-math math-inline">5</code>-isogeny periods and level-<code class="language-math math-inline">5</code> <code class="language-math math-inline">\Gamma_0(5)</code> <code class="language-math math-inline">A_4 / A_4^*</code> heat-kernel sums.</em> On the Jacobian decomposition <code class="language-math math-inline">E_{5\tau_0}^3 \times E_{\tau_0}</code> of <code class="language-math math-inline">\Sigma_4</code>, the period ordinates <code class="language-math math-inline">\mathrm{Im}\,\tau_5 \approx 0.93338231231405</code> and <code class="language-math math-inline">\mathrm{Im}\,\tau_1 \approx 1.3392154356354</code> satisfy the <code class="language-math math-inline">5</code>-isogeny ratio and Eisenstein cubic <code class="language-math math-inline">t^3 + 5t - 10 = 0</code> (discriminant <code class="language-math math-inline">-3200 = -2 \cdot 40^2</code>) at <code class="language-math math-inline">t \approx 1.4233183447531</code> to <code class="language-math math-inline">1.63 \times 10^{-120}</code>, while the <code class="language-math math-inline">16</code>-term Hadamard theta factorization holds at modulus <code class="language-math math-inline">2.9833364368282</code> to <code class="language-math math-inline">1.45 \times 10^{-121}</code>. On the <code class="language-math math-inline">A_4</code> and <code class="language-math math-inline">A_4^*</code> lattices, shell multiplicities for <code class="language-math math-inline">n = 0, \dots, 10</code> (<code class="language-math math-inline">1, 20, 30, 60, 60, 120, 40, 180, 150, 140, 130</code> on <code class="language-math math-inline">A_4</code> versus <code class="language-math math-inline">1, 0, 10, 20, 0, 20, 0, 60, 50, 0, 30</code> on the <code class="language-math math-inline">5</code>-rescaled dual series <code class="language-math math-inline">\Theta_{A_4^*}(5\tau)</code>) match the level-<code class="language-math math-inline">5</code> Dedekind <code class="language-math math-inline">\eta</code>-quotient decomposition <code class="language-math math-inline">\Theta_{A_4}(\tau) = e_A(\tau) + 25 e_B(\tau)</code> and <code class="language-math math-inline">\Theta_{A_4^*}(5\tau) = e_A(\tau) + 5 e_B(\tau)</code> to <code class="language-math math-inline">9.30 \times 10^{-121}</code>, evaluating at the Fricke self-dual point <code class="language-math math-inline">\tau = i/\sqrt{5}</code> to <code class="language-math math-inline">\Theta_{A_4}(i/\sqrt{5}) \approx 2.3269265527095</code> and <code class="language-math math-inline">\Theta_{A_4^*}(5 i/\sqrt{5}) = \Theta_{A_4}(i/\sqrt{5})/\sqrt{5} \approx 1.0406331901016</code> (residual <code class="language-math math-inline">1.16 \times 10^{-120}</code>).</p>
+</li>
+</ol>
+<p>Analytic infinite-product convergence for <code class="language-math math-inline">|u| &#x3C; 1</code>, upper-half-plane <code class="language-math math-inline">\Gamma_0(5)</code> modular transformation laws, and the genus-<code class="language-math math-inline">4</code> Riemann theta Hadamard identity remain analytic continuum properties distinct from the finite-prefix <a class="refterm" href="../../../../../en/meqou-empirics/#term-ring">ring</a> identities of <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:generic-aether-hilbert-bring-genus-and-loop-koszul">the theorem</a>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/generic-aether-hilbert-bring-genus-and-loop-koszul-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/generic-aether-hilbert-bring-genus-and-loop-koszul-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Complete-intersection genus scan, loop-Koszul Jacobi $\vartheta_3$ convergence, and level-$5$ $A_4 / A_4^*$ modular benchmarks at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-foundations/blocks/def-brings-surface</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-generic-aether-hilbert-bring-genus-and-loop-koszul</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/bring1786</li><li>references/edge1978</li><li>references/polishchuk-positselski2005</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>hilbert-series</li><li>brings-surface</li><li>jacobi-triple-product</li><li>a4-star-lattice</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>generic-aether-hilbert-bring-genus-and-loop-koszul-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

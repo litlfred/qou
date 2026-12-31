@@ -20,9 +20,11 @@
     "Borel, Armand"
   ],
   "dcterms:issued": "1974",
+  "dcterms:publisher": "Société Mathématique de France",
   "dcterms:isPartOf": "Annales scientifiques de l'École Normale Supérieure",
   "bibo:volume": "7",
   "bibo:issue": "2",
   "bibo:pages": "235-272",
-  "bibo:doi": "10.24033/asens.1269"
+  "bibo:doi": "10.24033/asens.1269",
+  "dcterms:identifier": "https://doi.org/10.24033/asens.1269"
 }

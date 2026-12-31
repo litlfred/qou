@@ -20,6 +20,7 @@
     "Yekutieli, Amnon"
   ],
   "dcterms:issued": "2015",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Advances in Mathematics",
   "bibo:volume": "268",
   "bibo:pages": "241-305",

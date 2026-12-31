@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:su3-goldstone-cloud-and-unit-tetrahedron-weight</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:su3-goldstone-cloud-and-unit-tetrahedron-weight",
+  "kind": "proof",
+  "title": "Pion-weight linear elimination, cleared rational-propagator square factorization, recoil threshold cancellation, and cyclic-generator homomorphism uniqueness",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight"
+  ],
+  "leanRef": "qou:QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.su3_goldstone_cloud_and_f31_unit_weight_package",
+  "leanVerified": true,
+  "text": "su3-goldstone-cloud-and-unit-tetrahedron-weight-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-su3-goldstone-cloud-and-unit-tetrahedron-weight/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:su3-goldstone-cloud-and-unit-tetrahedron-weight</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-su3-goldstone-cloud-and-unit-tetrahedron-weight</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:su3-goldstone-cloud-and-unit-tetrahedron-weight">en/meqou-standard-model/#prf:su3-goldstone-cloud-and-unit-tetrahedron-weight</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified):</span> <strong>Pion-weight linear elimination, cleared rational-propagator square factorization, recoil threshold cancellation, and cyclic-generator homomorphism uniqueness.</strong> The four assertions combine <a class="refterm" href="../../../../../en/meqou-standard-model/#term-polynomial">polynomial</a> elimination over a <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a>, square positivity over a strict linearly ordered commutative <a class="refterm" href="../../../../../en/meqou-standard-model/#term-ring">ring</a>, and generator uniqueness on the cyclic <a class="refterm" href="../../../../../en/meqou-standard-model/#term-abelian-group">abelian group</a> <code class="language-math math-inline">\mathbb{Z}</code>: eliminating <code class="language-math math-inline">24 e_\pi</code> between <code class="language-math math-inline">(\delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}})</code> and <code class="language-math math-inline">6 D_{\mathrm{GMO}}(\delta^{\mathrm{st}})</code> leaves a non-negative combination of <code class="language-math math-inline">e_K - e_\eta</code> and <code class="language-math math-inline">e_\eta</code>, clearing denominators in the discrete single-shell propagator factors the meson Gell-Mann--Okubo numerator into <code class="language-math math-inline">-3(x_\eta - x_\pi)^2</code>, separating <code class="language-math math-inline">8 \to 10</code> from <code class="language-math math-inline">10 \to 8</code> intermediate states replaces <code class="language-math math-inline">24 e_\pi</code> by <code class="language-math math-inline">32 e_{+,\pi} - 8 e_{-,\pi}</code> which vanishes at <code class="language-math math-inline">e_{-,\pi} = 4 e_{+,\pi}</code>, and <code class="language-math math-inline">\mathbb{Z}</code>-linearity fixes any additive <a class="refterm" href="../../../../../en/meqou-standard-model/#term-group">group</a> <a class="refterm" href="../../../../../en/meqou-standard-model/#term-group-homomorphism">homomorphism</a> <code class="language-math math-inline">\varphi : \mathbb{Z} \to R</code> from <code class="language-math math-inline">\varphi(1) = m_e</code>.</p>
+<p>For Item 1, substituting the eight static <code class="language-math math-inline">56</code>-plet cloud shifts into <code class="language-math math-inline">D_{\mathrm{GMO}}</code>, <code class="language-math math-inline">C_{\mathrm{dec},1}</code>, <code class="language-math math-inline">C_{\mathrm{dec},2}</code>, <code class="language-math math-inline">D_{\mathrm{DGG}}</code>, and <code class="language-math math-inline">D_{\mathrm{LFR}}</code> gives <code class="language-math math-inline">D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) = 2(-66 e_\pi - 68 e_K - 18 e_\eta) - (-128 e_\pi - 152 e_K - 24 e_\eta) = -4 e_\pi + 16 e_K - 12 e_\eta = 4 \Delta_M(e_\pi, e_K, e_\eta)</code>, <code class="language-math math-inline">C_{\mathrm{dec},1}(\delta^{\mathrm{st}}) = C_{\mathrm{dec},2}(\delta^{\mathrm{st}}) = -2 e_\pi + 8 e_K - 6 e_\eta = 2 \Delta_M(e_\pi, e_K, e_\eta)</code>, <code class="language-math math-inline">D_{\mathrm{DGG}}(\delta^{\mathrm{st}}) = 2(12 e_K + 8 e_\eta) + 3(16 e_\pi - 8 e_K - 8 e_\eta) - 2(24 e_\pi - 4 e_\eta) = 0</code>, <code class="language-math math-inline">D_{\mathrm{LFR}}(\delta^{\mathrm{st}}) = 4 \Delta_M(e_\pi, e_K, e_\eta) - 4 \Delta_M(e_\pi, e_K, e_\eta) = 0</code>, and <code class="language-math math-inline">\delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}} = 24 e_\pi - 4 e_\eta</code>. Adding <code class="language-math math-inline">6 D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) = -24 e_\pi + 96 e_K - 72 e_\eta</code> cancels <code class="language-math math-inline">24 e_\pi</code> identically, giving <code class="language-math math-inline">(\delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}}) + 6 D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) = 96(e_K - e_\eta) + 20 e_\eta</code>. When <code class="language-math math-inline">0 \le e_\eta \le e_K</code>, both <code class="language-math math-inline">e_K - e_\eta \ge 0</code> and <code class="language-math math-inline">e_\eta \ge 0</code>, so this sum is <code class="language-math math-inline">\ge 0</code>; if in addition <code class="language-math math-inline">g_{\mathrm{bare}} + D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) &#x3C; 0</code>, then <code class="language-math math-inline">-6 D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) > 6 g_{\mathrm{bare}}</code>, whence <code class="language-math math-inline">\delta_\Delta^{\mathrm{st}} - \delta_N^{\mathrm{st}} \ge -6 D_{\mathrm{GMO}}(\delta^{\mathrm{st}}) > 6 g_{\mathrm{bare}}</code>.</p>
+<p>For Item 2, setting <code class="language-math math-inline">a := s_L + x_\pi</code> and <code class="language-math math-inline">b := s_L + x_\eta</code> gives <code class="language-math math-inline">a + 3 b = 4 s_L + 3 x_\eta + x_\pi</code>, and expanding <code class="language-math math-inline">16 a b - (3 a + b)(a + 3 b) = 16 a b - (3 a^2 + 10 a b + 3 b^2) = -3(b - a)^2 = -3(x_\eta - x_\pi)^2</code>. Because <code class="language-math math-inline">x_\pi \neq x_\eta</code> implies <code class="language-math math-inline">(x_\eta - x_\pi)^2 > 0</code> in a strict linearly ordered commutative ring, <code class="language-math math-inline">-3(x_\eta - x_\pi)^2 &#x3C; 0</code>.</p>
+<p>For Item 3, direct linear expansion of <code class="language-math math-inline">\delta_N^{(3)}, \dots, \delta_{\Xi^*}^{(3)}</code> yields <code class="language-math math-inline">D_{\mathrm{GMO}}(\delta_N^{(3)}, \delta_\Lambda^{(3)}, \delta_\Sigma^{(3)}, \delta_\Xi^{(3)}) = 4(\Delta_M(e_0) + 2 \Delta_M(e_+))</code>, <code class="language-math math-inline">C_{\mathrm{dec},1}(\delta_\Delta^{(3)}, \delta_{\Sigma^*}^{(3)}, \delta_{\Xi^*}^{(3)}) = 2(5 \Delta_M(e_0) - 2 \Delta_M(e_-))</code>, <code class="language-math math-inline">\delta_\Delta^{(3)}(e_0, e_-) - \delta_N^{(3)}(e_0, e_+) = 3((32 e_{+,\pi} - 8 e_{-,\pi}) + 8(e_{+,K} - e_{-,K}) - 4 e_{0,\eta})</code>, and <code class="language-math math-inline">\delta_N^{(3)}(e_0, e_0) = 3 \delta_N^{\mathrm{st}}(e_0)</code>, <code class="language-math math-inline">\delta_\Delta^{(3)}(e_0, e_0) = 3 \delta_\Delta^{\mathrm{st}}(e_0)</code>. Under <code class="language-math math-inline">\Delta_M(e_0) &#x3C; 0</code> and <code class="language-math math-inline">\Delta_M(e_+) &#x3C; 0</code>, one has <code class="language-math math-inline">4(\Delta_M(e_0) + 2 \Delta_M(e_+)) &#x3C; 0</code>, while <code class="language-math math-inline">e_{-,\pi} = 4 e_{+,\pi}</code>, <code class="language-math math-inline">e_{+,K} \le e_{-,K}</code>, and <code class="language-math math-inline">0 \le e_{0,\eta}</code> force <code class="language-math math-inline">32 e_{+,\pi} - 8 e_{-,\pi} = 0</code>, <code class="language-math math-inline">8(e_{+,K} - e_{-,K}) \le 0</code>, and <code class="language-math math-inline">-4 e_{0,\eta} \le 0</code>, hence <code class="language-math math-inline">\delta_\Delta^{(3)}(e_0, e_-) - \delta_N^{(3)}(e_0, e_+) \le 0</code>.</p>
+<p>For Item 4, for every <code class="language-math math-inline">n \in \mathbb{Z}</code>, <code class="language-math math-inline">\mathbb{Z}</code>-linearity of <code class="language-math math-inline">\varphi : \mathbb{Z} \to R</code> gives <code class="language-math math-inline">\varphi(n) = \varphi(n \cdot 1) = n \cdot \varphi(1) = n \cdot m_e = \mathrm{Aug}_{m_e}(n)</code>. Specializing to <code class="language-math math-inline">n = 12</code> yields <code class="language-math math-inline">\varphi(12) = 12 m_e</code> and <code class="language-math math-inline">m_p + 12 m_e = 2 F_{\mathrm{Bor}} m_\mu</code>; multiplying by <code class="language-math math-inline">\hbar_q^2</code> and substituting <code class="language-math math-inline">\hbar_q^2 m_\mu = \mathrm{Vol}_{v_3}(2)\,m_e = 2 v_3 m_e</code> gives <code class="language-math math-inline">\hbar_q^2(m_p + 12 m_e) = 4 F_{\mathrm{Bor}} v_3 m_e = m_e F_{\mathrm{Bor}}\,\mathrm{Vol}_{v_3}(4)</code>, i.e., <code class="language-math math-inline">\hbar_q^2 m_p = m_e(F_{\mathrm{Bor}}\,\mathrm{Vol}_{v_3}(4) - 12 \hbar_q^2)</code>. Finally, <code class="language-math math-inline">(B_{\mathrm{bulk}} - 12 v_3) - (B_{\mathrm{bulk}} - 12) = 12(1 - v_3) &#x3C; 0</code> since <code class="language-math math-inline">1 &#x3C; v_3</code>, and <code class="language-math math-inline">(B_{\mathrm{bulk}} - 12 k) - (B_{\mathrm{bulk}} - 12) = 12(1 - k)</code>; since <code class="language-math math-inline">k \in \mathbb{Z}</code> with <code class="language-math math-inline">k \neq 1</code> satisfies either <code class="language-math math-inline">k \le 0</code> (giving <code class="language-math math-inline">1 - k \ge 1</code>) or <code class="language-math math-inline">k \ge 2</code> (giving <code class="language-math math-inline">-(1 - k) \ge 1</code>), one has <code class="language-math math-inline">\lvert 12(1 - k)\rvert \ge 12</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/su3-goldstone-cloud-and-unit-tetrahedron-weight-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/su3-goldstone-cloud-and-unit-tetrahedron-weight-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:su3-goldstone-cloud-and-unit-tetrahedron-weight</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Pion-weight linear elimination, cleared rational-propagator square factorization, recoil threshold cancellation, and cyclic-generator homomorphism uniqueness</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/thm-su3-goldstone-cloud-and-unit-tetrahedron-weight</dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.su3_goldstone_cloud_and_f31_unit_weight_package</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>su3-goldstone-cloud-and-unit-tetrahedron-weight-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

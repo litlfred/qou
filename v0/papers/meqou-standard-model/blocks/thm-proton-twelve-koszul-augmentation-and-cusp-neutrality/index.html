@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:proton-twelve-koszul-augmentation-and-cusp-neutrality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:proton-twelve-koszul-augmentation-and-cusp-neutrality",
+  "kind": "theorem",
+  "title": "Cusp-neutral Koszul augmentation kernel, cross-syzygy rank uniqueness, and heavy-hadron diquark sum rules",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional",
+    "papers/meqou-standard-model/blocks/rem-proton-twelve-weight-zero-search",
+    "papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+    "papers/meqou-standard-model/blocks/rem-proton-muon-subtraction-offset-twelve-instance",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-proton-twelve-koszul-augmentation-and-cusp-neutrality"
+  ],
+  "cites": [
+    "references/weibel1994",
+    "references/polishchuk-positselski2005",
+    "references/futer-kalfagianni-purcell2010",
+    "references/gueritaud2006",
+    "references/kuperberg1996",
+    "references/derujula-georgi-glashow1975"
+  ],
+  "tags": [
+    "koszul-duality",
+    "proton-mass",
+    "muon-mass",
+    "cusp-neutrality",
+    "exact-sequence",
+    "heavy-baryons",
+    "diquarks"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge.proton_twelve_koszul_augmentation_and_cusp_neutrality_package",
+  "text": "proton-twelve-koszul-augmentation-and-cusp-neutrality.md",
+  "leanSource": "proton-twelve-koszul-augmentation-and-cusp-neutrality.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:proton-twelve-koszul-augmentation-and-cusp-neutrality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#thm:proton-twelve-koszul-augmentation-and-cusp-neutrality">en/meqou-standard-model/#thm:proton-twelve-koszul-augmentation-and-cusp-neutrality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 11.275</span> <strong>Cusp-neutral Koszul augmentation kernel, cross-syzygy rank uniqueness, and heavy-hadron diquark sum rules.</strong> <em>Projecting a bulk mass module onto the kernel of a split cusp-boundary short <a class="refterm" href="../../../../../en/meqou-standard-model/#term-exact-sequence">exact sequence</a> forces subtraction of the boundary image without introducing a double Koszul pole in the <a href="../../../../../en/meqou-standard-model/#prop:proton-identity-second-mass-functional">proton second mass functional</a> coupled to the <a href="../../../../../en/meqou-foundations/index.html#def:f-bor-borromean-observable">Borromean observable</a>, leaves colourless trivial-boundary sectors unshifted, and pairs with linear <a class="refterm" href="../../../../../en/meqou-standard-model/#term-hadron">hadron</a> diquark cancellations over arbitrary additive commutative <a class="refterm" href="../../../../../en/meqou-standard-model/#term-group">groups</a>, every <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a>, and every strict linearly ordered commutative <a class="refterm" href="../../../../../en/meqou-standard-model/#term-ring">ring</a>:</em></p>
+<ol>
+<li>
+<p>(<em>Split cusp-neutral projection, forced mass subtraction, trivial-boundary vanishing, and strict leakage excess.</em>) <em>Let <code class="language-math math-inline">B</code> and <code class="language-math math-inline">Z</code> be additive commutative groups, let <code class="language-math math-inline">E</code> be a commutative ring, and let the cusp-boundary augmentation homomorphism <code class="language-math math-inline">\varepsilon_0 : B \to_+ Z</code>, the splitting section <code class="language-math math-inline">\sigma : Z \to_+ B</code>, and the additive mass functional <code class="language-math math-inline">m : B \to_+ E</code> satisfy <code class="language-math math-inline">\varepsilon_0(\sigma(z)) = z</code> for all <code class="language-math math-inline">z \in Z</code> [@weibel1994]. For every bulk state <code class="language-math math-inline">b \in B</code>, write <code class="language-math math-inline">p_{\mathrm{phys}}(b) := b - \sigma(\varepsilon_0(b))</code>. Then:</em></p>
+<ul>
+<li><em><code class="language-math math-inline">p_{\mathrm{phys}}(b) \in \ker(\varepsilon_0)</code> and <code class="language-math math-inline">b = p_{\mathrm{phys}}(b) + \sigma(\varepsilon_0(b))</code>, and for every <code class="language-math math-inline">b_0 \in B</code> and <code class="language-math math-inline">z \in Z</code> with <code class="language-math math-inline">b_0 \in \ker(\varepsilon_0)</code> and <code class="language-math math-inline">b = b_0 + \sigma(z)</code>, one has <code class="language-math math-inline">z = \varepsilon_0(b)</code> and <code class="language-math math-inline">b_0 = p_{\mathrm{phys}}(b)</code>;</em></li>
+<li><em><code class="language-math math-inline">m(p_{\mathrm{phys}}(b)) + m(\sigma(\varepsilon_0(b))) = m(b)</code> and <code class="language-math math-inline">m(p_{\mathrm{phys}}(b)) = m(b) - m(\sigma(\varepsilon_0(b)))</code>;</em></li>
+<li><em>if <code class="language-math math-inline">z = 0</code> for every <code class="language-math math-inline">z \in Z</code>, then <code class="language-math math-inline">p_{\mathrm{phys}}(b) = b</code> and <code class="language-math math-inline">m(p_{\mathrm{phys}}(b)) = m(b)</code>.</em></li>
+</ul>
+<p><em>Moreover, if <code class="language-math math-inline">E</code> is a strict linearly ordered commutative ring and <code class="language-math math-inline">b_0 \in B</code>, <code class="language-math math-inline">z \in Z</code> satisfy <code class="language-math math-inline">0 &#x3C; m(\sigma(z))</code>, then <code class="language-math math-inline">m(b_0) &#x3C; m(b_0 + \sigma(z))</code>.</em></p>
+</li>
+<li>
+<p>(<em>Coupled Koszul mapping-cone divisibility, remainder-pole obstruction, and conserved-sum tetrahedron equivalence.</em>) <em>Let <code class="language-math math-inline">M</code> be an additive commutative group, let <code class="language-math math-inline">E</code> be a commutative ring, let the degree-shift endomorphism <code class="language-math math-inline">s : M \to_+ M</code>, the additive mass functional <code class="language-math math-inline">m : M \to_+ E</code>, and the letter weight and unit scale <code class="language-math math-inline">p, m_e \in E</code> satisfy <code class="language-math math-inline">m(s(y)) = p\,m(y)</code> for all <code class="language-math math-inline">y \in M</code>, and write <code class="language-math math-inline">K_V(x) := x - 2 \cdot s(x) + s(s(x))</code> for the two-letter Koszul Euler combination [@polishchuk-positselski2005]. For any bulk, baryon, cross-syzygy, unit-vacuum, and bare-residue classes <code class="language-math math-inline">B, P, Z_{VW}, R_e, R_{\mathrm{bar}} \in M</code> and integer multiplicity <code class="language-math math-inline">N_{VW} \in \mathbb{Z}</code> satisfying <code class="language-math math-inline">K_V(B) = K_V(P) + K_V(Z_{VW})</code>, <code class="language-math math-inline">m(K_V(B)) = m(R_{\mathrm{bar}})</code>, <code class="language-math math-inline">Z_{VW} = N_{VW} \cdot R_e</code>, and <code class="language-math math-inline">m(R_e) = m_e</code>,</em></p>
+<pre><code class="language-math math-display">  m\bigl(K_V(Z_{VW})\bigr) \;=\; N_{VW}(1 - p)^2 m_e,
+  \qquad
+  (1 - p)^2 m(P) + N_{VW}(1 - p)^2 m_e \;=\; m(R_{\mathrm{bar}}),
+  \qquad
+  (1 - p)^2\bigl(m(P) + N_{VW} m_e\bigr) \;=\; m(R_{\mathrm{bar}}).</code></pre>
+<p><em>Furthermore, over any commutative ring <code class="language-math math-inline">R</code>, let the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-lepton">lepton</a> Koszul factor <code class="language-math math-inline">P_V \in R</code>, the baryon mass and bare residue <code class="language-math math-inline">m_B, m_{R,B} \in R</code>, the cross-syzygy factor, quotient, and remainder <code class="language-math math-inline">C_{VW}, N_0, R_{\mathrm{rem}} \in R</code>, the unit, <a href="../../../../../en/meqou-standard-model/#prop:proton-muon-stokes-ahat-and-factor-two">proton</a>, and <a class="refterm" href="../../../../../en/meqou-standard-model/#term-muon">muon</a> scales <code class="language-math math-inline">m_e, m_p, m_\mu \in R</code>, the step parameter <code class="language-math math-inline">\hbar \in R</code>, the figure-eight and regular-tetrahedron volumes <code class="language-math math-inline">v_{4_1}, v_3 \in R</code> [@gueritaud2006; @futer-kalfagianni-purcell2010], and the Borromean factor <code class="language-math math-inline">F_{\mathrm{Bor}} \in R</code> satisfy <code class="language-math math-inline">P_V m_B + C_{VW} m_e = m_{R,B}</code>, <code class="language-math math-inline">C_{VW} = N_0 P_V + R_{\mathrm{rem}}</code>, <code class="language-math math-inline">\hbar^2 m_\mu = v_{4_1} m_e</code>, <code class="language-math math-inline">v_{4_1} = 2 v_3</code>, and <code class="language-math math-inline">\hbar^2 m_p = 2 v_{4_1} F_{\mathrm{Bor}} m_e - 12 \hbar^2 m_e</code>. Then <code class="language-math math-inline">P_V(m_B + N_0 m_e) = m_{R,B} - R_{\mathrm{rem}} m_e</code> with <code class="language-math math-inline">P_V(m_B + N_0 m_e) = m_{R,B} \iff R_{\mathrm{rem}} m_e = 0</code>, and</em></p>
+<pre><code class="language-math math-display">  \hbar^2(m_p + 12 m_e) \;=\; \hbar^2(2 F_{\mathrm{Bor}} m_\mu),
+  \qquad
+  \hbar^2(m_p + 12 m_e) \;=\; 2(v_{4_1} F_{\mathrm{Bor}} m_e),
+  \qquad
+  3 \hbar^2(m_p + 12 m_e) \;=\; 12 v_3 F_{\mathrm{Bor}} m_e.</code></pre>
+</li>
+<li>
+<p>(<em>Degree-zero Hilbert concentration equivalence and cross-syzygy colour-rank uniqueness.</em>) <em>Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, let <code class="language-math math-inline">d \in \mathbb{N}</code>, let the graded boundary ranks <code class="language-math math-inline">c(0), \dots, c(d) \in R</code> satisfy <code class="language-math math-inline">0 \le c(i)</code> for all <code class="language-math math-inline">0 \le i \le d</code>, and let the positive letter weight <code class="language-math math-inline">p \in R</code>, positive weak-strand rank <code class="language-math math-inline">r_V \in R</code>, and colour-strand rank <code class="language-math math-inline">r_W \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; p</code> and <code class="language-math math-inline">0 &#x3C; r_V</code> [@kuperberg1996]. Then</em></p>
+<pre><code class="language-math math-display">  \sum_{i=0}^{d} c(i)\,p^i \;=\; c(0)
+  \;\Longleftrightarrow\;
+  \bigl(\forall i \neq 0,\; c(i) = 0\bigr),</code></pre>
+<p><em>and comparing the doubled two-fold-cover mixed-relation count <code class="language-math math-inline">4 r_V r_W</code> with the doubled middle exterior cross-syzygy rank <code class="language-math math-inline">r_V r_W(r_W + 1)</code> gives <code class="language-math math-inline">r_V r_W(r_W + 1) - 4 r_V r_W = r_V r_W(r_W - 3)</code>,</em></p>
+<pre><code class="language-math math-display">  r_V r_W(r_W + 1) \;=\; 4 r_V r_W
+  \;\Longleftrightarrow\;
+  (r_W = 0 \;\lor\; r_W = 3),</code></pre>
+<p><em>with cusp-excess tetrahedron counts <code class="language-math math-inline">(1 - 1)\cdot 2 = 3 \cdot 0</code> and <code class="language-math math-inline">(4 - 1)\cdot 12 = 3 \cdot 12</code>.</em></p>
+</li>
+<li>
+<p>(<em>Heavy-hadron diquark hyperfine sum rule, flavor-splitting universality, and sextet second-difference curvature.</em>) <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">m_b, m_c \in R</code> be heavy-quark masses, let <code class="language-math math-inline">m_u, m_s \in R</code> be light constituent masses, let <code class="language-math math-inline">A_B \in R</code> be the baryon hyperfine coupling, and let <code class="language-math math-inline">x \in R</code> be the strange-to-light hyperfine ratio [@derujula-georgi-glashow1975]. Define the scalar and axial-vector diquark and light-baryon combinations <code class="language-math math-inline">m_{[ud]_0} := 2 m_u - 3 A_B</code>, <code class="language-math math-inline">m_{\{uu\}_1} := 2 m_u + A_B</code>, <code class="language-math math-inline">m_{[us]_0} := m_u + m_s - 3 A_B x</code>, <code class="language-math math-inline">m_{\{us\}_1} := m_u + m_s + A_B x</code>, <code class="language-math math-inline">m_{\{ss\}_1} := 2 m_s + A_B x^2</code>, <code class="language-math math-inline">m_N := 3 m_u - 3 A_B</code>, and <code class="language-math math-inline">m_\Delta := 3 m_u + 3 A_B</code>. Then <code class="language-math math-inline">3(m_{\{uu\}_1} - m_{[ud]_0}) = 2(m_\Delta - m_N)</code>, <code class="language-math math-inline">m_{\{uu\}_1} - m_{[ud]_0} = 4 A_B</code>,</em></p>
+<pre><code class="language-math math-display">  (m_b + m_{\{uu\}_1}) - (m_b + m_{[ud]_0}) \;=\; (m_c + m_{\{uu\}_1}) - (m_c + m_{[ud]_0}),
+  \qquad
+  (m_b + m_{[u{}s]_0}) - (m_b + m_{[ud]_0}) \;=\; (m_c + m_{[u{}s]_0}) - (m_c + m_{[ud]_0}),</code></pre>
+<pre><code class="language-math math-display">  (m_b + m_{\{ss\}_1}) - (m_b + m_{[ud]_0}) \;=\; (m_c + m_{\{ss\}_1}) - (m_c + m_{[ud]_0}),
+  \qquad
+  (m_b + m_{[ud]_0}) - (m_c + m_{[ud]_0}) \;=\; (m_b + m_u) - (m_c + m_u) \;=\; m_b - m_c,</code></pre>
+<p><em>and <code class="language-math math-inline">(m_{\{ss\}_1} - m_{\{us\}_1}) - (m_{\{us\}_1} - m_{\{uu\}_1}) = A_B(1 - x)^2</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/proton-twelve-koszul-augmentation-and-cusp-neutrality.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/proton-twelve-koszul-augmentation-and-cusp-neutrality.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:proton-twelve-koszul-augmentation-and-cusp-neutrality</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Cusp-neutral Koszul augmentation kernel, cross-syzygy rank uniqueness, and heavy-hadron diquark sum rules</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional</li><li>papers/meqou-standard-model/blocks/rem-proton-twelve-weight-zero-search</li><li>papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two</li><li>papers/meqou-standard-model/blocks/rem-proton-muon-subtraction-offset-twelve-instance</li><li>papers/meqou-foundations/blocks/def-f-bor-borromean-observable</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-proton-twelve-koszul-augmentation-and-cusp-neutrality</dd>
+<dt>cites</dt><dd><ul><li>references/weibel1994</li><li>references/polishchuk-positselski2005</li><li>references/futer-kalfagianni-purcell2010</li><li>references/gueritaud2006</li><li>references/kuperberg1996</li><li>references/derujula-georgi-glashow1975</li></ul></dd>
+<dt>tags</dt><dd><ul><li>koszul-duality</li><li>proton-mass</li><li>muon-mass</li><li>cusp-neutrality</li><li>exact-sequence</li><li>heavy-baryons</li><li>diquarks</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge.proton_twelve_koszul_augmentation_and_cusp_neutrality_package</dd>
+<dt>text</dt><dd>proton-twelve-koszul-augmentation-and-cusp-neutrality.md</dd>
+<dt>leanSource</dt><dd>proton-twelve-koszul-augmentation-and-cusp-neutrality.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

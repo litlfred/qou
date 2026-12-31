@@ -20,7 +20,10 @@
     "Kubert, Daniel S."
   ],
   "dcterms:issued": "1979",
+  "dcterms:publisher": "Société Mathématique de France",
   "dcterms:isPartOf": "Bulletin de la Société Mathématique de France",
   "bibo:volume": "107",
-  "bibo:pages": "179-202"
+  "bibo:pages": "179-202",
+  "bibo:doi": "10.24033/bsmf.1891",
+  "dcterms:identifier": "https://doi.org/10.24033/bsmf.1891"
 }

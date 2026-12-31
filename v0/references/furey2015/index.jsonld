@@ -20,8 +20,10 @@
     "Furey, Cohl"
   ],
   "dcterms:issued": "2015",
+  "dcterms:publisher": "Elsevier",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "742",
+  "bibo:pages": "195-199",
   "bibo:doi": "10.1016/j.physletb.2015.01.023",
   "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2015.01.023"
 }
