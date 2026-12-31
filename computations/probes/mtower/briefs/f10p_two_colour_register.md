@@ -123,3 +123,8 @@ Added step, conditional on the guessed bivariate recursion of word a (`f10p_diag
   with degrees up to (8,8) on the full table (3032 rows). A nullity-7 hit at degree 9 on the rows n ≤ 60 only is
   NOT accepted (nullity ≠ 1, partial rows). Word b: search not finished. Words c, d (odd W): the double Newton
   step is not set up for odd W; not done.
+- Word f, full table (3032 rows), box {0..3}², degree (9,9), 1600 unknowns (`f10p_bisearch_f_full99.out.txt`):
+  the solution space has dimension 7 at A = 3 and at A = 5; it is empty at (9,8) and (8,9). So recursions for
+  word f exist in that box with 1432 spare rows, but the registered rule asks for nullity 1, so no single
+  recursion is accepted. Open: a minimal generator (smaller shift set or sparse support) of that 7-dimensional
+  space.
