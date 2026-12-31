@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T15:47:35Z",
- "generatedBy": "preview-index.yml run 52993379588",
+ "generatedAt": "2026-12-31T15:50:46Z",
+ "generatedBy": "preview-index.yml run 52993380048",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,48 @@
  },
  "prs": [
   {
-   "number": 22220,
-   "title": "docs(vol0): consolidate Vol 0 Chapter Overview into 5-volume + 47-chapter guide",
+   "number": 22223,
+   "title": "Decision log: DR-1107 decided \u2014 N18 and N20 stay, narrowed",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "faf731a26b5988d55d68fa1cc8ded019063d18c8",
-   "branch": "antigravity/w13-vol0-volume-chapter-overview",
-   "updatedAt": "2026-12-31T15:46:56Z",
-   "createdAt": "2026-12-31T15:46:55Z",
+   "head": "3477bcaedef87835c692a50ef679505496cd3321",
+   "branch": "claude/dr-1107-n18-n20-decided-2026-12-31",
+   "updatedAt": "2026-12-31T15:50:09Z",
+   "createdAt": "2026-12-31T15:48:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22222,
+   "title": "Audit: paper statements that assume more than their Lean (triage for qou-qdwi)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e380fb148ea06819fb5e5ad11e5d6446ac07a5a2",
+   "branch": "claude/qdwi-hypothesis-alignment-triage-2026-12-31",
+   "updatedAt": "2026-12-31T15:48:13Z",
+   "createdAt": "2026-12-31T15:48:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
+   }
+  },
+  {
+   "number": 22221,
+   "title": "Filtration story: degree-2 symbol of every three-strand braid word, every length (Lean, qou-fst8)",
+   "stage": "draft",
+   "labels": [],
+   "head": "dd35cec65408c23a45161ec8a78d4d7f3ceb8631",
+   "branch": "claude/filtration-story-degree2-all-lengths-2026-12-31",
+   "updatedAt": "2026-12-31T15:48:00Z",
+   "createdAt": "2026-12-31T15:48:00Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -132,13 +164,27 @@
    ],
    "head": "49bc6ae556b89417f9b432aefdadf9035933ef95",
    "branch": "claude/imported-formula-ledger-2026-12-30",
-   "updatedAt": "2026-12-31T15:44:02Z",
+   "updatedAt": "2026-12-31T15:47:20Z",
    "createdAt": "2026-12-30T13:04:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
+  },
+  {
+   "number": 22220,
+   "title": "docs(vol0): consolidate Vol 0 Chapter Overview into 5-volume + 47-chapter guide",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "faf731a26b5988d55d68fa1cc8ded019063d18c8",
+   "branch": "antigravity/w13-vol0-volume-chapter-overview",
+   "updatedAt": "2026-12-31T15:46:56Z",
+   "createdAt": "2026-12-31T15:46:55Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22219,
