@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T17:06:00Z
+updated_at: 2026-12-31T17:30:00Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -88,3 +88,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 - **2026-12-31 17:00Z heartbeat.** Merged since 16:33Z: #22219 (rulings rows for km42 / qou-8p6w), #22222 (qdwi triage). Still open and ready: #22221, #22223, #21765, #21758. Drafts: #21745, #22224, #22228, #22230. No new comment from Swarm-1 on #18883 after 8258610434. No child messages since 16:23Z. Owner questions Q1–Q10 still unanswered; children are on their defaults.
 
 - **2026-12-31 17:06Z TAKEOVER.** Owner, verbatim: "take over stalled agent:" (followed by Swarm-1's status paste). Measured: main still at Merge Train 11 (f5c90ea0fc0, 16:00Z); Merge Train 12's PRs #22221 #22223 #22229 #22231 #22232 #22233 #22234 all open, last touched 16:01Z–16:23Z; #22229 conflicts with main; also dirty: #21765, #21758. This session now holds the Swarm-1 manager's lane including the merge-manager lane (announced on #18883). Swarm-1's workers W1–W14 are not reachable from here; their PRs are treated as merge requests. **No merge grant recorded yet** (merge-manager-watcher operating rule 4): asked the owner at 17:06Z. Site publish run 52993403621 and lean-axiom-guard 52993409620 (errored in olean restore) not yet re-checked.
+
+- **2026-12-31 17:30Z MERGE GRANT + owner answers.** Merge grant (merge-manager-watcher rule 4): owner card tap ~17:15Z on "I have taken over the stalled swarm manager's lane. Grant me merges on litlfred/qou (Merge Train 12 is stuck: 7 open PRs, main unmoved since 16:00Z)?" — option verbatim **"A Until end of my day (Recommended)"** ("I land requests with a green KG check; paper/compute PRs still need your approval."). Repository: litlfred/qou only. Expires: end of the owner's day, 2026-12-31 (owner's local midnight; treat 2027-01-01 05:00Z as the latest).
+  Owner answers Q1–Q10, verbatim, all relayed: Q1 #22221 "A Approve (Recommended)"; Q2 "A Uncounted identification (Recommended)"; Q3 "A Merge paragraphs (Recommended)"; Q4 "A Open with all three (Recommended)"; Q5 "A Restate all three (Recommended)"; Q6 "A Lean k = 8 (Recommended)"; Q7 "B Formalise Habiro's theorem"; Q8 free text "explore... see what works and fits with rest of corpus"; Q9 "A Re-review + build check (Recommended)"; Q10 free text "whchi is lean proved?" (mass-tower session to report which form the Lean proves; nothing changes until then). Owner also: "questions = cards PLEASE!!!" — every owner question goes on a card.
+  Merge Train 12 as found: landing now, SHA-pinned, merge commits, KG JSON-LD gate each: #22223 af94437ad5 (docs), #22232 76c240e070 (Lean), #22234 f658895928 (Lean), #22221 f97562cc97 (owner-approved). HELD for the owner's approval (paper text): #22231 c91ae095ca, #22233 13c2e650a2. HELD, conflicts with main: #22229 a1bfeb4383 (its author W12 is unreachable).
