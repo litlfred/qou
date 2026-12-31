@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:25:38Z",
- "generatedBy": "preview-index.yml run 52869685103",
+ "generatedAt": "2026-12-31T00:28:34Z",
+ "generatedBy": "preview-index.yml run 52870248635",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22165,
+   "title": "docs(vol1-4): Wave-21 strictly disjoint final General-Tower synthesis (T14, T20\u2013T28 \u2014 100% of 28-Pillar Tower)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "656f18370a681b6598701933b7266ad8b57d2535",
+   "branch": "antigravity/w7-vol1234-wave21-general-tower-final-2026-12-30",
+   "updatedAt": "2026-12-31T00:27:33Z",
+   "createdAt": "2026-12-31T00:27:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22164,
    "title": "feat(qou): General Tower Pillar T29 \u2014 Hyperbolic triangle groups (p,q,r), Hurwitz 84(g-1) ceiling, & Bring g=4 maximal symmetry",
@@ -1423,23 +1437,6 @@
    "createdAt": "2026-12-30T23:00:48Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22057,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 16)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5ff117f46368961dea0e31649ed7f8b44942274a",
-   "branch": "claude/vstf-batch16-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T22:58:39Z",
-   "createdAt": "2026-12-30T22:58:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 22056,
