@@ -106,3 +106,20 @@ Added step, conditional on the guessed bivariate recursion of word a (`f10p_diag
   second A). Any recursion found this way is a guess resting on a guess, and is to be re-tested against the
   independent F10n engine values of J_k (k ≤ 450) before it is reported as accepted. First run (K = 300, order
   ≤ 8): none. A run with K = 2000, order ≤ 12 is started now.
+
+## Results (2026-12-31)
+
+- Confirmation of amendment 2: PASSES (`f10p_confirm_a_A7.out.txt`). Word a, A = 7, b ≤ 80: the full degree-7
+  system on S7 has nullity 1 (1833 rows, 448 unknowns), its support equals the 218 monomials fixed in advance,
+  and the system restricted to that support has nullity 1. The bivariate recursion of C_{n,m} for word a is an
+  accepted, once-confirmed GUESS. It is not proved.
+- Second A for item 3: the β line results (`f10p_guess_beta_A3.out.txt`, `…A5.out.txt`) are identical at A = 3
+  and A = 5, so the first-order top-line recursions of word c (j = 0..3) and its order-2 one (j = 4) are accepted
+  guesses; a and d have none of order ≤ 4 within b ≤ 60.
+- Amendment 3, K = 2000 (`f10p_diagonal_a_A3_K2000.out.txt`): the generated C equals the table and y_k equals
+  the engine for k ≤ 60 (zero mismatches); y_k has NO recursion of order ≤ 12 with (r+1)(D+1) ≤ K − r − 10,
+  z = A^{4k}. This lower bound is conditional on the guessed bivariate recursion and was run at A = 3 only.
+- Word f, bivariate: none in the boxes 2×2, 3×2, 2×3, 4×2 (degree ≤ 9–12, rows n ≤ 60), and none in the 3×3 box
+  with degrees up to (8,8) on the full table (3032 rows). A nullity-7 hit at degree 9 on the rows n ≤ 60 only is
+  NOT accepted (nullity ≠ 1, partial rows). Word b: search not finished. Words c, d (odd W): the double Newton
+  step is not set up for odd W; not done.
