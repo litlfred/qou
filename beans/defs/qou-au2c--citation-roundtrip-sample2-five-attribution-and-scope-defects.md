@@ -2,7 +2,7 @@
 # qou-au2c
 $schema: bean/1.0.0
 title: 'Citation round-trip QA (qou-au9r Sample 2): 5 attribution/scope defects (Orlov adjoint hypothesis, Thomas-Fermi variational/TFSD attribution, Walton-Wang n>=2, SDP muon-q0 prose, Mayer belt placement)'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T01:49:00Z
-updated_at: 2026-12-30T23:27:30Z
+updated_at: 2026-12-31T15:43:55Z
 parent: qou-5vkl
 ---
 
@@ -73,3 +73,12 @@ Done when:
   - **`qou-au7c` Item 3 / `qou-auyc`:** Replaced `garoufalidis2013` with `garoufalidis-kashaev2017` in `fivetwo-stokes-connection.{md,ts,jsonld}` + cold `proof-narrative-lean-equiv` re-attestation.
   - **`qou-au7c` Item 2:** Clarified single-tetrahedron $\Phi_b$ simple-pole residues vs two-tetrahedron $4_1$ double-pole residues under `\cite[§1.3, §2.1]{garoufalidis-kashaev2017}` in `state-integral-residue-holomorphic-blocks.md` + cold `proof-narrative-lean-equiv` re-attestation.
   - **Deferred due to active open-PR overlap:** `accuracy-dashboard.md` template citation placement (`scripts/generate-accuracy-scorecard.py` / `ACCURACY.md` touched by open PRs `#21758` and `#21406`).
+
+## Closed 2026-12-31T15:43:55Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Verified item by item on `origin/main` @ `8238b4b1a4`; every defect is already fixed there, no new PR needed:
+- Item 1 (Orlov): `meqou-annexes/notation/glossary-fourier-mukai-transform.md:1` now cites `\cite[Thm.~2.2]{orlov1997}` with "admitting right and left adjoints"; `folio/references/orlov1997.json` note states the field and adjoint hypotheses and "unique up to isomorphism". Merge `3477466357` (PR #22060).
+- Item 2 (Thomas–Fermi): the comparison block reads "a rational trial-density variational constant for the Thomas--Fermi functional"; the TFS block cites `thomas1927-tf,scott1952`; the TFSD block cites `thomas1927-tf,scott1952,schwinger1981`.
+- Item 3 (Walton–Wang): the sentence is gone from `intro-named-choices.md`; `qou-axioms-notes.md:7` separates n = 2 (Artin–Schelter regular) from n ≥ 3 (non-Noetherian, exponential growth).
+- Item 4 (muon anchor): `sdp-regime-switch-interpretation.md:15` and `swampland-island-of-consistency.md:14` name the proton pin.
+- Item 5 (Mayer placement): citation sits directly after `[2, 8, 20, 28, 50, 82, 126]`. Merge `77846bda6a` (PR #22093).
+- Metadata: PR #21711 merged (`85452f008b`).
