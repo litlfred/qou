@@ -658,6 +658,21 @@
         "severity": "minor",
         "evidence": "Two contentless closers: '#### Generalisation pattern - The verifications instantiate the structural prediction. The bar-eigenspace structure of partitions is the structural reason for the bridge map.' and '### Result - The two-filtration bridge map is verified at n <= 4', restating the italic claim at the top.",
         "notes": "PROPOSED (structural - not applied): fold the Result paragraph into the scope correction above."
+      },
+      {
+        "field_hash": {
+          "md": "c61e59e91aed",
+          "ts": "3c8ed4862b2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of two-filtration-bridge-small-cases.md: contentless 'Generalisation pattern' and 'verified at n <= 4' closers removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -695,6 +710,21 @@
         "severity": "major",
         "evidence": "'*We verify the predicted bridge map for all partitions lambda |- n with n <= 4*' and '### Result: The two-filtration bridge map is verified at n <= 4.' The companion table's 'verified?' column carries seven ticks of which four are not verifications: n=1 and n=2 have Vol = CS = 0 so depth 2 and depth 3 are indistinguishable ('trivial'), n=3 (2,1) is 'structurally' with '(no hyp. knot in H_3 from (2,1) alone)', and n=4 (3,1) is literally 'if hyperbolic instance found'. One row (figure-eight) is a direct computation.",
         "notes": "PROPOSED (structural - not applied): scope to 'one direct verification (the (2,2) figure-eight row), one literature row, and five structural or trivial cases'."
+      },
+      {
+        "field_hash": {
+          "md": "c61e59e91aed",
+          "ts": "3c8ed4862b2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of two-filtration-bridge-small-cases.md: completely rewritten as rem:two-filtration-bridge-small-cases stating honestly that only the figure-8 (2,2) row has a non-zero period match and chiral rows have no witness (bridge conjecture open at n = 2).",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

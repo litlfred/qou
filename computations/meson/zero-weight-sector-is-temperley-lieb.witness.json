@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-26T15:13:58.134789+00:00",
-  "commitSha": "747cef665e38c8852e71ec4320698f77e08dcd95",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:44:41.063469+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "support_dimension_is_temperley_lieb",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "zero-weight-sector-is-temperley-lieb",
   "scriptFile": "zero_weight_sector_is_temperley_lieb_probe.py",
-  "scriptHash": "639c76982cf2",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9085095a8298",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -90,14 +90,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "c85ef99ee89ce1c3"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -176,5 +177,7 @@
     "Scope (a). Uses parts (i) and (iii) of prop:markov-trace-frobenius-selection, which the corpus states UNCONDITIONALLY. Part (ii) -- that the row cap follows from the mass-channel trace being the categorical trace of the SU_q(2) fibre action -- has an OPEN antecedent (bean qou-n1dj) and is neither used nor supported here.",
     "Corrects this arc's own framing twice over: the zero-weight sector is not an 'unpriced overdraft' (nothing prices a radical -- the algebra is the quotient), and the support projection is not a modelling decision but the quotient map H_6 -> TL_6.",
     "Nothing here computes a binding contribution or bears on whether the framework can reach AME. It establishes WHERE the program lives, not what it yields."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact Catalan Temperley-Lieb TL_n subalgebra dimension and q0-independent deuteron-real-sdp Gram support; never reads q0"
 }

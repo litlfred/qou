@@ -240,7 +240,13 @@ def main():
         "Tests each lineage's starting word and lineage A's word after its own "
         "three-step head ([B21, F02, B10], which precedes the shared script). "
         "A pass deeper still starts from a word this does not test.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov word-rewriting check "
+            "over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  opening  has-loop  B fits  A-after-head fits")
     for r in rows:

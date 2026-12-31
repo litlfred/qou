@@ -760,6 +760,22 @@
         "severity": "minor",
         "evidence": "Residual: the italic statement says the chirality factor 'limits strictly to' the displayed expression. 'limits strictly to' is not a mathematical relation here -- the display is an equality with an $O(h^2)$ remainder.",
         "notes": "proposed: '... the chirality factor derived from the Kauffman ribbon-twist evaluation is'. Not applied: math-adjacent, inside the claim."
+      },
+      {
+        "field_hash": {
+          "md": "749ada8c6d8a",
+          "ts": "6d722ed0a2b9",
+          "lean": "83742e210761",
+          "lean_statement": "974cb7d6f327"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: restated cleanly with standard asymptotic equality ('satisfies, as q -> 1, a^{fr}_K(beta) = 1 + w(beta)<c>_beta h + O(h^2)'); 'limits strictly to' removed."
       }
     ],
     "trap-nonspeakable": [
