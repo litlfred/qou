@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-17T17:47:49Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-31T17:39:58Z
 parent: qou-swm2
 ---
 
@@ -45,3 +45,11 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 ## 2026-12-27T14:15:00Z completed (thread "Drain swarm handover epics")
 
 Last open item (translation catalogues for the N18 row) is done on main 801f7d798f: translations/introduction.pot carries the new mixed-cable N18 text, and the old wording survives in the five introduction.po catalogues only as obsolete '#~' entries. PRs 15412 and 15918 merged. Translating the new msgids is the normal translation pass, not this bean.
+
+## 2026-12-31T17:39:58Z — follow-up closed (N-table worker, https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1)
+- Narrative blocks landed in PR 15443 (2026-12-24). After the five-folio split the block is folio/meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect.
+- 2026-12-31, owner card taps relayed by the swarm manager (this session did not see the cards): "A Re-review + build check (Recommended)" and, on landing, "A Land when Lean build confirms (Recommended)". The independent narrative-versus-Lean review failed twice (normalised weights without δ invertible; crossing weights asserted with no σ defined; central-piece remark resting on an unformalised identification; a q = 1 remark false over Z/4), then passed after narrative-only fixes. PR 22244, merged on main at head 0a99eefc1bf6a25fbb97d9ebe2f9c49bac2937aa. All four verdicts are in the block's attestation file.
+- Lean v4.35.0: QOU.StandardModel.N18MixedCableRecouplingDefect and N68ChiralityTranscribedSimplicity type-check (lean-direct, whole local cone recompiled, separate verifier agent); axioms propext/Quot.sound or none.
+- Correction of the 2026-12-17 note: "central pieces pass" is the abstract trace identity only; its application to the hook block is not formalised.
+- Overtaken on main, not done by me: translation sync; N18 slot clause (now an explicit choice in the row; N20 one choice); DR-1107 decided "both stay, narrowed" (PR 22223, 99acf0de75). The three census gaps were not traced and no longer bear on a choice.
+- Still not rows in owner-rulings.md: the two taps above (to add on the next PR).
