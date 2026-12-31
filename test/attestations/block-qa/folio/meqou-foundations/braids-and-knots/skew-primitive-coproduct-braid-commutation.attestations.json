@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/skew-primitive-coproduct-braid-commutation",
+    "path": "folio/meqou-foundations/braids-and-knots/skew-primitive-coproduct-braid-commutation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cfc2a5550b97",
+          "ts": "ef33d432faac",
+          "lean": "c88b5901c6e3",
+          "lean_statement": "4863d5b26572"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/StandardModel/ColourBridge.lean:1034 (sig_comm_skewPow) and :1060 (sig_comm_skewPow_braided) in any monoidal preadditive / braided monoidal preadditive category.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Hypotheses (c commutes with ΔP = P⊗r + l⊗P, l⊗l, r⊗r) and conclusion (sig c i n commutes with skewPow l r P (n+2) for all i, n, plus braided automatic grouplike case) match sig_comm_skewPow and sig_comm_skewPow_braided. RT3: Proof companion matches grouplike induction, two-step reassociation at i = 0, and tensor-interchange induction at i + 1."
+      }
+    ]
+  }
+}

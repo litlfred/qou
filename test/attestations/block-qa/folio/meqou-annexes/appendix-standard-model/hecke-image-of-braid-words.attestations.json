@@ -23,6 +23,23 @@
         },
         "reviewed_tree": "bb58657fab16ee1ae69340c5d372f9caa275614b",
         "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording and this branch's link to the proof; statement, proof and Lean agree."
+      },
+      {
+        "field_hash": {
+          "md": "a905523d38d1",
+          "ts": "887831df8177",
+          "lean": "22733e3ecc6e",
+          "lean_statement": "44574dacb67a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "GaugeHeckeGroupoidRgScaleAndBringTritangents.lean:333 (braidGroupoidFunctor_laws); delegates general discrete laws to meqou-foundations:rem:hecke-image-of-braid-words-scope.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). Summarizes proved H_3 functor laws and ordered-ring B_2 non-torsion while keeping GaugeHeckeContinuumBundlePremise explicitly uninstantiated."
       }
     ]
   }

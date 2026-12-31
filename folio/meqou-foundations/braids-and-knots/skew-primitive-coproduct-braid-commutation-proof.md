@@ -1,0 +1,7 @@
+First consider a grouplike factor $g \colon X \to X$ such that $c$ commutes with $g \otimes g$. At $i = 0$, the associator identifies $g^{\otimes (n+2)}$ with $(g \otimes g) \otimes g^{\otimes n}$, with which $\sigma_0 = \alpha^{-1} \circ (c \otimes \mathrm{id}) \circ \alpha$ commutes because $c$ commutes with $g \otimes g$. For $i + 1$ on $n + 3$ strands, $\sigma_{i+1} = \mathrm{id}_X \otimes \sigma_i$ and $g^{\otimes (n+3)} = g \otimes g^{\otimes (n+2)}$, so functoriality of the tensor product reduces commutation to index $i$.
+
+Now proceed by induction on the crossing index $i$ for $\Delta^{(n+2)} P$. At $i = 0$, expanding two recursion steps and reassociating via preadditivity gives
+$$
+  \Delta^{(n+2)} P \;=\; (\Delta P) \otimes r^{\otimes n} + (l \otimes l) \otimes \Delta^{(n)} P
+$$
+up to the associator $\alpha_{X, X, X^{\otimes n}}$. Because $c$ commutes with both $\Delta P$ and $l \otimes l$, $\sigma_0$ commutes with both summands. For $i + 1$ on $n + 3$ strands, $\Delta^{(n+3)} P = P \otimes r^{\otimes (n+2)} + l \otimes \Delta^{(n+2)} P$; the generator $\sigma_{i+1} = \mathrm{id}_X \otimes \sigma_i$ commutes with the first summand by the grouplike case applied to $r$ and with the second summand by the induction hypothesis at $(i, n)$. When $\mathbf{C}$ is braided and $c = \beta_{X, X}$, naturality of the braiding gives $\beta_{X, X} \circ (f \otimes f) = (f \otimes f) \circ \beta_{X, X}$ for $f \in \{l, r\}$. $\square$

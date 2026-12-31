@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-strand-hecke-exclusion-and-symmetric-channels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-strand-hecke-exclusion-and-symmetric-channels",
+  "kind": "proposition",
+  "title": "Two-strand Hecke braiding splits pair states into the exclusion channel and the symmetric channel",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-strand-hecke-exclusion-and-symmetric-channels"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "exclusion-channel",
+    "symmetric-channel",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.HeckeSignChannelIsFermi.hecke_sign_channel_is_fermi",
+  "text": "two-strand-hecke-exclusion-and-symmetric-channels.md",
+  "provenance": "authored"
+}

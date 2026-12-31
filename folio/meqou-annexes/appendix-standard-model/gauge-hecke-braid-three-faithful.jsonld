@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The Hecke representation of $B_3$ is faithful at generic $q$",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful",
     "papers/meqou-annexes/blocks/conj-gauge-hecke-realization",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
   ],

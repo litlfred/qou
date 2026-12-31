@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/two-row-markov-trace-weights-both-channels",
+    "path": "folio/meqou-foundations/braids-and-knots/two-row-markov-trace-weights-both-channels"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "92dc0dc710e0",
+          "ts": "5b6a2364532c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "MathlibContrib.QuantumAlgebra.Hecke.MarkovTraceKeepsBothChannels:177 (markov_trace_keeps_both_channels) over [CommRing K] with IsUnit q and IsUnit (q² + 1).",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: States orthogonal idempotent decomposition p_- + p_+ = 1, p_-² = p_-, p_+² = p_+, p_- p_+ = 0, σ p_- = -q⁻¹ p_-, σ p_+ = q p_+ in any K-algebra A, linear functional values tr_z(p_±), sum = 1, vanishing z = q vs z = -q⁻¹, and z_2 = q³/(q²+1) values q²/(q²+1)² and (q⁴+q²+1)/(q²+1)² (both nonzero under Nontrivial K and IsUnit(q⁴+q²+1)). RT3: Proof companion matches channel_idempotents, trace_on_idempotents, and zD evaluation."
+      }
+    ]
+  }
+}

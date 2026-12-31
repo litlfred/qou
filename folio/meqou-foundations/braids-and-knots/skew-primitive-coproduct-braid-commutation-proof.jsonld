@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-skew-primitive-coproduct-braid-commutation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:skew-primitive-coproduct-braid-commutation",
+  "kind": "proof",
+  "title": "Proof that skew-primitive coproducts commute with braid generators on any number of strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-skew-primitive-coproduct-braid-commutation"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/kassel1995"
+  ],
+  "text": "skew-primitive-coproduct-braid-commutation-proof.md",
+  "provenance": "authored"
+}

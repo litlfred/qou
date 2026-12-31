@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-algebra-of-complete-flags",
+  "kind": "proposition",
+  "title": "The Hecke algebra as the relative-position operator algebra on complete flags",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-algebra-of-complete-flags"
+  ],
+  "cites": [
+    "references/iwahori1964"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "bruhat-decomposition",
+    "flags",
+    "modular-lattice"
+  ],
+  "leanRef": "qou:QOU.FlagHecke.hecke_algebra_of_flags",
+  "text": "hecke-algebra-of-complete-flags.md",
+  "provenance": "authored"
+}

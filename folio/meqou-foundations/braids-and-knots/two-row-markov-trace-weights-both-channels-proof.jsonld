@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-two-row-markov-trace-weights-both-channels",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-row-markov-trace-weights-both-channels",
+  "kind": "proof",
+  "title": "Proof that the two-row Markov trace assigns nonzero weight to both two-strand channels",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-row-markov-trace-weights-both-channels"
+  ],
+  "text": "two-row-markov-trace-weights-both-channels-proof.md",
+  "provenance": "authored"
+}

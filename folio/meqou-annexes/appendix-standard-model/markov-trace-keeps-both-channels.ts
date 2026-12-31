@@ -8,7 +8,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:markov-trace-keeps-both-channels",
   title: "The two-row Markov trace keeps both two-strand channels",
-  uses: ["prop:hecke-sign-channel-is-fermi"],
+  uses: [
+    "meqou-foundations:prop:two-row-markov-trace-weights-both-channels",
+    "prop:hecke-sign-channel-is-fermi",
+  ],
   lean: {
     ref: "qou:QOU.EightfoldWay.MarkovTraceKeepsBothChannels.markov_trace_keeps_both_channels",
   },

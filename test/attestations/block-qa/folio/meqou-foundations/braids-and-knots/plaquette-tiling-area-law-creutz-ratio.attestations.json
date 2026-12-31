@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/plaquette-tiling-area-law-creutz-ratio",
+    "path": "folio/meqou-foundations/braids-and-knots/plaquette-tiling-area-law-creutz-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af16d85431ee",
+          "ts": "04cb8e3cf166",
+          "lean": "ffb91f80f33a",
+          "lean_statement": "23ed3152559b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "WilsonAreaLawMultiLevelRatioAndTauGrading.lean:960 (plaquette_loop_every_item) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R].",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: States recursive definitions of s and W, W(T,X) = u^{TX} and side multiplicativity, cleared Creutz identity and u = 1 zero difference, strict inequality for 0 < u < 1, v > 0, c > 0, and both q > 1 plaquette weights u = 2/(q+q⁻¹) and u_a = (1+aP)⁻¹ with uninstantiated continuum lattice-spacing premise noted. RT3: Proof companion matches induction and ordered-ring positivity."
+      }
+    ]
+  }
+}

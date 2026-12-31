@@ -5,7 +5,7 @@ export default proposition({
   title: "The Hecke algebra is the algebra of operators on complete flags",
   lean: { ref: "qou:QOU.FlagHecke.hecke_algebra_of_flags" },
   proofs: ["prf:hecke-algebra-of-flags"],
-  uses: [],
+  uses: ["meqou-foundations:prop:hecke-algebra-of-complete-flags"],
   cites: ["iwahori1964"],
   tags: ["hecke-algebra", "bruhat-decomposition", "flags", "modular-lattice"],
   authorNotes: [

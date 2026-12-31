@@ -92,6 +92,23 @@
         },
         "reviewed_tree": "fee2da2b9a5de3bae92550cba17e7b334a9257f3",
         "evidence": "Compared statement, proof and Lean again after this change, which only links the paper's own proof of quantum Schur-Weyl duality in an explanatory sentence outside the statement.  Lean sig_comm_skewPow has the three hypotheses (c commutes with the coproduct of P, with l tensor l and with r tensor r) and concludes that every sigma_i commutes with the iterated coproduct for all i and n, by the same induction on i as the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "ec0dc0321055",
+          "ts": "ab6d1b885ece",
+          "lean": "c88b5901c6e3",
+          "lean_statement": "4863d5b26572"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/StandardModel/ColourBridge.lean:1034 (sig_comm_skewPow, sig_comm_skewPow_braided); delegates general proof to meqou-foundations:prop:skew-primitive-coproduct-braid-commutation.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States general monoidal preadditive skew-primitive commutation and braided corollary matching sig_comm_skewPow. RT3: Delegates directly to prop:skew-primitive-coproduct-braid-commutation."
       }
     ]
   }

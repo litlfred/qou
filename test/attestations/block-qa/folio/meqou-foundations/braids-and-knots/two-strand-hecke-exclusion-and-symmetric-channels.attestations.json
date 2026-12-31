@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/two-strand-hecke-exclusion-and-symmetric-channels",
+    "path": "folio/meqou-foundations/braids-and-knots/two-strand-hecke-exclusion-and-symmetric-channels"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b02d3c9473c4",
+          "ts": "ad817ca57505",
+          "lean": "eb0dc7665584",
+          "lean_statement": "d58d9f0845e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/EightfoldWay/HeckeSignChannelIsFermi.lean:228 (hecke_sign_channel_is_fermi) over [CommRing K] with IsUnit q.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: All 5 items and 7 conjuncts (σ² = (q-q⁻¹)σ + 1, diagonal states in symmetric channel, e_i⊗e_j - q⁻¹ e_j⊗e_i in exclusion channel, IsUnit(q²+1) exclusion characterisation f_{kk}=0 ∧ f_{lk}=-q⁻¹ f_{kl}, symmetric characterisation f_{lk}=q f_{kl}, q=1 antisymmetry f_{ji}=-f_{ij}, and Fin.rev mirror q ↔ q⁻¹) match hecke_sign_channel_is_fermi. RT3: Proof companion matches coordinate trichotomy k < l, k = l, k > l."
+      }
+    ]
+  }
+}

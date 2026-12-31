@@ -71,6 +71,23 @@
         },
         "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
         "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "eac870e81c4e",
+          "ts": "19b0312d2cc3",
+          "lean": "f67fced1e9f5",
+          "lean_statement": "22e8a53c9caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "LightQuarkSplitWeakIsospinAndBruhatPsl27.lean:504 (hecke_algebra_at_two_every_item); delegates general proof to meqou-foundations:prop:three-strand-hecke-at-two-fano-flags.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States all 3 items over [CommRing R] and explicitly notes no colour symmetry passage is constructed from t = 2. RT3: Companion proof delegates cleanly to prop:three-strand-hecke-at-two-fano-flags."
       }
     ]
   }

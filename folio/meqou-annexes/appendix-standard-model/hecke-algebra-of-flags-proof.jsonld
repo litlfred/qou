@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof: the relative position changes by one exchange at a time",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-hecke-algebra-of-flags"
+    "papers/meqou-annexes/blocks/prop-hecke-algebra-of-flags",
+    "papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags"
   ],
   "text": "hecke-algebra-of-flags-proof.md",
   "provenance": "authored"

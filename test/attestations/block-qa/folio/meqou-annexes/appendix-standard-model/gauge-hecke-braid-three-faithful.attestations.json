@@ -1,5 +1,6 @@
 {
-  "schema": "block-qa-attestations/v1",
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
   "subject": {
     "kind": "block",
     "id": "folio/meqou-annexes/appendix-standard-model/gauge-hecke-braid-three-faithful",
@@ -54,8 +55,26 @@
           "id": "agent:s6-cold-independent-review-wave3-2026-12-30",
           "version": "v1"
         },
-        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "reviewed_at": "2026-12-30T01:00:00.000Z",
+        "reviewed_sha": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:gauge-hecke-braid-three-faithful (.md, prf:gauge-hecke-braid-three-faithful, and HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean): QOU.HeckeTemperleyLieb.GaugeHeckeBraidThree.heckeBraidThree_injective proves Function.Injective hecke for B_3 →* H_3(q)^× over LaurentPolynomial ℤ (0 sorry) by combining exponent-sum readout on [3] with q ↦ i Gaussian-integer specialization of the [2,1] Burau block and ker(burauNegEnd) = ⟨Δ^4⟩."
+      },
+      {
+        "field_hash": {
+          "md": "fdf1877581af",
+          "ts": "c6ca3c51825d",
+          "lean": "6918bb6ff925",
+          "lean_statement": "2b471f1c3174"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean:173 (heckeBraidThree_injective); delegates general proof to meqou-foundations:prop:hecke-braid-three-faithful.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: Injectivity of B_3 → H_3(q)ˣ over ℤ[q, q⁻¹] matches heckeBraidThree_injective. RT3: Companion proof prf:gauge-hecke-braid-three-faithful delegates directly to prop:hecke-braid-three-faithful."
       }
     ]
   }

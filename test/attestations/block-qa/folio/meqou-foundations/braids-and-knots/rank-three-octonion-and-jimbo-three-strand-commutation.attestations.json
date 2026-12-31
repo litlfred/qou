@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/rank-three-octonion-and-jimbo-three-strand-commutation",
+    "path": "folio/meqou-foundations/braids-and-knots/rank-three-octonion-and-jimbo-three-strand-commutation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "91aedbc9cd09",
+          "ts": "1d4c2b190c46",
+          "lean": "a8f141b4d535",
+          "lean_statement": "42b36c37f712"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/EightfoldWay/FureyIdealTowerTest.lean:1268 (colour_three_strand) and QOU/StandardModel/ColourBridge.lean (jimbo_three_strand_commutes, qDelta2_classical) over char-0 field K with i² = -1.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: All 3 items (Jimbo three-strand commutation for q ≠ 0, q = 1 primitive limit, and injective Lie-homomorphism primitive action of su(3) = ker(ev_{e₁}) via ψ commuting with Ř₁, Ř₂ at q = 1) match colour_three_strand, jimbo_three_strand_commutes, and qDelta2_classical. RT3: Proof companion matches skew-primitive reduction, K_a = 1 at q = 1, and lie3End injectivity (3 ≠ 0) + Chevalley generation of sl_3."
+      }
+    ]
+  }
+}

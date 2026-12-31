@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/product-of-hecke-crossings-is-cubic",
+    "path": "folio/meqou-foundations/braids-and-knots/product-of-hecke-crossings-is-cubic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "deb934749586",
+          "ts": "796d6dc8492d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "MathlibContrib.QuantumAlgebra.ProductCrossingCubic:40 (prod_crossing_cubic), :84 (product_not_monic_quadratic), :106 (product_not_hecke) over [CommRing R].",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Item 1 cubic identity (ab - q²)(ab + 1)(ab - q⁻²) = 0 for Hecke crossings a, b with q·qi = 1, and item 2 impossibility of any monic quadratic (and of Hecke relation) on diagonal model (![q,q,-qi], ![q,-qi,-qi]) when [Nontrivial R] and IsUnit(q²+1), IsUnit(q²-qi²), IsUnit(1+qi²) match ProductCrossingCubic.lean. RT3: Proof companion matches ideal membership and pairwise subtraction of three separated roots."
+      }
+    ]
+  }
+}

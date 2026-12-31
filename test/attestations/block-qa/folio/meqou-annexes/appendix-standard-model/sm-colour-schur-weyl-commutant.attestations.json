@@ -74,6 +74,23 @@
         "reviewed_at": "2026-12-17T02:17:07.272Z",
         "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
         "notes": "Re-review after jargon purge (#15325): .md:15 Scope paragraph replaced 'convention-D Markov trace' with 'two-row Markov trace (z = q^3/(q^2 + 1))'. Italic statement, proof steps, and QOU/StandardModel/SchurWeylCommutantQ.lean (schurWeyl_commutant) / SchurWeylCommutantJimbo.lean (jimbo_schurWeyl_commutant) are unchanged; agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "17d38ac4a768",
+          "ts": "a23efb42cf3c",
+          "lean": "d2c06393eee9",
+          "lean_statement": "7dfcb8d93aef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/StandardModel/SchurWeylCommutantQ.lean:191 (schurWeyl_commutant) + SchurWeylCommutantJimbo.lean (jimbo_commutant_iff); delegates general proof to meqou-foundations:prop:three-strand-sl3-schur-weyl-commutant.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States both classical (2, 3 non-zero-divisors) and generic-q Jimbo (q-1, q²-1, q³-1 non-zero-divisors) three-strand commutant biconditionals over commutative rings. RT3: Delegates cleanly to prop:three-strand-sl3-schur-weyl-commutant."
       }
     ],
     "proof-substantive": [

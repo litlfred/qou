@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The colour action on the tensor cube of the colour triplet commutes with the crossings",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-rank-three-octonion-and-jimbo-three-strand-commutation",
     "papers/meqou-annexes/blocks/prop-skew-primitive-braid-commutation"
   ],
   "cites": [

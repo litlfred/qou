@@ -7,7 +7,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:sm-colour-three-strand-action",
   title: "The colour action on the tensor cube of the colour triplet commutes with the crossings",
-  uses: ["prop:skew-primitive-braid-commutation"],
+  uses: [
+    "meqou-foundations:prop:rank-three-octonion-and-jimbo-three-strand-commutation",
+    "prop:skew-primitive-braid-commutation",
+  ],
   lean: {
     ref: "qou:QOU.Eightfold.FureyIdeal.colour_three_strand",
   },

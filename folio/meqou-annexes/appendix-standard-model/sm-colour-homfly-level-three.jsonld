@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The colour point of the Ocneanu trace keeps three rows and the colour singlet",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-ocneanu-trace-level-three-row-cap",
     "papers/meqou-annexes/blocks/prop-sm-colour-schur-weyl-commutant",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
   ],

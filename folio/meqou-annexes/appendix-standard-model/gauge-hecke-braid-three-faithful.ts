@@ -7,7 +7,11 @@ export default proposition({
   lean: {
     ref: "qou:QOU.HeckeTemperleyLieb.GaugeHeckeBraidThree.heckeBraidThree_injective",
   },
-  uses: ["conj:gauge-hecke-realization", "meqou-foundations:rem:hecke-algebra-from-braiding"],
+  uses: [
+    "meqou-foundations:prop:hecke-braid-three-faithful",
+    "conj:gauge-hecke-realization",
+    "meqou-foundations:rem:hecke-algebra-from-braiding",
+  ],
   cites: ["kassel2008", "birman1974"],
   tags: ["appendix", "standard-model", "hecke-algebra", "braid-group", "burau", "faithfulness"],
   authorNotes: [

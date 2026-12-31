@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/three-strand-hecke-at-two-fano-flags",
+    "path": "folio/meqou-foundations/braids-and-knots/three-strand-hecke-at-two-fano-flags"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "418bcde95764",
+          "ts": "c48072c6ff4f",
+          "lean": "f67fced1e9f5",
+          "lean_statement": "22e8a53c9caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "LightQuarkSplitWeakIsospinAndBruhatPsl27.lean:504 (hecke_algebra_at_two_every_item) over [CommRing R]: (1) P(t) = ∑_{w∈S₃} t^{inversions w} = 1+2t+2t²+t³ = (1+t)(1+t+t²) and t³(t-1)³P(t) = (t³-1)(t³-t)(t³-t²); (2) End2R T1, T2 quadratic & braid laws; (3) t = 2 values 7, 21, 8, 168.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: All 3 items and 10 conjuncts over arbitrary [CommRing R] match hecke_algebra_at_two_every_item. RT3: Proof companion matches S_3 inversion multiset {0,1,1,2,2,3}, polynomial factorisation, 2×2 operator products, and evaluation at t = 2."
+      }
+    ]
+  }
+}

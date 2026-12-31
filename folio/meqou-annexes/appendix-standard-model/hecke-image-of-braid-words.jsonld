@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "What is proved about the Hecke image of braid words, and what the realization conjecture adds",
   "uses": [
+    "papers/meqou-foundations/blocks/rem-hecke-image-of-braid-words-scope",
     "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/meqou-annexes/blocks/conj-gauge-hecke-realization"
   ],

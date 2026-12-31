@@ -13,6 +13,9 @@
   "label": "prop:hecke-algebra-of-flags",
   "kind": "proposition",
   "title": "The Hecke algebra is the algebra of operators on complete flags",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags"
+  ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-hecke-algebra-of-flags"
   ],

@@ -141,6 +141,23 @@
         },
         "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
         "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "ba7a1ba3a0b4",
+          "ts": "4a7f01250f0c",
+          "lean": "851d5c6a09d7",
+          "lean_statement": "ef08a3f6d760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "BraidKnotOctonion/OcneanuWeightColourPoint.lean:56 (ocneanuWeight_colourPoint_eq_zero_of_four_rows), :78 (ocneanuWeight_colourPoint_oneCubed_isUnit), and LevelTraceFactors.lean; delegates general proof to meqou-foundations:prop:ocneanu-trace-level-three-row-cap.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States items 1 and 2 over [CommRing K] with exact unit hypotheses and level-N trace characterisation. RT3: Delegates cleanly to prop:ocneanu-trace-level-three-row-cap."
       }
     ]
   }

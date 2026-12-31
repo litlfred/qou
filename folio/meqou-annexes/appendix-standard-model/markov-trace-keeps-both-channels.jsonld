@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The two-row Markov trace keeps both two-strand channels",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-two-row-markov-trace-weights-both-channels",
     "papers/meqou-annexes/blocks/prop-hecke-sign-channel-is-fermi"
   ],
   "tags": [

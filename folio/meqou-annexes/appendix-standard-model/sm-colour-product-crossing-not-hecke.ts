@@ -8,7 +8,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:sm-colour-product-crossing-not-hecke",
   title: "A product of two Hecke crossings is cubic, not Hecke",
-  uses: ["prop:sm-colour-homfly-level-three"],
+  uses: [
+    "meqou-foundations:prop:product-of-hecke-crossings-is-cubic",
+    "prop:sm-colour-homfly-level-three",
+  ],
   lean: {
     ref: "qou:QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic",
   },

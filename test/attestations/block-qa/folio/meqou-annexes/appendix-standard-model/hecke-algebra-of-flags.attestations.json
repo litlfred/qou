@@ -119,6 +119,23 @@
         },
         "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
         "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 7 items plus preamble relative-position properties of hecke-algebra-of-flags.md match QOU.FlagHecke.hecke_algebra_of_flags (FlagStatements.lean:107-166) over arbitrary CommRing R (flags_of_modular_lattice Items 1-3, flags_of_module Items 4-7 with BiInvariant coset convolution conv and heckeFn isomorphism, and card_end_self); -proof.md matches posFun_injective, exists_pos_gate, posOp_mul_flagOp, heckeHom_Tw, card_pos, hasOrder, pos_eq_iff, mem_doubleCoset_iff, and iwahori_group_functions (0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "258d9f763593",
+          "ts": "8558f2c83ebf",
+          "lean": "869b0a8fd5b9",
+          "lean_statement": "efbf46cc5ac9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "HeckeTemperleyLieb/FlagStatements.lean:107 (hecke_algebra_of_flags); delegates general proof to meqou-foundations:prop:hecke-algebra-of-complete-flags.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States all 7 items of hecke_algebra_of_flags over [CommRing R]. RT3: Companion proof prf:hecke-algebra-of-flags delegates cleanly to prop:hecke-algebra-of-complete-flags."
       }
     ]
   }

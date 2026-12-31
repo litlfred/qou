@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/hecke-image-of-braid-words-scope",
+    "path": "folio/meqou-foundations/braids-and-knots/hecke-image-of-braid-words-scope"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9ae9545267da",
+          "ts": "665e539762a1",
+          "lean": "22733e3ecc6e",
+          "lean_statement": "44574dacb67a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "GaugeHeckeGroupoidRgScaleAndBringTritangents.lean:333 (braidGroupoidFunctor_laws) over [CommRing R] and :345 (t0_pow_succ_cs0_pos) / b2_t0_pow_succ_ne_one_of_one_lt_q over [IsStrictOrderedRing R].",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Separates proved discrete functor laws on H_3 (id, comp, two-sided inv, T_0 T_1 T_0 = T_1 T_0 T_1) and ordered-ring B_2 non-torsion (T_0^{m+1} ≠ 1 for q > 1) from the uninstantiated GaugeHeckeContinuumBundlePremise."
+      }
+    ]
+  }
+}

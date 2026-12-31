@@ -7,7 +7,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hecke-sign-channel-is-fermi",
   title: "The Hecke sign channel is Fermi exchange",
-  uses: ["prop:fermi-pair-wedge"],
+  uses: [
+    "meqou-foundations:prop:two-strand-hecke-exclusion-and-symmetric-channels",
+    "prop:fermi-pair-wedge",
+  ],
   lean: {
     ref: "qou:QOU.EightfoldWay.HeckeSignChannelIsFermi.hecke_sign_channel_is_fermi",
   },

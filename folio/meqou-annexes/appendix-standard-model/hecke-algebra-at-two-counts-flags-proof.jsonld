@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof: At parameter 2 the three-strand Hecke algebra counts the flags of the Fano plane",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-hecke-algebra-at-two-counts-flags"
+    "papers/meqou-annexes/blocks/prop-hecke-algebra-at-two-counts-flags",
+    "papers/meqou-foundations/blocks/prop-three-strand-hecke-at-two-fano-flags"
   ],
   "leanRef": "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.hecke_algebra_at_two_every_item",
   "text": "hecke-algebra-at-two-counts-flags-proof.md",

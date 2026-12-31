@@ -91,6 +91,23 @@
         },
         "reviewed_tree": "6df10069feb338387b3b34587f0adf33a24297c4",
         "evidence": "The page's five items agree with hecke_sign_channel_is_fermi; the mirror statement now needs only that q is a unit, as on the page."
+      },
+      {
+        "field_hash": {
+          "md": "02920c707cd0",
+          "ts": "54c6cd05acfa",
+          "lean": "eb0dc7665584",
+          "lean_statement": "d58d9f0845e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/EightfoldWay/HeckeSignChannelIsFermi.lean:228 (hecke_sign_channel_is_fermi); delegates general proof to meqou-foundations:prop:two-strand-hecke-exclusion-and-symmetric-channels.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States all 5 items of hecke_sign_channel_is_fermi over [CommRing K] with IsUnit q and marks matter channel occupancy as an input. RT3: Delegates cleanly to prop:two-strand-hecke-exclusion-and-symmetric-channels."
       }
     ]
   }

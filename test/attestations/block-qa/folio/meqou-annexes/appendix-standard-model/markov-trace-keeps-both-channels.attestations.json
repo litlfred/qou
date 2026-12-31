@@ -90,6 +90,21 @@
         },
         "reviewed_tree": "ebf2434ffa0080b929b8350254efd342a35977aa",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147, after the second reading): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "d4c508e68b9e",
+          "ts": "db96de7b84ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "MathlibContrib.QuantumAlgebra.Hecke.MarkovTraceKeepsBothChannels:177 (markov_trace_keeps_both_channels); delegates general proof to meqou-foundations:prop:two-row-markov-trace-weights-both-channels.",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States orthogonal idempotent decomposition and items 1–3 over [CommRing K] with IsUnit q, IsUnit(q²+1), and Nontrivial K + IsUnit(q⁴+q²+1) for nonvanishing at z_2. RT3: Delegates cleanly to prop:two-row-markov-trace-weights-both-channels."
       }
     ]
   }

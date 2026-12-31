@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/three-strand-sl3-schur-weyl-commutant",
+    "path": "folio/meqou-foundations/braids-and-knots/three-strand-sl3-schur-weyl-commutant"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d6e77582b130",
+          "ts": "942f4c0c8c41",
+          "lean": "d2c06393eee9",
+          "lean_statement": "7dfcb8d93aef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "QOU/StandardModel/SchurWeylCommutantQ.lean:191 (schurWeyl_commutant, 2 and 3 non-zero-divisors in [CommRing K]) and SchurWeylCommutantJimbo.lean (jimbo_commutant_iff, q-1, q²-1, q³-1 non-zero-divisors in [CommRing R]).",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Both biconditionals (classical q = 1 over [CommRing K] with 2, 3 non-zero-divisors, and Jimbo generic q over [CommRing R] with q-1, q²-1, q³-1 non-zero-divisors) match schurWeyl_commutant and jimbo_commutant_iff. RT3: Proof companion matches Cartan weight isolation of T(e_{012}) onto the 6 S_3 permutations, matching via reduced crossing words, and root-vector propagation across all 27 basis tuples without division."
+      }
+    ]
+  }
+}

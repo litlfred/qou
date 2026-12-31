@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ocneanu-trace-level-three-row-cap",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ocneanu-trace-level-three-row-cap",
+  "kind": "proposition",
+  "title": "At the level-three Ocneanu point four-row diagrams vanish and the three-row singlet has unit weight",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-three-strand-sl3-schur-weyl-commutant",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ocneanu-trace-level-three-row-cap"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/orellana1998",
+    "references/crampe-poulain-dandecy2020"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "ocneanu-trace",
+    "schur-weyl"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows",
+  "text": "ocneanu-trace-level-three-row-cap.md",
+  "provenance": "authored"
+}

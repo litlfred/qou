@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/hecke-braid-three-faithful",
+    "path": "folio/meqou-foundations/braids-and-knots/hecke-braid-three-faithful"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e44d439a4af3",
+          "ts": "080d1a5f2dde",
+          "lean": "6918bb6ff925",
+          "lean_statement": "2b471f1c3174"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean:173 (heckeBraidThree_injective : Function.Injective hecke) over ℤ[q, q⁻¹], via rho1_hecke, rho2_hecke (BurauTwoBlockEnd.lean), ev : ℤ[q, q⁻¹] → ℤ[i], and ker_burauNegEnd_eq_delta_four (BurauTwoBlockKernelEnd.lean).",
+        "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Statement asserts injectivity of B_3 → H_3(q)ˣ over ℤ[q, q⁻¹], matching heckeBraidThree_injective verbatim. RT3: Proof companion matches rho_1 writhe exponent e(g)=0, surjective evaluation q ↦ i onto SL(2, ℤ), ker(β) = ⟨Δ⁴⟩, and 12k = 0."
+      }
+    ]
+  }
+}

@@ -7,7 +7,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:sm-colour-homfly-level-three",
   title: "The colour point of the Ocneanu trace keeps three rows and the colour singlet",
-  uses: ["prop:sm-colour-schur-weyl-commutant", "meqou-foundations:prop:quantum-schur-weyl-duality"],
+  uses: [
+    "meqou-foundations:prop:ocneanu-trace-level-three-row-cap",
+    "prop:sm-colour-schur-weyl-commutant",
+    "meqou-foundations:prop:quantum-schur-weyl-duality",
+  ],
   lean: {
     ref: "qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows",
   },
