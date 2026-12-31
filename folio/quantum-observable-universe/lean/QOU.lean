@@ -6617,6 +6617,7 @@ import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeneralQouCalibrationCountBridge
+import QOU.StandardModel.GeneralTowerSUNConfinementKStringAndLargeNPlanarBridge
 import QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
