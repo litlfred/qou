@@ -147764,7 +147764,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1137424,
+          "bytes": 1137508,
           "size": "1.1 MB"
         },
         {
@@ -161751,6 +161751,11 @@
           "path": "quantum-observable-universe/lean/QOU/Gravity/F14F26GravityCellAndF30NativeHadronClosureBridge.lean",
           "bytes": 12254,
           "size": "12.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Gravity/F26DynamicalDimensionalTransmutationAndBringA4StarClosureBridge.lean",
+          "bytes": 12839,
+          "size": "12.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Gravity/F26PlanckClockDilationGeometricCensusBridge.lean",

@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "5e953c9e84c7ef0ec381024ea0e6a1827efef8c39f617200d610f6cd18b9eaf3",
+    "sha256": "6dcf0863379c0b32c58f7671526691303219dfe2d81e32e8aac3f84382a80fc5",
     "entries": 14198,
     "bytes": 79968115
   },
@@ -43,7 +43,7 @@
       "bytes": 3088948,
       "index": {
         "path": "assets/js/search/doc-en-meqou-annexes.idx.json",
-        "bytes": 10508604
+        "bytes": 10508626
       }
     },
     {
@@ -54,7 +54,7 @@
       "bytes": 1526288,
       "index": {
         "path": "assets/js/search/doc-en-meqou-empirics.idx.json",
-        "bytes": 5298687
+        "bytes": 5298701
       }
     },
     {
@@ -65,7 +65,7 @@
       "bytes": 3465087,
       "index": {
         "path": "assets/js/search/doc-en-meqou-foundations.idx.json",
-        "bytes": 8910459
+        "bytes": 8910461
       }
     },
     {
@@ -76,7 +76,7 @@
       "bytes": 2845784,
       "index": {
         "path": "assets/js/search/doc-en-meqou-geometry-and-mass.idx.json",
-        "bytes": 7643644
+        "bytes": 7643661
       }
     },
     {
@@ -87,7 +87,7 @@
       "bytes": 6287751,
       "index": {
         "path": "assets/js/search/doc-en-meqou-standard-model.idx.json",
-        "bytes": 17298388
+        "bytes": 17298429
       }
     },
     {
@@ -148,5 +148,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/1283b2bc3a3e0b172cf47631ea261892f71a0503/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/8597d47304e90585ad488d9ff84891e7bd308d07/search-index/"
 }
