@@ -2,11 +2,11 @@
 # qou-kos1
 $schema: bean/1.0.0
 title: 'Prove the Kirillov-Ostrik list of algebras at every level'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T14:38:00Z
-updated_at: 2026-12-23T19:30:00Z
+updated_at: 2026-12-31T16:28:37Z
 parent: qou-pcit
 targets:
     - 'prop:kirillov-ostrik-ade-bring'
@@ -35,3 +35,7 @@ Route for E6 (k = 10) and E8 (k = 28): the algebra is the internal endomorphism 
 - PR 18491 (Lean only, with the merge steward): the algebras of type E6 and E8 exist (algebra_six, algebra_eight).
 - Next PR (decision card open, because it changes paper text): both are commutative and separable (comm_separable_six, comm_separable_eight), one module for every vertex, and the local modules (modules_six: V0+V6, V4+V10, V3+V7; modules_eight: V0+V10+V18+V28, V6+V12+V16+V22). General statement for a bipartite graph: exists_isModuleList. Text: prop:exceptional-algebras-level-k and prop:exceptional-algebras-local-modules. Patch: project files, round5/e6-e8/all.patch.
 Close this bean when the second PR is merged.
+
+## 2026-12-31 — Verified Closed
+
+Verified closed on `origin/main` (`f5c90ea0fc0a`): PR `#18491` (`4ad7eb0a3e`) and the subsequent text PR landed on `main`. All 7 Lean modules (`HeckeTemperleyLieb/{KirillovOstrikTypeD,TLGluedTypeD,TLExceptionalSix,TLExceptionalEight,TLExceptionalStatement,TLExceptionalModules,TLLocalModules}.lean`) are present on `origin/main` with `0` `sorry`, and both target blocks `folio/meqou-geometry-and-mass/brings-surface/exceptional-algebras-level-k.ts` (`QOU.HeckeTemperleyLieb.TLPathPresheaf.exceptional_algebras`) and `folio/meqou-geometry-and-mass/brings-surface/exceptional-algebras-local-modules.ts` (`QOU.HeckeTemperleyLieb.exceptional_algebras_local_modules`) are merged.

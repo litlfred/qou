@@ -2,14 +2,14 @@
 # qou-f7af
 $schema: bean/1.0.0
 title: No open bean tracks eliminating the 4,052 carved LP-dual float64s — qou-ftuv closed with route 2's solver half undone
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T07:36:54Z
-updated_at: 2026-12-15T20:30:20Z
+updated_at: 2026-12-31T16:28:37Z
 parent: qou-9nnz
 ---
 
@@ -124,3 +124,7 @@ computations/witness_raw_float64_audit.py on main 088284e8f4: LP-dual carve-out 
 
 
 2026-12-15 later: q0-anchor follow-ups from this thread: #15032 (bpp stamp), #15036 (straddle audit pin-free fix, qou-dld9), #15039 + #15043 (qou-po7i ratchet and manifest regen). Logged in detail on qou-po7i.
+
+## 2026-12-31 — Verified Closed
+
+Verified closed on `origin/main` (`f5c90ea0fc0a`): PRs `#14812`, `#14818`, `#14827`, `#14835`, `#14849`, `#14859`, and `#14905` merged, and `computations/witness_raw_float64_audit.py:264` confirms `LP_DUAL_NAME_COLLISIONS = {}` (*Emptied with the carve-out (2026-12-22)*), draining the entire carved LP-dual float64 backlog to zero.
