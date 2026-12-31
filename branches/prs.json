@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T11:08:52Z",
- "generatedBy": "preview-index.yml run 52953006144",
+ "generatedAt": "2026-12-31T11:22:41Z",
+ "generatedBy": "preview-index.yml run 52955473185",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22207,
+   "title": "docs(sm): deep 2-hop audit, KG linking, Draft 3 S0\u2013S2 alignment & Milnor polish of SM axioms dependents",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "28aba7107bfabc78eeaacfccbd053625ca68ac7a",
+   "branch": "antigravity/w7-sm-2hop-deep-audit",
+   "updatedAt": "2026-12-31T11:11:03Z",
+   "createdAt": "2026-12-31T11:11:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22206,
    "title": "Deep 2-hop audit: Option B rigor, KG linking, L4 fixes, & Milnor polish for QOU & Vol 1 strand dependencies",
