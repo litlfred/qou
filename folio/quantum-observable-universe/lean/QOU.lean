@@ -18197,3 +18197,4 @@ import QOU.MassTheory.Root1OcneanuTraceDualAndFactorizationAttackBridge
 import QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge
 import QOU.Nuclear.Cluster2DNuclearConjectureDischargeBridge
 import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
+import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
