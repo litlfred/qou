@@ -5718,6 +5718,7 @@ import QOU.Nuclear.HaloBorromeanNucleiAndSoftE1Bridge
 import QOU.Nuclear.HeckeCommutesCoproductEveryN
 import QOU.Nuclear.HeckeSeriesCollapse
 import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
+import QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HvhEffectiveMassQuadratic
