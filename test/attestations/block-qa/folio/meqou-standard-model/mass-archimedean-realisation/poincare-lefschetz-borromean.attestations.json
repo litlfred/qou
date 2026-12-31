@@ -828,6 +828,22 @@
         "severity": "minor",
         "evidence": "'The two ARE the same number' performs emphasis typographically (all-caps) rather than placing it in the argument; scholarly register in this corpus uses bold or restructuring, not shouting.",
         "notes": "FIXED inline (case change only, no math, no meaning change): 'The two ARE the same number' -> 'The two are the same number'. The sentence's own continuation ('but expressed through distinct dualities') already carries the contrast, so no emphasis marker is needed. $$ count re-checked even."
+      },
+      {
+        "field_hash": {
+          "md": "65b4d6cf4151",
+          "ts": "eef01876bc33",
+          "lean": "220739aa60ea",
+          "lean_statement": "115ce5cd87e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: shouted all-caps 'ARE' repaired to standard lowercase 'are'."
       }
     ],
     "trap-thesis-restatement": [

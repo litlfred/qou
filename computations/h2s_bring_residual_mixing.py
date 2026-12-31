@@ -136,7 +136,10 @@ def _main() -> None:
         "Tier: strong Bring-grounded near-match; only 2 constraining points "
         "(S, Se), so reported as a tiered observation, not a closed derivation.",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure geometric 1/sqrt(5) Bring residual s-mixing bond-angle formula; never reads q0",
+    })
     print("\nDone. Witness saved (h2s-bring-residual-mixing).")
 
 

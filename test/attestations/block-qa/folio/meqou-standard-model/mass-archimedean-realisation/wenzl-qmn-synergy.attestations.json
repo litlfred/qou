@@ -693,6 +693,23 @@
         "severity": "minor",
         "evidence": "\"This bypasses the ... Hoefsmit-seminormal bottleneck entirely.\" plus the performance line \"This synergy drops mass-formula calculation times from hours to seconds for large $n$\" - benchmark marketing inside a proposition block.",
         "notes": "FIX APPLIED: \"bottleneck entirely.\" -> \"bottleneck.\" Remaining (not applied): the hours-to-seconds sentence should carry the measurement or move to the algorithms appendix."
+      },
+      {
+        "field_hash": {
+          "md": "d0f399f2426e",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: wenzl-qmn-synergy.md:9 still asserts the unmeasured benchmark claim 'This synergy drops mass-formula calculation times from hours to seconds for large n.' inside a proposition with no computation or witness wired."
       }
     ],
     "trap-nonspeakable": [

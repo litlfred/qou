@@ -66,6 +66,8 @@ export default chapter({
         "tetrahedron-mirror-invariance-proof",
         "tetrahedron-mirror-invariance-remark",
         "tetrahedral-net-symmetry",
+        "adstar-generic-homology-rhombus-and-small-t-window",
+        "adstar-generic-homology-rhombus-and-small-t-window-proof",
       ],
     }),
     section({
@@ -150,6 +152,8 @@ export default chapter({
         "brings-is-qou",
         "brings-is-qou-proof",
         "brings-is-qou-passage",
+        "generic-aether-hilbert-bring-genus-and-loop-koszul",
+        "generic-aether-hilbert-bring-genus-and-loop-koszul-proof",
       ],
     }),
     section({

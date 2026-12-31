@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:22:19.388812+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:17:33.758720+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "im_li2q_is_z_independent_above_q0",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 209,
+  "durationMs": 229,
   "computation": "qbeta-li2q-imaginary-quantization",
   "scriptFile": "qbeta_li2q_imaginary_quantization.py",
-  "scriptHash": "c586a88c5165",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "666d6125b317",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -89,5 +89,8 @@
       "no_mev_claim": true,
       "no_production_wiring": true
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Im Li_2^q(z) pole residue at u = q0 using canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
