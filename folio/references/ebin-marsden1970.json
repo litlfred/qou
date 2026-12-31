@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ebin-marsden1970",
+  "type": "article-journal",
+  "title": "Groups of Diffeomorphisms and the Motion of an Incompressible Fluid",
+  "author": [
+    {
+      "family": "Ebin",
+      "given": "David G."
+    },
+    {
+      "family": "Marsden",
+      "given": "Jerrold E."
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "92",
+  "issue": "1",
+  "page": "102-163",
+  "publisher": "Annals of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970699",
+  "URL": "https://doi.org/10.2307/1970699"
+}

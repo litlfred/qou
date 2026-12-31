@@ -7,6 +7,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import QOU.Core.GenericStrandPullbackFoundations
 
 /-!
 # Non-Abelian `SU(r)`-Twisted Koszul Complex, Asymptotic-Freedom Sign Theorem, & `W_dark` ADM Bridge
@@ -311,5 +312,134 @@ theorem nonvacuity_int_witnesses :
       (darkCoverCount (4 : ℤ) = 56) := by
   unfold suAdjDim beta0Cleared6Color beta0Cleared6Weak darkCoverCount
   norm_num
+
+/-! ## Section 5: Unconditional Bundled Monograph Package (`thm:nonabelian-koszul-and-generic-strand-pullback`) -/
+
+/-- **Unconditional Bundled Stage-`T2` Package for `thm:nonabelian-koszul-and-generic-strand-pullback`:**
+Unifies the foundational coupled-strand Koszul pullback spine (`QOU.Core.GenericStrandPullbackFoundations`)
+with the non-Abelian `SU(r)`-twisted Koszul, asymptotic-freedom, and `W_dark` dark-baryon algebra:
+1. Coupled `(V, W)` polynomial Koszul mapping-cone automatic divisibility, arbitrary-letter Koszul
+   resolution pole, cover-vs-exterior rank factorization, integer rank uniqueness, and even-colour
+   cover obstruction;
+2. Fundamental-strand `(r_V, r_W)` three-coupling UV sum rule, tree-level Weinberg mixing defect
+   and directional criterion, `(d + 1)`-dimensional unitary-vs-Reeb shift-Laplacian sign dichotomy,
+   and adjacent Hecke photon-vertex factorization;
+3. Non-Abelian `SU(r)` Casimir–Dynkin & `W ⊗ W^*` twisted Koszul identities, Nielsen–Hughes
+   `1 - 12 = -11` paramagnetic sign flip, and strict adjoint dominance / positive matter screening;
+4. Universal colour, weak, Abelian, and pure dark Yang–Mills asymptotic-freedom thresholds,
+   one-loop confinement-scale monotonicity, and the `SU(7)_dark` asymmetric dark-matter bracket. -/
+theorem nonabelian_koszul_and_generic_strand_pullback_package :
+    (∀ {M R : Type*} [AddCommGroup M] [CommRing R]
+      (s : M →+ M) (m : M →+ R) (p dCov rV rW : R) (cs : List ℤ)
+      (B Pphys Z A K R0 : M) (n : ℤ) (dCovN rVN rWN kN : ℕ),
+      (∀ x, m (s x) = p * m x) →
+      B = Pphys + Z →
+      A = K + R0 →
+      n • s A = s (s A) + K →
+      1 ≤ dCovN →
+      0 < rVN →
+      1 ≤ kN →
+      (m (GenericStrandPullbackFoundations.polyKoszulOp s cs B) =
+          GenericStrandPullbackFoundations.evalPolyList p cs * m Pphys +
+            GenericStrandPullbackFoundations.evalPolyList p cs * m Z ∧
+        GenericStrandPullbackFoundations.evalPolyList p cs * (m B - m Pphys - m Z) = 0) ∧
+      ((1 - (n : R) * p + p ^ 2) * m A = m R0) ∧
+      (rV * rW * (rW + 1) - 2 * dCov * rV * rW = rV * rW * (rW - (2 * dCov - 1))) ∧
+      ((rVN * rWN * (rWN + 1) = 2 * dCovN * rVN * rWN ↔ rWN = 0 ∨ rWN = 2 * dCovN - 1) ∧
+        rVN * (2 * kN) * (2 * kN + 1) ≠ 2 * dCovN * rVN * (2 * kN))) ∧
+    (∀ {R A : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] [Algebra R A]
+      (rV rW wW wV q qi t u c s h : R) (ga gb : A),
+      rV ≠ 0 →
+      rW ≠ 0 →
+      t + u = 2 * c →
+      c ^ 2 + s ^ 2 = 1 →
+      1 < q →
+      q * qi = 1 →
+      ga * ga = h • ga + 1 →
+      gb * gb = h • gb + 1 →
+      ga * gb * ga = gb * ga * gb →
+      (2 * GenericStrandPullbackFoundations.genericStrandNormY rV rW wW wV =
+          rW * GenericStrandPullbackFoundations.genericStrandNormC rV wW +
+            rV * GenericStrandPullbackFoundations.genericStrandNormT rW wV ∧
+        (rV ^ 2 + rW * (rV + 2)) * GenericStrandPullbackFoundations.genericStrandNormT rW wV -
+            2 * rW * GenericStrandPullbackFoundations.genericStrandNormQ rV rW wW wV =
+          2 * rV ^ 2 * rW ^ 2 * (wV - wW) ∧
+        ((rV ^ 2 + rW * (rV + 2)) * GenericStrandPullbackFoundations.genericStrandNormT rW wV <
+            2 * rW * GenericStrandPullbackFoundations.genericStrandNormQ rV rW wW wV ↔
+          wV < wW)) ∧
+      (GenericStrandPullbackFoundations.gShiftLaplacian t u = (1 - c) ^ 2 + s ^ 2 ∧
+        0 ≤ GenericStrandPullbackFoundations.gShiftLaplacian t u ∧
+        GenericStrandPullbackFoundations.gShiftLaplacian q qi = -((q - 1) ^ 2 * qi) ∧
+        GenericStrandPullbackFoundations.gShiftLaplacian q qi < 0) ∧
+      (ga * (gb - h • (1 : A)) + (ga - h • (1 : A)) * gb - ga * gb -
+          (ga - h • (1 : A)) * (gb - h • (1 : A)) = (-(h ^ 2)) • (1 : A) ∧
+        (ga * (gb - h • (1 : A)) - 1) *
+          (1 + ga * (gb - h • (1 : A)) + gb * (ga - h • (1 : A)) + (h ^ 2) • (1 : A)) = 0)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (r p h : R),
+      1 < r →
+      0 < p →
+      h ≠ 0 →
+      (r * r = suAdjDim r + 1 ∧
+        r * suFundCasimirCleared2r r = suAdjDim r * r ∧
+        2 * r * suAdjCasimir r - 2 * suFundCasimirCleared2r r = 2 ∧
+        nonAbelianMatterKoszulCleared2r 1 p h = 2 * (1 - p) ^ 2) ∧
+      ((1 - 12 : R) * r = -(11 * r) ∧ 2 * (12 - 1 : R) * r = 22 * r) ∧
+      (2 * suFundCasimirCleared2r r < 2 * r * suAdjCasimir r ∧
+        2 * r * (1 - p) ^ 2 < nonAbelianMatterKoszulCleared2r r p h)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (rW Ngen ns nH Nweyl rWdark bSM bDark tSM tDark dCov rTarget : R),
+      0 < 2 * Nweyl + ns →
+      0 < rWdark →
+      0 < bSM →
+      0 < bDark →
+      0 < tSM →
+      bDark * tDark = bSM * tSM →
+      14 < 3 * rTarget →
+      rTarget < 6 →
+      ((0 < beta0Cleared6Color rW Ngen ns ↔ 8 * Ngen + ns < 22 * rW) ∧
+        (0 < beta0Cleared6Weak rW Ngen nH ↔ 2 * (rW + 1) * Ngen + nH < 44) ∧
+        beta0Cleared6Abelian Nweyl ns < 0 ∧
+        0 < beta0Cleared6Color rWdark 0 0 ∧
+        (beta0Cleared6Weak (3 : R) 6 1 < 0 ∧ 0 < beta0Cleared6Color (3 : R) 6 0)) ∧
+      ((bSM < bDark ↔ tDark < tSM) ∧
+        darkAdjDim dCov = 4 * dCov * (dCov - 1) ∧
+        darkCoverCount 4 < 12 * rTarget ∧
+        8 * rTarget < darkAdjDim 4)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro M R _ _ s m p dCov rV rW cs B Pphys Z A K R0 n dCovN rVN rWN kN hs hcone hA hK hd hrV hk
+    exact ⟨GenericStrandPullbackFoundations.generic_mapping_cone_automatic_divisibility s m hs cs hcone,
+      GenericStrandPullbackFoundations.generic_koszul_pole s m hs hA hK,
+      GenericStrandPullbackFoundations.generic_vw_cover_vs_exterior_rank_identity dCov rV rW,
+      ⟨GenericStrandPullbackFoundations.generic_vw_cover_vs_exterior_rank_uniqueness_nat dCovN rVN rWN hd hrV,
+        GenericStrandPullbackFoundations.generic_even_color_rank_cover_obstruction dCovN rVN kN hd hrV hk⟩⟩
+  · intro R A _ _ _ _ _ rV rW wW wV q qi t u c s h ga gb hrV hrW hsum hcirc hq hqu hga hgb hbr
+    have hsos := GenericStrandPullbackFoundations.generic_unitary_shiftLaplacian_eq_sos t u c s hsum hcirc
+    have hnonneg : 0 ≤ GenericStrandPullbackFoundations.gShiftLaplacian t u := by
+      rw [hsos]
+      exact add_nonneg (sq_nonneg _) (sq_nonneg _)
+    have hreeb := GenericStrandPullbackFoundations.generic_reeb_shiftLaplacian_eq_neg_gap q qi hqu
+    have hreeb_neg := (GenericStrandPullbackFoundations.generic_d_dim_unitary_plus_reeb_laplacian
+      (∅ : Finset Unit) (fun _ => t) (fun _ => u) (fun _ => c) (fun _ => s) q qi
+      (by simp) (by simp) hq hqu).2
+    have hhv := GenericStrandPullbackFoundations.generic_hecke_adjacent_vertex_identities h ga gb hga hgb hbr
+    exact ⟨⟨GenericStrandPullbackFoundations.generic_strand_uv_three_coupling_sum_rule rV rW wW wV,
+        GenericStrandPullbackFoundations.generic_strand_weinberg_defect_identity rV rW wW wV,
+        GenericStrandPullbackFoundations.generic_strand_weinberg_strict_order_iff rV rW wW wV hrV hrW⟩,
+      ⟨hsos, hnonneg, hreeb, hreeb_neg⟩,
+      hhv⟩
+  · intro R _ _ _ r p h hr hp hh
+    exact ⟨su_casimir_dynkin_identities r p h,
+      nielsen_hughes_paramagnetic_sign_flip r,
+      su_adjoint_casimir_and_matter_screening_strict hr hp hh⟩
+  · intro R _ _ _ rW Ngen ns nH Nweyl rWdark bSM bDark tSM tDark dCov rTarget hmat hrdk hbSM hbDark htSM hmatch hlo hhi
+    have hdk := dark_baryon_layer1_ratio_identities dCov
+    have hbr := su7_dark_brackets_adm_window hlo hhi
+    exact ⟨⟨generic_color_asymptotic_freedom_iff rW Ngen ns,
+        generic_weak_asymptotic_freedom_iff rW Ngen nH,
+        abelian_u1_never_asymptotically_free hmat,
+        pure_dark_yang_mills_unconditionally_af hrdk,
+        weak_loses_af_before_color_at_six_gens⟩,
+      ⟨af_confinement_scale_strict_iff hbSM hbDark htSM hmatch,
+        hdk.1, hbr.1, hbr.2⟩⟩
 
 end QOU.Core.NonAbelianKoszulAsymptoticFreedomAndDarkBaryonBridge

@@ -760,6 +760,21 @@
         "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
         "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pre-existing, as on main: 'derives the magic numbers from the torus knot hierarchy', although the opening says the proposal is withdrawn.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "8570ae3140f6",
+          "ts": "19e15a398a32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): 'derives the magic numbers from the torus knot hierarchy' was replaced by 'compares its cumulative shell occupancies with the magic numbers; it does not derive them.'"
       }
     ],
     "trap-nonspeakable": [

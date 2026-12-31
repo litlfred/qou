@@ -636,6 +636,21 @@
         "severity": "minor",
         "evidence": "precisely matches the second-order Weber-Fechner law, \"This closely matches the empirical crossover\", \"the unique analytic one-parameter extension\". Recomputed from the sibling Table 4: eta-hat = 0.1256, 95% CI [0.1167, 0.1366] (sd 0.00508), predicted eta = 0.1045 -- the point prediction lies 4.16 sigma OUTSIDE its own confidence interval, while the verdict row reads \"Confirmation\" because the CI overlaps the much wider pre-registered band [0.08, 0.13].",
         "notes": "proposed: report the point-prediction tension alongside the band verdict, and drop \"precisely\"/\"closely\" for the qualitative shape agreement, which is what the evidence supports. Structural; not edited. See anomalies 1 and 2 for the eta value and pin defects in the same block."
+      },
+      {
+        "field_hash": {
+          "md": "4fdf1291a196",
+          "ts": "d3eb1dd11148"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): while 'precisely matches' and 'closely matches the empirical crossover' were repaired, folio/meqou-empirics/predicted-spectra/schrodinger-color-falsifiability.md:25 still asserts 'This function constitutes the unique analytic one-parameter extension of [n]_q = (q^n - q^{-n})/(q - q^{-1}) to a projective chromaticity 2-simplex metric' without a uniqueness hypothesis (and arsinh grows logarithmically whereas [n]_q = sinh(n ln q)/sinh(ln q) grows exponentially)."
       }
     ],
     "trap-nonspeakable": [
