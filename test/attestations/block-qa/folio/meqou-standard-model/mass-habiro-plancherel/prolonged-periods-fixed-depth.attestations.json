@@ -995,6 +995,22 @@
         "severity": "minor",
         "evidence": "Four spaced em-dash pairs/insertions in two paragraphs: 'finite-rank -- it is the de Rham cohomology ... -- the operator M'; 'the operator powers -- and hence the periods -- satisfy'; 'the identification half -- that d and the kernel c are exactly the Bring Picard-Fuchs operator'; and a trailing 'residue weights a_D^(n) -- a consistency test that requires the per-knot weights at n = 2, 3'. The first three are true parentheticals; the last appends an afterthought and is the load-bearing one.",
         "notes": "PROPOSED (not applied - the last clause carries a real scope condition, so it needs a sentence rather than deletion): end the sentence at 'matching it against the residue weights a_D^(n).' and start a new one: 'That consistency test requires the per-knot weights at n = 2, 3.'"
+      },
+      {
+        "field_hash": {
+          "md": "810d6502448e",
+          "ts": "63ee2ddc24eb",
+          "lean": "bb936c3dbbec",
+          "lean_statement": "5be49a983a5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: trailing clause-appending em-dash removed and replaced by a standalone closing sentence; remaining two dash pairs are genuine parentheticals."
       }
     ],
     "trap-triples": [
