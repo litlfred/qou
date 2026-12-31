@@ -271,9 +271,6 @@
   "QOU/BraidsAndKnots/HeckeS3BringBridge.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/HeckeTwoMassPositivity.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean": {
    "stage": 4
   },
@@ -3487,9 +3484,6 @@
   "QOU/Nuclear/EdgeIsospinChannelSymmetry.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/ElectronChargeSectorTrace.lean": {
-   "stage": 3
-  },
   "QOU/Nuclear/ElectronHalfTwistBlock.lean": {
    "stage": 4
   },
@@ -3790,9 +3784,6 @@
   "QOU/Nuclear/StokesSymmetryConstant.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/StrandPairCapHalfBudget.lean": {
-   "stage": 4
-  },
   "QOU/Nuclear/StrandWeightSplit.lean": {
    "stage": 4
   },
@@ -3905,9 +3896,6 @@
    "stage": 4
   },
   "QOU/Observations/CasimirZetaPrefactor.lean": {
-   "stage": 4
-  },
-  "QOU/Observations/ColouredLadderTwist.lean": {
    "stage": 4
   },
   "QOU/Observations/ConditionalRowConjectures.lean": {
@@ -4106,9 +4094,6 @@
    "stage": 4
   },
   "QOU/StandardModel/ColourBridgeObstructions.lean": {
-   "stage": 4
-  },
-  "QOU/StandardModel/ColourContentMesonProbe.lean": {
    "stage": 4
   },
   "QOU/StandardModel/ColourLeviA2.lean": {
@@ -4318,9 +4303,6 @@
   "QOU/StandardModel/SchurWeylCommutantQ.lean": {
    "stage": 3
   },
-  "QOU/StandardModel/SectorTracialStateUniqueness.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean": {
    "stage": 3
   },
@@ -4343,9 +4325,6 @@
    "stage": 4
   },
   "QOU/StandardModel/TransferMatrixLie.lean": {
-   "stage": 4
-  },
-  "QOU/StandardModel/TwoPhotonExponent.lean": {
    "stage": 4
   },
   "QOU/StandardModel/TwoPhotonIndependence.lean": {
