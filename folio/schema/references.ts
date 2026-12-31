@@ -670,6 +670,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gellmann1962" },
 
   { id: "gellmannoakesrenner1968" },
+  { id: "goldberger-treiman1958" },
+  { id: "witten1979-u1" },
+  { id: "veneziano1979" },
+  { id: "parker2018" },
+  { id: "morel2020" },
+  { id: "hughes1980" },
+  { id: "hughes1981" },
+  { id: "nielsen1981" },
+  { id: "roberts1968" },
   { id: "colemanglashow1961" },
 
   { id: "lenstra1983" },
