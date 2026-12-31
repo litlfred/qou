@@ -461,6 +461,22 @@
         "severity": "minor",
         "evidence": "'The current scaffolding SUCCESSFULLY isolates them' — 'successfully' adds nothing a reader can check and upgrades a structural statement into an achievement claim. This is the de-hedging intensifier pattern; the sentence is strictly stronger without it, because isolation either holds or does not.",
         "notes": "Proposed: 'The current scaffolding isolates them, allowing the mass-tower derivation to proceed conditionally.' Not applied inline only because the same paragraph's 'demand substantial upstream formalisation' may also be a substituted intensifier; suggest one pass over both."
+      },
+      {
+        "field_hash": {
+          "md": "de9ee85218cd",
+          "ts": "3be81c2e0f35",
+          "lean": "ea09b1900867"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): intensifiers 'successfully isolates them' and 'demand' were replaced by neutral prose ('need substantial upstream formalisation. The scaffolding isolates them')."
       }
     ],
     "trap-nonspeakable": [

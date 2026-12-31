@@ -4,13 +4,28 @@
   "type": "article-journal",
   "title": "Number of fermion generations derived from anomaly cancellation",
   "author": [
-    {"family": "Dobrescu", "given": "B. A."},
-    {"family": "Poppitz", "given": "E."}
+    {
+      "family": "Dobrescu",
+      "given": "B. A."
+    },
+    {
+      "family": "Poppitz",
+      "given": "E."
+    }
   ],
-  "issued": {"date-parts": [[2001]]},
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
   "container-title": "Physical Review Letters",
   "volume": "87",
   "page": "031801",
-  "URL": "https://arxiv.org/abs/hep-ph/0102010",
-  "note": "arXiv:hep-ph/0102010. Title and authors checked against the arXiv abstract page 2026-12-07; journal volume and page not checked against the publisher. Claim used: with two universal extra dimensions, global anomaly cancellation requires more than one generation, and exactly three if generations share charges and chiralities. Citation only, no full text."
+  "URL": "https://doi.org/10.1103/PhysRevLett.87.031801",
+  "note": "arXiv:hep-ph/0102010. Title and authors checked against the arXiv abstract page 2026-12-07; journal volume, issue, and article number verified via Crossref. Claim used: with two universal extra dimensions, global anomaly cancellation requires more than one generation, and exactly three if generations share charges and chiralities. Citation only, no full text.",
+  "DOI": "10.1103/PhysRevLett.87.031801",
+  "issue": "3",
+  "publisher": "American Physical Society"
 }

@@ -907,6 +907,20 @@
         "severity": "minor",
         "evidence": "'The formal-algebraic solution **demonstrates** that the Garside trajectory crosses both Heegaard tori, **confirming** its non-Seifert JSJ verdict and positive volume' \u2014 two confirmation verbs stacked on a claim a piecewise-affine ODE cannot establish. A trajectory crossing a torus is not a JSJ computation.",
         "notes": "PROPOSED (not applied \u2014 meaning at stake): 'The closed form shows the trajectory crosses both Heegaard tori; the JSJ consequence is argued in rem:garside-as-compound-flow.' And see the closure flag on that block: the Hopf-link closure has zero volume."
+      },
+      {
+        "field_hash": {
+          "md": "fd2d02537509",
+          "ts": "30c932393325"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: .md:10 replaced the false 'confirming its non-Seifert JSJ verdict and positive volume' with 'although its closure is the Hopf link, whose complement is Seifert-fibered with volume zero'."
       }
     ],
     "trap-nonspeakable": [

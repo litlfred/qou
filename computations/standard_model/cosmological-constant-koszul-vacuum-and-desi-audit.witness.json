@@ -1,0 +1,385 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:13:57.482789+00:00",
+  "commitSha": "3e9e9880eead122bf9d954b806539241c53c1c77",
+  "assertions": [
+    {
+      "name": "all_sympy_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 8 algebraic identity families in CosmologicalConstantKoszulVacuumAndDESIBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_112",
+      "computed": "4.01222219174e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-112",
+      "source": "Cross-engine agreement between 128-dps python-flint arb and 120-dps mpmath across all certified quantities"
+    },
+    {
+      "name": "flint_arb_relative_ball_radius_below_1e_minus_115",
+      "computed": "8.73448115788e-128",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "Rigorous interval enclosure radius in 128-dps python-flint arb"
+    },
+    {
+      "name": "sm_supertraces_and_ewsb_vacuum_shift_all_strictly_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmologicalConstantKoszulVacuumAndDESIBridge.sm_top_dominance_forces_negative_veltman_and_quartic_supertraces & ewsb_higgs_vacuum_shift_strictly_negative"
+    },
+    {
+      "name": "ckn_geometric_mean_strict_ordering_and_122_decade_planck_gap",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmologicalConstantKoszulVacuumAndDESIBridge.ckn_holographic_saturation_vs_naive_planck_vacuum & ckn_geometric_mean_cutoff_strict_ordering"
+    },
+    {
+      "name": "all_5_qou_neutrino_arms_strictly_bracket_rho_lambda_quarter",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmologicalConstantKoszulVacuumAndDESIBridge.neutrino_scale_fourth_power_coincidence_bracket (diagnostic coincidence on #21770, NOT a derivation)"
+    },
+    {
+      "name": "desi_dr1_and_dr2_cpl_cross_phantom_divide_strictly_inside_0_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmologicalConstantKoszulVacuumAndDESIBridge.cpl_dark_energy_eos_redshift_cc_lock_and_phantom_crossing"
+    },
+    {
+      "name": "optical_clock_reeb_drift_forces_1_plus_w0_below_1e_minus_9_at_unit_coupling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmologicalConstantKoszulVacuumAndDESIBridge.reeb_clock_q_drift_dark_energy_vs_atomic_clock_lock"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 52,
+  "computation": "cosmological-constant-koszul-vacuum-and-desi-audit",
+  "scriptFile": "cosmological_constant_koszul_vacuum_and_desi_probe.py",
+  "scriptHash": "512b2b64c48e",
+  "scriptCommitSha": "3e9e9880eead122bf9d954b806539241c53c1c77",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cosmological_constant_koszul_vacuum_and_desi_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cosmological_constant_koszul_vacuum_and_desi_probe.py"
+  },
+  "description": "Zero-fit dual 128-dps python-flint + 120-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge: (1) exact Koszul graded Euler characteristic vanishing vs honest non-supersymmetric SM / SM+nu_R supertrace non-cancellation (STr(1) = -62 / -68, V_Veltman < 0, STr_EW(M^4) < 0, Delta rho_EWSB < 0); (2) holographic Cohen-Kaplan-Nelson saturation rho_CKN = (3/(8*pi)) M_Pl^2 H_0^2 vs naive M_Pl^4 and geometric-mean cutoff H_0 < Lambda_CKN < M_Pl; (3) zero-fit quantitative census comparing Planck 2018 rho_Lambda^(1/4) ~ 2.24 meV against all 5 #21770 Normal-Ordering neutrino arms and proton/QCD/EW/GUT seesaw scales; and (4) DESI DR1/DR2 CPL w(z) phantom-divide crossing & Reeb-clock / aeon-time q-drift constraints from optical atomic clocks (Lambda_cc strictly OPEN, selected = 'none', fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "Lambda_cc_status": "OPEN",
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 120,
+    "flint_arb_precision_dps": 128,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "Lambda_cc_status": "OPEN",
+    "lean_module": "QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge",
+    "sympy_stage_t2_certification": {
+      "defects": {
+        "thm1_koszul_graded_euler_vanishing_n1_to_12": 0,
+        "thm2_sm_and_sm_nur_quartic_supertrace_noncancellation": 0,
+        "thm3_veltman_and_quartic_supertrace_top_bound_identity": 0,
+        "thm4_ewsb_higgs_vacuum_shift": 0,
+        "thm5_6_ckn_holographic_ratio_and_epoch_factor": 0,
+        "thm8_cpl_redshift_and_phantom_crossing": 0,
+        "thm9_10_reeb_clock_dark_energy_atomic_clock_lock": 0,
+        "thm12_premise_nonvacuity_rational_check": 0
+      },
+      "total_symbolic_defects": 0,
+      "sm_dof_counts": {
+        "N_B_SM": 28,
+        "N_F_SM": 90,
+        "N_F_SM_plus_3nuR": 96,
+        "STr_1_SM": -62,
+        "STr_1_SM_plus_3nuR": -68
+      }
+    },
+    "qou_sm_one_loop_supertraces_and_ewsb_85dps": {
+      "M_W_QOU_GeV": "80.239672382713662161127526688873198",
+      "M_Z_QOU_GeV": "91.056541801786658468611969633180587",
+      "m_H_QOU_GeV": "125.19298807147180488697766551352139",
+      "m_t_QOU_GeV": "172.51353889245800000000000000000000",
+      "m_tau_Koide_GeV": "1.7769690272267632794055311417017819",
+      "v_weak_QOU_GeV": "246.21964359935898771358033440081211",
+      "lambda_Plancherel_QOU": "0.12866871505360305881058961928710125",
+      "V_Veltman_GeV2": "-277953.4573929188533345184846247114675979481864357687599734406186719096815002765770132",
+      "STr_EW_M2_GeV2": "-278193.1049212719980505411619295154333026322480370166567757032589112622139447321169089",
+      "STr_EW_M4_GeV4": "-9927945889.031102666985692137978613409206382829025914432078170530455170197835428564961",
+      "Delta_rho_EWSB_GeV4": "-118772369.3172861115788139351791443828716003786477268199651387697997604183953354830834",
+      "abs_Delta_rho_EWSB_quarter_GeV": "104.3947972132191151545907794322380299559"
+    },
+    "cosmological_and_holographic_benchmarks_85dps": {
+      "M_Pl_GeV": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+      "M_Pl_red_GeV": "2435323460084288117.275817584584089359587953956787412904753049296216085798401718239044",
+      "H_0_GeV": "1.437722663073871037634517775534538208227208455190279469307231157441025464436877857475e-42",
+      "rho_Lambda_GeV4": "2.518170458623588475394728283328091832287861970689508308295552898833758796904412889944e-47",
+      "rho_Lambda_quarter_meV": "2.240119988194792249297437178979579431622410394938171040938151531301279278705473806404",
+      "rho_CKN_quarter_meV": "2.462613178461530380215104626559466345928328109774243759503730192943163910029547159797",
+      "Lambda_CKN_geometric_mean_meV": "4.189631734398906608962696919897270601797118874913057213077804477800023259329278807105",
+      "rho_Lambda_over_MPl4": "1.133388484052351914614706552750604685712e-123",
+      "S_de_Sitter_Gibbons_Hawking": "3.308662521955521459279010016526928360420e+122",
+      "S_instanton_required_from_MPl": "283.09275463409845521246901035671644",
+      "S_instanton_required_from_MGUT": "258.97817614001730551975947876862062"
+    },
+    "zero_fit_scale_census_vs_rho_lambda": [
+      {
+        "scale_id": "naive_planck_UV",
+        "formula_label": "M_Pl^4",
+        "epistemic_tier": "Tier-2 naive QFT UV ceiling",
+        "rho_quarter_meV": "12208901285838954689567755860575.00986495",
+        "ratio_quarter_over_rhoL_quarter": "5.45011041827162850272876953754e+30",
+        "log10_rho_over_rho_Lambda": "122.945621204380181527442999028"
+      },
+      {
+        "scale_id": "ewsb_higgs_shift",
+        "formula_label": "|Delta rho_EWSB| = m_H^2 v^2 / 8",
+        "epistemic_tier": "Tier-1 QOU Higgs × Tier-2 continuum V_eff",
+        "rho_quarter_meV": "104394797213219.1151545907794322380299559",
+        "ratio_quarter_over_rhoL_quarter": "46602323877010.7093317450458893",
+        "log10_rho_over_rho_Lambda": "54.6736302952405448954809660050"
+      },
+      {
+        "scale_id": "qcd_chiral_condensate",
+        "formula_label": "Lambda_QCD^4",
+        "epistemic_tier": "Tier-2 QOU Type-B QCD confinement scale",
+        "rho_quarter_meV": "327340000000.0000000000000000000000000000",
+        "ratio_quarter_over_rhoL_quarter": "146126101157.549141101836445099",
+        "log10_rho_over_rho_Lambda": "44.6589111875222321998450394370"
+      },
+      {
+        "scale_id": "proton_planck_zeldovich",
+        "formula_label": "m_p^6 / M_Pl^2",
+        "epistemic_tier": "Diagnostic dimensional seesaw (Zeldovich)",
+        "rho_quarter_meV": "260.1087160581415487418247478305140018687",
+        "ratio_quarter_over_rhoL_quarter": "116.113742758820243880387242833",
+        "log10_rho_over_rho_Lambda": "8.25953449656358305236968314679"
+      },
+      {
+        "scale_id": "qcd_planck_zeldovich",
+        "formula_label": "Lambda_QCD^6 / M_Pl^2",
+        "epistemic_tier": "Diagnostic dimensional seesaw (QCD-Planck)",
+        "rho_quarter_meV": "53.59944909676755374722110412041011087145",
+        "ratio_quarter_over_rhoL_quarter": "23.9270438098098658920898480322",
+        "log10_rho_over_rho_Lambda": "5.51555617909325753604605964156"
+      },
+      {
+        "scale_id": "ew_planck_seesaw_MW",
+        "formula_label": "M_W^8 / M_Pl^4",
+        "epistemic_tier": "Diagnostic dimensional seesaw (EW-Planck W)",
+        "rho_quarter_meV": "0.0005273533525537712644173329070152978401210",
+        "ratio_quarter_over_rhoL_quarter": "0.000235412993648943164499191984712",
+        "log10_rho_over_rho_Lambda": "-14.5126782795761484042285926752"
+      },
+      {
+        "scale_id": "ew_planck_seesaw_v_red",
+        "formula_label": "v_weak^8 / M_Pl_red^4",
+        "epistemic_tier": "Diagnostic dimensional seesaw (v / M_Pl_red)",
+        "rho_quarter_meV": "0.02489365946160479299881809445748986311455",
+        "ratio_quarter_over_rhoL_quarter": "0.0111126455693408757588037671988",
+        "log10_rho_over_rho_Lambda": "-7.81673014789437889377452986730"
+      },
+      {
+        "scale_id": "ckn_holographic_saturation",
+        "formula_label": "rho_CKN = (3 / 8 pi) M_Pl^2 H_0^2",
+        "epistemic_tier": "Tier-1 algebraic ratio × Tier-2 F26/F27 epoch",
+        "rho_quarter_meV": "2.462613178461530380215104626559466345928",
+        "ratio_quarter_over_rhoL_quarter": "1.09932199678555387085769647792",
+        "log10_rho_over_rho_Lambda": "0.164499672132681225506512240111"
+      },
+      {
+        "scale_id": "ckn_cutoff_fourth",
+        "formula_label": "Lambda_CKN^4 = M_Pl^2 H_0^2",
+        "epistemic_tier": "Tier-1 geometric mean × Tier-2 F26/F27 epoch",
+        "rho_quarter_meV": "4.189631734398906608962696919897270601797",
+        "ratio_quarter_over_rhoL_quarter": "1.87027112676010473122256872071",
+        "log10_rho_over_rho_Lambda": "1.08761827709909622820396930932"
+      }
+    ],
+    "neutrino_scale_coincidence_census_21770": [
+      {
+        "neutrino_arm_id": "F3_markov_m1_zero",
+        "m1_meV": "0",
+        "m2_meV": "8.7388276336808361589664174827117348",
+        "m3_meV": "50.532368203644561521972560000000000",
+        "sqrt_m1_m2_meV": "0",
+        "m1_over_rhoL_quarter": "0",
+        "m2_over_rhoL_quarter": "3.90105337202184778595035",
+        "strictly_brackets_rhoL_quarter": "1"
+      },
+      {
+        "neutrino_arm_id": "F3_markov_m1_over_m2_q3inv2",
+        "m1_meV": "0.94329539214549106417498922858293662",
+        "m2_meV": "8.7388276336808361589664174827117348",
+        "m3_meV": "50.532368203644561521972560000000000",
+        "sqrt_m1_m2_meV": "2.8711140415533511300570159791450789",
+        "m1_over_rhoL_quarter": "0.421091458098924704515409",
+        "m2_over_rhoL_quarter": "3.90105337202184778595035",
+        "strictly_brackets_rhoL_quarter": "1"
+      },
+      {
+        "neutrino_arm_id": "F3_markov_m1_over_m2_ad",
+        "m1_meV": "0.90852094230598391231267073231118159",
+        "m2_meV": "8.7388276336808361589664174827117348",
+        "m3_meV": "50.532368203644561521972560000000000",
+        "sqrt_m1_m2_meV": "2.8176954974590999730835711761775537",
+        "m1_over_rhoL_quarter": "0.405567981667856272402747",
+        "m2_over_rhoL_quarter": "3.90105337202184778595035",
+        "strictly_brackets_rhoL_quarter": "1"
+      },
+      {
+        "neutrino_arm_id": "F3_markov_geometric_seesaw_ladder",
+        "m1_meV": "1.5112513251590681225741835712476875",
+        "m2_meV": "8.7388276336808361589664174827117348",
+        "m3_meV": "50.532368203644561521972560000000000",
+        "sqrt_m1_m2_meV": "3.6340837692239356492506829292447264",
+        "m1_over_rhoL_quarter": "0.674629632842531245228139",
+        "m2_over_rhoL_quarter": "3.90105337202184778595035",
+        "strictly_brackets_rhoL_quarter": "1"
+      },
+      {
+        "neutrino_arm_id": "F3_classical4_geometric_seesaw_ladder",
+        "m1_meV": "1.5444572855431235751038937504964503",
+        "m2_meV": "8.8343128894026912357931092952021662",
+        "m3_meV": "50.532368203644561521972560000000000",
+        "sqrt_m1_m2_meV": "3.6938081846253886627663079272125883",
+        "m1_over_rhoL_quarter": "0.689452928272707992292129",
+        "m2_over_rhoL_quarter": "3.94367843506536902652776",
+        "strictly_brackets_rhoL_quarter": "1"
+      }
+    ],
+    "cpl_dark_energy_w_of_z_audit": [
+      {
+        "dataset_benchmark": "LambdaCDM_exact_CC",
+        "w0": "-1/1",
+        "wa": "0/1",
+        "w_profile": {
+          "z_0": "-1.00000000000000000000000000000",
+          "z_0p3": "-1.00000000000000000000000000000",
+          "z_0p5": "-1.00000000000000000000000000000",
+          "z_1": "-1.00000000000000000000000000000",
+          "z_2": "-1.00000000000000000000000000000"
+        },
+        "phantom_crossing_a_star": "none_exact_CC",
+        "phantom_crossing_z_star": "none_exact_CC",
+        "a_star_in_open_0_1": "0"
+      },
+      {
+        "dataset_benchmark": "DESI_2024_DR1_CMB_PantheonPlus",
+        "w0": "-827/1000",
+        "wa": "-75/100",
+        "w_profile": {
+          "z_0": "-0.827000000000000000000000000000",
+          "z_0p3": "-1.00007692307692307692307692308",
+          "z_0p5": "-1.07700000000000000000000000000",
+          "z_1": "-1.20200000000000000000000000000",
+          "z_2": "-1.32700000000000000000000000000"
+        },
+        "phantom_crossing_a_star": "0.7693333333333333333333333333333333333333",
+        "phantom_crossing_z_star": "0.2998266897746967071057192374350086655113",
+        "a_star_in_open_0_1": "1"
+      },
+      {
+        "dataset_benchmark": "DESI_2025_DR2_CMB_PantheonPlus",
+        "w0": "-838/1000",
+        "wa": "-62/100",
+        "w_profile": {
+          "z_0": "-0.838000000000000000000000000000",
+          "z_0p3": "-0.981076923076923076923076923077",
+          "z_0p5": "-1.04466666666666666666666666667",
+          "z_1": "-1.14800000000000000000000000000",
+          "z_2": "-1.25133333333333333333333333333"
+        },
+        "phantom_crossing_a_star": "0.7387096774193548387096774193548387096774",
+        "phantom_crossing_z_star": "0.3537117903930131004366812227074235807860",
+        "a_star_in_open_0_1": "1"
+      }
+    ],
+    "reeb_clock_q_drift_constraints_from_optical_clocks": [
+      {
+        "bring_schwinger_arm": "Form_A",
+        "kappa_alpha_q0": "-6.8333902913991829957027677534253564",
+        "optical_clock_dalpha_over_H0_max": "1.4507302992296575447258731966640547e-8",
+        "reeb_clock_uH_max_abs_qdot_over_qH0": "2.123002254174787782153552891742430881013618659458852421426815800346800994329957731042e-9",
+        "max_abs_1_plus_w0_at_kappa_Lambda_eq_1": "7.076674180582625940511842972474769603378728864862841404756052667822669981099859103474e-10",
+        "min_kappa_Lambda_needed_for_DESI_DR2_1pw0": "228921094.66407914118752606645741948",
+        "min_abs_kappa_Lambda_over_kappa_alpha_for_DESI": "33500368.763102801620368220486755643"
+      },
+      {
+        "bring_schwinger_arm": "Form_B",
+        "kappa_alpha_q0": "-6.8333902929736950597784977669464468",
+        "optical_clock_dalpha_over_H0_max": "1.4507302992296575447258731966640547e-8",
+        "reeb_clock_uH_max_abs_qdot_over_qH0": "2.123002253685617323867973400590444664142418442089038418650129189851129697718775240256e-9",
+        "max_abs_1_plus_w0_at_kappa_Lambda_eq_1": "7.076674178952057746226578001968148880474728140296794728833763966170432325729250800855e-10",
+        "min_kappa_Lambda_needed_for_DESI_DR2_1pw0": "228921094.71682587595601716906027928",
+        "min_abs_kappa_Lambda_over_kappa_alpha_for_DESI": "33500368.763102801620368220486755643"
+      },
+      {
+        "bring_schwinger_arm": "Form_C",
+        "kappa_alpha_q0": "-6.8333902887341933605447312763520709",
+        "optical_clock_dalpha_over_H0_max": "1.4507302992296575447258731966640547e-8",
+        "reeb_clock_uH_max_abs_qdot_over_qH0": "2.123002255002748540098346784006298678577968459008872597546638220147639899238792444171e-9",
+        "max_abs_1_plus_w0_at_kappa_Lambda_eq_1": "7.076674183342495133661155946687662261926561530029575325155460733825466330795974813904e-10",
+        "min_kappa_Lambda_needed_for_DESI_DR2_1pw0": "228921094.57480100565988504943970027",
+        "min_abs_kappa_Lambda_over_kappa_alpha_for_DESI": "33500368.763102801620368220486755643"
+      }
+    ],
+    "dual_engine_certification": {
+      "num_certified_quantities": 84,
+      "max_rel_diff_flint_vs_mpmath": "4.01222219174e-120",
+      "max_flint_arb_rel_radius": "8.73448115788e-128"
+    },
+    "comparison_boundary_literature": {
+      "Weinberg_1989": "Weinberg, Rev. Mod. Phys. 61, 1-23 (1989): classic formulation of the cosmological constant problem and the ~120-order mismatch between QFT vacuum energy and observed rho_Lambda.",
+      "Cohen_Kaplan_Nelson_1999": "Cohen, Kaplan, & Nelson, Phys. Rev. Lett. 82, 4971-4974 (1999): effective field theory IR-UV holographic bound avoiding black-hole collapse, rho_CKN ~ M_Pl^2 H_0^2 and Lambda_CKN ~ sqrt(M_Pl H_0).",
+      "Gibbons_Hawking_1977": "Gibbons & Hawking, Phys. Rev. D 15, 2738-2751 (1977): de Sitter horizon entropy S_dS = 3 pi / (Lambda_cc l_Pl^2) ~ 3.3e122.",
+      "Planck_2018": "Planck Collaboration (Aghanim et al.), A&A 641, A6 (2020): H_0 = 67.4 +/- 0.5 km/s/Mpc, Omega_Lambda = 0.6847 +/- 0.0073, yielding rho_Lambda^(1/4) ~ 2.24 meV.",
+      "DESI_2024_2025": "DESI Collaboration (Adame et al., JCAP 02 (2025) 021, arXiv:2404.03002; DESI DR2 2025, arXiv:2503.14738) + Pantheon+ (Brout et al., ApJ 938, 110 (2022)): CPL (w_0, w_a) dark-energy constraints with central values in the phantom-crossing quadrant (w_0 > -1, w_a < 0).",
+      "Optical_Clock_Alpha_Drift": "Filzinger et al., Phys. Rev. Lett. 130, 253001 (2023); Lange et al., Phys. Rev. Lett. 126, 011102 (2021): optical atomic-clock bound |d(ln alpha)/dt| < 1e-18 yr^-1, severely constraining any Reeb-clock / aeon-time q-drift.",
+      "Honest_Scope_Boundary": "Lambda_cc remains strictly OPEN (fake_retirements = 0). Exact Koszul Euler vanishing chi_Koszul = 0 does NOT cancel non-supersymmetric SM UV supertraces (STr(1) = -62/-68, V_Veltman < 0, STr(M^4) < 0); the #21770 neutrino-scale bracket m_nu1 < rho_Lambda^(1/4) < m_nu2 is a diagnostic coincidence, NOT a derivation."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants), which is the proton pin",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

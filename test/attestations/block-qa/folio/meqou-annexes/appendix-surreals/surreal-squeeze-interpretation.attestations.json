@@ -665,6 +665,21 @@
         "severity": "minor",
         "evidence": "'Every millennium-problem remark in this chapter and Chapter 7 ... reduces to this lemma' is an unqualified universal that the corpus now contradicts: rem:millennium-unification states the Navier--Stokes row 'is a different inference, not a sixth instance of the same one' and carries no delta, yet rem:ns-surreal-bound is listed here as one of the five reductions.",
         "notes": "STRUCTURAL (cross-block currency) \u2014 proposed: 'Every millennium-problem remark ... except the Navier--Stokes bound reduces to this lemma; the Navier--Stokes row compares a production rate to an absorption rate in the same notation (see rem:millennium-unification).' Verified against ns-surreal-bound.md, whose inequality Z_q > Delta_q is stated as 'automatic' with no delta."
+      },
+      {
+        "field_hash": {
+          "md": "0d5f3d7b0a3e",
+          "ts": "0c06d0853e6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): the unqualified universal 'Every millennium-problem remark... reduces to this lemma' was removed, and Navier-Stokes is now described as a related rate comparison."
       }
     ],
     "trap-nonspeakable": [

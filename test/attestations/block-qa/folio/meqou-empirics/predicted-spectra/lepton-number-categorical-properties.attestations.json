@@ -540,6 +540,21 @@
         "severity": "minor",
         "evidence": "Five spaced dashes in one block (line 52 '--', lines 59, 74, 85, 95 '---'), and three of them are doing sentence structure rather than parenthesis. L52 'It is also what the corpus already does -- `AntiparticleCrossingReversalContext` takes the mirror to be ...' joins two independent clauses where a colon is the mark. L74 'so L jumps from 0 to 1 on the baryon --- violating conservation clause 3 above' appends a participial afterthought. L85 'no function of the state can give them +1 and -1 --- quite apart from sign(0) = 0 != +1' appends a second, independent argument as a trailing clause, which buries it. (L59 and L95 are genuine appositives and would pass on their own; it is the concentration that is the tell.) The block also mixes the two spellings, one '--' against four '---', so they do not even render alike.",
         "notes": "flagged, not fixed — the block is a live refutation record citing four Lean files and two beans, and repunctuating an argument whose clause boundaries carry the logic is not a mechanical edit. Proposed: L52 '... what the corpus already does: `AntiparticleCrossingReversalContext` takes ...'; L74 '... on the baryon, violating conservation clause 3 above'; L85 split into its own sentence, 'Quite apart from that, sign(0) = 0 != +1.' — which promotes the second obstruction from an afterthought to a stated one. Leave L59 and L95, and normalise the L52 '--' to '---' if any dash survives. TWO MATH FINDINGS on the same block, not fixed inline. (1) The bullet list under 'Each smoothing L_0^{pm} contributes:' says the neutral component is 'One neutrino or antineutrino (K_{0_1} or K_{0_1}^{sigma}) with lepton number -1' — flatly -1. That contradicts the assignment table further down, which gives nu_e L = +1 and nu_e^{sigma} L = -1, and contradicts the sentence immediately after the table, 'The charged lepton carries L = pm 1. The neutrino carries L = mp 1.' It also contradicts the Lean sibling's docstring ('Neutrinos (unknot components): L = -1 or +1'). The bullet is right only for beta^-; the table is the correct general statement. Proposed: 'One neutrino or antineutrino ... carrying the opposite sign, so the pair sums to zero.' (2) Line 59: 'the antiparticles are sigma_1^{-1}, sigma_1^{-3} --- distinct braid words that both close to the unknot'. sigma_1^{-3} closes to the MIRROR TREFOIL, not the unknot; 3_1 is chiral, so sigma_1^3 and sigma_1^{-3} close to different knots. The 'mirror acts freely on words while fixing the knot type' point holds only for the amphichiral unknot pair sigma_1 / sigma_1^{-1}, and as written the sentence extends it to the trefoil pair, where it is false. Proposed: restrict the claim to the neutrino pair and state separately that for e^- the mirror moves the knot type as well. THIRD, non-trap: the paragraph 'An earlier version of this section asserted ... That is false' narrates the document's own revision history in scholarly prose; per AGENTS.md 4d that belongs in authorNotes with kind 'refined-framing', not in the .md body."
+      },
+      {
+        "field_hash": {
+          "md": "c759cde10fca",
+          "ts": "a792b302be91"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/lepton-number-categorical-properties.md:55,72,82,90 still retains four clause-appending '---' em-dashes ('--- violating conservation clause 3 above', '--- quite apart from sign(0) = 0 != +1')."
       }
     ],
     "trap-triples": [
