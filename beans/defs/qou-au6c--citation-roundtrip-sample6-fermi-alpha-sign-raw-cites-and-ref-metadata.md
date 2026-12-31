@@ -2,14 +2,14 @@
 # qou-au6c
 $schema: bean/1.0.0
 title: 'Citation round-trip Sample 6 ([540:660]): fix hadron-half-life-fermi muon/alpha sign drift, Goldberger-Treiman/Witten-Veneziano raw citations, zhang1998 note, and 3 reference records'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
   - citations
   - stabilization
 created_at: 2026-12-30T04:04:00Z
-updated_at: 2026-12-31T22:41:12Z
+updated_at: 2026-12-31T23:20:35Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 
 ## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
 Claimed. Item 2 is in draft PR #22279 (@ `6d73cb15acc7`): `goldberger-treiman1958` beside `ericson-weise1988`; `witten1979-u1`, `veneziano1979` in place of the raw journal strings; all three records Crossref-verified. With that PR every item of this bean is addressed; close on merge.
+
+## Closed 2026-12-31T23:20:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+PR #22279 merged as `3248469d41`: item 2 is on main (Goldberger–Treiman 1958, Witten 1979, Veneziano 1979 as verified records). Items 1, 3 and 4 were fixed earlier. Nothing left open.

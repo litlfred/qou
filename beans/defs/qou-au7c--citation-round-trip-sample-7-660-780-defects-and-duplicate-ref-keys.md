@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:33:00Z
-updated_at: 2026-12-31T23:12:35Z
+updated_at: 2026-12-31T23:20:35Z
 parent: qou-5vkl
 ---
 
@@ -84,3 +84,6 @@ Draft PR #22279 (@ `6d73cb15acc7`) covers item 4 (`roberts1968`, Crossref-verifi
 
 ## Update 2026-12-31T23:12:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 Item 1: PR #22293 merged as `8f384ca3a6`. Open: item 3 (owner consent to retire `garoufalidis2013.json`); items 4, 5.1 and 5.5 are in PR #22279 (not yet merged); lines 9 and 80 of the interpretation block (0.18 % figure, pin unverified).
+
+## Update 2026-12-31T23:20:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+PR #22279 merged as `3248469d41`: items 4, 5.1 and 5.5 are on main. Open: item 3 (retirement of `garoufalidis2013.json`; question with exact steps is with the swarm manager for an owner card) and the unsupported "0.18 % mean, Z = 1..20" figure (origin: `docs/audits/2026-05-04-per-derivation-weights-result.md:9`, 0.18 % on A ≤ 9 for a different assembly; correction options with the swarm manager).

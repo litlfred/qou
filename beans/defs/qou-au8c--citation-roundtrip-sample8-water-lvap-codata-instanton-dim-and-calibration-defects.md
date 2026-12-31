@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:55:00Z
-updated_at: 2026-12-31T22:41:12Z
+updated_at: 2026-12-31T23:20:35Z
 parent: qou-5vkl
 ---
 
@@ -64,3 +64,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 
 ## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
 Draft PR #22279 (@ `6d73cb15acc7`) covers item 4.2 (`nielsen1981`, `hughes1980`, `hughes1981`). CORRECTION to this bean: the DOI 10.1016/0370-2693(80)90594-8 given above for Hughes 1980 resolves on Crossref to Fröhlich–Morchio–Strocchi, Phys. Lett. B 97, 249–252; Hughes, 'Some comments on asymptotic freedom', pp. 246–248, is 10.1016/0370-2693(80)90593-6. Still open: item 1 (water vaporisation source; dashboard generator) and item 2 (instanton dim hypothesis; statement change).
+
+## Update 2026-12-31T23:20:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+PR #22279 merged as `3248469d41`: item 4.2 is on main. Open: item 1 (dashboard source card) and item 2 (parked by owner card "B Settle dimension first").
