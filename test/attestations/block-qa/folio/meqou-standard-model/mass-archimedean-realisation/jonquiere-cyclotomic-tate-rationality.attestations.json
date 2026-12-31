@@ -7,6 +7,55 @@
     "path": "folio/meqou-standard-model/mass-archimedean-realisation/jonquiere-cyclotomic-tate-rationality"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T01:05:41.000Z",
+        "reviewed_sha": "150027a6d84e5f98eba54dcf37e09e7dbbba2bc0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "45f84eb99aa5",
+          "ts": "bb0c041f3d2c",
+          "lean": "347432f16777",
+          "lean_statement": "4acf75e0db7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:24:28.230Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "Narrative derives the formula from the Fourier coefficients of the Bernoulli polynomials and splits the series at k = 0; jonquiere_tate_rationality_complex does the same through Mathlib's Fourier series of the Bernoulli polynomials, for n >= 2 and K >= 2."
+      },
+      {
+        "field_hash": {
+          "md": "92269ca6893c",
+          "ts": "bb0c041f3d2c",
+          "lean": "347432f16777",
+          "lean_statement": "4acf75e0db7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:36.952Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "K >= 2 and zeta_K = exp(2 pi i/K) named as in the Lean statement."
+      }
+    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
@@ -225,21 +274,6 @@
         "reviewed_at": "2026-07-07T14:26:56.983566Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Criteria met. No obvious issues detected during automated analysis."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T01:05:41.000Z",
-        "reviewed_sha": "150027a6d84e5f98eba54dcf37e09e7dbbba2bc0",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1405,6 +1439,21 @@
         "severity": "minor",
         "evidence": "Four de-hedged tokens in two consecutive sentences: 'The GENUINELY new period content isolates PRECISELY to the right-parity part. This DICTATES why the depth-2 imaginary Im Li_2 and the depth-3 real Re Li_3 carry the TRUE periods.' 'Dictates' asserts an explanatory necessity the block only exhibits, and 'true periods' is doing rhetorical rather than technical work (the technical statement is 'the right-parity part is the part not killed by the Beilinson regulator').",
         "notes": "proposed: 'The new period content is confined to the right-parity part. This is why the depth-2 imaginary part Im Li_2 and the depth-3 real part Re Li_3 carry the period content.'"
+      },
+      {
+        "field_hash": {
+          "md": "92269ca6893c",
+          "ts": "bb0c041f3d2c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: jonquiere-cyclotomic-tate-rationality.md:9 still retains 'The genuinely new period content isolates precisely to the right-parity part. This dictates why ... carry the true periods.'"
       }
     ],
     "trap-nonspeakable": [

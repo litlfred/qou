@@ -262,4 +262,64 @@ theorem small_t_analytic_window_dressed_ceiling
 
 end SmallTAnalyticWindow
 
+/-- **Bundled Package Theorem (Generic `A_d*` Closed-Walk Homology, Unitary Axis-Pair & Planar
+Rhombus Bounds, and Faà di Bruno Small-`t` Analytic Window):**
+Combines over any strictly linearly ordered commutative ring `R`:
+1. Generic `A_d*` closed-walk length decomposition `L = (d + 1) * |k_w| + 2 * P`, bipartiteness of
+   odd-dimensional `A_{2 m + 1}^*`, shortest odd-cycle bound `2 m + 1 ≤ L` on even-dimensional
+   `A_{2 m}^*`, exclusion of `1`- and `3`-cycles for all `d_3 ≥ 3`, and universal double-winding
+   threshold `8 ≤ L_1 + L_2` for `4 ≤ L_1, L_2` versus `3 + 3 = 6` at `d = 2`;
+2. Uniform hop-operator norm and spectral-gap bounds `Tnorm ≤ d + 1 < δf` (`0 < δf - (d + 1)`)
+   together with the cleared planar `4`-step rhombus eigenvalue law
+   `d^2 * (4 * c^2 - 4) = 4 - 4 * d^2 < 0` for all `2 ≤ d` and `d * c = ±1`;
+3. Strict positivity of the Faà di Bruno resolvent polynomials `faaP2 r`, `faaP4 r`, `faaP6 r`,
+   and `clearedC2Bound r G` for `0 < r, G`, together with the certified small-`t` dressed ceiling
+   `X_ν < X_0`, `P < X_0`, `B + α * P < B + α * X_0`, and `0 < c_eff` on `0 < t < t_*` (`C_2 * t_* = c_1`). -/
+theorem adstar_generic_homology_rhombus_and_small_t_window_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (d : ℕ) (hd : 2 ≤ d)
+    (nPlus nMinus : Fin (d + 1) → ℕ) (k_w : ℤ)
+    (hnet : ∀ a : Fin (d + 1), (nPlus a : ℤ) - (nMinus a : ℤ) = k_w)
+    (axisNorm : Fin (d + 1) → R) (Tnorm δf c : R)
+    (hunit : ∀ a : Fin (d + 1), axisNorm a ≤ 1)
+    (hT : Tnorm ≤ ∑ a : Fin (d + 1), axisNorm a)
+    (hδ : ((d + 1 : ℕ) : R) < δf)
+    (hc : (d : R) * c = -1 ∨ (d : R) * c = 1)
+    (r G X0 c1 C2 R2 t tStar V B α c_eff : R)
+    (hr : 0 < r) (hG : 0 < G)
+    (hC2 : 0 < C2) (ht0 : 0 < t) (htt : t < tStar) (htStar : C2 * tStar = c1)
+    (hR2 : R2 ≤ C2 * t ^ 2) (hV : 0 ≤ V) (hα : 0 < α)
+    (hceff : (B + α * X0) - (B + α * ((X0 - c1 * t + R2) - V)) = c_eff * α ^ 2) :
+    (((∑ a : Fin (d + 1), (nPlus a + nMinus a)) =
+        (d + 1) * k_w.natAbs + 2 * (∑ a : Fin (d + 1), min (nPlus a) (nMinus a))) ∧
+      (∀ m_dim k_abs P_pair : ℕ,
+        ∃ l_even : ℕ, ((2 * m_dim + 1) + 1) * k_abs + 2 * P_pair = 2 * l_even) ∧
+      (∀ m_dim k_abs P_pair L_walk : ℕ,
+        (2 * m_dim + 1) * k_abs + 2 * P_pair = L_walk → L_walk % 2 = 1 →
+          1 ≤ k_abs ∧ 2 * m_dim + 1 ≤ L_walk) ∧
+      (∀ d_3 k_abs P_pair : ℕ, 3 ≤ d_3 →
+        (d_3 + 1) * k_abs + 2 * P_pair ≠ 1 ∧ (d_3 + 1) * k_abs + 2 * P_pair ≠ 3) ∧
+      (∀ L1 L2 : ℕ, 4 ≤ L1 → 4 ≤ L2 →
+        8 ≤ L1 + L2 ∧ ((2 + 1) * 1 + 2 * 0 = 3 ∧ 3 + 3 = 6))) ∧
+    ((Tnorm ≤ ((d + 1 : ℕ) : R) ∧ 0 < δf - ((d + 1 : ℕ) : R) ∧ Tnorm < δf) ∧
+      ((d : R) ^ 2 * (4 * c ^ 2 - 4) = 4 - 4 * (d : R) ^ 2 ∧
+        (d : R) ^ 2 * (4 * c ^ 2 - 4) < 0)) ∧
+    ((0 < faaP2 r ∧ 0 < faaP4 r ∧ 0 < faaP6 r ∧ 0 < clearedC2Bound r G) ∧
+      ((X0 - c1 * t + R2) < X0 ∧
+        ((X0 - c1 * t + R2) - V) < X0 ∧
+        B + α * ((X0 - c1 * t + R2) - V) < B + α * X0 ∧
+        0 < c_eff)) :=
+  ⟨⟨adstar_closed_walk_length_decomp d nPlus nMinus k_w hnet,
+    adstar_bipartite_for_odd_dim,
+    fun m_dim k_abs P_pair L_walk hL hodd =>
+      adstar_shortest_odd_cycle_for_even_dim m_dim k_abs P_pair L_walk hL hodd,
+    fun d_3 k_abs P_pair hd3 =>
+      adstar_no_1_or_3_cycle_for_d_ge_3 d_3 k_abs P_pair hd3,
+    fun L1 L2 h1 h2 => adstar_min_double_winding_length L1 L2 h1 h2⟩,
+   ⟨adstar_hop_operator_norm_le_d_plus_one d axisNorm Tnorm δf hunit hT hδ,
+    adstar_rhombus_eigenvalue_generic d hd c hc⟩,
+   ⟨faa_di_bruno_resolvent_polys_pos r G hr hG,
+    small_t_analytic_window_dressed_ceiling X0 c1 C2 R2 t tStar V B α c_eff
+      hC2 ht0 htt htStar hR2 hV hα hceff⟩⟩
+
 end QOU.StandardModel.AdStarGenericAndSmallTWindowBridge

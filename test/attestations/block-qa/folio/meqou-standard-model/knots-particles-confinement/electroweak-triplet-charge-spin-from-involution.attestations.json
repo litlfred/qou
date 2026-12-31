@@ -828,6 +828,22 @@
         "reviewed_sha": "08a520eec3ff0f69f02772f35d377a90cf9e65b3",
         "severity": "major",
         "evidence": "folio/meqou-standard-model/knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.md:2 the statement is a single ~10-clause paragraph defining v_c, 2s, Q and the postulate inline; :13-19 then pack scope notes, an isospin non-derivation, the Weinberg-mixing argument and an SM interpretation into the theorem block. Fails the strict 16/16 bar on economy and linear argument."
+      },
+      {
+        "field_hash": {
+          "md": "367086468029",
+          "ts": "1cc50cd34fb2",
+          "lean": "b81edd6205aa"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.md:1-19 retains a 10-clause single-paragraph theorem statement defining v_c, 2s, Q, and the sector postulate inline, followed by four scope/interpretation paragraphs inside the theorem block."
       }
     ],
     "milnor-brevity": [

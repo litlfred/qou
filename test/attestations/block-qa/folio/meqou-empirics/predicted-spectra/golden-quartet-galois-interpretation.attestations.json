@@ -657,6 +657,21 @@
         "severity": "minor",
         "evidence": "The middle sentence stacks three adverbial phrases on one verb and runs 27 words: 'A pure real orbit $Q$ replaces this bookkeeping to strictly bound physical observables within the maximal real subfield during Bring's curve reductions.' - 'to strictly bound ... within ... during ...' gives the reader three places to attach each phrase. The closing sentence uses 'structures' as a bare transitive verb ('The joint group ... acting on $Q$ structures the QOU model'), which is vague and stalls aloud.",
         "notes": "Structural, not edited. Proposed fix: 'A pure real orbit $Q$ replaces that bookkeeping, keeping every physical observable inside the maximal real subfield throughout the reduction of Bring's curve. The joint group $G = \\mathrm{Gal}\\times\\langle\\iota\\rangle$ then acts on $Q$, and that action is what the QOU model uses.' Note the same 'strictly bound ... by/within' construction appears in rem:gauge-coupling-uniqueness-novelty - a two-block cluster of the de-hedging intensifier pattern."
+      },
+      {
+        "field_hash": {
+          "md": "5eb301f9bbf3",
+          "ts": "1aeaa585443a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/golden-quartet-galois-interpretation.md:1 still stacks 'to strictly bound physical observables within the maximal real subfield during Bring's curve reductions' and closes with 'structures the QOU model'."
       }
     ]
   }

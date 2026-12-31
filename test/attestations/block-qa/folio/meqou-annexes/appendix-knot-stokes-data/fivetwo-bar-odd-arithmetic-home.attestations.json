@@ -119,6 +119,21 @@
         "severity": "major",
         "evidence": "three narrations, two fixed: 'it is worth stating separately from the identity it follows from'; 'The useful form of the lesson is...'. Remaining: the section header 'A correction this remark exists to carry' narrates the block's own purpose",
         "notes": "fixes applied: -> 'it is stated separately from the identity it follows from'; -> 'The lesson generalises to a question to ask of any such claim'. Proposed (structural, not applied): header -> 'The retracted $\\mathbb{Q}(\\sqrt{-7})$ identification'"
+      },
+      {
+        "field_hash": {
+          "md": "481d067cd88a",
+          "ts": "60330e0a1502"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): the meta-commentary header 'A correction this remark exists to carry' was replaced by 'Alexander layer versus geometric layer'; zero self-narrating emphasis remains."
       }
     ],
     "trap-thesis-restatement": [
