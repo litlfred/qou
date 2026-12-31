@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:10:53Z",
- "generatedBy": "preview-index.yml run 52867971494",
+ "generatedAt": "2026-12-31T00:15:45Z",
+ "generatedBy": "preview-index.yml run 52868668339",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,107 @@
   }
  },
  "prs": [
+  {
+   "number": 22155,
+   "title": "feat(nuclear): General Tower Pillar T20 d=1..6 nuclear liquid-drop fissility & beta-stability valley",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "36ee85e53d324387c17912cf1308ae5d30721f12",
+   "branch": "antigravity/w9-t20-general-tower-nuclear-ldm-2026-12-30",
+   "updatedAt": "2026-12-31T00:15:27Z",
+   "createdAt": "2026-12-31T00:15:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22154,
+   "title": "General Tower Pillar T22: Superfluid BEC Critical Dimension (T_c > 0 <-> d >= 3), Bogoliubov Sound & Codimension-2 Quantized Vortex Filaments (d=1..6)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e3304d9950103fd525eb6ed1bedc523e6f54b959",
+   "branch": "antigravity/w11-general-tower-t22-superfluid-bec-vortex-2026-12-30",
+   "updatedAt": "2026-12-31T00:15:26Z",
+   "createdAt": "2026-12-31T00:15:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22153,
+   "title": "Foundations (General Tower Pillar T23): d-Dimensional Casimir Vacuum Energy, Bernoulli-Zeta Reflection, and Universal Luscher Flux-Tube Term (d = 1..7)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eb7fddb3022d1d399b93e06c9b6aeb03e21399ee",
+   "branch": "antigravity/w4-t23-casimir-bernoulli-luscher-2026-12-30",
+   "updatedAt": "2026-12-31T00:14:53Z",
+   "createdAt": "2026-12-31T00:14:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22152,
+   "title": "bibliography,qa(stabilization): drain 0-overlap data-source cites, sync delta .ts cites, and fix 9 cross-paper \\ref links (qou-au9r Wave 32)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "57abe85de0bddce7482c9123edd2d422baf63fc1",
+   "branch": "claude/post-wave-delta-citation-and-ref-hygiene-2026-12-30",
+   "updatedAt": "2026-12-31T00:13:11Z",
+   "createdAt": "2026-12-31T00:13:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22151,
+   "title": "feat(qou): General Tower Pillar T14 \u2014 Sp(2g, F_2), Siegel modular rings (g=1..5), & direct 136-char Bring J_8 = 0 certification",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "16753073b4b19ac42bdd24c7b3b19aefea1b32d2",
+   "branch": "antigravity/w10-general-tower-t14-sp2g-siegel-2026-12-30",
+   "updatedAt": "2026-12-31T00:12:20Z",
+   "createdAt": "2026-12-31T00:12:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22150,
+   "title": "docs(vol1-4): Wave-19 strictly disjoint integration \u2014 General Tower T1/T2/T3/T5, Pillars 11\u201312, Higgs, 1S\u20132S QED & Nuclear Audits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "faf57f78efe1e130aaae6c0cf662258805a6bfbb",
+   "branch": "antigravity/w7-vol1234-wave19-general-tower-t1t2t3t5-2026-12-30",
+   "updatedAt": "2026-12-31T00:11:45Z",
+   "createdAt": "2026-12-31T00:11:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22149,
+   "title": "feat(foundations): general-tower Hurwitz division algebras, sedenion obstruction, and SL(2,K) ladder (Pillar T19)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "260a57a42d606ef04acad175808664410cd6ded9",
+   "branch": "antigravity/w14p-general-tower-hurwitz-sl2k-2026-12-30",
+   "updatedAt": "2026-12-31T00:10:51Z",
+   "createdAt": "2026-12-31T00:10:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22148,
    "title": "feat(foundations): General Tower Pillar T17 \u2014 Molecular Simplex Hybridization (cos \u03b8_d = -1/d), Euler/Fullerene 12-Pentagon Lock, & d=3 Bond-Angle Exhaustion",
@@ -1199,23 +1300,6 @@
    "createdAt": "2026-12-30T23:02:22Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22060,
-   "title": "citations(stabilization): remediate Batch 2 of 17 cold-audit citation, duplicate-key, and hypothesis defects (qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a3502cf37e3b800a8d6238b09b37a9fe31406fdc",
-   "branch": "claude/fix-cold-audit-citation-defects-batch2-2026-12-30",
-   "updatedAt": "2026-12-30T23:02:21Z",
-   "createdAt": "2026-12-30T23:02:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 22059,
