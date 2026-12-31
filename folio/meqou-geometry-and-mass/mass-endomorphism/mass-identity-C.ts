@@ -1,7 +1,9 @@
-import { definition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default definition({
-  label: "def:mass-identity-C",
+export default remark({
+  label: "rem:mass-identity-C",
+  renamedFrom: ["def:mass-identity-C"],
+  interprets: "prop:mass-identity-kz-every-coupling",
   lean: { ref: "qou:QOU.Torsion.MassIdentityC", validation: "not_checked" },
   title: "Archimedean realisation: traced multiplicative integral of the KZ connection",
   tags: ["archimedean", "mass", "multiplicative-integral", "kz-connection"],
@@ -14,7 +16,7 @@ export default definition({
     {
       kind: "status",
       date: "2026-12-31",
-      body: "Reworded to the traced loop integral of the KZ connection (owner card, option \"A Draft the replacement (Recommended)\"; draft PR). The equality with def:mass-identity is prop:mass-identity-kz-every-coupling, Lean QOU.Mass.BridgeAMultiplicativeIntegral.exists_tendsto_massClass_all (via tendsto_massClass_all, which holds for every signed word), with hypotheses V = C^2, q = e^{2 pi i kappa}, (1 + q^2) wi = 1, w 0 = 1, w 1 = q^2; its limit is the framing-corrected trace, and the division by [2]^c is not in the Lean. The surface integral of (nabla_A q, L wedge F+) is not recovered by this realisation. Whether the block stays a definition or becomes a remark interpreting the proposition is open for the owner.",
+      body: "Reworded to the traced loop integral of the KZ connection (owner cards 2026-12-31, \"A Draft the replacement (Recommended)\" and \"A Approve (Recommended)\"). The equality with def:mass-identity is prop:mass-identity-kz-every-coupling, Lean QOU.Mass.BridgeAMultiplicativeIntegral.exists_tendsto_massClass_all (via tendsto_massClass_all, which holds for every signed word), with hypotheses V = C^2, q = e^{2 pi i kappa}, (1 + q^2) wi = 1, w 0 = 1, w 1 = q^2; its limit is the framing-corrected trace, and the division by [2]^c is not in the Lean. The surface integral of (nabla_A q, L wedge F+) is not recovered by this realisation. Made a remark interpreting the proposition and moved after it (owner card 2026-12-31, \"A Remark (Recommended)\"). The coupling shift is written nu, so that c is only the number of components, as in def:mass-identity.",
     },
     {
       kind: "caveat",

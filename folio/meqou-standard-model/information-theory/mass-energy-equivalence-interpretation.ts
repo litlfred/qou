@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "meqou-foundations:prop:mass-energy",
     "cor:braid-rest-energy",
-    "meqou-geometry-and-mass:def:mass-identity-C",
+    "meqou-geometry-and-mass:rem:mass-identity-C",
     "rem:mass-energy-electron-check",
     "rem:mass-energy-pair-creation",
   ],

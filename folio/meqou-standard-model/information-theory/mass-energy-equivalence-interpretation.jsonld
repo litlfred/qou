@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-mass-energy",
     "papers/meqou-standard-model/blocks/cor-braid-rest-energy",
-    "papers/meqou-geometry-and-mass/blocks/def-mass-identity-C",
+    "papers/meqou-geometry-and-mass/blocks/rem-mass-identity-C",
     "papers/meqou-standard-model/blocks/rem-mass-energy-electron-check",
     "papers/meqou-standard-model/blocks/rem-mass-energy-pair-creation"
   ],
