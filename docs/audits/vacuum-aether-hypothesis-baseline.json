@@ -29,10 +29,10 @@
   },
   "debt_counts": {
     "lean": {
-      "field_on_ring_algebra": 593,
+      "field_on_ring_algebra": 591,
       "chiral_q_on_bar_even": 18,
       "overbundled_qou_axiom": 7,
-      "gratuitous_post_tau_fibre": 1148
+      "gratuitous_post_tau_fibre": 1141
     },
     "monograph_md": {
       "field_on_ring_algebra": 112,
@@ -41,10 +41,10 @@
       "gratuitous_post_tau_fibre": 0
     },
     "total_files_or_blocks": {
-      "field_on_ring_algebra": 705,
+      "field_on_ring_algebra": 703,
       "chiral_q_on_bar_even": 18,
       "overbundled_qou_axiom": 157,
-      "gratuitous_post_tau_fibre": 1148
+      "gratuitous_post_tau_fibre": 1141
     }
   },
   "files": {
@@ -215,9 +215,6 @@
     },
     "QOU/BraidsAndKnots/HeckeS3BringBridge.lean": {
       "gratuitous_post_tau_fibre": 6
-    },
-    "QOU/BraidsAndKnots/HeckeTwoMassPositivity.lean": {
-      "gratuitous_post_tau_fibre": 2
     },
     "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
       "field_on_ring_algebra": 2,
@@ -3255,9 +3252,6 @@
     "QOU/Nuclear/EdgeIsospinChannelSymmetry.lean": {
       "gratuitous_post_tau_fibre": 16
     },
-    "QOU/Nuclear/ElectronChargeSectorTrace.lean": {
-      "gratuitous_post_tau_fibre": 3
-    },
     "QOU/Nuclear/ElectronHalfTwistBlock.lean": {
       "gratuitous_post_tau_fibre": 15
     },
@@ -3626,9 +3620,6 @@
       "field_on_ring_algebra": 1,
       "gratuitous_post_tau_fibre": 1
     },
-    "QOU/Nuclear/StrandPairCapHalfBudget.lean": {
-      "gratuitous_post_tau_fibre": 1
-    },
     "QOU/Nuclear/StrandWeightSplit.lean": {
       "field_on_ring_algebra": 3,
       "gratuitous_post_tau_fibre": 6
@@ -3752,10 +3743,6 @@
     "QOU/Observations/CasimirZetaPrefactor.lean": {
       "field_on_ring_algebra": 2,
       "gratuitous_post_tau_fibre": 2
-    },
-    "QOU/Observations/ColouredLadderTwist.lean": {
-      "field_on_ring_algebra": 1,
-      "gratuitous_post_tau_fibre": 1
     },
     "QOU/Observations/ConditionalRowConjectures.lean": {
       "field_on_ring_algebra": 2,
@@ -4017,10 +4004,6 @@
     "QOU/StandardModel/ColourBridgeObstructions.lean": {
       "field_on_ring_algebra": 1
     },
-    "QOU/StandardModel/ColourContentMesonProbe.lean": {
-      "field_on_ring_algebra": 5,
-      "gratuitous_post_tau_fibre": 8
-    },
     "QOU/StandardModel/ColourLeviA2.lean": {
       "gratuitous_post_tau_fibre": 4
     },
@@ -4221,9 +4204,6 @@
     "QOU/StandardModel/SchurWeylCommutantJimbo.lean": {
       "gratuitous_post_tau_fibre": 35
     },
-    "QOU/StandardModel/SectorTracialStateUniqueness.lean": {
-      "gratuitous_post_tau_fibre": 14
-    },
     "QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean": {
       "gratuitous_post_tau_fibre": 25
     },
@@ -4257,9 +4237,6 @@
     "QOU/StandardModel/TransferMatrixLie.lean": {
       "field_on_ring_algebra": 2,
       "gratuitous_post_tau_fibre": 4
-    },
-    "QOU/StandardModel/TwoPhotonExponent.lean": {
-      "gratuitous_post_tau_fibre": 6
     },
     "QOU/StandardModel/WZMassFromLoop.lean": {
       "chiral_q_on_bar_even": 1
