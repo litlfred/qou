@@ -1,7 +1,7 @@
 ---
 # qou-q64u
 title: Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-26T21:33:17Z
+updated_at: 2026-12-31T17:17:50Z
 parent: b9cj
 ---
 
@@ -60,3 +60,6 @@ PR #20621 merged (exact order and parity sign at ring level; bridge class fixed)
 
 ## 2026-12-27 PR #20724 merged
 MilnorExactOrderConjecture replaced by the proved milnor_exact_order (A >= 3); milnor_parity_leading_sign proved; MilnorParitySignConjecture (every h) still open. Remaining: Habiro theorem in Lean (claspers).
+
+## 2026-12-31 claimed (filtration worker, https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj)
+Owner card tap 2026-12-31 ~17:15Z (coordinator session_01EucfRmMzrEARLFNgZfhwsQ, relayed verbatim): Q "Q7. Milnor bean qou-q64u: what next?" -> "B Formalise Habiro's theorem". Staged plan follows in the next note, before any large PR. Literature fetch of the exact statements (Habiro math/0510460; Habiro-Meilhan math/0510534; Habiro math/0001185) is running.
