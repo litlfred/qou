@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T15:36:45Z
+updated_at: 2026-12-31T15:37:44Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,14 @@ QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean has no sorry: t
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 _2026-12-31T15:36:45Z_ — Claimed by the mass-tower lane of swarm qou-sw31 (session https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X). Plan: literature first (non-abelian multiplicative integrals and their evaluation in a blow-up chart), then decide whether the chart evaluation can be stated and proved ring-first or stays a conjecture.
+
+## SCOPE — what proving conj:topological-mass-dilogarithm would take (literature first)
+
+Statement (meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm.md): ‖MI∫_{E_i}(∇_A q, L∧F⁺)‖ = ∫₀^{z_i} ln_q(1+t)/t dt = −Li₂^q(−z_i). The second equality is proved (termwise integration). The first splits into three gaps:
+
+1. **G1, the integral itself.** Source: Yekutieli, *Nonabelian multiplicative integration on surfaces* (held: library/arxiv-1007.1250v4). MI is a limit of Riemann products over tessellations, with the estimates of its §2–§4. Neither Mathlib nor the corpus defines it; all corpus "MI" uses are class fields. Formalising it is a multi-session analysis project.
+2. **G2, reduction to the abelian case.** Yekutieli's inert-form result (intro, "twisted abelian multiplicative integral", MI(α, γ | σ, τ) ∈ H₀ with H₀ central) is the lemma that would collapse MI to the exponential of an ordinary integral. It applies only if the integrand on E_i takes values in the inertia (central) subalgebra. Whether (∇_A q, L∧F⁺)|_{E_i} is inert is NOT established in the corpus.
+3. **G3, the chart identification.** Even granting G1 and G2, one needs that the restricted integrand, in the Briggs–Klein spectral coordinate z, equals ln_q(1+t)/t dt. Nothing in the corpus derives this; read as it stands it is a model identification, which would be a choice unless derived.
+
+No mass-as-volume premise: the statement is a q-dilogarithm, consistent with #21133.
+Recommendation (lead's judgement): keep the block a conjecture; record G1–G3 as its tracking decomposition; do NOT start the G1 formalisation unless the owner wants that project. G2 and G3 are the mathematically informative gaps and should be attacked before G1.
