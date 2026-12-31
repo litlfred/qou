@@ -1,4 +1,4 @@
-Every particle interaction in the Descartes universe encodes as a :defterm[transfer matrix]{#transfer-matrix-operator} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
+Every particle interaction in the Descartes universe encodes as a :defterm[transfer matrix]{#transfer-matrix-operator} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, specializing the particle-free ring-first [Hecke transfer matrix operator](#meqou-foundations:def:hecke-transfer-matrix-operator) $T(h; c, d)$ of Volume 0 to knot-pair crossings with entries that are polynomials in $q$.
 
 Let $K_1, K_2$ be two building block knots meeting at a
 crossing in a braid word $\beta \in B_n$.  The **transfer

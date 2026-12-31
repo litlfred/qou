@@ -57,7 +57,7 @@
         },
         "reviewed_at": "2026-07-02T17:07:15.000Z",
         "reviewed_sha": "a9ce9ecfe24e6c7c9d0b9f25699b35ec666faa32",
-        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): placeholder-stub marker no longer present — criterion pass. Residual self-assuming-projection / statement-scope issue tracked under proof-statement-integrity and bean qsb2; do not re-fail this criterion for it."
+        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): placeholder-stub marker no longer present \u2014 criterion pass. Residual self-assuming-projection / statement-scope issue tracked under proof-statement-integrity and bean qsb2; do not re-fail this criterion for it."
       }
     ],
     "voice-statement-no-interpretation": [
@@ -306,6 +306,22 @@
         "reviewed_at": "2026-12-22T16:38:26.475Z",
         "reviewed_sha": "63191e01e9c280664670a65a72d6d838552c2d84",
         "notes": "Independent agreement review on main 63191e01e9 (the reviewer wrote neither the block nor the Lean). transfer_matrix_identities proves (i) in both orders, the cleared form of (ii) over any commutative ring with q a unit, and the T_pn form where 2 has an inverse. The text since the last pass adds one sentence: the identities are the images of sigma(sigma - h) = 1 and (2 sigma - h)^2 = [2]_q^2 in the regular representation on (sigma, 1). Checked: sigma.sigma = h sigma + 1 and sigma.1 = sigma give the columns (h, 1) and (1, 0) of T_pp, and subtracting h gives T_nn. That sentence is a remark, not in the Lean; the algebra identities are transfer_element_identities. Recompiled: no error, no sorry, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "a11beb66c27f",
+          "ts": "b5a35158b42b",
+          "lean": "e99792adb7d3",
+          "lean_statement": "e48281d4d899"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a6b-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "Mathematical statement unchanged; added cross-reference to upstream Volume 0 `#meqou-foundations:prop:hecke-transfer-matrix-identities` in prose and `uses[]`. Re-read `.md` against sibling `transfer-matrix-identities.lean` (`QOU.Confinement.RingFirst.transfer_matrix_identities`): all items match verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [

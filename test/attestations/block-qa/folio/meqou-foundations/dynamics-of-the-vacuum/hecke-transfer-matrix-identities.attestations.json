@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/hecke-transfer-matrix-identities",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/hecke-transfer-matrix-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a7ac67bb149",
+          "ts": "899372e69083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a6b-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "Read narrative against `QOU.Confinement.RingFirst.transfer_matrix_identities` in `folio/meqou-standard-model/mass-theory/transfer-matrix-identities.lean` (lines 1-86): over `[CommRing R]` with `q : R\u02e3`, `h = q - q\u207b\u00b9`, `[2]_q = q + q\u207b\u00b9`, `Tpp = !![h, 1; 1, 0]` (T_+), `Tnn = !![0, 1; 1, -h]` (T_-), `Tpn2 = !![h, 2; 2, -h]` (2T_0), and `Tpn \u03b9 = !![h\u03b9, 1; 1, -h\u03b9]` (T_0 for 2\u03b9 = 1), the theorem proves `Tpp * Tnn = 1`, `Tnn * Tpp = 1`, `Tpn2 * Tpn2 = [2]_q^2 \u2022 1`, and `\u2200 \u03b9, 2 * \u03b9 = 1 \u2192 Tpn \u03b9 * Tpn \u03b9 = (\u03b9^2 * [2]_q^2) \u2022 1`. All three items of the narrative match verbatim; 0 sorry, standard axioms."
+      }
+    ]
+  }
+}

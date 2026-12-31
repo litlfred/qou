@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-transfer-matrix-identities",
+  "kind": "proposition",
+  "title": "Ring-first Hecke transfer-matrix identities: $T_+ T_- = I$ and $(2T_0)^2 = [2]_q^2 I$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-transfer-matrix-operator",
+    "papers/meqou-foundations/blocks/prop-transfer-element-identities"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-transfer-matrix-identities"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "hecke-algebra",
+    "identity",
+    "inverse",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Confinement.RingFirst.transfer_matrix_identities",
+  "text": "hecke-transfer-matrix-identities.md",
+  "provenance": "authored"
+}
