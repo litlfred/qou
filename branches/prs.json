@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:02:04Z",
- "generatedBy": "preview-index.yml run 52875092883",
+ "generatedAt": "2026-12-31T01:06:59Z",
+ "generatedBy": "preview-index.yml run 52875757765",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,20 +109,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21920,
-   "title": "gravity: gravitational lensing sum rules, TDCOSMO MST degeneracy, and chromatic nabla P_Q delay null bound",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ec7ba0d67530283908a71bf337cc1f9e388e10a",
-   "branch": "antigravity/w11-gravitational-lensing-tdcosmo-2026-12-30",
-   "updatedAt": "2026-12-31T01:01:26Z",
-   "createdAt": "2026-12-30T18:57:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
   {
    "number": 22166,
    "title": "feat(nuclear): Mission 8 \u2014 Hexadecapole Convexity, T_d 4alpha Cluster Cure & First Zero-Fit Sub-1.35 MeV Global Nuclear Mass Table",
