@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:21:27Z",
- "generatedBy": "preview-index.yml run 53007116157",
+ "generatedAt": "2026-12-31T17:24:46Z",
+ "generatedBy": "preview-index.yml run 53007666992",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,79 @@
  },
  "prs": [
   {
+   "number": 21745,
+   "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "97ec76098e1a0ad2ffd7814e05afc652c3ad1c8c",
+   "branch": "claude/aether-sweep-five-folios-2026-12-30",
+   "updatedAt": "2026-12-31T17:24:06Z",
+   "createdAt": "2026-12-30T12:28:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
+   }
+  },
+  {
+   "number": 22228,
+   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
+   "stage": "draft",
+   "labels": [],
+   "head": "252c0d1f2eacba505f56b728d26494873b9177ee",
+   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
+   "updatedAt": "2026-12-31T17:23:34Z",
+   "createdAt": "2026-12-31T15:55:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22243,
+   "title": "Audit gap 3: preregistered row-sum check of the q-Schulten-Gordon recursion (negative)",
+   "stage": "draft",
+   "labels": [],
+   "head": "60bf20790bac43a7ecab89c2aa63cf68ff6c4894",
+   "branch": "claude/sg-row-sum-check",
+   "updatedAt": "2026-12-31T17:23:20Z",
+   "createdAt": "2026-12-31T17:23:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22242,
+   "title": "Restate three propositions over a commutative ring with unit hypotheses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bba49be2a94c19e4cc75f1fff989853307a3c224",
+   "branch": "claude/restate-three-over-commring-2026-12-31",
+   "updatedAt": "2026-12-31T17:22:17Z",
+   "createdAt": "2026-12-31T17:22:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
+   }
+  },
+  {
+   "number": 22241,
+   "title": "Habiro's theorem on Brunnian links, stage 0: verbatim statements, citation fix, staged plan (qou-q64u)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d02455fa9e275439ef0353384436eb4ab0e2c1f6",
+   "branch": "claude/habiro-clasper-stage0-literature-2026-12-31",
+   "updatedAt": "2026-12-31T17:21:46Z",
+   "createdAt": "2026-12-31T17:21:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22239,
    "title": "Lean: a Hecke pair killing the q-antisymmetriser is a Temperley-Lieb pair",
    "stage": "merge",
@@ -156,38 +229,6 @@
    "thread": {}
   },
   {
-   "number": 21745,
-   "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
-   "stage": "draft",
-   "labels": [],
-   "head": "97ec76098e1a0ad2ffd7814e05afc652c3ad1c8c",
-   "branch": "claude/aether-sweep-five-folios-2026-12-30",
-   "updatedAt": "2026-12-31T17:16:28Z",
-   "createdAt": "2026-12-30T12:28:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
-   }
-  },
-  {
-   "number": 22237,
-   "title": "Probes: two-colour engine and a bivariate recursion guess for nucleon lift word a (qou-mtrc)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "009a5d11560d4d38118a97747c847d34720f3377",
-   "branch": "claude/mtrc-colour-tower-recurrence",
-   "updatedAt": "2026-12-31T17:03:01Z",
-   "createdAt": "2026-12-31T16:32:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
    "number": 22238,
    "title": "beans(qou-rtxm, qou-10v9): mark 11 verified-landed beans completed",
    "stage": "merge",
@@ -230,20 +271,6 @@
    "thread": {}
   },
   {
-   "number": 22233,
-   "title": "feat(lean,vol1): prove Cluster B Wave 2 exact algebraic cores (Klein syzygy, Schur obstruction, QU-1 R-matrix, Whipple descent)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "13c2e650a2cbf5c9b977a4f519da939108d19db0",
-   "branch": "antigravity/w12-rtxm-vol1-cluster-b-wave2",
-   "updatedAt": "2026-12-31T16:23:17Z",
-   "createdAt": "2026-12-31T16:23:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22230,
    "title": "km42: measure brane-tower T2/T3 under -Li2^q beside Phi_q (measure only)",
    "stage": "draft",
@@ -280,18 +307,6 @@
    "branch": "antigravity/w12-rtxm-vacuity-and-vol1-conjectures",
    "updatedAt": "2026-12-31T16:04:24Z",
    "createdAt": "2026-12-31T16:04:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22228,
-   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
-   "stage": "draft",
-   "labels": [],
-   "head": "406c60dfdd2f27b11fa784fd4a82bc6bc0387994",
-   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
-   "updatedAt": "2026-12-31T15:55:52Z",
-   "createdAt": "2026-12-31T15:55:52Z",
    "author": "litlfred",
    "thread": {}
   },
