@@ -1,0 +1,373 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T22:39:51.493362+00:00",
+  "commitSha": "058365092f3730f9104f23efb01ad8e4145081ee",
+  "assertions": [
+    {
+      "name": "sympy_all_lean_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "dual_engine_rel_diff_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=1.93775485762e-115"
+    },
+    {
+      "name": "arb_radius_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rad=1.2866527187e-122"
+    },
+    {
+      "name": "oklo_qou_constructive_same_sign_enhancement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "S_QOU_Oklo=215.38745 MeV"
+    },
+    {
+      "name": "re187_giant_coulomb_lever_gt_18000",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "|S_alpha^Re|=18218.623"
+    },
+    {
+      "name": "oklo_rhenium_2x2_det_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "det=208743.95 MeV"
+    },
+    {
+      "name": "oklo_qou_coupled_locks_dq_lt_1p1e-10",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "dq=1.0678431e-10"
+    },
+    {
+      "name": "re187_locks_dq_lt_4e-7_coul_and_lt_1p2e-7_coupled",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "coul=3.46529e-7, fw=1.14319e-7"
+    },
+    {
+      "name": "unbroken_8epoch_13p8Gyr_ladder_monotonic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "CMB/Oklo=2.74085e+6x"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 70,
+  "computation": "oklo-sm149-re187-coupled-q-drift",
+  "scriptFile": "oklo_sm149_re187_coupled_q_drift_probe.py",
+  "scriptHash": "3f7992e7701a",
+  "scriptCommitSha": "058365092f3730f9104f23efb01ad8e4145081ee",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/oklo_sm149_re187_coupled_q_drift_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/oklo_sm149_re187_coupled_q_drift_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified Oklo Natural Nuclear Reactor (1.80 Gyr, 149Sm 97.3 meV) and 187Re/187Os Iron-Meteorite Cosmochronometry (4.56 Gyr) Coupled QOU |Delta q / q_0| Bounds, Non-Degenerate 2x2 Determinant, and Unbroken 8-Epoch 13.8-Gyr Cosmic Stability Ladder.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "upstream_witness_provenance": {
+      "quantum_pressure_21857_path": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "quantum_pressure_21857_sha256": "582171f33555253f9bc74c8feec5d154df8fbb652d1ab6628b694177db9c1590",
+      "quantum_pressure_21857_commitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+      "th229_coupled_drift_path": "computations/nuclear/th229-optical-clock-coupled-drift.witness.json",
+      "th229_coupled_drift_sha256": "868812da1f7319ab6e85fc7228cc6ba1743414f884d53e35500c86db1df391b8",
+      "th229_coupled_drift_commitSha": "9798d20453b79452a5333b9a48d982d837f74d03"
+    },
+    "sympy_stage_t2_certification": {
+      "oklo_coupled_shift_defect": "0",
+      "cramer_2x2_alpha_defect": "0",
+      "cramer_2x2_Xq_defect": "0",
+      "re187_cubic_expansion_defect": "0",
+      "re187_linear_lever_defect": "0",
+      "total_defects": "0"
+    },
+    "part1_oklo_sm149_coupled_qou_sensitivity": {
+      "E_res_meV": "97.3",
+      "age_Gyr": "1.80",
+      "kappa_alpha_FormC_85dps": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "kappa_Xq_TypeB_85dps": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+      "em_term_DamourDyson_MeV_85dps": "7.516729317607612696599204403987278039128236277609205003423618301097714678032372522837",
+      "em_term_DavisHamdan_MeV_85dps": "14.35011960634180605714393568033934898379026925725393682471781675664109165806180208905",
+      "strong_term_FlambaumWiringa_MeV_85dps": "207.8707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+      "constructive_same_sign_in_QOU": "1",
+      "S_QOU_DD_coupled_MeV_85dps": "215.3874463829734436267446236556211244696493012204490610110817417539368453094536284508",
+      "S_QOU_DH_coupled_MeV_85dps": "222.2208366717076369872893549319731954143113342000937928323759402094802222894830580171",
+      "amplification_over_DD_pure_coulomb_20dps": "28.654410353508098805",
+      "adversarial_cancellation_locus_Sq_DD_MeV_20dps": "-0.36160597431546576128",
+      "adversarial_cancellation_locus_Sq_DH_MeV_20dps": "-0.69033867823861645335",
+      "headline_23meV_DD_coupled_dq_over_q0_85dps": "1.067843107211756659104590969669866423195528869087648829894221639959973129109083489647e-10",
+      "headline_23meV_DD_coupled_qdot_yr_inv_20dps": "5.9324617067319814395e-20",
+      "Xq_arm_sensitivity_table": {
+        "TypeB_canonical": {
+          "kappa_Xq_85dps": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+          "S_QOU_DD_coupled_MeV_85dps": "215.3874463829734436267446236556211244696493012204490610110817417539368453094536284508",
+          "S_QOU_DH_coupled_MeV_85dps": "222.2208366717076369872893549319731954143113342000937928323759402094802222894830580171"
+        },
+        "proton_denom": {
+          "kappa_Xq_85dps": "20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+          "S_QOU_DD_coupled_MeV_85dps": "217.4865833565967090424381507114497621046603106178221076473129250519803943461694760196",
+          "S_QOU_DH_coupled_MeV_85dps": "224.3199736453309024029828819878018330493223435974668394686071235075237713261989055859"
+        },
+        "bare_cell": {
+          "kappa_Xq_85dps": "21.27322671695500442725565888469627908994288387893471820306412630013916425872833844794",
+          "S_QOU_DD_coupled_MeV_85dps": "220.2489964871576569691557932509500689385570750669563870340648813024893572653157570022",
+          "S_QOU_DH_coupled_MeV_85dps": "227.0823867758918503297005245273021398832191080466011188553590797580327342453451865685"
+        }
+      },
+      "oklo_published_benchmarks": [
+        {
+          "id": "DamourDyson1996_Coulomb",
+          "mode": "pure_coulomb",
+          "dEr_bound_meV": "120",
+          "conf": "95% CL",
+          "dq_over_q0_single_sector_85dps": "1.756082924135577425770720447628674082078515397599210397809447865216023145010352737856e-8",
+          "qdot_over_q0_single_sector_yr_inv_20dps": "9.7560162451976523654e-18",
+          "dq_over_q0_QOU_coupled_85dps": "5.571355341974382569241344189581911773194063664805124329882895512834642412743044293813e-10",
+          "qdot_over_q0_QOU_coupled_yr_inv_20dps": "3.0951974122079903162e-19",
+          "ref": "Damour & Dyson (1996), Nucl. Phys. B 480, 37 (arXiv:hep-ph/9606486)"
+        },
+        {
+          "id": "Petrov2006_RZ2_MCNP",
+          "mode": "pure_coulomb",
+          "dEr_bound_meV": "79.2",
+          "conf": "95% CL (|dalpha/dt|/alpha < 4e-17 yr^-1 over 1.8 Gyr)",
+          "dq_over_q0_single_sector_85dps": "1.053649754481346455462432268577204449247109238559526238685668719129613887006211642714e-8",
+          "qdot_over_q0_single_sector_yr_inv_20dps": "5.8536097471185914192e-18",
+          "dq_over_q0_QOU_coupled_85dps": "3.677094525703092495699287165124061770308082018771382057722711038470863992410409233916e-10",
+          "qdot_over_q0_QOU_coupled_yr_inv_20dps": "2.0428302920572736087e-19",
+          "ref": "Petrov et al. (2006), Phys. Rev. C 74, 064610 (arXiv:hep-ph/0506186)"
+        },
+        {
+          "id": "GouldSharapovLamoreaux2006_MCNP",
+          "mode": "pure_coulomb",
+          "dEr_bound_meV": "26.4",
+          "conf": "2-sigma (-0.24e-7 <= dalpha/alpha <= +0.11e-7)",
+          "dq_over_q0_single_sector_85dps": "3.512165848271154851541440895257348164157030795198420795618895730432046290020705475713e-9",
+          "qdot_over_q0_single_sector_yr_inv_20dps": "1.9512032490395304731e-18",
+          "dq_over_q0_QOU_coupled_85dps": "1.225698175234364165233095721708020590102694006257127352574237012823621330803469744639e-10",
+          "qdot_over_q0_QOU_coupled_yr_inv_20dps": "6.8094343068575786957e-20",
+          "ref": "Gould, Sharapov & Lamoreaux (2006), Phys. Rev. C 74, 024607 (arXiv:nucl-ex/0701019)"
+        },
+        {
+          "id": "DavisHamdan2015_HFBCS_ETH",
+          "mode": "pure_coulomb",
+          "dEr_bound_meV": "23.0",
+          "conf": "95% CL (|Delta E_r| <= 23 meV, revised Coulomb sensitivity)",
+          "dq_over_q0_single_sector_85dps": "1.609742680457612640289827076992951241905305781132609531325327209781354549592823343035e-9",
+          "qdot_over_q0_single_sector_yr_inv_20dps": "8.9430148914311813349e-19",
+          "dq_over_q0_QOU_coupled_85dps": "1.035006453241757496701990995270774680316931186399200578461928935965178153404629527823e-10",
+          "qdot_over_q0_QOU_coupled_yr_inv_20dps": "5.7500358513430972039e-20",
+          "ref": "Davis & Hamdan (2015), Phys. Rev. C 92, 014319 (arXiv:1503.06011)"
+        },
+        {
+          "id": "FlambaumWiringa2009_StrongOnly",
+          "mode": "strong_only",
+          "dEr_bound_meV": "40.0",
+          "conf": "|delta X_q / X_q| < 4e-9 (|dX_q/dt|/X_q < 2.2e-18 yr^-1)",
+          "dq_over_q0_single_sector_85dps": "1.924272959881204907957067665129701418641378591544624201127973833663124462613637053265e-10",
+          "qdot_over_q0_single_sector_yr_inv_20dps": "1.0690405332673360600e-19",
+          "dq_over_q0_QOU_coupled_85dps": "1.857118447324794189747114729860637257731354554935041443294298504278214137581014764604e-10",
+          "qdot_over_q0_QOU_coupled_yr_inv_20dps": "1.0317324707359967721e-19",
+          "ref": "Flambaum & Wiringa (2009), Phys. Rev. C 79, 034302 (arXiv:0807.4943)"
+        }
+      ]
+    },
+    "part2_rhenium187_meteorite_coupled_bounds": {
+      "Q_beta_keV": "2.47",
+      "half_life_Gyr": "41.6",
+      "age_Gyr": "4.56",
+      "Delta_EC_MeV": "15.0",
+      "Delta_B_strong_MeV": "13.709",
+      "S_alpha_Re_85dps": "-18218.62348178137651821862348178137651821862348178137651821862348178137651821862348178",
+      "S_q_Re_FW_85dps": "-24143.38056680161943319838056680161943319838056680161943319838056680161943319838056680",
+      "Olive2004_da_95CL_85dps": "2.367971187632043200000000000000000000000000000000000000000000000000000000000000000000e-6",
+      "Olive2004_dlam_95CL_85dps": "0.04314117548317487611336032388663967611336032388663967611336032388663967611336032388664",
+      "S_QOU_Re_pure_coulomb_85dps": "124494.9647745095956374546183950782155910086980097218348009064495949198235228033726638",
+      "S_QOU_Re_FW_coupled_85dps": "-377375.2183057975204177247926763720088265887823530738493747650355348423887016407524049",
+      "S_QOU_Re_mid_coupled_85dps": "-187311.1108235391507577635104823725540547728994045379492105807355843388724243285112282",
+      "re187_cancellation_locus_Sq_20dps": "-5989.0573589237980337",
+      "dq_over_q0_95CL_pure_coulomb_85dps": "3.465294806204728747223920731873609432833547593203955599259548098762465630894951716497e-7",
+      "dq_over_q0_95CL_FW_coupled_85dps": "1.143190474373343584806017157776371834456794604281707902335589135917441303792999830894e-7",
+      "dq_over_q0_95CL_mid_coupled_85dps": "2.303182939522313647490678273397587538187613875655551154312911692721481862841533530144e-7",
+      "qdot_over_q0_95CL_pure_coulomb_yr_inv_20dps": "7.5993307153612472527e-17",
+      "qdot_over_q0_95CL_FW_coupled_yr_inv_20dps": "2.5069966543275078614e-17",
+      "cubic_phase_space_nonlin_rel_at_1eV_20dps": "0.00040491293634272539024",
+      "ref": "Olive et al. (2004), Phys. Rev. D 69, 027701 (arXiv:astro-ph/0309252)"
+    },
+    "part3_oklo_rhenium_2x2_non_degenerate_joint_inversion": {
+      "det_2x2_FW_MeV_85dps": "208743.9534412955465587044534412955465587044534412955465587044534412955465587044534413",
+      "det_2x2_mid_MeV_85dps": "198686.2348178137651821862348178137651821862348178137651821862348178137651821862348178",
+      "det_2x2_pure_coulomb_Re_MeV_85dps": "182186.2348178137651821862348178137651821862348178137651821862348178137651821862348178",
+      "det_2x2_at_Re_cancellation_locus_MeV_85dps": "188774.1979126299430192127407963298883565965083985854361411706998815326010791857657803",
+      "model_independent_2x2_abs_da_bound_85dps": "2.069363186159382734866096584455359093870041841644461606408090775215356185788038002080e-6",
+      "model_independent_2x2_abs_dXq_bound_85dps": "2.293447095464582700269346694839414146573791518972747669977844057506361574845684152911e-7",
+      "simultaneous_cancellation_impossible": "1"
+    },
+    "part4_unbroken_8epoch_13p8Gyr_cosmic_stability_ladder": {
+      "monotonic_chain_certified": "1",
+      "span_CMB_over_Oklo_QOU_20dps": "2740852.0785812464122",
+      "span_JWST_over_Oklo_QOU_20dps": "51561.881729767468722",
+      "epochs": [
+        {
+          "epoch_index": "1",
+          "epoch": "BBN (z = 4e8, t = 3 min)",
+          "lookback_Gyr": "13.80",
+          "abs_dq_over_q0_bound": "7.31e-5",
+          "secondary_bound": "Y_p: 2.49e-4",
+          "source": "PR #21978"
+        },
+        {
+          "epoch_index": "2",
+          "epoch": "CMB Recombination (z = 1089.92, t = 380 kyr)",
+          "lookback_Gyr": "13.80",
+          "abs_dq_over_q0_bound": "2.9268e-4",
+          "secondary_bound": "CMB-S4 proj: 7.317e-5",
+          "source": "PR #21919"
+        },
+        {
+          "epoch_index": "3",
+          "epoch": "21-cm Cosmic Dawn (z = 17.2, t = 220 Myr)",
+          "lookback_Gyr": "13.58",
+          "abs_dq_over_q0_bound": "1.2246e-4",
+          "secondary_bound": "SKA-Low 1e-4: 1.225e-5",
+          "source": "PR #21937"
+        },
+        {
+          "epoch_index": "4",
+          "epoch": "JWST/NIRSpec DJA v4.5 (z = 3.4-6.9, 200 spectra)",
+          "lookback_Gyr": "12.6",
+          "abs_dq_over_q0_bound": "5.506e-6",
+          "secondary_bound": "R_[O III] 95% CL",
+          "source": "PR #21906"
+        },
+        {
+          "epoch_index": "5",
+          "epoch": "Quasar Many-Multiplet & H2/CH3OH (z = 0.69-4.2)",
+          "lookback_Gyr": "6.2-11.5",
+          "abs_dq_over_q0_bound": "1.8669e-8",
+          "secondary_bound": "ESPRESSO+28: 2.57e-7; H2: 1.56e-7; CH3OH stat: 5.13e-9",
+          "source": "PR #22011"
+        },
+        {
+          "epoch_index": "6",
+          "epoch": "187Re/187Os Iron Meteorites (z ~ 0.43, Q_beta = 2.47 keV)",
+          "lookback_Gyr": "4.56",
+          "abs_dq_over_q0_bound": "1.14319047437e-7",
+          "secondary_bound": "Pure Coulomb: 3.465294806e-7; Mid: 2.303182940e-7",
+          "source": "THIS PR (Olive et al. 2004)"
+        },
+        {
+          "epoch_index": "7",
+          "epoch": "Oklo Natural Reactor (z ~ 0.14, 149Sm 97.3 meV)",
+          "lookback_Gyr": "1.80",
+          "abs_dq_over_q0_bound": "1.06784310721e-10",
+          "secondary_bound": "Davis-Hamdan Coulomb: 1.609742680e-9; Damour-Dyson coupled: 5.571355342e-10",
+          "source": "THIS PR (Damour-Dyson 1996 / Gould 2006 / Flambaum-Wiringa 2009 / Davis-Hamdan 2015)"
+        },
+        {
+          "epoch_index": "8",
+          "epoch": "Present-Day Optical Clocks & 229Th (z = 0)",
+          "lookback_Gyr": "0.00",
+          "abs_dq_over_q0_bound": "6.82200000000e-11",
+          "secondary_bound": "Yb+ E3/E2: 3.79e-20 yr^-1 (5.230200000e-10 over 13.8 Gyr); 229Th/Sr proj: 6.14e-25 yr^-1",
+          "source": "PR #21889"
+        }
+      ]
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "57",
+      "max_rel_diff": "1.93775485762e-115",
+      "worst_key": "re187_cubic_nonlin_at_1eV",
+      "max_arb_radius": "1.2866527187e-122"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Shlyakhter, A. I. (1976), Nature 264, 340",
+        "role": "Original Oklo 149Sm 97.3 meV resonance limit on varying constants"
+      },
+      {
+        "ref": "Damour, T., & Dyson, F. (1996), Nucl. Phys. B 480, 37 (arXiv:hep-ph/9606486)",
+        "role": "Isotope-shift Coulomb sensitivity S_alpha = -1.1 MeV and 95% CL Oklo bound"
+      },
+      {
+        "ref": "Fujii, Y., et al. (2000), Nucl. Phys. B 573, 377 (arXiv:hep-ph/9809549)",
+        "role": "Oklo RZ2/RZ10 samarium cross-section reanalysis"
+      },
+      {
+        "ref": "Smoliar, M. I., Walker, R. J., & Morgan, J. W. (1996), Science 271, 1099",
+        "role": "Precision 187Re-187Os iron-meteorite isochron calibration (lambda_187 = 1.666e-11 yr^-1)"
+      },
+      {
+        "ref": "Fujii, Y., & Iwamoto, A. (2003), PRL 91, 261101 (arXiv:hep-ph/0309087)",
+        "role": "Re/Os meteorite isochron model-dependence audit"
+      },
+      {
+        "ref": "Olive, K. A., Pospelov, M., Qian, Y.-Z., et al. (2004), Phys. Rev. D 69, 027701 (arXiv:astro-ph/0309252)",
+        "role": "187Re/187Os meteorite vs lab constraint Delta alpha/alpha = (-8 +/- 8) x 10^-7 and S_alpha^Re ~ -1.8e4"
+      },
+      {
+        "ref": "Petrov, Yu. V., et al. (2006), Phys. Rev. C 74, 064610 (arXiv:hep-ph/0506186)",
+        "role": "Realistic MCNP/MCU REA neutron-spectrum modeling of Oklo RZ2"
+      },
+      {
+        "ref": "Gould, C. R., Sharapov, E. I., & Lamoreaux, S. K. (2006), Phys. Rev. C 74, 024607 (arXiv:nucl-ex/0701019)",
+        "role": "MCNP RZ2/RZ10 Oklo 2-sigma bound (-0.24 to +0.11) x 10^-7"
+      },
+      {
+        "ref": "Flambaum, V. V., & Shuryak, E. V. (2002), Phys. Rev. D 65, 103503; (2003), Phys. Rev. D 67, 083507",
+        "role": "Quark-mass X_q = m_q/Lambda_QCD sensitivity of Oklo 149Sm resonance"
+      },
+      {
+        "ref": "Flambaum, V. V., & Wiringa, R. B. (2009), Phys. Rev. C 79, 034302 (arXiv:0807.4943)",
+        "role": "Nuclear binding delta B/B ~ -1.45 delta X_q/X_q and Oklo S_q ~ +10 MeV (|delta X_q/X_q| < 4e-9)"
+      },
+      {
+        "ref": "Davis, E. D., & Hamdan, L. (2015), Phys. Rev. C 92, 014319 (arXiv:1503.06011)",
+        "role": "HF+BCS + ETH reappraisal of Oklo Coulomb sensitivity (|Delta alpha/alpha| < 1.1e-8 at 95% CL)"
+      },
+      {
+        "ref": "Uzan, J.-P. (2011), Living Rev. Relativ. 14, 2; (2025), Living Rev. Relativ. 28, 1 (arXiv:2410.07281)",
+        "role": "Comprehensive varying-constants geological & cosmological review"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(WORK_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

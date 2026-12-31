@@ -898,6 +898,20 @@
         "severity": "major",
         "evidence": "Block-final 'Mapping this algebraic decomposition to the physical dichotomy of binding and decay provides a rigorous interpretive framework for the Quantum Observable Universe.' - adds no mathematics, names the framework in its own closing line, and follows a paragraph that had already completed the argument (the complex-volume correspondence and the two projections).",
         "notes": "NOT fixed - the sentence asserts rigor, which is an epistemic claim, so deleting it is a meaning change outside the mechanical-fix budget. proposed: delete the sentence; the block ends correctly on 'The additive projections $x \\mapsto x \\pm \\sigma x$ permit a single identity on $\\mathfrak{V}$ to descend to both channels simultaneously.' Same shape as the closer flagged in alpha-k-derivation-procedure-proof.md, and the same disposition applies (delete, or migrate to authorNotes per AGENTS.md section 4d)."
+      },
+      {
+        "field_hash": {
+          "md": "c97e9243e757",
+          "ts": "888e0a374b12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten as conj:bar-parity-split with explicit failure diagnostics; 'Mapping this algebraic decomposition ... provides a rigorous interpretive framework for the Quantum Observable Universe.' removed."
       }
     ],
     "trap-meta-commentary": [
@@ -969,6 +983,20 @@
         "severity": "minor",
         "evidence": "Same sentence: 'provides a rigorous interpretive framework' - 'rigorous' is asserted of an interpretation, not of a proof, and nothing in the block bears on rigor.",
         "notes": "NOT fixed - same sentence as the trap-closing-aphorism finding; the proposed deletion resolves both."
+      },
+      {
+        "field_hash": {
+          "md": "c97e9243e757",
+          "ts": "888e0a374b12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: 'provides a rigorous interpretive framework' removed; remaining prose is sober and exact."
       }
     ],
     "trap-nonspeakable": [

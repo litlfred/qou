@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:19:07.945577+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-30T23:52:05.537134+00:00",
+  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "assertions": [
     {
       "name": "chains_not_matching_the_term_count_shape",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 325,
+  "durationMs": 226,
   "computation": "hecke-chain-cancellation",
   "scriptFile": "hecke_chain_cancellation.py",
-  "scriptHash": "8b8184898953",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "bc86e340d26b",
+  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -26,15 +26,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -957,5 +957,7 @@
   "caveats": [
     "Measured over a = 2..6 and b = a..a+3 only, and against the reduction the engine's deg-lex strategy happens to produce. A Lean proof may follow a different chain, and a different chain could cancel at a different step or not at all.",
     "This does NOT say the cancellation is the only obstacle to the assembly. It says the arc's description of what remains -- 'MultiStepReduction.trans over a longer list' -- omits it. Other omissions may remain; the assembly has not been attempted."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Bokut-Shiao Grobner-Shirshov term-count and cancellation profile over Z[h]; never evaluates a numerical q0"
 }

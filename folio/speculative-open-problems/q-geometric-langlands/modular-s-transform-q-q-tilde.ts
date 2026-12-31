@@ -17,7 +17,7 @@ export default conjecture({
     "meqou-standard-model:conj:kashaev-volume-conjecture",
   ],
   cites: [
-    "garoufalidis2013",
+    "garoufalidis-kashaev2017",
     "kashaev1997",
     "neumann-zagier1985",
     "kashaev-tirkkonen2014",
