@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-31T19:20:03Z
+updated_at: 2026-12-31T21:55:06Z
 ---
 
 ## Role & Peer Coordination
@@ -162,3 +162,5 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
 - **2026-12-31T18:07:21Z:** Non-merging mode (`origin/main @ 9fa48f5e693c`); PR `#22172` (post-wave data-source + OA sync) handed off (`ready-to-merge`); subagents 429-paused (~`20:50Z` reset) so coordinator is directly executing owner priorities: (1) Vol 0 front-matter translation refresh, (2) `v0/ns/WorkItem` KG node type + harness-wide docs audit with consistent 'Do it yourself' popout panels, (3) shipping completed `W-C`/`W-D` worktrees.
 
 - **2026-12-31T19:20:03Z:** Non-merging mode (`origin/main @ 9fa48f5e693c`); opened Ready PR `#22251` (`100%` Vol 0 front-matter translations `meqou-foundations` + `authors-note` across all 5 UN locales); `#22030` `MERGED`; next: `v0/ns/WorkItem` + `folio-assistant-sci` DIY popout panels + `W-B`/`W-C` Ready PRs.
+
+- **2026-12-31T21:55:06Z:** Non-merging mode (`origin/main @ 9fa48f5e693c`); `#22251` (Vol 0 front-matter i18n `100%`) `OPEN`, `cat-harness-tools#2782` (`v0/ns/WorkItem`) `MERGED`, `meqou-complete.pdf` LIVE `HTTP 200`; `5/6` siblings resumed post-`20:50Z` quota reset (`W-B` Wave 22, `W-C` VSTF R1, `W-D` Koszul K8, `W-E` `cat-harness` docs, `W-F` core/fhir/fa docs) while coordinator ships `folio-assistant-sci` (`writing-a-paper` with consistent 'Do it yourself' popout panels).
