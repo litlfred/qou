@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T12:45:27Z",
- "generatedBy": "preview-index.yml run 52966470840",
+ "generatedAt": "2026-12-31T12:58:51Z",
+ "generatedBy": "preview-index.yml run 52968708984",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 22212,
+   "title": "chore(i18n): post-refactor 5-volume .pot re-extraction, 0 stale #: refs, & 5-locale .po sync",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "631b94410108ea2c96ace96cf83501e54a64f80a",
+   "branch": "antigravity/w13-translation-sync-5vol",
+   "updatedAt": "2026-12-31T12:48:27Z",
+   "createdAt": "2026-12-31T12:48:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22211,
+   "title": "Phase 3 F/N strangler retirement: retire archival F/N annex to fsh-guts",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a59169f6c10b6d993d27341fedbbfb007cbb4a80",
+   "branch": "antigravity/w6-fn-phase3-retire-archive",
+   "updatedAt": "2026-12-31T12:46:51Z",
+   "createdAt": "2026-12-31T12:46:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22180,
    "title": "feat(standard_model): Wave-2 Cluster 2A Conjecture Discharge & Cross-Class Collapse across all 9 EW & Weak-Decay Lean Classes",
