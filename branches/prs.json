@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:07:35Z",
- "generatedBy": "preview-index.yml run 52891264991",
+ "generatedAt": "2026-12-31T03:10:22Z",
+ "generatedBy": "preview-index.yml run 52891582274",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -922,62 +922,6 @@
    "branch": "antigravity/w6-generic-qou-discrete-symmetry-cpt-exhaustion-2026-12-30",
    "updatedAt": "2026-12-30T23:37:35Z",
    "createdAt": "2026-12-30T23:37:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22104,
-   "title": "Track-2 Pillar 2B: Discrete QOU Osterwalder\u2013Schrader Reflection Positivity vs. Continuum Weyl-C\u00b2 Stelle Spin-2 Ghost & Honest Regulator Audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ec661385ea48f17aa5241516a82cdcbd5eb0ea4b",
-   "branch": "antigravity/w5-os-reflection-positivity-stelle-ghost-2026-12-30",
-   "updatedAt": "2026-12-30T23:36:47Z",
-   "createdAt": "2026-12-30T23:36:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22103,
-   "title": "feat(standard-model): classical Cartan gauge-group chirality exhaustion and minimal SM selection",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2d717fce9007f2e299efbf52cef24cb786c4012b",
-   "branch": "antigravity/w14l-classical-gauge-group-exhaustion-2026-12-30",
-   "updatedAt": "2026-12-30T23:33:37Z",
-   "createdAt": "2026-12-30T23:33:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22101,
-   "title": "docs(folio): Wave-16 strictly disjoint Vol 1-4 Track-2 & Generic-QOU integration (#22066, #22077, #22080-#22081, #22085, #22087-#22090)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c6e3467bdccc7eb6800e8d662c0ccdcaac501b36",
-   "branch": "antigravity/w7-vol1234-wave16-track2-generic-genus-2026-12-30",
-   "updatedAt": "2026-12-30T23:32:48Z",
-   "createdAt": "2026-12-30T23:32:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22100,
-   "title": "Pillar 4B: Exact S_k-Equivariant Cohomology (HH^2)^{S_k} & Hyperoctahedral B_k Collapse of Multi-Sector Deformations to Unique Universal q",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9365c37a6060ae69081d66217f0a2eedfbd9a938",
-   "branch": "antigravity/w11-sk-equivariant-cohomology-universal-q-collapse-2026-12-30",
-   "updatedAt": "2026-12-30T23:31:52Z",
-   "createdAt": "2026-12-30T23:31:51Z",
    "author": "litlfred",
    "thread": {}
   },
