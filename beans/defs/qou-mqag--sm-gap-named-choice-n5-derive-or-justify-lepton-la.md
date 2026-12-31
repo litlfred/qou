@@ -2,13 +2,13 @@
 # qou-mqag
 $schema: bean/1.0.0
 title: 'SM gap (named choice N5): derive or justify "lepton ladder T(2,2g) and its genus-shift pairing m = g+1"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-31T22:37:08Z
 parent: qou-4iop
 ---
 
@@ -37,3 +37,10 @@ Read against the audits of 2026-12-04 and 2026-12-05: N5 has a scope-(a) negativ
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a reason why a lepton has two strands and why the ladder stops at three; the trace recurrence does not stop it.
+
+## 2026-12-31T22:37:08Z — claimed by the N-table worker (https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1), swarm item qou-sw31
+Re-scoped on main: the row no longer chooses "T(2,2g), m = g+1". Three generations is axiom S2; the row is the mass readout along the charged-lepton braids. Wording fixed in PR 22255 (merged): rung 2 is fixed by the calibration through the vacuum volume scale and is not derived from the braid trace.
+Owner card taps 2026-12-31 (coordinator session, relayed; this session did not see the cards): "A Test one trace rule (Recommended)"; "A Keep the short list (Recommended)" (the 12-row list and its labels stay).
+Preregistration committed first: computations/probes/n5_single_trace_rule/PREREGISTRATION.md (branch claude/n5-single-trace-rule-koide-obstruction-2026-12-31, 8016def5a5). Class C1: m_g = L(σ^{2g}) for one g-independent linear functional. Class C2 (log of the Markov trace) is listed and not run.
+Disclosure: the C1 prediction (σ⁴ = (h²+2)σ² − 1, so m₃ = (q²+q⁻²)m₂ − m₁) was worked out by hand before the registration was written; nothing was evaluated numerically.
+Next: Lean QOU/StandardModel/N5SingleTraceRuleKoideObstruction.lean.
