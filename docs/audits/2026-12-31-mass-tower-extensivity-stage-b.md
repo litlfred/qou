@@ -85,6 +85,19 @@ Requirement (iv) then reduces to the logarithm. This agrees with the slot-level 
   - non-vanishing of Ĵ_k for k ≥ 2 at real q (`prop:braid-trace-never-zero` covers the braid trace).
 - As a diagnostic only, not used to rank: f17 row 3 records that the log chart gives pair-additive binding, ⁴He/²H ≈ 6.
 
+## 2b. The Koszul-determinant lead (owner: "could be log, or probably Koszul determininat or so from complex?")
+
+**Sources.**
+- Huynh and Lê, arXiv math/0503296, Theorem 1: for a braid β whose closure is a knot, the coloured Jones polynomial in every colour N is one evaluation E_N of 1/det_q(I − qρ′(β)), where ρ′ is the deformed reduced Burau matrix. The ordinary determinant gives the Alexander polynomial. The proof rests on the quantum MacMahon master theorem (Garoufalidis–Lê–Zeilberger), which is Koszul duality between symmetric and exterior powers: Σ_k (−1)^k tr Λ^k · Σ_n tr S^n = 1.
+- This paper is not in `folio/references/` or `library/` as far as I found. The corpus already uses the MacMahon/zeta form for Jones-type invariants in `docs/audits/2026-08-31-noncommutative-cumulant-structure-exists-colored-jones.md` (log ζ = −log det is a connected-cycle expansion).
+- Already in the paper: the slot functional F(x) = h ln det(1 + xJ/q) (`rem:mtower-ladder-log-det`) and the trace-log on M(−ρ).
+
+**Answers.**
+1. *Is −log of that determinant an additive functional of the kind §2 asks for?* At q = 1, yes, and it is a member of the §2 class, not a new one. The ordinary determinant gives the Alexander polynomial, which is multiplicative under connected sum (the Seifert matrices form a block sum). So −log|Δ_K| is extensive, with vacuum value 0 and Markov invariance, and it is the §2 form with chart y = |Δ| and a single λ. For q ≠ 1, the coloured Jones polynomial E_N(1/det_q) is multiplicative under connected sum after normalisation, so log|J_N| is again in the §2 class. But E_N is a linear evaluation on a q-Weyl algebra, not a ring homomorphism, so log det_q itself is not defined before E_N is applied. The additive object is log of the evaluated invariant, not an operator log.
+2. *Does Koszul exactness force additivity?* No, not by itself. Exactness, through the MacMahon identity, makes the determinant multiplicative on direct sums: it is the K₁ determinant of a short exact sequence. That is multiplicativity. Additivity appears only after taking a logarithm, which §1 and §2 already force once extensivity is required. So Koszul duality explains why the chart is multiplicative and why −log det is a power-sum (trace-log) series, −log det(I − X) = Σ_n tr Xⁿ/n. It does not single out one chart, so it fixes none of the free choices in §2.
+3. *Obstacles, confirmed.* The theorem covers knots, not links, so it does not reach the multi-component nuclear words. The x_k of `def:mass-tower-colour-fidelity` are fidelity ratios built from multiplicity traces, not Burau entries, so M2 is not of this form. Like every extensive functional (§1(b)), the log-determinant is unbounded.
+4. *What it adds.* It is a concrete, literature-backed chart for card B: the Alexander or coloured-Jones log-determinant. It also gives the trace-log reading (Σ tr Xⁿ/n) that links the additive side to the multiplicative closed trace, the "log" the owner suggested. Whether a colour sum Σ_k w_k log|J_k| converges, and which chart to choose, stay free choices for the owner.
+
 ## 3. How M1 and M2 are related
 
 - **M2 is not a function of the coloured closed traces alone.** The normalised coloured trace ω̂_k(W) = Σ_J [J+1]_q t_J / [k+1]_q^n enters x_k squared, but x_k also needs Σ_J [J+1]_q t_J²/d_J. The individual multiplicity-space traces t_J are invariants of the braid's conjugacy class. They are not determined by the Markov trace, which is only their [J+1]-weighted sum. So M2 depends on M1 (at k = 1), on the coloured traces, and on finer data from the channels.
