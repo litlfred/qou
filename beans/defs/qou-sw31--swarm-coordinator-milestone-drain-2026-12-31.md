@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T17:33:20Z
+updated_at: 2026-12-31T17:49:04Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -103,3 +103,8 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 
 - **2026-12-31 17:34Z merge lane** (entries above stamped 17:40Z and 17:55Z were written ahead of the clock; the real times were about 17:20Z and 17:27Z). LANDED since: #22233 → c623ea003ed, #22237 → 1de38063ece, #21745 → df8928e4690, #21765 → 9e7c0a6ead3, #22240 → 0e086a0953e. Not merged: #22231 (reason not yet reported). In progress: #22234 repair (new head 1bdea44e8c), #22229. Queued: #22244 0a99eefc1b (owner "A Land when Lean build confirms (Recommended)"; both modules reported clean on v4.35), #22239 92c0dd7e78 (Lean only). Waiting: #22245 (ν_q row needs the scope sentence), #22242 held.
   Owner pointers for the mass-integral exploration, verbatim, relayed: "see the ullustrations of partricles on brings surface ..."; "see also the proejciton in the brane towerr...". F4 tension bean: qou-t6pk.
+
+- **2026-12-31T17:49:04Z merge lane + owner taps.** LANDED (KG check PASS on each merge tree; Lean not re-checked by the lane): #22234 → 001c19e3b3 (baseline shrunk by the tool, 7 modules), #22244 → 8e498f95fd, #22239 → 0dc8aac56f, #22243 → 48fa50fd3b, #22229 → 26394a98c5 (one import-list conflict, all imports kept), #22241 → 9fa48f5e69 = main. #22231 NOT merged: its proof node lepton-mass-rule-loop-form-proof.jsonld is stale; repair in progress. Merge Train 12 is otherwise complete.
+  RED on main, not blocking: chart-in-definition-audit (3 findings: prop:qbeta-per-block-chi-closed-forms ×2 from #22229 → editor; prf:mixed-cable-recoupling-defect from #22244 → N-table); matrix-use and vacuum-aether ratchets were red before this batch.
+  Owner taps since 17:34Z, verbatim: mass integral "B Restate as loop holonomy"; two wording fixes "A Fix both in one PR (Recommended)"; #22243 "Land (Recommended)"; x₀,x₁ reading "A Explore as a reading (Recommended)" (paper keeps "pair coordinates", 28 Dec ruling); double viscosity in def:q-navier-stokes "A Check first, then a fix (Recommended)"; N5 "A Test one trace rule (Recommended)"; N5 wording "A Say it is a calibration (Recommended)". Owner idea: "reading brings first two projective coordinates as space, and the otehr coordinates include time (reeb) and the other sectors... there is a projection there, no?  a blowup of the "space" coorindate to brings surface?" and "alrady some work done on this....." (prior work: docs/audits/2026-12-27-bring-base-divisor-directions.md).
+  qou-lpep sweep: 111 todo beans, 0 closable.
