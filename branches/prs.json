@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T15:50:46Z",
- "generatedBy": "preview-index.yml run 52993380048",
+ "generatedAt": "2026-12-31T16:16:30Z",
+ "generatedBy": "preview-index.yml run 52997623735",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,15 +110,29 @@
  },
  "prs": [
   {
+   "number": 22231,
+   "title": "Close qou-9nf0 & qou-bf0z: bundle 4 propositions, formalise Habiro weighted ratio, align Markov trace ratio",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c91ae095ca5fbecbc9fa71c17e74366a97cbc3df",
+   "branch": "antigravity/w5-stab-9nf0-bf0z",
+   "updatedAt": "2026-12-31T16:09:39Z",
+   "createdAt": "2026-12-31T16:09:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22223,
    "title": "Decision log: DR-1107 decided \u2014 N18 and N20 stay, narrowed",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "3477bcaedef87835c692a50ef679505496cd3321",
+   "head": "af94437ad500b6e8a596b07f5fff702405bdbf2a",
    "branch": "claude/dr-1107-n18-n20-decided-2026-12-31",
-   "updatedAt": "2026-12-31T15:50:09Z",
+   "updatedAt": "2026-12-31T16:06:08Z",
    "createdAt": "2026-12-31T15:48:58Z",
    "author": "litlfred",
    "thread": {
@@ -127,33 +141,74 @@
    }
   },
   {
-   "number": 22222,
-   "title": "Audit: paper statements that assume more than their Lean (triage for qou-qdwi)",
+   "number": 22230,
+   "title": "km42: measure brane-tower T2/T3 under -Li2^q beside Phi_q (measure only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9962323732ee6dfb9f6416a9b7873b7b10910c37",
+   "branch": "claude/km42-t2t3-li2q-convergence-probe-2026-12-31",
+   "updatedAt": "2026-12-31T16:05:06Z",
+   "createdAt": "2026-12-31T16:05:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22229,
+   "title": "feat(lean,vol1): close qou-z3k1 LevelSufficiency vacuity and prove Vol 1 exact algebraic conjectures",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "e380fb148ea06819fb5e5ad11e5d6446ac07a5a2",
-   "branch": "claude/qdwi-hypothesis-alignment-triage-2026-12-31",
-   "updatedAt": "2026-12-31T15:48:13Z",
-   "createdAt": "2026-12-31T15:48:10Z",
+   "head": "a1bfeb4383f0a7686f56b5d54b3ed3897d54407d",
+   "branch": "antigravity/w12-rtxm-vacuity-and-vol1-conjectures",
+   "updatedAt": "2026-12-31T16:04:24Z",
+   "createdAt": "2026-12-31T16:04:23Z",
    "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
-   }
+   "thread": {}
   },
   {
    "number": 22221,
    "title": "Filtration story: degree-2 symbol of every three-strand braid word, every length (Lean, qou-fst8)",
-   "stage": "draft",
-   "labels": [],
-   "head": "dd35cec65408c23a45161ec8a78d4d7f3ceb8631",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f97562cc97cebc3baa19f7d5d7f64b8dfe6b5d49",
    "branch": "claude/filtration-story-degree2-all-lengths-2026-12-31",
-   "updatedAt": "2026-12-31T15:48:00Z",
+   "updatedAt": "2026-12-31T16:01:06Z",
    "createdAt": "2026-12-31T15:48:00Z",
    "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 22228,
+   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
+   "stage": "draft",
+   "labels": [],
+   "head": "406c60dfdd2f27b11fa784fd4a82bc6bc0387994",
+   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
+   "updatedAt": "2026-12-31T15:55:52Z",
+   "createdAt": "2026-12-31T15:55:52Z",
+   "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22224,
+   "title": "Accuracy page: External formula for 12 further Bridge-module rows (follow-up to #21758)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e595f39df24021843efa16fc5f5cb7fa8b375dab",
+   "branch": "claude/imported-formula-ledger-12-more-rows-2026-12-31",
+   "updatedAt": "2026-12-31T15:50:27Z",
+   "createdAt": "2026-12-31T15:50:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
   },
   {
    "number": 21758,
@@ -173,51 +228,6 @@
    }
   },
   {
-   "number": 22220,
-   "title": "docs(vol0): consolidate Vol 0 Chapter Overview into 5-volume + 47-chapter guide",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "faf731a26b5988d55d68fa1cc8ded019063d18c8",
-   "branch": "antigravity/w13-vol0-volume-chapter-overview",
-   "updatedAt": "2026-12-31T15:46:56Z",
-   "createdAt": "2026-12-31T15:46:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22219,
-   "title": "owner-rulings: km42 measure-only; qou-8p6w G2+G3 first (2026-12-31)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "362f8f83151f25675996c2ba8a9f6b1f0d803002",
-   "branch": "claude/rulings-km42-8p6w-2026-12-31",
-   "updatedAt": "2026-12-31T15:43:24Z",
-   "createdAt": "2026-12-31T15:43:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   }
-  },
-  {
-   "number": 22218,
-   "title": "SM qou-huev & qou-x09d: q-deformed custodial Schur lemma, 4-strand TL_4 chiral-probe bypass & Cluster C audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "94b4e62b5aa8a9e061f9c127fe20cf6aae45fa6f",
-   "branch": "antigravity/w14-0uga-sm-gaps-and-promotions",
-   "updatedAt": "2026-12-31T15:42:27Z",
-   "createdAt": "2026-12-31T15:42:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21765,
    "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
    "stage": "merge",
@@ -235,20 +245,6 @@
    }
   },
   {
-   "number": 22217,
-   "title": "chore(beans): qou-5vkl verified landed-bean hygiene sweep (-31), 0 advisories & Swarm-1 claims",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c5c157ae81dfdb3d834acc790539058653f41829",
-   "branch": "antigravity/w7-stab-bean-hygiene-sweep-beans",
-   "updatedAt": "2026-12-31T15:41:45Z",
-   "createdAt": "2026-12-31T15:41:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21745,
    "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
    "stage": "draft",
@@ -261,37 +257,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
-   }
-  },
-  {
-   "number": 22216,
-   "title": "docs(foundations): excise five irreducible open roots table from intro-named-choices",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2e6a52b0a76b4678f6fc3a4c2e348e32a350fbcf",
-   "branch": "antigravity/w11-excise-five-roots-table",
-   "updatedAt": "2026-12-31T15:39:47Z",
-   "createdAt": "2026-12-31T15:39:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22215,
-   "title": "owner-rulings: second swarm manager (qou-sw31), imported formulas, carrier and audit cards",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "86c1a2223f6b24f86f2479ab08fb236477e4ddb7",
-   "branch": "claude/owner-rulings-swarm2-2026-12-31",
-   "updatedAt": "2026-12-31T15:37:37Z",
-   "createdAt": "2026-12-31T15:37:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ"
    }
   },
   {
