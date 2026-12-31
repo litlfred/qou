@@ -1044,6 +1044,23 @@
         "severity": "minor",
         "evidence": "'The formulation automatically secures compatibility with the spectral sequence and forces vanishing above the confinement level' — two strong verbs ('automatically secures', 'forces') on claims whose own proof block is headed 'Proof sketch' and leaves the vanishing asserted rather than shown. 'vanishes entirely' in the statement is the same over-commitment.",
         "notes": "PROPOSED (not applied — the strength of the claim is the meaning at stake): 'The formulation is compatible with the spectral sequence and gives vanishing above the confinement level' — and if the sketch stays a sketch, say which of the two the sketch establishes."
+      },
+      {
+        "field_hash": {
+          "md": "abb8f42e3942",
+          "ts": "74bfb694fbe3",
+          "lean": "8ab8a29f5e38",
+          "lean_statement": "7dbf0a3a05f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of graded-markov-trace-from-gs-filtration.md: rewritten around the necessary-and-sufficient radical condition J^{ell+1} <= rad tr_M; 'automatically secures', 'forces vanishing', and 'vanishes entirely' removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [
