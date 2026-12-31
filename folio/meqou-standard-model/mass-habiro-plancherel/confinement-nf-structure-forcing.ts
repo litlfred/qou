@@ -14,17 +14,16 @@ import { conjecture } from "../../schema/builders";
  * Confinement hypothesis. |A| < dim H_n(q) = n!.
  *
  * Conjecture (this block).
- *   Confinement forces:
- *     (a) the Wedderburn maximizer of shift_NF(β) lies in A;
- *     (b) shift_NF(β) = α_shift(I) + Δ(β₁, β₂; A) with
- *         |Δ| bounded by the LP duality gap.
+ *   Confinement forces the Wedderburn maximizer of shift_NF(β) to lie in A.
+ *   (A former part (b), |Δ| ≤ LP duality gap, was removed as refuted by its
+ *   own witness: the gap is 0 and Δ = 2, 2, 2, 3 in four of the six cases.)
  *
  * Empirical evidence — witness.
  *   Across 6 test compounds at n ∈ {3, 4} the witness records:
  *     - confinement holds (|A|/n! ∈ {2/6, 4/24});
  *     - maximizer-in-active 6/6;
- *     - LP duality gap = 0 in all cases (strong-duality verified);
- *     - Δ_observed bounded by the heuristic compound-length scale.
+ *     - LP duality gap = 0 in all cases;
+ *     - Δ = ℓ(β₁) + ℓ(β₂) in all six (reported, not part of the conjecture).
  *
  * Status.
  *   conjecture (no Lean proof attempted; the witness compares
@@ -38,6 +37,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Part 2 removed by owner card 2026-12-31, option \"A Drop part 2 (Recommended)\": the shift bound |Δ| ≤ duality_gap is refuted by its own witness (gap 0 in all six cases, Δ = 0, 2, 2, 0, 2, 3). The producer's old test compared |Δ| with max(gap bound, ℓ(β₁)+ℓ(β₂)) and so always passed; fixed and the witness regenerated. The sentence \"The test outputs conform strictly to the continuous strong-duality theorem predictions\" was removed. Computation status set from verified to experimental: six cases probe a conjecture. Part 1 stays a conjecture." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "note",
@@ -55,7 +55,7 @@ export default conjecture({
   ],
   label: "conj:confinement-nf-structure-forcing",
   title:
-    "Confinement → NF-structure forcing: $\\mathrm{shift}_{\\mathrm{NF}}(\\beta_1 \\star I \\star \\beta_2) = \\alpha_{\\mathrm{shift}}(I) + \\Delta$ with $|\\Delta|$ bounded by the LP duality gap",
+    "Confinement → NF-structure forcing: the Wedderburn maximizer lies in the active set",
   lean: { ref: "qou:QOU.BraidKnot.ConfinementNfStructureForcing", validation: "stub" },
   uses: ["prop:alpha-shift-torus-knot"],
   computation: {
@@ -65,7 +65,7 @@ export default conjecture({
       "computations/lp-confinement-nf-forcing.witness.json",
       "computations/nh-basis-shift.witness.json",
     ],
-    status: "verified",
+    status: "experimental",
     requires: ["scipy", "sympy", "numpy", "mpmath"],
   },
   // No Lean stub: this is a conjecture (AGENTS.md §3b).

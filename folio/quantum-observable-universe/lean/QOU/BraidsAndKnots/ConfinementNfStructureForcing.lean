@@ -10,26 +10,19 @@ import Mathlib.Tactic
 Given a compound braid `β = β₁ ⋆ I ⋆ β₂ ∈ Bₙ` across a basis interface
 `I`, **assuming the confinement hypothesis `|A| < n!`** (the active
 LP/SDP set `A` is a proper subset of all `n!` partition channels), the
-class carries the conjecture's two-part content:
+class carries the conjecture's content, **NF-support localisation**: the
+Wedderburn maximiser `λ⋆ = argmax_λ ord⁻_{q=0} χ_λ(T_β)` lies in the active
+set (`λ⋆ ∈ A`).
 
-1. **NF-support localisation** — the Wedderburn maximiser
-   `λ⋆ = argmax_λ ord⁻_{q=0} χ_λ(T_β)` resides strictly inside the
-   active set (`λ⋆ ∈ A`).
-2. **Duality-bounded shift** — the structural NF shift decomposes as
-   `shift_NF(β) = α_shift(I) + Δ(β₁,β₂;A)` with the deviation bounded by
-   the LP duality gap, `|Δ| ≤ duality_gap(β)`.
-
-Matured from a degenerate `residual : ℝ` / `residual = 0` placeholder to
-the faithful two-part statement above (bean `cj421`). Two consequences
-are **derived, sorry-free** (`shiftNF_mem_band`, `shiftNF_eq_of_zero_gap`):
-the NF shift is trapped in the band `α_shift ± duality_gap`, and an exact
-zero gap forces `shift_NF = α_shift` — matching the benchmark's observed
-exact-zero-gap outcome.
+A second part, `shift_NF(β) = α_shift(I) + Δ` with `|Δ| ≤ duality_gap(β)`,
+was removed (owner card 2026-12-31, "A Drop part 2 (Recommended)"): its own
+witness `computations/lp-confinement-nf-forcing.witness.json` has gap `0` in
+all six cases and `Δ = 0, 2, 2, 0, 2, 3`, so the bound fails in four of them.
 
 Per AGENTS.md §3b-cond we provide **no global instance**: supplying one
-means exhibiting the actual QOU objects (the NF shift, interface shift,
-and duality gap of a real compound braid) together with the localisation
-and shift-bound facts — which is exactly the open conjecture. The honest
+means exhibiting the actual QOU objects (the active set and the Wedderburn
+maximiser of a real compound braid) together with the localisation fact —
+which is exactly the open conjecture. The honest
 open state (§3b-tax) is a content-bearing class with no instance.
 Downstream theorems may take `[ConfinementNfStructureForcing]` as an
 explicit `[Instance]` hypothesis to derive rigorous-conditional results
@@ -39,7 +32,7 @@ explicit `[Instance]` hypothesis to derive rigorous-conditional results
 namespace QOU.BraidKnot
 
 /-- **Confinement → NF-structure forcing** — §3b conjecture class carrying
-    the localisation + duality-bounded-shift content.
+    the localisation content.
 
     Conjectural class — see
     [`conj:confinement-nf-structure-forcing`](../../../quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.md). -/
@@ -58,41 +51,6 @@ class ConfinementNfStructureForcing where
   /-- **Part 1 (NF-support localisation).** The maximiser resides
       strictly inside the active set: `λ⋆ ∈ A`. -/
   localisation : lambdaStar ∈ activeSet
-  /-- The structural NF shift `shift_NF(β)`. -/
-  shiftNF : ℝ
-  /-- The interface base shift `α_shift(I)`. -/
-  alphaShift : ℝ
-  /-- The structural deviation `Δ(β₁, β₂; A)`. -/
-  delta : ℝ
-  /-- The LP/SDP duality gap `duality_gap(β)`. -/
-  dualityGap : ℝ
-  /-- **Part 2a (shift decomposition).** `shift_NF(β) = α_shift(I) + Δ`. -/
-  shift_decomp : shiftNF = alphaShift + delta
-  /-- **Part 2b (duality-bounded deviation).** `|Δ| ≤ duality_gap(β)`. -/
-  delta_bounded : |delta| ≤ dualityGap
-
-namespace ConfinementNfStructureForcing
-
-variable [C : ConfinementNfStructureForcing]
-
-/-- **Derived, sorry-free.** The NF shift is trapped in the duality band
-    `α_shift(I) ± duality_gap(β)`. -/
-theorem shiftNF_mem_band :
-    C.alphaShift - C.dualityGap ≤ C.shiftNF ∧
-      C.shiftNF ≤ C.alphaShift + C.dualityGap := by
-  have hb := abs_le.mp C.delta_bounded
-  refine ⟨?_, ?_⟩ <;> rw [C.shift_decomp] <;> linarith [hb.1, hb.2]
-
-/-- **Derived, sorry-free.** An exact zero duality gap forces `Δ = 0`,
-    so the NF shift equals the interface base shift exactly — the
-    benchmark's observed exact-zero-gap outcome. -/
-theorem shiftNF_eq_of_zero_gap (h0 : C.dualityGap = 0) :
-    C.shiftNF = C.alphaShift := by
-  have hb : |C.delta| ≤ 0 := h0 ▸ C.delta_bounded
-  have hd : C.delta = 0 := abs_eq_zero.mp (le_antisymm hb (abs_nonneg _))
-  rw [C.shift_decomp, hd, add_zero]
-
-end ConfinementNfStructureForcing
 
 -- The conjecture itself.  Per AGENTS.md §3b-cond we provide NO global
 -- instance — an instance is exactly the open conjecture (see the module
