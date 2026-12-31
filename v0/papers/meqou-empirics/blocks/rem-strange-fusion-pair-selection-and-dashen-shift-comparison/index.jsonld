@@ -12,7 +12,7 @@
   ],
   "label": "rem:strange-fusion-pair-selection-and-dashen-shift-comparison",
   "kind": "remark",
-  "title": "Exhaustive fifteen-pair ladder audit, Dashen sign-reversal evaluation, and parameter-free comparison with $m_{K^\\pm}/m_{\\pi^\\pm}$",
+  "title": "Exhaustive fifteen-pair ladder analysis, Dashen sign-reversal evaluation, and parameter-free comparison with $m_{K^\\pm}/m_{\\pi^\\pm}$",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-strange-fusion-pair-selection-and-dashen-shift",
     "papers/meqou-standard-model/blocks/rem-meson-mass-splitting"

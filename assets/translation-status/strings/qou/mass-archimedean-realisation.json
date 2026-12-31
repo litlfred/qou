@@ -1,0 +1,1616 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "mass-archimedean-realisation",
+ "hashes": {
+  "ar": "6a880b9221f03b3e",
+  "es": "4256e48b9db2b0ac",
+  "fr": "4ca4bcda3d296054",
+  "ru": "2b5c0fd09518fc9c",
+  "zh": "17265a2192eff70f"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits",
+   "hash": "c6839a201dcb5d85",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إعادة جمع $\\varphi_q$، وبنية الأقطاب المُزالة، وانشطارات الرواسب المدرَّجة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resumación de $\\varphi_q$, estructura de polos despejados y descomposiciones graduadas de residuos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Resommation de $\\varphi_q$, structure des pôles effacés et scissions graduées de résidus",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пересуммирование $\\varphi_q$, очищенная структура полюсов и градуированные расщепления вычетов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\varphi_q$ 重求和、清极点结构与分次留数分裂",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures",
+   "hash": "9510f521bcfd3d07",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إعداد الارتباط في الأثير، وإدراج العقدة الثلاثية، والإغلاقات القانونية للسلاسل الطورية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Configuración de ligadura en el éter, inserción del trébol y cierres canónicos de cadenas tóricas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cadre de liaison dans l'éther, insertion du trèfle et fermetures canoniques de chaînes toriques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Постановка эфирной связи, вставка трилистника и канонические замыкания торических цепочек",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太结合设定、三叶结插入与典范环面链闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume",
+   "hash": "6ffc2cd9bc74f646",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التحقيق الأرخميدي ($\\tau_{\\mathrm{arch}}$) والحجم الزائدي لكاشاييف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Realización arquimediana ($\\tau_{\\mathrm{arch}}$) y volumen hiperbólico de Kashaev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réalisation archimédienne ($\\tau_{\\mathrm{arch}}$) et volume hyperbolique de Kashaev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архимедова реализация ($\\tau_{\\mathrm{arch}}$) и гиперболический объём Кашаева",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阿基米德实现（$\\tau_{\\mathrm{arch}}$）与卡沙耶夫双曲体积",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Canonical Link Closures and Subset Cumulant Recursion",
+   "hash": "32491511f3ce60f1",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الإغلاقات القانونية للروابط والتراجع التراكمي للمجموعات الجزئية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cierres canónicos de enlaces y recursión de cumulantes por subconjuntos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fermetures canoniques d'entrelacs et récurrence des cumulants par sous-ensembles",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Канонические замыкания зацеплений и кумулянтная рекурсия по подмножествам",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "典范链环闭合与子集累积量递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la filtration de Vassiliev: Complements on Mass Towers",
+   "hash": "1359152f0789f3ae",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la filtration de Vassiliev: متممات حول أبراج الكتلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la filtration de Vassiliev: Complementos sobre torres de masa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la filtration de Vassiliev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la filtration de Vassiliev: Дополнения о башнях масс",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la filtration de Vassiliev: 关于质量塔的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les bases cristallines: Complements on Crystal Bases",
+   "hash": "fe91df1c8211823e",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les bases cristallines: متممات حول القواعد البلورية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les bases cristallines: Complementos sobre bases cristalinas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les bases cristallines",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les bases cristallines: Дополнения о кристаллических базисах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les bases cristallines: 关于晶体基的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals",
+   "hash": "6e575a3b126115e7",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: متممات حول ثنويات البرمجة الخطية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: Complementos sobre duales de programación lineal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les éléments de Jucys-Murphy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: Дополнения о двойственных задачах линейного программирования",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: 关于 LP 对偶的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Crossings, monodromy and cocentre descent",
+   "hash": "f61d5ecff5a13664",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$",
+   "hash": "d9169ccea5d29f9e",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مضاعفة الخيوط الدويرية وشاهد فيرلينده من المستوى الثاني عند $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Duplicación ciclotómica de hebras y el testigo de Verlinde de nivel dos en $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Doublement cyclotomique des brins et témoin de Verlinde de niveau deux en $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Круговое удвоение нитей и свидетель Верлинде уровня два в точке $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分圆股倍增与 $\\zeta_8$ 处的二阶 Verlinde 见证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums",
+   "hash": "6caf33f6ab8c4112",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأجزاء التخيلية لثلاثي اللوغاريتم الدويري ومجاميع مدارات كلاوزن",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Partes imaginarias del trilogaritmo ciclotómico y sumas orbitales de Clausen",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Parties imaginaires du trilogarithme cyclotomique et sommes d'orbites de Clausen",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мнимые части кругового трилогарифма и орбитальные суммы Клаузена",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分圆三对数虚部与 Clausen 轨道和",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Deformed Exchange Criticality and Frobenius LP-Dual Extraction",
+   "hash": "37782f6f2c06988c",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Framed Colour-Tower Invariance and $K_0$-Valued Mass States",
+   "hash": "78240e09377c5bdd",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثبات برج اللون المؤطَّر وحالات الكتلة ذات القيم في $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia de la torre de color enmarcada y estados de masa con valores en $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance de la tour de couleurs encadrée et états de masse à valeurs dans $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Оснащённая инвариантность цветовой башни и состояния массы со значениями в $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标架色塔不变性与 $K_0$-值质量态",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges",
+   "hash": "4b9115866955aa7e",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تكافؤ هابيرو–الرواسب، والتفكيك البورومي من الرتبة $h^4$، وجسور بوخهامر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Equivalencia entre Habiro y residuos, factorización borromea en $h^4$ y puentes de Pochhammer",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Équivalence Habiro–résidus, factorisation borroméenne en $h^4$ et ponts de Pochhammer",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Эквивалентность Хабиро и вычетов, борромеева $h^4$-факторизация и мосты Похгаммера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Habiro–留数等价、Borromean $h^4$ 分解与 Pochhammer 桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector",
+   "hash": "6278bcf2d09ff91a",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نِسَب الميزونات لهيكه–سايفرت ورابط الميون–الإلكترون لآرتين $B_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cocientes mesónicos de Hecke–Seifert y el conector muon–electrón en $B_3$ de Artin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rapports mésoniques de Hecke–Seifert et connecteur muon–électron dans le groupe d'Artin $B_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мезонные отношения Гекке–Зейферта и мюон–электронная связка Артина в $B_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hecke–Seifert 介子比与 Artin $B_3$ μ 子–电子连接子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity",
+   "hash": "559bda19884bd71b",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لصق رباعيات الوجوه المثالية، وحقول الشكل، وتقعّر ريفين",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pegado de tetraedros ideales, cuerpos de formas y concavidad de Rivin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Recollement de tétraèdres idéaux, corps de modules de forme et concavité de Rivin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Склейка идеальных тетраэдров, поля форм и вогнутость по Ривину",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "理想四面体粘合、形状域与 Rivin 凹性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons",
+   "hash": "2ab795a2ce2e00f2",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عوامل العقد المرشَّحة بالنفث، واقتران فيغنر، ومقارنات كتل النظائر الخفيفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factores de nudo filtrados por jets, apareamiento de Wigner y comparaciones de masas de isótopos ligeros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Facteurs de nœuds filtrés par les jets, appariement de Wigner et comparaisons de masses des isotopes légers",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фильтрованные по струям узловые множители, спаривание Вигнера и сравнение масс лёгких изотопов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流滤过纽结因子、Wigner 配对与轻同位素质量比较",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals",
+   "hash": "a6da933212d67192",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدود الذيل لبرج النفث، وتبادل الأزواج المقتفاة، والبواقي المنتظمة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cotas de cola de la torre de jets, conmutación de pares trazados y residuos uniformes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bornes de queue de la tour de jets, commutation en trace des paires et résidus uniformes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Хвостовые оценки башни струй, коммутирование прослеженных пар и равномерные остатки",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流塔尾界、迹对交换与一致残差",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Joint-tower confinement and nucleon addition",
+   "hash": "21920a4f0671130a",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis",
+   "hash": "c5aafecbb59e1659",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نسبية تايت لجونكيير وتركيب الأبعاد الدويرية لكلّ الأعماق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Racionalidad de Tate–Jonquière y síntesis de dimensiones ciclotómicas a toda profundidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rationalité de Tate–Jonquière et synthèse des dimensions cyclotomiques en toute profondeur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Тейтова рациональность Жонкьера и синтез круговых размерностей на всех глубинах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Jonquière Tate 有理性与全深度分圆维数综合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion",
+   "hash": "ccb0e1e05f2e1cc7",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شبكة الالتفاف المفهرسة بالعقد وعكس فورييه غير الإبدالي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Rejilla de convolución indizada por nudos e inversión de Fourier no conmutativa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Grille de convolution indexée par les nœuds et inversion de Fourier non commutative",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Индексированная узлами решётка свёртки и некоммутативное обращение Фурье",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "纽结标引卷积网格与非交换 Fourier 反演",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity",
+   "hash": "a50c41e54d3a4fcf",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أوزان ألياف كويدي، وبرج كتل اللبتونات، وزوجية دونالدسون–توماس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pesos de fibra de Koide, la torre de masas leptónicas y paridad de Donaldson–Thomas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Poids de fibre de Koide, tour de masse des leptons et parité de Donaldson–Thomas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Слоевые веса Коидэ, башня масс лептонов и чётность Дональдсона–Томаса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Koide 纤维权、轻子质量塔与 Donaldson–Thomas 宇称",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "LP-Dual Invariance and Jucys–Murphy Central Elements",
+   "hash": "7ddba4baf607a6f6",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لا تغيّر الثنوية في البرمجة الخطية والعناصر المركزية ليوتسيس–مورفي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia del dual de PL y elementos centrales de Jucys–Murphy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance par dualité LP et éléments centraux de Jucys–Murphy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "LP-двойственная инвариантность и центральные элементы Юциса–Мёрфи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "LP 对偶不变性与尤奇斯–墨菲中心元",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities",
+   "hash": "ba25dbe09c479e43",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نِسَب مواضع برج ماركوف، ولوغاريتمات أثر جاكسون، ومتطابقات روته الثنائية الجانب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cocientes de ranura en la torre de Markov, logaritmos de trazas de Jackson e identidades de Rothe bilaterales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rapports de créneaux de la tour de Markov, logarithmes de trace de Jackson et identités de Rothe bilatérales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Слотовые отношения башни Маркова, логарифмы следа Джексона и двусторонние тождества Роте",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov 塔槽位比、Jackson 迹对数与双边 Rothe 恒等式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov-Trace Ratio Resummation and Recursive Ascent",
+   "hash": "224c4954498e799a",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إعادة جمع نِسَب أثر ماركوف والصعود العودي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resumación de cocientes de trazas de Markov y ascenso recursivo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Resommation des rapports de traces de Markov et montée récursive",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пересуммирование отношений следов Маркова и рекурсивный подъём",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov 迹比值重求和与递归上升",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Open Problems: Mass-Tower Structure and Crystal Basis",
+   "hash": "1dc1a18e2c165e26",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسائل مفتوحة: بنية برج الكتل وقاعدة البلّورة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Problemas abiertos: estructura de la torre de masas y base cristalina",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Problèmes ouverts : structure de la tour des masses et base cristalline",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Открытые проблемы: структура башни масс и кристаллический базис",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "未决问题：质量塔结构与晶体基",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Parity Classification, Atomic Atlas, and Discrepancy Resolution",
+   "hash": "202123ffbedaf84a",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تصنيف الزوجية، والأطلس الذري، وحلّ التباينات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Clasificación por paridad, atlas atómico y resolución de discrepancias",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Classification par parité, atlas atomique et résolution des écarts",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Классификация по чётности, атомный атлас и устранение расхождений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "宇称分类、原子图集与偏差消解",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses",
+   "hash": "804bf3cf3270b752",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تفكيك الأدوار عبر $\\tau_{\\mathrm{arch}}$ والشواهد المطبَّقة بالعمق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factorización de períodos a través de $\\tau_{\\mathrm{arch}}$ y testigos estratificados por profundidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Factorisation des périodes par $\\tau_{\\mathrm{arch}}$ et témoins stratifiés en profondeur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Факторизация периодов через $\\tau_{\\mathrm{arch}}$ и стратифицированные по глубине свидетели",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "经由 $\\tau_{\\mathrm{arch}}$ 的周期分解与深度分层见证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Physical Spectrum: Hadron Masses, Binding ($\\operatorname{Re}\\mathfrak{V}$), and Decay ($\\operatorname{Im}\\mathfrak{V}$)",
+   "hash": "bab3f575dacc53e9",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الطيف الفيزيائي: كتل الهادرونات، والربط ($\\operatorname{Re}\\mathfrak{V}$)، والاضمحلال ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Espectro físico: masas hadrónicas, enlace ($\\operatorname{Re}\\mathfrak{V}$) y desintegración ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Spectre physique : masses des hadrons, liaison ($\\operatorname{Re}\\mathfrak{V}$) et désintégration ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физический спектр: массы адронов, связь ($\\operatorname{Re}\\mathfrak{V}$) и распад ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理谱：强子质量、结合（$\\operatorname{Re}\\mathfrak{V}$）与衰变（$\\operatorname{Im}\\mathfrak{V}$）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure",
+   "hash": "6478bdffba4286d2",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إزاحات الفوتون لبييري، ونهايات ثنائي اللوغاريتم، وإغلاق بلوخ البورومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Desplazamientos fotónicos de Pieri, límites dilogarítmicos y cierre de Bloch borromeo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Décalages de photons de Pieri, limites dilogarithmiques et clôture de Bloch borroméenne",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фотонные сдвиги Пьери, дилогарифмические пределы и борромеево замыкание Блоха",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Pieri 光子位移、双对数极限与 Borromean Bloch 闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Plancherel Knot-Factor and Mass-Tower Closure",
+   "hash": "39af232d1b6a656f",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عامل العقدة لبلانشريل وانغلاق برج الكتل",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factor de nudo de Plancherel y clausura de la torre de masas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Facteur de nœud de Plancherel et clôture de la tour des masses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Узловой множитель Планшереля и замыкание башни масс",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "普朗歇尔纽结因子与质量塔闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Post-Wall Archimedean Period and Three-Calibration Realisation",
+   "hash": "6dfb1bcec39b9ac5",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Pre-Archimedean Mass and Binding Derivation Synthesis",
+   "hash": "705d2e781176179d",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "توليف اشتقاق الكتلة والربط قبل الأرخميدي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Síntesis prearquimediana de la derivación de la masa y del enlace",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Synthèse préarchimédienne de la dérivation des masses et des liaisons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Синтез доархимедова вывода масс и энергии связи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "前阿基米德质量与结合推导综合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets",
+   "hash": "5e21eb5eec2570ff",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "متطابقات روجرز–آبل خماسية الحدود، ورواسب تكامل الحالة، والنفثات المتعددة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Identidades de cinco términos de Rogers–Abel, residuos de integrales de estados y poli-jets",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Identités à cinq termes de Rogers–Abel, résidus d'intégrales d'états et poly-jets",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пятичленные тождества Роджерса–Абеля, вычеты интеграла состояний и полиструи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Rogers–Abel 五项恒等式、态积分留数与多重喷流",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums",
+   "hash": "8706af2c69df9315",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إيجابية الكتلة لشور–فايل ومجاميع الرواسب الدويرية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Positividad de masas de Schur–Weyl y sumas de residuos ciclotómicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Positivité de masse de Schur–Weyl et sommes de résidus cyclotomiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Положительность масс по Шуру–Вейлю и круговые суммы вычетов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Schur–Weyl 质量正性与分圆留数和",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality",
+   "hash": "59b1e6a39ef75ff9",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "صيغة الكتلة سداسية الحدود، واللفّ النظائري البلوري، وثنوية الضديد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fórmula de masa de seis términos, isoespín cristalino y dualidad de antípoda",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Formule de masse à six termes, isospin cristallin et dualité de l'antipode",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шестичленная формула массы, кристаллический изоспин и антиподная двойственность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "六项质量公式、晶体同位旋与对极对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $\\alpha_k$ Derivation Procedure",
+   "hash": "4743d3763cbd227f",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إجراء اشتقاق $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El procedimiento de derivación de $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La procédure de dérivation des $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Процедура вывода $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\alpha_k$ 推导程序",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Littlewood–Richardson Tensor Character Bridge",
+   "hash": "b29f2c6e9378f921",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسر المميِّز الموتري لليتلوود–ريتشاردسون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El puente de caracteres tensoriales de Littlewood–Richardson",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le pont de Littlewood–Richardson entre caractères tensoriels",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мост Литтлвуда–Ричардсона для тензорных характеров",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "利特尔伍德–理查森张量特征标桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Partition-Sum Proton Residual and Pair-Graph Regimes",
+   "hash": "4ea65767de3c5d5f",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "باقي البروتون وفق مجموع التجزئات وأنظمة رسم الأزواج",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El residuo protónico de la suma sobre particiones y los regímenes de grafos de pares",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le résidu du proton par somme sur les partitions et les régimes des graphes de paires",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Протонная невязка суммы по разбиениям и режимы парных графов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分拆和质子残差与对图区间",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas",
+   "hash": "ffd88f7b493064a5",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ارتباط برج الأغشية ثلاثي القنوات وأطلس الكتلة للنطاق $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ligadura de tres canales en la torre de branas y el atlas de masas para $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Liaison à trois canaux de la tour de branes et atlas des masses pour $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Трёхканальная связь башни бран и атлас масс для $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "三通道膜塔结合与 $Z = 1$–$20$ 质量图谱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Wenzl Bridge, Cyclotomic Factorisation, and Explicit $\\alpha_k$",
+   "hash": "e3515e225903527c",
+   "sources": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسر فنتسل، والتحليل الدائري، و$\\alpha_k$ الصريحة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Puente de Wenzl, factorización ciclotómica y $\\alpha_k$ explícito",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pont de Wenzl, factorisation cyclotomique et $\\alpha_k$ explicites",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мост Венцля, круговая факторизация и явные $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "文茨尔桥、分圆分解与显式 $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

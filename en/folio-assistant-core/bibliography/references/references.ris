@@ -24718,6 +24718,23 @@ UR  - https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-phy
 ER  - 
 
 TY  - JOUR
+ID  - knutson-tao1999
+AU  - Knutson, Allen
+AU  - Tao, Terence
+TI  - The honeycomb model of $\mathrm{GL}_n(\mathbb{C})$ tensor products I: Proof of the saturation conjecture
+T2  - Journal of the American Mathematical Society
+PY  - 1999
+DA  - 1999
+PB  - American Mathematical Society
+VL  - 12
+IS  - 4
+SP  - 1055
+EP  - 1090
+DO  - 10.1090/S0894-0347-99-00299-4
+UR  - https://arxiv.org/abs/math/9807160
+ER  - 
+
+TY  - JOUR
 ID  - kobayashi-maskawa1973
 AU  - Kobayashi, M.
 AU  - Maskawa, T.
@@ -39052,6 +39069,22 @@ EP  - 12
 ER  - 
 
 TY  - JOUR
+ID  - tao2016
+AU  - Tao, Terence
+TI  - Finite time blowup for an averaged three-dimensional Navier-Stokes equation
+T2  - Journal of the American Mathematical Society
+PY  - 2016
+DA  - 2016
+PB  - American Mathematical Society
+VL  - 29
+IS  - 3
+SP  - 601
+EP  - 674
+DO  - 10.1090/jams/838
+UR  - https://arxiv.org/abs/1402.0290
+ER  - 
+
+TY  - JOUR
 ID  - tao2019
 AU  - Tao, Terence
 TI  - On the universality of the incompressible Euler equation on compact manifolds
@@ -39064,6 +39097,20 @@ SP  - 4553
 EP  - 4565
 DO  - 10.3934/dcds.2019187
 UR  - https://doi.org/10.3934/dcds.2019187
+ER  - 
+
+TY  - JOUR
+ID  - tao2022
+AU  - Tao, Terence
+TI  - Almost all orbits of the Collatz map attain almost bounded values
+T2  - Forum of Mathematics, Pi
+PY  - 2022
+DA  - 2022
+PB  - Cambridge University Press
+VL  - 10
+SP  - e12
+DO  - 10.1017/fmp.2022.8
+UR  - https://arxiv.org/abs/1909.03562
 ER  - 
 
 TY  - JOUR
@@ -40217,6 +40264,35 @@ SP  - 252
 EP  - 256
 DO  - 10.1007/BF02764622
 UR  - https://doi.org/10.1007/BF02764622
+ER  - 
+
+TY  - JOUR
+ID  - ulmer2002
+AU  - Ulmer, Douglas
+TI  - Elliptic curves with large rank over function fields
+T2  - Annals of Mathematics
+PY  - 2002
+DA  - 2002
+PB  - Princeton University and the Institute for Advanced Study
+VL  - 155
+IS  - 1
+SP  - 295
+EP  - 315
+DO  - 10.2307/3062158
+UR  - https://arxiv.org/abs/math/0109163
+ER  - 
+
+TY  - CHAP
+ID  - ulmer2011
+AU  - Ulmer, Douglas
+TI  - Elliptic curves over function fields
+T2  - Arithmetic of L-functions
+PY  - 2011
+DA  - 2011
+PB  - American Mathematical Society
+SP  - 211
+EP  - 280
+UR  - https://arxiv.org/abs/1101.1939
 ER  - 
 
 TY  - JOUR

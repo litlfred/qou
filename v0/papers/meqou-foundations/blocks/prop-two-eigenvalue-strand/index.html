@@ -24,7 +24,8 @@
   "kind": "proposition",
   "title": "The antisymmetriser and the coform of a strand of degree k",
   "uses": [
-    "papers/meqou-foundations/blocks/def-strand-degree"
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-hecke-strand"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-two-eigenvalue-strand"
@@ -72,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-two-eigenvalue-strand</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:two-eigenvalue-strand">en/meqou-foundations/#prop:two-eigenvalue-strand</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition 4.36</span> <strong>The antisymmetriser and the coform of a strand of degree k.</strong> <em>Let <code class="language-math math-inline">Y</code> be a strand whose crossing with itself has two eigenvalues, <code class="language-math math-inline">\beta^2 = (a - b)\,\beta + ab</code> with <code class="language-math math-inline">a, b \in R</code>. For a crossing that is <code class="language-math math-inline">r</code> times a Hecke crossing with eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, this is <code class="language-math math-inline">a = rq</code> and <code class="language-math math-inline">b = rq^{-1}</code>. Take exterior powers with the scalar <code class="language-math math-inline">c = -b</code>. Put <code class="language-math math-inline">\langle j \rangle = a^{j-1} + a^{j-2} b + \dots + b^{j-1}</code>, which is <code class="language-math math-inline">r^{j-1}[j]</code> in the Hecke case, and let <code class="language-math math-inline">\langle 1 \rangle, \dots, \langle k \rangle</code> be units. Then:</em></p>
+<p><span class="fa-block-kind">Proposition 4.37</span> <strong>The antisymmetriser and the coform of a strand of degree k.</strong> <em>Let <code class="language-math math-inline">Y</code> be a strand whose crossing with itself has two eigenvalues, <code class="language-math math-inline">\beta^2 = (a - b)\,\beta + ab</code> with <code class="language-math math-inline">a, b \in R</code>. For a <a href="../../../../../en/meqou-foundations/#def:hecke-strand">Hecke strand</a> with parameters <code class="language-math math-inline">r</code> and <code class="language-math math-inline">q</code> (so <code class="language-math math-inline">\beta = r\,g</code> with eigenvalues <code class="language-math math-inline">rq</code> and <code class="language-math math-inline">-rq^{-1}</code>), this is <code class="language-math math-inline">a = rq</code> and <code class="language-math math-inline">b = rq^{-1}</code>. Take <a href="../../../../../en/meqou-foundations/#def:strand-degree">exterior powers</a> with the scalar <code class="language-math math-inline">c = -b</code>. Put <code class="language-math math-inline">\langle j \rangle = a^{j-1} + a^{j-2} b + \dots + b^{j-1}</code>, which is <code class="language-math math-inline">r^{j-1}[j]_q</code> for a Hecke strand, and let <code class="language-math math-inline">\langle 1 \rangle, \dots, \langle k \rangle</code> be units. Then:</em></p>
 <ol>
 <li><em>There are morphisms <code class="language-math math-inline">p_j \colon Y^{\otimes j} \to Y^{\otimes j}</code> for <code class="language-math math-inline">j \le k</code>, with <code class="language-math math-inline">p_1 = \mathrm{id}</code> and</em></li>
 </ol>
@@ -92,7 +93,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:two-eigenvalue-strand</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The antisymmetriser and the coform of a strand of degree k</dd>
-<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-strand-degree</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-foundations/blocks/def-hecke-strand</li></ul></dd>
 <dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-two-eigenvalue-strand</dd>
 <dt>tags</dt><dd><ul><li>exterior-power</li><li>degree</li><li>hecke</li><li>volume-form</li><li>pre-transcription</li></ul></dd>
 <dt>leanRef</dt><dd>qou:MathlibExt.ForceOfAStrand.exists_unique_coform</dd>

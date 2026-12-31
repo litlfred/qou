@@ -5,13 +5,53 @@
  "translations": "translations",
  "catalogue": "brings-surface",
  "hashes": {
-  "ar": "db9a337a1d116b2b",
-  "es": "5ae8671704559b26",
-  "fr": "78e6f8e695648296",
-  "ru": "c84233b9ed467a1e",
-  "zh": "337a4557ec7a4bf7"
+  "ar": "ff5db17a46a824ee",
+  "es": "39bcdab21e5d46db",
+  "fr": "79e6c740db555c12",
+  "ru": "3a46aa16edc8c046",
+  "zh": "342b62fe4f64c59b"
  },
  "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Bring fibres, colour-weighted crossings, and charge conjugation",
+   "hash": "88a0f9981c9e0042",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
   {
    "msgctxt": "title",
    "msgid": "Bring's Surface",
@@ -94,39 +134,79 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Bring's surface as a QOU",
-   "hash": "77780a6a58d44001",
+   "msgid": "Bundle structures and smoothness",
+   "hash": "5c023006bdbf31ad",
    "sources": [
     "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "سطح برينغ بوصفه QOU",
+     "text": "بنى الحزم والنعومة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La superficie de Bring como QOU",
+     "text": "Estructuras de fibrado y suavidad",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "La surface de Bring comme QOU",
+     "text": "Structures de fibré et régularité",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Поверхность Бринга как QOU",
+     "text": "Структуры расслоений и гладкость",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "作为 QOU 的布林曲面",
+     "text": "丛结构与光滑性",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Cohomological embedding and Chebyshev genus",
+   "hash": "f1202cd76b133f79",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -174,38 +254,238 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Bundle structures and smoothness",
-   "hash": "5c023006bdbf31ad",
+   "msgid": "Compléments sur la filtration de genre: Complements on Genus Filtration",
+   "hash": "67da4047cdc1f642",
    "sources": [
     "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "بنى الحزم والنعومة",
+     "text": "Compléments sur la filtration de genre: متممات حول ترشيح الجنس",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Estructuras de fibrado y suavidad",
+     "text": "Compléments sur la filtration de genre: Complementos sobre la filtración por género",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Structures de fibré et régularité",
+     "text": "Compléments sur la filtration de genre",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Структуры расслоений и гладкость",
+     "text": "Compléments sur la filtration de genre: Дополнения о фильтрации по роду",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "丛结构与光滑性",
+     "text": "Compléments sur la filtration de genre: 关于亏格滤过的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la surface de Bring: Complements on Bring's Surface",
+   "hash": "e0ac8d2b3c2e16ab",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la surface de Bring: متممات حول سطح برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la surface de Bring: Complementos sobre la superficie de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la surface de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la surface de Bring: Дополнения о поверхности Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la surface de Bring: 关于 Bring 曲面的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur le cône tétraplectique: Complements on Bring's Cone",
+   "hash": "13264d01129d2e13",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur le cône tétraplectique: متممات حول مخروط برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur le cône tétraplectique: Complementos sobre el cono de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur le cône tétraplectique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur le cône tétraplectique: Дополнения о конусе Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur le cône tétraplectique: 关于 Bring 锥的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Descartes condition: chirality and braid structure",
+   "hash": "4528709be5450890",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Harmonic types, spectral sunsets, and orbifold quotients on Bring",
+   "hash": "f52be1d94526c631",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأنماط التوافقية، ومخططات الغروب الطيفية، وخوارج القسمة المدارية على سطح برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Tipos armónicos, diagramas espectrales de puesta de sol y cocientes orbifold sobre Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Types harmoniques, diagrammes « sunset » spectraux et quotients orbifolds sur Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гармонические типы, спектральные диаграммы «закат» и орбифолдные факторпространства на поверхности Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Bring 曲面上的调和型、谱日落图与轨形商",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks",
+   "hash": "0f40a333edd93668",
+   "sources": [
+    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "توافقيات الحزمة الناظمية المدارية، وتصنيف ADE عشروني الوجوه، ومسيرات أسهم هورفيتس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Armónicos orbitales del fibrado normal, clasificación ADE icosaédrica y paseos de dardos de Hurwitz",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Harmoniques du fibré normal orbital, correspondance ADE icosaédrique et marches de fléchettes de Hurwitz",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гармоники орбитального нормального расслоения, икосаэдральная классификация ADE и дротиковые блуждания Гурвица",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "轨道法丛调和函数、二十面体 ADE 与 Hurwitz 半边游走",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -334,158 +614,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Descartes condition: leptons and chirality",
-   "hash": "c811951e47177de0",
+   "msgid": "The Descartes theorem",
+   "hash": "6339511bb322969e",
    "sources": [
     "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "شرط ديكارت: اللبتونات واليدوانية",
+     "text": "مبرهنة ديكارت",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Condición de Descartes: leptones y quiralidad",
+     "text": "El teorema de Descartes",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Condition de Descartes : leptons et chiralité",
+     "text": "Le théorème de Descartes",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Условие Декарта: лептоны и киральность",
+     "text": "Теорема Декарта",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "笛卡儿条件：轻子与手征性",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Torus-knot generators and the Hecke photon vertex",
-   "hash": "0accde12f46ab905",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "مولِّدات العقد الطورية ورأس الفوتون لهيكه",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Generadores de nudos tóricos y el vértice fotónico de Hecke",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Générateurs de nœuds toriques et sommet de photon de Hecke",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Образующие торических узлов и фотонная вершина Гекке",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "环面纽结生成元与 Hecke 光子顶点",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Harmonic types, spectral sunsets, and orbifold quotients on Bring",
-   "hash": "f52be1d94526c631",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الأنماط التوافقية، ومخططات الغروب الطيفية، وخوارج القسمة المدارية على سطح برينغ",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Tipos armónicos, diagramas espectrales de puesta de sol y cocientes orbifold sobre Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Types harmoniques, diagrammes « sunset » spectraux et quotients orbifolds sur Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Гармонические типы, спектральные диаграммы «закат» и орбифолдные факторпространства на поверхности Бринга",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Bring 曲面上的调和型、谱日落图与轨形商",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Photon stopping depth, cohomological embedding, and Chebyshev genus",
-   "hash": "aef4f8684ff257a2",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "عمق إيقاف الفوتون، والغمر الكوهومولوجي، وجنس تشيبيشيف",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Profundidad de frenado del fotón, inmersión cohomológica y género de Chebyshev",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Profondeur d'arrêt des photons, plongement cohomologique et genre de Tchebychev",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Глубина торможения фотона, когомологическое вложение и род Чебышёва",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "光子阻止深度、上同调嵌入与 Chebyshev 亏格",
+     "text": "笛卡儿定理",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -574,159 +734,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "The Descartes theorem",
-   "hash": "6339511bb322969e",
+   "msgid": "Torus-knot generators",
+   "hash": "1e38fa33f9825d3b",
    "sources": [
     "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "مبرهنة ديكارت",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El teorema de Descartes",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le théorème de Descartes",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Теорема Декарта",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "笛卡儿定理",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks",
-   "hash": "0f40a333edd93668",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "توافقيات الحزمة الناظمية المدارية، وتصنيف ADE عشروني الوجوه، ومسيرات أسهم هورفيتس",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Armónicos orbitales del fibrado normal, clasificación ADE icosaédrica y paseos de dardos de Hurwitz",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Harmoniques du fibré normal orbital, correspondance ADE icosaédrique et marches de fléchettes de Hurwitz",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Гармоники орбитального нормального расслоения, икосаэдральная классификация ADE и дротиковые блуждания Гурвица",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "轨道法丛调和函数、二十面体 ADE 与 Hurwitz 半边游走",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Two-photon Hecke normal-form channels and colour content",
-   "hash": "bf4528ab3ef23302",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "قنوات الصيغة الطبيعية لهيكه ثنائية الفوتون والمحتوى اللوني",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Canales en forma normal de Hecke de dos fotones y contenido de color",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Canaux en forme normale de Hecke à deux photons et contenu de couleur",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Двухфотонные каналы нормальной формы Гекке и цветовое содержание",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "双光子 Hecke 范式通道与色荷内容",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Bring fibres, the inter-nucleon channel, and charge conjugation",
-   "hash": "fa531ffb09420e09",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "ألياف برينغ، والقناة بين النويات، والمرافقة الشحنية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Fibras de Bring, el canal entre nucleones y la conjugación de carga",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Fibres de Bring, canal internucléonique et conjugaison de charge",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Слои Бринга, межнуклонный канал и зарядовое сопряжение",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "布林纤维、核子间通道与电荷共轭",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -766,126 +806,6 @@
     },
     "zh": {
      "text": "Задачи: 作为具体亏格 4 曲线的 Bring 曲面",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Compléments sur la surface de Bring: Complements on Bring's Surface",
-   "hash": "e0ac8d2b3c2e16ab",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "Compléments sur la surface de Bring: متممات حول سطح برينغ",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Compléments sur la surface de Bring: Complementos sobre la superficie de Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Compléments sur la surface de Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Compléments sur la surface de Bring: Дополнения о поверхности Бринга",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Compléments sur la surface de Bring: 关于 Bring 曲面的补充",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Compléments sur le cône tétraplectique: Complements on Bring's Cone",
-   "hash": "13264d01129d2e13",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "Compléments sur le cône tétraplectique: متممات حول مخروط برينغ",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Compléments sur le cône tétraplectique: Complementos sobre el cono de Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Compléments sur le cône tétraplectique",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Compléments sur le cône tétraplectique: Дополнения о конусе Бринга",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Compléments sur le cône tétraplectique: 关于 Bring 锥的补充",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Compléments sur la filtration de genre: Complements on Genus Filtration",
-   "hash": "67da4047cdc1f642",
-   "sources": [
-    "folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "Compléments sur la filtration de genre: متممات حول ترشيح الجنس",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Compléments sur la filtration de genre: Complementos sobre la filtración por género",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Compléments sur la filtration de genre",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Compléments sur la filtration de genre: Дополнения о фильтрации по роду",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Compléments sur la filtration de genre: 关于亏格滤过的补充",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

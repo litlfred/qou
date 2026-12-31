@@ -1,0 +1,96 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "meqou-empirics",
+ "hashes": {
+  "ar": "ef5df0c287220e61",
+  "es": "beb80300847881f0",
+  "fr": "101361afa2119b8a",
+  "ru": "5b5b874cffb04752",
+  "zh": "82bc8ba38cb61c40"
+ },
+ "strings": [
+  {
+   "msgctxt": "abstract",
+   "msgid": "Volume 3: Empirics of *Models and Empirics of Quantum Observable Universes*. The five papers are read in order: 0 Foundations, 1 Geometry and Mass, 2 The Standard Model and Matter, 3 Empirics, and the Annexes.",
+   "hash": "049cefca73725f02",
+   "sources": [
+    "folio/meqou-empirics/meqou-empirics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Models and Empirics of Quantum Observable Universes, Volume 3: Empirics",
+   "hash": "d420d2fdcf4b3972",
+   "sources": [
+    "folio/meqou-empirics/meqou-empirics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

@@ -132,22 +132,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

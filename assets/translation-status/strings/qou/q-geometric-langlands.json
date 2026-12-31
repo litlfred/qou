@@ -5,19 +5,59 @@
  "translations": "translations",
  "catalogue": "q-geometric-langlands",
  "hashes": {
-  "ar": "a897599b93d1e365",
-  "es": "853f25fa296c1f25",
-  "fr": "0c8603aaf7fd8730",
-  "ru": "c1f073f89eb1afda",
-  "zh": "5994db58f2365683"
+  "ar": "7b44cda1c8bcfb0e",
+  "es": "e3cd6321bc5697b8",
+  "fr": "0b72510a50272b21",
+  "ru": "4d1d05af8a655c6a",
+  "zh": "a7934203eb261317"
  },
  "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "$L$-values, mirror symmetry, and the quantum Langlands dual",
+   "hash": "da8502897f957b0c",
+   "sources": [
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قيم $L$، والتناظر المرآوي، والثنوي الكمومي للانغلاندز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Valores $L$, simetría especular y el dual de Langlands cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Valeurs $L$, symétrie miroir et dual de Langlands quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$L$-значения, зеркальная симметрия и квантовый ленглендсовский дуал",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$L$-值、镜像对称与量子朗兰兹对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
   {
    "msgctxt": "title",
    "msgid": "$q$-Geometric Langlands Correspondence",
    "hash": "6aae9f46236cf0c4",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
@@ -54,90 +94,10 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Introduction",
-   "hash": "892cb66c940d53ee",
-   "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "مقدمة",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Introducción",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Introduction",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Введение",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "引言",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "$\\mathbb{G}_m$-torsors and $q$-local systems",
-   "hash": "974b991eed3ee7a1",
-   "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تورسورات $\\mathbb{G}_m$ والأنظمة المحلية $q$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "$\\mathbb{G}_m$-torsores y $q$-sistemas locales",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "$\\mathbb{G}_m$-torseurs et $q$-systèmes locaux",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "$\\mathbb{G}_m$-торсоры и $q$-локальные системы",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$\\mathbb{G}_m$-挠子与 $q$-局部系统",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
    "msgid": "$q$-Hecke correspondences",
    "hash": "9e3c32aa93d6a09e",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
@@ -174,39 +134,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "The $q$-Geometric Langlands conjecture",
-   "hash": "4c6ef1033eed259a",
+   "msgid": "$q$-Local systems as $q$-difference equations",
+   "hash": "a25d61c7786c304c",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
-     "text": "حدسية لانغلاندز الهندسية $q$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La conjetura de Langlands geométrica $q$-deformada",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "La conjecture de Langlands géométrique $q$-déformée",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "$q$-геометрическая гипотеза Ленглендса",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$q$-几何朗兰兹猜想",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -217,7 +177,7 @@
    "msgid": "$q$-Opers and the spectral side",
    "hash": "33ce3e865ee29bdb",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
@@ -257,7 +217,7 @@
    "msgid": "Classical limit and physical interpretation",
    "hash": "040f9f0db584a802",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
@@ -294,50 +254,10 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Spectral trace and Tannaka--Krein duality",
-   "hash": "a0bc5dd2a34ebd65",
-   "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الأثر الطيفي وثنوية تاناكا–كرين",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Traza espectral y dualidad de Tannaka--Krein",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Trace spectrale et dualité de Tannaka–Krein",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Спектральный след и двойственность Таннаки--Крейна",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "谱迹与坦纳卡–克赖因对偶",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
    "msgid": "Geometric stability via the Weil bound",
    "hash": "bf074fca33ba5933",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
@@ -374,38 +294,118 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "$L$-values, mirror symmetry, and the quantum Langlands dual",
-   "hash": "da8502897f957b0c",
+   "msgid": "Introduction",
+   "hash": "892cb66c940d53ee",
    "sources": [
-    "folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts"
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
    ],
    "locales": {
     "ar": {
-     "text": "قيم $L$، والتناظر المرآوي، والثنوي الكمومي للانغلاندز",
+     "text": "مقدمة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Valores $L$, simetría especular y el dual de Langlands cuántico",
+     "text": "Introducción",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Valeurs $L$, symétrie miroir et dual de Langlands quantique",
+     "text": "Introduction",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "$L$-значения, зеркальная симметрия и квантовый ленглендсовский дуал",
+     "text": "Введение",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$L$-值、镜像对称与量子朗兰兹对偶",
+     "text": "引言",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spectral trace and Tannaka--Krein duality",
+   "hash": "a0bc5dd2a34ebd65",
+   "sources": [
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأثر الطيفي وثنوية تاناكا–كرين",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Traza espectral y dualidad de Tannaka--Krein",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Trace spectrale et dualité de Tannaka–Krein",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектральный след и двойственность Таннаки--Крейна",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "谱迹与坦纳卡–克赖因对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $q$-Geometric Langlands conjecture",
+   "hash": "4c6ef1033eed259a",
+   "sources": [
+    "folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدسية لانغلاندز الهندسية $q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La conjetura de Langlands geométrica $q$-deformada",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La conjecture de Langlands géométrique $q$-déformée",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-геометрическая гипотеза Ленглендса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-几何朗兰兹猜想",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

@@ -5,53 +5,13 @@
  "translations": "translations",
  "catalogue": "organic-chemistry",
  "hashes": {
-  "ar": "b3db0b60eca53789",
-  "es": "ecda987d30687ffb",
-  "fr": "990e5f050038dd78",
-  "ru": "889f5ab0e12b32a7",
-  "zh": "b23149fe6ec837b6"
+  "ar": "ea9c32c3bddc176a",
+  "es": "7b105c7b5b1e312e",
+  "fr": "1afd3df6cf5d01dc",
+  "ru": "0d6e43e7249bf5ae",
+  "zh": "657d1f882e44a2a8"
  },
  "strings": [
-  {
-   "msgctxt": "title",
-   "msgid": "Organic Chemistry from Hopf Chains",
-   "hash": "ec0161caa60b389f",
-   "sources": [
-    "folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الكيمياء العضوية من سلاسل هوبف",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Química orgánica a partir de cadenas de Hopf",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Chimie organique à partir de chaînes de Hopf",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Органическая химия из цепочек Хопфа",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "由霍普夫链得到的有机化学",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
   {
    "msgctxt": "title",
    "msgid": "Covalent bonding as shared sub-Hopf links",
@@ -86,46 +46,6 @@
     },
     "zh": {
      "text": "作为共享子霍普夫链环的共价键",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Molecular Hopf chains and rings",
-   "hash": "d5bd9a454eca2808",
-   "sources": [
-    "folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "سلاسل هوبف الجزيئية وحلقاتها",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Cadenas y anillos moleculares de Hopf",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Chaînes et anneaux de Hopf moléculaires",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Молекулярные цепочки и кольца Хопфа",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "分子霍普夫链与环",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -174,6 +94,46 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "Molecular Hopf chains and rings",
+   "hash": "d5bd9a454eca2808",
+   "sources": [
+    "folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سلاسل هوبف الجزيئية وحلقاتها",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cadenas y anillos moleculares de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaînes et anneaux de Hopf moléculaires",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Молекулярные цепочки и кольца Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分子霍普夫链与环",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Organic chain taxonomy and the four-strand confinement toolbox",
    "hash": "b1a97c4a3e00c29c",
    "sources": [
@@ -206,6 +166,46 @@
     },
     "zh": {
      "text": "有机链分类学与四股禁闭工具箱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Organic Chemistry from Hopf Chains",
+   "hash": "ec0161caa60b389f",
+   "sources": [
+    "folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكيمياء العضوية من سلاسل هوبف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Química orgánica a partir de cadenas de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chimie organique à partir de chaînes de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Органическая химия из цепочек Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由霍普夫链得到的有机化学",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

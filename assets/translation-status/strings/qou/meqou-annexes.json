@@ -1,0 +1,96 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "meqou-annexes",
+ "hashes": {
+  "ar": "d290179245162ed3",
+  "es": "25e9868ba4988144",
+  "fr": "8a7912f58404e75c",
+  "ru": "5fd8329f29db9abb",
+  "zh": "ad87e026c625818f"
+ },
+ "strings": [
+  {
+   "msgctxt": "abstract",
+   "msgid": "Annexes of *Models and Empirics of Quantum Observable Universes*. The five papers are read in order: 0 Foundations, 1 Geometry and Mass, 2 The Standard Model and Matter, 3 Empirics, and the Annexes.",
+   "hash": "9dd74a033a0dd163",
+   "sources": [
+    "folio/meqou-annexes/meqou-annexes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Models and Empirics of Quantum Observable Universes, Annexes",
+   "hash": "1c6c103fd920063b",
+   "sources": [
+    "folio/meqou-annexes/meqou-annexes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

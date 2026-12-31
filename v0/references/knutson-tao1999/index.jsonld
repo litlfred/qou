@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/knutson-tao1999",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The honeycomb model of $\\mathrm{GL}_n(\\mathbb{C})$ tensor products I: Proof of the saturation conjecture",
+  "dcterms:creator": [
+    "Knutson, Allen",
+    "Tao, Terence"
+  ],
+  "dcterms:issued": "1999",
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Journal of the American Mathematical Society",
+  "bibo:volume": "12",
+  "bibo:issue": "4",
+  "bibo:pages": "1055-1090",
+  "bibo:doi": "10.1090/S0894-0347-99-00299-4",
+  "dcterms:identifier": "https://arxiv.org/abs/math/9807160"
+}

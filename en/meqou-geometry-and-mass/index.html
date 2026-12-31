@@ -417,7 +417,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p class="fa-downloads">Download the current version: <a href="export/meqou-geometry-and-mass-public-comment-latest.pdf" download type="application/pdf">PDF</a> <a class="fa-pdf-view" href="export/meqou-geometry-and-mass-public-comment-latest.pdf" target="_blank" rel="noopener" type="application/pdf" title="View the PDF in your browser" aria-label="View the PDF in your browser (opens in a new tab)"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/></svg></a> · <a href="export/meqou-geometry-and-mass-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/meqou-geometry-and-mass">Source</a></p>
 <div class="fa-front">
 <p class="fa-authors">Frederick Leitner <a class="fa-author-mail" href="mailto:frederick.leitner@gmail.com" title="frederick.leitner@gmail.com" aria-label="Email Frederick Leitner"><svg class="fa-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg></a></p>
-<p class="fa-date">2026-12-31 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/440545b25941a007e54f1507baf2f3d812121455"><code>440545b25941</code></a>)</span></p>
+<p class="fa-date">2026-12-31 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/3e204429f3da9f1b33d688fbb24afe4ef983ec92"><code>3e204429f3da</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -3244,7 +3244,7 @@ async function searchIndex(query, load, opts = {}) {
     }
     return box.closest(".fa-block") || box.closest("[data-src]") || box.parentElement || null;
   }
-  function keyOfHref(h) { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch (e) { return ""; } }
+  function keyOfHref(h) { try { return decodeURIComponent(new URL(h, location.href).pathname.split("/").filter(Boolean).pop() || ""); } catch { return ""; } }
   // The references a block cites, in the order the 📚 pane lists them (the harness's refsOf).
   function refsOf(box) {
     var b = blkOf(box), out = [], seen = {};
@@ -3336,7 +3336,7 @@ async function searchIndex(query, load, opts = {}) {
     return page(href).then(function (html) {
       var i = html.indexOf("var route=");
       if (i < 0) return "";
-      try { var route = JSON.parse(html.slice(i + 10, html.indexOf(";", i))), u = new URL(href), at = u.pathname.indexOf(route); return at < 0 ? "" : u.origin + u.pathname.slice(0, at + 1); } catch (e) { return ""; }
+      try { var route = JSON.parse(html.slice(i + 10, html.indexOf(";", i))), u = new URL(href), at = u.pathname.indexOf(route); return at < 0 ? "" : u.origin + u.pathname.slice(0, at + 1); } catch { return ""; }
     }).catch(function () { return ""; });
   }
   function waitFor(node, sel, ms) {
@@ -3373,7 +3373,7 @@ async function searchIndex(query, load, opts = {}) {
         return null;
       }
       var f = fig.querySelector("iframe"), ms = [];
-      try { ms = f.dataset.mirrors ? JSON.parse(f.dataset.mirrors) : [{ src: f.dataset.src, label: "the recorded copy" }]; } catch (e) {}
+      try { ms = f.dataset.mirrors ? JSON.parse(f.dataset.mirrors) : [{ src: f.dataset.src, label: "the recorded copy" }]; } catch {}
       var pd = fig.closest("details");
       if (pd) pd.open = true;
       // The entry's own lazy loader did not come with it; this pane drives the frame.
@@ -3410,7 +3410,7 @@ async function searchIndex(query, load, opts = {}) {
     for (var i = 0; i < ws.length; i++) {
       var w = fromEnd ? ws[ws.length - 1 - i] : ws[i];
       if ((out.join(" ") + " " + w).trim().length > ANCHOR_MAX) break;
-      fromEnd ? out.unshift(w) : out.push(w);
+      if (fromEnd) out.unshift(w); else out.push(w);
     }
     return out.join(" ") || text.slice(fromEnd ? -ANCHOR_MAX : 0, fromEnd ? undefined : ANCHOR_MAX);
   }
@@ -3577,7 +3577,7 @@ async function searchIndex(query, load, opts = {}) {
         form.hidden = false;
         ui.say("Located on page " + c.page + (c.toPage ? "–" + c.toPage : "") + ": “" + anchor(c.text, false) + " … ”. Add a verdict or feedback if you have one, then open the issue.");
       };
-      try { captured(ui.frame).then(go, function () { go({ error: "The selection could not be read; type the page and first words in the review." }); }); } catch (e) { go({ error: "This page may not read the viewer's selection (it is on another site): type the page and first words in the review." }); }
+      try { captured(ui.frame).then(go, function () { go({ error: "The selection could not be read; type the page and first words in the review." }); }); } catch { go({ error: "This page may not read the viewer's selection (it is on another site): type the page and first words in the review." }); }
     };
     summary().then(function (s) {
       var st = stateOf(s, label, ref.key);
@@ -3627,7 +3627,8 @@ async function searchIndex(query, load, opts = {}) {
     return det;
   }
   function fillAdd(wrap, label, box) {
-    var chosen = null, ui = { label: label, id: ++uid };
+    var chosen = null;
+    ++uid;
     var q = el("input", { type: "search", placeholder: "Search this folio's bibliography and the layers it uses", maxLength: 200 });
     var hits = el("ul", { className: "fa-rv-hits" }), picked = el("p", { className: "bp-sub", role: "status" });
     // A new work: free text, structured Dublin Core, or both (owner, 2026-12-10).

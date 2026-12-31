@@ -10,7 +10,7 @@
       "title": "Content-Type Pre-Commit Linting (`Process_PrecommitContentLint`)",
       "description": "\"Content-type pre-commit linting gateway (Process_PrecommitContentLint): route staged commit paths by content type (folio/**/*.ts manifests, folio/**/*.md prose, computations/** probes/witnesses, *.lean & baselines, beans/defs/*.md, deletions) to their specific fast warn-only pre-commit tools, backed by diff-scoped preflight and post-merge shrink-only lint ratchets.\"",
       "instructionsPath": "skills/local/precommit-content-lint.md",
-      "instructionLines": 87,
+      "instructionLines": 103,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

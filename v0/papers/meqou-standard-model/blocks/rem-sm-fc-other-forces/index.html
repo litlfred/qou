@@ -26,7 +26,10 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/def-strand-degree",
-    "papers/meqou-standard-model/blocks/rem-sm-axioms-account"
+    "papers/meqou-standard-model/blocks/rem-sm-axioms-account",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-standard-model/blocks/prop-further-line",
+    "papers/meqou-standard-model/blocks/rem-joined-strands-su5"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
   "cites": [
@@ -73,14 +76,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-sm-fc-other-forces</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:sm-fc-other-forces">en/meqou-standard-model/#rem:sm-fc-other-forces</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 2.8</span> <strong>Other possible forces.</strong> The definition of a force does not stop at degree three, so the Standard Model is one choice among many. Each extra force below means an extra strand, or a strand that contains several of the three. None is claimed to exist.</p>
+<p><span class="fa-block-kind">Remark 2.8</span> <strong>Other possible forces.</strong> The definition of a <a href="../../../../../en/meqou-foundations/index.html#def:strand-force">force</a> does not stop at <a href="../../../../../en/meqou-foundations/index.html#def:strand-degree">degree</a> three, so <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a> is one choice among many. Each extra force below means an extra strand, or a strand that contains several of the three. None is claimed to exist.</p>
 <ul>
-<li><strong>A second line.</strong> Another independent line gives another charge that acts by phases, a second photon-like force. A line that is transparent to everything gives none.</li>
+<li><strong>A second line.</strong> Another independent line gives another charge that acts by phases, a second photon-like force (whose anomaly-free possibilities are classified in <a href="../../../../../en/meqou-standard-model/#prop:further-line">the further-line proposition</a>). A line that is transparent to everything gives none.</li>
 <li><strong>A second strand of degree two or three.</strong> For example, a partner of <code class="language-math math-inline">V</code> carried by the right-handed particles, which would restore the symmetry between left and right.</li>
 <li><strong>A strand of degree four.</strong> Pati and Salam read the leptons as a fourth colour <span class="cite" data-keys="pati-salam1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pati-salam1974/">Pati and Salam 1974</a>]</span>. Then <code class="language-math math-inline">W</code> and a line are the two parts of one strand of degree four.</li>
-<li><strong>A strand of degree five.</strong> Georgi and Glashow put the three colours and the weak doublet into one strand of degree five <span class="cite" data-keys="georgi-glashow1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/georgi-glashow1974/">Georgi and Glashow 1974</a>]</span>. Its carrier has <code class="language-math math-inline">24</code> states at <code class="language-math math-inline">q = 1</code>: the <code class="language-math math-inline">8 + 3 + 1</code> of the Standard Model and <code class="language-math math-inline">12</code> more, which would change quarks into leptons. The sixteen states of <a href="../../../../../en/meqou-standard-model/#chap:sm-one-generation">one generation</a> are arranged by such a sum of strands, but no crossing that mixes <code class="language-math math-inline">W</code> with <code class="language-math math-inline">V</code> is assumed here.</li>
+<li><strong>A strand of degree five.</strong> Georgi and Glashow put the three colours and the weak doublet into one strand of degree five <span class="cite" data-keys="georgi-glashow1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/georgi-glashow1974/">Georgi and Glashow 1974</a>]</span>. Its carrier has <code class="language-math math-inline">24</code> states at <code class="language-math math-inline">q = 1</code>: the <code class="language-math math-inline">8 + 3 + 1</code> of the Standard Model and <code class="language-math math-inline">12</code> more, which would change quarks into leptons (<a href="../../../../../en/meqou-standard-model/#rem:joined-strands-su5">joined strands</a>). The sixteen states of <a href="../../../../../en/meqou-standard-model/#chap:sm-one-generation">one generation</a> are arranged by such a sum of strands, but no crossing that mixes <code class="language-math math-inline">W</code> with <code class="language-math math-inline">V</code> is assumed here.</li>
 <li><strong>Any degree <code class="language-math math-inline">k</code>.</strong> The vector module of <code class="language-math math-inline">\mathrm{SU}_q(k)</code> is an example for every <code class="language-math math-inline">k \ge 2</code>.</li>
-<li><strong>Other families.</strong> For general <code class="language-math math-inline">q</code> the vector strands of the orthogonal and symplectic families have a crossing with three eigenvalues, apart from the smallest cases. Their degree depends on which eigenvalue is taken as the scalar <code class="language-math math-inline">c</code>, so the degree alone does not classify them.</li>
+<li><strong>Other families.</strong> For general <code class="language-math math-inline">q</code> the vector strands of the orthogonal and symplectic families have a crossing with three eigenvalues rather than the two-eigenvalue (Hecke) crossing of <strong>S0</strong>, apart from the smallest cases. Their degree depends on which eigenvalue is taken as the scalar <code class="language-math math-inline">c</code>, so the degree alone does not classify them.</li>
 </ul>
 <p><strong>Gravity and the Higgs.</strong> Neither is a force of this kind. The Higgs boson and the vacuum value of its field lie in the vacuum part of a pair of strands, not in the carrier (<a href="../../../../../en/meqou-standard-model/#chap:sm-weak-force">The Weak Force</a>). Exchanging a Higgs boson does produce an attraction proportional to mass, and that is not derived here. Gravity has no strand in this list.</p>
 </div>
@@ -92,7 +95,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:sm-fc-other-forces</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Other possible forces</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-standard-model/blocks/rem-sm-axioms-account</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-standard-model/blocks/rem-sm-axioms-account</li><li>papers/meqou-foundations/blocks/def-strand-force</li><li>papers/meqou-standard-model/blocks/prop-further-line</li><li>papers/meqou-standard-model/blocks/rem-joined-strands-su5</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-standard-model</dd>
 <dt>cites</dt><dd><ul><li>references/pati-salam1974</li><li>references/georgi-glashow1974</li></ul></dd>
 <dt>tags</dt><dd><ul><li>beyond-standard-model</li><li>force</li><li>open-question</li></ul></dd>

@@ -1,0 +1,216 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-transfer-matrices",
+ "hashes": {
+  "ar": "bbde59ed638d232c",
+  "es": "c51025c59571d92b",
+  "fr": "673428768e992e1c",
+  "ru": "20bbf4be2e065683",
+  "zh": "663204fe2bab301e"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses",
+   "hash": "e24aa5a82dbd3c37",
+   "sources": [
+    "folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مصفوفات التفاعل، والصيغ الناظمية الاستقرائية لغروبنر–شيرشوف، وشواهد باولي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Matrices de interacción, formas normales inductivas de Gröbner--Shirshov y testigos de Pauli",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Matrices d'interaction, formes normales inductives de Gröbner–Shirshov et témoins de Pauli",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Матрицы взаимодействий, индуктивные нормальные формы Грёбнера--Ширшова и свидетели Паули",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "相互作用矩阵、归纳格罗布纳–希尔绍夫正规形与泡利见证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Shell-structure and heavy-atom transfer-matrix examples",
+   "hash": "f1d998c687cd85b7",
+   "sources": [
+    "folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أمثلة على بنية القشرات ومصفوفات النقل للذرات الثقيلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ejemplos de estructura de capas y de matrices de transferencia de átomos pesados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Exemples de structure en couches et de matrices de transfert pour les atomes lourds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Примеры трансфер-матриц для оболочечной структуры и тяжёлых атомов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "壳层结构与重原子转移矩阵示例",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Transfer Matrices, Interaction Matrices and Pauli Witnesses",
+   "hash": "13345c5e14ca0718",
+   "sources": [
+    "folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Transfer-matrix notation, general form, and knot-pair operators",
+   "hash": "5c85c770e082a7c0",
+   "sources": [
+    "folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ترميز مصفوفات النقل، والصيغة العامة، ومؤثرات أزواج العقد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notación de matrices de transferencia, forma general y operadores de pares de nudos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notation des matrices de transfert, forme générale et opérateurs de paires de nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обозначения трансфер-матриц, общий вид и операторы пар узлов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "转移矩阵记号、一般形式与纽结对算子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Worked light-nucleus transfer-matrix examples",
+   "hash": "577a9e38f1503b5c",
+   "sources": [
+    "folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أمثلة محلولة لمصفوفات النقل للنوى الخفيفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ejemplos desarrollados de matrices de transferencia de núcleos ligeros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Exemples détaillés de matrices de transfert pour les noyaux légers",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Разобранные примеры трансфер-матриц для лёгких ядер",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "轻核转移矩阵算例",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-finite-duality",
+ "hashes": {
+  "ar": "283bc2451684d482",
+  "es": "800e47b13ecd5752",
+  "fr": "1f154aaf8a1c5d0f",
+  "ru": "9e09ed8badf7ada1",
+  "zh": "3c5658deca2ef452"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Finite Duality over Ordered Rings",
+   "hash": "9511b7303e5d87d3",
+   "sources": [
+    "folio/meqou-annexes/appendix-finite-duality/appendix-finite-duality.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Finite duality: Farkas' lemma, linear and semidefinite programs",
+   "hash": "699a6534ecae3879",
+   "sources": [
+    "folio/meqou-annexes/appendix-finite-duality/appendix-finite-duality.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

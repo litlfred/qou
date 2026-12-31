@@ -29,7 +29,7 @@
   "defines": [
     "row-m-mu",
     "row-m-p",
-    "row-m-mu-type-b",
+    "row-m-mu-eta-screened",
     "row-m-e",
     "row-m-tau-over-m-e",
     "row-m-k",
@@ -64,6 +64,7 @@
     "row-alpha-form-c",
     "row-rydberg-form-b",
     "row-rydberg-form-c",
+    "row-lvap-h2o-zerofit",
     "row-q-beta-borromean-quadrupole",
     "row-q-beta-tritium-15-strand",
     "row-coulomb-3h-3he-watson-fcc",
@@ -120,9 +121,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Accuracy dashboard.</strong></p>
 <p>The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes <code class="language-math math-inline">q_0</code>), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a href="https://github.com/litlfred/qou/blob/main/ACCURACY.md">ACCURACY.md</a> in the repository; this table is generated from the same computations and changes when they do.</p>
 <p>The table is in three parts by how each value was made, so an agreement that rests on a conjecture or a choice is never read beside one that does not.</p>
-<p><strong>Part 1. Derived from the calibrations, with no named conjecture and no choice</strong> (<code class="language-math math-inline">0</code> rows)</p>
-<p>No row is in this part yet. The three measured inputs fix the scale and <code class="language-math math-inline">q_0</code>; every other value below rests on a named conjecture, an identification or a choice.</p>
-<p><strong>Part 2. Conditional on a named conjecture or identification</strong> (<code class="language-math math-inline">28</code> rows)</p>
+<p><strong>Part 1. Derived from the calibrations, with no named conjecture and no choice</strong> (<code class="language-math math-inline">2</code> rows)</p>
 <table>
 <thead>
 <tr>
@@ -136,12 +135,43 @@ addEventListener("DOMContentLoaded", () => {
 </thead>
 <tbody>
 <tr>
-<td>Muon mass, bare proton-pinned tension (MeV)</td>
-<td><code class="language-math math-inline">105.6583978</code></td>
-<td><code class="language-math math-inline">105.6583755</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
-<td><code class="language-math math-inline">+211</code> ppb (<code class="language-math math-inline">9.7\sigma</code>)</td>
-<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-empirics/index.html#conj:muon-lepton-relation">muon-lepton-relation</a>; depends on rows <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-p">proton-to-electron mass ratio</a></td>
-<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a></td>
+<td>Methane bond angle <code class="language-math math-inline">\theta(\mathrm{CH_4})</code> (<code class="language-math math-inline">T_d</code> vector sum, deg)</td>
+<td><code class="language-math math-inline">109.4712</code></td>
+<td><code class="language-math math-inline">109.4712</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
+<td><code class="language-math math-inline">0</code> (exact)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-derived">derived</a></td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Carbon dioxide bond angle <code class="language-math math-inline">\theta(\mathrm{CO_2})</code> (<code class="language-math math-inline">D_{\infty h}</code> vector sum, deg)</td>
+<td><code class="language-math math-inline">180.00</code></td>
+<td><code class="language-math math-inline">180.00</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
+<td><code class="language-math math-inline">0</code> (exact)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-derived">derived</a></td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Part 2. Conditional on a named conjecture or identification</strong> (<code class="language-math math-inline">30</code> rows)</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Model</th>
+<th>Experiment</th>
+<th>Difference</th>
+<th>How it was made</th>
+<th>Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muon mass <code class="language-math math-inline">m_\mu</code>, Route-III <code class="language-math math-inline">S</code>-modular Dedekind-<code class="language-math math-inline">\eta</code> screened (MeV)</td>
+<td><code class="language-math math-inline">105.65837554</code></td>
+<td><code class="language-math math-inline">105.65837550 \pm 2.3\times 10^{-6}</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
+<td><code class="language-math math-inline">+0.41</code> ppb (<code class="language-math math-inline">+0.017\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-empirics/index.html#conj:muon-lepton-relation">muon-lepton-relation</a> and an unstated hypothesis; depends on rows <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-e">electron mass</a></td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
 <td>Tau-to-electron mass ratio</td>
@@ -216,11 +246,11 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
-<td>Bring-curve CKM <code class="language-math math-inline">\|V_{ud}\|</code> &#x26; <code class="language-math math-inline">\|V_{us}\|</code> (ribbon <code>3A</code> / Iwahori <code>3B</code>)</td>
-<td><code class="language-math math-inline">0.97413</code> / <code class="language-math math-inline">0.22567</code></td>
-<td><code class="language-math math-inline">0.97373</code> / <code class="language-math math-inline">0.22431</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
-<td><code class="language-math math-inline">+0.29\%</code> (<code class="language-math math-inline">1.0\sigma</code>) (global fit)</td>
-<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> (<code>BringCurveCkmClosure</code>, zero free fits)</td>
+<td>CKM <code class="language-math math-inline">\|V_{us}\|</code> &#x26; <code class="language-math math-inline">\|V_{ub}\|</code> (<code class="language-math math-inline">q_0</code>-framed 4-loop QCD + Bring <code>3B</code>)</td>
+<td><code class="language-math math-inline">0.22533</code> / <code class="language-math math-inline">0.003737</code></td>
+<td><code class="language-math math-inline">0.22501</code> / <code class="language-math math-inline">0.003732</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+0.14\%</code> (<code class="language-math math-inline">+0.46\sigma</code>) / <code class="language-math math-inline">+0.13\%</code> (<code class="language-math math-inline">+0.05\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-annexes/index.html#conj:common-scale-skew-cayley-ckm-texture">common-scale-skew-cayley-ckm-texture</a></td>
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
@@ -264,11 +294,19 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a></td>
 </tr>
 <tr>
-<td>Row 2–5 hydride angles &#x26; <code class="language-math math-inline">K_4</code> Koszul <code class="language-math math-inline">L_{\mathrm{vap}}(\mathrm{H_2O})</code> (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
-<td>MAE <code class="language-math math-inline">0.215^\circ</code>; <code class="language-math math-inline">40.48</code></td>
-<td><code class="language-math math-inline">8</code> hydrides; <code class="language-math math-inline">40.66</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
+<td>Hydrogen sulfide angle <code class="language-math math-inline">\theta(\mathrm{H_2S})</code> (Row-3 Schur <code class="language-math math-inline">\ell=1</code> Koszul, deg)</td>
+<td><code class="language-math math-inline">92.41</code></td>
+<td><code class="language-math math-inline">92.11 \pm 0.05</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
+<td><code class="language-math math-inline">+0.33\%</code> (<code class="language-math math-inline">+0.30^\circ</code>)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-standard-model/index.html#conj:h2s-angle-s3-braid-holonomy">h2s-angle-s3-braid-holonomy</a></td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Water latent heat <code class="language-math math-inline">L_{\mathrm{vap}}(\mathrm{H_2O})</code> (pure-QOU zero-fit <code class="language-math math-inline">E_{\mathrm{OH}}</code>, <code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td><code class="language-math math-inline">40.4791</code></td>
+<td><code class="language-math math-inline">40.657 \pm 0.020</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
 <td><code class="language-math math-inline">-0.44\%</code> (zero empirical <code class="language-math math-inline">E_{\mathrm{OH}}</code>)</td>
-<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> (<code>CoreValenceKoszulHybridizationAndBondAnglesBridge</code>, zero free fits)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-standard-model/index.html#conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis">triton-axial-mec-and-zerofit-h2o-lvap-hypothesis</a>; depends on rows <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-e">electron mass</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-alpha-form-c">fine-structure constant, Form C</a></td>
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a></td>
 </tr>
 <tr>
@@ -280,12 +318,20 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
-<td>Bottom-quark mass <code class="language-math math-inline">\overline{m}_b(\overline{m}_b)</code>, two-stage Sweedler <code class="language-math math-inline">M_{H_2}^{(k_H=2)}</code> running (GeV)</td>
+<td>Bottom-quark mass <code class="language-math math-inline">\overline{m}_b(\overline{m}_b)</code>, two-stage Sweedler 4-loop QCD (GeV)</td>
 <td><code class="language-math math-inline">4.1758</code></td>
 <td><code class="language-math math-inline">4.183 \pm 0.007</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
 <td><code class="language-math math-inline">-0.17\%</code> (<code class="language-math math-inline">1.0\sigma</code>)</td>
-<td>display row <code class="language-math math-inline">k_H = 2</code> of the free named integer <code class="language-math math-inline">1 \le k_H \le k_R</code>, not selected (<a href="../../../../../en/meqou-annexes/index.html#rem:second-doublet-rung-not-fixed">second-doublet rung remark</a>); <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-empirics/index.html#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture">miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture</a></td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> (hypothesis not yet stated as a conjecture)</td>
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-within-3-sigma">within 3σ</a></td>
+</tr>
+<tr>
+<td>Neutrino seesaw mass <code class="language-math math-inline">m_3</code> (Wave-5 <code class="language-math math-inline">N_H=2</code> 2-loop 3-threshold RG, meV)</td>
+<td><code class="language-math math-inline">52.82</code> (<code class="language-math math-inline">\Sigma m_\nu = 61.87</code>)</td>
+<td><code class="language-math math-inline">50.13</code> (NuFIT 6.0) <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+5.36\%</code> (clears DESI <code class="language-math math-inline">&#x3C;72</code> meV)</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-annexes/index.html#ident:bring-a4-seesaw-pmns-weinberg-lock">bring-a4-seesaw-pmns-weinberg-lock</a> and an unstated hypothesis</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-not-compared">not compared</a></td>
 </tr>
 <tr>
 <td>Pion-Compton <code class="language-math math-inline">NN</code> scattering lengths <code class="language-math math-inline">(a_t, a_s)</code> &#x26; proton polarizabilities <code class="language-math math-inline">(\alpha_E^{(p)}, \beta_M^{(p)})</code></td>
@@ -322,7 +368,7 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td>Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV)</td>
 <td><code class="language-math math-inline">0.7578</code></td>
-<td><code class="language-math math-inline">0.7638</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">0.7638 \pm 1.0\times 10^{-6}</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
 <td><code class="language-math math-inline">-0.8\%</code></td>
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on <a href="../../../../../en/meqou-empirics/index.html#conj:watson-fcc-thomson-blob-coulomb">watson-fcc-thomson-blob-coulomb</a></td>
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a></td>
@@ -375,7 +421,7 @@ addEventListener("DOMContentLoaded", () => {
 </thead>
 <tbody>
 <tr>
-<td>Kaon-to-pion mass ratio</td>
+<td>Kaon-to-pion mass ratio (order-2 EM jet; strong core <code class="language-math math-inline">\sqrt{[3]_q[4]_q}</code> Conditional)</td>
 <td><code class="language-math math-inline">3.5371186</code></td>
 <td><code class="language-math math-inline">3.5371184</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
 <td><code class="language-math math-inline">+51</code> ppb</td>
@@ -409,10 +455,10 @@ addEventListener("DOMContentLoaded", () => {
 <td>no other row</td>
 </tr>
 <tr>
-<td><dfn class="defterm" id="term-row-m-mu-type-b">muon mass with Type-B boundary pole</dfn></td>
-<td><code>m_mu_type_b</code></td>
-<td>Selected</td>
-<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-p">proton-to-electron mass ratio</a> (the Type-B pole-corrected proton calibration fixes q0^TypeB); <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-e">electron mass</a> (electron mass sets the overall MeV scale)</td>
+<td><dfn class="defterm" id="term-row-m-mu-eta-screened">muon mass with Dedekind-eta Koszul screening</dfn></td>
+<td><code>m_mu_eta_screened</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-p">proton-to-electron mass ratio</a> (proton calibration fixes q0 with exact integer c = 12); <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-e">electron mass</a> (electron mass sets the overall MeV scale)</td>
 </tr>
 <tr>
 <td><dfn class="defterm" id="term-row-m-e">electron mass</dfn></td>
@@ -625,6 +671,12 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/meqou-foundations/#term-row-alpha-form-c">fine-structure constant, Form C</a> (uses the Form C alpha)</td>
 </tr>
 <tr>
+<td><dfn class="defterm" id="term-row-lvap-h2o-zerofit">water enthalpy of vaporization, zero-fit Wedderburn and Koszul</dfn></td>
+<td><code>lvap_h2o_zerofit</code></td>
+<td>Conditional</td>
+<td><a class="refterm" href="../../../../../en/meqou-foundations/#term-row-m-e">electron mass</a> (electron mass sets the Rydberg energy unit); <a class="refterm" href="../../../../../en/meqou-foundations/#term-row-alpha-form-c">fine-structure constant, Form C</a> (Form-C fine-structure constant fixes E_Ry)</td>
+</tr>
+<tr>
 <td><dfn class="defterm" id="term-row-q-beta-borromean-quadrupole">neutron beta-decay Q-value, Borromean diquark-quadrupole split</dfn></td>
 <td><code>q_beta_borromean_quadrupole</code></td>
 <td>Conditional</td>
@@ -734,7 +786,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p>Each row carries two statuses, defined in the <a href="../../../../../en/meqou-annexes/index.html#rem:glossary-estimate-status">estimate-status glossary</a>. <em>How it was made</em> is <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-calibration">calibration</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-derived">derived</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-selected">selected</a> (a fit) or <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-unclassified">unclassified</a>; <em>agreement</em> is the pull against the measurement's stated uncertainty. A close agreement does not make a value derived, and a derived value can still be <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a>; a quantity the model does not yet reproduce is one whose agreement is discrepant. This dashboard reports the best canonical model per observable (including conditional models); superseded historical baselines are retained only in the full scorecard. In the proton calibration identity, the coupled <code class="language-math math-inline">(V,W)</code> Koszul bicomplex proves the subtractive <code class="language-math math-inline">-12</code>, <code class="language-math math-inline">(1-p)^2</code> cancellation, <code class="language-math math-inline">q_0</code>-independence, and <code class="language-math math-inline">r_W \in \{0, 3\}</code> uniqueness unconditionally, leaving <code class="language-math math-inline">-12</code> <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a> on the single dynamical premise <code>ProtonKoszulAugmentationPremise</code> alongside the open <code class="language-math math-inline">+211.21\;\mathrm{ppb}</code> (<code class="language-math math-inline">9.70\sigma</code>) muon–proton pin tension. Across <code class="language-math math-inline">2{,}542</code> measured nuclides with <code class="language-math math-inline">A \ge 2</code>, the zero-fit Mission 8 convex-hexadecapole and <code class="language-math math-inline">T_d</code> <code class="language-math math-inline">\alpha</code>-cluster nuclear model (zero centre-of-mass recoil, <code>selected = none</code>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a>) reproduces nuclear binding energies within a median of <code class="language-math math-inline">0.09406\%</code> (<code class="language-math math-inline">1.3440\;\mathrm{MeV}</code> global RMS across <code class="language-math math-inline">A \ge 50</code>, all <code class="language-math math-inline">4/4</code> heavy bands below <code class="language-math math-inline">1.50\;\mathrm{MeV}</code>; <code class="language-math math-inline">^{16}\mathrm{O}</code> <code class="language-math math-inline">-0.080\;\mathrm{MeV}</code>, <code class="language-math math-inline">^{12}\mathrm{C}</code> <code class="language-math math-inline">+0.044\;\mathrm{MeV}</code>, <code class="language-math math-inline">S_{2n}</code> <code class="language-math math-inline">2.97\%</code>), composite nuclear rest masses within a median of <code class="language-math math-inline">8.156\;\mathrm{ppm}</code>, bare two-mass <code class="language-math math-inline">\beta^-</code>-decay energies within <code class="language-math math-inline">13.54\%</code>, and <code class="language-math math-inline">\alpha</code>-decay energies within <code class="language-math math-inline">11.94\%</code> globally (<code class="language-math math-inline">10.30\%</code> on actinides), leaving sub-MeV decay differences and continuum effective-theory discharge open.</p>
+<p>Each row carries two statuses, defined in the <a href="../../../../../en/meqou-annexes/index.html#rem:glossary-estimate-status">estimate-status glossary</a>. <em>How it was made</em> is <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-calibration">calibration</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-derived">derived</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-selected">selected</a> (a fit) or <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-unclassified">unclassified</a>; <em>agreement</em> is the pull against the measurement's stated uncertainty. A close agreement does not make a value derived, and a derived value can still be <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-discrepant">discrepant</a>; a quantity the model does not yet reproduce is one whose agreement is discrepant. This dashboard reports the best canonical model per observable (including conditional models); superseded historical baselines are retained only in the full scorecard. In the proton and muon sector, <code>ProtonTwelveAndMuonUnconditionalClosureBridge</code> constructively discharges <code>ProtonKoszulAugmentationPremise</code> via Gauss-law colour-singlet projection and <code>MuonLeptonRelation</code> via 2-letter Koszul resolution; Route-III <code class="language-math math-inline">S</code>-modular Dedekind-eta Koszul screening (<code class="language-math math-inline">S_{\mathrm{inst}} = 1</code>, zero free fits) collapses the <code class="language-math math-inline">+211.21\;\mathrm{ppb}</code> bare pin residual <code class="language-math math-inline">511.5\times</code> to <code class="language-math math-inline">m_\mu/m_e = 206.768282785</code> (<code class="language-math math-inline">+0.413\;\mathrm{ppb}</code>, <code class="language-math math-inline">+0.019\sigma</code>; <code class="language-math math-inline">m_\mu = 105.65837554\;\mathrm{MeV}</code>, <code class="language-math math-inline">+0.017\sigma</code>) while preserving exact proton integer <code class="language-math math-inline">c = 12</code> and Form-C <code class="language-math math-inline">1/\alpha</code> (<code class="language-math math-inline">-0.024\;\mathrm{ppb}</code>, <code class="language-math math-inline">-0.16\sigma</code>), leaving only the minimal zero-instance substrate leaf <code>MinimalResidualSubstrateBridge</code> <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a>. Across <code class="language-math math-inline">2{,}542</code> measured nuclides with <code class="language-math math-inline">A \ge 2</code>, the zero-fit Mission 8 convex-hexadecapole and <code class="language-math math-inline">T_d</code> <code class="language-math math-inline">\alpha</code>-cluster nuclear model (zero centre-of-mass recoil, <code>selected = none</code>, <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:estimate-status-conditional">conditional</a>) reproduces nuclear binding energies within a median of <code class="language-math math-inline">0.09406\%</code> (<code class="language-math math-inline">1.3440\;\mathrm{MeV}</code> global RMS across <code class="language-math math-inline">A \ge 50</code>, all <code class="language-math math-inline">4/4</code> heavy bands below <code class="language-math math-inline">1.50\;\mathrm{MeV}</code>; <code class="language-math math-inline">^{16}\mathrm{O}</code> <code class="language-math math-inline">-0.080\;\mathrm{MeV}</code>, <code class="language-math math-inline">^{12}\mathrm{C}</code> <code class="language-math math-inline">+0.044\;\mathrm{MeV}</code>, <code class="language-math math-inline">S_{2n}</code> <code class="language-math math-inline">2.97\%</code>), composite nuclear rest masses within a median of <code class="language-math math-inline">8.156\;\mathrm{ppm}</code>, bare two-mass <code class="language-math math-inline">\beta^-</code>-decay energies within <code class="language-math math-inline">13.54\%</code>, and <code class="language-math math-inline">\alpha</code>-decay energies within <code class="language-math math-inline">11.94\%</code> globally (<code class="language-math math-inline">10.30\%</code> on actinides), leaving sub-MeV decay differences and continuum effective-theory discharge open.</p>
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/introduction/accuracy-dashboard.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/introduction/accuracy-dashboard.md</a>.</p>
@@ -744,7 +796,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Accuracy dashboard</dd>
 <dt>uses</dt><dd>papers/meqou-annexes/blocks/rem-glossary-estimate-status</dd>
-<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-mu-type-b</li><li>row-m-e</li><li>row-m-tau-over-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-delta-m-np-strong-type-b</li><li>row-m-n-borromean-quadrupole</li><li>row-delta-m-np-borromean-quadrupole</li><li>row-q-alpha-deformed-level-pairing</li><li>row-binding-deformed-level-pairing</li><li>row-q-beta-deformed-level-pairing</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-projector-bond-share</li><li>row-binding-two-ended-projector-share</li><li>row-binding-quartet-cell-law-h</li><li>row-binding-quartet-loop-law-h</li><li>row-binding-quartet-loop-law-l2</li><li>row-binding-quartet-cell-law-l2</li><li>row-binding-turnback-bulk-share</li><li>row-binding-light-full-bond-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-q-beta-borromean-quadrupole</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-inner-sym3</li><li>row-tau-n-outer</li><li>row-tau-n-inner-sharedg</li><li>row-g-a-shared-g</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
+<dt>defines</dt><dd><ul><li>row-m-mu</li><li>row-m-p</li><li>row-m-mu-eta-screened</li><li>row-m-e</li><li>row-m-tau-over-m-e</li><li>row-m-k</li><li>row-mk-over-mpi</li><li>row-m-pi</li><li>row-m-n</li><li>row-q-beta-free-neutron</li><li>row-delta-m-np</li><li>row-delta-m-np-strong-type-b</li><li>row-m-n-borromean-quadrupole</li><li>row-delta-m-np-borromean-quadrupole</li><li>row-q-alpha-deformed-level-pairing</li><li>row-binding-deformed-level-pairing</li><li>row-q-beta-deformed-level-pairing</li><li>row-binding-pauli-ladder</li><li>row-tetrahedral-3d-simplicial</li><li>row-binding-pauli-ladder-edge-share</li><li>row-binding-one-cell-edge-share</li><li>row-binding-projector-bond-share</li><li>row-binding-two-ended-projector-share</li><li>row-binding-quartet-cell-law-h</li><li>row-binding-quartet-loop-law-h</li><li>row-binding-quartet-loop-law-l2</li><li>row-binding-quartet-cell-law-l2</li><li>row-binding-turnback-bulk-share</li><li>row-binding-light-full-bond-share</li><li>row-binding-edge-share-unknown-mechanism</li><li>row-q-beta-pauli-ladder</li><li>row-q-beta-pauli-pairing</li><li>row-nuclear-rest-mass-3d</li><li>row-alpha-form-b</li><li>row-alpha-form-c</li><li>row-rydberg-form-b</li><li>row-rydberg-form-c</li><li>row-lvap-h2o-zerofit</li><li>row-q-beta-borromean-quadrupole</li><li>row-q-beta-tritium-15-strand</li><li>row-coulomb-3h-3he-watson-fcc</li><li>row-v-weak</li><li>row-mu-p-mu-n</li><li>row-g-a-zero</li><li>row-tau-n-bare</li><li>row-v-ud-cayley</li><li>row-tau-n-coulomb</li><li>row-tau-n-inner-sym3</li><li>row-tau-n-outer</li><li>row-tau-n-inner-sharedg</li><li>row-g-a-shared-g</li><li>row-ft-00-superallowed</li><li>row-t-half-3h-mirror</li><li>row-t-half-137cs-1u</li><li>row-be8-wkb-width</li></ul></dd>
 <dt>text</dt><dd>accuracy-dashboard.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

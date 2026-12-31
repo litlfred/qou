@@ -35,7 +35,8 @@
     "papers/meqou-annexes/blocks/prop-weak-triplet-quadratic-extension",
     "papers/meqou-foundations/blocks/prop-qou-canonical-action",
     "papers/meqou-annexes/blocks/conj-wz-carrier-fibre-surface-mass",
-    "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg"
+    "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "interprets": "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet",
   "cites": [

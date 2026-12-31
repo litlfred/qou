@@ -5,48 +5,128 @@
  "translations": "translations",
  "catalogue": "quantum-networks-and-entanglement",
  "hashes": {
-  "ar": "9237d33bc9ca24b7",
-  "es": "433f06ca5699c1a6",
-  "fr": "0f730bc4dc95bd2f",
-  "ru": "484ef0f33491d530",
-  "zh": "883d94f1184b8172"
+  "ar": "f1862b05b9601bf5",
+  "es": "1b3a1bd7b81579e1",
+  "fr": "e4c2ffd5bbc53894",
+  "ru": "af84a90093b7ea91",
+  "zh": "133d9a0f8b19fea3"
  },
  "strings": [
   {
    "msgctxt": "title",
-   "msgid": "Quantum Networks and Entanglement",
-   "hash": "ee417105e4e4125f",
+   "msgid": "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
+   "hash": "bc7ecec89d0149ba",
    "sources": [
     "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الشبكات الكمومية والتشابك",
+     "text": "قوانين الدارات لـ $\\mathrm{SU}_q(2)$، ومحاثة المدوِّر، وحذف غروبنر",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Redes cuánticas y entrelazamiento",
+     "text": "Leyes de circuitos de $\\mathrm{SU}_q(2)$, inductancia de girador y eliminación de Gröbner",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Réseaux quantiques et intrication",
+     "text": "Lois des circuits $\\mathrm{SU}_q(2)$, inductance de gyrateur et élimination de Gröbner",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Квантовые сети и запутанность",
+     "text": "Законы цепей $\\mathrm{SU}_q(2)$, индуктивность гиратора и исключение Грёбнера",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "量子网络与纠缠",
+     "text": "$\\mathrm{SU}_q(2)$ 电路定律、回转器电感与 Gröbner 消元",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Active pairs and the order of the states",
+   "hash": "b1e81df3d65c6652",
+   "sources": [
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Continuum Maxwell limit and constructive base-ring strata",
+   "hash": "a13ae21fc88540ce",
+   "sources": [
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -86,46 +166,6 @@
     },
     "zh": {
      "text": "电网络与 Kron 约化",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
-   "hash": "bc7ecec89d0149ba",
-   "sources": [
-    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "قوانين الدارات لـ $\\mathrm{SU}_q(2)$، ومحاثة المدوِّر، وحذف غروبنر",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Leyes de circuitos de $\\mathrm{SU}_q(2)$, inductancia de girador y eliminación de Gröbner",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Lois des circuits $\\mathrm{SU}_q(2)$, inductance de gyrateur et élimination de Gröbner",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Законы цепей $\\mathrm{SU}_q(2)$, индуктивность гиратора и исключение Грёбнера",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$\\mathrm{SU}_q(2)$ 电路定律、回转器电感与 Gröbner 消元",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -174,86 +214,6 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata",
-   "hash": "3c4bb3833223bf45",
-   "sources": [
-    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "إسقاط كارتان الكهروضعيف، ونهاية ماكسويل المتصلة، وطبقات حلقة الأساس البنائية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Proyección de Cartan electrodébil, límite continuo de Maxwell y estratos constructivos del anillo base",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Projection de Cartan électrofaible, limite de Maxwell continue et strates constructives de l'anneau de base",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Электрослабая проекция Картана, континуальный предел Максвелла и конструктивные страты базового кольца",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "电弱 Cartan 投影、连续统 Maxwell 极限与构造性基环层",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Huygens $q$-geodesics and tetrahedral belt folding",
-   "hash": "e8c7329b8233c7b1",
-   "sources": [
-    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "جيوديسيات-$q$ لهويغنز وطيّ الحزام رباعي الوجوه",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "$q$-geodésicas de Huygens y plegamiento de cinturones tetraédricos",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "$q$-géodésiques de Huygens et pliage tétraédrique de ceinture",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "$q$-геодезические Гюйгенса и складывание тетраэдрального пояса",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Huygens $q$-测地线与四面体带折叠",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
    "msgid": "Notes et remarques: Kron reductions and Huygens $q$-geodesics",
    "hash": "e6200ac1a633eac5",
    "sources": [
@@ -287,6 +247,86 @@
     "zh": {
      "text": "Notes et remarques: Kron 约化与 Huygens $q$-测地线",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quantum Networks and Entanglement",
+   "hash": "ee417105e4e4125f",
+   "sources": [
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الشبكات الكمومية والتشابك",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Redes cuánticas y entrelazamiento",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réseaux quantiques et intrication",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовые сети и запутанность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子网络与纠缠",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The confinement ILP",
+   "hash": "0f89859285f15d19",
+   "sources": [
+    "folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }

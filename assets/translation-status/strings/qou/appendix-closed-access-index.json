@@ -1,0 +1,96 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-closed-access-index",
+ "hashes": {
+  "ar": "f80c9712c1b152d5",
+  "es": "33fe87cc92e2d95b",
+  "fr": "d77e80025610a2fb",
+  "ru": "386ed3c31e4b8d33",
+  "zh": "0ad15a83b71573e6"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Closed-access references by publisher and venue",
+   "hash": "51002928a40d00fa",
+   "sources": [
+    "folio/meqou-annexes/appendix-closed-access-index/appendix-closed-access-index.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Index of Closed-Access References",
+   "hash": "e960e59d996b8727",
+   "sources": [
+    "folio/meqou-annexes/appendix-closed-access-index/appendix-closed-access-index.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

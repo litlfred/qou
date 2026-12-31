@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-zfe1",
   "dcterms:title": "Epic: colours of H, H2O, O/O2 and C from zero-fit spectra",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:critical",
   "dcterms:created": "2026-12-11T19:20:00Z",
-  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:modified": "2026-12-31T15:35:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-10v9/",
     "dcterms:identifier": "qou-10v9",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zfe1--epic-colours-of-h-h2o-o-o2-and-c-from-zero-fit-spectra.md"
   },
-  "dcterms:description": "First epic of qou-zfm0. Question: do QOU's predicted visible lines and bands match the colours of hydrogen, water,\noxygen and carbon? Colour itself depends on source conditions, so each child scores a dimensionless line or band ratio\nthat fixes the colour, plus the absolute wavelength where the scale is Conditional.\nPredictable now: hydrogen Balmer (qou-zf1a). Blocked: fine structure and line strengths (zf1b), O and C atom terms (zf1c),\nO2 singlet bands (zf1d), H2O overtones (zf1e), C2 Swan bands (zf1f).\n\nPreregistration rule (all children): before the first run, commit a preregistration file naming the dimensionless observable, the QOU route and its status (Proved / Conditional / Selected), the dataset and version with record ids, and the pass test (tolerance or sign). Every route that was preregistered is reported; none is chosen by its miss. Measured values live only in comparison scripts and tables, never in Lean or narrative proofs. No fitted parameter beyond CAL-1/2/3.\n\n## 2026-12-29 tracker hygiene (qou-w3yy)\nRe-pointed `parent` from epic `qou-zfm0` to nearest legal milestone ancestor `qou-10v9` (`epic` requires a `milestone` parent)."
+  "dcterms:description": "First epic of qou-zfm0. Question: do QOU's predicted visible lines and bands match the colours of hydrogen, water,\noxygen and carbon? Colour itself depends on source conditions, so each child scores a dimensionless line or band ratio\nthat fixes the colour, plus the absolute wavelength where the scale is Conditional.\nPredictable now: hydrogen Balmer (qou-zf1a). Blocked: fine structure and line strengths (zf1b), O and C atom terms (zf1c),\nO2 singlet bands (zf1d), H2O overtones (zf1e), C2 Swan bands (zf1f).\n\nPreregistration rule (all children): before the first run, commit a preregistration file naming the dimensionless observable, the QOU route and its status (Proved / Conditional / Selected), the dataset and version with record ids, and the pass test (tolerance or sign). Every route that was preregistered is reported; none is chosen by its miss. Measured values live only in comparison scripts and tables, never in Lean or narrative proofs. No fitted parameter beyond CAL-1/2/3.\n\n## 2026-12-29 tracker hygiene (qou-w3yy)\nRe-pointed `parent` from epic `qou-zfm0` to nearest legal milestone ancestor `qou-10v9` (`epic` requires a `milestone` parent).\n\nClaimed by Swarm-1 (2026-12-31 15:29Z)"
 }

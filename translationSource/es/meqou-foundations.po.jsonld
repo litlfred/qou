@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-foundations.po.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-foundations.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (es)",
+      "description": "The es gettext catalogue of the strings meqou-foundations holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/meqou-foundations.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

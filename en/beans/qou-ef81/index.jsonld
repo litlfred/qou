@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ef81",
+  "dcterms:title": "Derive or withdraw the imported formula behind Hydrogen1 S2 SRydberg Dirac Sommerfeld And Exotic1 S2 S",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-31T16:00:00Z",
+  "dcterms:modified": "2026-12-31T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ef00/",
+    "dcterms:identifier": "qou-ef00",
+    "dcterms:title": "Imported formulas on the accuracy page: track each, derive it from the model or withdraw the row"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ef81--derive-or-withdraw-the-imported-formula-behind-hyd.md"
+  },
+  "dcterms:description": "Owner, 2026-12-30, verbatim: *\"imported formulas need to be tracked and derived.\"* Owner card tap 2026-12-31 (relayed), on the 12 further rows: *\"A Same treatment (Recommended)\"*.\n\n**Rows:** 1 row(s) of ACCURACY.md citing this module; added between 2026-12-30 and 2026-12-31. Ledger: `docs/audits/2026-12-30-imported-formula-ledger-bridge-rows.md` section 10 (follow-up PR to #21758).\n\n**Lean module:** `QOU.StandardModel.Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge` — `folio/quantum-observable-universe/lean/QOU/StandardModel/Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge.lean`: 6 theorems; hypothesis classes: none.\n\n**What a derivation from the model has to show.**\n1. Name each formula the row uses and cite its source; say which inputs are model quantities and which are measured.\n2. Derive each formula's functional form from the model's own objects as a theorem with a non-vacuous Lean statement that mentions the model quantity, or state the missing step as a named conjecture.\n3. Replace every measured input other than the three calibrations by a model value, or tag it External input.\n4. If neither 2 nor 3 can be done, withdraw the row from the scored tables.\n\nFirst check whether the row evaluates an imported formula at all: some of these module names point at model constructions, and the row may need a different status word.\n\n**Rules.** No new fitted or selected quantity. Preregister any probe. Literature first.\n\nScript-made, not read by hand."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ef03",
+  "dcterms:title": "Derive or withdraw the imported formula behind Bring Curve CPAnd Heavy Quark",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-31T15:45:00Z",
+  "dcterms:modified": "2026-12-31T15:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ef00/",
+    "dcterms:identifier": "qou-ef00",
+    "dcterms:title": "Imported formulas on the accuracy page: track each, derive it from the model or withdraw the row"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ef03--derive-or-withdraw-the-imported-formula-behind-bri.md"
+  },
+  "dcterms:description": "Owner, 2026-12-30, verbatim: *\"imported formulas need to be tracked and derived.\"*\n\n**Rows (status External formula once PR #21758 merges; the row title names the imported formula):**\n- ACCURACY.md line 474 (main 2cbe887b92): Heavy-quark pole/running renormalon hierarchy & `F11`/`F15` threshold bridge ($m_t^{\\mathrm{pole}}, \\overline{m}_c, \\overline{m}_b$)\n- ACCURACY.md line 989 (main 2cbe887b92): Bring-curve CKM CP & Unitarity Triangle $\\lvert V_{td}/V_{ts}\\rvert, \\lvert V_{td}\\rvert, \\lvert V_{cb}\\rvert, J_{\\mathrm{CP}}, \\gamma, \\alpha_{\\mathrm{UT}}$ (zero-`N40`)\n\n**Lean module:** `QOU.StandardModel.BringCurveCPAndHeavyQuarkBridge` — `folio/quantum-observable-universe/lean/QOU/StandardModel/BringCurveCPAndHeavyQuarkBridge.lean`: 24 theorems; hypothesis classes: none.\n**Producer:** `computations/standard_model/bring_curve_cp_and_heavy_quark_bridge_probe.py`\n**Measured-value keys in the producer (inputs and comparison values not yet separated):** `pdg_2024_pulls_sigma`\n\n**What a derivation from the model has to show.**\n1. Name each formula the row uses and cite its source; say which of its inputs are model quantities and which are measured.\n2. For each formula, either derive its functional form from the model's own objects (the braid and Hecke data, the Markov trace, the three calibrations), as a theorem with a non-vacuous Lean statement that mentions the model quantity, or state the missing step as a named conjecture.\n3. Replace every measured input other than the three calibrations by a model value, or tag it External input.\n4. If neither 2 nor 3 can be done, withdraw the row from the scored tables.\n\nThe Lean module today proves algebra of the formula over a commutative ring; it does not link the model to the observable (audit of 2026-12-30, 20 rows read).\n\n**Rules.** No new fitted or selected quantity. Preregister any probe. Literature first.\n\nFirst pass, script-made from the ledger; sharpen item 2 when the row is read."
+}

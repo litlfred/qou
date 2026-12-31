@@ -18,7 +18,8 @@
     "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
     "papers/meqou-annexes/blocks/prop-sm-colour-schur-weyl-commutant",
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
-    "papers/meqou-standard-model/blocks/def-labelled-mass-trace"
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "cites": [
     "references/baez2002",

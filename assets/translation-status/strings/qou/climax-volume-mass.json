@@ -5,47 +5,47 @@
  "translations": "translations",
  "catalogue": "climax-volume-mass",
  "hashes": {
-  "ar": "f023d121f88a5541",
-  "es": "79e64af3ea2e9cc6",
-  "fr": "7068940ce838df7a",
-  "ru": "cf7f9d1705e4911e",
-  "zh": "12308fc98d1cde47"
+  "ar": "316390ff7c9b692f",
+  "es": "d631be094c4d4265",
+  "fr": "6715b10f1a09846f",
+  "ru": "cb071f69a65ae946",
+  "zh": "4a0bdc5fc3040cc2"
  },
  "strings": [
   {
    "msgctxt": "title",
-   "msgid": "q-Hyperbolic Geometry",
-   "hash": "3a699137ce7940eb",
+   "msgid": "Braiding Relations and the Spectral Filter",
+   "hash": "8137635877b245e2",
    "sources": [
     "folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الهندسة الزائدية q",
+     "text": "علاقات الضفر والمرشِّح الطيفي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Geometría q-hiperbólica",
+     "text": "Relaciones de trenzado y el filtro espectral",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Géométrie q-hyperbolique",
+     "text": "Relations de tressage et filtre spectral",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "q-гиперболическая геометрия",
+     "text": "Соотношения сплетения и спектральный фильтр",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "q-双曲几何",
+     "text": "辫结关系与谱滤子",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -94,38 +94,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Crossing energy, skein asymmetry, and the Coulomb–strong ratio",
-   "hash": "2f8b7ac34a20a6ad",
+   "msgid": "Crossing energy and the bar-odd skein weight",
+   "hash": "b5dedf1460562bd4",
    "sources": [
     "folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts"
    ],
    "locales": {
     "ar": {
-     "text": "طاقة التقاطع، ولاتناظر السكين، ونسبة كولوم إلى القوية",
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Knot-operator energy",
+   "hash": "6997ae5b1791420c",
+   "sources": [
+    "folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طاقة مؤثر العقدة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Energía de cruce, asimetría de madeja y el cociente Coulomb–fuerte",
+     "text": "Energía de los operadores de nudo",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Énergie de croisement, asymétrie des écheveaux et rapport Coulomb–fort",
+     "text": "Énergie des opérateurs de nœuds",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Энергия пересечения, скейн-асимметрия и отношение кулоновского и сильного взаимодействий",
+     "text": "Энергия узловых операторов",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "交叉能量、斜结不对称性与库仑–强作用之比",
+     "text": "纽结算子能量",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -174,38 +214,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Knot-operator energy",
-   "hash": "6997ae5b1791420c",
+   "msgid": "Notes et remarques: crossing weights and the three energy terms",
+   "hash": "ea1076b35cb13e30",
    "sources": [
     "folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts"
    ],
    "locales": {
     "ar": {
-     "text": "طاقة مؤثر العقدة",
+     "text": "Notes et remarques: أوزان التقاطع وحدود الطاقة الثلاثة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Energía de los operadores de nudo",
+     "text": "Notes et remarques: pesos de cruce y los tres términos de energía",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Énergie des opérateurs de nœuds",
+     "text": "Notes et remarques : poids de croisement et les trois termes d'énergie",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Энергия узловых операторов",
+     "text": "Notes et remarques: веса пересечений и три энергетических слагаемых",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "纽结算子能量",
+     "text": "Notes et remarques: 交叉权与三项能量项",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,38 +254,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Braiding Relations and the Spectral Filter",
-   "hash": "8137635877b245e2",
+   "msgid": "q-Hyperbolic Geometry",
+   "hash": "3a699137ce7940eb",
    "sources": [
     "folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts"
    ],
    "locales": {
     "ar": {
-     "text": "علاقات الضفر والمرشِّح الطيفي",
+     "text": "الهندسة الزائدية q",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Relaciones de trenzado y el filtro espectral",
+     "text": "Geometría q-hiperbólica",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Relations de tressage et filtre spectral",
+     "text": "Géométrie q-hyperbolique",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Соотношения сплетения и спектральный фильтр",
+     "text": "q-гиперболическая геометрия",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "辫结关系与谱滤子",
+     "text": "q-双曲几何",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -286,46 +326,6 @@
     },
     "zh": {
      "text": "Задачи: 三叶结交叉能量与基本构件 $q$-动量",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Notes et remarques: crossing weights and the three energy terms",
-   "hash": "ea1076b35cb13e30",
-   "sources": [
-    "folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "Notes et remarques: أوزان التقاطع وحدود الطاقة الثلاثة",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Notes et remarques: pesos de cruce y los tres términos de energía",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Notes et remarques : poids de croisement et les trois termes d'énergie",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Notes et remarques: веса пересечений и три энергетических слагаемых",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Notes et remarques: 交叉权与三项能量项",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

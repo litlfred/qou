@@ -31048,6 +31048,26 @@
       "dcterms:identifier": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/knutson-tao1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The honeycomb model of $\\mathrm{GL}_n(\\mathbb{C})$ tensor products I: Proof of the saturation conjecture",
+      "dcterms:creator": [
+        "Knutson, Allen",
+        "Tao, Terence"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Journal of the American Mathematical Society",
+      "bibo:volume": "12",
+      "bibo:issue": "4",
+      "bibo:pages": "1055-1090",
+      "bibo:doi": "10.1090/S0894-0347-99-00299-4",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9807160"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kobayashi-maskawa1973",
       "@type": [
         "fabio:Work",
@@ -49279,6 +49299,25 @@
       "bibo:pages": "1-12"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/tao2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Finite time blowup for an averaged three-dimensional Navier-Stokes equation",
+      "dcterms:creator": [
+        "Tao, Terence"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Journal of the American Mathematical Society",
+      "bibo:volume": "29",
+      "bibo:issue": "3",
+      "bibo:pages": "601-674",
+      "bibo:doi": "10.1090/jams/838",
+      "dcterms:identifier": "https://arxiv.org/abs/1402.0290"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/tao2019",
       "@type": [
         "fabio:Work",
@@ -49295,6 +49334,24 @@
       "bibo:pages": "4553-4565",
       "bibo:doi": "10.3934/dcds.2019187",
       "dcterms:identifier": "https://doi.org/10.3934/dcds.2019187"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/tao2022",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Almost all orbits of the Collatz map attain almost bounded values",
+      "dcterms:creator": [
+        "Tao, Terence"
+      ],
+      "dcterms:issued": "2022",
+      "dcterms:publisher": "Cambridge University Press",
+      "dcterms:isPartOf": "Forum of Mathematics, Pi",
+      "bibo:volume": "10",
+      "bibo:pages": "e12",
+      "bibo:doi": "10.1017/fmp.2022.8",
+      "dcterms:identifier": "https://arxiv.org/abs/1909.03562"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tarabunga2025",
@@ -50756,6 +50813,41 @@
       "bibo:pages": "252-256",
       "bibo:doi": "10.1007/BF02764622",
       "dcterms:identifier": "https://doi.org/10.1007/BF02764622"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ulmer2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Elliptic curves with large rank over function fields",
+      "dcterms:creator": [
+        "Ulmer, Douglas"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:publisher": "Princeton University and the Institute for Advanced Study",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "155",
+      "bibo:issue": "1",
+      "bibo:pages": "295-315",
+      "bibo:doi": "10.2307/3062158",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0109163"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ulmer2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Elliptic curves over function fields",
+      "dcterms:creator": [
+        "Ulmer, Douglas"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Arithmetic of L-functions",
+      "bibo:pages": "211-280",
+      "dcterms:identifier": "https://arxiv.org/abs/1101.1939"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/uzan2011",

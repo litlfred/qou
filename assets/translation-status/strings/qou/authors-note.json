@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "authors-note",
  "hashes": {
-  "ar": "37b71d9861ffab55",
-  "es": "948fa7578343dad5",
-  "fr": "56dd90270d55b47f",
-  "ru": "092b8c9fc1fed0cd",
-  "zh": "3b5e4a34b0314d69"
+  "ar": "37a578e617aed834",
+  "es": "b6b58b95c1abb658",
+  "fr": "b6a89f671bdc0088",
+  "ru": "b74372f43a3d6235",
+  "zh": "f6c7595c6694692b"
  },
  "strings": [
   {
@@ -46,6 +46,513 @@
     "zh": {
      "text": "——格奥尔格·康托尔（Georg Cantor），博士论文（1867）：In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "26 publisher groups ({code0} with arXiv preprint)",
+   "hash": "c8399d355e45cb8b",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "AAAS (Science)",
+   "hash": "ec34ed36c3a917ff",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "AIP Publishing",
+   "hash": "4808229ee85ce342",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "American Chemical Society (ACS)",
+   "hash": "79856b592e6102a4",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "American Journal of Mathematics",
+   "hash": "9fd0b936db939497",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "American Mathematical Society (AMS)",
+   "hash": "e702c5fbc1e4b854",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "American Physical Society (APS)",
+   "hash": "4fb6109d06fd4b8a",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France",
+   "hash": "5b3a3cf3703a0afc",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series",
+   "hash": "0c4b6159fb13eae7",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Cambridge University Press",
+   "hash": "781da40531ea1b87",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Closed-access references and publisher ownership. That openness stops where the cited literature remains behind subscription paywalls or commercial purchase walls. Roughly seven in ten of the external works cited across this monograph and its Lean formalisation have their version of record controlled by closed-access commercial or society publishers — led by Springer Nature, Elsevier, the American Physical Society, the American Mathematical Society, Cambridge University Press, Princeton University Press, and Wiley. When a foundational derivation, theorem, or convention sits behind a paywall with no open preprint, readers outside well-funded institutional subscriptions cannot check the citation at the source, and automated verification libraries cannot legally ingest, cross-check, or redistribute the text. Recording the complete list of non-Open-Access references below, grouped by the current publisher or owner of each journal and imprint, makes visible the boundary between the open infrastructure that enabled this work and the closed publishing arrangements that continue to restrict independent verification and the free circulation of mathematical and physical knowledge.",
+   "hash": "a91d0130d3020947",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations",
+   "hash": "35e7abe86f452e72",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen",
+   "hash": "9987ce621528bdb1",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -91,6 +598,201 @@
    }
   },
   {
+   "msgid": "De Gruyter",
+   "hash": "9333809e0735d7d0",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Duke Mathematical Journal, Journal of Mathematics of Kyoto University",
+   "hash": "d5370ac695bc3b97",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Duke University Press",
+   "hash": "78da772f5fc495bc",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Elsevier",
+   "hash": "6fba5037595e800f",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "EMS Press",
+   "hash": "cda95417c7d96b88",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Every numerical value carries a witness: a record of the script that produced it, its inputs, and its precision, so that a figure in the text can be traced to a computation and recomputed. Mathematics and measurement are kept apart: quantities inside the model are mathematical objects, and the empirical claims of the paper are located only at the points where a model quantity is compared with a measured one, against three declared calibration inputs.",
    "hash": "e0fbf4a235e1b39f",
    "sources": [
@@ -130,39 +832,39 @@
    }
   },
   {
-   "msgid": "Every proof in this paper is accompanied by a formal, machine-verified counterpart in Lean 4, except where a large prior result is cited from the literature; the extent of that verification, and the conditional form in which open conjectures are carried, are recorded in the <a0>formalisation notes</a0>. The Lean library is rendered to HTML, with every declaration and its source, by the Lean documentation pipeline of <a1>folio-assistant-sci</a1>, and is published with the paper's site under the route <a2>{code0}</a2>. All computations (braid-word reductions, Gröbner–Shirshov normal forms, linear and semidefinite programs, hyperbolic volumes) execute symbolically in the aether parameter $q$, or in arbitrary-precision arithmetic, and attach as witnesses to the statements they support.",
-   "hash": "fa2b16f35a093346",
+   "msgid": "Every proof in this paper is accompanied by a formal, machine-verified counterpart in Lean 4, except where a large prior result is cited from the literature; the extent of that verification, and the conditional form in which open conjectures are carried, are recorded in the <a0>formalisation notes</a0>. The Lean library is rendered to HTML, with every declaration and its source, by the Lean documentation pipeline of <a1>folio-assistant-sci</a1>, and is published with the paper's site under the route <a2>{code0}</a2>. All computations (braid-word reductions, Gröbner–Shirshov normal forms, linear and semidefinite programs, hyperbolic volumes) execute symbolically in the aether deformation parameter $q$, or in arbitrary-precision arithmetic, and attach as witnesses to the statements they support.",
+   "hash": "381c42dbb1afacb6",
    "sources": [
     "folio/meqou-foundations/authors-note/authors-note-verification.md"
    ],
    "locales": {
     "ar": {
-     "text": "يرافق كلَّ برهان في هذه الورقة نظيرٌ صوري متحقَّق منه آليًا في Lean 4، إلا حيث تُستشهَد نتيجة سابقة كبيرة من الأدبيات؛ ومدى هذا التحقق، والصيغة الشرطية التي تُحمَل بها الحدسيات المفتوحة، مدوَّنان في <a0>ملاحظات الصياغة الصورية</a0>. وتُعرَض مكتبة Lean بصيغة HTML، مع كل تصريح ومصدره، بواسطة مسار توثيق Lean في <a1>folio-assistant-sci</a1>، وتُنشَر مع موقع الورقة تحت المسار <a2>{code0}</a2>. وتُنفَّذ جميع الحسابات (اختزالات كلمات الضفائر، والصيغ الناظمية لغروبنر–شيرشوف، والبرامج الخطية وشبه المحددة، والحجوم الزائدية) رمزيًا في وسيط الأثير $q$، أو بحساب ذي دقة اعتباطية، وتُلحَق بوصفها شواهد بالعبارات التي تدعمها.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Toda demostración de este artículo va acompañada de una contrapartida formal, verificada por máquina, en Lean 4, salvo cuando se cita de la literatura un resultado previo extenso; el alcance de esa verificación y la forma condicional en que se tratan las conjeturas abiertas se recogen en las <a0>notas de formalización</a0>. La biblioteca de Lean se genera en HTML, con cada declaración y su fuente, mediante la cadena de documentación de Lean de <a1>folio-assistant-sci</a1>, y se publica con el sitio del artículo bajo la ruta <a2>{code0}</a2>. Todos los cálculos (reducciones de palabras de trenzas, formas normales de Gröbner–Shirshov, programas lineales y semidefinidos, volúmenes hiperbólicos) se ejecutan simbólicamente en el parámetro del éter $q$, o en aritmética de precisión arbitraria, y se adjuntan como testigos a los enunciados que sustentan.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Chaque démonstration de cet article est accompagnée d'une contrepartie formelle, vérifiée par machine, en Lean 4, sauf lorsqu'un résultat antérieur d'envergure est cité d'après la littérature ; l'étendue de cette vérification, ainsi que la forme conditionnelle sous laquelle les conjectures ouvertes sont portées, sont consignées dans les <a0>notes de formalisation</a0>. La bibliothèque Lean est rendue en HTML, avec chaque déclaration et sa source, par la chaîne de documentation Lean de <a1>folio-assistant-sci</a1>, et elle est publiée avec le site de l'article sous la route <a2>{code0}</a2>. Tous les calculs (réductions de mots de tresses, formes normales de Gröbner–Shirshov, programmes linéaires et semi-définis, volumes hyperboliques) s'exécutent symboliquement dans le paramètre d'éther $q$, ou en arithmétique de précision arbitraire, et sont rattachés en tant que témoins aux énoncés qu'ils étayent.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Каждое доказательство в этой статье сопровождается формальным, проверенным машиной аналогом на Lean 4, за исключением случаев, когда крупный известный результат цитируется по литературе; объём этой проверки и условная форма, в которой представлены открытые гипотезы, зафиксированы в <a0>заметках о формализации</a0>. Библиотека Lean преобразуется в HTML, с каждым объявлением и его исходным кодом, конвейером документации Lean из <a1>folio-assistant-sci</a1> и публикуется вместе с сайтом статьи по маршруту <a2>{code0}</a2>. Все вычисления (редукции слов в группе кос, нормальные формы Грёбнера–Ширшова, задачи линейного и полуопределённого программирования, гиперболические объёмы) выполняются символьно по параметру эфира $q$ или в арифметике произвольной точности и прилагаются в качестве свидетельств к утверждениям, которые они подтверждают.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "本文中的每一个证明都配有一个在 Lean 4 中经机器验证的形式化对应证明，引用文献中某一大型已有结果之处除外；这种验证的范围，以及未决猜想以何种条件形式被承载，均记录于<a0>形式化说明</a0>中。Lean 库由 <a1>folio-assistant-sci</a1> 的 Lean 文档流程渲染为 HTML，含每个声明及其源代码，并随本文网站一同发布于路由 <a2>{code0}</a2> 之下。所有计算（辫字约化、格罗布纳–希尔绍夫正规形、线性规划与半定规划、双曲体积）均以以太参数 $q$ 符号化地执行，或以任意精度算术执行，并作为见证附于其所支持的命题之上。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -208,6 +910,45 @@
    }
   },
   {
+   "msgid": "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology",
+   "hash": "09363ad45d75cd2d",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "In mathematics the art of proposing a question must be held of higher value than solving it.",
    "hash": "df8e44fdf63b62a8",
    "sources": [
@@ -241,6 +982,123 @@
     "zh": {
      "text": "在数学中，提出问题的艺术应比解决问题更受重视。",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA",
+   "hash": "12520995f100ed62",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "International Press of Boston",
+   "hash": "be9d95805d972342",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "IOP Publishing",
+   "hash": "5ba365e46135c05a",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -286,6 +1144,357 @@
    }
   },
   {
+   "msgid": "Johns Hopkins University Press",
+   "hash": "ef429529d7570f22",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+   "hash": "9f602d30a933ac43",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics",
+   "hash": "2dad91bf86782cc0",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A",
+   "hash": "edc3201d240c49c0",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics",
+   "hash": "fb948f787d92aa6d",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics",
+   "hash": "355bbf2832223b56",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of the American Chemical Society, Chemical Reviews",
+   "hash": "1b3f8409ad5ec2ee",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology",
+   "hash": "afd3a3ae19ef8d6a",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Journal of the Mathematical Society of Japan, MSJ Memoirs",
+   "hash": "1c72d1812b0e91b8",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete. Both the mathematics and the computational infrastructure rest on open mathematics, open science, open source software and open access publication. The author is profoundly grateful for these contributions, and apologises for any omissions in the prior art.",
    "hash": "df8c062f972d8636",
    "sources": [
@@ -325,6 +1534,279 @@
    }
   },
   {
+   "msgid": "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics",
+   "hash": "bdab8bcdf2e50103",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Mathematical Sciences Publishers (MSP)",
+   "hash": "a9b1a5257843e2b1",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Mathematical Society of Japan",
+   "hash": "c7732047c14b4681",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal",
+   "hash": "995405a2b9fe56e6",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Non-OA References",
+   "hash": "c7a939f17652cfa6",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Notes on scope and corrections. Classification below applies strictly to the published version of record (publisher DOI or commercial edition), while the final column notes whenever an open arXiv preprint is recorded in the bibliography metadata — a partial remedy where authors have self-archived. Historical works predating 1928 that carry no commercial publisher DOI, public-domain government and collaboration archives, Diamond and Gold Open Access venues, and SCOAP3 (2014 onward) and AAS (2022 onward) Open Access articles are excluded from the closed-access list. If any listed work has since been released under an Open Access licence, or if a publisher or preprint attribution needs correction, please open an issue or pull request in <a0>the repository</a0>.",
+   "hash": "8ba463e0c27bdc34",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Open Access mathematics, physics, and public archives. The mathematical and empirical content of the paper rests just as heavily on Open Access scholarship. Preprint servers such as arXiv, Diamond and Gold Open Access journals (including SIGMA, SciPost, Physical Review X, Annales de l'Institut Fourier, Bulletin of the American Mathematical Society, and the CERN-coordinated SCOAP3 high-energy physics programme), and public experimental and metrological archives (CODATA, the Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, NIST, and public astrophysical catalogues) allow prior results and benchmark measurements to be read directly at the source. As noted above, Open Access articles and books cited by the monograph can be ingested into the same knowledge-graph library, audited sentence by sentence against the claims made of them, and formalised cleanly in Lean.",
+   "hash": "3fd8cb97d7b5bd78",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced.",
    "hash": "44d779003b374eff",
    "sources": [
@@ -358,6 +1840,786 @@
     "zh": {
      "text": "本文所引用的开放获取论文与书籍被收入一个文献库，该文献库是同一知识图谱的组成部分。文献库用于核实一条引文确实陈述了本文所称的内容，并用于提取既有结果的陈述，以便将其在 Lean 中形式化并加以交叉引用。",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Open-source software. Every layer of this monograph — its formal proofs, its exact symbolic and high-precision computations, and its publication pipeline — depends directly on open-source software. Formal verification rests on Lean 4 and Mathlib; arbitrary-precision symbolic and numerical certification rests on Python, FLINT, {code0}, and SymPy; exact Hecke-algebra normal-form reductions and certified semidefinite programs rest on Rust and a higher-precision fork of Clarabel; and reproducible authoring, version control, and typesetting rest on LaTeX, Pandoc, Git, and Linux. Because every link in this toolchain is freely licensed and publicly inspectable, no institutional software licence stands between a reader and the work: anyone with an ordinary desktop computer can fetch the repository, read every proof and script, and re-verify every theorem and numerical witness independently.",
+   "hash": "a052e0f26dbf4b8e",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Other Commercial & Academic Publishers",
+   "hash": "89261f5b39e27877",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Oxford University Press",
+   "hash": "28c4aa2a15eed72b",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Pearson / Addison-Wesley",
+   "hash": "ca8f561f068d3fcc",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Physical Review Letters, Physical Review D, Physical Review",
+   "hash": "30e5497563f58da4",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Physics Letters B, Nuclear Physics B, Advances in Mathematics",
+   "hash": "b4ca410be4e666ad",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Princeton University Press / Annals of Mathematics",
+   "hash": "969a282894fadb8e",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Principal Journals and Imprints",
+   "hash": "4f12ac75583a5227",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English",
+   "hash": "a4fb78424f2fc67f",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh",
+   "hash": "0ec2ba5f470bc9db",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Publisher / Owner",
+   "hash": "02462b209cf63251",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Royal Society Publishing",
+   "hash": "e81fbe5f181178cb",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Science",
+   "hash": "4d16bc03970286d8",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Scope and summary of the bibliography audit. Across the repository's {code0} bibliographic records, {code1} distinct external works are cited by this monograph and its Lean formalisation ({code2} in the monograph text and manifests, plus {code3} additional references in Lean source notes). Of those {code4} cited works, {code5} have an Open Access or public-archive version of record (arXiv preprints, Diamond and Gold Open Access journals, SCOAP3 2014+ articles, public metrological and experimental archives, and non-paywalled historical public-domain editions), while {code6} (79%) have a closed-access or commercially restricted version of record ({code7} with a recorded open arXiv preprint; {code8} with no open preprint recorded in the metadata). The summary below groups all {code9} non-Open-Access references by current publisher or journal owner (consolidating historical imprints such as Birkhäuser, Kluwer, Academic Press, North-Holland, and Pergamon under their current corporate owners).",
+   "hash": "610ea0664cc6f851",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "SIAM",
+   "hash": "1e654143a7a6a853",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis",
+   "hash": "881e90260204f9b4",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Société Mathématique de France (SMF)",
+   "hash": "b1ab291837840194",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Springer Nature",
+   "hash": "af431718b7db68cb",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Taylor & Francis",
+   "hash": "aeb43bbbc2ba6c20",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The complete per-reference index of these works, grouped by publisher or owner, is in <a0>the closed-access reference index</a0>.",
+   "hash": "2258136ed1ac2672",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -436,6 +2698,45 @@
     "zh": {
      "text": "当前与实验的比较见<a0>精度仪表盘</a0>。",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The Feynman Lectures on Physics, Monographs",
+   "hash": "b2239c05e54d2cc1",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -599,39 +2900,40 @@
    }
   },
   {
-   "msgid": "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line.",
-   "hash": "b6d563dfc940706f",
+   "msgctxt": "title",
+   "msgid": "Open source, open access, and closed-access references",
+   "hash": "05020223dbc8b5d2",
    "sources": [
-    "folio/meqou-foundations/authors-note/authors-note-status.md"
+    "folio/meqou-foundations/authors-note/authors-note.ts"
    ],
    "locales": {
     "ar": {
-     "text": "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -672,6 +2974,240 @@
     "zh": {
      "text": "工作现状、机器验证、计算技术栈与贡献",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Total non-Open-Access cited references",
+   "hash": "2174f39d7c724189",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society",
+   "hash": "a1f6828918ea8609",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line.",
+   "hash": "b6d563dfc940706f",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-status.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Wiley (incl. London Mathematical Society)",
+   "hash": "2a2fd6b9e1678d44",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Without Open Preprint",
+   "hash": "da7ad14487e60e5c",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "World Scientific",
+   "hash": "8484bc8ec801a0b7",
+   "sources": [
+    "folio/meqou-foundations/authors-note/authors-note-open-access.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }

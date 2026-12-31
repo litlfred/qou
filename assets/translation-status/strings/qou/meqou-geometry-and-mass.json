@@ -1,0 +1,96 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "meqou-geometry-and-mass",
+ "hashes": {
+  "ar": "0bbda1667f76553a",
+  "es": "00000f1fffa51bf0",
+  "fr": "787ee0b5c9a2c086",
+  "ru": "13f8569640d003ef",
+  "zh": "e91c0d1b2a0b5313"
+ },
+ "strings": [
+  {
+   "msgctxt": "abstract",
+   "msgid": "Volume 1: Geometry and Mass of *Models and Empirics of Quantum Observable Universes*. The five papers are read in order: 0 Foundations, 1 Geometry and Mass, 2 The Standard Model and Matter, 3 Empirics, and the Annexes.",
+   "hash": "1a525c64dc5c2d4b",
+   "sources": [
+    "folio/meqou-geometry-and-mass/meqou-geometry-and-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass",
+   "hash": "be31457bf795ebd4",
+   "sources": [
+    "folio/meqou-geometry-and-mass/meqou-geometry-and-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

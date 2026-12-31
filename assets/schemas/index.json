@@ -1029,6 +1029,15 @@
       "isTest": false
     },
     {
+      "module": "cat-harness-tools/schemas/kg/composite-publication-jsonld.ts",
+      "instance": "cat-harness-tools",
+      "name": "composite-publication-jsonld",
+      "graphNode": "none",
+      "reason": "JSON-LD projection functions over CompositePublicationSchema in constraints.ts",
+      "summary": "JSON-LD 1.1 projection of {@link CompositePublication} nodes onto formal",
+      "isTest": false
+    },
+    {
       "module": "cat-harness-tools/schemas/kg/concern-groups.ts",
       "instance": "cat-harness-tools",
       "name": "concern-groups",
@@ -1780,6 +1789,21 @@
       "name": "ingest-candidates",
       "graphNode": "schema",
       "summary": "`library/<slug>/candidates.json` — Stage B's proposals for an entry,",
+      "isTest": false
+    },
+    {
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.test.ts",
+      "instance": "cat-harness-tools",
+      "name": "ingestion-depth.test",
+      "graphNode": "undeclared",
+      "isTest": true
+    },
+    {
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.ts",
+      "instance": "cat-harness-tools",
+      "name": "ingestion-depth",
+      "graphNode": "schema",
+      "summary": "How DEEP an ingestion went — `light` or `deep` — for any kind of source.",
       "isTest": false
     },
     {
@@ -15488,6 +15512,508 @@
       "exported": true
     },
     {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationBibliographyModeSchema",
+      "name": "CompositePublicationBibliographyModeSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "unified",
+        "per-volume"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationFrontMatterSchema",
+      "name": "CompositePublicationFrontMatterSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "authorsNotePath",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "epigraph",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationKindSchema",
+      "name": "CompositePublicationKindSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationPartRefSchema",
+      "name": "CompositePublicationPartRefSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "dir",
+          "type": "z.string().regex(/^[a-z0-9][a-z0-9-]*$/, \"part dir must be a lowercase hyphen-separated paper directory slug\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "volumeNumber",
+          "type": "z.union([z.number().int().nonnegative(), z.string().min(1)]).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "union",
+          "links": {
+            "union": "https://zod.dev/api#unions"
+          }
+        },
+        {
+          "name": "partLabel",
+          "type": "z.string().trim().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "title",
+          "type": "z.string().trim().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "summary",
+          "type": "z.string().trim().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationRefSchema",
+      "name": "CompositePublicationRefSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "z.string().regex(/^[a-z0-9][a-z0-9-]*$/, \"composite publication id must be lowercase, hyphen-separated\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "manifest",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "title",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "CompositePublicationKindSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "CompositePublicationKindSchema"
+        },
+        {
+          "name": "description",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "tags",
+          "type": "z.array(z.string()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "url",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "pdfUrl",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationKindSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationRenderModeSchema",
+      "name": "CompositePublicationRenderModeSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "unified-latex",
+        "pdf-stitch"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "name": "CompositePublicationSchema",
+      "module": "cat-harness-tools/schemas/constraints.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "z.string().regex(/^[a-z0-9][a-z0-9-]*$/, \"composite publication id must be lowercase, hyphen-separated\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "CompositePublicationKindSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "title",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "subtitle",
+          "type": "z.string().trim().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "authors",
+          "type": "z.array(z.string().min(1)).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "affiliations",
+          "type": "z.array(z.string()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "emails",
+          "type": "z.array(z.string().email()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "urls",
+          "type": "z.array(z.string().url()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "date",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "abstract",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "description",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "tags",
+          "type": "z.array(z.string()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "citationKey",
+          "type": "z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:+-]*$/, \"invalid citationKey\").optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "frontMatter",
+          "type": "CompositePublicationFrontMatterSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "CompositePublicationFrontMatterSchema"
+        },
+        {
+          "name": "parts",
+          "type": "z.array(CompositePublicationPartRefSchema).min(1, \"composite publication must list at least one part\")",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "CompositePublicationPartRefSchema[]"
+        },
+        {
+          "name": "bibliographyMode",
+          "type": "CompositePublicationBibliographyModeSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "CompositePublicationBibliographyModeSchema"
+        },
+        {
+          "name": "renderMode",
+          "type": "CompositePublicationRenderModeSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "CompositePublicationRenderModeSchema"
+        },
+        {
+          "name": "macros",
+          "type": "z.record(z.string(), PaperMacroSchema).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        },
+        {
+          "name": "meta",
+          "type": "z.record(z.string(), z.unknown()).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationBibliographyModeSchema",
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationFrontMatterSchema",
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationKindSchema",
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationPartRefSchema",
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationRenderModeSchema",
+        "cat-harness-tools/schemas/constraints.ts#PaperMacroSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
       "id": "cat-harness-tools/schemas/constraints.ts#ComputationEngineSchema",
       "name": "ComputationEngineSchema",
       "module": "cat-harness-tools/schemas/constraints.ts",
@@ -16338,6 +16864,14 @@
           "utype": "PaperRefSchema[]"
         },
         {
+          "name": "compilations",
+          "type": "z.array(CompositePublicationRefSchema).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "CompositePublicationRefSchema[]"
+        },
+        {
           "name": "meta",
           "type": "z.record(z.string(), z.unknown()).optional()",
           "optional": true,
@@ -16352,6 +16886,7 @@
       "extendsNames": [],
       "values": [],
       "refs": [
+        "cat-harness-tools/schemas/constraints.ts#CompositePublicationRefSchema",
         "cat-harness-tools/schemas/constraints.ts#PaperRefSchema"
       ],
       "unresolved": [],
@@ -16561,6 +17096,17 @@
           "array": true,
           "card": "0..*",
           "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "url",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -17112,7 +17658,7 @@
       "fields": [
         {
           "name": "ref",
-          "type": "z.string().startsWith(\"sim:\", { message: \"Simulator ref must start with 'sim:'\" })",
+          "type": "z.string().regex(/^(?:[a-z0-9][a-z0-9-]*:)?sim:/, { message: \"Simulator ref must start with 'sim:' (or '<doc>:sim:')\" })",
           "optional": false,
           "array": false,
           "card": "1..1",
@@ -38591,6 +39137,40 @@
       "exported": true
     },
     {
+      "id": "cat-harness-tools/schemas/kg/composite-publication-jsonld.ts#CompositePublicationJsonLdOptions",
+      "name": "CompositePublicationJsonLdOptions",
+      "module": "cat-harness-tools/schemas/kg/composite-publication-jsonld.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "base",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Override `@base` in the emitted `@context` (defaults to `FOLIO_BASE`)."
+        },
+        {
+          "name": "partTitles",
+          "type": "ReadonlyMap<string, string>",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Optional map of `part.dir -> paper.title` resolved from member paper manifests."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
       "id": "cat-harness-tools/schemas/kg/concern-groups.ts#ConcernGroupCodeSchema",
       "name": "ConcernGroupCodeSchema",
       "module": "cat-harness-tools/schemas/kg/concern-groups.ts",
@@ -42119,6 +42699,17 @@
           "array": true,
           "card": "0..*",
           "utype": "PackageScriptName[]"
+        },
+        {
+          "name": "besideRender",
+          "type": "z.array(z.union([PackageScriptName, z.array(PackageScriptName).min(1)])).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "union[]",
+          "links": {
+            "union": "https://zod.dev/api#unions"
+          }
         },
         {
           "name": "rootIndex",
@@ -57319,6 +57910,150 @@
       "exported": true
     },
     {
+      "id": "cat-harness-tools/schemas/library/ingestion-depth.ts#ContentMode",
+      "name": "ContentMode",
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/ingestion-depth.ts#EntryContentFacts",
+      "name": "EntryContentFacts",
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.ts",
+      "kind": "interface",
+      "doc": "What an entry's folder holds, as far as its depth depends on it.",
+      "fields": [
+        {
+          "name": "recorded",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          },
+          "doc": "Whether any ingest record exists: a rung's input, or a container's index."
+        },
+        {
+          "name": "sections",
+          "type": "number",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Section text files (`sections/*.md`)."
+        },
+        {
+          "name": "statements",
+          "type": "number",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Results indexed in `candidates.json`: on its own, an address into a source whose text is not held."
+        },
+        {
+          "name": "transcripts",
+          "type": "number",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Transcripts of a recording."
+        },
+        {
+          "name": "values",
+          "type": "boolean",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "boolean": "https://zod.dev/api#booleans"
+          },
+          "doc": "Whether addressable values are stored (`values.json`)."
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Columns named by the tabular record; the cells stay in the source file."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/ingestion-depth.ts#IngestionDepth",
+      "name": "IngestionDepth",
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/ingestion-depth.ts#IngestionDepthReport",
+      "name": "IngestionDepthReport",
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/ingestion-depth.ts#IngestionDepthReportSchema",
+      "name": "IngestionDepthReportSchema",
+      "module": "cat-harness-tools/schemas/library/ingestion-depth.ts",
+      "kind": "zod-union",
+      "doc": "`mode` is present exactly when the depth is `deep`. `undetermined` is an",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "depth",
+        "undetermined",
+        "light",
+        "deep"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
       "id": "cat-harness-tools/schemas/library/intake.ts#DateTime",
       "name": "DateTime",
       "module": "cat-harness-tools/schemas/library/intake.ts",
@@ -62070,7 +62805,7 @@
         },
         {
           "name": "format",
-          "type": "z.enum([\"xlsx\", \"ods\", \"csv\", \"fixed-width\", \"sqlite\"])",
+          "type": "z.enum([\"xlsx\", \"ods\", \"csv\", \"fixed-width\", \"sqlite\", \"json-extract\"])",
           "optional": false,
           "array": false,
           "card": "1..1",
@@ -96760,6 +97495,499 @@
       "exported": true
     },
     {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "name": "CompositePublication",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "interface",
+      "doc": "A formal composite publication over two or more standalone {@link Paper}s",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Publication identifier / slug (lowercase hyphen-separated, e.g. \"complete-treatise\")."
+        },
+        {
+          "name": "kind",
+          "type": "CompositePublicationKind",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "doc": "Formal bibliographic publication kind."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Display title of the collected publication."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional subtitle printed beneath the main title on the cover page."
+        },
+        {
+          "name": "authors",
+          "type": "string[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Ordered authors or editors of the composite publication."
+        },
+        {
+          "name": "affiliations",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "emails",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "urls",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "abstract",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Master abstract for the complete work (plain text / LaTeX / Markdown links)."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Short landing-page summary."
+        },
+        {
+          "name": "tags",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "citationKey",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional bibliography citation key (`references/<citationKey>`)."
+        },
+        {
+          "name": "frontMatter",
+          "type": "CompositePublicationFrontMatter",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Optional front-matter configuration for Page 1."
+        },
+        {
+          "name": "parts",
+          "type": "CompositePublicationPartRef[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "doc": "Ordered member papers included in this composite publication."
+        },
+        {
+          "name": "bibliographyMode",
+          "type": "CompositePublicationBibliographyMode",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Bibliography layout: one unified bibliography (default) or per-volume."
+        },
+        {
+          "name": "renderMode",
+          "type": "CompositePublicationRenderMode",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "PDF assembly strategy: unified LaTeX compile (default) or `pdfpages` stitch."
+        },
+        {
+          "name": "macros",
+          "type": "Record<string, PaperMacro>",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Custom LaTeX macros overriding or supplementing member-paper macros."
+        },
+        {
+          "name": "meta",
+          "type": "Record<string, unknown>",
+          "optional": true,
+          "array": false,
+          "card": "0..1"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/types.ts#CompositePublicationBibliographyMode",
+        "cat-harness-tools/schemas/types.ts#CompositePublicationFrontMatter",
+        "cat-harness-tools/schemas/types.ts#CompositePublicationKind",
+        "cat-harness-tools/schemas/types.ts#CompositePublicationPartRef",
+        "cat-harness-tools/schemas/types.ts#CompositePublicationRenderMode",
+        "cat-harness-tools/schemas/types.ts#PaperMacro"
+      ],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublicationBibliographyMode",
+      "name": "CompositePublicationBibliographyMode",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "type-alias",
+      "doc": "How bibliography sections are emitted across a composite publication.",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "unified",
+        "per-volume"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublicationFrontMatter",
+      "name": "CompositePublicationFrontMatter",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "interface",
+      "doc": "Optional front-matter configuration for a composite publication's cover.",
+      "fields": [
+        {
+          "name": "authorsNotePath",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Path (relative to the folio directory) to an authors' note / declaration `.md` file."
+        },
+        {
+          "name": "epigraph",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional epigraph or edition note rendered on the title page."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublicationKind",
+      "name": "CompositePublicationKind",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "type-alias",
+      "doc": "Supported formal bibliographic publication kinds for a {@link CompositePublication}.",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "multi-volume-book",
+        "edited-book",
+        "proceedings",
+        "anthology"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublicationPartRef",
+      "name": "CompositePublicationPartRef",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "interface",
+      "doc": "Ordered member reference inside a {@link CompositePublication}.",
+      "fields": [
+        {
+          "name": "dir",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Directory name of the member paper under folio/ (e.g. \"vol-foundations\")."
+        },
+        {
+          "name": "volumeNumber",
+          "type": "number | string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers",
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional volume numeral or index (e.g. 0, 1, \"I\")."
+        },
+        {
+          "name": "partLabel",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional explicit Part / Volume label prefix (e.g. \"Volume 0\", \"Volume I\", \"Annexes\")."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional display title override for this part (defaults to the member paper's title)."
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional short summary for this part on landing pages or divider pages."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublicationRef",
+      "name": "CompositePublicationRef",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "interface",
+      "doc": "Reference to a {@link CompositePublication} declared in `folio/folio.ts`.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Publication identifier (matches `CompositePublication.id`)."
+        },
+        {
+          "name": "manifest",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Path to the composite publication `.ts` manifest relative to `folio/`."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional display title override on the folio landing page."
+        },
+        {
+          "name": "kind",
+          "type": "CompositePublicationKind",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Optional publication kind hint on the folio landing page."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Optional description shown on the folio landing page."
+        },
+        {
+          "name": "tags",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "audience",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Viewer or landing page URL for the composite publication."
+        },
+        {
+          "name": "pdfUrl",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Published all-volumes PDF URL."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/types.ts#CompositePublicationKind"
+      ],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/types.ts#CompositePublicationRenderMode",
+      "name": "CompositePublicationRenderMode",
+      "module": "cat-harness-tools/schemas/types.ts",
+      "kind": "type-alias",
+      "doc": "How a composite publication is assembled into a single PDF.",
+      "fields": [],
+      "extendsNames": [],
+      "values": [
+        "unified-latex",
+        "pdf-stitch"
+      ],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
       "id": "cat-harness-tools/schemas/types.ts#Computation",
       "name": "Computation",
       "module": "cat-harness-tools/schemas/types.ts",
@@ -97658,6 +98886,14 @@
           "doc": "Papers in the folio, ordered by display preference."
         },
         {
+          "name": "compilations",
+          "type": "CompositePublicationRef[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "doc": "Optional formal composite publications (multi-volume books, proceedings, anthologies) assembled from papers in this folio."
+        },
+        {
           "name": "meta",
           "type": "Record<string, unknown>",
           "optional": true,
@@ -97668,6 +98904,7 @@
       "extendsNames": [],
       "values": [],
       "refs": [
+        "cat-harness-tools/schemas/types.ts#CompositePublicationRef",
         "cat-harness-tools/schemas/types.ts#PaperRef"
       ],
       "unresolved": [],
@@ -98386,6 +99623,14 @@
           "array": false,
           "card": "0..1",
           "doc": "Document-wide set of `term:<slug>` labels that some block refers to"
+        },
+        {
+          "name": "includedPapers",
+          "type": "ReadonlySet<string>",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Set of member paper directory slugs included in the same unified"
         }
       ],
       "extendsNames": [],
@@ -150922,6 +152167,62 @@
       "array": true
     },
     {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationRefSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationKindSchema",
+      "via": "kind",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationBibliographyModeSchema",
+      "via": "bibliographyMode",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationFrontMatterSchema",
+      "via": "frontMatter",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationKindSchema",
+      "via": "kind",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationPartRefSchema",
+      "via": "parts",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationRenderModeSchema",
+      "via": "renderMode",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#CompositePublicationSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#PaperMacroSchema",
+      "via": "macros",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
       "from": "cat-harness-tools/schemas/constraints.ts#ComputationSchema",
       "to": "cat-harness-tools/schemas/constraints.ts#ComputationEngineSchema",
       "via": "engine",
@@ -151032,6 +152333,14 @@
       "kind": "field",
       "optional": true,
       "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/constraints.ts#FolioSchema",
+      "to": "cat-harness-tools/schemas/constraints.ts#CompositePublicationRefSchema",
+      "via": "compilations",
+      "kind": "field",
+      "optional": true,
+      "array": true
     },
     {
       "from": "cat-harness-tools/schemas/constraints.ts#FolioSchema",
@@ -154136,6 +155445,14 @@
       "kind": "field",
       "optional": true,
       "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/kg/harness-config.ts#HarnessSiteBuildSchema",
+      "to": "cat-harness-tools/schemas/kg/harness-config.ts#PackageScriptName",
+      "via": "besideRender",
+      "kind": "field",
+      "optional": true,
+      "array": true
     },
     {
       "from": "cat-harness-tools/schemas/kg/harness-config.ts#HarnessSiteBuildSchema",
@@ -162386,6 +163703,62 @@
       "array": true
     },
     {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationBibliographyMode",
+      "via": "bibliographyMode",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationFrontMatter",
+      "via": "frontMatter",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationKind",
+      "via": "kind",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationPartRef",
+      "via": "parts",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationRenderMode",
+      "via": "renderMode",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublication",
+      "to": "cat-harness-tools/schemas/types.ts#PaperMacro",
+      "via": "macros",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#CompositePublicationRef",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationKind",
+      "via": "kind",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
       "from": "cat-harness-tools/schemas/types.ts#Computation",
       "to": "cat-harness-tools/schemas/types.ts#ComputationEngine",
       "via": "engine",
@@ -162496,6 +163869,14 @@
       "kind": "extends",
       "optional": false,
       "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/types.ts#Folio",
+      "to": "cat-harness-tools/schemas/types.ts#CompositePublicationRef",
+      "via": "compilations",
+      "kind": "field",
+      "optional": true,
+      "array": true
     },
     {
       "from": "cat-harness-tools/schemas/types.ts#Folio",

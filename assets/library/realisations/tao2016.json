@@ -1,0 +1,53 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "tao2016",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "tao2016#theorem:1.5",
+   "kind": "theorem",
+   "number": "1.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.TaoAveragedNSBarrierBridge.dyadic_energy_conservation",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/TaoAveragedNSBarrierBridge.lean",
+      "line": 164
+     },
+     "package": "qou",
+     "module": "QOU.FluidDynamics.TaoAveragedNSBarrierBridge",
+     "href": "en/lean/qou/#/m/QOU.FluidDynamics.TaoAveragedNSBarrierBridge/QOU.FluidDynamics.TaoAveragedNSBarrierBridge.dyadic_energy_conservation",
+     "description": {
+      "layer": "L2",
+      "text": "**Exact Telescoping Energy Conservation for the Dyadic Shell Cascade (`[CommRing R]`):**\nFor every cutoff `N : ℕ`, every coupling sequence `lam : ℕ → R`, and every shell state\n`u : ℕ → R`, the nonlinear bilinear drift cancels identically in the global energy inner\nproduct: `∑_{n=0}^N u_n B_n(λ, u) = 0`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.TaoAveragedNSBarrierBridge.tao_averaged_ns_barrier_independence",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/FluidDynamics/TaoAveragedNSBarrierBridge.lean",
+      "line": 367
+     },
+     "package": "qou",
+     "module": "QOU.FluidDynamics.TaoAveragedNSBarrierBridge",
+     "href": "en/lean/qou/#/m/QOU.FluidDynamics.TaoAveragedNSBarrierBridge/QOU.FluidDynamics.TaoAveragedNSBarrierBridge.tao_averaged_ns_barrier_independence",
+     "description": {
+      "layer": "L2",
+      "text": "**Tao (2016) Averaged Navier–Stokes Barrier Independence Theorem (`[CommRing R]`):**\nLet `Φ` be any invariant of an `EnergyScalingAdmissibleBilinear R N` operator that factors\nthrough the shared energy-dissipation rate, the shared cubic scaling exponent `3`, and a\ncategorical/topological obstruction class `e_cat` (such as `NS(A) = e(ξ) = 0`). Then:\n1. `Φ` takes **strictly identical values** on the globally regular Stokes operator\n   `stokesZeroBilinear R N` and the nonlinear forward-cascade operator `taoDyadicBilinear R N`;\n2. Yet for any `N ≥ 1` in any nontrivial ring (`(1 : R) ≠ 0`), `taoDyadicBilinear R N` and\n   `stokesZeroBilinear R N` are **distinct operators** (`op (fun _ => 1) (fun _ => 1) 1 = 1 ≠ 0`\n   at `N = 1`).\nHence no proof resting solely on energy cancellation, Leray–Hopf dissipation, scaling\nsymmetry, and categorical Euler-class vanishing can distinguish globally regular flows from\nTao's finite-time blowup averaged-NS cascade."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ]
+}

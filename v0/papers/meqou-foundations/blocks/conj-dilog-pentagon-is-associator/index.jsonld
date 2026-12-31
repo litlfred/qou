@@ -29,6 +29,7 @@
     "monoidal",
     "conditional"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.DilogPentagonIsAssociatorClass",
   "text": "dilog-pentagon-is-associator.md",
   "provenance": "authored"
 }

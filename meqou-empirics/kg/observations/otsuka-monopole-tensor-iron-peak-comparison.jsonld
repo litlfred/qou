@@ -12,7 +12,7 @@
   ],
   "label": "rem:otsuka-monopole-tensor-iron-peak-comparison",
   "kind": "remark",
-  "title": "Zero-parameter $85$-dps $A = 17\\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron scorecard ($327$ nuclides, ${}^{16}\\mathrm{O} / {}^{40}\\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\\mathrm{Fe}$ closure)",
+  "title": "Zero-parameter $85$-dps $A = 17\\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron comparison ($327$ nuclides, ${}^{16}\\mathrm{O} / {}^{40}\\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\\mathrm{Fe}$ closure)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-otsuka-monopole-tensor-iron-peak",
     "papers/meqou-standard-model/blocks/prop-jucys-murphy-four-row-wigner-cusp"

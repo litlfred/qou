@@ -23,6 +23,15 @@
   "label": "prose:sm-fc-forces",
   "kind": "prose",
   "title": "Carriers",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-gluon",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/def-w-boson",
+    "papers/meqou-standard-model/blocks/def-z-boson",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-force"
+  ],
   "cites": [
     "references/tong-sm-lectures",
     "references/klute2020-mit-8701"
@@ -63,9 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prose:sm-fc-forces">en/meqou-standard-model/#prose:sm-fc-forces</a>.</p>
 <section class="fa-node-text">
 <p><strong>Carriers.</strong></p>
-<p><strong>One strand around another.</strong> In particle physics a force is carried by a particle. Two electrons repel because they exchange photons; quarks attract because they exchange gluons; a neutron turns into a proton because a down quark emits a <code class="language-math math-inline">W</code> boson. All three pictures have one shape. A strand <code class="language-math math-inline">Y</code> and its mirror partner <code class="language-math math-inline">Y^*</code> form a pair, and the pair splits into two parts:</p>
+<p><strong>One strand around another.</strong> In particle physics a force is carried by a particle. Two electrons repel because they exchange <a href="../../../../../en/meqou-standard-model/#def:photon">photons</a>; quarks attract because they exchange <a href="../../../../../en/meqou-standard-model/#def:gluon">gluons</a>; a neutron turns into a proton because a down quark emits a <a href="../../../../../en/meqou-standard-model/#def:w-boson"><code class="language-math math-inline">W</code> boson</a>. All three pictures have one shape. A strand <code class="language-math math-inline">Y</code> and its mirror partner <code class="language-math math-inline">Y^*</code> form a pair, and the pair splits into two parts:</p>
 <pre><code class="language-math math-display">  Y^* \otimes Y \;=\; \emptystrand \oplus G .</code></pre>
-<p>The part <code class="language-math math-inline">\emptystrand</code> is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, <code class="language-math math-inline">G</code>, is the <em>carrier</em>: a strand can absorb it and come out in a different state. When the strand has <code class="language-math math-inline">k</code> states, the pair has <code class="language-math math-inline">k^2</code> and the carrier has <code class="language-math math-inline">k^2 - 1</code>. For the strands used here the number of states equals the degree.</p>
+<p>The part <code class="language-math math-inline">\emptystrand</code> is the vacuum. It can only multiply a state by a number, and by a phase when there is no <a href="../../../../../en/meqou-foundations/index.html#def:strand-force">force</a>. The rest, <code class="language-math math-inline">G</code>, is the <em>carrier</em>: a strand can absorb it and come out in a different state. When the strand has <code class="language-math math-inline">k</code> states, the pair has <code class="language-math math-inline">k^2</code> and the carrier has <code class="language-math math-inline">k^2 - 1</code>. For the strands of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>, the number of states equals the <a href="../../../../../en/meqou-foundations/index.html#def:strand-degree">degree</a>.</p>
 <table>
 <thead>
 <tr>
@@ -96,7 +105,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p>The three weak states and the hypercharge phase are not yet the observed particles. The Higgs vacuum mixes them: out come the <code class="language-math math-inline">W^\pm</code> and the <code class="language-math math-inline">Z</code>, which are heavy, and the photon, which is massless (<a href="../../../../../en/meqou-standard-model/#chap:sm-weak-force">The Weak Force</a>). The range of these two forces is set by the mass of the carrier, roughly the inverse of that mass in natural units. So electromagnetism reaches arbitrarily far and the weak force only a very short way. The strong force is different: gluons are massless, and its range is short because colour is confined.</p>
+<p>The three weak states and the hypercharge phase are not yet the observed particles. The Higgs vacuum mixes them: out come the <a href="../../../../../en/meqou-standard-model/#def:w-boson"><code class="language-math math-inline">W^\pm</code></a> and the <a href="../../../../../en/meqou-standard-model/#def:z-boson"><code class="language-math math-inline">Z</code></a>, which are heavy, and the <a href="../../../../../en/meqou-standard-model/#def:photon">photon</a>, which is massless (<a href="../../../../../en/meqou-standard-model/#chap:sm-weak-force">The Weak Force</a>). The range of these two forces is set by the mass of the carrier, roughly the inverse of that mass in natural units. So electromagnetism reaches arbitrarily far and the weak force only a very short way. The strong force is different: gluons are massless, and its range is short because colour is confined.</p>
 <p><em>Further reading:</em> <span class="cite" data-keys="klute2020-mit-8701">[<a href="../../../../../en/folio-assistant-core/bibliography/references/klute2020-mit-8701/">Klute 2020</a>, Ch. 1]</span> (<a href="https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/">Chapter 1: Fermions, Bosons, and Fields</a>); <span class="cite" data-keys="tong-sm-lectures">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tong-sm-lectures/">Tong</a>, Ch. 1]</span> (<a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf">chapter PDF</a>).</p>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -107,6 +116,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prose:sm-fc-forces</dd>
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Carriers</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-gluon</li><li>papers/meqou-standard-model/blocks/def-photon</li><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/def-w-boson</li><li>papers/meqou-standard-model/blocks/def-z-boson</li><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-foundations/blocks/def-strand-force</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/tong-sm-lectures</li><li>references/klute2020-mit-8701</li></ul></dd>
 <dt>text</dt><dd>sm-fc-forces.md</dd>
 <dt>provenance</dt><dd>authored</dd>

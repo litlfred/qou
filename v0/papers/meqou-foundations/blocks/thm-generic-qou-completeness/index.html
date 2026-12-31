@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:generic-qou-completeness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:generic-qou-completeness",
+  "kind": "theorem",
+  "title": "Generic-QOU structural completeness and operator exhaustion",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/sec-vacuum-forces",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/sec-braiding-markov-vertex-operator",
+    "papers/meqou-foundations/blocks/prop-quantum-observable-universe-exists",
+    "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-generic-qou-completeness"
+  ],
+  "tags": [
+    "completeness",
+    "generic-qou",
+    "anomaly-exhaustion",
+    "hecke-plancherel",
+    "molien-series",
+    "hochschild-cohomology",
+    "spectral-action",
+    "nuclear-pullback"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge.qou_spectral_action_master_capstone",
+  "text": "generic-qou-completeness-theorem.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/thm-generic-qou-completeness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:generic-qou-completeness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/thm-generic-qou-completeness</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#thm:generic-qou-completeness">en/meqou-foundations/#thm:generic-qou-completeness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 5.144</span> <strong>Generic-QOU structural completeness and operator exhaustion.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring (strictly ordered whenever inequalities or real <code class="language-math math-inline">q > 1</code> are stated), and consider a generic quantum observable universe with spatial-lattice dimension <code class="language-math math-inline">d \ge 2</code> (spacetime dimension <code class="language-math math-inline">D = d + 1</code>), colour rank <code class="language-math math-inline">r_V \ge 2</code>, weak rank <code class="language-math math-inline">r_W = 2</code>, generation count <code class="language-math math-inline">N_g \ge 1</code>, scalar-doublet count <code class="language-math math-inline">N_H \ge 1</code>, and real deformation parameter <code class="language-math math-inline">q > 1</code> (<code class="language-math math-inline">x = q + q^{-1} > 2</code>). Then the algebraic, representation-theoretic, cohomological, spectral, and microscopic structures of the universe obey the following six exhaustion laws.</em></p>
+<ol>
+<li>
+<p><strong>Gauge and chiral-anomaly completeness (classical and exceptional Lie algebras).</strong> <em>Across all nine Cartan–Killing simple Lie families (<code class="language-math math-inline">A_n, B_n, C_n, D_n</code> and <code class="language-math math-inline">G_2, F_4, E_6, E_7, E_8</code>), the Weyl inversion <code class="language-math math-inline">-1 \in W</code> annihilates every odd weight power sum and forces every representation of <code class="language-math math-inline">B_n, C_n, D_{2k}, G_2, F_4, E_7, E_8</code> to be self-conjugate (vector-like). Complex chiral representations exist only in <code class="language-math math-inline">A_{n \ge 4}</code>, <code class="language-math math-inline">D_{2k+1}</code> (<code class="language-math math-inline">k \ge 2</code>), and <code class="language-math math-inline">E_6</code>; every simple chiral group satisfies <code class="language-math math-inline">\dim G \ge 24</code>, and every simple grand unified embedding introduces at least <code class="language-math math-inline">12</code> extra leptoquark gauge bosons (<code class="language-math math-inline">\dim G - 12 \ge 12</code>) together with coloured scalar triplets. For the product gauge structure <code class="language-math math-inline">\mathrm{SU}(r_V) \times \mathrm{SU}(2) \times \mathrm{U}(1)_Y</code> with chiral fields <code class="language-math math-inline">(Q, u^c, d^c, L, e^c)</code>, the linear anomaly equations fix <code class="language-math math-inline">y_d = -2 y_Q - y_u</code>, <code class="language-math math-inline">y_L = -r_V y_Q</code>, and <code class="language-math math-inline">y_e = 2 r_V y_Q</code>, and the cubic hypercharge trace factors identically over <code class="language-math math-inline">R</code> as</em></p>
+<pre><code class="language-math math-display">  -6\, r_V\, y_Q \bigl(y_u + (r_V + 1) y_Q\bigr)\bigl(y_u - (r_V - 1) y_Q\bigr) = 0.</code></pre>
+<p><em>Hence every non-trivial chiral solution is uniquely locked (up to <code class="language-math math-inline">u^c \leftrightarrow d^c</code>) to <code class="language-math math-inline">Q_u = (r_V + 1)/(2 r_V)</code> and <code class="language-math math-inline">Q_d = -(r_V - 1)/(2 r_V)</code>; Witten <code class="language-math math-inline">\mathrm{SU}(2)</code> anomaly cancellation and integer-charge baryons both force <code class="language-math math-inline">r_V</code> to be odd; adding <code class="language-math math-inline">\nu^c</code> uniquely locks <code class="language-math math-inline">y_\nu = 0</code> and a unique anomaly-free <code class="language-math math-inline">\mathrm{U}(1)_{(B-L)_{r_V}}</code>; and the fifth-power anomaly sum <code class="language-math math-inline">C_5(r_V) = 20 r_V^3(r_V - 1)(r_V + 1) > 0</code> selects <code class="language-math math-inline">D = 4</code>.</em></p>
+</li>
+<li>
+<p><strong>Hecke-algebra <code class="language-math math-inline">H_n(q)</code> Burnside and Plancherel state-space completeness.</strong> <em>For every real <code class="language-math math-inline">q > 1</code>, every symmetric quantum integer <code class="language-math math-inline">[k]_q</code> (<code class="language-math math-inline">k \ge 1</code>) and quantum factorial <code class="language-math math-inline">[n]_q!</code> is strictly positive with <code class="language-math math-inline">[n]_q! > n!</code> for <code class="language-math math-inline">n \ge 2</code>, so no root-of-unity tilting collapse occurs at any strand level <code class="language-math math-inline">n \ge 1</code> (in contrast to roots of unity such as <code class="language-math math-inline">q = i</code> or <code class="language-math math-inline">q = e^{i\pi/3}</code>, where <code class="language-math math-inline">[2]_q = 0</code> or <code class="language-math math-inline">[3]_q = 0</code>). Across <code class="language-math math-inline">n = 2, 3, 4, 5</code>, the <code class="language-math math-inline">17</code> irreducible partitions (<code class="language-math math-inline">2 + 3 + 5 + 7 = 17</code>, including <code class="language-math math-inline">9</code> mixed-symmetry sectors) exhaust both the Burnside identities <code class="language-math math-inline">\sum_{\lambda \vdash n} (f^\lambda)^2 = n!</code> (<code class="language-math math-inline">2, 6, 24, 120</code>) and the exact cleared <code class="language-math math-inline">q</code>-Schur / Ocneanu–Markov Plancherel identity</em></p>
+<pre><code class="language-math math-display">  [n]_q! \sum_{\lambda \vdash n} f^\lambda \dim_q S_\lambda(r) \;=\; [n]_q!\,[r]_q^n</code></pre>
+<p><em>for every natural strand rank <code class="language-math math-inline">r \in \mathbb{N}</code>. Exterior powers vanish identically above rank (<code class="language-math math-inline">\Lambda^k = 0 \iff r &#x3C; k</code>), leaving a unique <code class="language-math math-inline">r</code>-strand antisymmetric singlet <code class="language-math math-inline">\dim_q \Lambda^r = 1</code> and accounting for <code class="language-math math-inline">100\%</code> of the tensor-power state space <code class="language-math math-inline">V^{\otimes n}</code>.</em></p>
+</li>
+<li>
+<p><strong>Molien–Chevalley operator exhaustion on <code class="language-math math-inline">A_d^*</code> and Higgs/flavor quotient completeness.</strong> <em>For every lattice dimension <code class="language-math math-inline">d \ge 2</code>, the <code class="language-math math-inline">S_{d+1}</code>-invariant polynomial ring on the dual root lattice <code class="language-math math-inline">A_d^*</code> has Molien–Chevalley denominator <code class="language-math math-inline">\prod_{k=2}^{d+1}(1 - t^k)</code>, forcing universal low-degree operator counts:</em></p>
+<ul>
+<li><em>degree <code class="language-math math-inline">1</code>: <code class="language-math math-inline">0</code> invariants (no linear tadpole or dipole in any <code class="language-math math-inline">d \ge 2</code>);</em></li>
+<li><em>degree <code class="language-math math-inline">2</code>: <code class="language-math math-inline">1</code> invariant (the unique isotropic quadratic kinetic invariant <code class="language-math math-inline">e_2</code>);</em></li>
+<li><em>degree <code class="language-math math-inline">3</code>: <code class="language-math math-inline">1</code> invariant (the cubic invariant <code class="language-math math-inline">e_3</code>, annihilated identically across every <code class="language-math math-inline">d \ge 2</code> by <code class="language-math math-inline">\mathbb{Z}_2</code> central lattice inversion <code class="language-math math-inline">x \mapsto -x</code>, which kills all odd invariants <code class="language-math math-inline">e_{2m+1}</code> while preserving even invariants <code class="language-math math-inline">e_{2m}</code> and exact noncommutative <code class="language-math math-inline">\mathrm{CPT}</code>);</em></li>
+<li><em>degree <code class="language-math math-inline">4</code>: <code class="language-math math-inline">1</code> invariant for <code class="language-math math-inline">d = 2</code> (<code class="language-math math-inline">e_2^2</code> alone), stabilizing for every <code class="language-math math-inline">d \ge 3</code> at exactly <code class="language-math math-inline">2</code> invariants (<code class="language-math math-inline">e_2^2</code> plus the quartic lattice anisotropy <code class="language-math math-inline">e_4</code>, which enters dispersion at <code class="language-math math-inline">O(E^2/M_{\mathrm{Pl}}^2)</code> once <code class="language-math math-inline">e_3</code> vanishes).</em></li>
+</ul>
+<p><em>On the scalar and flavor sector, a single weak doublet (<code class="language-math math-inline">N_H = 1</code>) gives scalar Hilbert series <code class="language-math math-inline">(1 - t^2)^{-1}</code> and exact tree-level Glashow–Weinberg–Paschos absence of flavor-changing neutral currents (<code class="language-math math-inline">v Y^{\mathrm{phys}}_{ij} = 0</code> for <code class="language-math math-inline">i \neq j</code>), whereas each extra doublet injects <code class="language-math math-inline">+4 N_g^2</code> real quark (<code class="language-math math-inline">+8 N_g^2</code> total Dirac) parameters and commutator-driven neutral currents <code class="language-math math-inline">(m_i - m_j)(Y_\perp)_{ij} = (v_1^2 + v_2^2)[Y_1, Y_2]_{ij}</code>. At <code class="language-math math-inline">N_H = 1</code>, independent flavor parameters exhaust to <code class="language-math math-inline">N_g^2 + 1</code> (quarks) and <code class="language-math math-inline">N_g^2 + 1</code> Dirac or <code class="language-math math-inline">N_g^2 + N_g</code> Majorana (leptons), with unique minimal Kobayashi–Maskawa CP violation <code class="language-math math-inline">N_{\mathrm{CP}} = \tfrac{1}{2}(N_g - 1)(N_g - 2) = 1 \iff N_g = 3</code>.</em></p>
+</li>
+<li>
+<p><strong>Equivariant Hochschild–Koszul cohomology collapse (<code class="language-math math-inline">k(2k - 1) \to 1</code> universal <code class="language-math math-inline">q</code>).</strong> <em>On a single quantum plane <code class="language-math math-inline">A_q = R\langle x, y \rangle / (xy - qyx)</code> at real <code class="language-math math-inline">q > 1</code>, the Koszul–Hochschild complex gives <code class="language-math math-inline">\dim HH^0 = 1</code> (no hidden central operators), <code class="language-math math-inline">\dim HH^1 = 2</code> (Euler torus), and <code class="language-math math-inline">\dim HH^2_{\mathrm{hom}} = 1</code> (a unique degree-preserving <code class="language-math math-inline">q</code>-deformation, integrable to all orders with zero <code class="language-math math-inline">HH^3</code> obstruction). For <code class="language-math math-inline">k</code> coupled sectors <code class="language-math math-inline">T_q^{2k}</code>, Künneth multiplication produces <code class="language-math math-inline">\dim HH^2(T_q^{2k}) = k(2k - 1)</code> deformations (<code class="language-math math-inline">1, 6, 15, 28, 45</code> for <code class="language-math math-inline">k = 1, \dots, 5</code>). Permutation equivariance under <code class="language-math math-inline">S_k</code> (<code class="language-math math-inline">k \ge 2</code>) collapses <code class="language-math math-inline">k(2k - 1) \to 2</code> (<code class="language-math math-inline">q_{\mathrm{diag}}, q_{\mathrm{cross}}</code>), and hyperoctahedral plane inversion <code class="language-math math-inline">B_k = \mathbb{Z}_2^k \rtimes S_k</code> (equivalently cross-sector commutativity) forces <code class="language-math math-inline">q_{\mathrm{cross}} = 1</code>, collapsing all <code class="language-math math-inline">k(2k - 1)</code> deformations (<code class="language-math math-inline">45</code> at <code class="language-math math-inline">k = 5</code>) to one universal parameter <code class="language-math math-inline">q</code>. Breaking <code class="language-math math-inline">S_k \to S_{r_1} \times S_{r_2}</code> leaves exactly two diagonal parameters <code class="language-math math-inline">(q_1, q_2)</code>, locked to <code class="language-math math-inline">q_1 = q_2</code> by a single inter-block transposition.</em></p>
+</li>
+<li>
+<p><strong>Spectral-action heat-kernel exhaustion and discrete reflection positivity.</strong> <em>Expanding the finite spectral triple <code class="language-math math-inline">(\mathcal{A}_{\mathrm{QOU}}, \mathcal{H}_F, D_F)</code> in <code class="language-math math-inline">D = d + 1</code> dimensions yields Seeley–DeWitt terms <code class="language-math math-inline">\Lambda^{D - 2k} a_{2k}</code>: a logarithmic <code class="language-math math-inline">\Lambda^0</code> conformal anomaly exists if and only if <code class="language-math math-inline">D</code> is even, and simultaneous marginality of the Yang–Mills and Higgs-quartic coefficient <code class="language-math math-inline">a_4</code> (<code class="language-math math-inline">\Lambda^{D-4} = \Lambda^0</code>) together with vanishing of the Dirac <code class="language-math math-inline">R^2</code> scalaron coefficient <code class="language-math math-inline">\propto 3(D - 4)/(D - 1)</code> holds uniquely at <code class="language-math math-inline">D = 4</code>. At <code class="language-math math-inline">D = 4</code> for arbitrary <code class="language-math math-inline">(r_V, N_g, N_H)</code>, the trace moments give <code class="language-math math-inline">a_0 = 32(r_V + 1)N_g</code>, Einstein–Hilbert and scalar-mass terms in <code class="language-math math-inline">a_2</code> with universal conformal curvature–scalar coupling <code class="language-math math-inline">\xi_c(D) = \frac{D-2}{4(D-1)}</code> (<code class="language-math math-inline">\xi = \tfrac{1}{6}</code> at <code class="language-math math-inline">D = 4</code>), hypercharge normalization <code class="language-math math-inline">k_Y(r_V) = (r_V + 2)/r_V</code>, <code class="language-math math-inline">\sin^2\theta_W(r_V) = r_V/(2(r_V + 1))</code>, and exact color–weak gauge unification</em></p>
+<pre><code class="language-math math-display">  g_{\mathrm{col}}^2 = g_2^2 \;\Longleftrightarrow\; r_V = 3.</code></pre>
+<p><em>Any discrete positive self-adjoint QOU transfer operator <code class="language-math math-inline">T = \sum_i w_i P_i</code> (<code class="language-math math-inline">w_i \ge 0</code>) satisfies Osterwalder–Schrader reflection positivity with strictly non-negative Källén–Lehmann weights, ruling out the negative-residue spin-<code class="language-math math-inline">2</code> ghost <code class="language-math math-inline">\frac{m_2^2}{p^2(p^2 + m_2^2)} = \frac{1}{p^2} - \frac{1}{p^2 + m_2^2}</code> introduced by truncating the continuum expansion at <code class="language-math math-inline">a_4</code> Weyl-squared gravity. By contrast, the two low-dimension symmetry-allowed operators—the quartic vacuum-energy term <code class="language-math math-inline">f_4 \Lambda^4 a_0</code> (for which on-shell supertrace cancellation <code class="language-math math-inline">\mathrm{Str}(1) = 0</code> faces an exact mod-<code class="language-math math-inline">4</code> obstruction once graviton helicities are included) and the quadratic scalar mass term <code class="language-math math-inline">-2 f_2 \Lambda^2 a_Y |H|^2</code> (for which the electroweak-scale Veltman sum rule <code class="language-math math-inline">\Delta_{\mathrm{Veltman}}(r_V) = 3 M_H^2 + 6 M_W^2 + 3 M_Z^2 - 4 r_V m_t^2 &#x3C; 0</code> is negative)—are capped at the finite lattice scale but are not set to zero by symmetry or reflection positivity.</em></p>
+</li>
+<li>
+<p><strong>Single-Hamiltonian microscopic nuclear pullback (<code class="language-math math-inline">13/13</code> terms).</strong> <em>From a single microscopic QOU Hamiltonian <code class="language-math math-inline">H_{\mathrm{QOU}} = \sum p_i^2/(2 m_N(q_0)) + \sum_{i&#x3C;j} V_{\mathrm{Yuk}}^{\mathrm{QOU}}(r_{ij}) + \sum_{i&#x3C;j\in p} \alpha(0)\hbar c / r_{ij}</code>, the Wigner–Kirkwood / Extended Thomas–Fermi <code class="language-math math-inline">\hbar</code>-expansion (<code class="language-math math-inline">\hbar^0, \hbar^2</code>) systematically generates all <code class="language-math math-inline">13</code> terms of the smooth nuclear binding functional—bulk kinetic and symmetry ratios (<code class="language-math math-inline">3 S_2 = E_F</code>, <code class="language-math math-inline">81 S_4 = E_F</code>, <code class="language-math math-inline">2187 S_6 = 7 E_F</code>), positive finite-range Yukawa surface tension (<code class="language-math math-inline">2 m^2 C_{\mathrm{surf}} = -J_0 > 0</code>), Gauss-law Coulomb softening <code class="language-math math-inline">\eta_C</code>, Kirzhnits <code class="language-math math-inline">\tfrac{1}{36}</code> gradient (<code class="language-math math-inline">\tau_{\mathrm{vW}} = 9 \tau_2</code>), Dirac–Slater exchange (<code class="language-math math-inline">256\pi^2 Z^2 E_{\mathrm{ex}}^3 = 1125 E_{\mathrm{dir}}^3</code>), and Thomas spin–orbit—while proving an exact second-difference smoothness obstruction separating ETF from beyond-ETF pairing and shell correlations.</em></p>
+</li>
+</ol>
+<p><strong>Reading the six items side by side.</strong> To a mathematician, items 1–6 form a closed chain of finite algebraic exhaustions: Lie representations, Hecke semisimplicity, invariant rings, Hochschild cohomology, heat-kernel traces with reflection positivity, and semiclassical <code class="language-math math-inline">\hbar</code>-expansion. To a physicist, they determine the complete spectrum of forces, multi-strand states, local operators, deformation parameters, gravitational/gauge/scalar action terms, and smooth nuclear binding terms—separating symmetry-forbidden and Planck-suppressed operators from the two symmetry-allowed low-dimension vacuum and scalar mass terms—before any Standard Model label is attached.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:generic-qou-completeness</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Generic-QOU structural completeness and operator exhaustion</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-observable-universe</li><li>papers/meqou-foundations/blocks/sec-vacuum-forces</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-foundations/blocks/sec-braiding-markov-vertex-operator</li><li>papers/meqou-foundations/blocks/prop-quantum-observable-universe-exists</li><li>papers/meqou-foundations/blocks/prop-positive-trace-real-parameter</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-generic-qou-completeness</dd>
+<dt>tags</dt><dd><ul><li>completeness</li><li>generic-qou</li><li>anomaly-exhaustion</li><li>hecke-plancherel</li><li>molien-series</li><li>hochschild-cohomology</li><li>spectral-action</li><li>nuclear-pullback</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge.qou_spectral_action_master_capstone</dd>
+<dt>text</dt><dd>generic-qou-completeness-theorem.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

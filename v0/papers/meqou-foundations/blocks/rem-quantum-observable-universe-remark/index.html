@@ -24,7 +24,11 @@
   "kind": "remark",
   "title": "Braiding, rigidity and the strength of the volume constraint",
   "uses": [
-    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
   "tags": [
@@ -67,10 +71,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/rem-quantum-observable-universe-remark</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#rem:quantum-observable-universe-remark">en/meqou-foundations/#rem:quantum-observable-universe-remark</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 5.285</span> <strong>Braiding, rigidity and the strength of the volume constraint.</strong> A <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-universe">quantum universe</a> is thus braided; a <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-observable-universe">quantum observable universe</a> is braided, and its objects with finitely generated projective fibre have duals.</p>
-<p><strong>On "non-degenerate epimorphism" in the volume constraint.</strong> The phrase "non-degenerate
-epimorphism" for <code class="language-math math-inline">\epsilon</code> admits two readings of unequal strength, and only the stronger one does the work the
-framework asks of axiom W2:</p>
+<p><span class="fa-block-kind">Remark 5.287</span> <strong>Braiding, rigidity and the strength of the volume constraint.</strong> A <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-universe">quantum universe</a> is a braided monoidal category equipped with a time operator and universal aether frame; a bare <a class="refterm" href="../../../../../en/meqou-foundations/#term-quantum-observable-universe">quantum observable universe</a> adjoins finite-fibre <a href="../../../../../en/meqou-foundations/#def:rigid-monoidal-category">duals</a> preserving antiparticle time (<strong>W0</strong>) and a faithful Haar integral (<strong>W1</strong>). Adjoining a <a href="../../../../../en/meqou-foundations/#def:fundamental-object">fundamental strand</a> <code class="language-math math-inline">V</code> of <a href="../../../../../en/meqou-foundations/#def:strand-degree">degree</a> two brings in the volume constraint <strong>W2</strong> (<code class="language-math math-inline">\epsilon \colon \Lambda^2 V \xrightarrow{\sim} \emptystrand</code>).</p>
+<p><strong>On "non-degenerate epimorphism" in the volume constraint.</strong> Calling <code class="language-math math-inline">\epsilon \colon \Lambda^2 V \to \emptystrand</code> a "non-degenerate epimorphism" admits two readings of unequal strength, and only the stronger one enforces the determinant constraint required by axiom <strong>W2</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -92,14 +94,7 @@ framework asks of axiom W2:</p>
 </tr>
 </tbody>
 </table>
-<p>Both rows follow from the exterior-power dimension <code class="language-math math-inline">\dim \Lambda^2 V = \binom{N}{2}</code>. The
-isomorphism is the intended reading: <code class="language-math math-inline">\det(g)</code> is the scalar by which <code class="language-math math-inline">g</code> acts
-on the <strong>top</strong> exterior power <code class="language-math math-inline">\Lambda^N V</code>, so a constraint imposed on
-<code class="language-math math-inline">\Lambda^2 V</code> is a determinant constraint exactly when <code class="language-math math-inline">2 = N</code>. Under the weak
-reading <code class="language-math math-inline">\epsilon</code> constrains only the second elementary symmetric function of
-the eigenvalues, and the step to <code class="language-math math-inline">\det(g_V) = 1</code>, which is the point of axiom W2, does not go through. Non-degeneracy is precisely what upgrades the
-epimorphism to an isomorphism, so the diagram's <code class="language-math math-inline">\twoheadrightarrow</code> remains
-correct, just no longer the strongest thing true of <code class="language-math math-inline">\epsilon</code>.</p>
+<p>Both rows follow from the exterior-square dimension <code class="language-math math-inline">\dim \Lambda^2 V = \binom{N}{2}</code>. The isomorphism is the intended reading: <code class="language-math math-inline">\det(g)</code> is the scalar by which <code class="language-math math-inline">g</code> acts on the <strong>top</strong> exterior power <code class="language-math math-inline">\Lambda^N V</code>, so a constraint imposed on <code class="language-math math-inline">\Lambda^2 V</code> is a determinant constraint precisely when <code class="language-math math-inline">N = 2</code>. Under the weaker reading, <code class="language-math math-inline">\epsilon</code> constrains only the second elementary symmetric function of the eigenvalues, and the deduction <code class="language-math math-inline">\det(g_V) = 1</code>—the role of axiom <strong>W2</strong>—does not go through. Non-degeneracy is precisely what upgrades the epimorphism to an isomorphism, so the arrow <code class="language-math math-inline">\twoheadrightarrow</code> remains valid, though no longer the sharpest statement true of <code class="language-math math-inline">\epsilon</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -110,7 +105,7 @@ correct, just no longer the strongest thing true of <code class="language-math m
 <dt>label</dt><dd>rem:quantum-observable-universe-remark</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Braiding, rigidity and the strength of the volume constraint</dd>
-<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-quantum-observable-universe</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-quantum-observable-universe</li><li>papers/meqou-foundations/blocks/def-quantum-universe</li><li>papers/meqou-foundations/blocks/def-rigid-monoidal-category</li><li>papers/meqou-foundations/blocks/def-fundamental-object</li><li>papers/meqou-foundations/blocks/def-strand-degree</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-foundations/blocks/def-quantum-observable-universe</dd>
 <dt>tags</dt><dd><ul><li>quantum</li><li>observable</li><li>category-theory</li></ul></dd>
 <dt>text</dt><dd>quantum-observable-universe-remark.md</dd>

@@ -1,0 +1,176 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-knot-stokes-data",
+ "hashes": {
+  "ar": "d2358bb06686365a",
+  "es": "eed56143e359dc8b",
+  "fr": "061c5d508ba6786a",
+  "ru": "399c33b05bb8b558",
+  "zh": "460e19f1aabad398"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum",
+   "hash": "07cef87bce8e3bf4",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حقل الأثر المضبوط للعقدة $5_2$، وقاعدة جمع السروج، وطيف الكيرالية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cuerpo de trazas exacto de $5_2$, regla de suma de silla y espectro de quiralidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Corps de traces exact du nœud $5_2$, règle de somme aux cols et spectre de chiralité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Точное поле следов узла $5_2$, седловое правило сумм и спектр киральности",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "精确 $5_2$ 迹域、鞍点求和规则与手征谱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $q$-Series Stokes Data of $4_1$ and $5_2$",
+   "hash": "189a2d09c3929845",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The tetrahedron index and the Stokes constants of $4_1$ and $5_2$",
+   "hash": "81cc08a2d87ca4e6",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Unimodular Stokes matrices, level-seven transport, and collision-height certificates",
+   "hash": "132c1ffa91430af6",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مصفوفات ستوكس أحادية المحدِّدة، والنقل من المستوى السابع، وشهادات ارتفاع التصادم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Matrices de Stokes unimodulares, transporte de nivel siete y certificados de altura de colisión",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Matrices de Stokes unimodulaires, transport de niveau sept et certificats de hauteur de collision",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Унимодулярные матрицы Стокса, перенос уровня семь и сертификаты высоты столкновений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "幺模 Stokes 矩阵、七阶输运与碰撞高度证书",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

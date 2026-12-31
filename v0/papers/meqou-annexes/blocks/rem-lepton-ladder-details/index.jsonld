@@ -17,7 +17,9 @@
     "papers/meqou-standard-model/blocks/def-charged-lepton-braids",
     "papers/meqou-standard-model/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
     "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
-    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger"
+    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
   ],
   "tags": [
     "appendix",

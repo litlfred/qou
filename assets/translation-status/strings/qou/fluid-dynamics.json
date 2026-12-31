@@ -5,48 +5,128 @@
  "translations": "translations",
  "catalogue": "fluid-dynamics",
  "hashes": {
-  "ar": "a108ae384424119b",
-  "es": "c9c7f2617aa42ecf",
-  "fr": "1db6b87fce7fd61e",
-  "ru": "7ba561794d6065ca",
-  "zh": "f1f31d3e86cd0133"
+  "ar": "0d31735ada5feb0e",
+  "es": "10570b28dc295d9f",
+  "fr": "e82684b92b3b72c4",
+  "ru": "131263e14a9fb9b0",
+  "zh": "6739986cd551c6c1"
  },
  "strings": [
   {
    "msgctxt": "title",
-   "msgid": "Dynamics, Information, Emergence",
-   "hash": "14f6fc5569f40732",
+   "msgid": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+   "hash": "d163121de525427c",
    "sources": [
     "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الديناميكا والمعلومات والانبثاق",
+     "text": "الهيدروديناميكا المشوَّهة بـ $q$ والضغط الكمومي التبسيطي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Dinámica, información, emergencia",
+     "text": "Hidrodinámica $q$-deformada y presión cuántica simplicial",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Dynamique, information, émergence",
+     "text": "Hydrodynamique $q$-déformée et pression quantique simpliciale",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Динамика, информация, эмерджентность",
+     "text": "$q$-деформированная гидродинамика и симплициальное квантовое давление",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "动力学、信息、涌现",
+     "text": "$q$-形变流体力学与单纯形量子压强",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy",
+   "hash": "d45807224050a548",
+   "sources": [
+    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تصادم الخُييطات المتضادة التوازي، وتشبّع انفعال بيو–سافار، وتناحي المترية المصاحبة التماسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Colisión de filamentos antiparalelos, saturación de deformación de Biot--Savart e isotropía cométrica de contacto",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Collision de filaments antiparallèles, saturation de déformation de Biot–Savart et isotropie cométrique de contact",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Столкновение антипараллельных вихревых нитей, насыщение деформации Био--Савара и изотропия контактной кометрики",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "反平行涡丝碰撞、Biot–Savart 应变饱和与接触余度量各向同性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Energy budgets and triads on $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+   "hash": "a8de9b7410166c11",
+   "sources": [
+    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -94,38 +174,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "$q$-deformed hydrodynamics and simplicial quantum pressure",
-   "hash": "d163121de525427c",
+   "msgid": "Little $q$-Legendre modes: which triads couple, and how far",
+   "hash": "8a6e2e6a969800c7",
    "sources": [
     "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الهيدروديناميكا المشوَّهة بـ $q$ والضغط الكمومي التبسيطي",
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Observable modular tensor categories and non-symmetric braiding at roots of unity",
+   "hash": "fa8ad9d26264e137",
+   "sources": [
+    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الفئات الموترية النمطية القابلة للرصد والتضفير غير المتناظر عند جذور الوحدة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Hidrodinámica $q$-deformada y presión cuántica simplicial",
+     "text": "Categorías tensoriales modulares observables y trenzado no simétrico en raíces de la unidad",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Hydrodynamique $q$-déformée et pression quantique simpliciale",
+     "text": "Catégories tensorielles modulaires observables et tressage non symétrique aux racines de l'unité",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "$q$-деформированная гидродинамика и симплициальное квантовое давление",
+     "text": "Наблюдаемые модулярные тензорные категории и несимметрическое сплетение в корнях из единицы",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$q$-形变流体力学与单纯形量子压强",
+     "text": "可观测模张量范畴与单位根处的非对称辫结构",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -134,38 +254,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Madelung acoustic geometry and geodesic vortex phase flow",
-   "hash": "b98c7149cd4377c3",
+   "msgid": "Regularity breakdown and critical-exponent universality",
+   "hash": "e78cf99c02e0a516",
    "sources": [
     "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الهندسة الصوتية لمادلونغ والجريان الطوري الجيوديسي للدوّامات",
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+   "hash": "1be0c3937c760afe",
+   "sources": [
+    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الحزمة التفاضلية لـ $\\mathbb{G}_m$، وعائق أويلر السطحي، ورفع الكوهومولوجيا الموضعية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Geometría acústica de Madelung y flujo geodésico de fase de vórtices",
+     "text": "El fibrado diferencial $\\mathbb{G}_m$, obstrucción de Euler superficial y levantamiento por cohomología local",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Géométrie acoustique de Madelung et flot géodésique de phase tourbillonnaire",
+     "text": "Le fibré différentiel $\\mathbb{G}_m$, l'obstruction d'Euler de surface et le relèvement en cohomologie locale",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Акустическая геометрия Маделунга и геодезический фазовый поток вихрей",
+     "text": "Дифференциальное расслоение $\\mathbb{G}_m$, поверхностное препятствие Эйлера и подъём в локальных когомологиях",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "Madelung 声学几何与测地涡旋相位流",
+     "text": "$\\mathbb{G}_m$ 微分丛、曲面 Euler 阻碍与局部上同调提升",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,6 +374,46 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "Turbulence and the $q$-cascade",
+   "hash": "5f80c262ce293ef5",
+   "sources": [
+    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Vortex spectrum and helicity",
    "hash": "0c01950d42bca0f5",
    "sources": [
@@ -246,326 +446,6 @@
     },
     "zh": {
      "text": "涡旋谱与螺旋度",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Turbulence and acoustics",
-   "hash": "52ef4259df850f01",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الاضطراب والصوتيات",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Turbulencia y acústica",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Turbulence et acoustique",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Турбулентность и акустика",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "湍流与声学",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Global regularity for $q > 1$",
-   "hash": "c2a208dc2d0a7942",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الانتظام الشامل من أجل $q > 1$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Regularidad global para $q > 1$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Régularité globale pour $q > 1$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Глобальная регулярность при $q > 1$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$q > 1$ 时的整体正则性",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Levi vorticity twist and NS-regular observability",
-   "hash": "2b466687c3ab1d7e",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "التواء الدردورية لليفي وقابلية الرصد المنتظمة وفق NS",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Torsión de vorticidad de Levi y observabilidad NS-regular",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Torsion de vorticité de Levi et observabilité NS-régulière",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Закрутка завихренности Леви и NS-регулярная наблюдаемость",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Levi 涡度扭转与 NS-正则的可观测性",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
-   "hash": "1be0c3937c760afe",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الحزمة التفاضلية لـ $\\mathbb{G}_m$، وعائق أويلر السطحي، ورفع الكوهومولوجيا الموضعية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El fibrado diferencial $\\mathbb{G}_m$, obstrucción de Euler superficial y levantamiento por cohomología local",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le fibré différentiel $\\mathbb{G}_m$, l'obstruction d'Euler de surface et le relèvement en cohomologie locale",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Дифференциальное расслоение $\\mathbb{G}_m$, поверхностное препятствие Эйлера и подъём в локальных когомологиях",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$\\mathbb{G}_m$ 微分丛、曲面 Euler 阻碍与局部上同调提升",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows",
-   "hash": "b661f31f0a05dab2",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "برج العوائق، وتخصيص كومر، وجريانات ريب–بلترامي",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Torre de obstrucciones, especialización de Kummer y flujos de Reeb--Beltrami",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Tour d'obstructions, spécialisation de Kummer et flots de Reeb–Beltrami",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Башня препятствий, специализация Куммера и потоки Риба--Бельтрами",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "阻碍塔、Kummer 特化与 Reeb–Beltrami 流",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Observable modular tensor categories and non-symmetric braiding at roots of unity",
-   "hash": "fa8ad9d26264e137",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الفئات الموترية النمطية القابلة للرصد والتضفير غير المتناظر عند جذور الوحدة",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Categorías tensoriales modulares observables y trenzado no simétrico en raíces de la unidad",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Catégories tensorielles modulaires observables et tressage non symétrique aux racines de l'unité",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Наблюдаемые модулярные тензорные категории и несимметрическое сплетение в корнях из единицы",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "可观测模张量范畴与单位根处的非对称辫结构",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
-   "hash": "71614c88e33e0a39",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "طبقات الوحدة، وانهيار ذيل الأغلفة، ومقاطع ليراي، وكونية الأسّ الحرج",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Capas unitarias, colapso de colas de capa, perfiles de Leray y universalidad de exponentes críticos",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Couches unités, effondrement des queues de couches, profils de Leray et universalité des exposants critiques",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Единичные слои, схлопывание оболочечных хвостов, профили Лере и универсальность критических показателей",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "单位层、壳尾坍缩、Leray 剖面与临界指数普适性",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy",
-   "hash": "d45807224050a548",
-   "sources": [
-    "folio/meqou-geometry-and-mass/fluid-dynamics/fluid-dynamics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تصادم الخُييطات المتضادة التوازي، وتشبّع انفعال بيو–سافار، وتناحي المترية المصاحبة التماسية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Colisión de filamentos antiparalelos, saturación de deformación de Biot--Savart e isotropía cométrica de contacto",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Collision de filaments antiparallèles, saturation de déformation de Biot–Savart et isotropie cométrique de contact",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Столкновение антипараллельных вихревых нитей, насыщение деформации Био--Савара и изотропия контактной кометрики",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "反平行涡丝碰撞、Biot–Savart 应变饱和与接触余度量各向同性",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

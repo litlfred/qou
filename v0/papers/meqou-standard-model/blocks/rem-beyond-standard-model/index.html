@@ -28,7 +28,13 @@
     "papers/meqou-foundations/blocks/prop-independent-strands-meet",
     "papers/meqou-foundations/blocks/prop-strand-degree-properties",
     "papers/meqou-standard-model/blocks/prop-sm-handedness",
-    "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
+    "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
+    "papers/meqou-annexes/blocks/prop-exchange-from-trace-action",
+    "papers/meqou-annexes/blocks/prop-one-more-strand-symmetry",
+    "papers/meqou-annexes/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/meqou-annexes/blocks/rem-weak-mixing-angle-what-is-missing",
+    "papers/meqou-foundations/blocks/sec-introduction-named-choices"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
   "cites": [
@@ -74,11 +80,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-beyond-standard-model</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:beyond-standard-model">en/meqou-standard-model/#rem:beyond-standard-model</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark 2.13</span> <strong>Beyond the Standard Model: what four rows add.</strong> Four rows of the <a href="../../../../../en/meqou-foundations/index.html#sec:introduction-named-choices">register of named choices</a> ask for something that the axioms S0 to S2 of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a> do not contain. They are listed here with their numbers from the register. No result of this chapter depends on them, and comparisons with measurement are in Volume III.</p>
+<p><span class="fa-block-kind">Remark 2.13</span> <strong>Beyond the Standard Model: what four rows add.</strong> Four extensions listed in the <a href="../../../../../en/meqou-foundations/index.html#sec:introduction-named-choices">register of named choices</a> ask for structure beyond axioms <strong>S0</strong>–<strong>S2</strong> of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>. They are collected here alongside their register entries; no result of this chapter depends on them, and comparisons with measurement sit in Volume 3 (<em>Empirics</em>).</p>
 <table>
 <thead>
 <tr>
-<th>Row</th>
+<th>Extension (register)</th>
 <th>What it adds to the axioms</th>
 <th>What is known</th>
 <th>Where it is used</th>
@@ -87,37 +93,37 @@ addEventListener("DOMContentLoaded", () => {
 </thead>
 <tbody>
 <tr>
-<td>F6</td>
+<td>Right-handed weak sector (<code class="language-math math-inline">\mathrm{SU}(2)_R</code>)</td>
 <td>A weak force for the right-handed particles, <code class="language-math math-inline">\mathrm{SU}(2)_R</code>, with a fourth strand of degree two. The line <code class="language-math math-inline">L</code> then counts <code class="language-math math-inline">B - L</code> and no longer hypercharge. The force is broken at a high energy, by a field that has to be chosen.</td>
-<td>The two lengths of the running, <code class="language-math math-inline">L_{\mathrm{UV}}</code> and <code class="language-math math-inline">L_{\mathrm{IR}}</code>, follow from the measured couplings. Two fields can do the breaking: a doublet of <code class="language-math math-inline">\mathrm{SU}(2)_R</code> with <code class="language-math math-inline">B - L = 1</code>, or a triplet with <code class="language-math math-inline">B - L = 2</code>. The doublet has the smaller dimension, Casimir value and charge, and its symmetry allows heavy neutrino masses only through a term of dimension five.</td>
+<td>The two lengths of the running, <code class="language-math math-inline">L_{\mathrm{UV}}</code> and <code class="language-math math-inline">L_{\mathrm{IR}}</code>, follow from the measured couplings. Two fields can do the breaking: a doublet of <code class="language-math math-inline">\mathrm{SU}(2)_R</code> with <code class="language-math math-inline">B - L = 1</code>, or a triplet with <code class="language-math math-inline">B - L = 2</code>. The doublet has the smaller dimension, Casimir value, and charge, and its symmetry allows heavy neutrino masses only through a term of dimension five.</td>
 <td><a href="../../../../../en/meqou-annexes/index.html#ident:two-stage-weinberg-chiral-threshold-rg">Two-stage Weinberg threshold running</a></td>
 <td>Open. The doublet is preferred by comparison with data, not derived.</td>
 </tr>
 <tr>
-<td>F8, the premise</td>
-<td>One rule for colour strands and weak strands together. Either all five strands cross in one channel, <a href="../../../../../en/meqou-annexes/index.html#rem:weak-mixing-angle-what-is-missing">the exclusion principle</a>, and crossings are gauge exchange. Or <a href="../../../../../en/meqou-annexes/index.html#prop:one-more-strand-symmetry">one symmetry of the norms</a> of the gauge charges takes a colour strand to a weak strand.</td>
-<td>Either gives <code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code> at the energy where the rule holds. In S0 the strands <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are independent and <a href="../../../../../en/meqou-foundations/index.html#prop:independent-strands-meet">exert no force on each other</a>, so the axioms give neither. A trace action with equal weights has the symmetry of the norms, and <a href="../../../../../en/meqou-annexes/index.html#prop:exchange-from-trace-action">for like pairs its exchange has one factor</a> exactly for equal weights.</td>
+<td>Equal colour--weak norm premise</td>
+<td>One rule for colour strands and weak strands together. Either all five strands cross in one channel, <a href="../../../../../en/meqou-annexes/index.html#rem:weak-mixing-angle-what-is-missing">the exclusion principle</a>, and crossings are gauge exchange; or <a href="../../../../../en/meqou-annexes/index.html#prop:one-more-strand-symmetry">one symmetry of the norms</a> of the gauge charges takes a colour strand to a weak strand.</td>
+<td>Either gives <code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code> at the energy where the rule holds. In <strong>S0</strong> the strands <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> are independent and <a href="../../../../../en/meqou-foundations/index.html#prop:independent-strands-meet">exert no force on each other</a>, so the axioms give neither. A trace action with equal weights has the symmetry of the norms, and <a href="../../../../../en/meqou-annexes/index.html#prop:exchange-from-trace-action">for like pairs its exchange has one factor</a> exactly for equal weights.</td>
 <td><a href="../../../../../en/meqou-empirics/index.html#prop:em-coupling-fixed-point">Electromagnetic coupling fixed point</a></td>
-<td>Conditional on the rule. The size of the angle itself stays in row F8 of the register.</td>
+<td>Conditional on the rule; the size of the angle itself stays in the register.</td>
 </tr>
 <tr>
-<td>F10, the heavy mass</td>
+<td>Heavy Majorana neutrino mass</td>
 <td>A mass of the right-handed neutrino with itself, a Majorana mass, at a high energy. It adds no strand and no force.</td>
-<td>The axioms allow it, as explained below the table, and give neither its presence nor its size. If it is present, the light neutrino masses are the squares of the Dirac masses divided by the heavy mass.</td>
+<td>The axioms allow it, as explained below the table, and fix neither its presence nor its size. If it is present, the light neutrino masses are the squares of the Dirac masses divided by the heavy mass.</td>
 <td><a href="../../../../../en/meqou-annexes/index.html#thm:bring-a4-seesaw-pmns-weinberg-lock">Seesaw and neutrino mixing</a></td>
-<td>Open. The size is a fit, row F2 of the register. The mixing pattern and the Dirac masses stay in row F10 there.</td>
+<td>Open. The scale is a fit in the ultraviolet scale register; the mixing pattern and Dirac masses stay in the neutrino register entry.</td>
 </tr>
 <tr>
-<td>F19</td>
+<td>Fourth colour (<code class="language-math math-inline">\mathrm{SU}(4)_C</code>)</td>
 <td>Lepton number as a fourth colour, <code class="language-math math-inline">\mathrm{SU}(4)_C</code> of Pati and Salam <span class="cite" data-keys="pati-salam1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pati-salam1974/">Pati and Salam 1974</a>]</span>, with one strand of degree four that contains <code class="language-math math-inline">W</code> and a lepton strand.</td>
 <td>The energy <code class="language-math math-inline">M_{4C}</code> of its leptoquark is set by <code class="language-math math-inline">M_{4C}^2 = M_Z M_R</code>. This contradicts a gauged <code class="language-math math-inline">\mathrm{SU}(4)_C</code>, which contains the charge <code class="language-math math-inline">B - L</code> and so needs <code class="language-math math-inline">M_{4C} \ge M_R</code>.</td>
 <td><a href="../../../../../en/meqou-annexes/index.html#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">Full-tower ultraviolet incompleteness</a></td>
-<td>Selected, with that conflict open. Merged into row F2.</td>
+<td>Selected, with that conflict open; tracked alongside the ultraviolet scale-matching choices of the register.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Why one strand is not enough for the second doublet.</strong> An elementary strand has no maps to itself except multiples of the identity, so a line meets it <a href="../../../../../en/meqou-foundations/index.html#prop:strand-degree-properties">by one phase</a>. So no elementary strand contains two states with different hypercharge. The right-handed up and down quarks have hypercharges <code class="language-math math-inline">\tfrac23</code> and <code class="language-math math-inline">-\tfrac13</code>. As long as <code class="language-math math-inline">L</code> is hypercharge, they cannot be the two states of one strand. Row F39 of the register therefore treats the two charges as a doublet without adding a strand or a force.</p>
-<p><strong>Why the axioms allow the heavy mass.</strong> The state at <code class="language-math math-inline">(0,0)</code> of axiom S1 is <code class="language-math math-inline">\varnothing</code>, with no strand at all. It is the only matter state <a href="../../../../../en/meqou-standard-model/#prop:sm-handedness">whose antiparticle is again a matter state</a>. A mass term that joins it to itself, a Majorana mass, therefore respects every charge of the three strands, and no strand has to be added for it. The number <code class="language-math math-inline">B - L</code> would forbid it, but <code class="language-math math-inline">B - L</code> is not a count of strands. Every count of strands is zero on <code class="language-math math-inline">\varnothing</code>, and <code class="language-math math-inline">B - L</code> is not zero on this neutrino. So the axioms allow the Majorana mass and say neither whether it is present nor how large it is.</p>
+<p><strong>Why one strand is not enough for the second doublet.</strong> An elementary strand has no maps to itself except multiples of the identity, so a line meets it <a href="../../../../../en/meqou-foundations/index.html#prop:strand-degree-properties">by one phase</a>. Hence no elementary strand contains two states with different hypercharge. The right-handed up and down quarks have hypercharges <code class="language-math math-inline">\tfrac23</code> and <code class="language-math math-inline">-\tfrac13</code>. As long as <code class="language-math math-inline">L</code> is hypercharge, they cannot be the two states of one strand. The effective custodial pairing in the register therefore treats the two charges as a doublet without adding a strand or a force.</p>
+<p><strong>Why the axioms allow the heavy mass.</strong> The <code class="language-math math-inline">(0,0)</code> summand of <code class="language-math math-inline">\mathcal{G} = \Lambda^{\mathrm{even}}(W_x \oplus V_y)</code> in axiom <strong>S1</strong> is the monoidal unit <code class="language-math math-inline">\emptystrand</code>, with no strand at all. It is the only matter state <a href="../../../../../en/meqou-standard-model/#prop:sm-handedness">whose antiparticle is again a matter state</a>. A mass term that joins it to itself, a Majorana mass, therefore respects every charge of the three strands, and no strand has to be added for it. The number <code class="language-math math-inline">B - L</code> would forbid it, but <code class="language-math math-inline">B - L</code> is not a count of strands. Every count of strands is zero on <code class="language-math math-inline">\emptystrand</code>, and <code class="language-math math-inline">B - L</code> is not zero on this neutrino. So the axioms allow the Majorana mass and say neither whether it is present nor how large it is.</p>
 </div>
 
 </section>
@@ -127,7 +133,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:beyond-standard-model</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Beyond the Standard Model: what four rows add</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/prop-independent-strands-meet</li><li>papers/meqou-foundations/blocks/prop-strand-degree-properties</li><li>papers/meqou-standard-model/blocks/prop-sm-handedness</li><li>papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/prop-independent-strands-meet</li><li>papers/meqou-foundations/blocks/prop-strand-degree-properties</li><li>papers/meqou-standard-model/blocks/prop-sm-handedness</li><li>papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</li><li>papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg</li><li>papers/meqou-annexes/blocks/prop-exchange-from-trace-action</li><li>papers/meqou-annexes/blocks/prop-one-more-strand-symmetry</li><li>papers/meqou-annexes/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27</li><li>papers/meqou-annexes/blocks/rem-weak-mixing-angle-what-is-missing</li><li>papers/meqou-foundations/blocks/sec-introduction-named-choices</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-standard-model</dd>
 <dt>cites</dt><dd>references/pati-salam1974</dd>
 <dt>tags</dt><dd><ul><li>assumptions</li><li>scope</li><li>left-right</li></ul></dd>

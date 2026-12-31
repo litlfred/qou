@@ -5,13 +5,53 @@
  "translations": "translations",
  "catalogue": "measurement-observation",
  "hashes": {
-  "ar": "08a42e9605603b3f",
-  "es": "6ba326b0662c4892",
-  "fr": "dc811fb3b773e875",
-  "ru": "fb0912315c48b253",
-  "zh": "9681197f19ae7dcf"
+  "ar": "0be7b1e571b4955f",
+  "es": "d5595262ae451701",
+  "fr": "91776c6a913b591a",
+  "ru": "997ba144b64d19c6",
+  "zh": "173404412055ac52"
  },
  "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Intention and the Energetic Cost of Observation",
+   "hash": "9164244ebaf04463",
+   "sources": [
+    "folio/meqou-standard-model/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القصد والكلفة الطاقية للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La intención y el coste energético de la observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Intention et coût énergétique de l'observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Намерение и энергетическая цена наблюдения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "意图与观测的能量代价",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
   {
    "msgctxt": "title",
    "msgid": "Measurement and Observation",
@@ -94,39 +134,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Intention and the Energetic Cost of Observation",
-   "hash": "9164244ebaf04463",
+   "msgid": "The cell expansion of an observable",
+   "hash": "a81a839704d1d816",
    "sources": [
     "folio/meqou-standard-model/measurement-observation/measurement-observation.ts"
    ],
    "locales": {
     "ar": {
-     "text": "القصد والكلفة الطاقية للرصد",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La intención y el coste energético de la observación",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Intention et coût énergétique de l'observation",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Намерение и энергетическая цена наблюдения",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "意图与观测的能量代价",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }

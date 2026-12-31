@@ -5,13 +5,93 @@
  "translations": "translations",
  "catalogue": "appendix-knot-periodic-table",
  "hashes": {
-  "ar": "b3cb4bc89790df70",
-  "es": "cc4fb0bf55592115",
-  "fr": "eff4247195eb94e0",
-  "ru": "859a94f7b1ce9ab7",
-  "zh": "b3c90a5831d48889"
+  "ar": "6afeb749e2d49726",
+  "es": "5df2a2c18e785617",
+  "fr": "423efa4c8adcf87e",
+  "ru": "5e6cd19d0ccd24b2",
+  "zh": "4893a5f9eafe98de"
  },
  "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5",
+   "hash": "2164fc3653d78627",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "بروتوكول المعايرة، وانتشار الخطأ وفق فريشيه–جاكوبي، والجداول الرئيسة A.1--A.5",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Protocolo de calibración, propagación de errores de Fréchet--Jacobi y tablas maestras A.1--A.5",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Protocole d'étalonnage, propagation des erreurs par le jacobien de Fréchet et tableaux maîtres A.1–A.5",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Протокол калибровки, распространение погрешностей через якобиан Фреше и сводные таблицы A.1--A.5",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标定协议、弗雷歇–雅可比误差传播与主表 A.1–A.5",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Knot-centric periodic table and interactive visualisations",
+   "hash": "6ce91c21e26283dd",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجدول الدوري المتمحور حول العقد والتصويرات التفاعلية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Tabla periódica centrada en nudos y visualizaciones interactivas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tableau périodique centré sur les nœuds et visualisations interactives",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Периодическая таблица на основе узлов и интерактивные визуализации",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以纽结为中心的周期表与交互式可视化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
   {
    "msgctxt": "title",
    "msgid": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
@@ -46,6 +126,86 @@
     },
     "zh": {
      "text": "辫算子、粒子、原子核与分子主参考图集",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Molecular identifiers and database links",
+   "hash": "c24a6a07074b0c18",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams",
+   "hash": "cdfc84b475977ec2",
+   "sources": [
+    "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سجلّ النويدات ($Z = 0\\ldots 118$) ومخططات كلمات الذرات الخفيفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de palabras de átomos ligeros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de mots des atomes légers",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Реестр нуклидов ($Z = 0\\ldots 118$) и словесные диаграммы лёгких атомов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "核素登记册（$Z = 0\\ldots 118$）与轻原子字图",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -94,119 +254,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5",
-   "hash": "2164fc3653d78627",
+   "msgid": "The particle dictionary, drawn",
+   "hash": "c7b11908f39a3818",
    "sources": [
     "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
    ],
    "locales": {
     "ar": {
-     "text": "بروتوكول المعايرة، وانتشار الخطأ وفق فريشيه–جاكوبي، والجداول الرئيسة A.1--A.5",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Protocolo de calibración, propagación de errores de Fréchet--Jacobi y tablas maestras A.1--A.5",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Protocole d'étalonnage, propagation des erreurs par le jacobien de Fréchet et tableaux maîtres A.1–A.5",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Протокол калибровки, распространение погрешностей через якобиан Фреше и сводные таблицы A.1--A.5",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "标定协议、弗雷歇–雅可比误差传播与主表 A.1–A.5",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams",
-   "hash": "cdfc84b475977ec2",
-   "sources": [
-    "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "سجلّ النويدات ($Z = 0\\ldots 118$) ومخططات كلمات الذرات الخفيفة",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de palabras de átomos ligeros",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de mots des atomes légers",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Реестр нуклидов ($Z = 0\\ldots 118$) и словесные диаграммы лёгких атомов",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "核素登记册（$Z = 0\\ldots 118$）与轻原子字图",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Knot-centric periodic table and interactive visualisations",
-   "hash": "6ce91c21e26283dd",
-   "sources": [
-    "folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الجدول الدوري المتمحور حول العقد والتصويرات التفاعلية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Tabla periódica centrada en nudos y visualizaciones interactivas",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Tableau périodique centré sur les nœuds et visualisations interactives",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Периодическая таблица на основе узлов и интерактивные визуализации",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "以纽结为中心的周期表与交互式可视化",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }

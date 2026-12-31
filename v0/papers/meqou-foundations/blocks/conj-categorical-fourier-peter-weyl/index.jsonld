@@ -26,6 +26,7 @@
     "peter-weyl",
     "conditional"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalFourierPeterWeylClass",
   "text": "categorical-fourier-peter-weyl.md",
   "provenance": "authored"
 }

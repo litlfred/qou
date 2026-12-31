@@ -5,13 +5,93 @@
  "translations": "translations",
  "catalogue": "stochastic-mechanics",
  "hashes": {
-  "ar": "2ba26ac236669d27",
-  "es": "7cfd0cb624689f95",
-  "fr": "cd32378dfed6e2e0",
-  "ru": "f70a96a824607fde",
-  "zh": "12409de41e254d6a"
+  "ar": "b1c9739509aeec0f",
+  "es": "038a060191d52f45",
+  "fr": "0516c4f513cb31ba",
+  "ru": "3328010e9ea3be7b",
+  "zh": "10a875d7bbed9532"
  },
  "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "A bar-invariant combination of the Hoefsmit coupling",
+   "hash": "8821e938cebaa7ba",
+   "sources": [
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
+   "hash": "0ff1bc920b7eb592",
+   "sources": [
+    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القاعدة القانونية للوستيغ، ومراسلة AJ، والنهاية العكسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Base canónica de Lusztig, la correspondencia AJ y el límite inverso",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Base canonique de Lusztig, correspondance AJ et limite inverse",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Канонический базис Люстига, AJ-соответствие и обратный предел",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Lusztig 典范基、AJ 对应与逆极限",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
   {
    "msgctxt": "title",
    "msgid": "Stochastic Mechanics",
@@ -54,239 +134,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule",
-   "hash": "48b82caedb6f9305",
+   "msgid": "The Markov closure of $\\sigma_1^2$",
+   "hash": "6564264875abb019",
    "sources": [
     "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
-     "text": "نوى ماركوف التصادفية، ونطاق الموجة الدليلة، وقاعدة السلسلة للمتوسط اللوغاريتمي",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Núcleos estocásticos de Markov, alcance de onda piloto y regla de la cadena de la media logarítmica",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Noyaux de Markov stochastiques, portée de l'onde pilote et règle de dérivation de la moyenne logarithmique",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Стохастические ядра Маркова, область применимости волны-пилота и цепное правило логарифмического среднего",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "随机 Markov 核、导航波适用范围与对数均值链式法则",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Markov braid-closure axioms and polynomial bar-involution tables",
-   "hash": "f01d2fb27ccf8995",
-   "sources": [
-    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "موضوعات إغلاق الضفائر لماركوف وجداول التفاف الشريط لكثيرات الحدود",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Axiomas de cierre de trenzas de Markov y tablas polinómicas de la involución barra",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Axiomes de fermeture de tresse de Markov et tables polynomiales d'involution barre",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Аксиомы замыкания кос Маркова и полиномиальные таблицы бар-инволюции",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Markov 辫闭合公理与多项式杠对合表",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks",
-   "hash": "1f7144cfdec22cbd",
-   "sources": [
-    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تفكيك الشريط للايبنتس للمعامل $c_5$ ومسيرات براتيلي لتمبرلي–ليب",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Descomposición barra de Leibniz de $c_5$ y paseos de Bratteli de Temperley--Lieb",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Décomposition barre de Leibniz de $c_5$ et marches de Bratteli de Temperley–Lieb",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Бар-разложение Лейбница для $c_5$ и блуждания Браттели в алгебре Темперли--Либа",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$c_5$ 的 Leibniz 杠分解与 Temperley–Lieb Bratteli 游走",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "The Markov closure map and $c_k$ extraction",
-   "hash": "fb291c436b69bab3",
-   "sources": [
-    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تطبيق انغلاق ماركوف واستخراج $c_k$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "La aplicación de clausura de Markov y la extracción de $c_k$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "L'application de fermeture de Markov et l'extraction des $c_k$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Отображение марковского замыкания и извлечение $c_k$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "马尔可夫闭合映射与 $c_k$ 的提取",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower",
-   "hash": "fecc90388f3f8c8b",
-   "sources": [
-    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "دالّ النهاية الكلاسيكية، وانهيار الفجوة الكمومية، وبرج تشويه هوخشيلد",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El funtor del límite clásico, colapso de la brecha cuántica y torre de deformación de Hochschild",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le foncteur de limite classique, l'effondrement du gap quantique et la tour de déformation de Hochschild",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Функтор классического предела, схлопывание квантовой щели и деформационная башня Хохшильда",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "经典极限函子、量子能隙坍缩与 Hochschild 形变塔",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Wigner obstruction reduction and twisted Hochschild tables",
-   "hash": "0060435ae588ec8b",
-   "sources": [
-    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "اختزال عائق فيغنر وجداول هوخشيلد الملتوية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Reducción de la obstrucción de Wigner y tablas de Hochschild torcidas",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Réduction de l'obstruction de Wigner et tables de Hochschild tordues",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Редукция препятствий Вигнера и скрученные таблицы Хохшильда",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Wigner 阻碍约化与扭曲 Hochschild 表",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -334,79 +214,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Classical limit: implications",
-   "hash": "298b3e76a468c345",
+   "msgid": "The stochastic reading",
+   "hash": "33021c4768046f2e",
    "sources": [
     "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
    ],
    "locales": {
     "ar": {
-     "text": "النهاية الكلاسيكية: التبعات",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Límite clásico: implicaciones",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Limite classique : conséquences",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Классический предел: следствия",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "经典极限：推论",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
-   "hash": "0ff1bc920b7eb592",
-   "sources": [
-    "folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "القاعدة القانونية للوستيغ، ومراسلة AJ، والنهاية العكسية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Base canónica de Lusztig, la correspondencia AJ y el límite inverso",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Base canonique de Lusztig, correspondance AJ et limite inverse",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Канонический базис Люстига, AJ-соответствие и обратный предел",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Lusztig 典范基、AJ 对应与逆极限",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }

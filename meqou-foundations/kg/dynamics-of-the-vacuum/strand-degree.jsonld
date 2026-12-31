@@ -15,7 +15,8 @@
   "title": "Exterior powers, degree and type of a strand",
   "uses": [
     "papers/meqou-foundations/blocks/def-strand-force",
-    "papers/meqou-foundations/blocks/def-rigid-monoidal-category"
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category"
   ],
   "tags": [
     "exterior-power",

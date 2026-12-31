@@ -25,7 +25,9 @@
   "title": "Phase operator, carrier and force of a strand",
   "uses": [
     "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
-    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category"
+    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/def-categorical-trace"
   ],
   "cites": [
     "references/mueger2012-modular-categories"
@@ -77,19 +79,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/def-strand-force</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#def:strand-force">en/meqou-foundations/#def:strand-force</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition 4.15</span> <strong>Phase operator, carrier and force of a strand.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a preadditive braided monoidal category with biadditive tensor product and braiding <code class="language-math math-inline">\beta</code>, and let <code class="language-math math-inline">Y</code> be an object with a dual <code class="language-math math-inline">Y^*</code>, evaluation <code class="language-math math-inline">\mathrm{ev}_Y \colon Y^* \otimes Y \to \emptystrand</code> and coevaluation <code class="language-math math-inline">\emptystrand \to Y \otimes Y^*</code>. For an object <code class="language-math math-inline">X</code> write</p>
+<p><span class="fa-block-kind">Definition 4.15</span> <strong>Phase operator, carrier and force of a strand.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a preadditive <a class="refterm" href="../../../../../en/meqou-foundations/#term-meqou-annexes:braided-monoidal-category">braided monoidal category</a> with biadditive tensor product and braiding <code class="language-math math-inline">\beta</code>, and let <code class="language-math math-inline">Y</code> be an object with a <a href="../../../../../en/meqou-foundations/#def:rigid-monoidal-category">dual</a> <code class="language-math math-inline">Y^*</code>, evaluation <code class="language-math math-inline">\mathrm{ev}_Y \colon Y^* \otimes Y \to \emptystrand</code> and coevaluation <code class="language-math math-inline">\emptystrand \to Y \otimes Y^*</code> satisfying the <a href="../../../../../en/meqou-foundations/#def:snake-identity">snake identities</a>. For any object <code class="language-math math-inline">X</code>, write</p>
 <pre><code class="language-math math-display">  T_{Y,X} \;=\; \beta_{X,Y} \circ \beta_{Y,X} \colon Y \otimes X \to Y \otimes X</code></pre>
-<p>for the double braiding, in which <code class="language-math math-inline">Y</code> goes once around <code class="language-math math-inline">X</code>; the two are <em>transparent</em> to each other when it is the identity <span class="cite" data-keys="mueger2012-modular-categories">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mueger2012-modular-categories/">Modular categories</a>]</span>. Closing <code class="language-math math-inline">Y</code> with its dual gives the <em>action</em> of the pair <code class="language-math math-inline">Y^* \otimes Y</code> on <code class="language-math math-inline">X</code>,</p>
+<p>for the <em>double braiding</em>, in which <code class="language-math math-inline">Y</code> passes once around <code class="language-math math-inline">X</code>; the objects <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">X</code> are <em>transparent</em> to each other when <code class="language-math math-inline">T_{Y,X} = \mathrm{id}_{Y \otimes X}</code> <span class="cite" data-keys="mueger2012-modular-categories">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mueger2012-modular-categories/">Modular categories</a>]</span>. Closing <code class="language-math math-inline">Y</code> against its dual defines the <em>action</em> of the pair <code class="language-math math-inline">Y^* \otimes Y</code> on <code class="language-math math-inline">X</code>:</p>
 <pre><code class="language-math math-display">  a_X \;=\; (\mathrm{ev}_Y \otimes \mathrm{id}_X) \circ (\mathrm{id}_{Y^*} \otimes T_{Y,X}) \colon Y^* \otimes Y \otimes X \to X .</code></pre>
-<p>Suppose the vacuum splits off the pair: there are an object <code class="language-math math-inline">G_Y</code> and morphisms</p>
+<p>Suppose the vacuum splits off <code class="language-math math-inline">Y^* \otimes Y</code>: there exist an object <code class="language-math math-inline">G_Y</code> and morphisms</p>
 <pre><code class="language-math math-display">  v \colon \emptystrand \to Y^* \otimes Y, \qquad \iota \colon G_Y \to Y^* \otimes Y, \qquad \pi \colon Y^* \otimes Y \to G_Y</code></pre>
-<p>with <code class="language-math math-inline">\mathrm{ev}_Y \circ v = \mathrm{id}_{\emptystrand}</code>, <code class="language-math math-inline">\mathrm{ev}_Y \circ \iota = 0</code>, <code class="language-math math-inline">\pi \circ \iota = \mathrm{id}</code> and <code class="language-math math-inline">\iota \circ \pi + v \circ \mathrm{ev}_Y = \mathrm{id}</code>. This holds, for example, when idempotents split and the loop value of <code class="language-math math-inline">Y</code> is a unit.</p>
+<p>such that <code class="language-math math-inline">\mathrm{ev}_Y \circ v = \mathrm{id}_{\emptystrand}</code>, <code class="language-math math-inline">\mathrm{ev}_Y \circ \iota = 0</code>, <code class="language-math math-inline">\pi \circ \iota = \mathrm{id}_{G_Y}</code>, and <code class="language-math math-inline">\iota \circ \pi + v \circ \mathrm{ev}_Y = \mathrm{id}_{Y^* \otimes Y}</code>. Such a splitting exists, for example, whenever idempotents split and the <a href="../../../../../en/meqou-foundations/#def:categorical-trace">closed-loop value</a> of <code class="language-math math-inline">Y</code> is a unit.</p>
 <ol>
 <li>The object <code class="language-math math-inline">G_Y</code> is the <dfn class="defterm" id="term-force-carrier">carrier</dfn> of <code class="language-math math-inline">Y</code>.</li>
 <li>The <dfn class="defterm" id="term-phase-operator">phase operator</dfn> of <code class="language-math math-inline">Y</code> on <code class="language-math math-inline">X</code> is <code class="language-math math-inline">\varphi^Y_X = a_X \circ (v \otimes \mathrm{id}_X) \colon X \to X</code>.</li>
 <li>The <dfn class="defterm" id="term-strand-force">force</dfn> of <code class="language-math math-inline">Y</code> on <code class="language-math math-inline">X</code> is <code class="language-math math-inline">F^Y_X = a_X \circ (\iota \otimes \mathrm{id}_X) \colon G_Y \otimes X \to X</code>.</li>
 </ol>
-<p>One says that <code class="language-math math-inline">Y</code> meets <code class="language-math math-inline">X</code> <em>by a phase</em> when <code class="language-math math-inline">T_{Y,X} = \mathrm{id}_Y \otimes \chi</code> for some <code class="language-math math-inline">\chi \colon X \to X</code>.</p>
+<p>One says that <code class="language-math math-inline">Y</code> meets <code class="language-math math-inline">X</code> <em>by a phase</em> when <code class="language-math math-inline">T_{Y,X} = \mathrm{id}_Y \otimes \chi</code> for some endomorphism <code class="language-math math-inline">\chi \colon X \to X</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -100,7 +102,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:strand-force</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Phase operator, carrier and force of a strand</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-rigid-monoidal-category</li><li>papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-rigid-monoidal-category</li><li>papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category</li><li>papers/meqou-foundations/blocks/def-snake-identity</li><li>papers/meqou-foundations/blocks/def-categorical-trace</li></ul></dd>
 <dt>cites</dt><dd>references/mueger2012-modular-categories</dd>
 <dt>tags</dt><dd><ul><li>braided-monoidal</li><li>force</li><li>phase</li><li>pre-transcription</li></ul></dd>
 <dt>defines</dt><dd><ul><li>strand-force</li><li>phase-operator</li><li>force-carrier</li></ul></dd>

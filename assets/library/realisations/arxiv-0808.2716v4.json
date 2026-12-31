@@ -19,14 +19,8 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
-   "places": [
-    {
-     "path": "folio/meqou-foundations/introduction",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/meqou-foundations/introduction"
-    }
-   ]
+   "files": 0,
+   "places": []
   }
  },
  "source": {

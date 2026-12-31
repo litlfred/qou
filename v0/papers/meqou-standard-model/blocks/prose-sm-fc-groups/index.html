@@ -23,6 +23,13 @@
   "label": "prose:sm-fc-groups",
   "kind": "prose",
   "title": "Charges",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-sector",
+    "papers/meqou-standard-model/blocks/prop-sm-charge"
+  ],
   "cites": [
     "references/tong-sm-lectures",
     "references/klute2020-mit-8701"
@@ -62,14 +69,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prose-sm-fc-groups</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prose:sm-fc-groups">en/meqou-standard-model/#prose:sm-fc-groups</a>.</p>
 <section class="fa-node-text">
-<p><strong>Charges are labels in a sector.</strong> A particle is a product of one object from each sector, and its charges say which ones.</p>
+<p><strong>Charges are labels in a sector.</strong> A particle is a product of one object from each <a href="../../../../../en/meqou-foundations/index.html#def:strand-sector">sector</a> of <a href="../../../../../en/meqou-standard-model/#def:standard-model">the Standard Model</a>, and its charges say which ones.</p>
 <ul>
-<li><em>Hypercharge.</em> The objects are the powers of <code class="language-math math-inline">L</code>, so the charge is a whole number of units, written <code class="language-math math-inline">Y</code> and counted in sixths.</li>
-<li><em>Weak.</em> The first two objects are <code class="language-math math-inline">\mathbf{1}</code>, a <em>singlet</em>, and <code class="language-math math-inline">V</code>, a <em>doublet</em>: two states told apart by the weak isospin <code class="language-math math-inline">T_3 = \pm\tfrac12</code>. A singlet does not feel the weak force.</li>
-<li><em>Strong.</em> The first objects are <code class="language-math math-inline">\mathbf{1}</code>, a colour singlet; <code class="language-math math-inline">W</code>, a <em>triplet</em>, whose three states are called red, green and blue; and its dual <code class="language-math math-inline">W^*</code>. A singlet does not feel the strong force.</li>
+<li><em>Hypercharge.</em> The objects are the signed tensor powers of the line <code class="language-math math-inline">L</code>, so <a href="../../../../../en/meqou-standard-model/#prop:sm-charge">the hypercharge</a> is a whole number of units, written <code class="language-math math-inline">Y</code> and counted in sixths.</li>
+<li><em>Weak.</em> The first two objects are <code class="language-math math-inline">\mathbf{1} = \emptystrand</code>, a <em>singlet</em>, and <code class="language-math math-inline">V</code>, a <em>doublet</em>: two states told apart by the weak isospin <code class="language-math math-inline">T_3 = \pm\tfrac12</code>. A singlet does not feel the weak force.</li>
+<li><em>Strong.</em> The first objects are <code class="language-math math-inline">\mathbf{1} = \emptystrand</code>, a colour singlet; <code class="language-math math-inline">W</code>, a <em>triplet</em>, whose three states are called red, green and blue; and its dual <code class="language-math math-inline">W^*</code>. A singlet does not feel the strong force.</li>
 </ul>
-<p>The determinant explains why these charges behave differently. No power of the line <code class="language-math math-inline">L</code> is the vacuum, so hypercharge runs over all integers. Two copies of <code class="language-math math-inline">V</code> contain the vacuum, so in the weak sector only even or odd survives: whole or half isospin. Three copies of <code class="language-math math-inline">W</code> contain the vacuum, so in the strong sector only the count modulo three survives, called <em>triality</em>. A particle can be free of colour only when that count is zero, as for a quark with an antiquark or for three quarks.</p>
-<p><strong>The usual language.</strong> Physics books start from groups instead: <code class="language-math math-inline">\mathrm{U}(1)</code> for a line, <code class="language-math math-inline">\mathrm{SU}(2)</code> for degree two and <code class="language-math math-inline">\mathrm{SU}(3)</code> for degree three. A charge is then a label of an irreducible representation, and the carrier is the <em>adjoint</em> representation, of dimension <code class="language-math math-inline">3</code> for <code class="language-math math-inline">\mathrm{SU}(2)</code> and <code class="language-math math-inline">8</code> for <code class="language-math math-inline">\mathrm{SU}(3)</code>. The trivial determinant is the letter S. A theory whose forces come from such a group acting at every point of space separately is a <em>gauge theory</em>, and the gauge group of the Standard Model is <code class="language-math math-inline">\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)</code>: one factor for each sector.</p>
+<p>The determinant explains why these charges behave differently. No positive power of the line <code class="language-math math-inline">L</code> is the vacuum <code class="language-math math-inline">\emptystrand</code>, so hypercharge runs over all integers. Two copies of <code class="language-math math-inline">V</code> contain the vacuum (<code class="language-math math-inline">\Lambda^2 V \cong \emptystrand</code>), so in the weak sector only parity (even or odd) survives: whole or half isospin. Three copies of <code class="language-math math-inline">W</code> contain the vacuum (<code class="language-math math-inline">\Lambda^3 W \cong \emptystrand</code>), so in the strong sector only the count modulo three survives, called <em>triality</em>. A particle can be free of colour only when that count is zero, as for a quark with an antiquark or for three quarks.</p>
+<p><strong>The usual language.</strong> Physics books start from groups instead: <code class="language-math math-inline">\mathrm{U}(1)</code> for a line, <code class="language-math math-inline">\mathrm{SU}(2)</code> for <a href="../../../../../en/meqou-foundations/index.html#def:strand-degree">degree</a> two and <code class="language-math math-inline">\mathrm{SU}(3)</code> for degree three. A charge is then a label of an irreducible representation, and the carrier is the <em>adjoint</em> representation, of dimension <code class="language-math math-inline">3</code> for <code class="language-math math-inline">\mathrm{SU}(2)</code> and <code class="language-math math-inline">8</code> for <code class="language-math math-inline">\mathrm{SU}(3)</code>. The trivial determinant is the letter S. A theory whose forces come from such a group acting at every point of space separately is a <em>gauge theory</em>, and the <a href="../../../../../en/meqou-foundations/index.html#def:quantum-gauge-group">gauge group</a> of the Standard Model is <code class="language-math math-inline">\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)</code>: one factor for each sector.</p>
 <p><em>Further reading:</em> <span class="cite" data-keys="tong-sm-lectures">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tong-sm-lectures/">Tong</a>, Ch. 1]</span> (<a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf">chapter PDF</a>); <span class="cite" data-keys="klute2020-mit-8701">[<a href="../../../../../en/folio-assistant-core/bibliography/references/klute2020-mit-8701/">Klute 2020</a>, Ch. 2]</span> (<a href="https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-2--symmetries/">Chapter 2: Symmetries</a>).</p>
 
 </section>
@@ -79,6 +86,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prose:sm-fc-groups</dd>
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Charges</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-foundations/blocks/def-quantum-gauge-group</li><li>papers/meqou-foundations/blocks/def-strand-degree</li><li>papers/meqou-foundations/blocks/def-strand-sector</li><li>papers/meqou-standard-model/blocks/prop-sm-charge</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/tong-sm-lectures</li><li>references/klute2020-mit-8701</li></ul></dd>
 <dt>text</dt><dd>sm-fc-groups.md</dd>
 <dt>provenance</dt><dd>authored</dd>

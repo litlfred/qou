@@ -16,7 +16,9 @@
   "uses": [
     "papers/meqou-annexes/blocks/def-frame-connection",
     "papers/meqou-foundations/blocks/prop-einstein-equation-frame-variation",
-    "papers/meqou-foundations/blocks/prop-qou-canonical-action"
+    "papers/meqou-foundations/blocks/prop-qou-canonical-action",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],
   "cites": [
     "references/bhowmick-mukhopadhyay2019",

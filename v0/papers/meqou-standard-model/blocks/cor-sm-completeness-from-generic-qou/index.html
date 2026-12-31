@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cor:sm-completeness-from-generic-qou</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:sm-completeness-from-generic-qou",
+  "kind": "corollary",
+  "title": "Standard Model completeness as a specialization of generic-QOU completeness",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
+    "papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-sm-completeness-from-generic-qou"
+  ],
+  "tags": [
+    "completeness",
+    "standard-model",
+    "specialization",
+    "operator-exhaustion"
+  ],
+  "leanRef": "qou:QOU.Foundations.GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge.general_tower_unique_sm_qou_slice",
+  "text": "sm-completeness-as-qou-corollary.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>cor:sm-completeness-from-generic-qou</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#cor:sm-completeness-from-generic-qou">en/meqou-standard-model/#cor:sm-completeness-from-generic-qou</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Corollary 6.3</span> <strong>Standard Model completeness as a specialization of generic-QOU completeness.</strong> <em>Specializing <a href="../../../../../en/meqou-foundations/index.html#thm:generic-qou-completeness">the generic-QOU completeness theorem</a> from Foundations to the Standard Model slice <code class="language-math math-inline">(D = 4, r_V = 3, r_W = 2, N_g = 3, N_H = 1)</code>—equivalently spatial dimension <code class="language-math math-inline">d_{\mathrm{sp}} = 3</code>, five strands (<code class="language-math math-inline">N = 5 = 3 + 2</code>), Bring genus <code class="language-math math-inline">g = 4</code>, and real <code class="language-math math-inline">q > 1</code> (<a href="../../../../../en/meqou-foundations/index.html#rem:generic-qou-completeness-reader-guide">specialization funnel</a>)—requires no additional foundational exhaustion proof and yields the following complete inventory.</em></p>
+<table>
+<thead>
+<tr>
+<th>Completeness axis (proved generically in Foundations)</th>
+<th>Specialization at <code class="language-math math-inline">(D = 4, r_V = 3, r_W = 2, N_g = 3, N_H = 1)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gauge &#x26; chiral anomalies (classical &#x26; exceptional Lie algebras)</td>
+<td>Product group <code class="language-math math-inline">\mathrm{SU}(3)_c \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y</code> with <code class="language-math math-inline">0</code> leptoquarks and <code class="language-math math-inline">0</code> coloured Higgs triplets; unique chiral hypercharges <code class="language-math math-inline">Q_u = +\tfrac{2}{3}</code>, <code class="language-math math-inline">Q_d = -\tfrac{1}{3}</code>, sterile <code class="language-math math-inline">\nu^c</code> (<code class="language-math math-inline">y_\nu = 0</code>), unique <code class="language-math math-inline">\mathrm{U}(1)_{B-L}</code>, and <code class="language-math math-inline">C_5(3) = 4320 > 0</code> locking <code class="language-math math-inline">D = 4</code></td>
+</tr>
+<tr>
+<td>One-generation constituents (<a href="../../../../../en/meqou-standard-model/#prop:sm-constituents-complete">constituent completeness</a>)</td>
+<td><code class="language-math math-inline">16</code> left-handed Weyl states in <code class="language-math math-inline">\Lambda^{\mathrm{even}}(W \oplus V)</code> (<code class="language-math math-inline">48</code> across <code class="language-math math-inline">N_g = 3</code> generations), with antimatter involution <code class="language-math math-inline">(i, j) \mapsto (3 - i, 2 - j)</code></td>
+</tr>
+<tr>
+<td>Hecke <code class="language-math math-inline">H_n(q)</code> state space (<code class="language-math math-inline">n = 2..5</code>)</td>
+<td><code class="language-math math-inline">17</code> irreps (<code class="language-math math-inline">2, 3, 5, 7</code>) with <code class="language-math math-inline">100\%</code> Plancherel weight; unique colour-singlet baryon <code class="language-math math-inline">\Lambda^3 W = \mathbf{1}</code>, colour octet <code class="language-math math-inline">(2,1) = \mathbf{8}</code>, and exact exterior cutoff <code class="language-math math-inline">\Lambda^4 W = \Lambda^5 W = 0</code></td>
+</tr>
+<tr>
+<td>Molien invariants on <code class="language-math math-inline">A_4^*</code> &#x26; flavor/Higgs quotient</td>
+<td>Degree <code class="language-math math-inline">1</code>: <code class="language-math math-inline">0</code>; degree <code class="language-math math-inline">2</code>: <code class="language-math math-inline">e_2</code>; degree <code class="language-math math-inline">3</code>: <code class="language-math math-inline">e_3</code> annihilated by <code class="language-math math-inline">\mathbb{Z}_2</code>; degree <code class="language-math math-inline">4</code>: <code class="language-math math-inline">e_2^2</code> and <code class="language-math math-inline">e_4</code> (entering dispersion at <code class="language-math math-inline">O(E^2/M_{\mathrm{Pl}}^2)</code>). Single Higgs (<code class="language-math math-inline">N_H = 1</code>) enforces <code class="language-math math-inline">0</code> tree-level FCNCs; flavor quotient yields <code class="language-math math-inline">10</code> quark and <code class="language-math math-inline">10</code> Dirac (<code class="language-math math-inline">12</code> Majorana) lepton parameters with unique minimal CP phase <code class="language-math math-inline">N_{\mathrm{CP}} = 1</code></td>
+</tr>
+<tr>
+<td>Equivariant Hochschild deformation cohomology</td>
+<td>All <code class="language-math math-inline">45</code> Künneth deformations of <code class="language-math math-inline">T_q^{10}</code> (<code class="language-math math-inline">k = 5</code>) collapse under <code class="language-math math-inline">B_5 = \mathbb{Z}_2^5 \rtimes S_5</code> to <strong>one</strong> universal parameter <code class="language-math math-inline">q</code></td>
+</tr>
+<tr>
+<td>Spectral action (<code class="language-math math-inline">a_0, a_2, a_4, a_6</code>) &#x26; positivity</td>
+<td>Unique marginal <code class="language-math math-inline">a_4</code> (<code class="language-math math-inline">\Lambda^0</code>) and zero Dirac <code class="language-math math-inline">R^2</code> scalaron at <code class="language-math math-inline">D = 4</code>; unique color–weak unification <code class="language-math math-inline">g_3^2 = g_2^2</code> (<code class="language-math math-inline">r_V = 3</code>), <code class="language-math math-inline">k_Y = \tfrac{5}{3}</code>, <code class="language-math math-inline">\sin^2\theta_W = \tfrac{3}{8}</code>, universal conformal coupling <code class="language-math math-inline">\xi = \tfrac{1}{6}</code>, and <code class="language-math math-inline">a_0 = 384</code>. Discrete transfer positivity rules out the truncated <code class="language-math math-inline">a_4</code> spin-<code class="language-math math-inline">2</code> ghost, while the low-dimension vacuum-energy (<code class="language-math math-inline">a_0</code>) and scalar-mass (<code class="language-math math-inline">a_2</code>) terms remain symmetry-allowed</td>
+</tr>
+<tr>
+<td>Microscopic nuclear pullback</td>
+<td>All <code class="language-math math-inline">13/13</code> smooth Wigner–Kirkwood / ETF binding terms follow from one <code class="language-math math-inline">H_{\mathrm{QOU}}</code>, cleanly separated from beyond-ETF pairing and shell correlations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>For both mathematicians and physicists.</strong> Nothing in the table above is re-derived ad hoc for the Standard Model: <a href="../../../../../en/meqou-standard-model/#prop:sm-constituents-complete">the constituent proposition</a> counts the <code class="language-math math-inline">16</code> matter positions inside the <code class="language-math math-inline">(3, 2)</code> strand grid, while this corollary imports the full gauge, state-space, operator, deformation, spectral-action, positivity, and nuclear exhaustions directly from <a href="../../../../../en/meqou-foundations/index.html#sec:generic-qou-completeness">Foundations</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Corollary</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>cor:sm-completeness-from-generic-qou</dd>
+<dt>kind</dt><dd>corollary</dd>
+<dt>title</dt><dd>Standard Model completeness as a specialization of generic-QOU completeness</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-standard-model</li><li>papers/meqou-standard-model/blocks/prop-sm-constituents-complete</li><li>papers/meqou-foundations/blocks/thm-generic-qou-completeness</li><li>papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-sm-completeness-from-generic-qou</dd>
+<dt>tags</dt><dd><ul><li>completeness</li><li>standard-model</li><li>specialization</li><li>operator-exhaustion</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Foundations.GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge.general_tower_unique_sm_qou_slice</dd>
+<dt>text</dt><dd>sm-completeness-as-qou-corollary.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

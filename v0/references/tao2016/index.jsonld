@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/tao2016",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Finite time blowup for an averaged three-dimensional Navier-Stokes equation",
+  "dcterms:creator": [
+    "Tao, Terence"
+  ],
+  "dcterms:issued": "2016",
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Journal of the American Mathematical Society",
+  "bibo:volume": "29",
+  "bibo:issue": "3",
+  "bibo:pages": "601-674",
+  "bibo:doi": "10.1090/jams/838",
+  "dcterms:identifier": "https://arxiv.org/abs/1402.0290"
+}

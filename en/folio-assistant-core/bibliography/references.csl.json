@@ -60894,6 +60894,36 @@
     "note": "arXiv:1012.5432"
   },
   {
+    "id": "knutson-tao1999",
+    "type": "article-journal",
+    "title": "The honeycomb model of $\\mathrm{GL}_n(\\mathbb{C})$ tensor products I: Proof of the saturation conjecture",
+    "author": [
+      {
+        "family": "Knutson",
+        "given": "Allen"
+      },
+      {
+        "family": "Tao",
+        "given": "Terence"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Journal of the American Mathematical Society",
+    "publisher": "American Mathematical Society",
+    "volume": "12",
+    "issue": "4",
+    "page": "1055-1090",
+    "DOI": "10.1090/S0894-0347-99-00299-4",
+    "URL": "https://arxiv.org/abs/math/9807160",
+    "note": "arXiv:math/9807160 [math.RT]. Open-access preprint at https://arxiv.org/abs/math/9807160; DOI https://doi.org/10.1090/S0894-0347-99-00299-4."
+  },
+  {
     "id": "kobayashi-maskawa1973",
     "type": "article-journal",
     "title": "CP-violation in the renormalizable theory of weak interaction",
@@ -96788,6 +96818,32 @@
     "page": "1-12"
   },
   {
+    "id": "tao2016",
+    "type": "article-journal",
+    "title": "Finite time blowup for an averaged three-dimensional Navier-Stokes equation",
+    "author": [
+      {
+        "family": "Tao",
+        "given": "Terence"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "container-title": "Journal of the American Mathematical Society",
+    "publisher": "American Mathematical Society",
+    "volume": "29",
+    "issue": "3",
+    "page": "601-674",
+    "DOI": "10.1090/jams/838",
+    "URL": "https://arxiv.org/abs/1402.0290",
+    "note": "arXiv:1402.0290 [math.AP]. Open-access preprint at https://arxiv.org/abs/1402.0290; DOI https://doi.org/10.1090/jams/838."
+  },
+  {
     "id": "tao2019",
     "type": "article-journal",
     "title": "On the universality of the incompressible Euler equation on compact manifolds",
@@ -96810,6 +96866,31 @@
     "page": "4553-4565",
     "DOI": "10.3934/dcds.2019187",
     "URL": "https://doi.org/10.3934/dcds.2019187"
+  },
+  {
+    "id": "tao2022",
+    "type": "article-journal",
+    "title": "Almost all orbits of the Collatz map attain almost bounded values",
+    "author": [
+      {
+        "family": "Tao",
+        "given": "Terence"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Forum of Mathematics, Pi",
+    "publisher": "Cambridge University Press",
+    "volume": "10",
+    "page": "e12",
+    "DOI": "10.1017/fmp.2022.8",
+    "URL": "https://arxiv.org/abs/1909.03562",
+    "note": "arXiv:1909.03562 [math.NT]. Open-access journal article (DOI https://doi.org/10.1017/fmp.2022.8) and preprint at https://arxiv.org/abs/1909.03562."
   },
   {
     "id": "tarabunga2025",
@@ -99894,6 +99975,57 @@
     "page": "252-256",
     "DOI": "10.1007/BF02764622",
     "URL": "https://doi.org/10.1007/BF02764622"
+  },
+  {
+    "id": "ulmer2002",
+    "type": "article-journal",
+    "title": "Elliptic curves with large rank over function fields",
+    "author": [
+      {
+        "family": "Ulmer",
+        "given": "Douglas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "publisher": "Princeton University and the Institute for Advanced Study",
+    "volume": "155",
+    "issue": "1",
+    "page": "295-315",
+    "DOI": "10.2307/3062158",
+    "URL": "https://arxiv.org/abs/math/0109163",
+    "note": "arXiv:math/0109163 [math.NT]. Open-access preprint at https://arxiv.org/abs/math/0109163; DOI https://doi.org/10.2307/3062158."
+  },
+  {
+    "id": "ulmer2011",
+    "type": "chapter",
+    "title": "Elliptic curves over function fields",
+    "author": [
+      {
+        "family": "Ulmer",
+        "given": "Douglas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Arithmetic of L-functions",
+    "publisher": "American Mathematical Society",
+    "page": "211-280",
+    "URL": "https://arxiv.org/abs/1101.1939",
+    "collection-title": "IAS/Park City Mathematics Series",
+    "collection-number": 18,
+    "note": "arXiv:1101.1939 [math.NT]. Lecture notes in Arithmetic of L-functions, IAS/Park City Mathematics Series, Vol. 18, Amer. Math. Soc., 2011, pp. 211-280."
   },
   {
     "id": "arxiv-2302.01469v1",

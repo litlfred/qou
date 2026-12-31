@@ -1,0 +1,936 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "mass-habiro-plancherel",
+ "hashes": {
+  "ar": "82cfcc171be2125f",
+  "es": "69b9ec57f6c475e6",
+  "fr": "5184a1c5b1c182c7",
+  "ru": "c9f632666609286e",
+  "zh": "7b072d4bedf31928"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Difference Kernel Prolongation and Conserved $\\mathfrak{sl}_2$ Periods",
+   "hash": "b2271a63c453e068",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إطالة نواة فروق-$q$ وأدوار $\\mathfrak{sl}_2$ المحفوظة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Prolongación del núcleo en $q$-diferencias y períodos de $\\mathfrak{sl}_2$ conservados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Prolongement du noyau aux $q$-différences et périodes conservées de $\\mathfrak{sl}_2$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Продолжение $q$-разностного ядра и сохраняющиеся $\\mathfrak{sl}_2$-периоды",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-差分核延拓与守恒 $\\mathfrak{sl}_2$ 周期",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Aether Cohomology and Three-Parameter Hodge Moduli",
+   "hash": "d4d9e47065eb092e",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كوهومولوجيا الأثير وفضاءات معلمات هودج ثلاثية الوسطاء",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cohomología del éter y módulos de Hodge de tres parámetros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cohomologie de l'éther et modules de Hodge à trois paramètres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Когомологии эфира и трёхпараметрические модули Ходжа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太上同调与三参数 Hodge 模空间",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bar-Even Kernel Invariance and Magnitude Screens",
+   "hash": "57fad68093371ec4",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Brane-tower ideals and light-nuclide tables",
+   "hash": "37f533aee8b98ce3",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring",
+   "hash": "f04125b7339efcdb",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur l'anneau de Habiro: متممات حول حلقة هابيرو",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur l'anneau de Habiro: Complementos sobre el anillo de Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur l'anneau de Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur l'anneau de Habiro: Дополнения о кольце Хабиро",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur l'anneau de Habiro: 关于 Habiro 环的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds",
+   "hash": "01b182729cb53538",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la mesure de Plancherel: متممات حول الحدود الطيفية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la mesure de Plancherel: Complementos sobre cotas espectrales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la mesure de Plancherel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la mesure de Plancherel: Дополнения о спектральных оценках",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la mesure de Plancherel: 关于谱界的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms",
+   "hash": "d83bddf9e8c7f4a0",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les pièces du dilogarithme: متممات حول ثنائيات اللوغاريتم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les pièces du dilogarithme: Complementos sobre dilogaritmos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les pièces du dilogarithme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les pièces du dilogarithme: Дополнения о дилогарифмах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les pièces du dilogarithme: 关于双对数的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Confinement Normal-Form Forcing and the Per-Nucleon Shift",
+   "hash": "a0482adbbf0113b4",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرض الصيغة الناظمية للحبس والإزاحة لكل نوية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Forzamiento de la forma normal de confinamiento y el desplazamiento por nucleón",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Forçage de la forme normale de confinement et décalage par nucléon",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вынуждение нормальной формы конфайнмента и сдвиг на нуклон",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "禁闭正规形强制与每核子偏移",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Gröbner–Shirshov Axiomatic Backing",
+   "hash": "9ac4e5fd2d616639",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "السند المسلّماتي لغروبنر–شيرشوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Respaldo axiomático de Gröbner–Shirshov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Assise axiomatique de Gröbner–Shirshov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Аксиоматическое обоснование по Грёбнеру–Ширшову",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "格罗布纳–希尔绍夫公理支撑",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower",
+   "hash": "62b1add41885835e",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection",
+   "hash": "ed10a17a47d0df26",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طبقات هوخشيلد $E_\\infty$، ويدوية الأشرطة، وانتقاء الحصر بالبرمجة الخطية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estratos $E_\\infty$ de Hochschild, quiralidad de cinta y selección del confinamiento por programación lineal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Strates $E_\\infty$ de Hochschild, chiralité en ruban et sélection LP de confinement",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$E_\\infty$-страты Хохшильда, ленточная киральность и ЛП-отбор конфайнмента",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hochschild $E_\\infty$ 层、带手征性与禁闭 LP 选择",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hoefsmit Convergence and the $z$-Habiro Completion",
+   "hash": "1ad2c9834cb27df8",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تقارب هوفسميت وإتمام هابيرو $z$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Convergencia de Hoefsmit y la compleción de $z$-Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Convergence de Hoefsmit et complétion de $z$-Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сходимость Хуфсмита и $z$-пополнение Хабиро",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hoefsmit 收敛与 $z$-叶广完备化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Interface averaging and the Bring resolvent",
+   "hash": "67fcba9575558596",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jackson $q$-Bessel Contiguity and Modular-Double $\\Phi_b$ Uniqueness",
+   "hash": "9e09a41af5a31315",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تجاور دوال بيسل-$q$ لجاكسون ووحدانية الثنائي النمطي $\\Phi_b$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Contigüidad $q$-Bessel de Jackson y unicidad del doble modular $\\Phi_b$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Contiguïté des fonctions $q$-Bessel de Jackson et unicité de $\\Phi_b$ pour le double modulaire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Смежность $q$-функций Бесселя Джексона и единственность модулярного дубля $\\Phi_b$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Jackson $q$-Bessel 邻接关系与模双 $\\Phi_b$ 唯一性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
+   "hash": "0b3a33b402a71c72",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ترشيح الارتباط برتبة النفث وعلاقة التراجع الفوق-متسامية لفروق-$q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Filtración de ligadura por orden de jet y recurrencia hipertrascendente en $q$-diferencias",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Filtration de liaison par l'ordre des jets et récurrence hypertranscendante aux $q$-différences",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фильтрация связи по порядку струй и гипертрансцендентная $q$-разностная рекуррентность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流阶结合滤过与超超越 $q$-差分递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
+   "hash": "fae12d61ab984996",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسر البلّورة لكاشيوارا–جونز واللوغاريتم الثنائي الكمومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Puente cristalino de Kashiwara–Jones y el dilogaritmo cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pont cristallin de Kashiwara–Jones et dilogarithme quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Кристаллический мост Кашивары–Джонса и квантовый дилогарифм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "柏原–琼斯晶体桥与量子双对数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Keystone Cyclotomic Tail Boundary and Extensive Brane-Tower Growth",
+   "hash": "a883ec9cb151a534",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدّ الذيل الدويري المحوري والنموّ الشمولي لبرج الأغشية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Frontera de la cola ciclotómica clave y crecimiento extensivo de la torre de branas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bord de queue cyclotomique clé de voûte et croissance extensive de la tour de branes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Замковая круговая хвостовая граница и экстенсивный рост башни бран",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拱顶石分圆尾边界与广延膜塔增长",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Linear-chain bond count and binding closure",
+   "hash": "4f77bc606bb51956",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Plancherel Measure Boundedness and Spectral-Sequence Collapse",
+   "hash": "3a5339eb7943d977",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "محدودية قياس بلانشيريل وانهيار المتتالية الطيفية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Acotación de la medida de Plancherel y colapso de la sucesión espectral",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bornitude de la mesure de Plancherel et dégénérescence de la suite spectrale",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ограниченность меры Планшереля и вырождение спектральной последовательности",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Plancherel 测度有界性与谱序列坍缩",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $q$-dimension decoration of torus knots",
+   "hash": "c26f5d9a985b8921",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Bar-Odd Part of the Complex Volume",
+   "hash": "3cf6ef8cf7bfa211",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Toroidal Harmonics, Classical Shadow Vanishing, and $q$-Holonomic $c_k$ Recursion",
+   "hash": "b509476c77e598fb",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التوافقيات الطورية، وتلاشي الظل الكلاسيكي، والتراجع الهولونومي بـ $q$ للمتتالية $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Armónicos toroidales, anulación de la sombra clásica y recursión $q$-holonómica de $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Harmoniques toroïdales, annulation de l'ombre classique et récurrence $q$-holonome des $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Тороидальные гармоники, обращение в нуль классической тени и $q$-голономная рекурсия для $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "环面调和函数、经典影子消没与 $q$-全纯 $c_k$ 递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection",
+   "hash": "d4cfa1c286c44be7",
+   "sources": [
+    "folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "هيمنة ويدربيرن ثنائية الصفوف وانتقاء فروبينيوس بأثر ماركوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dominancia de Wedderburn de dos filas y selección de Frobenius por traza de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dominance de Wedderburn à deux lignes et sélection de Frobenius par la trace de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Двухстрочное доминирование Веддербёрна и фробениусов отбор следа Маркова",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双行 Wedderburn 主导性与 Markov 迹 Frobenius 选择",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

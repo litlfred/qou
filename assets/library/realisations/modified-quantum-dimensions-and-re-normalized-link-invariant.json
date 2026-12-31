@@ -517,32 +517,32 @@
     {
      "path": "folio/meqou-annexes/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/meqou-annexes/notation"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/meqou-annexes/notation"
     },
     {
      "path": "folio/meqou-empirics/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/meqou-empirics/observations"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/meqou-standard-model/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/meqou-standard-model/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/meqou-standard-model/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/440545b25941a007e54f1507baf2f3d812121455/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/QOU/Nuclear"
     }
    ]
   }

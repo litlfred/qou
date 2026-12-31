@@ -12,7 +12,7 @@
   ],
   "label": "rem:trace-ledger",
   "kind": "remark",
-  "title": "The trace ledger: four traces, one Markov trace, and where the Euler characteristic is not",
+  "title": "The trace catalogue: four traces, one Markov trace, and where the Euler characteristic is not",
   "uses": [
     "papers/meqou-foundations/blocks/def-chern-character",
     "papers/meqou-foundations/blocks/def-grothendieck-group-of-a-qou",

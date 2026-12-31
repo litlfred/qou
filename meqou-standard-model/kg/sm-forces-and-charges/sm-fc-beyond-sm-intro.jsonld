@@ -13,6 +13,12 @@
   "label": "prose:sm-fc-beyond-sm-intro",
   "kind": "prose",
   "title": "A beyond-the-Standard-Model threshold theorem",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/rem-beyond-by-relation",
+    "papers/meqou-standard-model/blocks/rem-beyond-standard-model",
+    "papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback"
+  ],
   "text": "sm-fc-beyond-sm-intro.md",
   "provenance": "authored"
 }

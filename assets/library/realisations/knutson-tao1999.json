@@ -1,0 +1,118 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "knutson-tao1999",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "knutson-tao1999#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge.knutson_tao_saturation_n3_ring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Eightfold/KnutsonTaoHiveSaturationBridge.lean",
+      "line": 415
+     },
+     "package": "qou",
+     "module": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge",
+     "href": "en/lean/qou/#/m/QOU.Eightfold.KnutsonTaoHiveSaturationBridge/QOU.Eightfold.KnutsonTaoHiveSaturationBridge.knutson_tao_saturation_n3_ring",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 4 (Knutson–Tao Saturation Theorem for `n = 3`, Generic Ordered Commutative Ring Form):**\nFor ANY strictly ordered commutative ring `R`, ANY scaling factor `N > 0`, and ANY triples\n`(lam, mu, nu)`:\n`Nonempty (Hive3 R (lam.scale N) (mu.scale N) (nu.scale N)) ↔ Nonempty (Hive3 R lam mu nu)`!\n\nRef: [knutson-tao1999] Theorem 1 (Saturation Theorem, n = 3)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge.knutson_tao_saturation_n3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Eightfold/KnutsonTaoHiveSaturationBridge.lean",
+      "line": 442
+     },
+     "package": "qou",
+     "module": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge",
+     "href": "en/lean/qou/#/m/QOU.Eightfold.KnutsonTaoHiveSaturationBridge/QOU.Eightfold.KnutsonTaoHiveSaturationBridge.knutson_tao_saturation_n3",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 5 (Knutson–Tao Saturation Theorem for `n = 3` over `ℤ`):**\nFor every positive integer scaling factor `N ≥ 1` and integer triples `lam mu nu : Triple ℤ`,\nan integer hive exists at `(N • lam, N • mu, N • nu)` if and only if an integer hive exists at\n`(lam, mu, nu)`!\n\nRef: [knutson-tao1999] Theorem 1 (Saturation Theorem, n = 3)."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "knutson-tao1999#theorem:4",
+   "kind": "theorem",
+   "number": "4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge.Hive3",
+     "keyword": "structure",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Eightfold/KnutsonTaoHiveSaturationBridge.lean",
+      "line": 74
+     },
+     "package": "qou",
+     "module": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge",
+     "href": "en/lean/qou/#/m/QOU.Eightfold.KnutsonTaoHiveSaturationBridge/QOU.Eightfold.KnutsonTaoHiveSaturationBridge.Hive3",
+     "description": {
+      "layer": "L2",
+      "text": "**The 10-Vertex `n = 3` Knutson–Tao Hive Polytope (`Hive3 R lam mu nu`).**\nTriangular grid `h_{r,c}` (`0 ≤ c ≤ r ≤ 3`, `10` vertices total) with:\n- Left edge `h_{r,0}` = partial sums of `lam` (`0, lam1, lam1+lam2, |lam|`),\n- Bottom edge `h_{3,c}` = `|lam|` + partial sums of `mu`,\n- Right edge `h_{r,r}` = partial sums of `nu` (`0, nu1, nu1+nu2, |nu|`),\n- Single interior vertex `h_{2,1} = x`,\n- All **9 unit rhombus concavity inequalities** (`3` horizontal-diagonal `A1..A3`,\n  `3` down-left-diagonal `B1..B3`, `3` down-right-diagonal `C1..C3`).\n\nRef: [knutson-tao1999] Definition (Section 2, Hive / Honeycomb Model), Theorem 4."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge.hive3_interior_interval_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Eightfold/KnutsonTaoHiveSaturationBridge.lean",
+      "line": 183
+     },
+     "package": "qou",
+     "module": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge",
+     "href": "en/lean/qou/#/m/QOU.Eightfold.KnutsonTaoHiveSaturationBridge/QOU.Eightfold.KnutsonTaoHiveSaturationBridge.hive3_interior_interval_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 2 (Single-Interior-Variable Reduction & Exact Interval Characterization):**\n1. Every hive `h : Hive3 R lam mu nu` has `nu.sum = lam.sum + mu.sum` and interior vertex\n   `h.h21 ∈ [hive3Lower lam mu nu, hive3Upper lam mu nu]`.\n2. Conversely, for any boundary `(lam, mu, nu)` with `nu.sum = lam.sum + mu.sum` and any\n   `x` with `hive3Lower lam mu nu ≤ x ∧ x ≤ hive3Upper lam mu nu`, there is a unique hive\n   `h : Hive3 R lam mu nu` with `h.h21 = x`.\n3. Consequently, **`Nonempty (Hive3 R lam mu nu) ↔ (nu.sum = lam.sum + mu.sum ∧ hive3Lower lam mu nu ≤ hive3Upper lam mu nu)`**!\n\nRef: [knutson-tao1999] Theorem 4 (Hive Polytope Characterization, n = 3)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge.hive3_iff_dominant_and_weyl_horn",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Eightfold/KnutsonTaoHiveSaturationBridge.lean",
+      "line": 330
+     },
+     "package": "qou",
+     "module": "QOU.Eightfold.KnutsonTaoHiveSaturationBridge",
+     "href": "en/lean/qou/#/m/QOU.Eightfold.KnutsonTaoHiveSaturationBridge/QOU.Eightfold.KnutsonTaoHiveSaturationBridge.hive3_iff_dominant_and_weyl_horn",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 3 (Exact Bijection: `Hive3` Existence ↔ Trace Conservation + Dominance + All 12 Weyl–Horn Inequalities):**\nThe `6 × 3 = 18` compatibility conditions `hive3Lower lam mu nu ≤ hive3Upper lam mu nu` decompose\nEXACTLY into:\n- the `6` dominance inequalities `lam.IsDominant ∧ mu.IsDominant ∧ nu.IsDominant`, and\n- ALL `12` `n = 3` Weyl–Horn inequalities `SatisfiesWeylHorn3 lam mu nu`!\n\nRef: [knutson-tao1999] Theorem 4 & Corollary (Horn Conjecture for n = 3); [fulton2000] Theorem 2."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ]
+}

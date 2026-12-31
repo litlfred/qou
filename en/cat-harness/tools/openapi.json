@@ -15037,11 +15037,27 @@
                 "properties": {
                   "paperManifest": {
                     "$ref": "#/components/schemas/RepoPath",
-                    "description": "The paper's `<paper>.ts` manifest; absent, the folio's single paper."
+                    "description": "The paper's `<paper>.ts` manifest (or `compilations/<id>.ts` when `--composite` is set); absent, the folio's single paper."
                   },
                   "outDir": {
                     "$ref": "#/components/schemas/RepoPath",
                     "description": "Where to write the chapters; absent, `chapters/` at the content root."
+                  },
+                  "composite": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Assemble a multi-volume CompositePublication manifest across ordered member papers."
+                  },
+                  "generateMain": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Also emit the top-level `main.tex` compile unit."
+                  },
+                  "mainOut": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "Output path for `main.tex` when `--generate-main` is set."
+                  },
+                  "renderMode": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Composite render mode: `unified-latex` (default) or `pdf-stitch`."
                   }
                 },
                 "additionalProperties": false

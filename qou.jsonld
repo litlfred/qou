@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/440545b25941a007e54f1507baf2f3d812121455",
-  "sourceCommitSha": "440545b25941a007e54f1507baf2f3d812121455",
-  "sourceTree": "b3b5a2b7e335a4ab0a5306290cb044e29e07e133",
-  "sourceCommitAt": "2026-12-31T09:05:52Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/3e204429f3da9f1b33d688fbb24afe4ef983ec92",
+  "sourceCommitSha": "3e204429f3da9f1b33d688fbb24afe4ef983ec92",
+  "sourceTree": "eb0daf76fa91063b7ee1d18192158d77fd2a07fe",
+  "sourceCommitAt": "2026-12-31T15:00:12Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -379,9 +379,9 @@
     "SequenceFlow": 89,
     "Lane": 15,
     "ProcessNode": 88,
-    "TranslationSource": 219,
+    "TranslationSource": 345,
     "GraphTypology": 26,
-    "QaAttestation": 5235,
+    "QaAttestation": 5237,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 483
@@ -544,7 +544,7 @@
       "title": "Content-Type Pre-Commit Linting (`Process_PrecommitContentLint`)",
       "description": "\"Content-type pre-commit linting gateway (Process_PrecommitContentLint): route staged commit paths by content type (folio/**/*.ts manifests, folio/**/*.md prose, computations/** probes/witnesses, *.lean & baselines, beans/defs/*.md, deletions) to their specific fast warn-only pre-commit tools, backed by diff-scoped preflight and post-merge shrink-only lint ratchets.\"",
       "instructionsPath": "skills/local/precommit-content-lint.md",
-      "instructionLines": 87,
+      "instructionLines": 103,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -878,7 +878,7 @@
       "name": "one-voice-audit",
       "title": "One-Voice Audit",
       "instructionsPath": "skills/local/one-voice-audit.md",
-      "instructionLines": 391,
+      "instructionLines": 407,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -4894,6 +4894,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/appendix-closed-access-index.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-closed-access-index (template)",
+      "description": "The shared gettext template of the strings appendix-closed-access-index holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/appendix-closed-access-index.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/appendix-finite-duality.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-finite-duality (template)",
+      "description": "The shared gettext template of the strings appendix-finite-duality holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/appendix-finite-duality.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/appendix-formalisation-notes.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (template)",
@@ -4909,6 +4927,15 @@
       "description": "The shared gettext template of the strings appendix-knot-periodic-table holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/appendix-knot-periodic-table.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/appendix-knot-stokes-data.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-knot-stokes-data (template)",
+      "description": "The shared gettext template of the strings appendix-knot-stokes-data holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/appendix-knot-stokes-data.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -4939,12 +4966,39 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/appendix-transfer-matrices.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-transfer-matrices (template)",
+      "description": "The shared gettext template of the strings appendix-transfer-matrices holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/appendix-transfer-matrices.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ar/appendix-classical-results.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-classical-results (ar)",
       "description": "The ar gettext catalogue of the strings appendix-classical-results holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/appendix-classical-results.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/appendix-closed-access-index.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-closed-access-index (ar)",
+      "description": "The ar gettext catalogue of the strings appendix-closed-access-index holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/appendix-closed-access-index.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/appendix-finite-duality.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-finite-duality (ar)",
+      "description": "The ar gettext catalogue of the strings appendix-finite-duality holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/appendix-finite-duality.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -4963,6 +5017,15 @@
       "description": "The ar gettext catalogue of the strings appendix-knot-periodic-table holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/appendix-knot-periodic-table.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/appendix-knot-stokes-data.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-knot-stokes-data (ar)",
+      "description": "The ar gettext catalogue of the strings appendix-knot-stokes-data holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/appendix-knot-stokes-data.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -4990,6 +5053,15 @@
       "description": "The ar gettext catalogue of the strings appendix-surreals holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/appendix-surreals.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/appendix-transfer-matrices.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-transfer-matrices (ar)",
+      "description": "The ar gettext catalogue of the strings appendix-transfer-matrices holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/appendix-transfer-matrices.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5026,6 +5098,15 @@
       "description": "The ar gettext catalogue of the strings climax-volume-mass holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/climax-volume-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/dynamics-of-the-vacuum.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "dynamics-of-the-vacuum (ar)",
+      "description": "The ar gettext catalogue of the strings dynamics-of-the-vacuum holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/dynamics-of-the-vacuum.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5110,12 +5191,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/mass-archimedean-realisation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-archimedean-realisation (ar)",
+      "description": "The ar gettext catalogue of the strings mass-archimedean-realisation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/mass-archimedean-realisation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ar/mass-endomorphism.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "mass-endomorphism (ar)",
       "description": "The ar gettext catalogue of the strings mass-endomorphism holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/mass-endomorphism.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/mass-habiro-plancherel.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-habiro-plancherel (ar)",
+      "description": "The ar gettext catalogue of the strings mass-habiro-plancherel holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/mass-habiro-plancherel.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5134,6 +5233,60 @@
       "description": "The ar gettext catalogue of the strings measurement-observation holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/measurement-observation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/mechanics-of-the-aether.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mechanics-of-the-aether (ar)",
+      "description": "The ar gettext catalogue of the strings mechanics-of-the-aether holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/mechanics-of-the-aether.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/meqou-annexes.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-annexes (ar)",
+      "description": "The ar gettext catalogue of the strings meqou-annexes holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/meqou-annexes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/meqou-empirics.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-empirics (ar)",
+      "description": "The ar gettext catalogue of the strings meqou-empirics holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/meqou-empirics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/meqou-foundations.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (ar)",
+      "description": "The ar gettext catalogue of the strings meqou-foundations holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/meqou-foundations.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/meqou-geometry-and-mass.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-geometry-and-mass (ar)",
+      "description": "The ar gettext catalogue of the strings meqou-geometry-and-mass holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/meqou-geometry-and-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/meqou-standard-model.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-standard-model (ar)",
+      "description": "The ar gettext catalogue of the strings meqou-standard-model holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/meqou-standard-model.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5200,12 +5353,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/particles-defined.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "particles-defined (ar)",
+      "description": "The ar gettext catalogue of the strings particles-defined holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/particles-defined.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ar/predicted-spectra.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "predicted-spectra (ar)",
       "description": "The ar gettext catalogue of the strings predicted-spectra holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/predicted-spectra.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/predictions-and-falsifiers.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "predictions-and-falsifiers (ar)",
+      "description": "The ar gettext catalogue of the strings predictions-and-falsifiers holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/predictions-and-falsifiers.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5224,6 +5395,15 @@
       "description": "The ar gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/q-geometry.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "q-geometry (ar)",
+      "description": "The ar gettext catalogue of the strings q-geometry holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/q-geometry.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5260,6 +5440,51 @@
       "description": "The ar gettext catalogue of the strings quantum-universes holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ar/quantum-universes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/sm-forces-and-charges.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-forces-and-charges (ar)",
+      "description": "The ar gettext catalogue of the strings sm-forces-and-charges holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/sm-forces-and-charges.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/sm-one-generation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-one-generation (ar)",
+      "description": "The ar gettext catalogue of the strings sm-one-generation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/sm-one-generation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/sm-qcd.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qcd (ar)",
+      "description": "The ar gettext catalogue of the strings sm-qcd holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/sm-qcd.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/sm-qed.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qed (ar)",
+      "description": "The ar gettext catalogue of the strings sm-qed holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/sm-qed.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/sm-weak-force.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-weak-force (ar)",
+      "description": "The ar gettext catalogue of the strings sm-weak-force holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/sm-weak-force.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5308,6 +5533,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/dynamics-of-the-vacuum.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "dynamics-of-the-vacuum (template)",
+      "description": "The shared gettext template of the strings dynamics-of-the-vacuum holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/dynamics-of-the-vacuum.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/eightfold-way.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "eightfold-way (template)",
@@ -5326,6 +5560,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-closed-access-index.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-closed-access-index (es)",
+      "description": "The es gettext catalogue of the strings appendix-closed-access-index holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/appendix-closed-access-index.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-finite-duality.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-finite-duality (es)",
+      "description": "The es gettext catalogue of the strings appendix-finite-duality holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/appendix-finite-duality.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-formalisation-notes.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (es)",
@@ -5341,6 +5593,15 @@
       "description": "The es gettext catalogue of the strings appendix-knot-periodic-table holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/appendix-knot-periodic-table.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-knot-stokes-data.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-knot-stokes-data (es)",
+      "description": "The es gettext catalogue of the strings appendix-knot-stokes-data holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/appendix-knot-stokes-data.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5368,6 +5629,15 @@
       "description": "The es gettext catalogue of the strings appendix-surreals holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/appendix-surreals.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-transfer-matrices.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-transfer-matrices (es)",
+      "description": "The es gettext catalogue of the strings appendix-transfer-matrices holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/appendix-transfer-matrices.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5404,6 +5674,15 @@
       "description": "The es gettext catalogue of the strings climax-volume-mass holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/climax-volume-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/dynamics-of-the-vacuum.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "dynamics-of-the-vacuum (es)",
+      "description": "The es gettext catalogue of the strings dynamics-of-the-vacuum holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/dynamics-of-the-vacuum.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5488,12 +5767,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/mass-archimedean-realisation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-archimedean-realisation (es)",
+      "description": "The es gettext catalogue of the strings mass-archimedean-realisation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/mass-archimedean-realisation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/es/mass-endomorphism.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "mass-endomorphism (es)",
       "description": "The es gettext catalogue of the strings mass-endomorphism holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/mass-endomorphism.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/mass-habiro-plancherel.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-habiro-plancherel (es)",
+      "description": "The es gettext catalogue of the strings mass-habiro-plancherel holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/mass-habiro-plancherel.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5512,6 +5809,60 @@
       "description": "The es gettext catalogue of the strings measurement-observation holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/measurement-observation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/mechanics-of-the-aether.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mechanics-of-the-aether (es)",
+      "description": "The es gettext catalogue of the strings mechanics-of-the-aether holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/mechanics-of-the-aether.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-annexes.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-annexes (es)",
+      "description": "The es gettext catalogue of the strings meqou-annexes holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/meqou-annexes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-empirics.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-empirics (es)",
+      "description": "The es gettext catalogue of the strings meqou-empirics holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/meqou-empirics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-foundations.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (es)",
+      "description": "The es gettext catalogue of the strings meqou-foundations holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/meqou-foundations.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-geometry-and-mass.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-geometry-and-mass (es)",
+      "description": "The es gettext catalogue of the strings meqou-geometry-and-mass holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/meqou-geometry-and-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/meqou-standard-model.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-standard-model (es)",
+      "description": "The es gettext catalogue of the strings meqou-standard-model holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/meqou-standard-model.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5578,12 +5929,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/particles-defined.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "particles-defined (es)",
+      "description": "The es gettext catalogue of the strings particles-defined holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/particles-defined.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/es/predicted-spectra.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "predicted-spectra (es)",
       "description": "The es gettext catalogue of the strings predicted-spectra holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/predicted-spectra.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/predictions-and-falsifiers.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "predictions-and-falsifiers (es)",
+      "description": "The es gettext catalogue of the strings predictions-and-falsifiers holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/predictions-and-falsifiers.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5602,6 +5971,15 @@
       "description": "The es gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/es/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/q-geometry.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "q-geometry (es)",
+      "description": "The es gettext catalogue of the strings q-geometry holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/q-geometry.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5641,6 +6019,51 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/sm-forces-and-charges.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-forces-and-charges (es)",
+      "description": "The es gettext catalogue of the strings sm-forces-and-charges holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/sm-forces-and-charges.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/sm-one-generation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-one-generation (es)",
+      "description": "The es gettext catalogue of the strings sm-one-generation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/sm-one-generation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/sm-qcd.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qcd (es)",
+      "description": "The es gettext catalogue of the strings sm-qcd holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/sm-qcd.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/sm-qed.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qed (es)",
+      "description": "The es gettext catalogue of the strings sm-qed holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/sm-qed.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/sm-weak-force.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-weak-force (es)",
+      "description": "The es gettext catalogue of the strings sm-weak-force holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/sm-weak-force.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/es/stochastic-mechanics.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "stochastic-mechanics (es)",
@@ -5668,6 +6091,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/appendix-closed-access-index.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-closed-access-index (fr)",
+      "description": "The fr gettext catalogue of the strings appendix-closed-access-index holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/appendix-closed-access-index.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/appendix-finite-duality.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-finite-duality (fr)",
+      "description": "The fr gettext catalogue of the strings appendix-finite-duality holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/appendix-finite-duality.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/fr/appendix-formalisation-notes.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (fr)",
@@ -5683,6 +6124,15 @@
       "description": "The fr gettext catalogue of the strings appendix-knot-periodic-table holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/appendix-knot-periodic-table.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/appendix-knot-stokes-data.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-knot-stokes-data (fr)",
+      "description": "The fr gettext catalogue of the strings appendix-knot-stokes-data holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/appendix-knot-stokes-data.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5710,6 +6160,15 @@
       "description": "The fr gettext catalogue of the strings appendix-surreals holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/appendix-surreals.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/appendix-transfer-matrices.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-transfer-matrices (fr)",
+      "description": "The fr gettext catalogue of the strings appendix-transfer-matrices holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/appendix-transfer-matrices.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5746,6 +6205,15 @@
       "description": "The fr gettext catalogue of the strings climax-volume-mass holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/climax-volume-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/dynamics-of-the-vacuum.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "dynamics-of-the-vacuum (fr)",
+      "description": "The fr gettext catalogue of the strings dynamics-of-the-vacuum holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/dynamics-of-the-vacuum.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5830,12 +6298,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/mass-archimedean-realisation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-archimedean-realisation (fr)",
+      "description": "The fr gettext catalogue of the strings mass-archimedean-realisation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/mass-archimedean-realisation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/fr/mass-endomorphism.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "mass-endomorphism (fr)",
       "description": "The fr gettext catalogue of the strings mass-endomorphism holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/mass-endomorphism.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/mass-habiro-plancherel.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-habiro-plancherel (fr)",
+      "description": "The fr gettext catalogue of the strings mass-habiro-plancherel holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/mass-habiro-plancherel.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5854,6 +6340,60 @@
       "description": "The fr gettext catalogue of the strings measurement-observation holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/measurement-observation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/mechanics-of-the-aether.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mechanics-of-the-aether (fr)",
+      "description": "The fr gettext catalogue of the strings mechanics-of-the-aether holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/mechanics-of-the-aether.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/meqou-annexes.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-annexes (fr)",
+      "description": "The fr gettext catalogue of the strings meqou-annexes holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/meqou-annexes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/meqou-empirics.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-empirics (fr)",
+      "description": "The fr gettext catalogue of the strings meqou-empirics holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/meqou-empirics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/meqou-foundations.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (fr)",
+      "description": "The fr gettext catalogue of the strings meqou-foundations holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/meqou-foundations.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/meqou-geometry-and-mass.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-geometry-and-mass (fr)",
+      "description": "The fr gettext catalogue of the strings meqou-geometry-and-mass holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/meqou-geometry-and-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/meqou-standard-model.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-standard-model (fr)",
+      "description": "The fr gettext catalogue of the strings meqou-standard-model holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/meqou-standard-model.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5920,12 +6460,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/particles-defined.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "particles-defined (fr)",
+      "description": "The fr gettext catalogue of the strings particles-defined holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/particles-defined.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/fr/predicted-spectra.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "predicted-spectra (fr)",
       "description": "The fr gettext catalogue of the strings predicted-spectra holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/predicted-spectra.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/predictions-and-falsifiers.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "predictions-and-falsifiers (fr)",
+      "description": "The fr gettext catalogue of the strings predictions-and-falsifiers holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/predictions-and-falsifiers.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5944,6 +6502,15 @@
       "description": "The fr gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/q-geometry.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "q-geometry (fr)",
+      "description": "The fr gettext catalogue of the strings q-geometry holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/q-geometry.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5980,6 +6547,51 @@
       "description": "The fr gettext catalogue of the strings quantum-universes holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fr/quantum-universes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/sm-forces-and-charges.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-forces-and-charges (fr)",
+      "description": "The fr gettext catalogue of the strings sm-forces-and-charges holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/sm-forces-and-charges.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/sm-one-generation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-one-generation (fr)",
+      "description": "The fr gettext catalogue of the strings sm-one-generation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/sm-one-generation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/sm-qcd.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qcd (fr)",
+      "description": "The fr gettext catalogue of the strings sm-qcd holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/sm-qcd.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/sm-qed.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qed (fr)",
+      "description": "The fr gettext catalogue of the strings sm-qed holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/sm-qed.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/sm-weak-force.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-weak-force (fr)",
+      "description": "The fr gettext catalogue of the strings sm-weak-force holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/sm-weak-force.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6037,12 +6649,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/mass-archimedean-realisation.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-archimedean-realisation (template)",
+      "description": "The shared gettext template of the strings mass-archimedean-realisation holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/mass-archimedean-realisation.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/mass-endomorphism.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "mass-endomorphism (template)",
       "description": "The shared gettext template of the strings mass-endomorphism holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/mass-endomorphism.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/mass-habiro-plancherel.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-habiro-plancherel (template)",
+      "description": "The shared gettext template of the strings mass-habiro-plancherel holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/mass-habiro-plancherel.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6061,6 +6691,60 @@
       "description": "The shared gettext template of the strings measurement-observation holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/measurement-observation.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/mechanics-of-the-aether.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mechanics-of-the-aether (template)",
+      "description": "The shared gettext template of the strings mechanics-of-the-aether holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/mechanics-of-the-aether.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/meqou-annexes.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-annexes (template)",
+      "description": "The shared gettext template of the strings meqou-annexes holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/meqou-annexes.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/meqou-empirics.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-empirics (template)",
+      "description": "The shared gettext template of the strings meqou-empirics holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/meqou-empirics.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/meqou-foundations.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (template)",
+      "description": "The shared gettext template of the strings meqou-foundations holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/meqou-foundations.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/meqou-geometry-and-mass.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-geometry-and-mass (template)",
+      "description": "The shared gettext template of the strings meqou-geometry-and-mass holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/meqou-geometry-and-mass.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/meqou-standard-model.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-standard-model (template)",
+      "description": "The shared gettext template of the strings meqou-standard-model holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/meqou-standard-model.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6127,6 +6811,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/particles-defined.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "particles-defined (template)",
+      "description": "The shared gettext template of the strings particles-defined holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/particles-defined.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/predicted-spectra.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "predicted-spectra (template)",
@@ -6136,12 +6829,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/predictions-and-falsifiers.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "predictions-and-falsifiers (template)",
+      "description": "The shared gettext template of the strings predictions-and-falsifiers holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/predictions-and-falsifiers.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/q-geometric-langlands.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "q-geometric-langlands (template)",
       "description": "The shared gettext template of the strings q-geometric-langlands holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/q-geometric-langlands.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/q-geometry.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "q-geometry (template)",
+      "description": "The shared gettext template of the strings q-geometry holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/q-geometry.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6190,6 +6901,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-closed-access-index.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-closed-access-index (ru)",
+      "description": "The ru gettext catalogue of the strings appendix-closed-access-index holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/appendix-closed-access-index.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-finite-duality.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-finite-duality (ru)",
+      "description": "The ru gettext catalogue of the strings appendix-finite-duality holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/appendix-finite-duality.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-formalisation-notes.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (ru)",
@@ -6205,6 +6934,15 @@
       "description": "The ru gettext catalogue of the strings appendix-knot-periodic-table holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/appendix-knot-periodic-table.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-knot-stokes-data.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-knot-stokes-data (ru)",
+      "description": "The ru gettext catalogue of the strings appendix-knot-stokes-data holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/appendix-knot-stokes-data.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6232,6 +6970,15 @@
       "description": "The ru gettext catalogue of the strings appendix-surreals holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/appendix-surreals.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-transfer-matrices.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-transfer-matrices (ru)",
+      "description": "The ru gettext catalogue of the strings appendix-transfer-matrices holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/appendix-transfer-matrices.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6268,6 +7015,15 @@
       "description": "The ru gettext catalogue of the strings climax-volume-mass holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/climax-volume-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/dynamics-of-the-vacuum.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "dynamics-of-the-vacuum (ru)",
+      "description": "The ru gettext catalogue of the strings dynamics-of-the-vacuum holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/dynamics-of-the-vacuum.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6352,12 +7108,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/mass-archimedean-realisation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-archimedean-realisation (ru)",
+      "description": "The ru gettext catalogue of the strings mass-archimedean-realisation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/mass-archimedean-realisation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ru/mass-endomorphism.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "mass-endomorphism (ru)",
       "description": "The ru gettext catalogue of the strings mass-endomorphism holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/mass-endomorphism.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/mass-habiro-plancherel.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-habiro-plancherel (ru)",
+      "description": "The ru gettext catalogue of the strings mass-habiro-plancherel holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/mass-habiro-plancherel.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6376,6 +7150,60 @@
       "description": "The ru gettext catalogue of the strings measurement-observation holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/measurement-observation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/mechanics-of-the-aether.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mechanics-of-the-aether (ru)",
+      "description": "The ru gettext catalogue of the strings mechanics-of-the-aether holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/mechanics-of-the-aether.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/meqou-annexes.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-annexes (ru)",
+      "description": "The ru gettext catalogue of the strings meqou-annexes holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/meqou-annexes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/meqou-empirics.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-empirics (ru)",
+      "description": "The ru gettext catalogue of the strings meqou-empirics holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/meqou-empirics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/meqou-foundations.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (ru)",
+      "description": "The ru gettext catalogue of the strings meqou-foundations holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/meqou-foundations.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/meqou-geometry-and-mass.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-geometry-and-mass (ru)",
+      "description": "The ru gettext catalogue of the strings meqou-geometry-and-mass holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/meqou-geometry-and-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/meqou-standard-model.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-standard-model (ru)",
+      "description": "The ru gettext catalogue of the strings meqou-standard-model holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/meqou-standard-model.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6442,12 +7270,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/particles-defined.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "particles-defined (ru)",
+      "description": "The ru gettext catalogue of the strings particles-defined holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/particles-defined.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ru/predicted-spectra.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "predicted-spectra (ru)",
       "description": "The ru gettext catalogue of the strings predicted-spectra holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/predicted-spectra.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/predictions-and-falsifiers.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "predictions-and-falsifiers (ru)",
+      "description": "The ru gettext catalogue of the strings predictions-and-falsifiers holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/predictions-and-falsifiers.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6466,6 +7312,15 @@
       "description": "The ru gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/q-geometry.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "q-geometry (ru)",
+      "description": "The ru gettext catalogue of the strings q-geometry holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/q-geometry.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6505,12 +7360,102 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/sm-forces-and-charges.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-forces-and-charges (ru)",
+      "description": "The ru gettext catalogue of the strings sm-forces-and-charges holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/sm-forces-and-charges.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/sm-one-generation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-one-generation (ru)",
+      "description": "The ru gettext catalogue of the strings sm-one-generation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/sm-one-generation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/sm-qcd.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qcd (ru)",
+      "description": "The ru gettext catalogue of the strings sm-qcd holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/sm-qcd.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/sm-qed.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qed (ru)",
+      "description": "The ru gettext catalogue of the strings sm-qed holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/sm-qed.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/sm-weak-force.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-weak-force (ru)",
+      "description": "The ru gettext catalogue of the strings sm-weak-force holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/sm-weak-force.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ru/stochastic-mechanics.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "stochastic-mechanics (ru)",
       "description": "The ru gettext catalogue of the strings stochastic-mechanics holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/stochastic-mechanics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/sm-forces-and-charges.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-forces-and-charges (template)",
+      "description": "The shared gettext template of the strings sm-forces-and-charges holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/sm-forces-and-charges.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/sm-one-generation.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-one-generation (template)",
+      "description": "The shared gettext template of the strings sm-one-generation holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/sm-one-generation.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/sm-qcd.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qcd (template)",
+      "description": "The shared gettext template of the strings sm-qcd holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/sm-qcd.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/sm-qed.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qed (template)",
+      "description": "The shared gettext template of the strings sm-qed holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/sm-qed.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/sm-weak-force.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-weak-force (template)",
+      "description": "The shared gettext template of the strings sm-weak-force holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/sm-weak-force.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6532,6 +7477,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/appendix-closed-access-index.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-closed-access-index (zh)",
+      "description": "The zh gettext catalogue of the strings appendix-closed-access-index holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/appendix-closed-access-index.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/appendix-finite-duality.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-finite-duality (zh)",
+      "description": "The zh gettext catalogue of the strings appendix-finite-duality holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/appendix-finite-duality.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/zh/appendix-formalisation-notes.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (zh)",
@@ -6547,6 +7510,15 @@
       "description": "The zh gettext catalogue of the strings appendix-knot-periodic-table holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/appendix-knot-periodic-table.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/appendix-knot-stokes-data.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-knot-stokes-data (zh)",
+      "description": "The zh gettext catalogue of the strings appendix-knot-stokes-data holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/appendix-knot-stokes-data.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6574,6 +7546,15 @@
       "description": "The zh gettext catalogue of the strings appendix-surreals holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/appendix-surreals.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/appendix-transfer-matrices.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-transfer-matrices (zh)",
+      "description": "The zh gettext catalogue of the strings appendix-transfer-matrices holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/appendix-transfer-matrices.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6610,6 +7591,15 @@
       "description": "The zh gettext catalogue of the strings climax-volume-mass holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/climax-volume-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/dynamics-of-the-vacuum.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "dynamics-of-the-vacuum (zh)",
+      "description": "The zh gettext catalogue of the strings dynamics-of-the-vacuum holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/dynamics-of-the-vacuum.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6694,12 +7684,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/mass-archimedean-realisation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-archimedean-realisation (zh)",
+      "description": "The zh gettext catalogue of the strings mass-archimedean-realisation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/mass-archimedean-realisation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/zh/mass-endomorphism.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "mass-endomorphism (zh)",
       "description": "The zh gettext catalogue of the strings mass-endomorphism holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/mass-endomorphism.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/mass-habiro-plancherel.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mass-habiro-plancherel (zh)",
+      "description": "The zh gettext catalogue of the strings mass-habiro-plancherel holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/mass-habiro-plancherel.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6718,6 +7726,60 @@
       "description": "The zh gettext catalogue of the strings measurement-observation holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/measurement-observation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/mechanics-of-the-aether.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "mechanics-of-the-aether (zh)",
+      "description": "The zh gettext catalogue of the strings mechanics-of-the-aether holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/mechanics-of-the-aether.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/meqou-annexes.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-annexes (zh)",
+      "description": "The zh gettext catalogue of the strings meqou-annexes holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/meqou-annexes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/meqou-empirics.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-empirics (zh)",
+      "description": "The zh gettext catalogue of the strings meqou-empirics holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/meqou-empirics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/meqou-foundations.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-foundations (zh)",
+      "description": "The zh gettext catalogue of the strings meqou-foundations holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/meqou-foundations.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/meqou-geometry-and-mass.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-geometry-and-mass (zh)",
+      "description": "The zh gettext catalogue of the strings meqou-geometry-and-mass holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/meqou-geometry-and-mass.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/meqou-standard-model.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "meqou-standard-model (zh)",
+      "description": "The zh gettext catalogue of the strings meqou-standard-model holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/meqou-standard-model.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6784,12 +7846,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/particles-defined.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "particles-defined (zh)",
+      "description": "The zh gettext catalogue of the strings particles-defined holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/particles-defined.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/zh/predicted-spectra.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "predicted-spectra (zh)",
       "description": "The zh gettext catalogue of the strings predicted-spectra holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/predicted-spectra.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/predictions-and-falsifiers.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "predictions-and-falsifiers (zh)",
+      "description": "The zh gettext catalogue of the strings predictions-and-falsifiers holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/predictions-and-falsifiers.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6808,6 +7888,15 @@
       "description": "The zh gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/q-geometry.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "q-geometry (zh)",
+      "description": "The zh gettext catalogue of the strings q-geometry holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/q-geometry.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -6844,6 +7933,51 @@
       "description": "The zh gettext catalogue of the strings quantum-universes holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/quantum-universes.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/sm-forces-and-charges.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-forces-and-charges (zh)",
+      "description": "The zh gettext catalogue of the strings sm-forces-and-charges holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/sm-forces-and-charges.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/sm-one-generation.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-one-generation (zh)",
+      "description": "The zh gettext catalogue of the strings sm-one-generation holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/sm-one-generation.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/sm-qcd.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qcd (zh)",
+      "description": "The zh gettext catalogue of the strings sm-qcd holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/sm-qcd.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/sm-qed.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-qed (zh)",
+      "description": "The zh gettext catalogue of the strings sm-qed holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/sm-qed.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/sm-weak-force.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "sm-weak-force (zh)",
+      "description": "The zh gettext catalogue of the strings sm-weak-force holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/sm-weak-force.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -25872,6 +27006,15 @@
       "description": "The block-qa judgements recorded for block folio/meqou-foundations/quantum-observable-universes/generating-functions-solve-reeb-flow (folio/meqou-foundations/quantum-observable-universes/generating-functions-solve-reeb-flow), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/meqou-foundations/quantum-observable-universes/generating-functions-solve-reeb-flow.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem",
+      "description": "The block-qa judgements recorded for block folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem (folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-foundations/quantum-observable-universes/generic-qou-completeness-theorem.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -53235,6 +54378,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary",
+      "description": "The block-qa judgements recorded for block folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary (folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/meqou-standard-model/sm-one-generation/sm-completeness-as-qou-corollary.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/meqou-standard-model/sm-one-generation/sm-constituents-complete",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/meqou-standard-model/sm-one-generation/sm-constituents-complete",
@@ -54165,7 +55317,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 60498,
+      "fileCount": 60546,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54197,7 +55349,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 3232,
+      "fileCount": 3237,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -54231,7 +55383,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 18598,
+      "fileCount": 18614,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -54396,7 +55548,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5235,
+      "fileCount": 5237,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54570,7 +55722,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32482,
+      "fileCount": 32502,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -54634,7 +55786,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources"
       ],
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
-      "fileCount": 314,
+      "fileCount": 440,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {

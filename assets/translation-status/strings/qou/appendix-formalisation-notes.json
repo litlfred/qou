@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "appendix-formalisation-notes",
  "hashes": {
-  "ar": "978fd99a759e6257",
-  "es": "23ea823cceaf474c",
-  "fr": "145075aa121fb3da",
-  "ru": "ecdfe2ca56b385a1",
-  "zh": "9238b1c64a6be6c1"
+  "ar": "02769da030d206a0",
+  "es": "23931b99147cde52",
+  "fr": "cf098d0108751437",
+  "ru": "1c0d2f2244e953d2",
+  "zh": "2451895d44976cd2"
  },
  "strings": [
   {
@@ -1301,39 +1301,39 @@
    }
   },
   {
-   "msgid": "{code0}, a typeclass with one field asserting the pentagon on that condition. It is inhabited by {code1} ({code2}). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$.",
-   "hash": "ab85cf31d47b15e9",
+   "msgid": "{code0}, a typeclass with one field asserting the pentagon on that condition. It is inhabited by {code1} ({code2}). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$. The closure condition leaves one free angle, and the relation is then <a0>the duplication formula of $\\mathrm{Cl}_2$</a0>.",
+   "hash": "bae8625adad77c23",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md"
    ],
    "locales": {
     "ar": {
-     "text": "{code0}، صنف أنماط ذو حقل واحد يؤكّد المخمّس على ذلك الشرط. ويسكنه {code1} ({code2}). وتلك النسخة تقصر علاقة الحدود الخمسة المبرهَنة لدالة بلوخ–ويغنر $D$ على دائرة الوحدة، حيث $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "{code0}, una clase de tipos con un campo que postula el pentágono bajo esa condición. Está habitada por {code1} ({code2}). Esa instancia restringe la relación de cinco términos demostrada de la función de Bloch–Wigner $D$ a la circunferencia unidad, donde $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "{code0}, une classe de types à un seul champ posant le pentagone sous cette condition. Elle est habitée par {code1} ({code2}). Cette instance restreint au cercle unité la relation à cinq termes démontrée de la fonction de Bloch–Wigner $D$, où $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "{code0} — класс типов с одним полем, постулирующим соотношение пятиугольника при этом условии. Он населён {code1} ({code2}). Этот экземпляр ограничивает доказанное пятичленное соотношение функции Блоха–Вигнера $D$ на единичную окружность, где $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "{code0}，一个类型类，含一个字段，断言在该条件下五边形成立。它由 {code1}（{code2}）实例化。该实例把 Bloch–Wigner 函数 $D$ 的已证明五项关系限制到单位圆上，在那里 $D(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -1379,78 +1379,78 @@
    }
   },
   {
-   "msgid": "**Artin braid towers, $A$-polynomial annihilators, and $q$-Zeilberger bar parity (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalises inductive Artin braid groups $B_n$, Markov equivalence classes, coloured-Jones inhomogeneous $q$-holonomic recurrences for $3_1$ and $4_1$, amphichiral :refterm[bar-involution]{#bar-involution} parity of $q$-Zeilberger certificates over {code0}, and torus-knot pole-order formulas $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$.",
-   "hash": "f2679b9c2fab34d1",
+   "msgid": "**Artin braid towers, $A$-polynomial annihilators, and $q$-Zeilberger bar parity (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalises inductive Artin braid groups $B_n$, Markov equivalence classes, coloured-Jones inhomogeneous $q$-holonomic recurrences for $3_1$ and $4_1$, amphichiral :refterm[bar-involution]{#meqou-foundations:bar-involution} parity of $q$-Zeilberger certificates over {code0}, and torus-knot pole-order formulas $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$.",
+   "hash": "f8aa495e541ff035",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md"
    ],
    "locales": {
     "ar": {
-     "text": "**أبراج ضفائر آرتين، ومُعدِمات كثير الحدود $A$، وتكافؤ البار لـ $q$-زايلبرغر (AJTrefoil، AJFigureEight، FourOneQZeilbergerBarParity، AlphaShiftTorus.AlphaShiftTorusKnot، jet_convergence_classical_limit).** يصوغ صوريًا زمر ضفائر آرتين الاستقرائية $B_n$، وأصناف تكافؤ ماركوف، والعلاقات التراجعية غير المتجانسة القابلة للتعريف هولونوميًا في $q$ لجونز الملوَّن لـ $3_1$ و$4_1$، وتكافؤ :refterm[التفاف البار (bar)]{#bar-involution} عديم الكيرالية لشهادات $q$-زايلبرغر على {code0}، وصيغ رتبة القطب لعقد الطارة $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "**Torres de trenzas de Artin, aniquiladores $A$-polinómicos y paridad barra de $q$-Zeilberger (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formaliza los grupos de trenzas de Artin inductivos $B_n$, las clases de equivalencia de Markov, las recurrencias $q$-holonómicas no homogéneas de Jones coloreado para $3_1$ y $4_1$, la paridad anfiquiral por :refterm[involución barra]{#bar-involution} de los certificados de $q$-Zeilberger sobre {code0} y las fórmulas del orden de los polos de los nudos tóricos $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "**Tours de tresses d'Artin, annulateurs du $A$-polynôme et parité barre de $q$-Zeilberger (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Formalise les groupes de tresses d'Artin inductifs $B_n$, les classes d'équivalence de Markov, les récurrences $q$-holonomes inhomogènes du Jones coloré pour $3_1$ et $4_1$, la parité amphichirale par :refterm[involution barre]{#bar-involution} des certificats de $q$-Zeilberger sur {code0}, et les formules d'ordre des pôles des nœuds toriques $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "**Башни кос Артина, $A$-полиномиальные аннуляторы и бар-чётность $q$-Цайльбергера (AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit).** Формализует индуктивные группы кос Артина $B_n$, классы марковской эквивалентности, неоднородные $q$-голономные рекуррентные соотношения для раскрашенного многочлена Джонса для $3_1$ и $4_1$, амфихиральную чётность относительно :refterm[бар-инволюции]{#bar-involution} для $q$-сертификатов Цайльбергера над {code0} и формулы порядка полюса для торических узлов $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "**Artin 辫塔、$A$-多项式零化子与 $q$-Zeilberger 杠奇偶性（AJTrefoil, AJFigureEight, FourOneQZeilbergerBarParity, AlphaShiftTorus.AlphaShiftTorusKnot, jet_convergence_classical_limit）。** 形式化了归纳定义的 Artin 辫群 $B_n$、马尔可夫等价类、$3_1$ 与 $4_1$ 的着色琼斯非齐次 $q$-完整递推、{code0} 上 $q$-Zeilberger 证书的非手性:refterm[杠对合]{#bar-involution}奇偶性，以及环面纽结极点阶公式 $\\alpha_{\\mathrm{shift}}(T(p,k)) = k(p-1)$。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
    }
   },
   {
-   "msgid": "**Bring's genus-four curve $\\Sigma_4$ and octonionic $G_2 / \\mathrm{SU}(3)$ colour algebra (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalises the complete intersection $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ in $\\mathbb{P}^4$, its $S_5/A_5$ automorphism action, Riemann--Hurwitz Euler characteristic $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), and the eight-dimensional Cayley--Dickson :refterm[octonion algebra]{#octonion-algebra} $\\mathbb{O}$ over generic rings with derivation algebra $\\mathfrak{g}_2$ and $\\mathfrak{su}(3)$ imaginary-unit stabilizer.",
-   "hash": "3d3e8f17b1c5316f",
+   "msgid": "**Bring's genus-four curve $\\Sigma_4$ and octonionic $G_2 / \\mathrm{SU}(3)$ colour algebra (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalises the complete intersection $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ in $\\mathbb{P}^4$, its $S_5/A_5$ automorphism action, Riemann--Hurwitz Euler characteristic $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), and the eight-dimensional Cayley--Dickson :refterm[octonion algebra]{#meqou-standard-model:octonion-algebra} $\\mathbb{O}$ over generic rings with derivation algebra $\\mathfrak{g}_2$ and $\\mathfrak{su}(3)$ imaginary-unit stabilizer.",
+   "hash": "d414e75009ed8f70",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-braid-knot-octonion.md"
    ],
    "locales": {
     "ar": {
-     "text": "**منحنى برنغ ذو الجنس أربعة $\\Sigma_4$ والجبر اللوني الأوكتونيوني $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular، A5LeastHyperbolicChi، BondChiralitySixStrand).** يصوغ صوريًا التقاطع التام $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ في $\\mathbb{P}^4$، وفعل التماثلات الذاتية $S_5/A_5$ عليه، ومميِّز أويلر لريمان--هورفيتز $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$)، و:refterm[جبر الأوكتونيونات]{#octonion-algebra} الثماني الأبعاد لكايلي--ديكسون $\\mathbb{O}$ على حلقات عامة مع جبر الاشتقاقات $\\mathfrak{g}_2$ ومُثبِّت الوحدة التخيلية $\\mathfrak{su}(3)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "**La curva de Bring de género cuatro $\\Sigma_4$ y el álgebra de color octoniónica $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formaliza la intersección completa $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ en $\\mathbb{P}^4$, su acción de automorfismos $S_5/A_5$, la característica de Euler de Riemann--Hurwitz $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$) y el :refterm[álgebra de octoniones]{#octonion-algebra} de Cayley--Dickson de dimensión ocho $\\mathbb{O}$ sobre anillos genéricos, con álgebra de derivaciones $\\mathfrak{g}_2$ y estabilizador de la unidad imaginaria $\\mathfrak{su}(3)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "**Courbe de Bring de genre quatre $\\Sigma_4$ et algèbre de couleur octonionique $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Formalise l'intersection complète $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ dans $\\mathbb{P}^4$, son action d'automorphismes $S_5/A_5$, la caractéristique d'Euler de Riemann--Hurwitz $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$), et l':refterm[algèbre des octonions]{#octonion-algebra} de Cayley--Dickson de dimension huit $\\mathbb{O}$ sur des anneaux génériques, d'algèbre de dérivations $\\mathfrak{g}_2$ et de stabilisateur d'unité imaginaire $\\mathfrak{su}(3)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "**Кривая Бринга рода четыре $\\Sigma_4$ и октонионная цветовая алгебра $G_2 / \\mathrm{SU}(3)$ (RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand).** Формализует полное пересечение $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$ в $\\mathbb{P}^4$, его действие автоморфизмами $S_5/A_5$, эйлерову характеристику по Риману--Гурвицу $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$ ($g = 4$) и восьмимерную :refterm[алгебру октонионов]{#octonion-algebra} Кэли--Диксона $\\mathbb{O}$ над общими кольцами с алгеброй дифференцирований $\\mathfrak{g}_2$ и стабилизатором мнимых единиц $\\mathfrak{su}(3)$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "**Bring 亏格四曲线 $\\Sigma_4$ 与八元数 $G_2 / \\mathrm{SU}(3)$ 颜色代数（RiemannHurwitzCellular, A5LeastHyperbolicChi, BondChiralitySixStrand）。** 形式化了 $\\mathbb{P}^4$ 中的完全交 $\\sum_{i=1}^5 z_i = \\sum_{i=1}^5 z_i^2 = \\sum_{i=1}^5 z_i^3 = 0$、其 $S_5/A_5$ 自同构作用、Riemann--Hurwitz Euler 示性数 $\\chi_{\\mathrm{eu}}(\\Sigma_4) = 2 - 2g = -6$（$g = 4$），以及一般环上的八维 Cayley--Dickson :refterm[八元数代数]{#octonion-algebra} $\\mathbb{O}$，其导子代数为 $\\mathfrak{g}_2$，虚单位稳定子为 $\\mathfrak{su}(3)$。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -1496,39 +1496,39 @@
    }
   },
   {
-   "msgid": "**Coordinate :refterm[quantum group]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, Haar positivity, and little-$q$-Jacobi basis (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Constructs the Poincaré--Birkhoff--Witt basis, coassociative coproduct, $\\ast$-involution, unique left/right-invariant Haar state, positive-definite Hankel moment matrices, orthogonal little-$q$-Jacobi matrix coefficients, Woronowicz twisted derivations, and modular Nakayama automorphisms of $O_q(\\mathrm{SU}(2))$.",
-   "hash": "8ebcc198a6e6f987",
+   "msgid": "**Coordinate :refterm[quantum group]{#meqou-foundations:quantum-su2} $O_q(\\mathrm{SU}(2))$, Haar positivity, and little-$q$-Jacobi basis (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Constructs the Poincaré--Birkhoff--Witt basis, coassociative coproduct, $\\ast$-involution, unique left/right-invariant Haar state, positive-definite Hankel moment matrices, orthogonal little-$q$-Jacobi matrix coefficients, Woronowicz twisted derivations, and modular Nakayama automorphisms of $O_q(\\mathrm{SU}(2))$.",
+   "hash": "a7497aee384eee62",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md"
    ],
    "locales": {
     "ar": {
-     "text": "**:refterm[الزمرة الكمومية]{#quantum-su2} الإحداثية $O_q(\\mathrm{SU}(2))$، وموجبية هار، وأساس جاكوبي-$q$ الصغير (OqSU2PBW، OqSU2Coproduct، OqSU2HaarState، OqSU2HaarPositivity، OqSU2HaarHankel، OqSU2LittleQJacobiBasis، OqSU2ModularNakayama، OqSU2WoronowiczCartan).** يبني أساس بوانكاريه--بيركهوف--ويت، والضرب المرافق التجميعي المرافق، والالتفاف $\\ast$، وحالة هار الوحيدة اللامتغيرة يسارًا/يمينًا، ومصفوفات عزوم هانكل الموجبة التعريف، ومعاملات مصفوفات جاكوبي-$q$ الصغيرة المتعامدة، واشتقاقات ورونوفيتش الملتوية، والتماثلات الذاتية النمطية لناكاياما لـ $O_q(\\mathrm{SU}(2))$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "**:refterm[Grupo cuántico]{#quantum-su2} de coordenadas $O_q(\\mathrm{SU}(2))$, positividad de Haar y base de little-$q$-Jacobi (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Construye la base de Poincaré--Birkhoff--Witt, el coproducto coasociativo, la $\\ast$-involución, el único estado de Haar invariante por la izquierda/derecha, las matrices de momentos de Hankel definidas positivas, los coeficientes matriciales ortogonales de little-$q$-Jacobi, las derivaciones torcidas de Woronowicz y los automorfismos modulares de Nakayama de $O_q(\\mathrm{SU}(2))$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "**:refterm[Groupe quantique]{#quantum-su2} de coordonnées $O_q(\\mathrm{SU}(2))$, positivité de Haar et base des petits $q$-Jacobi (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Construit la base de Poincaré--Birkhoff--Witt, le coproduit coassociatif, la $\\ast$-involution, l'état de Haar unique invariant à gauche et à droite, les matrices de moments de Hankel définies positives, les coefficients matriciels orthogonaux des petits $q$-Jacobi, les dérivations tordues de Woronowicz et les automorphismes de Nakayama modulaires de $O_q(\\mathrm{SU}(2))$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "**Координатная :refterm[квантовая группа]{#quantum-su2} $O_q(\\mathrm{SU}(2))$, положительность Хаара и базис малых $q$-многочленов Якоби (OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan).** Строит базис Пуанкаре--Биркгофа--Витта, коассоциативное копроизведение, $\\ast$-инволюцию, единственное лево-/правоинвариантное состояние Хаара, положительно определённые ганкелевы матрицы моментов, ортогональные матричные коэффициенты малых $q$-многочленов Якоби, скрученные дифференцирования Вороновича и модулярные автоморфизмы Накаямы для $O_q(\\mathrm{SU}(2))$.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "**坐标:refterm[量子群]{#quantum-su2} $O_q(\\mathrm{SU}(2))$、Haar 正性与小 $q$-Jacobi 基（OqSU2PBW, OqSU2Coproduct, OqSU2HaarState, OqSU2HaarPositivity, OqSU2HaarHankel, OqSU2LittleQJacobiBasis, OqSU2ModularNakayama, OqSU2WoronowiczCartan）。** 构造了 $O_q(\\mathrm{SU}(2))$ 的 Poincaré--Birkhoff--Witt 基、余结合余乘法、$\\ast$-对合、唯一的左/右不变 Haar 态、正定 Hankel 矩矩阵、正交的小 $q$-Jacobi 矩阵系数、Woronowicz 扭曲导子以及模 Nakayama 自同构。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -1652,39 +1652,39 @@
    }
   },
   {
-   "msgid": "**Habiro cyclotomic ring homomorphisms and Newton ladders (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalises rising $q$-Pochhammer ideals $(q;q)_m$, exact ring-homomorphism specialisation of Habiro series $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ at every root of unity via polynomial tail annihilation, Newton interpolation ladders, and :refterm[bar-involution]{#bar-involution} ($q \\leftrightarrow q^{-1}$) parity identities.",
-   "hash": "d5f9a2ff7ceeca7c",
+   "msgid": "**Habiro cyclotomic ring homomorphisms and Newton ladders (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalises rising $q$-Pochhammer ideals $(q;q)_m$, exact ring-homomorphism specialisation of Habiro series $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ at every root of unity via polynomial tail annihilation, Newton interpolation ladders, and :refterm[bar-involution]{#meqou-foundations:bar-involution} ($q \\leftrightarrow q^{-1}$) parity identities.",
+   "hash": "7f326f762bf33e84",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-q-calculus.md"
    ],
    "locales": {
     "ar": {
-     "text": "**تشاكلات حلقات هابيرو الدائرية وسلالم نيوتن (CyclotomicEvaluation، CyclotomicEvaluationRingHom، HabiroCyclotomicSeries، HabiroNewtonLadder، HabiroBarInvolution، HabiroEvaluationTrichotomy).** يصوغ صوريًا مثاليات بوخهامر-$q$ الصاعدة $(q;q)_m$، والتخصيص الدقيق بتشاكل الحلقات لمتسلسلات هابيرو $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ عند كل جذر للوحدة عبر إعدام الذيول الحدودية، وسلالم استيفاء نيوتن، ومتطابقات تكافؤ :refterm[التفاف البار (bar)]{#bar-involution} ($q \\leftrightarrow q^{-1}$).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "**Homomorfismos de anillos ciclotómicos de Habiro y escaleras de Newton (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formaliza los ideales ascendentes de $q$-Pochhammer $(q;q)_m$, la especialización exacta por homomorfismos de anillos de las series de Habiro $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ en toda raíz de la unidad mediante la aniquilación de colas polinómicas, las escaleras de interpolación de Newton y las identidades de paridad de la :refterm[involución barra]{#bar-involution} ($q \\leftrightarrow q^{-1}$).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "**Homomorphismes d'anneaux cyclotomiques de Habiro et échelles de Newton (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Formalise les idéaux de $q$-Pochhammer croissants $(q;q)_m$, la spécialisation exacte par homomorphisme d'anneaux des séries de Habiro $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ en toute racine de l'unité par annihilation polynomiale des queues, les échelles d'interpolation de Newton, et les identités de parité par :refterm[involution barre]{#bar-involution} ($q \\leftrightarrow q^{-1}$).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "**Гомоморфизмы циклотомических колец Хабиро и ньютоновы лестницы (CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy).** Формализует восходящие $q$-идеалы Похгаммера $(q;q)_m$, точную специализацию рядов Хабиро $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ гомоморфизмом колец в каждом корне из единицы посредством аннулирования полиномиальных хвостов, ньютоновы интерполяционные лестницы и тождества чётности относительно :refterm[бар-инволюции]{#bar-involution} ($q \\leftrightarrow q^{-1}$).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "**Habiro 分圆环同态与 Newton 阶梯（CyclotomicEvaluation, CyclotomicEvaluationRingHom, HabiroCyclotomicSeries, HabiroNewtonLadder, HabiroBarInvolution, HabiroEvaluationTrichotomy）。** 形式化了升 $q$-Pochhammer 理想 $(q;q)_m$、经由多项式尾零化在每个单位根处对 Habiro 级数 $\\widehat{\\mathbb{Z}[q]} = \\varprojlim \\mathbb{Z}[q]/((q;q)_m)$ 的精确环同态特化、Newton 插值阶梯，以及:refterm[杠对合]{#bar-involution}（$q \\leftrightarrow q^{-1}$）奇偶性恒等式。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -2510,39 +2510,39 @@
    }
   },
   {
-   "msgid": "$8\\,\\mathrm{Cl}_2(\\pi/4)$ carrier",
-   "hash": "bd41f342588b95f7",
+   "msgid": "$8\\,\\mathrm{Cl}_2(\\pi/2)$ carrier",
+   "hash": "2e7702b3c7dad395",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md"
    ],
    "locales": {
     "ar": {
-     "text": "الحامل $8\\,\\mathrm{Cl}_2(\\pi/4)$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "portador $8\\,\\mathrm{Cl}_2(\\pi/4)$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "porteur $8\\,\\mathrm{Cl}_2(\\pi/4)$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Носитель $8\\,\\mathrm{Cl}_2(\\pi/4)$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$8\\,\\mathrm{Cl}_2(\\pi/4)$ 载体",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -2737,45 +2737,6 @@
     },
     "zh": {
      "text": "满足 $d_r \\circ d_r = 0$ 的 $R$-模双分次页 {code0}、子商翻页同构 $E_{r+1} \\cong \\ker d_r / \\mathrm{im}\\,d_r$，以及稳定化定理 {code1}",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "$S(x,y)$ is the alternating symbol of $\\mathrm{Li}_{1,1}(x,y)$, and $\\delta[u]$ is the alternating symbol of $\\mathrm{Li}_2(u)$. So the proposition is the symbol-level form of the classical weight-$2$ depth reduction",
-   "hash": "3e21392494eac5cd",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "$S(x,y)$ هو الرمز المتناوب لـ $\\mathrm{Li}_{1,1}(x,y)$، و$\\delta[u]$ هو الرمز المتناوب لـ $\\mathrm{Li}_2(u)$. فالقضية إذن هي الصيغة على مستوى الرموز لاختزال العمق الكلاسيكي ذي الوزن $2$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "$S(x,y)$ es el símbolo alternado de $\\mathrm{Li}_{1,1}(x,y)$, y $\\delta[u]$ es el símbolo alternado de $\\mathrm{Li}_2(u)$. Así, la proposición es la forma a nivel de símbolos de la reducción de profundidad clásica de peso $2$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "$S(x,y)$ est le symbole alterné de $\\mathrm{Li}_{1,1}(x,y)$, et $\\delta[u]$ est le symbole alterné de $\\mathrm{Li}_2(u)$. La proposition est donc la forme au niveau des symboles de la réduction de profondeur classique de poids $2$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "$S(x,y)$ есть знакопеременный символ $\\mathrm{Li}_{1,1}(x,y)$, а $\\delta[u]$ есть знакопеременный символ $\\mathrm{Li}_2(u)$. Таким образом, предложение и есть форма на уровне символов той самой классической редукции глубины веса $2$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$S(x,y)$ 是 $\\mathrm{Li}_{1,1}(x,y)$ 的交错符号，$\\delta[u]$ 是 $\\mathrm{Li}_2(u)$ 的交错符号。因此该命题是经典权 $2$ 深度约化的符号层面形式",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -3212,6 +3173,84 @@
    }
   },
   {
+   "msgid": "All five lie on the unit circle if and only if $|x| = 1$ and $y = x^{-1}$. They are then $x,\\ x^{-1},\\ x^{-2},\\ -x^{-1},\\ -x$, with $x^2 \\neq 1$.",
+   "hash": "cf03f5ac7f9bc85c",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "All three items rest on the same three complements. With $f_1 = y(x-1)/(1-y)$, $f_2 = y/(y-1)$ and $f_3 = xy$,",
+   "hash": "b23ad4d1f0ee90c0",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "along $q \\to 1$, $n \\to \\infty$, and $n(1-q) \\to \\infty$. The file adds:",
    "hash": "e1e4755ca0590bce",
    "sources": [
@@ -3485,6 +3524,45 @@
    }
   },
   {
+   "msgid": "and they add up to the right-hand side. $\\square$",
+   "hash": "962efc81449f327e",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Arbitrary {code0} (all characteristics)",
    "hash": "b193a49c00fe4c35",
    "sources": [
@@ -3635,6 +3713,45 @@
     "zh": {
      "text": "Artin 辫塔、$A$-多项式与 $q$-Zeilberger 杠奇偶性递推、Vassiliev 弦图与 Bar-Natan 四项（$4T$）权系统、Bring 亏格 $4$ 曲线 $\\Sigma_4$（$\\chi_{\\mathrm{eu}} = -6$，$S_5/A_5$）、八元数 $G_2 / \\mathrm{SU}(3)$ 稳定子代数",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "At $y = 0$, where these quotients are not defined, $\\mathrm{Li}_2'(0) = 1$ gives $(x-1) + 1 - x = 0$, the same value. Both sides of the identity vanish at $y = 0$ and have the same derivative, so they agree.",
+   "hash": "af85b315f58a694b",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -3836,39 +3953,78 @@
    }
   },
   {
-   "msgid": "Between {code0} and the monograph's domain chapters sit six standalone Lean 4 community libraries—covering Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry—each packaged with zero dependencies on physics-facing modules.",
-   "hash": "3a65018e70e0e844",
+   "msgid": "because the inner sum collects every pair $(j, m)$ with $j + m = n - 1$.",
+   "hash": "059fb81e2482965d",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Between {code0} and the monograph's domain chapters sit six standalone Lean 4 community libraries. They cover Iwahori--Hecke rewriting, Nakayama-twisted Frobenius--Hopf algebras, ordered-field conic duality, Rieffel compact quantum metrics, Jackson $q$-calculus, and braid-octonion geometry. None of them depends on a physics-facing module.",
+   "hash": "b532b9a9321fedc6",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/intro-lean-community-libraries.md"
    ],
    "locales": {
     "ar": {
-     "text": "بين {code0} وفصول المجالات في الدراسة تقع ست مكتبات مجتمعية مستقلة بلغة Lean 4—تغطي إعادة الكتابة لإيواهوري--هيكه، وجبور فروبينيوس--هوبف الملتوية بناكاياما، والثنوية المخروطية على الحقول المرتَّبة، والمتريات الكمومية المتراصّة لريفل، وحسبان-$q$ لجاكسون، وهندسة الضفائر والأوكتونيونات—كلٌّ منها محزوم دون أي تبعيّات على الوحدات المتّجهة نحو الفيزياء.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Entre {code0} y los capítulos temáticos de la monografía se sitúan seis bibliotecas comunitarias independientes de Lean 4 —que abarcan la reescritura de Iwahori--Hecke, las álgebras de Frobenius--Hopf torcidas por Nakayama, la dualidad cónica sobre cuerpos ordenados, las métricas cuánticas compactas de Rieffel, el cálculo $q$ de Jackson y la geometría de trenzas y octoniones—, cada una empaquetada sin ninguna dependencia de los módulos orientados a la física.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Entre {code0} et les chapitres thématiques de la monographie se trouvent six bibliothèques communautaires Lean 4 autonomes — couvrant la réécriture d'Iwahori--Hecke, les algèbres de Frobenius--Hopf tordues par Nakayama, la dualité conique sur corps ordonnés, les métriques quantiques compactes de Rieffel, le $q$-calcul de Jackson et la géométrie tresses-octonions —, chacune empaquetée sans aucune dépendance envers les modules tournés vers la physique.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Между {code0} и предметными главами монографии располагаются шесть самостоятельных библиотек сообщества Lean 4, охватывающих переписывание Ивахори--Гекке, Накаяма-скрученные алгебры Фробениуса--Хопфа, коническую двойственность над упорядоченными полями, компактные квантовые метрики Риффеля, $q$-исчисление Джексона и геометрию кос и октонионов, — каждая упакована без каких-либо зависимостей от модулей, обращённых к физике.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "在 {code0} 与专著的各领域章节之间，有六个独立的 Lean 4 社区库——涵盖 Iwahori--Hecke 重写、Nakayama 扭曲的 Frobenius--Hopf 代数、有序域锥对偶、Rieffel 紧量子度量、Jackson $q$-微积分以及辫–八元数几何——每个库都打包为不依赖任何面向物理的模块。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -3953,39 +4109,39 @@
    }
   },
   {
-   "msgid": "Borel rational $K$-group rank {code0} for signatures $(r_1, r_2)$ (contrasting $\\mathbb{Q}(\\sqrt{5})$ weight-$2$ rank $0$ against $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$, and cubic $(1,1)$ rank $1$), Jonquière $B_3$ fifth-root evaluations, five-step {code1} filtration, and non-integrality of $50a1/50a2$ elliptic $j$-invariants",
-   "hash": "4a42cb6b2fed6b9a",
+   "msgid": "Borel rational $K$-group rank {code0} for signatures $(r_1, r_2)$ (contrasting $\\mathbb{Q}(\\sqrt{5})$ weight-$2$ rank $0$ against $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$, and cubic $(1,1)$ rank $1$), Jonquière $B_3$ fifth-root evaluations, five-step {code1} filtration, and non-integrality of $50a1/50a3$ elliptic $j$-invariants",
+   "hash": "06c0361352070a96",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md"
    ],
    "locales": {
     "ar": {
-     "text": "رتبة زمرة $K$ الكسرية لبوريل {code0} للتوقيعات $(r_1, r_2)$ (مقابلةً رتبة الوزن $2$ لـ $\\mathbb{Q}(\\sqrt{5})$ وهي $0$ بالرتبة $1$ لـ $\\mathbb{Q}(\\sqrt{-3})$ و$\\mathbb{Q}(i)$ والحقل التكعيبي $(1,1)$)، وتقييمات جونكيير $B_3$ عند الجذور الخامسة، وترشيح {code1} ذي الخطوات الخمس، وعدم صحّة لامتغيّرات $j$ الإهليلجية لـ $50a1/50a2$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Rango del $K$-grupo racional de Borel {code0} para las signaturas $(r_1, r_2)$ (contrastando el rango $0$ de peso $2$ de $\\mathbb{Q}(\\sqrt{5})$ con $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$ y el rango $1$ de $(1,1)$ cúbico), evaluaciones de Jonquière $B_3$ en raíces quintas, filtración {code1} de cinco pasos y no integralidad de los $j$-invariantes elípticos $50a1/50a2$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Rang du $K$-groupe rationnel de Borel {code0} pour les signatures $(r_1, r_2)$ (opposant le rang $0$ en poids $2$ de $\\mathbb{Q}(\\sqrt{5})$ au rang $1$ de $\\mathbb{Q}(\\sqrt{-3})$, de $\\mathbb{Q}(i)$ et des corps cubiques $(1,1)$), évaluations de Jonquière $B_3$ en racines cinquièmes, filtration {code1} en cinq étapes, et non-intégralité des $j$-invariants elliptiques $50a1/50a2$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Ранг рациональной $K$-группы Бореля {code0} для сигнатур $(r_1, r_2)$ (противопоставляя $\\mathbb{Q}(\\sqrt{5})$ веса $2$ ранга $0$ $\\mathbb{Q}(\\sqrt{-3})$, $\\mathbb{Q}(i)$ и кубическому $(1,1)$ ранга $1$), значения Жонкьера $B_3$ в корнях пятой степени, пятиступенчатая фильтрация {code1} и нецелочисленность эллиптических $j$-инвариантов $50a1/50a2$",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "符号差 $(r_1, r_2)$ 的 Borel 有理 $K$ 群秩 {code0}（对比 $\\mathbb{Q}(\\sqrt{5})$ 的权 $2$ 秩 $0$ 与 $\\mathbb{Q}(\\sqrt{-3})$、$\\mathbb{Q}(i)$ 及三次 $(1,1)$ 域的秩 $1$）、Jonquière $B_3$ 五次根求值、五步 {code1} 滤过，以及 $50a1/50a2$ 椭圆 $j$-不变量的非整性",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -4737,6 +4893,45 @@
    }
   },
   {
+   "msgid": "Conversely, these five points lie on the circle if $x$ does.",
+   "hash": "21f9f19609647a99",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Core formalised result",
    "hash": "14f94b436034f062",
    "sources": [
@@ -5246,45 +5441,6 @@
    }
   },
   {
-   "msgid": "Each term $\\log a \\cdot d\\log b$ contributes $a \\otimes b$ to the symbol. Alternating gives $a \\wedge b$, and the four terms give $S(x,y)$. The same rule applied to $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ gives $u \\wedge (1-u) = \\delta[u]$, which is why $\\delta$ is the right map to compare against.",
-   "hash": "e7ff26bf2e68cf11",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "كل حدّ $\\log a \\cdot d\\log b$ يُسهم بـ $a \\otimes b$ في الرمز. والتبديل التناوبي يعطي $a \\wedge b$، والحدود الأربعة تعطي $S(x,y)$. والقاعدة نفسها مطبَّقةً على $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ تعطي $u \\wedge (1-u) = \\delta[u]$، ولهذا كان $\\delta$ هو التطبيق الصحيح للمقارنة به.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Cada término $\\log a \\cdot d\\log b$ aporta $a \\otimes b$ al símbolo. La alternancia da $a \\wedge b$, y los cuatro términos dan $S(x,y)$. La misma regla aplicada a $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ da $u \\wedge (1-u) = \\delta[u]$, razón por la cual $\\delta$ es la aplicación adecuada con la que comparar.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Chaque terme $\\log a \\cdot d\\log b$ contribue $a \\otimes b$ au symbole. L'antisymétrisation donne $a \\wedge b$, et les quatre termes donnent $S(x,y)$. La même règle appliquée à $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ donne $u \\wedge (1-u) = \\delta[u]$, ce qui explique pourquoi $\\delta$ est la bonne application de comparaison.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Каждый член $\\log a \\cdot d\\log b$ вносит в символ $a \\otimes b$. Альтернирование даёт $a \\wedge b$, а четыре члена дают $S(x,y)$. То же правило, применённое к $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$, даёт $u \\wedge (1-u) = \\delta[u]$; именно поэтому $\\delta$ — правильное отображение для сравнения.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "每一项 $\\log a \\cdot d\\log b$ 向符号贡献 $a \\otimes b$。交错化得到 $a \\wedge b$，四项合起来给出 $S(x,y)$。将同一规则应用于 $d\\,\\mathrm{Li}_2(u) = -\\log(1-u)\\,d\\log u$ 得到 $u \\wedge (1-u) = \\delta[u]$，这就是为何 $\\delta$ 是应当与之比较的正确映射。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Écalle alien-derivation Leibniz rules, Borel--Watson sectorial Laplace transport bounds, and generic commutative-ring Cauchy--Binet determinant identities",
    "hash": "8b2ced3643b7c6bd",
    "sources": [
@@ -5480,39 +5636,39 @@
    }
   },
   {
-   "msgid": "Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 904 of 920 (98.3%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 205 primary open conjectures of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which 120 (58.5%) are class-axiomatised in Lean using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>.",
-   "hash": "eeb691857ae51ac9",
+   "msgid": "Every proof in this paper has a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 1086 of 1101 (98.6%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 191 primary open conjectures of its own, of which 111 (58.1%) are class-axiomatised in Lean using the conditional-class convention; famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately. Downstream results then remain fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>. The Lean modules that no part of this paper names are listed, by subject, at <a1>https://litlfred.github.io/qou/en/lean/without-blocks/</a1>.",
+   "hash": "d08e6eec8bf39034",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md"
    ],
    "locales": {
     "ar": {
-     "text": "لكل برهان في هذه الورقة تصويرٌ صوري مقابل في Lean 4، إلا حيث يُستشهَد صراحةً بمراجع خارجية لنتائج سابقة كبيرة. يحمل 904 من أصل 920 (98.3%) ادعاءً قابلًا للبرهان (مبرهنات، وتوطئات، وقضايا، ونتائج) براهينَ Lean كاملة؛ ويحمل الباقي العلامة {code0} مقابل مرجع ببليوغرافي صريح. وتطرح الورقة 205 حدسيات مفتوحة أولية خاصة بها—وتُحصى على حدة المسائلُ المفتوحة الخارجية الشهيرة التي ترتبط بها، والحدسياتُ المشروطة بتلك الأولية—منها 120 (58.5%) مُسلَّمة الأصناف في Lean وفق اصطلاح الأصناف المشروطة. ويتيح هذا بقاء النتائج اللاحقة مبرهناتٍ مشروطة متحقَّقًا منها تحققًا تامًا. وتوجد مصادر Lean في <a0>https://github.com/litlfred/qou</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Toda demostración de este artículo posee una formalización correspondiente en Lean 4, salvo donde se citan explícitamente referencias externas para resultados previos extensos. 904 de 920 (98,3 %) afirmaciones demostrables (teoremas, lemas, proposiciones, corolarios) llevan demostraciones completas en Lean; el resto lleva la marca {code0} frente a una referencia bibliográfica explícita. El artículo plantea 205 conjeturas abiertas primarias propias —los problemas abiertos externos famosos con los que conecta, y las conjeturas condicionales a esas primarias, se cuentan por separado—, de las cuales 120 (58,5 %) están axiomatizadas como clases en Lean mediante la convención de clase condicional. Esto permite que los resultados posteriores persistan como teoremas condicionales totalmente verificados. Las fuentes Lean se encuentran en <a0>https://github.com/litlfred/qou</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Chaque démonstration de cet article possède une formalisation Lean 4 correspondante, sauf lorsqu'elle cite explicitement des références externes pour d'importants résultats antérieurs. 904 des 920 (98,3 %) énoncés démontrables (théorèmes, lemmes, propositions, corollaires) portent des démonstrations Lean complètes ; les autres portent le marqueur {code0} renvoyant à une référence bibliographique explicite. L'article pose 205 conjectures ouvertes primaires qui lui sont propres — les problèmes ouverts externes célèbres auxquels il se rattache, ainsi que les conjectures conditionnelles à ces primaires, sont comptés séparément — dont 120 (58,5 %) sont axiomatisées par classe en Lean selon la convention de classe conditionnelle. Cela permet aux résultats en aval de subsister en tant que théorèmes conditionnels entièrement vérifiés. Les sources Lean se trouvent à <a0>https://github.com/litlfred/qou</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Каждое доказательство в этой работе имеет соответствующую формализацию в Lean 4, за исключением случаев явной ссылки на внешние источники для крупных предшествующих результатов. 904 из 920 (98,3%) доказуемых утверждений (теорем, лемм, предложений, следствий) снабжены полными доказательствами в Lean; остальные несут маркер {code0} с явной библиографической ссылкой. В работе поставлено 205 собственных первичных открытых гипотез — известные внешние открытые проблемы, с которыми она связана, и гипотезы, условные относительно этих первичных, учитываются отдельно, — из которых 120 (58,5%) аксиоматизированы классами в Lean по соглашению об условных классах. Это позволяет последующим результатам сохраняться как полностью верифицированные условные теоремы. Исходные файлы Lean находятся по адресу <a0>https://github.com/litlfred/qou</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "本文中的每个证明都有对应的 Lean 4 形式化，但明确引用外部文献中的大型已有结果之处除外。920 条可证明命题（定理、引理、命题、推论）中有 904 条（98.3%）带有完整的 Lean 证明；其余带有 {code0} 标记，并指向明确的文献出处。本文自身提出 205 个主要开放猜想——与之相关联的著名外部开放问题，以及以这些主要猜想为条件的猜想，另行统计——其中 120 个（58.5%）在 Lean 中按条件类约定进行了类公理化。这使得下游结果能够作为完全验证的条件性定理保留下来。Lean 源代码位于 <a0>https://github.com/litlfred/qou</a0>。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -5792,39 +5948,117 @@
    }
   },
   {
-   "msgid": "Formalises finite polygonal embeddings in $\\mathbb{R}^3$, elementary $\\Delta$-moves (triangle Reidemeister ambient isotopy), geometric braid closures and twisted-band annuli, :refterm[affine cone]{#bring-cone-tetraplectic-structure} maps, and Čech nerve degree invariants for genus-$4$ surface covers (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>).",
-   "hash": "e44a4da867caa2df",
+   "msgid": "For $x \\neq 0, 1$ the total differential of $\\mathrm{Li}_{1,1}$ is",
+   "hash": "5274b3a15abef416",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "For complex $x$, $y$ with $|y| < 1$ and $|xy| < 1$, none of the three arguments below lies on the cut, and",
+   "hash": "4cb314b12da3f1cd",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Formalises finite polygonal embeddings in $\\mathbb{R}^3$, elementary $\\Delta$-moves (triangle Reidemeister ambient isotopy), geometric braid closures and twisted-band annuli, :refterm[affine cone]{#meqou-geometry-and-mass:bring-cone-tetraplectic-structure} maps, and Čech nerve degree invariants for genus-$4$ surface covers (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>).",
+   "hash": "74947a53be9a5d07",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md"
    ],
    "locales": {
     "ar": {
-     "text": "يصوِّر صوريًّا التضمينات المضلعية المنتهية في $\\mathbb{R}^3$، وحركات $\\Delta$ الأولية (التماثل المحيطي المثلثي لرايدمايستر)، وإغلاقات الضفائر الهندسية وحلقيات الأشرطة الملتوية، وتطبيقات :refterm[المخروط التآلفي]{#bring-cone-tetraplectic-structure}، ولا متغيرات درجة عصب تشيك لأغطية السطوح من الجنس $4$ (<a0>reidemeister1932</a0>، <a1>alexander1923</a1>، <a2>lickorish1997</a2>، <a3>rolfsen</a3>).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Formaliza incrustaciones poligonales finitas en $\\mathbb{R}^3$, $\\Delta$-movimientos elementales (isotopía ambiente de Reidemeister por triángulos), clausuras geométricas de trenzas y anillos de bandas torcidas, aplicaciones de :refterm[cono afín]{#bring-cone-tetraplectic-structure} e invariantes de grado del nervio de Čech para recubrimientos de superficies de género $4$ (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Formalise les plongements polygonaux finis dans $\\mathbb{R}^3$, les $\\Delta$-mouvements élémentaires (isotopie ambiante de Reidemeister par triangles), les clôtures géométriques de tresses et les anneaux à bande tordue, les applications de :refterm[cône affine]{#bring-cone-tetraplectic-structure} et les invariants de degré du nerf de Čech pour les revêtements de surfaces de genre $4$ (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Формализует конечные полигональные вложения в $\\mathbb{R}^3$, элементарные $\\Delta$-движения (объемлющая изотопия Рейдемейстера для треугольников), геометрические замыкания кос и перекрученные ленточные кольца, отображения :refterm[аффинного конуса]{#bring-cone-tetraplectic-structure} и инварианты степени нерва Чеха для накрытий поверхностей рода $4$ (<a0>reidemeister1932</a0>, <a1>alexander1923</a1>, <a2>lickorish1997</a2>, <a3>rolfsen</a3>).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "形式化了 $\\mathbb{R}^3$ 中的有限多边形嵌入、初等 $\\Delta$-移动（三角形 Reidemeister 环境同痕）、几何辫闭包与扭带环面、:refterm[仿射锥]{#bring-cone-tetraplectic-structure}映射，以及亏格 $4$ 曲面覆叠的 Čech 神经度数不变量（<a0>reidemeister1932</a0>，<a1>alexander1923</a1>，<a2>lickorish1997</a2>，<a3>rolfsen</a3>）。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -6026,39 +6260,78 @@
    }
   },
   {
-   "msgid": "General-purpose definitions and theorems that depend only on {code0}—with zero imports from project-specific physical or phenomenological namespaces—live in the standalone {code1} tier so each subgraph can be upstreamed independently.",
-   "hash": "ed15f4608ae18231",
+   "msgid": "General-purpose definitions and theorems that depend only on {code0} live in the standalone {code1} tier. They import nothing from the project's physical or phenomenological namespaces, so each subgraph can be upstreamed independently.",
+   "hash": "a4f7099959b9b037",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md"
    ],
    "locales": {
     "ar": {
-     "text": "التعاريف والمبرهنات العامة الغرض التي لا تعتمد إلا على {code0}—دون أي استيراد من فضاءات أسماء فيزيائية أو ظاهراتية خاصة بالمشروع—تقيم في الطبقة المستقلة {code1} كي يمكن دمج كل رسم بياني جزئي في المشروع الأصلي (upstream) على نحو مستقل.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Las definiciones y teoremas de propósito general que dependen solo de {code0} —sin ninguna importación de espacios de nombres físicos o fenomenológicos específicos del proyecto— residen en el nivel independiente {code1}, de modo que cada subgrafo pueda incorporarse upstream de forma independiente.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Les définitions et théorèmes d'usage général qui ne dépendent que de {code0} — sans aucune importation depuis des espaces de noms physiques ou phénoménologiques propres au projet — résident dans le niveau autonome {code1}, de sorte que chaque sous-graphe puisse être intégré en amont indépendamment.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Определения и теоремы общего назначения, зависящие только от {code0} — без единого импорта из проектных физических или феноменологических пространств имён, — располагаются в отдельном уровне {code1}, чтобы каждый подграф можно было независимо передать в основной репозиторий.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "仅依赖于 {code0} 的通用定义与定理——不从项目特定的物理或唯象命名空间导入任何内容——位于独立的 {code1} 层中，从而每个子图都能独立地提交到上游。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Geometrically, two points of the circle at the same distance from $1$ are equal or conjugate. Since $x \\neq y$, it follows that $y = x^{-1}$, and $x^2 \\neq 1$. The third point is $x^{-2}$. The last two are",
+   "hash": "5482f5cc6afc3820",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -6416,6 +6689,357 @@
    }
   },
   {
+   "msgid": "Item 1, the derivative in $y$. Let $|y| < 1$ and $|xy| < 1$. Near such a $y$ the series converges uniformly, so it can be differentiated term by term:",
+   "hash": "84bb155879555cf7",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 1, the identity. The numbers $1 - y$ and $1 - xy$ have positive real part. So the arguments of two such numbers differ by less than $\\pi$, their quotient is never a negative real number or $0$, and the logarithm of the quotient is the difference of the logarithms. Hence no $f_i$ lies on the cut, and the right side is a differentiable function of $y$ on the convex set $|y| < 1$, $|xy| < 1$. Its derivative follows from $\\mathrm{Li}_2'(u) = -\\log(1-u)/u$. Since $f_1'/f_1 = f_2'/f_2 = \\frac{1}{y(1-y)}$ and $f_3'/f_3 = \\frac1y$, it is",
+   "hash": "3185b0ea010597bf",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 1, the total differential. The $y$-derivative above is the coefficient of $dy$. For the coefficient of $dx$, differentiate the identity in $x$. Here $f_2$ does not depend on $x$, and $\\partial_x f_1/f_1 = \\frac{1}{x-1}$, $\\partial_x f_3/f_3 = \\frac1x$, so",
+   "hash": "ebec50b328de4dab",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 1. Let all five points lie on the circle. Then $|x| = |y| = 1$, and the last point gives $|1 - x| = |1 - y|$. For $|z| = 1$ one has $|1 - z|^2 = (1 - z)(1 - z^{-1}) = 2 - z - z^{-1}$. So $x + x^{-1} = y + y^{-1}$. Multiplying by $xy$ turns this into",
+   "hash": "1c3cc2caa4f9aff4",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 2. Compare the coefficients of $y^n$. For a constant $a$, the series $\\mathrm{Li}_2(ay/(1-y))$ has the coefficient $\\sum_k \\binom{n-1}{k-1}\\frac{a^k}{k^2} = \\frac1n \\sum_k \\binom nk \\frac{a^k}{k}$. After multiplication by $n$ the claim becomes, with $a = x - 1$,",
+   "hash": "bd072d7c5ad6f09d",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 2. The function $\\mathrm{Cl}_2$ has period $2\\pi$, so its value depends only on the point of the circle, and it is odd. By item 1 the five points have the angles $\\theta$, $-\\theta$, $-2\\theta$, $\\pi - \\theta$ and $\\theta - \\pi$. The five terms of the sum are therefore",
+   "hash": "8bc13244955f668c",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 3 is the symbol of item 1. The four terms of $S(x, y)$ are the four terms of the total differential, each $\\log a\\, d\\log b$ read as $a \\wedge b$, so $S(x,y)$ is the alternating symbol of $\\mathrm{Li}_{1,1}(x,y)$, as $\\delta[u]$ is the alternating symbol of $\\mathrm{Li}_2(u)$. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\\mathrm{Li}_{1,1}$, of the classical fact that multiple polylogarithms of weight $2$ are combinations of values of $\\mathrm{Li}_2$ and products of logarithms. The space of the values of $\\mathrm{Li}_2$ modulo products is described <a0>in the section on depth two</a0>.",
+   "hash": "281e068023506ad4",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 3, the three arguments as units. The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:",
+   "hash": "2f3c531997ff11fc",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Item 3, the wedge computation. Expand each $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinearly in the basis above, using $a\\wedge a = 0$ and $b\\wedge a = -a\\wedge b$. Most terms cancel between $\\delta[f_1]$, $-\\delta[f_2]$ and $-\\delta[f_3]$: every term involving $y\\wedge(1-y)$, $y\\wedge(1-xy)$ or $(-1)\\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$. $\\square$",
+   "hash": "3739b52c4deefe61",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Kernel trust ceiling and mechanical verification invariants",
    "hash": "0747b735f4f580b2",
    "sources": [
@@ -6611,6 +7235,84 @@
    }
   },
   {
+   "msgid": "Let $\\mathrm{Cl}_2(\\theta) = \\sum_{k \\ge 1} \\sin(k\\theta)/k^2$ be the Clausen function, and consider the five arguments",
+   "hash": "97c474f37967a4d2",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Let $c_0, \\dots, c_4 \\in \\mathbb{R}$ be angles of these five points, and let $\\theta = c_0$. Then",
+   "hash": "5b9ae139b88dd778",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Let $R$ be a commutative ring and $q \\in R^\\times$. Write $\\Delta_+ = q - 1$, $\\Delta_- = 1 - q^{-1}$, $\\Delta_2 = \\Delta_+\\Delta_-$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. Then",
    "hash": "61979fd9f9ad46ed",
    "sources": [
@@ -6644,6 +7346,45 @@
     "zh": {
      "text": "设 $R$ 为交换环，且 $q \\in R^\\times$。记 $\\Delta_+ = q - 1$、$\\Delta_- = 1 - q^{-1}$、$\\Delta_2 = \\Delta_+\\Delta_-$、$h = q - q^{-1}$ 与 $[2] = q + q^{-1}$。则",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\\delta[u] = u \\wedge (1-u)$ for the Dehn–Suslin map into $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, and",
+   "hash": "5659f5bbf99bcefe",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -7119,6 +7860,45 @@
    }
   },
   {
+   "msgid": "of the five-term relation of the dilogarithm \\cite{zagier1986}, with $x, y \\in \\mathbb{C} \\setminus \\{0, 1\\}$ and $x \\neq y$.",
+   "hash": "33b2eb1a9292c9ca",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "open (Fourier-series infra)",
    "hash": "4a5346ec488baf78",
    "sources": [
@@ -7587,39 +8367,39 @@
    }
   },
   {
-   "msgid": "Pre-transcription functor-boundary ratchet",
-   "hash": "3568189da04ceda0",
+   "msgid": "Pre-transcription functor-boundary enforcement",
+   "hash": "840adfe11f66bffb",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md"
    ],
    "locales": {
     "ar": {
-     "text": "سقّاطة حدّ دالّي ما قبل الانتساخ",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Trinquete de la frontera previa al funtor de transcripción",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Cliquet de frontière du foncteur de pré-transcription",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Храповик функторной границы до транскрипции",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "转录前函子边界棘轮",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -7900,78 +8680,78 @@
    }
   },
   {
-   "msgid": "QCalculus ($75$ modules under {code0}) packages discrete $q$-analysis (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), cyclotomic :refterm[Habiro ring]{#habiro-ring} arithmetic (<a2>habiro2004cyclotomic</a2>), and modular-double quantum dilogarithm functional equations with imports restricted to {code1} and {code2}:",
-   "hash": "26ee1ae57ab5c0da",
+   "msgid": "QCalculus ($75$ modules under {code0}) packages discrete $q$-analysis (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), cyclotomic :refterm[Habiro ring]{#meqou-geometry-and-mass:habiro-ring} arithmetic (<a2>habiro2004cyclotomic</a2>), and modular-double quantum dilogarithm functional equations with imports restricted to {code1} and {code2}:",
+   "hash": "2f085b2531c329d0",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-q-calculus.md"
    ],
    "locales": {
     "ar": {
-     "text": "تحزم QCalculus ($75$ وحدةً تحت {code0}) التحليلَ $q$ المتقطع (<a0>gasper-rahman-2004</a0>، <a1>andrews1976</a1>)، وحساب :refterm[حلقة هابيرو]{#habiro-ring} الدائري (<a2>habiro2004cyclotomic</a2>)، والمعادلات الدالية لثنائي اللوغاريتم الكمومي للمضاعف المعياري، مع استيرادات مقصورة على {code1} و{code2}:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "QCalculus ($75$ módulos bajo {code0}) reúne el $q$-análisis discreto (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), la aritmética ciclotómica del :refterm[anillo de Habiro]{#habiro-ring} (<a2>habiro2004cyclotomic</a2>) y las ecuaciones funcionales del dilogaritmo cuántico del doble modular, con importaciones restringidas a {code1} y {code2}:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "QCalculus ($75$ modules sous {code0}) regroupe la $q$-analyse discrète (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), l'arithmétique cyclotomique de l':refterm[anneau de Habiro]{#habiro-ring} (<a2>habiro2004cyclotomic</a2>) et les équations fonctionnelles du dilogarithme quantique du double modulaire, avec des importations restreintes à {code1} et {code2} :",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "QCalculus ($75$ модулей в {code0}) объединяет дискретный $q$-анализ (<a0>gasper-rahman-2004</a0>, <a1>andrews1976</a1>), циклотомическую арифметику :refterm[кольца Хабиро]{#habiro-ring} (<a2>habiro2004cyclotomic</a2>) и функциональные уравнения квантового дилогарифма модулярного дубля с импортами, ограниченными {code1} и {code2}:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "QCalculus（{code0} 下的 $75$ 个模块）打包了离散 $q$-分析（<a0>gasper-rahman-2004</a0>，<a1>andrews1976</a1>）、分圆:refterm[Habiro 环]{#habiro-ring}算术（<a2>habiro2004cyclotomic</a2>），以及模双量子双对数函数方程，其导入仅限于 {code1} 与 {code2}：",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
    }
   },
   {
-   "msgid": "Quotienting the free abelian group on punctured-line generators $F \\setminus \\{0, 1\\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\\mathcal{P}(F)$ in Lean 4 alongside Type-B folded crystal combinatorics and six self-contained {code0} algebraic and homological subgraphs.",
-   "hash": "fe0dc3485d7becac",
+   "msgid": "Quotienting the free abelian group on punctured-line generators $F \\setminus \\{0, 1\\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\\mathcal{P}(F)$ in Lean 4. Alongside it sit Type-B folded crystal combinatorics and six self-contained {code0} algebraic and homological subgraphs.",
+   "hash": "fd8fc34144dffcc7",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/intro-lean-mathlib-bloch-pentagon.md"
    ],
    "locales": {
     "ar": {
-     "text": "تُنتج قسمةُ الزمرة الأبيلية الحرة على مولِّدات المستقيم المثقوب $F \\setminus \\{0, 1\\}$ على زمرة الخماسي الجزئية الخماسية الحدود لسوسلين حاملًا ملموسًا لما قبل بلوخ $\\mathcal{P}(F)$ في Lean 4، إلى جانب توافقيات البلورات المطوية من النوع B وستة مخططات جزئية جبرية وتماثلية مكتفية ذاتيًا في {code0}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Al cocientar el grupo abeliano libre sobre los generadores de la recta perforada $F \\setminus \\{0, 1\\}$ por el subgrupo pentagonal de cinco términos de Suslin se obtiene un portador pre-Bloch concreto $\\mathcal{P}(F)$ en Lean 4, junto con combinatoria de cristales plegados de tipo B y seis subgrafos algebraicos y homológicos autocontenidos de {code0}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le quotient du groupe abélien libre sur les générateurs de la droite épointée $F \\setminus \\{0, 1\\}$ par le sous-groupe pentagonal à cinq termes de Suslin produit un porteur pré-Bloch concret $\\mathcal{P}(F)$ en Lean 4, accompagné de la combinatoire des cristaux pliés de type B et de six sous-graphes algébriques et homologiques {code0} autonomes.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Факторизация свободной абелевой группы на образующих проколотой прямой $F \\setminus \\{0, 1\\}$ по пятичленной пятиугольной подгруппе Суслина даёт конкретный носитель предгруппы Блоха $\\mathcal{P}(F)$ в Lean 4 наряду с комбинаторикой сложенных кристаллов типа B и шестью самостоятельными алгебраическими и гомологическими подграфами {code0}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "将以去点直线生成元 $F \\setminus \\{0, 1\\}$ 为基的自由阿贝尔群模去 Suslin 五项五边形子群，便在 Lean 4 中得到一个具体的前 Bloch 载体 $\\mathcal{P}(F)$，同时还有 B 型折叠晶体组合学以及六个自足的 {code0} 代数与同调子图。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -8017,39 +8797,39 @@
    }
   },
   {
-   "msgid": "Real, complex, and measure-theoretic analytic limits ({code0}, {code1}, {code2}, {code3}) isolated inside {code4} (legacy outside-boundary count monotonically ratcheted, zero new permitted)",
-   "hash": "8f77e6cb8e56a6a6",
+   "msgid": "Real, complex, and measure-theoretic analytic limits ({code0}, {code1}, {code2}, {code3}) isolated inside {code4} (legacy outside-boundary count monotonically bounded, zero new permitted)",
+   "hash": "55f04d4b6dd46400",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md"
    ],
    "locales": {
     "ar": {
-     "text": "النهايات التحليلية الحقيقية والعقدية والقياسية النظرية ({code0}، {code1}، {code2}، {code3}) معزولة داخل {code4} (عدد الحالات الموروثة خارج الحدّ مقيَّد بسقّاطة رتيبة، ولا يُسمح بأي جديد)",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Los límites analíticos reales, complejos y de teoría de la medida ({code0}, {code1}, {code2}, {code3}) quedan aislados dentro de {code4} (el recuento heredado fuera de la frontera se reduce monótonamente mediante trinquete; no se permite ninguno nuevo)",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Limites analytiques réelles, complexes et de théorie de la mesure ({code0}, {code1}, {code2}, {code3}) isolées dans {code4} (le décompte historique hors frontière est soumis à un cliquet monotone, aucune nouvelle occurrence autorisée)",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Вещественные, комплексные и теоретико-мерные аналитические пределы ({code0}, {code1}, {code2}, {code3}) изолированы внутри {code4} (унаследованное число объектов вне границы монотонно ограничено храповиком, новые не допускаются)",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "实、复与测度论的解析极限（{code0}、{code1}、{code2}、{code3}）隔离在 {code4} 内部（遗留的边界外计数单调棘轮式递减，不允许新增）",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -8127,45 +8907,6 @@
     },
     "zh": {
      "text": "剩余内容",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "Required are finite-type enumeration for height-6 partitions and a Demazure sub-crystal predicate for resonance tracking; the Kazhdan-Lusztig functor mapping elements to the symmetric group; and, finally, the Bloch group formal quotient and the associated 5-term pentagon identity.",
-   "hash": "ba32da8ac7a77a91",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "المطلوب تعدادٌ من نمط منتهٍ لتجزئات الارتفاع 6 ومحمولُ بلورة دمازور الجزئية لتتبّع الرنين؛ ودالّي كاجدان-لوستيغ الذي يطبّق العناصر إلى الزمرة التناظرية؛ وأخيرًا حاصل القسمة الصوري لزمرة بلوخ ومتطابقة الخماسي الخماسية الحدود المرتبطة به.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Se requieren la enumeración de tipo finito para particiones de altura 6 y un predicado de subcristal de Demazure para el seguimiento de resonancias; el funtor de Kazhdan-Lusztig que envía elementos al grupo simétrico; y, por último, el cociente formal del grupo de Bloch y la identidad pentagonal de 5 términos asociada.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Sont requis une énumération de type fini pour les partitions de hauteur 6 et un prédicat de sous-cristal de Demazure pour le suivi des résonances ; le foncteur de Kazhdan-Lusztig envoyant les éléments vers le groupe symétrique ; et enfin le quotient formel du groupe de Bloch et l'identité du pentagone à cinq termes associée.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Требуются перечисление конечного типа для разбиений высоты 6 и предикат подкристалла Демазюра для отслеживания резонансов; функтор Каждана-Люстига, отображающий элементы в симметрическую группу; и, наконец, формальный фактор группы Блоха и связанное с ним пятичленное пятиугольное тождество.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "所需的是：高度 6 划分的有限型枚举以及用于共振追踪的 Demazure 子晶体谓词；将元素映射到对称群的 Kazhdan-Lusztig 函子；以及最后，Bloch 群形式商及相关的五项五边形恒等式。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -8720,45 +9461,6 @@
    }
   },
   {
-   "msgid": "Six conditional classes remain as mathematical infrastructure gaps: {code0}, {code1}, {code2}, {code3}, {code4}, and {code5}. Closing these classes requires upstream Mathlib contributions or internal formalization.",
-   "hash": "7d3e9ea60b706c92",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تبقى ستة أصناف مشروطة ثغراتٍ في البنية التحتية الرياضية: {code0}، و{code1}، و{code2}، و{code3}، و{code4}، و{code5}. ويتطلب إغلاق هذه الأصناف مساهماتٍ في Mathlib في المصدر الأعلى أو تصويرًا صوريًا داخليًا.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Seis clases condicionales permanecen como lagunas de infraestructura matemática: {code0}, {code1}, {code2}, {code3}, {code4} y {code5}. Cerrar estas clases requiere contribuciones upstream a Mathlib o formalización interna.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Six classes conditionnelles subsistent en tant que lacunes d'infrastructure mathématique : {code0}, {code1}, {code2}, {code3}, {code4} et {code5}. Clore ces classes requiert des contributions en amont à Mathlib ou une formalisation interne.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Шесть условных классов остаются пробелами математической инфраструктуры: {code0}, {code1}, {code2}, {code3}, {code4} и {code5}. Закрытие этих классов требует вкладов в основной репозиторий Mathlib или внутренней формализации.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "仍有六个条件类作为数学基础设施缺口：{code0}、{code1}、{code2}、{code3}、{code4} 与 {code5}。闭合这些类需要向上游 Mathlib 贡献或进行内部形式化。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "sketch ansatz",
    "hash": "24877890ca1a5120",
    "sources": [
@@ -8792,6 +9494,45 @@
     "zh": {
      "text": "草拟拟设",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "So the five-term relation on the unit circle is the duplication formula $\\mathrm{Cl}_2(2\\theta) = 2\\,\\mathrm{Cl}_2(\\theta) - 2\\,\\mathrm{Cl}_2(\\pi - \\theta)$, a relation in one angle and not in two or three. The two-parameter relation needs points off the circle and the Bloch–Wigner function.",
+   "hash": "bbe9e08c4e2874ee",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -8837,39 +9578,39 @@
    }
   },
   {
-   "msgid": "Stage {code0} ({code1}, {code2}): pre-fibre {code3}-linear braided target {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), the chiral gerbe obstruction {code11} after Bressler, Nest, and Tsygan \\cite{bressler-nest-tsygan2002a} and Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (contrasting with symmetric compact-group reconstruction after Doplicher, Haag, and Roberts \\cite{doplicher-haag-roberts1971} and Doplicher and Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), categorical {code12}-level Dirac weight splittings {code13}, biproduct odd Dolbeault--Dirac squares {code14} (algebraic Dirac squares after Parthasarathy \\cite{parthasarathy1972} and Kostant \\cite{kostant1999}), categorical Woronowicz--Hecke $q$-antisymmetrizers {code15}, and {code16} instantiating {code17} on $N \\mapsto R[X]/((X;X)_N)$ after Habiro \\cite{habiro2004cyclotomic,habiro2002}.",
-   "hash": "a0b52197a2671ff1",
+   "msgid": "Stage {code0} ({code1}, {code2}): pre-fibre {code3}-linear braided target {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), the chiral gerbe obstruction {code11} after Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (contrasting with symmetric compact-group reconstruction after Doplicher, Haag, and Roberts \\cite{doplicher-haag-roberts1971} and Doplicher and Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), categorical {code12}-level Dirac weight splittings {code13}, biproduct odd Dolbeault--Dirac squares {code14} (algebraic Dirac squares after Parthasarathy \\cite{parthasarathy1972} and Kostant \\cite{kostant1999}), categorical Woronowicz--Hecke $q$-antisymmetrizers {code15}, and {code16} instantiating {code17} on $N \\mapsto R[X]/((X;X)_N)$ after Habiro \\cite{habiro2004cyclotomic,habiro2002-sl2}.",
+   "hash": "a3c4fd3348f92198",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md"
    ],
    "locales": {
     "ar": {
-     "text": "المرحلة {code0} ({code1}، {code2}): الهدف المضفور {code4} السابق للّيف والخطي على {code3} ({code5}، {code6} {code7}/{code8}/{code9}/{code10})، وعائق الجربة الكيرالية {code11} على نهج بريسلر ونِست وتسيغان \\cite{bressler-nest-tsygan2002a} وبريسلر وغوروخوفسكي ونِست وتسيغان \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (في مقابل إعادة بناء الزمرة المتراصّة المتناظرة على نهج دوبليشر وهاغ وروبرتس \\cite{doplicher-haag-roberts1971} ودوبليشر وروبرتس \\cite{doplicher-roberts1989,doplicher-roberts1990})، وانشطارات أوزان ديراك الفئوية على مستوى {code12} {code13}، ومربعات دولبو--ديراك الفردية للجداء الثنائي {code14} (مربعات ديراك الجبرية على نهج بارثاساراثي \\cite{parthasarathy1972} وكوستانت \\cite{kostant1999})، ومُضادّات التناظر-$q$ الفئوية لوورونوفيتش--هيكه {code15}، و{code16} الذي يُنشئ نسخةً من {code17} على $N \\mapsto R[X]/((X;X)_N)$ على نهج هابيرو \\cite{habiro2004cyclotomic,habiro2002}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Etapa {code0} ({code1}, {code2}): objetivo trenzado {code3}-lineal previo a la fibra {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), la obstrucción de gerbe quiral {code11} según Bressler, Nest y Tsygan \\cite{bressler-nest-tsygan2002a} y Bressler, Gorokhovsky, Nest y Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (en contraste con la reconstrucción simétrica de grupos compactos según Doplicher, Haag y Roberts \\cite{doplicher-haag-roberts1971} y Doplicher y Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), escisiones categóricas de pesos de Dirac a nivel {code12} {code13}, cuadrados de Dolbeault--Dirac impares de biproducto {code14} (cuadrados de Dirac algebraicos según Parthasarathy \\cite{parthasarathy1972} y Kostant \\cite{kostant1999}), $q$-antisimetrizadores categóricos de Woronowicz--Hecke {code15}, y {code16} que instancia {code17} en $N \\mapsto R[X]/((X;X)_N)$ según Habiro \\cite{habiro2004cyclotomic,habiro2002}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Étape {code0} ({code1}, {code2}) : cible tressée {code3}-linéaire pré-fibre {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), l'obstruction de gerbe chirale {code11} d'après Bressler, Nest et Tsygan \\cite{bressler-nest-tsygan2002a} et Bressler, Gorokhovsky, Nest et Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (par contraste avec la reconstruction symétrique par groupe compact d'après Doplicher, Haag et Roberts \\cite{doplicher-haag-roberts1971} et Doplicher et Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990}), décompositions catégoriques de poids de Dirac au niveau {code12} {code13}, carrés de Dolbeault--Dirac impairs à biproduits {code14} (carrés de Dirac algébriques d'après Parthasarathy \\cite{parthasarathy1972} et Kostant \\cite{kostant1999}), $q$-antisymétriseurs catégoriques de Woronowicz--Hecke {code15}, et {code16} instanciant {code17} sur $N \\mapsto R[X]/((X;X)_N)$ d'après Habiro \\cite{habiro2004cyclotomic,habiro2002}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Этап {code0} ({code1}, {code2}): сплетённая цель до слоя, линейная над {code3}, {code4} ({code5}, {code6} {code7}/{code8}/{code9}/{code10}), киральное гербовое препятствие {code11} по Бресслеру, Несту и Цыгану \\cite{bressler-nest-tsygan2002a} и Бресслеру, Гороховскому, Несту и Цыгану \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} (в отличие от симметричной реконструкции компактных групп по Доплихеру, Хаагу и Робертсу \\cite{doplicher-haag-roberts1971} и Доплихеру и Робертсу \\cite{doplicher-roberts1989,doplicher-roberts1990}), категорные расщепления весов Дирака уровня {code12} {code13}, нечётные квадраты Дольбо--Дирака на бипроизведениях {code14} (алгебраические квадраты Дирака по Партасарати \\cite{parthasarathy1972} и Костанту \\cite{kostant1999}), категорные $q$-антисимметризаторы Вороновича--Гекке {code15} и {code16}, реализующий {code17} на $N \\mapsto R[X]/((X;X)_N)$ по Хабиро \\cite{habiro2004cyclotomic,habiro2002}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "阶段 {code0}（{code1}、{code2}）：前纤维 {code3}-线性辫目标 {code4}（{code5}、{code6} {code7}/{code8}/{code9}/{code10}）；依照 Bressler、Nest 与 Tsygan \\cite{bressler-nest-tsygan2002a} 以及 Bressler、Gorokhovsky、Nest 与 Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008} 的手征 gerbe 障碍 {code11}（与依照 Doplicher、Haag 与 Roberts \\cite{doplicher-haag-roberts1971} 以及 Doplicher 与 Roberts \\cite{doplicher-roberts1989,doplicher-roberts1990} 的对称紧群重构相对照）；范畴 {code12}-层级 Dirac 权分裂 {code13}；双积奇 Dolbeault--Dirac 平方 {code14}（依照 Parthasarathy \\cite{parthasarathy1972} 与 Kostant \\cite{kostant1999} 的代数 Dirac 平方）；范畴 Woronowicz--Hecke $q$-反对称化子 {code15}；以及依照 Habiro \\cite{habiro2004cyclotomic,habiro2002} 在 $N \\mapsto R[X]/((X;X)_N)$ 上实例化 {code17} 的 {code16}。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -8915,39 +9656,39 @@
    }
   },
   {
-   "msgid": "Stage {code0} ({code1}): ring-free observable hom-set quotient factorization {code2} (operational equivalence after Piron \\cite{piron1976}) and tensor-congruence modularization {code3} after Bruguières \\cite{bruguieres2000}, Bruguières and Virelizier \\cite{bruguieres-virelizier2008}, and Bruguières and Natale \\cite{bruguieres-natale2011}.",
-   "hash": "c6b9c3935fc57b2b",
+   "msgid": "Stage {code0} ({code1}): ring-free observable hom-set quotient factorization {code2} (operational equivalence after Piron \\cite{piron1976}) and tensor-congruence modularization {code3} after Bruguières \\cite{bruguieres2000} and Bruguières and Natale \\cite{bruguieres-natale2011}, with the modularity of the centre after Bruguières and Virelizier \\cite{bruguieres-virelizier2008}.",
+   "hash": "eff73da37e47c2dd",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md"
    ],
    "locales": {
     "ar": {
-     "text": "المرحلة {code0} ({code1}): تحليل حاصل قسمة مجموعات التشاكلات المرصودة الخالي من الحلقات {code2} (التكافؤ التشغيلي على نهج بيرون \\cite{piron1976}) ونمذجة التطابق الموتّري {code3} على نهج بروغيير \\cite{bruguieres2000}، وبروغيير وفيريليزييه \\cite{bruguieres-virelizier2008}، وبروغيير وناتالي \\cite{bruguieres-natale2011}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Etapa {code0} ({code1}): factorización por cociente de hom-conjuntos observables sin anillo {code2} (equivalencia operacional según Piron \\cite{piron1976}) y modularización de congruencias tensoriales {code3} según Bruguières \\cite{bruguieres2000}, Bruguières y Virelizier \\cite{bruguieres-virelizier2008}, y Bruguières y Natale \\cite{bruguieres-natale2011}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Étape {code0} ({code1}) : factorisation par quotient des ensembles de morphismes observables sans anneau {code2} (équivalence opérationnelle d'après Piron \\cite{piron1976}) et modularisation par congruence tensorielle {code3} d'après Bruguières \\cite{bruguieres2000}, Bruguières et Virelizier \\cite{bruguieres-virelizier2008}, et Bruguières et Natale \\cite{bruguieres-natale2011}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Этап {code0} ({code1}): безкольцевая факторизация наблюдаемого фактора по hom-множествам {code2} (операциональная эквивалентность по Пирону \\cite{piron1976}) и модуляризация тензорных конгруэнций {code3} по Брюгьеру \\cite{bruguieres2000}, Брюгьеру и Вирелизье \\cite{bruguieres-virelizier2008} и Брюгьеру и Натале \\cite{bruguieres-natale2011}.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "阶段 {code0}（{code1}）：不依赖环的可观测 hom 集商分解 {code2}（依照 Piron \\cite{piron1976} 的操作等价）以及依照 Bruguières \\cite{bruguieres2000}、Bruguières 与 Virelizier \\cite{bruguieres-virelizier2008}、Bruguières 与 Natale \\cite{bruguieres-natale2011} 的张量同余模化 {code3}。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -9584,117 +10325,78 @@
    }
   },
   {
-   "msgid": "The {code0} typeclass is the parametric Lean class that bundles the mass-theory analogs of three formalize-first gates for a candidate {code1} function $w(q)$: anchor stability, the $q=1$ shadow, and direction sanity. Instantiating {code2} requires clearing these three mass-side gates simultaneously.",
-   "hash": "a3f316bf318ec978",
+   "msgid": "The :defterm[{code0} typeclass]{#mass-side-kernel-formalize-first-gates} is the parametric Lean class that bundles the mass-theory analogs of three formalize-first gates for a candidate {code1} function $w(q)$: anchor stability, the $q=1$ shadow, and direction sanity. Instantiating {code2} requires clearing these three mass-side gates simultaneously.",
+   "hash": "8c2116aa8923a1aa",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md"
    ],
    "locales": {
     "ar": {
-     "text": "صنف الأنماط {code0} هو صنف Lean الوسيطي الذي يحزم نظائرَ نظرية الكتلة لثلاث بوابات من بوابات «الصياغة الصورية أولًا» لدالة {code1} مرشَّحة $w(q)$: استقرار المرساة، وظلّ $q=1$، ومعقولية الاتجاه. ويتطلب إنشاء نسخة من {code2} اجتيازَ هذه البوابات الثلاث في جانب الكتلة معًا.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La clase de tipos {code0} es la clase paramétrica de Lean que agrupa los análogos, en la teoría de masas, de tres compuertas de formalizar primero para una función candidata {code1} $w(q)$: estabilidad del ancla, la sombra en $q=1$ y la coherencia de dirección. Instanciar {code2} requiere superar simultáneamente estas tres compuertas del lado de la masa.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "La classe de types {code0} est la classe Lean paramétrique qui regroupe les analogues, du côté de la théorie de la masse, de trois conditions « formaliser d'abord » pour une fonction {code1} candidate $w(q)$ : la stabilité de l'ancre, l'ombre en $q=1$ et la cohérence de direction. Instancier {code2} requiert de satisfaire simultanément ces trois conditions du côté de la masse.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Класс типов {code0} — это параметрический класс Lean, объединяющий массовые аналоги трёх проверок «сначала формализовать» для функции-кандидата {code1} $w(q)$: устойчивость якоря, тень при $q=1$ и проверку направления. Построение экземпляра {code2} требует одновременного прохождения этих трёх массовых проверок.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "{code0} 类型类是参数化的 Lean 类，它针对候选 {code1} 函数 $w(q)$ 打包了三道\"先形式化\"关卡在质量理论中的类比：锚点稳定性、$q=1$ 影子，以及方向合理性检查。实例化 {code2} 要求同时通过这三道质量侧关卡。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
    }
   },
   {
-   "msgid": "The {code0} typeclass is the parametric Lean class that bundles three of the four formalize-first gates for a kernel candidate $F(q)$: radius of convergence, the $q=1$ shadow, and direction sanity. Instantiating {code1} is equivalent to clearing these three gates simultaneously.",
-   "hash": "034258c050a92e1d",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "صنف الأنماط {code0} هو صنف Lean الوسيطي الذي يحزم ثلاثًا من بوابات «الصياغة الصورية أولًا» الأربع لنواة مرشَّحة $F(q)$: نصف قطر التقارب، وظلّ $q=1$، ومعقولية الاتجاه. وإنشاء نسخة من {code1} يكافئ اجتياز هذه البوابات الثلاث معًا.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "La clase de tipos {code0} es la clase paramétrica de Lean que agrupa tres de las cuatro compuertas de formalizar primero para un núcleo candidato $F(q)$: radio de convergencia, la sombra en $q=1$ y la coherencia de dirección. Instanciar {code1} equivale a superar simultáneamente estas tres compuertas.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "La classe de types {code0} est la classe Lean paramétrique qui regroupe trois des quatre conditions « formaliser d'abord » pour un noyau candidat $F(q)$ : le rayon de convergence, l'ombre en $q=1$ et la cohérence de direction. Instancier {code1} équivaut à satisfaire simultanément ces trois conditions.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Класс типов {code0} — это параметрический класс Lean, объединяющий три из четырёх проверок «сначала формализовать» для ядра-кандидата $F(q)$: радиус сходимости, тень при $q=1$ и проверку направления. Построение экземпляра {code1} равносильно одновременному прохождению этих трёх проверок.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "{code0} 类型类是参数化的 Lean 类，它针对核候选 $F(q)$ 打包了四道\"先形式化\"关卡中的三道：收敛半径、$q=1$ 影子，以及方向合理性检查。实例化 {code1} 等价于同时通过这三道关卡。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}—with zero premature {code1} divisions or real-number imports—realises that mathematical stratification directly in the type system:",
-   "hash": "cfa5019a5d948891",
+   "msgid": "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}, with no premature {code1} divisions or real-number imports, realises that mathematical stratification directly in the type system:",
+   "hash": "524a6d629f22524b",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md"
    ],
    "locales": {
     "ar": {
-     "text": "يطبّق دالّي الانتساخ الفئوي $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ لـ <a0>كون كمومي قابل للرصد</a0> مورفيزماتِ <a1>كون كمومي</a1> إلى تشاكلات ذاتية خطية على حلقة أساسية إبدالية $R$ على نهج ماك لين (<a2>maclane1971</a2>) وغروتنديك (<a3>grothendieck1966</a3>) قبل أي تقييم حقيقي أو عقدي. وفي Lean 4، يحقّق فرضُ {code0}—دون أي قسمة {code1} مبكرة أو استيراد للأعداد الحقيقية—ذلك التطبّق الرياضي مباشرةً في نظام الأنماط:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El funtor de transcripción categórico $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ de <a0>un universo observable cuántico</a0> envía los morfismos de <a1>un universo cuántico</a1> a endomorfismos lineales sobre un anillo base conmutativo $R$, siguiendo a Mac Lane (<a2>maclane1971</a2>) y a Grothendieck (<a3>grothendieck1966</a3>), antes de cualquier evaluación real o compleja. En Lean 4, imponer {code0} —sin ninguna división prematura {code1} ni importación de números reales— realiza esa estratificación matemática directamente en el sistema de tipos:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le foncteur de transcription catégorique $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ d'<a0>un univers observable quantique</a0> envoie les morphismes d'<a1>un univers quantique</a1> sur des endomorphismes linéaires sur un anneau de base commutatif $R$, suivant Mac Lane (<a2>maclane1971</a2>) et Grothendieck (<a3>grothendieck1966</a3>), avant toute évaluation réelle ou complexe. En Lean 4, imposer {code0} — sans aucune division {code1} prématurée ni importation de nombres réels — réalise directement cette stratification mathématique dans le système de types :",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Категорный функтор транскрипции $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ <a0>квантовой наблюдаемой вселенной</a0> отображает морфизмы <a1>квантовой вселенной</a1> в линейные эндоморфизмы над коммутативным базовым кольцом $R$ в духе Маклейна (<a2>maclane1971</a2>) и Гротендика (<a3>grothendieck1966</a3>) до какого-либо вещественного или комплексного вычисления. В Lean 4 обеспечение {code0} — без единого преждевременного деления {code1} или импорта вещественных чисел — реализует эту математическую стратификацию непосредственно в системе типов:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "<a0>量子可观测宇宙</a0>的范畴转录函子 $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ 依照 Mac Lane（<a2>maclane1971</a2>）与 Grothendieck（<a3>grothendieck1966</a3>），在任何实数或复数求值之前，将<a1>量子宇宙</a1>的态射映为交换基环 $R$ 上的线性自同态。在 Lean 4 中，强制执行 {code0}——不含任何过早的 {code1} 除法或实数导入——便直接在类型系统中实现了这一数学分层：",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -9734,6 +10436,45 @@
     "zh": {
      "text": "该构造是一个由生成元与关系给出的表现，因此需要检验两件事：这些关系是自由群中良构的元素，以及关于阿贝尔群商的一般事实能给出所断言的结构。",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The figure-eight knot, the Whitehead link and the Borromean rings have ideal triangulations whose shapes are roots of unity. The general extension $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ remains an open Mathlib gap.",
+   "hash": "266eee29ef1ca22a",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -9812,6 +10553,84 @@
     "zh": {
      "text": "文件 <a0>{code0}</a0> 为 Mathlib 提供三项无条件的补充（见<a1>表 1</a1>）：(A) 一个基于 {code1} 的具体复双对数 {code2}，可作为 {code3} / {code4} 的候选；(B) 由 {code6} 与 {code7} 构造的 {code5}；以及 (C) Clausen 反射恒等式 $\\mathrm{Cl}_2(-\\theta) = -\\mathrm{Cl}_2(\\theta)$，一条无条件的 Lean 定理。",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The first identity is the classical weight-$2$ depth reduction \\cite[§1.1, §3.1]{gangl2016-weight4}: it expresses the depth-$2$ function through the classical dilogarithm. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The first two arguments can lie outside the unit disc, where the series of $\\mathrm{Li}_2$ diverges, so there the branch is needed.",
+   "hash": "ea2974f366b07c7f",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The five extensions are finite-type enumeration for height-6 partitions; a Demazure sub-crystal predicate for resonance tracking; the Kazhdan-Lusztig functor mapping elements to the symmetric group; the Bloch group formal quotient; and its 5-term pentagon identity. The last one is <a0>proved on the unit circle</a0>.",
+   "hash": "7dd47d860747d6c1",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -10130,78 +10949,39 @@
    }
   },
   {
-   "msgid": "The Lean proof does the same. {code0}, {code1} and {code2} package the three arguments with their complements; their defining equations are the three ring identities, proved by {code3}. {code4} expands bilinearly and cancels with {code5}. {code6} is the torsion step. $\\square$",
-   "hash": "dd95f17d3c653b07",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "يفعل برهان Lean الشيء نفسه. يحزم {code0} و{code1} و{code2} الوسائط الثلاثة مع متمِّماتها؛ ومعادلاتها المعرِّفة هي متطابقات الحلقة الثلاث، المبرهَنة بواسطة {code3}. ويُفكّ {code4} خطيًا ثنائيًا ويُلغى بواسطة {code5}. و{code6} هو خطوة الالتواء. $\\square$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "La demostración en Lean hace lo mismo. {code0}, {code1} y {code2} empaquetan los tres argumentos con sus complementos; sus ecuaciones definitorias son las tres identidades de anillos, demostradas mediante {code3}. {code4} desarrolla bilinealmente y cancela con {code5}. {code6} es el paso de torsión. $\\square$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "La démonstration Lean procède de même. {code0}, {code1} et {code2} regroupent les trois arguments avec leurs compléments ; leurs équations de définition sont les trois identités d'anneau, démontrées par {code3}. {code4} développe bilinéairement et simplifie avec {code5}. {code6} est l'étape de torsion. $\\square$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Доказательство в Lean устроено так же. {code0}, {code1} и {code2} упаковывают три аргумента вместе с их дополнениями; их определяющие уравнения — три кольцевых тождества, доказанные с помощью {code3}. {code4} раскрывается билинейно и сокращается с помощью {code5}. {code6} — шаг кручения. $\\square$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "Lean 证明的做法相同。{code0}、{code1} 与 {code2} 将三个自变量及其补打包在一起；它们的定义方程就是三个环恒等式，由 {code3} 证明。{code4} 进行双线性展开并借助 {code5} 相消。{code6} 是挠步骤。$\\square$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The logarithm $\\log|z|$ vanishes on the unit circle. This restriction covers hyperbolic-knot contributions in the framework. Their shape parameters are roots of unity.",
-   "hash": "6d22eb2a35a0d48e",
+   "msgid": "The logarithm $\\log|z|$ vanishes on the unit circle. This restriction covers the figure-eight knot, the Whitehead link and the Borromean rings, whose shape parameters are roots of unity.",
+   "hash": "ac601bd443b15c40",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md"
    ],
    "locales": {
     "ar": {
-     "text": "ينعدم اللوغاريتم $\\log|z|$ على دائرة الوحدة. ويغطي هذا التقييد إسهامات العقد الزائدية في الإطار. فوسائط أشكالها جذور للوحدة.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El logaritmo $\\log|z|$ se anula en la circunferencia unidad. Esta restricción cubre las contribuciones de nudos hiperbólicos en el marco. Sus parámetros de forma son raíces de la unidad.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le logarithme $\\log|z|$ s'annule sur le cercle unité. Cette restriction couvre les contributions des nœuds hyperboliques dans le cadre. Leurs paramètres de forme sont des racines de l'unité.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Логарифм $\\log|z|$ обращается в нуль на единичной окружности. Это ограничение охватывает вклады гиперболических узлов в рамках данной конструкции. Их параметры формы являются корнями из единицы.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "对数 $\\log|z|$ 在单位圆上为零。这一限制涵盖了框架中的双曲纽结贡献。它们的形状参数是单位根。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -10241,6 +11021,45 @@
     "zh": {
      "text": "开放内容包括两项任务：",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The other extensions need substantial upstream formalisation. The scaffolding isolates them, so the mass-tower derivation can proceed conditionally.",
+   "hash": "d56c5c75b0fbc89a",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -10364,39 +11183,39 @@
    }
   },
   {
-   "msgid": "The relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$</a0> specifies the convergence",
-   "hash": "b88d4dda1910f8c9",
+   "msgid": "The relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$</a0> specifies the convergence",
+   "hash": "948786e7dff24187",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md"
    ],
    "locales": {
     "ar": {
-     "text": "تحدِّد العلاقة <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ تحت $\\tau_{\\mathrm{arch}}$</a0> التقارب",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La relación <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ bajo $\\tau_{\\mathrm{arch}}$</a0> especifica la convergencia",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "La relation <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ sous $\\tau_{\\mathrm{arch}}$</a0> précise la convergence",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Соотношение <a0>$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ при $\\tau_{\\mathrm{arch}}$</a0> задаёт сходимость",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "关系<a0>$\\tau_{\\mathrm{arch}}$ 下的 $(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$</a0>规定了收敛性",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -10442,6 +11261,45 @@
    }
   },
   {
+   "msgid": "The same identity holds for formal power series in $y$ over any commutative $\\mathbb{Q}$-algebra $A$ and any $x \\in A$, with $\\frac{1}{1-y} = \\sum_n y^n$.",
+   "hash": "d5d8341b76ed30f8",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "The structural scaffolding for these tasks is complete.",
    "hash": "ad2976be6ea2ed7f",
    "sources": [
@@ -10474,84 +11332,6 @@
     },
     "zh": {
      "text": "这些任务的结构脚手架已经完备。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The symbol of $\\mathrm{Li}_{1,1}$. Differentiate the series term by term. In $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. In $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Rewriting both in logarithmic differentials gives",
-   "hash": "6adef7a7aea4c4de",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "رمز $\\mathrm{Li}_{1,1}$. نفاضل المتسلسلة حدًّا بحدّ. بالنسبة إلى $y$، $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. وبالنسبة إلى $x$، $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. وإعادة كتابة كلتيهما بالتفاضلات اللوغاريتمية تعطي",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El símbolo de $\\mathrm{Li}_{1,1}$. Se deriva la serie término a término. En $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. En $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Reescribir ambas en diferenciales logarítmicas da",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le symbole de $\\mathrm{Li}_{1,1}$. On dérive la série terme à terme. En $y$, $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. En $x$, $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Réécrire les deux en différentielles logarithmiques donne",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Символ $\\mathrm{Li}_{1,1}$. Продифференцируем ряд почленно. По $y$: $y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$. По $x$: $x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$. Переписывание обоих выражений в логарифмических дифференциалах даёт",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$\\mathrm{Li}_{1,1}$ 的符号。对级数逐项求微分。在 $y$ 中，$y\\,\\partial_y \\mathrm{Li}_{1,1} = \\sum_n y^n \\sum_{m<n} x^m/m = \\frac{y}{1-y}\\bigl(-\\log(1-xy)\\bigr)$。在 $x$ 中，$x\\,\\partial_x \\mathrm{Li}_{1,1} = \\sum_n \\frac{y^n}{n}\\cdot\\frac{x - x^n}{1-x}$。将两者都改写为对数微分，得到",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The three arguments as units. The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:",
-   "hash": "6f9d9c435358c1e6",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الوسائط الثلاثة بوصفها وحدات. يجري الحساب كله في الزمرة الأبيلية الحرة المولَّدة بـ $x$، و$y$، و$1-x$، و$1-y$، و$1-xy$ و$-1$، ولذا نكتب أولًا كل وسيط $f$ ومتمِّمه $1-f$ جداءاتٍ لهذه:",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Los tres argumentos como unidades. Todo el cálculo tiene lugar en el grupo abeliano libre generado por $x$, $y$, $1-x$, $1-y$, $1-xy$ y $-1$, de modo que primero se escribe cada argumento $f$ y su complemento $1-f$ como productos de estos:",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Les trois arguments comme unités. Tout le calcul se déroule dans le groupe abélien libre engendré par $x$, $y$, $1-x$, $1-y$, $1-xy$ et $-1$ ; on écrit donc d'abord chaque argument $f$ et son complément $1-f$ comme produits de ceux-ci :",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Три аргумента как единицы. Всё вычисление происходит в свободной абелевой группе, порождённой $x$, $y$, $1-x$, $1-y$, $1-xy$ и $-1$, поэтому сначала запишем каждый аргумент $f$ и его дополнение $1-f$ как произведения этих элементов:",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "作为单位的三个自变量。整个计算都在由 $x$、$y$、$1-x$、$1-y$、$1-xy$ 与 $-1$ 生成的自由阿贝尔群中进行，因此先将每个自变量 $f$ 及其补 $1-f$ 写成这些元素的乘积：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -10637,84 +11417,6 @@
    }
   },
   {
-   "msgid": "The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in :refterm[Bring's surface]{#brings-surface} has unit-circle shape parameters. The general extension $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ remains an open Mathlib gap.",
-   "hash": "2f4ed37df2704d93",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "يدعم التقييد على دائرة الوحدة سلسلةَ بلوخ-فيغنر للعقد الزائدية. فكل عقدة زائدية قابلة للتضمين في :refterm[سطح برينغ]{#brings-surface} لها وسائط شكل على دائرة الوحدة. ويبقى الامتداد العام $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ ثغرةً مفتوحة في Mathlib.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "La restricción a la circunferencia unidad sustenta la cadena de Bloch-Wigner de los nudos hiperbólicos. Todo nudo hiperbólico incrustable en la :refterm[superficie de Bring]{#brings-surface} tiene parámetros de forma en la circunferencia unidad. La extensión general $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ sigue siendo una laguna abierta de Mathlib.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "La restriction au cercle unité étaye la chaîne de Bloch-Wigner des nœuds hyperboliques. Tout nœud hyperbolique plongeable dans la :refterm[surface de Bring]{#brings-surface} a des paramètres de forme sur le cercle unité. L'extension générale $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ reste une lacune ouverte de Mathlib.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Ограничение на единичную окружность поддерживает цепочку Блоха-Вигнера для гиперболических узлов. Каждый гиперболический узел, вложимый в :refterm[поверхность Бринга]{#brings-surface}, имеет параметры формы на единичной окружности. Общее расширение $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ остаётся открытым пробелом Mathlib.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "单位圆限制支撑了双曲纽结 Bloch-Wigner 链。每个可嵌入:refterm[Bring 曲面]{#brings-surface}的双曲纽结都具有单位圆上的形状参数。一般推广 $D : \\mathbb{C} \\setminus \\{0,1\\} \\to \\mathbb{R}$ 仍是一个开放的 Mathlib 缺口。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The wedge computation. Expand each $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinearly in the basis above, using $a\\wedge a = 0$ and $b\\wedge a = -a\\wedge b$. Most terms cancel between $\\delta[f_1]$, $-\\delta[f_2]$ and $-\\delta[f_3]$: every term involving $y\\wedge(1-y)$, $y\\wedge(1-xy)$ or $(-1)\\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$.",
-   "hash": "2a97cc50ade222f0",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "حساب الجداء الخارجي. نفكّ كل $\\delta[f_i] = f_i \\wedge (1-f_i)$ خطيًا ثنائيًا في الأساس أعلاه، مستعملين $a\\wedge a = 0$ و$b\\wedge a = -a\\wedge b$. تُلغى معظم الحدود بين $\\delta[f_1]$ و$-\\delta[f_2]$ و$-\\delta[f_3]$: فكل حدّ يتضمن $y\\wedge(1-y)$ أو $y\\wedge(1-xy)$ أو $(-1)\\wedge(1-y)$ يظهر مرتين بإشارتين متعاكستين. وما يبقى هو $S(x,y)$، مضافًا إليه الحدّ الوحيد $(-1)\\wedge(1-xy)$ الآتي من إشارة $f_1$. وذلك الباقي التواءٌ من الرتبة $2$: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El cálculo del producto exterior. Se desarrolla cada $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinealmente en la base anterior, usando $a\\wedge a = 0$ y $b\\wedge a = -a\\wedge b$. La mayoría de los términos se cancelan entre $\\delta[f_1]$, $-\\delta[f_2]$ y $-\\delta[f_3]$: todo término que involucra $y\\wedge(1-y)$, $y\\wedge(1-xy)$ o $(-1)\\wedge(1-y)$ aparece dos veces con signos opuestos. Lo que sobrevive es $S(x,y)$, más el único término $(-1)\\wedge(1-xy)$ que proviene del signo de $f_1$. Ese residuo es de $2$-torsión: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le calcul du produit extérieur. On développe chaque $\\delta[f_i] = f_i \\wedge (1-f_i)$ bilinéairement dans la base ci-dessus, en utilisant $a\\wedge a = 0$ et $b\\wedge a = -a\\wedge b$. La plupart des termes se compensent entre $\\delta[f_1]$, $-\\delta[f_2]$ et $-\\delta[f_3]$ : chaque terme faisant intervenir $y\\wedge(1-y)$, $y\\wedge(1-xy)$ ou $(-1)\\wedge(1-y)$ apparaît deux fois avec des signes opposés. Ce qui subsiste est $S(x,y)$, plus l'unique terme $(-1)\\wedge(1-xy)$ provenant du signe de $f_1$. Ce reste est de $2$-torsion : $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Вычисление внешнего произведения. Разложим каждое $\\delta[f_i] = f_i \\wedge (1-f_i)$ билинейно по указанному выше базису, используя $a\\wedge a = 0$ и $b\\wedge a = -a\\wedge b$. Большинство членов сокращается между $\\delta[f_1]$, $-\\delta[f_2]$ и $-\\delta[f_3]$: каждый член, содержащий $y\\wedge(1-y)$, $y\\wedge(1-xy)$ или $(-1)\\wedge(1-y)$, встречается дважды с противоположными знаками. Остаётся $S(x,y)$ плюс единственный член $(-1)\\wedge(1-xy)$, происходящий из знака $f_1$. Этот остаток является $2$-кручением: $2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "楔积计算。利用 $a\\wedge a = 0$ 与 $b\\wedge a = -a\\wedge b$，在上述基中对每个 $\\delta[f_i] = f_i \\wedge (1-f_i)$ 作双线性展开。大多数项在 $\\delta[f_1]$、$-\\delta[f_2]$ 与 $-\\delta[f_3]$ 之间相消：每个涉及 $y\\wedge(1-y)$、$y\\wedge(1-xy)$ 或 $(-1)\\wedge(1-y)$ 的项都以相反符号出现两次。留下的是 $S(x,y)$，外加来自 $f_1$ 符号的单个项 $(-1)\\wedge(1-xy)$。该余项是 $2$-挠的：$2\\cdot\\bigl((-1)\\wedge z\\bigr) = (-1)^2 \\wedge z = 1 \\wedge z = 0$。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Then",
    "hash": "669dcd89829fcfdb",
    "sources": [
@@ -10786,45 +11488,6 @@
     },
     "zh": {
      "text": "定理进行真正的代数或序论推演，而不是逐字返回一个假定的结论",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "There are two steps: read off the symbol of $\\mathrm{Li}_{1,1}$, then check that the three dilogarithm symbols add up to it.",
-   "hash": "88020d1df2fcfa4f",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "ثمة خطوتان: قراءة رمز $\\mathrm{Li}_{1,1}$، ثم التحقق من أن رموز ثنائي اللوغاريتم الثلاثة تجتمع إليه.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Hay dos pasos: leer el símbolo de $\\mathrm{Li}_{1,1}$ y luego comprobar que los tres símbolos de dilogaritmos suman ese símbolo.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Il y a deux étapes : lire le symbole de $\\mathrm{Li}_{1,1}$, puis vérifier que les trois symboles de dilogarithmes s'y additionnent.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Шагов два: прочитать символ $\\mathrm{Li}_{1,1}$, затем проверить, что три символа дилогарифмов в сумме дают его.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "共有两步：读出 $\\mathrm{Li}_{1,1}$ 的符号，然后检验三个双对数符号相加等于它。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -10910,84 +11573,6 @@
    }
   },
   {
-   "msgid": "These extensions demand substantial upstream formalisation. The current scaffolding successfully isolates them, allowing the mass-tower derivation to proceed conditionally.",
-   "hash": "1ad222bda1fc993b",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تتطلب هذه الامتدادات تصويرًا صوريًا جوهريًا في المصدر الأعلى. والسقالة الحالية تعزلها بنجاح، مما يتيح لاشتقاق برج الكتلة أن يمضي مشروطًا.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Estas extensiones exigen una formalización upstream sustancial. El andamiaje actual consigue aislarlas, lo que permite que la derivación de la torre de masas proceda de forma condicional.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Ces extensions exigent une formalisation substantielle en amont. L'échafaudage actuel parvient à les isoler, ce qui permet à la dérivation de la tour des masses de se poursuivre conditionnellement.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Эти расширения требуют существенной формализации в основном репозитории. Текущий каркас успешно их изолирует, позволяя выводу массовой башни продвигаться условно.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "这些扩展需要大量上游形式化。当前的脚手架成功地将它们隔离开来，使质量塔推导得以有条件地进行。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "This bundles the radius-of-convergence, $q=1$ shadow, and direction-sanity checks into a single step for Lean. It operationalises the pre-flight checklist. The $\\S 4(a)$ field encodes the <a0>radius-of-convergence conjecture</a0> as a test condition; the class defines the checklist and does not assert that conjecture. The fourth invariant, bar-evenness, is not a field of the class: it is a structural identity in {code0}, proved separately. The composition theorem lifts the bundle into the individual gate classes.",
-   "hash": "883f53b805ed1610",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "يحزم هذا فحوصَ نصف قطر التقارب، وظلّ $q=1$، ومعقولية الاتجاه في خطوة واحدة لـ Lean. وهو يُفعِّل قائمة التحقق السابقة للإقلاع. ويرمّز الحقل $\\S 4(a)$ <a0>حدسية نصف قطر التقارب</a0> شرطًا اختباريًا؛ فالصنف يعرّف قائمة التحقق ولا يؤكد تلك الحدسية. أما اللامتغير الرابع، زوجية البار، فليس حقلًا من حقول الصنف: إنه متطابقة بنيوية في {code0}، مبرهَنة على حدة. وترفع مبرهنة التركيب الحزمةَ إلى أصناف البوابات المفردة.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Esto agrupa las comprobaciones de radio de convergencia, de sombra en $q=1$ y de coherencia de dirección en un único paso para Lean. Hace operativa la lista de verificación previa. El campo $\\S 4(a)$ codifica la <a0>conjetura del radio de convergencia</a0> como condición de prueba; la clase define la lista de verificación y no afirma esa conjetura. El cuarto invariante, la paridad respecto de la barra, no es un campo de la clase: es una identidad estructural en {code0}, demostrada por separado. El teorema de composición eleva el paquete a las clases de compuertas individuales.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Cela regroupe les vérifications du rayon de convergence, de l'ombre en $q=1$ et de la cohérence de direction en une seule étape pour Lean. Cela rend opérationnelle la liste de contrôle préalable. Le champ $\\S 4(a)$ encode la <a0>conjecture du rayon de convergence</a0> comme condition de test ; la classe définit la liste de contrôle et n'affirme pas cette conjecture. Le quatrième invariant, le caractère barre-pair, n'est pas un champ de la classe : c'est une identité structurelle dans {code0}, démontrée séparément. Le théorème de composition relève le regroupement vers les classes de conditions individuelles.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Это объединяет проверки радиуса сходимости, тени при $q=1$ и направления в единый шаг для Lean. Тем самым операционализируется предварительный контрольный список. Поле $\\S 4(a)$ кодирует <a0>гипотезу о радиусе сходимости</a0> как условие проверки; класс задаёт контрольный список и не утверждает эту гипотезу. Четвёртый инвариант, бар-чётность, не является полем класса: это структурное тождество в {code0}, доказанное отдельно. Теорема о композиции поднимает набор до отдельных классов проверок.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "这将收敛半径、$q=1$ 影子与方向合理性检验打包为 Lean 中的单一步骤。它将飞行前检查清单付诸操作。$\\S 4(a)$ 字段将<a0>收敛半径猜想</a0>编码为一个检验条件；该类定义检查清单，并不断言该猜想。第四个不变量，即杠偶性，不是该类的字段：它是 {code0} 中的一个结构恒等式，另行证明。组合定理将该打包提升为各个单独的关卡类。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "This construction defers the explicit enumeration of pentagon relations and the proof of the quotient group universal property.",
    "hash": "3dd31fd43e38570c",
    "sources": [
@@ -11027,39 +11612,39 @@
    }
   },
   {
-   "msgid": "This construction makes the Bloch-Wigner values used in the $\\alpha_{\\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured <a0>additive Bring zero-mode form</a0>. The framework references $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$, and $\\mathrm{Vol}(\\mathcal{B}_3)$ via these carriers in <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3>, and <a4>{code3}</a4>.",
-   "hash": "2a48c99a01a9c2d7",
+   "msgid": "This construction makes the Bloch-Wigner values used in the $\\alpha_{\\text{EM}}$ chain explicit: Lean carriers replace opaque references. It does not make the chain unconditional, since the chain runs through the conjectured <a0>additive Bring zero-mode form</a0>. The framework references $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$, and $\\mathrm{Vol}(\\mathcal{B}_3)$ via these carriers in <a1>{code0}</a1>, <a2>{code1}</a2>, and <a3>{code2}</a3>.",
+   "hash": "e13f96294310bfd5",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md"
    ],
    "locales": {
     "ar": {
-     "text": "يجعل هذا البناء قيم بلوخ-فيغنر المستعملة في سلسلة $\\alpha_{\\text{EM}}$ صريحة: إذ تحلّ حوامل Lean محلّ المراجع المعتمة. ولا يجعل السلسلة غير مشروطة، لأن السلسلة تمرّ عبر <a0>صيغة النمط الصفري الجمعية لبرينغ</a0> المحدوسة. ويُحيل الإطار إلى $\\mathrm{Cl}_2$، و$\\mathrm{Vol}(4_1)$، و$\\mathrm{Vol}(\\mathcal{B}_3)$ عبر هذه الحوامل في <a1>{code0}</a1>، و<a2>{code1}</a2>، و<a3>{code2}</a3>، و<a4>{code3}</a4>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Esta construcción hace explícitos los valores de Bloch-Wigner usados en la cadena de $\\alpha_{\\text{EM}}$: los portadores de Lean sustituyen a referencias opacas. No hace incondicional la cadena, ya que la cadena pasa por la <a0>forma aditiva de modo cero de Bring</a0>, que es conjetural. El marco hace referencia a $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$ y $\\mathrm{Vol}(\\mathcal{B}_3)$ mediante estos portadores en <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3> y <a4>{code3}</a4>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Cette construction rend explicites les valeurs de Bloch-Wigner utilisées dans la chaîne de $\\alpha_{\\text{EM}}$ : des porteurs Lean remplacent des références opaques. Elle ne rend pas la chaîne inconditionnelle, puisque la chaîne passe par la <a0>forme additive conjecturée des modes zéro de Bring</a0>. Le cadre fait référence à $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$ et $\\mathrm{Vol}(\\mathcal{B}_3)$ via ces porteurs dans <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3> et <a4>{code3}</a4>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Эта конструкция делает явными значения Блоха-Вигнера, используемые в цепочке $\\alpha_{\\text{EM}}$: носители Lean заменяют непрозрачные ссылки. Она не делает цепочку безусловной, поскольку цепочка проходит через гипотетическую <a0>аддитивную форму нулевой моды Бринга</a0>. Конструкция ссылается на $\\mathrm{Cl}_2$, $\\mathrm{Vol}(4_1)$ и $\\mathrm{Vol}(\\mathcal{B}_3)$ через эти носители в <a1>{code0}</a1>, <a2>{code1}</a2>, <a3>{code2}</a3> и <a4>{code3}</a4>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "该构造使 $\\alpha_{\\text{EM}}$ 链中所用的 Bloch-Wigner 值变得显式：Lean 载体取代了不透明的引用。它并不使该链成为无条件的，因为该链经过所猜想的<a0>加性 Bring 零模形式</a0>。框架经由这些载体在 <a1>{code0}</a1>、<a2>{code1}</a2>、<a3>{code2}</a3> 与 <a4>{code3}</a4> 中引用 $\\mathrm{Cl}_2$、$\\mathrm{Vol}(4_1)$ 与 $\\mathrm{Vol}(\\mathcal{B}_3)$。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -11105,78 +11690,117 @@
    }
   },
   {
-   "msgid": "This filler assigns every Bloch-Wigner value in the $\\alpha_{\\text{EM}}$ chain an explicit Lean carrier. The mathematical hierarchy $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ is completely populated. The substantive mathematical content awaits formalization.",
-   "hash": "b923d851e0b5b983",
+   "msgid": "This filler assigns every Bloch-Wigner value in the $\\alpha_{\\text{EM}}$ chain an explicit Lean carrier. Each level of the hierarchy $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ has a Lean carrier. The substantive theorems relating the levels are not yet formalised.",
+   "hash": "e6623c94070224f1",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md"
    ],
    "locales": {
     "ar": {
-     "text": "يُسنِد هذا الحشو إلى كل قيمة بلوخ-فيغنر في سلسلة $\\alpha_{\\text{EM}}$ حاملًا صريحًا في Lean. والتسلسل الرياضي $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ مأهول بالكامل. أما المحتوى الرياضي الجوهري فينتظر التصوير الصوري.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Este complemento asigna a cada valor de Bloch-Wigner de la cadena de $\\alpha_{\\text{EM}}$ un portador explícito de Lean. La jerarquía matemática $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ está completamente poblada. El contenido matemático sustantivo está pendiente de formalización.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Ce complément attribue à chaque valeur de Bloch-Wigner de la chaîne de $\\alpha_{\\text{EM}}$ un porteur Lean explicite. La hiérarchie mathématique $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ est entièrement peuplée. Le contenu mathématique substantiel attend sa formalisation.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Этот заполнитель назначает каждому значению Блоха-Вигнера в цепочке $\\alpha_{\\text{EM}}$ явный носитель Lean. Математическая иерархия $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ полностью заполнена. Содержательная математическая часть ожидает формализации.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "该填充件为 $\\alpha_{\\text{EM}}$ 链中的每个 Bloch-Wigner 值指定一个显式的 Lean 载体。数学层级 $\\mathrm{Cl}_2 \\hookrightarrow D \\hookrightarrow \\text{hyperbolic volumes}$ 已被完全填充。实质性的数学内容有待形式化。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
    }
   },
   {
-   "msgid": "This function evaluates the imaginary part of the dilogarithm on the unit circle. It dictates standard hyperbolic volume formulas:",
-   "hash": "8736a15967f93004",
+   "msgid": "This function evaluates the imaginary part of the dilogarithm on the unit circle. It gives the standard hyperbolic volume formulas:",
+   "hash": "956d949eecbb4160",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md"
    ],
    "locales": {
     "ar": {
-     "text": "تُقيِّم هذه الدالة الجزء التخيلي لثنائي اللوغاريتم على دائرة الوحدة. وهي تحكم صيغ الحجم الزائدي القياسية:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Esta función evalúa la parte imaginaria del dilogaritmo en la circunferencia unidad. Determina las fórmulas estándar de volúmenes hiperbólicos:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Cette fonction évalue la partie imaginaire du dilogarithme sur le cercle unité. Elle commande les formules standard de volume hyperbolique :",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Эта функция вычисляет мнимую часть дилогарифма на единичной окружности. Она определяет стандартные формулы гиперболических объёмов:",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "该函数计算双对数在单位圆上的虚部。它决定了标准的双曲体积公式：",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "This section uses <a0>Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower</a0>.",
+   "hash": "cf5005c6c2e03e5f",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -11222,39 +11846,78 @@
    }
   },
   {
-   "msgid": "Three parametric classes implement the anchor-stable, $q=1$ shadow (open categorical gap), and direction-sanity gates for the mass side; the bar-even invariant is a structural identity proved separately and is not a field of the bundle. The direction-sanity check uses an additive threshold. The $q=1$ shadow uses an {code0} parameter to accommodate hypothetical anchors. This infrastructure evaluates future candidates through a unified Lean class-instance attempt.",
-   "hash": "2253b52302983be1",
+   "msgid": "Three conditional classes remain as mathematical infrastructure gaps: {code0}, {code1}, and {code2}. Closing these classes requires upstream Mathlib contributions or internal formalization.",
+   "hash": "3380495b9197b409",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Three parametric classes implement the anchor-stable, $q=1$ shadow (open categorical gap), and direction-sanity gates for the mass side; the bar-even invariant is a structural identity proved separately and is not a field of the bundle. The direction-sanity check uses an additive threshold. The $q=1$ shadow uses an {code0} parameter to accommodate hypothetical anchors. A future candidate is tested by attempting to instantiate this one class.",
+   "hash": "d3a8a751ff885320",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md"
    ],
    "locales": {
     "ar": {
-     "text": "تُنفِّذ ثلاثةُ أصناف وسيطية بواباتِ استقرار المرساة، وظلّ $q=1$ (ثغرة فئوية مفتوحة)، ومعقولية الاتجاه في جانب الكتلة؛ أما لا متغير زوجية البار فمتطابقة بنيوية مبرهَنة على حدة وليس حقلًا من حقول الحزمة. ويستعمل فحص معقولية الاتجاه عتبةً جمعية. ويستعمل ظلّ $q=1$ وسيطًا {code0} لاستيعاب مراسٍ افتراضية. وتُقيِّم هذه البنية التحتية المرشَّحين المستقبليين عبر محاولة موحَّدة لإنشاء نسخة صنف في Lean.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Tres clases paramétricas implementan las compuertas de estabilidad del ancla, de sombra en $q=1$ (laguna categórica abierta) y de coherencia de dirección para el lado de la masa; el invariante de paridad respecto de la barra es una identidad estructural demostrada por separado y no es un campo del paquete. La comprobación de coherencia de dirección usa un umbral aditivo. La sombra en $q=1$ usa un parámetro {code0} para dar cabida a anclas hipotéticas. Esta infraestructura evalúa los candidatos futuros mediante un intento unificado de instancia de clase en Lean.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Trois classes paramétriques implémentent les conditions de stabilité de l'ancre, d'ombre en $q=1$ (lacune catégorique ouverte) et de cohérence de direction du côté de la masse ; l'invariant barre-pair est une identité structurelle démontrée séparément et n'est pas un champ du regroupement. La vérification de cohérence de direction utilise un seuil additif. L'ombre en $q=1$ utilise un paramètre {code0} pour accueillir des ancres hypothétiques. Cette infrastructure évalue les futurs candidats par une tentative unifiée d'instance de classe Lean.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Три параметрических класса реализуют проверки устойчивости якоря, тени при $q=1$ (открытый категорный пробел) и направления для массовой стороны; бар-чётный инвариант — структурное тождество, доказанное отдельно, и не является полем набора. Проверка направления использует аддитивный порог. Тень при $q=1$ использует параметр {code0}, чтобы учесть гипотетические якоря. Эта инфраструктура оценивает будущих кандидатов через единую попытку построения экземпляра класса Lean.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "三个参数化类实现了质量侧的锚点稳定、$q=1$ 影子（开放的范畴缺口）与方向合理性关卡；杠偶不变量是另行证明的结构恒等式，不是该打包的字段。方向合理性检验使用加性阈值。$q=1$ 影子使用一个 {code0} 参数以容纳假设性的锚点。该基础设施通过统一的 Lean 类实例尝试来评估未来的候选。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -11378,39 +12041,39 @@
    }
   },
   {
-   "msgid": "Tier C — {code0} categorical core ($2{,}349$ modules) and {code1} Archimedean comparison boundary ($402$ modules). Pre-evaluation constructions over generic commutative rings {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separated from real and complex analytic evaluations ({code16}) by an automated import ratchet capping legacy real-importing modules outside {code17} at $\\le 377$ ($0$ new additions permitted).",
-   "hash": "4f3c714e61895540",
+   "msgid": "Tier C — {code0} categorical core ($2{,}349$ modules) and {code1} Archimedean comparison boundary ($402$ modules). Pre-evaluation constructions over generic commutative rings {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separated from real and complex analytic evaluations ({code16}) by an automated import boundary capping legacy real-importing modules outside {code17} at $\\le 377$ ($0$ new additions permitted).",
+   "hash": "32cbfcbc1bde359b",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md"
    ],
    "locales": {
     "ar": {
-     "text": "الطبقة C — النواة الفئوية {code0} ($2{,}349$ وحدةً) وحدّ المقارنة الأرخميدي {code1} ($402$ وحدةً). إنشاءات سابقة للتقييم على حلقات إبدالية عامة {code2} ({code3}، {code4}، {code5}، {code6}، {code7}، {code8}، {code9}، {code10}، {code11}، {code12}، {code13}، {code14}، {code15}) مفصولة عن التقييمات التحليلية الحقيقية والعقدية ({code16}) بسقّاطة استيراد مؤتمتة تحدّ الوحدات الموروثة المستوردة للأعداد الحقيقية خارج {code17} عند $\\le 377$ (يُسمح بـ $0$ إضافات جديدة).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Nivel C — núcleo categórico {code0} ($2{,}349$ módulos) y frontera de comparación arquimediana {code1} ($402$ módulos). Construcciones previas a la evaluación sobre anillos conmutativos genéricos {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) separadas de las evaluaciones analíticas reales y complejas ({code16}) por un trinquete de importaciones automatizado que limita los módulos heredados que importan números reales fuera de {code17} a $\\le 377$ (se permiten $0$ adiciones nuevas).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Niveau C — cœur catégorique {code0} ($2{,}349$ modules) et frontière de comparaison archimédienne {code1} ($402$ modules). Les constructions antérieures à l'évaluation sur des anneaux commutatifs génériques {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) sont séparées des évaluations analytiques réelles et complexes ({code16}) par un cliquet d'importation automatisé plafonnant à $\\le 377$ les modules historiques important les réels hors de {code17} ($0$ nouvel ajout autorisé).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Уровень C — категорное ядро {code0} ($2{,}349$ модулей) и архимедова граница сравнения {code1} ($402$ модуля). Конструкции до вычисления над произвольными коммутативными кольцами {code2} ({code3}, {code4}, {code5}, {code6}, {code7}, {code8}, {code9}, {code10}, {code11}, {code12}, {code13}, {code14}, {code15}) отделены от вещественных и комплексных аналитических вычислений ({code16}) автоматическим храповиком импортов, ограничивающим число унаследованных модулей с вещественными импортами вне {code17} величиной $\\le 377$ ($0$ новых добавлений не допускается).",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "C 层——{code0} 范畴核心（$2{,}349$ 个模块）与 {code1} 阿基米德比较边界（$402$ 个模块）。一般交换环 {code2} 上的求值前构造（{code3}、{code4}、{code5}、{code6}、{code7}、{code8}、{code9}、{code10}、{code11}、{code12}、{code13}、{code14}、{code15}）与实和复解析求值（{code16}）相分离，由一个自动化的导入棘轮将 {code17} 之外遗留的导入实数的模块上限定为 $\\le 377$（允许新增 $0$ 个）。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -11457,38 +12120,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt",
-   "hash": "197fd0fb7e111d8d",
+   "msgid": "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs",
+   "hash": "035f6068afc6b2fd",
    "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.ts"
+    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
    ],
    "locales": {
     "ar": {
-     "text": "صنف أنماط $\\mathfrak{Q}_\\beta$ الموحَّد للصياغة الصورية أولًا — حزم ثلاث بوابات من §4 (نصف قطر التقارب، وظلّ $q=1$، ومعقولية الاتجاه) في صنف أنماط وسيطي واحد في Lean بحيث يصبح أي مرشَّح مستقبلي للنواة $F(q)$ محاولةً واحدة لإنشاء نسخة صنف",
+     "text": "خوارج قسمة زمرة بلوخ، وتوافقيات البلّورة، والرسوم الفرعية الفئوية في MathlibExt",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Clase de tipos unificada de formalizar primero $\\mathfrak{Q}_\\beta$: agrupación de tres compuertas del §4 (radio de convergencia, sombra en $q=1$, coherencia de dirección) en una clase de tipos paramétrica de Lean, de modo que cualquier núcleo candidato futuro $F(q)$ se convierta en un único intento de instancia de clase",
+     "text": "Cocientes del grupo de Bloch, combinatoria cristalina y subgrafos categóricos de MathlibExt",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Classe de types unifiée « formaliser d'abord » $\\mathfrak{Q}_\\beta$ — regroupement de trois conditions du §4 (rayon de convergence, ombre en $q=1$, cohérence de direction) en une seule classe de types Lean paramétrique, de sorte que tout futur noyau candidat $F(q)$ devienne une seule tentative d'instance de classe",
+     "text": "Quotients du groupe de Bloch, combinatoire cristalline et sous-graphes catégoriques de MathlibExt",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Единый класс типов «сначала формализовать» $\\mathfrak{Q}_\\beta$ — объединение трёх проверок §4 (радиус сходимости, тень при $q=1$, проверка направления) в один параметрический класс типов Lean, так что любой будущий кандидат в ядра $F(q)$ становится единственной попыткой построения экземпляра класса",
+     "text": "Факторы группы Блоха, кристаллическая комбинаторика и категорные подграфы MathlibExt",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$\\mathfrak{Q}_\\beta$\"先形式化\"统一类型类——将三道 §4 关卡（收敛半径、$q=1$ 影子、方向合理性检查）打包为一个参数化的 Lean 类型类，从而任何未来的核候选 $F(q)$ 都成为单一的类实例尝试",
+     "text": "布洛赫群商、晶体组合学与 MathlibExt 范畴子图",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -11529,6 +12192,46 @@
     },
     "zh": {
      "text": "单位圆上的 Bloch-Wigner 双对数 $D$——仓库内部的 Mathlib 填充件",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Clausen and Bloch--Wigner dilogarithm infrastructure",
+   "hash": "d131d8f82c0e0d31",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنية التحتية للوغاريتم الثنائي لكلاوزن وبلوخ–فيغنر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Infraestructura de dilogaritmos de Clausen y de Bloch--Wigner",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Infrastructure des dilogarithmes de Clausen et de Bloch–Wigner",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Аппарат дилогарифмов Клаузена и Блоха--Вигнера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "克劳森与布洛赫–维格纳双对数基础设施",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -12097,6 +12800,46 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
+   "hash": "53c10f68de5138ea",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مخطط DAG رباعي المستويات لرسم المعرفة، والتنضيد البنائي للحلقات، وحدّ الثقة في النواة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "DAG del grafo de conocimiento en cuatro niveles, estratificación constructivista de anillos y frontera de confianza del núcleo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "DAG du graphe de connaissances à quatre niveaux, stratification constructiviste des anneaux et frontière de confiance du noyau",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "四层知识图谱 DAG、构造主义环分层与内核信任边界",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Kernel axiom ceiling, non-vacuity invariants, and the {code0} constructivist transcription boundary",
    "hash": "b352da2f23603011",
    "sources": [
@@ -12330,6 +13073,46 @@
     "zh": {
      "text": "上游 Mathlib 补充的证明",
      "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Proof: the five-term relation on the unit circle is the duplication formula",
+   "hash": "751945c0e252985e",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -12657,6 +13440,46 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "The five-term relation on the unit circle is the duplication formula of the Clausen function",
+   "hash": "9d3f58d7730e123a",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Three substantive Mathlib gaps: BlochGroup quotient, $\\mathrm{Cl}_2$ pentagon, Faddeev-Kashaev limit",
    "hash": "7e4d652138210e61",
    "sources": [
@@ -12777,6 +13600,86 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "Tier-A MathlibExt core upstreaming subgraphs",
+   "hash": "1a4e104b76985bb1",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "رسوم فرعية لرفع نواة MathlibExt من المستوى A إلى المصدر الأعلى",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Nivel A: subgrafos del núcleo de MathlibExt para su incorporación upstream",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Sous-graphes de niveau A du cœur MathlibExt à intégrer en amont",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "A 层：MathlibExt 核心上游化子图",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Tier-B: Six standalone Lean 4 Reservoir community libraries",
+   "hash": "e3ed5032d7e20956",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المستوى B: ست مكتبات مجتمعية مستقلة في Lean 4 Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Nivel B: seis bibliotecas comunitarias independientes de Lean 4 en Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Niveau B : six bibliothèques communautaires autonomes du Reservoir Lean 4",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уровень B: шесть самостоятельных библиотек сообщества Lean 4 Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "B 层：六个独立的 Lean 4 Reservoir 社区库",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Upstream Mathlib additions: complex dilogarithm via tsum + BW formula + $\\mathrm{Cl}_2$ oddness",
    "hash": "26ab38454fe3bc76",
    "sources": [
@@ -12817,39 +13720,39 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$ at the level of the symbol",
-   "hash": "6e3ce33ef5112324",
+   "msgid": "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$",
+   "hash": "eb16cbd51a525a00",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.ts"
    ],
    "locales": {
     "ar": {
-     "text": "اختزال العمق لـ $\\mathrm{Li}_{1,1}$ من الوزن 2 على مستوى الرمز",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Reducción de profundidad de peso 2 de $\\mathrm{Li}_{1,1}$ a nivel del símbolo",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Réduction de profondeur en poids 2 de $\\mathrm{Li}_{1,1}$ au niveau du symbole",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Редукция глубины веса 2 для $\\mathrm{Li}_{1,1}$ на уровне символа",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$\\mathrm{Li}_{1,1}$ 在符号层面的权 2 深度约化",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -13091,39 +13994,39 @@
    }
   },
   {
-   "msgid": "Transcendental boundary ratchet",
-   "hash": "beb6731752f09448",
+   "msgid": "Transcendental boundary isolation",
+   "hash": "e6f805382bf2b666",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md"
    ],
    "locales": {
     "ar": {
-     "text": "سقّاطة الحدّ المتسامي",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Trinquete de la frontera trascendente",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Cliquet de la frontière transcendante",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Храповик трансцендентной границы",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "超越边界棘轮",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -13247,6 +14150,45 @@
    }
   },
   {
+   "msgid": "unconditional",
+   "hash": "90ff7cd78b727834",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "unconditional def",
    "hash": "799c813ef9e08f67",
    "sources": [
@@ -13358,45 +14300,6 @@
     },
     "zh": {
      "text": "无条件定义；闭单位圆盘上的收敛性是隐含的。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "unconditional, no longer opaque",
-   "hash": "a5b84eeeaf78011a",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "غير مشروط، ولم يعد معتمًا",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "incondicional, ya no opaco",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "inconditionnel, n'est plus opaque",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "безусловно, больше не непрозрачно",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "无条件的，不再不透明",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -13560,39 +14463,39 @@
    }
   },
   {
-   "msgid": "Use Goncharov's convention $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index. Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\\delta[u] = u \\wedge (1-u)$ for the Dehn–Suslin map into $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, and",
-   "hash": "09097e7d6c1b44ef",
+   "msgid": "Use Goncharov's convention $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index, and let $\\mathrm{Li}_2$ be the principal branch of the dilogarithm on $\\mathbb{C} \\setminus [1, \\infty)$.",
+   "hash": "a57a0088ab83f41f",
    "sources": [
     "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
    ],
    "locales": {
     "ar": {
-     "text": "نستعمل اصطلاح غونشاروف $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$، مع الوسيط الأول على الدليل الأصغر. لتكن $R$ حلقة إبدالية تكون فيها $x$، و$y$، و$1-x$، و$1-y$ و$1-xy$ وحدات. لنكتب $\\delta[u] = u \\wedge (1-u)$ لتطبيق دين–سوسلين إلى $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$، و",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Úsese la convención de Goncharov $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, con el primer argumento en el índice menor. Sea $R$ un anillo conmutativo en el que $x$, $y$, $1-x$, $1-y$ y $1-xy$ son unidades. Escríbase $\\delta[u] = u \\wedge (1-u)$ para la aplicación de Dehn–Suslin en $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, y",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "On utilise la convention de Goncharov $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, le premier argument portant sur le plus petit indice. Soit $R$ un anneau commutatif dans lequel $x$, $y$, $1-x$, $1-y$ et $1-xy$ sont des unités. Notons $\\delta[u] = u \\wedge (1-u)$ l'application de Dehn–Suslin vers $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$, et",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Используем соглашение Гончарова $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$, где первый аргумент стоит при меньшем индексе. Пусть $R$ — коммутативное кольцо, в котором $x$, $y$, $1-x$, $1-y$ и $1-xy$ являются единицами. Обозначим через $\\delta[u] = u \\wedge (1-u)$ отображение Дена–Суслина в $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$ и положим",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "采用 Goncharov 的约定 $\\mathrm{Li}_{1,1}(x, y) = \\sum_{0 < m < n} x^m y^n/(mn)$，第一个自变量对应较小的指标。设 $R$ 为交换环，其中 $x$、$y$、$1-x$、$1-y$ 与 $1-xy$ 都是单位。记 $\\delta[u] = u \\wedge (1-u)$ 为到 $R^\\times \\wedge_{\\mathbb{Z}} R^\\times$ 中的 Dehn–Suslin 映射，并且",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -13717,39 +14620,78 @@
    }
   },
   {
-   "msgid": "which expresses the depth-$2$ function through the classical dilogarithm \\cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\\mathrm{Li}_{1,1}$, of the classical $q = 1$ counterpart of the generation step in <a0>the depth-2 identification</a0>.",
-   "hash": "85913f4382b5edf8",
+   "msgid": "where the term $m = n$ on the right is the contribution of $\\mathrm{Li}_2(xy)$. This is an induction on $n$. By Pascal's rule and $\\binom{n}{k-1}\\frac1k = \\frac{1}{n+1}\\binom{n+1}{k}$, the left side grows by $\\frac{1}{n+1}\\sum_k \\binom{n+1}{k}\\bigl(a^k - (-1)^k\\bigr)$, which is $\\frac{(1+a)^{n+1}}{n+1}$ by the binomial theorem, since $(1-1)^{n+1} = 0$. The right side grows by the same amount.",
+   "hash": "36420398a35a4de4",
    "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md"
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
    ],
    "locales": {
     "ar": {
-     "text": "الذي يعبّر عن دالة العمق $2$ بدلالة ثنائي اللوغاريتم الكلاسيكي \\cite[§1.1, §3.1]{gangl2016-weight4}. وللاصطلاح أهميته: فمع وضع متغيّرَي $\\mathrm{Li}_{1,1}$ بالترتيب الآخر تكون الصيغة خاطئة. والمتطابقة التحليلية مستشهَد بها. ومتطابقة الرمز هي الجزء الذي تستطيع الحلقة رؤيته. وهي لا تحتاج إلى حقل، ولا إلى قسمة تتجاوز الوحدات المعطاة، ولا إلى تحليل. وهي الصيغة على مستوى الرمز، من أجل $\\mathrm{Li}_{1,1}$، للنظير الكلاسيكي عند $q = 1$ لخطوة التوليد في <a0>مطابقة العمق 2</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "que expresa la función de profundidad $2$ mediante el dilogaritmo clásico \\cite[§1.1, §3.1]{gangl2016-weight4}. La convención importa: con los argumentos de $\\mathrm{Li}_{1,1}$ en el otro orden, la fórmula es falsa. La identidad analítica se cita. La identidad de símbolos es la parte que un anillo puede ver. No necesita ningún cuerpo, ninguna división más allá de las unidades dadas, ni ningún análisis. Es la forma a nivel de símbolos, para $\\mathrm{Li}_{1,1}$, del análogo clásico en $q = 1$ del paso de generación de <a0>la identificación de profundidad 2</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "qui exprime la fonction de profondeur $2$ au moyen du dilogarithme classique \\cite[§1.1, §3.1]{gangl2016-weight4}. La convention importe : avec les arguments de $\\mathrm{Li}_{1,1}$ dans l'autre ordre, la formule est fausse. L'identité analytique est citée. L'identité de symboles est la partie qu'un anneau peut voir. Elle ne requiert aucun corps, aucune division au-delà des unités données, et aucune analyse. C'est la forme au niveau des symboles, pour $\\mathrm{Li}_{1,1}$, de l'analogue classique en $q = 1$ de l'étape de génération dans <a0>l'identification en profondeur 2</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "что выражает функцию глубины $2$ через классический дилогарифм \\cite[§1.1, §3.1]{gangl2016-weight4}. Соглашение существенно: при обратном порядке аргументов $\\mathrm{Li}_{1,1}$ формула неверна. Аналитическое тождество цитируется. Символьное тождество — это та часть, которую может увидеть кольцо. Оно не требует ни поля, ни деления, кроме как на заданные обратимые элементы, ни анализа. Это форма на уровне символов, для $\\mathrm{Li}_{1,1}$, классического аналога при $q = 1$ шага порождения в <a0>отождествлении глубины 2</a0>.",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "它通过经典双对数表达深度 $2$ 函数 \\cite[§1.1, §3.1]{gangl2016-weight4}。约定很重要：若 $\\mathrm{Li}_{1,1}$ 的变元取另一顺序，该公式即为假。解析恒等式是引用的。符号恒等式是环所能看到的部分。它不需要域，不需要给定单位以外的除法，也不需要分析。它是<a0>深度 2 等同</a0>中生成步骤的经典 $q = 1$ 对应物对 $\\mathrm{Li}_{1,1}$ 的符号层面形式。",
-     "status": "unattributed",
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "which is the coefficient of $dx$ in the stated formula.",
+   "hash": "37bef74636546b17",
+   "sources": [
+    "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "",
+     "status": "missing",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "",
+     "status": "missing",
      "fuzzy": false,
      "candidates": []
     }
@@ -13827,206 +14769,6 @@
     },
     "zh": {
      "text": "零向上导入的 Reservoir 隔离",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs",
-   "hash": "035f6068afc6b2fd",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "خوارج قسمة زمرة بلوخ، وتوافقيات البلّورة، والرسوم الفرعية الفئوية في MathlibExt",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Cocientes del grupo de Bloch, combinatoria cristalina y subgrafos categóricos de MathlibExt",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Quotients du groupe de Bloch, combinatoire cristalline et sous-graphes catégoriques de MathlibExt",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Факторы группы Блоха, кристаллическая комбинаторика и категорные подграфы MathlibExt",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "布洛赫群商、晶体组合学与 MathlibExt 范畴子图",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Clausen and Bloch--Wigner dilogarithm infrastructure",
-   "hash": "d131d8f82c0e0d31",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "البنية التحتية للوغاريتم الثنائي لكلاوزن وبلوخ–فيغنر",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Infraestructura de dilogaritmos de Clausen y de Bloch--Wigner",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Infrastructure des dilogarithmes de Clausen et de Bloch–Wigner",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Аппарат дилогарифмов Клаузена и Блоха--Вигнера",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "克劳森与布洛赫–维格纳双对数基础设施",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
-   "hash": "53c10f68de5138ea",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "مخطط DAG رباعي المستويات لرسم المعرفة، والتنضيد البنائي للحلقات، وحدّ الثقة في النواة",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "DAG del grafo de conocimiento en cuatro niveles, estratificación constructivista de anillos y frontera de confianza del núcleo",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "DAG du graphe de connaissances à quatre niveaux, stratification constructiviste des anneaux et frontière de confiance du noyau",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "四层知识图谱 DAG、构造主义环分层与内核信任边界",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Tier-A MathlibExt core upstreaming subgraphs",
-   "hash": "1a4e104b76985bb1",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "رسوم فرعية لرفع نواة MathlibExt من المستوى A إلى المصدر الأعلى",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Nivel A: subgrafos del núcleo de MathlibExt para su incorporación upstream",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Sous-graphes de niveau A du cœur MathlibExt à intégrer en amont",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "A 层：MathlibExt 核心上游化子图",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Tier-B: Six standalone Lean 4 Reservoir community libraries",
-   "hash": "e3ed5032d7e20956",
-   "sources": [
-    "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "المستوى B: ست مكتبات مجتمعية مستقلة في Lean 4 Reservoir",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Nivel B: seis bibliotecas comunitarias independientes de Lean 4 en Reservoir",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Niveau B : six bibliothèques communautaires autonomes du Reservoir Lean 4",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Уровень B: шесть самостоятельных библиотек сообщества Lean 4 Reservoir",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "B 层：六个独立的 Lean 4 Reservoir 社区库",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
