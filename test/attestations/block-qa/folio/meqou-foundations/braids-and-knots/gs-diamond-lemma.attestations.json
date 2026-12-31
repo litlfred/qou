@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:gs-diamond-lemma (.md, prf:gs-diamond-lemma, and folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/DiamondLemma.lean): UGB.GrobnerShirshov.Diamond.diamond_lemma proves both numbered parts over any [CommRing k] for a monic/unit-leading-coefficient system under a monomial well-order (0 sorry): (1) IsGrobnerShirshovBasis ↔ CompositionsTrivial (confluence / triviality of all overlap and inclusion compositions modulo smaller terms), and (2) unique S-irreducible normal-form decomposition RU ord sys f for every element of k⟨X⟩."
+      },
+      {
+        "field_hash": {
+          "md": "047c650bd94b",
+          "ts": "15bf401c740e",
+          "lean": "7b32fde6db14",
+          "lean_statement": "2c15d327bcf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w7-cold-reverify-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "7a9afe14aaa8a1cf9e44a09b76491a4b950961ae",
+        "evidence": "Cold independent re-verification of prop:gs-diamond-lemma after Option C Anick-Koszul contextual sentence addition (#21882): both numbered claims and the full proof in gs-diamond-lemma.md are verbatim unchanged and match UGB.GrobnerShirshov.Diamond.diamond_lemma (DiamondLemma.lean:1100-1103, 0 sorry) over any [CommRing k] with unit leading coefficients: (1) IsGrobnerShirshovBasis <-> CompositionsTrivial, and (2) unique S-irreducible normal-form decomposition RU ord sys f. The single post-proof sentence is an interpretive pointer to Anick's n-chain resolution and alters no theorem hypothesis or conclusion."
       }
     ]
   }

@@ -144,6 +144,24 @@
         "severity": "minor",
         "evidence": "The block-final paragraph -- 'This refines the discussion in conj:borromean-bloch-group-element: the framework's working object is the pre-archimedean B(Zhat[q]), and the Beilinson regulator r_2 is the archimedean realization of the graded rho_K.' -- restates the immediately preceding paragraph, which already said 'rho_K is a graded regulator on B(Zhat[q]) whose archimedean evaluation at q_0 recovers the classical hyperbolic K_3 regulator', and repeats a cross-reference to conj:borromean-bloch-group-element that the block had already made two paragraphs earlier under the Beilinson regulator r_2. Both the claim and the pointer are second occurrences, placed as a closer.",
         "notes": "NOT FIXED INLINE: two sentences carrying inline math and a cross-reference, so removal is meaning-adjacent rather than mechanical. PROPOSED FIX: delete the final paragraph and append its only non-duplicated content to the preceding one, e.g. '... recovers the classical hyperbolic K_3 regulator, of which the Beilinson regulator r_2 in conj:borromean-bloch-group-element is the archimedean realization.' That preserves every claim and both references while removing the terminal restatement."
+      },
+      {
+        "field_hash": {
+          "md": "bc1d6440cffa",
+          "ts": "85c56913ac29",
+          "lean": "90562eff31a6",
+          "lean_statement": "8a465afa25a2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "minor",
+        "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/quantum-bloch-group-framework-connection.md:79-83 still closes with 'This refines the discussion in Borromean rings...: the framework's working object is the pre-archimedean B(Zhat[q]), and the Beilinson regulator r_2 is the archimedean realization of the graded rho_K', restating the preceding paragraph.",
+        "notes": "Cold re-review (qou-vstf Batch 12): terminal restatement paragraph remains in live .md."
       }
     ],
     "trap-performed-warmth": [

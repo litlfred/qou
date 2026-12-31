@@ -1185,6 +1185,22 @@
         "severity": "minor",
         "evidence": "Final line 'The classical dimension mapping guarantees standard conservation laws inside the algebra' is a quotable-sounding closer whose referent is undefined: neither 'the classical dimension mapping' nor 'standard conservation laws' is a term used anywhere else in the block, and non-negativity plus normalisation of (dim V_lambda)^2/n! is not a conservation law.",
         "notes": "PROPOSED (not applied - naming the intended content changes the claim): either delete the sentence, or replace with the concrete statement it gestures at, e.g. 'Because dim V_lambda is q-independent at generic q, these weights are the ordinary symmetric-group Plancherel measure.'"
+      },
+      {
+        "field_hash": {
+          "md": "ce721b5194b1",
+          "ts": "3b15846fb873",
+          "lean": "f31975e11499",
+          "lean_statement": "a34b9b55fa35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: restated and proved over any nonzero commutative ring (hecke_plancherel); aphorism 'The classical dimension mapping guarantees standard conservation laws inside the algebra' removed."
       }
     ],
     "trap-meta-commentary": [

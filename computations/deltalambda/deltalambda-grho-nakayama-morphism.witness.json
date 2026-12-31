@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-23T09:01:14.320657+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-30T22:44:36.490471+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "coinvariant_hilbert_series_is_qfactorial",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 14,
   "computation": "deltalambda-grho-nakayama-morphism",
   "scriptFile": "deltalambda_grho_nakayama_probe.py",
-  "scriptHash": "4532602088c0",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "de2e8d453377",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -114,14 +114,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -408,5 +409,8 @@
     "still_open": "open problem (i) -- a self-contained categorical morphism for g_rho -- remains open; the pivotal/jet-order (fake-degree) ROW-grading route is the correct home; the Nakayama route is closed",
     "auditDoc": "docs/audits/2026-07-18-deltalambda-grho-nakayama-morphism.md",
     "allPassed": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "imports proton-anchored q0 = qou_substrate.q_at(40) via t25_cinquefoil_deltalambda_sign_probe",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
