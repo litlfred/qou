@@ -22,3 +22,5 @@ Evaluating [the Davies--Nix Maxwell $1/r$ Coulomb, droplet stiffening, and defor
 | ${}^{222}\mathrm{Rn}$ | $5.590$ | $5.375$ | $-3.86\%$ | $0.1602$ | $40/81$ | $+1.396$ |
 | ${}^{226}\mathrm{Ra}$ | $4.871$ | $4.977$ | $+2.18\%$ | $0.2034$ | $1/2$ | $-0.567$ |
 | ${}^{238}\mathrm{U}$ | $4.270$ | $4.322$ | $+1.23\%$ | $0.2888$ | $25/54$ | $-0.467$ |
+
+4. *Isoscalar giant monopole resonance centroids and nuclear incompressibility $(K_\infty, K_\tau)$ across seven RCNP/TAMU benchmarks.* Evaluating the breathing-mode centroid across ${}^{90}\mathrm{Zr}$, ${}^{112,116,120,124}\mathrm{Sn}$, ${}^{144}\mathrm{Sm}$, and ${}^{208}\mathrm{Pb}$ under the softened relativistic mean-field arms reproduces the RCNP isotopic incompressibility asymmetry $K_\tau = -550 \pm 100\;\mathrm{MeV}$ at $-0.17\sigma$ (hidden-local-symmetry arm) and $+0.14\sigma$ (N44 arm), matches the doubly-magic ${}^{208}\mathrm{Pb}$ giant monopole resonance centroid ($14.00\;\mathrm{MeV}$ versus $13.96\;\mathrm{MeV}$, $+0.19\sigma$), and achieves a $1.76\%\text{--}1.80\%$ median residual across all seven benchmarks (compared with $+75.7\%$ for the unsoftened linear Walecka baseline).

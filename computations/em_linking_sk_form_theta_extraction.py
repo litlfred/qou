@@ -240,7 +240,10 @@ def main() -> None:
         expected=1, tolerance=0, unit="bool",
         source=("theta < ln q0 for every pair, so the binding sign "
                 "never flips across the series."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates ln(q0) = log(q_parameter.Q_MP) at canonical proton pin for S_K theta_K extraction",
+    })
 
     print(f"ln q0 = {mp.nstr(ln_q0, 10)}   A_omega = 3   "
           f"cuspModulus = {mp.nstr(CUSP_MODULUS, 8)}")

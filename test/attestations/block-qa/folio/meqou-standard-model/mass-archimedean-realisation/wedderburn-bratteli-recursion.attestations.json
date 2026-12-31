@@ -708,6 +708,22 @@
         "severity": "minor",
         "evidence": "\"The tower of Jones-Markov weights propagates dynamically without requiring expensive $p(n)\\times p(n)$ linear-system solves.\" - \"dynamically\" carries no content beyond \"propagates\".",
         "notes": "FIX APPLIED: \"propagates dynamically without requiring\" -> \"propagates without requiring\"."
+      },
+      {
+        "field_hash": {
+          "md": "833f87153a44",
+          "ts": "9d29e3a00399",
+          "lean": "7dc44b084b76",
+          "lean_statement": "7f49258a89e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: restated cleanly as proved two-form Bratteli recursion; 'propagates dynamically without requiring expensive p(n) x p(n) linear-system solves' removed."
       }
     ],
     "trap-nonspeakable": [
