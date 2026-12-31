@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:19:17Z",
- "generatedBy": "preview-index.yml run 52877435142",
+ "generatedAt": "2026-12-31T01:26:22Z",
+ "generatedBy": "preview-index.yml run 52878421063",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,30 @@
  },
  "prs": [
   {
-   "number": 21882,
-   "title": "docs(vol1): integrate Option C Anick\u2013Koszul spine & 17:41Z time-terminology cleanup",
+   "number": 21927,
+   "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "22a44bd6f967190392fdad351dc9ee753812809d",
-   "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
-   "updatedAt": "2026-12-31T01:13:23Z",
-   "createdAt": "2026-12-30T18:18:28Z",
+   "head": "9b1a7c4cf15b0a6ffa45714345781bdb4e4d728c",
+   "branch": "antigravity/w10-ntable-wave2-n64-sweep-2026-12-30",
+   "updatedAt": "2026-12-31T01:25:04Z",
+   "createdAt": "2026-12-30T19:03:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21952,
+   "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1aac8d674efb4f80969111434692416528fb7e8d",
+   "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
+   "updatedAt": "2026-12-31T01:19:28Z",
+   "createdAt": "2026-12-30T19:23:13Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2259,20 +2273,6 @@
    "thread": {}
   },
   {
-   "number": 21952,
-   "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0520260efb2ebc5e942aa715794239460503baef",
-   "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
-   "updatedAt": "2026-12-30T19:23:14Z",
-   "createdAt": "2026-12-30T19:23:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21951,
    "title": "feat(standard_model,lean): DESI 2024 DR1 BAO (7 bins), Alcock-Paczynski F_AP, closed-form Pfaff 2F1 growth f*sigma_8 & S_8 tension audit",
    "stage": "merge",
@@ -2367,20 +2367,6 @@
    "branch": "antigravity/w6-qcd-tc-chiral-condensate-dark-pt-2026-12-30",
    "updatedAt": "2026-12-30T19:05:27Z",
    "createdAt": "2026-12-30T19:05:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21927,
-   "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9b1a7c4cf15b0a6ffa45714345781bdb4e4d728c",
-   "branch": "antigravity/w10-ntable-wave2-n64-sweep-2026-12-30",
-   "updatedAt": "2026-12-30T19:03:15Z",
-   "createdAt": "2026-12-30T19:03:13Z",
    "author": "litlfred",
    "thread": {}
   },
