@@ -973,6 +973,20 @@
         "severity": "minor",
         "evidence": "Block-final sentence is a summary closer adding no content: 'These identifications replace dead-end Hochschild cup-product frameworks with rigorous Wedderburn limits.'",
         "notes": "STRUCTURAL, entangled with the refutation-scope flag above. Proposed: replace with the scope-(b) statement (the Hochschild routes are excluded because HH^1 = HH^2 = 0 in the semisimple case) or delete."
+      },
+      {
+        "field_hash": {
+          "md": "12134a2569cd",
+          "ts": "927edf2aadba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'replace dead-end Hochschild cup-product frameworks with rigorous Wedderburn limits' simplified to 'These identifications use Wedderburn limits rather than Hochschild cup products.'"
       }
     ],
     "trap-performed-warmth": [
@@ -1009,6 +1023,21 @@
         "severity": "minor",
         "evidence": "Unqualified maximum-strength wording throughout a 87-word block: 'It is exactly the cyclotomic basis of Habiro's unified quantum invariant' (no citation), 'the pure cyclotomic residue contribution', 'dead-end Hochschild cup-product frameworks', 'rigorous Wedderburn limits'.",
         "notes": "STRUCTURAL. Proposed: cite Habiro for the cyclotomic-basis identification and drop 'exactly'/'pure'/'rigorous'. SEPARATE STRICT-RULE FLAG for the report: 'dead-end' is a durable refutation and AGENTS.md requires the (a)/(b) scope classification with a named invariant. Here the invariant does exist - HH^1 = HH^2 = 0 for the semisimple case, per the block's own table - so the fix is to state it as a scope-(b) exclusion citing that vanishing, not to delete the finding."
+      },
+      {
+        "field_hash": {
+          "md": "12134a2569cd",
+          "ts": "927edf2aadba"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: terms-2-6-higher-operations.md:1,3,4 in this conjecture block still asserts 'enforces the following readings', uncited 'It is exactly the cyclotomic basis of Habiro\\'s unified quantum invariant', and 'the pure cyclotomic residue contribution'."
       }
     ],
     "trap-nonspeakable": [
