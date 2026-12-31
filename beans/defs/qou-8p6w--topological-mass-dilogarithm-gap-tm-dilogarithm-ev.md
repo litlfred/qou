@@ -87,3 +87,9 @@ Order: Q10 compute fix, then 2, then 1.
 ## 2026-12-31 ~22:30Z: paused restatement recorded, Bring geometry drafted
 - #22228 §9 (commit 6e82014fc5): drafted statement, choices table (free: cover, loop class, χ, connection A, z, how z enters A, the power of Δ²; forced or removed: the split up to symmetry, the base point, the sheet, the crossed module, G_q), and the qou-t6pk tension. The Lean appears as a listing only. The block is unchanged.
 - #22253 (draft, geometry): ColourCubicPairCoordinates.lean (lean-direct exit 0); (i) e = −6 via pull-back of the Hopf bundle (a restatement of the known factor); (ii) the S_p step needs the ℍ reading plus a free complex structure and does not keep A₅; (iii) structural only, no loop class forced.
+
+## 2026-12-31 ~22:40Z: stage B ("work the uniified mass formula confjuecture"); draft PR #22260
+- Lean ExtensiveSlotFunctional.lean (no sorry): a slot functional bounded on, and extensive on, the values of a multiplicative chart is constant there. So M2 (bounded f) cannot be extensive on whole words; its additivity is only piece-locality. def:mass-tower-colour-fidelity uses two composite rules (multiply charts / add masses) that cannot both hold.
+- Classification (Aczél, not formalised): (i)–(iv) force f − f(1) = λ log, so the qualifying forms are λ Σ λ_k log y_k with multiplicative Markov-invariant charts. Free choices: the charts and λ.
+- M2 is not a function of the coloured traces alone (it also uses the multiplicity traces t_J). Neither M2 nor log|M1| is the mass under the 27–28 Dec rulings.
+- Cards sent to swarm manager #2: rename M2; pursue the log class; pick one composite rule.
