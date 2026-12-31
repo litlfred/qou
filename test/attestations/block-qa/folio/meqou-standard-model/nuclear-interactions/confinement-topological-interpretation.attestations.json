@@ -328,6 +328,20 @@
         "severity": "major",
         "evidence": "Full read of the 8-sentence remark. Traced the block's own argument: the LP over H_3(q) attains a lower optimum than B_3 but at non-braid points; topology restricts R^6 to the image of B_3 under rho; the selection is then made by action minimisation on that restricted set. Opening sentence: 'Confinement is topological, not energetic.' The denied half is asserted by the block's OWN closing sentence, 'Confinement is topology plus action minimization', and by the .ts title 'Confinement = topology + action minimization'. So the negation is not carrying a substantive distinction - it contradicts the block's conclusion.",
         "notes": "PROPOSED (structural, meaning at stake - NOT applied): replace the opener with the positive claim the block actually argues, e.g. 'Confinement requires a topological constraint in addition to action minimization.' Then the closer can be dropped (see trap-thesis-restatement) without losing content."
+      },
+      {
+        "field_hash": {
+          "md": "6643c40d38ba",
+          "ts": "287b6c150678"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; 'Confinement is topological, not energetic.' was removed in favour of a direct analysis of G_{ij}, its trace cone Gx >= 0, and descent to H_3(q)/rad tau_q."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -437,6 +451,20 @@
         "severity": "major",
         "evidence": "Full read of the 8-sentence remark. Traced the block's own argument: the LP over H_3(q) attains a lower optimum than B_3 but at non-braid points; topology restricts R^6 to the image of B_3 under rho; the selection is then made by action minimisation on that restricted set. Block-final sentence 'Confinement is topology plus action minimization.' restates the .ts title verbatim in prose and adds nothing to the four preceding sentences, which have already established that topology restricts the feasible set and that the discrete constraint selects B_3.",
         "notes": "PROPOSED (structural - NOT applied): delete the final sentence, and fold its content into a corrected opening sentence per the trap-negation-contrast note, so the block states its thesis once, at the front."
+      },
+      {
+        "field_hash": {
+          "md": "6643c40d38ba",
+          "ts": "287b6c150678"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; the title-echoing closer 'Confinement is topology plus action minimization.' was removed."
       }
     ],
     "trap-performed-warmth": [

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/gs-confinement-character-and-koszul-determinant-unification",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/gs-confinement-character-and-koszul-determinant-unification"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d7f7944330a",
+          "ts": "e739a474b7a4",
+          "lean": "6a62760d8abe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "0548f435ac430614ce8df644b1ea620a0cdb15fb",
+        "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder, helper-definition, hypothesis, and conjunct equivalence between gs-confinement-character-and-koszul-determinant-unification.md (Items 1-4) and QOU.GrobnerShirshov.GSConfinementKoszulUnification.gs_confinement_character_and_koszul_determinant_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (0 sorry, 0 custom axioms, 0 [Field]/Matrix binders, 0 particle terms in Volume IB), with complete algebraic and ordered-ring derivations in -proof.md."
+      }
+    ]
+  }
+}

@@ -465,6 +465,21 @@
         "severity": "major",
         "evidence": "Intensifier flood carrying an overclaim: 'derives strictly from', 'determined solely by', 'It relies strictly on', 'yields the nuclear binding terms exactly', 'arises organically', 'automatically distinguishes', 'producing Coulomb repulsion directly', 'without arbitrary fits'. Eight maximal qualifiers in ~200 words. Substantively wrong, not merely inflated: the definition block this remark interprets carries the opposite hedges in its own text - 'intended', 'not a completed closure', 'the per-isotope binding magnitude (Delta_lambda) is open', 'remain to be verified (no witness yet)'. The hedging pass reached the definition and not this remark.",
         "notes": "PROPOSED (not applied - restoring the hedges changes the claims, so it needs the author): mirror the definition block's scope wording - 'The strong-force binding is derived from the JSJ decomposition ...' for 'derives strictly from'; drop 'exactly' from 'yields the nuclear binding terms exactly'; and qualify the Coulomb paragraph with the definition block's 'the exact categorical value and its match to the empirical a_C ~ 0.71 remain to be verified'."
+      },
+      {
+        "field_hash": {
+          "md": "955d66eb5e83",
+          "ts": "4e60928a65f7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: while Section 1 (.md:5-10) hedged the log-trace proxy, skein-binding-lagrangian-derivation.md:3,13,17 still asserts 'yields the nuclear binding terms exactly', 'arises organically', 'automatically distinguishes', 'producing Coulomb repulsion directly', and 'reproducing the classic phenomenological Coulomb scaling without arbitrary fits'."
       }
     ],
     "trap-nonspeakable": [
