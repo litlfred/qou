@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/440545b25941a007e54f1507baf2f3d812121455}{\texttt{440545b25}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9bbca4d972b3124e5d5654a6da19ea6a2e26497c}{\texttt{9bbca4d97}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/440545b25941a007e54f1507baf2f3d812121455}{\texttt{440545b25}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9bbca4d972b3124e5d5654a6da19ea6a2e26497c}{\texttt{9bbca4d97}})}
 \end{center}
 
 \vspace{0.8em}
@@ -873,7 +873,7 @@ The argument controls the two displayed terms exactly. It says nothing about the
 
 \begin{proposition}[{Harmonic $1$-forms per unit area on a hyperbolic surface: $b_1/\mathrm{Area} = 2g/(4\pi(g-1))$}]
   \label{prop:bring-harmonic-area-ratio}
-  \blockannot[drafted]{prop:bring-harmonic-area-ratio}{}{meqou-empirics/predicted-spectra/bring-harmonic-area-ratio.md}
+  \blockannot[compiled]{prop:bring-harmonic-area-ratio}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation}{meqou-empirics/predicted-spectra/bring-harmonic-area-ratio.md}
   \uses{meqou-foundations:def:brings-surface}
 \textbf{Proposition.} \emph{Let $M_g$ be a closed orientable surface of genus $g \ge 2$ with a metric of constant curvature $-1$. The dimension of its space of harmonic $1$-forms, divided by its area, is}
 \[
@@ -883,7 +883,7 @@ The argument controls the two displayed terms exactly. It says nothing about the
 \emph{At the genus $g = 4$ of Bring's surface this equals $\tfrac{2}{3\pi}$.}
 \end{proposition}
 
-\begin{proof}[{Proof of the harmonic-form area ratio}]
+\begin{proof}[{Proof (Lean verified) of the harmonic-form area ratio}]
   \label{prf:bring-harmonic-area-ratio}
   \blockannot[drafted]{prf:bring-harmonic-area-ratio}{}{meqou-empirics/predicted-spectra/bring-harmonic-area-ratio-proof.md}
   \uses{prop:bring-harmonic-area-ratio}
@@ -1123,7 +1123,7 @@ A genuinely categorical derivation of the $\alpha_{EM}^{2}$ scaling requires thr
   \item The existing usage of $E_{\mathrm{Hartree}} =\allowbreak{} m_e c^{2}\,\alpha_{EM}^{2}$ as a numerical scale is not overridden.
 \end{itemize}
 
-\textbf{Honest reporting}
+\textbf{Open gaps and status}
 
 Three derivation mechanisms are recorded above. Each has an explicit identified gap. The operator-parity sharpening of Mechanism C and the virial-scaling Mechanism D are the two surviving lines of attack.
 
@@ -2360,7 +2360,7 @@ Item (3) holds. The leading term of the Pauli elimination is the kinetic term wi
 
 Item (4) cannot hold as an identity of the vacuum ring. Write $k$ for the vacuum ring and $k_s = k[s]/(s^2 - \delta s + 1)$, $q = s^2$, for the aether ring, with bar involution $s \mapsto s^{-1}$. The $q$-integers are bar-invariant and lie in $k$, but $\alpha_{EM}$ does not, because its numerator $q^{-1}$ has coordinate $-\delta$ on $s$ (where $\alpha_{EM}$ lives). If $\kappa$ and $\hbar c$ both lay in $k$, then multiplying $\kappa = \alpha_{EM}\,\hbar c$ by $[9]_q[10]_q$ would put $q^{-1}\hbar c$ in $k$, and comparing coordinates on $s$ gives $\hbar c\,\delta = 0$. So when $\hbar c$ and $\delta$ are non-zero-divisors of $k$, either $\kappa$ is not in $k$, or the Coulomb scale of (4) is not $\alpha_{EM}\hbar c$ itself. What does lie in $k$ is the round trip, a step out followed by its bar image: $\kappa\bar\kappa =\allowbreak{} \alpha_{EM}\bar\alpha_{EM}(\hbar c)^2$ with $\alpha_{EM}\bar\alpha_{EM} =\allowbreak{} ([9]_q[10]_q)^{-2}$. It differs from $\alpha_{EM}^2$ by the exact factor $q^{2}$, so it cannot replace $\alpha_{EM}^2$ in the level formula at the same $q$. The restatement of (4) places the chiral factor where this forces it to be: the $q$-deformed $\hbar_q c_q = q^{-1}$ is not in $k$, while $\alpha_0$ is, and rescaling the evaluation and coevaluation by inverse factors leaves both unchanged.
 
-The levels need only (1)–(4). Reading the Rydberg formula as the hydrogen spectrum needs one more step, Bohr's frequency rule: the photon emitted in a transition from level $m$ to level $n$ carries the energy $E_m - E_n$. That step is a separate open question (bean qou-gle4) and is not part of this conjecture.
+The levels need only (1)–(4). Reading the Rydberg formula as the hydrogen spectrum needs one more step, Bohr's frequency rule: the photon emitted in a transition from level $m$ to level $n$ carries the energy $E_m - E_n$. That step is a separate open question and is not part of this conjecture.
 \end{conjecture}
 
 \subsection{The Zeeman effect and the spin factor}
@@ -3464,7 +3464,7 @@ The next chapter, \hyperref[chap:observations]{Physical Observations}, evaluates
 
 Every comparison follows the pattern set out in the \hyperref[sec:vol-iii-real-numbers]{opening of this volume}. It cites the definition or lemma that defines the quantity, evaluates it at $q_0$, and reports the residual with its source. A residual never changes anything upstream, and two readings are never ranked by their misses. Some rows use a hypothesis that is not proved. Each such hypothesis is stated in this chapter as a conjecture, so that the row names the exact statement it rests on. The chapter also collects experiments the model suggests and the data sets that could falsify it.
 
-On cosmological scales, evaluating exact Pfaff hypergeometric distances at the baseline flat parameters ($\Omega_m = 0.3153$, $H_0 =\allowbreak{} 67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) with the model sound-horizon drag scale $r_{\mathrm{drag}} =\allowbreak{} 147.109\,\mathrm{Mpc}$ places five of seven DESI DR1 baryon acoustic oscillation redshift bins within $0.93\sigma$ ($\chi^2 = 2.881$ for $8$ degrees of freedom) and isolates $86.2\%$ of the full $\chi^2 = 20.897$ ($12$ degrees of freedom) into the LRG1 ($z = 0.510$) and LRG2 ($z = 0.706$) slices, with the $r_d$- and $H_0$-independent Alcock–Paczyński ratio $F_{\mathrm{AP}} = D_M/D_H$ isolating the same geometric slices. Under a spatially constant deformation parameter $q_0$, optical-clock limits on Reeb-clock drift enforce $\vert 1 +\allowbreak{} w_0\vert  <\allowbreak{} 7.08 \times 10^{-10}$, sharpening DESI equation-of-state bounds by a factor of $2.44 \times 10^8$. The closed-form linear growth ledger yields $f(0) = 0.52739$, a peak growth rate $f\sigma_8(0.510) = 0.47433$, and clustering amplitude $S_8 = 0.83153$, matching ACT DR6 ($+0.26\sigma$) and KiDS-Legacy ($-0.71\sigma$) while retaining an explicit $-2.6\sigma$ tension against DES Y3 and KiDS-1000 weak-lensing analyses.
+On cosmological scales, evaluating exact Pfaff hypergeometric distances at the baseline flat parameters ($\Omega_m = 0.3153$, $H_0 =\allowbreak{} 67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) with the model sound-horizon drag scale $r_{\mathrm{drag}} =\allowbreak{} 147.109\,\mathrm{Mpc}$ places five of seven DESI DR1 baryon acoustic oscillation redshift bins within $0.93\sigma$ ($\chi^2 = 2.881$ for $8$ degrees of freedom) and isolates $86.2\%$ of the full $\chi^2 = 20.897$ ($12$ degrees of freedom) into the LRG1 ($z = 0.510$) and LRG2 ($z = 0.706$) slices, with the $r_d$- and $H_0$-independent Alcock–Paczyński ratio $F_{\mathrm{AP}} = D_M/D_H$ isolating the same geometric slices. Under a spatially constant deformation parameter $q_0$, optical-clock limits on Reeb-clock drift enforce $\vert 1 +\allowbreak{} w_0\vert  <\allowbreak{} 7.08 \times 10^{-10}$, sharpening DESI equation-of-state bounds by a factor of $2.44 \times 10^8$. The closed-form linear growth analysis yields $f(0) = 0.52739$, a peak growth rate $f\sigma_8(0.510) = 0.47433$, and clustering amplitude $S_8 = 0.83153$, matching ACT DR6 ($+0.26\sigma$) and KiDS-Legacy ($-0.71\sigma$) while retaining an explicit $-2.6\sigma$ tension against DES Y3 and KiDS-1000 weak-lensing analyses.
 
 \phantomsection\label{prose:observations-chapter-thread}
 The chapter starts with the only free parameter. \hyperref[sec:aether-consistency]{The aether consistency window} shows that independent observables invert to nearly the same $q_0$, which is the first test of the framework. \hyperref[sec:particle-conjectures]{Particle identification}, \hyperref[sec:double-slit-experiment]{the double slit} and \hyperref[sec:aether-from-leptons]{the lepton pin} then test the particle words and the propagation law at that point.
@@ -4164,7 +4164,7 @@ Let $L(A)$ be the fold-layer index of the tetrahedral shell ordering, $3A = 2L(L
 $\omega_n\,(n+\allowbreak{}2) =\allowbreak{} c_0 +\allowbreak{} (n+\allowbreak{}2)\,w,\qquad 12\,a(A) =\allowbreak{} c_0 +\allowbreak{} \bigl(L(A)+\allowbreak{}2\bigr)\,w,$
 where $\omega_n$ is the layer-to-layer spacing of the ladder. Two instances are kept together as one family: the radius law ($w = 0$, constant coefficient $a = c_0/12$, here $a_{\mathrm{kin}} = \varepsilon_F/3$) and the fixed layer spacing ($c_0 = 0$, $a(A) = (L(A)+2)\,w/12$ with one spacing $w$ for every layer). The two meet exactly at $n = 2$ when $4w = c_0$.
 
-The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was named before scoring but scored beside three other candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not supported: a flat coefficient of the same size scores as well on $Q_\beta$ (see the audit). The row is Conditional on this class and never Derived.
+The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was specified prior to evaluation alongside three alternative candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not empirically distinguished: a flat coefficient of the same size performs comparably on $Q_\beta$ (see the comparison analysis). The row is Conditional on this class and never Derived.
 
 \textbf{Remark (eigenline reading of $[3]_q$, Conditional, not support).} In the two-dimensional block of $H_3(q)$ the four eigenlines of the adjacent generators $\sigma_1,\sigma_2$ have cross-ratio $-[3]_q$, the same $q$-dimension that multiplies $E_0$ in the scored spacing. This gives a reading of the factor $[3]_q$ as an eigenline quantity, with the unit $E_0$ supplied by the weak sector. It does not fix the spacing: the braid relation forces the angle between any two adjacent generators in every representation of $H_N(q)$, so the same $-[3]_q$ arises in every layer and no layer index enters through it; the dependence on $A$ comes only from the fold index $L(A)$. Replacing $E_0$ by the other weak-sector unit $U_1$ scores the same within the flat-coefficient null (Q-median 49.1 \% against 53.0 \%), so the data do not choose the unit either. The cross-ratio identity holds algebraically over any commutative ring.
 \end{conjecture}
@@ -4710,7 +4710,7 @@ At $q = 1$ the Clebsch is $-3$, and the locks become the classical ones, $y_\mu 
 The model's squared pion and kaon masses obey the leading-order chiral laws, with one condensate scale $B$ and one electromagnetic shift $\Delta_{\mathrm{EM}}$ of which the charged kaon carries the share $\varepsilon_{\mathrm{EM}}$:
 $M_{\pi^0}^2 =\allowbreak{} B(m_u +\allowbreak{} m_d),\quad M_{\pi^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_d) +\allowbreak{} \Delta_{\mathrm{EM}},\quad M_{K^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_s) +\allowbreak{} \varepsilon_{\mathrm{EM}}\Delta_{\mathrm{EM}},\quad M_{K^0}^2 =\allowbreak{} B(m_d +\allowbreak{} m_s).$
 
-Under the conjecture $2Bm_u$ and $2Bm_d$ are read off the four meson masses (Weinberg–Dashen extraction), which gives $m_u/m_d$. The hypothesis is that the $m_u, m_d, m_s$ of these laws are the model's quark masses \cite{dashen1969,weinberg1977-quark-masses,gasser-leutwyler1982}. The laws alone do not restrict the meson masses: where $2$ is invertible, for every $\varepsilon_{\mathrm{EM}}$ any four squared masses satisfy them with $B = 1$ and suitable $m_u, m_d, m_s$. The strange ratio $m_s/\hat m$, with $\hat m = (m_u + m_d)/2$, is a separate statement (strange ratio from the kaon--pion core). The conjecture does not fix $\varepsilon_{\mathrm{EM}}$: the ratio is computed for each of its structural values ($1$, $[3]_q/2$, $[2]_q$), and the value shown in the ledger, at $\varepsilon_{\mathrm{EM}} = [2]_q$, is a choice made in the comparison, not part of this hypothesis.
+Under the conjecture $2Bm_u$ and $2Bm_d$ are read off the four meson masses (Weinberg–Dashen extraction), which gives $m_u/m_d$. The hypothesis is that the $m_u, m_d, m_s$ of these laws are the model's quark masses \cite{dashen1969,weinberg1977-quark-masses,gasser-leutwyler1982}. The laws alone do not restrict the meson masses: where $2$ is invertible, for every $\varepsilon_{\mathrm{EM}}$ any four squared masses satisfy them with $B = 1$ and suitable $m_u, m_d, m_s$. The strange ratio $m_s/\hat m$, with $\hat m = (m_u + m_d)/2$, is a separate statement (strange ratio from the kaon--pion core). The conjecture does not fix $\varepsilon_{\mathrm{EM}}$: the ratio is computed for each of its structural values ($1$, $[3]_q/2$, $[2]_q$), and the value shown in the parameter register, at $\varepsilon_{\mathrm{EM}} = [2]_q$, is a choice made in the comparison, not part of this hypothesis.
 \end{conjecture}
 
 \begin{proposition}[{What the leading pion and kaon mass laws say, and where their form comes from}]
@@ -4815,7 +4815,7 @@ On the fifteen-strand $K_3$ model of ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$, the
 
 \textbf{Literature.} Of the measured 764 keV mirror difference, the Coulomb force accounts for about 650–690 keV; the rest is charge-symmetry breaking of the strong force (Okamoto–Nolen–Schiffer; Nogga et al. 2003; Miller, Opper, Stephenson 2006). So the conjecture is expected to fail at about the 10 \% level of the mirror difference.
 
-\textbf{Scoring.} The row uses the production derived Coulomb energy, not the measured mirror split; with the measured split the row only restates the neutron row.
+\textbf{Evaluation.} The row uses the production derived Coulomb energy, not the measured mirror split; with the measured split the row only restates the neutron row.
 \end{conjecture}
 
 \begin{conjecture}[{C9-Λe: the electron anchors the release temperature}]
@@ -4840,7 +4840,7 @@ The third group answers three questions: how a nucleon shares its bonds, how the
 
 \textbf{Masses.} \hyperref[conj:muon-lepton-relation]{The muon relation} is a conjecture. Its ring form, the proton assembly, the cone sum and four related identities are proved over a commutative ring. Two remarks explain the factor $1/\hbar_q^2$ through \hyperref[rem:hbar-square-cone-jackson]{a Jackson cone} and \hyperref[rem:cone-nonabelian-stokes]{non-abelian Stokes}.
 
-\textbf{Custodial $\mathrm{SU}(2)_C$ Pell exhaustion, oblique $(S, T, U)$, and the $13$-observable $Z$-pole EWPO suite.} Across arbitrary scalar multiplets $(2I_k, 2Y_k) = (J_k, H_k)$, the tree-level custodial ratio obeys the exact Pell decomposition $\rho_0 =\allowbreak{} 1 +\allowbreak{} [\sum ((J_k +\allowbreak{} 1)^2 -\allowbreak{} 3 H_k^2 -\allowbreak{} 1)v_k^2]/[\sum 2 H_k^2 v_k^2]$, preserving $\rho_0 = 1$ automatically for singlets, any number of doublets, and custodial septets while proving opposite-sign violations for real triplets ($v_3^{\mathrm{real}} \le\allowbreak{} 3.215\;\mathrm{GeV}$) and complex triplets ($v_3^{\mathrm{complex}} \le\allowbreak{} 1.375\;\mathrm{GeV}$ at $95\%$ CL). For extra chiral generations, $6\pi\,\Delta S_{\mathrm{gen}} =\allowbreak{} N_{\mathrm{extra}}(r_V +\allowbreak{} 1)$ rises monotonically with color rank ($+2.52\sigma$ at $r_V = 3$ up to $+5.71\sigma$ at $r_V = 9$). Specializing downstream to $(3, 3, 1)$ with zero-fit analytic radiative formulas across $13$ LEP/SLD/LHC $Z$-pole electroweak observables gives $S = T = U = 0$ (all within $0.40\sigma$), $\sin^2\theta_{\mathrm{eff}}^\ell =\allowbreak{} 0.231540$ ($+0.24\sigma$), $A_\ell = 0.14688$ ($-0.60\sigma$), $A_b = 0.93459$ ($+0.58\sigma$), $R_\ell = 20.741$ ($-1.04\sigma$), $R_b = 0.21621$ ($-0.12\sigma$), and $R_c = 0.17125$ ($-0.28\sigma$), while honestly recording the classic $+2.10\sigma$ $A_{\mathrm{FB}}^{0,b}$ pull and $+2.55\sigma$ $\Gamma_Z$ non-$m_t^2$ bosonic remainder.
+\textbf{Custodial $\mathrm{SU}(2)_C$ Pell exhaustion, oblique $(S, T, U)$, and the $13$-observable $Z$-pole EWPO suite.} Across arbitrary scalar multiplets $(2I_k, 2Y_k) = (J_k, H_k)$, the tree-level custodial ratio obeys the exact Pell decomposition $\rho_0 =\allowbreak{} 1 +\allowbreak{} [\sum ((J_k +\allowbreak{} 1)^2 -\allowbreak{} 3 H_k^2 -\allowbreak{} 1)v_k^2]/[\sum 2 H_k^2 v_k^2]$, preserving $\rho_0 = 1$ automatically for singlets, any number of doublets, and custodial septets while proving opposite-sign violations for real triplets ($v_3^{\mathrm{real}} \le\allowbreak{} 3.215\;\mathrm{GeV}$) and complex triplets ($v_3^{\mathrm{complex}} \le\allowbreak{} 1.375\;\mathrm{GeV}$ at $95\%$ CL). For extra chiral generations, $6\pi\,\Delta S_{\mathrm{gen}} =\allowbreak{} N_{\mathrm{extra}}(r_V +\allowbreak{} 1)$ rises monotonically with color rank ($+2.52\sigma$ at $r_V = 3$ up to $+5.71\sigma$ at $r_V = 9$). Specializing downstream to $(3, 3, 1)$ with zero-fit analytic radiative formulas across $13$ LEP/SLD/LHC $Z$-pole electroweak observables gives $S = T = U = 0$ (all within $0.40\sigma$), $\sin^2\theta_{\mathrm{eff}}^\ell =\allowbreak{} 0.231540$ ($+0.24\sigma$), $A_\ell = 0.14688$ ($-0.60\sigma$), $A_b = 0.93459$ ($+0.58\sigma$), $R_\ell = 20.741$ ($-1.04\sigma$), $R_b = 0.21621$ ($-0.12\sigma$), and $R_c = 0.17125$ ($-0.28\sigma$), while recording the classic $+2.10\sigma$ $A_{\mathrm{FB}}^{0,b}$ pull and $+2.55\sigma$ $\Gamma_Z$ non-$m_t^2$ bosonic remainder.
 
 \begin{conjecture}[{Per-nucleon port budget of the binding network}]
   \label{conj:per-nucleon-port-budget}
@@ -6217,7 +6217,7 @@ Gravity is the open item. \hyperref[rem:gravity-emergent]{The emergent-gravity r
 
 \hyperref[rem:topological-defects]{Topological defects} ties cosmic-string and hopfion signatures to the $\mathrm{SO}(3)$ holonomy of the bulk bundle and to Navier–Stokes intermittency. \hyperref[sec:topological-defects-data]{The survey data} are listed with it.
 
-\textbf{General-tower $d$-dimensional stellar virial stability and the unique $d = 3$ Chandrasekhar limit (top-down thermodynamic exhaustion plus $125$-digit Lane--Emden benchmark).} Extending hydrostatic self-gravitation across spatial dimensions $d = 1, \dots, 6$ isolates $d = 3$ as the unique dimension supporting both gravitationally bound stars and a finite scale-free degeneracy mass. From the $d$-dimensional virial relation $2K + (d - 2)U = 0$ ($U < 0$) and total energy $E = K + U$, exact algebra gives $2E = (4 - d)U$ and $(d - 2)E = (d - 4)K$: bound negative-heat-capacity stars ($E < 0$) exist among $d \ge 3$ if and only if $d = 3$ ($E = -K < 0$), whereas $d = 4$ is marginal ($E = 0$) and every $d \ge 5$ is strictly unbound ($E > 0$). Comparing the critical polytropic index $\gamma_{\mathrm{crit}}(d) =\allowbreak{} 2(d -\allowbreak{} 1)/d$ against nonrelativistic ($\gamma_{\mathrm{NR}} = (d + 2)/d$) and ultrarelativistic ($\gamma_{\mathrm{UR}} = (d + 1)/d$) degenerate matter proves $\gamma_{\mathrm{crit}} <\allowbreak{} \gamma_{\mathrm{NR}} \iff d <\allowbreak{} 4$ and $\gamma_{\mathrm{UR}} =\allowbreak{} \gamma_{\mathrm{crit}} \iff d =\allowbreak{} 3$ uniquely ($4/3 = 4/3$, Lane--Emden index $n = 3$ uniquely): $d < 3$ forbids relativistic collapse while $d > 3$ suffers unconditional relativistic collapse. At $d = 3$, first-principles Frobenius plus analytic Taylor continuation (zero quadrature) certifies the $n = 3$ Lane--Emden constants to $125$ digits ($\xi_1 = 6.896848619377$, $\omega_3^0 = 2.018235950966$, Chandrasekhar prefactor $C_{\mathrm{Ch}} =\allowbreak{} \frac{\sqrt{3\pi}}{2}\omega_3^0 =\allowbreak{} 3.097972127342$). Evaluated at the gravitational coupling $\alpha_G(m_p) =\allowbreak{} 5.906149 \times 10^{-39}$ (Eddington unit $M_* =\allowbreak{} \alpha_G^{-3/2} m_p =\allowbreak{} 1.853255\,M_\odot$), the cleared scaling law $\alpha_G^3(M_{\mathrm{Ch}}(\mu_e m_p)^2)^2 =\allowbreak{} C_{\mathrm{Ch}}^2 m_p^6$ yields $5.741\,M_\odot$ for pure hydrogen ($\mu_e = 1$), $1.435\,M_\odot$ ($1.456\,M_\odot$ in $m_u$, $1.706 \times 10^{57}$ baryons) for C/O or He white dwarfs ($\mu_e = 2$), and $1.238\,M_\odot$ ($1.256\,M_\odot$ in $m_u$) for $^{56}\mathrm{Fe}$ cores ($\mu_e = 56/26$), with finite-density general-relativistic, Coulomb, and inverse-$\beta$ shifts ($-4.55\%$ to $1.38\text{--}1.40\,M_\odot$) quarantined explicitly.
+\textbf{General-tower $d$-dimensional stellar virial stability and the unique $d = 3$ Chandrasekhar limit (top-down thermodynamic exhaustion plus $125$-digit Lane--Emden benchmark).} Extending hydrostatic self-gravitation across spatial dimensions $d = 1, \dots, 6$ isolates $d = 3$ as the unique dimension supporting both gravitationally bound stars and a finite scale-free degeneracy mass. From the $d$-dimensional virial relation $2K + (d - 2)U = 0$ ($U < 0$) and total energy $E = K + U$, exact algebra gives $2E = (4 - d)U$ and $(d - 2)E = (d - 4)K$: bound negative-heat-capacity stars ($E < 0$) exist among $d \ge 3$ if and only if $d = 3$ ($E = -K < 0$), whereas $d = 4$ is marginal ($E = 0$) and every $d \ge 5$ is strictly unbound ($E > 0$). Comparing the critical polytropic index $\gamma_{\mathrm{crit}}(d) =\allowbreak{} 2(d -\allowbreak{} 1)/d$ against nonrelativistic ($\gamma_{\mathrm{NR}} = (d + 2)/d$) and ultrarelativistic ($\gamma_{\mathrm{UR}} = (d + 1)/d$) degenerate matter proves $\gamma_{\mathrm{crit}} <\allowbreak{} \gamma_{\mathrm{NR}} \iff d <\allowbreak{} 4$ and $\gamma_{\mathrm{UR}} =\allowbreak{} \gamma_{\mathrm{crit}} \iff d =\allowbreak{} 3$ uniquely ($4/3 = 4/3$, Lane--Emden index $n = 3$ uniquely): $d < 3$ forbids relativistic collapse while $d > 3$ suffers unconditional relativistic collapse. At $d = 3$, first-principles Frobenius plus analytic Taylor continuation (zero quadrature) certifies the $n = 3$ Lane--Emden constants to $125$ digits ($\xi_1 = 6.896848619377$, $\omega_3^0 = 2.018235950966$, Chandrasekhar prefactor $C_{\mathrm{Ch}} =\allowbreak{} \frac{\sqrt{3\pi}}{2}\omega_3^0 =\allowbreak{} 3.097972127342$). Evaluated at the gravitational coupling $\alpha_G(m_p) =\allowbreak{} 5.906149 \times 10^{-39}$ (Eddington unit $M_* =\allowbreak{} \alpha_G^{-3/2} m_p =\allowbreak{} 1.853255\,M_\odot$), the cleared scaling law $\alpha_G^3(M_{\mathrm{Ch}}(\mu_e m_p)^2)^2 =\allowbreak{} C_{\mathrm{Ch}}^2 m_p^6$ yields $5.741\,M_\odot$ for pure hydrogen ($\mu_e = 1$), $1.435\,M_\odot$ ($1.456\,M_\odot$ in $m_u$, $1.706 \times 10^{57}$ baryons) for C/O or He white dwarfs ($\mu_e = 2$), and $1.238\,M_\odot$ ($1.256\,M_\odot$ in $m_u$) for $^{56}\mathrm{Fe}$ cores ($\mu_e = 56/26$), with finite-density general-relativistic, Coulomb, and inverse-$\beta$ shifts ($-4.55\%$ to $1.38\text{--}1.40\,M_\odot$) held outside the algebraic core explicitly.
 
 \phantomsection\label{sec:cmb-torsion-data}
 \textbf{Existing data sets.}
@@ -6966,7 +6966,7 @@ The statements are identities in a commutative ring: $1/\lambda$, $1/d$ and $1/A
   \item Resonant-mass gravitational wave detector data (from AURIGA and NAUTILUS bar detectors), which logged orientation-dependent noise floors in cryogenic crystalline bars.
 \end{itemize}
 
-\textbf{General-tower rotational--translational equipartition ($d = 3$ lock), Debye $T^d$ crystal phonons, and Sommerfeld $C/T = \gamma + \beta T^{d-1}$ metals across $d = 1, \dots, 6$ (top-down statistical exhaustion).} Completing the condensed-matter wing of the general tower across spatial dimensions $d = 1, \dots, 6$ adds three clean macroscopic signatures of $d = 3$. In molecular kinetic theory, translational degrees of freedom ($d$) equal rigid polyatomic rotational degrees of freedom ($d(d - 1)/2$) if and only if $d = 3$ ($3 = 3$, separating translation-dominated $d \le 2$ from rotation-dominated $d \ge 4$); together with Mayer's relation $f(\gamma - 1) = 2$, this locks the strict antitone adiabatic ordering $\gamma_{\mathrm{poly}} <\allowbreak{} \gamma_{\mathrm{diat}} <\allowbreak{} \gamma_{\mathrm{mono}}$ for $d \ge 3$ and recovers the canonical $d = 3$ ladder $5/3, 7/5, 4/3$. For crystalline acoustic phonons, the universal low-temperature Debye heat capacity scales as $C_V^{\mathrm{ph}} \propto d^2(d +\allowbreak{} 1)!\,\zeta(d +\allowbreak{} 1)\,(T/\Theta_D)^d$—yielding exact odd-dimension $\pi$-prefactors ($\pi^2/3$, $12\pi^4/5$ at $d = 3$, $400\pi^6/21$) and even-dimension odd-zeta values ($24\zeta(3)$, $1920\zeta(5)$, $181440\zeta(7)$)—approaching the Dulong--Petit limit $d N k_B$ at high temperature with zero-point energy $(d^2/(2(d + 1))) N k_B \Theta_D$ ($9/8$ in $3\mathrm{D}$). For degenerate metallic electrons, the universal Sommerfeld linear term $C_V^{\mathrm{el}}/(N k_B) =\allowbreak{} (\pi^2/6)\,d\,(T/T_F)$ ($(\pi^2/2)(T/T_F)$ in $3\mathrm{D}$) combines with the Debye $T^d$ phonon law to give $C/T = \gamma + \beta T^{d-1}$: $d = 1$ suffers electron--phonon power-law degeneracy ($d - 1 = 0$), whereas $d = 3$ uniquely produces the textbook linear $C/T$ versus $T^2$ diagnostic ($d - 1 = 2 \iff d = 3$) with crossover $24\pi^2 T_F T_*^2 = 5\Theta_D^3$, benchmarked against $\mathrm{Cu}, \mathrm{Ag}, \mathrm{Au}, \mathrm{Na}$ with electron--phonon mass enhancement quarantined.
+\textbf{General-tower rotational--translational equipartition ($d = 3$ lock), Debye $T^d$ crystal phonons, and Sommerfeld $C/T = \gamma + \beta T^{d-1}$ metals across $d = 1, \dots, 6$ (top-down statistical exhaustion).} Completing the condensed-matter wing of the general tower across spatial dimensions $d = 1, \dots, 6$ adds three clean macroscopic signatures of $d = 3$. In molecular kinetic theory, translational degrees of freedom ($d$) equal rigid polyatomic rotational degrees of freedom ($d(d - 1)/2$) if and only if $d = 3$ ($3 = 3$, separating translation-dominated $d \le 2$ from rotation-dominated $d \ge 4$); together with Mayer's relation $f(\gamma - 1) = 2$, this locks the strict antitone adiabatic ordering $\gamma_{\mathrm{poly}} <\allowbreak{} \gamma_{\mathrm{diat}} <\allowbreak{} \gamma_{\mathrm{mono}}$ for $d \ge 3$ and recovers the canonical $d = 3$ ladder $5/3, 7/5, 4/3$. For crystalline acoustic phonons, the universal low-temperature Debye heat capacity scales as $C_V^{\mathrm{ph}} \propto d^2(d +\allowbreak{} 1)!\,\zeta(d +\allowbreak{} 1)\,(T/\Theta_D)^d$—yielding exact odd-dimension $\pi$-prefactors ($\pi^2/3$, $12\pi^4/5$ at $d = 3$, $400\pi^6/21$) and even-dimension odd-zeta values ($24\zeta(3)$, $1920\zeta(5)$, $181440\zeta(7)$)—approaching the Dulong--Petit limit $d N k_B$ at high temperature with zero-point energy $(d^2/(2(d + 1))) N k_B \Theta_D$ ($9/8$ in $3\mathrm{D}$). For degenerate metallic electrons, the universal Sommerfeld linear term $C_V^{\mathrm{el}}/(N k_B) =\allowbreak{} (\pi^2/6)\,d\,(T/T_F)$ ($(\pi^2/2)(T/T_F)$ in $3\mathrm{D}$) combines with the Debye $T^d$ phonon law to give $C/T = \gamma + \beta T^{d-1}$: $d = 1$ suffers electron--phonon power-law degeneracy ($d - 1 = 0$), whereas $d = 3$ uniquely produces the textbook linear $C/T$ versus $T^2$ diagnostic ($d - 1 = 2 \iff d = 3$) with crossover $24\pi^2 T_F T_*^2 = 5\Theta_D^3$, benchmarked against $\mathrm{Cu}, \mathrm{Ag}, \mathrm{Au}, \mathrm{Na}$ with electron--phonon mass enhancement separated as a condensed-matter correction.
 
 \phantomsection\label{sec:crystal-resonance-planned}
 \textbf{Planned observations.}
@@ -7334,7 +7334,7 @@ Two published routes reach a limit-shape and fluctuation theorem for a deformed 
 
 \textbf{What is still open}
 
-\textbf{The transfer to $w_\lambda^{(n)}(q) =\allowbreak{} \dim_q^2/[n]_q!$ is unestablished.} It matters only for the comparison arm of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of the Molien-weight proposition, which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
+\textbf{The transfer to $w_\lambda^{(n)}(q) =\allowbreak{} \dim_q^2/[n]_q!$ is unestablished.} It matters only for the comparison branch of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of the Molien-weight proposition, which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
 
 \textbf{Clause 3 remains conjectural}, isolating two open problems: $q$-deformed Kerov–Vershik convergence, and the operator-algebra realisation of the limit.
 \end{conjecture}
@@ -7669,7 +7669,7 @@ This section uses \emph{Knots, Particles, and Confinement}.
 
 The knots-and-confinement chapter of Volume II proves two counting theorems about braid words. One concerns the torus links that can carry the weak bosons and the Higgs, and the other concerns the Borromean pure braids that can carry a nucleon. This section asks how those exact counts compare with measured boson masses and with the nucleon.
 
-\hyperref[rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison]{The carrier-permutation audit} evaluates the Bring–Adams cutoff and Plancherel ordering theorem at $q_0$. It compares all six assignments of $(W^\pm, Z^0, H)$ to $T(2,4), T(2,6), T(2,8)$ with the PDG masses, and reports every assignment, not only the closest. \hyperref[rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison]{The zero-linking census} checks the Borromean uniqueness theorem by enumerating all freely reduced $B_3$ words up to length 6, and then evaluates the nucleon quantities it fixes. \hyperref[rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison]{The Goldstone cloud and tetrahedral unit-weight comparison} evaluates the $56$-plet cloud and unit-tetrahedron-weight theorem across static and recoil-split baryon cloud arms and tests the proton-to-electron ratio against non-unit tetrahedral weights. All three theorems are exact. Measured values enter only here.
+\hyperref[rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison]{The carrier-permutation analysis} evaluates the Bring–Adams cutoff and Plancherel ordering theorem at $q_0$. It compares all six assignments of $(W^\pm, Z^0, H)$ to $T(2,4), T(2,6), T(2,8)$ with the PDG masses, and reports every assignment, not only the closest. \hyperref[rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison]{The zero-linking census} checks the Borromean uniqueness theorem by enumerating all freely reduced $B_3$ words up to length 6, and then evaluates the nucleon quantities it fixes. \hyperref[rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison]{The Goldstone cloud and tetrahedral unit-weight comparison} evaluates the $56$-plet cloud and unit-tetrahedron-weight theorem across static and recoil-split baryon cloud prescriptions and tests the proton-to-electron ratio against non-unit tetrahedral weights. All three theorems are exact. Measured values enter only here.
 
 \phantomsection\label{rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison}\phantomsection\label{rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison}\phantomsection\label{rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison}\section{Comparisons: The Eightfold Way and Flavor Structure}
 \label{sec:comparisons-eightfold-way}
@@ -7719,7 +7719,7 @@ $^7$Li & 6552.03 & 6535.37 & +0.255\% \\
 \phantomsection\label{sec:comparisons-nuclear-interactions-intro}
 This section uses \emph{The Eightfold Way and Flavor Structure}, \emph{Nuclear Interactions and Binding} and \emph{Fluid Dynamics of the Brane}.
 
-This section is the nuclear scorecard of the paper. Each remark interprets one theorem or proposition of the nuclear-interactions chapter of Volume II and evaluates it, over $R = \mathbb{R}$ and with no fitted parameter beyond the proton anchor, against AME2020 \cite{ame2020,ame2020tables} binding energies, $Q_\alpha$ and $Q_{\beta^-}$ values, NUBASE2020 \cite{nubase2020} half-lives, and few-body observables.
+This section summarises the nuclear benchmarks of the paper. Each remark interprets one theorem or proposition of the nuclear-interactions chapter of Volume II and evaluates it, over $R = \mathbb{R}$ and with no fitted parameter beyond the proton anchor, against AME2020 \cite{ame2020,ame2020tables} binding energies, $Q_\alpha$ and $Q_{\beta^-}$ values, NUBASE2020 \cite{nubase2020} half-lives, and few-body observables.
 
 The section goes from small systems to large, in six steps.
 
@@ -7744,7 +7744,7 @@ This section tests the hybridisation results of the molecular-construction chapt
 \phantomsection\label{sec:comparisons-organic-chemistry-intro}
 This section uses \emph{Organic Chemistry from Hopf Chains}.
 
-This section compares the chain–ring conjecture of the organic-chemistry chapter with experiment for the closure of the six-carbon ring. The first table lists the measured reference energies. The second sets the threading-link predictions beside the observed $\mathrm{C}_6$ quantities. The closing remark follows the parameter-free derivation chain and the factor of $1/2$ that it leaves open. \hyperref[rem:organic-gb-confinement-toolbox-comparison]{The confinement-toolbox comparison} then evaluates the four-strand Temperley–Lieb and Gröbner–Shirshov theorem and its bond-scale conjecture at $q_0$, with no chemical parameter fitted and no arm selected by its fit.
+This section compares the chain–ring conjecture of the organic-chemistry chapter with experiment for the closure of the six-carbon ring. The first table lists the measured reference energies. The second sets the threading-link predictions beside the observed $\mathrm{C}_6$ quantities. The closing remark follows the parameter-free derivation chain and the factor of $1/2$ that it leaves open. \hyperref[rem:organic-gb-confinement-toolbox-comparison]{The confinement-toolbox comparison} then evaluates the four-strand Temperley–Lieb and Gröbner–Shirshov theorem and its bond-scale conjecture at $q_0$, with no chemical parameter fitted and no variant selected by its fit.
 
 \begin{table}[htbp]
   \centering
@@ -7817,7 +7817,7 @@ This section holds the nuclear benchmarks of two fluid-dynamics theorems. They a
 \phantomsection\label{sec:predictions-intro}
 Reproducing known physical constants from published tables establishes consistency, not discovery. Whenever a mathematical framework matches values already printed in CODATA \cite{codata2022}, the Particle Data Group review \cite{pdg2024}, or the Atomic Mass Evaluation \cite{ame2020}, an external reader rightly asks whether discrete structural choices were consciously or unconsciously steered toward the published figures. Only a pre-registered, zero-fit prediction settles that objection: one committed publicly before the decisive measurement concludes, with no continuous parameters left to adjust and an unambiguous quantitative falsification rule.
 
-This chapter collects every falsifiable blind prediction derived from the proton-pinned substrate value $q_0 \approx 1.1099786$ and separates it from the post-dictions audited in the preceding two chapters. Every numerical entry in this chapter is evaluated with zero fitted parameters beyond the three documented calibrations ($m_e$, $q_0$, and $m_{\pi^\pm}$) and the open named premises catalogued in the introduction, except where the text names a further measured input: the proton lifetimes, the rare-decay rates and one of the two neutron-skin pairs use such inputs and are not predictions from $q_0$ alone. Where a prediction depends on an unproved conditional premise, that premise is stated explicitly alongside the quantitative falsification threshold.
+This chapter collects every falsifiable blind prediction derived from the proton-pinned substrate value $q_0 \approx 1.1099786$ and separates it from the post-dictions examined in the preceding two chapters. Every numerical entry in this chapter is evaluated with zero fitted parameters beyond the three documented calibrations ($m_e$, $q_0$, and $m_{\pi^\pm}$) and the open named premises catalogued in the introduction, except where the text names a further measured input: the proton lifetimes, the rare-decay rates and one of the two neutron-skin pairs use such inputs and are not predictions from $q_0$ alone. Where a prediction depends on an unproved conditional premise, that premise is stated explicitly alongside the quantitative falsification threshold.
 
 \subparagraph{Classification Protocol}
 
@@ -8106,7 +8106,7 @@ Every relativistic mean-field equation of state built from the zero-fit touching
 
 \begin{itemize}
   \item \textbf{Neutron skin thicknesses (thermal-gluing RMF):} without the measured $\rho$ mass, the droplet formula with the surface coefficient $\kappa_s = 9/(4q_0)$ gives $\Delta R_{np}({}^{208}\mathrm{Pb}) =\allowbreak{} 0.1181\;\mathrm{fm}$ and $\Delta R_{np}({}^{48}\mathrm{Ca}) =\allowbreak{} 0.1101\;\mathrm{fm}$. If $\kappa_s$ is taken instead from the symmetry-energy slope of the equation of state, the skins are $0.1401\;\mathrm{fm}$ and $0.1238\;\mathrm{fm}$. This second pair uses the measured $\rho$ mass \cite{pdg2024}, because the $\omega$–$\rho$ coupling $\Lambda_V = 1/g_\rho^2$ takes $g_\rho$ from it through the KSRF relation, so it is not a prediction from $q_0$ alone. Both pairs agree with CREX \cite{adhikari2022-crex} and give a thinner ${}^{208}\mathrm{Pb}$ skin than the central PREX-2 value \cite{adhikari2021-prex2}, which MREX can decide.
-  \item \textbf{Maximum neutron-star mass and canonical radius (exponential nonlinear RMF arm):} $M_{\max} = 2.036\;M_\odot$ ($2.064\;M_\odot$ on the touching-bag QMC arm) and $R_{1.4} = 12.61\;\mathrm{km}$.
+  \item \textbf{Maximum neutron-star mass and canonical radius (exponential nonlinear RMF branch):} $M_{\max} = 2.036\;M_\odot$ ($2.064\;M_\odot$ on the touching-bag QMC branch) and $R_{1.4} = 12.61\;\mathrm{km}$.
   \item \textbf{Tidal deformability:} $\Lambda_{1.4} = 555.5$ (within the GW170817 $90\%$ bound $\Lambda_{1.4} \in [70, 580]$ \cite{abbott2018-gw170817}).
   \item \textbf{Falsification rule:} Confirming a thick ${}^{208}\mathrm{Pb}$ neutron skin $\Delta R_{np} > 0.24\;\mathrm{fm}$ at $> 5\sigma$ at MREX, or confirming a neutron star exceeding $2.35\;M_\odot$ alongside $\Lambda_{1.4} < 250$ in next-generation mergers, falsifies the zero-fit two-body RMF equation of state.
   \item \textbf{Optical-clock King plots and heavy-atom parity violation:} Coupling the neutron-skin distribution to the calibrated weak mixing angle $\sin^2\hat\theta_W(0) = 0.238865$ via the Pollock--Fortson--Wilets weak-charge shift aligns the ${}^{48}\mathrm{Ca}$ neutron skin with CREX at $+0.29\sigma$ and reproduces heavy-atom atomic parity violation across ${}^{133}\mathrm{Cs}$, ${}^{205}\mathrm{Tl}$ ($+0.017\sigma$), ${}^{223}\mathrm{Fr}$, and $\mathrm{Yb}$ isotope-chain ratios (where electronic-structure factors cancel identically to isolate the proton weak charge $Q_W(p)$). On optical-clock isotope chains ($\mathrm{Ca}^+$, $\mathrm{Yb}^+$, $\mathrm{Sr}^+$), exact two- and three-transition Generalized King-Plot determinants vanish identically in the absence of new light mediators and isolate any Yukawa fifth-force coupling cleanly via Cauchy--Binet factorization.
@@ -8246,23 +8246,24 @@ Philippe Biane.
 Philippe Biane.
 \newblock {Approximate factorization and concentration for characters of
   symmetric groups}.
-\newblock 2000.
+\newblock {\em International Mathematics Research Notices}, 2001(4):179--192,
+  2001.
 
 \bibitem{bohr1913}
-N.~Bohr.
+Niels Bohr.
 \newblock {On the Constitution of Atoms and Molecules}.
 \newblock {\em Philosophical Magazine}, 26(151):1--25, 1913.
 
 \bibitem{borsanyi-et-al-2015}
-Sz. Borsanyi, S.~Durr, Z.~Fodor, C.~Hoelbling, S.~D. Katz, S.~Krieg,
-  L.~Lellouch, T.~Lippert, A.~Portelli, K.~K. Szabo, and B.~C. Toth.
+Sz. Bors{\'{a}}nyi, S.~D{\"u}rr, Z.~Fodor, C.~Hoelbling, S.~D. Katz, S.~Krieg,
+  L.~Lellouch, T.~Lippert, A.~Portelli, K.~K. Szabó, and B.~C. Tóth.
 \newblock {Ab initio calculation of the neutron-proton mass difference}.
-\newblock 2015.
+\newblock {\em Science}, 347(6229):1452--1455, 2015.
 
 \bibitem{bozejko-speicher1991}
 Marek Bożejko and Roland Speicher.
 \newblock {An example of a generalized Brownian motion}.
-\newblock {\em Communications in Mathematical Physics}, 137:519--531, 1991.
+\newblock {\em Communications in Mathematical Physics}, 137(3):519--531, 1991.
 
 \bibitem{bragg-bragg1913}
 William~Henry Bragg and William~Lawrence Bragg.
@@ -8291,13 +8292,13 @@ Frank Calegari, Vesselin Dimitrov, and Yunqing Tang.
 A.~L. Carey, A.~Rennie, and K.~Tong.
 \newblock {Spectral flow invariants and twisted cyclic theory from the Haar
   state on $SU_q(2)$}.
-\newblock 2008.
+\newblock {\em Journal of Geometry and Physics}, 59(10):1431--1452, 2009.
 
 \bibitem{chanowitz-ellis-gaillard1977}
 M.~S. Chanowitz, J.~Ellis, and M.~K. Gaillard.
 \newblock {The price of natural flavour conservation in neutral weak
   interactions}.
-\newblock {\em Nuclear Physics B}, 1977.
+\newblock {\em Nuclear Physics B}, 128(3):506--536, 1977.
 
 \bibitem{chenier2026}
 A.~Ch{\'{e}}nier, B.~d'Aligny, F.~Pellerin, P.-{\'{E}}. Blanchard, T.~Ozawa,
@@ -8310,6 +8311,12 @@ A.~Ch{\'{e}}nier, B.~d'Aligny, F.~Pellerin, P.-{\'{E}}. Blanchard, T.~Ozawa,
 J.~H. Christenson, J.~W. Cronin, V.~L. Fitch, and R.~Turlay.
 \newblock {Evidence for the $2\pi$ Decay of the $K_2^0$ Meson}.
 \newblock {\em Physical Review Letters}, 13(4):138--140, 1964.
+
+\bibitem{cirigliano-et-al2022}
+Vincenzo Cirigliano, Jordy de~Vries, Leendert Hayen, Emanuele Mereghetti, and
+  Andr{\'{e}} Walker-Loud.
+\newblock {Pion-induced radiative corrections to neutron beta decay}.
+\newblock {\em Physical Review Letters}, 129(12):121801, 2022.
 
 \bibitem{juno2026}
 JUNO Collaboration.
@@ -8342,7 +8349,7 @@ P.~A.~M. Dirac.
 \bibitem{dolega-sniady2018}
 Maciej Dolega and Piotr Sniady.
 \newblock {Gaussian fluctuations of Jack-deformed random Young diagrams}.
-\newblock 2018.
+\newblock {\em Probability Theory and Related Fields}, 174(1-2):133--176, 2019.
 
 \bibitem{dolega-feray2014}
 Maciej Do{\l}ęga and Valentin F{\'{e}}ray.
@@ -8374,11 +8381,6 @@ Ivan Esteban, M.~C. Gonzalez-Garcia, Michele Maltoni, Ivan Martinez-Soler,
   oscillations}.
 \newblock {\em Journal of High Energy Physics}, 2024(12):216, 2024.
 
-\bibitem{cirigliano-et-al2022}
-Cirigliano et~al.
-\newblock {Pion-induced radiative corrections to neutron beta decay}.
-\newblock {\em Physical Review Letters}, 129:121801, 2022.
-
 \bibitem{fadeev2020-th229}
 Pavel Fadeev, Julian~C. Berengut, and Victor~V. Flambaum.
 \newblock {Sensitivity of 229Th nuclear clock transition to variation of the
@@ -8394,7 +8396,7 @@ Hershel~M. Farkas and Irwin Kra.
 \bibitem{feray-meliot2012}
 Valentin F{\'{e}}ray and Pierre-Loïc M{\'{e}}liot.
 \newblock {Asymptotics of $q$-Plancherel measures}.
-\newblock {\em Probability Theory and Related Fields}, 152:589--624, 2012.
+\newblock {\em Probability Theory and Related Fields}, 152(3-4):589--624, 2012.
 
 \bibitem{filzinger2023-yb-clock}
 M.~Filzinger, S.~D{\"o}rscher, R.~Lange, J.~Klose, M.~Steinel, E.~Benkler,
@@ -8406,7 +8408,7 @@ M.~Filzinger, S.~D{\"o}rscher, R.~Lange, J.~Klose, M.~Steinel, E.~Benkler,
 \bibitem{flag2024}
 Flavour Lattice Averaging~Group (FLAG).
 \newblock {FLAG Review 2024}.
-\newblock 2024.
+\newblock {\em Physical Review D}, 113(1):014508, 2026.
 
 \bibitem{flambaum2006-th229}
 V.~V. Flambaum.
@@ -8608,13 +8610,13 @@ S.~Navas and Particle~Data Group.
 \bibitem{nogga2003}
 A.~Nogga, A.~Kievsky, H.~Kamada, W.~Gloeckle, L.~E. Marcucci, S.~Rosati, and
   M.~Viviani.
-\newblock {The three-nucleon bound state using realistic potential models}.
-\newblock 2003.
+\newblock {Three-nucleon bound states using realistic potential models}.
+\newblock {\em Physical Review C}, 67(3):034004, 2003.
 
 \bibitem{nolen-schiffer1969}
 J.~A. Nolen and J.~P. Schiffer.
 \newblock {Coulomb energies}.
-\newblock {\em Annual Review of Nuclear Science}, 19:471--526, 1969.
+\newblock {\em Annual Review of Nuclear Science}, 19(1):471--526, 1969.
 
 \bibitem{ratcliffe}
 John~G. Ratcliffe.
@@ -8624,7 +8626,7 @@ John~G. Ratcliffe.
 \bibitem{reshetikhin-turaev1990}
 N.~Yu. Reshetikhin and V.~G. Turaev.
 \newblock {Ribbon graphs and their invariants derived from quantum groups}.
-\newblock {\em Communications in Mathematical Physics}, 127:1--26, 1990.
+\newblock {\em Communications in Mathematical Physics}, 127(1):1--26, 1990.
 
 \bibitem{riera-rodriguez-1992}
 Gonzalo Riera and Rubí~E. Rodríguez.
@@ -8670,7 +8672,7 @@ Christopher Sneden, John~J. Cowan, and Roberto Gallino.
 \bibitem{strutinsky1967}
 V.~M. Strutinsky.
 \newblock {Shell effects in nuclear masses and deformation energies}.
-\newblock {\em Nuclear Physics A}, 95:420--442, 1967.
+\newblock {\em Nuclear Physics A}, 95(2):420--442, 1967.
 
 \bibitem{takenaka2020-superk}
 A.~Takenaka and Super-Kamiokande Collaboration.

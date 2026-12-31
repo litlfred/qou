@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/440545b25941a007e54f1507baf2f3d812121455}{\texttt{440545b25}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9bbca4d972b3124e5d5654a6da19ea6a2e26497c}{\texttt{9bbca4d97}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/440545b25941a007e54f1507baf2f3d812121455}{\texttt{440545b25}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9bbca4d972b3124e5d5654a6da19ea6a2e26497c}{\texttt{9bbca4d97}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1283,7 +1283,7 @@ Each $c_a c_b$ is the third unit, with square $-1$. The three contributions are 
 
 \phantomsection\label{rem:categorical-lichnerowicz-reduction}\begin{conjecture}[{Categorical Lichnerowicz conjecture: $\Delta_\nabla^q = (\mathfrak{D}^{c}_\nabla)^2 - c(R^q_\nabla)$}]
   \label{conj:categorical-lichnerowicz}
-  \blockannot[drafted]{conj:categorical-lichnerowicz}{}{meqou-geometry-and-mass/q-geometry/categorical-lichnerowicz-conjecture.md}
+  \blockannot[spec]{conj:categorical-lichnerowicz}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass}{meqou-geometry-and-mass/q-geometry/categorical-lichnerowicz-conjecture.md}
   \uses{meqou-foundations:prop:module-connection-twist, meqou-empirics:prop:dirac-square-spin-factor, meqou-foundations:def:categorical-dirac-operator, prop:podles-spinor-curvature-trace, prop:reeb-clifford-weitzenbock, meqou-foundations:def:categorical-module-connection}
 Let $S$ be a spinor module over $A$: a module with a module connection $\nabla$ and a Clifford action $c$ of the one-forms. Let $\varTheta_A$ be the contact form and $\xi$ the Reeb direction, and put
 \[
@@ -4475,7 +4475,7 @@ The Descartes theorem closes the main argument: the base curve is forced to be B
 
 \textbf{Unified Koszul–Hecke reading.} From the foundational monic Gröbner–Shirshov and Anick–Koszul spine, Bring's curve $B =\allowbreak{} \{e_1 =\allowbreak{} e_2 =\allowbreak{} e_3 =\allowbreak{} 0\} \subset \mathbb{P}^4$ on $N = 5$ strands is the unique minimal-positive-genus complete intersection where the two homological regimes meet: over any commutative ring, $(1 -\allowbreak{} t)^3 (1 +\allowbreak{} 2t +\allowbreak{} 2t^2 +\allowbreak{} t^3) =\allowbreak{} (1 -\allowbreak{} t)(1 -\allowbreak{} t^2)(1 -\allowbreak{} t^3)$, so its Hilbert–Poincaré series factors identically as $H_{\mathrm{Bring}}(t) =\allowbreak{} H_{H_3}(t)/(1 -\allowbreak{} t)^2$, pairing the cubic-braid three-strand Hecke Poincaré polynomial in the numerator with the quadratic two-letter chiral Koszul Euler factor in the denominator ($h^0(\mathcal{O}_B(k)) = 6k - 3$ for $k \ge 2$). Its closed-form cubic local chart over $\mathbb{Q}(t, \sqrt{-2})$ and one-dimensional chart Jacobian $J_V = \sqrt{(1 - q^{-1})/\ln q}$ then feed directly into the rank-one-to-rank-three $(V \to W)$ sector chart transition used in Volume II.
 
-\textbf{Conceptual $15$-orbit Clifford proof and obstruction ledger.} Across the $S_5$-symmetric four-dimensional lattice $A_4^*$ dual to Bring's icosahedral configuration, the exact $16$-dimensional cleared Clifford algebra $\mathrm{Cl}(W_4, 4G)$ over any commutative ring replaces the $12{,}560$-walk length $L \le 7$ enumeration by a conceptual $15$-orbit $S_5 \times \mathbb{Z}_2 \times C_L$ positivity proof whose trace dominates the first sign flip at length $L = 8$ ($+75/256$) by $57.5\times$, anchoring the ring-level transfer identities and explicit algebraic obstructions across the open structural ledger.
+\textbf{Conceptual $15$-orbit Clifford proof and algebraic obstructions.} Across the $S_5$-symmetric four-dimensional lattice $A_4^*$ dual to Bring's icosahedral configuration, the exact $16$-dimensional cleared Clifford algebra $\mathrm{Cl}(W_4, 4G)$ over any commutative ring replaces the $12{,}560$-walk length $L \le 7$ enumeration by a conceptual $15$-orbit $S_5 \times \mathbb{Z}_2 \times C_L$ positivity proof whose trace dominates the first sign flip at length $L = 8$ ($+75/256$) by $57.5\times$, anchoring the ring-level transfer identities and explicit algebraic obstructions across the open structural seams.
 
 \phantomsection\label{sec:physical-regimes-preamble}
 The unit-circle bundle $S^1 \hookrightarrow M \to \Sigma_4$ over \refterm{meqou-foundations:brings-surface}{Bring's surface} interpolates between three physical regimes as the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} $q$ varies: the unitary circle $\vert q\vert  = 1$, the primordial vortex limit, and the real hyperbolic regime $q > 1$ in which non-commutativity induces geometric drag along the Reeb fibres.
@@ -4579,7 +4579,7 @@ Over $\mathbb{C}$ the symmetry has four fixed points. They lie over $z = 1$ and 
 
 \begin{conjecture}[{Monodromy of the fibrewise colour elliptic curves}]
   \label{conj:color-elliptic-monodromy}
-  \blockannot[drafted]{conj:color-elliptic-monodromy}{}{meqou-geometry-and-mass/brings-surface/color-elliptic-monodromy.md}
+  \blockannot[spec]{conj:color-elliptic-monodromy}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.ColorEllipticMonodromyClass}{meqou-geometry-and-mass/brings-surface/color-elliptic-monodromy.md}
   \uses{prop:color-elliptic, meqou-foundations:rem:holonomy-trefoil}
 For $z$ off the six zeros of the sextic $D$, let $\mathcal{E}_z\colon y^2=F(X,z)$ be the fibrewise elliptic curves of \hyperref[prop:color-elliptic]{the colour cubic}. The monodromy of the family $\mathcal{E}_z$ around its six singular fibres recovers the holonomy generators $H_1,H_2$ of holonomy of trefoil.
 \end{conjecture}
@@ -5091,7 +5091,7 @@ On each of them a braid word is drawn as a closed diagram, with a gap in the str
 
 \begin{conjecture}[{Local Askey-scheme approximation of the $S_5$-isotypic states on the Bring cone}]
   \label{conj:tetraplectic-askey-localisation}
-  \blockannot[drafted]{conj:tetraplectic-askey-localisation}{}{meqou-geometry-and-mass/brings-surface/tetraplectic-askey-localisation.md}
+  \blockannot[spec]{conj:tetraplectic-askey-localisation}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.TetraplecticAskeyLocalisationClass}{meqou-geometry-and-mass/brings-surface/tetraplectic-askey-localisation.md}
   \uses{def:bring-cone-tetraplectic-structure}
 \emph{Fix the invariant measure of
 \hyperref[def:bring-cone-tetraplectic-structure]{the tetraplectic structure} and let}
@@ -5119,7 +5119,7 @@ of the cone, and nothing elsewhere in the chapter depends on the claim.
 
 \begin{conjecture}[{Combinatorial evaluation of tetraplectic matrix elements by $S_5$ localization}]
   \label{conj:tetraplectic-sw-localisation-bridge}
-  \blockannot[drafted]{conj:tetraplectic-sw-localisation-bridge}{}{meqou-geometry-and-mass/brings-surface/tetraplectic-sw-localisation-bridge.md}
+  \blockannot[spec]{conj:tetraplectic-sw-localisation-bridge}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.TetraplecticSWLocalisationBridgeClass}{meqou-geometry-and-mass/brings-surface/tetraplectic-sw-localisation-bridge.md}
   \uses{def:bring-cone-tetraplectic-structure}
 \emph{In Seiberg–Witten theory \cite{seiberg-witten1994b} the masses of BPS states
 are proportional to $\vert Z\vert $, with the central charge $Z$ given by periods of the
@@ -6036,7 +6036,7 @@ Its exponent sum is $0$, and in $B_3$ this means that $g \in C$. The loops $(xy^
 
 \begin{conjecture}[{Symmetric braid labellings of Bring's surface}]
   \label{conj:bring-equivariant-braid-labellings}
-  \blockannot[drafted]{conj:bring-equivariant-braid-labellings}{}{meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.md}
+  \blockannot[spec]{conj:bring-equivariant-braid-labellings}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass}{meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.md}
   \uses{meqou-foundations:def:brings-surface, meqou-foundations:def:braid-group, prop:bring-braid-labellings-tubes}
 \emph{Conjecture.} Let $K = \pi_1(\mathcal{B})$ be the fundamental group of \refterm{meqou-foundations:brings-surface}{Bring's surface} $\mathcal{B}$, with the action of $A_5 \le \mathrm{Aut}^+(\mathcal{B})$ by outer automorphisms. Call a homomorphism $f : K \to B_n$ to the \refterm{meqou-foundations:braid-group}{braid group} \emph{$A_5$-equivariant} if for every $\delta$ in the orbifold group $\Delta = \Delta(2,5,5)$ of $\mathcal{B} \to \mathcal{B}/A_5$ there is $b_\delta \in B_n$ with $f(\delta k \delta^{-1}) =\allowbreak{} b_\delta\, f(k)\, b_\delta^{-1}$ for all $k \in K$.
 
@@ -8869,7 +8869,7 @@ Consider an open subset $U \subset M_0$ representing a portion of the descended 
 
 \phantomsection\label{rem:descartes-braid-structure-generality}\phantomsection\label{rem:descartes-knot-eigenbasis-derivation}\phantomsection\label{rem:brings-q-hyperbolic-geometry}\phantomsection\label{rem:bring-symmetry-character-table}\begin{proposition}[{Courant's nodal domain theorem for the first eigenvalue}]
   \label{prop:courant-two-nodal-domains}
-  \blockannot[drafted]{prop:courant-two-nodal-domains}{}{meqou-geometry-and-mass/brings-surface/courant-two-nodal-domains.md}
+  \blockannot[compiled]{prop:courant-two-nodal-domains}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.courant_two_nodal_domains_of_strict_third_domain_gap}{meqou-geometry-and-mass/brings-surface/courant-two-nodal-domains.md}
 Let $M$ be a closed connected Riemannian surface, and let $\lambda_1 > 0$ be the first positive eigenvalue of its Laplacian. Let $f \neq 0$ be an eigenfunction for $\lambda_1$. The \emph{nodal domains} of $f$ are the connected components of the open set where $f$ is not zero.
 
 \emph{Then $f$ has exactly two nodal domains.}
@@ -17481,7 +17481,7 @@ C-10 & $T_{g_{ijk}}T_{g_{jkl}} =\allowbreak{} T_{a_{ij}}T_{g_{ikl}}T_{a_{kl}}^{-
 
 \begin{conjecture}[{Presentation of the QOU vertex algebra by Hecke relations}]
   \label{conj:vertex-algebra-presentation}
-  \blockannot[drafted]{conj:vertex-algebra-presentation}{}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-presentation.md}
+  \blockannot[spec]{conj:vertex-algebra-presentation}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraPresentationClass}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-presentation.md}
   \uses{rem:vertex-algebra-relations-catalogue, prop:vertex-algebra-relations}
 \emph{The \refterm{meqou-foundations:vertex-operator}{vertex operator algebra} $(V, Y, v_{\mathrm{vac}})$ of a quantum observable universe is \textbf{defined} as the quotient $\mathcal{P}$ of the free algebra on $\{\sigma_i, \cup, \cap, L_{-1}, \mathrm{tr}_M, d, d_q, \star\}$ by the 25 relations of \hyperref[rem:vertex-algebra-relations-catalogue]{the catalogue} (13 structural, \hyperref[tbl:vertex-algebra-relations-table2-data]{Table 2}; 12 cohomological, \hyperref[tbl:vertex-algebra-relations-table3-data]{Table 3}), together with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. By this definition every relation among the generators follows from the list. The name follows the corpus: $\mathcal{P}$ is an associative algebra with no fields $Y(a, z)$, not a vertex operator algebra in the standard sense.}
 
@@ -17587,7 +17587,7 @@ JC-9 & $\mathrm{tr}_M^{(\infty)}(w_\infty) =\allowbreak{} \mathrm{tr}_M^{(0)}(w^
 
 \begin{conjecture}[{Presentation of the QOU vertex algebra on the jet bundle}]
   \label{conj:vertex-algebra-jet-presentation}
-  \blockannot[drafted]{conj:vertex-algebra-jet-presentation}{}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-jet-presentation.md}
+  \blockannot[spec]{conj:vertex-algebra-jet-presentation}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraJetPresentationClass}{meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-jet-presentation.md}
   \uses{conj:vertex-algebra-presentation, rem:vertex-algebra-jet-relations-catalogue, prop:vertex-algebra-jet-relations, meqou-foundations:def:recursive-brane-tower}
 \emph{The level-$n$ vertex algebra $\mathcal{P}_n$ is \textbf{defined} as the quotient of the free algebra on the level-$n$ Hecke generators $\sigma_i^{(n)}$, the Markov trace $\mathrm{tr}_M^{(n)}$ and the \refterm{meqou-foundations:descent-involution}{descent projection} $\hat{\tau}_n$ by the 24 relations of \hyperref[rem:vertex-algebra-jet-relations-catalogue]{the jet catalogue} (11 structural, \hyperref[tbl:vertex-algebra-jet-relations-table1-data]{Table 1}; 4 \refterm{meqou-foundations:descent}{descent}, \hyperref[tbl:vertex-algebra-jet-relations-table2-data]{Table 2}; 9 cohomological, \hyperref[tbl:vertex-algebra-jet-relations-table3-data]{Table 3}), on the jet bundle $J^n(A) = A_n$ of the \refterm{meqou-annexes:brane}{brane} tower (recursive brane tower). By this definition every relation among these generators follows from the list.}
 
@@ -19235,7 +19235,7 @@ It is expected that the observability axiom $\mathrm{Hom}(\emptystrand, \mathrm{
 \textbf{Scope of the 3D Navier--Stokes bridge (framework model correspondence).} "NS-regular" and "NS-singular" are internal categorical labels for the global Euler class $\mathrm{NS}(A) = e(\xi)$ on $\mathcal{S}$. Connecting this internal invariant to global regularity or finite-time blowup of the classical unforced 3D incompressible Navier--Stokes equations on $\mathbb{R}^3$ or $\mathbb{T}^3$ is a \textbf{framework model correspondence}, not a deductive PDE equivalence:
 
 \begin{enumerate}
-  \item \emph{Tao's averaged Navier--Stokes barrier.} By Tao's theorem (\emph{J. Amer. Math. Soc.} \textbf{29} (2016), 601--674), any regularity argument for critical or supercritical 3D Navier--Stokes whose inputs are invariant under rotational, dilation, and Fourier-multiplier averaging of the bilinear advection operator $B(u, u) = P[(u \cdot \nabla)u]$ applies unchanged to an averaged operator $\tilde{B}(u, u)$ that admits finite-time blowup. Because $\mathrm{NS}(A) = e(\xi)$ is a purely topological invariant of $\mathcal{S}$ using no property of the PDE nonlinearity $B$, the condition $\mathrm{NS}(A) = 0$ cannot by itself constitute a deductive proof of classical 3D global regularity.
+  \item \emph{Tao's averaged Navier--Stokes barrier.} By Tao's theorem \cite{tao2016}, any regularity argument for critical or supercritical 3D Navier--Stokes whose inputs are invariant under rotational, dilation, and Fourier-multiplier averaging of the bilinear advection operator $B(u, u) = P[(u \cdot \nabla)u]$ applies unchanged to an averaged operator $\tilde{B}(u, u)$ that admits finite-time blowup. Because $\mathrm{NS}(A) = e(\xi)$ is a purely topological invariant of $\mathcal{S}$ using no property of the PDE nonlinearity $B$, the condition $\mathrm{NS}(A) = 0$ cannot by itself constitute a deductive proof of classical 3D global regularity.
   \item \emph{Scaling branch at $q \to 1$.} Taking $q \to 1$ at fixed $\nu_q = (q - 1)/(2q)$ yields the inviscid Euler limit ($\nu_1 = 0$); viscous Navier--Stokes sits on the fixed-$\hbar_q$ scaling branch, and transferring internal $q > 1$ subcritical regularity or $q \to 1$ surface obstructions across that limit to 3D physical solutions remains an open bridge.
 \end{enumerate}
 \end{definition}
@@ -21697,7 +21697,7 @@ With these in hand, \hyperref[sec:ns-approaches]{the critical-exponent section} 
 
 \textbf{Isotropic $A_4^*$ Voronoi stencil and ensemble viscosity.} While the internal single-sector quantum viscosity $\nu_q = (q - 1)/(2q)$ vanishes as $q \to 1^+$ (collapsing to inviscid Euler flow), pulling an interacting ensemble back through the relaxation transfer operator on the four-dimensional $A_4^*$ Voronoi combination $3 S_1(A_4^*) + S_2(A_4^*)$ (exact second- and fourth-rank isotropy with sound speed $c_s^2 = 1/6$, projecting on the spatial slice to twelve face-centred cubic, sixteen body-centred cubic, and two rest vectors) yields exact convective momentum flux and positive Chapman–Enskog shear viscosity $\nu_{\mathrm{ens}} =\allowbreak{} c_s^2(\tau_{\mathrm{coll}} -\allowbreak{} \tfrac{1}{2}\Delta t)$ that remains finite as $q \to 1^+$ for any ensemble with finite classical collision rate. This separates the $\nu_q \to 0$ Euler collapse cleanly from fixed-viscosity classical Navier–Stokes hydrodynamics, while leaving classical three-dimensional global smoothness open.
 
-\textbf{General-tower $A_{d+1}^*$ fluid isotropy, Tangherlini horizon thermodynamics, and Friedmann scaling across $d = 1, \dots, 6$ (top-down exhaustion).} Lifting the permutohedral lattice construction to arbitrary spatial dimension $d \ge 1$ ($N = d + 2$) unifies both continuum fluid isotropy and emergent gravitational scaling into one exact algebraic ladder. Every $A_{d+1}^*$ lattice satisfies exact cleared second-moment projector isotropy $\sum_a w_{a,i} w_{a,j} =\allowbreak{} N(N\delta_{ij} -\allowbreak{} 1)$, while fourth-rank two-shell fluid isotropy on the hyperplane $\sum u_a = 0$ obeys the single identity $(6 - d)S_1 + S_2 = 3(\sum u_a^2)^2$: at $d = 1$ ($A_2^*$) the first shell alone is isotropic, at $d = 3$ ($A_4^*$) the weight $6 - d = 3$ recovers the exact $3 S_1 + S_2$ Voronoi ratio directly as a special case, at $d = 6$ ($A_7^*$) the first-shell weight hits zero so the second shell alone is isotropic, and for every $d \ge 7$ the negative weight $6 - d < 0$ obstructs positive two-shell fluid isotropy altogether. Across the same spatial ladder ($d = 2, \dots, 6$), $d$-dimensional Tangherlini horizons obey the cleared Hawking temperature law $4\pi r_s T_H(d) = d - 2$ and exact Smarr relation $(d -\allowbreak{} 1) T_H S_{\mathrm{BH}} =\allowbreak{} (d -\allowbreak{} 2) M$: at $d = 2$ gravity is topological with zero propagating metric tensor modes and $d - 2 = 0$; at $d = 3$ space uniquely combines two transverse-traceless tensor modes, linear horizon radius $r_s = 2GM$, quadratic entropy $S_{\mathrm{BH}} \propto M^2$, and strictly stable bound Keplerian orbits ($(d - 2)(4 - d) > 0 \iff d = 3$); and for $d = 4, 5, 6$ the metric tensor mode count climbs to $5, 9, 14$ with sub-quadratic entropy $S_{\mathrm{BH}} \propto M^{3/2}, M^{4/3}, M^{5/4}$. In homogeneous cosmology, the general-tower Friedmann equation $d(d - 1)H^2 = 16\pi G_d \rho$ gives traceless radiation equation of state $w_{\mathrm{rad}} = 1/d$ ($\rho_{\mathrm{rad}} \propto a^{-(d+1)}$), expansion exponents $p_{\mathrm{rad}} = 2/(d + 1)$ and $p_{\mathrm{mat}} = 2/d$, deceleration identity $p(1 + q_{\mathrm{dec}}) = 1$, and acceleration threshold $w_{\mathrm{accel}} = 2/d - 1$, recovering the familiar $d = 3$ laws ($t^{1/2}$ radiation, $t^{2/3}$ dust, $w < -1/3$) as one theorem-selected rung.
+\textbf{General-tower $A_{d+1}^*$ fluid isotropy, Tangherlini horizon thermodynamics, and Friedmann scaling across $d = 1, \dots, 6$.} Lifting the permutohedral lattice construction to arbitrary spatial dimension $d \ge 1$ ($N = d + 2$) unifies both continuum fluid isotropy and emergent gravitational scaling into one exact algebraic ladder. Every $A_{d+1}^*$ lattice satisfies exact cleared second-moment projector isotropy $\sum_a w_{a,i} w_{a,j} =\allowbreak{} N(N\delta_{ij} -\allowbreak{} 1)$, while fourth-rank two-shell fluid isotropy on the hyperplane $\sum u_a = 0$ obeys the single identity $(6 - d)S_1 + S_2 = 3(\sum u_a^2)^2$: at $d = 1$ ($A_2^*$) the first shell alone is isotropic, at $d = 3$ ($A_4^*$) the weight $6 - d = 3$ recovers the exact $3 S_1 + S_2$ Voronoi ratio directly as a special case, at $d = 6$ ($A_7^*$) the first-shell weight hits zero so the second shell alone is isotropic, and for every $d \ge 7$ the negative weight $6 - d < 0$ obstructs positive two-shell fluid isotropy altogether. Across the same spatial ladder ($d = 2, \dots, 6$), $d$-dimensional Tangherlini horizons obey the cleared Hawking temperature law $4\pi r_s T_H(d) = d - 2$ and exact Smarr relation $(d -\allowbreak{} 1) T_H S_{\mathrm{BH}} =\allowbreak{} (d -\allowbreak{} 2) M$: at $d = 2$ gravity is topological with zero propagating metric tensor modes and $d - 2 = 0$; at $d = 3$ space uniquely combines two transverse-traceless tensor modes, linear horizon radius $r_s = 2GM$, quadratic entropy $S_{\mathrm{BH}} \propto M^2$, and strictly stable bound Keplerian orbits ($(d - 2)(4 - d) > 0 \iff d = 3$); and for $d = 4, 5, 6$ the metric tensor mode count climbs to $5, 9, 14$ with sub-quadratic entropy $S_{\mathrm{BH}} \propto M^{3/2}, M^{4/3}, M^{5/4}$. In homogeneous cosmology, the general-tower Friedmann equation $d(d - 1)H^2 = 16\pi G_d \rho$ gives traceless radiation equation of state $w_{\mathrm{rad}} = 1/d$ ($\rho_{\mathrm{rad}} \propto a^{-(d+1)}$), expansion exponents $p_{\mathrm{rad}} = 2/(d + 1)$ and $p_{\mathrm{mat}} = 2/d$, deceleration identity $p(1 + q_{\mathrm{dec}}) = 1$, and acceleration threshold $w_{\mathrm{accel}} = 2/d - 1$, recovering the familiar $d = 3$ laws ($t^{1/2}$ radiation, $t^{2/3}$ dust, $w < -1/3$) as one theorem-selected rung.
 
 \phantomsection\label{sec:brane-fluid}
 This section uses \hyperref[chap:brings-surface]{\emph{Bring's Surface}}, \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the Aether}} and \emph{Nuclear Interactions and Binding}.
@@ -23415,7 +23415,7 @@ Lars~V. Ahlfors.
 \bibitem{andersen1992}
 Henning~Haahr Andersen.
 \newblock {Tensor products of quantized tilting modules}.
-\newblock {\em Communications in Mathematical Physics}, 149:149--159, 1992.
+\newblock {\em Communications in Mathematical Physics}, 149(1):149--159, 1992.
 
 \bibitem{arnold-gusein-zade-varchenko1985}
 V.~I. Arnold, S.~M. Gusein-Zade, and A.~N. Varchenko.
@@ -23452,7 +23452,8 @@ Bojko Bakalov and Alexander Kirillov.
 \bibitem{banica1998-quantum-subfactors}
 Teodor Banica.
 \newblock {Representations of compact quantum groups and subfactors}.
-\newblock 1998.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  509:167--198, 1999.
 
 \bibitem{saint-venant1843}
 Adh{\'{e}}mar Barr{\'{e}}~de Saint-Venant.
@@ -23469,7 +23470,7 @@ John~W. Barrett and Bruce~W. Westbury.
 \bibitem{baseilhac-benedetti2007}
 St{\'{e}}phane Baseilhac and Riccardo Benedetti.
 \newblock {Quantum hyperbolic geometry}.
-\newblock {\em Algebraic \& Geometric Topology}, 7:845--917, 2007.
+\newblock {\em Algebraic \& Geometric Topology}, 7(2):845--917, 2007.
 
 \bibitem{beiraodaveiga2002}
 Hugo Beirão~da Veiga and Luigi~C. Berselli.
@@ -23540,7 +23541,7 @@ David Bohm.
 \bibitem{bohm-nill-szlachanyi1999-weak-hopf}
 Gabriella B{\"o}hm, Florian Nill, and Korn{\'{e}}l Szlach{\'{a}}nyi.
 \newblock {Weak Hopf Algebras I: Integral Theory and C*-structure}.
-\newblock {\em Journal of Algebra}, 1999.
+\newblock {\em Journal of Algebra}, 221(2):385--438, 1999.
 
 \bibitem{bokut2001}
 L.~A. Bokut and L.-S. Shiao.
@@ -23566,7 +23567,7 @@ Nicolas Bourbaki.
 \bibitem{braden-disney-hogg-2022}
 Harry~W. Braden and Linden Disney-Hogg.
 \newblock {Bring's curve: old and new}.
-\newblock {\em European Journal of Mathematics}, 10:3, 2024.
+\newblock {\em European Journal of Mathematics}, 10(1):3, 2024.
 
 \bibitem{bradshaw-tsai2018survey}
 Zachary Bradshaw and Tai-Peng Tsai.
@@ -23600,7 +23601,7 @@ S.~Allen Broughton, Jennifer Paulhus, and Aaron Wootton, editors.
 Kenneth~A. Brown and James~J. Zhang.
 \newblock {Dualising complexes and twisted Hochschild (co)homology for
   Noetherian Hopf algebras}.
-\newblock {\em Journal of Algebra}, 320:1814--1850, 2008.
+\newblock {\em Journal of Algebra}, 320(5):1814--1850, 2008.
 
 \bibitem{cardona2021}
 Robert Cardona, Eva Miranda, Daniel Peralta-Salas, and Francisco Presas.
@@ -23617,13 +23618,14 @@ Henri Cartan and Samuel Eilenberg.
 Dongho Chae.
 \newblock {Remarks on the asymptotically discretely self-similar solutions of
   the Navier-Stokes and the Euler equations}.
-\newblock 2013.
+\newblock {\em Nonlinear Analysis}, 125:251--259, 2015.
 
 \bibitem{chae-wolf2016dss}
 Dongho Chae and J{\"o}rg Wolf.
 \newblock {Removing discretely self-similar singularities for the 3D
   Navier-Stokes equations}.
-\newblock 2016.
+\newblock {\em Communications in Partial Differential Equations},
+  42(9):1359--1374, 2017.
 
 \bibitem{chamseddine-connes-1997}
 Ali~H. Chamseddine and Alain Connes.
@@ -23633,12 +23635,12 @@ Ali~H. Chamseddine and Alain Connes.
 \bibitem{charles-livine2015}
 Christoph Charles and Etera~R. Livine.
 \newblock {Closure constraints for hyperbolic tetrahedra}.
-\newblock 2015.
+\newblock {\em Classical and Quantum Gravity}, 32(13):135003, 2015.
 
 \bibitem{cheng1976}
 Shiu-Yuen Cheng.
 \newblock {Eigenfunctions and nodal sets}.
-\newblock {\em Commentarii Mathematici Helvetici}, 51:43--55, 1976.
+\newblock {\em Commentarii Mathematici Helvetici}, 51(1):43--55, 1976.
 
 \bibitem{chevalley-weil1934}
 Claude Chevalley and Andr{\'{e}} Weil.
@@ -23724,8 +23726,8 @@ Johan~L. Dupont and Chih-Han Sah.
 
 \bibitem{ebin-marsden1970}
 David~G. Ebin and Jerrold~E. Marsden.
-\newblock {Groups of diffeomorphisms and the motion of an incompressible
-  fluid}.
+\newblock {Groups of Diffeomorphisms and the Motion of an Incompressible
+  Fluid}.
 \newblock {\em Annals of Mathematics}, 92(1):102--163, 1970.
 
 \bibitem{edge1978}
@@ -23742,7 +23744,7 @@ A.~W.~F. Edwards.
 \bibitem{faddeev1995}
 L.~D. Faddeev.
 \newblock {Discrete Heisenberg–Weyl group and modular group}.
-\newblock {\em Letters in Mathematical Physics}, 34:249--254, 1995.
+\newblock {\em Letters in Mathematical Physics}, 34(3):249--254, 1995.
 
 \bibitem{faddeev-kashaev-volkov2000}
 L.~D. Faddeev, R.~M. Kashaev, and A.~Yu. Volkov.
@@ -23758,7 +23760,7 @@ Ludwig~D. Faddeev and Rinat~M. Kashaev.
 \bibitem{feng-tsygan-1991}
 Peng Feng and Boris Tsygan.
 \newblock {Hochschild and cyclic homology of quantum groups}.
-\newblock {\em Communications in Mathematical Physics}, 140:481--521, 1991.
+\newblock {\em Communications in Mathematical Physics}, 140(3):481--521, 1991.
 
 \bibitem{chekhov-fock1999}
 Vladimir~V. Fock and Leonid~O. Chekhov.
@@ -23790,7 +23792,8 @@ Philip Foth and Frederick Leitner.
 Stefano Francaviglia.
 \newblock {Hyperbolic volume of representations of fundamental groups of cusped
   3-manifolds}.
-\newblock 2003.
+\newblock {\em International Mathematics Research Notices}, 2004(9):425--459,
+  2003.
 
 \bibitem{freedman2003}
 M.~H. Freedman, A.~Kitaev, M.~J. Larsen, and Z.~Wang.
@@ -23807,7 +23810,7 @@ Michael~H. Freedman, Michael Larsen, and Zhenghan Wang.
 Michael~H. Freedman, Michael~J. Larsen, and Zhenghan Wang.
 \newblock {The two-eigenvalue problem and density of Jones representation of
   braid groups}.
-\newblock {\em Communications in Mathematical Physics}, 228:177--199, 2002.
+\newblock {\em Communications in Mathematical Physics}, 228(1):177--199, 2002.
 
 \bibitem{frigerio-moraschini2021}
 Roberto Frigerio and Marco Moraschini.
@@ -23850,7 +23853,7 @@ P.~Garbaczewski, G.~Kondrat, and R.~Olkiewicz.
 \bibitem{garoufalidis2012}
 Stavros Garoufalidis.
 \newblock {The 3D index of an ideal triangulation and angle structures}.
-\newblock 2012.
+\newblock {\em The Ramanujan Journal}, 40(3):573--604, 2016.
 
 \bibitem{garoufalidis-le-2005}
 Stavros Garoufalidis and Thang T.~Q. L{\^{e}}.
@@ -23947,7 +23950,7 @@ Kazuo Habiro.
 \bibitem{hadfield-krahmer-2005}
 Tom Hadfield and Ulrich Kr{\"a}hmer.
 \newblock {Twisted homology of quantum SL(2)}.
-\newblock {\em K-Theory}, 34:327--360, 2005.
+\newblock {\em K-Theory}, 34(4):327--360, 2005.
 
 \bibitem{halverson_ram_1998}
 Tom Halverson and Arun Ram.
@@ -23958,8 +23961,9 @@ Tom Halverson and Arun Ram.
 
 \bibitem{hartshorne-1977}
 Robin Hartshorne.
-\newblock {\em {Algebraic Geometry}}, volume~52.
-\newblock 1977.
+\newblock {\em {Algebraic Geometry}}, volume~52 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, 1977.
 
 \bibitem{hartwig-terwilliger2007}
 Brian Hartwig and Paul Terwilliger.
@@ -24015,7 +24019,7 @@ Christiaan Huygens.
 \bibitem{inoue-kabaya2010}
 Ayumu Inoue and Yuichi Kabaya.
 \newblock {Quandle homology and complex volume}.
-\newblock 2010.
+\newblock {\em Geometriae Dedicata}, 171(1):265--292, 2014.
 
 \bibitem{iochum-krajewski-martinetti2001}
 Bruno Iochum, Thomas Krajewski, and Pierre Martinetti.
@@ -24026,8 +24030,8 @@ Bruno Iochum, Thomas Krajewski, and Pierre Martinetti.
 Mourad E.~H. Ismail and David~R. Masson.
 \newblock {q-Hermite polynomials, biorthogonal rational functions, and q-beta
   integrals}.
-\newblock {\em Transactions of the American Mathematical Society}, 346:63--116,
-  1994.
+\newblock {\em Transactions of the American Mathematical Society},
+  346(1):63--116, 1994.
 
 \bibitem{ito-rosengren-terwilliger2014}
 Tatsuro Ito, Hjalmar Rosengren, and Paul Terwilliger.
@@ -24109,7 +24113,7 @@ Rinat Kashaev, Feng Luo, and Grigory Vartanov.
 \bibitem{kashaev1997}
 Rinat~M. Kashaev.
 \newblock {The hyperbolic volume of knots from the quantum dilogarithm}.
-\newblock {\em Letters in Mathematical Physics}, 39:269--275, 1997.
+\newblock {\em Letters in Mathematical Physics}, 39(3):269--275, 1997.
 
 \bibitem{kashaev1998}
 Rinat~M. Kashaev.
@@ -24207,8 +24211,8 @@ Rafal Komendarczyk.
 T.~H. Koornwinder.
 \newblock {Orthogonal polynomials in connection with quantum groups}.
 \newblock In Paul Nevai, editor, {\em Orthogonal Polynomials: Theory and
-  Practice}, number 294 in NATO ASI Series C, pages 257--292. Kluwer Academic
-  Publishers, 1990.
+  Practice}, number 294 in NATO ASI Series C: Mathematical and Physical
+  Sciences, pages 257--292. Kluwer Academic Publishers, 1990.
 
 \bibitem{kuniba-maruyama-okado2016}
 Atsuo Kuniba, Shouya Maruyama, and Masato Okado.
@@ -24297,7 +24301,7 @@ Bruno Martelli.
 \bibitem{masbaum2003}
 Gregor Masbaum.
 \newblock {Skein-theoretical derivation of some formulas of Habiro}.
-\newblock {\em Algebraic \& Geometric Topology}, 3:537--556, 2003.
+\newblock {\em Algebraic \& Geometric Topology}, 3(1):537--556, 2003.
 
 \bibitem{mathas1999}
 Andrew Mathas.
@@ -24321,7 +24325,8 @@ Maria~Goeppert Mayer.
 \bibitem{mckay1980graphs}
 John McKay.
 \newblock {Graphs, singularities, and finite groups}.
-\newblock In {\em Proceedings of Symposia in Pure Mathematics}, 1980.
+\newblock In {\em Proceedings of Symposia in Pure Mathematics}, volume~37,
+  pages 183--186. American Mathematical Society, 1980.
 
 \bibitem{mesland-rennie2024}
 Bram Mesland and Adam Rennie.
@@ -24363,7 +24368,7 @@ George~D. Mostow.
 Michael Mueger.
 \newblock {From subfactors to categories and topology I. Frobenius algebras in
   and Morita equivalence of tensor categories}.
-\newblock {\em Journal of Pure and Applied Algebra}, 180:81--157, 2003.
+\newblock {\em Journal of Pure and Applied Algebra}, 180(1-2):81--157, 2003.
 
 \bibitem{murakami2006}
 Hitoshi Murakami.
@@ -24379,7 +24384,8 @@ Hitoshi Murakami and Jun Murakami.
 Hitoshi Murakami and Yoshiyuki Yokota.
 \newblock {The colored Jones polynomials of the figure-eight knot and its Dehn
   surgery spaces}.
-\newblock 2004.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  607:47--68, 2007.
 
 \bibitem{murasugi1996}
 Kunio Murasugi.
@@ -24394,13 +24400,16 @@ G.~E. Murphy.
 
 \bibitem{nekrasov2002}
 Nikita~A. Nekrasov.
-\newblock {SEIBERG-WITTEN PREPOTENTIAL FROM INSTANTON COUNTING}.
+\newblock {Seiberg–Witten prepotential from instanton counting}.
+\newblock {\em Advances in Theoretical and Mathematical Physics},
+  7(5):831--864, 2003.
 
 \bibitem{neshveyev-tuset2010-autoequivalences}
 Sergey Neshveyev and Lars Tuset.
 \newblock {Autoequivalences of the tensor category of
   $U_q\mathfrak{g}$-modules}.
-\newblock {\em arXiv}, 2010.
+\newblock {\em International Mathematics Research Notices},
+  2012(15):3498--3508, 2012.
 
 \bibitem{neumann-cspaper}
 Walter~D. Neumann.
@@ -24444,7 +24453,7 @@ J.~J. O'Connor and E.~F. Robertson.
 Tomotada Ohtsuki.
 \newblock {On the asymptotic expansion of the Kashaev invariant of the $5_2$
   knot}.
-\newblock {\em Quantum Topology}, 7:669--735, 2016.
+\newblock {\em Quantum Topology}, 7(4):669--735, 2016.
 
 \bibitem{orellana1998}
 Rosa~C. Orellana.
@@ -24478,7 +24487,7 @@ Alexander Polishchuk and Leonid Positselski.
 \bibitem{popa1994}
 Sorin Popa.
 \newblock {Classification of amenable subfactors of type II}.
-\newblock {\em Acta Mathematica}, 172:163--255, 1994.
+\newblock {\em Acta Mathematica}, 172(2):163--255, 1994.
 
 \bibitem{prasad1973}
 Gopal Prasad.
@@ -24507,9 +24516,10 @@ Thomas Reisz.
 
 \bibitem{reyescarocca2022}
 Sebasti{\'{a}}n Reyes-Carocca and Pietro Speziali.
-\newblock {INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE
-  WEIERSTRASS POINTS}.
-\newblock 2022.
+\newblock {Infinitely many Riemann surfaces with a transitive action on the
+  Weierstrass points}.
+\newblock {\em Bulletin of the London Mathematical Society}, 56(8):2625--2633,
+  2024.
 
 \bibitem{rieffel1999}
 Marc~A. Rieffel.
@@ -24553,14 +24563,14 @@ R.~Rodríguez and V.~Gonz{\'{a}}lez.
 L.~J. Rogers.
 \newblock {On function sum theorems connected with the series $\sum x^n /
   n^2$}.
-\newblock {\em Proceedings of the London Mathematical Society}, 4:169--189,
+\newblock {\em Proceedings of the London Mathematical Society}, 4(1):169--189,
   1907.
 
 \bibitem{rusakov1990}
 Boris~Ye. Rusakov.
 \newblock {Loop averages and partition functions in U(N) gauge theory on
   two-dimensional manifolds}.
-\newblock {\em Modern Physics Letters A}, 5:693--703, 1990.
+\newblock {\em Modern Physics Letters A}, 5(9):693--703, 1990.
 
 \bibitem{saffman1992}
 P.~G. Saffman.
@@ -24571,7 +24581,8 @@ P.~G. Saffman.
 Bruce~E. Sagan.
 \newblock {\em {The Symmetric Group: Representations, Combinatorial Algorithms,
   and Symmetric Functions}}.
-\newblock Springer, 2nd edition, 2001.
+\newblock Number 203 in Graduate Texts in Mathematics. Springer, 2nd edition,
+  2001.
 
 \bibitem{schlessinger1968}
 Michael Schlessinger.
@@ -24588,7 +24599,7 @@ Irving~E. Segal.
 N.~Seiberg and E.~Witten.
 \newblock {Monopoles, duality and chiral symmetry breaking in N=2
   supersymmetric QCD}.
-\newblock 1994.
+\newblock {\em Nuclear Physics B}, 431(3):484--550, 1994.
 
 \bibitem{seregin2012}
 Gregory Seregin.
@@ -24599,7 +24610,7 @@ Gregory Seregin.
 \bibitem{serre1977}
 Jean-Pierre Serre.
 \newblock {\em {Linear Representations of Finite Groups}}.
-\newblock Springer, 1977.
+\newblock Number~42 in Graduate Texts in Mathematics. Springer, 1977.
 
 \bibitem{shi2002}
 Y.~Shi.
@@ -24615,13 +24626,21 @@ A.~I. Shirshov.
 \bibitem{stanley1999}
 Richard~P. Stanley.
 \newblock {\em {Enumerative Combinatorics, Volume 2}}.
-\newblock Cambridge University Press, 1999.
+\newblock Number~62 in Cambridge Studies in Advanced Mathematics. Cambridge
+  University Press, 1999.
+
+\bibitem{tao2016}
+Terence Tao.
+\newblock {Finite time blowup for an averaged three-dimensional Navier-Stokes
+  equation}.
+\newblock {\em Journal of the American Mathematical Society}, 29(3):601--674,
+  2016.
 
 \bibitem{taylor-woodward2005}
 Yuka~U. Taylor and Christopher~T. Woodward.
 \newblock {$6j$ symbols for $U_q(\mathfrak{sl}_2)$ and non-Euclidean
   tetrahedra}.
-\newblock {\em Selecta Mathematica (N.S.)}, 11:539–571, 2005.
+\newblock {\em Selecta Mathematica (N.S.)}, 11(3-4):539--571, 2005.
 
 \bibitem{temam1977}
 Roger Temam.
@@ -24641,7 +24660,7 @@ Harold Neville~Vazeille Temperley and Elliott~H. Lieb.
 Paul Terwilliger.
 \newblock {Two linear transformations each tridiagonal with respect to an
   eigenbasis of the other}.
-\newblock {\em Linear Algebra and its Applications}, 330:149--203, 2001.
+\newblock {\em Linear Algebra and its Applications}, 330(1-3):149--203, 2001.
 
 \bibitem{thurston1978}
 William~P. Thurston.
@@ -24651,7 +24670,7 @@ William~P. Thurston.
 \bibitem{toledano-laredo2000}
 Valerio Toledano~Laredo.
 \newblock {A Kohno-Drinfeld theorem for quantum Weyl groups}.
-\newblock {\em arXiv}, 2000.
+\newblock {\em Duke Mathematical Journal}, 112(3):421--451, 2002.
 
 \bibitem{tolmachov-zhylinskyi2025}
 Kostiantyn Tolmachov and Heorhii Zhylinskyi.
@@ -24734,8 +24753,8 @@ Hermann Weyl.
 Francis J.~W. Whipple.
 \newblock {A symmetrical relation between Legendre's functions with parameters
   cosh α and coth α}.
-\newblock {\em Proceedings of the London Mathematical Society}, s2-16:301--314,
-  1917.
+\newblock {\em Proceedings of the London Mathematical Society},
+  s2-16(1):301--314, 1917.
 
 \bibitem{widom1963}
 B.~Widom.
@@ -24780,7 +24799,7 @@ Don Zagier.
 \bibitem{zhedanov1991}
 Alexei~S. Zhedanov.
 \newblock {'Hidden symmetry' of Askey-Wilson polynomials}.
-\newblock {\em Theoretical and Mathematical Physics}, 89:1146--1157, 1991.
+\newblock {\em Theoretical and Mathematical Physics}, 89(2):1146--1157, 1991.
 
 \end{thebibliography}
  
