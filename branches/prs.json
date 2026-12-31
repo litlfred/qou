@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:24:46Z",
- "generatedBy": "preview-index.yml run 53007666992",
+ "generatedAt": "2026-12-31T17:28:20Z",
+ "generatedBy": "preview-index.yml run 53008102051",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,20 +110,32 @@
  },
  "prs": [
   {
-   "number": 21745,
-   "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
+   "number": 22245,
+   "title": "N75 viscosity reading (uncounted identification) + one Madelung chart paragraph (owner cards 2026-12-31)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "97ec76098e1a0ad2ffd7814e05afc652c3ad1c8c",
-   "branch": "claude/aether-sweep-five-folios-2026-12-30",
-   "updatedAt": "2026-12-31T17:24:06Z",
-   "createdAt": "2026-12-30T12:28:03Z",
+   "head": "84c6e9d294c3ca4a10c98edaacd49974064a865c",
+   "branch": "claude/nu-q-identification-madelung-2026-12-31",
+   "updatedAt": "2026-12-31T17:27:35Z",
+   "createdAt": "2026-12-31T17:27:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22244,
+   "title": "Mixed-cable recoupling proposition: narrative made to agree with its Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "0a99eefc1bf6a25fbb97d9ebe2f9c49bac2937aa",
+   "branch": "claude/mixed-cable-narrative-agreement-fix-2026-12-31",
+   "updatedAt": "2026-12-31T17:26:27Z",
+   "createdAt": "2026-12-31T17:26:26Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
   },
   {
@@ -198,35 +210,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 21765,
-   "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3bc2dc02063788bba82b8caf730f52619e69f79b",
-   "branch": "claude/vacuum-ring-carrier-bridges-recent-2026-12-30",
-   "updatedAt": "2026-12-31T17:19:27Z",
-   "createdAt": "2026-12-30T13:13:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
-   }
-  },
-  {
-   "number": 22240,
-   "title": "Citations: narrow three cited statements to what their sources prove (qou-au3c, qou-au4c)",
-   "stage": "draft",
-   "labels": [],
-   "head": "48cadaaf9c7601cd58100cdfa96c543ffb60b491",
-   "branch": "claude/citation-scope-au3c-au4c-2026-12-31",
-   "updatedAt": "2026-12-31T17:19:08Z",
-   "createdAt": "2026-12-31T17:19:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22238,
