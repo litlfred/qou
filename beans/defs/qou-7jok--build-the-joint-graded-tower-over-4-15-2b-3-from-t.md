@@ -2,13 +2,13 @@
 # qou-7jok
 $schema: bean/1.0.0
 title: 'Build the JOINT graded tower over 4_1/5_2/B_3 from the Ohtsuki expansions (OhtsukiTowerBarParity.lean) and test for a negative-grade annihilator; kappa_n in Q(sqrt3)*pi^ceil(n/2) so conditions are arithmetic. Blockers: V_0 is COMPLEX volume (Vol + i*CS); each knot expands at its own root of unity'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T23:10:28Z
-updated_at: 2026-12-22T11:46:41Z
+updated_at: 2026-12-31T15:36:17Z
 parent: qou-10v9
 ---
 
@@ -34,3 +34,9 @@ _2026-12-22T11:37:14Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
 Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-31T15:36:17Z — closed against main (swarm qou-sw31, mass-tower lane; session https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X)
+
+**Completed: the test was run and gives no annihilator.** Evidence: main `2472d11a6f` (merge of #21141, 2026-12-27) carries `folio/quantum-observable-universe/lean/QOU/Nuclear/JointOhtsukiGradedTower.lean` (sorry-free) with the joint graded tower over 4_1 / 5_2 / B_3 and `joint_three_complement_annihilator_trivial` / `single_rung_q_linear_indep_annihilator_trivial`: under amphicheirality of 4_1 and B_3, chirality of 5_2 (CS₀ ≠ 0), a nonzero grade-0/grade-1 determinant on (4_1, B_3), and ℚ-linear independence of the field prefactors, the only annihilating triple is (0, 0, 0). Probe and witness: `computations/qbeta/joint_ohtsuki_graded_tower_annihilator_probe.py`.
+
+Scope, stated so it is not over-read: the theorems are conditional on those hypotheses; the knot values (CS₀(5_2) = −3.024…, det = −0.778…, the linear-independence premise) are not instantiated in Lean. Not pursued further because the consumer is gone: the fitted Q_β c₃..c₁₀ ladder this tower was meant to feed was retired to the Recycle Bin (#20378, #20411, #20431), and "mass is not a volume" (#20716, #20925, #20963, #20971, #21104) removes any reading of the complex-volume tower as a mass term. The tower stays as mathematics.
