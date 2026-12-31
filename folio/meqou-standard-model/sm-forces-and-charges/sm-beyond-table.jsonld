@@ -18,7 +18,13 @@
     "papers/meqou-foundations/blocks/prop-independent-strands-meet",
     "papers/meqou-foundations/blocks/prop-strand-degree-properties",
     "papers/meqou-standard-model/blocks/prop-sm-handedness",
-    "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
+    "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
+    "papers/meqou-annexes/blocks/prop-exchange-from-trace-action",
+    "papers/meqou-annexes/blocks/prop-one-more-strand-symmetry",
+    "papers/meqou-annexes/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/meqou-annexes/blocks/rem-weak-mixing-angle-what-is-missing",
+    "papers/meqou-foundations/blocks/sec-introduction-named-choices"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
   "cites": [

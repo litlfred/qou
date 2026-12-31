@@ -5,4 +5,5 @@ export default prose({
   label: "prose:sm-fc-forces",
   title: "Carriers",
   cites: ["tong-sm-lectures", "klute2020-mit-8701"],
+  uses: ["def:gluon", "def:photon", "def:standard-model", "def:w-boson", "def:z-boson", "meqou-foundations:def:strand-degree", "meqou-foundations:def:strand-force"],
 });
