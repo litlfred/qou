@@ -77,3 +77,9 @@ Order: Q10 compute fix, then 2, then 1.
 - Formula → "A Correct and state the miss (Recommended)" ("Stays a conjecture; the three statements are corrected and the factor-of-100 miss is written next to it. You approve the wording first."). Draft PR on branch claude/knot-mass-formula-state-the-miss-2026-12-31. It is not merged before the owner approves the wording on a card.
 - Mass integral → "A Pause it (Recommended)" ("Record what was found. The session keeps working on the Bring projection itself, separate from mass."). This supersedes "B Restate as loop holonomy". The block is left as on main. The restatement findings (statement, choices table, qou-t6pk tension) go to §9 of PR #22228. The Bring pair-coordinate colour projection continues as geometry only, on its own draft PR, under the space reading where needed.
 - Status: the restatement is PAUSED. The bean stays in-progress because the conjecture is still open.
+
+## 2026-12-31 ~22:05Z: pause replaced (relayed)
+- Owner, verbatim: "anything recovertable on mass integral?  is it close to right?" Tap: "A Draft the replacement (Recommended)" ("def:mass-identity-C is reworded to use the proved loop integral; the dilogarithm conjecture is separated from it. No number moves. You approve the exact text."). Then: "and test dilogarithm clue".
+- Job 1 (draft PR, claude/mass-identity-c-kz-loop-draft-2026-12-31): reword def:mass-identity-C to the traced KZ loop integral, built on prop:mass-identity-kz-every-coupling.
+- Job 2 (draft PR, claude/dilogarithm-kz-coefficient-test-2026-12-31): preregistered test of the clue that −Li₂(−z) is the depth-two KZ (P¹∖{0,−1,∞}) iterated-integral coefficient, and whether it survives the closed trace.
+- Order: overclaims PR, job 1, job 2, Bring geometry.
