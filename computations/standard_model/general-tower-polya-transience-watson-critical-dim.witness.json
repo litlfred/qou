@@ -1,0 +1,294 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T00:05:11.771897+00:00",
+  "commitSha": "c8d669ef49fe7d9f86d81c8995ea21f3f78cdd32",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 5 Stage-T2 identities in GeneralTowerPolyaTransienceMerminWagnerAndCriticalDimensionBridge.lean"
+    },
+    {
+      "name": "wilson_fisher_D4_and_mean_field_hyperscaling_unique",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Unique marginal phi^p in D=4 is p=4 and unique Euclidean dimension where mean-field satisfies Josephson hyperscaling is D=4"
+    },
+    {
+      "name": "watson_gamma_vs_agm_elliptic_k_four_way_sub_1e145",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Exact agreement of Gamma-function closed forms vs AGM elliptic-K closed forms for FCC, BCC, and SC (0 quadrature)"
+    },
+    {
+      "name": "watson_strict_coordination_ordering_fcc_bcc_sc",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict ordering 1 < G_FCC < G_BCC < G_SC and 0 < P_ret(FCC) < P_ret(BCC) < P_ret(SC) < 1"
+    },
+    {
+      "name": "dual_engine_flint160_vs_mpmath150_parity_sub_1e140",
+      "computed": "6.74897e-150",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-140",
+      "source": "Independent FLINT arb (160 dps) vs mpmath (150 dps) across 12 quantities (worst=G_SC_EllipK)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 215,
+  "computation": "general-tower-polya-transience-watson-critical-dim",
+  "scriptFile": "general_tower_polya_transience_watson_critical_dim_probe.py",
+  "scriptHash": "3fdb10351a33",
+  "scriptCommitSha": "c8d669ef49fe7d9f86d81c8995ea21f3f78cdd32",
+  "precisionMetadata": {
+    "compute_dps": 160,
+    "output_dps": 120,
+    "guard_digits": 40,
+    "truncation_bound": "1e-120"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_polya_transience_watson_critical_dim_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_polya_transience_watson_critical_dim_probe.py --write"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475264918359381182",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "folio/quantum-observable-universe/lean/QOU/Foundations/GeneralTowerPolyaTransienceMerminWagnerAndCriticalDimensionBridge.lean",
+  "tier1_vs_tier2_boundary": {
+    "tier1_exact_general_tower_derived": [
+      "Polya IR power-counting dichotomy: 0 < d - 2 <-> 3 <= d (d=1,2 IR-divergent/recurrent vs d>=3 IR-finite/transient)",
+      "Exact cleared Watson return/escape identity G*(1 - P_ret) = 1 and strict monotonicity G1 < G2 -> P_ret1 < P_ret2",
+      "Wilson-Fisher phi^p marginality (p - 2)*D_uc = 2*p ((3,6), (4,4), (6,3), unique p=4 at D=4)",
+      "Exact thermodynamic scaling laws (Rushbrooke, Widom, Fisher, Josephson) and uniqueness of D=4 for mean-field hyperscaling",
+      "Four-way 160/150-dps closed-form Gamma and AGM/elliptic-K certification of G_FCC(0), G_BCC(0), and G_SC(0) with zero quadrature"
+    ],
+    "tier2_quarantined_nonperturbative_boundary": [
+      "PolyaMerminWagnerAndIsingBootstrapPremise: analytic Mermin-Wagner theorem for continuous O(N>=2) symmetry and non-perturbative 3D Ising conformal-bootstrap exponents (nu ~ 0.629971, eta ~ 0.036298)"
+    ]
+  },
+  "symbolic_stage_t2_verification": {
+    "watson_return_monotonicity_cleared": "0",
+    "wilson_fisher_D4_uniqueness_poly": "0",
+    "mean_field_josephson_hyperscaling_lock": "0",
+    "hyperscaling_isotherm_delta3_lock": "0",
+    "mean_field_rushbrooke_widom_fisher_sum": "0"
+  },
+  "pillar1_polya_and_wilson_fisher_ladders": {
+    "polya_ir_table_d1_to_d7": {
+      "d1": {
+        "d_space": 1,
+        "ir_power_counting_d_minus_2": -1,
+        "polya_transient_and_ir_finite": false,
+        "mermin_wagner_blocks_continuous_ssb": true,
+        "return_probability_status": "P_ret = 1 (recurrent)",
+        "return_decay_exponent_d_over_2": "1/2"
+      },
+      "d2": {
+        "d_space": 2,
+        "ir_power_counting_d_minus_2": 0,
+        "polya_transient_and_ir_finite": false,
+        "mermin_wagner_blocks_continuous_ssb": true,
+        "return_probability_status": "P_ret = 1 (recurrent)",
+        "return_decay_exponent_d_over_2": "2/2"
+      },
+      "d3": {
+        "d_space": 3,
+        "ir_power_counting_d_minus_2": 1,
+        "polya_transient_and_ir_finite": true,
+        "mermin_wagner_blocks_continuous_ssb": false,
+        "return_probability_status": "0 < P_ret < 1 (transient)",
+        "return_decay_exponent_d_over_2": "3/2"
+      },
+      "d4": {
+        "d_space": 4,
+        "ir_power_counting_d_minus_2": 2,
+        "polya_transient_and_ir_finite": true,
+        "mermin_wagner_blocks_continuous_ssb": false,
+        "return_probability_status": "0 < P_ret < 1 (transient)",
+        "return_decay_exponent_d_over_2": "4/2"
+      },
+      "d5": {
+        "d_space": 5,
+        "ir_power_counting_d_minus_2": 3,
+        "polya_transient_and_ir_finite": true,
+        "mermin_wagner_blocks_continuous_ssb": false,
+        "return_probability_status": "0 < P_ret < 1 (transient)",
+        "return_decay_exponent_d_over_2": "5/2"
+      },
+      "d6": {
+        "d_space": 6,
+        "ir_power_counting_d_minus_2": 4,
+        "polya_transient_and_ir_finite": true,
+        "mermin_wagner_blocks_continuous_ssb": false,
+        "return_probability_status": "0 < P_ret < 1 (transient)",
+        "return_decay_exponent_d_over_2": "6/2"
+      },
+      "d7": {
+        "d_space": 7,
+        "ir_power_counting_d_minus_2": 5,
+        "polya_transient_and_ir_finite": true,
+        "mermin_wagner_blocks_continuous_ssb": false,
+        "return_probability_status": "0 < P_ret < 1 (transient)",
+        "return_decay_exponent_d_over_2": "7/2"
+      }
+    },
+    "wilson_fisher_phi_p_table": {
+      "phi_pow_3": {
+        "interaction_power_p": 3,
+        "D_uc_exact_fraction": "6",
+        "D_uc_is_integer": true,
+        "marginal_in_D4": false
+      },
+      "phi_pow_4": {
+        "interaction_power_p": 4,
+        "D_uc_exact_fraction": "4",
+        "D_uc_is_integer": true,
+        "marginal_in_D4": true
+      },
+      "phi_pow_5": {
+        "interaction_power_p": 5,
+        "D_uc_exact_fraction": "10/3",
+        "D_uc_is_integer": false,
+        "marginal_in_D4": false
+      },
+      "phi_pow_6": {
+        "interaction_power_p": 6,
+        "D_uc_exact_fraction": "3",
+        "D_uc_is_integer": true,
+        "marginal_in_D4": false
+      },
+      "phi_pow_7": {
+        "interaction_power_p": 7,
+        "D_uc_exact_fraction": "14/5",
+        "D_uc_is_integer": false,
+        "marginal_in_D4": false
+      },
+      "phi_pow_8": {
+        "interaction_power_p": 8,
+        "D_uc_exact_fraction": "16/6",
+        "D_uc_is_integer": false,
+        "marginal_in_D4": false
+      }
+    },
+    "mean_field_hyperscaling_table_D2_to_D8": {
+      "D2": {
+        "D_euclidean": 2,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 2/2",
+        "hyperscaling_isotherm_delta_D": "inf (D=2)",
+        "mean_field_satisfies_hyperscaling": false
+      },
+      "D3": {
+        "D_euclidean": 3,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 3/2",
+        "hyperscaling_isotherm_delta_D": "5/1",
+        "mean_field_satisfies_hyperscaling": false
+      },
+      "D4": {
+        "D_euclidean": 4,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 4/2",
+        "hyperscaling_isotherm_delta_D": "6/2",
+        "mean_field_satisfies_hyperscaling": true
+      },
+      "D5": {
+        "D_euclidean": 5,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 5/2",
+        "hyperscaling_isotherm_delta_D": "7/3",
+        "mean_field_satisfies_hyperscaling": false
+      },
+      "D6": {
+        "D_euclidean": 6,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 6/2",
+        "hyperscaling_isotherm_delta_D": "8/4",
+        "mean_field_satisfies_hyperscaling": false
+      },
+      "D7": {
+        "D_euclidean": 7,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 7/2",
+        "hyperscaling_isotherm_delta_D": "9/5",
+        "mean_field_satisfies_hyperscaling": false
+      },
+      "D8": {
+        "D_euclidean": 8,
+        "mean_field_josephson_2_minus_alpha_vs_D_nu": "2 vs 8/2",
+        "hyperscaling_isotherm_delta_D": "10/6",
+        "mean_field_satisfies_hyperscaling": false
+      }
+    }
+  },
+  "pillar2_exact_watson_triple_integrals_d3": {
+    "FCC_D3_coord_12": {
+      "coordination_number": 12,
+      "G0_Gamma_120dps": "1.34466118316514429634915635005245574870817660512436219147522509805983951967092040471350654884141171835483393054702005586",
+      "G0_EllipK_120dps": "1.34466118316514429634915635005245574870817660512436219147522509805983951967092040471350654884141171835483393054702005586",
+      "Gamma_vs_EllipK_rel_diff": "0e-159",
+      "P_ret_120dps": "0.256318236504648771095030180634623519490397749094878294337955606598056643264623317703889406001337896733259493192068953105",
+      "P_esc_120dps": "0.743681763495351228904969819365376480509602250905121705662044393401943356735376682296110593998662103266740506807931046895",
+      "P_esc_pct_18sig": "74.3681763495351229"
+    },
+    "BCC_A3star_coord_8": {
+      "coordination_number": 8,
+      "G0_Gamma_120dps": "1.39320392968567685918424626032536824265748121751561787897428163188032401257503663067864732985780955599656662666399882172",
+      "G0_EllipK_120dps": "1.39320392968567685918424626032536824265748121751561787897428163188032401257503663067864732985780955599656662666399882172",
+      "Gamma_vs_EllipK_rel_diff": "0e-159",
+      "P_ret_120dps": "0.282229988953870002178806776334220573342870110660015628010236336122730576874150133629838376872213234687401701677224556243",
+      "P_esc_120dps": "0.717770011046129997821193223665779426657129889339984371989763663877269423125849866370161623127786765312598298322775443757",
+      "P_esc_pct_18sig": "71.7770011046129998"
+    },
+    "SC_Z3_coord_6": {
+      "coordination_number": 6,
+      "G0_Gamma_120dps": "1.51638605915197801815601215968142077995538704445226267656698046365808632035352145040161174120968811392608354767614017124",
+      "G0_EllipK_120dps": "1.51638605915197801815601215968142077995538704445226267656698046365808632035352145040161174120968811392608354767614017124",
+      "Gamma_vs_EllipK_rel_diff": "0e-158",
+      "P_ret_120dps": "0.340537329550999142826273184432902896710608217124302097763236105377791969458962384642528081889057130994623010106840710082",
+      "P_esc_120dps": "0.659462670449000857173726815567097103289391782875697902236763894622208030541037615357471918110942869005376989893159289918",
+      "P_esc_pct_18sig": "65.9462670449000857"
+    },
+    "strict_ordering_verified": "1 < G_FCC(0) < G_BCC(0) < G_SC(0) and 0 < P_ret(FCC) < P_ret(BCC) < P_ret(SC) < 1"
+  },
+  "dual_engine_cross_check_160_150_dps": {
+    "engine_1": "python-flint arb (160 dps)",
+    "engine_2": "mpmath (150 dps, scoped with mp.workdps)",
+    "quantities_checked": 12,
+    "max_relative_difference": "6.74897e-150",
+    "worst_quantity": "G_SC_EllipK",
+    "per_quantity_relative_differences": {
+      "G_FCC_Gamma": "5.67975e-151",
+      "G_FCC_EllipK": "5.67975e-151",
+      "G_BCC_Gamma": "2.85056e-150",
+      "G_BCC_EllipK": "3.06984e-150",
+      "G_SC_Gamma": "2.619e-150",
+      "G_SC_EllipK": "6.74897e-150",
+      "P_ret_FCC": "1.78778e-150",
+      "P_esc_FCC": "6.16178e-151",
+      "P_ret_BCC": "9.47124e-151",
+      "P_esc_BCC": "3.19211e-151",
+      "P_ret_SC": "1.00923e-150",
+      "P_esc_SC": "4.63246e-151"
+    }
+  }
+}

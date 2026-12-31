@@ -641,6 +641,22 @@
         "severity": "minor",
         "evidence": "'Mostow-Prasad rigidity and Reid's trace field theorem **guarantee a unique** algebraic distinguished point $[\\rho_{\\mathrm{DF}}]$.' Also the tag '100-percent-proved-track'. Also '$\\mathbb{Z}[q, q^{\\pm 1}]$'.",
         "notes": "THREE problems. (1) THREE DANGLING CITATION KEYS -- checked by exact id lookup in folio/schema/references.ts: `prasad1973`, `reid1990` and `champanerkar-kofman-mullen2008` are in the .ts cites[] but have NO entry (count 0 each; 'prasad' appears nowhere in the file). Two of the three are exactly the results the 'guarantee' sentence leans on, so the block's strongest claim is backed by citations that do not resolve. The other five keys (mostow1968, garoufalidis2004, faddeev1995, kashaev1997, murakami-murakami2001) are present. (2) The tag '100-percent-proved-track' sits on a CONJECTURE whose own text says 'The specific algebraic identification of $q_0$ ... remains the conjectural gap'. (3) MALFORMED RING: '$\\mathbb{Z}[q, q^{\\pm 1}]$' (three times) lists $q$ alongside $q^{\\pm1}$; the same block writes the correct '$\\mathbb{Z}[q, q^{-1}]$' twice, so it is an internal inconsistency, not a house convention."
+      },
+      {
+        "field_hash": {
+          "md": "5a357e688378",
+          "ts": "6bfd45f0a3aa",
+          "lean": "ea2365c5f8bc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-zero-stokes-region-identification.md:4,8 still writes malformed '\\mathbb{Z}[q, q^{\\pm 1}]' three times alongside '\\mathbb{Z}[q, q^{-1}]', asserts 'guarantee a unique algebraic distinguished point', and .ts:29 still carries tag '100-percent-proved-track' on an open conjecture."
       }
     ],
     "trap-nonspeakable": [
@@ -660,6 +676,22 @@
         "severity": "minor",
         "evidence": "'(b) **Algebraic / Hom-functor side**: $q_0$ is the image under the archimedean realisation of a specific $\\underline{\\mathrm{Hom}}_{\\mathbf{C}}$-evaluation in the framework's brane-tower category $\\mathbf{C}$ over $\\mathbb{Z}[q, q^{\\pm 1}]$.'",
         "notes": "Six chained prepositional phrases with the operative noun ('evaluation') buried in the fourth. Math-adjacent so flagged. Minor also: 'Mostow-Prasad', 'Iwahori-Hecke' and 'Knizhnik-Zamolodchikov' use hyphens where the chapter elsewhere uses en-dashes for multi-author names (Gr\u00f6bner--Shirshov, Wedderburn--Artin, Markov--Jones)."
+      },
+      {
+        "field_hash": {
+          "md": "5a357e688378",
+          "ts": "6bfd45f0a3aa",
+          "lean": "ea2365c5f8bc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-zero-stokes-region-identification.md:4 still retains the six-preposition noun stack '(b) Algebraic / Hom-functor side: q_0 is the image under the archimedean realisation of a specific \\underline{\\mathrm{Hom}}_{\\mathbf{C}}-evaluation in the framework's brane-tower category \\mathbf{C} over \\mathbb{Z}[q, q^{\\pm 1}].'"
       }
     ]
   }

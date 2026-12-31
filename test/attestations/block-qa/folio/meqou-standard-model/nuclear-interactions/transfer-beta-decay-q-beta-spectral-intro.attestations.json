@@ -464,6 +464,20 @@
         "severity": "major",
         "evidence": "'This substrate-level prediction closes the silver-ratio falsifiability test.' Nothing is closed: the silver ratio is q = 1 + sqrt(2) = 2.4142, more than twice the substrate q0 = 1.10998, so the null at h = 2 is not reachable at the substrate and is not a substrate-level prediction. prop:silver-ratio-beta-decay-null's own .ts authorNotes call it 'a structural identification, not a derivation of c_k from first principles' providing 'a clean test point'. 'Closes the falsifiability test' inverts that into a settled result.",
         "notes": "PROPOSED (not applied - the correction is substantive): 'We compute the silver-ratio beta-decay null, which fixes a clean off-substrate test point for the c_k closed forms.'"
+      },
+      {
+        "field_hash": {
+          "md": "87618bb2a529",
+          "ts": "94a80ed49368"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; 'This substrate-level prediction closes the silver-ratio falsifiability test.' was removed."
       }
     ],
     "trap-nonspeakable": [
@@ -483,6 +497,20 @@
         "severity": "minor",
         "evidence": "Final sentence is a four-member chain of nominalised noun-stacks with no verb between them: 'the nucleon normal form observability, the beta-decay energy scale, the topological-deficit confinement, and the visualiser-anchored braid presentation'. 'Normal form observability' and 'visualiser-anchored braid presentation' each stack three modifiers before the head noun; the sentence parses on the page and stalls read aloud.",
         "notes": "PROPOSED (not applied - rewriting the list requires knowing which four blocks are meant, and the labels are not in the .ts): re-verb the members, e.g. 'We support this construction by showing the nucleon normal form is observable, fixing the beta-decay energy scale, deriving confinement from the topological deficit, and anchoring the braid presentation in the visualiser.'"
+      },
+      {
+        "field_hash": {
+          "md": "87618bb2a529",
+          "ts": "94a80ed49368"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten into natural clause structure; the four-member stacked nominalisation chain was removed."
       }
     ]
   }
