@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T16:33:00Z
+updated_at: 2026-12-31T17:00:00Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -84,3 +84,5 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 
 - **2026-12-31 16:33Z heartbeat.** #22215 merged (7bce77a761): the owner's 12-30/12-31 rows are on main. All ten children have reported. New results: `qou-fst8` proved for every length (#22221, ready, Lean + probe, awaits owner approval; #21751 had already merged 12-30); `qou-8p6w` G2/G3 negative — under both crossed modules the corpus names the tower-edge integral is trivial (draft #22228); `km42` probe done (draft #22230): the T2/T3 blow-up is gone under −Li₂^q but the ratio to T1 still grows with A, preregistered C1 fails at ⁴He; `qou-mtrc` has a guessed bivariate recursion (held-out check running); `b9cj` sweep 3 closed / 7 noted / 276 left; `qou-ef00..ef86` on the remote (87 files); #22224 (12 Bridge rows) draft, stacked on #21758; #22222 (qdwi triage) and #22223 (DR-1107) ready; `qou-6nd0` noted, not claimed — its list of 57 no longer exists, suggest folding into `qou-gjkv`; review sweep of `qou-10v9`/`qou-0uga` runs read-only (762 candidates).
   **Owner questions queued, NOT yet answered** (two cards were closed unanswered by worker restarts at ~16:06Z and ~16:15Z): Q1 approve #22221; Q2 record ν = Nelson's D (uncounted identification / counted / keep open) — `qou-0nqs`; Q3 Madelung remark's two chart paragraphs; Q4 editor's three citation narrowings (`qou-au3c`, `qou-au4c`); Q5 three "field" statements whose Lean is over a ring (`qou-qdwi`); Q6 Bring follow-up (k = 8 Lean vs Ω transcription); Q7 `qou-q64u` Milnor classes at ring level; Q8 crossed module for the tower-edge integral (`qou-8p6w`); Q9 N-table session's re-review of prop:mixed-cable-recoupling-defect; Q10 sign in `computations/_li_2_q_util.py` `compute_t2_t3_from_vols` (+Li₂^q in compute vs −Li₂^q(−·) in the paper). The editor's #21745 stays a draft: its permission layer refused the relayed approval and it asked the owner directly.
+
+- **2026-12-31 17:00Z heartbeat.** Merged since 16:33Z: #22219 (rulings rows for km42 / qou-8p6w), #22222 (qdwi triage). Still open and ready: #22221, #22223, #21765, #21758. Drafts: #21745, #22224, #22228, #22230. No new comment from Swarm-1 on #18883 after 8258610434. No child messages since 16:23Z. Owner questions Q1–Q10 still unanswered; children are on their defaults.
