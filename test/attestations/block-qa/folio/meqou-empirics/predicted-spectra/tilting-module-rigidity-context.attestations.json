@@ -172,6 +172,21 @@
         "severity": "minor",
         "evidence": "Four unqualified maximum-strength terms in four sentences - 'lock ... onto a rigid spectrahedral vertex', 'minimum-action', 'the massive, dust-free cocoon' - carrying an uncited observational claim.",
         "notes": "proposed: hedge the JWST sentence to what a citation would support, or add the citation; 'lock' -> 'constrain'. Not applied - the claim itself needs the author."
+      },
+      {
+        "field_hash": {
+          "md": "2effbb6dc096",
+          "ts": "7935e73cf822"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): rewritten with explicit citations (Andersen 1992, Lusztig 1993, Bakalov-Kirillov 2001, Matthee 2024, Greene 2024), removing 'lock ... onto a rigid spectrahedral vertex', 'minimum-action', and 'massive, dust-free cocoon'."
       }
     ],
     "trap-nonspeakable": [

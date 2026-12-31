@@ -656,6 +656,20 @@
         "severity": "minor",
         "evidence": "'yields the displayed split immediately', 'Its kernel ... is exactly the locus', 'the chirality sub-stratum at depth 3 is exactly the self-conjugate locus', and 'This provides direct empirical access to the $D_q^2 = 0$ kernel from nuclear binding data'. The last is the load-bearing one: a ~3% contribution inferred through a q-deformed weight is not direct empirical access.",
         "notes": "proposed: 'provides an empirical handle on' for the last; the 'exactly' in 'exactly the self-conjugate locus' is not merely inflated but false (see the reported counterexample at n=15)."
+      },
+      {
+        "field_hash": {
+          "md": "98342f152b11",
+          "ts": "61d48f5b3e21"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten into a 4-paragraph proof of Items 1-3 including the n=15 counterexample (6,3,2,2,2); 'yields... immediately', 'exactly the self-conjugate locus', and 'direct empirical access' removed."
       }
     ],
     "trap-nonspeakable": [

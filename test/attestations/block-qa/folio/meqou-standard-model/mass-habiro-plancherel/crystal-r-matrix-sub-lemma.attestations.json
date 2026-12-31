@@ -708,6 +708,22 @@
         "severity": "major",
         "evidence": "Block-final paragraph is a self-assessment closer rather than content: 'This proposition closes the operator-valued form categorically, modulo the crystal-graph realization hypothesis. ... The class instance produced here populates the branching block lemma to secure the cycle-shift decomposition.'",
         "notes": "Structural - not applied. The same paragraph carries token-substitution damage ('The canonical formalism verifies the column-SYT pole-per-cycle for seven torus-knot interfaces and six non-column shapes'), so it must be rewritten with the real producer restored; the block's own .ts gives it as computations/crystal_pole_order.py."
+      },
+      {
+        "field_hash": {
+          "md": "eb8b51234a38",
+          "ts": "e1e4d0b76418",
+          "lean": "7eae454b00a5",
+          "lean_statement": "13e364cb2c3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: restated and proved (generator_diag_pole_order); self-assessing closing paragraph ('This proposition closes the operator-valued form categorically...') and sweep-artefact phrasing removed."
       }
     ],
     "trap-performed-warmth": [
@@ -761,6 +777,22 @@
         "severity": "minor",
         "evidence": "'The class instance produced here populates the branching block lemma to secure the cycle-shift decomposition' - five stacked nouns with no finite content; stalls aloud and does not resolve to a checkable claim.",
         "notes": "Proposed: name what the class instance supplies and to which lemma, or delete. Bundled with the rewrite above."
+      },
+      {
+        "field_hash": {
+          "md": "eb8b51234a38",
+          "ts": "e1e4d0b76418",
+          "lean": "7eae454b00a5",
+          "lean_statement": "13e364cb2c3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: 'The class instance produced here populates the branching block lemma to secure the cycle-shift decomposition' removed."
       }
     ]
   }

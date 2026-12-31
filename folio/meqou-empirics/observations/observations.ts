@@ -275,6 +275,7 @@ export default chapter({
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
         "coupled-qou-beyond-sm-predictive-system-comparison",
+        "nonabelian-koszul-and-generic-strand-pullback-comparison",
       ],
     }),
     section({
@@ -620,6 +621,7 @@ export default chapter({
         "comparisons-knots-particles-confinement-intro",
         "lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison",
         "borromean-pure-braid-uniqueness-and-neutron-orientation-comparison",
+        "su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison",
       ],
     }),
 
