@@ -107,11 +107,16 @@ if __name__ == "__main__":
         script_hash = hashlib.sha256(f.read()).hexdigest()[:12]
 
     witness_data = {
+        "scriptFile": "qou-mass/src/qou_mass/daha_macdonald.py",
         "script_hash": script_hash,
         "q0": mp.nstr(q0, 50),
         "results": results,
         "conclusion": "Exact: for each t = ±q^{±1}, q^2, the real roots q > 0 of P_[2] = -1 are listed as algebraic numbers; q0 is compared to them only at the end",
     }
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    WitnessBuilder.stamp_staleness_metadata(
+        witness_data, script_path=__file__, engine="python+mpmath", q0_anchor=None
+    )
 
     with open(witness_path, "w") as f:
         json.dump(witness_data, f, indent=2)
