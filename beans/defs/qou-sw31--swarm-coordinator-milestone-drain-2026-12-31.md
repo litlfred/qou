@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T15:32:08Z
+updated_at: 2026-12-31T16:05:00Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -77,3 +77,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 
 - 2026-12-31T15:29:51Z created; ten assignment messages going out.
 - 2026-12-31T15:32:08Z table revised against Swarm-1's claims (issue #18883): dropped qou-690z and qou-mc2c, moved two children to closure sweeps.
+
+- **2026-12-31 16:05Z heartbeat.** All ten assignments sent 15:33Z. Claimed (in-progress, by bean state): `qou-qdwi` (vacuum), `qou-mtrc` (6j), `qou-fst8` (filtration), `qou-8p6w` and `km42` (mass tower), `qou-ef00` with `qou-ef01..ef78` created (audit), `qou-0nqs` (ν_q). Closed with evidence: `qou-7jok` (main 2472d11a6f, #21141), `qou-nq18` (DR-1107 decided), `qou-au2c` (editor). Not claimed: `qou-6nd0` — the review session is waiting for the owner's confirmation in its own thread before it claims; closure sweep of `b9cj` (holography session) has not reported.
+  Owner card taps today, verbatim, all relayed: `km42` "A Measure only (Recommended)"; `qou-8p6w` "A Gaps G2 + G3 first (Recommended)"; DR-1107 "1 Record and close (Recommended)"; #21745 + #21758 "Approve both (Recommended)"; 12 new Bridge rows "A Same treatment (Recommended)"; carrier lint "B Keep as warning"; remaining 12-row N list "A Keep the short list (Recommended)". Owner also said: "i thought all N was closed..." and "adn tables were getting excised..." — F/N tables excised by Swarm-1 in #22201, #22209, #22210, #22211; the short 12-row list stays.
+  PRs of this swarm awaiting the merge manager: #22215, #22219 (rulings rows, docs), #21765 at 8cad7607f8 (Lean), #21758 at 49bc6ae556 and #21745 (owner-approved today), #21751 (awaits owner approval). Reported to Swarm-1 on #18883 (comment 8258610434): KG JSON-LD check red on main 8238b4b1a4 (two stale nodes), nine new recursion carriers.
