@@ -5957,6 +5957,7 @@ import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure
 import QOU.Nuclear.QuasiSpinSeniorityStaggering
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
+import QOU.Nuclear.RProcessWaitingPointsBetaDelayedNeutronAndSahaEquilibriumBridge
 import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.RadicalPairingIsSignRep
 import QOU.Nuclear.RationalCoeffRecurrence
