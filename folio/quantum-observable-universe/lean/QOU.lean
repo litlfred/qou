@@ -5717,6 +5717,7 @@ import QOU.Nuclear.GZWeightSelection
 import QOU.Nuclear.GammaGammaAtom
 import QOU.Nuclear.GammaGammaStaircaseTelescopes
 import QOU.Nuclear.GamowTellerIkedaAndSolarCaptureBridge
+import QOU.Nuclear.GeneralTowerNuclearLiquidDropFissilityAndBetaValleyBridge
 import QOU.Nuclear.GiantQuadrupoleResonanceEffectiveMassAndPygmyDipoleBridge
 import QOU.Nuclear.GiantMonopoleResonanceAndIncompressibilityBridge
 import QOU.Nuclear.GiantResonancesAndDipolePolarizability
