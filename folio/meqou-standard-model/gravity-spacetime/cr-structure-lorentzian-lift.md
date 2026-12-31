@@ -57,3 +57,18 @@ dynamical Einstein field equations
 $\delta G_{ab} k^a k^b = (8\pi G/c^4)\,\delta T_{ab} k^a k^b$ for metric
 perturbations of $(C(M^3), g_\theta)$ from the :refterm[categorical action]{#meqou-foundations:categorical-action} is not
 established in this paper and remains conjectural.
+
+For the twisting Kerr congruence of spin parameter $a_* = Jc/(GM^2)$, the
+Bardeen--Press--Teukolsky innermost stable circular orbit obeys an exact
+algebraic polynomial, and the Novikov--Thorne radiative efficiency $\eta$
+satisfies the universal identity $3 r_{\mathrm{ISCO}}(1 - \eta)^2 = 3 r_{\mathrm{ISCO}} - 2$,
+spanning retrograde accretion ($3.77\%$), the Schwarzschild limit ($5.72\%$),
+and extremal prograde accretion ($42.26\%$). From the Christodoulou--Ruffini
+irreducible-mass law, reversible rotational energy extraction in the ergosphere
+is bounded universally by the Penrose ceiling $1 - 1/\sqrt{2} \approx 29.29\%$.
+In the weak-field gravitomagnetic regime around a spinning body, the Schiff
+polar-orbit precession ratio cancels $G$, $c$, and the central mass identically,
+matching Gravity Probe B ($-0.11\sigma$ for geodetic drift and $-0.26\sigma$
+for Lense--Thirring frame-dragging) as well as LAGEOS and LARES nodal-precession
+measurements; Newton's constant $G_N$ itself remains an unclosed open boundary
+rather than a derived output.

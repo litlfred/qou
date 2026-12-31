@@ -725,6 +725,21 @@
         "severity": "minor",
         "evidence": "Closing sentence is performance marketing inside a proposition block, and was ungrammatical: \"delivers polynomial q-rational forms in fraction of the computation time\" - no baseline named, no measurement.",
         "notes": "FIX APPLIED (grammar): \"in fraction of the computation time\" -> \"in a fraction of the computation time\". Remaining (not applied): the speed claim should name its baseline or move to a remark, and \"This resolves the convention mismatch...\" is interpretation sitting inside the italic statement (clarity-stmt-pure)."
+      },
+      {
+        "field_hash": {
+          "md": "08b80cc8d294",
+          "ts": "e17eca8c20bd",
+          "lean": "39b237ca2191"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved over any commutative ring; 'delivers polynomial q-rational forms in [a] fraction of the computation time' was replaced by 'The formula avoids explicit linear-system solves and gives each y_lambda as a rational function of q.'"
       }
     ],
     "trap-nonspeakable": [

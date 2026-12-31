@@ -210,7 +210,7 @@ def main() -> int:
         "im_li2q_is_z_independent_above_q0",
         computed=spread,
         expected=0.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source=("Im Li_2^q(z) is identical (spread < 1e-12) for all z>q₀ — "
                 "it is the +i0 arc residue π·Res, independent of the upper "
                 "limit z. Resolves the PR #1657 reality gate: the additive "
@@ -220,12 +220,15 @@ def main() -> int:
         "im_equals_pi_residue",
         computed=match,
         expected=0.0,
-        tolerance=1e-6,
+        tolerance="1e-06",
         source=("Im Li_2^q(z>q₀) = π·Res to converging precision — the "
                 "imaginary part is exactly the simple-pole residue of the "
                 "integrand at u=q₀."),
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Im Li_2^q(z) pole residue at u = q0 using canonical proton pin q_parameter.Q_MP",
+    })
     print("\n  Witness: qbeta-li2q-imaginary-quantization.witness.json")
     return 0
 

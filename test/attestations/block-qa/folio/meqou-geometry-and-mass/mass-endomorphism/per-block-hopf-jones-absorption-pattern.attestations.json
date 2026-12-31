@@ -680,6 +680,24 @@
         "severity": "major",
         "evidence": "SECOND ENTRY, central numeric claim. '.md: A direct computation gives tr_M(B_n - B_p) approx -0.142, **consistent** with the y_lambda(q_0) chi_lambda(q_0) sum.' The block's OWN cited witness (computations/qbeta/qbeta-per-block-paper-closed-forms.witness.json) records allPassed=FALSE, and the single failing assertion is exactly this one: 'sum_y_lambda_chi_lambda_diff_matches_tau_M', computed 0.015943095354596763 against expected 0 with tolerance 1e-7 -- a 1.6e5x breach. The same witness records tau_M_diff_at_q_0 = -0.1580160253545967470, not -0.142.",
         "notes": "REPORT ONLY, not fixed (math). Recomputed route: solved y_lambda from tr_M(1)=1, tr_M(sigma_1)=z, tr_M(sigma_1 sigma_2)=z^2 against the H_3(q) characters (trivial q; sign -1/q; standard: tr sigma_1 = q-1/q, tr sigma_1 sigma_2 = -1 for all q, derived from the 2-dim Hoefsmit rep with x=1). Under CONVENTION D (z = q^3/(q^2+1), canonical per owner ruling 2026-08-15) the solution is EXACT AND CLEAN: y = ((q^4+1)/(q^2+1)^2, q^2/(q^2+1)^2, 0) -- note y_(1,1,1) vanishes IDENTICALLY, i.e. the trace factors through Temperley-Lieb -- and sum y.chi = -(q-1)(q+1)(q^4+1)(q^4+2q^2+2)/(4q(q^2+1)^2) = -0.158016 at q_0. Under EXCISED CONVENTION C (z = sqrt(q)/(q+1)) the y_lambda are degree-21 rational functions in q^(1/2) and the sum is -0.14207293. So the .md's -0.142 is the convention-C value and the witness's -0.158016 is the convention-D value; 0.158016 - 0.142073 = 0.015943 = the witness's own failing residual EXACTLY. FIX: replace -0.142 with -0.158016 (D) and drop 'consistent', or state the convention. NOTE the block's q=1 values y=(1/2,1/4,0) are D-consistent (y_(1,1,1)=0 is identically true only under D), so the block already reasons in D and then prints a C number. SEPARATE: the witness itself STRADDLES the two q_0 pins inside one quantity -- its chi_at_q_0 reproduce the MUON pin 1.10997859555733471 to 19 digits while its y_lambda_at_q_0 reproduce the PROTON pin 1.1099785827513808 to 19 digits (pure-proton sum -0.1580160043, pure-muon -0.1580160256, recorded -0.1580160254); layer separation 134 ppb. AGENTS.md 'Never straddle the two layers inside one quantity'. Also: -0.142 at 3 s.f. discriminates NO pin -- proton, muon, old-muon and even the erroneous 1.1097 all round to -0.142 under C."
+      },
+      {
+        "field_hash": {
+          "md": "9b40be5e6890",
+          "ts": "3957d7953df3",
+          "lean": "39c00cf7e34d",
+          "lean_statement": "709e4ca0f50f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "major",
+        "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/per-block-hopf-jones-absorption-pattern.md:39 still asserts 'tr_M(B_n - B_p) approx -0.142, consistent with the y_lambda(q_0) chi_lambda(q_0) sum' (mixing excised convention-C -0.142 with convention-D weights whose sum is -0.158016, and line 8 omits P(q) from V_{(2,1)}).",
+        "notes": "Cold re-review (qou-vstf Batch 12): convention-C vs convention-D numerical contradiction (-0.142 vs -0.158016) remains in live .md."
       }
     ],
     "trap-nonspeakable": [

@@ -846,6 +846,23 @@
         "severity": "minor",
         "evidence": "Two unqualified absolutes, both contradicted by the block's own list. (1) 'emerge strictly as products of quantum integers [n]_q' - the third bullet is (q-q^-1)[6]_q, and q-q^-1 is NOT a quantum integer ([2]_q = q+q^-1, and q-q^-1 is the normalising denominator, not any [n]_q). (2) 'We predict binding energies without empirical inputs.' - every one of the five coefficients is multiplied by m_e, which is CAL-1, and q0 is itself pinned on an experimental mass ratio; the coefficients are therefore m_e-scaled, not input-free.",
         "notes": "Proposed (structural, meaning at stake - not applied): (1) 'emerge as products of quantum integers [n]_q and the normaliser (q - q^{-1})'. (2) replace the final sentence with 'The coefficients then carry no free parameter beyond the three calibrations (m_e sets the MeV scale; q0 is pinned by CAL-2).'"
+      },
+      {
+        "field_hash": {
+          "md": "0567b47cc9c3",
+          "ts": "daabf81a4cac",
+          "lean": "03f3f51b0bd1",
+          "lean_statement": "7ce20f802c41"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-integer-mass-formula.md:1,10 still claims coefficients 'emerge strictly as products of quantum integers [n]_q' (contradicted by (q - q^{-1})[6]_q) and 'Binding energies are predicted without empirical inputs.'"
       }
     ],
     "trap-nonspeakable": [
