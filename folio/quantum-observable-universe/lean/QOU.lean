@@ -3720,6 +3720,7 @@ import QOU.Core.DEigenphaseRealOrImaginary
 import QOU.Core.DLadderRadiusAlgebraicity
 import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.Core.DerivationInstanton
+import QOU.Core.DimensionalReduction
 import QOU.Core.DevelopedTets
 import QOU.Core.DigitTower
 import QOU.Core.DilogArgumentMaps
