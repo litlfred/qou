@@ -71,3 +71,9 @@ Order: Q10 compute fix, then 2, then 1.
   (i) C(B)/S_3 ≅ C² and the 6-fold cover of links over the Hopf fibration (−6 = 6·(−1));
   (ii) degree-6 map → spinor (x0:x1) → S_p via DirectionSphere, and which reading that needs;
   (iii) what (i) and (ii) fix in the loop-holonomy restatement.
+
+## 2026-12-31 ~22:00Z: owner taps (relayed by swarm manager #2)
+- #22247 → "A Land (Recommended)". The owner's first reaction, verbatim: "i am confused... this is not the production mass, but a conjecture mass, and it is very wrong?" (Yes: this is conj:knot-mass-formula-unified's own calculation.)
+- Formula → "A Correct and state the miss (Recommended)" ("Stays a conjecture; the three statements are corrected and the factor-of-100 miss is written next to it. You approve the wording first."). Draft PR on branch claude/knot-mass-formula-state-the-miss-2026-12-31. It is not merged before the owner approves the wording on a card.
+- Mass integral → "A Pause it (Recommended)" ("Record what was found. The session keeps working on the Bring projection itself, separate from mass."). This supersedes "B Restate as loop holonomy". The block is left as on main. The restatement findings (statement, choices table, qou-t6pk tension) go to §9 of PR #22228. The Bring pair-coordinate colour projection continues as geometry only, on its own draft PR, under the space reading where needed.
+- Status: the restatement is PAUSED. The bean stays in-progress because the conjecture is still open.
