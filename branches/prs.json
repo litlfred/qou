@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:10:22Z",
- "generatedBy": "preview-index.yml run 52891582274",
+ "generatedAt": "2026-12-31T03:13:24Z",
+ "generatedBy": "preview-index.yml run 52891931033",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -852,76 +852,6 @@
    "branch": "antigravity/w13-next-top-roots-pullback-2026-12-30",
    "updatedAt": "2026-12-30T23:42:10Z",
    "createdAt": "2026-12-30T23:42:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22110,
-   "title": "feat(qou): Track-1 Precision SM \u2014 Muon lifetime (G_F/Delta r), tau leptonic universality, & first-row CKM Cabibbo anomaly audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8e8c658c5ed78c42aa473703640d136291477f07",
-   "branch": "antigravity/w10-muon-tau-cabibbo-audit-2026-12-30",
-   "updatedAt": "2026-12-30T23:42:02Z",
-   "createdAt": "2026-12-30T23:42:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22109,
-   "title": "Generic-QOU Custodial SU(2)_C Pell Exhaustion, Oblique (S, T, U) Bounds & Zero-Fit Z-Pole EWPO Suite",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a9abd31fa622054da38d0051df58db228ce49ee9",
-   "branch": "antigravity/w12-generic-custodial-oblique-stu-ewpo-2026-12-30",
-   "updatedAt": "2026-12-30T23:39:51Z",
-   "createdAt": "2026-12-30T23:39:50Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22107,
-   "title": "Foundations: Incremental Spatial-Channel Construction (d = 1..5) and Generic-QOU Root N18 Pullback",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0408dc8ff2bdfe4b0a2abfc84cf584cbd0b885e2",
-   "branch": "antigravity/w4-m28-channel-dim-n18-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T23:38:11Z",
-   "createdAt": "2026-12-30T23:38:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22106,
-   "title": "feat(nuclear): beyond-ETF 4-term pullback (T10-T13) completing 13/13 H_QOU accounting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "78a3b1c60ab6d07abb1e99e7715813878c51090f",
-   "branch": "antigravity/w9-beyond-etf-4term-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T23:37:52Z",
-   "createdAt": "2026-12-30T23:37:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22105,
-   "title": "feat(foundations): Track-2 Pillar 1B generic-QOU discrete symmetry (Z2 inversion, C, P, T, CPT) exhaustion",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ec139958e9939e2d2022233a82a8965da83c00dc",
-   "branch": "antigravity/w6-generic-qou-discrete-symmetry-cpt-exhaustion-2026-12-30",
-   "updatedAt": "2026-12-30T23:37:35Z",
-   "createdAt": "2026-12-30T23:37:34Z",
    "author": "litlfred",
    "thread": {}
   },
