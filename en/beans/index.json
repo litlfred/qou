@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1674,
+      "count": 1672,
       "unit": "open beans"
     }
   },
@@ -32112,7 +32112,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-12T10:23:09Z",
-      "updatedAt": "2026-12-31T15:56:50Z",
+      "updatedAt": "2026-12-31T17:36:25Z",
       "preview": "## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrap",
       "file": "beans/defs/qou-8p6w--topological-mass-dilogarithm-gap-tm-dilogarithm-ev.md",
       "page": "qou-8p6w/"
@@ -39156,14 +39156,14 @@
     {
       "id": "qou-asp3",
       "title": "nu_q handoff: ASEP gap = hbar_q^2 and Gaertner Cole-Hopf duality as anchors (R4, R5)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-asep",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T13:20:00Z",
-      "updatedAt": "2026-11-30T13:20:00Z",
+      "updatedAt": "2026-12-31T18:45:00Z",
       "preview": "Exact: infinite-volume gap (sqrt p - sqrt r)^2 = (1 - q^{-1})^2 = hbar_q^2 (Lean gap_limit_eq_hbar_sq); so nu_q = hbar_q/2 = sqrt(gap)/2 numerically, which is NOT a derivation. Self-duality D = prod (1-eta_x) Q^{-N_{>x}} on the reflecting chain (A5); k=1 is the lattice Cole-Hopf of route C. Owned by the nu_q child (session_01EucfRm6SxmV46zcaaJMjVb) and the route-B session; this bean only hands ove",
       "file": "beans/defs/qou-asp3--nu-q-handoff-asep-gap-hbar-q-2-and-gaertner-c.md",
       "page": "qou-asp3/"
@@ -39576,14 +39576,14 @@
     {
       "id": "qou-au3c",
       "title": "Citation round-trip QA (qou-au9r Sample 3): 3 attribution/scope defects (CR rank-4 vs rank-2 & U(2) vs SU(2), Cartan-Eilenberg dual coordinate-ring HKR clash, BQP Jones plat-closure scope)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:02:00Z",
-      "updatedAt": "2026-12-31T15:46:50Z",
+      "updatedAt": "2026-12-31T17:50:06Z",
       "preview": "Uncovered during cold round-trip citation verification Sample 3 (`[180:300]`, `120` external `\\cite{...}` uses across QOU and Speculations in deterministic `sha256(f\"{rel}:{occ_idx}:{key}\")` order on `origin/main` @ `6e5cfaac6633`; `117 / 120` [`97.5%`] supported, `1` CR-rank/structure-group error, `2` scope-narrow defects; filed without `folio/` edits while PR `#21664` is open; see `qou-au9r` and",
       "file": "beans/defs/qou-au3c--citation-roundtrip-sample3-three-scope-and-cr-rank-defects.md",
       "page": "qou-au3c/"
@@ -39613,7 +39613,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:45:00Z",
-      "updatedAt": "2026-12-31T15:46:50Z",
+      "updatedAt": "2026-12-31T17:50:06Z",
       "preview": "Cold round-trip citation verification Sample 4 (`[300:420]` of `4,709` external `\\cite` occurrences across QOU and Speculations in deterministic `sha256` order, audited under `qou-au9r` Item 1 on `origin/main` @ `6e5cfaac6633ef78351df2c6806714e3587112ec`; zero `folio/` prose edits while PR `#21664` is open) verified **`118 / 120` (`98.3%`)** occurrences as supported and uncovered **2** citation-su",
       "file": "beans/defs/qou-au4c--citation-roundtrip-sample4-pauling-nist-and-kohn-rossi-defects.md",
       "page": "qou-au4c/"
@@ -56225,7 +56225,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T12:16:36Z",
-      "updatedAt": "2026-12-22T11:21:27Z",
+      "updatedAt": "2026-12-31T18:30:00Z",
       "preview": "Sibling of qou-0nqs (nu_q). Audit §4. No edits; owner decision.\n\n## 2026-12-22T11:21:27Z (thread \"Work the backlog, lane 3 of 3 (evening)\", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)\n\nItem 1 (sign of the viscous term) settled by owner card 2026-12-22, \"Add it and fix the sign\" (DR-1171): in def:q-navier-stokes delta_q is minus the adjoint, so Delta_q <= 0. The same choice gives the c",
       "file": "beans/defs/qou-ep3y--q-ns-statement-observations-for-owner-viscous-term.md",
       "page": "qou-ep3y/"
@@ -59876,14 +59876,14 @@
     {
       "id": "qou-fst8",
       "title": "Degree-2 Hecke symbol of every pure three-strand word: prove the census formula for every length",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "medium",
       "parent": "qou-fst0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T12:42:08Z",
-      "updatedAt": "2026-12-31T15:48:20Z",
+      "updatedAt": "2026-12-31T17:23:07Z",
       "preview": "Owner, 2026-12-17: \"can we prove iteratively all L?\" Next degree after #15429/#17107 (degree 1) and #17466 (degree 2 on zero-linking words).\n\nDraft PR #21751 (branch claude/filtration-story-second-order-all-lengths-2026-12-30, session_01EucfRq5DQ2E9WYR3PV4nNj): Lean HeckeWordTransferSecondOrder (eval w = delta + h firstOrder + h^2 secondOrder + h^3 r, any group, every length); preregistered probe ",
       "file": "beans/defs/qou-fst8--degree-two-symbol-every-pure-three-strand-word.md",
       "page": "qou-fst8/"
@@ -66630,7 +66630,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-31T17:08:50Z",
+      "updatedAt": "2026-12-31T18:29:44Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -83908,7 +83908,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T13:35:00Z",
-      "updatedAt": "2026-12-31T20:30:00Z",
+      "updatedAt": "2026-12-31T23:35:00Z",
       "preview": "Owner, 2026-11-30, verbatim: \"bean for later - (computations/probes/mtower/f6b_link_id_probe.out.txt), not a torus or twist link. Answering the question means guessing the q-difference recurrence from symbolic J_k(q). That is the next research step if you want it.\" Earlier: \"I wonder if we will see recurrence relations in the continued fractions that are similar to to Q Jacobi or Q Bessel\".\n\nTask:",
       "file": "beans/defs/qou-mtrc--guess-q-difference-recurrence-of-nucleon-colour-towers.md",
       "page": "qou-mtrc/"
@@ -84574,7 +84574,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-17T17:47:49Z",
-      "updatedAt": "2026-12-27T14:15:00Z",
+      "updatedAt": "2026-12-31T17:39:58Z",
       "preview": "Session session_01EucfRqfVRenZDWsqBJLfS1. PR 15412, branch\nclaude/n18-mixed-cable-recoupling-defect-2026-12-17. N18 stays counted.\n\nDone: Lean QOU/StandardModel/N18MixedCableRecouplingDefect.lean (0 sorry): TL-forced weights;\ndefect -(δ²-2)ΔaΔb; factorisation iff one piece scalar on the hook; central pieces pass;\ngenerator site fails; reaction-coefficient form; δ²-2 = Q(Q+4)+2 = h²+2. Row N18 shar",
       "file": "beans/defs/qou-n18r--n18-mixed-cable-recoupling-defect-pr-15412.md",
       "page": "qou-n18r/"
@@ -95220,7 +95220,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-01T19:01:04Z",
-      "updatedAt": "2026-12-31T17:17:50Z",
+      "updatedAt": "2026-12-31T17:51:12Z",
       "preview": "The general proof of the exact-order Milnor law (order(D_A) = 2(A−1), i.e. leading coeff = μ̄(12…A) ≠ 0) rests on: the first non-vanishing Vassiliev invariant of an A-component Brunnian link at degree 2(A−1) is ±μ̄(12…A) = ±1. Currently CITATION-ONLY (Bar-Natan, 'On the Vassiliev knot invariants', 1995; Habegger–Masbaum, 'The Kontsevich integral and Milnor's invariants', 2000; Meilhan–Yasuhara). T",
       "file": "beans/defs/qou-q64u--lean-formalize-the-milnor-leading-vassiliev-bridge.md",
       "page": "qou-q64u/"
@@ -95340,7 +95340,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-31T21:30:00Z",
-      "updatedAt": "2026-12-31T21:30:00Z",
+      "updatedAt": "2026-12-31T23:30:00Z",
       "preview": "Gaps 2 and 3 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection.md. Claimed 2026-12-31 by https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo (swarm item qou-sw31).\n\n- 2026-12-31 21:30Z, gap 2, generic half DONE: PR https://github.com/litlfred/qou/pull/22239 (draft until the strangler diff is back), head 92c0dd7e786071bb09681c18a78d76ac608e86f9, branch claude/hecke-pair-tl-pai",
       "file": "beans/defs/qou-q6j5--6j-audit-gaps-2-and-3-three-strand-tl-pair-and-laplacian-check.md",
       "page": "qou-q6j5/"
@@ -105334,7 +105334,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T23:01:54Z",
-      "updatedAt": "2026-12-31T15:48:00Z",
+      "updatedAt": "2026-12-31T18:07:21Z",
       "preview": "## Role & Peer Coordination\n- **Coordinator session:** `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (Antigravity local Mac swarm, 8 cores / 24 GB RAM; max `<= 3` concurrent Lean `v4.35.0` workers at `LEAN_NUM_THREADS=1 -j 1 nice -n 15` + `2` lightweight non-Lean hygiene workers).\n- **Merge boundary (`STRICT`):** Non-merge worker swarm (`#never-self-merge`). Active peer swarm manager & merge steward rema",
       "file": "beans/defs/qou-sw29--swarm-antigravity-stabilization-drain-2026-12-29.md",
       "page": "qou-sw29/"
@@ -105349,7 +105349,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-31T15:29:51Z",
-      "updatedAt": "2026-12-31T17:30:00Z",
+      "updatedAt": "2026-12-31T17:49:04Z",
       "preview": "Owner, 2026-12-31, in the coordinator session, verbatim: *\"work open items in milesontes.  one otehr active swarm amnager.\"* and *\"keep remtoe workitems up to date\"*. Owner, 2026-12-30, same session: *\"you are NOT the active merge manager\"*.\n\nThis is the swarm work item (handover document) of the coordinator session under `qou-swrm`. It replaces section 2d of `qou-ho13` (the 2026-12-30 fold-in), w",
       "file": "beans/defs/qou-sw31--swarm-coordinator-milestone-drain-2026-12-31.md",
       "page": "qou-sw31/"
@@ -106589,6 +106589,21 @@
       "preview": "Tranche under qou-k5r5 (M_1 > 0 all-n), taking all three options put to the owner.\n\nState at claim: M_1 > 0 is reduced to ONE one-sided claim -- (a) exact M_1 > 0\nfor n <= 12 [DONE, in fact exact to n = 50], AND (b) kappa_n >= kappa for\nn >= 13, where kappa = 128/(225 pi^2) is DERIVED (not fitted) via the\nIvanov-Olshanski field. Track A (Sniady genus) is dead: sub-result (1) split\nSigma_h = p2shar",
       "file": "beans/defs/qou-t6hc--m1-tranche-abc-effective-one-sided-bound-lean-edge.md",
       "page": "qou-t6hc/"
+    },
+    {
+      "id": "qou-t6pk",
+      "title": "Tension: a non-zero tower-edge integral (conj:topological-mass-dilogarithm) adds a geometric mass term, against owner ruling 2026-12-27 (mass = braid trace, no geometric factor)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-8p6w",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-31T17:26:43Z",
+      "updatedAt": "2026-12-31T17:26:43Z",
+      "preview": "Opened on the owner's card tap 2026-12-31 (~17:40Z, relayed by swarm manager #2), verbatim: *\"A Explore, tension recorded (Recommended)\"* (\"Bring-surface exploration of the tower term's origin only; a bean records the tension; nothing adopted.\").\n\nFinding F4 of docs/audits/2026-12-31-qou-8p6w-g2-g3.md §7 (#22228): any non-zero value of ‖MI∫_{E_i}(∇_A q, L∧F⁺)‖ contributes a geometric (connection/c",
+      "file": "beans/defs/qou-t6pk--tower-edge-integral-adds-a-geometric-mass-term-tension-wit.md",
+      "page": "qou-t6pk/"
     },
     {
       "id": "qou-t6rw",
@@ -135516,14 +135531,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 42,
-        "total": 1148,
+        "total": 1149,
         "closed": 604,
-        "open": 544,
+        "open": 545,
         "inProgress": 62,
-        "todo": 481,
+        "todo": 482,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5261324041811847,
+        "share": 0.525674499564839,
         "page": "qou-10v9/"
       },
       {
@@ -135565,13 +135580,13 @@
         "status": "in-progress",
         "epics": 32,
         "total": 725,
-        "closed": 405,
-        "open": 320,
+        "closed": 406,
+        "open": 319,
         "inProgress": 38,
-        "todo": 281,
+        "todo": 280,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5586206896551724,
+        "share": 0.56,
         "page": "b9cj/"
       },
       {
@@ -135597,13 +135612,13 @@
         "status": "in-progress",
         "epics": 22,
         "total": 985,
-        "closed": 810,
-        "open": 175,
-        "inProgress": 96,
+        "closed": 811,
+        "open": 174,
+        "inProgress": 95,
         "todo": 73,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8223350253807107,
+        "share": 0.8233502538071066,
         "page": "qou-5vkl/"
       },
       {
@@ -135613,19 +135628,19 @@
         "status": "todo",
         "epics": 17,
         "total": 156,
-        "closed": 97,
-        "open": 59,
-        "inProgress": 37,
+        "closed": 98,
+        "open": 58,
+        "inProgress": 36,
         "todo": 22,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6217948717948718,
+        "share": 0.6282051282051282,
         "page": "qou-stm0/"
       }
     ],
     "orphanOpen": 0,
-    "openTotal": 1674,
-    "coveredOpen": 1667,
+    "openTotal": 1672,
+    "coveredOpen": 1665,
     "duplicateIds": 0
   }
 }

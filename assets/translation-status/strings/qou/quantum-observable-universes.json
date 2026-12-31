@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "quantum-observable-universes",
  "hashes": {
-  "ar": "c62c4661db7b9ab9",
-  "es": "da174e888a5193fc",
-  "fr": "125bbe17763b9faf",
-  "ru": "e196d927ee49afce",
-  "zh": "4dbe563d8c38c330"
+  "ar": "960ac5157c0a0b0d",
+  "es": "719a5314f0322e8f",
+  "fr": "55b42725930e9dc6",
+  "ru": "e7b2d6da413c364d",
+  "zh": "508336a2f80281b3"
  },
  "strings": [
   {
@@ -50989,8 +50989,8 @@
    }
   },
   {
-   "msgid": "Kohn--Rossi finite-dimensionality: On a compact strictly pseudoconvex CR manifold of real dimension $2n+1$, the tangential CR complex has finite-dimensional cohomology in degrees $0 < j < n$ \\cite{kohn-rossi1965, dragomir-tomassini2006}, securing analytic control over $q$-harmonic forms in those degrees.",
-   "hash": "0d35db363cee9d3d",
+   "msgid": "Kohn--Rossi finite-dimensionality: On a compact strictly pseudoconvex CR manifold of real dimension $2n+1$, the tangential CR complex has finite-dimensional cohomology in degrees $0 < j < n$ \\cite{kohn-rossi1965, dragomir-tomassini2006}, securing analytic control over $q$-harmonic forms in those degrees. The statement has content for $n \\ge 2$; at $n = 1$, the three-dimensional case of the models here, the range of degrees is empty.",
+   "hash": "0bb1d51351446fc6",
    "sources": [
     "folio/meqou-foundations/quantum-observable-universes/levi-generalisation.md"
    ],
@@ -143425,8 +143425,8 @@
    }
   },
   {
-   "msgid": "Volume constraint: The Levi form $L_\\varTheta = -id\\varTheta|_{H \\times H}$ is non-degenerate on the rank-$4$ distribution $H = \\ker\\varTheta$ \\cite{webster1978,dragomir-tomassini2006}, realising the categorical volume form $\\epsilon \\colon \\Lambda^2 V \\to \\emptystrand$. The induced Hodge star forces the structure group to be $\\mathrm{SU}(2)$.",
-   "hash": "b976d243e08aae5a",
+   "msgid": "Volume constraint: The Levi form $L_\\varTheta = -id\\varTheta|_{H \\times H}$ is non-degenerate on the rank-$2$ contact distribution $H = \\ker\\varTheta$ of the three-dimensional strictly pseudoconvex CR manifold \\cite{webster1978,dragomir-tomassini2006}. The categorical volume form $\\epsilon \\colon \\Lambda^2 V \\to \\emptystrand$ lives on the rank-$2$ complex fibre $V$ of the state bundle, and a nowhere-vanishing $\\epsilon$ reduces the structure group from $\\mathrm{U}(2)$ to $\\mathrm{SU}(2)$.",
+   "hash": "f66add140efd1495",
    "sources": [
     "folio/meqou-foundations/quantum-observable-universes/archimedean-realisations.md"
    ],

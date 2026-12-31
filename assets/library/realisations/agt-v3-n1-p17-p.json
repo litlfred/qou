@@ -239,52 +239,52 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/AnnularSkein",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/MathlibExt/AnnularSkein"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/MathlibExt/AnnularSkein"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-standard-model/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/meqou-annexes/appendix-knot-stokes-data",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-annexes/appendix-knot-stokes-data"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-annexes/appendix-knot-stokes-data"
     },
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-standard-model/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QOU/StandardModel"
     }
    ]
   }

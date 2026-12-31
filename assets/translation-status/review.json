@@ -6671,21 +6671,21 @@
        "entries": 3818,
        "translated": 1196,
        "fuzzy": 0,
-       "hash": "c62c4661db7b9ab9"
+       "hash": "960ac5157c0a0b0d"
       },
       "es": {
        "state": "machine",
        "entries": 3818,
        "translated": 1196,
        "fuzzy": 0,
-       "hash": "da174e888a5193fc"
+       "hash": "719a5314f0322e8f"
       },
       "fr": {
        "state": "machine",
        "entries": 3818,
        "translated": 1196,
        "fuzzy": 0,
-       "hash": "125bbe17763b9faf"
+       "hash": "55b42725930e9dc6"
       },
       "qa": {
        "state": "none",
@@ -6698,14 +6698,14 @@
        "entries": 3818,
        "translated": 1196,
        "fuzzy": 0,
-       "hash": "e196d927ee49afce"
+       "hash": "e7b2d6da413c364d"
       },
       "zh": {
        "state": "machine",
        "entries": 3818,
        "translated": 1196,
        "fuzzy": 0,
-       "hash": "4dbe563d8c38c330"
+       "hash": "508336a2f80281b3"
       }
      },
      "strings": "qou/quantum-observable-universes.json"

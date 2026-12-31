@@ -12,34 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "TwistedTorsion.surgeryTorsion_inv",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion/DehnFilling.lean",
-      "line": 432
-     },
-     "package": "qou",
-     "module": "MathlibExt.TwistedTorsion.DehnFilling",
-     "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.DehnFilling/TwistedTorsion.surgeryTorsion_inv",
-     "description": {
-      "layer": "L2",
-      "text": "**The duality with sign of the torsion polynomial** (Dubois–Yamaguchi, Theorem 14), for the three-manifold that a\nDehn surgery on a closed braid gives: `τ(t⁻¹) = (-1) ^ b t ^ m τ(t)`, where `b` is the number of boundary tori. The\nhomomorphism `φ` to the integers is not trivial on the meridian of the first strand and on the cores of the solid tori.\nFor `b = 0` the manifold is closed and the sign is `1`.\n\nProved in part. Missing: that every three-manifold with toral boundary is a surgery on a closed braid, with the cell structure of `SurgeryComplex`."
-     },
-     "usedBy": [
-      {
-       "label": "rem:adjoint-torsion-derivative-duality-prior-art",
-       "title": "Prior art: the adjoint torsion as a derivative, with a signed duality",
-       "document": "meqou-standard-model",
-       "path": "folio/meqou-standard-model/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
-       "how": "cites",
-       "href": "en/meqou-standard-model/#rem:adjoint-torsion-derivative-duality-prior-art"
-      }
-     ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "TwistedTorsion.twistedTorsionDuality",
      "keyword": "theorem",
      "status": "proved",
@@ -81,6 +53,34 @@
      "description": {
       "layer": "L2",
       "text": "**The duality with sign** (Dubois–Yamaguchi, Theorem 14 with the sign of equation (32)) for the exterior of a closed\nbraid with `b` components, a representation `ρ` in `SL₂` over an integral domain in which `2 ≠ 0`, and a homomorphism\n`φ` to the integers that is positive on the meridians: the torsion for `-φ` is `(-1) ^ b` times the torsion for `φ`,\nup to a power of `t`.\n\nthree-sphere are in `surgeryTorsion_inv`)"
+     },
+     "usedBy": [
+      {
+       "label": "rem:adjoint-torsion-derivative-duality-prior-art",
+       "title": "Prior art: the adjoint torsion as a derivative, with a signed duality",
+       "document": "meqou-standard-model",
+       "path": "folio/meqou-standard-model/mass-archimedean-realisation/adjoint-torsion-derivative-duality-prior-art.ts",
+       "how": "cites",
+       "href": "en/meqou-standard-model/#rem:adjoint-torsion-derivative-duality-prior-art"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "TwistedTorsion.surgeryTorsion_inv",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion/DehnFilling.lean",
+      "line": 432
+     },
+     "package": "qou",
+     "module": "MathlibExt.TwistedTorsion.DehnFilling",
+     "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.DehnFilling/TwistedTorsion.surgeryTorsion_inv",
+     "description": {
+      "layer": "L2",
+      "text": "**The duality with sign of the torsion polynomial** (Dubois–Yamaguchi, Theorem 14), for the three-manifold that a\nDehn surgery on a closed braid gives: `τ(t⁻¹) = (-1) ^ b t ^ m τ(t)`, where `b` is the number of boundary tori. The\nhomomorphism `φ` to the integers is not trivial on the meridian of the first strand and on the cores of the solid tori.\nFor `b = 0` the manifold is closed and the sign is `1`.\n\nProved in part. Missing: that every three-manifold with toral boundary is a surgery on a closed braid, with the cell structure of `SurgeryComplex`."
      },
      "usedBy": [
       {
@@ -147,11 +147,6 @@
     "pages": "23-23",
     "lean": [
      {
-      "name": "TwistedTorsion.surgeryTorsion_inv",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.DehnFilling/TwistedTorsion.surgeryTorsion_inv"
-     },
-     {
       "name": "TwistedTorsion.twistedTorsionDuality",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.AdjointDuality/TwistedTorsion.twistedTorsionDuality"
@@ -160,6 +155,11 @@
       "name": "TwistedTorsion.TwistedTorsionDuality",
       "status": "stated",
       "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.ClosedBraid/TwistedTorsion.TwistedTorsionDuality"
+     },
+     {
+      "name": "TwistedTorsion.surgeryTorsion_inv",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.TwistedTorsion.DehnFilling/TwistedTorsion.surgeryTorsion_inv"
      }
     ]
    },
@@ -193,12 +193,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-standard-model/mass-archimedean-realisation"
     }
    ]
   }

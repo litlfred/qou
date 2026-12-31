@@ -8179,7 +8179,7 @@
         },
         {
           "path": "meqou-annexes/appendix-standard-model/meson-swap-scale-uniformity.md",
-          "bytes": 2051,
+          "bytes": 2048,
           "size": "2.0 KB"
         },
         {
@@ -26944,7 +26944,7 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/n2edm-strong-cp-falsifier.md",
-          "bytes": 4255,
+          "bytes": 4252,
           "size": "4.2 KB"
         },
         {
@@ -26994,7 +26994,7 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/predictions-intro.md",
-          "bytes": 5413,
+          "bytes": 5410,
           "size": "5.3 KB"
         },
         {
@@ -27039,7 +27039,7 @@
         },
         {
           "path": "meqou-empirics/predictions-and-falsifiers/th229-coupled-drift-ratios.md",
-          "bytes": 6508,
+          "bytes": 6505,
           "size": "6.4 KB"
         },
         {
@@ -41054,8 +41054,8 @@
         },
         {
           "path": "meqou-foundations/quantum-observable-universes/archimedean-realisations.md",
-          "bytes": 2557,
-          "size": "2.5 KB"
+          "bytes": 2705,
+          "size": "2.6 KB"
         },
         {
           "path": "meqou-foundations/quantum-observable-universes/archimedean-realisations.ts",
@@ -45249,8 +45249,8 @@
         },
         {
           "path": "meqou-foundations/quantum-observable-universes/levi-generalisation.md",
-          "bytes": 800,
-          "size": "800 B"
+          "bytes": 931,
+          "size": "931 B"
         },
         {
           "path": "meqou-foundations/quantum-observable-universes/levi-generalisation.ts",
@@ -55109,8 +55109,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/bring-equivariant-braid-labellings.ts",
-          "bytes": 1828,
-          "size": "1.8 KB"
+          "bytes": 2389,
+          "size": "2.3 KB"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/bring-face-laplacian-spectrum-proof.jsonld",
@@ -58329,8 +58329,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/klein-bring-icosahedral-bridge.ts",
-          "bytes": 4189,
-          "size": "4.1 KB"
+          "bytes": 4966,
+          "size": "4.8 KB"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/klein-icosahedral-quotient-proof.jsonld",
@@ -59814,8 +59814,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/tetraplectic-sw-localisation-bridge.ts",
-          "bytes": 3268,
-          "size": "3.2 KB"
+          "bytes": 3995,
+          "size": "3.9 KB"
         },
         {
           "path": "meqou-geometry-and-mass/brings-surface/thurston-relaxation.jsonld",
@@ -61289,8 +61289,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-presentation.ts",
-          "bytes": 1848,
-          "size": "1.8 KB"
+          "bytes": 2716,
+          "size": "2.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-relations-catalogue.jsonld",
@@ -63599,8 +63599,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.ts",
-          "bytes": 1396,
-          "size": "1.4 KB"
+          "bytes": 2082,
+          "size": "2.0 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/channel-rotation-askey-lit.jsonld",
@@ -66664,7 +66664,7 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-canonical-conditional-q2-minus-1-factor-proof.md",
-          "bytes": 1175,
+          "bytes": 1166,
           "size": "1.1 KB"
         },
         {
@@ -66684,8 +66684,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md",
-          "bytes": 1642,
-          "size": "1.6 KB"
+          "bytes": 1524,
+          "size": "1.5 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.ts",
@@ -66714,7 +66714,7 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients-proof.md",
-          "bytes": 2033,
+          "bytes": 2021,
           "size": "2.0 KB"
         },
         {
@@ -66759,8 +66759,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.jsonld",
-          "bytes": 1001,
-          "size": "1001 B"
+          "bytes": 1057,
+          "size": "1.0 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean",
@@ -66769,13 +66769,13 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md",
-          "bytes": 2698,
-          "size": "2.6 KB"
+          "bytes": 4067,
+          "size": "4.0 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.ts",
-          "bytes": 1577,
-          "size": "1.5 KB"
+          "bytes": 1893,
+          "size": "1.8 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-delta-tau-intro.jsonld",
@@ -66784,7 +66784,7 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-delta-tau-intro.md",
-          "bytes": 1529,
+          "bytes": 1488,
           "size": "1.5 KB"
         },
         {
@@ -68019,8 +68019,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/whipple-rotation-intertwining.ts",
-          "bytes": 2157,
-          "size": "2.1 KB"
+          "bytes": 2965,
+          "size": "2.9 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/acoustic-gravitational-emergence.jsonld",
@@ -69164,8 +69164,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/helicity-conservation.ts",
-          "bytes": 1320,
-          "size": "1.3 KB"
+          "bytes": 1751,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/information-bandwidth-remark.jsonld",
@@ -72384,8 +72384,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/q-geometry/categorical-lichnerowicz-conjecture.ts",
-          "bytes": 3165,
-          "size": "3.1 KB"
+          "bytes": 3750,
+          "size": "3.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/q-geometry/categorical-lichnerowicz-dolbeault.jsonld",
@@ -91549,8 +91549,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect-proof.md",
-          "bytes": 2432,
-          "size": "2.4 KB"
+          "bytes": 2851,
+          "size": "2.8 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect-proof.ts",
@@ -91564,8 +91564,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect.md",
-          "bytes": 2199,
-          "size": "2.1 KB"
+          "bytes": 2991,
+          "size": "2.9 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect.ts",
@@ -147884,7 +147884,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1139371,
+          "bytes": 1139595,
           "size": "1.1 MB"
         },
         {
@@ -149793,6 +149793,11 @@
           "size": "2.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeSecondOrderThreeStrands.lean",
+          "bytes": 16486,
+          "size": "16.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeSelfBraidingIndecomposable.lean",
           "bytes": 11595,
           "size": "11.3 KB"
@@ -149814,8 +149819,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeTwoMassPositivity.lean",
-          "bytes": 7021,
-          "size": "6.9 KB"
+          "bytes": 7394,
+          "size": "7.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean",
@@ -150239,8 +150244,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LevelSufficiency.lean",
-          "bytes": 5635,
-          "size": "5.5 KB"
+          "bytes": 3377,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LightNucleus.lean",
@@ -151804,8 +151809,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Vassiliev/MilnorVassilievBridge.lean",
-          "bytes": 7659,
-          "size": "7.5 KB"
+          "bytes": 8121,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/VertexInversion.lean",
@@ -156879,8 +156884,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/HorizonCorpusArea.lean",
-          "bytes": 10152,
-          "size": "9.9 KB"
+          "bytes": 10351,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/HorizonLockContent.lean",
@@ -168498,6 +168503,16 @@
           "size": "6.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/Vol1ClusterBWave2AlgebraicBridge.lean",
+          "bytes": 50923,
+          "size": "49.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/Vol1ExactAlgebraicConjecturesBridge.lean",
+          "bytes": 32861,
+          "size": "32.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/VolTHe3RadialHandle.lean",
           "bytes": 5661,
           "size": "5.5 KB"
@@ -171604,8 +171619,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ElectronChargeSectorTrace.lean",
-          "bytes": 3714,
-          "size": "3.6 KB"
+          "bytes": 4048,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ElectronHalfTwistBlock.lean",
@@ -172111,6 +172126,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/HeckeCommutesCoproductEveryN.lean",
           "bytes": 4085,
           "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/HeckePairTemperleyLieb.lean",
+          "bytes": 4882,
+          "size": "4.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/HeckeSeriesCollapse.lean",
@@ -174204,7 +174224,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/StrandPairCapHalfBudget.lean",
-          "bytes": 3972,
+          "bytes": 3969,
           "size": "3.9 KB"
         },
         {
@@ -175034,8 +175054,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/ColouredLadderTwist.lean",
-          "bytes": 4426,
-          "size": "4.3 KB"
+          "bytes": 6600,
+          "size": "6.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/ConditionalRowConjectures.lean",
@@ -177864,8 +177884,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ColourContentMesonProbe.lean",
-          "bytes": 6848,
-          "size": "6.7 KB"
+          "bytes": 7303,
+          "size": "7.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ColourDeterminantCrossing.lean",
@@ -181184,8 +181204,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SectorTracialStateUniqueness.lean",
-          "bytes": 5642,
-          "size": "5.5 KB"
+          "bytes": 7729,
+          "size": "7.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SignBitsAreConventions.lean",
@@ -181709,7 +181729,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TwoPhotonExponent.lean",
-          "bytes": 4603,
+          "bytes": 4625,
           "size": "4.5 KB"
         },
         {
@@ -181791,6 +181811,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumRingCarrierBridgesLaurent.lean",
           "bytes": 7585,
           "size": "7.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumRingCarrierBridgesRecent.lean",
+          "bytes": 6837,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumRingDescent.lean",
@@ -297669,8 +297694,8 @@
         },
         {
           "path": "references/tong-sm-lectures.json",
-          "bytes": 713,
-          "size": "713 B"
+          "bytes": 780,
+          "size": "780 B"
         },
         {
           "path": "references/tong2017.json",
@@ -299949,8 +299974,8 @@
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.md",
-          "bytes": 1551,
-          "size": "1.5 KB"
+          "bytes": 1672,
+          "size": "1.6 KB"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.ts",

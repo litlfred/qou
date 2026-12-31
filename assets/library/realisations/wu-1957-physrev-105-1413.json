@@ -72,17 +72,17 @@
     {
      "path": "folio/meqou-empirics/predicted-spectra",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-empirics/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-empirics/predicted-spectra"
     },
     {
      "path": "folio/meqou-standard-model/sm-forces-and-charges",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-standard-model/sm-forces-and-charges"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-standard-model/sm-forces-and-charges"
     },
     {
      "path": "folio/meqou-standard-model/sm-weak-force",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-standard-model/sm-weak-force"
+     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-standard-model/sm-weak-force"
     }
    ]
   }
