@@ -13,6 +13,13 @@
   "label": "conj:fcc-discrete-poisson-coulomb",
   "kind": "conjecture",
   "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split",
+  "cites": [
+    "references/watson1939-triple",
+    "references/inoue1974",
+    "references/mano1974",
+    "references/joyce1998",
+    "references/nogga2003"
+  ],
   "tags": [
     "coulomb",
     "fcc-lattice",

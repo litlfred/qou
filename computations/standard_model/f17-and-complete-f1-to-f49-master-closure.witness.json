@@ -1,0 +1,257 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:08:41.274528+00:00",
+  "commitSha": "8371f30b89decb4993095af489d9c4d5f249df9d",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_ring_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F17AndCompleteF1ToF49MasterClosureCertificateBridge (SymPy exact verification)"
+    },
+    {
+      "name": "flint_160dps_vs_mpmath_150dps_cross_engine_agreement_below_1e_minus_135",
+      "computed": "6.56561282e-150",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Independent python-flint (160 dps) vs mpmath (150 dps) across 14 quantities (worst: F19_MR_k14_GeV)"
+    },
+    {
+      "name": "master_49_row_f1_to_f49_bijective_partition_and_live_registers_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F17AndCompleteF1ToF49MasterClosureCertificateBridge.f1_to_f49_complete_49_row_master_partition"
+    },
+    {
+      "name": "f19_pati_salam_geometric_mean_strictly_below_mr_and_exact_to_1e_minus_145",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F17AndCompleteF1ToF49MasterClosureCertificateBridge.f19_pati_salam_geometric_mean_conflict"
+    },
+    {
+      "name": "f6_su2r_doublet_casimir_strictly_smaller_than_triplet_3_over_8",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F17AndCompleteF1ToF49MasterClosureCertificateBridge.f6_su2r_doublet_vs_triplet_minimality"
+    },
+    {
+      "name": "f38_port_cap_dilution_and_cauchy_schwarz_even_split_minimality_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F17AndCompleteF1ToF49MasterClosureCertificateBridge.f38_three_strand_port_cap_even_split_saturation"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 97,
+  "computation": "f17-and-complete-f1-to-f49-master-closure",
+  "scriptFile": "f17_and_complete_f1_to_f49_master_closure_probe.py",
+  "scriptHash": "65fc5a778958",
+  "scriptCommitSha": "8371f30b89decb4993095af489d9c4d5f249df9d",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f17_and_complete_f1_to_f49_master_closure_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f17_and_complete_f1_to_f49_master_closure_probe.py --write"
+  },
+  "description": "Mission 26 zero-fit F17 audit, Volume-II F6/F19 closures, F38 port-cap variance minimality, and complete 49/49 F1-F49 Master Closure Certificate (160/150/120-dps)",
+  "data": {
+    "q0Anchor": "proton",
+    "q0AnchorReason": "Reads proton-pinned q_0 from merged #21857 and N70 Lambda_14 from merged #21809 without calling q_at.",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F17AndCompleteF1ToF49MasterClosureCertificateBridge",
+    "master_49_row_partition_certificate": {
+      "total_labels": 49,
+      "register_breakdown": {
+        "intro_named_choices_md_count": 46,
+        "volume_II_sm_beyond_table_md_only_count": 2,
+        "volume_II_sm_beyond_table_md_only_ids": [
+          "F6",
+          "F19"
+        ],
+        "unassigned_register_slot_count": 1,
+        "unassigned_register_slot_ids": [
+          "F17"
+        ]
+      },
+      "epistemic_bucket_counts": {
+        "retired_or_moved": 8,
+        "unassigned_F17": 1,
+        "alg_closed_with_isolated_premise": 19,
+        "open_fit_external": 21,
+        "sum_verified": 49
+      },
+      "epistemic_bucket_ids": {
+        "retired_or_moved": [
+          "F5",
+          "F11",
+          "F12",
+          "F13",
+          "F14",
+          "F18",
+          "F21",
+          "F34"
+        ],
+        "unassigned_F17": [
+          "F17"
+        ],
+        "alg_closed_with_isolated_premise": [
+          "F1",
+          "F3",
+          "F4",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F15",
+          "F16",
+          "F19",
+          "F20",
+          "F28",
+          "F29",
+          "F31",
+          "F32",
+          "F33",
+          "F37",
+          "F38"
+        ],
+        "open_fit_external": [
+          "F2",
+          "F22",
+          "F23",
+          "F24",
+          "F25",
+          "F26",
+          "F27",
+          "F30",
+          "F35",
+          "F36",
+          "F39",
+          "F40",
+          "F41",
+          "F42",
+          "F43",
+          "F44",
+          "F45",
+          "F46",
+          "F47",
+          "F48",
+          "F49"
+        ],
+        "open_fit_external_subbreakdown": {
+          "fits_2": [
+            "F2",
+            "F35"
+          ],
+          "open_foundational_5": [
+            "F36",
+            "F39",
+            "F40",
+            "F45",
+            "F48"
+          ],
+          "external_inputs_7": [
+            "F22",
+            "F23",
+            "F24",
+            "F25",
+            "F26",
+            "F27",
+            "F30"
+          ],
+          "split_F29_continuum_formulas_7": [
+            "F41",
+            "F42",
+            "F43",
+            "F44",
+            "F46",
+            "F47",
+            "F49"
+          ]
+        }
+      }
+    },
+    "precision_contract": {
+      "flint_internal_dps": 160,
+      "mpmath_internal_dps": 150,
+      "witness_output_dps": 120,
+      "dual_engine_certified_quantities": 14,
+      "flint_vs_mpmath_max_rel_err": "6.56561282e-150",
+      "flint_vs_mpmath_worst_quantity": "F19_MR_k14_GeV"
+    },
+    "sympy_stage_t2_defects": {
+      "f38_cauchy_schwarz_sos_defect": 0,
+      "f19_pati_salam_geom_mean_defect": 0,
+      "f6_su2r_casimir_minimality_defect": 0,
+      "f17_l1_cap_identity_defect": 0
+    },
+    "pillar2_f17_audit": {
+      "register_status": "Unassigned F-table slot in intro-named-choices.md (46 + 2 Vol.II + 1 unassigned = 49)",
+      "historical_front_status": "Historical M-tower relaxable-principles binding no-go (#10588): L1 intensive cap + L2 pair-count deficit (B(4He)/B(2H) <= 6)"
+    },
+    "pillar3_f6_and_f19_volume_II_120dps": {
+      "F6_SU2R_doublet_dim_Casimir4_BL": "dim=2, 4*C2=3, B-L=1 (vs triplet dim=3, 4*C2=8, B-L=2)",
+      "F6_Casimir_ratio_doublet_over_triplet": "0.375000000000000000000000000000",
+      "F19_step_q0sq_minus_1": "0.232052454166763931269804513535636184849681422916999801483286926167284029530793048333638693132761020096594765174885042058",
+      "F19_M4C_k7_GeV": "2516717.85164405552491408193315395294486256137547936519362652432595572345658966334974839040517483516844677972396256110716",
+      "F19_MR_k14_GeV": "69459454585.9528696164813133752537376497741365549428869929668766774630173527566343819508666088603138750880923282787505075",
+      "F19_geom_mean_residual": "0e-158",
+      "F19_conflict_ratio_MR_over_M4C": "27599.22195512628333677766738116805878912",
+      "MR_k14_rel_diff_vs_21809_Lambda14": "0.00144369855899040"
+    },
+    "pillar4_f38_port_cap_120dps": {
+      "w_d4": "0.750000000000000000000000000000",
+      "w_d6": "0.500000000000000000000000000000",
+      "w_d12_FCC": "0.250000000000000000000000000000",
+      "sum_w_sq_even_d4": "2.25000000000000000000000000000",
+      "sum_w_sq_uneven_1_1_half_half": "2.50000000000000000000000000000",
+      "cauchy_schwarz_4_sum_sq_minus_9": "1.00000000000000000000000000000"
+    },
+    "comparison_boundary_experimental": {
+      "note": "All external AME2020 nuclear binding energies and PDG 2024 M_Z are strictly isolated here.",
+      "AME2020_B_2H_MeV": "2.224566",
+      "AME2020_B_4He_MeV": "28.29566",
+      "F17_AME2020_B_4He_over_B_2H": "12.7196316045467",
+      "F17_obstruction_excess_over_pair_cap_6": "2.11993860075778",
+      "PDG_2024_M_Z_GeV": "91.1880"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads proton-pinned q_0 from merged #21857 and N70 Lambda_14 from merged #21809 without calling q_at.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

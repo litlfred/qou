@@ -134,16 +134,16 @@ def main():
     eps = hbar_q**2
     n = 9
 
-    bridge_num = float(ratio_sym.subs(u, float(u0)))
-    print(f"  Bridge at q₀: {bridge_num:.10f}")
+    bridge_num = mp.mpf(str(sp.N(ratio_sym.subs(u, sp.Float(str(u0), 50)), 40)))
+    print(f"  Bridge at q₀: {mp.nstr(bridge_num, 11)}")
     print(f"  Expected: 5.616... (= hab_A/hab_B)")
     print()
 
     # The FULL bridge including denom:
     # full_bridge = hab_A × denom / hab_B = bridge × denom
     full_bridge_sym = sp.together(hab_A * (4*u**21 + 4*u**19) / hab_B)
-    full_bridge_num = float(full_bridge_sym.subs(u, float(u0)))
-    print(f"  Full bridge (×denom) at q₀: {full_bridge_num:.10f}")
+    full_bridge_num = mp.mpf(str(sp.N(full_bridge_sym.subs(u, sp.Float(str(u0), 50)), 40)))
+    print(f"  Full bridge (×denom) at q₀: {mp.nstr(full_bridge_num, 12)}")
     print(f"  Expected: 127.73")
     print()
 
@@ -166,8 +166,8 @@ def main():
     # Denominator of [k]_q × u² = u⁴ - 1
     # This gets messy. Let's just evaluate numerically.
 
-    plancherel_num = float(plancherel_sym.subs(u, float(u0)))
-    print(f"  Plancherel n!/[n]_q! at q₀: {plancherel_num:.10f}")
+    plancherel_num = mp.mpf(str(sp.N(plancherel_sym.subs(u, sp.Float(str(u0), 50)), 40)))
+    print(f"  Plancherel n!/[n]_q! at q₀: {mp.nstr(plancherel_num, 11)}")
     print(f"  Expected: 0.6119...")
     print()
 
@@ -175,12 +175,12 @@ def main():
     # R(q) = full_bridge / Plancherel = Vol/ℏ² × S
     # ---------------------------------------------------------------
     R_num = full_bridge_num / plancherel_num
-    vol_over_hsq = float(vol / eps)
+    vol_over_hsq = vol / eps
     S_num = R_num / vol_over_hsq
 
-    print(f"  R = full_bridge / Plancherel = {R_num:.10f}")
-    print(f"  Vol/ℏ² = {vol_over_hsq:.10f}")
-    print(f"  S = R / (Vol/ℏ²) = {S_num:.15f}")
+    print(f"  R = full_bridge / Plancherel = {mp.nstr(R_num, 12)}")
+    print(f"  Vol/ℏ² = {mp.nstr(vol_over_hsq, 12)}")
+    print(f"  S = R / (Vol/ℏ²) = {mp.nstr(S_num, 16)}")
     print()
 
     # ---------------------------------------------------------------
@@ -192,10 +192,10 @@ def main():
     # So S = (algebraic) / Vol is inherently transcendental.
     # The coefficients 29/30 and 1/1260 encode Vol's value at q₀.
 
-    R_times_hsq = R_num * float(eps)
-    print(f"  R × ℏ² = {R_times_hsq:.15f}")
-    print(f"  Vol(4₁) = {float(vol):.15f}")
-    print(f"  R × ℏ² / Vol = S = {R_times_hsq / float(vol):.15f}")
+    R_times_hsq = R_num * eps
+    print(f"  R × ℏ² = {mp.nstr(R_times_hsq, 16)}")
+    print(f"  Vol(4₁) = {mp.nstr(vol, 16)}")
+    print(f"  R × ℏ² / Vol = S = {mp.nstr(R_times_hsq / vol, 16)}")
     print()
 
     # ---------------------------------------------------------------
@@ -235,10 +235,10 @@ def main():
     print(f"  deg(numer) = {sp.degree(R_hsq_numer, u)}")
     print(f"  deg(denom) = {sp.degree(R_hsq_denom, u)}")
 
-    R_hsq_at_q0 = float(R_hsq_sym.subs(u, float(u0)))
-    print(f"  R_alg × ℏ² at q₀ = {R_hsq_at_q0:.15f}")
-    print(f"  Vol(4₁) = {float(vol):.15f}")
-    print(f"  R_alg × ℏ² / Vol = S = {R_hsq_at_q0 / float(vol):.15f}")
+    R_hsq_at_q0 = mp.mpf(str(sp.N(R_hsq_sym.subs(u, sp.Float(str(u0), 50)), 40)))
+    print(f"  R_alg × ℏ² at q₀ = {mp.nstr(R_hsq_at_q0, 16)}")
+    print(f"  Vol(4₁) = {mp.nstr(vol, 16)}")
+    print(f"  R_alg × ℏ² / Vol = S = {mp.nstr(R_hsq_at_q0 / vol, 16)}")
     print()
 
     # ---------------------------------------------------------------
@@ -349,7 +349,7 @@ def main():
     )
 
     print(f"  Elapsed: {elapsed:.1f}s")
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save({'q0Anchor': 'proton', 'q0AnchorReason': 'evaluates Habiro algebraic R_alg * hbar_q^2 and Vol(4_1) contrast at canonical proton pin q_parameter.Q_MP'})}")
 
 
 if __name__ == "__main__":
