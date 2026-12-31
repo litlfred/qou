@@ -2,13 +2,13 @@
 # qou-p9vd
 $schema: bean/1.0.0
 title: 'SM gap (named choice N26): derive or justify "pure-braid constituent rule"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:52Z
-updated_at: 2026-12-22T16:47:03Z
+updated_at: 2026-12-31T23:37:34Z
 parent: qou-4iop
 ---
 
@@ -37,3 +37,9 @@ PR #16421 (thread 'N26, N18') already covers the narrowing of N26: closability f
 
 ## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** PR 16421 to merge; it still leaves words on one repeated object and the electron exception as choices.
+
+## 2026-12-31T23:37:34Z — claimed by the N-table worker (https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1), swarm item qou-sw31
+Re-scope on main: N26 is no longer "pure-braid constituent rule, adopted not derived". It is an uncounted identification, the particle-to-braid dictionary (owner ruling 2026-12-29). PR 16421 is merged. rem:constituent-rule-details: proved — two elementary strands are held by a force exactly when linked; three strands of one kind are held by the Borromean word whenever h⁴[3] ≠ 0. Chosen — "exactly one commutator" and zero linking. Flagged — a 12-crossing zero-linking word costs less than the Borromean word in colour 1 at q = 1.11, "the sum over all colours was not computed". Open — neutral mesons.
+Owner card tap 2026-12-31 (coordinator session, relayed; this session did not see the card): "A Proof first (Recommended)" — look for a proof that one word is cheaper in every colour; compute the full sum only if that fails; it would not derive the whole dictionary.
+Plan: (1) check both costs use one definition, framing and normalisation, and that the colour sum converges for q > 1; (2) colour-by-colour bound; (3) only if that fails, preregister and compute the all-colour sum with a proved tail bound. No other word is added after seeing a result.
+This bean stays open whatever the outcome (rule 13a): a negative or a comparison is an append.
