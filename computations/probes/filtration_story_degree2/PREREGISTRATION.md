@@ -32,3 +32,9 @@ Milnor 1954 (`μ̄(123)` is defined modulo the pairwise linking numbers); Polyak
 ring is spanned by products of chords); Magnus–Karrass–Solitar §5.7. Corpus: `gaussTriple`
 (`BraidLengthFiltrationComponentsAndBrunnianBirth`), `trace_h4_law_of_generators` (#17466),
 `ThreeStrandPureBraidMilnor` (`mag2`, Magnus degree-two coefficient).
+
+## Addendum 2026-12-31 (bean `qou-fst8`), committed before the run
+
+| # | Statement | Expected | Refuted by |
+|---|---|---|---|
+| D5 | For **every** word (pure or not) of length ≤ 6, with `π` its arrangement, the coefficient of `F₂(w)` at `x·π` (for each of the six `x`) is a polynomial of degree ≤ 2, depending only on `π` and `x`, in the three signed crossing counts `c_P`, the six oriented (over→under) signed counts and the Gauss count `m` | holds; this is the invariant the all-length induction needs | no such polynomial: then a further degree-2 counter is needed |
