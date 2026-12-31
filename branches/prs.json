@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:18:13Z",
- "generatedBy": "preview-index.yml run 53006812415",
+ "generatedAt": "2026-12-31T17:21:27Z",
+ "generatedBy": "preview-index.yml run 53007116157",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,52 @@
  },
  "prs": [
   {
+   "number": 22239,
+   "title": "Lean: a Hecke pair killing the q-antisymmetriser is a Temperley-Lieb pair",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "92c0dd7e786071bb09681c18a78d76ac608e86f9",
+   "branch": "claude/hecke-pair-tl-pair",
+   "updatedAt": "2026-12-31T17:20:37Z",
+   "createdAt": "2026-12-31T17:11:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 21765,
+   "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3bc2dc02063788bba82b8caf730f52619e69f79b",
+   "branch": "claude/vacuum-ring-carrier-bridges-recent-2026-12-30",
+   "updatedAt": "2026-12-31T17:19:27Z",
+   "createdAt": "2026-12-30T13:13:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
+   }
+  },
+  {
+   "number": 22240,
+   "title": "Citations: narrow three cited statements to what their sources prove (qou-au3c, qou-au4c)",
+   "stage": "draft",
+   "labels": [],
+   "head": "48cadaaf9c7601cd58100cdfa96c543ffb60b491",
+   "branch": "claude/citation-scope-au3c-au4c-2026-12-31",
+   "updatedAt": "2026-12-31T17:19:08Z",
+   "createdAt": "2026-12-31T17:19:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21745,
    "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
    "stage": "draft",
@@ -122,21 +168,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
-   }
-  },
-  {
-   "number": 22239,
-   "title": "Lean: a Hecke pair killing the q-antisymmetriser is a Temperley-Lieb pair",
-   "stage": "draft",
-   "labels": [],
-   "head": "92c0dd7e786071bb09681c18a78d76ac608e86f9",
-   "branch": "claude/hecke-pair-tl-pair",
-   "updatedAt": "2026-12-31T17:11:17Z",
-   "createdAt": "2026-12-31T17:11:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
   },
   {
@@ -225,20 +256,6 @@
    "thread": {}
   },
   {
-   "number": 22232,
-   "title": "chore(ratchet): drain pre-transcription baseline (-287 net) & lift HorizonCorpusArea to Stage T2 (qou-1bug)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "76c240e070a8d597aadcfc51b2235cf5d19fc6cc",
-   "branch": "antigravity/w4-stab-ratchets-1bug-rklc",
-   "updatedAt": "2026-12-31T16:20:07Z",
-   "createdAt": "2026-12-31T16:20:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22231,
    "title": "Close qou-9nf0 & qou-bf0z: bundle 4 propositions, formalise Habiro weighted ratio, align Markov trace ratio",
    "stage": "merge",
@@ -265,23 +282,6 @@
    "createdAt": "2026-12-31T16:04:23Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22221,
-   "title": "Filtration story: degree-2 symbol of every three-strand braid word, every length (Lean, qou-fst8)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f97562cc97cebc3baa19f7d5d7f64b8dfe6b5d49",
-   "branch": "claude/filtration-story-degree2-all-lengths-2026-12-31",
-   "updatedAt": "2026-12-31T16:01:06Z",
-   "createdAt": "2026-12-31T15:48:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   }
   },
   {
    "number": 22228,
@@ -325,23 +325,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 21765,
-   "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8cad7607f82de2a21c51c60efe0905a0a24e99c2",
-   "branch": "claude/vacuum-ring-carrier-bridges-recent-2026-12-30",
-   "updatedAt": "2026-12-31T15:42:15Z",
-   "createdAt": "2026-12-30T13:13:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
    }
   },
   {
