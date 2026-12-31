@@ -139,3 +139,7 @@ Order: Q10 compute fix, then 2, then 1.
 - Owner approved #22300 ("A Approve"). Main merged in; #22264's reworded conjecture copy retired as a second bin entry (fsh-guts 108920c80f). Owner-rulings row added. Hain locator: bean qou-h9l4.
 - Owner "A Rename, show me the text" for the K₀ lift and "rest masses": draft in progress.
 - When #22300 lands, the original conjecture is resolved by replacement. Remaining in this bean: Lean formalisation of the analytic part of the Heisenberg proposition (Riemann sums, Fubini, Yekutieli Stokes); qou-q4ol and qou-t6pk stay open.
+
+## 2027-01-01 ~00:45Z: #22300 MERGED
+- conj:topological-mass-dilogarithm is retired (both copies in fsh-guts). prop:dilogarithm-heisenberg-simplex-integral and rem:dilogarithm-heisenberg-q-version are on main.
+- Still open in this bean, so not closed: the Lean formalisation of the analytic part (Riemann sums → integral, Fubini, Yekutieli Stokes on the cut-off simplex, tangential limit); children qou-q4ol, qou-t6pk and qou-h9l4 (Hain locator). Whether to close or re-scope this bean is the owner's call.
