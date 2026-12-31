@@ -2,14 +2,14 @@
 # qou-nq18
 $schema: bean/1.0.0
 title: "N18, N20: Extensivity (N18): the cost is additive over independent parts"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - named-choices
     - decision-log
 created_at: 2026-12-11T16:30:00Z
-updated_at: 2026-12-31T15:37:58Z
+updated_at: 2026-12-31T15:49:31Z
 parent: qou-nt06
 ---
 
@@ -29,3 +29,8 @@ Re-measured on main 8238b4b1a4. The question of DR-1107 (derive, merge, retire o
 - "Drain the baseline from 19 to 12" is not a drain: scripts/named-choices-baseline.json lists active IDs (19), and the ratchet deliberately keeps the seven convention/identification IDs (N12, N26, N32, N37, N45, N72, N74) in it so they cannot be re-added silently; `--check` reports 12 counted, 19 IDs, baseline 19. Nothing to change without removing rows.
 - Not checked here: that the three Lean files compile on v4.35 in this container (no cache restored); the `sorry` counts are greps.
 **Missing before this can close:** the owner's decision recorded on DR-1107 ("stays a choice, narrowed"), since closing a decision-log question is a count-adjacent ruling. No new Lean is owed that I can see. Not closed by me.
+
+## 2026-12-31T15:49:31Z — closed (N-table worker, https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1)
+Owner card tap 2026-12-31 in the coordinator session (relayed; this session did not see the card), verbatim option: "1 Record and close (Recommended)". DR-1107 is recorded as decided, "both stay, narrowed", in PR 22223 (head 3477bcaedef87835c692a50ef679505496cd3321, draft at the time of writing, not merged), with the owner-rulings row.
+Evidence on main: QOU/PreTranscription/T2TraceEnergyRule.lean (9b001817c9), QOU/PreTranscription/T2SlotLevelExtensivity.lean (4732e28262), MathlibExt/HeckeLineDegree.lean (9828daa192).
+Not checked by me: that these three files compile on Lean v4.35; "0 sorry" is a grep of the sources.
