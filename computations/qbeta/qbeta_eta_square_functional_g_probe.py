@@ -218,10 +218,20 @@ def main() -> int:
             "two_rung_carrier_plus_G_eta_sq": bool(t1_pass),
         },
     }
-    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
-        "qbeta-eta-square-functional-g-probe", witness,
-        script_path=__file__, engine="sympy", start_time=t0,
-    ))
+    out = _save_silent_witness(
+        WitnessBuilder.wrap_legacy(
+            "qbeta-eta-square-functional-g-probe", witness,
+            script_path=__file__, engine="sympy", start_time=t0,
+        ),
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": Q_50_DIGIT_STR,
+            "q0AnchorReason": (
+                "orients dnet sign at canonical proton pin q_parameter.Q_MP "
+                "for ORD-17 E = G(eta^2) functional check"
+            ),
+        },
+    )
     print(f"\n  Witness: {out}  ({time.monotonic()-t0:.0f}s total)")
     return 0
 

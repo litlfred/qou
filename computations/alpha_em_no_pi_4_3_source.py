@@ -163,7 +163,10 @@ def main() -> None:
         "derivation of vacuum-polarization=[B^3]/[S^3] and of the '/3' (= trefoil "
         "T_{2,3} second index?), the deeper alpha_{basis-knot} frontier."
     )
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact symbolic Bring-curve genus-4 topological ratios and Casimir invariants; never reads q0",
+    })
     print("\nDone. Witness saved (alpha-em-no-pi-4-3-source).")
 
 

@@ -1,0 +1,203 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:31:47.858760+00:00",
+  "commitSha": "ed66b5e847f92ba2197836daa53e5b7ab902cc3b",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of Stelle partial-fraction, Lee-Wick zeros, entire unit & OS SOS"
+    },
+    {
+      "name": "pure_weyl_antigravity_crossover_zero_residual",
+      "computed": "0e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact 1 - (4/3) exp(-ln(4/3)) = 0 crossover at r_c (135-dps FLINT arb)"
+    },
+    {
+      "name": "entire_form_factor_invertibility_residual",
+      "computed": "0e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact exp(1)*exp(-1) - 1 = 0 zero-free entire unit check"
+    },
+    {
+      "name": "discrete_os_transfer_correlators_strictly_positive",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Osterwalder-Schrader reflection positivity C(0) > C(2) > C(4) > 0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "3.67692e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 22 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 70,
+  "computation": "qou-discrete-reflection-positivity-and-stelle-ghost",
+  "scriptFile": "qou_discrete_reflection_positivity_and_stelle_ghost_probe.py",
+  "scriptHash": "71bdcaddcb9c",
+  "scriptCommitSha": "ed66b5e847f92ba2197836daa53e5b7ab902cc3b",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_discrete_reflection_positivity_and_stelle_ghost_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_discrete_reflection_positivity_and_stelle_ghost_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUDiscreteReflectionPositivityAndStelleGhostRegulatorBridge.lean",
+    "pillar": "Track-2 Pillar 2B — Discrete QOU OS Reflection Positivity vs Continuum Weyl-C^2 Stelle Ghost",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 8,
+    "defects": {
+      "stelle_partial_fraction_exact": "0",
+      "pure_weyl_antigravity_crossover_at_3_4": "0",
+      "truncation_deg1_real_ghost_at_minus1": "0",
+      "truncation_deg2_real_axis_sos": "0",
+      "truncation_deg2_leewick_plus_i_zero": "0",
+      "truncation_deg2_leewick_minus_i_zero": "0",
+      "entire_form_factor_invertibility": "0",
+      "os_correlator_3mode_sos": "0"
+    }
+  },
+  "regulator_analysis": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "pillar1_stelle_ghost_obstruction": {
+      "alpha_Weyl_SM_from_22090": "-0.2901353965183752417794970986460348162475822050290135396518375241779497098646034816248",
+      "m2_Stelle_GeV": "3197038106541323872.640807021748162527607935336500414296615360576254849566650364680819",
+      "lam2_Stelle_cm": "6.172181057093365482561435997654721089394532117414909715079222611801481786523266729575e-33",
+      "pure_weyl_antigravity_crossover_rc_cm": "1.775625838052243361772973587072584219148431559306493950735484222131235146910923343529e-33",
+      "V_ratio_stelle_at_rc": "0e-135",
+      "V_ratio_stelle_at_half_rc_REPULSIVE": "-0.1547005383792515290182975610039149112952035025402537520372046529679553446058666913874",
+      "V_ratio_stelle_at_1_over_m2": "0.5094940784380769045393016397847188434055851586243095539895509310700513390068002621905",
+      "kallen_lehmann_residues": {
+        "massless_graviton_c0": "+1",
+        "stelle_spin2_ghost_c1": "-1",
+        "sum_c0_plus_c1": "0"
+      }
+    },
+    "pillar2_discrete_os_positivity_and_entire_regulator": {
+      "propagator_norm_at_p2_eq_m2Sq": {
+        "stelle_deg1_truncation": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "leewick_deg2_truncation": "0.4000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "entire_bgkm_exp_minus1": "0.3678794411714423215955237701614608674458111310317678345078368016974614957448998033571",
+        "entire_invertibility_residual": "0e-135"
+      },
+      "entire_newtonian_potential_always_attractive": {
+        "V_ratio_entire_at_half_rc": "0.08101390718304378681149672695545917952247971182337308408834564466866080866535715643446",
+        "V_ratio_entire_at_rc": "0.1611947506693935839020027822787283145798936642268445301907748872857076284418286857874",
+        "V_ratio_entire_at_1_over_m2": "0.5204998778130465376827466538919645287364515757579637000588057256471935217168535709148",
+        "V_entire_origin_over_GMm2": "-0.5641895835477562869480794515607725858440506293289988568440857217106424684414934144867"
+      },
+      "discrete_qou_os_transfer_correlators": {
+        "C_0_total_spectral_weight": "2.712572038321499550293037704622846060933274164407060488243782056410829315494377972800",
+        "C_2_even_time": "1.839155820795288568849715439574056560843323258799974606968908329978440629410530626574",
+        "C_4_even_time": "1.281831982392546326677946808779436824964915413880686951516251481427638468882804358708",
+        "all_strictly_positive": true,
+        "monotone_decay_C4_lt_C2_lt_C0": true
+      },
+      "A_d_star_brillouin_zone_uv_cap": {
+        "a0Sq_omegaSq_mid_zone": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "a0Sq_omegaSq_zone_edge": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "bounded_in_0_4": false
+      }
+    },
+    "pillar3_honest_regulator_classification": {
+      "FIXED_by_discrete_entire_regulator": [
+        "Eliminates artificial a_4-truncation Stelle spin-2 ghost pole at m_2 = 3.20e18 GeV (truncation artifact of exp(p^2/Lambda^2))",
+        "Eliminates pure-Weyl repulsive anti-gravity core at r < 1.78e-33 cm (replaced by everywhere-attractive finite BGKM potential)",
+        "Preserves Osterwalder-Schrader reflection positivity (C(2t) >= 0, all Kallen-Lehmann weights c_i >= 0)",
+        "Caps UV momentum integrals at finite Brillouin-zone cutoff 0 <= a_0^2 omega^2 <= 4"
+      ],
+      "NOT_FIXED_genuinely_open": {
+        "a0_cosmological_constant_at_M_Pl_decades": "120.5324904",
+        "a0_cosmological_constant_at_M_GUT_decades": "112.1903578",
+        "a2_higgs_hierarchy_at_M_Pl_decades": "32.57796624",
+        "a2_higgs_hierarchy_at_M_GUT_decades": "27.72815069",
+        "status": "OPEN (finite UV cutoff makes integrals finite, NOT small; #21878 CC & Higgs hierarchy remain open)"
+      }
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 22,
+    "max_abs_diff": "5.1977e-113",
+    "max_rel_diff": "3.67692e-131",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "f0_GUT": "1.80332e-130",
+      "alpha_Weyl": "5.63536e-132",
+      "m2_Stelle": "5.1977e-113",
+      "lam2_Stelle_cm": "0.0",
+      "r_c_antigrav_cm": "3.47306e-164",
+      "V_ratio_stelle_at_half_rc": "2.81768e-132",
+      "V_ratio_stelle_at_1": "1.12707e-131",
+      "g_norm_entire_at_m2": "0.0",
+      "V_ratio_entire_at_half_rc": "1.40884e-132",
+      "V_ratio_entire_at_rc": "2.81768e-132",
+      "V_ratio_entire_at_1": "0.0",
+      "V_entire_origin_over_GMm2": "0.0",
+      "os_C0": "4.50829e-131",
+      "os_C2": "6.76244e-131",
+      "os_C4": "4.50829e-131",
+      "bz_mid": "0.0",
+      "bz_edge": "0.0",
+      "cc_Pl_log10": "0.0",
+      "hier_Pl_log10": "0.0",
+      "cc_GUT_log10": "0.0",
+      "hier_GUT_log10": "0.0"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "Stelle 1977 PRD 16 953, Osterwalder & Schrader 1973 CMP 31 83, Tomboulis 1997 hep-th/9702146, Biswas-Gerwick-Koivisto-Mazumdar 2012 PRL 108 031101, Lee et al. Eot-Wash 2020 PRL 124 101101, Planck 2018 A&A 641 A6",
+    "rho_Lambda_obs_GeV4": "2.51e-47",
+    "EotWash_2020_Yukawa_range_cm": "5.2e-3",
+    "note": "External scales are strictly comparison-only; zero fitted parameters."
+  },
+  "honest_regulator_verdict": {
+    "ghost_obstruction_resolved": "Stelle's negative-residue (-1) spin-2 ghost at m_2 = 3.20e18 GeV (and its repulsive pure-Weyl core at r < 1.78e-33 cm) is an algebraic truncation artifact of finite-degree polynomial approximations (P_1(-1)=0, P_2(-1+/-i)=0) to an entire positive-definite cutoff exp(-p^2/Lambda^2). Discrete QOU positive self-adjoint transfer matrices preserve exact Osterwalder-Schrader reflection positivity (C(2t) >= 0, all Kallen-Lehmann weights c_i >= 0) and cap UV dispersion at 0 <= a_0^2 omega^2 <= 4 with zero ghost poles.",
+    "remaining_open_problems_honest": "Finite UV lattice regularization does NOT solve the a_0 cosmological constant (120.53 decades at M_Pl, 112.19 at M_GUT, #21878 OPEN) or the a_2 quadratic Higgs hierarchy (32.58 decades at M_Pl, 27.73 at M_GUT), both kept honestly open (fake_retirements = 0)."
+  }
+}

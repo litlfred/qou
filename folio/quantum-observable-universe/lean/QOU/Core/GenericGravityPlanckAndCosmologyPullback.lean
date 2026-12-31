@@ -971,4 +971,131 @@ theorem generic_gravity_cosmo_sm_specialization_int :
   have hg := generic_relativistic_gstar_specializations (R := ℤ)
   refine ⟨by omega, h5.1, h5.2.2.2.2.1, h5.2.2.2.2.2, hg.1, by norm_num⟩
 
+/-! ## Section 7: Unconditional Bundled Monograph Package (`thm:generic-gravity-planck-and-koszul-supertrace-pullback`) -/
+
+/-- **Unconditional Bundled Stage-`T2` Package for `thm:generic-gravity-planck-and-koszul-supertrace-pullback`:**
+Combines all six commutative-ring, additive-group, and strict-ordered-ring pillars:
+1. `d`-dimensional aether cell-entropy identities, Newton-Planck scaling, Einstein trace-reversal,
+   and the `d = 4` double dimensional lock;
+2. Strict dimensional suppression of aether cell entropy (`0 < S_{cell,d+1} < S_{cell,d}`);
+3. Coupled-strand baryon-to-Planck cleared hierarchy identity and dimensional-transmutation RG
+   hierarchy ratios + strict antitone stretching;
+4. Universal exterior-algebra Koszul supertrace vanishing below rank `N` (`Str(N, N) = (-1)^N N!`),
+   `(d + 1)`-dimensional shift-Laplacian electroweak vacuum shift `4 * lam * Δρ_EW = -|Q|²`, and
+   split cusp-neutrality colorless-Higgs non-cancellation;
+5. `d`-dimensional Friedmann deceleration/acceleration threshold, de Sitter horizon lock, and
+   varying-`q(a)` turnaround / atomic-clock amplification;
+6. Universal `N_dirac`-species reheating inequality, Harvey-Turner sphaleron window `1/4 < B/(B-L) < 4/11`,
+   and cleared leptogenesis-to-asymmetric-dark-matter lock. -/
+theorem generic_gravity_planck_and_koszul_supertrace_package :
+    (∀ {R : Type*} [CommRing R]
+      (q qi G_d M_Pl m α_G d_R trG R_curv T Λ κ G_uv R_uv g_uv T_uv : R) (d : ℕ),
+      q * qi = 1 →
+      G_d * M_Pl ^ (d - 2) = 1 →
+      α_G = G_d * m ^ (d - 2) →
+      2 * trG = (2 - d_R) * R_curv →
+      trG + d_R * Λ = κ * T →
+      2 * G_uv = 2 * R_uv - R_curv * g_uv →
+      G_uv + Λ * g_uv = κ * T_uv →
+      ((2 ≤ d → q ^ (d - 2) * aetherCellEntropyD q qi d = bulkGapQ q qi) ∧
+        (3 ≤ d → aetherCellEntropyD q qi d = qi ^ (d - 3) * hbarQ q qi ^ 2) ∧
+        (1 ≤ d → aetherCellEntropyD q qi (d + 1) = qi * aetherCellEntropyD q qi d) ∧
+        α_G * M_Pl ^ (d - 2) = m ^ (d - 2)) ∧
+      ((d_R - 2) * R_curv = 2 * d_R * Λ - 2 * κ * T ∧
+        2 * ((d_R - 2) * R_uv) = 2 * (κ * ((d_R - 2) * T_uv - T * g_uv) + 2 * Λ * g_uv)) ∧
+      ((((d : ℤ) - 4 = 0) ↔ d = 4) ∧ ((3 < d ∧ d + 1 ≤ 5) ↔ d = 4))) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (q qi : R) (d : ℕ),
+      1 < q → q * qi = 1 → 1 ≤ d →
+      (0 < aetherCellEntropyD q qi (d + 1) ∧
+        aetherCellEntropyD q qi (d + 1) < aetherCellEntropyD q qi d)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (p m_B m_e d_cov r_V r_W c_vol N_tet V_tet F_Bor α_G M_Pl
+        r1 N1 s1 r2 N2 s2 L1 L2 C_UV b1 b2 Lb1 Lb2 : R) (d : ℕ),
+      (1 - p) ^ 2 * (m_B + 2 * d_cov * r_V * r_W * m_e) =
+        c_vol * (N_tet * V_tet) * F_Bor * m_e →
+      α_G * M_Pl ^ (d - 2) = m_B ^ (d - 2) →
+      sixBetaZeroColor r1 N1 s1 * L1 = C_UV →
+      sixBetaZeroColor r2 N2 s2 * L2 = C_UV →
+      0 < C_UV → 0 < b2 → b2 < b1 →
+      b1 * Lb1 = C_UV → b2 * Lb2 = C_UV →
+      ((1 - p) ^ (2 * (d - 2)) * α_G * M_Pl ^ (d - 2) =
+        (c_vol * (N_tet * V_tet) * F_Bor * m_e -
+          (1 - p) ^ 2 * (2 * d_cov * r_V * r_W) * m_e) ^ (d - 2)) ∧
+      (sixBetaZeroColor r1 N1 s1 * L1 = sixBetaZeroColor r2 N2 s2 * L2) ∧
+      (0 < Lb1 ∧ Lb1 < Lb2)) ∧
+    (∀ {R B_bulk Z_0 : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      [AddCommGroup B_bulk] [AddCommGroup Z_0]
+      (ε₀ : B_bulk →+ Z_0) (σ : Z_0 →+ B_bulk) (ρ : B_bulk →+ R)
+      (q qi lam v_sq Δρ_EW κ : R) (b : B_bulk),
+      (∀ z, ε₀ (σ z) = z) →
+      1 < q → q * qi = 1 → 0 < lam → 0 < κ →
+      2 * lam * v_sq = bulkGapQ q qi →
+      Δρ_EW = -bulkGapQ q qi * v_sq + lam * v_sq ^ 2 →
+      ε₀ b = 0 → ρ b = Δρ_EW →
+      ((∀ (N m : ℕ), m < N → koszulSupertrace (R := R) N m = 0) ∧
+        (∀ (N : ℕ), koszulSupertrace (R := R) N N = (-1 : R) ^ N * (Nat.factorial N : R))) ∧
+      (4 * lam * Δρ_EW = -(bulkGapQ q qi) ^ 2 ∧
+        κ * ρ (b - σ (ε₀ b)) = κ * (ρ b - ρ (σ (ε₀ b))) ∧
+        Δρ_EW < 0 ∧ κ * ρ (b - σ (ε₀ b)) < 0)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (d Ω_m Ω_r Ω_Λ Ω_k q_dec w q_bar Λ_CC H_dS R_dS S_dS ℓ_Pl π_val
+        w_eff E_Λ E_α u_a alpha_dot_over_H : R),
+      Ω_m + Ω_r + Ω_Λ + Ω_k = 1 →
+      2 * q_dec = (d - 3) * Ω_m + (d - 2) * Ω_r - 2 * Ω_Λ →
+      2 * q_bar = (d - 3) + (d - 1) * w →
+      2 * Λ_CC = (d - 1) * (d - 2) * H_dS ^ 2 →
+      H_dS * R_dS = 1 →
+      S_dS * ℓ_Pl ^ 2 = π_val * R_dS ^ 2 →
+      1 < d → E_Λ ≠ 0 →
+      (d - 1) * (1 + w_eff) = -E_Λ * u_a →
+      alpha_dot_over_H = -E_α * u_a →
+      (2 * (1 + q_dec) = (d - 1) * Ω_m + d * Ω_r + 2 * Ω_k ∧
+        (q_bar < 0 ↔ (d - 1) * w < -(d - 3))) ∧
+      (2 * Λ_CC * R_dS ^ 2 = (d - 1) * (d - 2) ∧
+        (d = 4 → Λ_CC * R_dS ^ 2 = 3 ∧ S_dS * Λ_CC * ℓ_Pl ^ 2 = 3 * π_val)) ∧
+      ((w_eff = -1 ↔ u_a = 0) ∧
+        E_Λ * alpha_dot_over_H = (d - 1) * E_α * (1 + w_eff))) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (N_dirac T_nu T_gamma N_gen n_H B BL Ω_DM Ω_b m_p m_DM η_B η_BL η_DM : R),
+      1 ≤ N_dirac → 0 < T_nu → 0 < T_gamma →
+      (4 + 7 * N_dirac) * T_nu ^ 3 = 4 * T_gamma ^ 3 →
+      1 ≤ N_gen → 1 ≤ n_H → 0 < BL →
+      (22 * N_gen + 13 * n_H) * B = (8 * N_gen + 4 * n_H) * BL →
+      (22 * N_gen + 13 * n_H) * η_B = (8 * N_gen + 4 * n_H) * η_BL →
+      Ω_DM * m_p * η_B = Ω_b * m_DM * η_DM →
+      (T_nu < T_gamma ∧ BL < 4 * B ∧ 11 * B < 4 * BL ∧
+        (BL < 3 * B ↔ n_H < 2 * N_gen)) ∧
+      ((N_gen = 3 → n_H = 1 → 79 * B = 28 * BL) ∧
+        Ω_DM * m_p * (8 * N_gen + 4 * n_H) * η_BL =
+          Ω_b * m_DM * (22 * N_gen + 13 * n_H) * η_DM)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro R _ q qi G_d M_Pl m α_G d_R trG R_curv T Λ κ G_uv R_uv g_uv T_uv d hqi hgm hag htrG htrE hGuv hEuv
+    have hcell := generic_d_aether_cell_entropy_and_planck_scaling q qi G_d M_Pl m α_G d hqi hgm hag
+    have hein := generic_d_einstein_trace_reversal_and_vacuum_cc d_R trG R_curv T Λ κ G_uv R_uv g_uv T_uv htrG htrE hGuv hEuv
+    have hlock := spacetime_dimension_four_double_lock d
+    exact ⟨hcell, ⟨hein.1, hein.2.2.2⟩, ⟨hlock.1, hlock.2.1⟩⟩
+  · intro R _ _ _ q qi d hq hqi hd
+    exact aether_cell_entropy_strict_decreasing_in_dim q qi d hq hqi hd
+  · intro R _ _ _ p m_B m_e d_cov r_V r_W c_vol N_tet V_tet F_Bor α_G M_Pl r1 N1 s1 r2 N2 s2 L1 L2 C_UV b1 b2 Lb1 Lb2 d hb hp h1 h2 hC hb2 hblt hbL1 hbL2
+    exact ⟨generic_strand_baryon_to_planck_cleared_bridge p m_B m_e d_cov r_V r_W c_vol N_tet V_tet F_Bor α_G M_Pl d hb hp,
+      (generic_rg_hierarchy_exponent_ratios r1 N1 s1 r2 N2 s2 L1 L2 C_UV h1 h2).1,
+      rg_hierarchy_exponent_strict_antitone b1 b2 Lb1 Lb2 C_UV hC hb2 hblt hbL1 hbL2⟩
+  · intro R B_bulk Z_0 _ _ _ _ _ ε₀ σ ρ q qi lam v_sq Δρ_EW κ b hsplit hq hqi hlam hκ hvev hpot hcol hrho
+    have hstr := koszul_supertrace_vanishes_below_rank_and_top_value (R := R)
+    have h4 : 4 * lam * Δρ_EW = -(bulkGapQ q qi) ^ 2 := by
+      linear_combination 4 * lam * hpot + (2 * lam * v_sq - bulkGapQ q qi) * hvev
+    have hcusp := cusp_neutrality_vacuum_energy_and_colorless_higgs_obstruction ε₀ σ hsplit ρ κ b
+    have hneg := n73_ewsb_vacuum_energy_strict_neg_and_unsubtracted ε₀ σ hsplit ρ q qi lam v_sq Δρ_EW κ b hq hqi hlam hκ hvev hpot hcol hrho
+    exact ⟨hstr, ⟨h4, hcusp.2.2.1, hneg.1, hneg.2⟩⟩
+  · intro R _ _ _ d Ω_m Ω_r Ω_Λ Ω_k q_dec w q_bar Λ_CC H_dS R_dS S_dS ℓ_Pl π_val w_eff E_Λ E_α u_a adH hc hq hb hdS hHR hGH hd1 hE heos hclk
+    have hfr := generic_d_friedmann_deceleration_and_acceleration_threshold d Ω_m Ω_r Ω_Λ Ω_k q_dec w q_bar hc hq hb
+    have hds := generic_d_desitter_horizon_and_entropy_lock d Λ_CC H_dS R_dS S_dS ℓ_Pl π_val hdS hHR hGH
+    have hvq := generic_d_varying_q_turnaround_and_clock_nogo d w_eff E_Λ E_α u_a adH hd1 hE heos hclk
+    exact ⟨⟨hfr.1, hfr.2.2.1⟩, hds, hvq⟩
+  · intro R _ _ _ N_dirac T_nu T_gamma N_gen n_H B BL Ω_DM Ω_b m_p m_DM η_B η_BL η_DM hNd hTnu hTg hreh hNg hnH hBL hsph heta hadm
+    have hrw := generic_reheating_and_universal_sphaleron_window N_dirac T_nu T_gamma N_gen n_H B BL hNd hTnu hTg hreh hNg hnH hBL hsph
+    have hsp := generic_sphaleron_conversion_and_adm_lock N_gen n_H B BL Ω_DM Ω_b m_p m_DM η_B η_BL η_DM hsph heta hadm
+    exact ⟨hrw, ⟨hsp.1, hsp.2.2.2⟩⟩
+
 end QOU.Core.GenericGravityPlanckAndCosmologyPullback
