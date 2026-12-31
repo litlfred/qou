@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T21:18:13Z",
- "generatedBy": "preview-index.yml run 53039706428",
+ "generatedAt": "2026-12-31T21:58:09Z",
+ "generatedBy": "preview-index.yml run 53044663080",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -152,20 +152,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
-  },
-  {
-   "number": 22231,
-   "title": "Close qou-9nf0 & qou-bf0z: bundle 4 propositions, formalise Habiro weighted ratio, align Markov trace ratio",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a2e9e85d3c29f46fed8d53ad05580f37950b3f4a",
-   "branch": "antigravity/w5-stab-9nf0-bf0z",
-   "updatedAt": "2026-12-31T17:50:51Z",
-   "createdAt": "2026-12-31T16:09:38Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22249,
