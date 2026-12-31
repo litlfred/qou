@@ -120,5 +120,5 @@ stays cited with its exact reference and a named premise; the bean records it.
 `HeckeLowerCentralFiltration.lcs_map_le` (the `(n+1)`-st lower-central-series term maps into
 `1 + h^{n+1}A`, any group); `MathlibExt.FlipCommutator.exact_order_jones` (#20621: exact order
 `2(A−1)` of the quantum-trace deficit of the nested commutator); `HeckeFourStrandBrunnian`;
-`HeckeSecondOrderThreeStrands` (#22221: degree-2 symbol of every pure three-strand word);
+`HeckeSecondOrderThreeStrands` (#22221, approved, in the merge queue: degree-2 symbol of every pure three-strand word);
 `ThreeStrandPureBraidMilnor` (Artin representation, longitudes, `mag2`).
