@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T17:00:00Z
+updated_at: 2026-12-31T17:06:00Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -86,3 +86,5 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
   **Owner questions queued, NOT yet answered** (two cards were closed unanswered by worker restarts at ~16:06Z and ~16:15Z): Q1 approve #22221; Q2 record ν = Nelson's D (uncounted identification / counted / keep open) — `qou-0nqs`; Q3 Madelung remark's two chart paragraphs; Q4 editor's three citation narrowings (`qou-au3c`, `qou-au4c`); Q5 three "field" statements whose Lean is over a ring (`qou-qdwi`); Q6 Bring follow-up (k = 8 Lean vs Ω transcription); Q7 `qou-q64u` Milnor classes at ring level; Q8 crossed module for the tower-edge integral (`qou-8p6w`); Q9 N-table session's re-review of prop:mixed-cable-recoupling-defect; Q10 sign in `computations/_li_2_q_util.py` `compute_t2_t3_from_vols` (+Li₂^q in compute vs −Li₂^q(−·) in the paper). The editor's #21745 stays a draft: its permission layer refused the relayed approval and it asked the owner directly.
 
 - **2026-12-31 17:00Z heartbeat.** Merged since 16:33Z: #22219 (rulings rows for km42 / qou-8p6w), #22222 (qdwi triage). Still open and ready: #22221, #22223, #21765, #21758. Drafts: #21745, #22224, #22228, #22230. No new comment from Swarm-1 on #18883 after 8258610434. No child messages since 16:23Z. Owner questions Q1–Q10 still unanswered; children are on their defaults.
+
+- **2026-12-31 17:06Z TAKEOVER.** Owner, verbatim: "take over stalled agent:" (followed by Swarm-1's status paste). Measured: main still at Merge Train 11 (f5c90ea0fc0, 16:00Z); Merge Train 12's PRs #22221 #22223 #22229 #22231 #22232 #22233 #22234 all open, last touched 16:01Z–16:23Z; #22229 conflicts with main; also dirty: #21765, #21758. This session now holds the Swarm-1 manager's lane including the merge-manager lane (announced on #18883). Swarm-1's workers W1–W14 are not reachable from here; their PRs are treated as merge requests. **No merge grant recorded yet** (merge-manager-watcher operating rule 4): asked the owner at 17:06Z. Site publish run 52993403621 and lean-axiom-guard 52993409620 (errored in olean restore) not yet re-checked.
