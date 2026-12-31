@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T16:55:50Z",
- "generatedBy": "preview-index.yml run 53003520251",
+ "generatedAt": "2026-12-31T17:18:13Z",
+ "generatedBy": "preview-index.yml run 53006812415",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,45 @@
  },
  "prs": [
   {
-   "number": 22237,
-   "title": "Probes: two-colour engine and a bivariate recursion guess for nucleon lift word a (qou-mtrc)",
+   "number": 21745,
+   "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
    "stage": "draft",
    "labels": [],
-   "head": "37045aff0ac0bcf9eb441e77764c40d6e05f3c8c",
+   "head": "97ec76098e1a0ad2ffd7814e05afc652c3ad1c8c",
+   "branch": "claude/aether-sweep-five-folios-2026-12-30",
+   "updatedAt": "2026-12-31T17:16:28Z",
+   "createdAt": "2026-12-30T12:28:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
+   }
+  },
+  {
+   "number": 22239,
+   "title": "Lean: a Hecke pair killing the q-antisymmetriser is a Temperley-Lieb pair",
+   "stage": "draft",
+   "labels": [],
+   "head": "92c0dd7e786071bb09681c18a78d76ac608e86f9",
+   "branch": "claude/hecke-pair-tl-pair",
+   "updatedAt": "2026-12-31T17:11:17Z",
+   "createdAt": "2026-12-31T17:11:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22237,
+   "title": "Probes: two-colour engine and a bivariate recursion guess for nucleon lift word a (qou-mtrc)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "009a5d11560d4d38118a97747c847d34720f3377",
    "branch": "claude/mtrc-colour-tower-recurrence",
-   "updatedAt": "2026-12-31T16:52:03Z",
+   "updatedAt": "2026-12-31T17:03:01Z",
    "createdAt": "2026-12-31T16:32:37Z",
    "author": "litlfred",
    "thread": {
@@ -221,23 +253,6 @@
    "thread": {}
   },
   {
-   "number": 22223,
-   "title": "Decision log: DR-1107 decided \u2014 N18 and N20 stay, narrowed",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "af94437ad500b6e8a596b07f5fff702405bdbf2a",
-   "branch": "claude/dr-1107-n18-n20-decided-2026-12-31",
-   "updatedAt": "2026-12-31T16:06:08Z",
-   "createdAt": "2026-12-31T15:48:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
    "number": 22229,
    "title": "feat(lean,vol1): close qou-z3k1 LevelSufficiency vacuity and prove Vol 1 exact algebraic conjectures",
    "stage": "merge",
@@ -327,21 +342,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
-   }
-  },
-  {
-   "number": 21745,
-   "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
-   "stage": "draft",
-   "labels": [],
-   "head": "bd9e55ea8a3882bbe17902648b8e424af74ee9cd",
-   "branch": "claude/aether-sweep-five-folios-2026-12-30",
-   "updatedAt": "2026-12-31T15:41:29Z",
-   "createdAt": "2026-12-30T12:28:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
    }
   },
   {
