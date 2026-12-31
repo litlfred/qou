@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:50:56Z",
- "generatedBy": "preview-index.yml run 52888880930",
+ "generatedAt": "2026-12-31T02:58:05Z",
+ "generatedBy": "preview-index.yml run 52890074134",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22080,
+   "title": "feat(nuclear): F28 multi-isotope bag-free HFS (H, CREMA mu-p 2S, D) & F37 3D FCC O(k^4) quartic isotropy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ab74b65ca2c1a55adfd387608de5ae6f0d842c67",
+   "branch": "antigravity/w8-f28-multi-isotope-f37-fcc-k4-2026-12-30",
+   "updatedAt": "2026-12-31T02:57:36Z",
+   "createdAt": "2026-12-30T23:17:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22040,
    "title": "feat(generic-qou-wave3): pure Stage-T2 [CommRing R] generic A_d* isotropy, Hodge self-duality & fivefold d=4 spacetime lock",
@@ -1174,34 +1188,6 @@
    "branch": "antigravity/w12-f27-leptogenesis-f22-3loop-qcd-2026-12-30",
    "updatedAt": "2026-12-30T23:17:37Z",
    "createdAt": "2026-12-30T23:17:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22080,
-   "title": "feat(nuclear): F28 multi-isotope bag-free HFS (H, CREMA mu-p 2S, D) & F37 3D FCC O(k^4) quartic isotropy",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "564c7bf41b46f046bc26ecbdcca700d960928489",
-   "branch": "antigravity/w8-f28-multi-isotope-f37-fcc-k4-2026-12-30",
-   "updatedAt": "2026-12-30T23:17:13Z",
-   "createdAt": "2026-12-30T23:17:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22077,
-   "title": "feat(generic-genus-f36): pure Stage-T2 [CommRing R] F36 genus pullback, F3 ratio & fourfold Bring g=4 lock",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f6ae66427f1e320cd8fc6f4dacfb1cd685fe3757",
-   "branch": "antigravity/w10-generic-genus-f36-bring-2026-12-30",
-   "updatedAt": "2026-12-30T23:12:59Z",
-   "createdAt": "2026-12-30T23:12:58Z",
    "author": "litlfred",
    "thread": {}
   },
