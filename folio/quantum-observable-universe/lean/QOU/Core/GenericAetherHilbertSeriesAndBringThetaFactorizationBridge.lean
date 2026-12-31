@@ -599,4 +599,75 @@ theorem generic_hilbert_bring_theta_sm_specialization_int :
   · exact bring_curve_m3_unique_genus4_and_minimal_positive_genus.1.2.2.1
   · unfold bringH0; norm_num
 
+/-- **Bundled Package Theorem (Generic Aether Hilbert–Poincaré Inversion, Bring Complete-Intersection
+Genus Uniqueness, Loop-Koszul Jacobi Prefix Cancellation, & Level-5 Lattice-Theta Elimination):**
+Combines over any commutative ring `R`:
+1. Universal `(r_V, r_W)` exterior/symmetric Koszul Hilbert inversion, sector factorizations,
+   undeformed `q = 1` specialization, and `t = -1` evaluation (`generic_koszul_hilbert_inversion_and_q_invariance`);
+2. Three-strand Hecke polynomial expansion, Bring complete-intersection factorization, palindromic
+   symmetry under `t * ti = 1`, all-degree generating-series lock for `3 ≤ K`, universal `m`-equation
+   complete-intersection factorization and degree `m!`, and uniqueness of `m = 3` (`N = 5`) as the
+   sole genus-`4` and minimal positive-genus curve (`bring_hilbert_hecke_lepton_factorization`,
+   `bring_hilbert_all_degree_coefficients`, `generic_complete_intersection_hilbert_and_degree`,
+   `bring_curve_m3_unique_genus4_and_minimal_positive_genus`);
+3. All-`N` Gaussian `q`-binomial product expansion, `M = 1, 2, 3` loop super-Koszul Jacobi prefix
+   cancellation under `z * zi = 1`, and constant-zero vs constant-`2` second-difference dichotomy
+   between rational Hilbert polynomials and quadratic theta exponents
+   (`generic_qbinomial_fermionic_koszul_expansion`, `loop_super_koszul_jacobi_prefix_cancellation`,
+   `rational_hilbert_vs_quadratic_theta_boundary`);
+4. Level-`5` `A_4`/`A_4^*` cusp-component elimination and Bring Eisenstein cubic discriminant
+   factorization `-4 * 5^3 - 27 * (-10)^2 = -2 * 40^2` (`level5_a4star_theta_and_bring_cubic_algebra`). -/
+theorem generic_aether_hilbert_bring_genus_and_loop_koszul_package
+    {R : Type*} [CommRing R]
+    (r_V r_W M K m N : ℕ) (hK : 3 ≤ K)
+    (q qBar t ti p x u z zi k_step m_step thA4 thA4s eA eB : R)
+    (hti : t * ti = 1) (hz : z * zi = 1)
+    (hA4 : thA4 = eA + 25 * eB) (hA4s : thA4s = eA + 5 * eB) :
+    (extHilbertPoly (r_V + r_W) (-t) * symPrefixPoly (r_V + r_W) M t =
+        (1 - t ^ (M + 1)) ^ (r_V + r_W) ∧
+      extHilbertPoly (r_V + r_W) t * symPrefixPoly (r_V + r_W) M (-t) =
+        (1 - (-t) ^ (M + 1)) ^ (r_V + r_W) ∧
+      extHilbertPoly (r_V + r_W) t = extHilbertPoly r_V t * extHilbertPoly r_W t ∧
+      symPrefixPoly (r_V + r_W) M t = symPrefixPoly r_V M t * symPrefixPoly r_W M t ∧
+      qWeightedStrandChar r_V r_W 1 1 t = extHilbertPoly (r_V + r_W) t ∧
+      qWeightedStrandChar r_V r_W q qBar (-1) = (1 - q) ^ r_V * (1 - qBar) ^ r_W) ∧
+    ((heckeH3Poly t = 1 + 2 * t + 2 * t ^ 2 + t ^ 3 ∧
+      (1 - t) ^ 3 * heckeH3Poly t = (1 - t) * (1 - t ^ 2) * (1 - t ^ 3) ∧
+      heckeSmPoly 3 t = heckeH3Poly t ∧
+      t ^ 3 * heckeH3Poly ti = heckeH3Poly t ∧
+      heckeH3Poly (1 : R) = 6) ∧
+      ((1 - t) ^ 2 * (∑ k ∈ Finset.range (K + 1), (bringH0 k : R) * t ^ k) =
+        heckeH3Poly t - ((6 * K + 3 : ℕ) : R) * t ^ (K + 1) +
+          ((6 * K - 3 : ℕ) : R) * t ^ (K + 2)) ∧
+      ((1 - t) ^ m * heckeSmPoly m t = ∏ j ∈ Finset.range m, (1 - t ^ (j + 1)) ∧
+        heckeSmPoly m (1 : R) = (Nat.factorial m : R)) ∧
+      ((fourGenusCI 1 = 0 ∧ fourGenusCI 2 = 0 ∧ fourGenusCI 3 = 16 ∧
+        fourGenusCI 4 = 196 ∧ fourGenusCI 5 = 1924) ∧
+        (∀ n : ℕ, 4 ≤ n → 196 ≤ fourGenusCI n) ∧
+        (∀ n : ℕ, 1 ≤ n → (fourGenusCI n = 16 ↔ n = 3)) ∧
+        (∀ n : ℕ, 1 ≤ n → (0 < fourGenusCI n ↔ 3 ≤ n)))) ∧
+    ((∏ j ∈ Finset.range N, (1 + x * p ^ j) =
+        ∑ k ∈ Finset.range (N + 1), p ^ (k * (k - 1) / 2) * qBinom p N k * x ^ k) ∧
+      ((superKoszulLoop 1 u z zi = 1 + u * (z + zi) - u ^ 3 * (z + zi + u)) ∧
+        (∃ R2 : R, superKoszulLoop 2 u z zi =
+          1 + u * (z + zi) + u ^ 4 * (z ^ 2 + zi ^ 2) + u ^ 5 * R2) ∧
+        (∃ R3 : R, superKoszulLoop 3 u z zi =
+          1 + u * (z + zi) + u ^ 4 * (z ^ 2 + zi ^ 2) + u ^ 7 * R3)) ∧
+      (((6 * (k_step + 1) - 3) - (6 * k_step - 3) = 6) ∧
+        ((6 * (k_step + 2) - 3) - 2 * (6 * (k_step + 1) - 3) + (6 * k_step - 3) = 0) ∧
+        ((m_step + 1) ^ 2 - m_step ^ 2 = 2 * m_step + 1) ∧
+        ((m_step + 2) ^ 2 - 2 * (m_step + 1) ^ 2 + m_step ^ 2 = 2))) ∧
+    (thA4 - thA4s = 20 * eB ∧
+      5 * thA4s - thA4 = 4 * eA ∧
+      (-4 : R) * 5 ^ 3 - 27 * (-10 : R) ^ 2 = -2 * 40 ^ 2) :=
+  ⟨generic_koszul_hilbert_inversion_and_q_invariance r_V r_W M q qBar t,
+   ⟨bring_hilbert_hecke_lepton_factorization t ti hti,
+    bring_hilbert_all_degree_coefficients K hK t,
+    generic_complete_intersection_hilbert_and_degree m t,
+    bring_curve_m3_unique_genus4_and_minimal_positive_genus⟩,
+   ⟨generic_qbinomial_fermionic_koszul_expansion N p x,
+    loop_super_koszul_jacobi_prefix_cancellation u z zi hz,
+    rational_hilbert_vs_quadratic_theta_boundary k_step m_step⟩,
+   level5_a4star_theta_and_bring_cubic_algebra thA4 thA4s eA eB hA4 hA4s⟩
+
 end QOU.Core.GenericAetherHilbertSeriesAndBringThetaFactorizationBridge
