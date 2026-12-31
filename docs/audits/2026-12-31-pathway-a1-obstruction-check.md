@@ -131,3 +131,16 @@ No literature search was run: this is a check of the repository's own record. Th
 involved (the Cottingham formula, the Walker–Loud subtraction, the Foldy–Darwin term, the dipole form
 factor) are imported; the A1 rows are candidates for the status word External formula on that ground too,
 which this check did not examine.
+
+## 8. Owner answer, 2026-12-31
+
+On this check the owner tapped, verbatim: *"A Selected, with a way back (Recommended)"*. Applied in the same
+pull request: the two section-3 Pathway A1 rows (the split and the free-neutron decay energy), their two
+Key-results lines and section 5.1 row 4 read Selected; the witness field `selection_status` is corrected at
+its producer and the witness re-run (values unchanged); no number moved. The way back is tracked as
+`qou-ef87`: derive the anchor `q * Λ_D = m_p`, and prove or drop the double-counting claim against A3; the
+label is reopened only if both are proved without the measured split.
+
+Not changed: rows that take Pathway A1 as an input (the unified free-neutron lifetime, the primordial helium
+fraction, the reactor threshold). Under the rule "one selected ingredient makes the estimate selected" they
+would follow; that is left for the owner.
