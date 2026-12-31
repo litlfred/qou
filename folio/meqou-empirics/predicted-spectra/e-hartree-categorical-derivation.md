@@ -80,7 +80,7 @@ A genuinely categorical derivation of the $\alpha_{EM}^{2}$ scaling requires thr
 - No $\pi$, transcendentals, or PSLQ-fitted constants are introduced. The coefficient $c_2$ is conjecturally in $R = \mathbb{Z}[q^{\pm 1/2}, (q-q^{-1})^{-1}]$.
 - The existing usage of $E_{\mathrm{Hartree}} = m_e c^{2}\,\alpha_{EM}^{2}$ as a numerical scale is not overridden.
 
-**Honest reporting**
+**Open gaps and status**
 
 Three derivation mechanisms are recorded above. Each has an explicit identified gap. The operator-parity sharpening of Mechanism C and the virial-scaling Mechanism D are the two surviving lines of attack.
 

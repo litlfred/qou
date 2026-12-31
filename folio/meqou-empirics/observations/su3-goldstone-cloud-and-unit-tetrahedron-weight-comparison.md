@@ -2,7 +2,7 @@ Evaluating [the $\mathrm{SU}(6) \times \mathrm{SU}(3)$ Goldstone cloud and unit-
 
 1. *Static $(\Delta - N)$--Gell-Mann--Okubo tension versus recoil-split $8 \leftrightarrow 10$ breaking.* On the bare hyperfine baseline, $\Delta - N \approx 279.246\;\mathrm{MeV}$ sits $13.835\;\mathrm{MeV}$ below the measured $293.081\;\mathrm{MeV}$, while $D_{\mathrm{GMO}}^{\mathrm{bare}} \approx +10.135\;\mathrm{MeV}$ has the opposite sign from the measured $-25.795\;\mathrm{MeV}$ [@okubo1962; @de-rujula-georgi-glashow1975]. By Item 1, any static $56$-plet $(\pi, K, \eta)$ :refterm[meson]{#meqou-standard-model:categorical-meson} cloud with $0 \le e_\eta \le e_K$ that flips $D_{\mathrm{GMO}} < 0$ must add more than $6 D_{\mathrm{GMO}}^{\mathrm{bare}} \approx 60.811\;\mathrm{MeV}$ to $\Delta - N$ ($4.40\times$ the available $13.835\;\mathrm{MeV}$ headroom, and $215.584\;\mathrm{MeV}$ or $15.58\times$ headroom to reach $-25.795\;\mathrm{MeV}$):
 
-| Baryon cloud arm | $\Delta - N$ ($\mathrm{MeV}$) | $D_{\mathrm{GMO}}$ ($\mathrm{MeV}$) | $C_{\mathrm{dec},1} = C_{\mathrm{dec},2}$ ($\mathrm{MeV}$) | $D_{\mathrm{DGG}}$ ($\mathrm{MeV}$) | Mean error across $7$ baryons |
+| Baryon cloud prescription | $\Delta - N$ ($\mathrm{MeV}$) | $D_{\mathrm{GMO}}$ ($\mathrm{MeV}$) | $C_{\mathrm{dec},1} = C_{\mathrm{dec},2}$ ($\mathrm{MeV}$) | $D_{\mathrm{DGG}}$ ($\mathrm{MeV}$) | Mean error across $7$ baryons |
 |:---|---:|---:|---:|---:|---:|
 | Bare hyperfine (zero cloud) | $279.246$ ($-4.72\%$) | $+10.135$ | $+5.068$ | $0$ | $0.838\%$ |
 | Static rational tripole ($\Lambda = M_N / 3$) | $293.993$ ($+0.31\%$) | $+9.094$ | $+4.547$ | $0$ | $0.478\%$ |

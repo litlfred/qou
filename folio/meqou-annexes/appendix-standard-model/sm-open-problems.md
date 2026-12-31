@@ -1,4 +1,4 @@
-The following ledger consolidates the epistemic status of every structural ingredient this appendix uses; the per-parameter status of the 26 Standard-Model parameters is tabulated in the parameter sections above and is not repeated here. Items marked *open* name the missing object precisely; none of them is discharged elsewhere in this paper.
+The following register consolidates the epistemic status of every structural ingredient this appendix uses; the per-parameter status of the 26 Standard-Model parameters is tabulated in the parameter sections above and is not repeated here. Items marked *open* name the missing object precisely; none of them is discharged elsewhere in this paper.
 
 | Ingredient | Status | Where |
 |---|---|---|

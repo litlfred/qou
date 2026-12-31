@@ -1,12 +1,12 @@
 **Archimedean specialisation.** A first pass at a surreal lift of QOU would catalogue the
 general-purpose obstructions — Lebesgue measure, Hilbert-space
 completion, hyperbolic geometry — that surreal numbers
-lack \cite{alling1987}. An audit of the QOU
+lack \cite{alling1987}. An examination of the QOU
 content, however, finds that most of these obstructions are
 *not triggered* by the main paper. The list below separates the
 obstructions that genuinely bite from those that are only apparent.
 
-**0. An audit, not an axiomatisation**
+**0. A survey of obstructions, not an axiomatisation**
 
 The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is not available from the literature. Costin, Ehrlich, and Friedman \cite{costin-ehrlich-friedman2015} prove a two-sided result on integration over the surreals:
 
@@ -26,7 +26,7 @@ The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is n
   $C(\mathbf{No})$ contains functions whose "support" violates
   well-ordering.
 
-No measure on all of $C(\mathbf{No})$ is postulated; none is known to exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \emptystrand$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.
+No measure on all of $C(\mathbf{No})$ is postulated; none is known to exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \emptystrand$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is examined to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The examination follows.
 
 **1. Lebesgue measure: one genuine use, no others**
 
@@ -110,7 +110,7 @@ Three narrow obstructions do bite:
 **4. Things that look like obstructions but are not**
 
 For bookkeeping, the following were considered and ruled out as
-obstructions after audit:
+obstructions upon examination:
 
 - **Haar on $\mathrm{SU}_q(2)$** — not used computationally;
   the paper uses the Hopf-algebra counit and Hoefsmit

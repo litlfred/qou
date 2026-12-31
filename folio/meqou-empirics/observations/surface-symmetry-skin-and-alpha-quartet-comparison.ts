@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:surface-symmetry-skin-and-alpha-quartet-comparison",
   title:
-    "Empirical comparison: seven-arm zero-fit ablation across $2{,}548$ bindings, $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and $37$ $T = 1/2$ mirror doublets",
+    "Empirical comparison: seven-variant parameter-free ablation across $2{,}548$ bindings, $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and $37$ $T = 1/2$ mirror doublets",
   interprets: "meqou-standard-model:thm:surface-symmetry-skin-and-alpha-quartet",
   uses: [
     "meqou-standard-model:thm:surface-symmetry-skin-and-alpha-quartet",
