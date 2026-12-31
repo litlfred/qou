@@ -18034,6 +18034,7 @@ import QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge
 import QOU.BraidsAndKnots.CupKoszul
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
+import QOU.StandardModel.JwstLrdPeakShapeCausalLagAndMBHScalingBridge
 
 import QOU.StandardModel.CMBSpectralDistortionsAndTSZNullCrossingBridge
 import QOU.StandardModel.JwstNeutralHydrogenCocoonShapeBridge
