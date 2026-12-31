@@ -13,7 +13,7 @@ tags:
     - annexes
     - non-standard-model
 created_at: 2026-12-31T22:39:22Z
-updated_at: 2026-12-31T22:46:07Z
+updated_at: 2026-12-31T22:46:43Z
 parent: qou-stm0
 related: [qou-sm5m, qou-v5c1, qou-pt00, qou-dq3c]
 ---
@@ -60,7 +60,7 @@ Every block pulled up into Volumes 0–1 under Tranches A2–A5 uses these canon
 | Hypercharge (`Y`, `Y_0`) | **Levi grading** | Unique trace-zero, cubic-vanishing weight on `R^(p+r) = R^p + R^r` |
 | Colour (3) + weak (2) strands | **Split strand bundle `(p, r)`** | `p` unordered (exterior) strands + `r` order-sensitive (flag/doublet) strands |
 | One generation / 16 Weyl states / `nu_R` | **Even exterior module `Lambda^even R^(2k+1)`** (and **trivial singlet `Lambda^0`**) | `Z_2`-graded exterior algebra of an odd-rank free `R`-module (`rank = 2^(2k)`) |
-| Fermi pair / Fermi channel | **Alternating (sign) channel** of `H_n(q)` | Hecke sign representation `T_i |-> -q^-1` (`Lambda^2 V`) |
+| Fermi pair / Fermi channel | **Exclusion channel** (paired with **symmetric channel**) of `H_n(q)` | Hecke sign representation `T_i |-> -q^-1` (`Lambda^2 V`) |
 | Weinberg angle (`sin^2 theta_W = 3/8`) | **Split trace-norm ratio** | Scale-free ratio `tr(T^2)/tr(Q^2)` of a `(p, r)` Levi split on `Lambda^even R^(p+r)` |
 | Weak triplet | **Trace-zero `sl_2` (adjoint) block** | `End_0(R^2)` over the quadratic extension `R[q]` |
 | CKM / PMNS mixing matrix | **Cleared skew-Cayley unitary** | Division-free Cayley transform `(I - A)(I + A)^-1` over `[CommRing R]` |
@@ -69,3 +69,4 @@ Every block pulled up into Volumes 0–1 under Tranches A2–A5 uses these canon
 
 ### Naming Principle (owner directive `2026-12-31T22:46:07Z`)
 Prefer crisp, mathematically standard AND physically suggestive terms in Volumes 0–1 (e.g. **writhe character**, **Levi grading**, **chiral** / **symmetric** / **antisymmetric**, **flat**, **spectral quartic**, **Bring orientation twist**, **Witt glue**, **skew-Cayley unitary**, **adjoint triplet**, **neutral singlet**) — zero Standard Model species names, maximum physical/geometric intuition.
+- `2026-12-31T22:46:43Z` (owner refinement): use **exclusion channel** (paired with **symmetric channel**) for the `T_i |-> -q^-1` channel (explicitly **not** `wedge channel`).
