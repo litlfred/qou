@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:55:21Z",
- "generatedBy": "preview-index.yml run 52897185457",
+ "generatedAt": "2026-12-31T03:58:15Z",
+ "generatedBy": "preview-index.yml run 52897480272",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -249,62 +249,6 @@
    "branch": "antigravity/w13-general-tower-pillar-t26-2026-12-30",
    "updatedAt": "2026-12-31T00:18:10Z",
    "createdAt": "2026-12-31T00:18:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22157,
-   "title": "feat(standard_model): General Tower Pillar T24 \u2014 Chiral Symmetry Breaking (SU/Sp/SO Goldstones), WZW N_c\u00b2 Lock, & N_f=1 \u0394N_eff=0 Protection",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "770d576bea588fbc8a8e6979c7996d29e65b40fa",
-   "branch": "antigravity/w8-general-tower-t24-chiral-goldstone-wzw-2026-12-30",
-   "updatedAt": "2026-12-31T00:17:03Z",
-   "createdAt": "2026-12-31T00:17:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22156,
-   "title": "General Tower Pillar T21: Holographic Entanglement Area Law (L^{d-1} vs L^d) & Conformal RG Monotonicity (c/F/a-Theorem Across D = 2, 3, 4, 6)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d82405d290849095945e515209c61b67525b86cd",
-   "branch": "antigravity/w5-general-tower-entanglement-a-theorem-t21-2026-12-31",
-   "updatedAt": "2026-12-31T00:16:52Z",
-   "createdAt": "2026-12-31T00:16:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22155,
-   "title": "feat(nuclear): General Tower Pillar T20 d=1..6 nuclear liquid-drop fissility & beta-stability valley",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "36ee85e53d324387c17912cf1308ae5d30721f12",
-   "branch": "antigravity/w9-t20-general-tower-nuclear-ldm-2026-12-30",
-   "updatedAt": "2026-12-31T00:15:27Z",
-   "createdAt": "2026-12-31T00:15:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22154,
-   "title": "General Tower Pillar T22: Superfluid BEC Critical Dimension (T_c > 0 <-> d >= 3), Bogoliubov Sound & Codimension-2 Quantized Vortex Filaments (d=1..6)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e3304d9950103fd525eb6ed1bedc523e6f54b959",
-   "branch": "antigravity/w11-general-tower-t22-superfluid-bec-vortex-2026-12-30",
-   "updatedAt": "2026-12-31T00:15:26Z",
-   "createdAt": "2026-12-31T00:15:25Z",
    "author": "litlfred",
    "thread": {}
   },
