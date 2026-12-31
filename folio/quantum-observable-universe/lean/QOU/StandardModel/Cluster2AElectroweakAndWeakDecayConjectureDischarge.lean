@@ -567,4 +567,26 @@ noncomputable def innerGammaWBoxClass_of_class2_class9_and_two_leaves
 
 end Class8InnerGammaWBox
 
+/-! ## Section 9: Class 7 Algebraic Pointwise Uniqueness on Open Spectrum `(1, E_m)` -/
+
+section Class7OuterDressingUniqueness
+
+/-- **Pointwise uniqueness on the open beta spectrum `(1, E_m)` over any ordered commutative ring:**
+any two outer radiative dressings `d₁, d₂ : R → R` that satisfy the universal Sirlin scaling law
+`dᵢ E = alphaᵢ * twoPiInv * sirlinFactor Mᵢ Emᵢ E` on `(1, Emᵢ)` for equal parameters
+`(alpha₁, M₁, Em₁) = (alpha₂, M₂, Em₂)` coincide identically on `(1, Em₁)`. -/
+theorem outerRadiativeDressing_unique_on_open_spectrum
+    {R : Type*} [CommRing R] [LinearOrder R]
+    (twoPiInv : R) (sirlinFactor : R → R → R → R)
+    (alpha₁ M₁ Em₁ alpha₂ M₂ Em₂ : R) (d₁ d₂ : R → R)
+    (hd₁ : ∀ E, 1 < E → E < Em₁ → d₁ E = alpha₁ * twoPiInv * sirlinFactor M₁ Em₁ E)
+    (hd₂ : ∀ E, 1 < E → E < Em₂ → d₂ E = alpha₂ * twoPiInv * sirlinFactor M₂ Em₂ E)
+    (hα : alpha₁ = alpha₂) (hM : M₁ = M₂) (hEm : Em₁ = Em₂)
+    (E : R) (hE1 : 1 < E) (hE2 : E < Em₁) :
+    d₁ E = d₂ E := by
+  have hE2' : E < Em₂ := by rwa [← hEm]
+  rw [hd₁ E hE1 hE2, hd₂ E hE1 hE2', hα, hM, hEm]
+
+end Class7OuterDressingUniqueness
+
 end QOU.StandardModel.Cluster2AElectroweakAndWeakDecayConjectureDischarge

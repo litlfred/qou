@@ -57,14 +57,4 @@ noncomputable def outerRadiativeDressingClass_of_physicalLeaf (alpha M Em : ℝ)
   alpha_pos := leaf.alpha_pos
   endpoint_gt_one := leaf.endpoint_gt_one
 
-/-- Pointwise uniqueness on the open beta spectrum `(1, E_m)`: any two realizations of
-`OuterRadiativeDressingClass` with the same `(alpha, M, Em)` have identical dressings on `(1, E_m)`. -/
-theorem outerRadiativeDressing_unique_on_open_spectrum
-    (c₁ c₂ : OuterRadiativeDressingClass)
-    (hα : c₁.alpha = c₂.alpha) (hM : c₁.M = c₂.M) (hEm : c₁.Em = c₂.Em)
-    (E : ℝ) (hE1 : 1 < E) (hE2 : E < c₁.Em) :
-    c₁.dressing E = c₂.dressing E := by
-  have hE2' : E < c₂.Em := by rwa [← hEm]
-  rw [c₁.dressing_eq E hE1 hE2, c₂.dressing_eq E hE1 hE2', hα, hM, hEm]
-
 end QOU.Transcendental.StandardModel.Cluster2AOuterRadiativeDressingDischarge
