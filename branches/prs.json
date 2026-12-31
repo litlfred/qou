@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:44:36Z",
- "generatedBy": "preview-index.yml run 52880642876",
+ "generatedAt": "2026-12-31T01:47:42Z",
+ "generatedBy": "preview-index.yml run 52880966853",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21985,
+   "title": "CMB spectral distortions (mu & y), 217.5 GHz tSZ null crossing, and SU(7)_dark / Silk-damping audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9ee68520e4e4bb9363f121e74aabfacc8cd670b9",
+   "branch": "antigravity/w12-cmb-spectral-distortions-tsz-null-2026-12-30",
+   "updatedAt": "2026-12-31T01:45:34Z",
+   "createdAt": "2026-12-30T19:49:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21927,
    "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
@@ -2017,76 +2031,6 @@
    "branch": "antigravity/w7-vol14-wave8-uncond-cl-bbn-gmr-dis-k3-dd-casimir-2026-12-30",
    "updatedAt": "2026-12-30T19:54:23Z",
    "createdAt": "2026-12-30T19:54:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21991,
-   "title": "feat(nuclear): Solar pp-CNO luminosity sum rule, SNO NC triangle & Gamow q_0-thermostat bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e4a6c444ca4dad9cd048e83a4da5e36127d92f43",
-   "branch": "antigravity/w8-solar-luminosity-cno-sno-nc-2026-12-30",
-   "updatedAt": "2026-12-30T19:54:21Z",
-   "createdAt": "2026-12-30T19:54:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21989,
-   "title": "feat(monopole): Stage-T2 Aharonov-Bohm flux (h/e vs h/2e), Dirac-Schwinger (4\u03b1\u03b1_g=n\u00b2), Witten \u03b8=0 & GUT monopole bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "54fba1b923e7ddb8072149fe91e7de66a8e82560",
-   "branch": "antigravity/w14e-aharonov-bohm-dirac-monopole-2026-12-30",
-   "updatedAt": "2026-12-30T19:51:45Z",
-   "createdAt": "2026-12-30T19:51:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21986,
-   "title": "feat(bsgamma,kaon,lean): radiative B -> X_s gamma (C_7^{eff} & M_{H^+} floor) & finite 1-loop ChPT K_S -> gamma gamma closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7650c0cb1184b080dfe9885ccd020f1c2e23a735",
-   "branch": "antigravity/w5-bsgamma-ksgg-2026-12-30",
-   "updatedAt": "2026-12-30T19:50:09Z",
-   "createdAt": "2026-12-30T19:50:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21985,
-   "title": "CMB spectral distortions (mu & y), 217.5 GHz tSZ null crossing, and SU(7)_dark / Silk-damping audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "94c44f40d86203c2ab3ca486cf86626c903f0824",
-   "branch": "antigravity/w12-cmb-spectral-distortions-tsz-null-2026-12-30",
-   "updatedAt": "2026-12-30T19:49:40Z",
-   "createdAt": "2026-12-30T19:49:39Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21983,
-   "title": "Giant quadrupole resonance (GQR, m*/m), quadrupole EWSR, & pygmy dipole resonance (PDR) bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b33fd29a6b3f61795d78c9934191368b2112daf8",
-   "branch": "antigravity/w9-gqr-effmass-pdr-2026-12-30",
-   "updatedAt": "2026-12-30T19:48:52Z",
-   "createdAt": "2026-12-30T19:48:51Z",
    "author": "litlfred",
    "thread": {}
   },
