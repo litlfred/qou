@@ -34,6 +34,7 @@
     "spectral-action",
     "nuclear-pullback"
   ],
+  "leanRef": "qou:QOU.StandardModel.QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge.qou_spectral_action_master_capstone",
   "text": "generic-qou-completeness-theorem.md",
   "provenance": "authored"
 }

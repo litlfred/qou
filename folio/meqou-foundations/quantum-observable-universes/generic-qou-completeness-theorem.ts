@@ -4,6 +4,10 @@ export default theorem({
   label: "thm:generic-qou-completeness",
   title: "Generic-QOU structural completeness and operator exhaustion",
   proofs: ["prf:generic-qou-completeness"],
+  lean: {
+    ref: "qou:QOU.StandardModel.QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge.qou_spectral_action_master_capstone",
+    validation: "leanok",
+  },
   uses: [
     "def:quantum-observable-universe",
     "sec:vacuum-forces",
