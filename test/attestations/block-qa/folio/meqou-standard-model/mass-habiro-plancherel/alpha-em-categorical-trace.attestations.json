@@ -653,6 +653,20 @@
         "severity": "minor",
         "evidence": "Intensifier cluster in a five-sentence block: 'relies exclusively on the robust, pre-archimedean evaluation'; 'lack theoretical backing'; 'They exist purely as historical diagnostic markers and are completely replaced by the exact Hopf 2-strand operation model.' Three unquantified maximum-strength markers ('robust', 'purely', 'completely') in the space of two sentences.",
         "notes": "fix applied (two edits): 'relies exclusively on the robust, pre-archimedean evaluation' -> 'relies exclusively on the pre-archimedean evaluation'; 'They exist purely as historical diagnostic markers and are completely replaced by the exact Hopf 2-strand operation model.' -> 'They exist only as historical diagnostic markers and are replaced by the exact Hopf 2-strand operation model.' 'exclusively' and 'exact' were KEPT: the first carries the deprecation's content (no other form is used), the second is the exact-vs-PSLQ-fit contrast the block exists to make."
+      },
+      {
+        "field_hash": {
+          "md": "76bd4cfd914b",
+          "ts": "16ecd6ed9b6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten to state the bare pre-archimedean trace ratio and the Quillen holomorphic-anomaly classification; 'robust', 'purely', and 'completely replaced' removed."
       }
     ],
     "trap-nonspeakable": [
@@ -672,6 +686,20 @@
         "severity": "minor",
         "evidence": "'These residual artifacts fail exact representation limits and smooth $q$ continuity.' - the verb 'fail' takes two heterogeneous objects ('representation limits', 'continuity') with no preposition, so the sentence does not parse aloud and its intended claim is ambiguous (fail to admit an exact representation? fail a limit test? fail to be smooth in $q$?).",
         "notes": "NOT fixed - the repair requires guessing the intended claim, which is a meaning change. proposed (author to confirm): 'These residual artifacts admit no exact representation and are not smooth in $q$.' Also recorded as a suspected prose-sweep garble in the batch anomaly list."
+      },
+      {
+        "field_hash": {
+          "md": "76bd4cfd914b",
+          "ts": "16ecd6ed9b6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: garbled sentence ('These residual artifacts fail exact representation limits and smooth q continuity.') removed."
       }
     ]
   }

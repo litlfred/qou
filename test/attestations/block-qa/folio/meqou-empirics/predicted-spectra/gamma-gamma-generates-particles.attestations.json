@@ -996,6 +996,23 @@
         "severity": "major",
         "evidence": "The block closed on 'Pair production ($\\gamma\\gamma$) is the categorical mechanism by which light assembles matter.' - a quotable-sounding final line ('light assembles matter') appended after the mathematical conclusion was already stated, in a proposition block whose statement should carry only its claim.",
         "notes": "FIX APPLIED (two sentences, pure prose, no math, no meaning change - both restate the block's own italic statement, which already says 'The photon and the elementary crossings generate the whole particle catalogue through pair production'). BEFORE: 'The span of the two-photon products is all of $H_3(q)$. The photon and the elementary crossings generate the full operator catalogue. Pair production ($\\gamma\\gamma$) is the categorical mechanism by which light assembles matter.' AFTER: 'The span of the two-photon products is all of $H_3(q)$.' The block now ends on its actual mathematical conclusion. Math delimiters re-checked (4 x $$, balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "31ab44ce093c",
+          "ts": "be1450a2934d",
+          "lean": "d77f9e7a1e28",
+          "lean_statement": "f932bdcbbaa9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): the closing slogan 'Pair production (gamma gamma) is the categorical mechanism by which light assembles matter.' was removed; the block ends on the six-product span proof."
       }
     ],
     "trap-meta-commentary": [
@@ -1032,6 +1049,23 @@
         "severity": "major",
         "evidence": "Penultimate sentence 'The photon and the elementary crossings generate the full operator catalogue.' restated the block's opening italic statement ('The photon and the elementary crossings generate the whole particle catalogue through pair production.') almost verbatim - same subject, same verb, 'full' for 'whole' - after the derivation had already established it and after 'This completes the basis.' had already closed the argument. Three closers stacked.",
         "notes": "FIX APPLIED as part of the same two-sentence deletion recorded under trap-closing-aphorism; see that entry for the before/after."
+      },
+      {
+        "field_hash": {
+          "md": "31ab44ce093c",
+          "ts": "be1450a2934d",
+          "lean": "d77f9e7a1e28",
+          "lean_statement": "f932bdcbbaa9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): the penultimate restatement of the italic proposition statement was removed."
       }
     ],
     "trap-performed-warmth": [

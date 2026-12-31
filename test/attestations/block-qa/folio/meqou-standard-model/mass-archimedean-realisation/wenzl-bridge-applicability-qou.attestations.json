@@ -755,6 +755,22 @@
         "severity": "minor",
         "evidence": "Two-sentence commentary stacks three maximum-strength verbs on an unproved conditional: \"This ensures there is no parameter fitting. The unique Tannaka-Krein trace forces the exact Wenzl substitution at fractional rank $r$.\"",
         "notes": "proposed: move the commentary to a follow-on remark (clarity-stmt-pure) and hedge to what the proof gives - uniqueness up to normalisation."
+      },
+      {
+        "field_hash": {
+          "md": "df720f44b3ca",
+          "ts": "a65609a9f8ac",
+          "lean": "36f5ce5f10a5",
+          "lean_statement": "209f85211c07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: restated and proved (wenzl_bridge_aether) over a commutative ring with explicit delta^2 - 4 non-zero-divisor condition; 'This ensures there is no parameter fitting' and 'forces the exact Wenzl substitution' removed."
       }
     ],
     "trap-nonspeakable": [

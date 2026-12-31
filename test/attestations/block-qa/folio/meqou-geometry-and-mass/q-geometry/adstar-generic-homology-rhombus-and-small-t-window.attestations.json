@@ -1,0 +1,58 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/adstar-generic-homology-rhombus-and-small-t-window",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/adstar-generic-homology-rhombus-and-small-t-window"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "90fed9990904",
+          "ts": "3255a055a04f",
+          "lean": "7b43cb38b928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold audit verified 1-to-1 [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] typeclass, atomic binder (20), definition (4), hypothesis (16, all used), and conclusion (21) equivalence between adstar-generic-homology-rhombus-and-small-t-window.md and QOU.StandardModel.AdStarGenericAndSmallTWindowBridge.adstar_generic_homology_rhombus_and_small_t_window_package (0 sorry, 0 custom axioms, 0 [Field] binders, strict Volume IB particle-free wall), complete item-by-item derivations in -proof.md, and 22/22 exact 85-dps witness values and dimension rows with honest non-perturbative t_phys/t_* gap framing in adstar-generic-homology-rhombus-and-small-t-window-comparison.md."
+      },
+      {
+        "field_hash": {
+          "md": "90fed9990904",
+          "ts": "3255a055a04f",
+          "lean": "7b43cb38b928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold audit verified 1-to-1 [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] typeclass, atomic binder (20), definition (4), hypothesis (16, all used), and conclusion (21) equivalence between adstar-generic-homology-rhombus-and-small-t-window.md and QOU.StandardModel.AdStarGenericAndSmallTWindowBridge.adstar_generic_homology_rhombus_and_small_t_window_package (0 sorry, 0 custom axioms, 0 [Field] binders, strict Volume IB particle-free wall), complete item-by-item derivations in -proof.md, and 22/22 exact 85-dps witness values and dimension rows with honest non-perturbative t_phys/t_* gap framing in adstar-generic-homology-rhombus-and-small-t-window-comparison.md."
+      },
+      {
+        "field_hash": {
+          "md": "07ba000fb090",
+          "ts": "3255a055a04f",
+          "lean": "7b43cb38b928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb01e82c986bdbc71dbf153ba43a1f24bdb045ef",
+        "evidence": "Cold audit verified 1-to-1 [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] typeclass, atomic binder (20), definition (4), hypothesis (16, all used), and conclusion (21) equivalence between adstar-generic-homology-rhombus-and-small-t-window.md and QOU.StandardModel.AdStarGenericAndSmallTWindowBridge.adstar_generic_homology_rhombus_and_small_t_window_package (0 sorry, 0 custom axioms, 0 [Field] binders, strict Volume IB particle-free wall), complete item-by-item derivations in -proof.md, and 22/22 exact 85-dps witness values and dimension rows with honest non-perturbative t_phys/t_* gap framing in adstar-generic-homology-rhombus-and-small-t-window-comparison.md."
+      }
+    ]
+  }
+}

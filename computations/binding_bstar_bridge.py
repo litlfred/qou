@@ -89,7 +89,7 @@ def main() -> int:
     diff = abs(connected_3548 - gram_3545)
 
     print("=== b* bridge: #3548 connected tr_M == #3545 centered Gram-quadratic (exact) ===\n")
-    print(f"tr_M(σ) = {float(trs1):.6f}   tr_M(σ²) = {float(trs2):.6f}   tr_M(1) = 1")
+    print(f"tr_M(σ) = {mp.nstr(trs1, 6)}   tr_M(σ²) = {mp.nstr(trs2, 6)}   tr_M(1) = 1")
     print(f"#3548 connected  tr(σ²) − tr(σ)²        = {mp.nstr(connected_3548, 12)}")
     print(f"#3545 ⟨δσ⟩²_G = tr_M((σ−⟨σ⟩)²)          = {mp.nstr(gram_3545, 12)}")
     print(f"|difference| = {mp.nstr(diff, 4)}   ⇒ {'IDENTICAL' if diff < mp.mpf('1e-30') else 'DIFFER'}")
@@ -117,7 +117,10 @@ def main() -> int:
             computed=str(int(ok)), expected="1", tolerance=0,
             source=("tr(σ²)−tr(σ)² (#3548 connected) == tr_M((σ−⟨σ⟩)²) (#3545 ghost Gram norm) "
                     "bit-identical; the connected part IS the centered Gram-quadratic. b* unified."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates connected vs ghost Gram-quadratic Markov trace at canonical proton pin q_parameter.Q_MP",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")
