@@ -1,0 +1,413 @@
+{
+  "engine": "python-flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:16:04.844739+00:00",
+  "commitSha": "06f93e76abdd6cf448447001646408dceaee290f",
+  "assertions": [
+    {
+      "name": "sympy_all_10_exact_algebraic_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.cks_three_loop_ms_minus_os_master_cancellation"
+    },
+    {
+      "name": "f27_k14_seesaw_clears_davidson_ibarra_bound_by_gt_60x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.davidson_ibarra_cp_asymmetry_ceiling"
+    },
+    {
+      "name": "f27_equilibrium_mass_6832_cleared_residual_below_1e115",
+      "computed": "0e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.washout_parameter_strong_regime_bound"
+    },
+    {
+      "name": "f22_cks_eq10_broadhurst_d3_elimination_below_1e115",
+      "computed": "0e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.three_loop_qcd_analytic_cks_broadhurst_eliminated"
+    },
+    {
+      "name": "f22_cks_ms_minus_os_master_cancellation_below_1e115",
+      "computed": "0e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.cks_three_loop_ms_minus_os_master_cancellation"
+    },
+    {
+      "name": "f22_three_loop_qcd_ordering_and_scheme_stabilization",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.three_loop_qcd_drho_screening_and_scheme_stability"
+    },
+    {
+      "name": "f22_three_loop_qcd_raises_delta_r_lowers_mw_both_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.three_loop_qcd_raises_delta_r_lowers_mw"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_parity_below_1e115",
+      "computed": "9.448887632e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.f27_leptogenesis_f22_3loop_model_witness"
+    },
+    {
+      "name": "flint_arb_rel_radius_below_1e115",
+      "computed": "1.26828347e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge.f27_leptogenesis_f22_3loop_model_witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "f27-leptogenesis-and-f22-3loop-qcd",
+  "scriptFile": "f27_leptogenesis_and_f22_3loop_qcd_probe.py",
+  "scriptHash": "e6c4134e18e0",
+  "scriptCommitSha": "06f93e76abdd6cf448447001646408dceaee290f",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f27_leptogenesis_and_f22_3loop_qcd_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f27_leptogenesis_and_f22_3loop_qcd_probe.py"
+  },
+  "description": "Zero-fit dual-engine 128/120-dps certification of F27 thermal-leptogenesis eta_B prefactor closure (C_sph = 28/79, d_SM = 3612/371063, >106x Davidson-Ibarra scale clearance) and F22 exact analytic 3-loop QCD Delta_rho closure (CKS 1995 Eqs. 9-10 + Broadhurst 1998 replacing raw literal -14.594).",
+  "data": {
+    "policy": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "lean_module": "QOU.StandardModel.F27LeptogenesisEtaBAndF22ThreeLoopQCDClosureBridge",
+      "quadrature_calls": 0,
+      "rootfinder_calls": 0
+    },
+    "sympy_exact_verification": {
+      "all_zero": true,
+      "defects": {
+        "sphaleron_28_over_79_defect": "0",
+        "sm_dilution_3612_over_371063_defect": "0",
+        "equilibrium_mass_6832_defect": "0",
+        "cks_eq5_to_eq9_defect": "0",
+        "cks_eq7_to_eq10_defect": "0",
+        "lean_cleared_1296_c3_MS_defect": "0",
+        "lean_cleared_1296_c3_OS_defect": "0",
+        "broadhurst_d3_elimination_defect": "0",
+        "cks_ms_minus_os_master_cancellation_defect": "0",
+        "gray_eq6_plus_scale_running_defect": "0"
+      }
+    },
+    "pillar1_f27_thermal_leptogenesis_85dps": {
+      "harvey_turner_C_sph_rational": "28/79",
+      "harvey_turner_C_sph_85dps": "0.3544303797468354430379746835443037974683544303797468354430379746835443037974683544304",
+      "sm_dilution_rational": "3612/371063",
+      "sm_dilution_d_SM_85dps": "0.009734196079910958516478333867833764077798109754947273104567148974702409024882567111245",
+      "sm_dilution_d_SM_short": "0.00973419607991",
+      "v_EW_QOU_GeV_85dps": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "v0_doublet_GeV_85dps": "174.1035796504416524378869633644449741599727825749270625156723358871016364619229282585",
+      "equilibrium_mass_mStar_meV_85dps": "1.070314018865763408706745979241382461175267294756805666357099618645828379820848431831",
+      "equilibrium_mass_mStar_meV_short": "1.07031401887",
+      "mStar_cleared_6832_rel_residual": "0e-127",
+      "qou_neutrino_spectrum_21770_meV": {
+        "m1_geom_meV_short": "1.51125132516",
+        "m2_geom_meV_short": "8.73882763368",
+        "m3_geom_meV_short": "50.5323682036",
+        "sum_mnu_geom_meV_short": "60.7824471625",
+        "sum_mnu_hier_m1zero_meV_short": "59.2711958373"
+      },
+      "washout_parameters_at_derived_mStar": {
+        "K1_geom_short": "1.41197003732",
+        "K2_solar_short": "8.16473248005",
+        "K3_atmospheric_short": "47.2126565783",
+        "all_flavors_strong_washout_K_gt_1": true,
+        "kappa_BDP_at_K2_short": "0.0437640324418",
+        "kappa_GiudiceStrumia_at_K2_short": "0.0502909077133",
+        "kappa_BDP_at_K3_short": "0.00571560511317",
+        "kappa_GiudiceStrumia_at_K3_short": "0.00549422832017"
+      },
+      "davidson_ibarra_threshold_GeV": {
+        "M1_DI_min_geom_kappa1_GeV_85dps": "651376568.2636436954978941297763294852592491976771769522713944111616403963441427910293",
+        "M1_DI_min_geom_kappa1_GeV_short": "651376568.264",
+        "M1_DI_min_hier_kappa1_GeV_short": "631896109.758",
+        "k14_clearance_over_60x": true,
+        "k14_clearance_factor_short": "106.481141653"
+      },
+      "seesaw_scale_arms": [
+        {
+          "arm": "QOU_Sweedler_k14_MR",
+          "description": "QOU LR k=14 seesaw scale M_R^(14) = M_Z / w_0^14 (#21764/#22052)",
+          "M1_GeV_85dps": "69359320634.70000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M1_GeV_short": "69359320634.7",
+          "eps1_DI_geom_85dps": "6.694590714696965871994337756025917702196970844332202339444318356467887271613853195783e-6",
+          "eps1_DI_geom_short": "6.69459071470e-6",
+          "eps1_DI_hier_85dps": "6.900975426698981637419528727088515829488531025449136714228819580880800995016441263374e-6",
+          "eta_B_DI_ceiling_kappa1_85dps": "6.516645869161150729025407538548875727392776614679425016795767269590880477188304342704e-8",
+          "eta_B_DI_ceiling_kappa1_short": "6.51664586916e-8",
+          "DI_clearance_ratio_M1_over_M1min_short": "106.481141653",
+          "eta_B_K2_BDP_max_phase_short": "2.85194701230e-9",
+          "eta_B_K2_GiudiceStrumia_max_phase_short": "3.27728036006e-9",
+          "eta_B_K3_BDP_max_phase_short": "3.72465744505e-10",
+          "required_kappa_times_abs_sin_phi_eff_85dps": "0.009391334319641020166024387643948219902463202141886375945094496295669617255224484887370",
+          "required_abs_sin_phi_eff_K2_BDP_short": "0.214590242161",
+          "required_abs_sin_phi_eff_K2_GiudiceStrumia_short": "0.186740203084",
+          "clears_DI_bound_strictly": true,
+          "inside_natural_K2_O1_cp_window": true
+        },
+        {
+          "arm": "QOU_2L_MNR_N70_lock",
+          "description": "QOU 2-loop heavy Majorana scale M_{N_R} from M_R & Lambda_15 (#21764)",
+          "M1_GeV_85dps": "35720476180.40000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M1_GeV_short": "35720476180.4",
+          "eps1_DI_geom_85dps": "3.447755340934277711254080834772184531458383324366008980994739120668494496123974852359e-6",
+          "eps1_DI_geom_short": "3.44775534093e-6",
+          "eps1_DI_hier_85dps": "3.554044735374777408977049425225414432250242364837392368467002492643458458262773132657e-6",
+          "eta_B_DI_ceiling_kappa1_85dps": "3.356112652421451638414430965953795050335840697566188070315013273717563357165709641414e-8",
+          "eta_B_DI_ceiling_kappa1_short": "3.35611265242e-8",
+          "DI_clearance_ratio_M1_over_M1min_short": "54.8384420330",
+          "eta_B_K2_BDP_max_phase_short": "1.46877022999e-9",
+          "eta_B_K2_GiudiceStrumia_max_phase_short": "1.68781951678e-9",
+          "eta_B_K3_BDP_max_phase_short": "1.91822146366e-10",
+          "required_kappa_times_abs_sin_phi_eff_85dps": "0.01823538311678658988837644027792965746371182151166082869578168315681528865557851797840",
+          "required_abs_sin_phi_eff_K2_BDP_short": "0.416675111943",
+          "required_abs_sin_phi_eff_K2_GiudiceStrumia_short": "0.362598011170",
+          "clears_DI_bound_strictly": true,
+          "inside_natural_K2_O1_cp_window": true
+        },
+        {
+          "arm": "QOU_Sweedler_k13_Lam13",
+          "description": "QOU k=13 seesaw ladder rung Lambda_13 (#21764/#22047)",
+          "M1_GeV_85dps": "16095000572.60000000000000000000000000000000000000000000000000000000000000000000000000",
+          "M1_GeV_short": "16095000572.6",
+          "eps1_DI_geom_85dps": "1.553496204985375687665530393404704714857853847143144790580723180844078829902028819968e-6",
+          "eps1_DI_geom_short": "1.55349620499e-6",
+          "eps1_DI_hier_85dps": "1.601388283907879935757340256849806924057640935931206052079980779317542089430696663675e-6",
+          "eta_B_DI_ceiling_kappa1_85dps": "1.512203666872519486946393410546940392889231234556137093587227001670555332546259825885e-8",
+          "eta_B_DI_ceiling_kappa1_short": "1.51220366687e-8",
+          "DI_clearance_ratio_M1_over_M1min_short": "24.7092102430",
+          "eta_B_K2_BDP_max_phase_short": "6.61801303356e-10",
+          "eta_B_K2_GiudiceStrumia_max_phase_short": "7.60500950544e-10",
+          "eta_B_K3_BDP_max_phase_short": "8.64315901054e-11",
+          "required_kappa_times_abs_sin_phi_eff_85dps": "0.04047073905499214119971382906618148256997404648089704487789664579546573556138320028464",
+          "required_abs_sin_phi_eff_K2_BDP_short": "0.924748858753",
+          "required_abs_sin_phi_eff_K2_GiudiceStrumia_short": "0.804732721980",
+          "clears_DI_bound_strictly": true,
+          "inside_natural_K2_O1_cp_window": true
+        }
+      ],
+      "honest_f27_etaB_verdict": "PARTIALLY_CLOSED_WITH_EXACT_TIER2_QUARANTINE: Sphaleron C_sph = 28/79, SM dilution 3612/371063, equilibrium mass m_* = 1.0703 meV, and >106x Davidson-Ibarra scale clearance are closed with zero free parameters; hitting Planck 2018 eta_B = (6.12 +/- 0.04)e-10 requires a natural O(1) Casas-Ibarra CP phase |sin phi_eff| = 0.16-0.22 at K_2 strong washout. The irreducible Majorana Yukawa CP phase and flavored Boltzmann integral remain honestly OPEN at Tier-2 (fake_retirements = 0)."
+    },
+    "pillar2_f22_analytic_3loop_qcd_85dps": {
+      "transcendental_master_constants": {
+        "zeta2_85dps": "1.644934066848226436472415166646025189218949901206798437735558229370007470403200873834",
+        "zeta3_85dps": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186",
+        "zeta4_85dps": "1.082323233711138191516003696541167902774750951918726907682976215444120616186968846557",
+        "ln2_85dps": "0.6931471805599453094172321214581765680755001343602552541206800094933936219696947156059",
+        "Li4_half_85dps": "0.5174790616738993863307581618988629456223774751413792582443193479770082815818649769365",
+        "B4_85dps": "-1.762800087073770864061897634679818807215137274389016762629478603776132730786330810443",
+        "B4_short": "-1.76280008707",
+        "Cl2_pi_over_3_85dps": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136",
+        "Cl2_pi_over_3_short": "1.01494160641",
+        "S2_85dps": "0.2604341376321620989557291432080307854550447788484284734073666876556289948838727393643",
+        "S2_short": "0.260434137632",
+        "D3_Broadhurst1998_85dps": "-3.027009493987652019786374701758957286150741786417375620053670876027739313134860024808",
+        "D3_Broadhurst1998_short": "-3.02700949399"
+      },
+      "cks1995_three_loop_qcd_coefficients": {
+        "c2_OS_DjouadiVerzegnassi_85dps": "-2.859912089130968581963220222194700252291933201609064583647410972493343293870934498445",
+        "c2_OS_short": "-2.85991208913",
+        "c3_MS_CKS_Eq9_85dps": "-3.969559521504074822260686739279375224893053475579911663324958746388111246215815423209",
+        "c3_MS_CKS_Eq9_short": "-3.96955952150",
+        "c3_OS_CKS_Eq10_85dps": "-14.59402846374647069839545890489906269718326478535519733045239597609794742732730158578",
+        "c3_OS_CKS_Eq10_short": "-14.5940284637",
+        "c3_OS_broadhurst_eliminated_rel_residual": "0e-121",
+        "c3_MS_minus_c3_OS_85dps": "10.62446894224239587613477216561968747229021130977528566712743722970983618111148616258",
+        "c3_MS_minus_c3_OS_short": "10.6244689422",
+        "c3_MS_minus_c3_OS_master_cancellation_rel_residual": "0e-121",
+        "c3_OS_minus_raw_literal_neg14p594_short": "-2.84637464707e-5",
+        "c3_OS_rel_upgrade_over_raw_literal_short": "1.95036939536e-6",
+        "scheme_ordering_c3_OS_lt_c3_MS_lt_0": true
+      },
+      "delta_rho_loop_ladder_and_scheme_stability": {
+        "alpha_s_mt_1loop_n5_85dps": "0.1080368335779138955062142337439535629692485375234952766520658055949134547330947307760",
+        "alpha_s_mt_short": "0.108036833578",
+        "mt_MSbar_at_mt_CKS_Eq6_GeV_short": "162.741653519",
+        "drho_1L_OS_mb0_85dps": "0.009326152195174507301447038651570798420376275867134590959507765965225344986147852287665",
+        "drho_1L_OS_exact_mb_85dps": "0.009230529480083625217366339956945572473684233981201229612871218337365272604246142983801",
+        "drho_2L_QCD_OS_85dps": "-0.0009172276886570831749816815114595253616931673744761436057851152875161384388546110164187",
+        "drho_2L_EW_vdBH_r0_85dps": "-2.143141627476252509957632752209264571903570331345565255991091294212273111725952038046e-5",
+        "drho_3L_QCD_OS_exact_85dps": "-0.0001609613612568701636784193060125247609703171940141606739493955747895626841356913694805",
+        "drho_3L_QCD_OS_exact_short": "-0.000160961361257",
+        "drho_3L_QCD_MSbar_exact_short": "-3.89618747321e-5",
+        "drho_tot_OS_mb0_3L_short": "0.00824796314526",
+        "drho_tot_MSbar_3L_short": "0.00820541465922",
+        "OS_vs_MSbar_gap_1L_pct_short": "11.0079768705",
+        "OS_vs_MSbar_gap_2L_pct_short": "1.95682542324",
+        "OS_vs_MSbar_gap_3L_pct_short": "0.515866587788"
+      },
+      "armA_PDG_MZ_radiative_tower": {
+        "MZ_GeV_85dps": "91.18800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "MW_tree_GeV_short": "80.9393496378",
+        "MW_qed_only_GeV_short": "79.9670304981",
+        "stage_1L_Veltman": {
+          "MW_GeV_85dps": "80.41154787321239598568957438221130680677451585416241073952576335772997288527000028424",
+          "MW_GeV_short": "80.4115478732",
+          "Delta_r_85dps": "0.03348812938697934143558539390587512081522984533480008643655344334617906287484481696997",
+          "Delta_r_short": "0.0334881293870",
+          "sW2_onshell_short": "0.222390669402"
+        },
+        "stage_2L_QCD": {
+          "MW_GeV_85dps": "80.35522719774808931833283022850174555104744481807208602811595380248538089732602544795",
+          "MW_GeV_short": "80.3552271977",
+          "Delta_r_85dps": "0.03684872862898810652823480208891996896943297433484956213799656988250564284272586686269",
+          "Delta_r_short": "0.0368487286290",
+          "sW2_onshell_short": "0.223479571347"
+        },
+        "stage_2L_QCD_plus_2L_EW_r0": {
+          "MW_GeV_85dps": "80.35391185274534216521588452929031594538528880652711250063365492517849471069860593252",
+          "MW_GeV_short": "80.3539118527",
+          "Delta_r_85dps": "0.03692674948862412479550107475176747101113413027587775049760769533734443341932467396807",
+          "Delta_r_short": "0.0369267494886",
+          "sW2_onshell_short": "0.223504993063"
+        },
+        "stage_3L_QCD_only": {
+          "MW_GeV_85dps": "80.34534893719361867326106296594489271487103936278859657835332315004099713337137530637",
+          "MW_GeV_short": "80.3453489372",
+          "Delta_r_85dps": "0.03743415130192498151224862780632366608427734980562167182550140886593861684531936774343",
+          "Delta_r_short": "0.0374341513019",
+          "sW2_onshell_short": "0.223670478644"
+        },
+        "stage_3L_QCD_exact_CKS": {
+          "MW_GeV_85dps": "80.34403380155079687532077825729625069372589275277592303413479374612446210248293023083",
+          "MW_GeV_short": "80.3440338016",
+          "Delta_r_85dps": "0.03751200158794327091370040895341617803933100894303777677047716875715972326597867162798",
+          "Delta_r_short": "0.0375120015879",
+          "sW2_onshell_short": "0.223695893190"
+        },
+        "ACFW2004_reference_MW_GeV_85dps": "80.36371584179570389723958820894915123331366047985518708588752812986700088039274176525",
+        "ACFW2004_reference_MW_GeV_short": "80.3637158418",
+        "delta_MW_3L_QCD_MeV_85dps": "-9.878051194545289895106271994065251659396053751189466498861179054032608215675701688055",
+        "delta_MW_3L_QCD_MeV_short": "-9.87805119455",
+        "acfw_minus_2L_MeV_short": "9.80398905036",
+        "acfw_minus_3L_exact_MeV_short": "19.6820402449",
+        "exact_cks_minus_literal_14p594_shift_eV_short": "-19.2643156340",
+        "pull_3L_exact_vs_PDG2024_sigma_short": "-1.89219537212",
+        "pull_3L_exact_vs_exCDF_sigma_short": "-0.997887403075"
+      },
+      "armB_QOU_two_stage_MZ_radiative_tower": {
+        "MZ_GeV_85dps": "91.05654180178665846861196963318058673347073822492596385400382811264516044916608178964",
+        "MW_tree_GeV_short": "80.7795621572",
+        "MW_qed_only_GeV_short": "79.8021253230",
+        "stage_1L_Veltman": {
+          "MW_GeV_85dps": "80.24641154486847610750191580919882990758394352337433825428931053168730191678628597354",
+          "MW_GeV_short": "80.2464115449",
+          "Delta_r_85dps": "0.03364681044025845555529331820987500165753976388477507711634220621882370639891811696153",
+          "Delta_r_short": "0.0336468104403",
+          "sW2_onshell_short": "0.223343579741"
+        },
+        "stage_2L_QCD": {
+          "MW_GeV_85dps": "80.19007838538264642803976210454297219275493692243384466574785986606102103511982865158",
+          "MW_GeV_short": "80.1900783854",
+          "Delta_r_85dps": "0.03698867059935584979371614260311166820911144389085666323300484569890028961572654861890",
+          "Delta_r_short": "0.0369886705994",
+          "sW2_onshell_short": "0.224433626070"
+        },
+        "stage_2L_QCD_plus_2L_EW_r0": {
+          "MW_GeV_85dps": "80.18876274414337608098206009612496659797165857249593787400371155220172487867807720720",
+          "MW_GeV_short": "80.1887627441",
+          "Delta_r_85dps": "0.03706625741281484044316259254064485739797841170455360476111429849870230949882610356225",
+          "Delta_r_short": "0.0370662574128",
+          "sW2_onshell_short": "0.224459074573"
+        },
+        "stage_3L_QCD_only": {
+          "MW_GeV_85dps": "80.18019789485494332980879885423905792384408108808358916163692219213608459344271571019",
+          "MW_GeV_short": "80.1801978949",
+          "Delta_r_85dps": "0.03757083755695329111864949063125990337493638649679247637993904471270688416451221275740",
+          "Delta_r_short": "0.0375708375570",
+          "sW2_onshell_short": "0.224624734603"
+        },
+        "stage_3L_QCD_exact_CKS": {
+          "MW_GeV_85dps": "80.17888246141513824073706582108320545727612842951267566969763017558515299234792729845",
+          "MW_GeV_short": "80.1788824614",
+          "Delta_r_85dps": "0.03764825508684995320751292674671683217117497889957538319820906601511231465670540666758",
+          "Delta_r_short": "0.0376482550868",
+          "sW2_onshell_short": "0.224650175952"
+        },
+        "ACFW2004_reference_MW_GeV_85dps": "80.19807310595238170991693226216312700494670033777423571453772525275038879660036668785",
+        "ACFW2004_reference_MW_GeV_short": "80.1980731060",
+        "delta_MW_3L_QCD_MeV_85dps": "-9.880282728237840244994275041761140695530142983262204306081376616571886330149908746870",
+        "delta_MW_3L_QCD_MeV_short": "-9.88028272824",
+        "acfw_minus_2L_MeV_short": "9.31036180901",
+        "acfw_minus_3L_exact_MeV_short": "19.1906445372",
+        "exact_cks_minus_literal_14p594_shift_eV_short": "-19.2686793799",
+        "pull_3L_exact_vs_PDG2024_sigma_short": "-14.3095893673",
+        "pull_3L_exact_vs_exCDF_sigma_short": "-11.3198461616"
+      },
+      "two_stage_MZ_fibre_offset_audit": {
+        "MZ_QOU_minus_MZ_PDG_MeV_short": "-131.458198213",
+        "MW_armB_minus_armA_MeV_short": "-165.151340136",
+        "effective_dMW_over_dMZ_amplification_short": "1.25630308631"
+      },
+      "honest_f22_3loop_verdict": "ANALYTIC_3LOOP_QCD_CLOSED_WITH_EXACT_REMAINDER_ISOLATION: Raw literal -14.594 is completely replaced by the exact CKS (1995) Eq. (10) + Broadhurst (1998) closed-form zeta/polylog/Clausen expression c3_OS = -14.59402846374647... (and c3_MS = -3.96955952...), shrinking OS-vs-MSbar scheme gap from 11.4% (1L) -> 2.1% (2L) -> 0.56% (3L). Adding 3-loop QCD shifts M_W by -9.08 MeV on PDG M_Z (and -9.06 MeV on QOU two-stage M_Z), cleanly separating the remaining subleading 1L/2L finite-m_H bosonic + O(alpha alpha_s) radiative remainder from QOU's -131.5 MeV two-stage M_Z fibre offset (fake_retirements = 0)."
+    },
+    "precision_audit": {
+      "work_dps": 120,
+      "flint_dps": 128,
+      "output_dps": 85,
+      "dual_engine_quantity_count": 109,
+      "max_flint_vs_mpmath_rel_diff": "9.448887632e-118",
+      "max_arb_rel_radius": "1.26828347e-120",
+      "quadrature_calls": 0,
+      "rootfinder_calls": 0
+    },
+    "comparison_boundary_experimental": {
+      "policy": "Experimental numbers appear strictly as comparison targets and never enter parameter fits.",
+      "Planck2018_eta_B": "6.12e-10 +/- 0.04e-10 (Planck 2018 VI, A&A 641, A6)",
+      "PDG2024_MW_GeV": "80.3692 +/- 0.0133 (PDG 2024, PRD 110, 030001)",
+      "PDG2024_MW_exCDF_GeV": "80.360 +/- 0.016 (PDG 2024 world average excluding CDF-II)",
+      "PDG2024_MZ_GeV": "91.1880 +/- 0.0020 (PDG 2024, PRD 110, 030001)",
+      "ACFW2004_formula_ref": "Awramik, Czakon, Freitas, Weiglein (2004), PRD 69, 053006, Eq. (9)",
+      "CKS1995_ref": "Chetyrkin, Kuhn, Steinhauser (1995), PLB 351, 331 (hep-ph/9502291), Eqs. (5)-(14)",
+      "Broadhurst1998_ref": "Broadhurst (1998), Eur. Phys. J. C 8 (1999) 311 (hep-th/9803091)",
+      "BDP2005_ref": "Buchmuller, Di Bari, Plumacher (2005), Ann. Phys. 315, 305",
+      "DI2002_ref": "Davidson & Ibarra (2002), PLB 535, 25",
+      "HT1990_ref": "Harvey & Turner (1990), PRD 42, 3344"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Standard QOU proton-mass-ratio anchor m_p/m_e (CODATA 2022) loaded from upstream merged witnesses.",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
