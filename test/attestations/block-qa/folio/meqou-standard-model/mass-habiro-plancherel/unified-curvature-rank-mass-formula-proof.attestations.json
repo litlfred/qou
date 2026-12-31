@@ -689,6 +689,20 @@
         "severity": "major",
         "evidence": "SWEEP DAMAGE on the one empirical claim: \"empirically it accounts for $\\sim 3\\%$ of the binding energy of $^4$He (**the formal derivation witness**)\". \"the formal derivation\" stands where a script or witness name belongs - the documented token-substitution class - so the 3% figure is left with no traceable source, and the .ts carries no computation or witness field to supply one. Two further findings: the alpha_k coefficients of the statement block never appear in this proof, so the decomposition it proves is sum_k m^(k) rather than the weighted sum stated; and the proof correctly flags, with an audit-doc citation, that the word-depth to partition-depth identification is assumed rather than established - which means the depth-indexed decomposition the block proves is itself conditional and the statement block does not say so.",
         "notes": "Reported, not edited. Route: restore the producer name behind \"the formal derivation witness\" and add the computation/witness to the .ts; reconcile alpha_k between statement and proof; carry the word-depth/partition-depth caveat up into the statement block."
+      },
+      {
+        "field_hash": {
+          "md": "aa667aca33a8",
+          "ts": "e28aa824f514"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten to match StratifiedMass.lean; the sweep-damaged 'empirically it accounts for ~3% of the binding energy of ^4He (the formal derivation witness)' was removed, alpha_k is explicitly proved unique in Item 2, and .md:9 states explicitly that word curvature rank does not supply a depth function."
       }
     ],
     "trap-nonspeakable": [

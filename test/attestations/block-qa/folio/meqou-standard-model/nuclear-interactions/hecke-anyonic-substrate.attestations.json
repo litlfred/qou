@@ -7,6 +7,38 @@
     "path": "folio/meqou-standard-model/nuclear-interactions/hecke-anyonic-substrate"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "04bf80adac54",
+          "ts": "83b9942200a2",
+          "lean": "604542057116",
+          "lean_statement": "c7c8bd1f6f75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:22:59.242Z",
+        "reviewed_sha": "2c63e82139def06b28a771aa50deb3af89163066",
+        "notes": "Generators: adjoin_σ_eq_top (generation), σUnit (inverses), σ_quadratic_factored (corpus quadratic). Observability: ObservabilitySection.hom_eq, observable_iff (the section labels a category with the morphism spaces of C). Anyonic conjecture: quadratic now matches σ_quadratic_factored; the anyon reading stays conjectural. Sorry-free."
+      }
+    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -395,21 +427,6 @@
         "evidence": "Conjecture is open, hence the objection is survivable. Sibling Lean file contains 'sorry' placeholders."
       }
     ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
     "milnor-amalgamated-flow": [
       {
         "result": "pass",
@@ -764,6 +781,20 @@
         "severity": "minor",
         "evidence": "Full read of the conjecture, its three named parts, and the two follow-on paragraphs. 'Bosonic and fermionic statistics are not fundamental. They emerge as the image of anyonic braiding under tau.' is the conjecture's actual content (emergence is the claim), so it is substantive contrast. Cited keys kitaev2006, nayak2008, khovanovlauda2009, kassel1995 all appear in the .ts cites. No em-dash, no aphorism at the block end (the closer names the missing ingredient, the cyclotomic-KLR equivalence), no warmth, no meta-narration. Recorded here to carry the SS7a finding, which is the substantive issue with this block; the prose itself is speakable.",
         "notes": "NOT A STYLE FIX - MATH/NOTATION FINDING, reported not applied. The block writes the Hecke generator as T_{s_i} and its quadratic relation as (T_{s_i} - q)(T_{s_i} + 1) = 0. AGENTS.md SS7a is STRICT on both points: the generator is sigma_i, NEVER T, and the relation is (sigma_i - q)(sigma_i + q^{-1}) = 0, equivalently sigma_i^2 = (q - q^{-1}) sigma_i + 1. The form printed here is the OTHER standard normalisation (eigenvalues q and -1 rather than q and -q^{-1}); it is not wrong mathematics but it is a different normalisation from the repo's, and mixing the two silently changes the Markov-trace and skein normalisations downstream. Note the sibling thm:groebner-shirshov-energy in this same chapter uses the SS7a form sigma_i^2 = (q - q^{-1}) sigma_i + 1, so the two blocks currently disagree. The .ts lean ref (QOU.IwahoriHecke.Tw....) suggests the T_w spelling is entrenched, so this needs an ontologist/owner decision rather than an inline edit."
+      },
+      {
+        "field_hash": {
+          "md": "1f7064d739de",
+          "ts": "5a9e78926a4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the quadratic relation in .md:4 was updated to the corpus normalisation (sigma_i - q)(sigma_i + q^{-1}) = 0 via prop:hecke-braid-generators-generate, and the prose is clear and speakable."
       }
     ]
   }

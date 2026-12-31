@@ -1,0 +1,352 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:32:52.227463+00:00",
+  "commitSha": "df97e31abcdc7be0c2e11e52bb1666f3100a74cd",
+  "assertions": [
+    {
+      "name": "f48_all_15_orbits_strictly_negative_covering_12560_walks",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "15/15 orbits < 0, total=12560 walks"
+    },
+    {
+      "name": "f48_length_weighted_sums_and_l8_sign_flip",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "L8 flip clearedTrace=19200 (75/256)"
+    },
+    {
+      "name": "sympy_all_ten_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "count=10"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_below_1e110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxRelDiff=3.56959325954e-115"
+    },
+    {
+      "name": "flint_certified_radius_below_1e112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxFlintRad=1.72911406641e-118"
+    },
+    {
+      "name": "f48_short_loop_dominance_margin_above_50x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "margin=57.546997851"
+    },
+    {
+      "name": "f42_f44_f33_structural_separations_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F42 moment gap > 0, F44 amp > 1.6, F33 ceiling < 4"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 451,
+  "computation": "open-ftable-bridges-algebraic-closure-and-obstructions",
+  "scriptFile": "open_ftable_bridges_algebraic_closure_and_obstructions_probe.py",
+  "scriptHash": "a53b1bee1dd3",
+  "scriptCommitSha": "df97e31abcdc7be0c2e11e52bb1666f3100a74cd",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/open_ftable_bridges_algebraic_closure_and_obstructions_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/open_ftable_bridges_algebraic_closure_and_obstructions_probe.py"
+  },
+  "description": "Exact SymPy algebraic identities, 15-orbit Cl(A4*) trace verification (F48), and dual-engine 120/115/85-dps FLINT+mpmath witnesses for open F-table structural bridges (F48, F41, F42, F44, F45, F33, F38, F49).",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "workDpsFlint": 120,
+    "workDpsMpmath": 115,
+    "outputDps": 85
+  },
+  "data": {
+    "f48OrbitReduction": {
+      "orbitCountL4ToL7": 15,
+      "totalWalksL4ToL7": 12560,
+      "allFifteenOrbitsStrictlyNegative": true,
+      "allClearedTracesMatchLean": true,
+      "orbits": [
+        {
+          "orbit": "L4_1",
+          "length": 4,
+          "orbitSize": 80,
+          "clearedTraceInt": -120,
+          "exactTrace": "-15/32"
+        },
+        {
+          "orbit": "L5_1",
+          "length": 5,
+          "orbitSize": 240,
+          "clearedTraceInt": -152,
+          "exactTrace": "-19/128"
+        },
+        {
+          "orbit": "L6_1",
+          "length": 6,
+          "orbitSize": 120,
+          "clearedTraceInt": -1920,
+          "exactTrace": "-15/32"
+        },
+        {
+          "orbit": "L6_2",
+          "length": 6,
+          "orbitSize": 120,
+          "clearedTraceInt": -1920,
+          "exactTrace": "-15/32"
+        },
+        {
+          "orbit": "L6_3",
+          "length": 6,
+          "orbitSize": 360,
+          "clearedTraceInt": -720,
+          "exactTrace": "-45/256"
+        },
+        {
+          "orbit": "L6_4",
+          "length": 6,
+          "orbitSize": 360,
+          "clearedTraceInt": -560,
+          "exactTrace": "-35/256"
+        },
+        {
+          "orbit": "L6_5",
+          "length": 6,
+          "orbitSize": 360,
+          "clearedTraceInt": -560,
+          "exactTrace": "-35/256"
+        },
+        {
+          "orbit": "L6_6",
+          "length": 6,
+          "orbitSize": 720,
+          "clearedTraceInt": -1200,
+          "exactTrace": "-75/256"
+        },
+        {
+          "orbit": "L6_7",
+          "length": 6,
+          "orbitSize": 120,
+          "clearedTraceInt": -2000,
+          "exactTrace": "-125/256"
+        },
+        {
+          "orbit": "L7_1",
+          "length": 7,
+          "orbitSize": 1680,
+          "clearedTraceInt": -1760,
+          "exactTrace": "-55/512"
+        },
+        {
+          "orbit": "L7_2",
+          "length": 7,
+          "orbitSize": 1680,
+          "clearedTraceInt": -2560,
+          "exactTrace": "-5/32"
+        },
+        {
+          "orbit": "L7_3",
+          "length": 7,
+          "orbitSize": 1680,
+          "clearedTraceInt": -1760,
+          "exactTrace": "-55/512"
+        },
+        {
+          "orbit": "L7_4",
+          "length": 7,
+          "orbitSize": 1680,
+          "clearedTraceInt": -960,
+          "exactTrace": "-15/256"
+        },
+        {
+          "orbit": "L7_5",
+          "length": 7,
+          "orbitSize": 1680,
+          "clearedTraceInt": -960,
+          "exactTrace": "-15/256"
+        },
+        {
+          "orbit": "L7_6",
+          "length": 7,
+          "orbitSize": 1680,
+          "clearedTraceInt": -160,
+          "exactTrace": "-5/512"
+        }
+      ],
+      "lengthWeightedTraceSums": {
+        "4": "-75/2",
+        "5": "-285/8",
+        "6": "-2175/4",
+        "7": "-26775/32"
+      },
+      "lengthWeightedSumsExactMatch": true,
+      "l8FlipClearedTraceInt": 19200,
+      "l8FlipExactTrace": "75/256",
+      "l8FlipStrictlyPositive": true
+    },
+    "symbolicIdentities": {
+      "identities": {
+        "f41_3QA_plus_4PL_eq_3": "0",
+        "f41_3QA_eq_1_plus_2gS": "0",
+        "f41_9gA_plus_20PL_eq_15": "0",
+        "f42_vud_cleared_transfer": "0",
+        "f44_rpa_quadratic_diff": "0",
+        "f45_stokes_quadratic_separation": "0",
+        "f38_port_cap_asymmetric_sum": "0",
+        "f49_atomic_qbeta_transfer": "0",
+        "f49_atomic_qalpha_transfer": "0",
+        "f48_orbit_count_12560": "0"
+      },
+      "count": 10,
+      "allZero": true
+    },
+    "dualEngine": {
+      "q0Anchor": "proton",
+      "workDpsFlint": 120,
+      "workDpsMpmath": 115,
+      "outputDps": 85,
+      "quantities": {
+        "q0": {
+          "flintMid": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flintRad": "9.45457012265e-122",
+          "mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "relDiff": "1.82918256388e-115"
+        },
+        "f48_delta_f_q0": {
+          "flintMid": "5.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "flintRad": "7.97057956339e-121",
+          "mpmath": "5.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "relDiff": "1.01296909708e-115"
+        },
+        "f48_w_pos_le7": {
+          "flintMid": "0.02435685775203766538955390141912727550006774474771321419003914197406668563414375082476",
+          "flintRad": "3.23110777728e-122",
+          "mpmath": "0.02435685775203766538955390141912727550006774474771321419003914197406668563414375082476",
+          "relDiff": "1.95371709824e-115"
+        },
+        "f48_w_neg_l8": {
+          "flintMid": "0.0004232515797780729560584846926632829293823018952539237422362309423362869547655429177580",
+          "flintRad": "6.64680065334e-124",
+          "mpmath": "0.000423251579778072956058484692663282929382301895253923742236230942336286954765542917758",
+          "relDiff": "2.92787900142e-116"
+        },
+        "f48_pos_le7_over_neg_l8_margin": {
+          "flintMid": "57.54699785127535852411035272070773214065414296772937735451321233346010469128714483499",
+          "flintRad": "1.72911406641e-118",
+          "mpmath": "57.54699785127535852411035272070773214065414296772937735451321233346010469128714483499",
+          "relDiff": "9.87886410735e-116"
+        },
+        "f41_Q_A_at_PL_0p1748": {
+          "flintMid": "0.7669333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "1.87136550416e-121",
+          "mpmath": "0.7669333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "4.96381183411e-116"
+        },
+        "f41_g_A_at_PL_0p1748": {
+          "flintMid": "1.278222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "flintRad": "6.54024839614e-121",
+          "mpmath": "1.278222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "relDiff": "1.98552473364e-115"
+        },
+        "f42_M_weinberg_ln3": {
+          "flintMid": "1.098612288668109691395245236922525704647490557822749451734694333637494293218608966874",
+          "flintRad": "1.93629596103e-121",
+          "mpmath": "1.098612288668109691395245236922525704647490557822749451734694333637494293218608966874",
+          "relDiff": "1.38608052913e-115"
+        },
+        "f42_M_reeb_dipole": {
+          "flintMid": "1.208681440639039024631812559946144794107488561657968606501724517904002595151670690812",
+          "flintRad": "3.88189198404e-121",
+          "mpmath": "1.208681440639039024631812559946144794107488561657968606501724517904002595151670690812",
+          "relDiff": "3.56959325954e-115"
+        },
+        "f42_moment_gap_reeb_minus_weinberg": {
+          "flintMid": "0.1100691519709293332365673230236190894599980038352191547670301842665083019330617239386",
+          "flintRad": "5.81818794868e-121",
+          "mpmath": "0.1100691519709293332365673230236190894599980038352191547670301842665083019330617239386",
+          "relDiff": "1.29699580484e-115"
+        },
+        "f44_q_RPA_at_G0p_0p9077": {
+          "flintMid": "0.7677150241830232617652327456048314865521918263940425314123397394887017938941065076644",
+          "flintRad": "2.84388684910e-121",
+          "mpmath": "0.7677150241830232617652327456048314865521918263940425314123397394887017938941065076644",
+          "relDiff": "3.30583843923e-116"
+        },
+        "f44_halflife_amp_at_G0p_0p9077": {
+          "flintMid": "1.696679921111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "flintRad": "1.02270804705e-120",
+          "mpmath": "1.696679921111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "relDiff": "5.98331318886e-116"
+        },
+        "f45_readout_separation_q0m4": {
+          "flintMid": "0.2616338556021868836352119512460806457838171996123331021720439569585228404233905473563",
+          "flintRad": "9.02599719435e-121",
+          "mpmath": "0.2616338556021868836352119512460806457838171996123331021720439569585228404233905473563",
+          "relDiff": "1.21254464157e-115"
+        },
+        "f33_v8_ideal_octahedron": {
+          "flintMid": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+          "flintRad": "3.87259194370e-121",
+          "mpmath": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+          "relDiff": "5.54156586983e-116"
+        },
+        "f33_tau_over_mu_ceiling_3665_1014": {
+          "flintMid": "3.614398422090729783037475345167652859960552268244575936883629191321499013806706114398",
+          "flintRad": "3.87259191485e-121",
+          "mpmath": "3.614398422090729783037475345167652859960552268244575936883629191321499013806706114398",
+          "relDiff": "1.40435089934e-116"
+        }
+      },
+      "maxRelDiffFlintVsMpmath": "3.56959325954e-115",
+      "maxFlintRad": "1.72911406641e-118",
+      "checks": {
+        "dualEngineAgreeBelow1e110": true,
+        "flintRadiusBelow1e112": true,
+        "f48ShortLoopMarginExceeds50x": true,
+        "f42ReebExceedsWeinbergStrictly": true,
+        "f44RpaAmplifiesStrictly": true,
+        "f33VolumeCeilingStrictlyBelow4": true
+      }
+    }
+  }
+}

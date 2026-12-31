@@ -707,6 +707,23 @@
         "severity": "minor",
         "evidence": "Three unhedged verbs of sufficiency in one paragraph, none of them earned by the block: 'Both configurations project 3-fold substrate representations into single observables' and 'The $H_3$ evaluation SATISFIES the cohomological discipline linking 3 calibration inputs to 3 Wedderburn channels' assert a match between two unrelated countings-of-three. Per AGENTS.md the three calibrations are the three real DOF of the single $H^1(Bring) = 2W$, not three channel-indexed degrees, so '3 calibrations = 3 Wedderburn channels' is a coincidence of cardinality stated as a structural satisfaction.",
         "notes": "proposed: 'The $H_3$ evaluation uses all three Wedderburn channels.' Drop the calibration-count clause, or state explicitly that the two threes are not claimed to be the same three."
+      },
+      {
+        "field_hash": {
+          "md": "0f2a724c1afb",
+          "ts": "fd26e0789fbe",
+          "lean": "a22cc231151f",
+          "lean_statement": "cff565358eb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: lepton-bring-surface-h3-3channel.md:17 still asserts 'The H_3 evaluation satisfies the cohomological discipline linking 3 calibration inputs to 3 Wedderburn channels', conflating two unrelated cardinalities of three."
       }
     ],
     "trap-nonspeakable": [
@@ -726,6 +743,23 @@
         "severity": "minor",
         "evidence": "'The lepton embedding utilizes the 3 $H_3$ Wedderburn channels' — 'utilizes' for 'uses' in a three-sentence run of agentless abstractions ('The framework embeds…', 'Both configurations project…', 'The $H_3$ evaluation satisfies…'), none with a doer. Also 'forces $\\hat V > q_0$, breaching the convergence radius and diverging' stacks three verbs on one subject.",
         "notes": "proposed: 'uses' for 'utilizes'; split the tau sentence at 'breaching'."
+      },
+      {
+        "field_hash": {
+          "md": "0f2a724c1afb",
+          "ts": "fd26e0789fbe",
+          "lean": "a22cc231151f",
+          "lean_statement": "cff565358eb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: lepton-bring-surface-h3-3channel.md:17,19 still retains 'The lepton embedding utilizes the 3 H_3 Wedderburn channels.' and 'breaching the Li_2^q convergence radius and diverging.'"
       }
     ]
   }

@@ -91,10 +91,21 @@ def main() -> None:
     }
 
     out_path = (
-        _save_silent_witness(WitnessBuilder.wrap_legacy("tier-0-atlas-pslq-check", result,
-                     script_path=__file__, engine="mpmath")
-        .set_audit_only(
-            "docs/audits/2026-05-09-refocused-1ppb-workplan-v3.md"))
+        _save_silent_witness(
+            WitnessBuilder.wrap_legacy(
+                "tier-0-atlas-pslq-check", result,
+                script_path=__file__, engine="mpmath",
+            ).set_audit_only(
+                "docs/audits/2026-05-09-refocused-1ppb-workplan-v3.md"
+            ),
+            extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "pure hyperbolic-volume PSLQ integer-relation test over "
+                    "{2/(3*pi), Vol(4_1), 8G, Vol(6_2), Vol(8_11)}; never evaluates q0"
+                ),
+            },
+        )
     )
 
     print(f"Result: {result['interpretation']}")
@@ -104,12 +115,14 @@ def main() -> None:
             print(f"  {coeff:+d} * {label}")
 
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
