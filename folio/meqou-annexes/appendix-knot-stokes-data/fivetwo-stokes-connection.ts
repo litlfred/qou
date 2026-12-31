@@ -11,7 +11,7 @@ export default theorem({
   uses: ["prop:fivetwo-stokes-unimodular", "thm:figure-eight-borel-singularity"],
   cites: [
     "garoufalidis-gu-marino2023peacock",
-    "garoufalidis2013",
+    "garoufalidis-kashaev2017",
     "andersen-kashaev2014",
   ],
   proofs: ["prf:fivetwo-stokes-connection"],

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:36:25.758719+00:00",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "computedAt": "2026-12-30T22:44:47.216047+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "tau_M_via_blocks_matches_target",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 45,
+  "durationMs": 42,
   "computation": "qbeta-per-block-symbolic-decomposition",
   "scriptFile": "qbeta_per_block_symbolic.py",
-  "scriptHash": "3d946f22d94b",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptHash": "1d10288bced4",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -86,5 +86,8 @@
         "1.49653934187420069478980400000"
       ]
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates per-Wedderburn-block characters at canonical proton pin q_parameter.q_str(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
