@@ -640,6 +640,21 @@
         "severity": "minor",
         "evidence": "'structurally identical to the conformal bootstrap methodology' - maximum-strength identity claim, while the block's own .ts title calls it an 'analogy'. Nothing in the block establishes identity rather than resemblance.",
         "notes": "proposed: 'is structurally identical to' -> 'is structurally analogous to' (not applied: weakening a claim changes meaning, so it needs author sign-off)"
+      },
+      {
+        "field_hash": {
+          "md": "6d7b9fb6f67c",
+          "ts": "20b0e390c38a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/spectrahedral-phase-collapse-interpretation.md:1 still states 'structurally identical to the conformal bootstrap methodology' while the block title calls it an analogy."
       }
     ],
     "trap-nonspeakable": [

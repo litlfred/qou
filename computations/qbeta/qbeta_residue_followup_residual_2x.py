@@ -143,12 +143,12 @@ def main() -> int:
     basket = canonical_basket(Q_PROTON_50)
     N = len(basket)
     vals = sorted(basket.values())
-    W = float(vals[-1] - vals[0])
-    exp_within_1pct = N * 2 * 0.01 / W
-    exp_within_0p1pct = N * 2 * 0.001 / W
+    W = vals[-1] - vals[0]
+    exp_within_1pct = N * 2 * mp.mpf("0.01") / W
+    exp_within_0p1pct = N * 2 * mp.mpf("0.001") / W
     print(f"Basket-density baseline: N={N} factors over band width "
-          f"W≈{W:.3f}; expected within 1% ≈ {exp_within_1pct:.1f}, "
-          f"within 0.1% ≈ {exp_within_0p1pct:.2f}.")
+          f"W≈{mp.nstr(W, 4)}; expected within 1% ≈ {mp.nstr(exp_within_1pct, 3)}, "
+          f"within 0.1% ≈ {mp.nstr(exp_within_0p1pct, 3)}.")
     print()
 
     # Collect any NEAR-1PCT-or-better at proton, cross-anchor at muon.
@@ -248,7 +248,14 @@ def main() -> int:
                "lone sub-0.1% hit (q^(1/3), 460 ppm) is non-standard and within "
                "density expectation. Default: no closure.",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "proton": mp.nstr(Q_PROTON_50, 60),
+            "muon": mp.nstr(Q_MUON_50, 60),
+        },
+        "q0AnchorReason": "evaluates canonical 2x residual basket at proton pin Q_PROTON_50 and cross-anchors hits against muon pin Q_MUON_50",
+    })
     print(f"  Witness: {out.name}")
     return 0
 

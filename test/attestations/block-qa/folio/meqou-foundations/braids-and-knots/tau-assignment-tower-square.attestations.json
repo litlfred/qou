@@ -189,6 +189,23 @@
         "severity": "minor",
         "evidence": "Lines 21-56 are a single ~450-word paragraph of chained absolute constructions, e.g. 'the indicator state of the longest cell element of one pair being read into the isotypic slot by that pair's assignment and annihilated by the other's' — parses on the page, stalls aloud.",
         "notes": "proposed: split into 4-5 paragraphs (generalisation beyond the two rungs; kernel exactness + pair-independence failure; the two coherence edge classes + the pair-swap exception; groupoid assembly), converting the two longest absolute constructions into finite clauses; no math change."
+      },
+      {
+        "field_hash": {
+          "md": "5754689c2844",
+          "ts": "e8e58fba031a",
+          "lean": "f98689e860d7",
+          "lean_statement": "d4db0860bbce"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/braids-and-knots/tau-assignment-tower-square.md:21-56 remains a single ~350-word paragraph chaining absolute participial constructions ('the indicator state of the longest cell element of one pair being read into the isotypic slot by that pair's assignment and annihilated by the other's')."
       }
     ],
     "proof-narrative-lean-equiv": [

@@ -431,6 +431,21 @@
         "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-geometric-role.md (6 lines, kind=remark, title=\"Frobenius structure as categorical integration\"). Block-final line was 'Differentiation and integration make $A$ a self-contained laboratory for the categorical calculus.' - a metaphor ('laboratory') placed as a quotable closer; the substantive content (both operations are internal to $A$) is stated without it.",
         "notes": "FIX APPLIED: 'Differentiation and integration make $A$ a self-contained laboratory for the categorical calculus.' -> 'Differentiation and integration are therefore both internal to $A$.'"
+      },
+      {
+        "field_hash": {
+          "md": "33553b08a382",
+          "ts": "ec15cf02ac3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of frobenius-geometric-role.md: 'make A a self-contained laboratory for the categorical calculus' replaced by 'Differentiation and integration are therefore both internal to A.'",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [

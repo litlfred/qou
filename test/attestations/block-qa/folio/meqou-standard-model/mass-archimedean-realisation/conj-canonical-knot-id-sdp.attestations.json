@@ -638,6 +638,24 @@
         "severity": "minor",
         "evidence": "'The reduced-form SDP verifier confirms the assignments at the constituent level.' sits one sentence after 'Finitude of the normal-form candidate set, rigorous SDP search bounds, and structural identification of the binding operator ... are open verification requirements.' A verifier cannot confirm assignments whose search bounds are an open requirement.",
         "notes": "proposed: 'The reduced-form SDP verifier reproduces the assignments at the constituent level, subject to the open requirements above.'"
+      },
+      {
+        "field_hash": {
+          "md": "41a9e3455e1f",
+          "ts": "2ce721300ae5",
+          "lean": "ad14f1e1f28d",
+          "lean_statement": "6fe78cd99f51"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-canonical-knot-id-sdp.md:5 still states 'The reduced-form SDP verifier confirms the assignments at the constituent level.' immediately after listing finitude and SDP search bounds as open verification requirements.",
+        "notes": "Cold re-review (qou-vstf Batch 13): 'confirms the assignments' overclaim remains in live .md."
       }
     ],
     "trap-nonspeakable": [

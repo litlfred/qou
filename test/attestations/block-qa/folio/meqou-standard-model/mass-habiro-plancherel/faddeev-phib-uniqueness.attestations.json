@@ -52,6 +52,23 @@
         "reviewed_sha": "3b249171672e143a277029c63a1e2943ec053542",
         "severity": "major",
         "evidence": "Unchanged by PR #8828: the Standing section still ends '... are the honest content of \"the physical Phi_b is a bona-fide meromorphic function\", not a mathematical gap.' (the agent:r07 finding). The new FKV2000 section adds no assertion-by-denial; its closing 'not taken from that paper' is a source boundary. Pre-existing, not introduced."
+      },
+      {
+        "field_hash": {
+          "md": "5b27feb32323",
+          "ts": "db3fedf6ef1d",
+          "lean": "3a0390e21c21",
+          "lean_statement": "8c1fba5f91d6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: faddeev-phib-uniqueness.md:48-49 still retains the Standing-section negation-contrast closer ('are the honest content of \"the physical Phi_b is a bona-fide meromorphic function\", not a mathematical gap.')."
       }
     ],
     "trap-rhetorical-pivot": [

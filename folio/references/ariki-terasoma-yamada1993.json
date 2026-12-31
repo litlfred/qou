@@ -1,15 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "ariki-terasoma-yamada1993",
-  "library": {
-    "docId": "arxiv-hep-th-9310078v1",
-    "dir": "library/arxiv-hep-th-9310078v1",
-    "pdf": "library/arxiv-hep-th-9310078v1/9310078v1.pdf",
-    "stage": "sections",
-    "pages": 15,
-    "sections": 15
-  },
-  "type": "article",
+  "type": "article-journal",
   "title": "Schur–Weyl reciprocity for the Hecke algebra of $(\\mathbb{Z}/r\\mathbb{Z})\\wr S_n$",
   "author": [
     {
@@ -28,10 +20,24 @@
   "issued": {
     "date-parts": [
       [
-        1993
+        1995
       ]
     ]
   },
   "number": "arXiv:hep-th/9310078",
-  "URL": "https://arxiv.org/abs/hep-th/9310078"
+  "URL": "https://arxiv.org/abs/hep-th/9310078",
+  "container-title": "Journal of Algebra",
+  "volume": "178",
+  "issue": "2",
+  "page": "374-390",
+  "publisher": "Elsevier",
+  "DOI": "10.1006/jabr.1995.1354",
+  "library": {
+    "docId": "arxiv-hep-th-9310078v1",
+    "dir": "library/arxiv-hep-th-9310078v1",
+    "pdf": "library/arxiv-hep-th-9310078v1/9310078v1.pdf",
+    "stage": "sections",
+    "pages": 15,
+    "sections": 15
+  }
 }

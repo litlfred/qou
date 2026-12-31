@@ -928,6 +928,23 @@
         "severity": "minor",
         "evidence": "~6 filler-'strict'/inflation sites: 'operates as a strict map', 'This acts as a strict morphism', 'strict q^{-1} pole', 'Three specific sections dominate the physics', 'executing q -> q0', 'exactly recovers'",
         "notes": "proposed: 'operates as a strict map'->'is a map', 'acts as a strict morphism'->'is a morphism', drop 'strict' from the pole entry, 'executing'->'with', 'exactly recovers'->'recovers'; structural, not edited"
+      },
+      {
+        "field_hash": {
+          "md": "878cabe93432",
+          "ts": "5ac0bbfae4cf",
+          "lean": "5e986778196b",
+          "lean_statement": "7b2325a37fc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of substrate-line-bundle.md: rewritten cleanly as def:aether-line-bundle; all six copula-avoidance and intensifier sites ('operates as a strict map', 'dominate the physics', 'executing q -> q0', 'exactly recovers') removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

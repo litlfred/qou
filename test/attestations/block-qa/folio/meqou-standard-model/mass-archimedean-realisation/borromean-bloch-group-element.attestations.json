@@ -629,6 +629,23 @@
         "severity": "minor",
         "evidence": "'Closing this conjecture ties h^4 to the K-theoretic structure of K_3(C) -- the deepest connection to motivic / arithmetic structure' is an unqualified maximum-strength claim appended by a dash. The block also shouts twice in full caps ('which IS the Bloch-Wigner / Rogers Pentagon identity', 'So hyperbolic volume IS a regulator evaluation'), which is performed emphasis rather than placed emphasis.",
         "notes": "proposed (structural): drop 'the deepest connection ...' and set the two capitalised copulas in ordinary type (the emphasis is already carried by the sentence structure)."
+      },
+      {
+        "field_hash": {
+          "md": "2595bdc9af98",
+          "ts": "da2f3c29f8bd",
+          "lean": "f447fa05a214",
+          "lean_statement": "12fbcf2d5e5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of borromean-bloch-group-element.md: 'the deepest connection to motivic / arithmetic structure' deleted and the two shouted all-caps 'IS' copulas set in ordinary lowercase.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [
