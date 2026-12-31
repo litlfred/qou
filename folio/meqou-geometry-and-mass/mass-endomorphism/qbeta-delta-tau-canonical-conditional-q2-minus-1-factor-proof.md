@@ -2,6 +2,6 @@ The factor $q^2 - 1$ is visible in each of the three rational functions $\chi_\l
 
 **What the factorisation leaves open**
 
-- **The characters.** Reading the result as a statement about $\Delta_{T_\beta}$ needs the conjectured [per-block character closed forms](#conj:qbeta-per-block-chi-closed-forms).
+- **The characters.** The three per-block characters of $\Delta_{T_\beta}$ are established in [per-block character closed forms](#prop:qbeta-per-block-chi-closed-forms).
 - **Concrete canonical weights.** The hypothesis on the weights is satisfied by the $z = q^3/(q^2+1)$ Wenzl–Markov weights $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$, $y_{(1^3)} = 0$. These are rational in $q$ and satisfy the normalisation.
 - **Higher-order Taylor coefficients of $\Delta\mathrm{tr}_M^{\text{can}}$.** Vanishing at $q = 1$ (order-0) is an immediate consequence. Higher orders depend on the specific behaviour of $y_\lambda(q)$ at $q = 1$, which the dimension-normalisation axiom does not uniquely determine.

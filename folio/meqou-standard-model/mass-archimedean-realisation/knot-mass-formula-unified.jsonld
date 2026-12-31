@@ -16,10 +16,12 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-frobenius-codim-universal",
     "papers/meqou-standard-model/blocks/conj-knot-factor-frobenius-pairing",
-    "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf"
+    "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf",
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero"
   ],
   "cites": [
-    "references/kassel1995"
+    "references/kassel1995",
+    "references/codata2022"
   ],
   "tags": [
     "mass",
