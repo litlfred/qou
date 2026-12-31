@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T23:43:43Z
+updated_at: 2026-12-31T00:00:18Z
 ---
 
 ## Role & Peer Coordination
@@ -119,3 +119,5 @@ updated_at: 2026-12-30T23:43:43Z
 - **2026-12-30T23:30:17Z:** Train 14 active (`19` landed in Train 14, `origin/main @ a9af98ec3712`, `157` cumulative on `litlfred/qou`); `S1` `#22092` (W20 `182` drains, W21 active), `S2` `#22093` (W31 `qou-au2d`+4 attested cites, W32 active), `S7` `#22082` (B18 `118` left, B19 active), `S5` K7 active; `#22030` `OPEN`; `+12h merge+repin` ends `23:44Z` (`14m` left).
 
 - **2026-12-30T23:43:43Z:** `+12h merge+repin` window (`11:44Z–23:44Z`) cleanly concluded (`158 / 158` PRs landed on `litlfred/qou` @ `eb84c00fda27` + `3` cross-repo PRs = `161` total, `0` lost commits). Train 14 paused before `23:44Z`; dispatched fresh `site-publish.yml` + `paper-pdf.yml` on `eb84c00fda27`; `150` open `ready-to-merge` PRs queued (`16` ours + `134` peer); awaiting owner decision on extending merge window while siblings (`S1, S2, S5, S7`) continue PR production.
+
+- **2026-12-31T00:00:18Z:** Train 15 active (`1` landed in Train 15, `origin/main @ 1859c120293b`, `159` cumulative on `litlfred/qou`); `165` open `ready-to-merge` (`147` `antigravity/*`, max `#22137`); `S1` `#22131` (W21 crossed `202` drains, W22 active), `S7` `#22125` (B21 `<50` traps left, B22 `41->0` finish active), `S2` W32 & `S5` K7 active; `#22030` `OPEN`.
