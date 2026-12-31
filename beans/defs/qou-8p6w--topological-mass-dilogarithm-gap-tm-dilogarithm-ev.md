@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T17:24:15Z
+updated_at: 2026-12-31T17:33:37Z
 parent: qou-v2om
 ---
 
@@ -51,3 +51,8 @@ Verbatim: *"A Gaps G2 + G3 first (Recommended)"* ("Decide whether the integrand 
 
 Common facts: F1 the corpus already fixes INN(G_q) via quantum flatness (vanishing fake curvature); F2 an integrand pulled back from M gives MI = 1 on E_i (or any disc in it) whatever the crossed module, so a non-zero summand needs a singular or vertical integrand, which the corpus lacks; F3 hypothesis (c) forces a distributional transient part, outside Yekutieli's smooth MI; F4 any non-zero summand adds a geometric term, in tension with owner ruling 2026-12-27 "the mass is the braid trace with no geometric factor".
 Verdicts (not ranked by matching −Li₂^q): A0 INN/scalar dead for a non-zero summand; B1 shifted band dead; B3 finite bands dead for continuous z_i; C non-vanishing fake curvature conflicts with quantum flatness and the instanton derivation (dead). Live but each needs new choices or a restatement: B2 central extension (3 new choices; conflicts with INN and the Killing norm, which vanishes on the centre; no z_i); D disc inside E_i (fixes domain; z_i = radius in the affine coordinate); D′ base disc D_i ⊂ Σ (most consistent; removes qou-q4ol; z_i = residue/monodromy at p_i; changes the statement, needs a singular integrand). E (E_i as state-bundle fibre) only repairs the domain. Lean not run (no v4.35 Lie/topology oleans in the cache).
+
+## RESULT — Bring's surface (owner: "explore on brings surface canocnial triangulations... V on central pentagon, others are in ED that go around holes"; ED = exceptional divisor; #22228 commit c949ef50b8, audit §8)
+
+Projection: the degree-3 map π₃ : B → ℙ¹ of the figures (B ⊂ ℙ¹×ℙ¹ bidegree (3,3)), branched over the 12 icosahedron corners; target sphere is projective (Lean PodlesFamilyBring: no Podleś sphere at q ≠ 1). Two canonical triangulations (24 vertices, 90 edges, 60 triangles, A₅-invariant, swapped by odd permutations). "Central pentagon" in figure code is a two-sheet pentagon; the corpus says which pentagon carries V³ is a choice.
+Key derived facts: no exceptional divisor in the corpus goes round a handle (divisors are points, the six S_c, B, ruling lines, S_p); the handle-winding loops are lifts in B of loops round branch points. Brane-tower conjecture brane-boundary-exceptional-object holds at level 1 for S = span(ω) (adjoint, simple) but fails for larger S (infinite-rank kernels); its ℙ¹ is the Killing-null conic. No block joins π₃ and the tower; a chain exists only at q = 1 under that conjecture + reading ℂ⁴ as 2×2 matrices, and then E_i is the BASE of π₃. Per domain (INN, vanishing fake curvature): pentagon face — integrand undefined on B, value = boundary holonomy, new choices; handle cycle — integrand undefined, a path-ordered holonomy not a 2-D integral, new choices; whole closed B — reduced value 1 (Schreiber–Waldorf), no A₅-invariant marking; exceptional spheres — MI = 1. F2: if B sits over E_i, any integrand pulled back from M is 1 on all of B. Side flag: mass-identity-C's "value does not depend on Σ" holds for spanning discs only. Nothing adopted; Lean not run (no v4.35 Lie/topology oleans).
