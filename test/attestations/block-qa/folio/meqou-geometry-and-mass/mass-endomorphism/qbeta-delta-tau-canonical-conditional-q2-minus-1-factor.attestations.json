@@ -1070,6 +1070,23 @@
         "severity": "major",
         "evidence": "The block's FINAL paragraph, after the cross-reference list, is the dangling boilerplate banner: '**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall. It invokes real- or complex-analytic constructs, physical observables, and numerical evaluation at the substrate parameter q_0. ...' Nothing follows it. It is also FALSE here and contradicted by the block's own metadata: the .ts carries the tag 'pre-archimedean', the .md content is a pure ring identity (chi_lambda = (q^2-1)P_lambda summed against weights), and q_0 never appears in the block.",
         "notes": "PROPOSED (not applied -- REPORTED per the audit brief, which asks for this class): delete the trailing banner. SEVENTH recorded instance of the dangling 'Archimedean specialisation.' banner; the second in this batch (see phi-d-syt-count-conjecture.md), and like that one it is not merely orphaned but contradicts its own block. Math checked and CORRECT: substituting chi_lambda = (q^2-1)P_lambda into the weighted sum and factoring gives Delta = (q^2-1)P^can with P^can = sum y_lambda P_lambda, hence Delta(1) = 0. Minor: 'Here P_lambda(q) **form** the per-block witnesses' is the same forms-for-are verb substitution seen across this chapter; trailing whitespace after 'for q > 0.'"
+      },
+      {
+        "field_hash": {
+          "md": "0345824c95d8",
+          "ts": "a088d583b728",
+          "lean": "1ef95925ba74",
+          "lean_statement": "a9b5ea35bc31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md: dangling false 'Archimedean specialisation.' trailing banner removed and 'form the per-block witnesses' repaired to 'are'.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-performed-warmth": [

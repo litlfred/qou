@@ -172,6 +172,21 @@
         "severity": "minor",
         "evidence": "Block-final sentence: 'This yields the strongest falsifiability target in the chapter: a precise geometric divergence where the standard polynomial evaluates identically.' Unqualified in-chapter ranking; the intro also carries 'a critical falsifiability test' and 'the exact categorical mechanism resolving mutant ambiguity' for content that is downstream conjectural (the Bloch-group closure is stated as a conjecture, not a proved mechanism).",
         "notes": "proposed (structural - the ranking and the definite 'the exact categorical mechanism' are claim-strength, not construction): 'This gives the chapter a sharp falsifiability target: a geometric divergence where the standard polynomial evaluates identically,' and soften 'We identify the Bloch-group closure as the exact categorical mechanism' to 'We propose the Bloch-group closure as the categorical mechanism'."
+      },
+      {
+        "field_hash": {
+          "md": "bada406102db",
+          "ts": "dc2d5bc3ac5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of intro-mutant-jones-bloch-group.md: rewritten into three sober roadmap paragraphs; 'strongest falsifiability target', 'critical falsifiability test', and 'exact categorical mechanism' removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

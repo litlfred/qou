@@ -24,6 +24,23 @@
         "severity": "major",
         "evidence": "two section headers assert by denying: 'The one exceptional point is not a fudge' and 'Non-vacuity is proved, not assumed'",
         "notes": "proposed: 'The one exceptional point' and 'Non-vacuity'; both sections already state the positive claim in their first sentence. Header rewrites left to the author since they are the block's structure."
+      },
+      {
+        "field_hash": {
+          "md": "399c7294dd93",
+          "ts": "f4568324eca4",
+          "lean": "6dcb20149a06",
+          "lean_statement": "623357afc4c7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: fivetwo-envelope-transport.md:16,36 still retains both negation-contrast section headers ('The one exceptional point is not a fudge' and 'Non-vacuity is proved, not assumed')."
       }
     ],
     "trap-rhetorical-pivot": [

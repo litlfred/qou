@@ -898,6 +898,21 @@
         "severity": "major",
         "evidence": "'Step 5 is critical.' announces emphasis instead of placing it; the following sentence already carries the content (the threading link is LP-derived, not postulated).",
         "notes": "FIXED: 'Step 5 is critical. The threading link emerges...' -> 'The threading link of step 5 emerges...'. No content removed."
+      },
+      {
+        "field_hash": {
+          "md": "75be478a4835",
+          "ts": "c611802e9ece",
+          "lean": "28ab808ef25c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'Step 5 is critical.' was removed; the block is now a single clean definitional sentence."
       }
     ],
     "trap-thesis-restatement": [
