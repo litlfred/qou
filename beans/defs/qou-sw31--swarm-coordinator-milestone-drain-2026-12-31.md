@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T22:01:14Z
+updated_at: 2026-12-31T22:06:04Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -112,3 +112,6 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 - **2026-12-31T22:01:14Z restart + merge lane + owner taps.** Coordinator container restarted ~17:55Z; gap until ~21:55Z. Six workers had stopped on errors and were restarted by message (N-table, 6j, filtration, editor, holography, mass-tower). LANDED, KG PASS on each merge tree: #22231 → adad96de5c, #22250 → 70830b8495, #22247 → 64051ee1e6; #22248: main is now edba015f11 (see PR for its state).
   Owner words and taps, verbatim: on #22247 "i am confused... this is not the production mass, but a conjecture mass, and it is very wrong?" then "A Land (Recommended)"; conj:knot-mass-formula-unified "A Correct and state the miss (Recommended)"; mass integral "A Pause it (Recommended)", then "anything recovertable on mass integral?  is it close to right?" → "A Draft the replacement (Recommended)" + "and test dilogarithm clue" (supersedes the pause); N5 text "A Approve (Recommended)"; #22250 "A Land (Recommended)".
   Mass integral: as written the summand is trivial (audit PR #22228); the recovered form is already on main, prop:mass-identity-kz-every-coupling (traced loop integral of KZ). Draft and dilogarithm test assigned to mass-tower.
+
+- **2026-12-31T22:06:04Z owner directive + merges.** Owner, verbatim: "work the uniified mass formula confjuecture" (conj:knot-mass-formula-unified). Stage A (is it false as stated?) → vacuum session; stage B (what replaces it: relation of the closed-trace mass to def:mass-tower-colour-fidelity; existence/uniqueness from the four requirements of rem:mtower-derivation-gap) → mass-tower session. Coordinator's unverified hand check: at one strand the right side is 1 + m_e while def:mass-identity gives the unknot 1.
+  Owner card taps: "#22249 (Recommended),#22252 (Recommended),#22253 (Recommended)" (auto mode had refused the coordinator's merge of #22249 before the tap); Crossref "A Allow it (Recommended)", api.crossref.org added to the Default environment. LANDED: #22248 → edba015f11, #22249 → 01d7c8745a, #22252 → a41512717f; #22253 in the gate at this entry.
