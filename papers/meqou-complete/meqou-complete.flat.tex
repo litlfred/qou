@@ -353,7 +353,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes: Complete Edition: Volumes 0–3 and Annexes}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/f5c90ea0fc0a03fa40fd0d770194b9c176d98281}{\texttt{f5c90ea0f}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9fa48f5e693ca45650963d74ff4302a08536ccee}{\texttt{9fa48f5e6}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -376,7 +376,7 @@
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes}\\[0.5em]
 {\large\itshape Complete Edition: Volumes 0–3 and Annexes}\\[0.7em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/f5c90ea0fc0a03fa40fd0d770194b9c176d98281}{\texttt{f5c90ea0f}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9fa48f5e693ca45650963d74ff4302a08536ccee}{\texttt{9fa48f5e6}})}
 \end{center}
 
 \vspace{0.8em}
@@ -42292,11 +42292,11 @@ For Item 4, if $1 < q$, then $1 - p \ne 0$ (since $p = 1$ would force $q = q \cd
 \phantomsection\label{sec:qbeta-per-block-delta-tau-intro}
 The previous section computes the character difference of the braids $\mathcal{B}_{\mathfrak{n}}$ and $\mathcal{B}_{\mathfrak{p}}$ block by block. This section weights those blocks with Markov weights and studies the resulting $\beta$-decay trace increment $\Delta\mathrm{tr}_M(q) =\allowbreak{} \sum_{\lambda \vdash 3} y_\lambda(q)\,\chi_\lambda(\Delta_{T_\beta})(q)$ for the normal-form difference $\Delta_{T_\beta} =\allowbreak{} \mathcal{B}_{\mathfrak{n}} -\allowbreak{} \mathcal{B}_{\mathfrak{p}}$ of the two three-strand braids. The aim is to show that the increment vanishes at the classical point $q = 1$ with an explicit factor $q^2 - 1$, and to record its expansion there.
 
-The chain of dependence is short and partly conditional. \hyperref[conj:qbeta-per-block-chi-closed-forms]{The per-block closed forms} state, as a conjecture, that each block character carries the factor $q^2 - 1$ and pairs under the antipode. Granting them, \hyperref[prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor]{the factorisation} follows for any weights normalised by $y_{(3)} +\allowbreak{} 2y_{(2,1)} +\allowbreak{} y_{(1^3)} =\allowbreak{} 1$, because the factor comes out of every summand. For one explicit surrogate rational function, \hyperref[prop:qbeta-delta-tau-surrogate-taylor-coefficients]{the Taylor catalogue} computes the coefficients at $q = 1$ to order seven by power-series division. \hyperref[prop:qbeta-canonical-markov-weights-explicit-instance]{An explicit instance} shows that the normalisation hypothesis is satisfiable, using an auxiliary function $s/(1+s^2)$ (with $s^2 = q$) that is not the Markov parameter.
+The chain of dependence is short. \hyperref[prop:qbeta-per-block-chi-closed-forms]{The per-block closed forms} establish that each block character carries the factor $q^2 - 1$ and pairs under the antipode. From them, \hyperref[prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor]{the factorisation} follows for any weights normalised by $y_{(3)} +\allowbreak{} 2y_{(2,1)} +\allowbreak{} y_{(1^3)} =\allowbreak{} 1$, because the factor comes out of every summand. For one explicit surrogate rational function, \hyperref[prop:qbeta-delta-tau-surrogate-taylor-coefficients]{the Taylor catalogue} computes the coefficients at $q = 1$ to order seven by power-series division. \hyperref[prop:qbeta-canonical-markov-weights-explicit-instance]{An explicit instance} shows that the normalisation hypothesis is satisfiable, using an auxiliary function $s/(1+s^2)$ (with $s^2 = q$) that is not the Markov parameter.
 
-\begin{conjecture}[{Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$, antipode pairing, and vanishing at $q = 1$}]
-  \label{conj:qbeta-per-block-chi-closed-forms}
-  \blockannot[spec]{conj:qbeta-per-block-chi-closed-forms}{QOU.BraidKnot.chi_block_antipode_pairing}{meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md}
+\begin{proposition}[{Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$, antipode pairing, and vanishing at $q = 1$}]
+  \label{prop:qbeta-per-block-chi-closed-forms}
+  \blockannot[compiled]{prop:qbeta-per-block-chi-closed-forms}{QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.qbeta_per_block_chi_from_H3_representations}{meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md}
   \uses{prop:markov-trace-axiomatic-closed-form}
 \textbf{Per-block character closed forms and antipode pairing}
 
@@ -42330,16 +42330,38 @@ Each block vanishes at the classical point $q = 1$. The antipode pairing relates
   \;=\; q^{-4} \chi_{(3)}(\Delta_{T_\beta})(q).
 \]
 
-\emph{Evidence.} The stated forms are mutually consistent. Each is a rational function whose denominator is a power of $q$, so each is defined for $q > 0$, and each carries the factor $q^2 - 1$, so each vanishes at $q = 1$. The antipode pairing is the identity $q^{-4} \cdot q^{-1} = q^{-5}$ between the first and third forms. Substituting $\chi^{\mathrm{grp}}_{(2,1)} =\allowbreak{} (q^2-\allowbreak{}1)(-q^4-\allowbreak{}1)/(4q^3)$ gives $-P(q)\,\chi^{\mathrm{grp}}_{(2,1)}(q) =\allowbreak{} (q^2-\allowbreak{}1)(q^4+\allowbreak{}1)P(q)/(4q^3) =\allowbreak{} q^6\,\chi^{\mathrm{bor}}_{(2,1)}(q)$. Finally $P(1) = 2-5+5-5+5-5+2 = -1$, and the coefficient list of $P$ is symmetric. At first order in $w = q - 1$ the three characters are $-2w$, $-w$ and $-2w$. What is open is that these rational functions are the characters of $\Delta_{T_\beta} =\allowbreak{} \mathcal{B}_{\mathfrak{n}} -\allowbreak{} \mathcal{B}_{\mathfrak{p}}$: that requires fixing the words $\mathcal{B}_{\mathfrak{n}}$ and $\mathcal{B}_{\mathfrak{p}}$ and taking traces in the seminormal representations $V_{(3)}$, $V_{(2,1)}$, $V_{(1,1,1)}$ \cite{hoefsmit1974}.
-\end{conjecture}
+\emph{Proof.} Fix the canonical eleven-letter Borromean proton and neutron words in $H_3(q)$ with common core $C = (\sigma_0\sigma_1^{-1})^3$ and averaged crossing elements $\mathrm{avg}_i =\allowbreak{} \tfrac{1}{2}(\sigma_i +\allowbreak{} \sigma_i^{-1})$:
+\[
+  \mathcal{B}_{\mathfrak{p}} \;=\; C\,\sigma_0\,\mathrm{avg}_0\,\mathrm{avg}_1\,\sigma_0^2,
+  \qquad
+  \mathcal{B}_{\mathfrak{n}} \;=\; C\,\mathrm{avg}_0^2\,\sigma_1^{-1}\,\sigma_0^2,
+  \qquad
+  \Delta_{T_\beta} \;=\; \mathcal{B}_{\mathfrak{n}} - \mathcal{B}_{\mathfrak{p}}.
+\]
+Over any commutative ring containing $q$ and $q^{-1}$ ($q q^{-1} = 1$), the three irreducible representations of $H_3(q)$ \cite{hoefsmit1974} are realised as follows:
+
+\begin{enumerate}
+  \item On the trivial module $V_{(3)}$, $\sigma_i \mapsto q$ and $2\,\mathrm{avg}_i \mapsto\allowbreak{} q +\allowbreak{} q^{-1}$. The core acts as $(q q^{-1})^3 = 1$, giving
+$4\chi_{(3)}(\Delta_{T_\beta}) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 (q^{-1} -\allowbreak{} q) q^2 =\allowbreak{} -\frac{(q^2 - 1)(q^2 + 1)^2}{q}.$
+  \item On the sign module $V_{(1,1,1)}$, $\sigma_i \mapsto -q^{-1}$ and $2\,\mathrm{avg}_i \mapsto\allowbreak{} -(q +\allowbreak{} q^{-1})$. Again the core acts as $((-q^{-1})(-q))^3 = 1$, giving
+$4\chi_{(1,1,1)}(\Delta_{T_\beta}) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 (q^{-1} -\allowbreak{} q) q^{-2} =\allowbreak{} -\frac{(q^2 - 1)(q^2 + 1)^2}{q^5} =\allowbreak{} q^{-4}\cdot 4\chi_{(3)}(\Delta_{T_\beta}).$
+  \item On the two-dimensional module $V_{(2,1)}$, the integral Burau matrices
+$T_0 =\allowbreak{} \begin{pmatrix} q & 0 \\ 1 & -q^{-1} \end{pmatrix}, \qquad T_1 =\allowbreak{} \begin{pmatrix} -q^{-1} & 1 \\ 0 & q \end{pmatrix}$
+satisfy the quadratic relations $T_i^2 = (q - q^{-1})T_i + I$ and the braid relation $T_0 T_1 T_0 = T_1 T_0 T_1$, with $T_i^{-1} = T_i - (q - q^{-1})I$. Multiplying each of the eleven factors by $q$ clears all negative powers to polynomial matrices over $\mathbb{Z}[q]$; taking traces of $q^{11}\cdot 4\mathcal{B}_{\mathfrak{n}}$ and $q^{11}\cdot 4\mathcal{B}_{\mathfrak{p}}$ and cancelling $q^2$ yields
+$4 q^9\,\chi_{(2,1)}(\Delta_{T_\beta}) =\allowbreak{} (q^2 -\allowbreak{} 1)(q^4 +\allowbreak{} 1)\,P(q),$
+with $P(q) =\allowbreak{} 2q^{12} -\allowbreak{} 5q^{10} +\allowbreak{} 5q^8 -\allowbreak{} 5q^6 +\allowbreak{} 5q^4 -\allowbreak{} 5q^2 +\allowbreak{} 2$.
+\end{enumerate}
+
+Direct expansion confirms $q^{12}P(q^{-1}) = P(q)$ and $P(1) = -1$. Every closed form carries the factor $q^2 - 1$, so all three characters vanish at $q = 1$, with first-order coefficients $-2$, $-1$, and $-2$ in $w = q - 1$. Substituting $\chi^{\mathrm{grp}}_{(2,1)} =\allowbreak{} (q^2-\allowbreak{}1)(-q^4-\allowbreak{}1)/(4q^3)$ yields $q^6\chi^{\mathrm{bor}}_{(2,1)} =\allowbreak{} -P(q)\chi^{\mathrm{grp}}_{(2,1)}$. $\square$
+\end{proposition}
 
 \begin{proposition}[{Conditional on canonical Markov weights: $\Delta\mathrm{tr}_M^{\text{can}}(q)$ factors $(q^2 - 1)$}]
   \label{prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}
   \blockannot[compiled]{prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}{QOU.BraidKnot.delta_tau_M_canonical_eq_factor}{meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-per-block-chi-closed-forms}
 \textbf{Canonical $(q^2 - 1)$ factor of the Markov trace difference}
 
-Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension normalisation $y_{(3)}(q) +\allowbreak{} 2 \, y_{(2,1)}(q) +\allowbreak{} y_{(1,1,1)}(q) =\allowbreak{} 1$ for $q > 0$. Write $\chi_\lambda(q)$ for the three rational functions given in \hyperref[conj:qbeta-per-block-chi-closed-forms]{Per-block character closed forms}; that they are the characters of $\Delta_{T_\beta}$ is conjectural, and the result below speaks about $\Delta_{T_\beta}$ only under that conjecture.
+Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension normalisation $y_{(3)}(q) +\allowbreak{} 2 \, y_{(2,1)}(q) +\allowbreak{} y_{(1,1,1)}(q) =\allowbreak{} 1$ for $q > 0$. Write $\chi_\lambda(q)$ for the three per-block characters of $\Delta_{T_\beta}$ established in \hyperref[prop:qbeta-per-block-chi-closed-forms]{Per-block character closed forms}.
 
 Define the canonical trace difference $\Delta\mathrm{tr}_M^{\text{can}}(q)$ as the weighted sum:
 \[
@@ -42383,7 +42405,7 @@ The factor $q^2 - 1$ is visible in each of the three rational functions $\chi_\l
 \textbf{What the factorisation leaves open}
 
 \begin{itemize}
-  \item \textbf{The characters.} Reading the result as a statement about $\Delta_{T_\beta}$ needs the conjectured \hyperref[conj:qbeta-per-block-chi-closed-forms]{per-block character closed forms}.
+  \item \textbf{The characters.} The three per-block characters of $\Delta_{T_\beta}$ are established in \hyperref[prop:qbeta-per-block-chi-closed-forms]{per-block character closed forms}.
   \item \textbf{Concrete canonical weights.} The hypothesis on the weights is satisfied by the $z = q^3/(q^2+1)$ Wenzl–Markov weights $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$, $y_{(1^3)} = 0$. These are rational in $q$ and satisfy the normalisation.
   \item \textbf{Higher-order Taylor coefficients of $\Delta\mathrm{tr}_M^{\text{can}}$.} Vanishing at $q = 1$ (order-0) is an immediate consequence. Higher orders depend on the specific behaviour of $y_\lambda(q)$ at $q = 1$, which the dimension-normalisation axiom does not uniquely determine.
 \end{itemize}
@@ -42391,7 +42413,7 @@ The factor $q^2 - 1$ is visible in each of the three rational functions $\chi_\l
 \begin{proposition}[{Catalogue: Taylor coefficients of $\Delta\mathrm{tr}_M^{\text{surr}}$ at $q = 1$, orders 0..7}]
   \label{prop:qbeta-delta-tau-surrogate-taylor-coefficients}
   \blockannot[drafted]{prop:qbeta-delta-tau-surrogate-taylor-coefficients}{QOU.BraidKnot.SurrogateTaylor.surrogate_taylor_division}{meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-per-block-chi-closed-forms}
 \textbf{Catalogue (Taylor coefficients of the surrogate $\Delta\mathrm{tr}_M$).}
 \emph{The Taylor coefficients $c_n$ of}
 \href{qbeta-per-block-chi-closed-forms.md}{the surrogate trace difference}
@@ -42456,12 +42478,12 @@ above move.
 \begin{proof}[{Proof of the Taylor coefficients of the surrogate $\Delta\mathrm{tr}_M$}]
   \label{prf:qbeta-delta-tau-surrogate-taylor-coefficients}
   \blockannot[drafted]{prf:qbeta-delta-tau-surrogate-taylor-coefficients}{}{meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients-proof.md}
-  \uses{prop:qbeta-delta-tau-surrogate-taylor-coefficients, conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-delta-tau-surrogate-taylor-coefficients, prop:qbeta-per-block-chi-closed-forms}
 The catalogue is a statement about one explicit rational function, so its proof is a power-series division; what deserves explanation is why the leading coefficients vanish and why the first three orders do not depend on the ordering frame.
 
 \emph{The division.} Put $q = 1 + w$. The numerator $N(1+w)$ and the denominator $D(1+\allowbreak{}w) =\allowbreak{} 4(1+\allowbreak{}w)^8\bigl((1+\allowbreak{}w)^2 +\allowbreak{} (1+\allowbreak{}w) +\allowbreak{} 1\bigr)$ are polynomials in $w$ with integer coefficients, and $D(1) = 4 \cdot 3 = 12 \ne 0$. So $N/D$ is a power series in $w$, and its coefficients are found order by order from $c_k =\allowbreak{} \bigl(N_k -\allowbreak{} \sum_{j<k} c_j D_{k-j}\bigr)/D_0$, where $N_k$, $D_k$ are the coefficients of $w^k$. Carried out in exact rational arithmetic to $k = 7$, this gives the eight values in the table, and the same division applied to the grouped-frame closed form gives the second list.
 
-\emph{Why $c_0 = 0$.} The coefficients of $N$ sum to zero, so $N(1) = 0$ and $c_0 = N(1)/D(1) = 0$. This matches the vanishing at the classical point of the conjectured per-block closed forms, each of which carries the factor $q^2 - 1$ (\hyperref[conj:qbeta-per-block-chi-closed-forms]{per-block closed forms}); the computation here does not depend on them. The next coefficient is $c_1 = N'(1)/D(1) = -10/12 = -5/6$.
+\emph{Why $c_0 = 0$.} The coefficients of $N$ sum to zero, so $N(1) = 0$ and $c_0 = N(1)/D(1) = 0$. This matches the vanishing at the classical point of the per-block closed forms, each of which carries the factor $q^2 - 1$ (\hyperref[prop:qbeta-per-block-chi-closed-forms]{per-block closed forms}); the computation here does not depend on them. The next coefficient is $c_1 = N'(1)/D(1) = -10/12 = -5/6$.
 
 \emph{Why orders $0$, $1$ and $2$ are frame-independent.} The two frames differ only in the two-dimensional block: by the per-block closed forms, $\chi^{\mathrm{bor}}_{(2,1)} =\allowbreak{} -P(q)\,q^{-6}\,\chi^{\mathrm{grp}}_{(2,1)}$, and the weights do not depend on the frame. The difference of the two surrogates is therefore a weight times
 \[
@@ -42474,7 +42496,7 @@ The first factor carries $q^2 - 1$, so it is $O(w)$. In the second, $P(1) = -1$ 
 \begin{proposition}[{Explicit $\sqrt q$-bearing instance of $\mathbf{CanonicalMarkovWeightsH3}$ (class is inhabitable)}]
   \label{prop:qbeta-canonical-markov-weights-explicit-instance}
   \blockannot[drafted]{prop:qbeta-canonical-markov-weights-explicit-instance}{QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec}{meqou-geometry-and-mass/mass-endomorphism/qbeta-canonical-markov-weights-explicit-instance.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms, prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}
+  \uses{prop:qbeta-per-block-chi-closed-forms, prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}
 \textbf{Explicit instance of canonical Markov weights}
 
 The canonical Markov-weight hypothesis (stated in \href{qbeta-per-block-chi-closed-forms.md}{Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$} §Extension \#4) is satisfiable. An explicit $\sqrt q$-bearing instance is:
@@ -43815,7 +43837,7 @@ These notes support the chapter's last four sections: the complex volume, the pe
 
 The first group surrounds \hyperref[conj:binding-qbeta-complex-volume]{complex-volume unification}: the polarisation choice in the deformed volume function, the channel rotation in the Askey scheme, the reading of bound against free as a path in the character variety, the proposal that mass, electromagnetic phase and colour grading are modulus, phase and $S_3$ grading of one trace, and the derivation of \hyperref[prop:color-pair-s5-factorization]{the factorisation into colour and pair coordinates}.
 
-The second group supplies the computations behind \hyperref[rem:chi-per-irrep-cyclotomic-closed-forms]{the closed forms}: rational identities in the Macdonald coordinate $u = q^2$, the \refterm{hecke-algebra}{Hecke}-algebra and Markov-trace scaffolding, the derivations of the alternating and two-dimensional characters, a conjectured cyclotomic factor pattern for larger $n$, convergence and truncation of the $\mathfrak{Q}_\beta$ product, and the scope of \hyperref[conj:qbeta-per-block-chi-closed-forms]{the per-block statements} and their comparison at the aether deformation parameter.
+The second group supplies the computations behind \hyperref[rem:chi-per-irrep-cyclotomic-closed-forms]{the closed forms}: rational identities in the Macdonald coordinate $u = q^2$, the \refterm{hecke-algebra}{Hecke}-algebra and Markov-trace scaffolding, the derivations of the alternating and two-dimensional characters, a conjectured cyclotomic factor pattern for larger $n$, convergence and truncation of the $\mathfrak{Q}_\beta$ product, and the scope of \hyperref[prop:qbeta-per-block-chi-closed-forms]{the per-block statements} and their comparison at the aether deformation parameter.
 
 The last group surrounds \hyperref[prop:hecke-baer-star-generic]{the Baer-$*$ structure} and the objects of the topological-mass section: central idempotents as a complete system of projections, the chirality structure on period classes, the table of Bring-embeddable knots, and the structure of \hyperref[def:algebraic-quantum-volume]{the algebraic quantum volume}, \hyperref[def:habiro-ring]{the Habiro ring} and \hyperref[def:phi-q-piece]{the $\Phi_q$-pieces}.
 
@@ -74702,7 +74724,7 @@ q^{\nu+2k+2} - q^{k+1} - q^{\nu+k+1} + 1 = \bigl(1 - q^{k+1}\bigr)\bigl(1 - q^{\
 \phantomsection\label{rem:pair-determines-dispersion-lit}\begin{proposition}[{Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence}]
   \label{prop:qbeta-z-recursion-to-ck-recursion-bridge}
   \blockannot[compiled]{prop:qbeta-z-recursion-to-ck-recursion-bridge}{QOU.BraidKnot.z_recursion_forward_form}{meqou-standard-model/mass-habiro-plancherel/qbeta-z-recursion-to-ck-recursion-bridge.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-per-block-chi-closed-forms}
 \emph{For any \texttt{ZRecursion\allowbreak{}Coeffs} instance with Taylor coefficient sequence $a_n$, and for $n \geq 1$,}
 \[
   a_{n+1} = -\frac{3n}{2(n+1)} \cdot a_n -\frac{2n-1}{4(n+1)} \cdot a_{n-1}.
@@ -78733,7 +78755,9 @@ For $\lambda = q - q^{-1}$ this is the mass tower $\mathcal M(W)$ of that chart.
   \label{prop:mixed-cable-recoupling-defect}
   \blockannot[compiled]{prop:mixed-cable-recoupling-defect}{QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff}{meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect.md}
   \uses{def:aether-parameter, rem:mtower-assumed-principles}
-Let $R$ be a commutative ring, $\delta \in R$, and write $[2] = \delta$, $[3] = \delta^2 - 1$. On three strands the hook shape $(2,1)$ has a multiplicity space of rank two. A piece acting on strands $1, 2$ is diagonal in one basis of it, with weights $a_0, a_1$; a piece acting on strands $2, 3$ is diagonal in a second basis, with weights $b_0, b_1$. The two bases are related by the recoupling matrix, with denominators cleared,
+Let $R$ be a commutative ring, $\delta \in R$, and write $[2] = \delta$, $[3] = \delta^2 - 1$.
+
+\emph{Setting.} The items below are identities about the following coefficient expressions; that they describe pieces glued through a cable is the reading, and is not part of what is proved. On three strands the hook shape $(2,1)$ is read as having a multiplicity space of rank two. A piece acting on strands $1, 2$ is taken diagonal in one basis of it, with weights $a_0, a_1$; a piece acting on strands $2, 3$ is taken diagonal in a second basis, with weights $b_0, b_1$. The two bases are taken to be related by the recoupling matrix, with denominators cleared,
 \[
   F = \begin{pmatrix} -1 & [3] \\ 1 & 1 \end{pmatrix}.
 \]
@@ -78744,7 +78768,7 @@ Let $R$ be a commutative ring, $\delta \in R$, and write $[2] = \delta$, $[3] = 
 \[
   e_1 (\delta - e_2)\, e_1 = (\delta^2 - 1)\, e_1 .
 \]
-So the two transition weights between the bases are $1/[2]^2$ and $[3]/[2]^2$.
+When $\delta$ is invertible, with $p_i = e_i/\delta$, this and $e_1 e_2 e_1 = e_1$ read $p_1 p_2 p_1 = [2]^{-2}\, p_1$ and $p_1 (1 -\allowbreak{} p_2)\, p_1 =\allowbreak{} [3][2]^{-2}\, p_1$. Cleared of denominators the two weights are $1$ and $[3]$, and they sum to $[2]^2$.
 2. \emph{Recoupling squares to a scalar.} $F^2 = [2]^2 \cdot 1$.
 3. \emph{Glued trace and its defect.} With $A = \mathrm{diag}(a_0, a_1)$ and $B = \mathrm{diag}(b_0, b_1)$,
 \[
@@ -78756,9 +78780,9 @@ So the two transition weights between the bases are $1/[2]^2$ and $[3]/[2]^2$.
 
 \begin{enumerate}
   \item \emph{When the trace factorises.} If $R$ has no zero divisors and $[2]^2 \neq 2$, the left side of the last identity vanishes if and only if $a_0 = a_1$ or $b_0 = b_1$: one of the two pieces is a scalar on the multiplicity space.
-  \item \emph{Central pieces.} Let $\tau$ be a trace on a ring $H$, and $E_{00}, E_{01}, E_{10}, E_{11}$ elements with $\tau(z E_{01} E_{10}) =\allowbreak{} c\,\tau(z E_{00})$ and $\tau(z E_{10} E_{01}) =\allowbreak{} c\,\tau(z E_{11})$. If $z$ commutes with $E_{01}$, then $c\,\tau(z E_{00}) =\allowbreak{} c\,\tau(z E_{11})$.
-  \item \emph{Two crossings.} For $\delta = q + q^{-1}$, a crossing on strands $1, 2$ has weights $-q^{-1}, q$, and so does a crossing on strands $2, 3$ in its own basis. Their glued trace is $-[2]^2$, and the defect of item 3 is $-([2]^2 - 2)[2]^2$.
-  \item \emph{Reaction coefficients.} For pieces $\alpha + \beta\sigma$ on strands $1, 2$ and $\alpha' + \beta'\sigma$ on strands $2, 3$ the defect is $-([2]^2 - 2)[2]^2\,\beta\beta'$. With $Q = [2] - 2$ and $h = q - q^{-1}$,
+  \item \emph{Central pieces.} Let $H$ be a ring, $\tau \colon H \to R$ a map with $\tau(xy) = \tau(yx)$, $c \in R$, and $z, E_{00}, E_{01}, E_{10}, E_{11}$ elements of $H$ with $\tau(z E_{01} E_{10}) =\allowbreak{} c\,\tau(z E_{00})$ and $\tau(z E_{10} E_{01}) =\allowbreak{} c\,\tau(z E_{11})$. If $z$ commutes with $E_{01}$, then $c\,\tau(z E_{00}) =\allowbreak{} c\,\tau(z E_{11})$.
+  \item \emph{Two crossings.} Let $q \in R$ be invertible with $\delta = q + q^{-1}$, and take as the crossing $\sigma_i = q - e_i$, which has weight $q - \delta = -q^{-1}$ where $e_i$ acts by $\delta$ and weight $q$ where $e_i$ acts by $0$. With the weights $(-q^{-1}, q)$ for a crossing on strands $1, 2$ and the same pair for a crossing on strands $2, 3$ in its own basis, the glued trace is $-[2]^2$, and the defect of item 3 is $-([2]^2 - 2)[2]^2$.
+  \item \emph{Reaction coefficients.} For pieces $\alpha + \beta\sigma_1$ and $\alpha' + \beta'\sigma_2$, with $q$, $\delta$ and $\sigma_i$ as in item 6, the weights are $(\alpha -\allowbreak{} \beta q^{-1}, \alpha +\allowbreak{} \beta q)$ and $(\alpha' -\allowbreak{} \beta' q^{-1}, \alpha' +\allowbreak{} \beta' q)$, and the defect is $-([2]^2 - 2)[2]^2\,\beta\beta'$. With $Q = [2] - 2$ and $h = q - q^{-1}$,
 \end{enumerate}
 \[
   [2]^2 - 2 = Q(Q + 4) + 2 = h^2 + 2 .
@@ -78769,21 +78793,21 @@ So the two transition weights between the bases are $1/[2]^2$ and $[3]/[2]^2$.
   \label{prf:mixed-cable-recoupling-defect}
   \blockannot[compiled]{prf:mixed-cable-recoupling-defect}{QOU.StandardModel.N18Recoupling.mixed_cable_defect}{meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect-proof.md}
   \uses{prop:mixed-cable-recoupling-defect}
-The trace through a cable factorises when the cable carries a rank-one cut. The hook has a rank-two multiplicity space, and the two pieces are diagonal in different bases of it. The proof computes how far apart those bases are.
+The trace through a cable factorises when the cable carries a rank-one cut. In the setting of the statement the hook has a rank-two multiplicity space and the two pieces are diagonal in different bases of it. The proof computes how far apart those bases are.
 
-\emph{Item 1.} Since $\delta$ is central, $e_1 \delta e_1 =\allowbreak{} \delta e_1^2 =\allowbreak{} \delta^2 e_1$. Subtracting $e_1 e_2 e_1 = e_1$ gives the claim. Dividing by the three normalisations of the idempotents $e_i/\delta$ gives the weights $1/[2]^2$ and $([2]^2 - 1)/[2]^2$: a state in the first channel of one basis is found in the first channel of the other with weight $1/[2]^2$.
+\emph{Item 1.} Since $\delta$ is central, $e_1 \delta e_1 =\allowbreak{} \delta e_1^2 =\allowbreak{} \delta^2 e_1$. Subtracting $e_1 e_2 e_1 = e_1$ gives the claim. When $\delta$ is invertible, dividing by the three normalisations of the elements $p_i = e_i/\delta$ gives $p_1 p_2 p_1 = [2]^{-2} p_1$ and $p_1(1 -\allowbreak{} p_2)p_1 =\allowbreak{} ([2]^2 -\allowbreak{} 1)[2]^{-2} p_1$. In the setting this is read as: a state in the first channel of one basis is found in the first channel of the other with weight $1/[2]^2$.
 
 \emph{Item 2.} Multiply out: the diagonal entries of $F^2$ are $1 + [3]$ and the off-diagonal entries are $-[3] + [3]$ and $-1 + 1$. Since $1 + [3] = \delta^2$, $F^2 = [2]^2$.
 
-\emph{Item 3.} Because $F^2$ is a scalar, $F B F$ is $[2]^2$ times the matrix of $B$ in the first basis. Its diagonal entries are $b_0 + [3] b_1$ and $[3] b_0 + b_1$: each is $b$ averaged against the two transition weights of item 1. Pairing with $a_0, a_1$ gives the trace. For the defect, expand $[2]^2 (a_0 + a_1)(b_0 + b_1)$ with $[2]^2 = [3] + 1$ and subtract. The terms $a_i b_i$ carry the coefficient $2 - [2]^2$ and the terms $a_i b_j$, $i \neq j$, carry $2[3] - [2]^2 = [2]^2 - 2$, so the difference is $-([2]^2 -\allowbreak{} 2)(a_0 b_0 +\allowbreak{} a_1 b_1 -\allowbreak{} a_0 b_1 -\allowbreak{} a_1 b_0)$. The trace would factorise if all four transition weights were $\tfrac12$; the defect measures their distance from that.
+\emph{Item 3.} Because $F^2 = [2]^2$, so that $F^{-1} = F/[2]^2$ where $[2]$ is invertible, $F B F$ is then $[2]^2$ times the matrix of $B$ in the first basis; the computation of its entries needs no inverse. Its diagonal entries are $b_0 + [3] b_1$ and $[3] b_0 + b_1$: each is $b$ averaged against the two transition weights of item 1. Pairing with $a_0, a_1$ gives the trace. For the defect, expand $[2]^2 (a_0 + a_1)(b_0 + b_1)$ with $[2]^2 = [3] + 1$ and subtract. The terms $a_i b_i$ carry the coefficient $2 - [2]^2$ and the terms $a_i b_j$, $i \neq j$, carry $2[3] - [2]^2 = [2]^2 - 2$, so the difference is $-([2]^2 -\allowbreak{} 2)(a_0 b_0 +\allowbreak{} a_1 b_1 -\allowbreak{} a_0 b_1 -\allowbreak{} a_1 b_0)$. The trace would factorise if all four transition weights were $\tfrac12$; the defect measures their distance from that.
 
 \emph{Item 4.} A product of three factors vanishes in a ring without zero divisors only if one factor does, and $[2]^2 - 2 \neq 0$ by hypothesis.
 
-\emph{Item 5.} Move $z$ past $E_{01}$ and use the trace property: $\tau(z E_{01} E_{10}) =\allowbreak{} \tau(E_{01} z E_{10}) =\allowbreak{} \tau(z E_{10} E_{01})$. The two sides are $c\,\tau(z E_{00})$ and $c\,\tau(z E_{11})$. A piece central in the cable window, such as a full twist, therefore has equal weights and passes item 4.
+\emph{Item 5.} Move $z$ past $E_{01}$ and use the trace property: $\tau(z E_{01} E_{10}) =\allowbreak{} \tau(E_{01} z E_{10}) =\allowbreak{} \tau(z E_{10} E_{01})$. The two sides are $c\,\tau(z E_{00})$ and $c\,\tau(z E_{11})$. When $c$ can be cancelled and the $E_{ij}$ are the matrix units of the hook block, so that $\tau(z E_{ii})$ are the weights of $z$, a piece central in the cable window, such as a full twist, has equal weights and passes item 4. That identification is not formalised.
 
-\emph{Item 6.} Put $a_0 = b_0 = -q^{-1}$ and $a_1 = b_1 = q$ in item 3. The trace is $q^2 + q^{-2} - 2[3] = -[2]^2$, and $a_0 - a_1 = -[2]$ on both sides.
+\emph{Item 6.} The weights of $\sigma_i = q - e_i$ are $q - \delta = -q^{-1}$ and $q$. Put $a_0 = b_0 = -q^{-1}$ and $a_1 = b_1 = q$ in item 3. The trace is $q^2 + q^{-2} - 2[3] = -[2]^2$, and $a_0 - a_1 = -[2]$ on both sides.
 
-\emph{Item 7.} The piece $\alpha + \beta\sigma$ has weights $\alpha - \beta q^{-1}$ and $\alpha + \beta q$, whose difference is $-\beta[2]$; the scalar part $\alpha$ cancels. Substituting in item 3 gives the defect. The two forms of the coefficient follow from $[2] = Q + 2$ and $[2]^2 - h^2 = 4$. At $q = 1$ the coefficient is $2$, so the defect is already present for the symmetric group.
+\emph{Item 7.} The piece $\alpha + \beta\sigma_1$ has weights $\alpha - \beta q^{-1}$ and $\alpha + \beta q$, whose difference is $-\beta[2]$; the scalar part $\alpha$ cancels. Substituting in item 3 gives the defect. The two forms of the coefficient follow from $[2] = Q + 2$ and $[2]^2 - h^2 = 4$. At $q = 1$ the coefficient $[2]^2 - 2$ is $2$.
 \end{proof}
 
 \begin{definition}[{The mass tower as an element of $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$}]
@@ -112984,7 +113008,7 @@ This section holds the nuclear benchmarks of two fluid-dynamics theorems. They a
 \phantomsection\label{sec:predictions-intro}
 Reproducing known physical constants from published tables establishes consistency, not discovery. Whenever a mathematical framework matches values already printed in CODATA \cite{codata2022}, the Particle Data Group review \cite{pdg2024}, or the Atomic Mass Evaluation \cite{ame2020}, an external reader rightly asks whether discrete structural choices were consciously or unconsciously steered toward the published figures. Only a pre-registered, zero-fit prediction settles that objection: one committed publicly before the decisive measurement concludes, with no continuous parameters left to adjust and an unambiguous quantitative falsification rule.
 
-This chapter collects every falsifiable blind prediction derived from the proton-pinned substrate value $q_0 \approx 1.1099786$ and separates it from the post-dictions examined in the preceding two chapters. Every numerical entry in this chapter is evaluated with zero fitted parameters beyond the three documented calibrations ($m_e$, $q_0$, and $m_{\pi^\pm}$) and the open named premises catalogued in the introduction, except where the text names a further measured input: the proton lifetimes, the rare-decay rates and one of the two neutron-skin pairs use such inputs and are not predictions from $q_0$ alone. Where a prediction depends on an unproved conditional premise, that premise is stated explicitly alongside the quantitative falsification threshold.
+This chapter collects every falsifiable blind prediction derived from the proton-pinned aether value $q_0 \approx 1.1099786$ and separates it from the post-dictions examined in the preceding two chapters. Every numerical entry in this chapter is evaluated with zero fitted parameters beyond the three documented calibrations ($m_e$, $q_0$, and $m_{\pi^\pm}$) and the open named premises catalogued in the introduction, except where the text names a further measured input: the proton lifetimes, the rare-decay rates and one of the two neutron-skin pairs use such inputs and are not predictions from $q_0$ alone. Where a prediction depends on an unproved conditional premise, that premise is stated explicitly alongside the quantitative falsification threshold.
 
 \subparagraph{Classification Protocol}
 
@@ -113148,7 +113172,7 @@ $\frac{\delta\omega_{\mathrm{Th}}}{\omega_{\mathrm{Th}}} =\allowbreak{} K_\alpha
 
 \subparagraph{Exact Zero-Fit Coupled Drift Ratios Under Local $q(x)$}
 
-In this framework every dimensionless coupling and mass ratio is an algebraic function of the single substrate parameter $q(x)$. Any hypothetical local variation $\delta q / q$ therefore drives all fundamental constants along a single locked trajectory with logarithmic sensitivities $\kappa_{\mathcal{O}} =\allowbreak{} \mathrm{d}\ln\mathcal{O}/\mathrm{d}\ln q\big\vert _{q_0}$:
+In this framework every dimensionless coupling and mass ratio is an algebraic function of the single aether parameter $q(x)$. Any hypothetical local variation $\delta q / q$ therefore drives all fundamental constants along a single locked trajectory with logarithmic sensitivities $\kappa_{\mathcal{O}} =\allowbreak{} \mathrm{d}\ln\mathcal{O}/\mathrm{d}\ln q\big\vert _{q_0}$:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}}
@@ -113188,7 +113212,7 @@ Measurements of the permanent electric dipole moment of the neutron at the Paul 
 In this framework strong-CP protection operates without introducing a Peccei–Quinn axion. Two independent algebraic mechanisms lock the effective QCD vacuum angle $\bar\theta_{\mathrm{QCD}} =\allowbreak{} \theta_{\mathrm{QCD}} +\allowbreak{} \arg\det(M_u M_d)$ to zero at tree level:
 
 \begin{enumerate}
-  \item \textbf{Bare topological vanishing.} Under the bar-involution $q \mapsto q^{-1}$ the topological vacuum angle is parity-odd while the real substrate action is even, forcing $\theta_{\mathrm{QCD}} = 0$ identically (conditional on the per-generation $\mathbb{Z}_5$ charge assignment).
+  \item \textbf{Bare topological vanishing.} Under the bar-involution $q \mapsto q^{-1}$ the topological vacuum angle is parity-odd while the real aether action is even, forcing $\theta_{\mathrm{QCD}} = 0$ identically (conditional on the per-generation $\mathbb{Z}_5$ charge assignment).
   \item \textbf{Real positive-determinant quark mass matrices.} In the skew-Cayley quark texture of Bring's surface, the off-diagonal imaginary CP phase cancels identically from the determinant, yielding $\det(M_u M_d) =\allowbreak{} 0.0000929573\;\mathrm{GeV}^6 >\allowbreak{} 0$ and $\bar\theta_{\mathrm{tree}} = 0$ on both surviving discrete CKM branches.
 \end{enumerate}
 
@@ -117579,7 +117603,7 @@ Items 3 and 4 unfold the definitions with $b_1 = 2g$. For units $2$ and $p$, $(2
 So in a domain where $p$ and $2$ are units, the torus restriction of the Habiro norm equals $p^{-1}$ only at $q = 1$. At any other unit $q$ the two candidate scales of \texttt{Meson\allowbreak{}Em\allowbreak{}Scale\allowbreak{}Reading} differ. This compares the two candidates and does not choose between them.
 
 \begin{quote}
-\textbf{Scope.} Items 1 to 3 are facts about permutations. They do not build an instance of \texttt{Meson\allowbreak{}Swap\allowbreak{}Is\allowbreak{}Transposition}. That needs two further hypotheses: that strand relabellings act as Bring's symmetries, and that the meson exchange moves exactly one pair of strands. \texttt{Meson\allowbreak{}Em\allowbreak{}Scale\allowbreak{}Reading} also has no instance. The module's argument that uniformity with the α\_EM loop favours the substrate-$q$ scale over $p^{-1}$ is a structural argument, not a theorem. The period symbol $p$ is an abstract unit, the measure $(p\,b_1)^{-1}$ is the Betti-route choice, and nothing is compared with data.
+\textbf{Scope.} Items 1 to 3 are facts about permutations. They do not build an instance of \texttt{Meson\allowbreak{}Swap\allowbreak{}Is\allowbreak{}Transposition}. That needs two further hypotheses: that strand relabellings act as Bring's symmetries, and that the meson exchange moves exactly one pair of strands. \texttt{Meson\allowbreak{}Em\allowbreak{}Scale\allowbreak{}Reading} also has no instance. The module's argument that uniformity with the α\_EM loop favours the aether-$q$ scale over $p^{-1}$ is a structural argument, not a theorem. The period symbol $p$ is an abstract unit, the measure $(p\,b_1)^{-1}$ is the Betti-route choice, and nothing is compared with data.
 \end{quote}
 \end{proposition}
 

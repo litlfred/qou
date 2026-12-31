@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/f5c90ea0fc0a03fa40fd0d770194b9c176d98281}{\texttt{f5c90ea0f}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9fa48f5e693ca45650963d74ff4302a08536ccee}{\texttt{9fa48f5e6}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/f5c90ea0fc0a03fa40fd0d770194b9c176d98281}{\texttt{f5c90ea0f}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9fa48f5e693ca45650963d74ff4302a08536ccee}{\texttt{9fa48f5e6}})}
 \end{center}
 
 \vspace{0.8em}
@@ -14716,11 +14716,11 @@ For Item 4, if $1 < q$, then $1 - p \ne 0$ (since $p = 1$ would force $q = q \cd
 \phantomsection\label{sec:qbeta-per-block-delta-tau-intro}
 The previous section computes the character difference of the braids $\mathcal{B}_{\mathfrak{n}}$ and $\mathcal{B}_{\mathfrak{p}}$ block by block. This section weights those blocks with Markov weights and studies the resulting $\beta$-decay trace increment $\Delta\mathrm{tr}_M(q) =\allowbreak{} \sum_{\lambda \vdash 3} y_\lambda(q)\,\chi_\lambda(\Delta_{T_\beta})(q)$ for the normal-form difference $\Delta_{T_\beta} =\allowbreak{} \mathcal{B}_{\mathfrak{n}} -\allowbreak{} \mathcal{B}_{\mathfrak{p}}$ of the two three-strand braids. The aim is to show that the increment vanishes at the classical point $q = 1$ with an explicit factor $q^2 - 1$, and to record its expansion there.
 
-The chain of dependence is short and partly conditional. \hyperref[conj:qbeta-per-block-chi-closed-forms]{The per-block closed forms} state, as a conjecture, that each block character carries the factor $q^2 - 1$ and pairs under the antipode. Granting them, \hyperref[prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor]{the factorisation} follows for any weights normalised by $y_{(3)} +\allowbreak{} 2y_{(2,1)} +\allowbreak{} y_{(1^3)} =\allowbreak{} 1$, because the factor comes out of every summand. For one explicit surrogate rational function, \hyperref[prop:qbeta-delta-tau-surrogate-taylor-coefficients]{the Taylor catalogue} computes the coefficients at $q = 1$ to order seven by power-series division. \hyperref[prop:qbeta-canonical-markov-weights-explicit-instance]{An explicit instance} shows that the normalisation hypothesis is satisfiable, using an auxiliary function $s/(1+s^2)$ (with $s^2 = q$) that is not the Markov parameter.
+The chain of dependence is short. \hyperref[prop:qbeta-per-block-chi-closed-forms]{The per-block closed forms} establish that each block character carries the factor $q^2 - 1$ and pairs under the antipode. From them, \hyperref[prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor]{the factorisation} follows for any weights normalised by $y_{(3)} +\allowbreak{} 2y_{(2,1)} +\allowbreak{} y_{(1^3)} =\allowbreak{} 1$, because the factor comes out of every summand. For one explicit surrogate rational function, \hyperref[prop:qbeta-delta-tau-surrogate-taylor-coefficients]{the Taylor catalogue} computes the coefficients at $q = 1$ to order seven by power-series division. \hyperref[prop:qbeta-canonical-markov-weights-explicit-instance]{An explicit instance} shows that the normalisation hypothesis is satisfiable, using an auxiliary function $s/(1+s^2)$ (with $s^2 = q$) that is not the Markov parameter.
 
-\begin{conjecture}[{Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$, antipode pairing, and vanishing at $q = 1$}]
-  \label{conj:qbeta-per-block-chi-closed-forms}
-  \blockannot[spec]{conj:qbeta-per-block-chi-closed-forms}{QOU.BraidKnot.chi_block_antipode_pairing}{meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md}
+\begin{proposition}[{Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$, antipode pairing, and vanishing at $q = 1$}]
+  \label{prop:qbeta-per-block-chi-closed-forms}
+  \blockannot[compiled]{prop:qbeta-per-block-chi-closed-forms}{QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.qbeta_per_block_chi_from_H3_representations}{meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md}
   \uses{prop:markov-trace-axiomatic-closed-form}
 \textbf{Per-block character closed forms and antipode pairing}
 
@@ -14754,16 +14754,38 @@ Each block vanishes at the classical point $q = 1$. The antipode pairing relates
   \;=\; q^{-4} \chi_{(3)}(\Delta_{T_\beta})(q).
 \]
 
-\emph{Evidence.} The stated forms are mutually consistent. Each is a rational function whose denominator is a power of $q$, so each is defined for $q > 0$, and each carries the factor $q^2 - 1$, so each vanishes at $q = 1$. The antipode pairing is the identity $q^{-4} \cdot q^{-1} = q^{-5}$ between the first and third forms. Substituting $\chi^{\mathrm{grp}}_{(2,1)} =\allowbreak{} (q^2-\allowbreak{}1)(-q^4-\allowbreak{}1)/(4q^3)$ gives $-P(q)\,\chi^{\mathrm{grp}}_{(2,1)}(q) =\allowbreak{} (q^2-\allowbreak{}1)(q^4+\allowbreak{}1)P(q)/(4q^3) =\allowbreak{} q^6\,\chi^{\mathrm{bor}}_{(2,1)}(q)$. Finally $P(1) = 2-5+5-5+5-5+2 = -1$, and the coefficient list of $P$ is symmetric. At first order in $w = q - 1$ the three characters are $-2w$, $-w$ and $-2w$. What is open is that these rational functions are the characters of $\Delta_{T_\beta} =\allowbreak{} \mathcal{B}_{\mathfrak{n}} -\allowbreak{} \mathcal{B}_{\mathfrak{p}}$: that requires fixing the words $\mathcal{B}_{\mathfrak{n}}$ and $\mathcal{B}_{\mathfrak{p}}$ and taking traces in the seminormal representations $V_{(3)}$, $V_{(2,1)}$, $V_{(1,1,1)}$ \cite{hoefsmit1974}.
-\end{conjecture}
+\emph{Proof.} Fix the canonical eleven-letter Borromean proton and neutron words in $H_3(q)$ with common core $C = (\sigma_0\sigma_1^{-1})^3$ and averaged crossing elements $\mathrm{avg}_i =\allowbreak{} \tfrac{1}{2}(\sigma_i +\allowbreak{} \sigma_i^{-1})$:
+\[
+  \mathcal{B}_{\mathfrak{p}} \;=\; C\,\sigma_0\,\mathrm{avg}_0\,\mathrm{avg}_1\,\sigma_0^2,
+  \qquad
+  \mathcal{B}_{\mathfrak{n}} \;=\; C\,\mathrm{avg}_0^2\,\sigma_1^{-1}\,\sigma_0^2,
+  \qquad
+  \Delta_{T_\beta} \;=\; \mathcal{B}_{\mathfrak{n}} - \mathcal{B}_{\mathfrak{p}}.
+\]
+Over any commutative ring containing $q$ and $q^{-1}$ ($q q^{-1} = 1$), the three irreducible representations of $H_3(q)$ \cite{hoefsmit1974} are realised as follows:
+
+\begin{enumerate}
+  \item On the trivial module $V_{(3)}$, $\sigma_i \mapsto q$ and $2\,\mathrm{avg}_i \mapsto\allowbreak{} q +\allowbreak{} q^{-1}$. The core acts as $(q q^{-1})^3 = 1$, giving
+$4\chi_{(3)}(\Delta_{T_\beta}) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 (q^{-1} -\allowbreak{} q) q^2 =\allowbreak{} -\frac{(q^2 - 1)(q^2 + 1)^2}{q}.$
+  \item On the sign module $V_{(1,1,1)}$, $\sigma_i \mapsto -q^{-1}$ and $2\,\mathrm{avg}_i \mapsto\allowbreak{} -(q +\allowbreak{} q^{-1})$. Again the core acts as $((-q^{-1})(-q))^3 = 1$, giving
+$4\chi_{(1,1,1)}(\Delta_{T_\beta}) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 (q^{-1} -\allowbreak{} q) q^{-2} =\allowbreak{} -\frac{(q^2 - 1)(q^2 + 1)^2}{q^5} =\allowbreak{} q^{-4}\cdot 4\chi_{(3)}(\Delta_{T_\beta}).$
+  \item On the two-dimensional module $V_{(2,1)}$, the integral Burau matrices
+$T_0 =\allowbreak{} \begin{pmatrix} q & 0 \\ 1 & -q^{-1} \end{pmatrix}, \qquad T_1 =\allowbreak{} \begin{pmatrix} -q^{-1} & 1 \\ 0 & q \end{pmatrix}$
+satisfy the quadratic relations $T_i^2 = (q - q^{-1})T_i + I$ and the braid relation $T_0 T_1 T_0 = T_1 T_0 T_1$, with $T_i^{-1} = T_i - (q - q^{-1})I$. Multiplying each of the eleven factors by $q$ clears all negative powers to polynomial matrices over $\mathbb{Z}[q]$; taking traces of $q^{11}\cdot 4\mathcal{B}_{\mathfrak{n}}$ and $q^{11}\cdot 4\mathcal{B}_{\mathfrak{p}}$ and cancelling $q^2$ yields
+$4 q^9\,\chi_{(2,1)}(\Delta_{T_\beta}) =\allowbreak{} (q^2 -\allowbreak{} 1)(q^4 +\allowbreak{} 1)\,P(q),$
+with $P(q) =\allowbreak{} 2q^{12} -\allowbreak{} 5q^{10} +\allowbreak{} 5q^8 -\allowbreak{} 5q^6 +\allowbreak{} 5q^4 -\allowbreak{} 5q^2 +\allowbreak{} 2$.
+\end{enumerate}
+
+Direct expansion confirms $q^{12}P(q^{-1}) = P(q)$ and $P(1) = -1$. Every closed form carries the factor $q^2 - 1$, so all three characters vanish at $q = 1$, with first-order coefficients $-2$, $-1$, and $-2$ in $w = q - 1$. Substituting $\chi^{\mathrm{grp}}_{(2,1)} =\allowbreak{} (q^2-\allowbreak{}1)(-q^4-\allowbreak{}1)/(4q^3)$ yields $q^6\chi^{\mathrm{bor}}_{(2,1)} =\allowbreak{} -P(q)\chi^{\mathrm{grp}}_{(2,1)}$. $\square$
+\end{proposition}
 
 \begin{proposition}[{Conditional on canonical Markov weights: $\Delta\mathrm{tr}_M^{\text{can}}(q)$ factors $(q^2 - 1)$}]
   \label{prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}
   \blockannot[compiled]{prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}{QOU.BraidKnot.delta_tau_M_canonical_eq_factor}{meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-per-block-chi-closed-forms}
 \textbf{Canonical $(q^2 - 1)$ factor of the Markov trace difference}
 
-Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension normalisation $y_{(3)}(q) +\allowbreak{} 2 \, y_{(2,1)}(q) +\allowbreak{} y_{(1,1,1)}(q) =\allowbreak{} 1$ for $q > 0$. Write $\chi_\lambda(q)$ for the three rational functions given in \hyperref[conj:qbeta-per-block-chi-closed-forms]{Per-block character closed forms}; that they are the characters of $\Delta_{T_\beta}$ is conjectural, and the result below speaks about $\Delta_{T_\beta}$ only under that conjecture.
+Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension normalisation $y_{(3)}(q) +\allowbreak{} 2 \, y_{(2,1)}(q) +\allowbreak{} y_{(1,1,1)}(q) =\allowbreak{} 1$ for $q > 0$. Write $\chi_\lambda(q)$ for the three per-block characters of $\Delta_{T_\beta}$ established in \hyperref[prop:qbeta-per-block-chi-closed-forms]{Per-block character closed forms}.
 
 Define the canonical trace difference $\Delta\mathrm{tr}_M^{\text{can}}(q)$ as the weighted sum:
 \[
@@ -14807,7 +14829,7 @@ The factor $q^2 - 1$ is visible in each of the three rational functions $\chi_\l
 \textbf{What the factorisation leaves open}
 
 \begin{itemize}
-  \item \textbf{The characters.} Reading the result as a statement about $\Delta_{T_\beta}$ needs the conjectured \hyperref[conj:qbeta-per-block-chi-closed-forms]{per-block character closed forms}.
+  \item \textbf{The characters.} The three per-block characters of $\Delta_{T_\beta}$ are established in \hyperref[prop:qbeta-per-block-chi-closed-forms]{per-block character closed forms}.
   \item \textbf{Concrete canonical weights.} The hypothesis on the weights is satisfied by the $z = q^3/(q^2+1)$ Wenzl–Markov weights $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$, $y_{(1^3)} = 0$. These are rational in $q$ and satisfy the normalisation.
   \item \textbf{Higher-order Taylor coefficients of $\Delta\mathrm{tr}_M^{\text{can}}$.} Vanishing at $q = 1$ (order-0) is an immediate consequence. Higher orders depend on the specific behaviour of $y_\lambda(q)$ at $q = 1$, which the dimension-normalisation axiom does not uniquely determine.
 \end{itemize}
@@ -14815,7 +14837,7 @@ The factor $q^2 - 1$ is visible in each of the three rational functions $\chi_\l
 \begin{proposition}[{Catalogue: Taylor coefficients of $\Delta\mathrm{tr}_M^{\text{surr}}$ at $q = 1$, orders 0..7}]
   \label{prop:qbeta-delta-tau-surrogate-taylor-coefficients}
   \blockannot[drafted]{prop:qbeta-delta-tau-surrogate-taylor-coefficients}{QOU.BraidKnot.SurrogateTaylor.surrogate_taylor_division}{meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-per-block-chi-closed-forms}
 \textbf{Catalogue (Taylor coefficients of the surrogate $\Delta\mathrm{tr}_M$).}
 \emph{The Taylor coefficients $c_n$ of}
 \href{qbeta-per-block-chi-closed-forms.md}{the surrogate trace difference}
@@ -14880,12 +14902,12 @@ above move.
 \begin{proof}[{Proof of the Taylor coefficients of the surrogate $\Delta\mathrm{tr}_M$}]
   \label{prf:qbeta-delta-tau-surrogate-taylor-coefficients}
   \blockannot[drafted]{prf:qbeta-delta-tau-surrogate-taylor-coefficients}{}{meqou-geometry-and-mass/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients-proof.md}
-  \uses{prop:qbeta-delta-tau-surrogate-taylor-coefficients, conj:qbeta-per-block-chi-closed-forms}
+  \uses{prop:qbeta-delta-tau-surrogate-taylor-coefficients, prop:qbeta-per-block-chi-closed-forms}
 The catalogue is a statement about one explicit rational function, so its proof is a power-series division; what deserves explanation is why the leading coefficients vanish and why the first three orders do not depend on the ordering frame.
 
 \emph{The division.} Put $q = 1 + w$. The numerator $N(1+w)$ and the denominator $D(1+\allowbreak{}w) =\allowbreak{} 4(1+\allowbreak{}w)^8\bigl((1+\allowbreak{}w)^2 +\allowbreak{} (1+\allowbreak{}w) +\allowbreak{} 1\bigr)$ are polynomials in $w$ with integer coefficients, and $D(1) = 4 \cdot 3 = 12 \ne 0$. So $N/D$ is a power series in $w$, and its coefficients are found order by order from $c_k =\allowbreak{} \bigl(N_k -\allowbreak{} \sum_{j<k} c_j D_{k-j}\bigr)/D_0$, where $N_k$, $D_k$ are the coefficients of $w^k$. Carried out in exact rational arithmetic to $k = 7$, this gives the eight values in the table, and the same division applied to the grouped-frame closed form gives the second list.
 
-\emph{Why $c_0 = 0$.} The coefficients of $N$ sum to zero, so $N(1) = 0$ and $c_0 = N(1)/D(1) = 0$. This matches the vanishing at the classical point of the conjectured per-block closed forms, each of which carries the factor $q^2 - 1$ (\hyperref[conj:qbeta-per-block-chi-closed-forms]{per-block closed forms}); the computation here does not depend on them. The next coefficient is $c_1 = N'(1)/D(1) = -10/12 = -5/6$.
+\emph{Why $c_0 = 0$.} The coefficients of $N$ sum to zero, so $N(1) = 0$ and $c_0 = N(1)/D(1) = 0$. This matches the vanishing at the classical point of the per-block closed forms, each of which carries the factor $q^2 - 1$ (\hyperref[prop:qbeta-per-block-chi-closed-forms]{per-block closed forms}); the computation here does not depend on them. The next coefficient is $c_1 = N'(1)/D(1) = -10/12 = -5/6$.
 
 \emph{Why orders $0$, $1$ and $2$ are frame-independent.} The two frames differ only in the two-dimensional block: by the per-block closed forms, $\chi^{\mathrm{bor}}_{(2,1)} =\allowbreak{} -P(q)\,q^{-6}\,\chi^{\mathrm{grp}}_{(2,1)}$, and the weights do not depend on the frame. The difference of the two surrogates is therefore a weight times
 \[
@@ -14898,7 +14920,7 @@ The first factor carries $q^2 - 1$, so it is $O(w)$. In the second, $P(1) = -1$ 
 \begin{proposition}[{Explicit $\sqrt q$-bearing instance of $\mathbf{CanonicalMarkovWeightsH3}$ (class is inhabitable)}]
   \label{prop:qbeta-canonical-markov-weights-explicit-instance}
   \blockannot[drafted]{prop:qbeta-canonical-markov-weights-explicit-instance}{QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec}{meqou-geometry-and-mass/mass-endomorphism/qbeta-canonical-markov-weights-explicit-instance.md}
-  \uses{conj:qbeta-per-block-chi-closed-forms, prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}
+  \uses{prop:qbeta-per-block-chi-closed-forms, prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor}
 \textbf{Explicit instance of canonical Markov weights}
 
 The canonical Markov-weight hypothesis (stated in \href{qbeta-per-block-chi-closed-forms.md}{Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$} §Extension \#4) is satisfiable. An explicit $\sqrt q$-bearing instance is:
@@ -16239,7 +16261,7 @@ These notes support the chapter's last four sections: the complex volume, the pe
 
 The first group surrounds \hyperref[conj:binding-qbeta-complex-volume]{complex-volume unification}: the polarisation choice in the deformed volume function, the channel rotation in the Askey scheme, the reading of bound against free as a path in the character variety, the proposal that mass, electromagnetic phase and colour grading are modulus, phase and $S_3$ grading of one trace, and the derivation of \hyperref[prop:color-pair-s5-factorization]{the factorisation into colour and pair coordinates}.
 
-The second group supplies the computations behind \hyperref[rem:chi-per-irrep-cyclotomic-closed-forms]{the closed forms}: rational identities in the Macdonald coordinate $u = q^2$, the Hecke-algebra and Markov-trace scaffolding, the derivations of the alternating and two-dimensional characters, a conjectured cyclotomic factor pattern for larger $n$, convergence and truncation of the $\mathfrak{Q}_\beta$ product, and the scope of \hyperref[conj:qbeta-per-block-chi-closed-forms]{the per-block statements} and their comparison at the aether deformation parameter.
+The second group supplies the computations behind \hyperref[rem:chi-per-irrep-cyclotomic-closed-forms]{the closed forms}: rational identities in the Macdonald coordinate $u = q^2$, the Hecke-algebra and Markov-trace scaffolding, the derivations of the alternating and two-dimensional characters, a conjectured cyclotomic factor pattern for larger $n$, convergence and truncation of the $\mathfrak{Q}_\beta$ product, and the scope of \hyperref[prop:qbeta-per-block-chi-closed-forms]{the per-block statements} and their comparison at the aether deformation parameter.
 
 The last group surrounds \hyperref[prop:hecke-baer-star-generic]{the Baer-$*$ structure} and the objects of the topological-mass section: central idempotents as a complete system of projections, the chirality structure on period classes, the table of Bring-embeddable knots, and the structure of \hyperref[def:algebraic-quantum-volume]{the algebraic quantum volume}, \hyperref[def:habiro-ring]{the Habiro ring} and \hyperref[def:phi-q-piece]{the $\Phi_q$-pieces}.
 
