@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-31T17:22:34.746064+00:00",
-  "commitSha": "d827a837bf62abe090446a71e9b68a74721f2117",
+  "computedAt": "2026-12-31T22:10:09.547019+00:00",
+  "commitSha": "8306f9b8ba2c7686ccb3210d58ea4e26a9c98035",
   "assertions": [
     {
       "name": "li_2_q_finite_proton",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "hydrogen-step-by-step",
   "scriptFile": "hydrogen_step_by_step.py",
   "scriptHash": "515da2857945",
-  "scriptCommitSha": "2472d11a6f6a7f4489bc052e6ddc3a659a09f796",
+  "scriptCommitSha": "768806fd6bbcb4663db2bd4f22a0601ef90f0b77",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -97,11 +97,11 @@
     "upstream_witness_hashes": [
       {
         "path": "proton-mass-full-tower-50dps.witness.json",
-        "sha256": "f6536347c4da8e11e59b9952eddd36bb0ff09288d641e14a7c98ef48ccc500ac",
-        "size_bytes": 6946,
-        "commitSha": "d827a837bf62abe090446a71e9b68a74721f2117",
-        "scriptCommitSha": "2472d11a6f6a7f4489bc052e6ddc3a659a09f796",
-        "computedAt": "2026-12-31T17:22:34.398077+00:00"
+        "sha256": "de291577470586e66f73afbef46982dc3d62591943f92aec16d29476825ac24b",
+        "size_bytes": 7266,
+        "commitSha": "8306f9b8ba2c7686ccb3210d58ea4e26a9c98035",
+        "scriptCommitSha": "768806fd6bbcb4663db2bd4f22a0601ef90f0b77",
+        "computedAt": "2026-12-31T22:09:58.692961+00:00"
       },
       {
         "path": "q-pinning-50-digit.witness.json",

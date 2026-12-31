@@ -1,30 +1,30 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-31T17:22:34.398077+00:00",
-  "commitSha": "d827a837bf62abe090446a71e9b68a74721f2117",
+  "computedAt": "2026-12-31T22:09:58.692961+00:00",
+  "commitSha": "8306f9b8ba2c7686ccb3210d58ea4e26a9c98035",
   "assertions": [
     {
       "name": "m_p_within_1_percent",
-      "computed": "0.990400624780985817648752115350515821037324911825052151572087",
+      "computed": "0.995094729335804163882284013932031426100316857267198422307863",
       "expected": "0",
       "passed": false,
       "tolerance": "0.01"
     },
     {
       "name": "m_p_within_2_percent",
-      "computed": "0.990400624780985817648752115350515821037324911825052151572087",
+      "computed": "0.995094729335804163882284013932031426100316857267198422307863",
       "expected": "0",
       "passed": false,
       "tolerance": "0.02"
     }
   ],
   "allPassed": false,
-  "durationMs": 11,
+  "durationMs": 17,
   "computation": "proton-mass-full-tower-50dps",
   "scriptFile": "derive_m_p_hecke_full_tower_50dps.py",
-  "scriptHash": "dc6cacfc567d",
-  "scriptCommitSha": "2472d11a6f6a7f4489bc052e6ddc3a659a09f796",
+  "scriptHash": "32d38c1e7da7",
+  "scriptCommitSha": "768806fd6bbcb4663db2bd4f22a0601ef90f0b77",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -46,7 +46,7 @@
     ],
     "reproduce": "python3 -u computations/derive_m_p_hecke_full_tower_50dps.py"
   },
-  "description": "Full mass-endomorphism tower derivation of m_p, m_n, m_e at MPFR @ 50 dps. Sums T1 (descended) + T2 (single brane tower) + T3 (pair brane tower) + T4 (Frobenius co-Casimir) using the MPFR-native per-generator volumes from terms-2-3-atom-per-gen-mpfr-50dps.witness.json. m_p prediction in MeV computed as (m_p_hecke / m_e_hecke) × M_E_MEV. Three-cal discipline respected: only CAL-1 (M_E_MEV) and CAL-2 (q_0) consumed; no CODATA m_p / m_n / Q_β injection. The residual (+1.835 % vs CODATA m_p) is the framework's actual prediction error at this truncation; closure of T5 / T6 for the electron at MPFR is the next research step.",
+  "description": "Full mass-endomorphism tower derivation of m_p, m_n, m_e at MPFR @ 50 dps. Sums T1 (descended) + T2 (single brane tower) + T3 (pair brane tower) + T4 (Frobenius co-Casimir) using the MPFR-native per-generator volumes from terms-2-3-atom-per-gen-mpfr-50dps.witness.json. m_p prediction in MeV computed as (m_p_hecke / m_e_hecke) × M_E_MEV. Three-cal discipline respected: only CAL-1 (M_E_MEV) and CAL-2 (q_0) consumed; no CODATA m_p / m_n / Q_β injection. Particle masses are in units of m_e; with no electron row the anchor is 1. The formula is a conjecture (conj:knot-mass-formula-unified) and falls short of the measured m_p by a factor of several hundred; see `comparisons`.",
   "contentBlock": "ident:mass-endomorphism-tower",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
@@ -95,21 +95,25 @@
         ]
       },
       "electron": {
-        "m_hecke_50dps": "0.51099895069"
+        "m_hecke_50dps": "1",
+        "unit": "m_e",
+        "source": "CAL-1 anchor"
       }
     },
     "ratios": {
-      "m_p_over_m_e_50dps": "17.6259184716624505667991920665349728040107983183729483585097",
-      "m_n_over_m_e_50dps": "16.9940654276361833483134027840944044588660022350736343880976"
+      "m_p_over_m_e_50dps": "9.00682584396700073950838289793914376703720496411779315928004",
+      "m_n_over_m_e_50dps": "8.68394960147929581806459960393556530038098440943782188720255",
+      "m_p_over_m_e_unified_formula_T1_to_T4": "4.63815129263161729457974145167673794035682885659705088721832",
+      "m_n_over_m_e_unified_formula_T1_to_T4": "4.36811046899825273980814986348844904812897777951326470932889"
     },
     "predictions_MeV": {
-      "m_p_pred_50dps": "9.00682584396700073950838289793914376703720496411780312574058",
-      "m_n_pred_50dps": "8.68394960147929581806459960393556530038098440943783149638591"
+      "m_p_pred_50dps": "4.60247855531471104487523768730564382843306554685465649880144",
+      "m_n_pred_50dps": "4.43748913420076383479111554424606346286665769045198122744223"
     },
     "comparisons": {
       "m_p_codata_MeV": "938.27208943",
-      "rel_diff_p": "0.990400624780985817648752115350515821037324911825052151572087",
-      "rel_diff_p_ppm": "990400.624780985817648752115350515821037324911825052151572087"
+      "rel_diff_p": "0.995094729335804163882284013932031426100316857267198422307863",
+      "rel_diff_p_ppm": "995094.729335804163882284013932031426100316857267198422307863"
     },
     "lean_uniqueness_ref": {
       "nucleus": "proton",

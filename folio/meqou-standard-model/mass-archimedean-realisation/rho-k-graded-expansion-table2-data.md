@@ -1,4 +1,4 @@
-| Graded ρ_K piece | Six-term theorem term | Status |
+| Graded ρ_K piece | Unified mass formula term | Status |
 |:---|:---|:---|
 | LO piece $Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e$ | (constituent calibration of $T_1 = \|\!\mathrm{tr}_M(T_w)\!\|$) | proved |
 | single-gen $\tfrac{\alpha}{2} \sum \ln(\hat V_i \cdot \overline{\hat V_i})$ | Kashaev limit of $T_2 = -\sum \mathrm{Li}_2^q(-\hat V_i)$ | 0.18% empirical |
