@@ -220,6 +220,11 @@ def main():
     )
     out["verdict"] = verdict
     out["coincidences_d_q_eq_su2"] = coincidences
+    out["scriptFile"] = "docs/audits/scripts/keystone_step1_gate_wrt_vs_wlambda.py"
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    WitnessBuilder.stamp_staleness_metadata(
+        out, script_path=__file__, engine="mpmath", q0_anchor=None
+    )
     print("\nVERDICT:\n" + verdict)
 
     wpath = "computations/keystone-step1-gate-wrt-vs-wlambda.witness.json"
