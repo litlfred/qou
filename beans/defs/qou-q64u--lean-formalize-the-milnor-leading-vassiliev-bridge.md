@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-31T17:49:56Z
+updated_at: 2026-12-31T17:51:12Z
 parent: b9cj
 ---
 
@@ -98,3 +98,5 @@ Papers obtained through export.arxiv.org (arxiv.org itself is not an allowed hos
 - S1a: branch claude/habiro-clasper-stage1-commutator-trees-2026-12-31, head 93c0ee397169cb403e9461ef8209fdd604e56303. QOU/BraidsAndKnots/Clasper/CommutatorTree.lean (Mathlib only, sorry-free on v4.35): CTree, eval, ckSubgroup, CkRel (equivalence, monotone, congruence), three subgroups lemma with a normal target, lcs_commutator_le ([Γ_i, Γ_j] ≤ Γ_{i+j+1}), ckSubgroup_le_lcs. Lean-only. Gates running.
 - Still to do in S1: closed-braid level (CkEquiv on ClosedBraidEquiv classes, IsBrunnian, Milnor invariant) — blocked for lean-direct by the missing v4.35 qou olean cache (qou-cr35); and the paper intake into library/ (document-intake skill; PDFs are copyrighted arXiv preprints, so manifest and fair-use excerpts only).
 - Next provable step that needs no cache: the converse Γ_{k-1} ≤ ckSubgroup g k when g generates G, then S3 (C_k-equivalent ⇒ equal on invariants of degree < k) at the group-ring level.
+
+- 2026-12-31: S0 PR #22241 merged into main as 9fa48f5e693ca45650963d74ff4302a08536ccee (relayed by the acting merge manager). Paper intake into library/ is to ship with S1 (not yet done).
