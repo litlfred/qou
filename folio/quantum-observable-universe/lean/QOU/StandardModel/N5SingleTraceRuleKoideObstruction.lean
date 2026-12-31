@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -14,8 +13,8 @@ import Mathlib.Tactic.Module
 
 Preregistered: `computations/probes/n5_single_trace_rule/PREREGISTRATION.md`, class C1.
 
-The charged lepton of generation `g` is the two-strand word `σ ^ (2 g)`. A *linear readout* is one
-`R`-linear functional `L` with `m g = L (σ ^ (2 g))`.
+The charged lepton of generation `g` is the two-strand word `σ ^ (2 g)`. A *linear readout* is one map
+`L` to the base ring that respects subtraction and scalars, with `m g = L (σ ^ (2 g))`.
 
 1. `hecke_sq_sq`: from `σ² = h σ + 1` alone, `σ⁴ = (h² + 2) σ² - 1`.
 2. `ladder_recurrence`: `σ ^ (2 (g + 2)) = (h² + 2) σ ^ (2 (g + 1)) - σ ^ (2 g)`.
@@ -61,9 +60,10 @@ theorem ladder_recurrence (h : R) (σ : H) (hσ : σ * σ = h • σ + 1) (g : �
 
 /-- Every linear readout of the ladder satisfies the same recurrence. -/
 theorem linear_readout_recurrence (h : R) (σ : H) (hσ : σ * σ = h • σ + 1)
-    (L : H →ₗ[R] R) (g : ℕ) :
+    (L : H → R) (hsub : ∀ x y : H, L (x - y) = L x - L y)
+    (hsmul : ∀ (r : R) (x : H), L (r • x) = r * L x) (g : ℕ) :
     L ((σ * σ) ^ (g + 2)) = (h ^ 2 + 2) * L ((σ * σ) ^ (g + 1)) - L ((σ * σ) ^ g) := by
-  rw [ladder_recurrence h σ hσ g, map_sub, map_smul, smul_eq_mul]
+  rw [ladder_recurrence h σ hσ g, hsub, hsmul]
 
 end Algebra
 
@@ -92,13 +92,15 @@ quadratic with `h = q - q⁻¹` and let `L` be any linear functional. If the thr
 squares of `0 < se < sm < st`, the Koide defect of `(se, sm, st)` is not zero. -/
 theorem no_linear_readout_koide {H : Type*} [Ring H] [Algebra R H]
     (q qi : R) (hq : q * qi = 1) (hq1 : 1 ≤ q) (hq3 : q ≤ 3)
-    (σ : H) (hσ : σ * σ = (q - qi) • σ + 1) (L : H →ₗ[R] R)
+    (σ : H) (hσ : σ * σ = (q - qi) • σ + 1)
+    (L : H → R) (hsub : ∀ x y : H, L (x - y) = L x - L y)
+    (hsmul : ∀ (r : R) (x : H), L (r • x) = r * L x)
     {se sm st : R} (hse : 0 < se) (hsem : se < sm) (hmt : sm < st)
     (h1 : L ((σ * σ) ^ 1) = se ^ 2) (h2 : L ((σ * σ) ^ 2) = sm ^ 2)
     (h3 : L ((σ * σ) ^ 3) = st ^ 2) :
     koideDefect3 se sm st ≠ 0 := by
   intro hk
-  have hrec := linear_readout_recurrence (q - qi) σ hσ L 1
+  have hrec := linear_readout_recurrence (q - qi) σ hσ L hsub hsmul 1
   rw [h1, h2, h3] at hrec
   have hbig := koide_forces_large_coefficient hse hsem hmt hk hrec
   have hd : (q - qi) ^ 2 + 2 = q ^ 2 + qi ^ 2 := by linear_combination -2 * hq

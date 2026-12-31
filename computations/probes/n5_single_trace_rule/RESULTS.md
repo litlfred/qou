@@ -9,7 +9,7 @@ no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`, the choice axiom
 library tactics, with no classical tactic in the source):
 
 - `hecke_sq_sq`: σ² = hσ + 1 gives σ⁴ = (h² + 2)σ² − 1.
-- `linear_readout_recurrence`: for every R-linear L, with m_g = L(σ^{2g}),
+- `linear_readout_recurrence`: for every map L to the base ring that respects subtraction and scalars (every R-linear L in particular), with m_g = L(σ^{2g}),
   m_{g+2} = (h² + 2)·m_{g+1} − m_g. For h = q − q⁻¹ the coefficient is q² + q⁻².
 - `koide_forces_large_coefficient`: an ordered positive Koide triple with m₃ = d·m₂ − m₁ has
   1369 < 100·d (uses the proved bound 1369·m₂ < 100·m₃).
