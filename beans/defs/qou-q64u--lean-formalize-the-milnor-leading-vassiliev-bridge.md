@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-31T17:18:49Z
+updated_at: 2026-12-31T17:22:17Z
 parent: b9cj
 ---
 
@@ -89,3 +89,6 @@ S3 and S4 are expected to close. S5–S7 are research-grade formalisations with 
 
 ### Next action
 S0 is blocked on access to the papers. Meanwhile S1 (definitions) can start, since it depends only on the model above.
+
+## 2026-12-31 S0 up: draft PR #22241 (session_01EucfRq5DQ2E9WYR3PV4nNj)
+Papers obtained through export.arxiv.org (arxiv.org itself is not an allowed host; *.arxiv.org is) and read. Branch claude/habiro-clasper-stage0-literature-2026-12-31, head d02455fa9e275439ef0353384436eb4ab0e2c1f6: docs/audits/2026-12-31-habiro-clasper-plan.md (verbatim statements, model, stages) and a docstring-only citation fix in MilnorVassilievBridge.lean. Corrections to the plan note above: in Habiro (math/0510460) the results are Theorems 2 and 3; "Theorems 1.1, 1.2" is the numbering of Habiro–Meilhan (math/0510534), whose 1.1 restates them and whose 1.2 is the quadratic form (for links in S^3). The class field muBar_realized (separation by exactly ±1) is not a statement of either paper: owner question if the class is to change. S0 is no longer blocked. Next: S1 definitions.
