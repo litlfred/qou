@@ -481,6 +481,21 @@
         "severity": "major",
         "evidence": "Four unqualified claims in 13 lines, and they contradict the block's own siblings: 'The threading-link picture halves it exactly, with no free parameters'; 'Every quantity is determined by the Bring's surface geometry'; 'The Alexander polynomial requires no input beyond q'; 'the threading efficiency ratio is constant for all even N'. Recomputed: Delta_T(2,6)(q_0)/6 = 3.043706/6 = 0.507284, not exactly 1/2 - the identity is exact only in the q -> 1 limit, where Delta = N/2. And carbon-chains-benzene-intro.md, describing the same estimate, says the opposite: 'the molecular energy scale |.|_mol is an input here, not derived from the substrate calibration' and calls it 'an order-of-magnitude check, not a sharp parameter-free prediction'.",
         "notes": "STRUCTURAL - not fixed. Proposed: adopt the sibling intro's hedging verbatim; replace 'halves it exactly' with 'halves it at q = 1 (0.5073 at q_0)' and drop 'with no free parameters', which the sibling block explicitly disclaims."
+      },
+      {
+        "field_hash": {
+          "md": "b2dea6bc146b",
+          "ts": "9df3d3af777e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): all four overclaims flagged in 2026-08-22 were removed; the block now states explicitly that the linking-number ratio 1/2 is evaluated at q = 1 and that two inputs (proportionality and the molecular energy quantum |q + q^{-1}|_mol) are chosen rather than derived."
       }
     ],
     "trap-nonspeakable": [

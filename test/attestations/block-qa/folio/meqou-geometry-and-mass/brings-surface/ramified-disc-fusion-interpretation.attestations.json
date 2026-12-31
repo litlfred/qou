@@ -424,6 +424,21 @@
         "severity": "major",
         "evidence": "Closer restated sentence 1 ('links the internal Reeb flow to the boundary observable').",
         "notes": "fixed: deleted closer 'This establishes the correspondence mapping a Reeb trajectory to its boundary Galois permutation.' -> (removed)"
+      },
+      {
+        "field_hash": {
+          "md": "693d27da9e34",
+          "ts": "7ade13969346"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of ramified-disc-fusion-interpretation.md: trailing restatement ('This establishes the correspondence mapping a Reeb trajectory to its boundary Galois permutation.') removed.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-performed-warmth": [

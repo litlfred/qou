@@ -511,6 +511,21 @@
         "severity": "major",
         "evidence": "'The nuclear chart is not a phenomenological fit; it is the set of integer solutions to an algebraic equation determined by the single parameter $q$.' - assert-by-denial in the diagnostic form, and the denial is doing the rhetorical work rather than drawing a mathematical distinction. It is also not the substantive-contrast false-positive class, because the block's own algebra contradicts the positive half: the curve depends on $c$, given three paragraphs later as $c = (q - q^{-1})\\lambda_C/(2a_A)$, i.e. on $\\lambda_C$ and $a_A$ as well as $q$ - and $a_A, a_C$ are the semi-empirical mass-formula coefficients, which ARE phenomenological fits.",
         "notes": "Structural - the construction cannot be removed without also settling the over-claim it carries, so not fixed inline. Proposed: state the positive claim at its true strength, e.g. 'The nuclear chart is the set of integer solutions to an algebraic equation whose single curvature parameter $c$ is fixed by $q$ together with the binding coefficients $\\lambda_C$ and $a_A$.' Then say explicitly whether $\\lambda_C$ and $a_A$ are derived or are inputs beyond CAL-1/2/3 (per AGENTS 'any input outside CAL-1/2/3 is a fourth calibration')."
+      },
+      {
+        "field_hash": {
+          "md": "48205bac6a0d",
+          "ts": "175748e87271"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/diophantine-valley.md:42 still asserts 'The nuclear chart is not a phenomenological fit; it is the set of integer solutions to an algebraic equation determined by the single parameter q.'"
       }
     ],
     "trap-rhetorical-pivot": [
@@ -615,6 +630,21 @@
         "severity": "minor",
         "evidence": "Block-final sentence 'The structure of the nuclear chart-neutron excess, stability pairs, and even-odd staggering-emerges from a single deformation parameter.' restates the claim already made two sections earlier ('determined by the single parameter $q$'), after the intervening paragraph has already said 'As $q$ increases from $1$, the $ct^2$ term bends the curve. The integer solutions disperse.' It adds a list, not a claim.",
         "notes": "Structural - it carries the same unsupported single-parameter claim as the negation-contrast above, so the two should be fixed together. Proposed: end on the mechanism instead - 'As $q$ increases from $1$, the $ct^2$ term bends the curve and the integer solutions disperse, producing the neutron excess and the observed stability pairs.'"
+      },
+      {
+        "field_hash": {
+          "md": "48205bac6a0d",
+          "ts": "175748e87271"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/diophantine-valley.md:48 still closes by restating 'The structure of the nuclear chart—neutron excess, stability pairs, and even-odd staggering—emerges from a single deformation parameter.'"
       }
     ],
     "trap-performed-warmth": [

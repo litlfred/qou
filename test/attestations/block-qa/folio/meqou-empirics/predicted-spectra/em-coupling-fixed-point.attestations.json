@@ -583,6 +583,23 @@
         "severity": "minor",
         "evidence": "Two register defects in a ~100-word statement: 'Then $\\alpha$ constitutes a root of the characteristic cubic' (verb-for-'is' swap) and 'its inverse yields CODATA-consistency' (nominalised predicate where a plain comparison is meant). Concentration in a short block is the tell.",
         "notes": "FIX APPLIED (pure prose, no math and no meaning change): 'Then $\\alpha$ constitutes a root of the characteristic cubic:' -> 'Then $\\alpha$ is a root of the characteristic cubic:'. NOT fixed (proposed only, statement-bearing): 'and its inverse yields CODATA-consistency: $|\\alpha^{-1}-137.035999084|<10^{-3}$' -> 'and its inverse agrees with CODATA: $|\\alpha^{-1}-137.035999084|<10^{-3}$'. Math delimiters re-checked after the edit (6 x $$, balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "4e6265ef50be",
+          "ts": "9f10d4fbca36",
+          "lean": "acfb94c1eabf",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): 'constitutes a root' was replaced by 'is a root' and the nominalised 'yields CODATA-consistency' clause was removed."
       }
     ]
   }

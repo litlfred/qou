@@ -90,6 +90,21 @@
         "severity": "minor",
         "evidence": "\"The analysis proceeds in three stages.\" is followed by four items: (i) \"First, we reduce the u-coordinate identities to a small set of generating discharge moves\"; (ii) \"We then express the chi-character as a polynomial in u and the substrate parameter\"; (iii) \"The middle blocks establish the closed-form chi values at the small partitions\"; (iv) \"The closing blocks tie the chi-closed forms to the Markov-axiom recursive ascent\". The announced count does not match the list, which is the tell that the \"three stages\" framing was applied to the paragraph rather than read off it.",
         "notes": "STRUCTURAL (fixing it means deciding which items are stages, a content judgement about the sub-section's actual organisation), not edited. Proposed: either drop the count - \"The analysis proceeds as follows.\" - or make the enumeration explicit and correct it to four."
+      },
+      {
+        "field_hash": {
+          "md": "b0214c8bce11",
+          "ts": "e2de28fa8af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of intro-hecke-chi-closed-forms.md: rewritten into two direct paragraphs summarizing the three Wedderburn character differences and the Q_beta ladder; mismatched 'three stages' framing over four items eliminated.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-closing-aphorism": [

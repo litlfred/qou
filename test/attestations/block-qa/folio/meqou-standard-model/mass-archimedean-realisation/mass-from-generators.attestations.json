@@ -678,6 +678,23 @@
         "severity": "minor",
         "evidence": "Two unqualified maximum-strength claims. (a) 'The Higgs mechanism UNIVERSALLY couples this figure-eight volume to ALL particles with positive crossings' doubles the quantifier and asserts a universal coupling the block does not derive. (b) 'created STRICTLY by topological linking'.",
         "notes": "Proposed: 'The Higgs mechanism couples this figure-eight volume to particles with positive crossings' and 'created by topological linking'. See also the calibration note under trap-nonspeakable, which is the more consequential problem in the same sentence family."
+      },
+      {
+        "field_hash": {
+          "md": "2dfb9a3ca3dd",
+          "ts": "82936ed68e48",
+          "lean": "cee361281ea9",
+          "lean_statement": "942542484d9f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: mass-from-generators.md:1,5 still asserts unproved universal superlatives ('created strictly by topological linking' and 'The Higgs mechanism universally couples this figure-eight volume to all particles with positive crossings')."
       }
     ],
     "trap-nonspeakable": [

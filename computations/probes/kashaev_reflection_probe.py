@@ -278,7 +278,14 @@ def main() -> int:
         computed="1" if em_ok else "0", expected="1", tolerance="0.5",
         source=("N.eps_k against -(pi/12)cot(theta) at five theta over three N; "
                 "residual quarters per doubling; eps vanishes at theta = pi/2"))
-    out = wb.save()
+    out = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure Kashaev exact reflection L_k + L_{N-1-k} = log N and trapezoid remainder; never reads q0"
+            ),
+        }
+    )
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

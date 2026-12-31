@@ -80,7 +80,10 @@ def main() -> int:
                      tolerance="1e-20", source="Im V(z*) = Vol(4_1)")
     wb.add_assertion("vol_over_4pi_in_odd_band", computed="1" if in_band else "0", expected="1",
                      tolerance="0.5", source="Vol(4_1)/(4π)=0.16153 ∈ [0.147,0.168] (#3810)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "figure-8 z*=exp(i*pi/3) dilogarithm saddle Hessian sqrt(3) torsion and Vol(4_1)/(4*pi); never reads q0",
+    })
     ok = torsion_err < mp.mpf("1e-20") and vol_err < mp.mpf("1e-20") and in_band
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}")
     return 0 if ok else 1
