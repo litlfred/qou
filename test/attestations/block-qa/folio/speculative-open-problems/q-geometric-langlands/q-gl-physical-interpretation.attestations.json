@@ -653,6 +653,21 @@
         "severity": "minor",
         "evidence": "'A q-Hecke eigensheaf is a quantum state that responds to gauge field modifications by scalar multiplication by a q-local system.' Two stacked 'by' phrases, and the noun chain hides a type error - a local system is not a scalar.",
         "notes": "proposed (NOT applied - math-adjacent): 'A q-Hecke eigensheaf is a quantum state on which the Hecke operators act by tensoring with the fibres of a q-local system.' Also noted: 'The functor L_q asserts categorically that...' - a functor does not assert."
+      },
+      {
+        "field_hash": {
+          "md": "f9da890bfba7",
+          "ts": "8b6f70e8a91f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-gl-physical-interpretation.md:7 still retains 'The functor L_q asserts categorically that...' and 'A q-Hecke eigensheaf is a quantum state that responds to gauge field modifications by scalar multiplication by a q-local system.' (two stacked 'by' phrases equating a q-local system to a scalar)."
       }
     ]
   }

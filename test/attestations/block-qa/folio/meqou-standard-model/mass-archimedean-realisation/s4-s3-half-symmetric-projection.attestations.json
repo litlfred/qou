@@ -1070,6 +1070,20 @@
         "severity": "major",
         "evidence": "'It PROVES that the half-symmetric projection extracts the curvature contribution of PRECISELY ONE of the eight ideal octahedra' — an unqualified proof claim on a statement that the block's own witness reports failing, plus 'This combinatorial BIJECTION' naming a bijection that is never exhibited (the argument is a dimension count).",
         "notes": "PROPOSED: 'It indicates', drop 'bijection' for 'dimension count', and fix the cell count (see below). THREE NON-TRAP FINDINGS, all structural. (1) THE CITED WITNESS REFUTES THE BLOCK. .ts sets computation.status = verified against computations/lambda-scale-rd-h4-half-symmetric.witness.json, which records pi_HS_at_q1 = 0 (the projection is ZERO at q=1, not one), h_coefficients h0 = h2 = h4 = h6 = 0, conjecture_validation.h0_equals_5_over_2 = FALSE, h2_equals_minus_G_within_1pct = FALSE, and pi_HS_at_q0_numeric = 0.2584333074 against lambda_p_target_numeric = 2.4599522717, a factor 9.5 apart. Its allPassed = true is vacuous: the assertions array is empty. I re-derived pi_HS_at_q1 from the witness own symbolic characters at q=1 as (1 + 1 + 0 - 1 - 1)/4 = 0, confirming it. The h0 = 5/2 the witness reports FALSE is exactly the 5/2 the sibling proof block uses to reach its answer. (2) PURGED CONCEPT: the producer is computations/lambda_scale_rd_h4_half_symmetric.py and tests the ansatz lambda_scale = 5/2 - h^2 G - h^4 c_4; lambda_scale was purged on 2026-05-23 (absorbed, commit ffdd84409) and AGENTS.md forbids reintroducing it. (3) SS3b PROPAGATION VIOLATION: kind is proposition, uses[] contains conj:borromean-baryon-mass-formula, and there is no conditional banner in the .md. (4) The eight-octahedra count is wrong; see the verdict recorded on the proof sibling."
+      },
+      {
+        "field_hash": {
+          "md": "bae874542cf3",
+          "ts": "f15bfef65499"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: false eight-octahedra 'PROVES ... PRECISELY ONE' and 'combinatorial BIJECTION' claims removed and explicitly corrected to two regular ideal octahedra (Vol(B_3) = 8G)."
       }
     ],
     "trap-nonspeakable": [

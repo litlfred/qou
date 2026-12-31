@@ -2,7 +2,7 @@ The beta-decay framework ([hadron half-life](#meqou-standard-model:def:hadron-ha
 
 **Quantities from $q$ and $\mu_0$**
 
-Apart from the nuclear matrix element and the inputs listed in [Table 6](#tbl:hadron-half-life-verification-table6-data), the half-life formula depends on $q$ and $\mu_0$; the predicted half-lives below take the CODATA value of $G_F^2 m_e^5$ as the dimensional input. The remaining factors are functions of $q$ ([hadron half-life](#meqou-standard-model:def:hadron-half-life)); $m_e$ is a calibration input and $N_v$ is open (Table 1):
+Apart from the nuclear matrix element and the inputs listed in [Table 6](#tbl:hadron-half-life-verification-table6-data), the half-life formula depends on $q$ and $\mu_0$; the predicted half-lives below take the CODATA \cite{codata2022} value of $G_F^2 m_e^5$ as the dimensional input. The remaining factors are functions of $q$ ([hadron half-life](#meqou-standard-model:def:hadron-half-life)); $m_e$ is a calibration input and $N_v$ is open (Table 1):
 
 See [Table 1](#tbl:hadron-half-life-verification-table1-data).
 
@@ -29,7 +29,7 @@ From $q$ and $\mu_0$, the following are determined:
 4. **Fine structure constant $\alpha_{\mathrm{EM}}$.** Not derived in this block.
 5. **Shell correction energy scale $\lambda_{\mathrm{shell}}$.** The binding energy of the alpha particle.
 
-**Observed half-lives (NNDC/ENSDF)**
+**Observed half-lives (NNDC \cite{nndc2024}/ENSDF)**
 
 See [Table 2](#tbl:hadron-half-life-verification-table2-data).
 
