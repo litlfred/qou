@@ -5,4 +5,5 @@ export default prose({
   label: "prose:sm-fc-this-paper",
   title: "In this paper",
   cites: [],
+  uses: ["def:gluon", "def:photon", "def:standard-model", "def:w-boson", "def:z-boson", "meqou-foundations:def:quantum-gauge-group", "meqou-foundations:def:quantum-universe", "meqou-foundations:def:quantum-universe-model", "meqou-foundations:prop:transcription-fibre-rank-two"],
 });

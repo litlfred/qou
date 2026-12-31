@@ -31,7 +31,9 @@
     "transcription-functor"
   ],
   "defines": [
-    "quantum-universe-model"
+    "quantum-universe-model",
+    "transcription-functor",
+    "observable-quotient"
   ],
   "leanRef": "qou:QOU.Core.FunctorialModels.UniverseModel",
   "text": "quantum-universe-model.md",

@@ -12,7 +12,7 @@
   ],
   "label": "rem:nonabelian-koszul-and-generic-strand-pullback-comparison",
   "kind": "remark",
-  "title": "Odd-colour cover-rank audit, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and $\\mathrm{SU}(7)_{\\mathrm{dark}}$ asymmetric dark-baryon bracket at 85 dps",
+  "title": "Odd-colour cover-rank analysis, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and $\\mathrm{SU}(7)_{\\mathrm{dark}}$ asymmetric dark-baryon bracket at 85 dps",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback",
     "papers/meqou-foundations/blocks/def-aether-parameter"

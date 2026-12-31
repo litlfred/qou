@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:sm-operator-ledger-tables",
-  title: "Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36",
+  title: "Operator catalogue: multi-indices, the three structural laws, and the named terms of Rows 28--36",
   defines: [
     "gqou-index-ym",
     "gqou-index-psi",

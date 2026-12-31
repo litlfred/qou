@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:alpha-em-form-b-c-pin-sensitivity-comparison",
   title:
-    "Parabolic coset versus irreducible Specht modules, substrate-pin monotonicity, and multi-arm $\\alpha_{\\mathrm{EM}}^{-1}$ comparison",
+    "Parabolic coset versus irreducible Specht modules, substrate-pin monotonicity, and multi-variant $\\alpha_{\\mathrm{EM}}^{-1}$ comparison",
   interprets: "meqou-standard-model:prop:alpha-em-specht-exclusion-and-two-loop-monotone",
   uses: [
     "meqou-standard-model:prop:alpha-em-specht-exclusion-and-two-loop-monotone",

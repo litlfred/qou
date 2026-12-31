@@ -1,0 +1,209 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.849Z\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:1
+msgctxt "title"
+msgid "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits"
+msgstr "$\\varphi_q$ 重求和、清极点结构与分次留数分裂"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:409
+msgctxt "title"
+msgid "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures"
+msgstr "以太结合设定、三叶结插入与典范环面链闭合"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:16
+msgctxt "title"
+msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
+msgstr "阿基米德实现（$\\tau_{\\mathrm{arch}}$）与卡沙耶夫双曲体积"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:472
+msgctxt "title"
+msgid "Canonical Link Closures and Subset Cumulant Recursion"
+msgstr "典范链环闭合与子集累积量递推"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:746
+msgctxt "title"
+msgid "Compléments sur la filtration de Vassiliev: Complements on Mass Towers"
+msgstr "Compléments sur la filtration de Vassiliev: 关于质量塔的补充"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:818
+msgctxt "title"
+msgid "Compléments sur les bases cristallines: Complements on Crystal Bases"
+msgstr "Compléments sur les bases cristallines: 关于晶体基的补充"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:780
+msgctxt "title"
+msgid "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals"
+msgstr "Compléments sur les éléments de Jucys-Murphy: 关于 LP 对偶的补充"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:152
+msgctxt "title"
+msgid "Crossings, monodromy and cocentre descent"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:394
+msgctxt "title"
+msgid "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$"
+msgstr "分圆股倍增与 $\\zeta_8$ 处的二阶 Verlinde 见证"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:357
+msgctxt "title"
+msgid "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums"
+msgstr "分圆三对数虚部与 Clausen 轨道和"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:451
+msgctxt "title"
+msgid "Deformed Exchange Criticality and Frobenius LP-Dual Extraction"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:89
+msgctxt "title"
+msgid "Framed Colour-Tower Invariance and $K_0$-Valued Mass States"
+msgstr "标架色塔不变性与 $K_0$-值质量态"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:338
+msgctxt "title"
+msgid "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges"
+msgstr "Habiro–留数等价、Borromean $h^4$ 分解与 Pochhammer 桥"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:708
+msgctxt "title"
+msgid "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector"
+msgstr "Hecke–Seifert 介子比与 Artin $B_3$ μ 子–电子连接子"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:119
+msgctxt "title"
+msgid "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity"
+msgstr "理想四面体粘合、形状域与 Rivin 凹性"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:432
+msgctxt "title"
+msgid "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons"
+msgstr "喷流滤过纽结因子、Wigner 配对与轻同位素质量比较"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:184
+msgctxt "title"
+msgid "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals"
+msgstr "喷流塔尾界、迹对交换与一致残差"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:547
+msgctxt "title"
+msgid "Joint-tower confinement and nucleon addition"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:376
+msgctxt "title"
+msgid "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis"
+msgstr "Jonquière Tate 有理性与全深度分圆维数综合"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:204
+msgctxt "title"
+msgid "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion"
+msgstr "纽结标引卷积网格与非交换 Fourier 反演"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:263
+msgctxt "title"
+msgid "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity"
+msgstr "Koide 纤维权、轻子质量塔与 Donaldson–Thomas 宇称"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:483
+msgctxt "title"
+msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
+msgstr "LP 对偶不变性与尤奇斯–墨菲中心元"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:64
+msgctxt "title"
+msgid "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities"
+msgstr "Markov 塔槽位比、Jackson 迹对数与双边 Rothe 恒等式"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:251
+msgctxt "title"
+msgid "Markov-Trace Ratio Resummation and Recursive Ascent"
+msgstr "Markov 迹比值重求和与递归上升"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:733
+msgctxt "title"
+msgid "Open Problems: Mass-Tower Structure and Crystal Basis"
+msgstr "未决问题：质量塔结构与晶体基"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:627
+msgctxt "title"
+msgid "Parity Classification, Atomic Atlas, and Discrepancy Resolution"
+msgstr "宇称分类、原子图集与偏差消解"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:42
+msgctxt "title"
+msgid "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses"
+msgstr "经由 $\\tau_{\\mathrm{arch}}$ 的周期分解与深度分层见证"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:687
+msgctxt "title"
+msgid "Physical Spectrum: Hadron Masses, Binding ($\\operatorname{Re}\\mathfrak{V}$), and Decay ($\\operatorname{Im}\\mathfrak{V}$)"
+msgstr "物理谱：强子质量、结合（$\\operatorname{Re}\\mathfrak{V}$）与衰变（$\\operatorname{Im}\\mathfrak{V}$）"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:223
+msgctxt "title"
+msgid "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure"
+msgstr "Pieri 光子位移、双对数极限与 Borromean Bloch 闭合"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:507
+msgctxt "title"
+msgid "Plancherel Knot-Factor and Mass-Tower Closure"
+msgstr "普朗歇尔纽结因子与质量塔闭合"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:4
+msgctxt "title"
+msgid "Post-Wall Archimedean Period and Three-Calibration Realisation"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:616
+msgctxt "title"
+msgid "Pre-Archimedean Mass and Binding Derivation Synthesis"
+msgstr "前阿基米德质量与结合推导综合"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:134
+msgctxt "title"
+msgid "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets"
+msgstr "Rogers–Abel 五项恒等式、态积分留数与多重喷流"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:300
+msgctxt "title"
+msgid "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums"
+msgstr "Schur–Weyl 质量正性与分圆留数和"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:666
+msgctxt "title"
+msgid "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality"
+msgstr "六项质量公式、晶体同位旋与对极对偶"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:1
+msgctxt "title"
+msgid "The $\\alpha_k$ Derivation Procedure"
+msgstr "$\\alpha_k$ 推导程序"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:598
+msgctxt "title"
+msgid "The Littlewood–Richardson Tensor Character Bridge"
+msgstr "利特尔伍德–理查森张量特征标桥"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:646
+msgctxt "title"
+msgid "The Partition-Sum Proton Residual and Pair-Graph Regimes"
+msgstr "分拆和质子残差与对图区间"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:719
+msgctxt "title"
+msgid "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas"
+msgstr "三通道膜塔结合与 $Z = 1$–$20$ 质量图谱"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:562
+msgctxt "title"
+msgid "Wenzl Bridge, Cyclotomic Factorisation, and Explicit $\\alpha_k$"
+msgstr "文茨尔桥、分圆分解与显式 $\\alpha_k$"

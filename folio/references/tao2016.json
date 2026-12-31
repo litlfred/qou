@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tao2016",
+  "type": "article-journal",
+  "title": "Finite time blowup for an averaged three-dimensional Navier-Stokes equation",
+  "author": [
+    {
+      "family": "Tao",
+      "given": "Terence"
+    }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "volume": "29",
+  "issue": "3",
+  "page": "601-674",
+  "DOI": "10.1090/jams/838",
+  "URL": "https://arxiv.org/abs/1402.0290",
+  "note": "arXiv:1402.0290 [math.AP]. Open-access preprint at https://arxiv.org/abs/1402.0290; DOI https://doi.org/10.1090/jams/838."
+}

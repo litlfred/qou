@@ -643,6 +643,11 @@ GATES=(
   # ACCURACY.md Table 3.1a (bean qou-zufe).
   "m_e 11-digit MeV ceiling|scripts/me-mev-precision-ceiling-audit.py|--check|yes|yes"
 
+  # Keeps ACCURACY.md, folio/meqou-foundations/introduction/accuracy-dashboard.*,
+  # and computations/accuracy/accuracy-headlines.witness.json byte-identical to
+  # upstream witnesses and templates, with zero hygiene leaks.
+  "accuracy scorecard sync|scripts/generate-accuracy-scorecard.py|--check|yes|yes"
+
   # Blocks QA sidecar verdicts grounded on reviewer-environment toolchain
   # errors (foreign checkout paths, missing .oleans, statement-extractor parse
   # errors) rather than repository facts. Green on arrival (0 live across 3,900+
@@ -724,7 +729,7 @@ if [ "${1:-}" = "--changed" ]; then
   # cannot make a clean checkout run the suite for no reason.
   considered=$(changed_files)
   relevant=$(printf '%s\n' "$considered" \
-             | grep -E '(\.witness\.json$|^computations/.*\.py$|^folio/.*\.(lean|ts|md|qa\.json)$|^ACCURACY\.md$)' || true)
+             | grep -E '(\.witness\.json$|^computations/.*\.py$|^folio/.*\.(lean|ts|md|qa\.json)$|^ACCURACY\.md$|^scripts/generate-accuracy-scorecard\.py$|^scripts/templates/accuracy-)' || true)
   # A SKIP IS NOT A PASS (#5495, requested by the sibling on #5453). "0 files
   # considered" and "N considered, none relevant" were the same sentence, and
   # they are not the same fact: the first means this gate examined NOTHING.

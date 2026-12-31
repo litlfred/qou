@@ -1,0 +1,29 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.210Z\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:14
+msgctxt "title"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "Точное поле следов узла $5_2$, седловое правило сумм и спектр киральности"
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:4
+msgctxt "title"
+msgid "The $q$-Series Stokes Data of $4_1$ and $5_2$"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:68
+msgctxt "title"
+msgid "The tetrahedron index and the Stokes constants of $4_1$ and $5_2$"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:35
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "Унимодулярные матрицы Стокса, перенос уровня семь и сертификаты высоты столкновений"

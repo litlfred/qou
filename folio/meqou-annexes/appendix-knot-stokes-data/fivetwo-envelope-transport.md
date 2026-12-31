@@ -18,7 +18,7 @@ $$
 The excluded point is $\varphi_0$, where the discriminant of the saddle curve
 vanishes. There two root branches collide, and no differentiable labelling of
 the three roots exists through it. That is a genuine monodromy obstruction, not
-a gap in the argument, and the honest response is the one taken here: the three
+a gap in the argument, and the direct response is the one taken here: the three
 root-paths $y_1, y_2, y_3$ enter as **parameters**, and their differentiability
 is a hypothesis rather than a construction.
 

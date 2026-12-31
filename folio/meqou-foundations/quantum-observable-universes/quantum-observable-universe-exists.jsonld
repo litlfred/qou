@@ -20,7 +20,9 @@
     "papers/meqou-foundations/blocks/thm-aether-filtration",
     "papers/meqou-foundations/blocks/prop-objects-with-duals",
     "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame",
-    "papers/meqou-foundations/blocks/prop-weight-model"
+    "papers/meqou-foundations/blocks/prop-weight-model",
+    "papers/meqou-foundations/blocks/def-universal-frame",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-quantum-observable-universe-exists"

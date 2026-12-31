@@ -5204,6 +5204,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "juno2026" },
   { id: "einsiedlerkapranovlind2006" },
   { id: "litvinov2007" },
+  // 2026-12-31: Terence Tao averaged-NS barrier, Collatz logarithmic-density bound, and Knutson-Tao honeycomb/saturation prior art.
+  { id: "tao2016" },
+  { id: "tao2022" },
+  { id: "knutson-tao1999" },
+  // 2026-12-31: Douglas Ulmer function-field BSD and large-rank elliptic curve prior art.
+  { id: "ulmer2002" },
+  { id: "ulmer2011" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

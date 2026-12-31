@@ -58,6 +58,6 @@ Three observations separate the readings, and one class of computation does not.
 
 What does not decide is any fit that drives the residual below the two-pin separation — a coefficient chosen against the datum, or an integer tower tuned to the CODATA value. Such a fit models the discrepancy as signal, and the entropy bound says it carries no evidence: a dozen constants of small height fit equally well.
 
-**Scoring**
+**Evaluation**
 
-The per-observable accuracy ledger scores $m_\mu$ as the proton-anchored prediction it is under both readings: the mass $m_\mu$ misses its target of one hundredth of its experimental uncertainty by a factor $\approx 970$. Nothing here changes that score. Under R1 the miss is the prediction; under R2 it is the size of the unclosed term. In neither reading is it compute imprecision: the separation of the pins exceeds the inversion floor of the hundred-digit recomputation of both pins by more than three orders of magnitude, and the internal agreement between independent evaluations of the same quantities is at the part-per-quadrillion level.
+The per-observable accuracy summary evaluates $m_\mu$ as the proton-anchored prediction it is under both readings: the mass $m_\mu$ misses its target of one hundredth of its experimental uncertainty by a factor $\approx 970$. Nothing here changes that score. Under R1 the miss is the prediction; under R2 it is the size of the unclosed term. In neither reading is it compute imprecision: the separation of the pins exceeds the inversion floor of the hundred-digit recomputation of both pins by more than three orders of magnitude, and the internal agreement between independent evaluations of the same quantities is at the part-per-quadrillion level.

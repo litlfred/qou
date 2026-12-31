@@ -30,7 +30,7 @@ non-blocking warning payload.
 | Content type (path pattern) | BPMN activity | Pre-commit hook / tool (`scripts/`) | What it catches on commit | Downstream gate / ratchet |
 |---|---|---|---|---|
 | **Block manifests** (`folio/**/*.ts`, excluding `pipeline/`, `schema/`, `lean/`) | `Task_TsManifests` | `precommit-ts-escape-warn.sh` → `check-ts-string-escapes.py --staged` (Tool `ts-string-escapes-check`) | Invalid JSON string escapes (`\mathrm`, `\alpha`, `\{`) that crash `site-publish.yml` `lean-kg-ingest.ts:307` (`#21695`) or strip backslashes, plus silent JS control-character LaTeX collisions (`\tau`→TAB, `\nu`→LF, `\frac`→FF, `\rho`→CR, `\beta`→BS, `\varphi`→VT) | `scripts/paper-preflight.sh` (`--base` blocks new / `title:` escapes); `scripts/lint-gates.sh` (`ts-string-escapes:title` = `0`, `ts-string-escapes` shrink-only) |
-| **Narrative prose** (`folio/**/*.md`) | `Task_MdProse` | `precommit-voice-ratchet-warn.sh` → `folio/pipeline/voice-leak-ratchet.ts` | New voice-leak counts above locked baseline (Lean identifiers, backticked declarations, first-person commentary, forward links) | `folio/pipeline/voice-leak-diff.ts` (merge-steward warning); [`one-voice-audit`](one-voice-audit.md) |
+| **Narrative prose** (`folio/meqou-*/**/*.md`, plus legacy `folio/quantum-observable-universe/**/*.md`) | `Task_MdProse` | `.githooks/pre-commit` (`precommit-voice-ratchet-warn.sh --git-hook`) + `pretooluse-bash-dispatch.sh` (`precommit-voice-ratchet-warn.sh`) → `folio/pipeline/voice-leak-ratchet.ts --dirs ... --files ...` | New `L1–L5` voice-leak counts above locked baseline across all 5 `meqou-*` volumes: Lean prose (`L1`), backticked identifiers (`L2`), first/second person (`L3`), premature `q` / forward links (`L4`), and internal project/audit/meta-drafting jargon (`L5`, including `L5:audit-meta`: `audit`, `unwanted terms`, `ledger`, `transparent accounting`, `honest obstruction/gap`, `Wave/Mission/Pillar/Target/Arm/Cluster`, `PR #`, `bean qou-`, `fake retirement`, `quarantine`, `ratchet`, `strangler`, `scorecard`, `worktree`) | `folio/pipeline/voice-leak-diff.ts` (5-volume merge-steward warning, `L1/L2/L3/L5`); [`one-voice-audit`](one-voice-audit.md) |
 | **Computations & witnesses** (`computations/**/*.py`, `*.witness.json`) | `Task_Compute` | `precommit-precision-warn.sh`, `precommit-tolerance-floor-warn.sh`, `precommit-tolerance-tautology-warn.sh`, `precommit-bootstrap-order-warn.sh` | `float64` literals / `mp.mpf(float)`, import-time `mp.dps`, tolerance floors sized to residuals, tautological witness assertions, bootstrap ordering inversions | `scripts/compute-qa.py` (`processes/tools/compute-qa.bpmn`); [`compute-audit`](compute-audit.md) |
 | **Lean 4 & ratchet baselines** (`*.lean`, `docs/audits/*baseline*.json`) | `Task_LeanRatchets` | `strangler-ratchet-diff.py --base HEAD --warn --quiet`, `precommit-ledger-shrink-warn.sh` | New transcendental-boundary, base-ring, `MathlibExt`-namespace, divided-power, matrix-use, or local-classical crossings, or unintended ledger shrinks | `scripts/strangler-ratchet-diff.py` (merge-queue block on new crossings); [`strangler-guard`](strangler-guard.md) |
 | **Work items** (`beans/defs/*.md`) | `Task_Beans` | `precommit-bean-id-warn.sh` (plus `prebranch-bean-loss-warn.sh` on `checkout -b/-B`) | Malformed bean IDs, missing frontmatter schema fields, or unpushed local bean edits before branch switches | `scripts/check-beans.sh`, `check-bean-parents.ts` |
@@ -41,22 +41,29 @@ non-blocking warning payload.
 Every content-type check in `Process_PrecommitContentLint` participates in three
 coordinated layers without slowing merges (`owner-rulings.md`, 2026-11-27):
 
-1. **Author commit time (`PreToolUse` warn-only hook, `< 1s`):**
-   `scripts/pretooluse-bash-dispatch.sh` resolves paths from its own location
-   (`$here`, immune to working-directory changes), runs matching checks in
-   parallel, always exits `0`, and surfaces findings immediately in
-   `systemMessage` / `additionalContext` so the author fixes the defect before
-   pushing.
+1. **Author commit time (dual warn-only execution, `< 1s`):**
+   - **Standard git pre-commit hook (`.githooks/pre-commit`, auto-enabled by
+     `scripts/session-start.d/15-enable-githooks.sh` via `git config core.hooksPath .githooks`,
+     or manually via `bun run hooks:install`):** runs
+     `scripts/precommit-voice-ratchet-warn.sh --git-hook` on every `git commit`
+     from Antigravity, local terminals, or any other authoring client.
+   - **Claude Code `PreToolUse` dispatcher (`scripts/pretooluse-bash-dispatch.sh`):**
+     resolves paths from its own location (`$here`, immune to working-directory
+     changes), runs matching checks in parallel, always exits `0`, and surfaces
+     findings immediately in `systemMessage` / `additionalContext` so the author
+     fixes the defect before pushing.
 2. **Diff-scoped preflight / merge check (blocks only NEW breakage):**
    Checks that protect site/PDF publication or drain-only boundaries run in
    diff-scoped mode against the PR merge-base (`scripts/paper-preflight.sh --base`
    for `check-ts-string-escapes.py --base`, `scripts/strangler-ratchet-diff.py`
    for Lean/ratchet crossings, `scripts/kg-update-check.sh --check` for `.jsonld`
    nodes).
-3. **Whole-repo shrink-only ratchet (`scripts/lint-gates.sh`):**
+3. **Whole-repo shrink-only ratchet (`scripts/lint-gates.sh` & `folio/pipeline/voice-leak-ratchet.ts`):**
    Whole-tree counts live in [`scripts/lint-baseline.json`](../../scripts/lint-baseline.json)
-   and may only decrease (`scripts/lint-gates.sh --write-baseline`), draining
-   pre-existing backlog monotonically to `0`.
+   and [`folio/pipeline/voice-leak-baseline.json`](../../folio/pipeline/voice-leak-baseline.json)
+   and may only decrease (`scripts/lint-gates.sh --write-baseline` /
+   `bun run folio/pipeline/voice-leak-ratchet.ts --shrink`), draining pre-existing
+   backlog monotonically to `0`.
 
 ## Running Content-Type Checks Manually
 
@@ -66,6 +73,15 @@ python3 scripts/check-ts-string-escapes.py --selftest
 python3 scripts/check-ts-string-escapes.py --staged
 python3 scripts/check-ts-string-escapes.py --base origin/main
 python3 scripts/check-ts-string-escapes.py --all
+
+# Narrative prose across all 5 meqou-* volumes (L1-L5 including L5:audit-meta):
+bun run folio/pipeline/voice-leak-audit.ts --quiet
+bun run folio/pipeline/voice-leak-ratchet.ts
+bun run folio/pipeline/voice-leak-diff.ts --base origin/main
+bash scripts/precommit-voice-ratchet-warn.sh --git-hook
+
+# Activate tracked .githooks/pre-commit locally:
+bun run hooks:install
 
 # Post-merge shrink-only ratchet slice:
 bash scripts/lint-gates.sh --only ts-string-escapes

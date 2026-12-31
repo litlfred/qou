@@ -14,6 +14,7 @@ export default conjecture({
     "prop:left-right-one-coupling",
     "conj:majorana-condensate-scale",
     "meqou-standard-model:def:higgs-bidoublet-vacuum",
+    "meqou-foundations:prop:transcription-fibre-rank-two",
   ],
   cites: ["hall-harigaya2018", "hall-harigaya2019"],
   tracking: ["qou-hgpr"],

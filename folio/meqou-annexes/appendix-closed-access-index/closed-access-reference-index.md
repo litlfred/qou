@@ -906,10 +906,12 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Kazhdan & Lusztig (1993), *Tensor structures arising from affine Lie algebras. I* | None recorded |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Hain (1997), *Infinitesimal presentations of the Torelli groups* | arXiv:alg-geom/9512001v2 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Goncharov (1999), *Volumes of hyperbolic manifolds and mixed Tate motives* | None recorded |
+| American Mathematical Society (AMS) | Journal of the American Mathematical Society | Knutson & Tao (1999), *The honeycomb model of mathrm(GL)\_n(mathbb(C)) tensor products I: Proof of the saturation conjecture* | arXiv:math/9807160 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Borodin et al. (2000), *Asymptotics of Plancherel measures for symmetric groups* | arXiv:math/9905032v2 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Bigelow (2001), *Braid groups are linear* | arXiv:math/0005038v1 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Bachoc & Vallentin (2008), *New upper bounds for kissing numbers from semidefinite programming* | arXiv:math/0608426 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Donoho & Tanner (2009), *Counting faces of randomly projected polytopes when the projection radically lowers dimension* | None recorded |
+| American Mathematical Society (AMS) | Journal of the American Mathematical Society | Tao (2016), *Finite time blowup for an averaged three-dimensional Navier-Stokes equation* | arXiv:1402.0290 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Bürgisser et al. (2019), *No occurrence obstructions in geometric complexity theory* | None recorded |
 | American Mathematical Society (AMS) | Leningrad Mathematical Journal | Drinfeld (1990), *Quasi-Hopf algebras* | None recorded |
 | American Mathematical Society (AMS) | Leningrad Mathematical Journal | Drinfeld (1991), *On quasitriangular quasi-Hopf algebras and a group closely connected with Gal(Q/Q)* | None recorded |

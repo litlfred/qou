@@ -1,10 +1,7 @@
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Module
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.BigOperators.Fin
 
 set_option autoImplicit false
 
@@ -28,6 +25,7 @@ So `k = 3`, the Borromean exponent, is the least exponent (above `0`) for which 
 product of two neutral photons, for every `q` with `h² ≠ -1`. Larger `k` give isolated values
 of `t` (computed outside Lean: `k = 5` at `t² + t = 1`, etc.), not a generic solution.
 
+Pure Stage-`T2` `[CommRing R] [Ring A] [Algebra R A]` (zero `Matrix`, zero `Module` binders).
 No measured value enters. Ref: [leitner2026] `def:photon`, `thm:borromean-word-minimal`.
 -/
 
@@ -35,28 +33,28 @@ namespace QOU.TwoPhotonExponent
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- Coefficient comparison in the basis `1, V, V²`. -/
-theorem coeff_eq {V : A} (hli : LinearIndependent R ![(1 : A), V, V ^ 2])
+/-- Coefficient comparison in the linearly independent triple `1, V, V²`. -/
+theorem coeff_eq {V : A}
+    (hli : ∀ c₀ c₁ c₂ : R, c₀ • (1 : A) + c₁ • V + c₂ • V ^ 2 = 0 → c₀ = 0 ∧ c₁ = 0 ∧ c₂ = 0)
     {α β γ α' β' γ' : R}
     (h : α • (1 : A) + β • V + γ • V ^ 2 = α' • (1 : A) + β' • V + γ' • V ^ 2) :
     α = α' ∧ β = β' ∧ γ = γ' := by
-  have key := Fintype.linearIndependent_iff.mp hli ![α - α', β - β', γ - γ'] (by
-    simp only [Fin.sum_univ_three]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.cons_val_succ, Matrix.head_cons, Matrix.tail_cons, sub_smul]
+  have h0 : (α - α') • (1 : A) + (β - β') • V + (γ - γ') • V ^ 2 = 0 := by
     have h2 := sub_eq_zero.mpr h
-    rw [← h2]; module)
-  exact ⟨sub_eq_zero.mp (key 0), sub_eq_zero.mp (key 1), sub_eq_zero.mp (key 2)⟩
+    rw [← h2]; module
+  obtain ⟨hα, hβ, hγ⟩ := hli (α - α') (β - β') (γ - γ') h0
+  exact ⟨sub_eq_zero.mp hα, sub_eq_zero.mp hβ, sub_eq_zero.mp hγ⟩
 
 /-- The product of two neutral photons. -/
 theorem photon_mul (V : A) (x y : R) :
     (1 + x • V) * (1 + y • V) = (1 : R) • (1 : A) + (x + y) • V + (x * y) • V ^ 2 := by
   simp only [one_smul, add_mul, mul_add, mul_one, one_mul, Algebra.smul_mul_assoc,
-    Algebra.mul_smul_comm, smul_smul, pow_two]
+    Algebra.mul_smul_comm, pow_two]
   module
 
 section
-variable {V : A} {t : R} (hli : LinearIndependent R ![(1 : A), V, V ^ 2])
+variable {V : A} {t : R}
+  (hli : ∀ c₀ c₁ c₂ : R, c₀ • (1 : A) + c₁ • V + c₂ • V ^ 2 = 0 → c₀ = 0 ∧ c₁ = 0 ∧ c₂ = 0)
   (hV : V ^ 3 = (1 : R) • (1 : A) + t • V - t • V ^ 2)
 include hli hV
 
@@ -69,6 +67,7 @@ theorem V_pow_four : V ^ 4 = (-t) • (1 : A) + (1 - t ^ 2) • V + (t + t ^ 2) 
   simp only [mul_add, mul_sub, Algebra.mul_smul_comm, mul_one, h2, h3, hV]
   module
 
+omit hV in
 /-- `k = 1` is not a two-photon product, for any `x, y`, if `1 ≠ 0` in `R`. -/
 theorem not_k1 [Nontrivial R] (x y : R) : (1 + x • V) * (1 + y • V) ≠ V ^ 1 := by
   intro h
@@ -76,6 +75,7 @@ theorem not_k1 [Nontrivial R] (x y : R) : (1 + x • V) * (1 + y • V) ≠ V ^ 
   have := coeff_eq hli (α := 1) (β := x + y) (γ := x * y) (α' := 0) (β' := 1) (γ' := 0) (by rw [h]; simp)
   exact one_ne_zero this.1
 
+omit hV in
 theorem not_k2 [Nontrivial R] (x y : R) : (1 + x • V) * (1 + y • V) ≠ V ^ 2 := by
   intro h
   rw [photon_mul] at h

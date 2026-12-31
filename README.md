@@ -135,7 +135,7 @@ and shows `—` for a chapter that has not been published.
 |---|---------|--------|-----|
 | App | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`appendix-knot-periodic-table/`](folio/meqou-annexes/appendix-knot-periodic-table/) | [appendix-knot-periodic-table.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/appendix-knot-periodic-table.pdf) |
 | App | Computational and Dual-Certificate Algorithms | [`appendix-mass-binding-algorithms/`](folio/meqou-annexes/appendix-mass-binding-algorithms/) | [appendix-mass-binding-algorithms.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/appendix-mass-binding-algorithms.pdf) |
-| App | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`appendix-standard-model/`](folio/meqou-annexes/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/appendix-standard-model.pdf) |
+| App | Standard Model Interface, Gauge Anomalies, and 26-Parameter Register | [`appendix-standard-model/`](folio/meqou-annexes/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/appendix-standard-model.pdf) |
 | App | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | [`appendix-surreals/`](folio/meqou-annexes/appendix-surreals/) | [appendix-surreals.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/appendix-surreals.pdf) |
 | App | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`appendix-formalisation-notes/`](folio/meqou-annexes/appendix-formalisation-notes/) | [appendix-formalisation-notes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/appendix-formalisation-notes.pdf) |
 | 0 | Notation Register, Categorical Glossary, and Index of Definitions | [`notation/`](folio/meqou-annexes/notation/) | [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/notation.pdf) |
@@ -499,6 +499,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 | Workflow | Purpose |
 |----------|---------|
+| `accuracy-scorecard-sync.yml` | Accuracy scorecard sync |
 | `atomic-mass-gen-check.yml` | Atomic-mass generated-file drift |
 | `build-lean-mcp.yml` | Build Paper Assistant Image |
 | `build.yml` | build |
