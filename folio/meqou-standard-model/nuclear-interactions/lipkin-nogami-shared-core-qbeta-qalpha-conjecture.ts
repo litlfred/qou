@@ -20,6 +20,7 @@ export default conjecture({
     "strutinsky1967",
     "mayer1955",
     "thomas1927-tf",
+    "roberts1968",
     "scott1952",
     "schwinger1981",
     "lipkin1960", "nogami1964", "pradhan-nogami-law1973"
