@@ -2,7 +2,7 @@
 # qou-tr27
 $schema: bean/1.0.0
 title: 'Prove the beta-decay matrix element is the generator-volume ratio (conj:trace-ratio-observable)'
-status: todo
+status: completed
 type: task
 parent: b9cj
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-14T14:10:00Z
-updated_at: 2026-12-31T22:35:34Z
+updated_at: 2026-12-31T23:41:51Z
 targets:
     - 'prop:trace-ratio-observable'
 ---
@@ -36,3 +36,7 @@ Re-measured on main: the block is now prop:trace-ratio-observable (with prf:trac
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2026-12-31 verified (https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV): QOU/Nuclear/VolumeRatioReciprocity.lean on main, lean-direct exit 0, axioms propext/Classical.choice/Quot.sound only. Scope: triton_grouped_ne/triton_chain_ne assume the postulate in both directions with one kappa (reciprocity + the free neutron fixing kappa'=kappa), so they refute the symmetric |M|^2 = kappa*(ratio)^2 reading (scope a). The forward-only route same_strength_ne is general and not instantiated for 3H->3He. Retirement question sent to the coordinator for an owner card.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2026-12-31 CLOSED by owner card (relayed by swarm manager #2), verbatim: "Close β-decay item" ("Closes the work item on reading a volume ratio as the decay strength: refuted in Lean for strengths that are equal in both directions. No page changes."). Scope (a): the squared volume ratio is refuted as a matrix element that is the same for a decay and its reverse, for 3H<->3He at every q>1. Lean: QOU/Nuclear/VolumeRatioReciprocity.lean, theorems triton_grouped_ne and triton_chain_ne (via postulate_false, reciprocity, constants_eq); lean-direct exit 0, standard axioms only. Merged via litlfred/qou#13449 (1f7a0ac670c). No page changes: prop:trace-ratio-observable states only the cancellation, and the half-life proof treats |M_q|^2 as an input.
