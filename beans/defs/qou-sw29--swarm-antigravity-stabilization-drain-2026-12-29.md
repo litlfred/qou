@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-31T08:21:28Z
+updated_at: 2026-12-31T08:34:11Z
 ---
 
 ## Role & Peer Coordination
@@ -153,3 +153,5 @@ updated_at: 2026-12-31T08:21:28Z
 - **2026-12-31T08:15:15Z:** Post-split `ready-to-merge` queue: `3` (`origin/main @ b693a4fb6dc3`); `#22030` `OPEN`; subagents 429-paused (~`20:50Z` reset).
 
 - **2026-12-31T08:21:28Z:** Owner directive: **NO LONGER active merge manager** (`NO merges, NO re-pins`). Train 16 stopped cleanly after `#22168` (`d03e56289627`, `190 / 190` cumulative landed; `#22169` `QOU.lean` pre-resolved for active merge manager). Switching to non-merging production mode: running post-wave 6-paper & witness hygiene audit on `origin/main @ d03e56289627`, then shipping Ready PRs (`qou-vstf` Phase 2 Batch R1 monograph defect fixes, `S1` Wave 22 `202->222`) directly while subagents await ~`20:50Z` quota reset.
+
+- **2026-12-31T08:34:11Z:** Non-merging coordinator (`origin/main @ d03e56289627`, `2` open post-split Ready PRs for active merge manager); `6 / 6` fresh siblings active (`1 / 2` Lean): `W-A` post-wave data-source/OA sync, `W-B` Wave 22 `q0Anchor` drains, `W-C` `qou-vstf` Phase 2 Batch R1 monograph defect fixes, `W-D` Koszul Slice K8, `W-E` `WorkItem` KG node type + `cat-harness-tools`/`cat-harness` docs audit, `W-F` downstream harness docs audit (`folio-assistant-sci`, `folio-assistant-core`, `fhir-harness`, `folio-assistant`).
