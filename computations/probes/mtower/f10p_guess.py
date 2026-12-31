@@ -12,7 +12,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from f10n_guess import guess  # noqa: E402
-from f12f_guess import newton  # noqa: E402,F401
 from f10p_beta_table import WRAP  # noqa: E402
 
 
