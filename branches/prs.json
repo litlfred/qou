@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:04:50Z",
- "generatedBy": "preview-index.yml run 53045199427",
+ "generatedAt": "2026-12-31T22:07:53Z",
+ "generatedBy": "preview-index.yml run 53045634001",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,18 @@
  },
  "prs": [
   {
+   "number": 22259,
+   "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
+   "stage": "draft",
+   "labels": [],
+   "head": "5fe7411d459dbe76208cf50d7e036bd350db2ac4",
+   "branch": "claude/dilogarithm-kz-coefficient-test-2026-12-31",
+   "updatedAt": "2026-12-31T22:05:56Z",
+   "createdAt": "2026-12-31T22:05:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22246,
    "title": "Lean: the three-strand braiding as module endomorphisms (gap 2 refactor, stage 1)",
    "stage": "draft",
@@ -123,18 +135,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 22253,
-   "title": "Bring's pair-coordinate (colour) projection: cubic in the pair coordinates, link cover, loops (geometry only)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2c9bebf64a40a6667905c75331871060b7d3bede",
-   "branch": "claude/bring-pair-coordinate-colour-projection-2026-12-31",
-   "updatedAt": "2026-12-31T22:03:48Z",
-   "createdAt": "2026-12-31T22:01:43Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22258,
@@ -181,23 +181,6 @@
    "createdAt": "2026-12-31T22:03:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22255,
-   "title": "N5: rung 2 is a calibration through the vacuum volume scale (wording)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "593f2b63f1f639ab65b6ac98f529d79677a401ab",
-   "branch": "claude/n5-rung-two-calibration-wording-2026-12-31",
-   "updatedAt": "2026-12-31T22:02:25Z",
-   "createdAt": "2026-12-31T22:02:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
   },
   {
    "number": 22254,
