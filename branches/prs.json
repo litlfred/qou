@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:11:09Z",
- "generatedBy": "preview-index.yml run 53045977750",
+ "generatedAt": "2026-12-31T22:14:37Z",
+ "generatedBy": "preview-index.yml run 53046692734",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,14 +110,58 @@
  },
  "prs": [
   {
+   "number": 22263,
+   "title": "qou-mqfl: Lean proof that the Bring [[60,8]] code has k = 8 over GF(2)",
+   "stage": "ready",
+   "labels": [],
+   "head": "85df5e9199ab7cc37f5bdc1243a7e65cb7e466a3",
+   "branch": "claude/bring-code-k8-lean-2026-12-31",
+   "updatedAt": "2026-12-31T22:13:47Z",
+   "createdAt": "2026-12-31T22:13:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
    "number": 22260,
    "title": "Stage B: a bounded slot functional is never extensive; classify the extensive slot forms (Lean + audit)",
    "stage": "draft",
    "labels": [],
-   "head": "28d0082c05435a38e030bb53954292dbacd0ec5d",
+   "head": "2b99f6cc5e8c782900968b27f0ddf4560ed0f210",
    "branch": "claude/mass-tower-extensivity-stage-b-2026-12-31",
-   "updatedAt": "2026-12-31T22:10:45Z",
+   "updatedAt": "2026-12-31T22:13:09Z",
    "createdAt": "2026-12-31T22:10:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22262,
+   "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "56fdef749e20893912518258c4bce6b0340ebb30",
+   "branch": "claude/stabilize-witness-q0-wave22-2026-12-31",
+   "updatedAt": "2026-12-31T22:13:07Z",
+   "createdAt": "2026-12-31T22:12:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22257,
+   "title": "Unified mass formula: state it as a conjecture and write the miss beside it (draft, wording for owner approval)",
+   "stage": "ready",
+   "labels": [],
+   "head": "09f686daa55ebb49800b40d868562c6ba5f3b3d4",
+   "branch": "claude/knot-mass-formula-state-the-miss-2026-12-31",
+   "updatedAt": "2026-12-31T22:12:24Z",
+   "createdAt": "2026-12-31T22:03:20Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -181,18 +225,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22257,
-   "title": "Unified mass formula: state it as a conjecture and write the miss beside it (draft, wording for owner approval)",
-   "stage": "draft",
-   "labels": [],
-   "head": "44d71fdd337c81ef9da3dc68aa8228cb61c27ec8",
-   "branch": "claude/knot-mass-formula-state-the-miss-2026-12-31",
-   "updatedAt": "2026-12-31T22:03:20Z",
-   "createdAt": "2026-12-31T22:03:20Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22254,
