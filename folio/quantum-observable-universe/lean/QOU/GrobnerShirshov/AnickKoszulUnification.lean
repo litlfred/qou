@@ -948,6 +948,112 @@ theorem anick_koszul_unification_capstone {R : Type*} [CommRing R] (q t δ c b b
     nc3_anick_contracting_homotopy.2.2,
     cubic_braid_quantizes_hecke_sum_spectrum δ c b b' hproj hlock⟩
 
+/-- **Bundled Monograph Package Theorem (Anick–Koszul Homological Unification & Cubic-Braid
+Spectral Quantization over `[CommRing R]` and `[Ring A]`):**
+Combines four transparent algebraic families:
+1. Anick `n`-chain length/1-chain structure, Priddy's quadratic collapse (`|v| = 2 ⟹ chainDeg = n + 1`
+   and singleton tail blocks), braided quantum-plane `𝔸_q²` Koszul complex `d₁ ∘ d₂ = 0` and
+   contracting homotopy `d s + s d = id` over `[CommRing R]`, and quadratic Hilbert–Euler binomial
+   cancellation (`anick_chain_block_count`, `anick_one_chain_word_mem_obstructions`,
+   `quadratic_anick_chain_pure_degree`, `quadratic_anick_chain_all_singletons`,
+   `qplane_koszul_d1_d2_zero`, `qplane_koszul_contracting_homotopy`,
+   `quadratic_hilbert_euler_cancellation`);
+2. Explicit off-diagonal Anick chains on `NC_3` (`deg 3` at `n = 1`; `deg 4, 5` at `n = 2`) and
+   `NC_4` (`deg 4` at `n = 1`), Fröberg inverse-series obstructions for `NC_3` (`b 4 = b 5 = 0,
+   b 6 = 1`) and `q`-Serre `U_q⁺(sl_3)` (`b 3 = -2 < 0, b 4 = -1 < 0`), and Bring–Hecke Hilbert
+   unification `(1 - t)³ (1 + 2t + 2t² + t³) = (1 - t)(1 - t²)(1 - t³)` with second-difference
+   vanishing for `bringHilbert`;
+3. Two-dimensional `(2, 1)` Temperley–Lieb idempotent laws `e_i² = δ e_i`, unconstrained continuous
+   band `(e₁ + e₂ - δ I)² = (δ² c) I`, cubic-braid overlap equivalence
+   `(e₁ e₂ e₁ = e₁ ∧ e₂ e₁ e₂ = e₂) ↔ δ² c = 1` for left-regular `δ`, and quantized level-repulsion
+   polynomial `(e₁ + e₂ - (δ + 1) I)(e₁ + e₂ - (δ - 1) I) = 0` under `δ² c = 1`;
+4. Noncommutative Jucys–Murphy commutativity `(T₁²) (T₂ T₁² T₂) = (T₂ T₁² T₂) (T₁²)` from
+   `T₁ T₂ T₁ = T₂ T₁ T₂` over any associative ring `[Ring A]`, together with the `H_3` Burnside
+   sum-of-squares and Poincaré degree partition `1² + 1² + 2² = 6 = 1 + 2 + 2 + 1`. -/
+theorem anick_koszul_homological_and_cubic_braid_package
+    {α : Type*} (O : List (List α))
+    {R : Type*} [CommRing R] (q t δ c b b' : R) (d_deg : ℕ)
+    (hproj : b * b' = c * (1 - c))
+    {A : Type*} [Ring A] (T₁ T₂ : A) (hbraid : T₁ * T₂ * T₁ = T₂ * T₁ * T₂) :
+    ((∀ (n : ℕ) (cs : List (List α)), IsAnickChain O n cs → cs.length = n + 1) ∧
+      (∀ cs : List (List α), IsAnickChain O 1 cs → ∃ v ∈ O, chainWord cs = v) ∧
+      ((∀ v ∈ O, v.length = 2) →
+        (∀ (n : ℕ) (cs : List (List α)), IsAnickChain O n cs →
+          chainDeg cs = n + 1 ∧ ∀ w ∈ cs, w.length = 1)) ∧
+      (∀ (h : QPlaneVec R) (p_idx : ℕ × ℕ), qPlaneD1 q (qPlaneD2 q h) p_idx = 0) ∧
+      ((∀ (f : QPlaneVec R) (p_idx : ℕ × ℕ), p_idx ≠ (0, 0) →
+          qPlaneD1 q (qPlaneS0 f) p_idx = f p_idx) ∧
+        (∀ (fg : QPlaneVec R × QPlaneVec R) (p_idx : ℕ × ℕ),
+          (qPlaneD2 q (qPlaneS1 fg)).1 p_idx + (qPlaneS0 (qPlaneD1 q fg)).1 p_idx = fg.1 p_idx ∧
+          (qPlaneD2 q (qPlaneS1 fg)).2 p_idx + (qPlaneS0 (qPlaneD1 q fg)).2 p_idx = fg.2 p_idx) ∧
+        (∀ (h : QPlaneVec R) (p_idx : ℕ × ℕ), qPlaneS1 (qPlaneD2 q h) p_idx = h p_idx)) ∧
+      (((d_deg + 3 : ℤ) - 2 * (d_deg + 2 : ℤ) + (d_deg + 1 : ℤ) = 0) ∧
+        ((((d_deg + 5) * (d_deg + 4) / 2 : ℕ) : ℤ) -
+          3 * (((d_deg + 4) * (d_deg + 3) / 2 : ℕ) : ℤ) +
+          3 * (((d_deg + 3) * (d_deg + 2) / 2 : ℕ) : ℤ) -
+          (((d_deg + 2) * (d_deg + 1) / 2 : ℕ) : ℤ) = 0))) ∧
+    ((IsAnickChain nc3Obs 1 [[1], [0, 1]] ∧ chainDeg [[(1 : Fin 2)], [0, 1]] = 3) ∧
+      ((IsAnickChain nc3Obs 2 [[1], [0, 1], [1]] ∧
+          chainDeg [[(1 : Fin 2)], [0, 1], [1]] = 4) ∧
+        (IsAnickChain nc3Obs 2 [[1], [0, 1], [0, 1]] ∧
+          chainDeg [[(1 : Fin 2)], [0, 1], [0, 1]] = 5)) ∧
+      (IsAnickChain nc4Obs 1 [[2], [1, 0, 2]] ∧ chainDeg [[(2 : Fin 3)], [1, 0, 2]] = 4) ∧
+      (∀ b_nc : ℕ → ℤ,
+        b_nc 0 = 1 →
+        b_nc 1 - 2 * b_nc 0 = 0 →
+        b_nc 2 - 2 * b_nc 1 + 2 * b_nc 0 = 0 →
+        (∀ k : ℕ, b_nc (k + 3) - 2 * b_nc (k + 2) + 2 * b_nc (k + 1) - b_nc k = 0) →
+        b_nc 1 = 2 ∧ b_nc 2 = 2 ∧ b_nc 3 = 1 ∧ b_nc 4 = 0 ∧ b_nc 5 = 0 ∧ b_nc 6 = 1) ∧
+      (∀ b_sr : ℕ → ℤ,
+        b_sr 0 = 1 → b_sr 1 = 2 → b_sr 2 = 0 → b_sr 3 = -2 → b_sr 4 = -1 →
+        b_sr 3 < 0 ∧ b_sr 4 < 0 ∧
+          (∀ m_int : ℤ, (1 + m_int) ^ 2 * (1 - m_int ^ 2) =
+            b_sr 0 + b_sr 1 * m_int + b_sr 2 * m_int ^ 2 +
+              b_sr 3 * m_int ^ 3 + b_sr 4 * m_int ^ 4)) ∧
+      (((1 - t) ^ 3 * (1 + 2 * t + 2 * t ^ 2 + t ^ 3) =
+          (1 - t) * (1 - t ^ 2) * (1 - t ^ 3)) ∧
+        bringHilbert 0 = 1 ∧
+        bringHilbert 1 - 2 * bringHilbert 0 = 2 ∧
+        bringHilbert 2 - 2 * bringHilbert 1 + bringHilbert 0 = 2 ∧
+        bringHilbert 3 - 2 * bringHilbert 2 + bringHilbert 1 = 1 ∧
+        (∀ k_br : ℕ,
+          bringHilbert (k_br + 4) - 2 * bringHilbert (k_br + 3) +
+            bringHilbert (k_br + 2) = 0))) ∧
+    ((op2Comp (tlE1 δ) (tlE1 δ) = op2Smul δ (tlE1 δ) ∧
+        op2Comp (tlE2 δ c b b') (tlE2 δ c b b') = op2Smul δ (tlE2 δ c b b')) ∧
+      (op2Comp (op2Sub (op2Add (tlE1 δ) (tlE2 δ c b b')) (op2Smul δ op2Id))
+          (op2Sub (op2Add (tlE1 δ) (tlE2 δ c b b')) (op2Smul δ op2Id)) =
+        op2Smul (δ ^ 2 * c) op2Id) ∧
+      ((∀ r : R, δ * r = 0 → r = 0) →
+        ((op2Comp (op2Comp (tlE1 δ) (tlE2 δ c b b')) (tlE1 δ) = tlE1 δ ∧
+          op2Comp (op2Comp (tlE2 δ c b b') (tlE1 δ)) (tlE2 δ c b b') = tlE2 δ c b b') ↔
+          δ ^ 2 * c = 1)) ∧
+      (δ ^ 2 * c = 1 →
+        op2Comp (op2Sub (op2Add (tlE1 δ) (tlE2 δ c b b')) (op2Smul (δ + 1) op2Id))
+          (op2Sub (op2Add (tlE1 δ) (tlE2 δ c b b')) (op2Smul (δ - 1) op2Id)) =
+          fun _ _ => 0)) ∧
+    (((T₁ * T₁) * (T₂ * (T₁ * T₁) * T₂) = (T₂ * (T₁ * T₁) * T₂) * (T₁ * T₁)) ∧
+      (1 ^ 2 + 1 ^ 2 + 2 ^ 2 = 6 ∧ 1 + 2 + 2 + 1 = 6)) :=
+  ⟨⟨fun _ _ h => anick_chain_block_count h,
+    fun _ h => anick_one_chain_word_mem_obstructions h,
+    fun hquad _ _ h => ⟨quadratic_anick_chain_pure_degree hquad h,
+      quadratic_anick_chain_all_singletons hquad h⟩,
+    qplane_koszul_d1_d2_zero q,
+    qplane_koszul_contracting_homotopy q,
+    quadratic_hilbert_euler_cancellation d_deg⟩,
+   ⟨nc3_cubic_one_chain_breaks_koszul_diagonal,
+    nc3_two_chains_break_koszul_diagonal,
+    nc4_quartic_one_chain_breaks_koszul_diagonal,
+    nc3_froberg_inverse_series_gap,
+    qserre_sl3_froberg_negative_coeff,
+    bring_hecke_hilbert_unification t⟩,
+   ⟨tl_idempotent_laws δ c b b' hproj,
+    unconstrained_idempotent_sum_continuous_band δ c b b' hproj,
+    fun hδ => cubic_braid_locks_overlap_angle_iff δ c b b' hproj hδ,
+    fun hlock => cubic_braid_quantizes_hecke_sum_spectrum δ c b b' hproj hlock⟩,
+   ⟨jucys_murphy_commutes_from_cubic_braid T₁ T₂ hbraid,
+    hecke3_schur_weyl_burnside_partition⟩⟩
+
 #print axioms monic_gs_hilbert_and_anick_q_invariance
 #print axioms quadratic_anick_chain_pure_degree
 #print axioms qplane_koszul_contracting_homotopy

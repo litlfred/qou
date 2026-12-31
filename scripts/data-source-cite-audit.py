@@ -19,6 +19,7 @@ indices) is therefore not a mention.
 Which entry a mention means
 ---------------------------
 =================================  ==============
+``CODATA 2010`` / ``CODATA-2010``  ``codata2010``
 ``CODATA 2018`` / ``CODATA-2018``  ``codata2018``
 ``CODATA 2022`` / bare ``CODATA``  ``codata2022``
 ``AME2020`` / bare ``AME``         ``ame2020``
@@ -58,13 +59,14 @@ CONTENT = ROOT / "folio"
 
 # source -> (mention regex, keys that satisfy it)
 SOURCES: dict[str, tuple[re.Pattern[str], tuple[str, ...]]] = {
-    "CODATA": (re.compile(r"\bCODATA(?:[\s\-]?(\d{4})\b)?(?![A-Za-z_])"), ("codata2022", "codata2018")),
+    "CODATA": (re.compile(r"\bCODATA(?:[\s\-]?(\d{4})\b)?(?![A-Za-z_])"), ("codata2022", "codata2018", "codata2010")),
     "AME": (re.compile(r"\bAME(?:[\s\-]?(\d{4})\b)?(?![A-Za-z_])"), ("ame2020", "ame2020tables")),
     "PDG": (re.compile(r"\bPDG(?:[\s\-]?(\d{4})\b)?(?![A-Za-z_])"), ("pdg2024",)),
     "NUBASE": (re.compile(r"\bNUBASE(?:[\s\-]?(\d{4})\b)?(?![A-Za-z_])"), ("nubase2020",)),
     "ENSDF": (re.compile(r"\b(?:ENSDF|NNDC)\b()"), ("nndc2024",)),
 }
 EDITION = {
+    ("CODATA", "2010"): "codata2010",
     ("CODATA", "2018"): "codata2018",
     ("CODATA", "2022"): "codata2022",
     ("AME", "2020"): "ame2020",
@@ -109,6 +111,8 @@ def cited_keys(text: str) -> set[str]:
 def resolve(src: str, year: str, block_years: set[str]) -> str | None:
     if year:
         return EDITION.get((src, year))
+    if src == "CODATA" and block_years == {"2010"}:
+        return "codata2010"
     if src == "CODATA" and block_years == {"2018"}:
         return "codata2018"
     return DEFAULT[src]

@@ -1,0 +1,469 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:08:32.096541+00:00",
+  "commitSha": "cb8bdee6ba90b2f3b573604c7501132ea10cea61",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_wave2_unification_stability_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "count=10"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_below_1e110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxRelDiff=3.47681443857e-115"
+    },
+    {
+      "name": "flint_certified_radius_below_1e112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxFlintRad=1.11668438531e-120"
+    },
+    {
+      "name": "weinberg_and_ky_strict_bsm_rank_ladders",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1/3 < 3/8 < 2/5 < 5/12 < 7/16 < 1/2 and k_Y descending"
+    },
+    {
+      "name": "sm_exact_3_over_8_5_over_3_and_b_unif_115_over_218",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "k_Y(3)=5/3, sin^2(3)=3/8, B_SM=115/218"
+    },
+    {
+      "name": "witten_global_su2_parity_locks_odd_ranks_3_5_7",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "odd r_V in {3,5,7} free; even r_V in {2,4} anomalous per single gen"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 124,
+  "computation": "generic-qou-weinberg-unification-stability",
+  "scriptFile": "generic_qou_weinberg_unification_stability_probe.py",
+  "scriptHash": "7e6f3b20e62f",
+  "scriptCommitSha": "cb8bdee6ba90b2f3b573604c7501132ea10cea61",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_qou_weinberg_unification_stability_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_qou_weinberg_unification_stability_probe.py"
+  },
+  "description": "Exact SymPy algebraic identities and dual-engine 120/115/85-dps FLINT+mpmath witnesses for Generic QOU Pullback Wave 2: Bare Weinberg Angle, One-Loop Unification Triangle, Baryon Hyper-Stability, and Witten Global SU(2) Parity Lock.",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "workDpsFlint": 120,
+    "workDpsMpmath": 115,
+    "outputDps": 85
+  },
+  "data": {
+    "symbolicIdentities": {
+      "identities": {
+        "tr_y2_exact_factorization": "0",
+        "k_y_exact_cancellation": "0",
+        "sin2_theta_w0_exact": "0",
+        "tr_q2_sum_identity": "0",
+        "unification_triangle_elimination": "0",
+        "b_unif_den_ng_independent_all_rV": "0",
+        "b_unif_num_rV_sub_3_ng_factor": "0",
+        "b_unif_ratio_equals_beta_ratio": "0",
+        "b_unif_sm_115_over_218_all_ng": "0",
+        "odd_rank_baryon_decay_suppression_6k_sub_2": "0"
+      },
+      "count": 10,
+      "allZero": true
+    },
+    "dualEngine": {
+      "q0Anchor": "proton",
+      "workDpsFlint": 120,
+      "workDpsMpmath": 115,
+      "outputDps": 85,
+      "rankLadder": {
+        "minimal_r2": {
+          "rV": 2,
+          "nG": 3,
+          "nH": 1,
+          "kYExact": "4/2",
+          "sin2ThetaW0Exact": "2/6",
+          "sin2ThetaW0": "0.333333333333333333333333",
+          "six_bV": 20,
+          "six_bW": 25,
+          "B_unifExact": "-20/174",
+          "B_unif": "-0.114942528735632183908046",
+          "baryonDecayOpDimDoubled": 9,
+          "decayWidthUvSuppressionExp": 1,
+          "wittenDoubletsSingleGen": 3,
+          "wittenSingleGenAnomalyFree": false
+        },
+        "sm_r3": {
+          "rV": 3,
+          "nG": 3,
+          "nH": 1,
+          "kYExact": "5/3",
+          "sin2ThetaW0Exact": "3/8",
+          "sin2ThetaW0": "0.375000000000000000000000",
+          "six_bV": 42,
+          "six_bW": 19,
+          "B_unifExact": "115/218",
+          "B_unif": "0.527522935779816513761468",
+          "baryonDecayOpDimDoubled": 12,
+          "decayWidthUvSuppressionExp": 4,
+          "wittenDoubletsSingleGen": 4,
+          "wittenSingleGenAnomalyFree": true
+        },
+        "pati_salam_r4": {
+          "rV": 4,
+          "nG": 3,
+          "nH": 1,
+          "kYExact": "6/4",
+          "sin2ThetaW0Exact": "4/10",
+          "sin2ThetaW0": "0.400000000000000000000000",
+          "six_bV": 64,
+          "six_bW": 13,
+          "B_unifExact": "306/262",
+          "B_unif": "1.16793893129770992366412",
+          "baryonDecayOpDimDoubled": 15,
+          "decayWidthUvSuppressionExp": 7,
+          "wittenDoubletsSingleGen": 5,
+          "wittenSingleGenAnomalyFree": false
+        },
+        "georgi_glashow_r5": {
+          "rV": 5,
+          "nG": 3,
+          "nH": 1,
+          "kYExact": "7/5",
+          "sin2ThetaW0Exact": "5/12",
+          "sin2ThetaW0": "0.416666666666666666666667",
+          "six_bV": 86,
+          "six_bW": 7,
+          "B_unifExact": "553/306",
+          "B_unif": "1.80718954248366013071895",
+          "baryonDecayOpDimDoubled": 18,
+          "decayWidthUvSuppressionExp": 10,
+          "wittenDoubletsSingleGen": 6,
+          "wittenSingleGenAnomalyFree": true
+        },
+        "dark_qcd_r7_charged": {
+          "rV": 7,
+          "nG": 3,
+          "nH": 1,
+          "kYExact": "9/7",
+          "sin2ThetaW0Exact": "7/16",
+          "sin2ThetaW0": "0.437500000000000000000000",
+          "six_bV": 130,
+          "six_bW": -5,
+          "B_unifExact": "1215/394",
+          "B_unif": "3.08375634517766497461929",
+          "baryonDecayOpDimDoubled": 24,
+          "decayWidthUvSuppressionExp": 16,
+          "wittenDoubletsSingleGen": 8,
+          "wittenSingleGenAnomalyFree": true
+        },
+        "dark_qcd_r7_pure_ym": {
+          "rV": 7,
+          "nG": 0,
+          "nH": 0,
+          "kYExact": "9/7",
+          "sin2ThetaW0Exact": "7/16",
+          "sin2ThetaW0": "0.437500000000000000000000",
+          "six_bV": 154,
+          "six_bW": 44,
+          "B_unifExact": "990/396",
+          "B_unif": "2.50000000000000000000000",
+          "baryonDecayOpDimDoubled": 24,
+          "decayWidthUvSuppressionExp": 16,
+          "wittenDoubletsSingleGen": 8,
+          "wittenSingleGenAnomalyFree": true
+        }
+      },
+      "quantities": {
+        "q0": {
+          "flintMid": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flintRad": "9.45457012265e-122",
+          "mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "relDiff": "1.82918256388e-115"
+        },
+        "minimal_r2_kY": {
+          "flintMid": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "2.0",
+          "relDiff": "0.0"
+        },
+        "minimal_r2_sin2ThetaW0": {
+          "flintMid": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "9.51728188993e-116"
+        },
+        "minimal_r2_bV": {
+          "flintMid": "3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "3.87259191485e-121",
+          "mpmath": "3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "1.06593557167e-115"
+        },
+        "minimal_r2_bW": {
+          "flintMid": "4.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "7.74518382970e-121",
+          "mpmath": "4.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "7.30927249147e-116"
+        },
+        "minimal_r2_b1": {
+          "flintMid": "-3.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "3.87259191485e-121",
+          "mpmath": "-3.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "1.15236278019e-115"
+        },
+        "minimal_r2_B_unif": {
+          "flintMid": "-0.1149425287356321839080459770114942528735632183908045977011494252873563218390804597701",
+          "flintRad": "1.21018497339e-122",
+          "mpmath": "-0.1149425287356321839080459770114942528735632183908045977011494252873563218390804597701",
+          "relDiff": "4.14001762212e-116"
+        },
+        "sm_r3_kY": {
+          "flintMid": "1.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "1.97959463311e-115"
+        },
+        "sm_r3_sin2ThetaW0": {
+          "flintMid": "0.3750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "0.375",
+          "relDiff": "0.0"
+        },
+        "sm_r3_bV": {
+          "flintMid": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "7.0",
+          "relDiff": "0.0"
+        },
+        "sm_r3_bW": {
+          "flintMid": "3.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "3.87259191485e-121",
+          "mpmath": "3.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "1.12203744387e-115"
+        },
+        "sm_r3_b1": {
+          "flintMid": "-4.100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "7.74518382970e-121",
+          "mpmath": "-4.1",
+          "relDiff": "0.0"
+        },
+        "sm_r3_B_unif": {
+          "flintMid": "0.5275229357798165137614678899082568807339449541284403669724770642201834862385321100917",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.5275229357798165137614678899082568807339449541284403669724770642201834862385321100917",
+          "relDiff": "4.81105496117e-116"
+        },
+        "pati_salam_r4_kY": {
+          "flintMid": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "1.5",
+          "relDiff": "0.0"
+        },
+        "pati_salam_r4_sin2ThetaW0": {
+          "flintMid": "0.4000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "0.4",
+          "relDiff": "0.0"
+        },
+        "pati_salam_r4_bV": {
+          "flintMid": "10.66666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "1.54903676594e-120",
+          "mpmath": "10.66666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "3.23587584258e-115"
+        },
+        "pati_salam_r4_bW": {
+          "flintMid": "2.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "3.87259191485e-121",
+          "mpmath": "2.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "1.6399008795e-115"
+        },
+        "pati_salam_r4_b1": {
+          "flintMid": "-5.111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "flintRad": "7.74518382970e-121",
+          "mpmath": "-5.111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "relDiff": "1.98621535094e-116"
+        },
+        "pati_salam_r4_B_unif": {
+          "flintMid": "1.167938931297709923664122137404580152671755725190839694656488549618320610687022900763",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.167938931297709923664122137404580152671755725190839694656488549618320610687022900763",
+          "relDiff": "3.47681443857e-115"
+        },
+        "georgi_glashow_r5_kY": {
+          "flintMid": "1.400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.4",
+          "relDiff": "0.0"
+        },
+        "georgi_glashow_r5_sin2ThetaW0": {
+          "flintMid": "0.4166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "0.4166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "7.61382551195e-116"
+        },
+        "georgi_glashow_r5_bV": {
+          "flintMid": "14.33333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "1.54903676594e-120",
+          "mpmath": "14.33333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "2.40809365029e-115"
+        },
+        "georgi_glashow_r5_bW": {
+          "flintMid": "1.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "2.82799233301e-115"
+        },
+        "georgi_glashow_r5_b1": {
+          "flintMid": "-6.119047619047619047619047619047619047619047619047619047619047619047619047619047619048",
+          "flintRad": "7.74518382970e-121",
+          "mpmath": "-6.119047619047619047619047619047619047619047619047619047619047619047619047619047619048",
+          "relDiff": "6.63617476528e-116"
+        },
+        "georgi_glashow_r5_B_unif": {
+          "flintMid": "1.807189542483660130718954248366013071895424836601307189542483660130718954248366013072",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.807189542483660130718954248366013071895424836601307189542483660130718954248366013072",
+          "relDiff": "1.54479425396e-115"
+        },
+        "dark_qcd_r7_charged_kY": {
+          "flintMid": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "relDiff": "2.17135023859e-115"
+        },
+        "dark_qcd_r7_charged_sin2ThetaW0": {
+          "flintMid": "0.4375000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "0.4375",
+          "relDiff": "0.0"
+        },
+        "dark_qcd_r7_charged_bV": {
+          "flintMid": "21.66666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "3.09807353188e-120",
+          "mpmath": "21.66666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "1.49933794697e-115"
+        },
+        "dark_qcd_r7_charged_bW": {
+          "flintMid": "-0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "-0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "4.56829530717e-116"
+        },
+        "dark_qcd_r7_charged_b1": {
+          "flintMid": "-8.129629629629629629629629629629629629629629629629629629629629629629629629629629629630",
+          "flintRad": "1.54903676594e-120",
+          "mpmath": "-8.12962962962962962962962962962962962962962962962962962962962962962962962962962962963",
+          "relDiff": "4.99494703289e-116"
+        },
+        "dark_qcd_r7_charged_B_unif": {
+          "flintMid": "3.083756345177664974619289340101522842639593908629441624365482233502538071065989847716",
+          "flintRad": "3.87259191485e-121",
+          "mpmath": "3.083756345177664974619289340101522842639593908629441624365482233502538071065989847716",
+          "relDiff": "8.23003361237e-116"
+        },
+        "dark_qcd_r7_pure_ym_kY": {
+          "flintMid": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "relDiff": "2.17135023859e-115"
+        },
+        "dark_qcd_r7_pure_ym_sin2ThetaW0": {
+          "flintMid": "0.4375000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "0.4375",
+          "relDiff": "0.0"
+        },
+        "dark_qcd_r7_pure_ym_bV": {
+          "flintMid": "25.66666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "3.09807353188e-120",
+          "mpmath": "25.66666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "1.2656748903e-115"
+        },
+        "dark_qcd_r7_pure_ym_bW": {
+          "flintMid": "7.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "7.74518382970e-121",
+          "mpmath": "7.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "4.15299573379e-116"
+        },
+        "dark_qcd_r7_pure_ym_b1": {
+          "flintMid": "0",
+          "flintRad": "0",
+          "mpmath": "0.0",
+          "relDiff": "0.0"
+        },
+        "dark_qcd_r7_pure_ym_B_unif": {
+          "flintMid": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "2.5",
+          "relDiff": "0.0"
+        },
+        "hyperstability_boost_su5_vs_sm_at_1e15": {
+          "flintMid": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+90",
+          "flintRad": "0",
+          "mpmath": "1.0e+90",
+          "relDiff": "0.0"
+        },
+        "hyperstability_boost_su7_vs_sm_at_1e15": {
+          "flintMid": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+180",
+          "flintRad": "6.27710173539e+57",
+          "mpmath": "1.0e+180",
+          "relDiff": "0.0"
+        },
+        "q0_pow12_benchmark": {
+          "flintMid": "3.497640659256257349607404999405420576087621850366865359722472940923282227638568335215",
+          "flintRad": "3.90576070960e-120",
+          "mpmath": "3.497640659256257349607404999405420576087621850366865359722472940923282227638568335215",
+          "relDiff": "2.90246149855e-116"
+        }
+      },
+      "maxRelDiffFlintVsMpmath": "3.47681443857e-115",
+      "maxFlintRad": "1.11668438531e-120",
+      "checks": {
+        "dualEngineAgreeBelow1e110": true,
+        "flintRadiusBelow1e112": true,
+        "weinbergAngleStrictLadderBelowHalf": true,
+        "hyperchargeNormStrictDescendingLadder": true,
+        "smExactWeinberg3Over8AndBUnif115Over218": true,
+        "wittenParityLocksOddColorRanks": true
+      }
+    }
+  }
+}
