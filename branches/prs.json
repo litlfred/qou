@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:07:53Z",
- "generatedBy": "preview-index.yml run 53045634001",
+ "generatedAt": "2026-12-31T22:11:09Z",
+ "generatedBy": "preview-index.yml run 53045977750",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,18 @@
   }
  },
  "prs": [
+  {
+   "number": 22260,
+   "title": "Stage B: a bounded slot functional is never extensive; classify the extensive slot forms (Lean + audit)",
+   "stage": "draft",
+   "labels": [],
+   "head": "28d0082c05435a38e030bb53954292dbacd0ec5d",
+   "branch": "claude/mass-tower-extensivity-stage-b-2026-12-31",
+   "updatedAt": "2026-12-31T22:10:45Z",
+   "createdAt": "2026-12-31T22:10:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22259,
    "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
