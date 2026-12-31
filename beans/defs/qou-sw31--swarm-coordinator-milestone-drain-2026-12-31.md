@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T22:06:04Z
+updated_at: 2026-12-31T22:14:31Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -115,3 +115,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 
 - **2026-12-31T22:06:04Z owner directive + merges.** Owner, verbatim: "work the uniified mass formula confjuecture" (conj:knot-mass-formula-unified). Stage A (is it false as stated?) → vacuum session; stage B (what replaces it: relation of the closed-trace mass to def:mass-tower-colour-fidelity; existence/uniqueness from the four requirements of rem:mtower-derivation-gap) → mass-tower session. Coordinator's unverified hand check: at one strand the right side is 1 + m_e while def:mass-identity gives the unknot 1.
   Owner card taps: "#22249 (Recommended),#22252 (Recommended),#22253 (Recommended)" (auto mode had refused the coordinator's merge of #22249 before the tap); Crossref "A Allow it (Recommended)", api.crossref.org added to the Default environment. LANDED: #22248 → edba015f11, #22249 → 01d7c8745a, #22252 → a41512717f; #22253 in the gate at this entry.
+
+- **2026-12-31T22:14:31Z unified mass formula: corrections and routes.** The "m_p/m_e = 17.6" shown to the owner was a unit error in derive_m_p_hecke_full_tower_50dps.py (found by the mass-tower session, confirmed by the coordinator). Printed formula: 4.638; with T5, T6: 9.007; measured 1836.15. No scorecard, dashboard or canonical_mass uses it. Script fix #22261; wording #22257. Owner taps: "A 4.64, and fix the script (Recommended)", "A Approve (Recommended)"; then "resolve the issues you find".
+  #22255 (N5 wording) LANDED → 8306f9b8ba.
+  Owner leads, verbatim: "this is work of Kim on holonomy we can use, no?", "keep exploring", "could be log, or probably Koszul determininat or so from complex?", "for mass tower, can we pruse all A B C" (read as: log / Koszul determinant / torsion of a complex). Key source not in the corpus: Huynh–Lê, arXiv math/0503296, Thm 1 (coloured Jones = E_N of 1/det_q(I − qρ')); checked exactly on the trefoil at N = 2, 3. Also Kim–Kim–Yoon 1612.02928, 1904.06622. All three need library intake (not yet assigned).
