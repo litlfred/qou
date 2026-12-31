@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-31T22:05:36Z
+updated_at: 2026-12-31T22:26:48Z
 parent: b9cj
 ---
 
@@ -106,3 +106,5 @@ Papers obtained through export.arxiv.org (arxiv.org itself is not an allowed hos
 - Paper intake: draft PR #22254, branch claude/habiro-papers-intake-2026-12-31, head 3df83083e7569202b0319f616f7bd232caad35cd: library/arxiv-math-0001185v1, arxiv-math-0510460v1, arxiv-math-0510534v4 as reference-only records (arXiv assumed licence; no text, no PDF). check-l1-complete passes on each. Not done there: bibliography entries in folio/schema/references.ts; library/INDEX.md (generated; regenerator is stale on main).
 - WAITING: the closed-braid part of S1 (CkEquiv on ClosedBraidEquiv classes, IsBrunnian via strand deletion, the Milnor invariant) waits for the qou v4.35 olean cache, bean qou-cr35. Those definitions import paper modules that cannot be checked lean-direct until that cache exists.
 - Can proceed without the cache: the converse Γ_{k-1} ≤ ckSubgroup g k when g generates G; S3 at the group-ring level.
+
+- 2026-12-31: paper intake PR #22254 merged into main as 681ab2810eec8928910b51e586d738a42bd8c1fa. Next: converse inclusion Γ_{k-1} ≤ ckSubgroup g k for generating families (no cache needed).
