@@ -21,11 +21,11 @@ $$
   \Theta(t, q) = (qt; q)_\infty\, (t^{-1}; q)_\infty\, (q; q)_\infty .
 $$
 
-*Step 4 (the triple product holds).* For $t \neq 0$ and $0 < |q| < 1$ this identity is the Jacobi triple product. It comes from the finite bilateral Rothe identity of Theorem \ref{thm:mtower-jacobi-triple-product-rothe}, part 1 (second display, with $p = q$ and $k = r - N$):
+*Step 4 (the triple product holds).* For $t \neq 0$ and $0 < |q| < 1$ this identity is the Jacobi triple product. It comes from the finite bilateral Rothe identity of [the finite bilateral Rothe and Jacobi triple product theorem](#meqou-standard-model:thm:mtower-jacobi-triple-product-rothe), part 1 (second display, with $p = q$ and $k = r - N$):
 $$
   \prod_{m=0}^{N-1} (1 - q^{m+1} t)(1 - q^m t^{-1}) = \sum_{k=-N}^{N} (-1)^k q^{k(k+1)/2} \begin{bmatrix} 2N \\ N + k \end{bmatrix}_q t^{k}.
 $$
-As $N \to \infty$ the left side tends to $(qt; q)_\infty\,(t^{-1}; q)_\infty$. On the right, each central weight $\begin{bmatrix} 2N \\ N+k \end{bmatrix}_q$ tends to $1/(q;q)_\infty$, and all of them are bounded by one constant, because $(q;q)_n$ and its inverse are convergent sequences. The theta series converges absolutely, so dominated convergence for series gives the limit $\Theta(t, q)/(q;q)_\infty$. Multiplying by $(q;q)_\infty$ gives the triple product. The same identity in formal power series is part 3 of Theorem \ref{thm:mtower-jacobi-triple-product-rothe}.
+As $N \to \infty$ the left side tends to $(qt; q)_\infty\,(t^{-1}; q)_\infty$. On the right, each central weight $\begin{bmatrix} 2N \\ N+k \end{bmatrix}_q$ tends to $1/(q;q)_\infty$, and all of them are bounded by one constant, because $(q;q)_n$ and its inverse are convergent sequences. The theta series converges absolutely, so dominated convergence for series gives the limit $\Theta(t, q)/(q;q)_\infty$. Multiplying by $(q;q)_\infty$ gives the triple product. The same identity in formal power series is part 3 of [the finite bilateral Rothe and Jacobi triple product theorem](#meqou-standard-model:thm:mtower-jacobi-triple-product-rothe).
 
 *Conclusion.* By Step 4 the right-hand condition of Step 3 holds, so $\mathsf{M}(t) = 1$ wherever $\Theta(t, q) \neq 0$. Moreover the triple product shows that $\Theta(t, q) \neq 0$ forces $D \neq 0$, so there $g$ is an honest quotient, and $f(t) = g(t)$ whenever $g(t) \neq 0$: the two solutions coincide.
 

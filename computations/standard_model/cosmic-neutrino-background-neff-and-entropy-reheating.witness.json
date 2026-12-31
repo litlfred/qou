@@ -1,0 +1,299 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:13:21.086388+00:00",
+  "commitSha": "d61ee91c6cd05fcca4280e92b4159eda26d5131d",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_ring_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmicNeutrinoBackgroundNeffAndEntropyReheatingBridge (SymPy exact verification)"
+    },
+    {
+      "name": "flint_160dps_vs_mpmath_150dps_cross_engine_agreement_below_1e_minus_135",
+      "computed": "3.887983333e-150",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Independent python-flint (160 dps) vs mpmath (150 dps) across 74 quantities (worst: dark_QOU_confined_SU7_dark_gD_0_Planck18_sigma)"
+    },
+    {
+      "name": "ee_reheating_4_over_11_43_over_22_3_over_11_and_neff_identities_exact",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "CosmicNeutrinoBackgroundNeffAndEntropyReheatingBridge (§1 & §2 exact cleared identities)"
+    },
+    {
+      "name": "cnb_temperature_number_density_and_radiation_density_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SI 2019 CnuB thermodynamic evaluation at Fixsen 2009 T_CMB = 2.72548 K"
+    },
+    {
+      "name": "confined_su7_dark_dneff_exact_zero_and_unconfined_96_dof_48x_ratio",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmicNeutrinoBackgroundNeffAndEntropyReheatingBridge.dark_radiation_dneff_and_su7_confinement_lock"
+    },
+    {
+      "name": "ptolemy_all_5_qou_21770_arms_strictly_ordered_and_below_72meV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CosmicNeutrinoBackgroundNeffAndEntropyReheatingBridge.ptolemy_tritium_capture_endpoint_gap_and_omega_nu"
+    },
+    {
+      "name": "upstream_merged_relic_neutrino_witness_cross_certified_within_1e_minus_80",
+      "computed": "3.6001612192468276183e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness verification against merged cosmology-relic-neutrino-and-recombination-bridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 241,
+  "computation": "cosmic-neutrino-background-neff-and-entropy-reheating",
+  "scriptFile": "cosmic_neutrino_background_neff_and_entropy_reheating_probe.py",
+  "scriptHash": "9e357c87a1a1",
+  "scriptCommitSha": "d61ee91c6cd05fcca4280e92b4159eda26d5131d",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/cosmic_neutrino_background_neff_and_entropy_reheating_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/cosmic_neutrino_background_neff_and_entropy_reheating_probe.py --write"
+  },
+  "description": "Mission 22 zero-fit Cosmic Neutrino Background (CnuB), exact e+e- entropy reheating (4/11 cubed law), N_eff = 3.044, SU(7)_dark Delta N_eff ceiling, and PTOLEMY tritium capture kinematics across all 5 QOU #21770 normal-ordering arms (160/150/105-dps)",
+  "data": {
+    "q0Anchor": "proton",
+    "q0AnchorReason": "Reads proton-pinned q_0 from merged #21857 and all 5 zero-fit normal-ordering neutrino mass spectra directly from merged #21770 without calling q_at.",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.CosmicNeutrinoBackgroundNeffAndEntropyReheatingBridge",
+    "upstream_witnesses": {
+      "21857": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "21770": "computations/standard_model/light-top-quark-and-neutrino-mass-bridge.witness.json",
+      "relic_prev": "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json",
+      "q0_proton_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "max_cross_witness_rel_err": "3.6001612192468276183e-85"
+    },
+    "precision_contract": {
+      "flint_internal_dps": 160,
+      "mpmath_internal_dps": 150,
+      "witness_output_dps": 105,
+      "dual_engine_certified_quantities": 74,
+      "flint_vs_mpmath_max_rel_err": "3.887983333e-150",
+      "flint_vs_mpmath_worst_quantity": "dark_QOU_confined_SU7_dark_gD_0_Planck18_sigma"
+    },
+    "sympy_stage_t2_defects": {
+      "ee_annihilation_4_over_11_defect": 0,
+      "cnb_neff_entropy_and_number_defect": 0,
+      "dark_radiation_dneff_su7_defect": 0,
+      "ptolemy_capture_gap_defect": 0
+    },
+    "pillar1_ee_reheating_and_cnb_thermodynamics_105dps": {
+      "T_CMB_Fixsen2009_K": "2.72548",
+      "T_nu_over_T_gamma_exact_4_over_11_cbrt": "0.713765855503608170671899991762661247590796547589038066915626752084583147067718756463240339932268171724464",
+      "T_nu0_K": "1.94535456385797399700284998954929797708376417452297147061720240027148967567012611636543228167859825667159",
+      "kB_T_nu0_meV": "0.167637685897992439514505354796058566334248632151189270054987574905079532524519637479235495720459683378167",
+      "mean_p_nu0_meV": "0.528289107076550301135603825494014836411547076836388223431280861091557454925088938071407165048404521151563",
+      "n_gamma_cm_minus_3": "410.717806123326779591360216790067296583404090674864272053471701469878969116913645098118801634900732836563",
+      "n_nu_per_flavor_cm_minus_3": "112.013947124543667161280059124563808159110206547690256014583191309966991577340085026759673173154745319063",
+      "n_nu_total_3flav_cm_minus_3": "336.041841373631001483840177373691424477330619643070768043749573929900974732020255080279019519464235957188",
+      "s_gamma_over_kB_cm_minus_3": "1479.22922083872171586279997728820326687983915771605147007357989784127324672533288893190192832298392059628",
+      "s_tot_over_kB_cm_minus_3_43_over_22": "2891.22074982113789918638177379057911253786744462682787332563343668976134587224155563962649626765039025637",
+      "Omega_gamma_h2": "2.47290274172136222723313023704584416485073484269373952088599603834832904354167457893578308489154606421713e-5",
+      "rho_rad_over_rho_gamma_Neff_3": "1.68132195298071689018681362850072209997303306815317270023764371789892027674645881298763850629898325482790",
+      "rho_rad_over_rho_gamma_Neff_3p044": "1.69131467495776740457622022838539935743930421981941923317446249242810444080540687557812387105803500923204",
+      "Omega_rad_h2_Neff_3": "4.15774566724233006658609363338604191241058334208936302344768894529876727478969770330519274199922085405718e-5",
+      "Omega_rad_h2_Neff_3p044": "4.18245669681663759489660376319903147937479445341383216815192710793404036884800204246261075030346675097484e-5",
+      "m_conv_instantaneous_eV": "94.0661765689283097873187284743",
+      "m_conv_Mangano2005_eV": "93.14"
+    },
+    "pillar2_su7_dark_confinement_and_dneff_ceiling_105dps": {
+      "suppression_43_over_4gdec_4over3_at_g106p75": "0.0468512059462779183539777375653881202844657752090568373119069439323558953769683734893204115213219861632791",
+      "suppression_43_over_4gdec_4over3_at_g61p75": "0.0972065067472072376275783440980991795856929967630371256298841458082076986328002010224636901895011035300567",
+      "su7_48gluon_to_dark_photon_ratio_err": "0e-159",
+      "scenarios": {
+        "QOU_confined_SU7_dark_gD_0": {
+          "g_D_eff": "0",
+          "g_star_s_dec": "106.75",
+          "Delta_N_eff": "0",
+          "N_eff_total": "3.04400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Planck2018_pull_sigma_isolated": "0.317647058823529",
+          "CMBS4_excess_sigma_isolated": "0"
+        },
+        "extra_real_scalar_gD_1_SM": {
+          "g_D_eff": "1.000000000",
+          "g_star_s_dec": "106.75",
+          "Delta_N_eff": "0.0267721176835873819165587071802217830196947286908896213210896822470605116439819277081830922978982778075881",
+          "N_eff_total": "3.07077211768358738191655870718022178301969472869088962132108968224706051164398192770818309229789827780759",
+          "Planck2018_pull_sigma_isolated": "0.475130104021102",
+          "CMBS4_excess_sigma_isolated": "0.892403922786246"
+        },
+        "extra_Weyl_fermion_gD_7over4_SM": {
+          "g_D_eff": "1.750000000",
+          "g_star_s_dec": "106.75",
+          "Delta_N_eff": "0.0468512059462779183539777375653881202844657752090568373119069439323558953769683734893204115213219861632791",
+          "N_eff_total": "3.09085120594627791835397773756538812028446577520905683731190694393235589537696837348932041152132198616328",
+          "Planck2018_pull_sigma_isolated": "0.593242387919282",
+          "CMBS4_excess_sigma_isolated": "1.56170686487593"
+        },
+        "extra_dark_photon_gD_2_SM": {
+          "g_D_eff": "2.000000000",
+          "g_star_s_dec": "106.75",
+          "Delta_N_eff": "0.0535442353671747638331174143604435660393894573817792426421793644941210232879638554163661845957965556151761",
+          "N_eff_total": "3.09754423536717476383311741436044356603938945738177924264217936449412102328796385541636618459579655561518",
+          "Planck2018_pull_sigma_isolated": "0.632613149218675",
+          "CMBS4_excess_sigma_isolated": "1.78480784557249"
+        },
+        "unconfined_SU7_48gluons_gD_96_SM": {
+          "g_D_eff": "96.00000000",
+          "g_star_s_dec": "106.75",
+          "Delta_N_eff": "2.57012329762438866398963588930129116989069395432540364682460949571780911782226505998557686059823466952845",
+          "N_eff_total": "5.61412329762438866398963588930129116989069395432540364682460949571780911782226505998557686059823466952845",
+          "Planck2018_pull_sigma_isolated": "15.4360193977905",
+          "CMBS4_excess_sigma_isolated": "85.6707765874796"
+        },
+        "unconfined_SU7_48gluons_gD_96_mid": {
+          "g_D_eff": "96.00000000",
+          "g_star_s_dec": "61.75",
+          "Delta_N_eff": "5.33247122727536846414144059052429785155801582242946517741078742719310803928503959894657957610977482222025",
+          "N_eff_total": "8.37647122727536846414144059052429785155801582242946517741078742719310803928503959894657957610977482222025",
+          "Planck2018_pull_sigma_isolated": "31.6851248663257",
+          "CMBS4_excess_sigma_isolated": "177.749040909179"
+        }
+      }
+    },
+    "pillar3_ptolemy_capture_and_qou_21770_arms_105dps": {
+      "F3_markov_m1_zero": {
+        "m1_meV": "0",
+        "m2_meV": "8.73882763368083615896641748271",
+        "m3_meV": "50.5323682036445615219725600000",
+        "sum_mnu_meV": "59.2711958373253976809389774827",
+        "Omega_nu_h2_at_93p14eV": "0.000636366715023893039305765272522",
+        "m3_over_kBT_nu0": "301.437996670949",
+        "m2_over_kBT_nu0": "52.1292547488302",
+        "z_nr_m2": "15.5417524545221",
+        "z_nr_m3": "94.6528679595173",
+        "PTOLEMY_dE1_NR_2m1_meV": "0",
+        "PTOLEMY_dE2_NR_m1_plus_m2_meV": "8.738827633680836158966417",
+        "PTOLEMY_dE3_NR_m1_plus_m3_meV": "50.53236820364456152197256",
+        "PTOLEMY_dE1_rel_meV": "0.5282891070765503011356038",
+        "PTOLEMY_dE2_rel_meV": "8.754781424561069028789281",
+        "PTOLEMY_dE3_rel_meV": "50.53512961939806510339095"
+      },
+      "F3_markov_m1_over_m2_q3inv2": {
+        "m1_meV": "0.943295392145491064174989228583",
+        "m2_meV": "8.73882763368083615896641748271",
+        "m3_meV": "50.5323682036445615219725600000",
+        "sum_mnu_meV": "60.2144912294708887451139667113",
+        "Omega_nu_h2_at_93p14eV": "0.000646494430206902391508631809226",
+        "m3_over_kBT_nu0": "301.437996670949",
+        "m2_over_kBT_nu0": "52.1292547488302",
+        "z_nr_m2": "15.5417524545221",
+        "z_nr_m3": "94.6528679595173",
+        "PTOLEMY_dE1_NR_2m1_meV": "1.886590784290982128349978",
+        "PTOLEMY_dE2_NR_m1_plus_m2_meV": "9.682123025826327223141407",
+        "PTOLEMY_dE3_NR_m1_plus_m3_meV": "51.47566359579005258614755",
+        "PTOLEMY_dE1_rel_meV": "2.024450134769623751889451",
+        "PTOLEMY_dE2_rel_meV": "9.698076816706560092964270",
+        "PTOLEMY_dE3_rel_meV": "51.47842501154355616756594"
+      },
+      "F3_markov_m1_over_m2_ad": {
+        "m1_meV": "0.908520942305983912312670732311",
+        "m2_meV": "8.73882763368083615896641748271",
+        "m3_meV": "50.5323682036445615219725600000",
+        "sum_mnu_meV": "60.1797167796313815932516482150",
+        "Omega_nu_h2_at_93p14eV": "0.000646121073433877835443973032156",
+        "m3_over_kBT_nu0": "301.437996670949",
+        "m2_over_kBT_nu0": "52.1292547488302",
+        "z_nr_m2": "15.5417524545221",
+        "z_nr_m3": "94.6528679595173",
+        "PTOLEMY_dE1_NR_2m1_meV": "1.817041884611967824625341",
+        "PTOLEMY_dE2_NR_m1_plus_m2_meV": "9.647348575986820071279088",
+        "PTOLEMY_dE3_NR_m1_plus_m3_meV": "51.44088914595054543428523",
+        "PTOLEMY_dE1_rel_meV": "1.959472741040964801282335",
+        "PTOLEMY_dE2_rel_meV": "9.663302366867052941101952",
+        "PTOLEMY_dE3_rel_meV": "51.44365056170404901570362"
+      },
+      "F3_markov_geometric_seesaw_ladder": {
+        "m1_meV": "1.51125132515906812257418357125",
+        "m2_meV": "8.73882763368083615896641748271",
+        "m3_meV": "50.5323682036445615219725600000",
+        "sum_mnu_meV": "60.7824471624844658035131610540",
+        "Omega_nu_h2_at_93p14eV": "0.000652592303655620204031706689435",
+        "m3_over_kBT_nu0": "301.437996670949",
+        "m2_over_kBT_nu0": "52.1292547488302",
+        "z_nr_m2": "15.5417524545221",
+        "z_nr_m3": "94.6528679595173",
+        "PTOLEMY_dE1_NR_2m1_meV": "3.022502650318136245148367",
+        "PTOLEMY_dE2_NR_m1_plus_m2_meV": "10.25007895883990428154060",
+        "PTOLEMY_dE3_NR_m1_plus_m3_meV": "52.04361952880362964454674",
+        "PTOLEMY_dE1_rel_meV": "3.112179165022807351594840",
+        "PTOLEMY_dE2_rel_meV": "10.26603274972013715136346",
+        "PTOLEMY_dE3_rel_meV": "52.04638094455713322596514"
+      },
+      "F3_classical4_geometric_seesaw_ladder": {
+        "m1_meV": "1.54445728554312357510389375050",
+        "m2_meV": "8.83431288940269123579310929520",
+        "m3_meV": "50.5323682036445615219725600000",
+        "sum_mnu_meV": "60.9111383785903763328695630457",
+        "Omega_nu_h2_at_93p14eV": "0.000653974000199596052532419616123",
+        "m3_over_kBT_nu0": "301.437996670949",
+        "m2_over_kBT_nu0": "52.6988477685046",
+        "z_nr_m2": "15.7224967750898",
+        "z_nr_m3": "94.6528679595173",
+        "PTOLEMY_dE1_NR_2m1_meV": "3.088914571086247150207788",
+        "PTOLEMY_dE2_NR_m1_plus_m2_meV": "10.37877017494581481089700",
+        "PTOLEMY_dE3_NR_m1_plus_m3_meV": "52.07682548918768509707645",
+        "PTOLEMY_dE1_rel_meV": "3.176767822029049827487234",
+        "PTOLEMY_dE2_rel_meV": "10.39455183919181698858945",
+        "PTOLEMY_dE3_rel_meV": "52.07958690494118867849485"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "note": "All external cosmological and direct-detection bounds (Planck 2018, DESI 2024, CMB-S4, PTOLEMY) are strictly isolated here and never enter any assertion.",
+      "Planck_2018_VI_Neff": "2.99 +/- 0.17 (TT,TE,EE+lowE+lensing+BAO); QOU confined SU(7)_dark N_eff = 3.044 -> +0.318 sigma; unconfined 48 gluons -> +15.425 sigma excluded!",
+      "CMBS4_projected_sigma_Neff": "0.03 (Abazajian et al., arXiv:1610.02743)",
+      "DESI_2024_sum_mnu_95CL": "< 72 meV (all 5 QOU #21770 arms: 59.27 to 60.91 meV)",
+      "Planck_2018_sum_mnu_95CL": "< 120 meV",
+      "PTOLEMY_target_sensitivity": "Tritium capture nu_i + 3H -> 3He + e^- at Q_beta = 18.592 keV; QOU m_3 peak at +50.5..+52.1 meV above endpoint"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads proton-pinned q_0 from merged #21857 and all 5 zero-fit normal-ordering neutrino mass spectra directly from merged #21770 without calling q_at.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

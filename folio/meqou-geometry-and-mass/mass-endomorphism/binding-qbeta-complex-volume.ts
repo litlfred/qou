@@ -20,6 +20,10 @@ export default conjecture({
     "baseilhac-benedetti2007",
     "neumann-zagier1985",
     "kashaev1997",
+    "askey1989qhermite",
+    "ismail-masson1994",
+    "terwilliger2001",
+    "zhedanov1991",
   ],
   computation: {
     engine: "python",

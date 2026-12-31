@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Exact symbolic & integer witness for Anick-Koszul Homological Unification over [CommRing R].
+"""Exact symbolic, integer, and 85-dps canonical-q0 witness for Anick-Koszul Homological Unification.
 
-Computes and certifies (using strictly exact integer and SymPy polynomial arithmetic;
-zero floating-point literals, zero root-finding, zero quadrature, zero fitted parameters):
+Paper reference: thm:anick-koszul-homological-and-cubic-braid-unification
+                 rem:anick-koszul-homological-and-cubic-braid-comparison
+Lean module:     QOU.GrobnerShirshov.AnickKoszulUnification
+
+Computes and certifies (zero floating-point literals, zero root-finding, zero quadrature,
+zero fitted parameters):
   1. Regime I (Quadratic monic GS -> Anick = Koszul):
      - Exact Anick n-chain tables and Hilbert series for the braided quantum plane A_q^2 (r_V = 2),
        3-generator colour quantum space A_q^3 (r_W = 3), and combined 5-generator sector (r_V, r_W) = (2, 3),
@@ -20,7 +24,8 @@ zero floating-point literals, zero root-finding, zero quadrature, zero fitted pa
   3. Cubic braid spectral quantization on lambda = (2, 1) of H_3(R, q) / TL_3(R, q):
      - Exact symbolic verification over Z[delta, c, b, b'] that (e_1 + e_2 - delta I)^2 = (delta^2 c) I,
        that e_1 e_2 e_1 = e_1 iff delta^2 c = 1 (cos^2 theta = 1/[2]_q^2 = s_4^2), and that
-       delta^2 c = 1 quantizes (e_1 + e_2 - (delta + 1) I)(e_1 + e_2 - (delta - 1) I) = 0.
+       delta^2 c = 1 quantizes (e_1 + e_2 - (delta + 1) I)(e_1 + e_2 - (delta - 1) I) = 0,
+       evaluated at the canonical proton-anchored substrate parameter q_0 to 85 decimal places.
 """
 from __future__ import annotations
 
@@ -28,13 +33,25 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
+import mpmath as mp
 import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+WORK_DPS = 120
+OUT_DPS = 85
+
 Word = Tuple[int, ...]
+WordList = List[Word]
+ChainList = List[WordList]
+ChainMap = Dict[int, ChainList]
+InnerCountMap = Dict[str, int]
+BidegreeMap = Dict[str, InnerCountMap]
+ObjMap = Dict[str, object]
 
 
 def has_obstruction_suffix(obs: Sequence[Word], w: Word) -> bool:
@@ -51,7 +68,7 @@ def is_normal_word(obs: Sequence[Word], w: Word) -> bool:
 
 
 def normal_word_hilbert_counts(alphabet: Sequence[int], obs: Sequence[Word], max_deg: int) -> List[int]:
-    cur: List[Word] = [()]
+    cur: WordList = [()]
     counts = [1]
     for _ in range(1, max_deg + 1):
         nxt = [w + (x,) for w in cur for x in alphabet if is_normal_word(obs, w + (x,))]
@@ -60,13 +77,11 @@ def normal_word_hilbert_counts(alphabet: Sequence[int], obs: Sequence[Word], max
     return counts
 
 
-def compute_anick_chains(
-    alphabet: Sequence[int], obs: Sequence[Word], max_n: int
-) -> Dict[int, List[List[Word]]]:
+def compute_anick_chains(alphabet: Sequence[int], obs: Sequence[Word], max_n: int) -> ChainMap:
     """Exact Anick n-chain generator (Anick 1986, Def. 1.1)."""
-    chains: Dict[int, List[List[Word]]] = {0: [[(x,)] for x in alphabet]}
+    chains: ChainMap = {0: [[(x,)] for x in alphabet]}
     for n in range(max_n):
-        nxt: List[List[Word]] = []
+        nxt: ChainList = []
         for ch in chains[n]:
             last = ch[-1]
             cands = set()
@@ -87,8 +102,8 @@ def compute_anick_chains(
     return chains
 
 
-def chain_bidegree_table(chains: Dict[int, List[List[Word]]]) -> Dict[str, Dict[str, int]]:
-    out: Dict[str, Dict[str, int]] = {}
+def chain_bidegree_table(chains: ChainMap) -> BidegreeMap:
+    out: BidegreeMap = {}
     for n, cs in chains.items():
         deg_counts: Dict[int, int] = {}
         for ch in cs:
@@ -98,16 +113,10 @@ def chain_bidegree_table(chains: Dict[int, List[List[Word]]]) -> Dict[str, Dict[
     return out
 
 
-def bokut_shiao_obs(n: int) -> List[Word]:
-    """Completed Bokut-Shiao monic GS obstructions for NC_n / H_n(R, q) on generators 0..n-2.
-
-    Includes:
-      - quadratic nilpotent rules: s_i^2 (0 <= i <= n - 2),
-      - far-commutation rules: s_i s_j (i >= j + 2),
-      - Bokut-Shiao braid chains: s_i s_{i-1} ... s_j s_i (0 <= j < i <= n - 2).
-    """
+def bokut_shiao_obs(n: int) -> WordList:
+    """Completed Bokut-Shiao monic GS obstructions for NC_n / H_n(R, q) on generators 0..n-2."""
     m = n - 1
-    obs: List[Word] = []
+    obs: WordList = []
     for i in range(m):
         obs.append((i, i))
     for i in range(m):
@@ -140,7 +149,7 @@ def inverse_signed_series(h_coeffs: Sequence[int], order: int) -> List[int]:
     return b
 
 
-def verify_nc3_anick_complex() -> Dict[str, object]:
+def verify_nc3_anick_complex() -> ObjMap:
     """Exact integer verification of (d_1, d_2, d_3) and homotopy (s_0, s_1, s_2) on NC_3."""
     r0 = {0: 1, 1: -1, 2: 4, 3: 5, 4: -1, 5: -1}
     r1 = {0: 2, 1: 3, 2: -1, 3: -1, 4: 5, 5: -1}
@@ -241,18 +250,22 @@ def verify_nc3_anick_complex() -> Dict[str, object]:
     h2_exact = (d3 * s2 + s1 * d2) == sp.eye(18)
 
     assert d1_d2_zero and d2_d3_zero and h0_exact and h1_exact and h2_exact
+    rk1 = int(d1.rank())
+    rk2 = int(d2.rank())
+    rk3 = int(d3.rank())
     return {
         "d1_d2_zero": d1_d2_zero,
         "d2_d3_zero": d2_d3_zero,
         "d1_s0_eq_aug_id": h0_exact,
         "d2_s1_add_s0_d1_eq_id": h1_exact,
         "d3_s2_add_s1_d2_eq_id": h2_exact,
-        "ranks": {"d1": int(d1.rank()), "d2": int(d2.rank()), "d3": int(d3.rank())},
+        "ranks": {"d1": rk1, "d2": rk2, "d3": rk3},
+        "rank_sum": rk1 + rk2 + rk3,
     }
 
 
-def verify_cubic_braid_spectral_quantization() -> Dict[str, object]:
-    """Exact polynomial verification on 2D (2,1) representation over Z[delta, c, b, bp]."""
+def verify_cubic_braid_spectral_quantization(q0_mp: mp.mpf) -> ObjMap:
+    """Exact polynomial verification on 2D (2,1) representation over Z[delta, c, b, bp] + 85-dps q_0 readout."""
     delta, c, b, bp = sp.symbols("delta c b bp")
     e1 = sp.Matrix([[delta, 0], [0, 0]])
     e2 = sp.Matrix([[delta * c, delta * b], [delta * bp, delta * (1 - c)]])
@@ -267,33 +280,58 @@ def verify_cubic_braid_spectral_quantization() -> Dict[str, object]:
     assert s_sq_diff == sp.zeros(2, 2)
 
     braid121_entry = sp.expand((e1 * e2 * e1 - e1)[0, 0])
-    assert braid121_entry == sp.expand(delta * (delta**2 * c - 1))
+    braid_defect = sp.expand(braid121_entry - delta * (delta**2 * c - 1))
+    assert braid_defect == 0
 
     h_op = e1 + e2
     spec_poly = simplify_proj((h_op - (delta + 1) * ident) * (h_op - (delta - 1) * ident))
     spec_at_lock = spec_poly.applyfunc(lambda expr: sp.expand(expr.subs(delta**2 * c, 1)))
     assert spec_at_lock == sp.zeros(2, 2)
 
+    defect_entries = (
+        sum(1 for x in list(s_sq_diff) if x != 0)
+        + (0 if braid_defect == 0 else 1)
+        + sum(1 for x in list(spec_at_lock) if x != 0)
+    )
+
+    q2_q0 = q0_mp + mp.mpf(1) / q0_mp
+    s4_q0 = mp.mpf(1) / q2_q0
+    c_overlap_q0 = s4_q0**2
+
     return {
         "unconstrained_band_identity": "(e1 + e2 - delta*I)^2 = (delta^2 * c) * I",
         "braid_121_top_left_defect": str(braid121_entry),
         "overlap_lock_equation": "delta^2 * c = 1 (cos^2(theta) = 1 / [2]_q^2 = s_4^2)",
         "quantized_spectral_polynomial": "(e1 + e2 - (delta + 1)*I)*(e1 + e2 - (delta - 1)*I) = 0",
+        "symbolic_defect_count": defect_entries,
+        "qTwo_q0_85dps": fmt(q2_q0, dps=OUT_DPS),
+        "s4_q0_85dps": fmt(s4_q0, dps=OUT_DPS),
+        "c_overlap_q0_85dps": fmt(c_overlap_q0, dps=OUT_DPS),
+        "eig_plus_norm_q0_85dps": fmt(mp.mpf(1) + s4_q0, dps=OUT_DPS),
+        "eig_minus_norm_q0_85dps": fmt(mp.mpf(1) - s4_q0, dps=OUT_DPS),
         "exact_symbolic_verified": True,
     }
 
 
 def main() -> None:
+    set_compute_dps(WORK_DPS)
+    q0_mp = q_at(WORK_DPS)
+
     # Regime I: Quadratic braided quantum spaces A_q^2 (r_V=2), A_q^3 (r_W=3), A_q^5 (r_V+r_W=5)
-    regime1: Dict[str, object] = {}
+    regime1: ObjMap = {}
+    total_regime1_chains = 0
+    off_diag_defects = 0
     for label, r in [("r_V_2_quantum_plane", 2), ("r_W_3_colour_space", 3), ("r_5_coupled_VW", 5)]:
         alpha = list(range(r))
         obs_q = [(i, j) for i in range(r) for j in range(i)]
         chains_q = compute_anick_chains(alpha, obs_q, max_n=r)
+        total_regime1_chains += sum(len(chains_q[n]) for n in range(r))
         bideg = chain_bidegree_table(chains_q)
-        all_on_diagonal = all(
-            all(int(d) == int(n) + 1 for d in dmap) for n, dmap in bideg.items()
-        )
+        for n_str, dmap in bideg.items():
+            for d_str, cnt in dmap.items():
+                if int(d_str) != int(n_str) + 1:
+                    off_diag_defects += cnt
+        all_on_diagonal = off_diag_defects == 0
         assert all_on_diagonal
         koszul_betti = [int(sp.binomial(r, k)) for k in range(r + 1)]
         anick_counts = [1] + [len(chains_q[n]) for n in range(r)]
@@ -311,7 +349,7 @@ def main() -> None:
         }
 
     # Regime II: Nil-Coxeter NC_3, NC_4, NC_5 (same leading monomials as H_3, H_4, H_5)
-    regime2_nc: Dict[str, object] = {}
+    regime2_nc: ObjMap = {}
     for n, max_chain_n in [(3, 4), (4, 3), (5, 2)]:
         alpha = list(range(n - 1))
         obs = bokut_shiao_obs(n)
@@ -348,12 +386,12 @@ def main() -> None:
             "off_diagonal_anick_chains": off_diag_chains,
         }
 
-    # Verify NC_3 specific standard-graded gap obstruction: b_4 = 0, b_5 = 0, b_6 = 1
-    nc3_inv = regime2_nc["NC_3"]["inverse_signed_series_deg_0_to_12"]
+    nc3_dict = regime2_nc["NC_3"]
+    assert isinstance(nc3_dict, dict)
+    nc3_inv = nc3_dict["inverse_signed_series_deg_0_to_12"]
+    assert isinstance(nc3_inv, list)
     assert nc3_inv[4] == 0 and nc3_inv[5] == 0 and nc3_inv[6] == 1
 
-    # U_q^+(sl_3) q-Serre: H(t) = 1 / ((1 - t)^2 (1 - t^2))
-    # => 1 / H(-t) = (1 + t)^2 (1 - t^2) = 1 + 2t + 0t^2 - 2t^3 - t^4
     t = sp.Symbol("t")
     qserre_inv_poly = sp.Poly(sp.expand((1 + t) ** 2 * (1 - t**2)), t)
     qserre_inv_coeffs = [int(qserre_inv_poly.nth(d)) for d in range(5)]
@@ -368,23 +406,23 @@ def main() -> None:
     }
 
     nc3_complex = verify_nc3_anick_complex()
-    braid_spec = verify_cubic_braid_spectral_quantization()
+    braid_spec = verify_cubic_braid_spectral_quantization(q0_mp)
 
-    # Bring-Hecke Hilbert series unification:
-    # (1 - t)^3 * (1 + 2t + 2t^2 + t^3) == (1 - t)(1 - t^2)(1 - t^3)
-    # => H_Bring(t) = (1 - t)(1 - t^2)(1 - t^3) / (1 - t)^5 = H_{H_3}(t) / (1 - t)^2
     bring_lhs = sp.expand((1 - t) ** 3 * (1 + 2 * t + 2 * t**2 + t**3))
     bring_rhs = sp.expand((1 - t) * (1 - t**2) * (1 - t**3))
     assert bring_lhs == bring_rhs
     bring_hilbert_deg_0_to_8 = [1, 4] + [6 * d - 3 for d in range(2, 9)]
-    # Verify (1 - 2t + t^2) * H_Bring(t) = 1 + 2t + 2t^2 + t^3 + 0*t^4 + ...
     conv = [
         bring_hilbert_deg_0_to_8[d]
         - (2 * bring_hilbert_deg_0_to_8[d - 1] if d >= 1 else 0)
         + (bring_hilbert_deg_0_to_8[d - 2] if d >= 2 else 0)
         for d in range(len(bring_hilbert_deg_0_to_8))
     ]
-    assert conv == [1, 2, 2, 1, 0, 0, 0, 0, 0]
+    target_conv = [1, 2, 2, 1, 0, 0, 0, 0, 0]
+    bring_defect = (0 if bring_lhs == bring_rhs else 1) + sum(
+        abs(a - b) for a, b in zip(conv, target_conv)
+    )
+    assert bring_defect == 0
     bring_hecke = {
         "polynomial_identity": "(1 - t)^3 * (1 + 2*t + 2*t^2 + t^3) = (1 - t)*(1 - t^2)*(1 - t^3)",
         "rational_form": "H_Bring(t) = (1 - t)(1 - t^2)(1 - t^3) / (1 - t)^5 = H_{H_3}(t) / (1 - t)^2",
@@ -397,17 +435,19 @@ def main() -> None:
 
     wb = WitnessBuilder(
         "anick-koszul-gs-unification",
-        engine="sympy",
+        engine="sympy+mpmath",
         output_dir=ROOT / "computations" / "foundations",
     )
+    wb.set_content_block("thm:anick-koszul-homological-and-cubic-braid-unification")
     wb.set_description(
-        "Exact integer & symbolic witness for Anick-Koszul Homological Unification over [CommRing R]: "
-        "Regime I quadratic Koszul collapse (r_V=2, r_W=3, r=5), Regime II non-Koszul Anick survival "
-        "(NC_3, NC_4, NC_5, U_q^+(sl_3) q-Serre), Bring-Hecke Hilbert identity H_Bring(t) = H_{H_3}(t)/(1-t)^2, "
-        "explicit NC_3 Anick resolution & contracting homotopy, and the 5 spectral effects of the cubic braid "
-        "relation on lambda=(2,1) of H_3(R,q)/TL_3(R,q)."
+        "Exact integer, SymPy polynomial, and 85-dps canonical-q0 witness for Anick-Koszul Homological "
+        "Unification over [CommRing R]: Regime I quadratic Koszul collapse (r_V=2, r_W=3, r=5), Regime II "
+        "non-Koszul Anick survival (NC_3, NC_4, NC_5, U_q^+(sl_3) q-Serre), Bring-Hecke Hilbert identity "
+        "H_Bring(t) = H_{H_3}(t)/(1-t)^2, explicit NC_3 Anick resolution & contracting homotopy, and cubic-braid "
+        "(2,1) spectral quantization at q_0."
     )
     wb.add_data("q0Anchor", "proton")
+    wb.add_data("q0Value", fmt(q0_mp, dps=OUT_DPS))
     wb.add_data("selected", "none")
     wb.add_data("fitted_parameters", 0)
     wb.add_data("lean_module", "QOU.GrobnerShirshov.AnickKoszulUnification")
@@ -418,15 +458,15 @@ def main() -> None:
     wb.add_data("nc3_anick_resolution_homotopy", nc3_complex)
     wb.add_data("cubic_braid_spectral_quantization", braid_spec)
     wb.add_assertion(
-        "regime_I_all_chains_on_koszul_diagonal",
-        computed=1,
-        expected=1,
+        "regime_I_total_anick_chains_r2_r3_r5",
+        computed=total_regime1_chains,
+        expected=41,
         tolerance=0,
-        source="Exact Anick chain enumeration for r=2,3,5",
+        source="Exact Anick chain counts (2+1) + (3+3+1) + (5+10+10+5+1) = 41 with 0 off-diagonal chains",
     )
     wb.add_assertion(
         "nc3_froberg_gap_b6",
-        computed=nc3_inv[6],
+        computed=int(nc3_inv[6]),
         expected=1,
         tolerance=0,
         source="Exact 1/H_{NC_3}(-t) power series (with b_4 = b_5 = 0)",
@@ -439,31 +479,32 @@ def main() -> None:
         source="Exact (1+t)^2(1-t^2) Froberg coefficient at t^3",
     )
     wb.add_assertion(
-        "bring_hecke_hilbert_identity_exact",
-        computed=1,
-        expected=1,
+        "bring_hecke_hilbert_identity_defect",
+        computed=bring_defect,
+        expected=0,
         tolerance=0,
-        source="Exact identity (1-t)^3(1+2t+2t^2+t^3) = (1-t)(1-t^2)(1-t^3)",
+        source="Exact identity (1-t)^3(1+2t+2t^2+t^3) = (1-t)(1-t^2)(1-t^3) and convolution check",
     )
     wb.add_assertion(
-        "nc3_anick_homotopy_exact",
-        computed=1,
-        expected=1,
+        "nc3_anick_differential_rank_sum",
+        computed=int(nc3_complex["rank_sum"]),
+        expected=23,
         tolerance=0,
-        source="Exact integer matrix verification of (d1,d2,d3) and (s0,s1,s2) on NC_3",
+        source="Exact integer differential matrix ranks rank(d1)+rank(d2)+rank(d3) = 5+7+11 = 23 on NC_3",
     )
     wb.add_assertion(
-        "cubic_braid_spectral_lock_exact",
-        computed=1,
-        expected=1,
+        "cubic_braid_spectral_lock_defect",
+        computed=int(braid_spec["symbolic_defect_count"]),
+        expected=0,
         tolerance=0,
-        source="Exact SymPy verification over Z[delta,c,b,bp] on lambda=(2,1)",
+        source="Exact SymPy polynomial verification over Z[delta,c,b,bp] on lambda=(2,1)",
     )
     out_path = wb.save(
         {
-            "q0Anchor": "independent",
+            "q0Anchor": "proton",
+            "q0Value": fmt(q0_mp, dps=OUT_DPS),
             "q0AnchorReason": (
-                "exact integer and SymPy polynomial Anick-Koszul and Nil-Coxeter combinatorics; never reads q0"
+                "Evaluates the cubic-braid (2,1) overlap cos^2(theta) = 1/[2]_{q_0}^2 = s_4^2 at the canonical proton-anchored substrate parameter q_0."
             ),
         }
     )

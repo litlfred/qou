@@ -1,0 +1,1238 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:59:39.779253+00:00",
+  "commitSha": "27ebd23daf69398cac70e92b200376942d0f035f",
+  "assertions": [
+    {
+      "name": "d1_D2_N_Riem",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d1_D2_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_N_Ric",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d1_D2_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_N_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d1_D2_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_n_grav_helicities",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d1_D2_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_N_Lovelock_extra",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d1_D2_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_N_Riem",
+      "computed": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d2_D3_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_N_Ric",
+      "computed": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d2_D3_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_N_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d2_D3_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_n_grav_helicities",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d2_D3_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_N_Lovelock_extra",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d2_D3_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d2_D3_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_N_Riem",
+      "computed": "20.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "20",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d3_D4_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_N_Ric",
+      "computed": "10.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d3_D4_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_N_Weyl",
+      "computed": "10.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d3_D4_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_n_grav_helicities",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d3_D4_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_N_Lovelock_extra",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d3_D4_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d3_D4_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_N_Riem",
+      "computed": "50.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "50",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d4_D5_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_N_Ric",
+      "computed": "15.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d4_D5_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_N_Weyl",
+      "computed": "35.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "35",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d4_D5_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_n_grav_helicities",
+      "computed": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d4_D5_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_N_Lovelock_extra",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d4_D5_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d4_D5_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_N_Riem",
+      "computed": "105.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "105",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d5_D6_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_N_Ric",
+      "computed": "21.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "21",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d5_D6_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_N_Weyl",
+      "computed": "84.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "84",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d5_D6_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_n_grav_helicities",
+      "computed": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d5_D6_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_N_Lovelock_extra",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d5_D6_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d5_D6_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_N_Riem",
+      "computed": "196.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "196",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d6_D7_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_N_Ric",
+      "computed": "28.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "28",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d6_D7_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_N_Weyl",
+      "computed": "168.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "168",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d6_D7_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_n_grav_helicities",
+      "computed": "14.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "14",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d6_D7_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_N_Lovelock_extra",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d6_D7_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d6_D7_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_N_Riem",
+      "computed": "336.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "336",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d7_D8_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_N_Ric",
+      "computed": "36.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "36",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d7_D8_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_N_Weyl",
+      "computed": "300.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "300",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d7_D8_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_n_grav_helicities",
+      "computed": "20.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "20",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d7_D8_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_N_Lovelock_extra",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d7_D8_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d7_D8_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_N_Riem",
+      "computed": "540.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "540",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d8_D9_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_N_Ric",
+      "computed": "45.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "45",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d8_D9_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_N_Weyl",
+      "computed": "495.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "495",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d8_D9_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_n_grav_helicities",
+      "computed": "27.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "27",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d8_D9_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_N_Lovelock_extra",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d8_D9_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d8_D9_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_N_Riem",
+      "computed": "825.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "825",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d9_D10_N_Riem_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_N_Ric",
+      "computed": "55.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "55",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d9_D10_N_Ric_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_N_Weyl",
+      "computed": "770.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "770",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d9_D10_N_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_n_grav_helicities",
+      "computed": "35.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "35",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d9_D10_n_grav_helicities_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_N_Lovelock_extra",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d9_D10_N_Lovelock_extra_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_Riem_minus_Ric_Weyl",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "d9_D10_Riem_minus_Ric_Weyl_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "tower_d1_to_d9_propagating_and_zero_extra_Lovelock_count",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "tower_d1_to_d9_propagating_and_zero_extra_Lovelock_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "D2_einstein_trace_coeff",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "D2_einstein_trace_coeff_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "D4_einstein_trace_coeff",
+      "computed": "-1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_riemann_weyl_lovelock_tower"
+    },
+    {
+      "name": "D4_einstein_trace_coeff_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 305,
+  "computation": "general-tower-riemann-weyl-lovelock-gravity",
+  "scriptFile": "general_tower_riemann_weyl_lovelock_gravity_probe.py",
+  "scriptHash": "0b6e39faaecf",
+  "scriptCommitSha": "27ebd23daf69398cac70e92b200376942d0f035f",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 130,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_riemann_weyl_lovelock_gravity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_riemann_weyl_lovelock_gravity_probe.py"
+  },
+  "description": "135-dps flint.arb + 130-dps mpmath + exact SymPy (95-dps parity, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=independent, fake_retirements=0) exhausting Riemann-Weyl-Ricci curvature components, graviton helicities, and Lovelock second-order gravity invariants across d = 1..9 (D = 2..10), proving d = 3 (D = 4) is uniquely propagating and uniquely Einstein-Hilbert.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "precision": {
+      "flint_arb_dps": "135",
+      "mpmath_dps": "130",
+      "parity_tolerance": "1e-95",
+      "certified_quantities": "56",
+      "max_dual_engine_gap": "0.0"
+    },
+    "sympy_exact_verification": {
+      "sympy_12Riem_minus_12Ric_minus_12Weyl_residual": "0",
+      "sympy_12Weyl_graviton_factorization_residual": "0",
+      "sympy_einstein_trace_at_D2": "0",
+      "sympy_weyl_at_D3": "0"
+    },
+    "general_tower_d1_to_d9_gravity_atlas": {
+      "d=1_D=2": {
+        "spatial_dim_d": "1",
+        "spacetime_dim_D": "2",
+        "N_Riem": "1",
+        "N_Ric": "3",
+        "N_Weyl": "0",
+        "n_grav_helicities": "0",
+        "einstein_trace_coeff_1_minus_D_over_2": "0.0",
+        "N_Lovelock_dyn_beyond_Lambda": "0",
+        "N_Lovelock_unwanted_extra": "0",
+        "unwanted_Lovelock_invariants": [],
+        "gravity_regime": "topological_G_identically_zero"
+      },
+      "d=2_D=3": {
+        "spatial_dim_d": "2",
+        "spacetime_dim_D": "3",
+        "N_Riem": "6",
+        "N_Ric": "6",
+        "N_Weyl": "0",
+        "n_grav_helicities": "0",
+        "einstein_trace_coeff_1_minus_D_over_2": "-0.5",
+        "N_Lovelock_dyn_beyond_Lambda": "1",
+        "N_Lovelock_unwanted_extra": "0",
+        "unwanted_Lovelock_invariants": [],
+        "gravity_regime": "non_propagating_zero_Weyl_Deser_Jackiw_tHooft"
+      },
+      "d=3_D=4": {
+        "spatial_dim_d": "3",
+        "spacetime_dim_D": "4",
+        "N_Riem": "20",
+        "N_Ric": "10",
+        "N_Weyl": "10",
+        "n_grav_helicities": "2",
+        "einstein_trace_coeff_1_minus_D_over_2": "-1.0",
+        "N_Lovelock_dyn_beyond_Lambda": "1",
+        "N_Lovelock_unwanted_extra": "0",
+        "unwanted_Lovelock_invariants": [],
+        "gravity_regime": "UNIQUE_propagating_Weyl_AND_unique_Einstein_Hilbert"
+      },
+      "d=4_D=5": {
+        "spatial_dim_d": "4",
+        "spacetime_dim_D": "5",
+        "N_Riem": "50",
+        "N_Ric": "15",
+        "N_Weyl": "35",
+        "n_grav_helicities": "5",
+        "einstein_trace_coeff_1_minus_D_over_2": "-1.5",
+        "N_Lovelock_dyn_beyond_Lambda": "2",
+        "N_Lovelock_unwanted_extra": "1",
+        "unwanted_Lovelock_invariants": [
+          "E_4"
+        ],
+        "gravity_regime": "propagating_with_1_unwanted_Lovelock_terms"
+      },
+      "d=5_D=6": {
+        "spatial_dim_d": "5",
+        "spacetime_dim_D": "6",
+        "N_Riem": "105",
+        "N_Ric": "21",
+        "N_Weyl": "84",
+        "n_grav_helicities": "9",
+        "einstein_trace_coeff_1_minus_D_over_2": "-2.0",
+        "N_Lovelock_dyn_beyond_Lambda": "2",
+        "N_Lovelock_unwanted_extra": "1",
+        "unwanted_Lovelock_invariants": [
+          "E_4"
+        ],
+        "gravity_regime": "propagating_with_1_unwanted_Lovelock_terms"
+      },
+      "d=6_D=7": {
+        "spatial_dim_d": "6",
+        "spacetime_dim_D": "7",
+        "N_Riem": "196",
+        "N_Ric": "28",
+        "N_Weyl": "168",
+        "n_grav_helicities": "14",
+        "einstein_trace_coeff_1_minus_D_over_2": "-2.5",
+        "N_Lovelock_dyn_beyond_Lambda": "3",
+        "N_Lovelock_unwanted_extra": "2",
+        "unwanted_Lovelock_invariants": [
+          "E_4",
+          "E_6"
+        ],
+        "gravity_regime": "propagating_with_2_unwanted_Lovelock_terms"
+      },
+      "d=7_D=8": {
+        "spatial_dim_d": "7",
+        "spacetime_dim_D": "8",
+        "N_Riem": "336",
+        "N_Ric": "36",
+        "N_Weyl": "300",
+        "n_grav_helicities": "20",
+        "einstein_trace_coeff_1_minus_D_over_2": "-3.0",
+        "N_Lovelock_dyn_beyond_Lambda": "3",
+        "N_Lovelock_unwanted_extra": "2",
+        "unwanted_Lovelock_invariants": [
+          "E_4",
+          "E_6"
+        ],
+        "gravity_regime": "propagating_with_2_unwanted_Lovelock_terms"
+      },
+      "d=8_D=9": {
+        "spatial_dim_d": "8",
+        "spacetime_dim_D": "9",
+        "N_Riem": "540",
+        "N_Ric": "45",
+        "N_Weyl": "495",
+        "n_grav_helicities": "27",
+        "einstein_trace_coeff_1_minus_D_over_2": "-3.5",
+        "N_Lovelock_dyn_beyond_Lambda": "4",
+        "N_Lovelock_unwanted_extra": "3",
+        "unwanted_Lovelock_invariants": [
+          "E_4",
+          "E_6",
+          "E_8"
+        ],
+        "gravity_regime": "propagating_with_3_unwanted_Lovelock_terms"
+      },
+      "d=9_D=10": {
+        "spatial_dim_d": "9",
+        "spacetime_dim_D": "10",
+        "N_Riem": "825",
+        "N_Ric": "55",
+        "N_Weyl": "770",
+        "n_grav_helicities": "35",
+        "einstein_trace_coeff_1_minus_D_over_2": "-4.0",
+        "N_Lovelock_dyn_beyond_Lambda": "4",
+        "N_Lovelock_unwanted_extra": "3",
+        "unwanted_Lovelock_invariants": [
+          "E_4",
+          "E_6",
+          "E_8"
+        ],
+        "gravity_regime": "propagating_with_3_unwanted_Lovelock_terms"
+      }
+    },
+    "uniqueness_verdict": {
+      "zero_weyl_nonpropagating_dims": [
+        "1",
+        "2"
+      ],
+      "propagating_weyl_dims_in_d1_to_d9": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "zero_extra_lovelock_dims": [
+        "1",
+        "2",
+        "3"
+      ],
+      "unique_propagating_and_einstein_hilbert_dim": "3",
+      "d3_D4_N_Riem": "20",
+      "d3_D4_N_Ric": "10",
+      "d3_D4_N_Weyl": "10",
+      "d3_D4_n_grav": "2",
+      "d3_D4_N_Lovelock_extra": "0"
+    },
+    "comparison_boundary_tier2_continuum": {
+      "status": "quarantined_lovelock_1971_variational_uniqueness",
+      "lanczos_1938": "C. Lanczos, Ann. of Math. 39, 842 (1938) (4D Gauss-Bonnet topological identity)",
+      "lovelock_1971": "D. Lovelock, J. Math. Phys. 12, 498 (1971) (unique 2nd-order divergence-free metric tensors)",
+      "deser_jackiw_thooft_1984": "S. Deser, R. Jackiw, G. 't Hooft, Ann. Phys. 152, 220 (1984) (3D gravity locally flat)"
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "General-Tower Pillar T11 Riemann-Weyl-Ricci decomposition and Lovelock second-order gravity exhaustion across d = 1..9 (independent of q_0 anchor choice).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0
+}
