@@ -7474,7 +7474,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Pion-Compton $NN$ scattering lengths $(a_t, a_s)$ & proton polarizabilities $(\\alpha_E^{{(p)}}, \\beta_M^{{(p)}})$ | $+{_fmt_fixed(mm_at_t, 4)} / {_fmt_fixed(mm_as_g, 3)}\\;\\mathrm{{fm}}$; ${_fmt_fixed(mm_ae_g, 2)} / {_fmt_fixed(mm_bm_g, 2)}$ | "
-            f"$+{_fmt_fixed(at_exp, 3)} / {_fmt_fixed(as_exp, 3)}\\;\\mathrm{{fm}}$; ${_fmt_fixed(ae_exp, 1)} / {_fmt_fixed(bm_exp, 1)}${_src('pdg2024')} | "
+            f"$+{_fmt_fixed(at_exp, 3)} / {_fmt_fixed(as_exp, 3)}\\;\\mathrm{{fm}}${_src('ericson-weise1988,dumbrajs1983')}; ${_fmt_fixed(ae_exp, 1)} / {_fmt_fixed(bm_exp, 1)}${_src('pdg2024')} | "
             f"$a_t\\;{_fmt_fixed(mm_at_t_rel, 2, signed=True)}\\%$, $a_s\\;{_fmt_fixed(mm_as_g_rel, 2, signed=True)}\\%$; $\\alpha_E\\;{_fmt_fixed(mm_ae_g_pull, 2, signed=True)}\\sigma$, $\\beta_M\\;{_fmt_fixed(mm_bm_g_pull, 2, signed=True)}\\sigma$ | "
             f"{_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mm_ae_g_pull)} |"
         ),
