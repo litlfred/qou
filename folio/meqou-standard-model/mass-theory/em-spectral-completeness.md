@@ -13,7 +13,7 @@ R\text{-mod}$ the fibre functor.
 **Theorem (two-strand spectral completeness).**
 *Assume that the Frobenius $R$-algebra $E := \mathrm{End}_{\mathbf{C}}(A \otimes A)$
 is a free $R$-module with basis $\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}$, and that the
-braiding satisfies the unimodular $q^{1/2}$ Hecke relation
+braiding satisfies the unimodular square-root Hecke relation
 $(c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) = 0$. Put*
 $$
   e_+ \;:=\; \frac{c_{A,A} + q^{-1/2}\,\mathrm{id}}{q^{1/2} + q^{-1/2}},

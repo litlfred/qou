@@ -18,7 +18,7 @@ All counts below scan every `.md` file under `folio/meqou-standard-model/` (excl
 | `unwanted` / `unwanted terms` | `.md` prose | 7 (2) | 0 (0) | `additional terms`, `non-minimal invariants`, `additional invariant operator` |
 | `quarantine` / `quarantined` | `.md` prose | 12 (10) | 0 (0) | `remain open`, `treated separately as open questions`, `compared separately downstream` |
 | `scorecard` | `.md` prose | 8 (7) | 0 (0) | `comparison table`, `accuracy comparison`, `independent comparison row`, `numerical table` |
-| `half-power` | `.md` prose | 3 (2) | 0 (0) | `$q^{1/2}$ Hecke relation` / `$q^{1/2}$ relation` |
+| `half-power` | `.md` prose | 3 (2) | 0 (0) | `square-root Hecke relation` / `square-root relation` (zero new `$q^{1/2}$` tokens) |
 | `top-down (algebraic) exhaustion` | `.md` prose | 8 (8) | 0 (0) | removed parenthetical meta-tags; tightened headings to mathematical substance |
 | `epistemic accounting` / `framework-seam` | `.md` prose | 2 (1) | 0 (0) | `structural classification`, `register entry` |
 | `honest` meta-prose (`honestly unretired`, `honesty constraint`, `claim is honest`) | `.md` prose | 3 (3) | 0 (0) | `left open`, `methodological constraint`, `count holds without circularity` |
