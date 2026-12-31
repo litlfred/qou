@@ -2,11 +2,11 @@
 # qou-mqfl
 $schema: bean/1.0.0
 title: 'Route 3: Bring [[60,8]] homological code; logical space = H^1 = the 8 harmonic modes (generalise HaPPY)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-12-31T22:14:08Z
+updated_at: 2026-12-31T22:27:56Z
 parent: qou-qrrb
 ---
 
@@ -28,3 +28,7 @@ Status in-progress -> todo. No update since 2026-11-30 or earlier and no live ow
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 Lean item done in PR #22263 (head 85df5e9199ab, not yet merged). QOU/BringsSurface/BringCodeLogicalDimension.lean proves k = 8 for the [[60,8]] code on the {5,4} map over 𝔽₂: δ₁δ₀ = 0; b₀ = 1 and b₂ = 1 from two decided spanning trees; |ker δ₁ / im δ₀| = 2⁸. Stage T2, no Matrix, strangler diff clean, KG PASS, lean-direct exit 0, standard axioms only. Owner card 2026-12-31 'A Lean k = 8 (Recommended)'. Close this bean once #22263 merges.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2026-12-31: Lean item done. litlfred/qou#22263 merged (merge 06613cc845e718d8d5e6bf0daae50d94ac1e3e07): QOU/BringsSurface/BringCodeLogicalDimension.lean, theorem bring_code_logical_dimension : Nat.card H1 = 2^8 (k = 8 over GF(2) on the {5,4} map, T2, sorry-free).
