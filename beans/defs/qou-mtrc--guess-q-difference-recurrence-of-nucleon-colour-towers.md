@@ -2,12 +2,12 @@
 # qou-mtrc
 $schema: bean/1.0.0
 title: 'Guess the q-difference recurrence in colour k of the nucleon colour towers; test q-Askey type'
-status: todo
+status: in-progress
 type: task
 priority: normal
 parent: qou-mtwr
 created_at: 2026-11-30T13:35:00Z
-updated_at: 2026-12-15T12:20:00Z
+updated_at: 2026-12-31T15:40:00Z
 targets:
     - 'rem:colour-tower-ladder'
 ---
@@ -23,3 +23,6 @@ PR #10870 (merged 2026-12-02) did the q-Askey test: block prop in mtower-nucleon
 ## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Settled on main: q-Askey test done (PR #10870): symbolic J_k for k ≤ 6 and a framing-invariant degree-span obstruction (Δ²span 22 p, 26 n) that excludes little q-Jacobi and Hahn–Exton q-Bessel type; Jacobi triple product formalised (ef0d0df727).
 Still open: Guessing the q-difference recurrence in k itself (needs J_k beyond k = 6).
+
+## 2026-12-31 — claimed (6j / q-Askey lane, https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo; swarm item qou-sw31)
+Plan: exact arithmetic only; extend symbolic J_k past k = 6, then guess the recurrence in k with held-out colours. A guessed recurrence is reported as a guess until proved.
