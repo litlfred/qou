@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-14T14:10:00Z
-updated_at: 2026-12-31T22:33:52Z
+updated_at: 2026-12-31T22:35:34Z
 targets:
     - 'prop:trace-ratio-observable'
 ---
@@ -32,3 +32,7 @@ Re-measured on main: the block is now prop:trace-ratio-observable (with prf:trac
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2026-12-31 (b9cj sweep qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV): docs/audits/hydrogen-spectral-algebra/2026-12-23-nucleon-bond-and-deuteron.md §4 (merged via #13449, 1f7a0ac670c) relays from the thread 'Derive the beta decay inputs' that the generator-volume ratio is REFUTED as the 3H->3He matrix element for every q>1; the cancellation part stands. Those Lean files were not re-checked in that audit, and not by me. Per Done-when, retiring needs the owner's consent, so this stays todo. Next: an owner card to retire prop:trace-ratio-observable's |M_q|^2 reading, citing that refutation's Lean file.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2026-12-31 verified (https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV): QOU/Nuclear/VolumeRatioReciprocity.lean on main, lean-direct exit 0, axioms propext/Classical.choice/Quot.sound only. Scope: triton_grouped_ne/triton_chain_ne assume the postulate in both directions with one kappa (reciprocity + the free neutron fixing kappa'=kappa), so they refute the symmetric |M|^2 = kappa*(ratio)^2 reading (scope a). The forward-only route same_strength_ne is general and not instantiated for 3H->3He. Retirement question sent to the coordinator for an owner card.
