@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:33:00Z
-updated_at: 2026-12-31T22:41:12Z
+updated_at: 2026-12-31T23:03:44Z
 parent: qou-5vkl
 ---
 
@@ -76,3 +76,8 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 
 ## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
 Draft PR #22279 (@ `6d73cb15acc7`) covers item 4 (`roberts1968`, Crossref-verified to exist as Phys. Rev. 170, 8–11; the paper was not read, the attribution of the constant is this bean's) and item 5.5 (`parker2018`, `morel2020`). Still open: item 1 (statement change, needs a card), item 3 (retiring `garoufalidis2013.json` needs the owner's consent), item 5.1 (`kashaev-tirkkonen2014`: record DOI and this bean's DOI disagree).
+
+## Update 2026-12-31T23:03:44Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+- Item 1: draft PR #22293 (@ `0f74dbb66b39`) applies the owner-carded corrections ("A Correct them (Recommended)", relayed by the swarm manager) to the three calibration-free passages. Lines 9 and 80 (0.18 % mean, Z = 1..20) are untouched: no computation field and no witness found, so their pin is unverified.
+- Item 5.1: CORRECTION to this bean. Crossref resolves the RECORD`s DOI 10.1023/A:1022608131142 to Kashaev and Tirkkonen, "Proof of the Volume Conjecture for Torus Knots", J. Math. Sci. 115(1) (2003) 2033-2036; the DOI quoted above (…1022521608092) does not resolve to this paper. PR #22279 (now @ `9df0ef6e30a5`) fixes the record`s note; the key is unchanged.
+- Still open: item 3 (retiring `garoufalidis2013.json` needs the owner`s consent).
