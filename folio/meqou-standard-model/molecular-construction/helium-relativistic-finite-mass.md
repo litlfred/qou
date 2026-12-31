@@ -12,7 +12,7 @@ The [Hylleraas ground state](#rem:helium-hylleraas-convergence) is the helium en
 
 Every matrix element is an exact number of the form $a + b\ln 2 + c\,\pi^2$ with $a, b, c$ rational; the expectation values use a variational state computed to 50 digits.
 
-**Comparison with experiment.** Against the measured ionisation energy of ${}^4$He, $198\,310.66637\ \mathrm{cm}^{-1}$ (Kandula et al., 2010), the prediction (with $\alpha$, $R_\infty$ and $m_e/m_\alpha$ from CODATA 2022, used only here) moves as follows:
+**Comparison with experiment.** Against the measured ionisation energy of ${}^4$He, $198\,310.66637\ \mathrm{cm}^{-1}$ (Kandula et al., 2010), the prediction (with $\alpha$, $R_\infty$ and $m_e/m_\alpha$ from CODATA 2022 \cite{codata2022}, used only here) moves as follows:
 
 | model | predicted − measured |
 |---|---|

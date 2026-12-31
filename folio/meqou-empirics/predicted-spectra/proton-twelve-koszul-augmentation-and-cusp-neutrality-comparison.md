@@ -4,7 +4,7 @@ Evaluating the algebraic invariants of [the cusp-neutral Koszul augmentation and
 
 2. *Form-C fine-structure sensitivity to non-degree-zero, non-divisible, or wrong-sign offsets.* Re-solving the :refterm[proton]{#proton} pin under alternative boundary :refterm[polynomials]{#polynomial} $c(q)$ tests the degree-zero concentration equivalence and $(1 - p)^2$ remainder-pole obstruction of Items 2--3 against $\alpha_{\mathrm{EM}}^{-1} = 137.035999177(21)$ [@codata2022] ([carrier comparison](#rem:proton-muon-stokes-ahat-and-factor-two-comparison)):
 
-| Boundary offset candidate $c(q)$ | Evaluated $c(q_*)$ | Re-solved Form-C $\alpha_{\mathrm{EM}}^{-1}(q_*)$ | Shift vs.\ CODATA ($\mathrm{ppb}$) | Pull ($\sigma$) |
+| Boundary offset candidate $c(q)$ | Evaluated $c(q_*)$ | Re-solved Form-C $\alpha_{\mathrm{EM}}^{-1}(q_*)$ | Shift vs.\ CODATA \cite{codata2022} ($\mathrm{ppb}$) | Pull ($\sigma$) |
 |:---|---:|---:|---:|---:|
 | $c = 12$ (degree-$0$ cusp-neutral kernel $C_{VW} = 12(1 - p)^2$) | $12.0000$ | $137.0359991737$ | $-0.024$ | $-0.16\sigma$ |
 | $c = 11$ ($N_{\mathrm{tet}} - 1$) | $11.0000$ | $137.0603017302$ | $+177{,}344$ | $+1.16 \times 10^6\sigma$ |
