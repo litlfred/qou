@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "c040efb6b812fee1ca67148aa6ba59af7628860f",
         "evidence": "Independent read-only reviewer (separate subagent, 2026-12-29) agreed with items 1-4 and the narrative proof against the Lean; its corrections to the comments around them were made afterwards by the authoring session and not re-read by the reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "c72441d08760",
+          "ts": "0bcf1c4adb1d",
+          "lean": "9161fa44a8d8",
+          "lean_statement": "84fdf9d20deb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave2-20261229",
+          "version": "v1"
+        },
+        "reviewed_tree": "312bb416055ea7e63f93f771ae4f017ab35647bc",
+        "evidence": "Cold 3-round-trip independent review against QOU.StandardModel.IsospinFromStrands.isospin_from_strands (QOU/StandardModel/IsospinFromStrands.lean:183-194). Hypotheses match: R-linear braided monoidal category C over CommRing R, invertible hypercharge line i : L' tensor L iso unit, unit q with q * q' = 1 and IsLeftRegular (q + q'). All 4 numbered items match the 5 conjuncts of isospin_from_strands: (1) flavour_weight proves charge6 - baryon3 equals 3*t (= 6*T_3) at (1,1), -3 (-1/2) at (2,0), and +3 (+1/2) at (2,2); (2) hom_zero_of_charge proves any morphism f : X -> Y vanishes when doubleBraiding L X = a*id, doubleBraiding L Y = b*id, and IsUnit (a - b); (3) charge_kept_entries proves 6 of 16 two-nucleon operator entries preserve proton count; (4) bond_keeps_charge and raising_leaves_two prove bond q q' preserves charge and a charge-preserving operator commutes with E x K + 1 x E iff it has the form a*I + b*bond(q, q'). Narrative proof matches naturality cancellation and the 4 linear equations solved via IsLeftRegular (q + q'); 0 sorry."
       }
     ]
   }

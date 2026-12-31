@@ -23,7 +23,8 @@
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "cites": [
     "references/hicksmullenyucaszavislak2008",
-    "references/lagarias2010"
+    "references/lagarias2010",
+    "references/tao2022"
   ],
   "tags": [
     "collatz",

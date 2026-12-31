@@ -6,8 +6,8 @@ export default proposition({
   proofs: ["prf:type-b-folding-half-twist"],
   cites: ["garside1969"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.HalfTwist.halfTwist_mul_eq_fold_mul",
-    validation: "not_checked",
+    ref: "qou:QOU.BraidsAndKnots.HalfTwist.halfTwist_folding_complete",
+    validation: "leanok",
   },
   authorNotes: [
     {

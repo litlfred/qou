@@ -38,6 +38,39 @@
         },
         "reviewed_tree": "f42c877c9d68b4d0fb7904d2ccdef5e78e2597bd",
         "evidence": "Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw)."
+      },
+      {
+        "field_hash": {
+          "md": "e60406572e22",
+          "ts": "a2f77a7b840a",
+          "lean": "d02059538d67",
+          "lean_statement": "28b2e70302ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:36:24.580Z",
+        "reviewed_sha": "66531957cbe003d0541af96108319e8462cbc9d3",
+        "notes": "2026-12-18 review: items match MathlibExt.Electrical electrical_braid / electrical_braid_matrix / BraidFamily.electrical_braid_deformed (efe = t e, S_t unit) and BraidFamily.ohm_local_yang_baxter (3x3, x2' unit, outer params x1x2/x2', x3x2/x2'). CommRing, sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "64d5e486cf8f",
+          "ts": "d5bbf02aaa7a",
+          "lean": "d06c7cd07a10",
+          "lean_statement": "1ca2057a5f94"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:electrical-braid-relation (.md, prf:electrical-braid-relation, and ElectricalNetworks/ElectricalBraidStatements.lean): MathlibExt.Electrical.electrical_braid_relation proves all 4 numbered items over [CommRing k] (0 sorry): (1) Temperley-Lieb e^2=f^2=0, efe=e, fef=f electrical braid identity under unit S = a + c + abc, (2) two-port 2x2 matrix instantiation, (3) deformed efe = t e, fef = t f identity under unit S_t = a + c + t abc, and (4) Kron star-mesh tStar Schur-complement elimination yielding (S^-1, bc S^-1, ab S^-1)."
       }
     ]
   }

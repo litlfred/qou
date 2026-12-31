@@ -28,7 +28,7 @@
     "ring-first",
     "punctured-torus-bundle"
   ],
-  "leanRef": "qou:QOU.MassTheory.MuonRelation.coneBlochMass_relation",
+  "leanRef": "qou:QOU.MassTheory.MuonRelation.muon_cone_bloch_mass",
   "text": "muon-cone-bloch-mass.md",
   "provenance": "authored"
 }

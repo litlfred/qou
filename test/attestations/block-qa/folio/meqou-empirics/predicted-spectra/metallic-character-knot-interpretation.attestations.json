@@ -468,6 +468,21 @@
         "severity": "minor",
         "evidence": "Unchanged by this PR and identical to main's finding: 'They lack residual sub-links, open linking sites, and delocalisation.' restates R = ∅ as three items; plus two further three-item lists in one remark.",
         "notes": "Full read after PR #8847 relabel (trefoils/curls -> electrons; magnetic bullet now '(+3 each)', the writhe of σ₀σ₁σ₀). Arguments unchanged. Pre-existing math findings from main's review stand (table row |R| = 2n² vs 'Noble gases have R = ∅'; the 2n² rows fail beyond Ne)."
+      },
+      {
+        "field_hash": {
+          "md": "14a685809676",
+          "ts": "3aaa56d8bc06"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/metallic-character-knot-interpretation.md:48 still restates R = empty as the padded three-item list 'They lack residual sub-links, open linking sites, and delocalisation.' alongside two other three-item lists."
       }
     ],
     "trap-closing-aphorism": [

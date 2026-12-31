@@ -25,6 +25,7 @@
     "exceptional-divisor",
     "monodromy"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BraneBoundaryExceptionalObjectClass",
   "text": "brane-boundary-exceptional-object.md",
   "provenance": "authored"
 }

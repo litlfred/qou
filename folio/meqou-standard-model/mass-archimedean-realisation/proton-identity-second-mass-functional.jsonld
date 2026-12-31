@@ -26,7 +26,7 @@
     "muon-mass",
     "mass-tower"
   ],
-  "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.identity_split",
+  "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional",
   "text": "proton-identity-second-mass-functional.md",
   "provenance": "authored"
 }

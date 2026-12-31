@@ -172,6 +172,21 @@
         "severity": "minor",
         "evidence": "Block-final 'The convergence of the $z$-Habiro expansion depends crucially on the algebraic properties of this un-evaluated polynomial.' - 'crucially' is an unquantified strength marker on a convergence claim the block does not support.",
         "notes": "fix applied: 'depends crucially on the algebraic properties' -> 'depends on the algebraic properties'. Claim and content unchanged; only the intensifier removed."
+      },
+      {
+        "field_hash": {
+          "md": "d8420aef97b5",
+          "ts": "6c8dcb793b6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of algebraic-quantum-volume-structure.md: unquantified strength marker 'crucially' removed ('depends on the algebraic properties of this un-evaluated polynomial').",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-nonspeakable": [

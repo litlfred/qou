@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "engine": "python+sympy",
   "scriptFile": "c3_w2_inf_formal_solution.py",
-  "commitSha": "262c0bf73b98c3496d621541b2cde0d60fada6a3",
+  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
   "description": "W2 inf: explicit formal solution of C1 at infinity, c_{m+1}=c_m(1+(q-1)q^m+(q-1)q^{2m}); deg_q(c_n)=n^2 (q-Gevrey-1/2 divergence, the Stokes signature). Symbolic.",
   "computation": {
     "script": "computations/qbeta/c3_w2_inf_formal_solution.py",
-    "scriptCommitSha": "262c0bf73b98c3496d621541b2cde0d60fada6a3",
-    "scriptHash": "7f69593f6306"
+    "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+    "scriptHash": "c813f2115fe7"
   },
   "results": {
     "operator": "L1 = (q^2 x - 1) s^2 - (q-1) s - (q-1)  [C1, RSZ route-A], solved at x=inf",
@@ -37,5 +37,11 @@
     "growth": "coefficients grow like q^{n^2} => q-Gevrey (divergent) => Stokes summation needed"
   },
   "verdict": "CONFIRMED: C1 formal solution at inf has deg_q(c_n)=n^2 exactly (q-Gevrey divergence). The Stokes multipliers U in C^2 (Borel-summed sector difference) remain the RSZ-wild residual.",
-  "scope": "Formal solution + growth only; Stokes summation is the residual. No fit."
+  "scope": "Formal solution + growth only; Stokes summation is the residual. No fit.",
+  "scriptHash": "c813f2115fe7",
+  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "computedAt": "2026-12-30T13:53:01.110156+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

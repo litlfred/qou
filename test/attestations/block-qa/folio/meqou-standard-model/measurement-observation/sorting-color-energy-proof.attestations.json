@@ -752,6 +752,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "lean.ref BraidKnotOctonion.sorting_color_energy does not resolve; the library file lean/BraidKnotOctonion/sorting_color_energy.lean has namespace QOU.BraidKnot. Its theorems match items 1 and 3 (sorting_color_energy_of_heckeRelation, heckeProjector_add_eq_one, heckeProjector_mul_eq_zero, crossingEnergyGap_eq) and part of item 4 (inversionCount_swap_adj: one adjacent swap lowers inv by one; three_socks_inversion_table). Not formalised: that inv(pi) is the minimum number of adjacent swaps (lower bound plus bubble-sort attainment), and item 2's statement that no element of <sigma_i> maps the wedge square onto Sym^2. Repoint lean.ref to QOU.BraidKnot.sorting_color_energy_of_heckeRelation.",
         "notes": "lean.ref BraidKnotOctonion.sorting_color_energy does not resolve; the library file lean/BraidKnotOctonion/sorting_color_energy.lean has namespace QOU.BraidKnot. Its theorems match items 1 and 3 (sorting_color_energy_of_heckeRelation, heckeProjector_add_eq_one, heckeProjector_mul_eq_zero, crossingEnergyGap_eq) and part of item 4 (inversionCount_swap_adj: one adjacent swap lowers inv by one; three_socks_inversion_table). Not formalised: that inv(pi) is the minimum number of adjacent swaps (lower bound plus bubble-sort attainment), and item 2's statement that no element of <sigma_i> maps the wedge square onto Sym^2. Repoint lean.ref to QOU.BraidKnot.sorting_color_energy_of_heckeRelation."
+      },
+      {
+        "field_hash": {
+          "md": "bd002fd8e703",
+          "ts": "2bd1c0b5a2a5"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:sorting-color-energy, companion proof block for prop:sorting-color-energy); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

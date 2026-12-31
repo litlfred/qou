@@ -74,6 +74,39 @@
         },
         "reviewed_tree": "1bfd96602a412f6c4a93b643ccd67137fd55e1fa",
         "evidence": "lean.ref names one theorem that states every item of the page, now including the last sentence: exactly one function on link types has the normalised trace of a braid as its value at the closure. Compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
+      },
+      {
+        "field_hash": {
+          "md": "76a55bed4634",
+          "ts": "cc429b24b1fe",
+          "lean": "c999c7cbad23",
+          "lean_statement": "02af804c36da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-y2nen6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:40:53.433Z",
+        "reviewed_sha": "2150d9334a1e8b0b3ef8756a24fd59de3ee2ba50",
+        "notes": "Independent reviewer (separate agent, read code not conclusions): statement items 1-3 match normTr_conj, normTr_stab_pos, normTr_stab_neg; twH h m = <sigma_0..sigma_{m-1}> is m+1 strands so appending twGen h m is the stabilisation; unit arithmetic ab = z, b^-1 a = z - h and sigma^-1 = sigma - h checked; isotopy step cited (Markov 1936, Birman 1974 Thm 2.3), not formalised. Lean sorry-free, axioms propext/Classical.choice/Quot.sound, hypotheses satisfiable (a = b = 1, z = 1, h = 0). Four wording warns applied before this entry."
+      },
+      {
+        "field_hash": {
+          "md": "7e281797a6ee",
+          "ts": "b71dc1862fff",
+          "lean": "078c1f525cd9",
+          "lean_statement": "67bdd3a399a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:writhe-normalised-markov-invariance (.md, -proof.md, and co-located .lean): QOU.BraidKnot.HeckeFunctional.WritheNormalised.writhe_normalised_markov_invariance bundles the cleared normalisation relations a^2 = z(z - h) & b^2(z - h) = z over [CommRing R], all 3 numbered Markov moves (conjugation, positive stabilisation, negative stabilisation), generator image rep_sigma, and unique descent to linkTypes.carrier via markovTheorem_linkTypes."
       }
     ],
     "proof-substantive": [

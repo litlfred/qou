@@ -8,5 +8,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Group.VolUniv
 
 The group structure of `S³`, with the flows `x ↦ (cos s + sin s eₐ) x`. The volume is invariant under left translations.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §4.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §4.
 -/

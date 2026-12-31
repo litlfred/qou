@@ -635,6 +635,20 @@
         "severity": "minor",
         "evidence": "'triggering **catastrophic** accumulation or rarefaction of defects' - rhetorical intensifier in place of a magnitude.",
         "notes": "fix applied: 'catastrophic' -> 'runaway'. 'The algebraic geometry of Bring's curve **unconditionally** constrains the eigenvalues' was left in place: 'unconditionally' is doing real work there (Weil's theorem is unconditional, unlike the classical RH)."
+      },
+      {
+        "field_hash": {
+          "md": "af40a9ee8b7b",
+          "ts": "0563e5fb1e83"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; 'catastrophic accumulation' was removed, and .md:7 explicitly states that finite-field curve bounds carry no implication for classical zeta(s)."
       }
     ],
     "trap-nonspeakable": [

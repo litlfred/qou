@@ -14,7 +14,11 @@
   "kind": "definition",
   "title": "Independent strands",
   "uses": [
-    "papers/meqou-foundations/blocks/def-strand-sector"
+    "papers/meqou-foundations/blocks/def-strand-sector",
+    "papers/meqou-annexes/blocks/rem-glossary-monoidal-category",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/cor-vacuum-ring",
+    "papers/meqou-foundations/blocks/def-strand-degree"
   ],
   "cites": [
     "references/mueger2003-modular",

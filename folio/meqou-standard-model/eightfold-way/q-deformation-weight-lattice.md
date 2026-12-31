@@ -56,7 +56,7 @@ modules. For $q$ not a root of unity the
   each dominant weight $\lambda$;
 - the weight multiplicities of $L_q(\lambda)$ are those of the irreducible
   $\mathfrak{g}$-module $L(\lambda)$, and they are invariant under $W$;
-- tensor products decompose with the same multiplicities as for $\mathfrak{g}$.
+- tensor products decompose with the same multiplicities as for $\mathfrak{g}$ (in type $A$, the Littlewood--Richardson multiplicities governed combinatorially by the honeycomb model and saturation theorem \cite{knutson-tao1999}).
 
 The two categories of modules are nevertheless
 [not tensor-equivalent](#prop:quantum-modules-no-symmetry): the modules of

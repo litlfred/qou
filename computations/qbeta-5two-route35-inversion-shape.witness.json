@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route35_inversion_shape_probe.py",
   "probe": "qbeta_5two_route35_inversion_shape",
   "bean": "qou-invr",
   "cross_ref": "qou-rstq",
@@ -139,5 +138,14 @@
     "still_open": "integrability of the defining integral at x > 1 (logarithmic singularity at t = 1/x -- integrable, but Lean's existing lemma assumes notCut and does not apply), and the real identity itself. qou-rstq item 4 remains open at exactly one argument, w_1 = 2.24698.",
     "prediction_falsified": "I expected the integral to pick the UPPER boundary value; it picks the lower. Immaterial to the conclusion, recorded anyway.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route35_inversion_shape_probe.py",
+  "scriptHash": "4062610b9776",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "engine": "python",
+  "computedAt": "2026-12-30T18:04:08.757966+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure complex dilogarithm Re continuity across [1,inf) branch cut; never reads q0"
 }

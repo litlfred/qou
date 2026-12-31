@@ -30,7 +30,7 @@
     "clausen",
     "figure-eight"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr",
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package",
   "text": "figure-eight-kashaev-riemann-squeeze.md",
   "provenance": "authored"
 }

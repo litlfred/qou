@@ -19,7 +19,10 @@
   ],
   "foreshadows": [
     "papers/meqou-foundations/blocks/prop-strands-determine-aether",
-    "papers/meqou-foundations/blocks/prop-quantum-universe-exists"
+    "papers/meqou-foundations/blocks/prop-quantum-universe-exists",
+    "papers/meqou-foundations/blocks/def-quantum-universe-model",
+    "papers/meqou-foundations/blocks/prop-haar-integral-facts",
+    "papers/meqou-foundations/blocks/prop-left-trace-equals-right-trace"
   ],
   "examples": [
     "papers/meqou-foundations/blocks/ex-quantum-universe-su2"
@@ -33,6 +36,9 @@
   ],
   "defines": [
     "quantum-universe",
+    "time-operator",
+    "invariant-integral",
+    "convolution-action",
     "chosen-frame"
   ],
   "leanRef": "qou:QOU.Core.FunctorialModels.StrandUniverse",

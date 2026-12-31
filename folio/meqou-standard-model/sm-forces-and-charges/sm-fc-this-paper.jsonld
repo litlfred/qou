@@ -13,6 +13,17 @@
   "label": "prose:sm-fc-this-paper",
   "kind": "prose",
   "title": "In this paper",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-gluon",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/def-w-boson",
+    "papers/meqou-standard-model/blocks/def-z-boson",
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe-model",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
   "text": "sm-fc-this-paper.md",
   "provenance": "authored"
 }

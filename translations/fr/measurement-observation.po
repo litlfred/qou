@@ -1,25 +1,31 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.951Z\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts:38
+msgctxt "title"
+msgid "Intention and the Energetic Cost of Observation"
+msgstr "Intention et coût énergétique de l'observation"
+
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts:4
 msgctxt "title"
 msgid "Measurement and Observation"
 msgstr "Mesure et observation"
 
-#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts:18
 msgctxt "title"
 msgid "State-bundle initial conditions and projective observation"
 msgstr "Conditions initiales du fibré d'états et observation projective"
 
-#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts
+#: folio/meqou-standard-model/measurement-observation/measurement-observation.ts:58
 msgctxt "title"
-msgid "Intention and the Energetic Cost of Observation"
-msgstr "Intention et coût énergétique de l'observation"
+msgid "The cell expansion of an observable"
+msgstr ""
 
 #~ msgctxt "title"
 #~ msgid "Introduction"

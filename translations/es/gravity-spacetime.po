@@ -1,22 +1,23 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.864Z\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts:4
 msgctxt "title"
 msgid "Gravity and Spacetime Emergence"
 msgstr "Gravedad y emergencia del espacio-tiempo"
 
-#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts:23
 msgctxt "title"
 msgid "Kinematics and positioning against canonical quantum-gravity programmes"
 msgstr "Cinemática y posicionamiento frente a los programas canónicos de gravedad cuántica"
 
-#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts:39
 msgctxt "title"
 msgid "Routes to a gravitational coupling"
 msgstr "Vías hacia un acoplamiento gravitatorio"

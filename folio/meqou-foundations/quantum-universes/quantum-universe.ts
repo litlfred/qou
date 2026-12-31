@@ -2,14 +2,14 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quantum-universe",
-  defines: ["quantum-universe", "chosen-frame"],
+  defines: ["quantum-universe", "time-operator", "invariant-integral", "convolution-action", "chosen-frame"],
   title: "Quantum Universe",
   tags: ["category-theory", "quantum"],
   lean: { ref: "qou:QOU.Core.FunctorialModels.StrandUniverse",
     validation: "not_checked",
   },
   uses: ["def:rigid-monoidal-category", "def:universal-frame"],
-  foreshadows: ["prop:strands-determine-aether", "prop:quantum-universe-exists"],
+  foreshadows: ["prop:strands-determine-aether", "prop:quantum-universe-exists", "def:quantum-universe-model", "prop:haar-integral-facts", "prop:left-trace-equals-right-trace"],
   cites: ["joyal1993"],
   examples: ["ex:quantum-universe-su2"],
   authorNotes: [

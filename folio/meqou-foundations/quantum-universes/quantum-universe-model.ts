@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quantum-universe-model",
-  defines: ["quantum-universe-model"],
+  defines: ["quantum-universe-model", "transcription-functor", "observable-quotient"],
   title: "Model of a Quantum Universe",
   tags: ["category-theory", "quantum", "transcription-functor"],
   lean: { ref: "qou:QOU.Core.FunctorialModels.UniverseModel",

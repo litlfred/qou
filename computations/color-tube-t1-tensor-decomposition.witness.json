@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:06:13.266464+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:32:26.692156+00:00",
+  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "assertions": [
     {
       "name": "t1_tensor_t1_eq_A_plus_T1_plus_H",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 49,
   "computation": "color-tube-t1-tensor-decomposition",
   "scriptFile": "color_tube_t1_tensor_decomposition.py",
-  "scriptHash": "6effeabcf62c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "2b8f847b44ec",
+  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -44,15 +44,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -98,5 +98,7 @@
       }
     },
     "uniform_projection_is_barycentre": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact A_5 icosahedral T_1 tensor T_1 character decomposition over Q(sqrt(5)); never reads q0"
 }

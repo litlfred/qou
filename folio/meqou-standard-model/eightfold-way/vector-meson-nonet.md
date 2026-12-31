@@ -60,7 +60,7 @@ one parameter --- the parameter on which the two nonets disagree.
 unavailable at $\dim V = 2$: the alternating channel vanishes below $N = 3$,
 so the $\eta'$ and its vector counterpart do not
 exist framework-side.  The vector nonet therefore inherits the $N = 3$ problem
-of [the open-problems ledger](#sec:eightfold-open-problems) in full.
+of [the open-problems inventory](#sec:eightfold-open-problems) in full.
 
 What is recorded here is a statement about the **target**, not about prospects.
 Of the eightfold way's three headline quantitative successes, two are proved
@@ -70,3 +70,7 @@ makes its derivation the highest-value open item in this chapter.
 In QCD the near-ideal vector mixing is attributed to the OZI (quark-line) rule,
 and the pseudoscalar departure from it to the axial anomaly.  The framework has
 no account of either, and no candidate mechanism is proposed here.
+
+**Heavy-quarkonium vector states ($J/\psi$, $\Upsilon$)**
+
+In the heavy-quarkonium $1^{--}$ sector ($c\bar{c}$ and $b\bar{b}$), two-loop radiative Van Royen--Weisskopf leptonic widths combine with the hyperfine splitting and the Mackenzie--Lepage three-gluon decay width to cancel the non-perturbative origin wavefunction $|\psi(0)|^2$ identically. Evaluated with zero fitted parameters from the model's strong-coupling ladder, the wavefunction-free hyperfine-to-leptonic ratio brackets the measured $\Upsilon\text{--}\eta_b$ splitting cleanly, while the three-gluon-to-leptonic ratio extracts $\alpha_s(M_\Upsilon)$ to $-0.89\%$ alongside the $1S\text{--}2S\text{--}3S$ radial hierarchy.

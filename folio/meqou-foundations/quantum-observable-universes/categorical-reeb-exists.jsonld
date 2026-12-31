@@ -21,6 +21,7 @@
     "reeb",
     "derivation"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalReebExistsClass",
   "text": "categorical-reeb-exists.md",
   "leanSource": "categorical-reeb-exists.lean",
   "provenance": "authored"

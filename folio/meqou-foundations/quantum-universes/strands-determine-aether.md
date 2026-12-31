@@ -10,7 +10,7 @@ $$
 $$
   \delta_{X \otimes Y} = (\mu \otimes \mathrm{id}_{X \otimes Y}) \circ (\mathrm{id}_A \otimes \beta_{X,A} \otimes \mathrm{id}_Y) \circ (\delta_X \otimes \delta_Y) \quad \text{for all } X, Y, \qquad \delta_{\emptystrand} = \eta .
 $$
-4. **Time.** Any two time operators of $\mathbf{C}$ take the same value on $A$.
+4. **Time.** Any two :refterm[time operators]{#time-operator} of $\mathbf{C}$ take the same value on $A$.
 5. **The integral.** For $f \colon A \to \emptystrand$ let $c^f_X = (f \otimes \mathrm{id}_X) \circ \delta_X \colon X \to X$. With $\Delta$ as in item 2 and any $\eta \colon \emptystrand \to A$,
 $$
   (\mathrm{id}_A \otimes f) \circ \Delta = \eta \circ f \quad \Longleftrightarrow \quad \delta_X \circ c^f_X = \eta \otimes c^f_X \ \text{ for all } X .
@@ -21,4 +21,4 @@ $$
   f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) \;=\; f \circ \mu .
 $$
 
-All six items apply to a [quantum universe](#def:quantum-universe). If a turn can also be moved from one factor of $f(ab)$ to the other, it does not matter which factor pays for the exchange. In the definition it is an assumption that $A$ is a Hopf object. That the operations of items 2 and 3 satisfy the remaining laws of a Hopf object is part of the reconstruction theorem of Majid \cite{majid1995}, where the antipode comes from the duals of $\mathbf{C}$.
+All six items apply to a [quantum universe](#def:quantum-universe). If a turn can also be moved from one factor of $f(ab)$ to the other, it does not matter which factor pays for the exchange. In the definition it is assumed that $A$ is a :refterm[Hopf object]{#meqou-annexes:hopf-algebra}. That the operations of items 2 and 3 satisfy the remaining laws of a Hopf object is part of the reconstruction theorem of Majid \cite{majid1995}, where the antipode arises from the duals of $\mathbf{C}$.

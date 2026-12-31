@@ -3,7 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-open-problems",
   title: "Open problems",
-  cites: ["todorov2018", "muger2000-galois", "dgno2010", "deligne2002-categories-tensorielles", "lohitsiri-tong2020-hypercharge-flt"],
+  cites: ["todorov2018", "muger2000-galois", "dgno2010", "deligne2002-categories-tensorielles", "lohitsiri-tong2020-hypercharge-flt", "bharathram-birman-brendle2026-burau4", "dobrescu-poppitz-2001"],
   tags: ["appendix", "standard-model", "open-problem", "epistemic-status"],
   authorNotes: [
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Z_6 battery condition was written tau/3 + w/2 + Y/2 in Z (doubled Y); now tau/3 + w/2 + Y in Z with Q = T_3 + Y. Same condition." },

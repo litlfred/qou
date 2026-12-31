@@ -372,6 +372,23 @@
           "id": "agent:exposition-lane-review",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fdefccc95a94",
+          "ts": "69120cd575df",
+          "lean": "da7b6732ba73",
+          "lean_statement": "7279b7382925"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave5-lk0b-rlct-s4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
+        "evidence": "Cold 4-key review (qou-rlct): QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement (promoted to Stage-T2 QOU/MassTheory/GroebnerShirshovEnergyStatement.lean) proves all 5 parts of thm:groebner-shirshov-energy: (1) length-preserving isolated steps preserve E, (2) telescoping along reduction paths and path-independent complete reduction to unique normal form via prop:nuclear-groebner-reduction for n >= 1 and real q > 0, q != 1, (3) single-step Hecke change |c|*(|h|*(l-1) - 2), (4) [CommRing R] R-algebra two-sided skein invariance tau(u s^2 v) = h*tau(u s v) + tau(u v), Markov evaluations h*z+1 and z*(1+h*z) on sigma_1^2*sigma_2 and sigma_1*sigma_2*sigma_1 via trace cyclicity vs coefficient-sum gap (1+h)-1=h, and (5) short-model beta-decay difference E(p)-E(n) = -|h|. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
+        "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
       }
     ],
     "proof-rater-strategy-clarity": [

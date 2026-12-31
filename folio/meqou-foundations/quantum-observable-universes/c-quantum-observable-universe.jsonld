@@ -14,7 +14,10 @@
   "kind": "example",
   "title": "Archimedean realisation: quantum observable universe",
   "uses": [
-    "papers/meqou-foundations/blocks/ex-c-quantum-universe"
+    "papers/meqou-foundations/blocks/ex-c-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
   "tags": [

@@ -110,7 +110,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = \sigma_0\sigma_1\sigma_0 \in H_3(q_0)$ ($\sigma_1\sigma_2\sigma_1$ in the $1$-based labels of the gallery above). Closure $\widehat{T_w} = L_H$, the Hopf link. Backup reading: $\sigma_1^3 \in H_2(q_0)$, closure the trefoil $3_1$. |
-| Prediction | $m_e =$ {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev }} MeV (calibration anchor; CODATA 2022). |
+| Prediction | $m_e =$ {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev }} MeV (calibration anchor; CODATA 2022 \cite{codata2022}). |
 
 **Proton $\mathfrak{p}$**
 

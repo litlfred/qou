@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:cottingham-inelastic-breit-darwin-comparison",
   title:
-    "Archimedean dipole-cutoff polarizability integrals, zero-fit dispersive subtraction audit, and sub-$2.5\\;\\mathrm{keV}$ relativistic recoil closure of $\\Delta m_{np}$",
+    "Archimedean dipole-cutoff polarizability integrals, zero-fit dispersive subtraction analysis, and sub-$2.5\\;\\mathrm{keV}$ relativistic recoil closure of $\\Delta m_{np}$",
   interprets: "meqou-standard-model:prop:cottingham-inelastic-breit-darwin",
   uses: ["meqou-standard-model:prop:cottingham-inelastic-breit-darwin"],
   cites: [

@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath-85dps",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T14:36:58.675978+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T12:12:41.152296+00:00",
+  "commitSha": "1416b836a58edb38e00fac849ad1028ba4913e71",
   "assertions": [
     {
       "name": "closed_form_viete_cubic_residuals_below_1e_80",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "molecular-lvap-h2s-and-bloch-b3-probe",
   "scriptFile": "molecular_lvap_h2s_and_bloch_b3_probe.py",
-  "scriptHash": "31aa2d8b56bc",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptHash": "8c390321f9ef",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -74,12 +74,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

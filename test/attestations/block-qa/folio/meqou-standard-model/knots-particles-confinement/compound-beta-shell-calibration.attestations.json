@@ -410,6 +410,23 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'we combine' became 'one combines'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The ref resolves to a library structure (`E0 = H2` field), not a theorem; the Q-value formula is asserted nowhere. The sibling `def magicCrossingQ` (Float) drops the absolute values. Empirical value in the statement: E₀ = 𝔔_β = 0.782 MeV, and the sibling says \"Chain Q-values from AME data\". Ill-posed: a β-decay (Z,N)→(Z+1,N−1) keeps A fixed, so it cannot \"cross a magic anchor A_magic ∈ {2,8,20,…}\" (magic numbers are Z or N counts). The Scope note admits the chain extension is circular"
+      },
+      {
+        "field_hash": {
+          "md": "0f60f5e56ab3",
+          "ts": "53533fa9c66e",
+          "lean": "414239a42eae",
+          "lean_statement": "facaa927150e"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:compound-beta-shell-calibration, renamed from prop:compound-beta-shell-calibration); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [
