@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:45:06Z",
- "generatedBy": "preview-index.yml run 52872831992",
+ "generatedAt": "2026-12-31T00:49:06Z",
+ "generatedBy": "preview-index.yml run 52873384476",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -2397,23 +2397,6 @@
    "createdAt": "2026-12-30T19:19:05Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21948,
-   "title": "bib(references): enrich 32 disjoint CSL-JSON records and fix chari1994guide wrong-book DOI URL (Batch 13, qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "abb455438c713935cbdb0d98046b2ff4e16467a1",
-   "branch": "claude/bibliography-csl-hygiene-batch13-2026-12-30",
-   "updatedAt": "2026-12-30T19:19:02Z",
-   "createdAt": "2026-12-30T19:18:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21946,
