@@ -57,7 +57,7 @@ export default proposition({
     },
     {
       kind: "status",
-      body: "This proposition is **conditional** on\n[`prop:beta-decay-transfer-matrix`](#prop:beta-decay-transfer-matrix)'s\nidentification of $\\alpha = (z-1)h/2$ as the single-wrap eigenphase\non $V_{(2,1)}$.  The Lean class\n[`QOU.Interactions.QBetaCosResummation`](q-beta-cos-resummation.lean)\ncarries that identification as class hypotheses (trace and determinant\nof the $2\times 2$ restriction to $V_{(2,1)}$); the cos-resummation\ntheorem derives from them by rewriting the trace condition, with the\nconvention-C $5.49\\times$ tightening (superseded 2026-10-10; historical, in the\n[`q-beta-tightening-landscape`](../../computations/q-beta-tightening-landscape.witness.json)\nwitness) and the convention-D numbers in\n[`qbeta-cos-resummation-d`](../../computations/qbeta/qbeta-cos-resummation-d.witness.json).",
+      body: "This proposition is **conditional** on\n[`prop:beta-decay-transfer-matrix`](#prop:beta-decay-transfer-matrix)'s\nidentification of $\\alpha = (z-1)h/2$ as the single-wrap eigenphase\non $V_{(2,1)}$.  The Lean class\n[`QOU.Interactions.QBetaCosResummation`](q-beta-cos-resummation.lean)\ncarries that identification as class hypotheses (trace and determinant\nof the $2\\times 2$ restriction to $V_{(2,1)}$); the cos-resummation\ntheorem derives from them by rewriting the trace condition, with the\nconvention-C $5.49\\times$ tightening (superseded 2026-10-10; historical, in the\n[`q-beta-tightening-landscape`](../../computations/q-beta-tightening-landscape.witness.json)\nwitness) and the convention-D numbers in\n[`qbeta-cos-resummation-d`](../../computations/qbeta/qbeta-cos-resummation-d.witness.json).",
     },
     {
       kind: "status",

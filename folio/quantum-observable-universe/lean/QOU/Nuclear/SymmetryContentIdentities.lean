@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.Basic
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -28,6 +29,7 @@ namespace QOU.Nuclear.SymmetryContentIdentities
 open Finset
 
 /-- Content of a box `(row, col)`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def content (p : ℤ × ℤ) : ℤ := p.2 - p.1
 
 /-- Content sum of a finite set of boxes. -/

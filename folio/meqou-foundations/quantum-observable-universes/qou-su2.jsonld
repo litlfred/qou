@@ -15,7 +15,8 @@
   "title": "$\\mathrm{SU}(2)$ satisfies every axiom except chirality",
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
-    "papers/meqou-foundations/blocks/ex-quantum-universe-su2"
+    "papers/meqou-foundations/blocks/ex-quantum-universe-su2",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
   "tags": [

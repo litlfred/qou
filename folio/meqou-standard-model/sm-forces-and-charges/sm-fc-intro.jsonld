@@ -13,6 +13,24 @@
   "label": "prose:sm-fc-intro",
   "kind": "prose",
   "title": "Reading guide",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-foundations/blocks/def-strand-sector",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete",
+    "papers/meqou-standard-model/blocks/rem-sm-axioms-account",
+    "papers/meqou-standard-model/blocks/rem-sm-fc-other-forces",
+    "papers/meqou-standard-model/blocks/rem-standard-model-notes"
+  ],
+  "cites": [
+    "references/klute2020-mit-8701",
+    "references/tong-sm-lectures"
+  ],
   "text": "sm-fc-intro.md",
   "provenance": "authored"
 }

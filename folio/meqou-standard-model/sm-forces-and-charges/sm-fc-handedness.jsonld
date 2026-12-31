@@ -15,7 +15,8 @@
   "title": "Left and right",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
-    "papers/meqou-standard-model/blocks/prop-sm-handedness"
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete"
   ],
   "cites": [
     "references/tong-sm-lectures"

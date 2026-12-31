@@ -219,6 +219,23 @@
         "notes": "The Lean proof contains a sorry placeholder, indicating it is incomplete.",
         "evidence": "folio/meqou-standard-model/mass-theory/sl2-period-conserved-quantity.lean:1 — sorry placeholder present",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "bee18b72b1f4",
+          "ts": "2eebc340dba7",
+          "lean": "ba22696f4b42",
+          "lean_statement": "416019d2e83c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): sl2-period-conserved-quantity-proof.md proves invariance H_{n+1} = H_n and H_n = H_0 under a_{n+2} = tau*a_{n+1} - a_n by pure polynomial expansion and induction on n (matching sl2Invariant_eq_zeroth over [CommRing R]), isolating the archimedean growth bound limsup |a_n|^(1/n) <= ||B|| to the separate Fork reading paragraph."
       }
     ],
     "proof-narrative-lean-equiv": [

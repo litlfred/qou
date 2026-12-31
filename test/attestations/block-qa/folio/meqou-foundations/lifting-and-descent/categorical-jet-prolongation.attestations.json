@@ -1137,6 +1137,23 @@
         "severity": "minor",
         "evidence": "Intensifier flood across statement + proof sketch: 'strictly inherits', 'formally constitutes', 'strictly splits', 'naturally extend', 'establishing ... as a complete Frobenius-Hopf object', 'precisely satisfies the four quantum-universe axioms'. Density pattern consistent with a prior de-hedging sweep. >2 sentences affected -> structural, not edited (proposition statement is math-adjacent).",
         "notes": "proposed: delete the adverbs ('inherits', 'constitutes', 'splits', 'extend', 'a Frobenius-Hopf object', 'satisfies'); KEEP 'strictly monoidal' in Step 2 -- that is the technical term for a strict monoidal functor, not padding."
+      },
+      {
+        "field_hash": {
+          "md": "d0d42a709243",
+          "ts": "a0044a5f104c",
+          "lean": "baec7bccd214",
+          "lean_statement": "be7304f39eae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): restated (2026-11-23 / 2026-12-22) on jet splitting and failure of Hopf inheritance on k[t,t^-1] and k[X]; all de-hedging intensifiers ('strictly inherits', 'formally constitutes', 'strictly splits', 'precisely satisfies') were removed."
       }
     ],
     "trap-nonspeakable": [

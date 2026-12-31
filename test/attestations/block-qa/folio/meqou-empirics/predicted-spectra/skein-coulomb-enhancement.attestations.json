@@ -104,6 +104,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the electron label T_{2,3} replaced by e^- and the outgoing state now 'exits the Hopf link', in line with the 2026-11-21 electron ruling (sigma0 sigma1 sigma0, Hopf closure); the Lean and the enhancement formula are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The Lean ref `skein_coulomb_enhancement` (sibling .lean:247) is a `noncomputable def`, not a proposition. The theorems around it (F ≥ 1, limit 1, monotone in η) are genuine but generic facts about x/(1−e^{−x}). They say nothing about the claim that the Skein crossings *produce* F. The Lean also uses a different coupling: `sommerfeldParam` (.lean:33-34) takes η = (q−q⁻¹)·λ_α·Z/β with λ_α free, while md:18 sets α_EM(q) = q⁻¹/([9]_q[10]_q). Inline derivation (md:20-51) is a non sequitur. Z crossings of weight q give a coherent product q^Z (md:33). The text then switches to Coulomb partial-wave phases arg Γ(ℓ+1+iη_q) (md:36-38) and the textbook Sommerfeld/Fermi factor (md:41-49) with no link from q^Z. False step: md:33 calls an electron-proton crossing \"between two like-charge constituents\"; e⁻ and p are opposite charge, and the attractive sign is what makes F ≥ 1 for β⁻. Physical/empirical content: the decay rate ∝ \\ | ψ_e(0)\\ | ²."
+      },
+      {
+        "field_hash": {
+          "md": "34a6a6c290cf",
+          "ts": "87a566020ccb",
+          "lean": "1aa71a49d4c4",
+          "lean_statement": "8b97da15f795"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:skein-coulomb-enhancement, renamed from prop:skein-coulomb-enhancement); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

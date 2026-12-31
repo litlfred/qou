@@ -23,7 +23,7 @@ If `E ≠ k(x, y)`, then `[k(x, y) : k(x)] = 2`, and `v` shows `y² ∈ k(x)`. T
 in `y²`, so its discriminant `(t² - 4)(x⁴ + 1) + (2t² - 4t) x²` is a square in `k[x]`. This happens
 only for `t = 2`, `-2`, `-1` (`square_coeffs`).
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2 (the family `𝒞_t`).
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2 (the family `𝒞_t`).
 -/
 
 set_option autoImplicit false

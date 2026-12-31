@@ -19,7 +19,8 @@
     "papers/meqou-annexes/blocks/prop-colour-free-projector",
     "papers/meqou-annexes/blocks/prop-left-right-one-coupling",
     "papers/meqou-annexes/blocks/conj-majorana-condensate-scale",
-    "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum"
+    "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
   ],
   "cites": [
     "references/hall-harigaya2018",

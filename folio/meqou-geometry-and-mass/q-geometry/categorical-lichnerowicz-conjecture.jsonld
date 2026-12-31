@@ -32,6 +32,7 @@
     "categorical-dirac",
     "spin-geometry"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass",
   "text": "categorical-lichnerowicz-conjecture.md",
   "leanSource": "categorical-lichnerowicz-conjecture.lean",
   "provenance": "authored"

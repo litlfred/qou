@@ -1,0 +1,405 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:26:32.965470+00:00",
+  "commitSha": "7bc7de20dac88a208e655a5baff4b0797f1da690",
+  "assertions": [
+    {
+      "name": "sympy_all_7_tower_newton_hurwitz_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact algebraic-geometry verification"
+    },
+    {
+      "name": "dual_engine_130_vs_120dps_strict_diff_below_1e115",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "130-dps flint.arb vs 120-dps mpmath strict midpoint+radius check"
+    },
+    {
+      "name": "exact_bring_tower_genera_n3_to_n9_match_0_0_4_49_481_4681_47881",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact adjunction genera g(B_N) for N = 3..9"
+    },
+    {
+      "name": "minimal_hyperbolic_n5_uniqueness_zero_g1_to_g3_and_unique_sub49",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Minimal-hyperbolic N = 5 Bring uniqueness in B_N tower"
+    },
+    {
+      "name": "bring_n5_achieves_global_max_SN_hurwitz_symmetry_density_10_over_21",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Global maximum Hurwitz symmetry density 10/21 = 47.62% at N = 5"
+    },
+    {
+      "name": "superfactorial_growth_g_Np1_gt_N_g_N_for_N5_to_N9",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Super-factorial genus explosion g(B_{N+1}) > N g(B_N)"
+    },
+    {
+      "name": "universal_hurwitz_bound_N_factorial_lt_84_g_minus_1_for_N5_to_N10",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Universal Hurwitz automorphism ceiling |S_N| < 84(g(B_N) - 1)"
+    },
+    {
+      "name": "bring_n5_orbifold_fundamental_domain_area_equals_pi_over_10",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bring (2,4,5) Schwarz triangle orbifold area 4pi(4-1)/120 = pi/10"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 63,
+  "computation": "generalized-bring-tower-and-n5-uniqueness",
+  "scriptFile": "generalized_bring_tower_and_n5_uniqueness_probe.py",
+  "scriptHash": "5cbc1c86bc5e",
+  "scriptCommitSha": "7bc7de20dac88a208e655a5baff4b0797f1da690",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/generalized_bring_tower_and_n5_uniqueness_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/generalized_bring_tower_and_n5_uniqueness_probe.py"
+  },
+  "description": "130-dps flint.arb + 120-dps mpmath + exact SymPy (85-dps output, 0 quadratures, 0 raw floats, 0 fitted parameters, 0 SM assumptions, selected=none, fake_retirements=0, q0Anchor=proton) certifying the generalized S_N-symmetric Bring power-sum curve tower B_N subset P^{N-1} (g = 0, 0, 4, 49, 481, 4681, 47881 for N = 3..9), minimal-hyperbolic N = 5 uniqueness, global maximum Hurwitz symmetry density 10/21 (47.62%) at N = 5, 1D-base hyperelliptic contrast, and unified S_N vs. fixed-N=5 spacetime-base + fiber architectural dichotomy.",
+  "parameters": {
+    "flint_work_dps": 130,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "sm_assumptions": 0,
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge",
+      "premise_structure": "QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.GenericQOUCurveTowerPremise",
+      "global_instances": 0,
+      "sm_assumptions": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Zero Standard-Model assumptions up front (selected='none', fitted_parameters=0, fake_retirements=0). Tier-1 proves unconditionally in Lean 4 and SymPy the exact algebraic geometry of the canonical S_N-symmetric power-sum curve tower B_N subset P^{N-1}, minimal-hyperbolic N = 5 Bring uniqueness, Bring-Jerrard trinomial smoothness, global maximum Hurwitz symmetry density 10/21 at N = 5, and Riemann-Hurwitz contrast vs. 1D-base hyperelliptic branched covers. Tier-2 quarantines the physical model-selection choice between Regime A (unified S_N channel growth) and Regime B (fixed N = 5 Bring spacetime base + internal fiber channels).",
+      "tier1_unconditional_generic_qou_algebraic_geometry": [
+        "Stage-T2 Lean 4 (GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.lean): exact adjunction parity & Euler characteristic 2(2g-2)=(N-2)!(N^2-5N+2), exact N=3..9 tower (0,0,4,49,481,4681,47881), Minimal-Hyperbolic N=5 Uniqueness (no g=1..3, unique sub-49 hyperbolic curve), super-factorial growth g(B_{N+1}) > N g(B_N), Bring-Jerrard unique double-root smoothness, 1D-base Riemann-Hurwitz contrast, and universal Hurwitz bound N! < 84(g-1)",
+        "Exact SymPy verification of all 7 tower, Newton-trinomial, symmetry-density (10/21 max at N=5, 1/21 limit), and Riemann-Hurwitz defects = 0"
+      ],
+      "tier2_quarantined_model_selection": [
+        "Zero-global-instance Lean structure GenericQOUCurveTowerPremise separating exact algebraic geometry from physical QOU channel-architecture selection"
+      ]
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "adjunction_canonical_shift_defect": 0,
+        "superfactorial_growth_poly_defect": 0,
+        "hurwitz_margin_poly_defect": 0,
+        "symmetry_density_10_over_21_and_limit_1_over_21_defect": 0,
+        "bring_jerrard_unique_double_root_smoothness_defect": 0,
+        "newton_identities_trinomial_reduction_defect": 0,
+        "hyperelliptic_riemann_hurwitz_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_strict_diff": "2.2266880397503212351e-116",
+      "per_observable_strict_diffs": {
+        "B_5_hyperbolic_area": "7.57135315258136e-121",
+        "B_5_SN_over_Hurwitz": "2.30952382104134e-123",
+        "B_5_fundamental_domain_area": "3.37553905605838e-123",
+        "B_6_hyperbolic_area": "1.21181650483246e-119",
+        "B_6_SN_over_Hurwitz": "6.91857143610970e-123",
+        "B_6_fundamental_domain_area": "8.98477084105930e-123",
+        "B_7_hyperbolic_area": "3.19481650535057e-118",
+        "B_7_SN_over_Hurwitz": "0",
+        "B_7_fundamental_domain_area": "1.25493184628677e-121",
+        "B_8_hyperbolic_area": "1.84222891089148e-117",
+        "B_8_SN_over_Hurwitz": "5.89589743810228e-123",
+        "B_8_fundamental_domain_area": "1.61356876851972e-123",
+        "B_9_hyperbolic_area": "2.22668803975032e-116",
+        "B_9_SN_over_Hurwitz": "2.36609022675100e-123",
+        "B_9_fundamental_domain_area": "7.43042339609658e-122"
+      }
+    },
+    "generalized_bring_curve_tower_B3_to_B10": {
+      "B_3": {
+        "N": 3,
+        "projective_dim_d": 2,
+        "degree": 1,
+        "adjunction_shift_twice": -4,
+        "two_g_minus_2": -2,
+        "genus": 0,
+        "H1_symplectic_rank_2g": 0,
+        "moduli_dim_3g_minus_3": 0,
+        "aut_SN_order": 6,
+        "hurwitz_ceiling_84_g_minus_1": 0,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "0",
+        "SN_over_Hurwitz_density_85dps": "N/A_spherical_g_eq_0",
+        "SN_over_Hurwitz_density_pct": "N/A",
+        "fundamental_domain_area_over_SN_85dps": "N/A_spherical_g_eq_0",
+        "regime_classification": "spherical_g_eq_0_no_H1_handles"
+      },
+      "B_4": {
+        "N": 4,
+        "projective_dim_d": 3,
+        "degree": 2,
+        "adjunction_shift_twice": -2,
+        "two_g_minus_2": -2,
+        "genus": 0,
+        "H1_symplectic_rank_2g": 0,
+        "moduli_dim_3g_minus_3": 0,
+        "aut_SN_order": 24,
+        "hurwitz_ceiling_84_g_minus_1": 0,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "0",
+        "SN_over_Hurwitz_density_85dps": "N/A_spherical_g_eq_0",
+        "SN_over_Hurwitz_density_pct": "N/A",
+        "fundamental_domain_area_over_SN_85dps": "N/A_spherical_g_eq_0",
+        "regime_classification": "spherical_g_eq_0_no_H1_handles"
+      },
+      "B_5": {
+        "N": 5,
+        "projective_dim_d": 4,
+        "degree": 6,
+        "adjunction_shift_twice": 2,
+        "two_g_minus_2": 6,
+        "genus": 4,
+        "H1_symplectic_rank_2g": 8,
+        "moduli_dim_3g_minus_3": 9,
+        "aut_SN_order": 120,
+        "hurwitz_ceiling_84_g_minus_1": 252,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "37.69911184307751886155172059935403461036603279250126985169933510769379687543450798354",
+        "SN_over_Hurwitz_density_85dps": "0.4761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+        "SN_over_Hurwitz_density_pct": "47.6190476190",
+        "fundamental_domain_area_over_SN_85dps": "0.3141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+        "regime_classification": "minimal_hyperbolic_BRING_unique"
+      },
+      "B_6": {
+        "N": 6,
+        "projective_dim_d": 5,
+        "degree": 24,
+        "adjunction_shift_twice": 8,
+        "two_g_minus_2": 96,
+        "genus": 49,
+        "H1_symplectic_rank_2g": 98,
+        "moduli_dim_3g_minus_3": 144,
+        "aut_SN_order": 720,
+        "hurwitz_ceiling_84_g_minus_1": 4032,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "603.1857894892403017848275295896645537658565246800203176271893617231007500069521277366",
+        "SN_over_Hurwitz_density_85dps": "0.1785714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+        "SN_over_Hurwitz_density_pct": "17.8571428571",
+        "fundamental_domain_area_over_SN_85dps": "0.8377580409572781969233715688745341024525785065000282189266518912820843750096557329675",
+        "regime_classification": "superfactorial_high_genus_hyperbolic"
+      },
+      "B_7": {
+        "N": 7,
+        "projective_dim_d": 6,
+        "degree": 120,
+        "adjunction_shift_twice": 16,
+        "two_g_minus_2": 960,
+        "genus": 481,
+        "H1_symplectic_rank_2g": 962,
+        "moduli_dim_3g_minus_3": 1440,
+        "aut_SN_order": 5040,
+        "hurwitz_ceiling_84_g_minus_1": 40320,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "6031.857894892403017848275295896645537658565246800203176271893617231007500069521277366",
+        "SN_over_Hurwitz_density_85dps": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "SN_over_Hurwitz_density_pct": "12.5000000000",
+        "fundamental_domain_area_over_SN_85dps": "1.196797201367540281319102241249334432075112152142897455609502701831549107156651047096",
+        "regime_classification": "superfactorial_high_genus_hyperbolic"
+      },
+      "B_8": {
+        "N": 8,
+        "projective_dim_d": 7,
+        "degree": 720,
+        "adjunction_shift_twice": 26,
+        "two_g_minus_2": 9360,
+        "genus": 4681,
+        "H1_symplectic_rank_2g": 9362,
+        "moduli_dim_3g_minus_3": 14040,
+        "aut_SN_order": 40320,
+        "hurwitz_ceiling_84_g_minus_1": 393120,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "58810.61447520092942402068413499229399217101115630198096865096276800232312567783245432",
+        "SN_over_Hurwitz_density_85dps": "0.1025641025641025641025641025641025641025641025641025641025641025641025641025641025641",
+        "SN_over_Hurwitz_density_pct": "10.2564102564",
+        "fundamental_domain_area_over_SN_85dps": "1.458596589166689717857655856522626339091542935424156274024081417857200474347168463649",
+        "regime_classification": "superfactorial_high_genus_hyperbolic"
+      },
+      "B_9": {
+        "N": 9,
+        "projective_dim_d": 8,
+        "degree": 5040,
+        "adjunction_shift_twice": 38,
+        "two_g_minus_2": 95760,
+        "genus": 47881,
+        "H1_symplectic_rank_2g": 95762,
+        "moduli_dim_3g_minus_3": 143640,
+        "aut_SN_order": 362880,
+        "hurwitz_ceiling_84_g_minus_1": 4021920,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "601677.8250155172010303654607656903923814418833683202668331213883187929981319347474172",
+        "SN_over_Hurwitz_density_85dps": "0.09022556390977443609022556390977443609022556390977443609022556390977443609022556390977",
+        "SN_over_Hurwitz_density_pct": "9.02255639098",
+        "fundamental_domain_area_over_SN_85dps": "1.658062789394613098077506230064182077770728294114639183292331868162458658873276971498",
+        "regime_classification": "superfactorial_high_genus_hyperbolic"
+      },
+      "B_10": {
+        "N": 10,
+        "projective_dim_d": 9,
+        "degree": 40320,
+        "adjunction_shift_twice": 52,
+        "two_g_minus_2": 1048320,
+        "genus": 524161,
+        "H1_symplectic_rank_2g": 1048322,
+        "moduli_dim_3g_minus_3": 1572480,
+        "aut_SN_order": 3628800,
+        "hurwitz_ceiling_84_g_minus_1": 44029440,
+        "hyperbolic_area_4pi_g_minus_1_85dps": "6586788.821222504095490316623119136927123153249505821868488907830016260190075917234883",
+        "SN_over_Hurwitz_density_85dps": "0.08241758241758241758241758241758241758241758241758241758241758241758241758241758241758",
+        "SN_over_Hurwitz_density_pct": "8.24175824176",
+        "fundamental_domain_area_over_SN_85dps": "1.815142422074102760000638399228157221980586764083394474341079097777849479187587421430",
+        "regime_classification": "superfactorial_high_genus_hyperbolic"
+      }
+    },
+    "one_base_coordinate_hyperelliptic_contrast_g0_to_g5": [
+      {
+        "genus": 0,
+        "branch_points_2g_plus_2": 2,
+        "H1_rank_2g": 0,
+        "hurwitz_84_g_minus_1": 0,
+        "max_aut_surface": "Riemann sphere P^1 (PSL(2,C), infinite)",
+        "in_SN_power_sum_tower": true,
+        "SN_tower_N": "N=3,4"
+      },
+      {
+        "genus": 1,
+        "branch_points_2g_plus_2": 4,
+        "H1_rank_2g": 2,
+        "hurwitz_84_g_minus_1": 0,
+        "max_aut_surface": "Elliptic torus (continuous translations; finite j=0,1728)",
+        "in_SN_power_sum_tower": false,
+        "SN_tower_N": "SKIPPED"
+      },
+      {
+        "genus": 2,
+        "branch_points_2g_plus_2": 6,
+        "H1_rank_2g": 4,
+        "hurwitz_84_g_minus_1": 84,
+        "max_aut_surface": "Bolza surface (|Aut|=48, hyperelliptic, 57.1% Hurwitz)",
+        "in_SN_power_sum_tower": false,
+        "SN_tower_N": "SKIPPED"
+      },
+      {
+        "genus": 3,
+        "branch_points_2g_plus_2": 8,
+        "H1_rank_2g": 6,
+        "hurwitz_84_g_minus_1": 168,
+        "max_aut_surface": "Klein quartic (|Aut|=168 = PSL(2,7), non-hyperelliptic, 100% Hurwitz)",
+        "in_SN_power_sum_tower": false,
+        "SN_tower_N": "SKIPPED"
+      },
+      {
+        "genus": 4,
+        "branch_points_2g_plus_2": 10,
+        "H1_rank_2g": 8,
+        "hurwitz_84_g_minus_1": 252,
+        "max_aut_surface": "BRING'S SURFACE B_5 (|S_5|=120, non-hyperelliptic, 47.62% = 10/21 Hurwitz)",
+        "in_SN_power_sum_tower": true,
+        "SN_tower_N": "N=5 (UNIQUE sub-49)"
+      },
+      {
+        "genus": 5,
+        "branch_points_2g_plus_2": 12,
+        "H1_rank_2g": 10,
+        "hurwitz_84_g_minus_1": 336,
+        "max_aut_surface": "Maximal g=5 surface (|Aut|=192, 57.1% Hurwitz)",
+        "in_SN_power_sum_tower": false,
+        "SN_tower_N": "SKIPPED (next is g=49 at N=6)"
+      }
+    ],
+    "regime_b_fixed_bring_n5_plus_internal_fiber_examples": [
+      {
+        "qou_label": "minimal_pure_gauge_1gen",
+        "spacetime_N": 5,
+        "base_genus": 4,
+        "base_H1_2g": 8,
+        "r_D_dark_rank": 0,
+        "N_H_higgs": 1,
+        "N_g_generations": 1,
+        "linear_fiber_channels_rD_plus_NH_plus_Ng": 2
+      },
+      {
+        "qou_label": "two_generation_toy_QOU",
+        "spacetime_N": 5,
+        "base_genus": 4,
+        "base_H1_2g": 8,
+        "r_D_dark_rank": 1,
+        "N_H_higgs": 1,
+        "N_g_generations": 2,
+        "linear_fiber_channels_rD_plus_NH_plus_Ng": 4
+      },
+      {
+        "qou_label": "three_generation_SM_like_fiber",
+        "spacetime_N": 5,
+        "base_genus": 4,
+        "base_H1_2g": 8,
+        "r_D_dark_rank": 3,
+        "N_H_higgs": 1,
+        "N_g_generations": 3,
+        "linear_fiber_channels_rD_plus_NH_plus_Ng": 7
+      },
+      {
+        "qou_label": "extended_4gen_2higgs_QOU",
+        "spacetime_N": 5,
+        "base_genus": 4,
+        "base_H1_2g": 8,
+        "r_D_dark_rank": 5,
+        "N_H_higgs": 2,
+        "N_g_generations": 4,
+        "linear_fiber_channels_rD_plus_NH_plus_Ng": 11
+      }
+    ],
+    "runtime_ms": 167
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

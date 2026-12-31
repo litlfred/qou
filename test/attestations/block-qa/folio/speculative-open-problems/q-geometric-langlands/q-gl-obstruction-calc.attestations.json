@@ -245,6 +245,22 @@
         "reviewed_tree": "39d3dafbcfe93d259740a0be94c341f5321750d3",
         "evidence": "QOU/Transcendental/InformationTheory/RankOneKummer/LevelSublocus.lean perpetual_obstruction",
         "notes": "Items 1 and 2 are the conjuncts for the system z^k exp(h), which is every system by level_iff_dvd."
+      },
+      {
+        "field_hash": {
+          "md": "963a2a64ed5f",
+          "ts": "0456397e5b42",
+          "lean": "9c4d77bdd147",
+          "lean_statement": "2e1a3f3c9926"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:q-gl-obstruction-calc (.md, prf:q-gl-obstruction-calc, and sibling q-gl-obstruction-calc.lean + RankOneKummer/LevelSublocus.lean): every rank-one q-local system f ∈ systems decomposes uniquely as coordinate^k * d with d ∈ exponentials and winding k = w_q(A) ∈ ℤ by level_iff_dvd, and QOU.QGeometricLanglands.perpetual_obstruction proves both items (0 sorry): (1) for k ≠ 0, {n ≠ 0 | IsPowerUpToTwist (shift q) n (coordinate^k * d)} is finite and empty for all n > |k|, and (2) unramified descent at all levels n ≥ 1 holds iff k = 0."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1000,6 +1016,21 @@
         "severity": "major",
         "evidence": "Item 4 read: 'the condition kappa_0 != 0 (mod n) holds at a density-1 set of Kummer levels n. The obstruction persists perpetually.' The second sentence restates the first in slogan form.",
         "notes": "fix applied: '... n in Z_{>0}. The obstruction persists perpetually.' -> '... n in Z_{>0}; this is the perpetual obstruction.' - which keeps the defined term anchored here (it is used across the chapter) while removing the bare restatement."
+      },
+      {
+        "field_hash": {
+          "md": "963a2a64ed5f",
+          "ts": "0456397e5b42",
+          "lean": "9c4d77bdd147"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant slogan restatement was removed; .md:6 explains concretely why nonzero degree blocks all n > |k|."
       }
     ],
     "trap-performed-warmth": [
@@ -1037,6 +1068,21 @@
         "severity": "minor",
         "evidence": "'persists perpetually' is a pleonasm doing emphasis work.",
         "notes": "fix applied jointly - see trap-thesis-restatement."
+      },
+      {
+        "field_hash": {
+          "md": "963a2a64ed5f",
+          "ts": "0456397e5b42",
+          "lean": "9c4d77bdd147"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved in rank one; 'persists perpetually' was removed."
       }
     ],
     "trap-nonspeakable": [

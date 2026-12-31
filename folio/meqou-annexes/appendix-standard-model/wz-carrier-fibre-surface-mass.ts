@@ -11,7 +11,7 @@ export default conjecture({
     "meqou-standard-model:ident:electroweak-higgs-torus-link-triplet",
     "meqou-standard-model:prop:torus-link-t2n-genus",
   ],
-  cites: ["atiyah1988", "kassel2008", "turaev1994", "lickorish1997"],
+  cites: ["atiyah1988", "kassel2008", "turaev1994", "lickorish1997", "degrassi-gambino-giardino2015"],
   tags: [
     "appendix",
     "standard-model",

@@ -92,7 +92,7 @@ transcendental continuum required for geometric measurement. See
 
 No canonical witness is appropriate for a uniqueness claim. The
 relevant cross-check is that any new closed form for a QOU
-observable proposed in this repository must be expressible as a
+observable proposed in this framework must be expressible as a
 $\tau_{\text{arch}}$-image of a pentagon-coherent
 $R$-internal class, or equivalently, must factor through $D$ (or
 $D_n$) in its archimedean expansion.

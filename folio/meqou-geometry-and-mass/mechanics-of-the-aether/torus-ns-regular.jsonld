@@ -19,6 +19,9 @@
     "papers/meqou-geometry-and-mass/blocks/def-ns-obstruction",
     "papers/meqou-geometry-and-mass/blocks/thm-ns-singularity-descartes"
   ],
+  "cites": [
+    "references/tao2016"
+  ],
   "tags": [
     "example",
     "torus",

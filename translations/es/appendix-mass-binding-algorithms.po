@@ -1,50 +1,49 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.968Z\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
-msgctxt "title"
-msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
-msgstr "Algoritmos computacionales, de certificado dual y de matrices de transferencia"
-
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts:16
 msgctxt "title"
 msgid "$\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ computational and dual-certificate algorithms"
 msgstr "Algoritmos computacionales y de certificado dual $\\mathcal{L}_0\\text{--}\\mathcal{L}_4$"
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts:4
 msgctxt "title"
-msgid "Transfer-matrix notation, general form, and knot-pair operators"
-msgstr "Notación de matrices de transferencia, forma general y operadores de pares de nudos"
+msgid "Computational and Dual-Certificate Algorithms"
+msgstr ""
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
-msgctxt "title"
-msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
-msgstr "Matrices de interacción, formas normales inductivas de Gröbner--Shirshov y testigos de Pauli"
+#~ msgctxt "title"
+#~ msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
+#~ msgstr "Algoritmos computacionales, de certificado dual y de matrices de transferencia"
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
-msgctxt "title"
-msgid "Worked light-nucleus transfer-matrix examples"
-msgstr "Ejemplos desarrollados de matrices de transferencia de núcleos ligeros"
+#~ msgctxt "title"
+#~ msgid "Transfer-matrix notation, general form, and knot-pair operators"
+#~ msgstr "Notación de matrices de transferencia, forma general y operadores de pares de nudos"
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
-msgctxt "title"
-msgid "Shell-structure and heavy-atom transfer-matrix examples"
-msgstr "Ejemplos de estructura de capas y de matrices de transferencia de átomos pesados"
+#~ msgctxt "title"
+#~ msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
+#~ msgstr "Matrices de interacción, formas normales inductivas de Gröbner--Shirshov y testigos de Pauli"
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
-msgctxt "title"
-msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
-msgstr "Cuerpo de trazas exacto de $5_2$, regla de suma de silla y espectro de quiralidad"
+#~ msgctxt "title"
+#~ msgid "Worked light-nucleus transfer-matrix examples"
+#~ msgstr "Ejemplos desarrollados de matrices de transferencia de núcleos ligeros"
 
-#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
-msgctxt "title"
-msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
-msgstr "Matrices de Stokes unimodulares, transporte de nivel siete y certificados de altura de colisión"
+#~ msgctxt "title"
+#~ msgid "Shell-structure and heavy-atom transfer-matrix examples"
+#~ msgstr "Ejemplos de estructura de capas y de matrices de transferencia de átomos pesados"
+
+#~ msgctxt "title"
+#~ msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+#~ msgstr "Cuerpo de trazas exacto de $5_2$, regla de suma de silla y espectro de quiralidad"
+
+#~ msgctxt "title"
+#~ msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+#~ msgstr "Matrices de Stokes unimodulares, transporte de nivel siete y certificados de altura de colisión"
 
 #~ msgctxt "title"
 #~ msgid "Exact $5_2$ trace-field and Habiro star identities"

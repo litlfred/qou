@@ -13,5 +13,5 @@ export default remark({
     "antiparticle",
     "motivation",
   ],
-  uses: ["def:quantum-observable-universe", "rem:yekutieli-stokes"],
+  uses: ["def:quantum-observable-universe", "rem:yekutieli-stokes", "def:quantum-universe", "def:fundamental-object", "def:strand-degree", "def:rigid-monoidal-category", "def:snake-identity", "prop:objects-with-duals", "def:categorical-time", "prop:left-trace-equals-right-trace", "def:frobenius-pairing", "prop:fundamental-strand-degree"],
 });

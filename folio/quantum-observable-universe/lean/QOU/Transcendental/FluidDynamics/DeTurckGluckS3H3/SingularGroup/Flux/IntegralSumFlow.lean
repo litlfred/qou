@@ -9,7 +9,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SingularGroup.Flux`.
 
 Archimedean step: T2 `integral_sum_flow`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §§5–7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §§5–7.
 -/
 
 set_option autoImplicit false

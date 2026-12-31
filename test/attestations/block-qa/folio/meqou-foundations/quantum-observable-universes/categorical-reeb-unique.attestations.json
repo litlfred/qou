@@ -214,6 +214,23 @@
         "severity": "major",
         "evidence": "categorical-reeb-unique.md:1 'Therefore, the categorical Reeb derivation is unique.' vs categorical-reeb-unique.lean:90-93 'theorem CategoricalReeb.not_unique_unconstrained : ¬ ∀ (r₁ r₂ : CategoricalReeb (Type)) ... HEq r₁.xi r₂.xi ∧ HEq r₁.theta r₂.theta'",
         "notes": "The lean.ref proves the NEGATION of uniqueness for the unconstrained structure (Bool counterexample); the .md asserts uniqueness under the vertical-generator, normalisation and Maurer-Cartan conditions, which is not formalised anywhere. The narrative 'Proof sketch' admits neither the invertibility of wt_{≠0}∘d nor uniqueness of the lift is proved. Statement and Lean say opposite things; the result is open (bean qou-n2un)."
+      },
+      {
+        "field_hash": {
+          "md": "22e62c344cf4",
+          "ts": "319bdade8e47",
+          "lean": "cdfa07fd8c2e",
+          "lean_statement": "66ee91f82504"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:categorical-reeb-unique, tracking ['qou-n2un']); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1004,6 +1021,23 @@
         "severity": "major",
         "evidence": "The block-final sentence 'Therefore, the categorical Reeb derivation is unique.' restates what the two preceding sentences have just argued, and duplicates the block's own .ts title ('Uniqueness of the categorical Reeb derivation'). It is not exempt under either false-positive class: it is not a cross-reference closer and not a QED line. The underlying cause is that this PROPOSITION block is written as a miniature proof (premise, premise, therefore-conclusion) whose two premises are the same argument the sibling prf:categorical-reeb-unique gives at greater length, so the claim arrives last as a conclusion instead of first as a statement.",
         "notes": "Proposed (structural: reordering plus a block-boundary decision between the proposition and its proof, so not applied): state the claim first -- 'For any quantum observable universe, the categorical Reeb derivation (\\xi, \\varTheta_A) satisfying the vertical-generator and normalisation axioms is unique.' -- and move the two premise sentences into prf:categorical-reeb-unique, where the free-T-action and Maurer-Cartan steps are already spelled out. That removes the restating closer and the proposition/proof duplication in one edit."
+      },
+      {
+        "field_hash": {
+          "md": "22e62c344cf4",
+          "ts": "319bdade8e47",
+          "lean": "cdfa07fd8c2e",
+          "lean_statement": "66ee91f82504"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): restructured (qou-n2un) with the uniqueness claim stated first, followed by an explicit Set counterexample without the torus action and the two open steps at the end; 'Therefore, the categorical Reeb derivation is unique.' was removed."
       }
     ],
     "trap-performed-warmth": [

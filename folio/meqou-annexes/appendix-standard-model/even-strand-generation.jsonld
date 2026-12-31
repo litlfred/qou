@@ -15,7 +15,8 @@
   "title": "One generation is the even part of five odd strands",
   "uses": [
     "papers/meqou-annexes/blocks/prop-fermi-pair-wedge",
-    "papers/meqou-annexes/blocks/prop-hecke-sign-channel-is-fermi"
+    "papers/meqou-annexes/blocks/prop-hecke-sign-channel-is-fermi",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "cites": [
     "references/baez-huerta2010"

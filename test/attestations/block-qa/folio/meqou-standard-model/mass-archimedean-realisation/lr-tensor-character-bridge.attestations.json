@@ -724,6 +724,22 @@
         "severity": "minor",
         "evidence": "'This convolutional structure provides MASSIVE speedups. Computing the full atomic braid character normally requires INTRACTABLE $H_{3A}$ seminormal matrices.' Two unqualified maxima in consecutive sentences, neither with a measurement behind it — no complexity is stated for either side and the block wires no computation. 'massive' is also the wrong register for the graduate-formal voice.",
         "notes": "proposed: 'Computing $\\chi^\\nu$ directly requires the $H_{3A}$ seminormal matrices; the decomposition replaces them with $H_3$ characters contracted against Schur structure constants.' State the cost only if a witness measures it."
+      },
+      {
+        "field_hash": {
+          "md": "4df265570a3b",
+          "ts": "6d99f90e3b6b",
+          "lean": "7f01cb78f330",
+          "lean_statement": "c9ed4123fbf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'provides MASSIVE speedups' and 'INTRACTABLE H_{3A} seminormal matrices' replaced by sober cost comparison ('No asymptotic complexity bound is claimed here for either side')."
       }
     ],
     "trap-nonspeakable": [

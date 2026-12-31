@@ -278,6 +278,23 @@
         "severity": "critical",
         "evidence": "lean/QOU/ParticleInteractions/atomic_lp_stability.lean did not establish either annihilator-existence claim, and its docstring asserted the opposite: \"Carries the genuine inputs ... but not the conclusion\" and \"Those two facts are therefore stated faithfully and end in sorry (disposition B)\". AtomicLPStabilityContext carried BOTH conclusions as the fields bare_unstable and dressed_stable, each the theorem statement verbatim, and both theorems ended in the projection with no sorry anywhere in the file. Fourth file in this drain with that shape (AGENTS.md 3b-cond item 5).",
         "notes": "Repaired to 1a disposition 3. The class was inhabitable by junk and that is now PROVED rather than argued: atomic_lp_stability_of_junk_data exhibits Candidate := Unit, normalised := fun _ => True, bareVolume := fun _ => 0, dressedVolume := fun _ => 1, satisfying both conclusions with data unrelated to hydrogen, H2(q) or any Markov trace. not_atomic_lp_stability_of_junk_data gives the other half. Satisfiable AND refutable at free data is the exact measure of what the claim constrains without the Hecke content - nothing - and is why a sorry would have been unsound. Verdict stays fail: nothing constructs sigma_0, the 2x2 Markov pairing, or the normalisation. Two side fixes: bare_ne_dressed_ratio generalises the sorry-free mechanism to every q > 1.1, removing a hardcoded CODATA-2018 muon literal from the statement (the proof never used more than q > 1.1, so the result is pin-independent); and six .md paths in the file pointed at particle-interactions/, a chapter that does not exist - the block is in nuclear-interactions/. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "3f506fb67a62",
+          "ts": "c8d1e57e5943",
+          "lean": "e5e9a52a5d27",
+          "lean_statement": "3264f739339f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.ParticleInteractions.atomic_lp_stability_solvable (QOU/Confinement/atomic_lp_stability.lean:279-327, with atomic_lp_solvable_iff :250) proves sorry-free over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] [Algebra R A] for q > 0, q*qi = 1, z*(q^2+1) = q^3, s^2 = (q-qi)s + 1, tr 1 = 1, tr s = z that (1 - z^2 + (q-qi)z)(q^2+1)^2 = q^4+q^2+1 > 0 and unique closed-form (alpha, beta) for tr X = 1 /\\ tr(X s^-1) = 0."
       }
     ],
     "proof-no-self-assuming-projection": [

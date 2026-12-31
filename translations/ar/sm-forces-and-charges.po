@@ -1,0 +1,59 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.801Z\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:59
+msgctxt "title"
+msgid "A beyond-the-Standard-Model threshold theorem"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:44
+msgctxt "title"
+msgid "Beyond the Standard Model"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:4
+msgctxt "title"
+msgid "Charges"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:4
+msgctxt "title"
+msgid "Forces and Charges"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:54
+msgctxt "title"
+msgid "Further reading"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:49
+msgctxt "title"
+msgid "In this paper"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:34
+msgctxt "title"
+msgid "Left and right"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:19
+msgctxt "title"
+msgid "Reading guide"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:24
+msgctxt "title"
+msgid "Three strands and three axioms"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-forces-and-charges/sm-forces-and-charges.ts:39
+msgctxt "title"
+msgid "What follows, and other forces"
+msgstr ""

@@ -20,6 +20,8 @@
       ]
     ]
   },
-  "note": "Classifies the Artin–Schelter regular algebras of global dimension 2: k<x_1..x_n>/(sum E_ij x_i x_j) with E invertible, n >= 2; Noetherian (equivalently of finite GK dimension) exactly when n = 2. Cited by condition 3(b) of def:quantum-observable-universe (added 2026-12-18). Bibliographic data not yet checked against the publisher record.",
-  "DOI": "10.1090/S0002-9939-98-04480-3"
+  "note": "Proc. Amer. Math. Soc. 126(6) (1998), 1645-1653 (DOI 10.1090/S0002-9939-98-04480-3, verified against Crossref). Classifies connected graded global-dimension-2 algebras k<x_1..x_n>/(sum E_ij x_i x_j) with E invertible, n >= 2: all are Zhang (non-Noetherian) regular of global dimension 2, and they are Noetherian / of finite GK dimension (hence Artin-Schelter regular, which requires polynomial growth) if and only if n = 2. Cited by condition 3(b) of def:quantum-observable-universe.",
+  "DOI": "10.1090/S0002-9939-98-04480-3",
+  "publisher": "American Mathematical Society",
+  "URL": "https://doi.org/10.1090/S0002-9939-98-04480-3"
 }

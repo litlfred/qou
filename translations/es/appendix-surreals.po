@@ -1,100 +1,109 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.974Z\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
-msgstr "Extensiones no arquimedianas, series de potencias divididas y valuaciones surreales"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Motivation, scope, and survival across the lift"
-msgstr "Motivación, alcance y supervivencia a través del levantamiento"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Transcendental accounting and discharge"
-msgstr "Contabilidad y descarga de lo trascendente"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Theorem-level rows of the depth correspondence"
-msgstr "Filas de nivel de teorema de la correspondencia de profundidad"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Status of the depth correspondence"
-msgstr "Estado de la correspondencia de profundidad"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Surreal construction as a grading"
-msgstr "La construcción surreal como graduación"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Standard-part replaces classical limits"
-msgstr "La parte estándar sustituye a los límites clásicos"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
-msgstr "Separación de cortes de silla, denominadores de torsión y recurrencias de Borel en potencias divididas"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Conway normal form and asymptotic notation"
-msgstr "Forma normal de Conway y notación asintótica"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
-msgstr "Extremos surreales con nombre e igualdades relajadas en $(1 + \\varepsilon)$"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Conjectural reformulations"
-msgstr "Reformulaciones conjeturales"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Surreal rate calculus and the squeeze inequality"
-msgstr "Cálculo surreal de tasas y la desigualdad del encaje"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
-msgstr "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
-msgctxt "title"
-msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
-msgstr "Especialización arquimediana: resumación de Écalle--Borel y funtor de parte estándar en $q_0$"
-
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:257
 msgctxt "title"
 msgid "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions"
 msgstr "Especialización arquimediana: cumpleaños diofántico y compañeros en característica $p$"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:232
+msgctxt "title"
+msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
+msgstr "Especialización arquimediana: resumación de Écalle--Borel y funtor de parte estándar en $q_0$"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:267
 msgctxt "title"
 msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
 msgstr "Especialización arquimediana: positividad de reflexión, unitariedad de Wenzl y perspectivas"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:212
 msgctxt "title"
-msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
-msgstr "Задачи: fechas de nacimiento de los parámetros del éter en $q = 1 + \\varepsilon$"
+msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
+msgstr "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$"
 
-#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:160
+msgctxt "title"
+msgid "Conway normal form and asymptotic notation"
+msgstr "Forma normal de Conway y notación asintótica"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:9
+msgctxt "title"
+msgid "Motivation, scope, and survival across the lift"
+msgstr "Motivación, alcance y supervivencia a través del levantamiento"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:176
+msgctxt "title"
+msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
+msgstr "Extremos surreales con nombre e igualdades relajadas en $(1 + \\varepsilon)$"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:5
+msgctxt "title"
+msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
+msgstr "Extensiones no arquimedianas, series de potencias divididas y valuaciones surreales"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:290
 msgctxt "title"
 msgid "Notes et remarques: birthday grading and the surreal blow-up"
 msgstr "Notes et remarques: graduación por fecha de nacimiento y la explosión surreal"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:135
+msgctxt "title"
+msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
+msgstr "Separación de cortes de silla, denominadores de torsión y recurrencias de Borel en potencias divididas"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:114
+msgctxt "title"
+msgid "Standard-part replaces classical limits"
+msgstr "La parte estándar sustituye a los límites clásicos"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:84
+msgctxt "title"
+msgid "Status of the depth correspondence"
+msgstr "Estado de la correspondencia de profundidad"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:98
+msgctxt "title"
+msgid "Surreal construction as a grading"
+msgstr "La construcción surreal como graduación"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:201
+msgctxt "title"
+msgid "Surreal rate calculus and the squeeze inequality"
+msgstr "Cálculo surreal de tasas y la desigualdad del encaje"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:62
+msgctxt "title"
+msgid "Theorem-level rows of the depth correspondence"
+msgstr "Filas de nivel de teorema de la correspondencia de profundidad"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:18
+msgctxt "title"
+msgid "Transcendental accounting and discharge"
+msgstr "Contabilidad y descarga de lo trascendente"
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:190
+msgctxt "title"
+msgid "Two reformulations"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts:282
+msgctxt "title"
+msgid "Задачи: birthdays of the aether deformation parameters at $q = 1 + \\varepsilon$"
+msgstr ""
+
+#~ msgctxt "title"
+#~ msgid "Conjectural reformulations"
+#~ msgstr "Reformulaciones conjeturales"
+
+#~ msgctxt "title"
+#~ msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
+#~ msgstr "Задачи: fechas de nacimiento de los parámetros del éter en $q = 1 + \\varepsilon$"
 
 #~ msgctxt "title"
 #~ msgid "Surreal and Non-Archimedean Aether Lift and Continuum Boundary"

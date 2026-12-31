@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_5adic_cyclic_qdilog_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_5adic_cyclic_qdilog_probe.py",
- "commitSha": "1a259abb9a8a9d854ea588e0a26445f1a415ae5c",
+ "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
  "beans": [
   "qou-9p9y"
  ],
@@ -55,5 +55,11 @@
   }
  },
  "xi_class_minimal_root_convention": {},
- "scope": "scope-(a): P_zeta classes of the 5_2 symbols at the Q_25 place, every m | 24, with the root-difference law verified as the falsifiable theory check; per-symbol classes are root-dependent exactly by -r*class(1-X) (honest caveat: only the full Bloch combination is canonical); no printed target exists for these values \u2014 candidate eps_m data for the harness (bean qou-xx9f gates external adjudication)"
+ "scope": "scope-(a): P_zeta classes of the 5_2 symbols at the Q_25 place, every m | 24, with the root-difference law verified as the falsifiable theory check; per-symbol classes are root-dependent exactly by -r*class(1-X) (honest caveat: only the full Bloch combination is canonical); no printed target exists for these values \u2014 candidate eps_m data for the harness (bean qou-xx9f gates external adjudication)",
+ "scriptHash": "c5adc77ae606",
+ "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
+ "computedAt": "2026-12-30T18:48:42.671050+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact 5-adic Q_25 cyclic quantum dilogarithm Teichmuller unit classes; never reads q0"
 }

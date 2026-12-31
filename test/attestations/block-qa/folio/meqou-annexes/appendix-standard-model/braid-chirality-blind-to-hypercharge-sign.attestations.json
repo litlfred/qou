@@ -131,6 +131,23 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
         "evidence": "The geometric content of the statement ('Its lift to UT(Sigma_4) has orientation sign eps*eps = 1', .md:27; proof .md:29 'the induced map on the fibre angle, whose orientation sign is again eps') is baked into a definition: BraidChiralityBlindToHyperchargeSign.lean:39 `def liftSign (eps : ℤˣ) : ℤˣ := eps * eps`. `lift_orientation_sign` (l.41) is then only eps^2 = 1 in ℤˣ, and `no_equivariant_hypercharge_from_UT` (l.50-55) reduces to: no function h has h 1 = Y and h 1 = -Y. No lift, no Jacobian, no UT(Sigma_4) appears. The docstring's support `iota_lift_det` (Transcendental/BringsSurface/BringUTContactChirality.lean:91) is `((-1 : ℤ) * 1 * (-1)) = 1 := by norm_num`, a numeral identity, not a determinant of the lift. No sorry/axiom."
+      },
+      {
+        "field_hash": {
+          "md": "0ada332371d3",
+          "ts": "26e5f70410dd",
+          "lean": "056d685ee1c4",
+          "lean_statement": "546a209f1d8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_lift (QOU/StandardModel/BraidChiralityBlindToHyperchargeSign.lean:56-133) derives fibre_factor (A * J = eps • (J * A)) and fibre_factor_unique from area-form scaling At * J * A = eps • J over [CommRing R] [Ring E] [Algebra R E], proving lift orientation sign eps * eps = 1 and ¬(h fA = Y /\\ h (-fB) = act (-1) 1 true Y) with zero modelling assumption on lift sign."
       }
     ]
   }

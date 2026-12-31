@@ -27,6 +27,7 @@ export default remark({
     "meqou-foundations:prop:qou-canonical-action",
     "conj:wz-carrier-fibre-surface-mass",
     "ident:two-stage-weinberg-chiral-threshold-rg",
+    "meqou-standard-model:def:standard-model",
   ],
   cites: ["watts1997", "farkas-kra1992", "witten1989"],
   tags: ["electroweak", "weinberg-angle", "hypercharge", "unification", "open-problem"],

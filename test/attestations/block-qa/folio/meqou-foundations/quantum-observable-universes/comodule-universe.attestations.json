@@ -153,6 +153,28 @@
         },
         "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
         "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-strands-of-degree-k (md 3f9b1ee42a10) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "8aea3e96443f",
+          "ts": "1af952452dee",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether: items 1-2 (quantum universe structure, existence of Haar h, axioms W0-W1 and N0-N2/W2-W3 on degree-two V = R^2, explicit volume form and time scalar s^3) match Lean verbatim; Option B separation and L4b forward-link cleanup affect prose presentation only.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "e53ddff56c8d"
+        }
       }
     ]
   }

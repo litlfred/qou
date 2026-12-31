@@ -163,3 +163,12 @@ the term is defined in `rem:glossary-estimate-status`, and the page's status tab
 "Status" column of section 7 shows the label before this change. No number on the page changed. The
 4 Selected rows are unchanged. Ten of the 80 modules carry a hypothesis class; those rows may hold a real
 model hypothesis and are to be looked at first when the remaining rows are read.
+
+## 9. Tracking items, 2026-12-31
+
+One tracking item per Lean module (78 modules for the 80 rows) is filed on the beans branch: `qou-ef01` to
+`qou-ef78`, under the epic `qou-ef00` (parent `qou-10v9`). Each lists its rows, module and producer and the
+four things a derivation has to show. They are script-made from section 7.
+
+Main gained **12 further rows** that cite a Bridge module under a Conditional label between 2026-12-30 and
+2026-12-31. They are not in this ledger, carry no tracking item, and are not relabelled here.

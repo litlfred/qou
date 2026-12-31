@@ -480,6 +480,21 @@
         "severity": "minor",
         "evidence": "Title (.ts): 'Negative coefficient debt, confinement, and the nine-strand direction'; and the closing claim 'the $d$--$d$ interaction is more confining than $u$--$u$'.",
         "notes": "Two flags on an otherwise EXEMPLARY block -- every number in it reproduces from computations/confinement-operator-selection.witness.json (|NF_-|(p)=0.14286545 vs the stated 0.2555-0.1127=0.1428; cancellation 11.12% vs '11.1%'; net 0.99912513; excess/net 11.26% vs '11.3%'). (1) The title and the 'nine-strand' tag promise a nine-strand section the .md does not contain -- content appears to have been removed without updating the title. (2) 'the d-d interaction is more confining than u-u' is a physics claim that contradicts the flavour-independence of the strong interaction and is supported by nothing in the block; the algebra shows only that the d-d crossing carries a different Hecke coefficient, which is a statement about the typed-crossing convention, not about a force."
+      },
+      {
+        "field_hash": {
+          "md": "f1f536a8e87c",
+          "ts": "0a95c8fc6faa"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: negative-debt-confinement.ts:7 still promises 'and the nine-strand direction' with no nine-strand content in .md, and negative-debt-confinement.md:16 still ends with the unsupported physics claim 'because the d--d interaction is more confining than u--u'."
       }
     ],
     "trap-nonspeakable": [
