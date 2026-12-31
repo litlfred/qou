@@ -73,6 +73,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (6585b3b0adcf) is unchanged since prior pass (agent:claude-opus-5-5:rename-review, md=83dd22a6554d), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "a7a00b75d41d",
+          "ts": "aa5f6037b998",
+          "lean": "5ed8bb29b64c",
+          "lean_statement": "6585b3b0adcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-wave32-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "781e097dcb65260680cd9137de5176c80040a785",
+        "evidence": "Cold independent verification after syncing jantzen2003 and kassel1995 into type-b-muon-equipartition-discharge.ts cites: Items 1-4 of thm:type-b-muon-equipartition-discharge / prf:type-b-muon-equipartition-discharge match QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package (typeBSpinorT0_properties, color_singlet_equipartition_forces_third_shift, H3NF.borromeanCore_pure_21_and_wedderburn, trM4_typeB_factored_through_defect_and_chi21, borromean_color_singlet_equipartition_cleared, homogeneous_hbar_inv_ratio_cancels, euler_jet_promotes_simple_pole_to_double_pole, koide_cleared_quadratic_and_jet_propagation; 0 sorry, 0 custom axioms)."
       }
     ]
   }

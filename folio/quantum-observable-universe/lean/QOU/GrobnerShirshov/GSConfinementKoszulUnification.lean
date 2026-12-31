@@ -367,6 +367,81 @@ theorem gs_confinement_koszul_int_nonvacuous :
   unfold qStep
   norm_num
 
+/-- **Bundled Monograph Package Theorem (Koszul–Skein Ring Identities, Borromean `(2, 1)`
+Character Factorization, Ordered-Ring Determinant Bound Equivalence, & Multi-Threshold Separation):**
+Combines over any strictly linearly ordered commutative ring `R` for reciprocal units `q * p = 1`
+and `s_4 * [2]_q = 1`:
+1. Koszul–Skein ring identities `[3]_q = 3 + h²`, `1 + h² = [3]_q - 2`, `[2]_q² - 1 = [3]_q`,
+   `h² = K_{W,W^*} ([2]_q + 2)`, `q * K_{W,W^*} = (q - 1)²`, `[3]_q² - 9 = K_{W,W^*} ([2]_q + 2) ([3]_q + 3)`,
+   and Borromean `(2, 1)` character factorizations through `[3]_q - 2` and `K_{W,W^*}`;
+2. Reciprocal `[2]_q`-share complement identity `[2]_q² (1 - s_4²) = [3]_q` and linear `[3]_q` /
+   shift-Laplacian identities `0 * [3]_q = 0`, `1 * [3]_q = [3]_q`, and `1 + K_{W,W^*} = [2]_q - 1`;
+3. Ordered-ring positivity `0 < [3]_q - 2`, single-step negativity `borromeanStepChar21 q p < 0`,
+   exact nonnegativity/positivity equivalences `0 ≤ baryonChar21 q p ↔ ([3]_q - 2)² ≤ 3`
+   (and `0 < baryonChar21 q p ↔ ([3]_q - 2)² < 3`, plus the `K_{W,W^*}` form), and negativity
+   above threshold `3 < ([3]_q - 2)² → baryonChar21 q p < 0`;
+4. Unit-deficit square positivity `1 < q → 0 < (1 - p)²`, strict interior window certification
+   `1 < q → 4 * q ≤ 5 → 0 < baryonChar21 q p ∧ ([3]_q - 2)² < 3 ∧ 0 < [3]_q² - 9`, and
+   multi-threshold regime separation across `0 ≤ h_D² < h_N²` with `(1 + h_N²)² = 3`. -/
+theorem gs_confinement_character_and_koszul_determinant_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q p s_4 h_D_sq h_N_sq : R)
+    (hqp : q * p = 1) (hs4 : s_4 * qTwo q p = 1) :
+    ((qThree q p = 3 + (qStep q p) ^ 2 ∧
+        1 + (qStep q p) ^ 2 = qThree q p - 2 ∧
+        (qTwo q p) ^ 2 - 1 = qThree q p) ∧
+      ((qStep q p) ^ 2 = koszulWW q p * (qTwo q p + 2) ∧
+        q * koszulWW q p = (q - 1) ^ 2 ∧
+        (qThree q p) ^ 2 - 9 = koszulWW q p * (qTwo q p + 2) * (qThree q p + 3)) ∧
+      (borromeanStepChar21 q p = -(qThree q p - 2) ∧
+        baryonChar21 q p = (qThree q p - 2) * (3 - (qThree q p - 2) ^ 2) ∧
+        baryonChar21 q p =
+          (1 + koszulWW q p * (qTwo q p + 2)) *
+            (3 - (1 + koszulWW q p * (qTwo q p + 2)) ^ 2))) ∧
+    (((qTwo q p) ^ 2 * (1 - s_4 ^ 2) = qThree q p) ∧
+      (((2 - 2 : ℕ) : R) * qThree q p = 0 ∧
+        ((3 - 2 : ℕ) : R) * qThree q p = qThree q p ∧
+        1 + koszulWW q p = qTwo q p - 1)) ∧
+    ((0 < qThree q p - 2 ∧ borromeanStepChar21 q p < 0) ∧
+      ((0 ≤ baryonChar21 q p ↔ (qThree q p - 2) ^ 2 ≤ 3) ∧
+        (0 < baryonChar21 q p ↔ (qThree q p - 2) ^ 2 < 3) ∧
+        (0 ≤ baryonChar21 q p ↔
+          (1 + koszulWW q p * (qTwo q p + 2)) ^ 2 ≤ 3)) ∧
+      (3 < (qThree q p - 2) ^ 2 → baryonChar21 q p < 0)) ∧
+    ((1 < q → 0 < leptonChiralKoszul p) ∧
+      (1 < q → 4 * q ≤ 5 →
+        0 < baryonChar21 q p ∧ (qThree q p - 2) ^ 2 < 3 ∧ 0 < (qThree q p) ^ 2 - 9) ∧
+      (1 < q → 0 ≤ h_D_sq → h_D_sq < h_N_sq → (1 + h_N_sq) ^ 2 = 3 →
+        ((h_D_sq < (qStep q p) ^ 2 ∧ (qStep q p) ^ 2 ≤ h_N_sq →
+            0 ≤ baryonChar21 q p ∧ 0 < leptonChiralKoszul p) ∧
+          (h_N_sq < (qStep q p) ^ 2 →
+            baryonChar21 q p < 0 ∧ 0 < leptonChiralKoszul p)))) := by
+  refine ⟨⟨⟨qthree_eq_three_add_qstep_sq q p hqp,
+            one_add_qstep_sq_eq_qthree_sub_two q p hqp,
+            qtwo_sq_sub_one_eq_qthree q p hqp⟩,
+           ⟨qstep_sq_eq_koszulWW_mul_qtwo_add_two q p hqp,
+            q_mul_koszulWW_eq_sq q p hqp,
+            higgs_plancherel_koszul_identity q p hqp⟩,
+           ⟨borromean_step_char21_eq_neg_qthree_sub_two q p hqp,
+            baryon_char21_koszul_det_factorization q p hqp,
+            baryon_char21_koszulWW_factorization q p hqp⟩⟩,
+          ⟨level2_nuclear_hinge_and_gt_quenching q p s_4 hqp hs4,
+           level3_molecular_koszul_identities q p⟩,
+          ⟨⟨qthree_sub_two_pos q p hqp,
+            single_borromean_step_always_unconfined q p hqp⟩,
+           ⟨baryon_gs_confinement_iff_koszul_det_bound q p hqp,
+            baryon_strict_interior_iff_koszul_det_lt q p hqp,
+            baryon_gs_confinement_iff_koszulWW_bound q p hqp⟩,
+           baryon_deconfined_above_koszul_det_threshold q p hqp⟩,
+          ⟨lepton_chiral_koszul_always_pos q p hqp,
+           fun hq1 hq5 => ?_,
+           fun hq1 hD0 hord hcrit =>
+             multi_level_deconfinement_regime_separation q p h_D_sq h_N_sq hqp hq1 hD0 hord hcrit⟩⟩
+  let inst : GSConfinementKoszulPremise R :=
+    { q := q, p := p, hqp := hqp, hq_gt_one := hq1, hq_le_five_fourths := hq5 }
+  have hcap := @gs_confinement_koszul_capstone R _ _ _ inst
+  exact ⟨hcap.1, hcap.2.2.2.1, hcap.2.2.2.2⟩
+
 end OrderedRingConfinement
 
 end QOU.GrobnerShirshov.GSConfinementKoszulUnification

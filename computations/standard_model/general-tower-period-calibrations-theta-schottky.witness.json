@@ -1,0 +1,407 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T23:51:14.355868+00:00",
+  "commitSha": "0d21dfa1c2f4efa590edd053b51d568f51610781",
+  "assertions": [
+    {
+      "name": "sympy_all_10_pillar_t1_identities_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 10 General Tower Pillar T1 identities"
+    },
+    {
+      "name": "bring_genus_g4_unique_schottky_codim_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Unique single-equation Schottky lock: (g-2)(g-3)/2 = 1 iff g = 4"
+    },
+    {
+      "name": "bring_odd_theta_characteristics_equals_S5_order_120",
+      "computed": "120",
+      "expected": "120",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N_odd(4) = 2^3 (2^4 - 1) = 120 = 5! = |S_5|"
+    },
+    {
+      "name": "bn_tower_N6_N7_schottky_codim_exact",
+      "computed": "115562",
+      "expected": "115562",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Schottky codimensions 1081 (B_6, g=49) and 114481 (B_7, g=481)"
+    },
+    {
+      "name": "pluricanonical_hilbert_series_exact_partial_plus_rem_resid",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact Gorenstein pluricanonical generating function identity at t = q_0^{-2} across g in {2,3,4,5,6,49,481}"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "4.72687530141e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "130-dps FLINT arb vs 125-dps mpmath cross-engine parity across all dual-tower invariants"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 294,
+  "computation": "general-tower-period-calibrations-theta-schottky",
+  "scriptFile": "general_tower_period_calibrations_theta_schottky_probe.py",
+  "scriptHash": "46bd9b77d811",
+  "scriptCommitSha": "0d21dfa1c2f4efa590edd053b51d568f51610781",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_period_calibrations_theta_schottky_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_period_calibrations_theta_schottky_probe.py"
+  },
+  "mission": "General Tower Pillar T1: Dual Surface Tower (B_N & H_g) Period Matrices, Calibration Channels 2g, Theta Characteristics, & Schottky Exhaustion",
+  "leanFile": "folio/quantum-observable-universe/lean/QOU/BringsSurface/GeneralTowerPeriodMatrixCalibrationsThetaAndSchottkyBridge.lean",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Anchor": "proton",
+  "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "t_nome_q0_inv2_85dps": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+  "precision": {
+    "flintDps": 130,
+    "mpmathWorkDps": 125,
+    "outputDps": 85,
+    "numericalQuadratureCalls": 0,
+    "maxRelDiffFlintVsMpmath": "4.72687530141e-124",
+    "maxFlintRelRad": "5.64091520877e-130",
+    "maxHilbertSeriesResidArb": "0"
+  },
+  "sympyExactChecks": {
+    "count": 10,
+    "allZero": true,
+    "identities": {
+      "sym_1_bn_adjunction_N3_to_N9": "0",
+      "sym_2_siegel_moduli_schottky_poly": "0",
+      "sym_3_hyperelliptic_moduli_codim": "0",
+      "sym_4_theta_even_odd_sum": "0",
+      "sym_5_theta_even_odd_diff": "0",
+      "sym_6_pluricanonical_second_diff": "0",
+      "sym_7_pluricanonical_hilbert_gen_M2_to_M6": "0",
+      "sym_8_unique_schottky_codim1_g4": "0",
+      "sym_9_bring_odd_theta_eq_S5": "0",
+      "sym_10_a4_gram_det_equals_5": "0"
+    }
+  },
+  "branchA_symmetric_power_sum_tower_BN_N3_to_N9": [
+    {
+      "N": 3,
+      "genus_g": 0,
+      "calibration_channels_2g": 0,
+      "siegel_dim_Hg": 0,
+      "moduli_dim_Mg": 0,
+      "schottky_codim": 0,
+      "schottky_fraction_of_Hg_85dps": "0",
+      "schottky_to_moduli_ratio_85dps": "0",
+      "gauss_bonnet_area_4pi_gm1_85dps": "0",
+      "period_computation_status": "rational_genus0"
+    },
+    {
+      "N": 4,
+      "genus_g": 0,
+      "calibration_channels_2g": 0,
+      "siegel_dim_Hg": 0,
+      "moduli_dim_Mg": 0,
+      "schottky_codim": 0,
+      "schottky_fraction_of_Hg_85dps": "0",
+      "schottky_to_moduli_ratio_85dps": "0",
+      "gauss_bonnet_area_4pi_gm1_85dps": "0",
+      "period_computation_status": "rational_genus0"
+    },
+    {
+      "N": 5,
+      "genus_g": 4,
+      "calibration_channels_2g": 8,
+      "siegel_dim_Hg": 10,
+      "moduli_dim_Mg": 9,
+      "schottky_codim": 1,
+      "schottky_fraction_of_Hg_85dps": "0.1000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "schottky_to_moduli_ratio_85dps": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gauss_bonnet_area_4pi_gm1_85dps": "37.69911184307751886155172059935403461036603279250126985169933510769379687543450798354",
+      "period_computation_status": "explicit_rigid_S5_period_matrix_known (Braden-Northover 2012)"
+    },
+    {
+      "N": 6,
+      "genus_g": 49,
+      "calibration_channels_2g": 98,
+      "siegel_dim_Hg": 1225,
+      "moduli_dim_Mg": 144,
+      "schottky_codim": 1081,
+      "schottky_fraction_of_Hg_85dps": "0.8824489795918367346938775510204081632653061224489795918367346938775510204081632653061",
+      "schottky_to_moduli_ratio_85dps": "7.506944444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "gauss_bonnet_area_4pi_gm1_85dps": "603.1857894892403017848275295896645537658565246800203176271893617231007500069521277366",
+      "period_computation_status": "open_transcendental_non_hyperelliptic_period_matrix (fake_retirements = 0)"
+    },
+    {
+      "N": 7,
+      "genus_g": 481,
+      "calibration_channels_2g": 962,
+      "siegel_dim_Hg": 115921,
+      "moduli_dim_Mg": 1440,
+      "schottky_codim": 114481,
+      "schottky_fraction_of_Hg_85dps": "0.9875777469138464989087395726399875777469138464989087395726399875777469138464989087396",
+      "schottky_to_moduli_ratio_85dps": "79.50069444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "gauss_bonnet_area_4pi_gm1_85dps": "6031.857894892403017848275295896645537658565246800203176271893617231007500069521277366",
+      "period_computation_status": "open_transcendental_non_hyperelliptic_period_matrix (fake_retirements = 0)"
+    },
+    {
+      "N": 8,
+      "genus_g": 4681,
+      "calibration_channels_2g": 9362,
+      "siegel_dim_Hg": 10958221,
+      "moduli_dim_Mg": 14040,
+      "schottky_codim": 10944181,
+      "schottky_fraction_of_Hg_85dps": "0.9987187701361379734904050575362552005476071344062142933602087419116661363190247760106",
+      "schottky_to_moduli_ratio_85dps": "779.5000712250712250712250712250712250712250712250712250712250712250712250712250712251",
+      "gauss_bonnet_area_4pi_gm1_85dps": "58810.61447520092942402068413499229399217101115630198096865096276800232312567783245432",
+      "period_computation_status": "open_transcendental_non_hyperelliptic_period_matrix (fake_retirements = 0)"
+    },
+    {
+      "N": 9,
+      "genus_g": 47881,
+      "calibration_channels_2g": 95762,
+      "siegel_dim_Hg": 1146319021,
+      "moduli_dim_Mg": 143640,
+      "schottky_codim": 1146175381,
+      "schottky_fraction_of_Hg_85dps": "0.9998746945681188343467258928088570904032831188622490806597197692316753417982409976952",
+      "schottky_to_moduli_ratio_85dps": "7979.500006961849067112225006961849067112225006961849067112225006961849067112225006962",
+      "gauss_bonnet_area_4pi_gm1_85dps": "601677.8250155172010303654607656903923814418833683202668331213883187929981319347474172",
+      "period_computation_status": "open_transcendental_non_hyperelliptic_period_matrix (fake_retirements = 0)"
+    }
+  ],
+  "branchB_hyperelliptic_1base_tower_Hg_g0_to_g6": [
+    {
+      "genus_g": 0,
+      "branch_points_2g_plus_2": 2,
+      "calibration_channels_2g": 0,
+      "hyperelliptic_moduli_2g_minus_1": 0,
+      "moduli_dim_Mg": 0,
+      "hyperelliptic_codim_in_Mg": 0,
+      "siegel_dim_Hg": 0,
+      "schottky_codim": 0,
+      "hyperelliptic_share_of_Mg_85dps": "1"
+    },
+    {
+      "genus_g": 1,
+      "branch_points_2g_plus_2": 4,
+      "calibration_channels_2g": 2,
+      "hyperelliptic_moduli_2g_minus_1": 1,
+      "moduli_dim_Mg": 1,
+      "hyperelliptic_codim_in_Mg": 0,
+      "siegel_dim_Hg": 1,
+      "schottky_codim": 0,
+      "hyperelliptic_share_of_Mg_85dps": "1"
+    },
+    {
+      "genus_g": 2,
+      "branch_points_2g_plus_2": 6,
+      "calibration_channels_2g": 4,
+      "hyperelliptic_moduli_2g_minus_1": 3,
+      "moduli_dim_Mg": 3,
+      "hyperelliptic_codim_in_Mg": 0,
+      "siegel_dim_Hg": 3,
+      "schottky_codim": 0,
+      "hyperelliptic_share_of_Mg_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 3,
+      "branch_points_2g_plus_2": 8,
+      "calibration_channels_2g": 6,
+      "hyperelliptic_moduli_2g_minus_1": 5,
+      "moduli_dim_Mg": 6,
+      "hyperelliptic_codim_in_Mg": 1,
+      "siegel_dim_Hg": 6,
+      "schottky_codim": 0,
+      "hyperelliptic_share_of_Mg_85dps": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "genus_g": 4,
+      "branch_points_2g_plus_2": 10,
+      "calibration_channels_2g": 8,
+      "hyperelliptic_moduli_2g_minus_1": 7,
+      "moduli_dim_Mg": 9,
+      "hyperelliptic_codim_in_Mg": 2,
+      "siegel_dim_Hg": 10,
+      "schottky_codim": 1,
+      "hyperelliptic_share_of_Mg_85dps": "0.7777777777777777777777777777777777777777777777777777777777777777777777777777777777778"
+    },
+    {
+      "genus_g": 5,
+      "branch_points_2g_plus_2": 12,
+      "calibration_channels_2g": 10,
+      "hyperelliptic_moduli_2g_minus_1": 9,
+      "moduli_dim_Mg": 12,
+      "hyperelliptic_codim_in_Mg": 3,
+      "siegel_dim_Hg": 15,
+      "schottky_codim": 3,
+      "hyperelliptic_share_of_Mg_85dps": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 6,
+      "branch_points_2g_plus_2": 14,
+      "calibration_channels_2g": 12,
+      "hyperelliptic_moduli_2g_minus_1": 11,
+      "moduli_dim_Mg": 15,
+      "hyperelliptic_codim_in_Mg": 4,
+      "siegel_dim_Hg": 21,
+      "schottky_codim": 6,
+      "hyperelliptic_share_of_Mg_85dps": "0.7333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+    }
+  ],
+  "thetaCharacteristicSpinStructures": [
+    {
+      "genus_g": 1,
+      "N_even": "3",
+      "N_odd": "1",
+      "total_4_pow_g": "4",
+      "excess_2_pow_g": "2",
+      "even_fraction_85dps": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 2,
+      "N_even": "10",
+      "N_odd": "6",
+      "total_4_pow_g": "16",
+      "excess_2_pow_g": "4",
+      "even_fraction_85dps": "0.6250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.3750000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 3,
+      "N_even": "36",
+      "N_odd": "28",
+      "total_4_pow_g": "64",
+      "excess_2_pow_g": "8",
+      "even_fraction_85dps": "0.5625000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.4375000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 4,
+      "N_even": "136",
+      "N_odd": "120",
+      "total_4_pow_g": "256",
+      "excess_2_pow_g": "16",
+      "even_fraction_85dps": "0.5312500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.4687500000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 5,
+      "N_even": "528",
+      "N_odd": "496",
+      "total_4_pow_g": "1024",
+      "excess_2_pow_g": "32",
+      "even_fraction_85dps": "0.5156250000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.4843750000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 6,
+      "N_even": "2080",
+      "N_odd": "2016",
+      "total_4_pow_g": "4096",
+      "excess_2_pow_g": "64",
+      "even_fraction_85dps": "0.5078125000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.4921875000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "genus_g": 49,
+      "N_even": "158456325028528956662064611328",
+      "N_odd": "158456325028528393712111190016",
+      "total_4_pow_g": "316912650057057350374175801344",
+      "excess_2_pow_g": "562949953421312",
+      "even_fraction_85dps": "0.5000000000000008881784197001252323389053344726562500000000000000000000000000000000000",
+      "odd_fraction_85dps": "0.4999999999999991118215802998747676610946655273437500000000000000000000000000000000000"
+    }
+  ],
+  "pluricanonicalHilbertSeriesAtQ0Nome": [
+    {
+      "genus_g": 2,
+      "h0_K2_quad_diffs": 3,
+      "h0_K3_cubic_diffs": 5,
+      "P_g_at_q0_inv2_85dps": "43.26237243241577066855087843776692425652338253481097895730676335674180389099106720749",
+      "partial_plus_rem_rel_resid": "3.33465978389e-131"
+    },
+    {
+      "genus_g": 3,
+      "h0_K2_quad_diffs": 6,
+      "h0_K3_cubic_diffs": 10,
+      "P_g_at_q0_inv2_85dps": "84.71309111046578327896954205339209638812823253182545160706086284279560153114398956095",
+      "partial_plus_rem_rel_resid": "3.40597393514e-131"
+    },
+    {
+      "genus_g": 4,
+      "h0_K2_quad_diffs": 9,
+      "h0_K3_cubic_diffs": 15,
+      "P_g_at_q0_inv2_85dps": "126.1638097885157958893882056690172685197330825288399242568149623288493991712969119144",
+      "partial_plus_rem_rel_resid": "2.28695205269e-131"
+    },
+    {
+      "genus_g": 5,
+      "h0_K2_quad_diffs": 12,
+      "h0_K3_cubic_diffs": 20,
+      "P_g_at_q0_inv2_85dps": "167.6145284665658084998068692846424406513379325258543969065690618149031968114498342679",
+      "partial_plus_rem_rel_resid": "3.44278735878e-131"
+    },
+    {
+      "genus_g": 6,
+      "h0_K2_quad_diffs": 15,
+      "h0_K3_cubic_diffs": 25,
+      "P_g_at_q0_inv2_85dps": "209.0652471446158211102255329002676127829427825228688695563231613009569944516027566213",
+      "partial_plus_rem_rel_resid": "4.14029476128e-131"
+    },
+    {
+      "genus_g": 49,
+      "h0_K2_quad_diffs": 144,
+      "h0_K3_cubic_diffs": 240,
+      "P_g_at_q0_inv2_85dps": "1991.446150300766363358228068372150014441951332394491193495749439201270292978178417820",
+      "partial_plus_rem_rel_resid": "2.31815927436e-131"
+    },
+    {
+      "genus_g": 481,
+      "h0_K2_quad_diffs": 1440,
+      "h0_K3_cubic_diffs": 2400,
+      "P_g_at_q0_inv2_85dps": "19898.15661921837181105909075032222437529524653110474337818952041717651087352424087451",
+      "partial_plus_rem_rel_resid": "3.71209411361e-131"
+    }
+  ],
+  "symmetryRigidityAndHonestBoundary": {
+    "bring_B5_rigid_S5_locus_dim": 0,
+    "bring_B5_moduli_dim_M4": 9,
+    "bring_B5_siegel_dim_H4": 10,
+    "bring_B5_schottky_codim": 1,
+    "honest_quarantine": "Exact adjunction genera, calibration counts 2g, Siegel/Torelli/Schottky dimensions, theta-characteristic counts, and pluricanonical Hilbert series are proved for ALL genera and all N >= 3 with zero Standard Model assumptions. Explicit transcendental period matrices for non-hyperelliptic B_N at N >= 6 (g >= 49, Schottky codim >= 1081) remain honestly OPEN transcendental calculations (fake_retirements = 0)."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

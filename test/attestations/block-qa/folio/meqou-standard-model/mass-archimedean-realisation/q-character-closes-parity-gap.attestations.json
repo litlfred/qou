@@ -585,6 +585,20 @@
         "severity": "major",
         "evidence": "Block-final sentence was 'The structural information lost in the classical limit returns.' - a short quotable closer adding nothing over the preceding sentence and over the opening claim that the q-character 'explicitly breaks the parity blindness'.",
         "notes": "FIXED inline (1 sentence, pure prose, no math): deleted 'The structural information lost in the classical limit returns.' The paragraph now ends on the substantive 'This separation restores the beta-decay calibration constraint.' Delimiters re-checked ($$ count even)."
+      },
+      {
+        "field_hash": {
+          "md": "aeea7efb95d5",
+          "ts": "3ae9740a0489"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: closing aphorism ('The structural information lost in the classical limit returns.') deleted."
       }
     ],
     "trap-meta-commentary": [

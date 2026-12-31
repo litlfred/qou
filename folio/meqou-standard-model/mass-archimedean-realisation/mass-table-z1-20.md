@@ -32,7 +32,7 @@ through the formula's own definitions.
 The table above is evaluated at the canonical two-row Markov parameter
 $z = q^{3}/(q^{2}+1)$, which is fixed structurally by Temperley–Lieb factorisation rather than fitted to composite nuclear masses.
 
-**Agreement with AME2020.** Across $Z = 1..20$, the mean relative discrepancy
+**Agreement with AME2020 \cite{ame2020}.** Across $Z = 1..20$, the mean relative discrepancy
 $\lvert\Delta\rvert/\mathfrak{m}$ is $0.1827\%$ and
 the maximum is $0.3214\%$, with CODATA 2022 \cite{codata2022} nucleon base masses.
 

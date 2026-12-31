@@ -1138,6 +1138,22 @@
         "severity": "minor",
         "evidence": "Opening line: 'Gröbner--Shirshov reduction in $H_A(q)$ produces a unique normal form representing the lowest-energy state.' And 'The nuclear braid word ... $\\mathcal{N}(Z, N) = \\prod_{1 \\leq i < j \\leq A}\\sigma_{i}^{\\epsilon(i, j)}$'.",
         "notes": "Two defects. (1) A Gröbner-Shirshov normal form is a canonical representative under a term order; nothing in the block or its proof connects it to an energy minimum, so 'representing the lowest-energy state' is unsupported. (2) SYMBOL COLLISION WITHIN THE BLOCK: the display two paragraphs earlier DEFINES N(Z,N) := r(N_raw(Z,N), G) as the REDUCED form and says 'By convention, N(Z,N) denotes the reduced normal form unless explicitly stated' -- then the next section says 'The unreduced braid word is N(Z,N) = prod...'. The same symbol is given both meanings, and the product itself is malformed: it ranges over pairs (i,j) but its generator index uses only i. Also minor: the prose calls the second Gröbner element 'the Yang--Baxter relation' where prf:nuclear-groebner-reduction calls the same element 'the braid relation'."
+      },
+      {
+        "field_hash": {
+          "md": "4787734b7ad3",
+          "ts": "831d05427d08",
+          "lean": "d295e84da4ea"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: while .md:1 removed 'representing the lowest-energy state', nuclear-groebner-reduction.md:14-22 defines N(Z, N) := r(N_raw(Z, N), G) as the reduced normal form and then .md:25-32 writes 'The unreduced braid word is N(Z, N) = prod_{1 <= i < j <= A} sigma_i^{epsilon(i, j)}' (colliding the reduced symbol with the unreduced word and indexing sigma_i by i alone across pairs (i, j))."
       }
     ],
     "trap-nonspeakable": [
