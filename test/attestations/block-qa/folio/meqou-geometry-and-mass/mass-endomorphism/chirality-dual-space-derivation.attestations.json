@@ -955,6 +955,22 @@
         "severity": "minor",
         "evidence": "Residual intensifier flood after the one fix: 'derives exactly from', 'factorizes explicitly into', 'is uniquely selected', 'This precisely identifies'. Each modifies a claim that is either true or false without the adverb.",
         "notes": "fix applied: 'All six paper assignments match this formula perfectly.' -> 'All six paper assignments match this formula.' Proposed for the rest: drop the four adverbs; none changes a truth value. Not applied because three sit inside the italic proposition statement."
+      },
+      {
+        "field_hash": {
+          "md": "660c36c47f74",
+          "ts": "6453b586aa0b",
+          "lean": "60d8af485faf",
+          "lean_statement": "89a2dcc914e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: restated cleanly; 'derives exactly from', 'factorizes explicitly into', 'is uniquely selected', and 'This precisely identifies' removed."
       }
     ],
     "trap-nonspeakable": [

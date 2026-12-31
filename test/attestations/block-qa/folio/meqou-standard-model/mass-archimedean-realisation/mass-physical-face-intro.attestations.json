@@ -653,6 +653,20 @@
         "severity": "minor",
         "evidence": "'The predictions match CODATA and AME data.' is a bare unqualified success claim with no error bar, no observable named and no scope \u2014 the strongest sentence in the block and the least supported. The chapter's own numbers do not support it flatly: the sibling table mass-formula-regime-switching-table2-data reports -4.07% on 4He and the jet-tower table reports 0.57-0.86% on 6Li-16O.",
         "notes": "Proposed: name the observables and quote the accuracy, e.g. 'The predicted binding energies track AME to within a few percent for A <= 16 (see the tables below).'"
+      },
+      {
+        "field_hash": {
+          "md": "918b629f6eaf",
+          "ts": "b1740d0296b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: section intro was completely rewritten; 'The predictions match CODATA and AME data.' was replaced in .md:3 by 'Everything numerical here is a comparison with measurement; the structural content is in the identifications and in the few closed forms that are proved.'"
       }
     ],
     "trap-nonspeakable": [

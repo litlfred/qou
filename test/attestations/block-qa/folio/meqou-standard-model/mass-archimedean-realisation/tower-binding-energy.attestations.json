@@ -675,6 +675,23 @@
         "severity": "minor",
         "evidence": "\"This evaluation relies on zero fitted parameters. The derived values track observed Z=1 to 20 data tightly.\" Both are maximum-strength claims with nothing behind them in the block: the .ts carries no computation and no witness field (only a lean ref at validation \"not_checked\"), \"tightly\" is unquantified, and no table or witness is cited for the Z=1..20 comparison. \"Zero fitted parameters\" is exactly the claim the anti-fit discipline requires evidence for.",
         "notes": "Reported, not edited (evidence, not wording). Route: cite the producer + witness that computes B(Z,N) over Z=1..20 and replace \"tightly\" with the measured residual, or scope the sentence to what the block can support. Separately, \"analytical continuation\" should read \"analytic continuation\" - a copy-edit outside the trap axes."
+      },
+      {
+        "field_hash": {
+          "md": "7bbbae0a7b2a",
+          "ts": "67a8920825c9",
+          "lean": "c36f074dbde4",
+          "lean_statement": "cc8e7580b365"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: tower-binding-energy.md:17 still asserts 'This evaluation relies on zero fitted parameters. The derived values track observed Z=1 to 20 data.' with no computation or witness wired."
       }
     ],
     "trap-nonspeakable": [

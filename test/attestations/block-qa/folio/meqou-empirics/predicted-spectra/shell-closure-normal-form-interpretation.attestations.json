@@ -466,6 +466,21 @@
         "severity": "minor",
         "evidence": "forces the Gr\u00f6bner--Shirshov normal form to fill the **entire Bruhat lattice of $S_{2p}$ symmetrically** / \"All available crossing configurations within the shell are occupied\" / \"maximally intertwine\". Recomputed against the block's own Table 1: the histograms sum to 12 (A=4) and 180 (A=6) against |S_4| = 24 and |S_6| = 720, with maximum length 4 and 10 against l(w_0) = 6 and 15. The support is half and a quarter of the lattice.",
         "notes": "proposed: \"fills a palindromic sub-interval of the Bruhat lattice\". The palindrome claim itself is verified -- both tabulated histograms are exactly symmetric. See anomaly 5 for the separate Poincar\u00e9-polynomial misidentification in the parent proposition."
+      },
+      {
+        "field_hash": {
+          "md": "181a6b41aab8",
+          "ts": "d12b571c7ed8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): while 'entire Bruhat lattice' was corrected to 'proper subset of S_{2p}', folio/meqou-empirics/predicted-spectra/shell-closure-normal-form-interpretation.md:7 still states 'These shell closure permutations maximally intertwine the p protons and p neutrons within the shell' despite lengths 4 < 6 (A=4) and 10 < 15 (A=6)."
       }
     ],
     "trap-nonspeakable": [

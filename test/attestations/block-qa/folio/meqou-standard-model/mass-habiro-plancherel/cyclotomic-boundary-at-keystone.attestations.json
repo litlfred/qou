@@ -104,6 +104,21 @@
         "severity": "minor",
         "evidence": "Eight spaced dashes in 804 w. Several are true parentheticals ('D(n) - the Habiro tail - carries'), but several append afterthoughts the sentence could have carried directly: 'from n=6 - the same non-holonomicity that obstructs any fixed-order closed form'; 'non-cyclotomicity is the expected outcome - the content is entirely that n <= 5 *are* cyclotomic'; 'Status - three tiers of correlation'.",
         "notes": "Proposed: convert the three appending dashes to full stops or a colon; keep the parenthetical pairs. Not applied: the block is 800 words of tightly-scoped argument and the coordinator may prefer one deliberate pass over a piecemeal edit."
+      },
+      {
+        "field_hash": {
+          "md": "cee565872e27",
+          "ts": "fc354e79a144"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: cyclotomic-boundary-at-keystone.md:8,10,32,37,47,77,83,91 still retains all eight spaced em-dashes in the opening sections, including 'from n=6 \u2014 the same non-holonomicity', 'Status \u2014 three tiers of correlation', and 'expected outcome \u2014 the content is entirely'."
       }
     ],
     "trap-triples": [

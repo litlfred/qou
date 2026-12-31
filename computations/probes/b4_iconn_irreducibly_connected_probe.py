@@ -139,12 +139,16 @@ def main() -> int:
     wb.add_assertion("he4_target_above_all_pairwise_models", computed=str(bool(he4_above_all_pairwise)), expected="True")
     wb.add_assertion("he4_is_super_pairwise", computed=str(bool(he4_super)), expected="True")
     wb.add_assertion("excess_is_A4_local", computed=str(bool(a4_local)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads pairwise ceiling table from proton-anchored interface-operator-pairwise-ceiling.witness.json",
+    })
 
     print("=== I-conn: the ⁴He excess is irreducibly connected, A=4-local ===")
     print(f"  {'atom':5} {'A':>2} {'ame/D':>8} {'best_pairwise/D':>16} {'super_pairwise':>14}")
     for r in rows:
-        print(f"  {r['atom']:5} {r['A']:>2} {float(r['ame_over_D']):>8.3f} {float(r['best_pairwise_over_D']):>16.3f} {float(r['super_pairwise']):>14.3f}")
+        print(f"  {r['atom']:5} {r['A']:>2} {Decimal(str(r['ame_over_D'])):>8.3f} {Decimal(str(r['best_pairwise_over_D'])):>16.3f} {Decimal(str(r['super_pairwise'])):>14.3f}")
     print(f"\n  ⁴He above ALL pairwise models: {he4_above_all_pairwise} | super-pairwise: {he4_super}")
     print(f"  A=4-local (⁶Li back to ≤ pairwise where C(4,6)=0): {a4_local}")
     print("  anchor: binding_extensive_at_substrate (λ₊>1, proved) — NOT the comment 'productModel_3body_nonpos'.")

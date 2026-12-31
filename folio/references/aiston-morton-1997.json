@@ -36,6 +36,7 @@
   "issue": "4",
   "page": "463-487",
   "DOI": "10.1142/S0218216598000243",
-  "URL": "https://arxiv.org/abs/q-alg/9702017",
-  "note": "Both the 1997 Version 1.5 preprint (dated January 10, 1997, held at library/hecidem/ from upload hecidem.pdf) and the 2019 Version 1.6 arXiv revision (arXiv:q-alg/9702017v2, 7 Feb 2019, held at library/arxiv-q-alg-9702017v2/ from upload 9702017v2.pdf) are ingested 2026-11-18 from the owner uploads (commit 521b87dca7, epic qou-s4ws). Published journal metadata verified via Crossref REST API (2026-11-28): J. Knot Theory Ramifications 7(4), 463-487 (1998), DOI 10.1142/S0218216598000243."
+  "URL": "https://doi.org/10.1142/S0218216598000243",
+  "note": "Both the 1997 Version 1.5 preprint (dated January 10, 1997, held at library/hecidem/ from upload hecidem.pdf) and the 2019 Version 1.6 arXiv revision (arXiv:q-alg/9702017v2, 7 Feb 2019, held at library/arxiv-q-alg-9702017v2/ from upload 9702017v2.pdf) are ingested 2026-11-18 from the owner uploads (commit 521b87dca7, epic qou-s4ws). Published journal metadata verified via Crossref REST API (2026-11-28): J. Knot Theory Ramifications 7(4), 463-487 (1998), DOI 10.1142/S0218216598000243.",
+  "publisher": "World Scientific Pub Co Pte Lt"
 }

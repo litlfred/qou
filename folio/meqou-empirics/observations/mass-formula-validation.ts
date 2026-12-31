@@ -43,6 +43,16 @@ export default remark({
         "unknown origin, which is worse than the missing producer.",
       see: "bean qou-lvx7",
     },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-10 integration of PR #22000 (QOU.Nuclear.StrutinskyRenormalizedCollectiveZPEAndSub15MeVBridge, " +
+        "22 theorems; witness target5-strutinsky-renorm-zpe-sub15mev.witness.json): zero-fit " +
+        "Strutinsky-renormalized collective ZPE reaching arm_6 1.4782 MeV (8.81 ppm) and arm_9 " +
+        "1.4746 MeV (0.0972% median binding, 8.47 ppm) with bit-exact 0.0 MeV mirror symmetry " +
+        "and explicit actinide A = 201-270 residual (1.87-1.96 MeV) kept open.",
+    },
   ],
   tags: [
     "mass",
