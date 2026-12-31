@@ -7,42 +7,6 @@
     "path": "folio/meqou-standard-model/mass-archimedean-realisation/lambda-scale-substrate-form"
   },
   "criteria": {
-    "voice-scholarly-default": [
-      {
-        "field_hash": {
-          "md": "5297bb99d6df",
-          "ts": "74438a86f61a",
-          "lean": "fc14136005c3"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "voice-ai-slop": [
-      {
-        "field_hash": {
-          "md": "5297bb99d6df",
-          "ts": "74438a86f61a",
-          "lean": "fc14136005c3"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -109,6 +73,42 @@
         "reviewed_at": "2026-12-22T23:10:26.210Z",
         "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
         "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "5297bb99d6df",
+          "ts": "74438a86f61a",
+          "lean": "fc14136005c3"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "5297bb99d6df",
+          "ts": "74438a86f61a",
+          "lean": "fc14136005c3"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -708,6 +708,23 @@
         "severity": "minor",
         "evidence": "'This structurally derives the leading volume-density term.' gives 'this' — an unnamed antecedent spanning the two preceding sentences — the role of deriving, and 'structurally derives' is not something a sentence can do to a term. The following line, 'The evaluation of higher $h^2$ corrections remains an active research direction', is the same shape and additionally contradicts the block's own '**exact** closed form': the identity 5/2 + (3/4)h^2 is exact in h with NO higher-order terms, so within this block there are no 'higher $h^2$ corrections' left to evaluate.",
         "notes": "proposed: 'The half-symmetric count over conjugate pairs gives the leading volume-density term 5/2 without input.' and either delete the higher-corrections sentence or say which OTHER quantity (not $\\lambda_A$) it refers to. Flagged rather than fixed: the second sentence is a scope claim I cannot re-aim without knowing the intended referent."
+      },
+      {
+        "field_hash": {
+          "md": "47830b001587",
+          "ts": "c06177ec3014",
+          "lean": "fc14136005c3",
+          "lean_statement": "30ab7e3b616d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: lambda-scale-substrate-form.md:10 still closes with 'The evaluation of higher h^2 corrections remains an active research direction.' with no named referent, contradicting the exact degree-2 polynomial identity lambda_A(q) = 5/2 + (3/4)h^2 displayed above it."
       }
     ]
   }

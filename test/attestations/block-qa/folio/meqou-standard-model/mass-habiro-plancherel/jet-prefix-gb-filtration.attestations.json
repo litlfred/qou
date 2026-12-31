@@ -1061,6 +1061,22 @@
         "severity": "major",
         "evidence": "Closing paragraph of a block whose own title says 'candidate' and whose tags say 'open-problem' asserts it as settled, with four de-hedging intensifiers in three sentences: 'The GB filtration aligns exactly with the Hecke-algebraic structure'; 'projecting the residual homological error solely into higher degrees'; 'inherits accurate restriction multiplicities'; 'from this strictly graded construction'. None is qualified and none is proved in the block - the sole upstream is conj:confinement-grading-correspondence.",
         "notes": "proposed (structural - each edit changes claim strength): 'aligns exactly with' -> 'is intended to align with'; 'solely into higher degrees' -> 'into higher degrees'; 'inherits accurate restriction multiplicities' -> 'is expected to inherit the restriction multiplicities'; drop 'strictly'."
+      },
+      {
+        "field_hash": {
+          "md": "6c28dc107ab4",
+          "ts": "b38f22c6a55c",
+          "lean": "ab3971281813",
+          "lean_statement": "71b875edacdb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: restated as def:jet-prefix-block-idempotent; 'aligns exactly with', 'solely into higher degrees', 'inherits accurate restriction multiplicities', and 'strictly graded construction' removed."
       }
     ],
     "trap-nonspeakable": [

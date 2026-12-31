@@ -639,6 +639,23 @@
         "severity": "minor",
         "evidence": "Five unqualified maximal adverbs in a block whose whole content is a NEGATIVE result, where hedging is what the result actually supports: 'The evaluation occurs ENTIRELY within\u2026', 'falsifying the Skein formula', 'fails to predict $m_\\tau/m_e$ ENTIRELY', 'diverges SEVERELY', 'governs the divergence behavior ENTIRELY'. Per the corpus's scope-(a)/(b) refutation discipline these are scope-(a) numerical negatives; the adverbs push them toward scope-(b) structural exclusions without citing any invariant.",
         "notes": "proposed: drop 'entirely' at all three sites and 'severely'; 'falsifying \u2026 as a direct pre-limit identity' already carries its own scope and can stay."
+      },
+      {
+        "field_hash": {
+          "md": "82603a6b43c1",
+          "ts": "043484e698b6",
+          "lean": "4651f7e79968",
+          "lean_statement": "13053c2c113b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of lepton-mass-tower-canonical.md: 'fails to predict m_tau/m_e entirely', 'diverges severely', and 'governs the divergence behavior entirely' removed and scope stated explicitly.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [
@@ -658,6 +675,23 @@
         "severity": "minor",
         "evidence": "'The operative Skein formula evaluates the $m_\\mu/m_e$ ratio using the Kashaev limit' \u2014 'the operative Skein formula' names nothing defined in the block, and 'operative' is doing the work a script name or a block reference should. Same shape as the sweep-substitution pattern where 'the canonical formalism' stands in for a producer. Compare 'The canonical $\\mathcal{F}_\\ell(q)$ must supply the missing magnitude', where 'canonical' is again load-bearing and undefined.",
         "notes": "proposed: name the formula (or its block label) at first use. Not fixed inline: I cannot tell from this block which Skein formula is meant."
+      },
+      {
+        "field_hash": {
+          "md": "82603a6b43c1",
+          "ts": "043484e698b6",
+          "lean": "4651f7e79968",
+          "lean_statement": "13053c2c113b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of lepton-mass-tower-canonical.md: undefined 'operative Skein formula' replaced by explicit specification ('The operative period relation evaluates m_mu / m_e using the Kashaev limit Vol(4_1)/hbar_{q_0}^2 of the knot 4_1 of the Higgs mass mechanism').",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ]
   }
