@@ -2,7 +2,7 @@
 # qou-hd24
 $schema: bean/1.0.0
 title: 'Handover: QOU swarm state 2026-12-24 (Antigravity 10-worker accuracy & derivation swarm)'
-status: in-progress
+status: scrapped
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - accuracy
     - lean
 created_at: 2026-12-24T19:24:00Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-s028
 ---
 
@@ -106,3 +106,6 @@ parent: qou-s028
 ## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+## 2026-12-31 — Superseded (Scrapped)
+Superseded 2026-12-24 swarm handover snapshot (live Swarm-1 handover tracked in `qou-hd30` and `#18883#issuecomment-8258155423`).

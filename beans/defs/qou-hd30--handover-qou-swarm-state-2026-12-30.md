@@ -11,7 +11,7 @@ tags:
   - accuracy
   - derivations
 created_at: 2026-12-30T11:45:00Z
-updated_at: 2026-12-30T13:07:00Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 # QOU Swarm Living Handover — 2026-12-30 13:07 UTC (05:07 PST)
@@ -65,3 +65,6 @@ updated_at: 2026-12-30T13:07:00Z
 3. **PLAIN-ENGLISH MATH & PHYSICS IN EVERY 20-MIN UPDATE:** Explain exact formulas, theorems, residuals, and open gaps clearly — NEVER cryptic bare PR/bean IDs. Keep foreground open (`sleep 580` half-ticks).
 4. **TRIPLE HANDOVER SYNC:** Keep `qou-hd30` (`origin/cat/cat-harness/beans` via GitHub Contents API with 3× retry), Issue `#18883`, and local `swarm_handover.md` synced every 20 minutes.
 5. **DISK & HYGIENE:** Keep `≥ 15 GB` free on `/`; remove temporary worktrees right after pushing; NEVER delete `/tmp/qou-mathlib-v435` or `~/.elan/toolchains/leanprover--lean4---v4.35.0`; strict 2-step witness commits (`scriptCommitSha == commitSha`, `0` raw floats, `selected = "none"`).
+
+## 2026-12-31 15:29Z — Swarm-1 Live Handover & Swarm-2 Coordination
+Live Swarm-1 state, active claims, and Swarm-2 partition are tracked at https://github.com/litlfred/qou/issues/18883#issuecomment-8258155423.

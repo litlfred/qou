@@ -1,11 +1,11 @@
 ---
 # qou-otpr
 title: Align prop:lamb-literature-cut-moment analytic branch-cut integral claim with ring-first Lean assembly
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-30T01:02:08Z
-updated_at: 2026-12-30T01:02:08Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -21,3 +21,5 @@ Cold 3-round-trip `proof-narrative-lean-equiv` review of `prop:lamb-literature-c
 ## Done when
 1. Either formalise the branch-cut discontinuity `g_lit(t)` and the two `t^(-5/2)` finite-part integrals `I_1, I_2` in `QOU/Transcendental/` and bundle them with `literatureCutMoment_assembly`, OR ask the owner on a decision card before restating `prop:lamb-literature-cut-moment` so any cited/external analytic integral inputs are explicit hypotheses rather than unconditional conclusions.
 2. Refresh `.jsonld` if `.md`/`.ts` changes and record an independent cold `proof-narrative-lean-equiv` review.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

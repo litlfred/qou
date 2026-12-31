@@ -1,11 +1,11 @@
 ---
 # qou-hfb3
 title: Align prop:bring-reflection-parity cited conformal/hyperbolic-isometry sentence with BringReflectionParityStatement.lean
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-30T01:02:09Z
-updated_at: 2026-12-30T01:02:09Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -19,3 +19,5 @@ Cold 3-round-trip `proof-narrative-lean-equiv` review of `prop:bring-reflection-
 ## Done when
 1. Either formalise the algebraic/conformal automorphism group `Aut(Bring) = S_5` and anticonformal involution extension `S_5 x Z/2` in Lean, OR ask the owner on a decision card before moving the cited `riera-rodriguez-1992` smooth-curve conformal/hyperbolic-isometry sentence out of the italic Proposition statement into post-statement prose / explicit hypothesis.
 2. Refresh `.jsonld` if `.md`/`.ts` changes and record an independent cold `proof-narrative-lean-equiv` review.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

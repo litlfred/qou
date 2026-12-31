@@ -2,14 +2,14 @@
 # qou-mh27
 $schema: bean/1.0.0
 title: 'Handover: qou merge queue state at 2026-12-27 02:27Z'
-status: todo
+status: scrapped
 type: task
 priority: high
 tags:
     - merge-queue
     - handover
 created_at: 2026-12-27T02:35:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-swrm
 ---
 
@@ -46,3 +46,6 @@ The previous merge manager stopped at 02:27Z on the owner's word. It had merged 
 ## Fast strangler shadow
 
 `--fast` matched the full check on all 32 trains run (exit code and finding lines). The strangler hub reviews this on Dec 28.
+
+## 2026-12-31 — Superseded (Scrapped)
+Superseded point-in-time merge-queue snapshot (`2026-12-27 02:27Z`); live queue tracked under `qou-hd30`.

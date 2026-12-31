@@ -2,7 +2,7 @@
 # qou-9nf0
 $schema: bean/1.0.0
 title: Bundle proved sibling Lean clauses for 4 Wave-9 cold-screened propositions (covariant-q-laplacian-central, torus-link-t2n-genus, cp-character-ratio-writhe, lepton-mass-rule-loop-form)
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - stabilization
     - lean
 created_at: 2026-12-30T12:04:00Z
-updated_at: 2026-12-30T12:04:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,5 @@ Caught during Wave-9 Batch-4 cold 3-round-trip `proof-narrative-lean-equiv` scre
 
 ## Acceptance Criteria
 - Add a conjunction-packaging theorem in each target Lean module bundling every item stated in `.md`, point `.ts` `lean.ref` at the bundled theorem, migrate legacy `.qa.json`, and record a cold 4-key (`md`, `ts`, `lean`, `lean_statement`) `proof-narrative-lean-equiv` attestation.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

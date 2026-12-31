@@ -2,13 +2,13 @@
 # qou-sm3f
 $schema: bean/1.0.0
 title: 'Standard Model axioms: what is not in Lean, and two results without independent review'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - standard-model
 created_at: 2026-12-29T20:20:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-x2v3
 ---
 
@@ -34,3 +34,6 @@ Not an open item: an axiom S3 for hadrons. The owner chose "Keep it in N26, not 
 ## Pre-Approved Post-`#21701` Trigger (`2026-12-30T11:35Z` — Owner Card `A1` Tap #2)
 - Owner approved Card `A1` (`2026-12-30 ~11:28Z`) to open the staged post-`#21664` paper-prose & TypeScript wiring branch **`origin/claude/sm3f-post-split-paper-ts-wiring-2026-12-30`** (`be0b5a78fc8da010d071962c23a8a8e57bae6c22`, wiring `folio/meqou-standard-model/standard-model/standard-model.{md,ts}` and `letters-of-degree-three.{md,ts,-proof.md,.attestations.json}`) as a Ready PR **immediately after Ready PR `#21701` (`1717082e6f87`) merges onto `main`**.
 - **Action on `#21701` merge:** Rebase `claude/sm3f-post-split-paper-ts-wiring-2026-12-30` onto post-`#21701` `origin/main` so the patch-identical `#21701` Lean cherry-pick drops cleanly (`0` duplicate Lean diff), verify `kg-update-check.sh --check` + `result-completeness-ratchet.py --check`, open Ready PR (`ready-to-merge`), and verify `merge-guard.ts` `9/9 PASS`.
+
+## 2026-12-31 — Verified Closed
+PRs `#21647` (`7fb43076bb`), `#21701` (`746e0a75b3`), and `#21748` (`bbc514eb85`, all merged 2026-12-30) proved 3 letters from degree 3 under `N0+N2`, added `S0/S2` closure, wired post-`#21664` paper blocks, and recorded cold 4-key reviews.

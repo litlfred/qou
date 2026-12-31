@@ -2,13 +2,13 @@
 # qou-zfe1
 $schema: bean/1.0.0
 title: 'Epic: colours of H, H2O, O/O2 and C from zero-fit spectra'
-status: todo
+status: in-progress
 type: epic
 priority: critical
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-10v9
 ---
 
@@ -22,3 +22,5 @@ Preregistration rule (all children): before the first run, commit a preregistrat
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from epic `qou-zfm0` to nearest legal milestone ancestor `qou-10v9` (`epic` requires a `milestone` parent).
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

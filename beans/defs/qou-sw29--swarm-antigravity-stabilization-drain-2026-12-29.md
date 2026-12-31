@@ -2,12 +2,12 @@
 # qou-sw29
 $schema: bean/1.0.0
 title: 'Swarm (Antigravity, non-merge): drain qou-5vkl stabilization milestone alongside qou-ho13 (2026-12-29)'
-status: in-progress
+status: completed
 type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T13:15:17Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 ## Role & Peer Coordination
@@ -82,3 +82,6 @@ updated_at: 2026-12-30T13:15:17Z
 - **Heartbeat (2026-12-30T12:17:41Z):** Train 1A (`task-32635`, 8 post-#21664 PRs) in gated strangler/preflight check. Ready PRs `#21734` (`S8`, 16 post-split scripts) & `#21738` (`S6`, Batch-4 15 cold reviews) opened (`9/9 PASS`). `S5` fixing `site-step.sh:352` + scorecard template post-`#21664` publish blockers. `S9` closed `#21627`, posted 19 Bucket-S `needs-repin` notes, promoted `#21651/#21656`, and audited 23 unlabelled PRs (`0` new peer Ready PRs).
 - **Heartbeat (2026-12-30T12:32:48Z):** Train 1A (`8/8` PRs: `#21701,#21658,#21692,#21696,#21709,#21688,#21725,#21727`) LANDED on `origin/main` (`2cbe887b9203`). Train 1B-Fast (`task-32720`, `6` PRs incl. `#21741` site-publish fix & `#21731` grant) running now. `S9` opening `#21695` 1-char fix + `Process_PrecommitContentLint` KG process; `S8` auditing `qou-tcvs` Lean package refactor; `S1` opened `#21744` (`9/9 PASS`).
 - **Heartbeat (2026-12-30T13:15:17Z):** `16/16` PRs landed across Train 1A + Train 1B (`origin/main @ bbc514eb858c`, incl. site-publish unblockers `#21741` & `#21756` closing `#21695`). Dispatched `site-publish.yml` run `52757413872` on `bbc514eb858c` for 5-volume HTML publish. Disk reclaimed `348MB -> 22+ GB` free. Train 2 (`task-32787`, `10` PRs) running now; `S8` staging `MathlibContrib` Batch 7 (`qou-tcvs`), `S9` building `Process_PrecommitContentLint` KG process.
+
+## 2026-12-31 — Verified Closed
+Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44Z–23:44Z` Dec 30, `16/16` Train 1A+1B PRs landed through `bbc514eb858c`) completed; live Swarm-1 handover continues in `qou-hd30` (`#18883#issuecomment-8258155423`).

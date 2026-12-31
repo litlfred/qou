@@ -2,7 +2,7 @@
 # qou-ub4p
 $schema: bean/1.0.0
 title: "Bundle omitted already-proved conjuncts in tetrahedral_sweedler_euler_package and bring_quotient_genus"
-status: in-progress
+status: completed
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -14,7 +14,7 @@ targets:
   - "prop:tetrahedral-drift-sweedler-mean-and-euler-operator"
   - "prop:bring-quotient-genus"
 created_at: 2026-12-30T00:46:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 ## Defect (surfaced during S2 Wave-3 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -39,3 +39,6 @@ Two `proved here` propositions point `lean.ref` at package/main theorems that om
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21717` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21717`](https://github.com/litlfred/qou/pull/21717)** (`Closes #21716`, branch `claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30` @ `b52facc7c1b64161051579e2e8c8e8f65139f8f6` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## 2026-12-31 — Verified Closed
+PR `#21717` (`f708c473cb`, merged 2026-12-30) bundled omitted already-proved conjuncts in `tetrahedral_sweedler_euler_package` and `bring_quotient_genus` and recorded cold 4-key reviews.

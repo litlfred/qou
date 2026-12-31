@@ -2,13 +2,13 @@
 # qou-m8zb
 $schema: bean/1.0.0
 title: 'GAP: deprecated aliases + call-site migration for the 10 cellContent / 3 axialDistance copies (cdup follow-up)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:50:56Z
-updated_at: 2026-12-30T03:05:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -86,3 +86,6 @@ Owner chose to mark the old names @[deprecated] and leave call sites unchanged; 
   1. `folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.lean` -> `folio/meqou-standard-model/mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`
   2. `folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-recipe-from-partition.lean` -> `folio/meqou-standard-model/mass-habiro-plancherel/y-lambda-recipe-from-partition.lean`
   3. `folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean` -> `folio/meqou-standard-model/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean`
+
+## 2026-12-31 — Verified Closed
+PR `#21690` (`076f62c6bb`, merged 2026-12-30) enacted owner card tap 2026-12-27 15:10Z ('Deprecate names only'), attaching `@[deprecated]` to all 17 duplicate `cellContent` and 3 `axialDistance` helpers.

@@ -1,11 +1,11 @@
 ---
 # qou-le2r
 title: Extend prop:lr-coefficient-hecke Lean proof to include q = 1 and the two vanishing clauses
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-30T01:02:07Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,6 @@ Cold 3-round-trip `proof-narrative-lean-equiv` review of `prop:lr-coefficient-he
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A3` Approved, Ready PR `#21723` Opened)
 - Owner approved Card `A3` (`2026-12-30 ~11:28Z`).
 - Opened Ready PR **[`#21723`](https://github.com/litlfred/qou/pull/21723)** (`Closes #21722`, branch `claude/le2r-hecke-lr-q1-and-vanishing-2026-12-30` @ `fc4b1a948eedc2059c75a57f1f40d8cce6e0d709` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`), extending `HeckeLittlewoodRichardson.lean` (`lr_coefficient_hecke_complete`) to cover $q = 1$, $0$-strand boundary cases, and both degree and size-mismatch vanishing clauses.
+
+## 2026-12-31 — Verified Closed
+PR `#21723` (`f19b3cc34a`, merged 2026-12-30) extended `prop:lr-coefficient-hecke` in Lean to include `q = 1` and both vanishing clauses with cold 4-key review.

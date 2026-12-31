@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-30T12:28:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -280,3 +280,5 @@ Measured cold on post-`#21664` `origin/main` (`1416b836a58`) across `5,208` live
   - `2` contended audit witnesses (`qou-v0t8`: `e0-calibration-audit`, `lean-axiom-field-and-mathlib-gap-audit`).
   - `10` long-running / specialized multi-hour physics sweeps (`4` `h2plus-*`, `mu-lambda-content-casimir`, `4he-binding-full-pipeline`, `4` heavy nuclear/molecular tables).
   - `14` true historical / hand-authored orphans (`canonical-mass-table-242ppb`, `meson-spectral-analysis`, `7` `chi-*-at-q40219d50-50dps`, etc. — tracked for archival/producer decision).
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

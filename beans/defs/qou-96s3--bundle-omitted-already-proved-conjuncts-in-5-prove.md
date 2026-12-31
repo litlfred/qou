@@ -2,7 +2,7 @@
 # qou-96s3
 $schema: bean/1.0.0
 title: "Bundle omitted already-proved conjuncts in 5 proved propositions (reeb-operations-per-planck, mirror-self-pairing, type-b-folding-half-twist, discrete-energy-circulation, full-twist-block-support)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-5vkl
@@ -17,7 +17,7 @@ targets:
   - "prop:discrete-energy-circulation"
   - "prop:full-twist-block-support"
 created_at: 2026-12-30T01:22:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 ## Defects & Evidence (surfaced during S6 Wave-3 cold `proof-narrative-lean-equiv` review, `origin/main @ 6e5cfaac6633`)
@@ -39,3 +39,6 @@ Five `proved here` propositions point `lean.ref` at a theorem covering only part
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21717` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21717`](https://github.com/litlfred/qou/pull/21717)** (`Closes #21716`, branch `claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30` @ `b52facc7c1b64161051579e2e8c8e8f65139f8f6` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## 2026-12-31 — Verified Closed
+PR `#21717` (`f708c473cb`, merged 2026-12-30) bundled omitted already-proved conjuncts across all 5 propositions and recorded cold 4-key reviews.

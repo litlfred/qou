@@ -2,11 +2,11 @@
 # qou-w3yy
 $schema: bean/1.0.0
 title: 'EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate'
-status: in-progress
+status: completed
 type: epic
 priority: high
 created_at: 2026-09-26T10:50:40Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -74,3 +74,6 @@ Re-measured `origin/cat/cat-harness/beans` (`+2,147` `.md` bean files since the 
 - **Held exclusions verified untouched:** `0` `status: open` beans exist under `qou-cj0x` / `qou-lg0x` (untouched); `< 2h` `qou-cr35` and active sibling beans (`qou-en18`, `qou-ho13`, `qou-sw29`, etc.) untouched. Keeping `qou-w3yy` `in-progress` only until `< 2h` lock expires on `qou-cr35` and `qou-en18` finishes.
 
 - **2026-12-30 Wave-3 follow-up (S2):** Added `# qou-cr35` line-2 header (with author/Coordinator permission) and filed 3 clean `qou-5vkl` cold-screen defect beans (`qou-mc2c`, `qou-ub3r`, `qou-ub4p`); `scripts/check-beans.sh` is now down to `4` lines (non-bean `beans/defs/README.md` only — **`0` real bean warnings across `8,617` bean files**), and `check-bean-parents.ts` remains at `1` locked `qou-en18` warning (`0` orphans).
+
+## 2026-12-31 — Verified Closed
+Zero open children (`0/5`), `check-bean-parents` at `0` violations, PR `#21688` (`026146a185`, merged 2026-12-30) skipped `beans/defs/README.md` in `check-beans.sh`, and this sweep normalized the remaining 8 `status: open` beans (`qou-d0g1..d0g8`), bringing `scripts/check-beans.sh` to `0` errors and `0` advisories.

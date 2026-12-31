@@ -2,7 +2,7 @@
 # qou-ub5w
 $schema: bean/1.0.0
 title: "Scope hqp: q != p to Item 2 of sum_over_orderings and bundle omitted clauses in muon-cone-bloch-mass and markov-loop-product-inverse-square"
-status: in-progress
+status: completed
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -15,7 +15,7 @@ targets:
   - "prop:muon-cone-bloch-mass"
   - "prop:markov-loop-product-inverse-square"
 created_at: 2026-12-30T01:07:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 ## Defects (surfaced during S2 Wave-4 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -44,3 +44,6 @@ updated_at: 2026-12-30T11:35:00Z
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21719` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21719`](https://github.com/litlfred/qou/pull/21719)** (`Closes #21718`, branch `claude/ub5w-ub6z-scope-and-bundle-lean-2026-12-30` @ `3eb6c171c6d86ad3636768c823278b744e817dcc` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## 2026-12-31 — Verified Closed
+PR `#21719` (`43064d971c`, merged 2026-12-30) scoped `hqp: q != p` to Item 2 of `sum_over_orderings` and bundled omitted clauses in `muon-cone-bloch-mass` and `markov-loop-product-inverse-square` with cold 4-key reviews.

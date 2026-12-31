@@ -1,11 +1,11 @@
 ---
 # qou-cj01
 title: 'Wave C1: Algebraic, Hecke, Discrete CPT, & Horizon-Pole Conjecture Discharges (18 blocks)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2026-12-27T11:03:33Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-cj90
 targets:
     - 'conj:lqg-entropy-qdim-partition-pole'
@@ -31,3 +31,5 @@ Status spelling only (2026-12-23): `open` is not a status that the bean tools kn
 
 ## 2026-12-27 11:03Z
 x
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

@@ -2,11 +2,11 @@
 # qou-2b8w
 $schema: bean/1.0.0
 title: Resolve MathlibExt/SL2ClebschGordan.lean vs Sl2ClebschGordan.lean git-index case collision (macOS APFS / Windows + prop:sym2-adjoint-traceless-spin-two)
-status: in-progress
+status: completed
 type: bug
 priority: high
 created_at: 2026-12-30T01:02:06Z
-updated_at: 2026-12-30T03:32:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -48,3 +48,6 @@ Two distinct Lean modules differing only in letter case are tracked simultaneous
   - Commit 1 (`a6be6438316e`): `R099` `MathlibExt/SL2ClebschGordan.lean -> MathlibExt/SL2GroupClebschGordan.lean` + updates to `SL2UnitaryIrreducible.lean`, `SU2Irreducibles/Defs.lean`, `SU2Group.lean`, `QOU.lean`, `base-ring-exceptions.json`, and `README.md`.
   - Commit 2 (`03aa01414286`): `R100` `MathlibExt/Sl2ClebschGordan.lean -> MathlibExt/Sl2LieClebschGordan.lean` + updates to `SL2BinaryForms.lean`, `UqSl2ClebschGordan.lean`, `SL2GroupClebschGordan.lean`, `QOU.lean`, and `README.md` (`0` `.ts`/`.md` content edits; `git status` on APFS has `0` dirty files).
   - Verified `13/13` `Sl2*`/`SL2*`/`UqSl2*` `MathlibExt` overlay compile under Lean `v4.35.0` (`0 sorry`), `lean-best-practices-lint.py --diff origin/main` (`critical=0, major=0`), `strangler-ratchet-diff.py --jobs 1 --base origin/main` (`16/16` clean, including `result-completeness` resolving `qou:SL2.unitary_sym2_adjoint`), `fsh-guts-deletion-guard.py`, and `KG-UPDATE: PASS`.
+
+## 2026-12-31 — Verified Closed
+PR `#21707` (`55c4062251`, merged 2026-12-30) resolved the `MathlibExt/SL2ClebschGordan.lean` vs `Sl2ClebschGordan.lean` git-index case collision per owner Option 1+2 (`SL2GroupClebschGordan.lean` + `Sl2LieClebschGordan.lean`).

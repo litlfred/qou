@@ -16,7 +16,7 @@ targets:
   - "def:skew-poisson"
   - "prop:aether-parameter-unique"
 created_at: 2026-12-30T02:05:00Z
-updated_at: 2026-12-30T02:28:30Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` resolver audit on `origin/main @ 6e5cfaac6633`; companion to `qou-f4ej`)
@@ -52,3 +52,6 @@ Cross-checking all `3,417` `lean.ref` declarations across `7,611` blocks in `fol
 - [ ] `scripts/result-completeness-ratchet.py` strips `.{...}` universe parameters before `d.split(".")`, resolving all 16 `.{u}` theorems cleanly.
 - [ ] All 5 `ref:` extraction sites (`scripts/check-wall-side.ts`, `scripts/check-base-ring.ts`, and `cat-harness-tools` `qa-utils.ts` / `qa-agent-entry.ts` / `qa-agent-write.ts`) preserve primed Lean names (`VacuumEpsilon'`, `IsStrictlyNoncommutative'`, `aether_parameter_unique'`), with a regression test.
 - [ ] `scripts/lean-ref-check.py` indexes `"fothleitner2003"` and `CONTRIB.modules(ROOT)`.
+
+## 2026-12-31 15:29Z — Status Update
+Repo half landed in PR `#21696` (`8b6f68b6e7`); upstream `cat-harness-tools` half is now open in `litlfred/cat-harness-tools#2780`.

@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-30T12:21:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -268,3 +268,6 @@ Key findings:
   - Archived **`137`** verified orphaned/superseded `.attestations.json` stores (`131` across `meqou-*` + `speculative-open-problems`, `6` under `quantum-observable-universe/{appendix-qvalues,q-geometric-langlands}`) byte-identically to `cat/cat-harness/fsh-guts @ d155f88d242` (`fsh-guts/deprecated/orphaned-attestations/`) via `scripts/retire-to-fsh-guts.sh` (`fsh-guts-deletion-guard.py --base origin/main`: `OK`).
   - Relocated **`1`** 4-key byte-matching moved store (`sdp-weak-duality-proof.attestations.json`: `appendix-mass-binding-algorithms -> appendix-finite-duality`) and updated `subject.id`/`subject.path`.
   - Combined with `#21709` (`3` stores), **`141 / 141` (`100%`)** of MEQOU + `speculative-open-problems` + legacy `quantum-observable-universe` blockless `.attestations.json` stores are retired or relocated (leaving only 1 companion-paper store `unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse.attestations.json`).
+
+## 2026-12-31 — Verified Progress (Batches 2–4 Complete; Upstream Batch 1 Open)
+Batches 2–4 (`44 -> 0` stale attestation fails repo-wide) landed through PRs `#21740` (`f8b8df9fd7`) and `#22143` (`604ccdadfd`, 2026-12-31). Kept open solely for upstream `litlfred/cat-harness-tools#2756` merge + repin.

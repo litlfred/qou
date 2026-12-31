@@ -2,7 +2,7 @@
 # qou-bf0z
 $schema: bean/1.0.0
 title: Formalise missing statement clauses in prop:habiro-pochhammer-bridge (weighted Habiro ratio) and prop:markov-trace-ratio-exact (writhe framing & LP dual rescaling)
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - stabilization
     - lean
 created_at: 2026-12-30T12:04:00Z
-updated_at: 2026-12-30T12:04:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -25,3 +25,5 @@ Caught during Wave-9 Batch-4 cold 3-round-trip `proof-narrative-lean-equiv` scre
 
 ## Acceptance Criteria
 - Formalise and bundle the missing mathematical clauses over `[CommRing R]` / `[IsStrictOrderedRing R]` (or narrow the prose on an owner card if intended as prose-only commentary), then record a cold 4-key `proof-narrative-lean-equiv` attestation.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)
