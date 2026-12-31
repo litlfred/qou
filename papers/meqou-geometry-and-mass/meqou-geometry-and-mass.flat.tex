@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/eb84c00fda27f447fd05507e8f8b8d5285719660}{\texttt{eb84c00fd}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/c0af6548a97ef17af70794a05af1edb465d9f8b5}{\texttt{c0af6548a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/eb84c00fda27f447fd05507e8f8b8d5285719660}{\texttt{eb84c00fd}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/c0af6548a97ef17af70794a05af1edb465d9f8b5}{\texttt{c0af6548a}})}
 \end{center}
 
 \vspace{0.8em}
@@ -735,7 +735,54 @@ The squared triangle coefficients and the q-Racah sum are built from quantum fac
 For the framing, $q^2 / q^{-2} = q^4$, and the same computation at $q^{-1}$ gives $q^{-4} = (q^4)^{-1}$. If $q > 1$ then $q^4 > 1 > q^{-4}$, so the two ratios differ.
 \end{proof}
 
-\phantomsection\label{rem:tetrahedron-mirror-invariance}\phantomsection\label{rem:tetrahedral-net-symmetry}\section{Facet splits and the $q$-barycentre}
+\phantomsection\label{rem:tetrahedron-mirror-invariance}\phantomsection\label{rem:tetrahedral-net-symmetry}\begin{theorem}[{Closed-walk homology, unitary axis-pair and planar rhombus bounds on $A_d^*$, and the Faà di Bruno small-$t$ analytic window}]
+  \label{thm:adstar-generic-homology-rhombus-and-small-t-window}
+  \blockannot[compiled]{thm:adstar-generic-homology-rhombus-and-small-t-window}{QOU.StandardModel.AdStarGenericAndSmallTWindowBridge.adstar_generic_homology_rhombus_and_small_t_window_package}{meqou-geometry-and-mass/q-geometry/adstar-generic-homology-rhombus-and-small-t-window.md}
+  \uses{meqou-foundations:def:aether-parameter}
+Let $R$ be a strictly linearly ordered \refterm{commutative-ring}{commutative ring} (hereafter the ordered base \refterm{ring} $R$; aether deformation parameter). Fix a simplicial lattice dimension $d \in \mathbb{N}$ satisfying $2 \le d$, directional step-count maps $n_+\allowbreak{}, n_-\allowbreak{} : \{0, \dots, d\} \to\allowbreak{} \mathbb{N}$, and a common integer net winding $k_{\mathrm{w}} \in \mathbb{Z}$ satisfying $n_+(a) - n_-(a) = k_{\mathrm{w}}$ in $\mathbb{Z}$ for every axis $a \in \{0, \dots, d\}$. Let $\nu : \{0, \dots, d\} \to R$ be an axis-norm map and let $T_{\mathrm{norm}}, \delta_f, c \in R$ be total hop bound, diagonal gap element, and inter-axis inner-product element satisfying $\nu(a) \le 1$ for every $a \in \{0, \dots, d\}$, $T_{\mathrm{norm}} \le\allowbreak{} \sum_{a=0}^d \nu(a)$, $d + 1 < \delta_f$ in $R$, and either $d \cdot c = -1$ or $d \cdot c = 1$ in $R$. Let $r, G, X_0, c_1, C_2, R_2, t, t_*, V, B, \alpha, c_{\mathrm{eff}} \in R$ be resolvent ratio, variance weight, bare ceiling, linear contraction slope, quadratic remainder coefficient, quadratic remainder term, deformation step parameter, window threshold, nonnegative variance shift, constant baseline, positive scale parameter, and effective quadratic coefficient satisfying $0 < r$, $0 < G$, $0 < C_2$, $0 < t$, $t < t_*$, $C_2 t_* = c_1$, $R_2 \le C_2 t^2$, $0 \le V$, $0 < \alpha$, and
+\[
+(B + \alpha X_0) - \Bigl(B + \alpha\bigl((X_0 - c_1 t + R_2) - V\bigr)\Bigr) = c_{\mathrm{eff}}\,\alpha^2.
+\]
+
+Then the following three families of combinatorial and ordered-ring laws hold:
+
+\begin{enumerate}
+  \item \emph{Closed-walk length decomposition, dimension-parity dichotomy, and double-winding threshold on $A_d^*$.}
+\begin{itemize}
+  \item Summing over the $d + 1$ simplex axes gives the exact closed-walk length decomposition in $\mathbb{N}$:
+\[
+\sum_{a=0}^d \bigl(n_+(a) + n_-(a)\bigr) = (d + 1)\,|k_{\mathrm{w}}| + 2 \sum_{a=0}^d \min\bigl(n_+(a), n_-(a)\bigr).
+\]
+  \item For all $m_{\mathrm{dim}}, k_{\mathrm{abs}}, P_{\mathrm{pair}} \in \mathbb{N}$ (odd dimension $2 m_{\mathrm{dim}} + 1$), there exists $l_{\mathrm{even}} \in \mathbb{N}$ such that $\bigl((2 m_{\mathrm{dim}} +\allowbreak{} 1) +\allowbreak{} 1\bigr) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} =\allowbreak{} 2 l_{\mathrm{even}}$.
+  \item For all $m_{\mathrm{dim}}, k_{\mathrm{abs}}, P_{\mathrm{pair}}, L_{\mathrm{walk}} \in \mathbb{N}$ (even dimension $2 m_{\mathrm{dim}}$) satisfying $(2 m_{\mathrm{dim}} +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} =\allowbreak{} L_{\mathrm{walk}}$ and $L_{\mathrm{walk}} \bmod 2 = 1$, one has $1 \le k_{\mathrm{abs}}$ and $2 m_{\mathrm{dim}} +\allowbreak{} 1 \le\allowbreak{} L_{\mathrm{walk}}$.
+  \item For all $d_3, k_{\mathrm{abs}}, P_{\mathrm{pair}} \in \mathbb{N}$ with $3 \le d_3$, one has $(d_3 +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} \ne 1$ and $(d_3 +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} \ne 3$.
+  \item For all $L_1, L_2 \in \mathbb{N}$ with $4 \le L_1$ and $4 \le L_2$, one has $8 \le L_1 + L_2$, whereas at $d = 2$ one has $(2 + 1)\cdot 1 + 2\cdot 0 = 3$ and $3 + 3 = 6$.
+\end{itemize}
+  \item \emph{Uniform axis-pair hop bound and cleared planar four-step rhombus law.} In $R$, casting $d$ and $d + 1$ into $R$, one has $T_{\mathrm{norm}} \le d + 1$, $0 < \delta_f - (d + 1)$, and $T_{\mathrm{norm}} < \delta_f$, together with the cleared planar rhombus identity and strict negativity
+\[
+d^2(4 c^2 - 4) = 4 - 4 d^2 \quad\text{and}\quad d^2(4 c^2 - 4) < 0.
+\]
+  \item \emph{Faà di Bruno resolvent polynomials and certified small-$t$ dressed ceiling.} Define the Faà di Bruno resolvent \refterm{polynomial}{polynomials} in $R$ by $P_2(r) := r + r^2$, $P_4(r) :=\allowbreak{} r +\allowbreak{} 7 r^2 +\allowbreak{} 12 r^3 +\allowbreak{} 6 r^4$, $P_6(r) :=\allowbreak{} r +\allowbreak{} 31 r^2 +\allowbreak{} 180 r^3 +\allowbreak{} 390 r^4 +\allowbreak{} 360 r^5 +\allowbreak{} 120 r^6$, and the cleared second-derivative bound $C_{2,\mathrm{cl}}(r, G) :=\allowbreak{} G^2\bigl(P_6(r) +\allowbreak{} 3 P_4(r) P_2(r) +\allowbreak{} 2 P_2(r)^3\bigr)$. Then $0 < P_2(r)$, $0 < P_4(r)$, $0 < P_6(r)$, and $0 < C_{2,\mathrm{cl}}(r, G)$; moreover, the dressed ceiling elements $X_\nu := X_0 - c_1 t + R_2$ and $P := X_\nu - V$ satisfy
+\[
+X_\nu < X_0, \qquad P < X_0, \qquad B + \alpha P < B + \alpha X_0, \qquad 0 < c_{\mathrm{eff}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:adstar-generic-homology-rhombus-and-small-t-window}
+  \blockannot[drafted]{prf:adstar-generic-homology-rhombus-and-small-t-window}{}{meqou-geometry-and-mass/q-geometry/adstar-generic-homology-rhombus-and-small-t-window-proof.md}
+  \uses{thm:adstar-generic-homology-rhombus-and-small-t-window}
+The three families reduce simplicial walk combinatorics and resolvent bounds to axis-wise parity counting and linear-quadratic inequalities over a strictly linearly ordered \refterm{commutative-ring}{commutative ring}: decomposing each directional hop multiplicity into net winding plus balanced opposite pairs fixes the parity and minimum cycle thresholds, summing the $d + 1$ axis norms and factoring $(d - 2)(d + 2) = d^2 - 4 \ge 0$ establish the spectral gap and negative rhombus weight, and multiplying the linear margin $c_1 - C_2 t > 0$ by $t > 0$ dominates the quadratic remainder on $(0, t_*)$.
+
+For Item 1, on each axis $a \in \{0, \dots, d\}$, the integer relation $n_+(a) - n_-(a) = k_{\mathrm{w}}$ implies $n_+\allowbreak{}(a) +\allowbreak{} n_-\allowbreak{}(a) =\allowbreak{} \vert k_{\mathrm{w}}\vert  +\allowbreak{} 2 \min\bigl(n_+\allowbreak{}(a), n_-\allowbreak{}(a)\bigr)$ by case analysis on the sign of $k_{\mathrm{w}}$; summing over the $d + 1$ axes yields $(d +\allowbreak{} 1)\vert k_{\mathrm{w}}\vert  +\allowbreak{} 2 \sum_{a=0}^d \min\bigl(n_+\allowbreak{}(a), n_-\allowbreak{}(a)\bigr)$. When the dimension is odd ($2 m_{\mathrm{dim}} + 1$), setting $l_{\mathrm{even}} :=\allowbreak{} (m_{\mathrm{dim}} +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} P_{\mathrm{pair}} \in \mathbb{N}$ gives $\bigl((2 m_{\mathrm{dim}} +\allowbreak{} 1) +\allowbreak{} 1\bigr) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} =\allowbreak{} 2 l_{\mathrm{even}}$. When the dimension is even ($2 m_{\mathrm{dim}}$) and $L_{\mathrm{walk}} =\allowbreak{} (2 m_{\mathrm{dim}} +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}}$ satisfies $L_{\mathrm{walk}} \bmod 2 = 1$, having $k_{\mathrm{abs}} = 0$ would make $L_{\mathrm{walk}} =\allowbreak{} 2 P_{\mathrm{pair}}$ even, so $1 \le k_{\mathrm{abs}}$ and therefore $2 m_{\mathrm{dim}} +\allowbreak{} 1 \le\allowbreak{} (2 m_{\mathrm{dim}} +\allowbreak{} 1) k_{\mathrm{abs}} \le\allowbreak{} L_{\mathrm{walk}}$. For $3 \le d_3$, if $k_{\mathrm{abs}} = 0$ then $(d_3 +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} =\allowbreak{} 2 P_{\mathrm{pair}}$ is even and cannot equal $1$ or $3$, whereas if $k_{\mathrm{abs}} \ge 1$ then $(d_3 +\allowbreak{} 1) k_{\mathrm{abs}} +\allowbreak{} 2 P_{\mathrm{pair}} \ge\allowbreak{} d_3 +\allowbreak{} 1 \ge\allowbreak{} 4$, again ruling out $1$ and $3$. Adding $4 \le L_1$ and $4 \le L_2$ gives $8 \le L_1 + L_2$, while direct arithmetic gives $(2 + 1)\cdot 1 + 2\cdot 0 = 3$ and $3 + 3 = 6$.
+
+For Item 2, summing $\nu(a) \le 1$ across the $d + 1$ elements of $\{0, \dots, d\}$ gives $\sum_{a=0}^d \nu(a) \le d + 1$ in $R$, so transitivity with $T_{\mathrm{norm}} \le\allowbreak{} \sum_{a=0}^d \nu(a)$ yields $T_{\mathrm{norm}} \le d + 1$; combining with $d + 1 < \delta_f$ gives $0 < \delta_f - (d + 1)$ and $T_{\mathrm{norm}} < \delta_f$. Under either $d \cdot c = -1$ or $d \cdot c = 1$, one has $(d \cdot c)^2 = 1$ in $R$, so $d^2(4 c^2 -\allowbreak{} 4) =\allowbreak{} 4(d \cdot c)^2 -\allowbreak{} 4 d^2 =\allowbreak{} 4 -\allowbreak{} 4 d^2$. Because $2 \le d$ implies $0 \le d - 2$ and $0 \le d + 2$ in the ordered \refterm{ring} $R$, nonnegativity of the product $(d - 2)(d + 2) = d^2 - 4 \ge 0$ gives $4 \le d^2$, and multiplying by $-4$ gives $4 - 4 d^2 \le 4 - 16 = -12 < 0$.
+
+For Item 3, since $0 < r$ and $0 < G$ in $R$, repeated multiplication gives $0 < r^k$ for $k \in \{2, 3, 4, 5, 6\}$ and $0 < G^2$. Because every coefficient of $P_2, P_4, P_6$ is a positive integer, it follows that $0 < P_2(r)$, $0 < P_4(r)$, $0 < P_6(r)$, hence $0 < P_4(r) P_2(r)$ and $0 < P_2(r)^3$, and multiplying by $G^2 > 0$ gives $0 < C_{2,\mathrm{cl}}(r, G)$. Next, multiplying $t < t_*$ on the left by $C_2 > 0$ and substituting $C_2 t_* = c_1$ gives $C_2 t < c_1$, so $c_1 - C_2 t > 0$; multiplying by $t > 0$ gives $c_1 t -\allowbreak{} C_2 t^2 =\allowbreak{} t(c_1 -\allowbreak{} C_2 t) >\allowbreak{} 0$. Combining this strict margin with $R_2 \le C_2 t^2$ gives $X_\nu =\allowbreak{} X_0 -\allowbreak{} c_1 t +\allowbreak{} R_2 \le\allowbreak{} X_0 -\allowbreak{} (c_1 t -\allowbreak{} C_2 t^2) <\allowbreak{} X_0$. Subtracting $V \ge 0$ preserves the strict bound $P = X_\nu - V \le X_\nu < X_0$. Multiplying $P < X_0$ by $\alpha > 0$ and adding $B$ yields $B + \alpha P < B + \alpha X_0$, so $0 <\allowbreak{} (B +\allowbreak{} \alpha X_0) -\allowbreak{} (B +\allowbreak{} \alpha P) =\allowbreak{} c_{\mathrm{eff}}\,\alpha^2$; since $\alpha^2 \ge 0$ and $\alpha > 0$, cancelling the positive factor $\alpha^2$ in the strictly ordered ring yields $0 < c_{\mathrm{eff}}$.
+\end{proof}
+
+\section{Facet splits and the $q$-barycentre}
 \label{sec:q-geometry-facet-splits}
 \sectionannot{sec:q-geometry-facet-splits}
 \begin{proposition}[{Stellar refinement of a facet with cotangent weights: area additivity, energy proportional to area, and the doubled Kennelly star}]
@@ -854,7 +901,7 @@ together with $U_0(1/3) = 1 > 0$, $U_1(1/3) = 2/3 > 0$, $U_2(1/3) = -5/9 < 0$, $
 \[
 M_{\mathrm{magic}}(K) = M_{\mathrm{HO}}(K - 1) + 2(K + 1), \qquad M_{\mathrm{magic}}(K) + K(K + 1) = M_{\mathrm{HO}}(K), \qquad 3\,M_{\mathrm{magic}}(K) = (K + 1)(K^2 + 2K + 6),
 \]
-reproducing $[2, 8, 20, 28, 50, 82, 126]$ on $K = 0, \dots, 6$ with heavy belt carriers $(T_{2,9}, T_{3,4})$ at $82$ and $(T_{2,9}, T_{3,5})$ at $126$ \cite{mayer1949,haxel-jensen-suess1949}.
+reproducing $[2, 8, 20, 28, 50, 82, 126]$ \cite{mayer1949,haxel-jensen-suess1949} on $K = 0, \dots, 6$, with heavy belt carriers $(T_{2,9}, T_{3,4})$ at $82$ and $(T_{2,9}, T_{3,5})$ at $126$.
 \end{itemize}
 \end{enumerate}
 \end{proposition}
@@ -1664,7 +1711,61 @@ Each item is one short computation. The items are data that the definition and t
 \emph{Item 5.} Under the stated reading, the obstruction at level $n > 0$ vanishes exactly when $n \mid \chi = -6$, that is, when $n \mid 6$, and the positive divisors of $6$ are $1, 2, 3, 6$.
 \end{proof}
 
-\phantomsection\label{rem:brings-is-qou-passage}\section{Symmetries, torus knots and the $\{5,4\}$ tiling of Bring's surface}
+\phantomsection\label{rem:brings-is-qou-passage}\begin{theorem}[{Generic $(r_V, r_W)$ Hilbert--Poincaré Koszul inversion, uniqueness of Bring's genus-$4$ complete-intersection curve, and loop-Koszul Jacobi prefix cancellation}]
+  \label{thm:generic-aether-hilbert-bring-genus-and-loop-koszul}
+  \blockannot[compiled]{thm:generic-aether-hilbert-bring-genus-and-loop-koszul}{QOU.Core.GenericAetherHilbertSeriesAndBringThetaFactorizationBridge.generic_aether_hilbert_bring_genus_and_loop_koszul_package}{meqou-geometry-and-mass/q-geometry/generic-aether-hilbert-bring-genus-and-loop-koszul.md}
+  \uses{meqou-foundations:def:brings-surface, meqou-foundations:def:aether-parameter}
+Let $R$ be a \refterm{commutative-ring}{commutative ring} (hereafter the base \refterm{ring} $R$). Fix sector strand ranks $r_V, r_W \in \mathbb{N}$, geometric-prefix cutoff $M \in \mathbb{N}$, degree cutoff $K \in \mathbb{N}$ satisfying $3 \le K$, equation count $m \in \mathbb{N}$, and product length $N \in \mathbb{N}$. Let $q, \bar{q} \in R$ be strand deformation weights (aether deformation parameter), $t, t_{\mathrm{inv}} \in R$ be grading elements satisfying $t\,t_{\mathrm{inv}} = 1$, $p, x \in R$ be Gaussian base and expansion elements, $u \in R$ be a loop-step variable, $z, z_{\mathrm{inv}} \in R$ be loop-twist elements satisfying $z\,z_{\mathrm{inv}} = 1$, $k_{\mathrm{step}}, m_{\mathrm{step}} \in R$ be finite-difference arguments, and $\Theta_{A_4}, \Theta_{A_4^*}, e_A, e_B \in R$ be level-$5$ lattice-theta and cusp elements satisfying $\Theta_{A_4} = e_A + 25 e_B$ and $\Theta_{A_4^*} = e_A + 5 e_B$. Then the following four algebraic identities hold \cite{bring1786,edge1978,polishchuk-positselski2005}:
+
+\begin{enumerate}
+  \item \emph{Universal $(r_V, r_W)$ Koszul Hilbert inversion and $(q, \bar{q})$-character specialization.} For any $n \in \mathbb{N}$ and $w \in R$, define the exterior Hilbert \refterm{polynomial} $H_\Lambda(n; w) := (1 + w)^n \in R$, the degree-$M$ symmetric geometric prefix $S_M(n; w) :=\allowbreak{} \bigl(\sum_{j=0}^M w^j\bigr)^n \in R$, and the weighted strand character $\chi_{r_V, r_W}(q, \bar{q}; w) :=\allowbreak{} (1 +\allowbreak{} q w)^{r_V}(1 +\allowbreak{} \bar{q} w)^{r_W} \in R$. Then
+\[
+H_\Lambda(r_V + r_W; -t)\,S_M(r_V + r_W; t) = (1 - t^{M+1})^{r_V + r_W}, \qquad H_\Lambda(r_V + r_W; t)\,S_M(r_V + r_W; -t) = \bigl(1 - (-t)^{M+1}\bigr)^{r_V + r_W},
+\]
+together with the sector factorizations $H_\Lambda(r_V +\allowbreak{} r_W; t) =\allowbreak{} H_\Lambda(r_V; t)\,H_\Lambda(r_W; t)$ and $S_M(r_V +\allowbreak{} r_W; t) =\allowbreak{} S_M(r_V; t)\,S_M(r_W; t)$, the undeformed specialization $\chi_{r_V, r_W}(1, 1; t) =\allowbreak{} H_\Lambda(r_V +\allowbreak{} r_W; t)$, and the evaluation $\chi_{r_V, r_W}(q, \bar{q}; -\allowbreak{}1) =\allowbreak{} (1 -\allowbreak{} q)^{r_V}(1 -\allowbreak{} \bar{q})^{r_W}$.
+  \item \emph{Three-strand Poincaré factorization, all-degree Bring coefficient lock, and genus-$4$ complete-intersection uniqueness.} For any $w \in R$, define the three-strand Poincaré polynomial $H_{H_3}(w) :=\allowbreak{} (1 +\allowbreak{} w)(1 +\allowbreak{} w +\allowbreak{} w^2) \in R$ and, for $n \in \mathbb{N}$, the $n$-factor symmetric Poincaré polynomial $H_{S_n}(w) :=\allowbreak{} \prod_{j=0}^{n-1}\bigl(\sum_{i=0}^j w^i\bigr) \in R$. Define $b : \mathbb{N} \to \mathbb{N}$ by $b_0 := 1$, $b_1 := 4$, and $b_k := 6k - 3$ for every integer $k \ge 2$, matching the graded section dimensions of \refterm{meqou-foundations:brings-surface}{Bring's surface} (Bring's surface), and define the cleared complete-intersection curve genus invariant $G_{\mathrm{CI}}(n) :=\allowbreak{} 4 +\allowbreak{} n!\bigl(n(n -\allowbreak{} 1) -\allowbreak{} 4\bigr) \in \mathbb{Z}$ for $n \in \mathbb{N}$. Then:
+\begin{itemize}
+  \item $H_{H_3}(t) = 1 + 2t + 2t^2 + t^3$, $(1 -\allowbreak{} t)^3 H_{H_3}(t) =\allowbreak{} (1 -\allowbreak{} t)(1 -\allowbreak{} t^2)(1 -\allowbreak{} t^3)$, $H_{S_3}(t) = H_{H_3}(t)$, $t^3 H_{H_3}(t_{\mathrm{inv}}) =\allowbreak{} H_{H_3}(t)$, and $H_{H_3}(1_R) = 6$;
+  \item casting the natural numbers $b_k$, $6K + 3$, and $6K - 3$ into $R$,
+\[
+(1 - t)^2 \sum_{k=0}^K b_k t^k = H_{H_3}(t) - (6K + 3) t^{K+1} + (6K - 3) t^{K+2};
+\]
+  \item $(1 -\allowbreak{} t)^m H_{S_m}(t) =\allowbreak{} \prod_{j=0}^{m-1}(1 -\allowbreak{} t^{j+1})$ and $H_{S_m}(1_R) = m!$ in $R$;
+  \item in $\mathbb{Z}$, one has $G_{\mathrm{CI}}(1) = 0$, $G_{\mathrm{CI}}(2) = 0$, $G_{\mathrm{CI}}(3) = 16$, $G_{\mathrm{CI}}(4) = 196$, and $G_{\mathrm{CI}}(5) = 1924$; for every $n \in \mathbb{N}$ with $4 \le n$ one has $196 \le G_{\mathrm{CI}}(n)$, and for every $n \in \mathbb{N}$ with $1 \le n$ one has both $G_{\mathrm{CI}}(n) = 16 \iff n = 3$ and $0 < G_{\mathrm{CI}}(n) \iff 3 \le n$.
+\end{itemize}
+  \item \emph{Gaussian $p$-binomial expansion, loop super-Koszul Jacobi prefix cancellation, and rational-versus-quadratic difference boundary.} Define the Gaussian polynomial $\binom{n}{k}_p \in R$ recursively for $n, k \in \mathbb{N}$ by $\binom{n}{0}_p := 1$, $\binom{0}{k+1}_p := 0$, and $\binom{n+1}{k+1}_p :=\allowbreak{} \binom{n}{k+1}_p +\allowbreak{} p^{n-k}\binom{n}{k}_p$ (with truncated natural subtraction $n - k = 0$ when $n \le k$, where $\binom{n}{k}_p = 0$ for $n < k$), write $\tau(k) :=\allowbreak{} \lfloor k(k -\allowbreak{} 1)/2 \rfloor \in \mathbb{N}$ for natural-number division by $2$ (so $\tau(0) = \tau(1) = 0$ and $\tau(k) = k(k - 1)/2$), and define for $L \in \mathbb{N}$ the loop super-Koszul prefix
+\[
+\mathcal{L}_L(u, z, z_{\mathrm{inv}}) := \prod_{n=0}^{L-1} \bigl(1 - u^{2(n+1)}\bigr)\bigl(1 + z u^{2n+1}\bigr)\bigl(1 + z_{\mathrm{inv}} u^{2n+1}\bigr) \in R.
+\]
+Then:
+\begin{itemize}
+  \item $\prod_{j=0}^{N-1}(1 +\allowbreak{} x p^j) =\allowbreak{} \sum_{k=0}^N p^{\tau(k)} \binom{N}{k}_p x^k$;
+  \item $\mathcal{L}_1(u, z, z_{\mathrm{inv}}) =\allowbreak{} 1 +\allowbreak{} u(z +\allowbreak{} z_{\mathrm{inv}}) -\allowbreak{} u^3(z +\allowbreak{} z_{\mathrm{inv}} +\allowbreak{} u)$, there exists $R_2 \in R$ such that $\mathcal{L}_2(u, z, z_{\mathrm{inv}}) =\allowbreak{} 1 +\allowbreak{} u(z +\allowbreak{} z_{\mathrm{inv}}) +\allowbreak{} u^4(z^2 +\allowbreak{} z_{\mathrm{inv}}^2) +\allowbreak{} u^5 R_2$, and there exists $R_3 \in R$ such that $\mathcal{L}_3(u, z, z_{\mathrm{inv}}) =\allowbreak{} 1 +\allowbreak{} u(z +\allowbreak{} z_{\mathrm{inv}}) +\allowbreak{} u^4(z^2 +\allowbreak{} z_{\mathrm{inv}}^2) +\allowbreak{} u^7 R_3$;
+  \item in $R$, $\bigl(6(k_{\mathrm{step}} +\allowbreak{} 1) -\allowbreak{} 3\bigr) -\allowbreak{} (6 k_{\mathrm{step}} -\allowbreak{} 3) =\allowbreak{} 6$, $\bigl(6(k_{\mathrm{step}} +\allowbreak{} 2) -\allowbreak{} 3\bigr) -\allowbreak{} 2\bigl(6(k_{\mathrm{step}} +\allowbreak{} 1) -\allowbreak{} 3\bigr) +\allowbreak{} (6 k_{\mathrm{step}} -\allowbreak{} 3) =\allowbreak{} 0$, $(m_{\mathrm{step}} +\allowbreak{} 1)^2 -\allowbreak{} m_{\mathrm{step}}^2 =\allowbreak{} 2 m_{\mathrm{step}} +\allowbreak{} 1$, and $(m_{\mathrm{step}} +\allowbreak{} 2)^2 -\allowbreak{} 2(m_{\mathrm{step}} +\allowbreak{} 1)^2 +\allowbreak{} m_{\mathrm{step}}^2 =\allowbreak{} 2$.
+\end{itemize}
+  \item \emph{Level-$5$ $A_4 / A_4^*$ cusp elimination and Eisenstein cubic discriminant.} In $R$,
+\[
+\Theta_{A_4} - \Theta_{A_4^*} = 20 e_B, \qquad 5 \Theta_{A_4^*} - \Theta_{A_4} = 4 e_A, \qquad (-4)\cdot 5^3 - 27\cdot (-10)^2 = -2\cdot 40^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:generic-aether-hilbert-bring-genus-and-loop-koszul}
+  \blockannot[drafted]{prf:generic-aether-hilbert-bring-genus-and-loop-koszul}{}{meqou-geometry-and-mass/q-geometry/generic-aether-hilbert-bring-genus-and-loop-koszul-proof.md}
+  \uses{thm:generic-aether-hilbert-bring-genus-and-loop-koszul}
+The four parts combine rank-$1$ telescoping sums, complete-intersection generating-series induction, Gaussian recurrence with unit-pair cross-term elimination, and linear cusp elimination over a \refterm{commutative-ring}{commutative ring}: raising $(1 -\allowbreak{} w)\sum_{j=0}^M w^j =\allowbreak{} 1 -\allowbreak{} w^{M+1}$ to the $(r_V + r_W)$-th power yields the Koszul Hilbert inversions, multiplying symmetric Poincaré products by $(1 - t)^m$ locks the complete-intersection numerators and isolates $n = 3$ via factorial growth of $G_{\mathrm{CI}}(n)$, substituting $z\,z_{\mathrm{inv}} = 1$ cancels all non-square powers below $u^{2L+1}$ in the loop super-Koszul prefix, and linear elimination separates the two level-$5$ cusp components.
+
+For Item 1, by induction on $M \in \mathbb{N}$, the rank-$1$ geometric sum satisfies $(1 -\allowbreak{} w)\sum_{j=0}^M w^j =\allowbreak{} 1 -\allowbreak{} w^{M+1}$ for every $w \in R$: at $M = 0$ both sides equal $1 - w$, and multiplying the $(M + 1)$-st term $w^{M+1}$ by $1 - w$ telescopes $(1 -\allowbreak{} w^{M+1}) +\allowbreak{} (w^{M+1} -\allowbreak{} w^{M+2}) =\allowbreak{} 1 -\allowbreak{} w^{M+2}$. Raising this identity to the $(r_V + r_W)$-th power at $w = t$ (using $1 + (-t) = 1 - t$) and at $w = -t$ (using $1 + t = 1 - (-t)$) gives both Koszul Hilbert inversions. The sector factorizations follow from the exponent law $a^{r_V + r_W} = a^{r_V} a^{r_W}$, setting $q = \bar{q} = 1$ collapses $(1 +\allowbreak{} t)^{r_V}(1 +\allowbreak{} t)^{r_W} =\allowbreak{} (1 +\allowbreak{} t)^{r_V + r_W}$, and setting $w = -1$ gives $(1 - q)^{r_V}(1 - \bar{q})^{r_W}$.
+
+For Item 2, expanding $(1 +\allowbreak{} t)(1 +\allowbreak{} t +\allowbreak{} t^2) =\allowbreak{} 1 +\allowbreak{} 2t +\allowbreak{} 2t^2 +\allowbreak{} t^3$ and multiplying by $(1 - t)^3$ gives $(1 -\allowbreak{} t)\bigl((1 -\allowbreak{} t)(1 +\allowbreak{} t)\bigr)\bigl((1 -\allowbreak{} t)(1 +\allowbreak{} t +\allowbreak{} t^2)\bigr) =\allowbreak{} (1 -\allowbreak{} t)(1 -\allowbreak{} t^2)(1 -\allowbreak{} t^3)$, while unrolling the three-factor product $H_{S_3}(t) =\allowbreak{} 1 \cdot (1 +\allowbreak{} t)(1 +\allowbreak{} t +\allowbreak{} t^2)$ matches $H_{H_3}(t)$ and evaluating at $t = 1_R$ gives $2 \cdot 3 = 6$. Under $t\,t_{\mathrm{inv}} = 1$, one has $t^2 t_{\mathrm{inv}}^2 = 1$ and $t^3 t_{\mathrm{inv}}^3 = 1$, so $t^3 H_{H_3}(t_{\mathrm{inv}}) =\allowbreak{} t^3 +\allowbreak{} 2 t^2(t\,t_{\mathrm{inv}}) +\allowbreak{} 2 t(t^2 t_{\mathrm{inv}}^2) +\allowbreak{} t^3 t_{\mathrm{inv}}^3 =\allowbreak{} t^3 +\allowbreak{} 2t^2 +\allowbreak{} 2t +\allowbreak{} 1 =\allowbreak{} H_{H_3}(t)$. For the degree-$K$ Bring sum ($K \ge 3$), writing $K = 3 + r$ and inducting on $r \in \mathbb{N}$ checks the base case $K = 3$ directly from $(1 -\allowbreak{} t)^2(1 +\allowbreak{} 4t +\allowbreak{} 9t^2 +\allowbreak{} 15t^3) =\allowbreak{} (1 +\allowbreak{} 2t +\allowbreak{} 2t^2 +\allowbreak{} t^3) -\allowbreak{} 21 t^4 +\allowbreak{} 15 t^5$, and at the inductive step adds $(1 - t)^2 (6(3 + r) + 3) t^{4 + r}$ to shift the two tail coefficients from $-(6(3 + r) + 3)$ and $+(6(3 + r) - 3)$ to $-(6(4 + r) + 3)$ and $+(6(4 + r) - 3)$. By induction on $m \in \mathbb{N}$, multiplying the inductive hypothesis $(1 -\allowbreak{} t)^m H_{S_m}(t) =\allowbreak{} \prod_{j=0}^{m-1}(1 -\allowbreak{} t^{j+1})$ by $(1 -\allowbreak{} t)\sum_{i=0}^m t^i =\allowbreak{} 1 -\allowbreak{} t^{m+1}$ gives the general complete-intersection product, while setting $t = 1_R$ multiplies $\sum_{i=0}^m 1 = m + 1$ onto $m!$ to yield $(m + 1)!$. Direct evaluation of $G_{\mathrm{CI}}(n) =\allowbreak{} 4 +\allowbreak{} n!(n(n -\allowbreak{} 1) -\allowbreak{} 4) \in \mathbb{Z}$ gives $0, 0, 16, 196, 1924$ at $n = 1, 2, 3, 4, 5$; for $n \ge 4$, monotonicity gives $n! \ge 4! = 24$ and $n(n - 1) - 4 \ge 8$, whence $G_{\mathrm{CI}}(n) \ge\allowbreak{} 4 +\allowbreak{} 24 \cdot 8 =\allowbreak{} 196 >\allowbreak{} 16 >\allowbreak{} 0$, forcing $G_{\mathrm{CI}}(n) = 16 \iff n = 3$ and $0 < G_{\mathrm{CI}}(n) \iff 3 \le n$ across all $n \ge 1$.
+
+For Item 3, inducting on $N \in \mathbb{N}$, the base $N = 0$ gives $1 = 1$. Multiplying the inductive expansion of $\prod_{j=0}^{N-1}(1 + x p^j)$ by $(1 + x p^N)$ shifts the second sum via $\tau(k) + N = \tau(k + 1) + (N - k)$ for $0 \le k \le N$, and combining like powers $x^{k+1}$ uses the defining recurrence $\binom{N}{k+1}_p +\allowbreak{} p^{N-k}\binom{N}{k}_p =\allowbreak{} \binom{N+1}{k+1}_p$ together with the boundary values $\binom{N+1}{0}_p = 1$ and $\binom{N+1}{N+1}_p = 1$ (since $\binom{n}{k}_p = 0$ whenever $n < k$). For the loop super-Koszul prefixes under $z\,z_{\mathrm{inv}} = 1$, at $L = 1$ expanding $(1 -\allowbreak{} u^2)(1 +\allowbreak{} z u)(1 +\allowbreak{} z_{\mathrm{inv}} u)$ replaces $(z\,z_{\mathrm{inv}}) u^2 -\allowbreak{} (z\,z_{\mathrm{inv}}) u^4$ by $u^2 - u^4$, cancelling $-u^2$ against $+u^2$ to leave $1 +\allowbreak{} u(z +\allowbreak{} z_{\mathrm{inv}}) -\allowbreak{} u^3(z +\allowbreak{} z_{\mathrm{inv}} +\allowbreak{} u)$. Multiplying $\mathcal{L}_1$ by the $n = 1$ factor $(1 -\allowbreak{} u^4)(1 +\allowbreak{} z u^3)(1 +\allowbreak{} z_{\mathrm{inv}} u^3) =\allowbreak{} 1 +\allowbreak{} (z +\allowbreak{} z_{\mathrm{inv}}) u^3 -\allowbreak{} u^4 +\allowbreak{} u^6 -\allowbreak{} (z +\allowbreak{} z_{\mathrm{inv}}) u^7 -\allowbreak{} u^{10}$ and substituting $z\,z_{\mathrm{inv}} = 1$ cancels the $u^2$ and $u^3$ cross-terms identically and converts the $u^4$ coefficient into $(z +\allowbreak{} z_{\mathrm{inv}})^2 -\allowbreak{} 2 =\allowbreak{} z^2 +\allowbreak{} z_{\mathrm{inv}}^2$, factoring the degree-$\ge 5$ tail as $u^5 R_2$. Multiplying $\mathcal{L}_2$ in turn by $(1 -\allowbreak{} u^6)(1 +\allowbreak{} z u^5)(1 +\allowbreak{} z_{\mathrm{inv}} u^5)$ cancels both the $u^5(z + z_{\mathrm{inv}})$ term and the $u^6(1 + z^2 + z_{\mathrm{inv}}^2)$ term using $(z +\allowbreak{} z_{\mathrm{inv}})^2 -\allowbreak{} 2(z\,z_{\mathrm{inv}}) =\allowbreak{} z^2 +\allowbreak{} z_{\mathrm{inv}}^2$, factoring the degree-$\ge 7$ tail as $u^7 R_3$. The four \refterm{polynomial} finite-difference identities in $k_{\mathrm{step}}, m_{\mathrm{step}} \in R$ hold by expansion in the base \refterm{ring} $R$.
+
+For Item 4, subtracting $\Theta_{A_4^*} = e_A + 5 e_B$ from $\Theta_{A_4} = e_A + 25 e_B$ gives $\Theta_{A_4} -\allowbreak{} \Theta_{A_4^*} =\allowbreak{} 20 e_B$, forming $5 \Theta_{A_4^*} -\allowbreak{} \Theta_{A_4} =\allowbreak{} 5(e_A +\allowbreak{} 5 e_B) -\allowbreak{} (e_A +\allowbreak{} 25 e_B)$ gives $4 e_A$, and integer arithmetic in $R$ gives $(-4)\cdot 125 -\allowbreak{} 27\cdot 100 =\allowbreak{} -3200 =\allowbreak{} -2\cdot 1600 =\allowbreak{} -2\cdot 40^2$.
+\end{proof}
+
+\section{Symmetries, torus knots and the $\{5,4\}$ tiling of Bring's surface}
 \label{sec:q-geometry-bring-tiling}
 \sectionannot{sec:q-geometry-bring-tiling}
 \phantomsection\label{rem:braid-group-action}\begin{proposition}[{$S_5$-equivariant torus-knot embeddings: the $\mathbb{Z}_s$ and monodromy tests}]
@@ -23345,6 +23446,12 @@ Irene Bredberg, Cynthia Keeler, Vyacheslav Lysov, and Andrew Strominger.
 \newblock {From Navier-Stokes To Einstein}.
 \newblock {\em Journal of High Energy Physics}, 2012(7):146, 2012.
 
+\bibitem{bring1786}
+Erland~Samuel Bring.
+\newblock {Meletemata quaedam mathematica circa transformationem aequationum
+  algebraicarum}.
+\newblock {\em Promotionschrift, Lund}, 1786.
+
 \bibitem{broughton1991}
 S.~Allen Broughton.
 \newblock {Classifying finite group actions on surfaces of low genus}.
@@ -24223,6 +24330,12 @@ Jennifer Paulhus and Aaron Wootton.
 Piotr Podleś.
 \newblock {Quantum spheres}.
 \newblock {\em Letters in Mathematical Physics}, 14(3):193--202, 1987.
+
+\bibitem{polishchuk-positselski2005}
+Alexander Polishchuk and Leonid Positselski.
+\newblock {\em {Quadratic Algebras}}.
+\newblock Number~37 in University Lecture Series. American Mathematical
+  Society, 2005.
 
 \bibitem{popa1994}
 Sorin Popa.

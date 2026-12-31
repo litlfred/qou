@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 499,
+  "total_pages": 509,
   "outputs": [
     {
       "slug": "appendix-knot-periodic-table",
@@ -115,7 +115,7 @@
       "title": "Index of Closed-Access References",
       "pages": [
         384,
-        499
+        509
       ],
       "path": "appendix-closed-access-index.pdf"
     },
