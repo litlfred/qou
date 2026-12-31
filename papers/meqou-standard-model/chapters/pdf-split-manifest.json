@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1006,
+  "total_pages": 1007,
   "outputs": [
     {
       "slug": "particles-defined",
@@ -70,7 +70,7 @@
       "title": "The Eightfold Way and Flavor Structure",
       "pages": [
         186,
-        258
+        259
       ],
       "path": "eightfold-way.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "mass-theory",
       "title": "Mass Analysis",
       "pages": [
-        259,
-        343
+        260,
+        344
       ],
       "path": "mass-theory.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "mass-habiro-plancherel",
       "title": "Habiro Completion, Plancherel\u2013Wenzl Measure and the Crystal Tower",
       "pages": [
-        344,
-        468
+        345,
+        469
       ],
       "path": "mass-habiro-plancherel.pdf"
     },
@@ -96,8 +96,8 @@
       "slug": "mass-archimedean-realisation",
       "title": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "pages": [
-        469,
-        670
+        470,
+        671
       ],
       "path": "mass-archimedean-realisation.pdf"
     },
@@ -105,8 +105,8 @@
       "slug": "nuclear-interactions",
       "title": "Nuclear Interactions and Binding",
       "pages": [
-        671,
-        872
+        672,
+        873
       ],
       "path": "nuclear-interactions.pdf"
     },
@@ -114,8 +114,8 @@
       "slug": "molecular-construction",
       "title": "Molecular Construction from Nucleon Braids",
       "pages": [
-        873,
-        905
+        874,
+        906
       ],
       "path": "molecular-construction.pdf"
     },
@@ -123,8 +123,8 @@
       "slug": "organic-chemistry",
       "title": "Organic Chemistry from Hopf Chains",
       "pages": [
-        906,
-        911
+        907,
+        912
       ],
       "path": "organic-chemistry.pdf"
     },
@@ -132,8 +132,8 @@
       "slug": "gravity-spacetime",
       "title": "Gravity and Spacetime Emergence",
       "pages": [
-        912,
-        923
+        913,
+        924
       ],
       "path": "gravity-spacetime.pdf"
     },
@@ -141,8 +141,8 @@
       "slug": "stochastic-mechanics",
       "title": "Stochastic Mechanics",
       "pages": [
-        924,
-        932
+        925,
+        933
       ],
       "path": "stochastic-mechanics.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "information-theory",
       "title": "Information-Theoretic Perspectives",
       "pages": [
-        933,
-        971
+        934,
+        972
       ],
       "path": "information-theory.pdf"
     },
@@ -159,8 +159,8 @@
       "slug": "measurement-observation",
       "title": "Measurement and Observation",
       "pages": [
-        972,
-        980
+        973,
+        981
       ],
       "path": "measurement-observation.pdf"
     },
@@ -168,8 +168,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        981,
-        1006
+        982,
+        1007
       ],
       "path": "glossary.pdf"
     },
