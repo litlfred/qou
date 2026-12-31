@@ -16,7 +16,10 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/def-strand-degree",
-    "papers/meqou-standard-model/blocks/rem-sm-axioms-account"
+    "papers/meqou-standard-model/blocks/rem-sm-axioms-account",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-standard-model/blocks/prop-further-line",
+    "papers/meqou-standard-model/blocks/rem-joined-strands-su5"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
   "cites": [
