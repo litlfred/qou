@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T03:05:00Z
-updated_at: 2026-12-31T22:41:12Z
+updated_at: 2026-12-31T22:43:19Z
 parent: qou-5vkl
 ---
 
@@ -68,3 +68,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 
 ## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
 Claimed. All four open items change what the paper states (item 1 SU(2) over GL(2) wording, item 2 5D contact Yang–Mills attribution and the c_2 sentence, item 3 dashboard np-scattering source, item 4 'muon-anchored' prose); exact before/after wording goes to the swarm manager for an owner card before any PR.
+
+## Finding 2026-12-31T22:43:19Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Item 4 prose (`rho-k-graded-expansion-accuracy.md:15`, "muon-anchored nucleon and electron masses"): the sentence is TRUE of the numbers it describes. `computations/rho-k-graded-atomic-mass.witness.json` records `q0Anchor: muon`, `q0Value: 1.10997859564…`, reason "reads LO proton and neutron masses from canonical_mass facade (muon-anchored)"; the producer `computations/rho_k_graded_atomic_mass.py` reads the same facade. Rewording it to the proton pin would make the prose false. The open question is whether to recompute the table at the proton pin (a compute task), not a citation fix. Items 1, 2 and 3 are with the swarm manager as before/after wording for an owner card.
