@@ -22,6 +22,8 @@
   },
   "DOI": "10.1007/BF01217730",
   "note": "Chern-Simons construction of the Jones polynomial — the bridge between QFT and knot theory used throughout the QOU braid / Witten-Reshetikhin-Turaev material.",
+  "publisher": "Springer",
+  "URL": "https://doi.org/10.1007/BF01217730",
   "library": {
     "docId": "witten1989-cmp-jones",
     "dir": "library/witten1989-cmp-jones",

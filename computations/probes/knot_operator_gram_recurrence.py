@@ -123,7 +123,10 @@ def main() -> int:
                "symmetric). Formalized generically in KnotOperatorRecurrence.lean "
                "(charpoly_two, pow_two_step, trace_two_step, twist_gram_selfAdjoint).",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic H_n(q) knot-operator Gram matrix recurrence over Q(q); never reads q0",
+    })
     print(f"\nwitness → {out.name}")
     return 0 if ok else 1
 

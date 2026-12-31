@@ -990,6 +990,20 @@
         "severity": "minor",
         "evidence": "Block-final sentence asserts the block did what it set out to do rather than adding content: 'The explicitly computed E_infty trace limits correctly extract zero trace for single generators and exact pair traces for the z^2 multiplier, thoroughly fulfilling the term expectations mathematically.'",
         "notes": "STRUCTURAL. Proposed: replace with the actual computed values and a witness reference, or delete. NOTE the claim is also unsupported - see the recomputation flagged in trap-superlative notes; tr_M of a single Hecke generator is z, not 0, under either z convention."
+      },
+      {
+        "field_hash": {
+          "md": "ec27604182bc",
+          "ts": "7dfcdda2b9e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved on the cocentre HH_0(H_3); the redundant closing restatement paragraph (and its false zero-trace claim) was removed."
       }
     ],
     "trap-performed-warmth": [
@@ -1026,6 +1040,20 @@
         "severity": "minor",
         "evidence": "De-hedging intensifier flood: 'execute completely algebraically', 'categorizes directly', 'acts directly', 'killing specific states outright', 'further squashing', 'fully locking', 'correctly extract', 'thoroughly fulfilling ... mathematically' - 8 unqualified intensifiers in 106 words.",
         "notes": "STRUCTURAL, not fixed (5 of 6 sentences). Proposed: strip the adverbs and state the mechanism - 'The E_1 page has four levels of ranks 1,2,2,1. d_1 acts by the Hecke relation, splitting pair matrices into symmetric and antisymmetric parts; d_2 is the Yang-Baxter overlap.'"
+      },
+      {
+        "field_hash": {
+          "md": "ec27604182bc",
+          "ts": "7dfcdda2b9e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten in plain mathematical prose around explicit commutator kills and the character determinant d = (q + 1)(q^2 + q + 1); all eight emphasis adverbs/adjectives were removed."
       }
     ],
     "trap-nonspeakable": [
@@ -1045,6 +1073,20 @@
         "severity": "minor",
         "evidence": "'The initial E_1 page categorizes directly into four explicit levels holding ranks 1, 2, 2, and 1' and 'thoroughly fulfilling the term expectations mathematically' are noun-chain constructions that parse on the page and stall aloud.",
         "notes": "STRUCTURAL. Proposed rewrite as above."
+      },
+      {
+        "field_hash": {
+          "md": "ec27604182bc",
+          "ts": "7dfcdda2b9e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'full categorical mass trace functional evaluation pipeline' and 'strictly degenerate without extra algebraic machinery' were removed in the rewrite."
       }
     ]
   }

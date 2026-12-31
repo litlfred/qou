@@ -172,6 +172,20 @@
         "severity": "major",
         "evidence": "Block-final sentence: 'The atomic-shell evidence constitutes the strongest empirical validation of the substrate-level construction.' Unqualified maximum-strength ranking claim, and it is not established anywhere in the section - the corpus L2 status is 1/5 scoreable observables (m_K/m_pi alone), so a ranking of empirical validations has no support to point at.",
         "notes": "proposed (structural - weakening changes the claim, so not fixed inline): replace with a scoped statement, e.g. 'The atomic-shell sequence is the section's principal empirical check on the substrate-level construction,' or drop the sentence and let the preceding two sentences close the intro. Flagged rather than fixed because removing the superlative alters the assertion's strength."
+      },
+      {
+        "field_hash": {
+          "md": "78b6f02ec4a1",
+          "ts": "0b7f6a79751c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: rewritten cleanly; unbacked 'constitutes the strongest empirical validation of the substrate-level construction' removed."
       }
     ],
     "trap-nonspeakable": [

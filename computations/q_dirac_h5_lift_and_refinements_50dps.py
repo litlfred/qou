@@ -95,13 +95,19 @@ def transpose_partition(p):
     return tuple(sum(1 for r in p if r > j) for j in range(p[0])) if p else ()
 
 
+def _factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
+
+
 def f_lambda(p):
     """Ordinary S_n irrep dimension n!/∏hooks — the q→1 limit of dim_q."""
-    from math import factorial
     prod = 1
     for h in hooks(p):
         prod *= h
-    return factorial(sum(p)) // prod
+    return _factorial(sum(p)) // prod
 
 
 def partitions_of(n):
@@ -156,7 +162,7 @@ def test_scheme(parts, alpha_W_fn, sample_q_strs, h_vals,
 
 
 def main():
-    set_compute_dps(50)
+    set_compute_dps()
     w = WitnessBuilder(
         "q-dirac-h5-lift-and-refinements-50dps",
         engine="python",
@@ -372,7 +378,6 @@ def main():
     #     length or a partition enumerator that dropped a shape corrupts
     #     every a_0 and a_2 in the table above; nothing else here would show
     #     it, because a fit residual has no expected value to miss.
-    from math import factorial as _factorial
     wedderburn_ok = sum(
         1 for n in lift_ns
         if sum(f_lambda(p) ** 2 for p in partitions_of(n)) == _factorial(n)
@@ -440,7 +445,10 @@ def main():
             "2026-05-25 witness too — not a regression."
         )
 
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "q-Dirac h^2 expansion over fixed sample grid [1.05..1.17] vs Catalan constant G; never reads q0",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

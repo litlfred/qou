@@ -595,4 +595,108 @@ theorem nonvacuity_int_witnesses :
   unfold chargedStrandKoszul zWidthCleared8rW
   norm_num
 
+/-! ## Section 7: Unconditional Bundled Monograph Package (`thm:photon-twisted-koszul-and-generic-bsm-pullback`) -/
+
+/-- **Unconditional Bundled Stage-`T2` Package for `thm:photon-twisted-koszul-and-generic-bsm-pullback`:**
+Combines all six algebra, commutative-ring, and strict-ordered-ring pillars:
+1. Non-perturbative photon-twisted Koszul operator (`photonTwistedKoszul`), neutral vs charged-doublet
+   gap, adjoint tree-level photon self-neutrality, virtual charged-matter `h⁴` composition, and
+   non-Abelian commutator criterion;
+2. Charge-covariant strand laws (`chargedStrandKoszul`), universal `1 / r_W` up-down quark splitting,
+   `r_W`-independent charged-meson shift, and discrete photon VP trace sum rule;
+3. Strict positivity of charged vs neutral photon-Koszul shifts;
+4. Unified axial-scalar-tensor exact-sequence law;
+5. Strict axial charge hierarchy `Q_S < Q_A < Q_V` and homological parity screening dichotomy;
+6. Generic `(r_W, N_gen, k_top)` `Z`-width square completion, strict global minimum, extra-generation
+   monotonicity, and sterile dark-sector zero-EWPO / coupled-Koszul offset laws. -/
+theorem photon_twisted_koszul_and_generic_bsm_package :
+    (∀ {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+      (p h : R) (Vg Vgi a ai b : A),
+      Vgi * Vg = 1 →
+      Vg * Vgi = 1 →
+      (1 : A) + Vg + Vgi + (h ^ 2) • (1 : A) = 0 →
+      ai * a = 1 →
+      a * ai = 1 →
+      (photonTwistedKoszul p (1 : A) (1 : A) = ((1 - p) ^ 2) • (1 : A)) ∧
+        (photonTwistedKoszul p Vg Vgi = ((1 - p) ^ 2 + (3 + h ^ 2) * p) • (1 : A) ∧
+          photonTwistedKoszul p Vg Vgi - photonTwistedKoszul p (1 : A) (1 : A) =
+            ((3 + h ^ 2) * p) • (1 : A)) ∧
+        (adjShiftLaplacian (R := R) Vg Vgi Vg = 0 ∧
+          adjTwistedKoszul p Vg Vgi Vg = ((1 - p) ^ 2) • Vg) ∧
+        (((1 : A) + Vg + Vgi) * ((1 : A) + Vg + Vgi) = (h ^ 4) • (1 : A)) ∧
+        (adjTwist a ai b - b = (a * b - b * a) * ai ∧
+          (adjTwist a ai b = b ↔ a * b = b * a))) ∧
+    (∀ {R : Type*} [CommRing R] (p h Q Q1 Q2 rW Ngen Qu Qd : R),
+      2 * rW * Qu = rW + 1 →
+      2 * rW * Qd = -(rW - 1) →
+      ((1 + p ^ 2) - p * (2 - Q ^ 2 * h ^ 2) = chargedStrandKoszul p h Q ∧
+        chargedStrandKoszul p h (-Q) = chargedStrandKoszul p h Q ∧
+        chargedStrandKoszul p h 0 = (1 - p) ^ 2 ∧
+        chargedStrandKoszul p h Q1 - chargedStrandKoszul p h Q2 =
+          (Q1 ^ 2 - Q2 ^ 2) * h ^ 2 * p) ∧
+      (2 * rW * (Qu - Qd) = 2 * rW ∧
+        4 * rW ^ 2 * (Qu ^ 2 - Qd ^ 2) = 4 * rW ∧
+        chargedStrandKoszul p h 1 - chargedStrandKoszul p h 0 = h ^ 2 * p ∧
+        4 * rW ^ 2 * (Ngen * (rW * (Qu ^ 2 + Qd ^ 2) + 1) * h ^ 2 * p) =
+          2 * rW * (Ngen * (rW + 1) ^ 2 * h ^ 2 * p))) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (p h Q1 Q2 : R),
+      0 < p → h ≠ 0 → Q2 ^ 2 < Q1 ^ 2 →
+      (0 < (3 + h ^ 2) * p ∧
+        chargedStrandKoszul p h Q2 < chargedStrandKoszul p h Q1)) ∧
+    (∀ {R : Type*} [CommRing R] (a b PU PL QV QS QA QT : R),
+      QV = PU + PL → QS = PU - PL →
+      a * QA = a * PU - b * PL → a * QT = a * PU + b * PL →
+      (a * QA + (a + b) * PL = a * QV ∧
+        (a + b) * (QV - QS) = 2 * a * (QV - QA) ∧
+        a * (QT - QA) = 2 * b * PL)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (a b PU PL QV QS QA E mBare mEven mOdd : R),
+      0 < a → 0 < b → b < a → 0 < PL →
+      QV = PU + PL → QS = PU - PL → a * QA = a * PU - b * PL →
+      0 < E → E < 1 → 0 < mBare →
+      (1 + E) * mEven = mBare → (1 - E) * mOdd = mBare →
+      (QS < QA ∧ QA < QV) ∧
+        (0 < mEven ∧ mEven < mBare ∧ mBare < mOdd ∧
+          (1 - E ^ 2) * (mOdd - mEven) = 2 * E * mBare)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (rW Ngen ktop s p h dCov : R),
+      0 < 2 * Ngen - ktop →
+      2 * (rW + 1) * s ≠ rW →
+      0 < rW →
+      (zWidthCleared8rW rW Ngen ktop s =
+          (2 * Ngen - ktop) * (2 * (rW + 1) * s - rW) ^ 2 +
+            rW * (2 * Ngen * (rW + 2) - ktop * rW)) ∧
+        (rW * (2 * Ngen * (rW + 2) - ktop * rW) < zWidthCleared8rW rW Ngen ktop s) ∧
+        (zWidthCleared8rW rW Ngen ktop s < zWidthCleared8rW rW (Ngen + 1) ktop s) ∧
+        (chargedStrandKoszul p h 0 - (1 - p) ^ 2 = 0 ∧
+          (0 : R) * rW * (rW + 1) = 2 * dCov * 0 * rW ∧
+          2 * (2 * dCov - 1) * ((2 * dCov - 1) + 1) =
+            2 * dCov * 2 * (2 * dCov - 1))) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro R A _ _ _ p h Vg Vgi a ai b hL hR hdoub haL haR
+    have hneut := photon_twisted_koszul_neutral_untwisted (A := A) p
+    have hch := photon_twisted_koszul_charged_doublet_exact p h Vg Vgi hR hdoub
+    have hab := photon_against_itself_abelian_neutrality p Vg Vgi hL hR
+    have hvirt := photon_virtual_matter_self_composition h Vg Vgi hL hR hdoub
+    have hna := nonabelian_adjoint_twist_eq_commutator a ai b haL haR
+    exact ⟨hneut, hch, ⟨hab.2.2.1, hab.2.2.2⟩, hvirt.2.2.2, hna⟩
+  · intro R _ p h Q Q1 Q2 rW Ngen Qu Qd hQu hQd
+    exact ⟨charge_covariant_photon_koszul_laws p h Q Q1 Q2,
+      strand_em_splitting_and_vp_trace_sum_rule rW Ngen p h Qu Qd hQu hQd⟩
+  · intro R _ _ _ p h Q1 Q2 hp hh hQ
+    exact photon_koszul_em_splitting_strict_pos hp hh hQ
+  · intro R _ a b PU PL QV QS QA QT hV hS hA hT
+    exact generic_axial_exact_sequence_law a b PU PL QV QS QA QT hV hS hA hT
+  · intro R _ _ _ a b PU PL QV QS QA E mBare mEven mOdd ha hb hba hPL hV hS hA hE0 hE1 hm he ho
+    exact ⟨generic_axial_strict_hierarchy ha hb hba hPL hV hS hA,
+      generic_homological_parity_screening_dichotomy hE0 hE1 hm he ho⟩
+  · intro R _ _ _ rW Ngen ktop s p h dCov hcoeff hne hrW
+    have hst := sterile_dark_sector_zero_sm_ewpo p h s
+    have hdk := dark_baryon_coupled_koszul_offsets dCov rW
+    exact ⟨generic_z_width_complete_square_identity rW Ngen ktop s,
+      generic_z_width_strict_global_minimum hcoeff hne,
+      extra_generation_strictly_increases_z_width hrW,
+      ⟨hst.1, hdk.1, hdk.2⟩⟩
+
 end QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge

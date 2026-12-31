@@ -1,4 +1,5 @@
 import QOU.MassTheory.MappingTorusLetterPowers
+import QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge
 
 /-!
 # Named hypothesis (not adopted): one electron vacuum per tetrahedron of a hadron's mapping torus
@@ -49,5 +50,31 @@ theorem vacuum_proton {K : Type*} [CommRing K] (mE : K) (vac : List (List ℤ) �
 theorem proton_identity_of_vacuum {K : Type*} [CommRing K] (mE P₂ π : K) (vac : List (List ℤ) → K)
     [TetrahedronVacuum mE vac] (h : π = P₂ - vac gluing3) : π = P₂ - 12 * mE := by
   rw [h, vacuum_proton mE vac]
+
+/-- **Pullback onto `CuspNeutralityAndCrossSectorKoszulBridge` (`0` global instances):**
+when the boundary mass `m (σ (ε₀ b_bulk))` equals the `M_{V³}` gluing vacuum `vac gluing3`
+under `TetrahedronVacuum mE vac` (`tetCount gluing3 = 12`) and `b_bulk` carries 2-letter
+Koszul dressing `(1 - p)² m(b_bulk) = 2 Vol(4₁) F_Bor m_e`, the cusp-neutral projection
+`cuspNeutralProj ε₀ σ b_bulk ∈ ε₀.ker` satisfies both the subtractive and conserved-sum
+cleared proton laws. -/
+theorem cusp_neutral_proton_law_of_gluing3_vacuum
+    {B Z K : Type*} [AddCommGroup B] [AddCommGroup Z] [CommRing K]
+    (eps0 : B →+ Z) (sig : Z →+ B) (hsec : ∀ z, eps0 (sig z) = z)
+    (m : B →+ K) (mE p vol41 fBor : K) (vac : List (List ℤ) → K)
+    [TetrahedronVacuum mE vac] {bBulk : B}
+    (hKoszul : (1 - p) ^ 2 * m bBulk = 2 * vol41 * fBor * mE)
+    (hVac : m (sig (eps0 bBulk)) = vac gluing3) :
+    (CuspNeutralityAndCrossSectorKoszulBridge.cuspNeutralProj eps0 sig bBulk ∈ eps0.ker) ∧
+      ((1 - p) ^ 2 *
+          m (CuspNeutralityAndCrossSectorKoszulBridge.cuspNeutralProj eps0 sig bBulk) =
+        2 * vol41 * fBor * mE - 12 * (1 - p) ^ 2 * mE) ∧
+      ((1 - p) ^ 2 *
+          (m (CuspNeutralityAndCrossSectorKoszulBridge.cuspNeutralProj eps0 sig bBulk) +
+            12 * mE) =
+        2 * vol41 * fBor * mE) := by
+  have hB : m (sig (eps0 bBulk)) = 12 * mE := by
+    rw [hVac, vacuum_proton mE vac]
+  exact CuspNeutralityAndCrossSectorKoszulBridge.cusp_neutral_proton_koszul_derivation
+    eps0 sig hsec m hKoszul hB
 
 end QOU.MassTheory.HadronTetrahedronVacuum

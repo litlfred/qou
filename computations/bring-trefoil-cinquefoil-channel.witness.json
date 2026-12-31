@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T09:40:38.863637+00:00",
-  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:32:25.579669+00:00",
+  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "assertions": [
     {
       "name": "chiral channel = trefoil T_(2,3) has Seifert genus 1",
@@ -105,11 +105,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 78,
+  "durationMs": 5,
   "computation": "bring-trefoil-cinquefoil-channel",
   "scriptFile": "bring_trefoil_cinquefoil_channel.py",
-  "scriptHash": "444f9529560a",
-  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
+  "scriptHash": "8ab0569113e7",
+  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -117,12 +117,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -171,5 +174,7 @@
     "sqrt5": "2.23606797749978969640917366873127623544061835961152572427090",
     "inv_sqrt5_bring": "0.447213595499957939281834733746255247088123671922305144854179",
     "finding": "The H₂S Bring 1/√5 geometry: the chiral channel is the trefoil T_(2,3) (genus 1) and the ζ₅ carrier is the cinquefoil T_(2,5) (genus 2); both embed in Bring's Σ₄ (genus ≤ 4), they are distinct, and Aut(B)=S₅ links them — two torus knots in one Σ₄. The quintic embeds via the w₁ Lagrange resolvent of ℤ₅⊂S₅; the ℤ₅-orbit Gauss sum satisfies g²=5 (g=√5), the unique irrationality of ζ₅. So the chiral residue's irrational scale is √5 and the Bring constant is 1/√5. The exact ζ₅-residue normalisation (=1/√5) is the conjecture's open monodromy computation."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "torus-knot Seifert genus <= 4 enumeration and zeta_5 quadratic Gauss sum; never reads q0"
 }
