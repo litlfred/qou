@@ -191,6 +191,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: while rows 5-7 dropped the mislabelled '(Hopf link)'/'(mirror Hopf)' glosses, li6-derived-nf-table-data.md:4 still labels the 3-strand A = 2 operator 'T_{2,5} (cinquefoil)' (whose 3-strand word (sigma_0 sigma_1)^2 sigma_0 has closure permutation (1)(2 3), a 2-component link rather than the 1-component cinquefoil knot)."
+      },
+      {
+        "field_hash": {
+          "md": "ba4dede51ec0",
+          "ts": "4b11dbb84c4e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated li6-derived-nf-table-data.md:4: replaced mislabelled 'T_{2,5} (cinquefoil)' with '(sigma_0 sigma_1)^2 sigma_0 (T(2,4) link)' matching rem:nuclear-operator-regimes."
       }
     ],
     "trap-nonspeakable": [
