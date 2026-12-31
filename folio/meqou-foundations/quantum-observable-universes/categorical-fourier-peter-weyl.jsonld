@@ -26,7 +26,7 @@
     "peter-weyl",
     "conditional"
   ],
-  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalFourierPeterWeylClass",
+  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.pwFourier_class_of_central_idempotents",
   "text": "categorical-fourier-peter-weyl.md",
   "provenance": "authored"
 }

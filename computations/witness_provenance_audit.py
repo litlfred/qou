@@ -420,12 +420,12 @@ def scan(root: Path) -> list[dict]:
     comp = root / "computations"
     # Index EVERY live Python producer candidate per basename across the repo's
     # Python producer trees (`computations/`, `docs/audits/scripts/`, `scripts/`,
-    # `tools/`), keeping `computations/_deprecated/` as a fallback index used
-    # ONLY when no live script matches the basename.
+    # `tools/`, `qou-mass/`), keeping `computations/_deprecated/` as a fallback
+    # index used ONLY when no live script matches the basename.
     by_name: dict[str, list[Path]] = {}
     deprecated_by_name: dict[str, list[Path]] = {}
     skip_dirs = {".git", "node_modules", ".lake", "fsh-guts", "__pycache__"}
-    for sub in ("computations", "docs/audits/scripts", "scripts", "tools"):
+    for sub in ("computations", "docs/audits/scripts", "scripts", "tools", "qou-mass"):
         base_dir = root / sub
         if not base_dir.is_dir():
             continue
