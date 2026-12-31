@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T07:23:09Z",
- "generatedBy": "preview-index.yml run 52922385289",
+ "generatedAt": "2026-12-31T08:21:27Z",
+ "generatedBy": "preview-index.yml run 52930329714",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 22169,
+   "title": "feat(standard_model): Unify |V_ub|, |V_us|, m_K/m_\u03c0 minimal premises & Dashen threshold, and two-stage Sweedler m_b closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4ffc44f0d37a3100c587ed45bac5e3afc371db3d",
+   "branch": "antigravity/w6-flavor-vub-mkmpi-mb-closure",
+   "updatedAt": "2026-12-31T08:20:34Z",
+   "createdAt": "2026-12-31T08:10:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22170,
+   "title": "Category 3 Molecular Closure: \u03b8(H\u2082S) Selected\u2192Conditional, Zero-Fit L_vap(H\u2082O) & Exhaustive 7-Row VSEPR Classification",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "638417c786dda659e03d2b78cd7bdf90259ce91a",
+   "branch": "antigravity/w12-molecular-h2s-lvap-vsepr-closure",
+   "updatedAt": "2026-12-31T08:10:37Z",
+   "createdAt": "2026-12-31T08:10:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22030,
    "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
