@@ -176,7 +176,13 @@ def main() -> int:
             ok_b, True,
             source="exact: sp.simplify(sp.together(b + cert.subs(y, 1))) == 0",
         )
-        .save()
+        .save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "exact symbolic SymPy verification of the figure-eight AJ "
+                "certificate identity over Q(q, y); never evaluates numerical q0"
+            ),
+        })
     )
     print(f"  Witness: {out}")
     return 0 if (ok_star and ok_b) else 1

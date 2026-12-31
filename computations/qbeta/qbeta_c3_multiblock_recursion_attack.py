@@ -390,7 +390,13 @@ def main() -> None:
         computed=str(int(coeffs[3] != coeffs_g[3])),
         expected="1",
     )
-    out = wn.save()
+    out = wn.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": (
+            "compares multiblock Delta_tau_M across both canonical proton "
+            "Q_50_DIGIT_STR and muon q_muon_at(50) pins to measure cross-anchor swing"
+        ),
+    })
     print(f"\nWitness: {out.name}")
 
 
