@@ -5250,7 +5250,7 @@ msgid "Key property: the QOU structure is the base, not the fibre. The triple $(
 msgstr ""
 
 #: folio/meqou-foundations/quantum-observable-universes/levi-generalisation.md:2
-msgid "Kohn--Rossi finite-dimensionality: On a compact strictly pseudoconvex CR manifold of real dimension $2n+1$, the tangential CR complex has finite-dimensional cohomology in degrees $0 < j < n$ \\cite{kohn-rossi1965, dragomir-tomassini2006}, securing analytic control over $q$-harmonic forms in those degrees."
+msgid "Kohn--Rossi finite-dimensionality: On a compact strictly pseudoconvex CR manifold of real dimension $2n+1$, the tangential CR complex has finite-dimensional cohomology in degrees $0 < j < n$ \\cite{kohn-rossi1965, dragomir-tomassini2006}, securing analytic control over $q$-harmonic forms in those degrees. The statement has content for $n \\ge 2$; at $n = 1$, the three-dimensional case of the models here, the range of degrees is empty."
 msgstr ""
 
 #: folio/meqou-foundations/quantum-observable-universes/quantum-volume-form-proof.md:15
@@ -15880,7 +15880,7 @@ msgid "Vary $\\psi$ (matter reading). Varying $\\psi$ and $\\psi^*$ independentl
 msgstr ""
 
 #: folio/meqou-foundations/quantum-observable-universes/archimedean-realisations.md:3
-msgid "Volume constraint: The Levi form $L_\\varTheta = -id\\varTheta|_{H \\times H}$ is non-degenerate on the rank-$4$ distribution $H = \\ker\\varTheta$ \\cite{webster1978,dragomir-tomassini2006}, realising the categorical volume form $\\epsilon \\colon \\Lambda^2 V \\to \\emptystrand$. The induced Hodge star forces the structure group to be $\\mathrm{SU}(2)$."
+msgid "Volume constraint: The Levi form $L_\\varTheta = -id\\varTheta|_{H \\times H}$ is non-degenerate on the rank-$2$ contact distribution $H = \\ker\\varTheta$ of the three-dimensional strictly pseudoconvex CR manifold \\cite{webster1978,dragomir-tomassini2006}. The categorical volume form $\\epsilon \\colon \\Lambda^2 V \\to \\emptystrand$ lives on the rank-$2$ complex fibre $V$ of the state bundle, and a nowhere-vanishing $\\epsilon$ reduces the structure group from $\\mathrm{U}(2)$ to $\\mathrm{SU}(2)$."
 msgstr ""
 
 #: folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe.md:3

@@ -1,4 +1,4 @@
-import { folio, paperRef } from "./schema/builders";
+import { compositePublicationRef, folio, paperRef } from "./schema/builders";
 
 /**
  * Repository folio — the collection of all papers.
@@ -102,6 +102,20 @@ export default folio({
         "Interactive views of QOU content — Bring's surface, " +
         "knot complements (SnapPea), and dependency graphs.",
       tags: ["visualizer", "snappea", "interactive"],
+    }),
+  ],
+  compilations: [
+    compositePublicationRef({
+      id: "meqou-complete",
+      manifest: "compilations/meqou-complete.ts",
+      kind: "multi-volume-book",
+      title:
+        "Models and Empirics of Quantum Observable Universes (Complete Edition: Volumes 0–3 and Annexes)",
+      description:
+        "Unified multi-volume book edition combining Volume 0 (Foundations), Volume 1 (Geometry and Mass), " +
+        "Volume 2 (The Standard Model and Matter), Volume 3 (Empirics), and Annexes A–K into a single cross-referenced PDF.",
+      tags: ["quantum", "category-theory", "formalization", "meqou", "multi-volume-book"],
+      pdfUrl: "papers/meqou-complete/meqou-complete.pdf",
     }),
   ],
 });
