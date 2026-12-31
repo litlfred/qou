@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:28:20Z",
- "generatedBy": "preview-index.yml run 53008102051",
+ "generatedAt": "2026-12-31T17:35:55Z",
+ "generatedBy": "preview-index.yml run 53009366598",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,35 @@
  },
  "prs": [
   {
+   "number": 22243,
+   "title": "Audit gap 3: preregistered row-sum check of the q-Schulten-Gordon recursion (negative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "60bf20790bac43a7ecab89c2aa63cf68ff6c4894",
+   "branch": "claude/sg-row-sum-check",
+   "updatedAt": "2026-12-31T17:35:04Z",
+   "createdAt": "2026-12-31T17:23:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22228,
+   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
+   "stage": "draft",
+   "labels": [],
+   "head": "c949ef50b897dc5bee4e8b048f11ea210772f99b",
+   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
+   "updatedAt": "2026-12-31T17:32:52Z",
+   "createdAt": "2026-12-31T15:55:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22245,
    "title": "N75 viscosity reading (uncounted identification) + one Madelung chart paragraph (owner cards 2026-12-31)",
    "stage": "merge",
@@ -122,48 +151,6 @@
    "createdAt": "2026-12-31T17:27:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22244,
-   "title": "Mixed-cable recoupling proposition: narrative made to agree with its Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "0a99eefc1bf6a25fbb97d9ebe2f9c49bac2937aa",
-   "branch": "claude/mixed-cable-narrative-agreement-fix-2026-12-31",
-   "updatedAt": "2026-12-31T17:26:27Z",
-   "createdAt": "2026-12-31T17:26:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
-   "number": 22228,
-   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
-   "stage": "draft",
-   "labels": [],
-   "head": "252c0d1f2eacba505f56b728d26494873b9177ee",
-   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
-   "updatedAt": "2026-12-31T17:23:34Z",
-   "createdAt": "2026-12-31T15:55:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22243,
-   "title": "Audit gap 3: preregistered row-sum check of the q-Schulten-Gordon recursion (negative)",
-   "stage": "draft",
-   "labels": [],
-   "head": "60bf20790bac43a7ecab89c2aa63cf68ff6c4894",
-   "branch": "claude/sg-row-sum-check",
-   "updatedAt": "2026-12-31T17:23:20Z",
-   "createdAt": "2026-12-31T17:23:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22242,
@@ -236,20 +223,6 @@
    "branch": "antigravity/w8-10v9-alpha-c2-and-colours",
    "updatedAt": "2026-12-31T16:29:58Z",
    "createdAt": "2026-12-31T16:29:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22234,
-   "title": "Lean (qou-stm0 / qou-690z): drain 7 T3/T4 modules to pure Stage-T2 [CommRing R] and shrink 3 strangler baselines",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f658895928e6adc28d27cdba8b2d86621c89d74f",
-   "branch": "antigravity/w10-stm0-strangler-drain",
-   "updatedAt": "2026-12-31T16:23:51Z",
-   "createdAt": "2026-12-31T16:23:50Z",
    "author": "litlfred",
    "thread": {}
   },
