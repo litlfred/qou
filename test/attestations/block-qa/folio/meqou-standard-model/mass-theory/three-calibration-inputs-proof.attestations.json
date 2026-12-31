@@ -248,6 +248,21 @@
         },
         "severity": "major",
         "evidence": "The statement asks for elements of Z[q^(1/2), q^(-1/2)], but m_e/(q(q-1)) and the binding scale m_e*8G, both used in the paper, are not of that form."
+      },
+      {
+        "field_hash": {
+          "md": "a30157a0786c",
+          "ts": "6e96c6ce0011"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): the Z[q^(1/2), q^(-1/2)] ring-membership issue belongs to parent conj:three-calibration-inputs (tracked by qou-ro86 with fresh proof-no-false-premise: fail), whereas prf:three-calibration-inputs-sketch (sketch: true) argues only for the choice of three empirical calibration proxies (m_e, m_p/m_e, m_pi) and makes no Z[q^(+-1/2)] membership deduction."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -693,6 +708,21 @@
         "severity": "minor",
         "evidence": "'The modulus q_0 is pinned canonical by the dimensionless ratio m_mu/m_e' - 'pinned canonical by' is not grammatical; it is the documented sweep substitution of 'canonical' for 'numerical(ly)'. The same construction recurs in the sibling statement block ('pinned canonical through its proxy m_mu/m_e').",
         "notes": "NOT FIXED (the word is semantically loaded in this corpus and I did not want to guess). Proposed: 'pinned numerically by the dimensionless ratio m_mu/m_e', and the matching repair in prop:three-calibration-inputs. STALE-FIGURE FLAG for the report: 'the proton ratio m_p/m_e (6 x 10^-11)' quotes the superseded 0.06 ppb precision; the live figure is 0.017 ppb = 1.7e-11 (AGENTS.md re-pin note, corrected 2026-08-21). Also 'the m_mu/m_e ratio dimensionalises to Vol(4_1)' - the ratio is dimensionless."
+      },
+      {
+        "field_hash": {
+          "md": "a30157a0786c",
+          "ts": "6e96c6ce0011"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/mass-theory/three-calibration-inputs-proof.md:10 still contains the ungrammatical sweep substitution 'The modulus q_0 is pinned canonical by the dimensionless ratio m_p/m_e'."
       }
     ]
   }

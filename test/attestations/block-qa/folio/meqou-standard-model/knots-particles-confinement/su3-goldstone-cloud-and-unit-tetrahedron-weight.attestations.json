@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/su3-goldstone-cloud-and-unit-tetrahedron-weight",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/su3-goldstone-cloud-and-unit-tetrahedron-weight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3febda2b887b",
+          "ts": "60c8ed9c9613",
+          "lean": "c779dfec3736"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold audit verified 1-to-1 quantifier, binder, definition (23 helpers), hypothesis (13), and conclusion (27) equivalence between Items 1–4 of su3-goldstone-cloud-and-unit-tetrahedron-weight.md and QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.su3_goldstone_cloud_and_f31_unit_weight_package (0 sorry, 0 custom axioms, 0 [Field] binders, 0 global premise instances, 0 empirical literals), complete item-by-item derivations in -proof.md, and 58/58 exact 85-dps witness and PDG benchmark values with honest recoil-scale and unit-weight premise non-retirement in su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison.md."
+      }
+    ]
+  }
+}

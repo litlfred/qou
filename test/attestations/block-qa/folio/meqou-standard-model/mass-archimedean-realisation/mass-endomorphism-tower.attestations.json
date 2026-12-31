@@ -692,6 +692,22 @@
         "severity": "minor",
         "evidence": "Three unearned intensifiers in one 55-word paragraph — a de-hedging flood: 'The weight z^2 for pairs STRICTLY follows'; 'created MASSIVE mirror-nucleus pathologies' (also an unintended pun in a mass chapter); 'evaluates SECURELY to Li_2^q' (semantically empty — an integral does not evaluate securely). Adjacent: 'The substitution ... is canonical' as a bare predicate.",
         "notes": "Proposed: 'The weight z^2 for pairs follows from the Markov-trace factorization.' / 'created mirror-nucleus pathologies' (or state the size) / 'evaluates to Li_2^q'. Not applied inline because 'evaluates securely' and 'is canonical' look like substituted tokens rather than authored words, so the original wording should be recovered from history rather than guessed."
+      },
+      {
+        "field_hash": {
+          "md": "d6abdfaf3615",
+          "ts": "81b829f2c20c",
+          "lean": "bc4215fc66e7",
+          "lean_statement": "37ac4aa539dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten as ident:mass-endomorphism-tower with explicit non-derivation and non-invariance caveats; 'strictly follows', 'massive mirror-nucleus pathologies', and 'evaluates securely' removed."
       }
     ],
     "trap-nonspeakable": [

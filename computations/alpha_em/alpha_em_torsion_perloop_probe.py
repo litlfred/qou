@@ -73,10 +73,21 @@ identification.
 from __future__ import annotations
 
 import sys
-from math import comb
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -168,7 +179,7 @@ def zeta_prime_delta0_torus(d: int, L: mp.mpf | float = 1.0) -> mp.mpf:
 
 def torsion_weight(d: int) -> int:
     """Σ_{q=0}^{d} (−1)^q q C(d,q).  = −1 (d=1), 0 (d ≥ 2)."""
-    return sum((-1) ** q * q * comb(d, q) for q in range(d + 1))
+    return sum((-1) ** q * q * _comb(d, q) for q in range(d + 1))
 
 
 def main() -> int:
@@ -359,10 +370,10 @@ def main() -> int:
                      source="zeta_Delta1(0)=-b1 reproduced; circle det zeta'_{S^1}(0)=-2logL (det'=L^2) "
                             "for L=1,2,3.7; E'_Z(0)=-2log(2pi); torsion weight Sum(-1)^q q C(d,q)=-1(d=1),0(d>=2)")
     wb.add_assertion("circle_det_closed_form_reproduced",
-                     computed=c3_err_max, expected=0.0, tolerance=1e-10,
+                     computed=c3_err_max, expected=0.0, tolerance="1e-10",
                      source="zeta'_{S^1}(0) = -2 log L via the Epstein-derivative machinery vs the closed form")
     wb.add_assertion("ray_singer_torsion_of_flat_torus_is_trivial",
-                     computed=tau, expected=1.0, tolerance=1e-8,
+                     computed=tau, expected=1.0, tolerance="1e-08",
                      source="tau_RS(T^b1)=exp(1/2 zeta'_Delta0(0) Sum_q(-1)^q q C(b1,q))=exp(0)=1: "
                             "analytic torsion trivial (pi cancels); fails pi-power=-1 and reciprocal-b1 axes")
     # Demoted from `add_assertion` to data (bean `qou-26f2`). Both read
@@ -393,7 +404,10 @@ def main() -> int:
             "has_independent_expected_value": False,
         },
     })
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "flat-torus Ray-Singer analytic torsion and Epstein derivative E'(0); never reads q0",
+    })
 
     print("\n" + "=" * 78)
     print("  RESULT: scope-(a) NEGATIVE on A (τ_RS(T^8)=1, π cancels, covolume residue) and")

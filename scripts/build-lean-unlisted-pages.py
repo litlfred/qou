@@ -166,7 +166,8 @@ def main() -> int:
     (out / "index.html").write_text(page(
         "Lean modules without a block",
         f"<p>{total:,} of the {len(entries):,} Lean library modules are not named by any block of the paper. "
-        "They are listed here by subject, each linked to its Lean. A module leaves the list when a block names it.</p>\n"
+        "They are listed here by subject, each linked to its Lean. A module leaves the list when a block names it. "
+        'Reproduce locally: <a href="../../../how-to-build/">How to build &amp; verify</a>.</p>\n'
         '<table><thead><tr><th>Subject</th><th class="n">Modules</th></tr></thead><tbody>\n'
         + "\n".join(listing) + "\n</tbody></table>"), encoding="utf-8")
     print(f"build-lean-unlisted-pages: {total} modules in {len(groups)} subjects -> {out}")
