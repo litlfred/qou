@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:45:20Z",
- "generatedBy": "preview-index.yml run 53057229918",
+ "generatedAt": "2026-12-31T23:48:35Z",
+ "generatedBy": "preview-index.yml run 53057596158",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,172 @@
   }
  },
  "prs": [
+  {
+   "number": 22326,
+   "title": "positive-word pole order: lattice bound in Lean + proposed proposition (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e2ee779727706923ca191a37650603bb3b800b8c",
+   "branch": "claude/positive-word-pole-order-lattice-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:49Z",
+   "createdAt": "2026-12-31T23:46:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22317,
+   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "8e004536ea050316c3c12f3e67be411bdbba4b77",
+   "branch": "claude/xg15-sixj-volume-block",
+   "updatedAt": "2026-12-31T23:46:49Z",
+   "createdAt": "2026-12-31T23:37:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22308,
+   "title": "Koszul Slice K14: Wire Generic-QOU CPT exhaustion & 4-loop QCD alpha_s/R(s) bridges into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a24ff62e48efb7aae931b4986db3c0ab5aa15250",
+   "branch": "claude/koszul-slice-k14-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:31Z",
+   "createdAt": "2026-12-31T23:27:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22302,
+   "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8750f6ac3428b2b0fd3801e30d1c4889f9c980f7",
+   "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:31Z",
+   "createdAt": "2026-12-31T23:15:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22291,
+   "title": "feat(meqou): Koszul Slice K12 \u2014 wire permutohedral A_n* lattice geometry & Euler-Heisenberg/Schwinger strong-field QED bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d69f29e0906d03e841896a52adbb00f9ab01b792",
+   "branch": "claude/koszul-slice-k12-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:31Z",
+   "createdAt": "2026-12-31T22:59:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22284,
+   "title": "feat(meqou): Koszul Slice K11 \u2014 wire Strong-CP real-q EDM bounds & quantum-plane Hochschild-Koszul cohomology bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1ecd32e5f443394cbcfb7d49a743c5d7993d7502",
+   "branch": "claude/koszul-slice-k11-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:31Z",
+   "createdAt": "2026-12-31T22:49:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22306,
+   "title": "stabilize(witness): drain 23 float64 hits across 20 Wave-27 stamped probes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0b72fba33c326f7bc21ff78d882e0d88d565d52d",
+   "branch": "claude/stabilize-witness-q0-wave27-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:30Z",
+   "createdAt": "2026-12-31T23:20:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22298,
+   "title": "docs(meqou-foundations): VSTF Phase-2 remediation Batch R7 (15 non-PROVABLE blocks + 16 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b34f67ba354c98b90fdbcb5aacd6ed6b8c5787ec",
+   "branch": "claude/vstf-phase2-remediate-batch-r7-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:30Z",
+   "createdAt": "2026-12-31T23:13:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22296,
+   "title": "stabilize(witness): drain 20 Wave-26 probes (8 q0-anchor + 12 float64, -15 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aa51c78bcc31b4be8f1e99f42b2643a6854b259a",
+   "branch": "claude/stabilize-witness-q0-wave26-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:30Z",
+   "createdAt": "2026-12-31T23:12:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22290,
+   "title": "stabilize(witness): drain 20 Wave-25 q0-anchor-missing probes and 13 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7c32aac1dec6a9732bab5776e1b9291bdbee4751",
+   "branch": "claude/stabilize-witness-q0-wave25-2026-12-31",
+   "updatedAt": "2026-12-31T23:46:30Z",
+   "createdAt": "2026-12-31T22:58:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22314,
    "title": "Atomic-mass errors: the witnessed 0.49 % mean / 0.62 % max over Z = 1..10 (owner card 2026-12-31)",
@@ -229,18 +395,6 @@
    }
   },
   {
-   "number": 22288,
-   "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
-   "stage": "ready",
-   "labels": [],
-   "head": "b7a590c4645bdd11ea032cbc182d345a49e2a3d8",
-   "branch": "claude/knot-volume-all-colours-2026-12-31",
-   "updatedAt": "2026-12-31T23:41:33Z",
-   "createdAt": "2026-12-31T22:53:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22318,
    "title": "Reference clean-up: retire duplicate record garoufalidis2013; np scattering lengths cited to their sources",
    "stage": "draft",
@@ -251,23 +405,6 @@
    "createdAt": "2026-12-31T23:41:27Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22317,
-   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "8e004536ea050316c3c12f3e67be411bdbba4b77",
-   "branch": "claude/xg15-sixj-volume-block",
-   "updatedAt": "2026-12-31T23:37:22Z",
-   "createdAt": "2026-12-31T23:37:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22311,
@@ -330,23 +467,6 @@
    "thread": {}
   },
   {
-   "number": 22308,
-   "title": "Koszul Slice K14: Wire Generic-QOU CPT exhaustion & 4-loop QCD alpha_s/R(s) bridges into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a24ff62e48efb7aae931b4986db3c0ab5aa15250",
-   "branch": "claude/koszul-slice-k14-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:27:43Z",
-   "createdAt": "2026-12-31T23:27:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22307,
    "title": "docs(meqou-empirics): VSTF Phase-2 remediation Batch R8 (15 non-PROVABLE blocks + 24 pass attestations)",
    "stage": "merge",
@@ -357,23 +477,6 @@
    "branch": "claude/vstf-phase2-remediate-batch-r8-2026-12-31",
    "updatedAt": "2026-12-31T23:24:20Z",
    "createdAt": "2026-12-31T23:24:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22306,
-   "title": "stabilize(witness): drain 23 float64 hits across 20 Wave-27 stamped probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0b72fba33c326f7bc21ff78d882e0d88d565d52d",
-   "branch": "claude/stabilize-witness-q0-wave27-2026-12-31",
-   "updatedAt": "2026-12-31T23:20:14Z",
-   "createdAt": "2026-12-31T23:20:11Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -398,23 +501,6 @@
    }
   },
   {
-   "number": 22302,
-   "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8750f6ac3428b2b0fd3801e30d1c4889f9c980f7",
-   "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:15:23Z",
-   "createdAt": "2026-12-31T23:15:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22299,
    "title": "Strangulation pull-up (qou-axp1 Tranche A6a): promote Annex H knot Stokes data into Volume 1",
    "stage": "merge",
@@ -429,40 +515,6 @@
    "thread": {}
   },
   {
-   "number": 22298,
-   "title": "docs(meqou-foundations): VSTF Phase-2 remediation Batch R7 (15 non-PROVABLE blocks + 16 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b34f67ba354c98b90fdbcb5aacd6ed6b8c5787ec",
-   "branch": "claude/vstf-phase2-remediate-batch-r7-2026-12-31",
-   "updatedAt": "2026-12-31T23:13:50Z",
-   "createdAt": "2026-12-31T23:13:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22296,
-   "title": "stabilize(witness): drain 20 Wave-26 probes (8 q0-anchor + 12 float64, -15 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aa51c78bcc31b4be8f1e99f42b2643a6854b259a",
-   "branch": "claude/stabilize-witness-q0-wave26-2026-12-31",
-   "updatedAt": "2026-12-31T23:12:26Z",
-   "createdAt": "2026-12-31T23:12:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22292,
    "title": "docs(meqou-standard-model): VSTF Phase-2 remediation Batch R6 (15 non-PROVABLE blocks + 20 pass attestations)",
    "stage": "merge",
@@ -473,40 +525,6 @@
    "branch": "claude/vstf-phase2-remediate-batch-r6-2026-12-31",
    "updatedAt": "2026-12-31T23:00:06Z",
    "createdAt": "2026-12-31T23:00:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22291,
-   "title": "feat(meqou): Koszul Slice K12 \u2014 wire permutohedral A_n* lattice geometry & Euler-Heisenberg/Schwinger strong-field QED bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d69f29e0906d03e841896a52adbb00f9ab01b792",
-   "branch": "claude/koszul-slice-k12-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:59:09Z",
-   "createdAt": "2026-12-31T22:59:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22290,
-   "title": "stabilize(witness): drain 20 Wave-25 q0-anchor-missing probes and 13 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7c32aac1dec6a9732bab5776e1b9291bdbee4751",
-   "branch": "claude/stabilize-witness-q0-wave25-2026-12-31",
-   "updatedAt": "2026-12-31T22:58:33Z",
-   "createdAt": "2026-12-31T22:58:31Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -538,23 +556,6 @@
    "branch": "claude/vstf-phase2-remediate-batch-r5-2026-12-31",
    "updatedAt": "2026-12-31T22:52:49Z",
    "createdAt": "2026-12-31T22:52:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22284,
-   "title": "feat(meqou): Koszul Slice K11 \u2014 wire Strong-CP real-q EDM bounds & quantum-plane Hochschild-Koszul cohomology bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1ecd32e5f443394cbcfb7d49a743c5d7993d7502",
-   "branch": "claude/koszul-slice-k11-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:49:25Z",
-   "createdAt": "2026-12-31T22:49:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
