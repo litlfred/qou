@@ -107,3 +107,8 @@ Order: Q10 compute fix, then 2, then 1.
 - KG edge removals need consent. Recommendation: make the block a remark (judgement).
 
 - **2026-12-31T22:29:04Z (coordinator) candidate correct statement; owner: "try to find correct".** At q = 1, −Li₂(−z) = ∫∫_{0<s<t<z} ds/(1+s) dt/t: a surface integral over the simplex (a disc with boundary), not over the closed E_i. Crossed module: the central extension Heis → ℝ², inertia ℝ ≠ 0; pair α = e₀ dt/t + e₁ ds/(1+s), β central. Checked exactly: the simplex identity through z^25; the q-version (symmetric Jackson of ds/(1+s), then ordinary dt/t) equals −Li₂^q(−z) through z^15. NOT proved: the fit with Yekutieli's hypotheses (cut-off at t = 0, sign). Not a mass, not (∇_A q, L∧F⁺); z is a free endpoint. Assigned to the mass-tower session; exact before/after goes to an owner card.
+
+## 2026-12-31 ~23:40Z: owner cards A, B, C ("for mass tower, can we pruse all A B C")
+- A rename + C sum rule: draft #22271 (head 0c2ceea33c). No number moves (verified at the producer). The stretch-principle restatement needs the owner's OK.
+- B log-of-coloured-traces: draft #22276 (head 0a583a6ecc). Aczél in Lean (eq_mul_log). Links normalised by [j+1]^c. Trefoil zeros at even N (exact, N ≤ 14). Converges at q₀: 3₁ ≈ −0.1749362, 4₁ ≈ +0.7985659; proved for 4₁. Free choices sent.
+- #22260 (stage B) merged.
