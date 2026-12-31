@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:35:17Z",
- "generatedBy": "preview-index.yml run 52879510630",
+ "generatedAt": "2026-12-31T01:38:29Z",
+ "generatedBy": "preview-index.yml run 52879848350",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21961,
+   "title": "JWST LRD neutral-H cocoon 3D geometry, pulled-outflow asymmetry, & QOU chromatic trough-center discriminant",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "18c85f36a89e22956187c5b0b03ac9ea44e79de1",
+   "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
+   "updatedAt": "2026-12-31T01:35:20Z",
+   "createdAt": "2026-12-30T19:32:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21927,
    "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
@@ -2199,62 +2213,6 @@
    "branch": "antigravity/w5-kaon-kl3-ademollo-gatto-unitarity-2026-12-30",
    "updatedAt": "2026-12-30T19:34:06Z",
    "createdAt": "2026-12-30T19:34:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21967,
-   "title": "feat(dis): Callan-Gross spin-1/2 proof, 4-loop Bjorken & GLS sum rules, and Gottfried sea-quark asymmetry",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "214ff2ed205f172112a814fddbede95e1ff630f3",
-   "branch": "antigravity/w6-dis-bjorken-gls-callan-gross-2026-12-30",
-   "updatedAt": "2026-12-30T19:34:01Z",
-   "createdAt": "2026-12-30T19:34:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21966,
-   "title": "feat(standard_model,lean): Etherington distance-duality, axion-free transparency (#21866), Tolman dimming & SN Ia M_B<->H_0 bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "176e54dc71722b64e488effaf98c93e510f537b1",
-   "branch": "antigravity/w12-etherington-tolman-snia-2026-12-30",
-   "updatedAt": "2026-12-30T19:33:47Z",
-   "createdAt": "2026-12-30T19:33:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21964,
-   "title": "StandardModel: Pion\u2013Pion Scattering (Weinberg 7:-2 Law), Exact Adler Zero, NA48/2 & DIRAC Pionium (A_{2\u03c0}) Lifetime, & f_0(500) Chiral Threshold Audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9690652551cc76b7af9feb42d8796a6572a7479c",
-   "branch": "antigravity/w4-m18-pipi-adler-pionium-2026-12-30",
-   "updatedAt": "2026-12-30T19:33:06Z",
-   "createdAt": "2026-12-30T19:33:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21961,
-   "title": "JWST LRD neutral-H cocoon 3D geometry, pulled-outflow asymmetry, & QOU chromatic trough-center discriminant",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bd7bfe7d4de6afb89b6339e6893c7adb876f7df4",
-   "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
-   "updatedAt": "2026-12-30T19:32:12Z",
-   "createdAt": "2026-12-30T19:32:11Z",
    "author": "litlfred",
    "thread": {}
   },
