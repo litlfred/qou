@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-31T22:37:08Z
+updated_at: 2026-12-31T23:16:48Z
 parent: qou-4iop
 ---
 
@@ -44,3 +44,12 @@ Owner card taps 2026-12-31 (coordinator session, relayed; this session did not s
 Preregistration committed first: computations/probes/n5_single_trace_rule/PREREGISTRATION.md (branch claude/n5-single-trace-rule-koide-obstruction-2026-12-31, 8016def5a5). Class C1: m_g = L(σ^{2g}) for one g-independent linear functional. Class C2 (log of the Markov trace) is listed and not run.
 Disclosure: the C1 prediction (σ⁴ = (h²+2)σ² − 1, so m₃ = (q²+q⁻²)m₂ − m₁) was worked out by hand before the registration was written; nothing was evaluated numerically.
 Next: Lean QOU/StandardModel/N5SingleTraceRuleKoideObstruction.lean.
+
+## 2026-12-31T23:16:48Z — results (N-table worker, https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1)
+Owner card tap relayed 2026-12-31: "A Land, then test log (Recommended)".
+- **Class C1, linear readouts: no for 1 ≤ q ≤ 3.** σ⁴ = (h²+2)σ² − 1, so m₃ = (q²+q⁻²)m₂ − m₁, against m₃ > 13.69 m₂ for an ordered Koide triple. Lean QOU/StandardModel/N5SingleTraceRuleKoideObstruction.lean. PR 22285, head 2a27962222defc3f5b034e3dae6a2dfdade391ff, ready, not merged at the time of writing.
+- **Class C2, logarithm of the parameter-free rank-two Markov trace: no for every q ≥ 1, by proof; the evaluation was not run.** t₂ ≥ q², t₃ ≤ q⁶, so t₃ ≤ t₂³ and m₃ ≤ 3m₂. Lean QOU/StandardModel/N5LogTraceRuleKoideObstruction.lean. Draft PR 22303, head 8575744f0ae3f52f3f3016bb7b13723424536aac.
+- Both sorry-free on Lean 4.35.0 (lean-direct, private restore). Both preregistered before the Lean was written; in both cases the key identity was found by hand before the registration (disclosed in the RESULTS files). No measured mass and no value of q₀ is used.
+- Scope (a) in both cases: a no for the registered class only. Not covered: logarithms of traces with free weights, other Markov parameters, rules that differ between generations (the paper's two-rule reading is of that kind and is untouched).
+- Sent to the swarm manager for the owner's card: one sentence for rem:lepton-ladder-details citing both negatives.
+**Missing before this can close:** PRs 22285 and 22303 merged; the owner's answer on the details-block sentence. The row itself stays: no single rule is derived.
