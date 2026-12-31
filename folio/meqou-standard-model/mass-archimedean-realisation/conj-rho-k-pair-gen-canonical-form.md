@@ -36,7 +36,7 @@ The Kashaev-limit form (six-term $T_3$) provides the anticipated canonical form.
 | $f_2 = -\text{Li}_2^q(-\|V_i V_j\|) \cdot z^2$ | Conjectural | Matches six-term $T_3$; derivation pending |
 | Naive log-additive form | Refuted | Numerical pair-generator extension |
 | Wedderburn-coupled form | Partial | Correct Wedderburn weights, wrong functional form |
-| [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md) | Conjectural | Not proved; its Lean takes the formula as a structure field. For the proton it falls short of the measured mass by a factor of about $104$ |
+| [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md) | Conjectural | Not proved; its Lean takes the formula as a structure field. For the proton it falls short of the measured mass by a factor of about $396$ |
 
 **Wedderburn-coupling structure**
 

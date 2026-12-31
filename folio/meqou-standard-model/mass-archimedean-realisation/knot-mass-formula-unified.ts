@@ -20,7 +20,6 @@ export default conjecture({
     "thm:frobenius-codim-universal",
     "conj:knot-factor-frobenius-pairing",
     "def:atomic-mass-gb-nf",
-    "def:six-term-mass-expression",
     "meqou-geometry-and-mass:prop:braid-trace-never-zero",
   ],
   cites: ["kassel1995", "codata2022"],
