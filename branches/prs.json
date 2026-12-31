@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:49:06Z",
- "generatedBy": "preview-index.yml run 52873384476",
+ "generatedAt": "2026-12-31T00:56:53Z",
+ "generatedBy": "preview-index.yml run 52874436836",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21919,
+   "title": "feat(standard_model,lean): CMB recombination (z_*=1089.9), closed-form sound horizon (r_s, theta_s), SU(7)_dark Delta N_eff & Hubble-tension audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fd90e436f6f097cd381115699679fa85712164df",
+   "branch": "antigravity/w12-cmb-sound-horizon-hubble-tension-2026-12-30",
+   "updatedAt": "2026-12-31T00:56:26Z",
+   "createdAt": "2026-12-30T18:55:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22166,
    "title": "feat(nuclear): Mission 8 \u2014 Hexadecapole Convexity, T_d 4alpha Cluster Cure & First Zero-Fit Sub-1.35 MeV Global Nuclear Mass Table",
@@ -493,20 +507,6 @@
    "branch": "antigravity/w9-rprocess-beta-delayed-saha-2026-12-30",
    "updatedAt": "2026-12-31T00:05:05Z",
    "createdAt": "2026-12-31T00:05:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21893,
-   "title": "docs(vol2,vol3): integrate Dec 30 flagship results across disjoint folio blocks (#21835, #21836, #21837, #21849, #21851, #21852, #21862)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "232822da217977d15b84f9bfce0460ab8ce0e101",
-   "branch": "antigravity/w7-vol23-flagship-results-integration-2026-12-30",
-   "updatedAt": "2026-12-31T00:02:51Z",
-   "createdAt": "2026-12-30T18:29:38Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2605,20 +2605,6 @@
    "branch": "antigravity/w11-gravitational-lensing-tdcosmo-2026-12-30",
    "updatedAt": "2026-12-30T18:57:16Z",
    "createdAt": "2026-12-30T18:57:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21919,
-   "title": "feat(standard_model,lean): CMB recombination (z_*=1089.9), closed-form sound horizon (r_s, theta_s), SU(7)_dark Delta N_eff & Hubble-tension audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "73467fb3470fe5611eea5abf10a2bdf2eaa6028d",
-   "branch": "antigravity/w12-cmb-sound-horizon-hubble-tension-2026-12-30",
-   "updatedAt": "2026-12-30T18:55:57Z",
-   "createdAt": "2026-12-30T18:55:56Z",
    "author": "litlfred",
    "thread": {}
   },
