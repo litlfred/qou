@@ -11,7 +11,7 @@ tags:
     - fit-reduction
 parent: qou-10v9
 created_at: 2026-12-31T15:45:00Z
-updated_at: 2026-12-31T15:45:00Z
+updated_at: 2026-12-31T16:05:00Z
 ---
 
 Owner, 2026-12-30, verbatim: *"imported formulas need to be tracked and derived."* Owner card tap 2026-12-30: *"1 External formula (Recommended)"* (status word for these rows).
@@ -23,3 +23,5 @@ Rules for every child: no new fitted or selected quantity; preregister any probe
 Not covered yet: rows of the 2026-12-24 to 12-26 wave that cite no Bridge module; the 26 bridges reviewed in PR #21761 that the scorecard does not cite.
 
 2026-12-31: created by the scorecard-audit session (session_01EucfRoPjLK5N2ghvXT4GRo) on the swarm manager's assignment (qou-sw31). The children are script-made from the ledger; only 20 of the 80 rows were read by hand.
+
+2026-12-31 16:05Z (session_01EucfRoPjLK5N2ghvXT4GRo): children qou-ef79 to qou-ef86 added for 12 further rows (8 modules), owner tap "A Same treatment (Recommended)"; follow-up PR #22224 (draft, stacked on #21758). PR #21758 owner-approved for the merge queue at head 49bc6ae556 (tap "Approve both (Recommended)", relayed). Note: the first push of ef00..ef78 at 15:37Z was rejected and went unnoticed; they reached the branch at about 16:03Z.
