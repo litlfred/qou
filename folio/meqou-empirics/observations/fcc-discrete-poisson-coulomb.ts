@@ -9,6 +9,7 @@ export default conjecture({
   label: "conj:fcc-discrete-poisson-coulomb",
   title: "FCC discrete Poisson Coulomb for the helium-3 to tritium split",
   lean: { ref: "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass" },
+  cites: ["watson1939-triple", "inoue1974", "mano1974", "joyce1998", "nogga2003"],
   tags: ["coulomb", "fcc-lattice", "mirror-nuclei"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): FccLatticeGreen" },
