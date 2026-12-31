@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:45:21Z",
- "generatedBy": "preview-index.yml run 52888479267",
+ "generatedAt": "2026-12-31T02:48:08Z",
+ "generatedBy": "preview-index.yml run 52888771081",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1202,62 +1202,6 @@
    "branch": "antigravity/w10-generic-genus-f36-bring-2026-12-30",
    "updatedAt": "2026-12-30T23:12:59Z",
    "createdAt": "2026-12-30T23:12:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22076,
-   "title": "docs(folio): Wave-14 strictly disjoint Vol 3/4 integration (#22026, #22048, #22054-#22056, #22058)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6659a2c69a605494639a302caf45b771bcb4ec80",
-   "branch": "antigravity/w7-vol34-wave14-bhseeds-superrad-ftable-2026-12-30",
-   "updatedAt": "2026-12-30T23:11:34Z",
-   "createdAt": "2026-12-30T23:11:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22075,
-   "title": "StandardModel: Deep Reduction of the 3 Top-Level N-Table Root Choices (N28, N47, N18) to Minimal 5-Atom Kernel",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4d8989e94ea2edf1431d6ad1daad71fe2f994217",
-   "branch": "antigravity/w14j-root-choices-n28-n47-n18-2026-12-30",
-   "updatedAt": "2026-12-30T23:11:18Z",
-   "createdAt": "2026-12-30T23:11:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22074,
-   "title": "feat(standard_model): F17 Audit, Volume-II F6/F19, F38 Port-Cap Minimality & Complete 49/49 F1-F49 Master Closure Certificate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "86663cb4773c1c7806d4aa8f852297e44e22addd",
-   "branch": "antigravity/w4-m26-f17-f1-f49-master-2026-12-30",
-   "updatedAt": "2026-12-30T23:11:14Z",
-   "createdAt": "2026-12-30T23:11:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22073,
-   "title": "hadron/nuclear: F30 renormalon-free M_D/M_B (1S/PS/MSR) and Geiger-Nuttall octupole Q_alpha audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2762dba88180610b3825f263bb1147e2dd96a20b",
-   "branch": "antigravity/w11-f30-renormalon-free-md-mb-qalpha-2026-12-30",
-   "updatedAt": "2026-12-30T23:10:29Z",
-   "createdAt": "2026-12-30T23:10:28Z",
    "author": "litlfred",
    "thread": {}
   },
