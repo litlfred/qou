@@ -17,6 +17,11 @@ export default conjecture({
   ],
   tags: ["bring-surface", "braid-group", "equivariance", "conjectural-framing"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-31",
+      body: "Order-5 group obstruction and strand-threshold arithmetic proved unconditionally in `QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.delta255_coprime_five_trivial_and_strand_thresholds`: any triple `(a, b, c)` with `b^5 = c^5 = abc = 1` in a group of exponent coprime to `5` (including `S_1..S_4`, `|S_4| = 24`) is trivial (`a = b = c = 1`), alongside `∀ n ≤ 9, n / 2 ≤ 4`, `5 * 2 = 10`, and `C(5,2) * 3 = 30`. Canonical reduction systems in `B_n/Z` and Part (b) remain open.",
+    },
     { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.BringEquivariantBraidLabellingsClass`, `0` global instances, `fake_retirements = 0`) with proved consequence `equivariant_braid_pow`." },
     {
       kind: "status",

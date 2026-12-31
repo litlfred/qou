@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Conditional on canonical Markov weights: $\\Delta\\mathrm{tr}_M^{\\text{can}}(q)$ factors $(q^2 - 1)$",
   uses: [
-    "conj:qbeta-per-block-chi-closed-forms",
+    "prop:qbeta-per-block-chi-closed-forms",
   ],
   cites: ["wenzl1988", "hoefsmit1974"],
   tags: [

@@ -12,7 +12,7 @@
   ],
   "label": "conj:fibre-polynomial-growth",
   "kind": "conjecture",
-  "title": "Polynomial growth of the fibre (named choice N46)",
+  "title": "Polynomial growth of the fibre",
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],
@@ -21,15 +21,15 @@
     "references/bichon-derijdt-vaes2006",
     "references/woronowicz1987",
     "references/walton-wang2016",
-    "references/chirvasitu-walton-wang2019"
+    "references/chirvasitu-walton-wang2019",
+    "references/zhang1998"
   ],
   "tags": [
     "fibre-functor",
     "growth",
-    "named-choice",
     "conditional"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth",
+  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_five_way_equivalence",
   "text": "fibre-polynomial-growth.md",
   "provenance": "authored"
 }

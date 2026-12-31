@@ -36,7 +36,7 @@
         },
         "reviewed_at": "2026-11-15T21:57:27.369Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "S↔L: ref resolves only to the sibling (no library decl). `tr_M₁ tr_M₂ : ℝ` are arbitrary reals and `J₁ := C * tr_M₁` (lean:53) defines the Jones value as C·tr. The theorem is then the tautology C·a/(C·b) = a/b over hypothesised values; no braid, trace or Jones polynomial appears. Several further problems. (i) The writhe factor that the docstring says belongs to C (lean:35, \"(-q^{-3/2})^{-w(β)}\") is dropped from `jonesNormFactor` (lean:40). (ii) The Gram/LP/shadow-price claim (md:11) has no Lean content; `gram_entry_proportional` is `C * x = C * x := rfl` (lean:76-77). (iii) Real-only q > 0 is gratuitous for an algebraic cancellation. S↔P: the statement asserts J_{K1}/J_{K2} = tr_M(β1)/tr_M(β2) for all β1, β2 ∈ B_n with a writhe-free C (md:1). The prf itself says C carries (-q^{-3/2})^{-w(β)} and \"cancels in ratios of braids with the same writhe\" (prf:5-6); for different writhes it is \"applied post-hoc\" (prf:7-8). The statement therefore claims more than is proved: an equal-writhe hypothesis is missing. The \"global scalar\" claim for G_ij = tr_M(b_i b_j) (md:11) fails for the same reason, since the correction depends on w(b_i)+w(b_j) and is not global. The loop prefactor q^{1/2}+q^{-1/2} is also the one retracted under convention D in markov-pair-z2.ts:34.",
+        "evidence": "S\u2194L: ref resolves only to the sibling (no library decl). `tr_M\u2081 tr_M\u2082 : \u211d` are arbitrary reals and `J\u2081 := C * tr_M\u2081` (lean:53) defines the Jones value as C\u00b7tr. The theorem is then the tautology C\u00b7a/(C\u00b7b) = a/b over hypothesised values; no braid, trace or Jones polynomial appears. Several further problems. (i) The writhe factor that the docstring says belongs to C (lean:35, \"(-q^{-3/2})^{-w(\u03b2)}\") is dropped from `jonesNormFactor` (lean:40). (ii) The Gram/LP/shadow-price claim (md:11) has no Lean content; `gram_entry_proportional` is `C * x = C * x := rfl` (lean:76-77). (iii) Real-only q > 0 is gratuitous for an algebraic cancellation. S\u2194P: the statement asserts J_{K1}/J_{K2} = tr_M(\u03b21)/tr_M(\u03b22) for all \u03b21, \u03b22 \u2208 B_n with a writhe-free C (md:1). The prf itself says C carries (-q^{-3/2})^{-w(\u03b2)} and \"cancels in ratios of braids with the same writhe\" (prf:5-6); for different writhes it is \"applied post-hoc\" (prf:7-8). The statement therefore claims more than is proved: an equal-writhe hypothesis is missing. The \"global scalar\" claim for G_ij = tr_M(b_i b_j) (md:11) fails for the same reason, since the correction depends on w(b_i)+w(b_j) and is not global. The loop prefactor q^{1/2}+q^{-1/2} is also the one retracted under convention D in markov-pair-z2.ts:34.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
       },
       {
@@ -107,6 +107,23 @@
         "reviewed_at": "2026-12-22T23:28:55.235Z",
         "reviewed_sha": "99dccec8c03332d8822dfb2bdfcb2b3b11608ee2",
         "notes": "RT-3 pass 28 fix (owner card 2026-12-22 23:07Z): the scalars that cancel are now named (C(n,q) and the writhe factor) with the same-strand-count, same-writhe condition; the Lean statement is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "45b645d3ba17",
+          "ts": "5f0827b8a092",
+          "lean": "c4c39671d6d3",
+          "proof_md": "b90416694a2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-review-qou-9nf0-bf0z-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T15:28:00Z",
+        "reviewed_sha": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
+        "evidence": "Cold verification (qou-bf0z): replaced stale Real/rfl sibling markov-trace-ratio-exact.lean with Stage-T2 import shim pointing to QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact, which proves both the writhe-framed Jones ratio (jones_ratio_cleared, jones_ratio, equal-writhe cancellation) and full LP primal/dual rescaling (ratio_scale_invariant, argmin_scale_invariant, positivity_scale_invariant, dualFeasible_scale, dualOptimal_scale: (y_0, y, w) <-> (c y_0, y, c w)) over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]. Compiled directly with Lean v4.35.0 (-DautoImplicit=false -DwarningAsError=true) EXIT 0; 0 sorry, 0 custom axioms."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -563,7 +580,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (§7c / §3b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (\u00a77c / \u00a73b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
