@@ -7,6 +7,9 @@
   "W12": "s0^2 s1^-1 s0 s1^-1 s0 s1^-2 s0 s1^-1 s0 s1^-1"
  },
  "k_max": 12,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorNote": "one run is at the proton pin; the other is at the fixed value q = 1.11 quoted in rem:constituent-rule-details",
  "runs": {
   "q=1.11": {
    "q": "1.11",

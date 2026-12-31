@@ -78,6 +78,9 @@ def main() -> int:
         "arithmetic": "python-flint arb, 360 bits; no float64",
         "words": {"B": "(s0 s1^-1)^3", "W12": "s0^2 s1^-1 s0 s1^-1 s0 s1^-2 s0 s1^-1 s0 s1^-1"},
         "k_max": K_MAX,
+        "q0Anchor": "proton",
+        "q0Value": mp.nstr(q0, 50),
+        "q0AnchorNote": "one run is at the proton pin; the other is at the fixed value q = 1.11 quoted in rem:constituent-rule-details",
         "runs": {
             "q=1.11": run("1.11", "q=1.11"),
             "q=q0(proton pin)": run(mp.nstr(q0, 60), "q0"),
