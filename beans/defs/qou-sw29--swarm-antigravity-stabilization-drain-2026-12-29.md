@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-31T18:07:21Z
+updated_at: 2026-12-31T19:20:03Z
 ---
 
 ## Role & Peer Coordination
@@ -160,3 +160,5 @@ updated_at: 2026-12-31T18:07:21Z
 Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44Z–23:44Z` Dec 30, `16/16` Train 1A+1B PRs landed through `bbc514eb858c`) completed; live Swarm-1 handover continues in `qou-hd30` (`#18883#issuecomment-8258155423`).
 
 - **2026-12-31T18:07:21Z:** Non-merging mode (`origin/main @ 9fa48f5e693c`); PR `#22172` (post-wave data-source + OA sync) handed off (`ready-to-merge`); subagents 429-paused (~`20:50Z` reset) so coordinator is directly executing owner priorities: (1) Vol 0 front-matter translation refresh, (2) `v0/ns/WorkItem` KG node type + harness-wide docs audit with consistent 'Do it yourself' popout panels, (3) shipping completed `W-C`/`W-D` worktrees.
+
+- **2026-12-31T19:20:03Z:** Non-merging mode (`origin/main @ 9fa48f5e693c`); opened Ready PR `#22251` (`100%` Vol 0 front-matter translations `meqou-foundations` + `authors-note` across all 5 UN locales); `#22030` `MERGED`; next: `v0/ns/WorkItem` + `folio-assistant-sci` DIY popout panels + `W-B`/`W-C` Ready PRs.
