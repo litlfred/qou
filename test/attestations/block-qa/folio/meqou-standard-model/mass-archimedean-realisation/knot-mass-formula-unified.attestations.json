@@ -691,6 +691,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.md:1 still opens '*The categorical mass of the vortex varrho is exactly:*' on a conjecture block without the Lean sibling's accuracy caveat.",
         "notes": "Cold re-review (qou-vstf Batch 14): unqualified 'is exactly' opening on conjecture block remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "31b8d4656553",
+          "ts": "f0dc3c58bb76",
+          "lean": "d12e81072440"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated knot-mass-formula-unified.md:1: explicitly framed opener as a conjecture ('This conjecture proposes...') aligned with the block's measurement-comparison caveat."
       }
     ],
     "trap-nonspeakable": [
@@ -728,6 +743,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.md:19 still reads 'The brane tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the aether's universal algebra representation overhead.'",
         "notes": "Cold re-review (qou-vstf Batch 14): 'resolves the computational cost' and 5-noun 'universal algebra representation overhead' remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "31b8d4656553",
+          "ts": "f0dc3c58bb76",
+          "lean": "d12e81072440"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated knot-mass-formula-unified.md:19: replaced opaque jargon ('resolves the computational cost', 'universal algebra representation overhead') with clear descriptions of the three terms."
       }
     ]
   }
