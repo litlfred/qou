@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:04:42Z",
- "generatedBy": "preview-index.yml run 52890802132",
+ "generatedAt": "2026-12-31T03:07:35Z",
+ "generatedBy": "preview-index.yml run 52891264991",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -978,62 +978,6 @@
    "branch": "antigravity/w11-sk-equivariant-cohomology-universal-q-collapse-2026-12-30",
    "updatedAt": "2026-12-30T23:31:52Z",
    "createdAt": "2026-12-30T23:31:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22099,
-   "title": "feat(standard_model): generic-QOU first-principles pullback of top fan-out open roots N48 (19) & F39 (14)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fa7f91f8dc2cc88e7a6789ee7e7bc422a295bcba",
-   "branch": "antigravity/w13-n48-f39-generic-qou-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T23:31:28Z",
-   "createdAt": "2026-12-30T23:31:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22098,
-   "title": "Generic-QOU (r_V, N_g, N_H) Sphaleron Chemical Equilibrium, Sakharov Exhaustion & (r_V, r_D) ADM Cogenesis Pullback",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6b6a8dc60ee12287e6e0b65ce0828332c454f9c3",
-   "branch": "antigravity/w12-generic-sphaleron-sakharov-cogenesis-2026-12-30",
-   "updatedAt": "2026-12-30T23:29:21Z",
-   "createdAt": "2026-12-30T23:29:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22097,
-   "title": "feat(foundations): generalized Bring power-sum curve tower B_N (N=3..9) & minimal-hyperbolic N=5 uniqueness (zero SM assumptions)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "545cfa96e65e73ad21569022c3ad56f272c8671f",
-   "branch": "antigravity/w8-generalized-bring-tower-n5-2026-12-30",
-   "updatedAt": "2026-12-30T23:28:30Z",
-   "createdAt": "2026-12-30T23:28:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22096,
-   "title": "feat(qou): Track-2 Pillar 6 \u2014 Generic Hecke H_n(q) sector exhaustion, Burnside/Plancherel completeness (n=2..5, all ranks r), & exotic sector fate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "48863aef04eb408993a0d85ba4ebe26c98f00e89",
-   "branch": "antigravity/w10-generic-qou-hecke-exhaustion-2026-12-30",
-   "updatedAt": "2026-12-30T23:27:55Z",
-   "createdAt": "2026-12-30T23:27:54Z",
    "author": "litlfred",
    "thread": {}
   },
