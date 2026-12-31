@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:39:14Z",
- "generatedBy": "preview-index.yml run 53009566894",
+ "generatedAt": "2026-12-31T17:42:36Z",
+ "generatedBy": "preview-index.yml run 53010311506",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,19 @@
  },
  "prs": [
   {
-   "number": 22229,
-   "title": "feat(lean,vol1): close qou-z3k1 LevelSufficiency vacuity and prove Vol 1 exact algebraic conjectures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6a99596bf8981e88089d2e9f80cb0a08cc11e5a2",
-   "branch": "antigravity/w12-rtxm-vacuity-and-vol1-conjectures",
-   "updatedAt": "2026-12-31T17:37:21Z",
-   "createdAt": "2026-12-31T16:04:23Z",
+   "number": 22247,
+   "title": "compute_t2_t3_from_vols: evaluate \u2212Li\u2082^q(\u2212|V\u0302|), refuse arguments outside the proved domain",
+   "stage": "ready",
+   "labels": [],
+   "head": "b58707a3b5201b760b8f17777241b1cec03e2bde",
+   "branch": "claude/li2q-sign-fix-refuse-range-2026-12-31",
+   "updatedAt": "2026-12-31T17:41:57Z",
+   "createdAt": "2026-12-31T17:41:57Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
   },
   {
    "number": 22246,
@@ -132,40 +133,6 @@
    "branch": "claude/three-strand-braid-end",
    "updatedAt": "2026-12-31T17:36:30Z",
    "createdAt": "2026-12-31T17:36:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
-   "number": 22241,
-   "title": "Habiro's theorem on Brunnian links, stage 0: verbatim statements, citation fix, staged plan (qou-q64u)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d02455fa9e275439ef0353384436eb4ab0e2c1f6",
-   "branch": "claude/habiro-clasper-stage0-literature-2026-12-31",
-   "updatedAt": "2026-12-31T17:36:27Z",
-   "createdAt": "2026-12-31T17:21:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   }
-  },
-  {
-   "number": 22243,
-   "title": "Audit gap 3: preregistered row-sum check of the q-Schulten-Gordon recursion (negative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "60bf20790bac43a7ecab89c2aa63cf68ff6c4894",
-   "branch": "claude/sg-row-sum-check",
-   "updatedAt": "2026-12-31T17:35:04Z",
-   "createdAt": "2026-12-31T17:23:18Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
