@@ -2,11 +2,11 @@
 # qou-mqfl
 $schema: bean/1.0.0
 title: 'Route 3: Bring [[60,8]] homological code; logical space = H^1 = the 8 harmonic modes (generalise HaPPY)'
-status: completed
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-12-31T22:27:56Z
+updated_at: 2026-12-31T22:28:47Z
 parent: qou-qrrb
 ---
 
@@ -32,3 +32,7 @@ Lean item done in PR #22263 (head 85df5e9199ab, not yet merged). QOU/BringsSurfa
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2026-12-31: Lean item done. litlfred/qou#22263 merged (merge 06613cc845e718d8d5e6bf0daae50d94ac1e3e07): QOU/BringsSurface/BringCodeLogicalDimension.lean, theorem bring_code_logical_dimension : Nat.card H1 = 2^8 (k = 8 over GF(2) on the {5,4} map, T2, sorry-free).
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2026-12-31 correction: reopened. I closed this an hour ago, but 'Done when' also needs a content block (.ts/.md/.lean + .jsonld). The Lean half is done (#22263, merge 06613cc845e, BringCodeLogicalDimension.lean). Still open: the content block (math content, so owner card first) and part (b), the HaPPY descent.
