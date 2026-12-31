@@ -36,9 +36,11 @@ as the definition, in any group `G` with a family `g : ι → G` of generators:
   modulo the `k`-th term of the lower central series (in the convention `Γ₁ = G` of the
   literature).
 
+* `ckSubgroup_eq_lcs`, `ckRel_iff_mem_lcs`: when `g` generates `G`, `ckSubgroup g (n + 1) = Γ_n`,
+  so group-level `C_{n+1}`-equivalence is exactly congruence modulo `Γ_n`.
+
 Not in this file: the identification of this model with claspers in a 3-manifold (cited in the
-audit); closed braids and Markov moves; the converse inclusion `Γ_{k-1} ≤ ckSubgroup g k` when
-`g` generates `G`.
+audit); closed braids and Markov moves.
 
 -- Ref: [habiro2000claspers] Claspers and finite type invariants of links, §3
 -- Ref: [habiro2007brunnian] Brunnian links, claspers and Goussarov–Vassiliev finite type invariants, §2.2
@@ -196,5 +198,90 @@ theorem ckSubgroup_le_lcs (g : ι → G) (k : ℕ) :
 theorem CkRel.mem_lcs {g : ι → G} {k : ℕ} {a b : G} (h : CkRel g k a b) :
     a⁻¹ * b ∈ (⊤ : Subgroup G).lowerCentralSeries (k - 1) :=
   ckSubgroup_le_lcs g k h
+
+/-! ## The converse for a generating family -/
+
+/-- For a tree `t` and the normal subgroup `N = ckSubgroup g (t.numLeaves + 1)`: if `g` generates
+`G`, then `t.eval g` is central modulo `N`. -/
+theorem CTree.eval_central_mod (g : ι → G) (hg : Subgroup.closure (Set.range g) = ⊤)
+    {k : ℕ} (t : CTree ι) (ht : k ≤ t.numLeaves) (b : G) :
+    ⁅t.eval g, b⁆ ∈ ckSubgroup g (k + 1) := by
+  have hb : b ∈ Subgroup.closure (Set.range g) := by rw [hg]; exact Subgroup.mem_top b
+  -- the elements commuting with `t.eval g` modulo `N` form a subgroup containing the generators
+  let N := ckSubgroup g (k + 1)
+  let C : Subgroup G := (Subgroup.centralizer {(QuotientGroup.mk' N (t.eval g))}).comap
+    (QuotientGroup.mk' N)
+  have hgen : Set.range g ⊆ C := by
+    rintro _ ⟨i, rfl⟩
+    have hmem : ⁅t.eval g, g i⁆ ∈ N :=
+      ckSubgroup_antitone g (Nat.succ_le_succ ht)
+        (eval_mem_ckSubgroup g (CTree.node t (CTree.leaf i)))
+    have h1 : (QuotientGroup.mk' N) ⁅t.eval g, g i⁆ = 1 :=
+      (QuotientGroup.eq_one_iff _).mpr hmem
+    rw [map_commutatorElement, commutatorElement_eq_one_iff_mul_comm] at h1
+    show (QuotientGroup.mk' N) (g i) ∈ Subgroup.centralizer {(QuotientGroup.mk' N (t.eval g))}
+    rw [Subgroup.mem_centralizer_iff]
+    intro x hx
+    rw [Set.mem_singleton_iff] at hx
+    subst hx
+    exact h1
+  have hbC : b ∈ C := (Subgroup.closure_le C).mpr hgen hb
+  have hcomm : (QuotientGroup.mk' N) (t.eval g) * (QuotientGroup.mk' N) b =
+      (QuotientGroup.mk' N) b * (QuotientGroup.mk' N) (t.eval g) :=
+    (Subgroup.mem_centralizer_iff.mp hbC) _ (Set.mem_singleton _)
+  have h1 : (QuotientGroup.mk' N) ⁅t.eval g, b⁆ = 1 := by
+    rw [map_commutatorElement, commutatorElement_eq_one_iff_mul_comm]
+    exact hcomm
+  exact (QuotientGroup.eq_one_iff _).mp h1
+
+/-- If `g` generates `G`, then `⁅ckSubgroup g k, ⊤⁆ ≤ ckSubgroup g (k + 1)`. -/
+theorem commutator_ckSubgroup_top_le (g : ι → G) (hg : Subgroup.closure (Set.range g) = ⊤)
+    (k : ℕ) : ⁅ckSubgroup g k, (⊤ : Subgroup G)⁆ ≤ ckSubgroup g (k + 1) := by
+  let N := ckSubgroup g (k + 1)
+  -- the elements central modulo `N` form a normal subgroup containing the tree values
+  have hle : ckSubgroup g k ≤ (Subgroup.center (G ⧸ N)).comap (QuotientGroup.mk' N) := by
+    apply Subgroup.normalClosure_le_normal
+    rintro x ⟨t, ht, rfl⟩
+    show (QuotientGroup.mk' N) (t.eval g) ∈ Subgroup.center (G ⧸ N)
+    rw [Subgroup.mem_center_iff]
+    intro q
+    obtain ⟨b, rfl⟩ := QuotientGroup.mk'_surjective N q
+    have h1 : (QuotientGroup.mk' N) ⁅t.eval g, b⁆ = 1 :=
+      (QuotientGroup.eq_one_iff _).mpr (t.eval_central_mod g hg ht b)
+    rw [map_commutatorElement, commutatorElement_eq_one_iff_mul_comm] at h1
+    exact h1.symm
+  rw [Subgroup.commutator_le]
+  intro a ha b _
+  have hc : (QuotientGroup.mk' N) a ∈ Subgroup.center (G ⧸ N) := hle ha
+  have h1 : (QuotientGroup.mk' N) ⁅a, b⁆ = 1 := by
+    rw [map_commutatorElement, commutatorElement_eq_one_iff_mul_comm]
+    exact ((Subgroup.mem_center_iff.mp hc) _).symm
+  exact (QuotientGroup.eq_one_iff _).mp h1
+
+/-- If `g` generates `G`, the `n`-th term of the lower central series lies in
+`ckSubgroup g (n + 1)`. -/
+theorem lcs_le_ckSubgroup (g : ι → G) (hg : Subgroup.closure (Set.range g) = ⊤) (n : ℕ) :
+    (⊤ : Subgroup G).lowerCentralSeries n ≤ ckSubgroup g (n + 1) := by
+  induction n with
+  | zero =>
+    rw [Subgroup.lowerCentralSeries_zero, ← hg, Subgroup.closure_le]
+    rintro _ ⟨i, rfl⟩
+    exact leaf_mem_ckSubgroup g i
+  | succ n ih =>
+    rw [Subgroup.lowerCentralSeries_succ]
+    exact le_trans (Subgroup.commutator_mono ih le_rfl) (commutator_ckSubgroup_top_le g hg (n + 1))
+
+/-- **For a generating family, `C_k`-trees generate exactly the `k`-th term of the lower central
+series**: `ckSubgroup g (n + 1) = Γ_n`. So group-level `C_{n+1}`-equivalence is congruence modulo
+`Γ_n`. -/
+theorem ckSubgroup_eq_lcs (g : ι → G) (hg : Subgroup.closure (Set.range g) = ⊤) (n : ℕ) :
+    ckSubgroup g (n + 1) = (⊤ : Subgroup G).lowerCentralSeries n :=
+  le_antisymm (ckSubgroup_le_lcs g (n + 1)) (lcs_le_ckSubgroup g hg n)
+
+/-- For a generating family, `CkRel g (n + 1) a b` iff `a⁻¹ b ∈ Γ_n`. -/
+theorem ckRel_iff_mem_lcs (g : ι → G) (hg : Subgroup.closure (Set.range g) = ⊤) (n : ℕ)
+    (a b : G) : CkRel g (n + 1) a b ↔ a⁻¹ * b ∈ (⊤ : Subgroup G).lowerCentralSeries n := by
+  unfold CkRel
+  rw [ckSubgroup_eq_lcs g hg n]
 
 end QOU.BraidsAndKnots.Clasper
