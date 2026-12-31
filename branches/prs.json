@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:42:27Z",
- "generatedBy": "preview-index.yml run 52888114698",
+ "generatedAt": "2026-12-31T02:45:21Z",
+ "generatedBy": "preview-index.yml run 52888479267",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1258,48 +1258,6 @@
    "branch": "antigravity/w11-f30-renormalon-free-md-mb-qalpha-2026-12-30",
    "updatedAt": "2026-12-30T23:10:29Z",
    "createdAt": "2026-12-30T23:10:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22072,
-   "title": "feat(nuclear,lean,docs): F24 nuclear-pasta 5-phase virial sequence (Sphere\u2192Rod\u2192Slab\u2192Tube\u2192Bubble) & F25 15-emitter superallowed \u03b4_C CVC bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a9b4f70d61fe02eda4352de6f1314dda314a641b",
-   "branch": "antigravity/w9-f24-pasta-f25-delta-c-2026-12-30",
-   "updatedAt": "2026-12-30T23:09:48Z",
-   "createdAt": "2026-12-30T23:09:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22071,
-   "title": "StandardModel: F9 Hodge-dual phase retirement, lift-arm separation, & F23 Group-B zero-fit NLO tightening",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6252947678d5891e113ea7a52dcdf176a39487a6",
-   "branch": "antigravity/w5-f9-arms-f23-groupb-tightening-2026-12-30",
-   "updatedAt": "2026-12-30T23:09:45Z",
-   "createdAt": "2026-12-30T23:09:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22068,
-   "title": "feat(standard-model): Deep obstruction bridge for F8 (UV S5 strand equality), F33 (Vol(4_1) vs T(2,4)), & F45 (unit Stokes S_inst=1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1c6848ad086951d843bb50d449d48ab26dfb8428",
-   "branch": "antigravity/w6-f8-f33-f45-strand-volume-stokes-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T23:07:58Z",
-   "createdAt": "2026-12-30T23:07:57Z",
    "author": "litlfred",
    "thread": {}
   },
