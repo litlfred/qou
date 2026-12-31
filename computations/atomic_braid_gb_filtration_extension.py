@@ -163,7 +163,13 @@ def main() -> int:
             tolerance=0.0,
             source="step count weakly increases when A strictly increases",
         )
-        .save())
+        .save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure symbolic SymPy Grobner-Shirshov filtration-grade and "
+                "reduction-step counts for atomic braid words over H_n; never evaluates q0"
+            ),
+        }))
     print(f"\n  Witness: {out}")
     return 0
 
