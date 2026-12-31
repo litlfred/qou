@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:33:00Z
-updated_at: 2026-12-31T23:03:44Z
+updated_at: 2026-12-31T23:12:35Z
 parent: qou-5vkl
 ---
 
@@ -81,3 +81,6 @@ Draft PR #22279 (@ `6d73cb15acc7`) covers item 4 (`roberts1968`, Crossref-verifi
 - Item 1: draft PR #22293 (@ `0f74dbb66b39`) applies the owner-carded corrections ("A Correct them (Recommended)", relayed by the swarm manager) to the three calibration-free passages. Lines 9 and 80 (0.18 % mean, Z = 1..20) are untouched: no computation field and no witness found, so their pin is unverified.
 - Item 5.1: CORRECTION to this bean. Crossref resolves the RECORD`s DOI 10.1023/A:1022608131142 to Kashaev and Tirkkonen, "Proof of the Volume Conjecture for Torus Knots", J. Math. Sci. 115(1) (2003) 2033-2036; the DOI quoted above (…1022521608092) does not resolve to this paper. PR #22279 (now @ `9df0ef6e30a5`) fixes the record`s note; the key is unchanged.
 - Still open: item 3 (retiring `garoufalidis2013.json` needs the owner`s consent).
+
+## Update 2026-12-31T23:12:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Item 1: PR #22293 merged as `8f384ca3a6`. Open: item 3 (owner consent to retire `garoufalidis2013.json`); items 4, 5.1 and 5.5 are in PR #22279 (not yet merged); lines 9 and 80 of the interpretation block (0.18 % figure, pin unverified).
