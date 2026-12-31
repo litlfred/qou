@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "unital-groebner-bases",
-  "commit": "b9f282891c4092e9c61b2b678814aff58376c77e",
-  "commitDate": "2026-12-31T12:40:34Z",
+  "commit": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
+  "commitDate": "2026-12-31T12:59:34Z",
   "pages": 17,
-  "bytes": 618656,
+  "bytes": 620659,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
