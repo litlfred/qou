@@ -7,37 +7,6 @@
     "path": "folio/meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: \"**Archimedean specialisation (§7c).** This block sits\" is now \"**Archimedean specialisation.** What follows sits\".",
-        "reviewed_at": "2026-08-08T12:00:00Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-rereview",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewrote mass-endomorphism_seq5.md for Milnor standards: improved economy, declarative voice, preserved structure.",
-        "reviewed_at": "2026-07-07T14:26:56.118737Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.118737Z"
-        },
-        "field_hash": {
-          "md": "e0a6e8eb0807",
-          "ts": "7f028140218a",
-          "lean": "6f1e080f81af"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -237,6 +206,37 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:hecke-branching-trace-decomposition (.md, prf:hecke-branching-trace-decomposition, and sibling hecke-branching-trace-decomposition.lean): QOU.MassEndomorphism.hecke_branching_trace_decomposition proves over [CommRing R] (0 sorry) both conjuncts of the proposition under the branched-basis hypothesis (tr ρ_λ(β_1 I β_2) = ∑_p tr(A_p(I) · (ρ_μ(β_1) ⊗ ρ_ν(β_2))) and χ^λ(I) = ∑_p tr A_p(I)), with the post-statement one-strand Pieri and semisimple instantiations also verified in the same module."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: \"**Archimedean specialisation (§7c).** This block sits\" is now \"**Archimedean specialisation.** What follows sits\".",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-endomorphism_seq5.md for Milnor standards: improved economy, declarative voice, preserved structure.",
+        "reviewed_at": "2026-07-07T14:26:56.118737Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.118737Z"
+        },
+        "field_hash": {
+          "md": "e0a6e8eb0807",
+          "ts": "7f028140218a",
+          "lean": "6f1e080f81af"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -1207,6 +1207,22 @@
         "severity": "minor",
         "evidence": "Copular substitution twice in the proposition statement: \"A^lambda_{mu,nu}(I) ... constructs the operator-valued coefficient\" and \"rho_lambda, rho_mu, rho_nu construct the Hoefsmit seminormal representations\". A coefficient does not construct itself; the verb should be the copula.",
         "notes": "FIXED (mechanical, verb only, no math or symbol touched). Before: \"constructs the operator-valued coefficient encoding\" / \"$\\rho_\\lambda, \\rho_\\mu, \\rho_\\nu$ construct the Hoefsmit seminormal representations\". After: \"is the operator-valued coefficient encoding\" / \"$\\rho_\\lambda, \\rho_\\mu, \\rho_\\nu$ are the Hoefsmit seminormal representations\". Math delimiters re-checked after the edit: $$ count even, single-$ count 34 (even)."
+      },
+      {
+        "field_hash": {
+          "md": "025146bd33a6",
+          "ts": "6875e48bf00b",
+          "lean": "1bce39dd8c14",
+          "lean_statement": "62e9c0721d27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: restated over a commutative ring with branched-basis hypothesis; copular verb substitutions ('constructs the operator-valued coefficient', 'construct the Hoefsmit seminormal representations') removed."
       }
     ]
   }

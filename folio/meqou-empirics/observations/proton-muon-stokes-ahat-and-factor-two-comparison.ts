@@ -9,7 +9,9 @@ export default remark({
   interprets: "meqou-standard-model:prop:proton-muon-stokes-ahat-and-factor-two",
   uses: [
     "meqou-standard-model:prop:proton-muon-stokes-ahat-and-factor-two",
+    "meqou-standard-model:thm:proton-twelve-koszul-augmentation-and-cusp-neutrality",
     "meqou-standard-model:rem:proton-muon-subtraction-offset-twelve-instance",
+    "rem:proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison",
     "meqou-standard-model:rem:calibration-inputs",
     "meqou-standard-model:rem:vol41-from-connector",
   ],

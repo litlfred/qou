@@ -1178,6 +1178,22 @@
         "severity": "minor",
         "evidence": "'**Fully proved**' twice, and 'matching the empirical closed form $D(u) = ...$ exactly'. The T_1 'fully proved' rests on a biconditional that is false in general (see the reported complementary-slackness error), and the 'exact' match consumes the empirical shifts 18 and 21 as inputs two sentences earlier.",
         "notes": "proposed: 'Proved modulo the LP-duality library' for T_1/T_3, and for the closed form: 'reproduces the empirical closed form, with the per-nucleon shifts 18 and 21 taken from the witness rather than derived here'."
+      },
+      {
+        "field_hash": {
+          "md": "e5064e49dc89",
+          "ts": "1b63b8428119",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten and proved (confinement_nf_partial_proof) with the proved 12Z + 20N + 14 pole-order remark; '**Fully proved**' and 'matching the empirical closed form ... exactly' removed."
       }
     ],
     "trap-nonspeakable": [

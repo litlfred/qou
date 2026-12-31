@@ -512,6 +512,24 @@
         "severity": "minor",
         "evidence": "Four-bullet list avoids the copula four different ways: 'functioning as the fundamental object', 'acting as Ad(A)', 'corresponds to homogeneous cubics', 'serves as the coordinate ring'. Density, not any single item, is the tell.",
         "notes": "proposed: restore 'is' in each bullet ('$V_{1/2} = \\mathbb{C}^2$ is the defining representation, the fundamental object $V$'). Not applied: four separate list items exceed the two-sentence inline-fix bound."
+      },
+      {
+        "field_hash": {
+          "md": "f8eff3cad23f",
+          "ts": "2482cf3db0fa",
+          "lean": "0dfac50a1bf4",
+          "lean_statement": "f43cfa201d3a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/spin-labels-su2.md:16-20 still uses copula-avoidance verbs across all four spin rows ('functioning as', 'acting as', 'corresponds to', 'serves as').",
+        "notes": "Cold re-review (qou-vstf Batch 10): copula-avoidance cluster in bullet list remains in live .md."
       }
     ]
   }

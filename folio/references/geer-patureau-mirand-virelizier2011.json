@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "geer-patureau-mirand-virelizier2011",
-  "type": "article",
+  "type": "article-journal",
   "title": "Traces on ideals in pivotal categories",
   "author": [
     {
@@ -17,15 +17,20 @@
       "given": "Alexis"
     }
   ],
-  "container-title": "arXiv",
+  "container-title": "Quantum Topology",
   "issued": {
     "date-parts": [
       [
-        2011
+        2013
       ]
     ]
   },
   "number": "arXiv:1103.1660",
   "URL": "https://arxiv.org/abs/1103.1660",
-  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Traces on ideals, dim = tr(id): frame for plain trace versus quantum dimension normalisations (electron count [2]² vs 4)."
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Traces on ideals, dim = tr(id): frame for plain trace versus quantum dimension normalisations (electron count [2]² vs 4).",
+  "volume": "4",
+  "issue": "1",
+  "page": "91-124",
+  "publisher": "European Mathematical Society",
+  "DOI": "10.4171/QT/36"
 }
