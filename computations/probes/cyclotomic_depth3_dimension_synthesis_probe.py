@@ -121,17 +121,20 @@ def _main() -> int:
         relation_matches_expected = False
         if relation is not None:
             # Normalise by GCD
-            from math import gcd
             from functools import reduce
-            g = reduce(gcd, [abs(int(x)) for x in relation
+            def _gcd(a: int, b: int) -> int:
+                a, b = abs(a), abs(b)
+                while b:
+                    a, b = b, a % b
+                return a
+            g = reduce(_gcd, [abs(int(x)) for x in relation
                               if int(x) != 0], 0) or 1
             normalised = tuple(int(x) // g for x in relation)
             sign = -1 if normalised[0] < 0 else 1
             relation_normalized = tuple(s * sign for s in normalised)
             # Compare to expected (also normalised)
-            from math import gcd as _g
-            ge = reduce(_g, [abs(x) for x in expected_relation
-                              if x != 0], 0) or 1
+            ge = reduce(_gcd, [abs(x) for x in expected_relation
+                               if x != 0], 0) or 1
             exp_n = tuple(x // ge for x in expected_relation)
             relation_matches_expected = (relation_normalized == exp_n)
             if not relation_matches_expected:
@@ -191,7 +194,7 @@ def _main() -> int:
         .add_data("per_K_results", results)
         .add_assertion(
             name="dimension_claim_K_minus_3_over_2",
-            computed=float(0 if all_dimension_claims_match else 1),
+            computed=(0.0 if all_dimension_claims_match else 1.0),
             expected=0.0, tolerance=0.5,
             unit=(
                 "0 iff dim = (K−3)/2 = half−1 holds for every K; "
@@ -207,7 +210,7 @@ def _main() -> int:
             computed=mp.nstr(max(
                 mp.mpf(r['direct_orbit_relation_residue']) for r in results
             ), 50),
-            expected=0.0, tolerance=1e-40,
+            expected=0.0, tolerance="1e-40",
             unit=(
                 "max over K ∈ {5,7,11,13} of |2K²·Σ Cl_3(2πj/K) + "
                 "(K²−1)·ζ(3)| (direct evaluation; independent of "
@@ -227,7 +230,13 @@ def _main() -> int:
         )
     )
 
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure Clausen Cl_3(2*pi*j/K) and zeta(3) PSLQ integer-relation "
+            "test at primes K in {5,7,11,13}; never evaluates q0"
+        ),
+    })
     print(f"\nWitness: {out}")
     print()
     print(f"{'K':<3} {'half':<5} {'expected dim':<13} {'observed':<10} "

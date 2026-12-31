@@ -1,0 +1,197 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:39:18.269714+00:00",
+  "commitSha": "473418c0a5e243c84917d6647ef5dcf055c53f90",
+  "assertions": [
+    {
+      "name": "exact_cumulative_coverage_45_47_50_52_of_114",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "45 -> 47 -> 50 -> 52 (top7=53) / 114"
+    },
+    {
+      "name": "sympy_all_5_pullback_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "f29_n32_even_continuum_flip_lt_1e-115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "res=0e-129"
+    },
+    {
+      "name": "f29_wilsonian_dim6_suppression_lt_2pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "eps^2=0.010886986"
+    },
+    {
+      "name": "f31_inverted_F_Bor_strictly_below_classical_6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "F_Bor=4.469139673"
+    },
+    {
+      "name": "f6_doublet_strictly_minimal_across_all_3_invariants",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "2/3 < 1, 3/8 < 1, 1/4 < 1"
+    },
+    {
+      "name": "dual_engine_17_pairs_115dps_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=5.8574373e-118, max_rad=2.8602735e-125"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 217,
+  "computation": "unified-fn-next-top-roots-generic-qou-pullback",
+  "scriptFile": "unified_fn_next_top_roots_generic_qou_pullback_probe.py",
+  "scriptHash": "212ab95a5a69",
+  "scriptCommitSha": "473418c0a5e243c84917d6647ef5dcf055c53f90",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/unified_fn_next_top_roots_generic_qou_pullback_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/unified_fn_next_top_roots_generic_qou_pullback_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified Generic-QOU First-Principles Pullback of the next top-3 open kernel roots (F29, F31, F6), advancing cumulative top-6 open-root coverage from 45/114 (39.47%) to 52/114 (45.61%; 53/114 with tied F33) across all four physical strata with zero fake retirements.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "source_provenance": {
+      "intro_named_choices_md": "folio/meqou-foundations/introduction/intro-named-choices.md",
+      "intro_named_choices_sha256": "59e639ac8d45f493288aad59ca0e23f6e5f6b71b72a8bbddbbb1efa3f2ac1ce1"
+    },
+    "sympy_stage_t2_certification": {
+      "sympy_exact_identity_defects": "0",
+      "identities_verified": "5",
+      "f29_n32_even_bulk_gap_defect": "0",
+      "f31_classical_fbor6_defect": "0",
+      "f31_calibration_drift_defect": "0",
+      "f6_portal_copositivity_sos_defect": "0",
+      "f6_hypercharge_doublet_defect": "0"
+    },
+    "cumulative_root_kernel_drain": {
+      "base_top3_roots": [
+        "N48",
+        "N18",
+        "F39"
+      ],
+      "base_top3_coverage": "45",
+      "next_top3_roots": [
+        "F29",
+        "F31",
+        "F6"
+      ],
+      "after_F29_coverage": "47",
+      "after_F31_coverage": "50",
+      "cumulative_top6_coverage": "52",
+      "cumulative_top7_with_tied_F33": "53",
+      "total_defined_nodes": "114",
+      "top6_fraction_52_over_114_85dps": "0.4561403508771929824561403508771929824561403508771929824561403508771929824561403508772",
+      "top7_fraction_53_over_114_85dps": "0.4649122807017543859649122807017543859649122807017543859649122807017543859649122807018",
+      "marginal_F29_nodes": [
+        "F29",
+        "F47"
+      ],
+      "marginal_F31_nodes": [
+        "F31",
+        "F35",
+        "F45"
+      ],
+      "marginal_F6_nodes": [
+        "F2",
+        "F6"
+      ]
+    },
+    "f29_continuum_pullback_85dps": {
+      "wilsonian_eps_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "dim6_suppression_eps2_85dps": "0.01088698591679619204027377616041849397068682253614726115491038495685826130338125446717",
+      "dim8_suppression_eps4_85dps": "0.0001185264623525186221144177334502207194490055969181644420080433526101869674554558807631",
+      "bulk_gap_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "n32_even_flip_residual": "0e-129",
+      "Q_over_eps2_continuum_ratio_85dps": "1.000907578130588361985964097931196996305046084351846033783400344431827302025829416617",
+      "O_eps2_relative_correction_85dps": "0.0009075781305883619859640979311969963050460843518460337834003444318273020258294166172554",
+      "irreducible_remainder": "4 discrete-to-continuum convergence proofs (QED, QCD, EW, GR)"
+    },
+    "f31_calibration_pullback_85dps": {
+      "cover_degree_ratio": "4 / 2 = 2",
+      "classical_S3_offset": "2 * |S_3| = 12",
+      "inverted_F_Bor_ref_85dps": "4.469139673201232705501549287421417529496049449711781956423171536419828954134130910203",
+      "rel_sensitivity_dc1_85dps": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "rel_sensitivity_dc2_85dps": "0.0005410808394655473568821414336372194200949521064589941451350174886725618906002569123476",
+      "irreducible_remainder": "Axis-complement cover readout (factor 2) & 12 ideal tetrahedra (-m_e each)"
+    },
+    "f6_su2R_pullback_85dps": {
+      "doublet_vs_triplet_dim_ratio_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "doublet_vs_triplet_casimir_ratio_85dps": "0.3750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "doublet_vs_triplet_BL2_ratio_85dps": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "seesaw_rung14_scale_factor_85dps": "761717052.5283246657069056605611893851139857936893328836356414953443766433385602752628",
+      "irreducible_remainder": "Fourth degree-2 strand V_R beyond S0-S2 & doublet breaking selection"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "17",
+      "max_rel_diff": "5.8574372946e-118",
+      "worst_key": "f6_f2_seesaw_rung14_factor",
+      "max_rel_arb_radius": "2.86027351981e-125"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Wilson, K. G. (1971), Phys. Rev. B 4, 3174; Symanzik, K. (1983), Nucl. Phys. B 226, 187",
+        "role": "Irrelevant-operator suppression (a/xi)^{D-d} and O(a^2) even-order lattice continuum improvement (F29)"
+      },
+      {
+        "ref": "Cheeger, J., Muller, W., & Schrader, R. (1984), Comm. Math. Phys. 92, 405",
+        "role": "Discrete-to-continuum convergence boundary for simplicial effective actions (F29)"
+      },
+      {
+        "ref": "Futer, D., Kalfagianni, E., & Purcell, J. (2010), Guts of Surfaces and the Colored Jones Polynomial, Springer",
+        "role": "Degree-2 vs degree-4 covering volume ratio V_1 = 2 V_2 for 3-strand pseudo-Anosov braids (F31)"
+      },
+      {
+        "ref": "Gueritaud, F., & Futer, D. (2006), Algebr. Geom. Topol. 6, 1087",
+        "role": "Canonical 12-tetrahedra ideal triangulation of the proton axis complement (F31 offset 12)"
+      },
+      {
+        "ref": "Mohapatra, R. N., & Pati, J. C. (1975), Phys. Rev. D 11, 566; Senjanovic, G., & Mohapatra, R. N. (1975), PRD 12, 1502",
+        "role": "Left-right SU(2)_L x SU(2)_R x U(1)_{B-L} breaking doublet vs triplet minimality and two-stage RG (F6)"
+      },
+      {
+        "ref": "Kannike, K. (2012), Eur. Phys. J. C 72, 2093",
+        "role": "Vacuum-stability copositivity criteria for two-field Higgs-portal quartic potentials (F6 -> F4)"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(MP_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

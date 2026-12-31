@@ -939,6 +939,21 @@
         "severity": "major",
         "evidence": "Block-final line was the institutional slogan 'We strictly enforce the \"no empirical fits\" policy.' \u2014 a quotable policy closer carrying no mathematical content.",
         "notes": "FIXED: 'We strictly enforce the \"no empirical fits\" policy.' -> 'No rescaling was applied to $\\Delta_\\lambda$.' (preserves the substantive provenance recorded in the witness description, 'no rescaling applied to Delta_lambda^B', drops the slogan)."
+      },
+      {
+        "field_hash": {
+          "md": "44a03bc17da5",
+          "ts": "4b9878372bb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of frobenius-cocasimir-refuted-deuteron.md: institutional slogan ('We strictly enforce the no empirical fits policy.') replaced by 'No rescaling was applied to Delta_lambda.'",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -1010,6 +1025,22 @@
         "severity": "minor",
         "evidence": "Unquantified intensifier 'The gap vastly exceeds the tolerance' plus de-hedged 'strictly enforce' in the closer.",
         "notes": "FIXED: 'The gap vastly exceeds the tolerance.' -> 'The gap exceeds the tolerance.'; the 'strictly enforce' clause removed with the closer. STRUCTURAL (not edited): 'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' is a scope-(b) structural exclusion asserted from a single numerical probe at one isotope with no invariant cited; propose re-scoping to (a): 'The co-Casimir prescription, taken alone, does not close the deuteron binding equation.' Also 'algebraic refutation' mislabels a 70-dps mpmath evaluation at q_0 \u2014 candidate token substitution of 'algebraic' for 'numerical'."
+      },
+      {
+        "field_hash": {
+          "md": "44a03bc17da5",
+          "ts": "4b9878372bb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.md:5 still asserts 'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' (a universal exclusion from one numerical evaluation at q_0 on one isotope, mislabelled 'algebraic refutation').",
+        "notes": "Cold re-review (qou-vstf Batch 14): universal 'algebraic refutation eliminates ... as a universal correction factor' overclaim remains in live .md."
       }
     ],
     "trap-nonspeakable": [
