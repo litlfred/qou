@@ -2,10 +2,10 @@
 # qou-vyq9
 $schema: bean/1.0.0
 title: 'Continuum check: wire field on H² is I/(2π sinh r), flat limit I/(2π r)'
-status: todo
+status: completed
 type: task
 created_at: 2026-11-29T17:29:32Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-31T15:44:25Z
 parent: qou-tpzf
 ---
 
@@ -19,3 +19,7 @@ Theme: Bring graph theory (card G1).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+COMPLETED, verified on origin/main 8238b4b1a4: PR #19457 (merge commit 816514f908, 2026-12-25) landed the H² wire-field remark and its Lean. File: folio/meqou-geometry-and-mass/brings-surface/h2-wire-field-remark.{ts,md} (rem:h2-wire-field). That meets this bean's done-when: a remark stating |B| = I/(2π sinh r), with the flat law I/(2π r) marked as a limit.

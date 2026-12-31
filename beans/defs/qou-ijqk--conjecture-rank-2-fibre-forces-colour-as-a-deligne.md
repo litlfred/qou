@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-18T19:23:54Z
-updated_at: 2026-12-22T11:20:25Z
+updated_at: 2026-12-31T15:44:25Z
 parent: b9cj
 ---
 
@@ -60,3 +60,7 @@ Owner asked (15:25Z) to use the highest-weight commutant (PR 15906, full gl2/gl3
 - 2026-12-25 17:35Z: claimed by thread "Attack the α_s conditional" for the domain case. Plan: rank-one 2x2 split (ad = bc ⇒ column × row) holds over a domain iff it is a DecompositionMonoid (pre-Schreier); GCD domains included, Z[√-5] fails. Then restate deligneFactor_intended over [CommRing R] [IsDomain R] [DecompositionMonoid R]. Bean stays open.
 - 2026-12-25 17:45Z: domain case done on branch claude/deligne-factor-domain-2026-12-25 (head 613cee83c6, no PR yet; card first). RankOneSplit.lean: rankOneSplits_iff_decompositionMonoid (rank-one 2x2 splits iff every element primal, over CancelCommMonoidWithZero); deligneFactor_intended_of_decomposition over [CommRing R] [IsDomain R] [DecompositionMonoid R], same ten hypotheses. Standard axioms, lean-direct exit 0. Remaining: whether the class holds over a non-pre-Schreier domain by another route (rank_one_factor was the only field step; the condition is necessary for that proof, not shown necessary for the class). Bean stays open.
 - 2026-12-25 18:00Z: pre-Schreier is NOT necessary. Branch claude/deligne-factor-domain-2026-12-25 head 653838f2d5 (e0c562a579): deligneFactor_intended_of_domain over any [CommRing R] [IsDomain R], same ten hypotheses. The braid defect gives b·c·(c+dτ)=0 and b·(c+dq)(b+dπ)=0, so with all coefficients nonzero S = d(g−τ)(g′−π) = d·g⁻¹⊗h⁻¹; a zero coefficient splits trivially. Standard axioms, lean-direct exit 0 (re-checked by the thread). PR waits on owner card. For the intended families the conjecture is now proved over every domain; arbitrary gauge families are not covered, so the bean stays open pending owner decision.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Status note; not closed. PR #19470 (merge e2bd8c921d, 2026-12-26) put RankTwoColourJunction/RankOneSplit.lean on main and generalised DeligneFactorInstance.deligneFactor_intended from fields to any [CommRing R] [IsDomain R], under the same ten hypotheses (gauge_crossing_product_form). The domain case listed as open on 2026-12-25 is therefore on main. Whether this settles the conjecture block (what the ten hypotheses still assume) is a statement-level question for the block's owner, so the bean is left open here.

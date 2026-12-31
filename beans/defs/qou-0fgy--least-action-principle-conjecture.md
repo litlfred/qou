@@ -8,7 +8,7 @@ priority: normal
 tags:
     - least-action
 created_at: 2026-12-20T15:50:00Z
-updated_at: 2026-12-22T11:20:25Z
+updated_at: 2026-12-31T15:44:25Z
 parent: b9cj
 targets:
     - 'conj:least-action-principle'
@@ -39,3 +39,7 @@ Owner card "A + B". (A) The degree lemma and max-plus composition now take a pos
 - Volume family (positive 3-braids, L 9-11): V1 untested (no non-cancelling informative place); volume maximisers sit at MAX action at q^2+1 and Phi_8; every hyperbolic closure has a_Phi4 = 2. Stationarity family has no finite word set.
 - q^2+1 separating family S(n,c): separates on 5/7 sets, selected attain min, but cancels under ANY cone (residues on one real line, both signs): no test available. Phi_8 goes against fewest crossings wherever it separates.
 - Conjecture still OPEN; no non-cancelling informative finite place found yet.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Status note; the conjecture stays OPEN. New on main since the last note: commit 12b29c1b59 (2026-12-30) adds QOU/.../LeastAction/AdelicCyclotomicObstruction.lean plus an audit and a probe. They record a scope-(a) refutation of the adelic full-twist test at Φ₄ and Φ₈: those places do not decide the least-action selection. No family A, B or F is settled by it.
