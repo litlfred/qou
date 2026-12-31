@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:11:59Z",
- "generatedBy": "preview-index.yml run 52876474335",
+ "generatedAt": "2026-12-31T01:14:56Z",
+ "generatedBy": "preview-index.yml run 52876818907",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -116,9 +116,9 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "e7f1c691c6691edef3e6db6caa03e590dcf75554",
+   "head": "22a44bd6f967190392fdad351dc9ee753812809d",
    "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
-   "updatedAt": "2026-12-31T01:09:01Z",
+   "updatedAt": "2026-12-31T01:13:23Z",
    "createdAt": "2026-12-30T18:18:28Z",
    "author": "litlfred",
    "thread": {}
@@ -2147,34 +2147,6 @@
    "thread": {}
   },
   {
-   "number": 21975,
-   "title": "docs(folio): Wave-7 strictly disjoint Vol 3/4 integration (#21953, #21955, #21957, #21959, #21961, #21962, #21964)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a5d2994260066bcdc2e3c765a118d57d318c451f",
-   "branch": "antigravity/w7-vol34-wave7-nuclear-cocoon-eh-hawking-pipi-2026-12-30",
-   "updatedAt": "2026-12-30T19:41:21Z",
-   "createdAt": "2026-12-30T19:41:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21972,
-   "title": "Isoscalar giant monopole resonance (GMR), nuclear incompressibility (K_inf, K_tau), & Sn/Pb RCNP/TAMU bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1380c1cdcc8ae194e7104f5b58757d4021596770",
-   "branch": "antigravity/w9-gmr-incompressibility-2026-12-30",
-   "updatedAt": "2026-12-30T19:38:58Z",
-   "createdAt": "2026-12-30T19:38:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21971,
    "title": "alpha(qou-afb4): infinite-volume Huang-Tropp localization, unitary Carr\u00e9 du Champ & Landau-gauge Ward reduction",
    "stage": "merge",
@@ -2245,20 +2217,6 @@
    "thread": {}
   },
   {
-   "number": 21965,
-   "title": "docs(folio): Wave-6 strictly disjoint Vol 3/4 integration (#21943, #21945, #21946, #21949, #21950, #21951)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4b63e0c5253306478d50bb17ea4f62ccc5c2ed7d",
-   "branch": "antigravity/w7-vol34-wave6-wep-hqet-cvc-kerr-pin-desi-2026-12-30",
-   "updatedAt": "2026-12-30T19:33:10Z",
-   "createdAt": "2026-12-30T19:33:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21964,
    "title": "StandardModel: Pion\u2013Pion Scattering (Weinberg 7:-2 Law), Exact Adler Zero, NA48/2 & DIRAC Pionium (A_{2\u03c0}) Lifetime, & f_0(500) Chiral Threshold Audit",
    "stage": "merge",
@@ -2269,20 +2227,6 @@
    "branch": "antigravity/w4-m18-pipi-adler-pionium-2026-12-30",
    "updatedAt": "2026-12-30T19:33:06Z",
    "createdAt": "2026-12-30T19:33:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21962,
-   "title": "feat(nuclear): Direct-URCA cooling thresholds, Cas A minimal cooling & SN 1987A neutrino burst bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "607cd832a1094c830da7b82be276e592da833c05",
-   "branch": "antigravity/w8-direct-urca-ns-cooling-sn1987a-2026-12-30",
-   "updatedAt": "2026-12-30T19:32:23Z",
-   "createdAt": "2026-12-30T19:32:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2315,48 +2259,6 @@
    "thread": {}
   },
   {
-   "number": 21957,
-   "title": "QED vacuum birefringence (PVLAS / IXPE), Euler\u2013Heisenberg light-by-light (ATLAS / CMS Pb\u2013Pb), & Schwinger critical field closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "be9456e92d0422473d5ec17cc1bea2ee8d41568e",
-   "branch": "antigravity/w14c-euler-heisenberg-schwinger-2026-12-30",
-   "updatedAt": "2026-12-30T19:28:52Z",
-   "createdAt": "2026-12-30T19:28:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21955,
-   "title": "feat(nuclear): Mission 4 \u2014 Zero-Fit Multi-Multipole Deformation (\u03b24, \u03b3, \u03b23) & Collective ZPE (0.1096% / 9.51 ppm, 1.562 MeV Global RMS, 21 Lean Theorems)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d05e7f8faf7f0372c9cba7975f854452bbeec5ac",
-   "branch": "antigravity/target5-multipole-beta4-gamma-beta3-2026-12-30",
-   "updatedAt": "2026-12-30T19:25:18Z",
-   "createdAt": "2026-12-30T19:25:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21953,
-   "title": "Nuclear symmetry energy (J, L, K_sym), S_2n magic shell gaps, & GW170817 r-process waiting-point bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1675ab7c8dc54c270cf8c4ea0596a9c29ef1e257",
-   "branch": "antigravity/w9-symmetry-energy-rprocess-2026-12-30",
-   "updatedAt": "2026-12-30T19:23:32Z",
-   "createdAt": "2026-12-30T19:23:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21952,
    "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
    "stage": "merge",
@@ -2381,20 +2283,6 @@
    "branch": "antigravity/w12-desi-bao-ap-s8-growth-2026-12-30",
    "updatedAt": "2026-12-30T19:22:15Z",
    "createdAt": "2026-12-30T19:22:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21950,
-   "title": "StandardModel: Pion\u2013Nucleon Scattering (Weinberg\u2013Tomozawa), Goldberger\u2013Treiman & GMO Sum Rule, Adler\u2013Weisberger (g_A > 1), & \u03c3_{\u03c0N} Tension / DM f_N Audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "982fc01e94cda968bfd3d58bf80bcf759d758252",
-   "branch": "antigravity/w4-m17-pin-scattering-gmo-sigma-2026-12-30",
-   "updatedAt": "2026-12-30T19:22:09Z",
-   "createdAt": "2026-12-30T19:22:08Z",
    "author": "litlfred",
    "thread": {}
   },
