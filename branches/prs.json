@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:13:24Z",
- "generatedBy": "preview-index.yml run 52891931033",
+ "generatedAt": "2026-12-31T03:16:20Z",
+ "generatedBy": "preview-index.yml run 52892365793",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -782,76 +782,6 @@
    "branch": "antigravity/w14m-exceptional-lie-gut-obstruction-2026-12-30",
    "updatedAt": "2026-12-30T23:43:28Z",
    "createdAt": "2026-12-30T23:43:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22115,
-   "title": "feat(nuclear): Target 5 Mission 7 \u2014 Pauli 0s/0p/sd collective-mode threshold & unified 1.374 MeV / 4/4 <1.50 MeV / 2.49% light zero-fit mass table",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f1d133de3b90a039a7f4c359b11de1efcebacaaf",
-   "branch": "antigravity/target5-collective-threshold-unified-sub14mev-2026-12-30",
-   "updatedAt": "2026-12-30T23:43:25Z",
-   "createdAt": "2026-12-30T23:43:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22114,
-   "title": "docs(folio): Wave-17 strictly disjoint Vol 1-4 integration (#22091, #22094, #22096-#22100)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "69eb6af00df7c58cf070c3b3afd67665096d1e50",
-   "branch": "antigravity/w7-vol1234-wave17-track2-bring-and-ae-2026-12-30",
-   "updatedAt": "2026-12-30T23:42:50Z",
-   "createdAt": "2026-12-30T23:42:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22113,
-   "title": "Pillar 10: Generic-QOU (r_V, N_g) Asymptotic Freedom, 2-Loop Banks-Zaks Conformal Window & Dimensional-Transmutation Hierarchy",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "234fb741158ebe2a741c625b02a0068506ab25a5",
-   "branch": "antigravity/w11-generic-qou-af-banks-zaks-hierarchy-2026-12-30",
-   "updatedAt": "2026-12-30T23:42:23Z",
-   "createdAt": "2026-12-30T23:42:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22112,
-   "title": "feat(standard_model): generic-QOU (N_g, N_H) Yukawa/flavor parameter exhaustion, 2HDM tree-level FCNC explosion (N_H=1 lock), & Jarlskog commutator theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "268a0def35f07c77db30b3a41c6e42523081cb6b",
-   "branch": "antigravity/w8-generic-qou-flavor-fcnc-2026-12-30",
-   "updatedAt": "2026-12-30T23:42:19Z",
-   "createdAt": "2026-12-30T23:42:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22111,
-   "title": "feat(foundations): generic-QOU pullback of next top-3 open kernel roots F29, F31, F6 (52/114 cumulative coverage)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3b68df017033fd5b4d4eca5a373a017ac811b7f1",
-   "branch": "antigravity/w13-next-top-roots-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T23:42:10Z",
-   "createdAt": "2026-12-30T23:42:09Z",
    "author": "litlfred",
    "thread": {}
   },
