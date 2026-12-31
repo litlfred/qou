@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T04:01:19Z",
- "generatedBy": "preview-index.yml run 52897848688",
+ "generatedAt": "2026-12-31T04:04:44Z",
+ "generatedBy": "preview-index.yml run 52898228835",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,76 +125,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22167,
-   "title": "alpha(qou-afb4): IR-safe 2-loop sunset, dyadic photon shells, block-spin Schur & Dyadic-Trace Lieb-Tropp",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6195bd1c0cac5659a95ffd02b2f77b6b45076c7a",
-   "branch": "antigravity/alpha-infvol-multiscale-sunset-2026-12-30",
-   "updatedAt": "2026-12-31T01:07:46Z",
-   "createdAt": "2026-12-31T01:07:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22166,
-   "title": "feat(nuclear): Mission 8 \u2014 Hexadecapole Convexity, T_d 4alpha Cluster Cure & First Zero-Fit Sub-1.35 MeV Global Nuclear Mass Table",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "32028c419fac4bd2f05daadc7c17486440370051",
-   "branch": "antigravity/target5-actinide-octupole-alpha-cluster-2026-12-30",
-   "updatedAt": "2026-12-31T00:32:19Z",
-   "createdAt": "2026-12-31T00:32:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22165,
-   "title": "docs(vol1-4): Wave-21 strictly disjoint final General-Tower synthesis (T14, T20\u2013T28 \u2014 100% of 28-Pillar Tower)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "656f18370a681b6598701933b7266ad8b57d2535",
-   "branch": "antigravity/w7-vol1234-wave21-general-tower-final-2026-12-30",
-   "updatedAt": "2026-12-31T00:27:33Z",
-   "createdAt": "2026-12-31T00:27:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22164,
-   "title": "feat(qou): General Tower Pillar T29 \u2014 Hyperbolic triangle groups (p,q,r), Hurwitz 84(g-1) ceiling, & Bring g=4 maximal symmetry",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "503b32566918b925040ccc1d90f4484698e5f3a2",
-   "branch": "antigravity/w10-general-tower-t29-hurwitz-triangles-2026-12-30",
-   "updatedAt": "2026-12-31T00:21:06Z",
-   "createdAt": "2026-12-31T00:21:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22163,
-   "title": "feat(foundations): General Tower Pillar T28 \u2014 J_3(K) Jordan Algebras & 4x4 Freudenthal-Tits Magic Square",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2b4ebd6af09124feb58a18e823acd235e82de872",
-   "branch": "antigravity/w14q-general-tower-jordan-magic-square-2026-12-30",
-   "updatedAt": "2026-12-31T00:20:59Z",
-   "createdAt": "2026-12-31T00:20:58Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21811,
