@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:27:30Z",
- "generatedBy": "preview-index.yml run 53048183924",
+ "generatedAt": "2026-12-31T22:31:44Z",
+ "generatedBy": "preview-index.yml run 53048776406",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,77 @@
  },
  "prs": [
   {
-   "number": 22270,
-   "title": "library: referenced intake of four mass-tower sources (Huynh\u2013L\u00ea, Kim\u2013Kim\u2013Yoon I/II, M. Kim)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0d546910ed2bdadb56e54e613fcfe90385db180b",
-   "branch": "claude/mass-tower-sources-intake-2026-12-31",
-   "updatedAt": "2026-12-31T22:26:48Z",
-   "createdAt": "2026-12-31T22:26:47Z",
+   "number": 22273,
+   "title": "stabilize(witness): drain 19 Wave-23 q0-anchor-missing probes and 9 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "32e8d035acc230d8b08081217fd9f555cd6d4e26",
+   "branch": "claude/stabilize-witness-q0-wave23-2026-12-31",
+   "updatedAt": "2026-12-31T22:30:33Z",
+   "createdAt": "2026-12-31T22:30:30Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
+  },
+  {
+   "number": 22259,
+   "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
+   "stage": "draft",
+   "labels": [],
+   "head": "17d59659cb91048e3f4947d614d93f5d3a3ae3af",
+   "branch": "claude/dilogarithm-kz-coefficient-test-2026-12-31",
+   "updatedAt": "2026-12-31T22:30:20Z",
+   "createdAt": "2026-12-31T22:05:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22272,
+   "title": "docs(vstf): Phase-2 Batch R3 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cab97a511db6162e9754160a74736b11a5a0bf8e",
+   "branch": "claude/vstf-phase2-remediate-batch-r3-2026-12-31",
+   "updatedAt": "2026-12-31T22:30:16Z",
+   "createdAt": "2026-12-31T22:30:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22269,
+   "title": "Lean: Temperley-Lieb pair on three strands over Module.End (gap 2 refactor, stage 2)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c8670e8c2dfdf0bfab87424674ae63e78d1e2496",
+   "branch": "claude/three-strand-tl-pair",
+   "updatedAt": "2026-12-31T22:29:47Z",
+   "createdAt": "2026-12-31T22:20:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22271,
+   "title": "Binding cost: rename the colour\u2013fidelity mass tower and add composite costs over prime pieces (owner taps A, C)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0c2ceea33c781fd5a788d70c742391e4ffa2f7f7",
+   "branch": "claude/mass-tower-binding-cost-rename-2026-12-31",
+   "updatedAt": "2026-12-31T22:29:29Z",
+   "createdAt": "2026-12-31T22:29:29Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22172,
@@ -154,21 +212,6 @@
    "createdAt": "2026-12-31T22:20:17Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22269,
-   "title": "Lean: Temperley-Lieb pair on three strands over Module.End (gap 2 refactor, stage 2)",
-   "stage": "draft",
-   "labels": [],
-   "head": "2f55e30de106356d61e7f7c2e654ac4f831c5c67",
-   "branch": "claude/three-strand-tl-pair",
-   "updatedAt": "2026-12-31T22:20:21Z",
-   "createdAt": "2026-12-31T22:20:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22267,
@@ -244,18 +287,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22259,
-   "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "5fe7411d459dbe76208cf50d7e036bd350db2ac4",
-   "branch": "claude/dilogarithm-kz-coefficient-test-2026-12-31",
-   "updatedAt": "2026-12-31T22:05:56Z",
-   "createdAt": "2026-12-31T22:05:56Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22258,
