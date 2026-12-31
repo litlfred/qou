@@ -711,6 +711,23 @@
         "severity": "major",
         "evidence": "Closer 'This confirms that... yields exactly the sign-of-a-permutation observable' restated para 1; bar-involution link was the only new content.",
         "notes": "fixed: 'This confirms that the Pontryagin duality on the abelianised level yields exactly the sign-of-a-permutation observable—the same Z/2 classified by the bar involution.' -> 'The resulting sign-of-a-permutation observable is the same Z/2 classified by the bar involution.'"
+      },
+      {
+        "field_hash": {
+          "md": "ac81abc8967d",
+          "ts": "1ecd4fe99627",
+          "lean": "06ad7a2cf64c",
+          "lean_statement": "bd424ce656f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): trimmed to a concise two-sentence theorem statement removing the restating closer."
       }
     ],
     "trap-performed-warmth": [
