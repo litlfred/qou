@@ -8,7 +8,6 @@ export default prose({
   ],
   uses: [
     "thm:generic-qou-completeness",
-    "rem:generic-qou-unwanted-terms-ledger",
     "rem:generic-qou-completeness-reader-guide",
     "meqou-annexes:prop:gauge-hecke-braid-three-faithful",
     "tbl:intro-sm-26-parameters",

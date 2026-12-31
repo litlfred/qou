@@ -16,8 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
     "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
-    "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
-    "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger"
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness"
   ],
   "text": "sm-completeness-as-qou-corollary-proof.md",
   "provenance": "authored"

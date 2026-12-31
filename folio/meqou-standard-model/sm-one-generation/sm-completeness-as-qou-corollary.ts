@@ -12,7 +12,6 @@ export default corollary({
     "def:standard-model",
     "prop:sm-constituents-complete",
     "meqou-foundations:thm:generic-qou-completeness",
-    "meqou-foundations:rem:generic-qou-unwanted-terms-ledger",
     "meqou-foundations:rem:generic-qou-completeness-reader-guide",
   ],
   tags: [
@@ -20,13 +19,12 @@ export default corollary({
     "standard-model",
     "specialization",
     "operator-exhaustion",
-    "unwanted-terms",
   ],
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-31",
-      body: "Clean corollarial specialization of Foundations thm:generic-qou-completeness and rem:generic-qou-unwanted-terms-ledger to (D = 4, r_V = 3, r_W = 2, N_g = 3, N_H = 1), without duplicating the foundational proofs.",
+      body: "Clean corollarial specialization of Foundations thm:generic-qou-completeness to (D = 4, r_V = 3, r_W = 2, N_g = 3, N_H = 1), without duplicating the foundational proofs.",
     },
   ],
 });

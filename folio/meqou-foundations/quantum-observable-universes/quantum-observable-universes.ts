@@ -386,18 +386,17 @@ export default chapter({
       ],
     }),
 
-    // ── Generic-QOU completeness, operator exhaustion, and unwanted terms ──
+    // ── Generic-QOU completeness and operator exhaustion ────────────────
     // Established early for an arbitrary QOU (d, r_V, r_W, N_g, N_H, q > 1)
     // before any Standard Model specialization; meqou-standard-model applies
     // thm:generic-qou-completeness as a direct corollary at (4, 3, 2, 3, 1).
     section({
-      title: "Generic-QOU completeness, operator exhaustion, and unwanted terms",
+      title: "Generic-QOU completeness and operator exhaustion",
       label: "sec:generic-qou-completeness",
       blocks: [
         "generic-qou-completeness-intro",
         "generic-qou-completeness-theorem",
         "generic-qou-completeness-theorem-proof",
-        "generic-qou-unwanted-terms-ledger",
         "generic-qou-completeness-reader-guide",
       ],
     }),

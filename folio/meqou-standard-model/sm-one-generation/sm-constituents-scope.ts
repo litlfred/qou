@@ -8,7 +8,6 @@ export default remark({
     "prop:sm-constituents-complete",
     "meqou-foundations:sec:generic-qou-completeness",
     "meqou-foundations:thm:generic-qou-completeness",
-    "meqou-foundations:rem:generic-qou-unwanted-terms-ledger",
     "cor:sm-completeness-from-generic-qou",
   ],
   authorNotes: [

@@ -17,7 +17,6 @@
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
     "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
-    "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger",
     "papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide"
   ],
   "proofs": [
@@ -27,8 +26,7 @@
     "completeness",
     "standard-model",
     "specialization",
-    "operator-exhaustion",
-    "unwanted-terms"
+    "operator-exhaustion"
   ],
   "leanRef": "qou:QOU.Foundations.GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge.general_tower_unique_sm_qou_slice",
   "text": "sm-completeness-as-qou-corollary.md",

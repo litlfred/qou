@@ -17,7 +17,6 @@
     "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
     "papers/meqou-foundations/blocks/sec-generic-qou-completeness",
     "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
-    "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger",
     "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou"
   ],
   "tags": [

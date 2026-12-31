@@ -9,7 +9,6 @@ export default remark({
   },
   uses: [
     "thm:generic-qou-completeness",
-    "rem:generic-qou-unwanted-terms-ledger",
   ],
   tags: [
     "completeness",

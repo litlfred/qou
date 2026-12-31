@@ -15,7 +15,6 @@
   "title": "The model's operators compared with the Standard Model",
   "uses": [
     "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
-    "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger",
     "papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide",
     "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/meqou-foundations/blocks/tbl-intro-sm-26-parameters",
