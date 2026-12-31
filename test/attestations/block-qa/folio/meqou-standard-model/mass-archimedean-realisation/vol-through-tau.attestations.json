@@ -724,6 +724,23 @@
         "severity": "major",
         "evidence": "Two unqualified exclusion claims. Inside the italic proposition statement: \"*There is no other archimedean route.*\" (L12). In the Identification paragraph: \"The fibre functor $\\tau$ is the exclusive bridge to the laboratory continuum.\" (L15). Neither carries a cited invariant, and the Sketch supports only a Tannaka-Krein uniqueness-up-to-isomorphism, which is weaker.",
         "notes": "proposed (structural, not applied - meaning at stake): re-scope to what the sketch supports, e.g. \"Any tensor- and duality-preserving archimedean realisation is isomorphic to $\\tau$\", and move the interpretive \"exclusive bridge\" sentence to a follow-on remark per clarity-stmt-pure."
+      },
+      {
+        "field_hash": {
+          "md": "fd18dd2414da",
+          "ts": "41edb7ea8146",
+          "lean": "2cc6910b2901",
+          "lean_statement": "18c9d7972630"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: while the explicit exclusion sentences were relocated to rem:vol-through-tau-exclusivity, vol-through-tau.ts:6 and vol-through-tau.md:2 still retain the undefined intensifier 'factors strictly through' in the proposition title and italic statement."
       }
     ],
     "trap-nonspeakable": [

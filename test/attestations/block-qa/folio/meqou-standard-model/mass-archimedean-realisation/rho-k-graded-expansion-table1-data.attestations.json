@@ -168,6 +168,21 @@
         "severity": "major",
         "evidence": "This 'table' block contains NO TABLE. Its entire .md is the single sentence 'The canonical values are rigorously evaluated via formal trace definitions.' (no trailing newline) -- the token-substitution sweep artefact, which here has replaced the pair-generator accuracy table wholesale. The parent prop:rho-k-graded-expansion points at it twice ('See Table 1' and '(see Table 1)') and its prose depends on it ('Both pair extensions degrade accuracy' names two extensions the reader can no longer see).",
         "notes": "PROPOSED (not applied -- content recovery): restore the table from git history, or delete the block and both parent pointers. SECOND destroyed table in this batch; the other is recomputed-low-isotope-mass-table-table4-data.md. The sentence appears in five .md files in this chapter."
+      },
+      {
+        "field_hash": {
+          "md": "20a40d5d7cad",
+          "ts": "da7a5307b920"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "major",
+        "evidence": "Cold re-review: rho-k-graded-expansion-table1-data.md:1 consists solely of the 1-sentence destroyed-table stub ('The canonical values are rigorously evaluated via formal trace definitions.') with the promised Table 1 data missing."
       }
     ],
     "trap-superlative": [
@@ -187,6 +202,21 @@
         "severity": "minor",
         "evidence": "'The canonical values are **rigorously** evaluated via formal trace definitions.' -- an unqualified rigour claim that is the block's entire content and names no value, no definition and no script.",
         "notes": "Same artefact; recorded so the criterion carries it."
+      },
+      {
+        "field_hash": {
+          "md": "20a40d5d7cad",
+          "ts": "da7a5307b920"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: rho-k-graded-expansion-table1-data.md:1 still contains the unbacked boilerplate superlative 'rigorously evaluated via formal trace definitions' in place of actual table data."
       }
     ]
   }

@@ -256,7 +256,10 @@ def main() -> int:
         "corpus sites that hard-code C."
     )
 
-    path = wb.save()
+    path = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure symbolic q <-> 1/q bar-symmetry identity on Markov stabilization factor z(q); never reads q0",
+    })
 
     print("=" * 70)
     print("Markov z under the FULL bar involution")
