@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:33:00Z
-updated_at: 2026-12-30T23:27:30Z
+updated_at: 2026-12-31T15:46:50Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,11 @@ Cold round-trip citation verification Sample 7 (`[660:780]` of `4,706` external 
   - **`qou-au7c` Item 3 / `qou-auyc`:** Replaced `garoufalidis2013` with `garoufalidis-kashaev2017` in `fivetwo-stokes-connection.{md,ts,jsonld}` + cold `proof-narrative-lean-equiv` re-attestation.
   - **`qou-au7c` Item 2:** Clarified single-tetrahedron $\Phi_b$ simple-pole residues vs two-tetrahedron $4_1$ double-pole residues under `\cite[§1.3, §2.1]{garoufalidis-kashaev2017}` in `state-integral-residue-holomorphic-blocks.md` + cold `proof-narrative-lean-equiv` re-attestation.
   - **Deferred due to active open-PR overlap:** `accuracy-dashboard.md` template citation placement (`scripts/generate-accuracy-scorecard.py` / `ACCURACY.md` touched by open PRs `#21758` and `#21406`).
+
+## Re-check, not claimed 2026-12-31T15:46:50Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the paper now lives in the five `meqou-*` folders). External DOIs and page numbers were not re-verified.
+- Item 1: PARTLY; `wenzl1988` cite fixed; still open in `meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md`: lines 9-10 ('Exact canonical derivation matching CODATA'), 100-103 ('muon-anchored Hecke energy'), 112, 119-120.
+- Item 2 (4_1 simple vs double pole): fixed (`77846bda6a`).
+- Item 3: PARTLY; no block cites `garoufalidis2013`, but `folio/references/garoufalidis2013.json` and `schema/references.ts:2679` remain (retiring a record goes to fsh-guts, never a plain delete).
+- Item 4 (Roberts TF constant): OPEN; three blocks still cite only `thomas1927-tf` for the trial-density constant; no Roberts 1968 record.
+- Item 5.1 (`kashaev-tirkkonen2014`): PARTLY; year 2003 inside, key not renamed, DOI in record differs from this bean's, note says 'No DOI asserted'. 5.2 fixed. 5.3 not re-checked (bean says no defect). 5.4 fixed. 5.5 (raw 'Parker et al., 2018', 'Morel et al., 2020'): OPEN, `meqou-empirics/observations/fine-structure-data.md:5-6`.

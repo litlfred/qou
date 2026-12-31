@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:55:00Z
-updated_at: 2026-12-30T04:55:00Z
+updated_at: 2026-12-31T15:46:50Z
 parent: qou-5vkl
 ---
 
@@ -54,3 +54,10 @@ Cold round-trip citation verification Sample 8 (`[780:900]` of `4,706` external 
 
 ## Wave-30 Batch-2 Remediation (`2026-12-30`)
 - Disjoint mechanical/factual citation, duplicate-bibliography, theorem-hypothesis, calibration-prose, and locator-bracket fixes queued in Ready PR [`litlfred/qou#22060`](https://github.com/litlfred/qou/pull/22060) (`Closes #22045`, `a3502cf37e3b800a8d6238b09b37a9fe31406fdc`, `9/9 merge-guard PASS`, `6/6 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).
+
+## Re-check, not claimed 2026-12-31T15:46:50Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the paper now lives in the five `meqou-*` folders). External DOIs and page numbers were not re-verified.
+- Item 1 (water vaporisation cited to CODATA): OPEN, `accuracy-dashboard.md:33`; two comparison blocks uncited; no IAPWS or Marsh 1987 record.
+- Item 2 (instanton, dim_R H = 4 hypothesis): OPEN, `meqou-foundations/models-of-qous/instanton.md:1`.
+- Item 3 (CAL-2 m_p wording): fixed (`3477466357`).
+- Item 4.1: fixed (`791d13e82c`). 4.2 ('due to Nielsen and Hughes', no keys): OPEN, `meqou-annexes/appendix-standard-model/heat-step-and-reflection-form-scope.md:3`. 4.3: fixed.

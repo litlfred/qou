@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T03:05:00Z
-updated_at: 2026-12-30T03:05:00Z
+updated_at: 2026-12-31T15:46:50Z
 parent: qou-5vkl
 ---
 
@@ -58,3 +58,10 @@ Cold round-trip citation verification Sample 5 (`[420:540]` of `4,709` external 
 
 ## Wave-29 Batch-1 Remediation (`2026-12-30`)
 - Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).
+
+## Re-check, not claimed 2026-12-31T15:46:50Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the paper now lives in the five `meqou-*` folders). External DOIs and page numbers were not re-verified.
+- Item 1 (CR rank-2 Levi form, SU(2) over GL(2)): OPEN, `meqou-geometry-and-mass/q-geometry/brings-qou-axiom-map.md:10`.
+- Item 2 (5D contact Yang–Mills attribution; 'self-dual part is c_2'): OPEN, `meqou-foundations/models-of-qous/self-dual-curvature.md:3,5`.
+- Item 3 (np scattering lengths): PARTLY; dashboard `accuracy-dashboard.md:37` still cites `pdg2024`; the comparison block now cites `ericson-weise1988, dumbrajs1983` (`791d13e82c`).
+- Item 4 prose ('muon-anchored nucleon and electron masses'): OPEN, `meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.md:15`. Item 4 reference records: fixed (murakami2004a pages read 547-555 against this bean's 543–552; not re-verified externally).

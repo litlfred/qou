@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T04:04:00Z
-updated_at: 2026-12-30T04:04:00Z
+updated_at: 2026-12-31T15:46:50Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,9 @@ Cold round-trip citation verification Sample 6 (`[540:660]` of `4,706` external 
 
 ## Wave-29 Batch-1 Remediation (`2026-12-30`)
 - Mechanical/primary-source citation, author-name, edition-locator, un-keyed inline citation, and calibration-label fixes queued in Ready PR [`litlfred/qou#22037`](https://github.com/litlfred/qou/pull/22037) (`Closes #22034`, `5458136bacc6f856c2d52dfd08c78fb42a1b8cde`, `9/9 merge-guard PASS`, `5/5 paper-preflight: pass`, `16/16 strangler-ratchet-diff: clean`).
+
+## Re-check, not claimed 2026-12-31T15:46:50Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the paper now lives in the five `meqou-*` folders). External DOIs and page numbers were not re-verified.
+- Item 1 (Fermi muon/alpha sign): fixed (`791d13e82c`).
+- Item 2: PARTLY; `meqou-standard-model/eightfold-way/chiral-relations-leave-pion-decay-constant-free.md:16` still cites `ericson-weise1988` for Goldberger–Treiman and has raw '(Witten, Nucl. Phys. B 156 (1979) 269; Veneziano, …)' with no reference records; the FCC Poisson companion is fixed.
+- Item 3 (`zhang1998` note): fixed. Item 4 (three reference records): fixed.
