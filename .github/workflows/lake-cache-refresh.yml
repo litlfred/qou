@@ -108,6 +108,35 @@ jobs:
           lake_cache_write_branch "${{ matrix.package }}-$slug" >> "$GITHUB_OUTPUT"
           echo "$EOF" >> "$GITHUB_OUTPUT"
 
+      # lake-cache.sh lives in the folio-assistant-sci platform layer, which
+      # a plain checkout of this repo does not contain. Mount the light
+      # platform (public layers at the SHAs pinned in .folio-assistant-pin)
+      # BEFORE building so both incremental partial-cache restore and the
+      # push step below can call lake-cache.sh.
+      - uses: oven-sh/setup-bun@v2
+      - name: Mount platform layers (for lake-cache.sh)
+        run: bash scripts/mount-platform-lite.sh
+
+      - name: Restore existing partial cache (incremental resume)
+        env:
+          BRANCH: ${{ steps.slug.outputs.orphan-branch }}
+          LAKE_ROOT: ${{ matrix.lake-root }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          SVC=""
+          for c in scripts/lake-cache.sh folio-assistant-sci/scripts/lake-cache.sh folio-assistant/folio-assistant-sci/scripts/lake-cache.sh cat-harness-tools/scripts/lake-cache.sh folio-assistant/cat-harness-tools/scripts/lake-cache.sh; do
+            [ -f "$c" ] && { SVC="$c"; break; }
+          done
+          if [ -z "$SVC" ]; then
+            echo "::warning::lake-cache.sh not found; skipping incremental restore"
+            exit 0
+          fi
+          bash "$SVC" restore \
+            --lake-root "$LAKE_ROOT" \
+            --package "$PACKAGE" \
+            --branch "$BRANCH" \
+            || echo "::notice::No existing partial cache on $BRANCH (fresh build)"
+
       - name: Build the package (populates .lake/)
         working-directory: ${{ matrix.lake-root }}
         run: |
@@ -125,15 +154,6 @@ jobs:
             # step: a runner died at 3 h 40 min in run 52343434101.
             timeout 200m lake build || { echo "::warning::lake build failed or hit the time cap; seeding the modules it built"; touch "$RUNNER_TEMP/partial-build"; }
           fi
-
-      # lake-cache.sh lives in the folio-assistant-sci platform layer, which
-      # a plain checkout of this repo does not contain. Mount the light
-      # platform (public layers at the SHAs pinned in .folio-assistant-pin)
-      # so the push step below can find it. Without this the step failed
-      # with "lake-cache.sh not found" after a full build (run 52125081979).
-      - uses: oven-sh/setup-bun@v2
-      - name: Mount platform layers (for lake-cache.sh)
-        run: bash scripts/mount-platform-lite.sh
 
       - name: Push .lake/ to orphan branch
         env:
@@ -155,17 +175,29 @@ jobs:
           # own-package oleans — the defect currently live on
           # lake-cache/qou-v4-24-0 (7268 oleans, all dependencies). That
           # guard is the point of routing through the script.
+          #
+          # When `lake build` SUCCEEDED completely (no partial-build flag),
+          # pass `--force` so legitimate own-olean shrinkage (e.g. moving
+          # shared UGB modules into MathlibContrib) updates the cache instead
+          # of tripping the monotonic count guard; partial builds keep the
+          # strict non-force guard.
           SVC=""
           for c in scripts/lake-cache.sh folio-assistant-sci/scripts/lake-cache.sh folio-assistant/folio-assistant-sci/scripts/lake-cache.sh cat-harness-tools/scripts/lake-cache.sh folio-assistant/cat-harness-tools/scripts/lake-cache.sh; do
             [ -f "$c" ] && { SVC="$c"; break; }
           done
           [ -z "$SVC" ] && { echo "::error::lake-cache.sh not found"; exit 1; }
 
-          bash "$SVC" seed \
-            --lake-root "$LAKE_ROOT" \
-            --package "$PACKAGE" \
-            --branch "$BRANCH" \
+          SEED_ARGS=(
+            --lake-root "$LAKE_ROOT"
+            --package "$PACKAGE"
+            --branch "$BRANCH"
             --push
+          )
+          if [ ! -f "$RUNNER_TEMP/partial-build" ]; then
+            SEED_ARGS+=(--force)
+          fi
+
+          bash "$SVC" seed "${SEED_ARGS[@]}"
 
       - name: Fail if the build was partial
         run: |
