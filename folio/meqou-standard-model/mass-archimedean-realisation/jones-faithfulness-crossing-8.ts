@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:jones-faithfulness-crossing-8",
   title:
-    "Bring-embeddable Jones-faithfulness: theorem at crossing $\\leq 10$, falsified for Conway-KT at crossing 11",
+    "Jones-faithfulness and the Conway--KT mutant pair at 11 crossings",
   interprets: "meqou-foundations:rem:knot-exhaustiveness",
   uses: ["rem:conway-kt-vol-injectivity-test"],
   cites: ["thurston1978"],

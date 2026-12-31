@@ -1,4 +1,4 @@
-While the existence of the Habiro expansion for quantum invariants with integer coefficients is a standard result in quantum topology, its application here uses the finite nature of this algebraic ladder to eliminate arbitrary truncation choices in evaluating physical mass differences, anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace.
+For each word in the Markov-trace pipeline, the Habiro expansion has integer coefficients and terminates at finite order $M$. Because the series terminates, evaluating the trace at $q = q_0$ requires no truncation choice and depends solely on the finite integral coefficients $a_m(u) \in \mathbb{Z}[u]$.
 
 **Proton Habiro coefficients (verified integral)**
 
