@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:06:59Z",
- "generatedBy": "preview-index.yml run 52875757765",
+ "generatedAt": "2026-12-31T01:11:59Z",
+ "generatedBy": "preview-index.yml run 52876474335",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 21882,
+   "title": "docs(vol1): integrate Option C Anick\u2013Koszul spine & 17:41Z time-terminology cleanup",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e7f1c691c6691edef3e6db6caa03e590dcf75554",
+   "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
+   "updatedAt": "2026-12-31T01:09:01Z",
+   "createdAt": "2026-12-30T18:18:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22167,
+   "title": "alpha(qou-afb4): IR-safe 2-loop sunset, dyadic photon shells, block-spin Schur & Dyadic-Trace Lieb-Tropp",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6195bd1c0cac5659a95ffd02b2f77b6b45076c7a",
+   "branch": "antigravity/alpha-infvol-multiscale-sunset-2026-12-30",
+   "updatedAt": "2026-12-31T01:07:46Z",
+   "createdAt": "2026-12-31T01:07:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22166,
    "title": "feat(nuclear): Mission 8 \u2014 Hexadecapole Convexity, T_d 4alpha Cluster Cure & First Zero-Fit Sub-1.35 MeV Global Nuclear Mass Table",
@@ -2413,48 +2441,6 @@
    "thread": {}
   },
   {
-   "number": 21943,
-   "title": "Weak Equivalence Principle (MICROSCOPE 2022), sub-mm Yukawa screening (E\u00f6t-Wash & Casimir), & local \u2207q(x) dilaton-coupling closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "47f495384d7a963bf74641cf6fd59bb00fab6e9a",
-   "branch": "antigravity/w14b-equivalence-principle-yukawa-q-2026-12-30",
-   "updatedAt": "2026-12-30T19:17:35Z",
-   "createdAt": "2026-12-30T19:17:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21942,
-   "title": "docs(vol3,vol4): Wave-4 disjoint integration of 11 nuclear, astro, flavor, cosmology & strong-field closures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "862d483110a09da5618a6b515aec0a1040eea239",
-   "branch": "antigravity/w7-vol234-wave4-nuclear-astro-flavor-cosmo-2026-12-30",
-   "updatedAt": "2026-12-30T19:13:09Z",
-   "createdAt": "2026-12-30T19:13:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21941,
-   "title": "StandardModel: Nucleon EM Polarizabilities (\u03b1_E1, \u03b2_M1), Baldin Sum Rule, Compton Angular Separation, & Chiral Pion-Cloud / \u0394(1232) Paramagnetism",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4d26fc4ad70c9f8d538dc37dc00e4311900f1d63",
-   "branch": "antigravity/w4-m16-nucleon-polarizabilities-baldin-2026-12-30",
-   "updatedAt": "2026-12-30T19:11:17Z",
-   "createdAt": "2026-12-30T19:11:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21937,
    "title": "feat(standard_model,lean): 21-cm Cosmic Dawn (EDGES/SARAS 3/HERA), SU(7)_dark Lyman-alpha WDM floor & cosmic |Delta q/q_0|(z) ladder",
    "stage": "merge",
@@ -2511,20 +2497,6 @@
    "thread": {}
   },
   {
-   "number": 21926,
-   "title": "feat(nuclear): Hoyle state 3-alpha K_4 resonances, 8Be threshold & QOU q_0-sensitivity bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b50121a0dccbf7d67841440a08dd3f6264ea47ea",
-   "branch": "antigravity/w8-hoyle-state-triple-alpha-q-sensitivity-2026-12-30",
-   "updatedAt": "2026-12-30T19:03:08Z",
-   "createdAt": "2026-12-30T19:03:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21925,
    "title": "feat(jwst): sub-parsec inner-throat halo subtraction, tau=7.2494 Balmer absorption deblending & broad Paschen bounds",
    "stage": "merge",
@@ -2549,48 +2521,6 @@
    "branch": "antigravity/w14-strong-field-horizon-qp-census-2026-12-30",
    "updatedAt": "2026-12-30T19:02:28Z",
    "createdAt": "2026-12-30T19:02:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21923,
-   "title": "Nuclear charge radii across 33 Angeli-Marinova benchmarks, quadrupole lift, & 40Ca-48Ca anomaly bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fa50fc4c2323470263d980ea74035d191c01ff27",
-   "branch": "antigravity/w9-nuclear-charge-radii-ca48-anomaly-2026-12-30",
-   "updatedAt": "2026-12-30T19:02:01Z",
-   "createdAt": "2026-12-30T19:01:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21921,
-   "title": "StandardModel: Lepton Flavor Universality (R(D), R(D*), R_K, R_{K*}, R_{e/\u03bc}(\u03c0,K)) & Exact Leptonic-GIM cLFV Ceiling (MEG II 2024 / Mu3e / Mu2e / COMET)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3bef66dc5109d8b8f913487e33498b57dd6b54eb",
-   "branch": "antigravity/w4-m15-lfu-and-clfv-2026-12-30",
-   "updatedAt": "2026-12-30T19:01:29Z",
-   "createdAt": "2026-12-30T19:01:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21882,
-   "title": "docs(vol1): integrate Option C Anick\u2013Koszul spine & 17:41Z time-terminology cleanup",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e7f1c691c6691edef3e6db6caa03e590dcf75554",
-   "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
-   "updatedAt": "2026-12-30T18:18:29Z",
-   "createdAt": "2026-12-30T18:18:28Z",
    "author": "litlfred",
    "thread": {}
   },
