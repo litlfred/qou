@@ -619,6 +619,20 @@
         "severity": "major",
         "evidence": "Final sentence: 'The Phi_q resummation provides exact computational convenience, yet the underlying algebraic engine remains the canonical Jones-Markov trace applied to atomic braids and their derivatives.' Both halves are already established: the opening paragraph says Phi_q only 'appears' to introduce a new species and 'strictly factors through Markov traces of the identical per-generator subwords', and paragraph 2 says the tower 'generates from symbolic differentiation of the descended trace'. The sentence adds no fact and closes by re-asserting the thesis in the block-final position, which is the category's signature.",
         "notes": "Proposed (NOT applied inline — deleting it removes the one clause that is not pure restatement, 'exact computational convenience', so this is a meaning change and belongs to a human): either cut the sentence outright, or keep only what is new by making it a scope note on the cost side, e.g. 'The resummation is a computational convenience only; it introduces no term the baseline trace does not already contain.' — and if that is the intent, it belongs in paragraph 1 beside the claim it qualifies, not as a closer."
+      },
+      {
+        "field_hash": {
+          "md": "44736c4bd335",
+          "ts": "774f6e257625"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: trimmed to a single concise 4-sentence paragraph; redundant thesis-restating closer removed."
       }
     ],
     "trap-performed-warmth": [
