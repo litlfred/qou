@@ -391,6 +391,22 @@
         "severity": "minor",
         "evidence": "'The genus-4 boundary separates matter from force across both winding families.' is a quotable final line whose content the two preceding sentences ('Matter generators have lower genus.' / 'The saturating genus-4 generator stands apart.') already deliver.",
         "notes": "proposed: delete the final sentence."
+      },
+      {
+        "field_hash": {
+          "md": "31592597ddc9",
+          "ts": "5babb97714e4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.md:81 still ends on 'The genus-4 boundary separates matter from force across both winding families.'",
+        "notes": "Cold re-review (qou-vstf Batch 12): quotable closing aphorism remains in live .md."
       }
     ],
     "trap-meta-commentary": [
@@ -427,6 +443,22 @@
         "severity": "major",
         "evidence": "Same sentence also restates the block's own thesis, stated twice already ('Matter vs. force dichotomy' heading and 'The knot T_{3,5} is structurally distinguished from both matter generations').",
         "notes": "proposed: keep one statement of the dichotomy - the section heading plus one sentence - and cut the other two."
+      },
+      {
+        "field_hash": {
+          "md": "31592597ddc9",
+          "ts": "5babb97714e4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.md:81 repeats the 'Matter vs. force dichotomy' thesis after the summary table and preceding two sentences already delivered it.",
+        "notes": "Cold re-review (qou-vstf Batch 12): terminal thesis restatement remains in live .md."
       }
     ],
     "trap-performed-warmth": [

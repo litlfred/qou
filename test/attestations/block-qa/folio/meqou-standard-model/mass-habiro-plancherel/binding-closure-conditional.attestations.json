@@ -932,6 +932,22 @@
         "severity": "major",
         "evidence": "'While the formal proof utilizes a standard conditional factor-out strategy over a finite set, packaging the multi-body sum structure through this specific closure mechanism to capture the Seiberg-Witten periods establishes a mathematically novel structural abstraction within the Quantum Observable Universe.' This is the SAME concessive-then-elevate template found in alpha-k-derivation-procedure-proof.md ('Although the derivation mechanism utilizes the standard ..., employing this machinery ... constitutes a mathematically novel physical framework unique to the Quantum Observable Universe') - two instances of one construction in one 45-block batch.",
         "notes": "NOT fixed - the sentence asserts novelty, an authorial claim, so removal is a meaning change. proposed: delete from the .md and, if the claim is to be retained, move it to the .ts as authorNotes [{kind:'note'}] per AGENTS.md section 4d. The block's argument is already complete at 'When (B) is derived, this theorem promotes the many-body conjecture to an unconditional identity.' Because the same template appears twice, recommend a chapter-wide grep for 'mathematically novel' / 'unique to the Quantum Observable Universe' / 'within the Quantum Observable Universe' before the batch is committed."
+      },
+      {
+        "field_hash": {
+          "md": "49f1f30cc4da",
+          "ts": "5bfdda1337c2",
+          "lean": "6c97ebc962a2",
+          "lean_statement": "7954a0b3c724"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: 42-word concessive-then-elevate novelty closer ('While the formal proof utilizes ... establishes a mathematically novel structural abstraction within the Quantum Observable Universe.') removed."
       }
     ],
     "trap-meta-commentary": [
@@ -1003,6 +1019,22 @@
         "severity": "minor",
         "evidence": "Same sentence: 'establishes a mathematically novel structural abstraction within the Quantum Observable Universe' - 'mathematically novel' asserted of the authors' own packaging, immediately after conceding the technique is standard.",
         "notes": "NOT fixed - same sentence as the trap-closing-aphorism finding; the proposed deletion resolves both."
+      },
+      {
+        "field_hash": {
+          "md": "49f1f30cc4da",
+          "ts": "5bfdda1337c2",
+          "lean": "6c97ebc962a2",
+          "lean_statement": "7954a0b3c724"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: 'mathematically novel structural abstraction' removed."
       }
     ],
     "trap-nonspeakable": [
@@ -1022,6 +1054,22 @@
         "severity": "minor",
         "evidence": "Same sentence: a 42-word single clause whose subject is a 20-word gerund phrase ('packaging the multi-body sum structure through this specific closure mechanism to capture the Seiberg-Witten periods') before the verb 'establishes' ever arrives.",
         "notes": "NOT fixed - resolved by the deletion proposed under trap-closing-aphorism."
+      },
+      {
+        "field_hash": {
+          "md": "49f1f30cc4da",
+          "ts": "5bfdda1337c2",
+          "lean": "6c97ebc962a2",
+          "lean_statement": "7954a0b3c724"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: 42-word gerund-subject sentence removed."
       }
     ],
     "proof-substantive": [
