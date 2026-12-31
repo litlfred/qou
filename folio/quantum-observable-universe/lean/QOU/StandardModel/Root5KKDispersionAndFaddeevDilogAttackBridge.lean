@@ -15,7 +15,7 @@ Directly advances **Root 5** of the Five-Root Closure Program (`PR #22181`) and 
 and Bethe-logarithm Jensen strangulation) and **Attack 5B** (Faddeev modular quantum dilogarithm
 `Φ_b` self-duality `b ↔ b⁻¹`, discrete-vs-continuous Jacobian `(ħ_q / λ)^2 = 1 - ħ_q + ħ_q^2/12 + O(ħ_q^4)`
 with identically vanishing `O(ħ_q^3)` coefficient, and the full 5-rung Padé–Harmonic & Bernoulli
-strangulation envelope `ħ_q < 2(q-1)/(q+1) < ln q < (q-1)/√q < q - 1 < h_A`).
+strangulation envelope `ħ_q < 2(q-1)/(q+1) < ln q < q - 1 < h_A` with squared geometric-mean pinch `q * (ln q)^2 < (q - 1)^2`).
 
 ## Epistemic Status & Discipline
 - **Stage-`T2` pure ring/ordered-ring algebra:** `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`,
@@ -308,32 +308,33 @@ theorem faddeev_dilog_self_duality_and_jacobian_series
     _ = (b - bInv) ^ 2 := by ring
   exact ⟨hge2, heq2, hsqdiff, by ring, by ring⟩
 
-/-- **Theorem 5 (Complete 5-Rung Padé–Harmonic & Bernoulli Strangulation Envelope for `ħ_q` vs. `λ = ln q`):**
-For ANY `q > 1` with `q * qInv = 1`, `s > 0` with `s^2 = q` (representing `√q`), `ħ_q = 1 - qInv`,
-`h_A = q - qInv`, and ANY `lam` satisfying the 3-term Bernoulli bounds proved for `Real.log q` in
-`QOU.Transcendental.MassTheory.LogHbarBounds` (`6 * lam ≥ 6 * ħ_q + 3 * ħ_q^2 + 2 * ħ_q^3` and
-`6 * lam ≤ 6 * ħ_q + 3 * ħ_q^2 + 2 * q * ħ_q^3`):
+/-- **Theorem 5 (Complete Padé–Harmonic & Bernoulli Strangulation Envelope for `ħ_q` vs. `λ = ln q`, Half-Power-Free):**
+For ANY `q > 1` with `q * qInv = 1`, `ħ_q = 1 - qInv`, `h_A = q - qInv`, and ANY `lam` satisfying
+the 3-term Bernoulli bounds proved for `Real.log q` in `QOU.Transcendental.MassTheory.LogHbarBounds`
+(`6 * lam ≥ 6 * ħ_q + 3 * ħ_q^2 + 2 * ħ_q^3` and `6 * lam ≤ 6 * ħ_q + 3 * ħ_q^2 + 2 * q * ħ_q^3`):
 1. **Unconditional global strict envelope (ALL `q > 1`):**
    - `0 < ħ_q < lam < q - 1 < h_A`,
-   - Exact algebraic Padé ladder `ħ_q * (q + 1) < 2 * (q - 1)`, `2 * s < q + 1`, `q - 1 < (q - 1) * s`,
-     giving **`ħ_q < 2(q - 1)/(q + 1) < (q - 1)/√q < q - 1 < h_A`**!
-2. **Exact Padé `[1/1]` two-sided strangulation of `lam = ln q` (for `1 < q` with `4 * s ≤ 5`, i.e. `q ≤ 25/16`, covering `q_0 = 1.11` with huge margin!):**
+   - Exact algebraic Padé ladder `ħ_q * (q + 1) < 2 * (q - 1)`, `4 * q < (q + 1)^2` (AM–GM),
+     and `(q - 1)^2 < q * (q - 1)^2`, giving
+     **`ħ_q^2 < (2(q - 1)/(q + 1))^2 < (q - 1) * ħ_q < (q - 1)^2 < h_A^2`** without ANY half-powers of `q`!
+2. **Exact Padé `[1/1]` & geometric-mean two-sided strangulation of `lam = ln q` (for `1 < q` with `2 * (q - 1) ≤ 1`, i.e. `q ≤ 3/2`, covering `q_0 = 1.11` with wide margin!):**
    - **Lower Padé `[1/1]` pinch:** **`2 * (q - 1) < lam * (q + 1)`** (`2(q - 1)/(q + 1) < ln q`),
-   - **Upper geometric-mean pinch:** **`s * lam < q - 1`** (`ln q < (q - 1)/√q`),
+   - **Upper squared geometric-mean pinch:** **`q * lam^2 < (q - 1)^2`** (equivalently `lam^2 < (q - 1) * ħ_q`),
+     proved directly from the exact identity
+     `36 * q^3 - (6 * q + 3 * (q - 1) + 2 * (q - 1)^2)^2 = (q - 1)^2 * (3 - 4 * (q - 1)^2) > 0`!
    - **Exact Kashaev action strangulation (`V > 0`):**
-     **`V * q < V * ((q - 1) / lam)^2`** (cleared `q * lam^2 < (q - 1)^2`),
-     **`4 * (q - 1)^2 < lam^2 * (q + 1)^2`**, AND **`ħ_q^2 < lam^2`** (hence `V / λ^2 < V / ħ_q^2`)! -/
+     **`V * (q * lam^2) < V * (q - 1)^2`**, **`V * (4 * (q - 1)^2) < V * (lam^2 * (q + 1)^2)`**,
+     AND **`V * ħ_q^2 < V * lam^2`** (hence `V / λ^2 < V / ħ_q^2`)! -/
 theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
-    (q qInv s hbar_q h_A lam V : R)
+    (q qInv hbar_q h_A lam V : R)
     (hq1 : 1 < q) (hqinv : q * qInv = 1)
-    (hs_pos : 0 < s) (hs_sq : s ^ 2 = q)
     (hhbar : hbar_q = 1 - qInv) (hhA : h_A = q - qInv)
     (hB_lo : 6 * hbar_q + 3 * hbar_q ^ 2 + 2 * hbar_q ^ 3 ≤ 6 * lam)
     (hB_hi : 6 * lam ≤ 6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3)
-    (hs_cap : 4 * s ≤ 5) (hV_pos : 0 < V) :
+    (hq_cap : 2 * (q - 1) ≤ 1) (hV_pos : 0 < V) :
     (0 < hbar_q ∧ hbar_q < lam ∧ lam < q - 1 ∧ q - 1 < h_A) ∧
-    (hbar_q * (q + 1) < 2 * (q - 1) ∧ 2 * s < q + 1 ∧ q - 1 < (q - 1) * s) ∧
-    (2 * (q - 1) < lam * (q + 1) ∧ s * lam < q - 1) ∧
+    (hbar_q * (q + 1) < 2 * (q - 1) ∧ 4 * q < (q + 1) ^ 2) ∧
+    (2 * (q - 1) < lam * (q + 1) ∧ q * lam ^ 2 < (q - 1) ^ 2) ∧
     (V * (q * lam ^ 2) < V * (q - 1) ^ 2 ∧
      V * (4 * (q - 1) ^ 2) < V * (lam ^ 2 * (q + 1) ^ 2) ∧
      V * hbar_q ^ 2 < V * lam ^ 2) := by
@@ -344,15 +345,7 @@ theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
     have h1 : q * 1 ≤ q * qInv := mul_le_mul_of_nonneg_left (le_of_not_gt hge) (le_of_lt hq0)
     linarith
   have hhbar_pos : 0 < hbar_q := by linarith
-  have hs_gt1 : 1 < s := by
-    by_contra hle
-    have hs1 : s ≤ 1 := le_of_not_gt hle
-    have hsq1 : s ^ 2 ≤ 1 := by
-      have : s * s ≤ 1 * 1 := mul_le_mul hs1 hs1 (le_of_lt hs_pos) (by norm_num)
-      simpa [sq] using this
-    linarith
   have ht_pos : 0 < q - 1 := by linarith
-  -- q * hbar_q = q - 1
   have hq_hbar : q * hbar_q = q - 1 := by
     calc q * hbar_q = q - q * qInv := by rw [hhbar]; ring
     _ = q - 1 := by rw [hqinv]
@@ -392,7 +385,7 @@ theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
     linarith
   -- 3. q - 1 < h_A
   have ht_lt_hA : q - 1 < h_A := by linarith
-  -- 4. Pure algebraic Padé ladder
+  -- 4. Pure algebraic Padé ladder (zero half-powers)
   have hpade_step1 : hbar_q * (q + 1) < 2 * (q - 1) := by
     have hid : q * (2 * (q - 1) - hbar_q * (q + 1)) = (q - 1) ^ 2 := by
       calc q * (2 * (q - 1) - hbar_q * (q + 1))
@@ -403,23 +396,12 @@ theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
     by_contra hle
     have hnp := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq0) (by linarith [le_of_not_gt hle])
     linarith
-  have hpade_step2 : 2 * s < q + 1 := by
-    have hsm1 : 0 < (s - 1) ^ 2 := by
-      have h1 : 0 < s - 1 := by linarith
-      simpa [sq] using mul_pos h1 h1
-    have hid : q + 1 - 2 * s = (s - 1) ^ 2 := by rw [← hs_sq]; ring
+  have hpade_step2 : 4 * q < (q + 1) ^ 2 := by
+    have htsq : 0 < (q - 1) ^ 2 := by simpa [sq] using mul_pos ht_pos ht_pos
+    have hid : (q + 1) ^ 2 - 4 * q = (q - 1) ^ 2 := by ring
     linarith
-  have hpade_step3 : q - 1 < (q - 1) * s := by
-    have := mul_lt_mul_of_pos_left hs_gt1 ht_pos
-    linarith
-  -- 5. Lower Padé [1/1] pinch: 2*(q - 1) < lam * (q + 1) (uses 4*s <= 5 -> q < 2)
-  have hq_lt2 : q < 2 := by
-    have h16 : 16 * s ^ 2 ≤ 25 := by
-      have h4s : 0 ≤ 4 * s := by linarith
-      have hmul := mul_le_mul hs_cap hs_cap h4s (by norm_num)
-      have hid : (4 * s) * (4 * s) = 16 * s ^ 2 := by ring
-      linarith
-    linarith
+  -- 5. Lower Padé [1/1] pinch: 2*(q - 1) < lam * (q + 1) (uses 2*(q-1) <= 1 -> q < 2)
+  have hq_lt2 : q < 2 := by linarith
   have hpade_lo : 2 * (q - 1) < lam * (q + 1) := by
     have hq3_pos : 0 < q ^ 3 := by
       have hq2 : 0 < q ^ 2 := by simpa [sq] using mul_pos hq0 hq0
@@ -456,11 +438,15 @@ theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
     have hmul_lo : (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * hbar_q ^ 3) * (q + 1) ≤ (6 * lam) * (q + 1) :=
       mul_le_mul_of_nonneg_right hB_lo (by linarith)
     linarith
-  -- 6. Upper geometric-mean pinch: s * lam < q - 1 (uses 4*s <= 5 -> 2*s^2 < 2*s + 1)
-  have hpade_hi : s * lam < q - 1 := by
+  -- 6. Upper squared geometric-mean pinch: q * lam^2 < (q - 1)^2 (half-power-free!)
+  have hlam_pos : 0 < lam := lt_trans hhbar_pos hhbar_lt_lam
+  have hsq_hi : q * lam ^ 2 < (q - 1) ^ 2 := by
     have hq2_pos : 0 < q ^ 2 := by simpa [sq] using mul_pos hq0 hq0
-    have hid : q ^ 2 * (6 * (q - 1) - s * (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3))
-        = (q - 1) * s * (s - 1) ^ 2 * (1 + 2 * s - 2 * s ^ 2) := by
+    have hq4_pos : 0 < q ^ 4 := by
+      have : q ^ 4 = q ^ 2 * q ^ 2 := by ring
+      rw [this]; exact mul_pos hq2_pos hq2_pos
+    have hscaled : 6 * q ^ 2 * lam ≤ (q - 1) * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) := by
+      have hmul := mul_le_mul_of_nonneg_left hB_hi (le_of_lt hq2_pos)
       have h1 : q ^ 2 * hbar_q = q * (q - 1) := by
         calc q ^ 2 * hbar_q = q * (q * hbar_q) := by ring
         _ = q * (q - 1) := by rw [hq_hbar]
@@ -470,46 +456,49 @@ theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
       have h3 : q ^ 3 * hbar_q ^ 3 = (q - 1) ^ 3 := by
         calc q ^ 3 * hbar_q ^ 3 = (q * hbar_q) ^ 3 := by ring
         _ = (q - 1) ^ 3 := by rw [hq_hbar]
-      calc
-        q ^ 2 * (6 * (q - 1) - s * (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3))
-            = 6 * q ^ 2 * (q - 1) - s * (6 * (q ^ 2 * hbar_q) + 3 * (q ^ 2 * hbar_q ^ 2)
-                + 2 * (q ^ 3 * hbar_q ^ 3)) := by ring
-        _ = 6 * q ^ 2 * (q - 1) - s * (6 * (q * (q - 1)) + 3 * (q - 1) ^ 2
-                + 2 * (q - 1) ^ 3) := by rw [h1, h2, h3]
-        _ = (q - 1) * (6 * s ^ 4 - s * (6 * s ^ 2 + 3 * (s ^ 2 - 1) + 2 * (s ^ 2 - 1) ^ 2)) := by
-              rw [← hs_sq]; ring
-        _ = (q - 1) * s * (s - 1) ^ 2 * (1 + 2 * s - 2 * s ^ 2) := by
-              rw [← hs_sq]; ring
-    have hpoly_pos : 0 < 1 + 2 * s - 2 * s ^ 2 := by
-      have h4s_lo : (0 : R) ≤ 4 * s - 2 := by linarith
-      have h4s_hi : 4 * s - 2 ≤ 3 := by linarith
-      have hsq9 : (4 * s - 2) ^ 2 ≤ 9 := by
-        have hmul := mul_le_mul h4s_hi h4s_hi h4s_lo (by norm_num)
-        have h9 : (3 : R) * 3 = 9 := by norm_num
-        have hs2 : (4 * s - 2) * (4 * s - 2) = (4 * s - 2) ^ 2 := by ring
-        linarith
-      have hcomp : 16 * (1 + 2 * s - 2 * s ^ 2) = 24 - 2 * (4 * s - 2) ^ 2 := by ring
+      have hrhs : q ^ 2 * (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3)
+          = (q - 1) * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) := by
+        calc
+          q ^ 2 * (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3)
+              = 6 * (q ^ 2 * hbar_q) + 3 * (q ^ 2 * hbar_q ^ 2) + 2 * (q ^ 3 * hbar_q ^ 3) := by ring
+          _ = 6 * (q * (q - 1)) + 3 * (q - 1) ^ 2 + 2 * (q - 1) ^ 3 := by rw [h1, h2, h3]
+          _ = (q - 1) * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) := by ring
       linarith
-    have hsm1_sq : 0 < (s - 1) ^ 2 := by
-      have h1 : 0 < s - 1 := by linarith
-      simpa [sq] using mul_pos h1 h1
-    have hrhs_pos : 0 < (q - 1) * s * (s - 1) ^ 2 * (1 + 2 * s - 2 * s ^ 2) :=
-      mul_pos (mul_pos (mul_pos ht_pos hs_pos) hsm1_sq) hpoly_pos
-    have hdiff_pos : 0 < 6 * (q - 1) - s * (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3) := by
-      by_contra hle
-      have hnp := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq2_pos) (le_of_not_gt hle)
+    have h6q2lam_nn : 0 ≤ 6 * q ^ 2 * lam := by
+      have : 0 < 6 * q ^ 2 * lam := mul_pos (mul_pos (by norm_num) hq2_pos) hlam_pos
+      exact le_of_lt this
+    have hsq_le : (6 * q ^ 2 * lam) ^ 2 ≤ ((q - 1) * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2)) ^ 2 := by
+      have hmul := mul_le_mul hscaled hscaled h6q2lam_nn (le_trans h6q2lam_nn hscaled)
+      simpa [sq] using hmul
+    have hgap_id : 36 * q ^ 3 - (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) ^ 2
+        = (q - 1) ^ 2 * (3 - 4 * (q - 1) ^ 2) := by ring
+    have h4t2_le1 : 4 * (q - 1) ^ 2 ≤ 1 := by
+      have h2t_nn : 0 ≤ 2 * (q - 1) := by linarith
+      have hmul := mul_le_mul hq_cap hq_cap h2t_nn (by norm_num)
+      have hid : (2 * (q - 1)) * (2 * (q - 1)) = 4 * (q - 1) ^ 2 := by ring
       linarith
-    have hmul_hi : s * (6 * lam) ≤ s * (6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3) :=
-      mul_le_mul_of_nonneg_left hB_hi (le_of_lt hs_pos)
+    have htsq_pos : 0 < (q - 1) ^ 2 := by simpa [sq] using mul_pos ht_pos ht_pos
+    have hgap_pos : 0 < 36 * q ^ 3 - (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) ^ 2 := by
+      rw [hgap_id]
+      exact mul_pos htsq_pos (by linarith)
+    have hstrict_q : (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) ^ 2 < 36 * q ^ 3 := by linarith
+    have hstrict_t2 : (q - 1) ^ 2 * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) ^ 2
+        < (q - 1) ^ 2 * (36 * q ^ 3) := mul_lt_mul_of_pos_left hstrict_q htsq_pos
+    have hlhs_rew : (6 * q ^ 2 * lam) ^ 2 = 36 * q ^ 4 * lam ^ 2 := by ring
+    have hrhs_rew : ((q - 1) * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2)) ^ 2
+        = (q - 1) ^ 2 * (6 * q + 3 * (q - 1) + 2 * (q - 1) ^ 2) ^ 2 := by ring
+    have h36q3 : 36 * q ^ 4 * lam ^ 2 < 36 * q ^ 3 * (q - 1) ^ 2 := by linarith
+    have h36q3_pos : 0 < 36 * q ^ 3 := by
+      have hq3 : 0 < q ^ 3 := by
+        have : q ^ 3 = q ^ 2 * q := by ring
+        rw [this]; exact mul_pos hq2_pos hq0
+      exact mul_pos (by norm_num) hq3
+    by_contra hge
+    have hle : (q - 1) ^ 2 ≤ q * lam ^ 2 := le_of_not_gt hge
+    have hmul := mul_le_mul_of_nonneg_left hle (le_of_lt h36q3_pos)
+    have hrew1 : 36 * q ^ 3 * (q * lam ^ 2) = 36 * q ^ 4 * lam ^ 2 := by ring
     linarith
   -- 7. Squared action strangulation bounds
-  have hlam_pos : 0 < lam := lt_trans hhbar_pos hhbar_lt_lam
-  have hsq_hi : q * lam ^ 2 < (q - 1) ^ 2 := by
-    have hsq := sq_lt_sq_of_nonneg_lt (le_of_lt (mul_pos hs_pos hlam_pos)) hpade_hi
-    have hid : (s * lam) ^ 2 = q * lam ^ 2 := by
-      calc (s * lam) ^ 2 = s ^ 2 * lam ^ 2 := by ring
-      _ = q * lam ^ 2 := by rw [hs_sq]
-    linarith
   have hsq_lo : 4 * (q - 1) ^ 2 < lam ^ 2 * (q + 1) ^ 2 := by
     have hsq := sq_lt_sq_of_nonneg_lt (by linarith) hpade_lo
     have h1 : (2 * (q - 1)) ^ 2 = 4 * (q - 1) ^ 2 := by ring
@@ -517,20 +506,19 @@ theorem kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
     linarith
   have hsq_hb : hbar_q ^ 2 < lam ^ 2 := sq_lt_sq_of_nonneg_lt (le_of_lt hhbar_pos) hhbar_lt_lam
   exact ⟨⟨hhbar_pos, hhbar_lt_lam, hlam_lt_t, ht_lt_hA⟩,
-    ⟨hpade_step1, hpade_step2, hpade_step3⟩,
-    ⟨hpade_lo, hpade_hi⟩,
+    ⟨hpade_step1, hpade_step2⟩,
+    ⟨hpade_lo, hsq_hi⟩,
     ⟨mul_lt_mul_of_pos_left hsq_hi hV_pos,
      mul_lt_mul_of_pos_left hsq_lo hV_pos,
      mul_lt_mul_of_pos_left hsq_hb hV_pos⟩⟩
 
-/-- **Minimal Physical Leaf for Attack 5B (Zero Global Instances):**
+/-- **Minimal Physical Leaf for Attack 5B (Zero Global Instances, Half-Power-Free):**
 Isolates the irreducible Kashaev-carrier identification choice between the discrete
 forward-difference step `ħ_q = 1 - q⁻¹` and the continuous Faddeev/logarithmic parameter `λ = ln q`,
 carrying the certified Bernoulli enclosure (`LogHbarBounds`) and `Vol(4_1) > 0`. -/
 structure KashaevFaddeevDilogVariableLeaf (R : Type*) [CommRing R] [LinearOrder R] where
   q : R
   qInv : R
-  s : R
   b : R
   bInv : R
   hbar_q : R
@@ -539,15 +527,13 @@ structure KashaevFaddeevDilogVariableLeaf (R : Type*) [CommRing R] [LinearOrder 
   V : R
   hq1 : 1 < q
   hqinv : q * qInv = 1
-  hs_pos : 0 < s
-  hs_sq : s ^ 2 = q
   hb_pos : 0 < b
   hbinv : b * bInv = 1
   hhbar : hbar_q = 1 - qInv
   hhA : h_A = q - qInv
   hB_lo : 6 * hbar_q + 3 * hbar_q ^ 2 + 2 * hbar_q ^ 3 ≤ 6 * lam
   hB_hi : 6 * lam ≤ 6 * hbar_q + 3 * hbar_q ^ 2 + 2 * q * hbar_q ^ 3
-  hs_cap : 4 * s ≤ 5
+  hq_cap : 2 * (q - 1) ≤ 1
   hV_pos : 0 < V
 
 end Attack5BFaddeevDilog
@@ -555,12 +541,13 @@ end Attack5BFaddeevDilog
 /-! ## §3. Master Root 5 Direct Attack Synthesis (Attacks 5A + 5B) -/
 
 /-- **Theorem 6 (Master Root 5 Direct Mathematical Attack Closure — Attacks 5A + 5B):**
-Synthesizes the full algebraic, spectral, and Padé–Bernoulli strangulation closure of Root 5:
+Synthesizes the full algebraic, spectral, and half-power-free Padé–Bernoulli strangulation closure of Root 5:
 1. **Attack 5A:** Exact cutoff-invariant moment `768 * K_lit = π (95 + 192 ln 2)`, exact
    `32 A_{50}^{SE} = (139 - 64 ln 2) π`, and exact `96(A_{50}^{SE} + A_{50}^{VP}) = (427 - 192 ln 2) π`;
 2. **Attack 5B:** Exact Faddeev modular self-duality `2 ≤ b + b⁻¹`, exact vanishing of the `O(ħ_q^3)`
-   coefficient in `(ħ_q / λ)^2 = 1 - ħ_q + ħ_q^2/12 + O(ħ_q^4)`, AND the complete 5-rung Padé–Harmonic
-   strangulation envelope `ħ_q < 2(q-1)/(q+1) < λ < (q-1)/√q < q - 1 < h_A` with two-sided action bounds! -/
+   coefficient in `(ħ_q / λ)^2 = 1 - ħ_q + ħ_q^2/12 + O(ħ_q^4)`, AND the complete Padé–Harmonic
+   strangulation envelope `ħ_q < 2(q-1)/(q+1) < λ < q - 1 < h_A` with squared geometric-mean pinch
+   `q * λ^2 < (q - 1)^2` and two-sided action bounds! -/
 theorem root5_direct_attack_master_closure
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (p5A : RealStateKKDispersionMomentLeaf R)
@@ -569,15 +556,15 @@ theorem root5_direct_attack_master_closure
      96 * (p5A.A50_SE + p5A.A50_VP) = (427 - 192 * p5A.ln2) * p5A.pi_v) ∧
     (2 ≤ p5B.b + p5B.bInv) ∧
     (p5B.hbar_q < p5B.lam ∧ p5B.lam < p5B.q - 1 ∧ p5B.q - 1 < p5B.h_A) ∧
-    (2 * (p5B.q - 1) < p5B.lam * (p5B.q + 1) ∧ p5B.s * p5B.lam < p5B.q - 1) ∧
+    (2 * (p5B.q - 1) < p5B.lam * (p5B.q + 1) ∧ p5B.q * p5B.lam ^ 2 < (p5B.q - 1) ^ 2) ∧
     (p5B.V * (p5B.q * p5B.lam ^ 2) < p5B.V * (p5B.q - 1) ^ 2 ∧
      p5B.V * p5B.hbar_q ^ 2 < p5B.V * p5B.lam ^ 2) := by
   have h5A := real_state_kk_leaf_implies_a50_exact p5A
   have hFad := faddeev_dilog_self_duality_and_jacobian_series p5B.b p5B.bInv p5B.hbar_q p5B.hb_pos p5B.hbinv
   have hPad := kashaev_pade_harmonic_and_bernoulli_strangulation_envelope
-    p5B.q p5B.qInv p5B.s p5B.hbar_q p5B.h_A p5B.lam p5B.V
-    p5B.hq1 p5B.hqinv p5B.hs_pos p5B.hs_sq p5B.hhbar p5B.hhA
-    p5B.hB_lo p5B.hB_hi p5B.hs_cap p5B.hV_pos
+    p5B.q p5B.qInv p5B.hbar_q p5B.h_A p5B.lam p5B.V
+    p5B.hq1 p5B.hqinv p5B.hhbar p5B.hhA
+    p5B.hB_lo p5B.hB_hi p5B.hq_cap p5B.hV_pos
   exact ⟨⟨h5A.2.1, h5A.2.2⟩, hFad.1,
     ⟨hPad.1.2.1, hPad.1.2.2.1, hPad.1.2.2.2⟩,
     hPad.2.2.1,

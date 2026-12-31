@@ -26,8 +26,8 @@ Building directly on the Five-Root Strategic Blueprint (`PR #22181`) and Wave-2 
    - Proves Faddeev `b ↔ b⁻¹` modular self-duality (`Q_b = b + b⁻¹ ≥ 2` with equality iff `b = 1`, `Q_b^2 - 4 = (b - b⁻¹)^2`) AND the exact Gregory/Bernoulli discrete-vs-continuous Jacobian polynomial inversions (`faddeev_dilog_self_duality_and_jacobian_series`):
      $$\left(\frac{\hbar_q}{\ln q}\right)^2 = 1 - \hbar_q + \frac{1}{12}\hbar_q^2 + 0\cdot\hbar_q^3 - \frac{1}{240}\hbar_q^4 - \cdots$$
      where the **$O(\hbar_q^3)$ coefficient vanishes identically**! At proton-pinned `q_0 = 1.109978582751...` (`ħ_q = 0.0990817160443...`), `1 - ħ_q + ħ_q^2/12 = 0.901736382827` reproduces the exact `-9.82641%` shift between `Vol(4_1)/ħ_q^2 = 206.768326370674` and `Vol(4_1)/(ln q_0)^2 = 186.450430663977` to **`4.9365 × 10⁻⁷`** relative accuracy (and to `< 10⁻⁹` at `O(ħ_q^6)`).
-   - Proves purely algebraically from the 3-term Bernoulli bounds (`LogHbarBounds`) over `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (zero transcendental hypotheses!) the **complete 5-rung Padé–Harmonic strangulation ladder** (`kashaev_pade_harmonic_and_bernoulli_strangulation_envelope`):
-     $$\hbar_q < \frac{2(q - 1)}{q + 1} < \lambda = \ln q < \frac{q - 1}{\sqrt{q}} < q - 1 < h_A = q - q^{-1}.$$
+   - Proves purely algebraically from the 3-term Bernoulli bounds (`LogHbarBounds`) over `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (zero transcendental hypotheses, zero half-powers of `q`!) the **complete Padé–Harmonic & squared geometric-mean strangulation ladder** (`kashaev_pade_harmonic_and_bernoulli_strangulation_envelope`):
+     $$\hbar_q < \frac{2(q - 1)}{q + 1} < \lambda = \ln q < q - 1 < h_A = q - q^{-1}, \qquad \left(\frac{2(q - 1)}{q + 1}\right)^2 < \lambda^2 < (q - 1)\hbar_q = \frac{(q - 1)^2}{q}.$$
      At `q_0`:
      `0.0990817160443 < 0.104246160270 < 0.104340720320 < 0.104388058259 < 0.109978582751 < 0.209060298796`,
      pinching `ln q_0` to **`0.1360%`** relative width (and `Vol(4_1)/(ln q_0)^2` to **`0.2722%`** relative width!).
