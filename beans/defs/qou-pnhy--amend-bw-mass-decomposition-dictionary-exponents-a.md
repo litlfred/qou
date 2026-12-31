@@ -2,14 +2,14 @@
 # qou-pnhy
 $schema: bean/1.0.0
 title: 'Amend bw-mass-decomposition-dictionary: exponents are not numerology'
-status: in-progress
+status: completed
 pr: 8359
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:58Z
-updated_at: 2026-12-31T23:41:47Z
+updated_at: 2026-12-31T23:44:06Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,6 @@ Checked against qou `main` at `9f00384e0b`.
 
 ## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 Claimed. Owner card 2026-12-31 ~23:30Z (relayed), option "Scaling exponents": powers of A may be compared with the model, fitted coefficients still may not, no reason given in the text. Draft PR #22316 (@ `e87faa9e05e9`). Close on merge.
+
+## Closed 2026-12-31T23:44:06Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+PR #22316 merged as `d2b0e14200`: the block now allows comparing powers of A with the model and still refuses fitted coefficients (owner card 2026-12-31, option "Scaling exponents").
