@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T12:22:33Z",
- "generatedBy": "preview-index.yml run 52963175276",
+ "generatedAt": "2026-12-31T12:25:29Z",
+ "generatedBy": "preview-index.yml run 52963751166",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22209,
+   "title": "Phase 2A F/N strangler retirement: drain all 52 retired N-anchor refs and 33 bare F-row refs in Vols 0-2",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cceccd493ceeabdc9a6fff275d445a2403819ee4",
+   "branch": "antigravity/w6-fn-phase2-vol012",
+   "updatedAt": "2026-12-31T12:24:58Z",
+   "createdAt": "2026-12-31T12:24:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22180,
    "title": "feat(standard_model): Wave-2 Cluster 2A Conjecture Discharge & Cross-Class Collapse across all 9 EW & Weak-Decay Lean Classes",
