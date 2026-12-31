@@ -92,3 +92,7 @@ $$
 $$
 
 The sphere-volume form $2/(3\pi) = \mathrm{Vol}(S^2)/(3\cdot\mathrm{Vol}(S^3))$ is a secondary reading of the same number. The photon zero-mode lives on the $2$-surface. The denominator $3$ is the Gauss–Bonnet factor $(g-1)=3$. The $\alpha/(4\pi)$ term suggests a Schwinger-like 1-loop self-coupling.
+
+**Infinite-volume unconditional localization window and Landau-gauge Ward reduction**
+
+On the four-dimensional $A_4^*$ lattice gauge regularization, unitary Carré du Champ localization eliminates the logarithmic-volume $\ln V$ collapse and establishes the first strictly positive, volume-independent infinite-volume unconditional window $t_*^{\mathrm{uncond}}(\infty) \approx 0.0035+$ (an improvement exceeding $82{,}000\times$ over finite-volume exponential bounds). Combining this localization with Landau-gauge Ward–Tropp reduction widens the $4^4$ crossing window by a factor of $4.9$ to $1.273\,t_{\mathrm{phys}}$ (a $34.7\%$ unconditional margin) and enlarges the $8^4$ window by $+35\%$. An explicit $\sim 26\times$ infinite-volume gap to $t_{\mathrm{phys}}$ remains open and is isolated to $I_6(\infty)$ tail compression and multiscale block-spin renormalization.

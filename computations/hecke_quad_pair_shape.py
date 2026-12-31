@@ -211,7 +211,13 @@ def main():
         "Only the CONTEXTS are fitted. The Lean step lemma (quadStep) takes "
         "the contexts as parameters and so does not depend on these formulas "
         "being right; they are needed only when assembling the chain.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov quadratic-pair "
+            "word-context check over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  occ  quad@  prev    left            right")
     for r in rows:

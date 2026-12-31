@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-proton-twelve-koszul-augmentation-and-cusp-neutrality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:proton-twelve-koszul-augmentation-and-cusp-neutrality",
+  "kind": "proof",
+  "title": "Split cusp-kernel projection, Koszul mapping-cone divisibility, and non-negative degree-zero cancellation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality",
+    "papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional",
+    "papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge.proton_twelve_koszul_augmentation_and_cusp_neutrality_package",
+  "leanVerified": true,
+  "text": "proton-twelve-koszul-augmentation-and-cusp-neutrality-proof.md",
+  "provenance": "authored"
+}
