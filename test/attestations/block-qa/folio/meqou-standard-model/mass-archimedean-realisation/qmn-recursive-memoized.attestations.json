@@ -1007,6 +1007,23 @@
         "severity": "minor",
         "evidence": "Three unbacked intensifiers in three sentences: 'reduces storage requirements DRASTICALLY', 'This optimization is ESSENTIAL for atom-knot identification at high n', 'enabling EFFICIENT evaluation of MANY hyperbolic knots'. None is quantified and the .ts carries no computation or witness field, so nothing in the block or its manifest measures any of them. Compounding it, the one number that IS given contradicts the manifest: the .md says '$10\\times$ speedup' while the .ts title says '$50\\times$ speedup'.",
         "notes": "Proposed (needs a measurement, so not fixable inline): resolve 10x vs 50x against an actual benchmark, add a computation/witness to the .ts recording it, and replace 'drastically'/'essential'/'efficient' with the measured figures - or state the speedup as approximate and drop the unquantified adjectives."
+      },
+      {
+        "field_hash": {
+          "md": "f6a1c0d14f62",
+          "ts": "b6ad7e8518de",
+          "lean": "6428dbdeddfb",
+          "lean_statement": "2d4541f44535"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: qmn-recursive-memoized.md:3,5 still asserts '10\\times speedup' (contradicting .ts title '50\\times speedup') alongside unmeasured 'drastically', 'essential', and 'efficient'."
       }
     ],
     "trap-nonspeakable": [

@@ -634,6 +634,20 @@
         "severity": "major",
         "evidence": "Three performative section-announcing sentences narrate the block's own structure instead of labelling it: 'We state the context.', 'We establish the derivation exactly in the field.', 'We limit the scope.' Each is a standalone sentence whose entire content is an announcement of what the following sentences do. The sibling proof block (prf:derived-mass-formula-light-isotopes) shows the house form for exactly this: a bold inline label ('**Scope.**').",
         "notes": "Proposed (structural — three separate sentence-to-label conversions, above the two-sentence inline threshold): 'We state the context.' -> '**Context.**'; 'We establish the derivation exactly in the field.' -> '**Derivation (exact in the field).**' (keep the 'exact in the field' qualifier — it distinguishes the symbolic chain from the numerical magnitude claim and is load-bearing against the observation-tier caveat in the .ts authorNotes); 'We limit the scope.' -> '**Scope.**'. No sentence content is lost."
+      },
+      {
+        "field_hash": {
+          "md": "9a5b013181ae",
+          "ts": "0c0bde80f040"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; all three performative section announcements ('We state the context.', 'We establish the derivation...', 'We limit the scope.') were removed."
       }
     ],
     "trap-thesis-restatement": [
@@ -653,6 +667,20 @@
         "severity": "major",
         "evidence": "'This isolates the origin of (1-h/2) to the proton normal-form net coefficient, linking it to the beta-decay sector.' restates, for the third time, what the block has already established twice: the italic statement says 'dresses the energy scale E_0 by the proton net coefficient net(p) ... the bar-even partner of the beta-decay Q-value', and the derivation says 'The bar-even binding dressing net(p) and the bar-odd Q-value differ by the factor h'. The .ts title states it a fourth time. Placed one sentence from the end, in closer position.",
         "notes": "Proposed (structural — the sentence is math-adjacent, naming (1-h/2), net(p) and the beta-decay sector, so not deleted inline): drop the sentence and let the scope paragraph end on 'The Delta_lambda gate remains the general binding law.' Nothing is lost; if a summary line is wanted, it belongs in .ts authorNotes rather than as a third statement of the claim."
+      },
+      {
+        "field_hash": {
+          "md": "9a5b013181ae",
+          "ts": "0c0bde80f040"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten around exact character identities; the redundant closing restatement was replaced by a concise Scope note (.md:29)."
       }
     ],
     "trap-performed-warmth": [

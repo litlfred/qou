@@ -209,7 +209,13 @@ def main():
         "assembly. It says the arc's description of what remains -- "
         "'MultiStepReduction.trans over a longer list' -- omits it. Other "
         "omissions may remain; the assembly has not been attempted.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov term-count and "
+            "cancellation profile over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  steps  peak  grows  cancel@  rule")
     for r in rows:

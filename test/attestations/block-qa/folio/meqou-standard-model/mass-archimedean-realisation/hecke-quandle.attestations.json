@@ -891,6 +891,22 @@
         "severity": "minor",
         "evidence": "Two unqualified maximum-strength claims plus an unearned \"natural\": \"defines the **natural** Hecke quandle\" (nothing in the block establishes naturality or uniqueness) and \"The knot quandle **constitutes a complete invariant** of oriented prime knots\" (stated flat, with no up-to-mirror-image qualification and with a primeness hypothesis that belongs to the knot-complement theorem, not to Joyce/Matveev).",
         "notes": "NOT fixed (qualifying \"complete invariant\" is a meaning change requiring the author's reading of joyce1982/matveev1982). Proposed fix: \"defines a Hecke quandle\" and \"The knot quandle is a complete invariant of knots up to mirror image and reversal (Joyce, Matveev)\"."
+      },
+      {
+        "field_hash": {
+          "md": "7acabb283265",
+          "ts": "c6d0dc4fa169"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-quandle.md:1,9 still asserts 'defines the natural Hecke quandle Q_H(q)' and 'The knot quandle is a complete invariant of oriented prime knots' without up-to-mirror-image qualification.",
+        "notes": "Cold re-review (qou-vstf Batch 14): unqualified 'natural' and 'complete invariant' claims remain in live .md."
       }
     ],
     "trap-nonspeakable": [
@@ -910,6 +926,22 @@
         "severity": "minor",
         "evidence": "The closing paragraph is four abstract-subject declaratives in a row, ending in a Latinate participial chain: \"The Markov trace operates as a quandle cocycle invariant, conferring a representation-theoretic interpretation upon the Gram matrix.\" \"Conferring X upon Y\" is written for the eye; a speaker would say \"which gives the Gram matrix a representation-theoretic reading\".",
         "notes": "NOT fixed (the sentence's content is itself in question — see findings). Proposed fix: state what the cocycle pairing IS, or demote the sentence to a conjecture."
+      },
+      {
+        "field_hash": {
+          "md": "7acabb283265",
+          "ts": "c6d0dc4fa169"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-quandle.md:11 still closes 'The Markov trace operates as a quandle cocycle invariant, conferring a representation-theoretic interpretation upon the Gram matrix.'",
+        "notes": "Cold re-review (qou-vstf Batch 14): Latinate 'operates as ... conferring ... upon' sentence remains in live .md."
       }
     ]
   }
