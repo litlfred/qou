@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-mtwr
 created_at: 2026-11-30T13:35:00Z
-updated_at: 2026-12-31T20:30:00Z
+updated_at: 2026-12-31T23:35:00Z
 targets:
     - 'rem:colour-tower-ladder'
 ---
@@ -42,3 +42,5 @@ Plan: exact arithmetic only; extend symbolic J_k past k = 6, then guess the recu
   - Handover: to continue, (1) finish b, f with larger shift boxes and separate degrees (f10p_biguess.try_shape, Dm and nmax arguments); (2) set up the double Newton step for odd W (c, d); (3) reconstruct the word-a recursion's coefficients as rational functions of A from several A values, then prove it (creative telescoping on the fusion sum) or state it as a conjecture block on an owner card; (4) p and n are averages of four words, so their recursions are sums of the word recursions. Lean setup not needed for this bean.
 
 - 2026-12-31 20:30Z: PR 22237 ready, head 009a5d11560d4d38118a97747c847d34720f3377, label ready-to-merge; KG check PASS, strangler diff clean (16 ratchets). Added since 19:40Z: word f has a 7-dimensional space of bivariate recursions (box {0..3}^2, degree (9,9), both A, 1432 spare rows), none at (9,8) or (8,9); no single recursion accepted, a minimal generator is open. Word b: none in boxes up to 4x4 within the tested degrees (rows n <= 60, A = 3), lower bound only. Bean stays in-progress: the recursion in k is not obtained.
+
+- 2026-12-31 23:35Z: PR 22237 merged 17:23:34Z as 1de38063ec (landed by the acting merge manager after the owner card "Approve (Recommended)"). Bean stays in-progress: the recursion in k is not obtained; next steps are in the 19:40Z handover note above.
