@@ -8,7 +8,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.LiftingDescent.tm_dilogarithm_evaluation",
     validation: "not_checked",
   },
-  title: "Symmetric q-dilogarithm evaluation of exceptional-divisor contributions",
+  title: "Symmetric q-dilogarithm evaluation of the multiplicative integral over an exceptional divisor",
   tags: ["symmetric-q-dilogarithm", "exceptional-divisor", "briggs-klein", "spectral-coordinates"],
   uses: [
     "lem:topological-mass-holonomy",
