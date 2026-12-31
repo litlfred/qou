@@ -2028,7 +2028,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"[witness](computations/nuclear/target5-actinide-octupole-alpha-cluster.witness.json)) | `{int(m8_a8['n_2542'])}` | "
         f"— | **`{_fmt_fixed(_m(m8_a8['rest_mass_2542_median_ppm']) / mpf('10000'), 6)}%`** (**`{_fmt_fixed(_m(m8_a8['rest_mass_2542_median_ppm']), 3)} ppm`**) | "
         f"`{_fmt_ppq(_m(m8_a8['rest_mass_2542_median_ppm']) / TEN_6)}` | — | — | "
-        f"**[Conditional]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
+        f"**[External formula]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
         f"binding **`{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%`** med (`{_fmt_fixed(_m(m8_a8['binding_2542_mean_pct']), 3)}%` mean), "
         f"global RMS $A\\ge 50$ **`{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV`** (`4/4` heavy bands `< 1.50 MeV`), "
         f"$^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(m8_a8['o16_residual_MeV']), 3, signed=True)} MeV` (`-0.063%`), $^{{12}}\\mathrm{{C}}$ `{_fmt_fixed(_m(m8_a8['c12_residual_MeV']), 3, signed=True)} MeV` (`+0.047%`), "
@@ -2791,7 +2791,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(m8_a8['binding_2542_mean_pct']), 3)}%` | **`{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%`** | "
         f"`{_fmt_ppq(_m(m8_a8['binding_2542_median_pct']) / HUNDRED)}` | "
         f"RMS `{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV` (`4/4 < 1.50`) | "
-        f"**[Conditional]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`; "
+        f"**[External formula]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`; "
         f"$^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(m8_a8['o16_residual_MeV']), 3, signed=True)} MeV` (`-0.063%`), $^{{12}}\\mathrm{{C}}$ `{_fmt_fixed(_m(m8_a8['c12_residual_MeV']), 3, signed=True)} MeV` (`+0.047%`), $S_{{2n}}$ `{_fmt_fixed(_m(m8_a8['s2n_median_pct']), 2)}%`) |"
     )
 
@@ -4620,7 +4620,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Electron anomalous magnetic moment $a_e$ (exact 1–3L + 4/5L QED at Form-C $\\alpha(0)$) | "
         f"`{_fmt_fixed(_ae_val, 14)}` | `{_fmt_fixed(_ae_exp, 14)} ± {_fmt_sci(_ae_unc, 2)}` (Fan 2023) | "
         f"**`{_fmt_rel_human(_ae_rel)}`** | `{_fmt_ppq(_ae_rel)}` | **`{_fmt_fixed(_ae_pull, 3, signed=True)}σ`** | "
-        f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.PrecisionElectronGMinus2ExactThreeLoopAndTruncationBridge`, [witness](computations/standard_model/precision-electron-g-minus-2-exact-three-loop.witness.json)): "
+        f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.PrecisionElectronGMinus2ExactThreeLoopAndTruncationBridge`, [witness](computations/standard_model/precision-electron-g-minus-2-exact-three-loop.witness.json)): "
         f"12-digit exact 1/2/3-loop analytic QED + 4/5-loop remainder + QOU HVP $K_1$ sits at **`{_fmt_fixed(_m(_ae_arm['rel_ppb_vs_Fan2023']), 3, signed=True)} ppb`** (`{_fmt_fixed(_ae_pull, 3, signed=True)}σ` AKN19; `-0.83σ` Volkov24), "
         f"strictly bracketing recoil measurements $a_e(\\mathrm{{Rb\\,2020}}) < a_e(\\mathrm{{CODATA\\,2022}}) < a_e(\\mathrm{{QOU\\,Form\\,C}}) < a_e(\\mathrm{{Cs\\,2018}})$; agreement {_ag(None, _ae_pull)} |"
     )
@@ -4634,7 +4634,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Hydrogen $1S\\text{{–}}2S$ optical transition (15-digit, Form-C $\\alpha(0)$ & QOU $r_p$) | "
         f"`{_h1_m['predicted_18sig']} Hz` | `{_h1_m['experimental_val']} ± {_h1_m['experimental_unc']} Hz` (Parthey/Matveev) | "
         f"**`{_fmt_rel_human(_h1_rel)}`** | `{_fmt_ppq(_h1_rel)}` | `{_fmt_fixed(_h1_pull, 0, signed=True)}σ` (4.2 ppt exp.) | "
-        f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge`, [witness](computations/standard_model/hydrogen-1s2s-rydberg-dirac-sommerfeld-and-exotic-1s2s.witness.json)): "
+        f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge`, [witness](computations/standard_model/hydrogen-1s2s-rydberg-dirac-sommerfeld-and-exotic-1s2s.witness.json)): "
         f"15-digit optical $1S\\text{{–}}2S$ lands at **`{_fmt_fixed(_m(_h1_m['rel_ppb']), 3, signed=True)} ppb`** (`+81.3 kHz`), "
         f"D–H isotope shift at **`{_fmt_fixed(_m(_h1_dh['rel_ppb']), 3, signed=True)} ppb`** (`-46.2 Hz`), and Muonium $1S\\text{{–}}2S$ at **`{_fmt_fixed(_m(_h1_mu['pull_sigma_vs_exp_unc']), 2, signed=True)}σ`**; agreement {_ag(None, _h1_pull)} |"
     )
@@ -4647,7 +4647,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Custodial $\\mathrm{{SU}}(2)_C$ oblique $(S,T,U)$ & $13$-observable $Z$-pole EWPO suite | "
         f"`{_fmt_fixed(_m(_ew13_s2w['QOU_zero_fit_85dps']), 5)}` ($\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$) | `0.23153 ± 0.00004` (PDG 2024) | "
         f"**`{_fmt_rel_human(_ew13_s2w_rel)}`** | `{_fmt_ppq(_ew13_s2w_rel)}` | **`{_fmt_fixed(_ew13_s2w_pull, 2, signed=True)}σ`** | "
-        f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.GenericQOUCustodialSymmetryObliqueSTUAndEWPOBridge`, [witness](computations/standard_model/generic-qou-custodial-oblique-stu-ewpo.witness.json)): "
+        f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.GenericQOUCustodialSymmetryObliqueSTUAndEWPOBridge`, [witness](computations/standard_model/generic-qou-custodial-oblique-stu-ewpo.witness.json)): "
         f"tree custodial $(S,T,U)=(0,0,0)$ matches PDG 2024 (`+0.40σ / -0.08σ / +0.11σ`), $\\rho_0 = 1$ (`-1.63σ`), $R_b$ (`-0.12σ`), $R_c$ (`-0.28σ`), $A_\\ell$ (`-0.60σ`), $A_b$ (`+0.58σ`), $R_\\ell$ (`-1.04σ`), and $\\Gamma_Z$ (`+2.55σ`, on-shell PDG $M_Z$ arm; two-stage $M_Z$ offset tracked separately); agreement {_ag(None, _ew13_s2w_pull)} |"
     )
     _h9_p2 = h9ch["pillar2_qou_zero_fit_9channel_higgs_suite"]
@@ -4658,7 +4658,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| 9-channel Higgs decay width $\\Gamma_H$ & LHC loop interference ($m_H = 125.19\\;\\mathrm{{GeV}}$) | "
         f"`{_fmt_fixed(_h9_gam, 3)} MeV` | `4.07 MeV` (LHCHWG YR4) | "
         f"**`{_fmt_rel_human(_h9_rel)}`** | `{_fmt_ppq(_h9_rel)}` | `—` ($N_g=4$ excl. `{_fmt_fixed(_m(_h9_cb['diagnostic_Ng4_ZZ_exclusion_sigma_15dps']), 1)}σ`) | "
-        f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.GenericQOUHiggsDecayWidthLoopInterferenceAndLHCAuditBridge`, [witness](computations/standard_model/generic-qou-higgs-decay-width-loop-interference-lhc.witness.json)): "
+        f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.GenericQOUHiggsDecayWidthLoopInterferenceAndLHCAuditBridge`, [witness](computations/standard_model/generic-qou-higgs-decay-width-loop-interference-lhc.witness.json)): "
         f"all `9` decay channels evaluated at QOU $m_H = {_fmt_fixed(_m(_h9_p2['m_H_QOU_GeV_85dps']), 4)}\\;\\mathrm{{GeV}}$ (`-0.064σ`) give $\\Gamma_H = {_fmt_fixed(_h9_gam, 3)}\\;\\mathrm{{MeV}}$ (`{_fmt_fixed(_m(_h9_cb['diagnostic_Gamma_H_rel_vs_YR4_pct_15dps']), 2, signed=True)}%` vs YR4), "
         f"confirming destructive $W\\text{{–}}t$ diphoton interference and excluding $N_g = 4$ at **`{_fmt_fixed(_m(_h9_cb['diagnostic_Ng4_ZZ_exclusion_sigma_15dps']), 1)}σ`** |"
     )
@@ -4668,7 +4668,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Infinite-volume IR-safe 2-loop sunset convergence ceiling ($t_{{\\mathrm{{sunset}}}}^\\infty / t_{{\\mathrm{{phys}}}}$) | "
         f"`{_fmt_fixed(_m(_sun_b['t_sunset_inf_richardson']), 4)}` (**`{_fmt_fixed(_sun_rat, 2)}x`** $t_{{\\mathrm{{phys}}}}$) | `$> 1\\times t_{{\\mathrm{{phys}}}}$` (`t_phys = 0.09170`) | "
         f"`+513 %` margin | `—` | `—` | "
-        f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge`, [witness](computations/alpha/alpha-em-multiscale-sunset-and-block-spin.witness.json)): "
+        f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge`, [witness](computations/alpha/alpha-em-multiscale-sunset-and-block-spin.witness.json)): "
         f"dyadic photon shells + Schur block-spin lift the $L \\to \\infty$ 2-loop sunset convergence ceiling to **`{_fmt_fixed(_sun_rat, 2)}x`** physical coupling $t_{{\\mathrm{{phys}}}} = 4\\pi\\alpha$ |"
     )
 
@@ -4754,14 +4754,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _cv_lv_pl = _cv_lv_res / _m(obs["L_h2o_kJmol"]["sigma_exp"])
     mol_rows.append(
         f"| Row 2–5 hydride angles (`8` bent/pyramidal hydrides, core–valence Koszul `0` fit) | "
-        f"**[Conditional]({gl_rel})** (`QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge`, [witness](computations/chemistry/core-valence-koszul-hybridization-and-bond-angles-bridge.witness.json)): "
+        f"**[External formula]({gl_rel})** (`QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge`, [witness](computations/chemistry/core-valence-koszul-hybridization-and-bond-angles-bridge.witness.json)): "
         f"coupled core–valence Koszul screening (`3/4` heteroleptic weight; Group 16 Row 3–5 MAE `{_fmt_fixed(_m(_cv_sum['group16_row3_to_5_MAE_deg']), 3)}°`, Group 15 `{_fmt_fixed(_m(_cv_sum['group15_row3_to_5_heteroleptic_3_over_4_MAE_deg']), 3)}°`, `selected = none`) | "
         f"`MAE {_fmt_fixed(_m(_cv_sum['all_8_bent_pyramidal_MAE_3_over_4_deg']), 3)}°` | `NIST WebBook` (`8` hydrides) | "
         f"`±{_fmt_fixed(_m(_cv_sum['all_8_bent_pyramidal_MAE_3_over_4_deg']), 3)}°` | `0.21 %` | `2.1e+12` | `—` |"
     )
     mol_rows.append(
         f"| $L_{{\\mathrm{{vap}}}}(\\mathrm{{H_2O}})$ (zero-fit Wedderburn + $K_4$ Koszul cooperativity $(q_0^2 - 1)$) | "
-        f"**[Conditional]({gl_rel})** (`QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge`, [witness](computations/chemistry/core-valence-koszul-hybridization-and-bond-angles-bridge.witness.json)): "
+        f"**[External formula]({gl_rel})** (`QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge`, [witness](computations/chemistry/core-valence-koszul-hybridization-and-bond-angles-bridge.witness.json)): "
         f"Wedderburn–Coulson–Bent + $K_4$ Koszul cooperativity factor $(q_0^2 - 1)$ (`{_fmt_fixed(_m(_cv_lv_wb['L_vap_koszul_coop_kJmol_85dps']), 2)} kJ/mol`, `{_fmt_fixed(_m(_cv_lv_wb['L_vap_koszul_coop_rel_err_pct']), 2, signed=True)}%` baseline; `{_fmt_fixed(_cv_lv_pred, 2)} kJ/mol`, `{_fmt_fixed(_m(_cv_lv_cb['L_vap_koszul_coop_rel_err_pct']), 2, signed=True)}%` Coulson–Bent, `0` empirical $E_{{\\mathrm{{OH}}}}$, `selected = none`) | "
         f"`{_fmt_fixed(_cv_lv_pred, 4)} kJ/mol` | `{_fmt_fixed(tr_lv_exp, 4)} kJ/mol` | "
         f"`{_fmt_fixed(_cv_lv_res, 4, signed=True)} kJ/mol` | **`{_fmt_rel_human(_cv_lv_rf)}`** | "
@@ -5617,7 +5617,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_rel_human(_m(d0g4['part2_bag_free_vmd_free_cloudy_bag_free_beta_closure']['superallowed_Ft_matrix']['unimodular_cup_pr21750__koszul_ln_q3']['rel_err_pct_vs_HT2020']) / HUNDRED)}`** | "
             f"`{_fmt_ppq(_m(d0g4['part2_bag_free_vmd_free_cloudy_bag_free_beta_closure']['superallowed_Ft_matrix']['unimodular_cup_pr21750__koszul_ln_q3']['rel_err_pct_vs_HT2020']) / HUNDRED)}` | "
             f"`{_fmt_fixed(_m(d0g4['part2_bag_free_vmd_free_cloudy_bag_free_beta_closure']['superallowed_Ft_matrix']['unimodular_cup_pr21750__koszul_ln_q3']['pull_sigma_HT2020']), 2, signed=True)}σ` | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.DiscreteFCCKoszul1uQuenchingAndPureBetaClosureBridge`, [witness](computations/standard_model/discrete-fcc-koszul-1u-quenching-d0g4-and-pure-beta-closure.witness.json)): "
+            f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.DiscreteFCCKoszul1uQuenchingAndPureBetaClosureBridge`, [witness](computations/standard_model/discrete-fcc-koszul-1u-quenching-d0g4-and-pure-beta-closure.witness.json)): "
             f"pure-discrete bag-free, VMD-free, Cloudy-Bag-free closure eliminates continuum LM–RPA quenching via the FCC-bond / Jones–Wenzl triple identity; agreement {_ag(None, _m(d0g4['part2_bag_free_vmd_free_cloudy_bag_free_beta_closure']['superallowed_Ft_matrix']['unimodular_cup_pr21750__koszul_ln_q3']['pull_sigma_HT2020']))} |"
         ),
     ])
@@ -5886,7 +5886,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **Mission 8 zero-fit nuclear model** bare two-mass $Q_{{\\beta^-}}$ (convex hexadecapole + $T_d$ $4\\alpha$ cluster + zero CM recoil, `0` fit, `selected = none`; [witness](computations/nuclear/target5-actinide-octupole-alpha-cluster.witness.json)) | `1009` | "
         f"**`{int(m8_a8['qbeta_1009_bare_two_mass_exothermic_count'])}/1009`** | `—` | "
         f"**`{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** | `{_fmt_ppq(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
-        f"**[Conditional]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
+        f"**[External formula]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
         f"bare two-mass subtraction `{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` median $\\lvert\\Delta Q\\rvert$ from the same `{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%` / `{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV` RMS global binding table with exact `0.0` mirror strong symmetry |"
     )
 
@@ -6295,7 +6295,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**`{int(m8_a8['qalpha_1051_bare_two_mass_exothermic_count'])}/1051`** exo | "
         f"Med $\\lvert\\Delta Q_\\alpha\\rvert = {_fmt_fixed(_m(m8_a8['qalpha_1051_bare_two_mass_median_abs_MeV']), 3)}\\;\\mathrm{{MeV}}$ (actinides $A\\ge 217$: **`{_fmt_fixed(_m(m8_a5['qalpha_actinides_A_ge_217_median_pct']), 2)}%`** `arm_5` / `{_fmt_fixed(_m(m8_a8['qalpha_actinides_A_ge_217_median_pct']), 2)}%` `arm_8/9`) | "
         f"**Med `{_fmt_fixed(_m(m8_a8['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (`{_fmt_fixed(_m(m8_a5['qalpha_actinides_A_ge_217_median_pct']), 2)}%` actinides) | "
-        f"`{_fmt_ppq(_m(m8_a8['qalpha_1051_bare_two_mass_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
+        f"`{_fmt_ppq(_m(m8_a8['qalpha_1051_bare_two_mass_median_pct']) / HUNDRED)}` | **[External formula]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
         f"bare two-mass subtraction $B(Z-2,N-2)+B(^4\\mathrm{{He}})-B(Z,N)$ achieves **`{_fmt_fixed(_m(m8_a8['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** global median across `1,051` emitters alongside `{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV` RMS and `{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%` binding |"
     )
 
