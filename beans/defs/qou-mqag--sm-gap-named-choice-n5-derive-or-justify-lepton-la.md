@@ -2,13 +2,13 @@
 # qou-mqag
 $schema: bean/1.0.0
 title: 'SM gap (named choice N5): derive or justify "lepton ladder T(2,2g) and its genus-shift pairing m = g+1"'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-31T23:16:48Z
+updated_at: 2026-12-31T23:34:51Z
 parent: qou-4iop
 ---
 
@@ -53,3 +53,8 @@ Owner card tap relayed 2026-12-31: "A Land, then test log (Recommended)".
 - Scope (a) in both cases: a no for the registered class only. Not covered: logarithms of traces with free weights, other Markov parameters, rules that differ between generations (the paper's two-rule reading is of that kind and is untouched).
 - Sent to the swarm manager for the owner's card: one sentence for rem:lepton-ladder-details citing both negatives.
 **Missing before this can close:** PRs 22285 and 22303 merged; the owner's answer on the details-block sentence. The row itself stays: no single rule is derived.
+
+## 2026-12-31T23:34:51Z — closed (N-table worker, https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1)
+All three PRs are merged on main: 22285 (linear readouts, last commit on the file 2a27962222), 22303 (logarithm of the parameter-free Markov trace, 8575744f0a), 22312 (one sentence in rem:lepton-ladder-details citing both, 99f24bb8ae). Owner card taps relayed 2026-12-31: "A Test one trace rule", "A Land, then test log", "A Add it"; all three are rows in docs/coordination/owner-rulings.md.
+What this bean's question now has: two exact negatives, scope (a) — no linear braid-trace readout for 1 ≤ q ≤ 3; no logarithm of the parameter-free rank-two Markov trace for q ≥ 1. No derivation of a single rule. The N5 row stays an adopted assumption; its wording says rung 2 is a calibration (PR 22255).
+Not covered, left for whoever takes it up: logarithms of traces with free weights or at other Markov parameters; rules that differ between generations; q < 1; the sharp threshold for the linear class as an equivalence; that the real logarithm satisfies the two hypotheses of no_log_readout_koide (standard, not formalised).
