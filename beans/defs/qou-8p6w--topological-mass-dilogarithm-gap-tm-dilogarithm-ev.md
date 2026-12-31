@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T17:36:25Z
+updated_at: 2026-12-31T22:29:04Z
 parent: qou-v2om
 ---
 
@@ -105,3 +105,5 @@ Order: Q10 compute fix, then 2, then 1.
 - def:mass-identity-C is rewritten as the traced KZ loop integral (from prop:mass-identity-kz-every-coupling). The gauge-field surface integral is not recovered.
 - conj:topological-mass-dilogarithm is reframed as a statement about the MI norm over E_i, not the mass. Second equality proved; first equality open. Caveat sent: under the corpus crossed module MI = 1 (G2, #22228).
 - KG edge removals need consent. Recommendation: make the block a remark (judgement).
+
+- **2026-12-31T22:29:04Z (coordinator) candidate correct statement; owner: "try to find correct".** At q = 1, −Li₂(−z) = ∫∫_{0<s<t<z} ds/(1+s) dt/t: a surface integral over the simplex (a disc with boundary), not over the closed E_i. Crossed module: the central extension Heis → ℝ², inertia ℝ ≠ 0; pair α = e₀ dt/t + e₁ ds/(1+s), β central. Checked exactly: the simplex identity through z^25; the q-version (symmetric Jackson of ds/(1+s), then ordinary dt/t) equals −Li₂^q(−z) through z^15. NOT proved: the fit with Yekutieli's hypotheses (cut-off at t = 0, sign). Not a mass, not (∇_A q, L∧F⁺); z is a free endpoint. Assigned to the mass-tower session; exact before/after goes to an owner card.
