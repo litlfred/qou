@@ -621,6 +621,20 @@
         "severity": "minor",
         "evidence": "Five spaced dashes; two join independent clauses rather than setting off a parenthetical: 'the source of OPE singularities $(z_i - z_j)^{-k}$ --- it is what distinguishes two copies of the same knot' and 'The quotient $\\mathcal{O}_n / I_k$ shrinks monotonically --- the insertion points become more constrained with each interaction.'",
         "notes": "proposed (not applied; long math-dense block, left to the author): full stop for the first ('... $(z_i-z_j)^{-k}$. It is what distinguishes ...'), colon for the second. The remaining three dashes are genuine appositives and should stay."
+      },
+      {
+        "field_hash": {
+          "md": "89d4dd4e8549",
+          "ts": "9d6def04e663"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: both clause-joining triple-hyphen dashes repaired (line 38 converted to ', and it is what distinguishes...'; line 75 converted to ': the insertion points become more constrained...'), leaving only a single parenthetical pair in 112 lines."
       }
     ],
     "trap-triples": [

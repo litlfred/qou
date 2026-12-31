@@ -1195,6 +1195,23 @@
         "severity": "minor",
         "evidence": "adverb inflation: 'strictly splits', 'identically corresponds', 'securely resides', 'wholly distinct', 'strictly acts'",
         "notes": "proposed: drop the intensifiers; they add no content and read as over-correction. Not edited: same sentences need the nonspeakable rewrite (meaning at stake)"
+      },
+      {
+        "field_hash": {
+          "md": "d358f7a88f89",
+          "ts": "4b8696e5b855",
+          "lean": "6c2b54fbe9b5",
+          "lean_statement": "5fbca24d20a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of hopf-link-symmetric-decomposition.md: rewritten to a concise 4-sentence algebraic statement delegating the van der Waals reading to its remark; all five flagged intensifiers ('strictly splits', 'securely resides', etc.) removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [
@@ -1214,6 +1231,23 @@
         "severity": "minor",
         "evidence": "'avoids corresponding to the e_+ block', 'refuses to arbitrarily fix', 'This split fails to dominate'",
         "notes": "mangled anti-negation constructions obscure meaning (likely rewrites of 'does not correspond'/'does not fix'/'does not dominate'). proposed: 'The van der Waals force does not correspond to the e_+ block alone; it is carried by the bar-odd residual sinh(2*lambda)(e_+-e_-) that P_avg discards.' and 'This decomposition does not by itself fix the ~0.5 kJ/mol long-distance scale.' Needs author-checked rewrite (proposition block, meaning at stake)"
+      },
+      {
+        "field_hash": {
+          "md": "d358f7a88f89",
+          "ts": "4b8696e5b855",
+          "lean": "6c2b54fbe9b5",
+          "lean_statement": "5fbca24d20a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of hopf-link-symmetric-decomposition.md: all three mangled anti-negation phrases ('avoids corresponding', 'refuses to arbitrarily fix', 'fails to dominate') removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ]
   }

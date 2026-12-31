@@ -43,5 +43,15 @@ export default remark({
       date: "2026-12-09",
       body: "85-dps proton-pinned zero-fit seven-arm ablation comparison (`fitted_parameters = 0`, `selected = 'none'`) for `thm:surface-symmetry-skin-and-alpha-quartet` and `conj:surface-symmetry-skin-and-alpha-quartet-hypothesis`, certified in `computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json`.",
     },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-7 integration of PR #21953 (QOU.Nuclear.SymmetryEnergyAndRProcessWaitingPointBridge; " +
+        "witness symmetry-energy-and-rprocess-waiting-points.witness.json): unified (J, L, K_sym) " +
+        "clearing Oertel/CREX/RCNP/NICER bands, 78Ni S_2n (-0.004 MeV) and 208Pb Delta_2n " +
+        "(-0.014 MeV) vs AME2020, and GW170817 kilonova Saha equilibrium locking all 3/3 solar " +
+        "r-process abundance peaks (80Zn, 130Cd, 195Tm).",
+    },
   ],
 });

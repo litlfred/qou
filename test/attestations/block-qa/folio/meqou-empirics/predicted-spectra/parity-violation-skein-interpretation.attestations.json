@@ -648,6 +648,21 @@
         "severity": "minor",
         "evidence": "The Standard Model weak force violates parity maximally. is followed two sentences later by \"The ratio $q^2 = 1.232$ measures the left-right asymmetry.\" Recomputed q0^2 = 1.2320520 (identical to 7 figures at all three live pins). A 1.232 left/right weight ratio is a graded asymmetry, not maximal violation (V-A couples exclusively to one chirality).",
         "notes": "proposed: keep the SM statement but say what the categorical map actually supplies -- \"the crossing weights give a graded asymmetry $q^2 = 1.232$; recovering exclusive left-handed coupling requires ...\" Math-adjacent; not edited."
+      },
+      {
+        "field_hash": {
+          "md": "9dd28e3e702c",
+          "ts": "f188203725c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/parity-violation-skein-interpretation.md:13-15 still headings 'Maximal parity violation' and maps exclusive left-handed SM coupling directly to the graded crossing-weight ratio q^2 = 1.232 without qualification."
       }
     ],
     "trap-nonspeakable": [
