@@ -664,6 +664,20 @@
         "severity": "major",
         "evidence": "folio/meqou-foundations/quantum-observable-universes/reeb-contact-universal-computer.md:7 opens the closing paragraph with 'The same Reeb flow that replaces the prime-counting logarithm by a periodic-orbit spectrum acts metrically as a universal computer.', restating paragraphs 1 and 2.",
         "notes": "Cold re-review (qou-vstf Batch 10): thesis-restatement sentence in paragraph 4 remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "301d691a6e27",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed thesis-restatement sentence in paragraph 4 while retaining the roots-of-unity observation."
       }
     ],
     "trap-performed-warmth": [
@@ -735,6 +749,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-foundations/quantum-observable-universes/reeb-contact-universal-computer.md:5 still reads 'every fibre mathcal{S}_p inherits the structural capacity to embed a Turing-complete Reeb flow'.",
         "notes": "Cold re-review (qou-vstf Batch 10): abstract padding ('inherits the structural capacity to embed') remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "301d691a6e27",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Replaced abstract padding 'inherits the structural capacity to embed' with direct 'can host a Turing-complete Reeb flow'."
       }
     ]
   }
