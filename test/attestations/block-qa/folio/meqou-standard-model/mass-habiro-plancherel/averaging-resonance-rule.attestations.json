@@ -951,6 +951,22 @@
         "severity": "minor",
         "evidence": "Block-final 'This wrap-around contribution ensures the recipe is canonical.' - a one-line closer asserting canonicity, which nothing in the block establishes (the block derives $k_{res} = 5$; canonicity of 'the recipe' is a separate property and 'the recipe' has no antecedent here).",
         "notes": "NOT fixed - deleting it removes a claim, and repairing it needs the missing antecedent. proposed: either delete the sentence (the section already ends correctly at 'We obtain $k_{res} = 5$.'), or replace with a cross-reference naming where canonicity of the proton recipe is established. Arithmetic verified: floor(9/2) + 1 = 5."
+      },
+      {
+        "field_hash": {
+          "md": "2ec9f0f784aa",
+          "ts": "166e17aba3ed",
+          "lean": "e1bbb3a270e5",
+          "lean_statement": "35b1754d6d9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: restated as conj:averaging-resonance-rule ending on explicit unproved heuristics; 'This wrap-around contribution ensures the recipe is canonical.' removed."
       }
     ],
     "trap-meta-commentary": [
