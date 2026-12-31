@@ -61,3 +61,13 @@ Key derived facts: no exceptional divisor in the corpus goes round a handle (div
 1. On "No domain in the paper makes the tower-edge mass integral non-trivial … What next?": verbatim *"B Restate as loop holonomy"* ("Closest to your picture; needs new choices (loop, base point, trace) and is in tension with the 27 Dec mass ruling."), not the recommended option; chosen knowing the tension. Applied, staged: (a) a DRAFT PR restating conj:topological-mass-dilogarithm as the trace of a handle holonomy on B (kind stays conjecture; Lean first, over a commutative ring where possible, as holonomy along an explicit word in the lifts under π₃ of the loops round the branch points); (b) each needed choice (loop or class, base point, trace, connection on B) classified as forced, removed or free, with the free ones sent for cards and none picked; (c) no loop chosen or ranked by matching −Li₂^q(−x), and any computed value preregistered; (d) the block states the tension with the 12-27 ruling and links qou-t6pk.
 2. On "Fix two statements found too broad …?": verbatim *"A Fix both in one PR (Recommended)"* ("Wording narrowed to what holds; no number moves."). Applied: one PR restricting S in brane-boundary-exceptional-object and limiting Σ-independence in mass-identity-C to spanning discs.
 Order: Q10 compute fix, then 2, then 1.
+
+## 2026-12-31 ~17:45Z: owner idea, correction, and tap (relayed by swarm manager #2)
+- Owner idea, verbatim: "reading brings first two projective coordinates as space, and the otehr coordinates include time (reeb) and the other sectors... there is a projection there, no?  a blowup of the "space" coorindate to brings surface?"
+- Owner, verbatim: "alrady some work done on this....." Prior work on main: docs/audits/2026-12-27-bring-base-divisor-directions.md (qou-geoc/geol/geok/geop/geor), bring-branch-point-sim, prop:color-pair-s5-factorization, the 2026-09-03 monodromy audit, qou-6082. Cite these; do not redo them.
+- Ruling 2026-12-28: x0, x1 are named "pair coordinates".
+- Tap, verbatim: "A Explore as a reading (Recommended)" ("The paper keeps 'pair coordinates'; the session works out what the space reading gives and reports. Nothing adopted.")
+- Narrowed ask, handed to the restatement draft:
+  (i) C(B)/S_3 ≅ C² and the 6-fold cover of links over the Hopf fibration (−6 = 6·(−1));
+  (ii) degree-6 map → spinor (x0:x1) → S_p via DirectionSphere, and which reading that needs;
+  (iii) what (i) and (ii) fix in the loop-holonomy restatement.
