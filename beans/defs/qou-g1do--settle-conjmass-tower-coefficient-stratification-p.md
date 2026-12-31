@@ -2,14 +2,14 @@
 # qou-g1do
 $schema: bean/1.0.0
 title: 'Settle conj:mass-tower-coefficient-stratification: prove, refute, or narrow'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:38Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-31T15:48:36Z
 parent: b9cj
 targets:
     - 'conj:mass-tower-coefficient-stratification'
@@ -29,3 +29,7 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-15 — not a finite check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Read for the "finite ones first" pass and found it is not finite as it stands: the statement rests on objects with no derivation on main (the coefficients are extracted or interpreted, not defined from the trace), so there is nothing exact to compute until those are defined. Left todo; no narrowing made without the owner.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+COMPLETED (settled by narrowing; it is no longer an open conjecture). Verified on origin/main 8238b4b1a4: PR #21218 (commit ce681fb75e0, 2026-12-28) replaced conj:mass-tower-coefficient-stratification with prop:mass-tower-coefficient-stratification (renamedFrom the conj label, lean validation leanok). File: folio/meqou-standard-model/mass-archimedean-realisation/mass-tower-coefficient-stratification.ts. The proposition proves that the curvature-rank mass puts each coefficient α_k in one stratum (item 1), and that it does not force their values, since every sequence occurs (item 2). The forcing half of the old conjecture is thereby refuted, which settles the bean's 'prove, refute, or narrow'.
