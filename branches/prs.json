@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:58:05Z",
- "generatedBy": "preview-index.yml run 52890074134",
+ "generatedAt": "2026-12-31T03:01:05Z",
+ "generatedBy": "preview-index.yml run 52890327835",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,20 @@
  },
  "prs": [
   {
+   "number": 22087,
+   "title": "feat(standard_model): unified 114-node (115 F-slot + N-node) cross-table F+N dependency DAG & 24-root kernel bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d7e5af301c62e295ed268e88234cbc5a7de458b4",
+   "branch": "antigravity/w13-unified-fn-115-dag-2026-12-30",
+   "updatedAt": "2026-12-31T03:00:39Z",
+   "createdAt": "2026-12-30T23:22:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22080,
    "title": "feat(nuclear): F28 multi-isotope bag-free HFS (H, CREMA mu-p 2S, D) & F37 3D FCC O(k^4) quartic isotropy",
    "stage": "merge",
@@ -120,20 +134,6 @@
    "branch": "antigravity/w8-f28-multi-isotope-f37-fcc-k4-2026-12-30",
    "updatedAt": "2026-12-31T02:57:36Z",
    "createdAt": "2026-12-30T23:17:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22040,
-   "title": "feat(generic-qou-wave3): pure Stage-T2 [CommRing R] generic A_d* isotropy, Hodge self-duality & fivefold d=4 spacetime lock",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7e272dd374495028786245c78410699ec3aed8b5",
-   "branch": "antigravity/w10-generic-dim-adstar-d4-2026-12-30",
-   "updatedAt": "2026-12-31T02:28:19Z",
-   "createdAt": "2026-12-30T22:40:37Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1132,62 +1132,6 @@
    "branch": "antigravity/w9-single-hamiltonian-wk-etf-2026-12-30",
    "updatedAt": "2026-12-30T23:23:46Z",
    "createdAt": "2026-12-30T23:23:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22087,
-   "title": "feat(standard_model): unified 114-node (115 F-slot + N-node) cross-table F+N dependency DAG & 24-root kernel bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dc4babe943eba057b4c1e0b2b8830a57d50a3424",
-   "branch": "antigravity/w13-unified-fn-115-dag-2026-12-30",
-   "updatedAt": "2026-12-30T23:22:58Z",
-   "createdAt": "2026-12-30T23:22:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22086,
-   "title": "docs(folio): Wave-15 strictly disjoint Vol 1-4 integration (#22063-#22065, #22067-#22068, #22071-#22075)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cddc54b14b980e70515369a6f5cbc5fe163fd7e8",
-   "branch": "antigravity/w7-vol1234-wave15-ntable-ftable-master-2026-12-30",
-   "updatedAt": "2026-12-30T23:22:34Z",
-   "createdAt": "2026-12-30T23:22:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22085,
-   "title": "Pillar 4: Exact First-Principles Hochschild & Koszul Cohomology Exhaustion (HH^0, HH^1, HH^2) & Multi-Sector Kunneth Obstruction",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "891d6e38f82619012fa2089b59285048f20e0380",
-   "branch": "antigravity/w11-hochschild-koszul-cohomology-exhaustion-2026-12-30",
-   "updatedAt": "2026-12-30T23:21:38Z",
-   "createdAt": "2026-12-30T23:21:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22081,
-   "title": "F27 Thermal-Leptogenesis eta_B Prefactor & F22 Exact Analytic Three-Loop QCD Closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6da63f24f71588f11b56c1fe5c1d7dc336b80c62",
-   "branch": "antigravity/w12-f27-leptogenesis-f22-3loop-qcd-2026-12-30",
-   "updatedAt": "2026-12-30T23:17:37Z",
-   "createdAt": "2026-12-30T23:17:36Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -3157,27 +3101,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20817,
-   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c2a44a7f332cf8c5871a70b56729dd0b5163d9d7",
-   "branch": "claude/project-thread-e2pxws",
-   "updatedAt": "2026-12-27T22:55:48Z",
-   "createdAt": "2026-12-27T14:50:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
    },
    "checks": {
     "preflight": "",
