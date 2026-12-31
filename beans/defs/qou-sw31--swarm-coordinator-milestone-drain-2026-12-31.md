@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T17:30:00Z
+updated_at: 2026-12-31T17:40:00Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -92,3 +92,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 - **2026-12-31 17:30Z MERGE GRANT + owner answers.** Merge grant (merge-manager-watcher rule 4): owner card tap ~17:15Z on "I have taken over the stalled swarm manager's lane. Grant me merges on litlfred/qou (Merge Train 12 is stuck: 7 open PRs, main unmoved since 16:00Z)?" — option verbatim **"A Until end of my day (Recommended)"** ("I land requests with a green KG check; paper/compute PRs still need your approval."). Repository: litlfred/qou only. Expires: end of the owner's day, 2026-12-31 (owner's local midnight; treat 2027-01-01 05:00Z as the latest).
   Owner answers Q1–Q10, verbatim, all relayed: Q1 #22221 "A Approve (Recommended)"; Q2 "A Uncounted identification (Recommended)"; Q3 "A Merge paragraphs (Recommended)"; Q4 "A Open with all three (Recommended)"; Q5 "A Restate all three (Recommended)"; Q6 "A Lean k = 8 (Recommended)"; Q7 "B Formalise Habiro's theorem"; Q8 free text "explore... see what works and fits with rest of corpus"; Q9 "A Re-review + build check (Recommended)"; Q10 free text "whchi is lean proved?" (mass-tower session to report which form the Lean proves; nothing changes until then). Owner also: "questions = cards PLEASE!!!" — every owner question goes on a card.
   Merge Train 12 as found: landing now, SHA-pinned, merge commits, KG JSON-LD gate each: #22223 af94437ad5 (docs), #22232 76c240e070 (Lean), #22234 f658895928 (Lean), #22221 f97562cc97 (owner-approved). HELD for the owner's approval (paper text): #22231 c91ae095ca, #22233 13c2e650a2. HELD, conflicts with main: #22229 a1bfeb4383 (its author W12 is unreachable).
+
+- **2026-12-31 17:40Z merge lane.** LANDED (merge commits, SHA-pinned, `scripts/kg-update-check.sh --check` PASS on each would-be merge tree): #22223 → 99acf0de75, #22232 → ff79d2997b, #22221 → d827a837bf (main now d827a837bf). Lean was not re-verified by the merge lane. #22234 not merged: conflicts with main after #22232 (docs/audits/pre-transcription-baseline.json).
+  Owner taps ~17:22–17:25Z, verbatim: #22231 + #22233 "Approve both (Recommended)"; #22229 "A Resolve and land (Recommended)"; Q10 "B Fix, and refuse out-of-range inputs" (Lean and paper state −Li₂^q(−|V̂|); compute to match and refuse |V̂| outside the proved domain); #22237 "Approve (Recommended)".
+  In progress: #22231, #22233, #22237, #21745 (97ec76098e, to be marked ready), then conflict repairs on #22234 and #22229 (mechanical conflicts only; prose conflicts come back to the owner). Waiting on authors: #21765, #21758 (dirty), then #22224. Filtration session: qou-q64u claimed, staged plan S0–S7 in the bean (owner chose "B Formalise Habiro's theorem"); arXiv reachable via export.arxiv.org.
