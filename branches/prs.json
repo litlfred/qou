@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T21:58:09Z",
- "generatedBy": "preview-index.yml run 53044663080",
+ "generatedAt": "2026-12-31T22:01:22Z",
+ "generatedBy": "preview-index.yml run 53045011754",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,35 @@
  },
  "prs": [
   {
+   "number": 22252,
+   "title": "prop:qbeta-per-block-chi-closed-forms: operators in place of matrices (chart-in-definition audit)",
+   "stage": "draft",
+   "labels": [],
+   "head": "24a9f7706d46a761e53811b51d97f3f7fce60085",
+   "branch": "claude/qbeta-per-block-chi-operator-wording-2026-12-31",
+   "updatedAt": "2026-12-31T22:01:06Z",
+   "createdAt": "2026-12-31T22:01:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22249,
+   "title": "Habiro's theorem, stage 1: commutator trees and group-level C_k-equivalence (Lean, qou-q64u)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "93c0ee397169cb403e9461ef8209fdd604e56303",
+   "branch": "claude/habiro-clasper-stage1-commutator-trees-2026-12-31",
+   "updatedAt": "2026-12-31T21:58:40Z",
+   "createdAt": "2026-12-31T17:49:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
    "number": 22251,
    "title": "i18n(vol0-frontmatter): translate 100% of meqou-foundations & authors-note across 5 UN locales",
    "stage": "merge",
@@ -139,33 +168,6 @@
    "thread": {}
   },
   {
-   "number": 22250,
-   "title": "Mixed-cable proof: name the block units without matrix language (audit regression)",
-   "stage": "draft",
-   "labels": [],
-   "head": "47aa57084d6f29ed2b444a5fac3d101245a7d062",
-   "branch": "claude/mixed-cable-proof-chart-wording-2026-12-31",
-   "updatedAt": "2026-12-31T17:51:32Z",
-   "createdAt": "2026-12-31T17:51:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
-   "number": 22249,
-   "title": "Habiro's theorem, stage 1: commutator trees and group-level C_k-equivalence (Lean, qou-q64u)",
-   "stage": "draft",
-   "labels": [],
-   "head": "93c0ee397169cb403e9461ef8209fdd604e56303",
-   "branch": "claude/habiro-clasper-stage1-commutator-trees-2026-12-31",
-   "updatedAt": "2026-12-31T17:49:29Z",
-   "createdAt": "2026-12-31T17:49:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22248,
    "title": "Narrow two over-broad statements: exceptional-object kernel, mass-identity-C \u03a3-independence",
    "stage": "ready",
@@ -174,21 +176,6 @@
    "branch": "claude/narrow-two-overbroad-statements-2026-12-31",
    "updatedAt": "2026-12-31T17:43:32Z",
    "createdAt": "2026-12-31T17:43:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   }
-  },
-  {
-   "number": 22247,
-   "title": "compute_t2_t3_from_vols: evaluate \u2212Li\u2082^q(\u2212|V\u0302|), refuse arguments outside the proved domain",
-   "stage": "ready",
-   "labels": [],
-   "head": "b58707a3b5201b760b8f17777241b1cec03e2bde",
-   "branch": "claude/li2q-sign-fix-refuse-range-2026-12-31",
-   "updatedAt": "2026-12-31T17:41:57Z",
-   "createdAt": "2026-12-31T17:41:57Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
