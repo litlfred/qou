@@ -40,6 +40,28 @@
         "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
         "evidence": "MathlibExt.ForceOfAStrand.exterior_states_of_a_sum_complete discharges all four items of exterior-states-of-a-sum-splitting.md sorry-free: (1) direct-sum universality of ⨁_{i+j=n} Λ^i X ⊗ Λ^j Y (sum_splits); (2) sector universality (state_universal), vanishing of both families and objects ((∀ w, f w = 0) ∧ 𝟙 ((E i).obj ⊗ (E' j).obj) = 0) whenever k < i ∨ l < j and whenever k + l < i + j ∨ (i + j = k + l ∧ (i, j) ≠ (k, l)) (collapsing level k + l to det X ⊗ det Y), line closure IsLine.tensor, trivial-determinant closure, and volume-form factorisation; (3) multiplicative natural phase action (r ^ i * s ^ j) • 𝟙 _ (state_phase); and (4) mixed_rule_unique plus unit rescaling invariance via word inversions (mixed_rule_unit).",
         "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
+      },
+      {
+        "field_hash": {
+          "md": "3ab6d906e568",
+          "ts": "32aa57c4a7db",
+          "lean": "164b19687fbf",
+          "lean_statement": "02c221bd6ed9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against MathlibExt.ForceOfAStrand.exterior_states_of_a_sum_complete: items 1-4 (direct-sum splitting, degree k+l determinant, multiplicative action x^i y^j, scalar multiple of crossing) are unchanged; only backward term links and q-free pre-parameter wording in the closing coordinate remark were updated.",
+        "carried_from": {
+          "reviewer": "agent:cold-equiv-reviewer-d1778431",
+          "reviewed_at": "",
+          "md": "5686a3e13042"
+        }
       }
     ]
   }

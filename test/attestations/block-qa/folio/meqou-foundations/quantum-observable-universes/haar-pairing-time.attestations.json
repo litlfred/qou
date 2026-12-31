@@ -55,6 +55,28 @@
         },
         "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
         "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md b84a324d342e) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "2363642c7663",
+          "ts": "e9543f82182b",
+          "lean": "76b9a91d704c",
+          "lean_statement": "ec3fa9a45c2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against QOU.AlgebraicSubstrate.OqSU2.Transmutation.three_axioms: items 1-2 (time self-adjointness and braided exchange invariance of the Haar pairing on A) are preserved identically; only backward linking and removal of forward link to prop:oq-su2-universal-frame were applied.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "01b1d456702f"
+        }
       }
     ]
   }
