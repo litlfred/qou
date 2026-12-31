@@ -18198,3 +18198,5 @@ import QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge
 import QOU.Nuclear.Cluster2DNuclearConjectureDischargeBridge
 import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
 import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
+import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
+import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
