@@ -23,6 +23,7 @@ export default remark({
     "meqou-standard-model:def:hadron-braids",
     "meqou-standard-model:def:labelled-mass-trace",
     "rem:lepton-word-gauge-ledger",
+    "meqou-standard-model:def:photon",
   ],
   tags: ["appendix", "standard-model", "named-choice", "constituent"],
   authorNotes: [

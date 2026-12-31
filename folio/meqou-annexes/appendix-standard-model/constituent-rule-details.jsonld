@@ -32,7 +32,8 @@
     "papers/meqou-standard-model/blocks/def-flavoured-quantum-observable-universe",
     "papers/meqou-standard-model/blocks/def-hadron-braids",
     "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
-    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger"
+    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger",
+    "papers/meqou-standard-model/blocks/def-photon"
   ],
   "tags": [
     "appendix",

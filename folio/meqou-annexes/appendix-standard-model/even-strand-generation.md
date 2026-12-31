@@ -31,7 +31,7 @@ The singlet $\Lambda^0$ is the right-handed neutrino $\nu^c$. A charge that the 
 $\mathrm{SU}(2)$ anomaly vertex preserve, equal on all generations, is a constant plus a sum over the
 strands of $S$, and the pair $\nu^c \nu^c$ carries the inverse of the charge of the determinant
 $\Lambda^2 V \otimes \Lambda^3 C$. A Majorana mass term for $\nu^c$ is allowed under one premise: the joint
-volume form of :refterm[N34]{#named-choice-n34} holds for the strands with every charge that the couplings
+five-strand volume form of [axiom S0 of the Standard Model](#meqou-standard-model:def:standard-model) holds for the strands with every charge that the couplings
 preserve. In a universe with $\mathrm{id}_{\emptystrand} \neq 0$ the form is a nonzero morphism from the determinant to
 $\emptystrand$, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
 pair is neutral. The size of the mass is not determined.
