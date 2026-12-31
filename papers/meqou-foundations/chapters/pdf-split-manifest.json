@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 648,
+  "total_pages": 649,
   "outputs": [
     {
       "slug": "introduction",
@@ -70,7 +70,7 @@
       "title": "Braids and Knots",
       "pages": [
         507,
-        606
+        607
       ],
       "path": "braids-and-knots.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "quantum-networks-and-entanglement",
       "title": "Quantum Networks and Entanglement",
       "pages": [
-        607,
-        631
+        608,
+        632
       ],
       "path": "quantum-networks-and-entanglement.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        632,
-        648
+        633,
+        649
       ],
       "path": "glossary.pdf"
     },
