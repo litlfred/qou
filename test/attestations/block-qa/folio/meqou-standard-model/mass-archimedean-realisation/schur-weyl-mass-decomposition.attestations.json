@@ -254,6 +254,23 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-standard-model/mass-theory/schur-weyl-mass-decomposition.lean:1 — folio/meqou-standard-model/mass-theory/schur-weyl-mass-decomposition.lean:33:27: error: unexpected token 'λ'; expected ')'",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "41b33cf47d6a",
+          "ts": "cb36847027e5",
+          "lean": "a6ec75775d1c",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement and both derivations in schur-weyl-mass-decomposition-proof.md are pure algebraic q-integer, Hoefsmit seminormal, and U_q(gl_2) representation theory over Q(q) / [CommRing R], with zero archimedean machinery."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1056,6 +1073,23 @@
         "severity": "minor",
         "evidence": "Five unqualified strength words in five paragraphs — the weights 'recover the three-parameter Wedderburn mass formula PRECISELY'; the discarded weights 'remain NEGLIGIBLE'; the excluded partitions 'accumulate MASSIVE q-hook products'; 'SHARP hook-product factorization'; and Schur-Weyl duality 'ISOLATES the physical origin of each correction' — none carried by the cited compute.",
         "notes": "PROPOSED: hedge each, and attach the quantitative claim to evidence. THE CITED WITNESS IS EMPTY: .ts sets computation.status = verified against computations/atom-level-wedderburn-tower.witness.json, whose data object is {} with no assertions array; allPassed = true is therefore vacuous, and the witness description calls the quantity it evaluates a candidate ('Tests Sum_lambda w_lambda Phi_q(|chi^lambda(A)|/dim) as atom-level brane tower candidate'). Consequently 'causing the OBSERVED 5%-20% binding-energy drift in the approximation' is unprovenanced — no citation, no derivation, no witness field supports either the range or the word observed — as are the four liquid-drop-to-partition assignments (base volume to (3A), surface to (3A-1,1), pair-crossing to (3A-2,2), magic peaks to rectangular partitions). Typography: the title uses the en-dash Schur-Weyl, the body a hyphen."
+      },
+      {
+        "field_hash": {
+          "md": "41b33cf47d6a",
+          "ts": "cb36847027e5",
+          "lean": "a6ec75775d1c",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: schur-weyl-mass-decomposition.md:20,22 still retains unbacked strength/causal wording ('remain negligible', 'accumulate massive q-hook products, causing the observed 5%--20% binding-energy drift', 'isolates the physical origin', 'sharp hook-product factorization')."
       }
     ],
     "trap-nonspeakable": [

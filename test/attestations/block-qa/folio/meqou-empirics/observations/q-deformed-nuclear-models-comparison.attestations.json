@@ -427,6 +427,21 @@
         "severity": "major",
         "evidence": "closer 'In these previous models, the deformation is a free parameter fitted to the observable...' near-verbatim restates intro 'In previous models, the deformation parameter is fitted to the data...'",
         "notes": "proposed: drop the first two sentences of section 'The common distinction' and keep only the forward-test sentence + the rem:k12-barrier-bypass pointer (or trim the intro's fitted-vs-fixed statement and let the closing section carry the synthesis once); bookend spans two sections and touches calibration wording, so not edited"
+      },
+      {
+        "field_hash": {
+          "md": "440817035d19",
+          "ts": "453bdedfb270"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/q-deformed-nuclear-models-comparison.md:29 ('In these previous models, the deformation is a free parameter fitted to the observable.') still restates the opening paragraph's 'In previous models, the deformation parameter is fitted to the data.'"
       }
     ],
     "trap-performed-warmth": [
