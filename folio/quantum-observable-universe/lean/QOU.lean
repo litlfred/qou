@@ -7031,6 +7031,7 @@ import QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge
 import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
+import QOU.StandardModel.VacuumRingCarrierBridgesRecent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VacuumRingStatements
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
