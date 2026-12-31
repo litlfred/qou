@@ -34,3 +34,4 @@ All pre-registered candidates are evaluated at `workdps = 80` and reported witho
 
 - **Canonical pre-registration:** [`computations/probes/n26_commutator_cost/PREREGISTRATION.md`](probes/n26_commutator_cost/PREREGISTRATION.md).
 - **Fixed in advance:** the two words (Borromean; the 12-crossing word of `rem:constituent-rule-details`), the centre-averaged chart via `mtower_fusion_engine.centre_fidelity`, colours k = 1..12, q = 1.11 and the proton pin. Step A is the sign pattern only; the all-colour sum (step B) is not registered here.
+- **Step B (2026-12-31):** [`probes/n26_commutator_cost/PREREGISTRATION-B.md`](probes/n26_commutator_cost/PREREGISTRATION-B.md): the all-colour slot cost of the same two words, K = 20, tail bound f(1)·T(K); registered after step A showed the per-colour order flips at k = 3.
