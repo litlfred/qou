@@ -1,0 +1,2306 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:20:20.344698+00:00",
+  "commitSha": "e93a32ff4a7e5ecf12ae3ae663ddd3b28764a9b3",
+  "assertions": [
+    {
+      "name": "exact_114_defined_nodes_48F_66N_and_9_unused",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "total=114, F=48, N=66"
+    },
+    {
+      "name": "exact_167_cross_table_edges_and_strict_rank_descent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "edges=167 (NN=88,NF=2,FN=39,FF=38), max_rank=6"
+    },
+    {
+      "name": "exact_24_node_four_stratum_root_kernel",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "roots=24 (10+6+2+6)"
+    },
+    {
+      "name": "universal_transitive_closure_to_root_kernel",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "closed=114/114"
+    },
+    {
+      "name": "exact_top_root_fanout_impact_ranking",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "N46=59, N1=49, N48=19, N18=18, F39=14, F29=7"
+    },
+    {
+      "name": "full_114_of_114_direct_lean_coverage",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "F=48/48, N=66/66, total=114/114"
+    },
+    {
+      "name": "sympy_zero_stage_t2_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "dual_engine_115dps_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=7.62136e-119, max_rad=4.8002997e-128"
+    },
+    {
+      "name": "f39_f5_bidoublet_lock_lt_1e-115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "res=0e-126"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 211,
+  "computation": "unified-fn-115-dependency-dag-and-root-kernel",
+  "scriptFile": "unified_fn_115_dependency_dag_and_root_kernel_probe.py",
+  "scriptHash": "09c505ee1d86",
+  "scriptCommitSha": "e93a32ff4a7e5ecf12ae3ae663ddd3b28764a9b3",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/unified_fn_115_dependency_dag_and_root_kernel_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/unified_fn_115_dependency_dag_and_root_kernel_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified Unified 114-Defined-Node (115 F-Slot + N-Node) Cross-Table (F1-F49 U N1-N74) Dependency DAG (167 directed edges, 0 cycles, max rank 6), 24-node 4-stratum minimal root kernel, exact fan-out impact ranking, and 114/114 (100%) direct Stage-T2 Lean coverage.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "source_provenance": {
+      "intro_named_choices_md": "folio/meqou-foundations/introduction/intro-named-choices.md",
+      "intro_named_choices_sha256": "59e639ac8d45f493288aad59ca0e23f6e5f6b71b72a8bbddbbb1efa3f2ac1ce1",
+      "sm_beyond_table_md": "folio/meqou-standard-model/sm-forces-and-charges/sm-beyond-table.md",
+      "sm_beyond_table_sha256": "ba2df52e67dbb6e68a9aa99074ebded1b531e2111108caf161caff543c503cb5"
+    },
+    "sympy_stage_t2_certification": {
+      "sympy_exact_identity_defects": "0",
+      "identities_verified": "4",
+      "f39_f5_f4_bidoublet_lock": "0",
+      "f28_zemach_dipole_sos_defect": "0",
+      "f38_three_bond_cap_defect": "0",
+      "n64_f14_thermal_step_defect": "0"
+    },
+    "unified_dag_summary": {
+      "total_id_slots_F1_to_F49_union_N1_to_N74": "123",
+      "f_slots_total": "49",
+      "n_slots_total": "74",
+      "f_slots_plus_defined_n_nodes": "115",
+      "defined_nodes_total": "114",
+      "defined_F_nodes": "48",
+      "defined_N_nodes": "66",
+      "unused_F_slots": [
+        "F17"
+      ],
+      "unused_N_slots": [
+        "N55",
+        "N56",
+        "N57",
+        "N58",
+        "N59",
+        "N60",
+        "N61",
+        "N62"
+      ],
+      "total_directed_edges": "167",
+      "edges_N_to_N": "88",
+      "edges_N_to_F": "2",
+      "edges_F_to_N": "39",
+      "edges_F_to_F": "38",
+      "cycles_detected": "0",
+      "max_topological_rank": "6",
+      "deepest_rank_6_leaves": [
+        "F3",
+        "F4",
+        "F21",
+        "F35",
+        "N54"
+      ],
+      "minimal_root_kernel_count": "24",
+      "root_strata": {
+        "internal_N_10": [
+          "N1",
+          "N18",
+          "N21",
+          "N23",
+          "N29",
+          "N46",
+          "N48",
+          "N70",
+          "N72",
+          "N74"
+        ],
+        "internal_F_6": [
+          "F31",
+          "F33",
+          "F36",
+          "F38",
+          "F39",
+          "F48"
+        ],
+        "bsm_vol2_2": [
+          "F6",
+          "F19"
+        ],
+        "external_boundary_6": [
+          "F22",
+          "F23",
+          "F26",
+          "F27",
+          "F29",
+          "F30"
+        ]
+      },
+      "direct_lean_covered_F": "48",
+      "direct_lean_covered_N": "66",
+      "direct_lean_covered_total": "114",
+      "previously_uncovered_F_closed_here": [
+        "F28",
+        "F34",
+        "F38",
+        "F48",
+        "F49"
+      ]
+    },
+    "root_fanout_impact_ranking": [
+      {
+        "root": "N46",
+        "stratum": "internal_N_10",
+        "category": "n_retired",
+        "total_downstream": "59",
+        "downstream_N": "36",
+        "downstream_F": "23",
+        "downstream_active_N": "6",
+        "downstream_nonretired_F": "19"
+      },
+      {
+        "root": "N1",
+        "stratum": "internal_N_10",
+        "category": "n_retired",
+        "total_downstream": "49",
+        "downstream_N": "32",
+        "downstream_F": "17",
+        "downstream_active_N": "6",
+        "downstream_nonretired_F": "11"
+      },
+      {
+        "root": "N48",
+        "stratum": "internal_N_10",
+        "category": "n_active_counted",
+        "total_downstream": "19",
+        "downstream_N": "8",
+        "downstream_F": "11",
+        "downstream_active_N": "2",
+        "downstream_nonretired_F": "10"
+      },
+      {
+        "root": "N18",
+        "stratum": "internal_N_10",
+        "category": "n_active_counted",
+        "total_downstream": "18",
+        "downstream_N": "15",
+        "downstream_F": "3",
+        "downstream_active_N": "3",
+        "downstream_nonretired_F": "2"
+      },
+      {
+        "root": "F39",
+        "stratum": "internal_F_6",
+        "category": "f_sm_open",
+        "total_downstream": "14",
+        "downstream_N": "7",
+        "downstream_F": "7",
+        "downstream_active_N": "2",
+        "downstream_nonretired_F": "4"
+      },
+      {
+        "root": "F29",
+        "stratum": "external_boundary_6",
+        "category": "f_continuum_law",
+        "total_downstream": "7",
+        "downstream_N": "0",
+        "downstream_F": "7",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "7"
+      },
+      {
+        "root": "F6",
+        "stratum": "bsm_vol2_2",
+        "category": "f_bsm_vol2",
+        "total_downstream": "2",
+        "downstream_N": "0",
+        "downstream_F": "2",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "2"
+      },
+      {
+        "root": "F31",
+        "stratum": "internal_F_6",
+        "category": "f_mass_cal",
+        "total_downstream": "2",
+        "downstream_N": "0",
+        "downstream_F": "2",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "2"
+      },
+      {
+        "root": "F33",
+        "stratum": "internal_F_6",
+        "category": "f_mass_cal",
+        "total_downstream": "2",
+        "downstream_N": "0",
+        "downstream_F": "2",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "2"
+      },
+      {
+        "root": "N23",
+        "stratum": "internal_N_10",
+        "category": "n_retired",
+        "total_downstream": "2",
+        "downstream_N": "1",
+        "downstream_F": "1",
+        "downstream_active_N": "1",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "N70",
+        "stratum": "internal_N_10",
+        "category": "n_retired",
+        "total_downstream": "2",
+        "downstream_N": "0",
+        "downstream_F": "2",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "2"
+      },
+      {
+        "root": "F19",
+        "stratum": "bsm_vol2_2",
+        "category": "f_bsm_vol2",
+        "total_downstream": "1",
+        "downstream_N": "0",
+        "downstream_F": "1",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "1"
+      },
+      {
+        "root": "F22",
+        "stratum": "external_boundary_6",
+        "category": "f_external_input",
+        "total_downstream": "1",
+        "downstream_N": "0",
+        "downstream_F": "1",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "1"
+      },
+      {
+        "root": "F26",
+        "stratum": "external_boundary_6",
+        "category": "f_external_input",
+        "total_downstream": "1",
+        "downstream_N": "0",
+        "downstream_F": "1",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "1"
+      },
+      {
+        "root": "F30",
+        "stratum": "external_boundary_6",
+        "category": "f_external_input",
+        "total_downstream": "1",
+        "downstream_N": "0",
+        "downstream_F": "1",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "1"
+      },
+      {
+        "root": "N74",
+        "stratum": "internal_N_10",
+        "category": "n_identification",
+        "total_downstream": "1",
+        "downstream_N": "0",
+        "downstream_F": "1",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "F23",
+        "stratum": "external_boundary_6",
+        "category": "f_external_input",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "F27",
+        "stratum": "external_boundary_6",
+        "category": "f_external_input",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "F36",
+        "stratum": "internal_F_6",
+        "category": "f_sm_open",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "F38",
+        "stratum": "internal_F_6",
+        "category": "f_nuclei",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "F48",
+        "stratum": "internal_F_6",
+        "category": "f_sm_open",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "N21",
+        "stratum": "internal_N_10",
+        "category": "n_retired",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "N29",
+        "stratum": "internal_N_10",
+        "category": "n_retired",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      },
+      {
+        "root": "N72",
+        "stratum": "internal_N_10",
+        "category": "n_identification",
+        "total_downstream": "0",
+        "downstream_N": "0",
+        "downstream_F": "0",
+        "downstream_active_N": "0",
+        "downstream_nonretired_F": "0"
+      }
+    ],
+    "top_nonroot_bottleneck_hubs": [
+      {
+        "node": "N26",
+        "rank": "1",
+        "category": "n_identification",
+        "total_downstream": "46",
+        "downstream_N": "29",
+        "downstream_F": "17"
+      },
+      {
+        "node": "N34",
+        "rank": "1",
+        "category": "n_retired",
+        "total_downstream": "39",
+        "downstream_N": "26",
+        "downstream_F": "13"
+      },
+      {
+        "node": "N64",
+        "rank": "2",
+        "category": "n_active_counted",
+        "total_downstream": "21",
+        "downstream_N": "11",
+        "downstream_F": "10"
+      },
+      {
+        "node": "N47",
+        "rank": "1",
+        "category": "n_active_counted",
+        "total_downstream": "18",
+        "downstream_N": "7",
+        "downstream_F": "11"
+      },
+      {
+        "node": "N36",
+        "rank": "2",
+        "category": "n_retired",
+        "total_downstream": "17",
+        "downstream_N": "8",
+        "downstream_F": "9"
+      },
+      {
+        "node": "N37",
+        "rank": "3",
+        "category": "n_convention",
+        "total_downstream": "16",
+        "downstream_N": "7",
+        "downstream_F": "9"
+      },
+      {
+        "node": "N32",
+        "rank": "4",
+        "category": "n_convention",
+        "total_downstream": "9",
+        "downstream_N": "1",
+        "downstream_F": "8"
+      },
+      {
+        "node": "N5",
+        "rank": "2",
+        "category": "n_active_counted",
+        "total_downstream": "8",
+        "downstream_N": "3",
+        "downstream_F": "5"
+      },
+      {
+        "node": "F20",
+        "rank": "2",
+        "category": "f_nuclei",
+        "total_downstream": "7",
+        "downstream_N": "0",
+        "downstream_F": "7"
+      },
+      {
+        "node": "N43",
+        "rank": "3",
+        "category": "n_active_counted",
+        "total_downstream": "7",
+        "downstream_N": "5",
+        "downstream_F": "2"
+      },
+      {
+        "node": "N12",
+        "rank": "2",
+        "category": "n_identification",
+        "total_downstream": "6",
+        "downstream_N": "3",
+        "downstream_F": "3"
+      }
+    ],
+    "quantitative_invariants_85dps": {
+      "f39_f5_bidoublet_tF_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "f39_f5_tF_lock_residual": "0e-126",
+      "f36_alpha_tree_85dps": "0.007308701560055656891420380639412235606267646151677753333843048344441259193009110703405",
+      "f36_alpha_inv_tree_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+      "n64_bulk_gap_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "f14_gravity_cell_S_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "root_kernel_compression_24_over_114_85dps": "0.2105263157894736842105263157894736842105263157894736842105263157894736842105263157895",
+      "external_root_share_6_over_24_85dps": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dag_mean_indegree_167_over_114_85dps": "1.464912280701754385964912280701754385964912280701754385964912280701754385964912280702",
+      "n48_fanout_share_19_over_114_85dps": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "f39_fanout_share_14_over_114_85dps": "0.1228070175438596491228070175438596491228070175438596491228070175438596491228070175439"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "14",
+      "max_rel_diff": "7.62135997723e-119",
+      "worst_key": "n64_bulk_gap_Q",
+      "max_rel_arb_radius": "4.80029971269e-128"
+    },
+    "master_unified_fn_114_ledger": [
+      {
+        "id": "F1",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "5",
+        "deps": [
+          "N32",
+          "F5",
+          "F39"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "77"
+      },
+      {
+        "id": "F2",
+        "table": "F",
+        "category": "f_sm_fit",
+        "rank": "1",
+        "deps": [
+          "N70",
+          "F6",
+          "F19"
+        ],
+        "transitive_roots": [
+          "F6",
+          "F19",
+          "N70"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "101"
+      },
+      {
+        "id": "F3",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "6",
+        "deps": [
+          "N18",
+          "N32",
+          "F5",
+          "F10"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N18",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "53"
+      },
+      {
+        "id": "F4",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "6",
+        "deps": [
+          "N12",
+          "N64",
+          "F1",
+          "F5",
+          "F6",
+          "F39"
+        ],
+        "transitive_roots": [
+          "F6",
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "34"
+      },
+      {
+        "id": "F5",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "1",
+        "deps": [
+          "F39"
+        ],
+        "transitive_roots": [
+          "F39"
+        ],
+        "downstream_count": "3",
+        "lean_file_count": "27"
+      },
+      {
+        "id": "F6",
+        "table": "F",
+        "category": "f_bsm_vol2",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F6"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "23"
+      },
+      {
+        "id": "F7",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "2",
+        "deps": [
+          "N28",
+          "N70"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N70"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "18"
+      },
+      {
+        "id": "F8",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "3",
+        "deps": [
+          "N30",
+          "N34",
+          "N71"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "19"
+      },
+      {
+        "id": "F9",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "5",
+        "deps": [
+          "N64",
+          "F16"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "14"
+      },
+      {
+        "id": "F10",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "5",
+        "deps": [
+          "N32"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "19"
+      },
+      {
+        "id": "F11",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "4",
+        "deps": [
+          "N5",
+          "N64",
+          "F15"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "23"
+      },
+      {
+        "id": "F12",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "3",
+        "deps": [
+          "N69"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N23"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "F13",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "5",
+        "deps": [
+          "N26",
+          "N34",
+          "N63",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "4"
+      },
+      {
+        "id": "F14",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "4",
+        "deps": [
+          "N43",
+          "N44",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "14"
+      },
+      {
+        "id": "F15",
+        "table": "F",
+        "category": "f_vertex_reading",
+        "rank": "3",
+        "deps": [
+          "N5",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "3",
+        "lean_file_count": "19"
+      },
+      {
+        "id": "F16",
+        "table": "F",
+        "category": "f_vertex_reading",
+        "rank": "4",
+        "deps": [
+          "N5",
+          "N64",
+          "F15"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "18"
+      },
+      {
+        "id": "F18",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "5",
+        "deps": [
+          "N12",
+          "N26",
+          "N32",
+          "N63"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "24"
+      },
+      {
+        "id": "F19",
+        "table": "F",
+        "category": "f_bsm_vol2",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F19"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "11"
+      },
+      {
+        "id": "F20",
+        "table": "F",
+        "category": "f_nuclei",
+        "rank": "2",
+        "deps": [
+          "N47"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "7",
+        "lean_file_count": "11"
+      },
+      {
+        "id": "F21",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "6",
+        "deps": [
+          "N5",
+          "F18"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "7"
+      },
+      {
+        "id": "F22",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F22"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "F23",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F23"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "F24",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "1",
+        "deps": [
+          "F26"
+        ],
+        "transitive_roots": [
+          "F26"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "F25",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "3",
+        "deps": [
+          "F20"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "4"
+      },
+      {
+        "id": "F26",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F26"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "16"
+      },
+      {
+        "id": "F27",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F27"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "9"
+      },
+      {
+        "id": "F28",
+        "table": "F",
+        "category": "f_nuclei",
+        "rank": "3",
+        "deps": [
+          "F20"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "F29",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F29"
+        ],
+        "downstream_count": "7",
+        "lean_file_count": "19"
+      },
+      {
+        "id": "F30",
+        "table": "F",
+        "category": "f_external_input",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F30"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "F31",
+        "table": "F",
+        "category": "f_mass_cal",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F31"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "6"
+      },
+      {
+        "id": "F32",
+        "table": "F",
+        "category": "f_mass_cal",
+        "rank": "5",
+        "deps": [
+          "N32",
+          "N34"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "F33",
+        "table": "F",
+        "category": "f_mass_cal",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F33"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "F34",
+        "table": "F",
+        "category": "f_retired",
+        "rank": "1",
+        "deps": [
+          "N74"
+        ],
+        "transitive_roots": [
+          "N74"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "F35",
+        "table": "F",
+        "category": "f_mass_cal",
+        "rank": "6",
+        "deps": [
+          "F31",
+          "F32",
+          "F33"
+        ],
+        "transitive_roots": [
+          "F31",
+          "F33",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "F36",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F36"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "4"
+      },
+      {
+        "id": "F37",
+        "table": "F",
+        "category": "f_nuclei",
+        "rank": "2",
+        "deps": [
+          "N47"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "F38",
+        "table": "F",
+        "category": "f_nuclei",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F38"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "F39",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F39"
+        ],
+        "downstream_count": "14",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "F40",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "F41",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "3",
+        "deps": [
+          "F20",
+          "F29"
+        ],
+        "transitive_roots": [
+          "F29",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "7"
+      },
+      {
+        "id": "F42",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "4",
+        "deps": [
+          "F25",
+          "F29"
+        ],
+        "transitive_roots": [
+          "F29",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "F43",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "4",
+        "deps": [
+          "F20",
+          "F28",
+          "F29"
+        ],
+        "transitive_roots": [
+          "F29",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "F44",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "4",
+        "deps": [
+          "F25",
+          "F29"
+        ],
+        "transitive_roots": [
+          "F29",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "4"
+      },
+      {
+        "id": "F45",
+        "table": "F",
+        "category": "f_mass_cal",
+        "rank": "1",
+        "deps": [
+          "F31",
+          "F33"
+        ],
+        "transitive_roots": [
+          "F31",
+          "F33"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "F46",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "3",
+        "deps": [
+          "F20",
+          "F29"
+        ],
+        "transitive_roots": [
+          "F29",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "F47",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "1",
+        "deps": [
+          "F22",
+          "F29"
+        ],
+        "transitive_roots": [
+          "F22",
+          "F29"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "F48",
+        "table": "F",
+        "category": "f_sm_open",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "F48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "F49",
+        "table": "F",
+        "category": "f_continuum_law",
+        "rank": "4",
+        "deps": [
+          "N43",
+          "F29",
+          "F30"
+        ],
+        "transitive_roots": [
+          "F29",
+          "F30",
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N1",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "49",
+        "lean_file_count": "72"
+      },
+      {
+        "id": "N2",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N1"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "47"
+      },
+      {
+        "id": "N3",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N1"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "20"
+      },
+      {
+        "id": "N4",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "4",
+        "deps": [
+          "N12",
+          "N26",
+          "N37"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "15"
+      },
+      {
+        "id": "N5",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "2",
+        "deps": [
+          "N1",
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "8",
+        "lean_file_count": "54"
+      },
+      {
+        "id": "N6",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N5"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N7",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N5"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N8",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N5"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "8"
+      },
+      {
+        "id": "N9",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N26",
+          "N71"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "N10",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N26",
+          "N71"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N11",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N12",
+        "table": "N",
+        "category": "n_identification",
+        "rank": "2",
+        "deps": [
+          "N34",
+          "N46",
+          "F39"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N46"
+        ],
+        "downstream_count": "6",
+        "lean_file_count": "38"
+      },
+      {
+        "id": "N13",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "3",
+        "lean_file_count": "11"
+      },
+      {
+        "id": "N14",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N15",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N16",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N17",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "4"
+      },
+      {
+        "id": "N18",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "18",
+        "lean_file_count": "43"
+      },
+      {
+        "id": "N19",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N20",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "18"
+      },
+      {
+        "id": "N21",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N21"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N22",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N18",
+          "N20"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N23",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N23"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "6"
+      },
+      {
+        "id": "N24",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "12"
+      },
+      {
+        "id": "N25",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N20"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "7"
+      },
+      {
+        "id": "N26",
+        "table": "N",
+        "category": "n_identification",
+        "rank": "1",
+        "deps": [
+          "N1"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "46",
+        "lean_file_count": "39"
+      },
+      {
+        "id": "N27",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N28"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N28",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "40"
+      },
+      {
+        "id": "N29",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N29"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "N30",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "16"
+      },
+      {
+        "id": "N31",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N32",
+        "table": "N",
+        "category": "n_convention",
+        "rank": "4",
+        "deps": [
+          "N26",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "9",
+        "lean_file_count": "60"
+      },
+      {
+        "id": "N33",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N26",
+          "N34"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "10"
+      },
+      {
+        "id": "N34",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "39",
+        "lean_file_count": "51"
+      },
+      {
+        "id": "N35",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "N36",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "17",
+        "lean_file_count": "6"
+      },
+      {
+        "id": "N37",
+        "table": "N",
+        "category": "n_convention",
+        "rank": "3",
+        "deps": [
+          "N26",
+          "N34",
+          "N36"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "16",
+        "lean_file_count": "14"
+      },
+      {
+        "id": "N38",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "4",
+        "deps": [
+          "N26",
+          "N34",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N39",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N40",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "6"
+      },
+      {
+        "id": "N41",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "4",
+        "deps": [
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N42",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N12",
+          "N34",
+          "N46"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "8"
+      },
+      {
+        "id": "N43",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "3",
+        "deps": [
+          "N18",
+          "N34",
+          "N47",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "7",
+        "lean_file_count": "43"
+      },
+      {
+        "id": "N44",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "2",
+        "deps": [
+          "N13",
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18",
+          "N46"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "32"
+      },
+      {
+        "id": "N45",
+        "table": "N",
+        "category": "n_convention",
+        "rank": "4",
+        "deps": [
+          "N13",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "6"
+      },
+      {
+        "id": "N46",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "59",
+        "lean_file_count": "31"
+      },
+      {
+        "id": "N47",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "1",
+        "deps": [
+          "N46",
+          "N48"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "18",
+        "lean_file_count": "30"
+      },
+      {
+        "id": "N48",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N48"
+        ],
+        "downstream_count": "19",
+        "lean_file_count": "9"
+      },
+      {
+        "id": "N49",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "2",
+        "deps": [
+          "N47"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N50",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "4",
+        "deps": [
+          "N43",
+          "N47"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "8"
+      },
+      {
+        "id": "N51",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "5",
+        "deps": [
+          "N43",
+          "N50"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N52",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "4",
+        "deps": [
+          "N43",
+          "N47"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N53",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "5",
+        "deps": [
+          "N52"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N54",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "6",
+        "deps": [
+          "N51"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "2"
+      },
+      {
+        "id": "N63",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "4",
+        "deps": [
+          "N34",
+          "N37",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "3",
+        "lean_file_count": "8"
+      },
+      {
+        "id": "N64",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "2",
+        "deps": [
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "21",
+        "lean_file_count": "65"
+      },
+      {
+        "id": "N65",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "8"
+      },
+      {
+        "id": "N66",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "5",
+        "deps": [
+          "N18",
+          "N32",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "13"
+      },
+      {
+        "id": "N67",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "3",
+        "deps": [
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "4"
+      },
+      {
+        "id": "N68",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N69",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "2",
+        "deps": [
+          "N1",
+          "N23",
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N23"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "5"
+      },
+      {
+        "id": "N70",
+        "table": "N",
+        "category": "n_retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N70"
+        ],
+        "downstream_count": "2",
+        "lean_file_count": "34"
+      },
+      {
+        "id": "N71",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "2",
+        "deps": [
+          "N26",
+          "N34",
+          "F39"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "3",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N72",
+        "table": "N",
+        "category": "n_identification",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N72"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "1"
+      },
+      {
+        "id": "N73",
+        "table": "N",
+        "category": "n_active_counted",
+        "rank": "3",
+        "deps": [
+          "N12",
+          "N64"
+        ],
+        "transitive_roots": [
+          "F39",
+          "N1",
+          "N46"
+        ],
+        "downstream_count": "0",
+        "lean_file_count": "3"
+      },
+      {
+        "id": "N74",
+        "table": "N",
+        "category": "n_identification",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N74"
+        ],
+        "downstream_count": "1",
+        "lean_file_count": "1"
+      }
+    ],
+    "comparison_boundary_literature": [
+      {
+        "ref": "Kahn, A. B. (1962), Commun. ACM 5, 558; Tarjan, R. (1972), SIAM J. Comput. 1, 146",
+        "role": "Topological rank stratification, DAG acyclicity, and transitive-closure root reduction"
+      },
+      {
+        "ref": "Tarski, A. (1956), Logic, Semantics, Metamathematics",
+        "role": "Independence and minimal generating kernel decomposition of deductive systems"
+      },
+      {
+        "ref": "Pati, J. C., & Salam, A. (1974), Phys. Rev. D 10, 275; Mohapatra, R. N., & Pati, J. C. (1975)",
+        "role": "Volume II BSM extension roots F6 (SU(2)_R) and F19 (SU(4)_C) beyond axioms S0-S2"
+      },
+      {
+        "ref": "Chodos, A., et al. (1974), Phys. Rev. D 9, 3471; Thomas, A. W. (1984), Adv. Nucl. Phys. 13, 1",
+        "role": "MIT/Cloudy-Bag continuum bridges F20, F28, F41, F43, F46 inheriting bag-radius choice"
+      },
+      {
+        "ref": "Zemach, A. C. (1956), Phys. Rev. 104, 1771; Antognini, A., et al. (CREMA, 2013), Science 339, 417",
+        "role": "Proton Sachs-dipole Zemach radius F28 and 21-cm hyperfine convolution boundary"
+      },
+      {
+        "ref": "CODATA 2022 (Mohr et al. 2025, RMP); Planck Collaboration (2020), A&A 641, A6; PDG 2024",
+        "role": "Irreducible external measured boundary roots F26 (G_N), F27 (T_CMB0, H_0), F30 (hadron/AME)"
+      },
+      {
+        "ref": "Awramik, M., et al. (2004), Phys. Rev. D 69, 053006; FLAG 2024; Seng, C.-Y., et al. (2018), PRL 121",
+        "role": "External electroweak/lattice/radiative roots F22, F23, F25 and refined bridges F42, F44, F47"
+      },
+      {
+        "ref": "Bring, E. S. (1786); Weber, M. (2005); Futer, D., Kalfagianni, E., & Purcell, J. (2010)",
+        "role": "Internal F-roots F31, F33, F36, F48 and Bring-surface genus-4 topological calibration"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(MP_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
