@@ -258,6 +258,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (e97c4d987cad) is unchanged since prior pass (agent:session, md=e880bf64266c), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "7136d55c2113",
+          "ts": "462691b08f65",
+          "lean": "35f2568eabfe",
+          "lean_statement": "e97c4d987cad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-vol3-editorial-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:00.000Z",
+        "reviewed_tree": "ec1c9b28bce4d3b530aeba7d8b84c7b28ec5f408",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after non-mathematical editorial wording cleanup: 1-word prose edit ('binding-volume ledger' -> 'binding-volume register'); mathematical statement, .ts, and .lean are unchanged from origin/main."
       }
     ]
   }

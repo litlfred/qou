@@ -12,7 +12,7 @@
   ],
   "label": "rem:alpha-em-categorical-trace",
   "kind": "remark",
-  "title": "Legacy empirical $\\alpha_{EM}$ forms (deprecated — superseded by the pre-archimedean trace-ratio)",
+  "title": "Historical empirical $\\alpha_{EM}$ forms (superseded by the pre-archimedean trace-ratio)",
   "uses": [
     "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness"
   ],

@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:alpha-em-categorical-trace",
-  title: "Legacy empirical $\\alpha_{EM}$ forms (deprecated — superseded by the pre-archimedean trace-ratio)",
+  title: "Historical empirical $\\alpha_{EM}$ forms (superseded by the pre-archimedean trace-ratio)",
   interprets: "thm:em-spectral-completeness",
   uses: [
     "cor:gauge-coupling-uniqueness",

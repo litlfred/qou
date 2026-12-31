@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:derived-atom",
   label: "rem:antiquark-channel-ledger",
-  title: "The antiquark ledger: the meson channel that step 2 leaves out",
+  title: "The antiquark catalogue: the meson channel that step 2 leaves out",
   tags: ["meson", "antiquark", "binding", "channel", "hyperbolic-volume", "confinement"],
   uses: [
     "def:derived-atom",

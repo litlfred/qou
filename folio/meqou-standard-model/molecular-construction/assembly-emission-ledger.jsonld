@@ -12,7 +12,7 @@
   ],
   "label": "rem:assembly-emission-ledger",
   "kind": "remark",
-  "title": "Net-emission ledger: photon (categorical) and phonon (archimedean)",
+  "title": "Net-emission balance: photon (categorical) and phonon (archimedean)",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-benzene-assembly-spine",
     "papers/meqou-standard-model/blocks/rem-trivial-knot-photon-interpretation",
