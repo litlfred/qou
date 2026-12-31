@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:00:24.725571+00:00",
-  "commitSha": "61e488304ab14fd48a78a66016a110d30f58ff6d",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:38:47.644749+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "dim_q_at_q_to_one_matches_integer_hook_length_formula",
@@ -38,26 +38,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 41,
+  "durationMs": 31,
   "computation": "q-dirac-linking-weight-h4-50dps",
   "scriptFile": "q_dirac_linking_weight_probe_50dps.py",
-  "scriptHash": "62151e2482ab",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "8e7bb0792ff8",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "9916510690677ea8"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -239,5 +242,7 @@
         "(1, 1, 1, 1)": -6
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "scans H_4 q-Dirac linking weights over generic sample grid [1.05, 1.08, 1.11, 1.14, 1.17]; never evaluates physical q0"
 }

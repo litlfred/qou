@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:51:08.122947+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:39:19.399571+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "carrier_zeta4_odd_degree_supported",
@@ -24,27 +24,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 167,
+  "durationMs": 15,
   "computation": "qbeta-zeta4-fibre-cyclotomic",
   "scriptFile": "qbeta_zeta4_fibre_cyclotomic_probe.py",
-  "scriptHash": "0d0a48f601a9",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "6b617a5193ff",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
-    "compute_dps": 60,
-    "output_dps": 60,
+    "compute_dps": 15,
+    "output_dps": 15,
     "guard_digits": 0,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -68,5 +70,7 @@
     "non_cyclotomic_residual": "q**12 - 4*q**10 + 6*q**8 - 10*q**6 + 6*q**4 - 4*q**2 + 1",
     "phi4_divides": false,
     "verdict": "Q1 (ζ₄ grading / odd-q-degree support): TRUE. Q2 (Φ₄=q²+1 residue): FALSE — only Φ₁,Φ₂ divide (⇒ q²−1); the ζ₄-residue route is refuted at the fibre level (scope b: proved exact-arithmetic impossibility). Open residue: the non-cyclotomic palindromic R₁₂."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact algebraic analysis of the zeta_4 cyclotomic fibre over Q(i); never evaluates physical q0"
 }

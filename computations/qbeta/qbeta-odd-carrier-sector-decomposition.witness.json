@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-10T19:38:38.123342+00:00",
-  "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:39:11.126178+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "num_reconstructs_audit_carrier",
@@ -69,25 +69,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "qbeta-odd-carrier-sector-decomposition",
   "scriptFile": "qbeta_odd_carrier_sector_decomposition.py",
-  "scriptHash": "720af4c2c3df",
-  "scriptCommitSha": "0bd07128a29a96007567e093878b9455ffbb2f99",
+  "scriptHash": "b2e898e2172c",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -126,5 +130,7 @@
     "C_Hopf_disc": -76,
     "shared_discriminant_prime": 19,
     "verdict": "degree-3 (irreducible cubic field) is contributed by the Hopf double-crossing sector alone; identity adds a quadratic; virtual+trefoil vanish. NOT a 3-dim rep (H3 blocks 1,2,1), NOT a single knot invariant."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact algebraic decomposition of the odd-carrier sectors at the zeta_4 cyclotomic fibre; never evaluates physical q0"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T02:51:25.986646+00:00",
-  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "computedAt": "2026-12-31T22:39:14.054246+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "R12_even_palindromic",
@@ -33,24 +33,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 14,
   "computation": "qbeta-r12-trace-variable",
   "scriptFile": "qbeta_r12_trace_variable_probe.py",
-  "scriptHash": "4622e9874f51",
-  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "scriptHash": "caf7bbc340ed",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
-    "compute_dps": 60,
-    "output_dps": 60,
+    "compute_dps": 15,
+    "output_dps": 15,
     "guard_digits": 0,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -71,5 +76,7 @@
       "3.2695308420811427708531345439857641571043600116374"
     ],
     "verdict": "R_12 is NOT cyclotomic (Phi_4 refutation stands) but reduces exactly to a degree-3 polynomial C(y)=y^3-4y^2+3y-2 in the bar-even trace variable y=q^2+q^-2; irreducible over Q (no rational root); one real branch y0~3.507 (real q>1). The odd carrier's non-cyclotomic content lives in Q[y], deg 3."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact algebraic rational-root and trace-variable test on C(y) at the zeta_4 cyclotomic fibre; never evaluates physical q0"
 }
