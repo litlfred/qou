@@ -517,6 +517,21 @@
         "severity": "major",
         "evidence": "\"This co-location is not coincidental. It forms the Hecke-algebra face of the phenomenon that forces hyperbolic 3-manifold volumes to appear at depth 2 ...\" - the paragraph opened by denying the opposite, with the positive claim following in the next sentence.",
         "notes": "FIXED (mechanical, 2 sentences merged, no math touched). Before: \"This co-location is not coincidental. It forms the Hecke-algebra face of the phenomenon that forces ...\" After: \"This co-location is the Hecke-algebra face of the phenomenon that forces ...\". The claim is preserved; only the denial-then-assert construction is removed, and the merge also repairs the \"It forms\" copular substitution."
+      },
+      {
+        "field_hash": {
+          "md": "0ada06624920",
+          "ts": "5ee8dc9b3c2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of hecke-baer-star-generic-interpretation.md: 'This co-location is not coincidental. It forms...' merged cleanly to 'This co-location is the Hecke-algebra face of the phenomenon...'.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -572,6 +587,22 @@
         "severity": "minor",
         "evidence": "Bullet 1: \"Baer-* fails, Wedderburn fails, and the asymptotic-N regime activates.\" The first two clauses are the same fact - the parent block states that Baer-* fails exactly where H_n(q) ceases to be semisimple, i.e. exactly where Wedderburn fails - and the third is not a failure at all but a change of regime, so the parallel structure is doing work the content does not support.",
         "notes": "STRUCTURAL (rewriting the bullet is a meaning judgement about which two facts are distinct), not edited. Proposed: \"Baer-* fails, since semisimplicity does; this is the regime the asymptotic-N limit runs into.\""
+      },
+      {
+        "field_hash": {
+          "md": "0ada06624920",
+          "ts": "5ee8dc9b3c2b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-baer-star-generic-interpretation.md:5 still reads 'Baer-* fails, Wedderburn fails, and the asymptotic-N regime activates' (pairing two synonymous failures with a regime shift in a false triple).",
+        "notes": "Cold re-review (qou-vstf Batch 14): false three-item parallelism in Bullet 1 remains in live .md."
       }
     ],
     "trap-closing-aphorism": [
@@ -663,6 +694,22 @@
         "severity": "major",
         "evidence": "\"Therefore, the Volume Conjecture's archimedean asymptotic regime exactly traces the trajectory through the Baer-*-failure locus.\" The unqualified \"exactly traces\" is refuted by the two bullets it claims to follow from: bullet 2 says q = zeta_N \"MAY fall outside the failure locus\" for N >> n and that the Hecke order \"EVENTUALLY\" enters it. Those support \"eventually enters\", not \"exactly traces the trajectory\". The next sentence compounds it: \"The loss of Baer-* projection-generation supplies the structural mechanism of the wall-crossing transition\" asserts a mechanism, definite article and all, that nothing in the block derives.",
         "notes": "STRUCTURAL / math-adjacent, not edited. Proposed: \"Therefore the Volume Conjecture's asymptotic regime eventually enters the Baer-*-failure locus\" and \"... offers a candidate structural mechanism for the wall-crossing transition\"."
+      },
+      {
+        "field_hash": {
+          "md": "0ada06624920",
+          "ts": "5ee8dc9b3c2b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-baer-star-generic-interpretation.md:8-9 still asserts 'exactly traces the trajectory through the Baer-*-failure locus. The loss of Baer-* projection-generation supplies the structural mechanism...' (contradicting Bullet 2's 'may fall outside ... eventually entering').",
+        "notes": "Cold re-review (qou-vstf Batch 14): 'exactly traces' / 'supplies the structural mechanism' overclaim remains in live .md."
       }
     ],
     "trap-nonspeakable": [
