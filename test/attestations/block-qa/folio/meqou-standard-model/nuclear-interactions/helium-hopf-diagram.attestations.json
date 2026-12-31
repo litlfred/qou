@@ -887,6 +887,21 @@
         "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
         "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pre-existing and identical to main's finding: block-final 'The electron links to the 1s^2 cluster as a single unit.' restates 'It passes around the entire Hopf pair instead of threading through it.' Not touched by the fix.",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "04a07f1724d5",
+          "ts": "7582d5dc5ee6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: helium-hopf-diagram.md:53 still ends its four-sentence lithium paragraph on 'The electron links to the 1s^2 cluster as a single unit.', restating 'The third electron links to the closed 1s^2 sub-link ... It passes around the entire Hopf pair instead of threading through it.' in the same paragraph."
       }
     ],
     "trap-performed-warmth": [

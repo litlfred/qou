@@ -1016,6 +1016,21 @@
         "severity": "major",
         "evidence": "Item 4 read: 'the condition kappa_0 != 0 (mod n) holds at a density-1 set of Kummer levels n. The obstruction persists perpetually.' The second sentence restates the first in slogan form.",
         "notes": "fix applied: '... n in Z_{>0}. The obstruction persists perpetually.' -> '... n in Z_{>0}; this is the perpetual obstruction.' - which keeps the defined term anchored here (it is used across the chapter) while removing the bare restatement."
+      },
+      {
+        "field_hash": {
+          "md": "963a2a64ed5f",
+          "ts": "0456397e5b42",
+          "lean": "9c4d77bdd147"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant slogan restatement was removed; .md:6 explains concretely why nonzero degree blocks all n > |k|."
       }
     ],
     "trap-performed-warmth": [
@@ -1053,6 +1068,21 @@
         "severity": "minor",
         "evidence": "'persists perpetually' is a pleonasm doing emphasis work.",
         "notes": "fix applied jointly - see trap-thesis-restatement."
+      },
+      {
+        "field_hash": {
+          "md": "963a2a64ed5f",
+          "ts": "0456397e5b42",
+          "lean": "9c4d77bdd147"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved in rank one; 'persists perpetually' was removed."
       }
     ],
     "trap-nonspeakable": [

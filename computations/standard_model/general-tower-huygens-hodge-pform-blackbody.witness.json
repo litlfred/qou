@@ -1,0 +1,412 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:55:56.469227+00:00",
+  "commitSha": "e48347704704c33afa46ca09ffbcc53e62bf9073",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 5 Stage-T2 identities in GeneralTowerHuygensHodgeDualityPFormAndBlackbodyBridge.lean"
+    },
+    {
+      "name": "huygens_distortion_free_and_maxwell_hodge_unique_d3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Unique spatial dimension in d=1..7 with undifferentiated sharp Huygens pulse (k=0) and Maxwell p=1 Hodge self-duality / conformal tracelessness is d=3"
+    },
+    {
+      "name": "wien_cleared_residuals_and_d_plus_2_shift_sub_1e145",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Cleared Wien equations (x - n)*e^x + n = 0, strict separation x_nu(d) < d < d+1 < x_lam(d) < d+2, and x_lam(d) = x_nu(d+2)"
+    },
+    {
+      "name": "d3_stefan_boltzmann_recovers_pi2_over_60_sub_1e150",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-150",
+      "source": "General-tower sigma_d formula at d=3 recovers exact SI 2019 sigma_SB = pi^2 k_B^4 / (60 hbar^3 c^2)"
+    },
+    {
+      "name": "dual_engine_flint160_vs_mpmath150_parity_sub_1e140",
+      "computed": "2.25451e-150",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-140",
+      "source": "Independent FLINT arb (160 dps) vs mpmath (150 dps) across 47 quantities (worst=d6_c_u_maxwell)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 165,
+  "computation": "general-tower-huygens-hodge-pform-blackbody",
+  "scriptFile": "general_tower_huygens_hodge_pform_blackbody_probe.py",
+  "scriptHash": "26681686d408",
+  "scriptCommitSha": "e48347704704c33afa46ca09ffbcc53e62bf9073",
+  "precisionMetadata": {
+    "compute_dps": 160,
+    "output_dps": 120,
+    "guard_digits": 40,
+    "truncation_bound": "1e-120"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_huygens_hodge_pform_blackbody_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_huygens_hodge_pform_blackbody_probe.py --write"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475264918359381182",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "folio/quantum-observable-universe/lean/QOU/Foundations/GeneralTowerHuygensHodgeDualityPFormAndBlackbodyBridge.lean",
+  "tier1_vs_tier2_boundary": {
+    "tier1_exact_general_tower_derived": [
+      "Hadamard-Huygens sharp light-cone propagation (Odd d >= 3) and unique distortion-free pulse (k(d) = (d-3)/2 = 0 <-> d = 3)",
+      "p-form Pascal electric-magnetic sum, exact Hodge self-duality (d = 2p + 1), Maxwell p=1 uniqueness (d = 3), and stress-energy conformal tracelessness (T^mu_mu = 0 <-> d = 2p + 1)",
+      "d-dimensional Planck blackbody EOS (d*P = u), entropy (d*T*s = (d+1)*u), exact Stefan-Boltzmann T^{d+1} coefficients via Gamma(d+1)*zeta(d+1), strict Wien separation x_nu(d) < x_lam(d) = x_nu(d+2), and d-dimensional Fermi-Bose ratios"
+    ],
+    "tier2_quarantined_geometric_boundary": [
+      "HadamardFlatVsCurvedTailPremise: flat Minkowski sharp propagation vs curved-spacetime DeWitt-Brehme Riemann-curvature interior wake tails",
+      "SI 2019 exact unit conversion constants (h, c, k_B) used solely to express sigma_d in SI units"
+    ]
+  },
+  "symbolic_stage_t2_verification": {
+    "maxwell_p1_E_minus_B_poly": "0",
+    "pform_conformal_trace_coeff": "0",
+    "d_dim_blackbody_entropy_identity": "0",
+    "fermi_bose_entropy_excess_unit_gap": "0",
+    "pascal_electric_magnetic_sum_d1_to_d7": "0"
+  },
+  "pillar1_huygens_and_pform_hodge_duality_d1_to_d7": {
+    "distortion_free_sharp_huygens_dims": [
+      3
+    ],
+    "maxwell_p1_hodge_self_dual_and_conformal_dims": [
+      3
+    ],
+    "self_dual_pform_tower_d1_to_d7": [
+      {
+        "p_form": 1,
+        "d_space": 3,
+        "D_spacetime": 4,
+        "field_strength_degree": 2,
+        "n_E_equals_n_B": 3,
+        "n_F_total": 6,
+        "n_transverse_pol": 2
+      },
+      {
+        "p_form": 2,
+        "d_space": 5,
+        "D_spacetime": 6,
+        "field_strength_degree": 3,
+        "n_E_equals_n_B": 10,
+        "n_F_total": 20,
+        "n_transverse_pol": 6
+      },
+      {
+        "p_form": 3,
+        "d_space": 7,
+        "D_spacetime": 8,
+        "field_strength_degree": 4,
+        "n_E_equals_n_B": 35,
+        "n_F_total": 70,
+        "n_transverse_pol": 20
+      }
+    ],
+    "per_dimension_d1_to_d7": {
+      "d1_D2": {
+        "d_space": 1,
+        "D_spacetime": 2,
+        "huygens_sharp_lightcone": false,
+        "retarded_kernel_deriv_order": -1,
+        "distortion_free_delta_pulse": false,
+        "maxwell_p1_nE": 1,
+        "maxwell_p1_nB": 0,
+        "maxwell_p1_nF": 1,
+        "maxwell_p1_nPol": 0,
+        "maxwell_p1_hodge_self_dual_and_conformal": false,
+        "maxwell_stress_trace_factor_3_minus_d": 2
+      },
+      "d2_D3": {
+        "d_space": 2,
+        "D_spacetime": 3,
+        "huygens_sharp_lightcone": false,
+        "retarded_kernel_deriv_order": -1,
+        "distortion_free_delta_pulse": false,
+        "maxwell_p1_nE": 2,
+        "maxwell_p1_nB": 1,
+        "maxwell_p1_nF": 3,
+        "maxwell_p1_nPol": 1,
+        "maxwell_p1_hodge_self_dual_and_conformal": false,
+        "maxwell_stress_trace_factor_3_minus_d": 1
+      },
+      "d3_D4": {
+        "d_space": 3,
+        "D_spacetime": 4,
+        "huygens_sharp_lightcone": true,
+        "retarded_kernel_deriv_order": 0,
+        "distortion_free_delta_pulse": true,
+        "maxwell_p1_nE": 3,
+        "maxwell_p1_nB": 3,
+        "maxwell_p1_nF": 6,
+        "maxwell_p1_nPol": 2,
+        "maxwell_p1_hodge_self_dual_and_conformal": true,
+        "maxwell_stress_trace_factor_3_minus_d": 0
+      },
+      "d4_D5": {
+        "d_space": 4,
+        "D_spacetime": 5,
+        "huygens_sharp_lightcone": false,
+        "retarded_kernel_deriv_order": -1,
+        "distortion_free_delta_pulse": false,
+        "maxwell_p1_nE": 4,
+        "maxwell_p1_nB": 6,
+        "maxwell_p1_nF": 10,
+        "maxwell_p1_nPol": 3,
+        "maxwell_p1_hodge_self_dual_and_conformal": false,
+        "maxwell_stress_trace_factor_3_minus_d": -1
+      },
+      "d5_D6": {
+        "d_space": 5,
+        "D_spacetime": 6,
+        "huygens_sharp_lightcone": true,
+        "retarded_kernel_deriv_order": 1,
+        "distortion_free_delta_pulse": false,
+        "maxwell_p1_nE": 5,
+        "maxwell_p1_nB": 10,
+        "maxwell_p1_nF": 15,
+        "maxwell_p1_nPol": 4,
+        "maxwell_p1_hodge_self_dual_and_conformal": false,
+        "maxwell_stress_trace_factor_3_minus_d": -2
+      },
+      "d6_D7": {
+        "d_space": 6,
+        "D_spacetime": 7,
+        "huygens_sharp_lightcone": false,
+        "retarded_kernel_deriv_order": -1,
+        "distortion_free_delta_pulse": false,
+        "maxwell_p1_nE": 6,
+        "maxwell_p1_nB": 15,
+        "maxwell_p1_nF": 21,
+        "maxwell_p1_nPol": 5,
+        "maxwell_p1_hodge_self_dual_and_conformal": false,
+        "maxwell_stress_trace_factor_3_minus_d": -3
+      },
+      "d7_D8": {
+        "d_space": 7,
+        "D_spacetime": 8,
+        "huygens_sharp_lightcone": true,
+        "retarded_kernel_deriv_order": 2,
+        "distortion_free_delta_pulse": false,
+        "maxwell_p1_nE": 7,
+        "maxwell_p1_nB": 21,
+        "maxwell_p1_nF": 28,
+        "maxwell_p1_nPol": 6,
+        "maxwell_p1_hodge_self_dual_and_conformal": false,
+        "maxwell_stress_trace_factor_3_minus_d": -4
+      }
+    }
+  },
+  "pillar2_d_dimensional_planck_blackbody_d1_to_d7": {
+    "d3_sigma_SB_SI_exact_120dps": "5.67037441918442945397099673188923087584012297029130368240546173705394816062652332608257185777044688703926026976455142382e-8",
+    "d3_sigma_SB_rel_lock_residual": "0e-159",
+    "wien_x_lam_d_equals_x_nu_d_plus_2_max_residual": "0e-153",
+    "per_dimension_d1_to_d7": {
+      "d1_T_pow_2": {
+        "d_space": 1,
+        "T_exponent": 2,
+        "g_polarizations_used": 1,
+        "omega_dm1_18sig": "2.00000000000000000",
+        "flux_projection_18sig": "0.500000000000000000",
+        "c_u_maxwell_dimensionless_120dps": "0.523598775598298873077107230546583814032861566562517636829157432051302734381034833104672470890352844663691347752213717775",
+        "c_sigma_maxwell_dimensionless_120dps": "0.261799387799149436538553615273291907016430783281258818414578716025651367190517416552336235445176422331845673876106858887",
+        "sigma_d_SI_120dps": "4.73215575819331996248176992349157970049707437505801526816300806291626829168667541945751945800112180355835955416212458007e-13",
+        "x_nu_freq_peak_120dps": "0",
+        "x_lam_wave_peak_120dps": "2.82143937212207889340319133029448519534588174407311409227985769394121430450551739124568656534783964438959903371205739542",
+        "wien_xnu_over_xlam_18sig": "0",
+        "fermi_over_bose_energy_ratio": "1/2",
+        "fermi_over_bose_number_ratio": "n/a (d=1 IR log)",
+        "fermi_over_bose_s_per_n_ratio": "n/a",
+        "boson_s_over_kB_n_18sig": "n/a"
+      },
+      "d2_T_pow_3": {
+        "d_space": 2,
+        "T_exponent": 3,
+        "g_polarizations_used": 1,
+        "omega_dm1_18sig": "6.28318530717958648",
+        "flux_projection_18sig": "0.318309886183790672",
+        "c_u_maxwell_dimensionless_120dps": "0.382626596031170342250153140240866137025983728550466707083029936326210794556803423913363579970645036583820852228981270486",
+        "c_sigma_maxwell_dimensionless_120dps": "0.121793828233573083121006121884619106588001934179895745011887559436151271779747594711178339523497983881442296571392308138",
+        "sigma_d_SI_120dps": "9.61395543005037270048804754070998363270807850956610482208344919324528618530340238427550999018064617550757840220178089180e-11",
+        "x_nu_freq_peak_120dps": "1.59362426004004009232304187587516024178900242481885936499950451169608498481618795023274992766184407141706162596899497992",
+        "x_lam_wave_peak_120dps": "3.92069039487288634356089135261353622052562737120798453040117500579050564836670575743365660189483658904730572627027803774",
+        "wien_xnu_over_xlam_18sig": "0.406465213913353995",
+        "fermi_over_bose_energy_ratio": "3/4",
+        "fermi_over_bose_number_ratio": "1/2",
+        "fermi_over_bose_s_per_n_ratio": "3/2",
+        "boson_s_over_kB_n_18sig": "2.19228890820431550"
+      },
+      "d3_T_pow_4": {
+        "d_space": 3,
+        "T_exponent": 4,
+        "g_polarizations_used": 2,
+        "omega_dm1_18sig": "12.5663706143591730",
+        "flux_projection_18sig": "0.250000000000000000",
+        "c_u_maxwell_dimensionless_120dps": "0.657973626739290574588966066658410075687579960482719375094223291748002988161280349533451560247903482121601727584934876272",
+        "c_sigma_maxwell_dimensionless_120dps": "0.164493406684822643647241516664602518921894990120679843773555822937000747040320087383362890061975870530400431896233719068",
+        "sigma_d_SI_120dps": "5.67037441918442945397099673188923087584012297029130368240546173705394816062652332608257185777044688703926026976455142382e-8",
+        "x_nu_freq_peak_120dps": "2.82143937212207889340319133029448519534588174407311409227985769394121430450551739124568656534783964438959903371205739542",
+        "x_lam_wave_peak_120dps": "4.96511423174427630369875913132289394405558498679725097281444614478046398795745297223827045066000960829776940629169088182",
+        "wien_xnu_over_xlam_18sig": "0.568252660549743131",
+        "fermi_over_bose_energy_ratio": "7/8",
+        "fermi_over_bose_number_ratio": "3/4",
+        "fermi_over_bose_s_per_n_ratio": "7/6",
+        "boson_s_over_kB_n_18sig": "3.60157071055875186"
+      },
+      "d4_T_pow_5": {
+        "d_space": 4,
+        "T_exponent": 5,
+        "g_polarizations_used": 3,
+        "omega_dm1_18sig": "19.7392088021787172",
+        "flux_projection_18sig": "0.212206590789193781",
+        "c_u_maxwell_dimensionless_120dps": "0.945564727524465950366523843074648717223345395982429440582522690118719734612061311034256990253774350270687139513300389274",
+        "c_sigma_maxwell_dimensionless_120dps": "0.200655067198479863417465089025372317865046811683448797910047584754978539969942797216048449003268662311942629579560159011",
+        "sigma_d_SI_120dps": "3.02064572249621266576489078441741980011043183439967446424239514964815950610199897965973888619286437684140426671456809657e-5",
+        "x_nu_freq_peak_120dps": "3.92069039487288634356089135261353622052562737120798453040117500579050564836670575743365660189483658904730572627027803774",
+        "x_lam_wave_peak_120dps": "5.98490122640259442523639306491610255614384505103778354673253836696386134548089162900387983095405017922306360678439002190",
+        "wien_xnu_over_xlam_18sig": "0.655096925840083693",
+        "fermi_over_bose_energy_ratio": "15/16",
+        "fermi_over_bose_number_ratio": "7/8",
+        "fermi_over_bose_s_per_n_ratio": "15/14",
+        "boson_s_over_kB_n_18sig": "4.79028687016117457"
+      },
+      "d5_T_pow_6": {
+        "d_space": 5,
+        "T_exponent": 6,
+        "g_polarizations_used": 4,
+        "omega_dm1_18sig": "26.3189450695716230",
+        "flux_projection_18sig": "0.187500000000000000",
+        "c_u_maxwell_dimensionless_120dps": "1.31243499175872254711010857426884212496191697633376117223892224778016486423135263651075983206784703462561362800306186761",
+        "c_sigma_maxwell_dimensionless_120dps": "0.246081560954760477583145357675407898430359433062580219794797921458780912043378619345767468512721318992302555250574100178",
+        "sigma_d_SI_120dps": "0.0161776394446053640914357801945951204877328345628172057139975594150836793391603294651663452891125664947851292370740321947",
+        "x_nu_freq_peak_120dps": "4.96511423174427630369875913132289394405558498679725097281444614478046398795745297223827045066000960829776940629169088182",
+        "x_lam_wave_peak_120dps": "6.99357568672815486413656264610671025826895017638000440734960152330764965682478981191666473694869026184785065714922966952",
+        "wien_xnu_over_xlam_18sig": "0.709953599439364119",
+        "fermi_over_bose_energy_ratio": "31/32",
+        "fermi_over_bose_number_ratio": "15/16",
+        "fermi_over_bose_s_per_n_ratio": "31/30",
+        "boson_s_over_kB_n_18sig": "5.88667661910807127"
+      },
+      "d6_T_pow_7": {
+        "d_space": 6,
+        "T_exponent": 7,
+        "g_polarizations_used": 5,
+        "omega_dm1_18sig": "31.0062766802998202",
+        "flux_projection_18sig": "0.169765272631355025",
+        "c_u_maxwell_dimensionless_120dps": "1.82929564350983851405480761853147266371578318493649564953424415791562161555318763527447605200415593779056814195290529900",
+        "c_sigma_maxwell_dimensionless_120dps": "0.310550873643797766426123210827841166707752761672578067255917606871233367756361936503446984230035297980105524292663251953",
+        "sigma_d_SI_120dps": "8.91569602374959501737306699034750533129575643894940635989993222096714079532231800233590477842995897738543978102708310685",
+        "x_nu_freq_peak_120dps": "5.98490122640259442523639306491610255614384505103778354673253836696386134548089162900387983095405017922306360678439002190",
+        "x_lam_wave_peak_120dps": "7.99730906759350900287294917036703649659451354753465839693043179527295715380297309806999740047045564245780477414302094446",
+        "wien_xnu_over_xlam_18sig": "0.748364378044917372",
+        "fermi_over_bose_energy_ratio": "63/64",
+        "fermi_over_bose_number_ratio": "31/32",
+        "fermi_over_bose_s_per_n_ratio": "63/62",
+        "boson_s_over_kB_n_18sig": "6.93811675277474244"
+      },
+      "d7_T_pow_8": {
+        "d_space": 7,
+        "T_exponent": 8,
+        "g_polarizations_used": 6,
+        "omega_dm1_18sig": "33.0733617923198082",
+        "flux_projection_18sig": "0.156250000000000000",
+        "c_u_maxwell_dimensionless_120dps": "2.59757576090673165963840887169880296665940228460494457843914291706588947884872523173658312626007980135917795337930258180",
+        "c_sigma_maxwell_dimensionless_120dps": "0.405871212641676821818501386202937963540531606969522590381116080791545231070113317458841113478137468962371555215516028405",
+        "sigma_d_SI_120dps": "5088.58654674370920862756719549254749276650587491022972688527386781839687589745600829542701034119350766394617234741114851",
+        "x_nu_freq_peak_120dps": "6.99357568672815486413656264610671025826895017638000440734960152330764965682478981191666473694869026184785065714922966952",
+        "x_lam_wave_peak_120dps": "8.99888807607552874039135647252031787243693290674889321838451057750499110550888101087384088858921838535223055509152882294",
+        "wien_xnu_over_xlam_18sig": "0.777159981056025854",
+        "fermi_over_bose_energy_ratio": "127/128",
+        "fermi_over_bose_number_ratio": "63/64",
+        "fermi_over_bose_s_per_n_ratio": "127/126",
+        "boson_s_over_kB_n_18sig": "7.96610760751417326"
+      }
+    }
+  },
+  "dual_engine_cross_check_160_150_dps": {
+    "engine_1": "python-flint arb (160 dps)",
+    "engine_2": "mpmath (150 dps, scoped with mp.workdps)",
+    "quantities_checked": 47,
+    "max_relative_difference": "2.25451e-150",
+    "worst_quantity": "d6_c_u_maxwell",
+    "per_quantity_relative_differences": {
+      "d1_omega_dm1": "0.0",
+      "d1_c_u_maxwell": "7.29312e-151",
+      "d1_c_sigma_maxwell": "1.1669e-150",
+      "d1_sigma_d_SI": "1.17428e-150",
+      "d1_x_lam": "3.24827e-151",
+      "d2_omega_dm1": "4.86208e-151",
+      "d2_c_u_maxwell": "4.99007e-151",
+      "d2_c_sigma_maxwell": "1.56768e-150",
+      "d2_sigma_d_SI": "0.0",
+      "d2_x_lam": "9.3502e-151",
+      "d2_x_nu": "1.53358e-150",
+      "d2_s_over_n_boson": "2.09024e-150",
+      "d3_omega_dm1": "1.1669e-150",
+      "d3_c_u_maxwell": "4.64295e-151",
+      "d3_c_sigma_maxwell": "4.64295e-151",
+      "d3_sigma_d_SI": "3.21122e-151",
+      "d3_x_lam": "3.69168e-151",
+      "d3_x_nu": "3.24827e-151",
+      "d3_s_over_n_boson": "1.69645e-151",
+      "d4_omega_dm1": "1.48574e-150",
+      "d4_c_u_maxwell": "2.4231e-151",
+      "d4_c_sigma_maxwell": "9.51551e-152",
+      "d4_sigma_d_SI": "7.716e-152",
+      "d4_x_lam": "4.08352e-151",
+      "d4_x_nu": "9.3502e-151",
+      "d4_s_over_n_boson": "6.37736e-151",
+      "d5_omega_dm1": "0.0",
+      "d5_c_u_maxwell": "9.31074e-151",
+      "d5_c_sigma_maxwell": "1.16384e-150",
+      "d5_sigma_d_SI": "1.77035e-150",
+      "d5_x_lam": "6.11549e-151",
+      "d5_x_nu": "3.69168e-151",
+      "d5_s_over_n_boson": "6.22749e-151",
+      "d6_omega_dm1": "8.67032e-151",
+      "d6_c_u_maxwell": "2.25451e-150",
+      "d6_c_sigma_maxwell": "0.0",
+      "d6_sigma_d_SI": "1.37059e-151",
+      "d6_x_lam": "5.34794e-151",
+      "d6_x_nu": "4.08352e-151",
+      "d6_s_over_n_boson": "7.92562e-151",
+      "d7_omega_dm1": "7.38948e-151",
+      "d7_c_u_maxwell": "5.88036e-151",
+      "d7_c_sigma_maxwell": "1.22311e-150",
+      "d7_sigma_d_SI": "1.22952e-150",
+      "d7_x_lam": "2.71583e-151",
+      "d7_x_nu": "6.11549e-151",
+      "d7_s_over_n_boson": "7.66983e-152"
+    }
+  }
+}
