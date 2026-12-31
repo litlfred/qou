@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T18:21:31Z",
- "generatedBy": "preview-index.yml run 53015901014",
+ "generatedAt": "2026-12-31T19:29:56Z",
+ "generatedBy": "preview-index.yml run 53025426148",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22251,
+   "title": "i18n(vol0-frontmatter): translate 100% of meqou-foundations & authors-note across 5 UN locales",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4936fb6dc6fd739a597538fead605455a9775cca",
+   "branch": "claude/refresh-vol0-frontmatter-translations-2026-12-31",
+   "updatedAt": "2026-12-31T19:21:04Z",
+   "createdAt": "2026-12-31T19:19:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22172,
    "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
