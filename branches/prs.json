@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:14:37Z",
- "generatedBy": "preview-index.yml run 53046692734",
+ "generatedAt": "2026-12-31T22:17:45Z",
+ "generatedBy": "preview-index.yml run 53046945867",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,25 @@
  },
  "prs": [
   {
+   "number": 22264,
+   "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
+   "stage": "draft",
+   "labels": [],
+   "head": "e97c5f20497079bb7589056cf59b9045275efd7c",
+   "branch": "claude/mass-identity-c-kz-loop-draft-2026-12-31",
+   "updatedAt": "2026-12-31T22:17:11Z",
+   "createdAt": "2026-12-31T22:17:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22263,
    "title": "qou-mqfl: Lean proof that the Bring [[60,8]] code has k = 8 over GF(2)",
    "stage": "ready",
    "labels": [],
-   "head": "85df5e9199ab7cc37f5bdc1243a7e65cb7e466a3",
+   "head": "596d8a3923885ab32811ae8970a06c991419c82f",
    "branch": "claude/bring-code-k8-lean-2026-12-31",
-   "updatedAt": "2026-12-31T22:13:47Z",
+   "updatedAt": "2026-12-31T22:17:08Z",
    "createdAt": "2026-12-31T22:13:46Z",
    "author": "litlfred",
    "thread": {
@@ -125,16 +137,50 @@
    }
   },
   {
+   "number": 22246,
+   "title": "Lean: the three-strand braiding over Module.End, in SpectralDualityTransferThree (gap 2 refactor, stage 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4942006e9122202624d5428f02600aeb127abafe",
+   "branch": "claude/three-strand-braid-end",
+   "updatedAt": "2026-12-31T22:16:57Z",
+   "createdAt": "2026-12-31T17:36:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
    "number": 22260,
    "title": "Stage B: a bounded slot functional is never extensive; classify the extensive slot forms (Lean + audit)",
    "stage": "draft",
    "labels": [],
-   "head": "2b99f6cc5e8c782900968b27f0ddf4560ed0f210",
+   "head": "13147e06eed71839950b299d08f9021060e7f63d",
    "branch": "claude/mass-tower-extensivity-stage-b-2026-12-31",
-   "updatedAt": "2026-12-31T22:13:09Z",
+   "updatedAt": "2026-12-31T22:16:08Z",
    "createdAt": "2026-12-31T22:10:45Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22254,
+   "title": "Library: reference-only records for the three Habiro papers (qou-q64u)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3df83083e7569202b0319f616f7bd232caad35cd",
+   "branch": "claude/habiro-papers-intake-2026-12-31",
+   "updatedAt": "2026-12-31T22:15:47Z",
+   "createdAt": "2026-12-31T22:02:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
   },
   {
    "number": 22262,
@@ -154,18 +200,6 @@
    }
   },
   {
-   "number": 22257,
-   "title": "Unified mass formula: state it as a conjecture and write the miss beside it (draft, wording for owner approval)",
-   "stage": "ready",
-   "labels": [],
-   "head": "09f686daa55ebb49800b40d868562c6ba5f3b3d4",
-   "branch": "claude/knot-mass-formula-state-the-miss-2026-12-31",
-   "updatedAt": "2026-12-31T22:12:24Z",
-   "createdAt": "2026-12-31T22:03:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22259,
    "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
    "stage": "draft",
@@ -176,21 +210,6 @@
    "createdAt": "2026-12-31T22:05:56Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22246,
-   "title": "Lean: the three-strand braiding as module endomorphisms (gap 2 refactor, stage 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4942006e9122202624d5428f02600aeb127abafe",
-   "branch": "claude/three-strand-braid-end",
-   "updatedAt": "2026-12-31T22:04:09Z",
-   "createdAt": "2026-12-31T17:36:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22258,
@@ -225,18 +244,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22254,
-   "title": "Library: reference-only records for the three Habiro papers (qou-q64u)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3df83083e7569202b0319f616f7bd232caad35cd",
-   "branch": "claude/habiro-papers-intake-2026-12-31",
-   "updatedAt": "2026-12-31T22:02:13Z",
-   "createdAt": "2026-12-31T22:02:13Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22228,
