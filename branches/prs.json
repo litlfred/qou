@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:31:26Z",
- "generatedBy": "preview-index.yml run 52870782767",
+ "generatedAt": "2026-12-31T00:35:19Z",
+ "generatedBy": "preview-index.yml run 52871375700",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22166,
+   "title": "feat(nuclear): Mission 8 \u2014 Hexadecapole Convexity, T_d 4alpha Cluster Cure & First Zero-Fit Sub-1.35 MeV Global Nuclear Mass Table",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "32028c419fac4bd2f05daadc7c17486440370051",
+   "branch": "antigravity/target5-actinide-octupole-alpha-cluster-2026-12-30",
+   "updatedAt": "2026-12-31T00:32:19Z",
+   "createdAt": "2026-12-31T00:32:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22165,
    "title": "docs(vol1-4): Wave-21 strictly disjoint final General-Tower synthesis (T14, T20\u2013T28 \u2014 100% of 28-Pillar Tower)",
@@ -1151,23 +1165,6 @@
    "createdAt": "2026-12-30T23:21:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22082,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 18)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "51fa71d190694ebc6864a4e7c90a74cc9a89e3ed",
-   "branch": "claude/vstf-batch18-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T23:20:04Z",
-   "createdAt": "2026-12-30T23:20:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 22081,
