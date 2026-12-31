@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/s5-unit-characters-factor-through-sign",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/s5-unit-characters-factor-through-sign"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "06d45b17b265",
+          "ts": "29128e3d3176",
+          "lean": "a1a49c45dde2",
+          "lean_statement": "11babcb2b0d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.lean:438 (s5_hom_to_units_even_odd_dichotomy) and :417 (s5_hom_to_units_swap_eq_swap01) over [CommRing R]: for f : Perm (Fin 5) →* Rˣ and transposition list ts (p.1 ≠ p.2), ε = f(swap 0 1) satisfies ε² = 1, f(swap x y) = ε, and f(prodTranspositions5 ts) = if ts.length % 2 = 0 then 1 else ε.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: Statement over [CommRing R] covers ε² = 1, swap uniformity f((x y)) = ε (x ≠ y), and parity dichotomy on words of m transpositions. RT3: Proof companion matches commutator representation (a b)(b c) = [g, h] of double transpositions in A_5, CommRing units commutativity, and list-length induction."
+      }
+    ]
+  }
+}

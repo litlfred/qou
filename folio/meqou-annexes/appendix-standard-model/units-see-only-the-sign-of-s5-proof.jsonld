@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof: Unit-valued characters of S₅ are trivial on even permutations",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-units-see-only-the-sign-of-s5"
+    "papers/meqou-annexes/blocks/prop-units-see-only-the-sign-of-s5",
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-unit-characters-factor-through-sign"
   ],
   "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_swap_eq_swap01",
   "text": "units-see-only-the-sign-of-s5-proof.md",

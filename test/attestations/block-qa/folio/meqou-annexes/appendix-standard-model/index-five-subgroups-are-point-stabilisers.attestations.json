@@ -59,6 +59,23 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "a8e1ce736d39",
+          "ts": "915cd88f6b13",
+          "lean": "7e75b8030e22",
+          "lean_statement": "14c400cb563b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "OrderTwentyFourSubgroupsArePointStabilisers.lean:125 (eq_stab_of_index_five); delegates general proof to meqou-geometry-and-mass:prop:s5-index-five-subgroups-are-point-stabilisers.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States H ≤ S_5 of index 5 (order 24) equals Stab(i) for some i ∈ {0,...,4}, matching eq_stab_of_index_five. RT3: Delegates directly to prop:s5-index-five-subgroups-are-point-stabilisers."
       }
     ]
   }

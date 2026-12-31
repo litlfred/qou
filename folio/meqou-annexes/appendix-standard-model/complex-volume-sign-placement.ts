@@ -8,6 +8,7 @@ export default proposition({
   label: "prop:complex-volume-sign-placement",
   title: "The hypercharge sign in the complex volume",
   uses: [
+    "meqou-geometry-and-mass:prop:complex-volume-levi-sign-placement",
     "prop:hypercharge-sign-is-bring-orientation",
     "prop:braid-chirality-blind-to-hypercharge-sign",
   ],

@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/bring-five-strand-count",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/bring-five-strand-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "47cbdc680879",
+          "ts": "70dcd6dec0a6",
+          "lean": "5a4e67231d42",
+          "lean_statement": "1c78ccdb0c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "StrandCountFromBring.lean:43 (QOU.StandardModel.StrandCount.strandCount_eq_five): {n : ℕ} (e : Equiv.Perm (Fin n) ≃ Equiv.Perm (Fin 5)) : n = 5, plus isospin_count (:52), five_odd (:55), bring_genus_eq_four (:59), strandCount_of_genus (:67).",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: Statement takes an explicit bijection e : S_n ≃ S_5 and concludes n = 5; Remark explicitly marks both matching hypotheses (S_n ≃ S_5 and n = g + 1) and the split choice p = 3 as conditional inputs. RT3: Proof companion matches Fintype.card_congr, Nat.factorial_inj for n > 1, and n <= 1 check."
+      }
+    ]
+  }
+}

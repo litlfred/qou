@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/complex-volume-levi-sign-placement",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/complex-volume-levi-sign-placement"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "737804c7e62b",
+          "ts": "e846e161963d",
+          "lean": "dac55c2f4119",
+          "lean_statement": "38328ea0faa5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "ComplexVolumeSignPlacement.lean:109 (complex_volume_sign_placement) + BraidChiralityBlindToHyperchargeSign.lean (fibre_factor): (1) ∀ ε : ℤˣ, liftSign ε = 1, cs(liftSign(-1)) = cs(liftSign 1), and ¬(read(cs(liftSign 1)) = Y ∧ read(cs(liftSign(-1))) = act (-1) 1 true Y); (2) MirrorOdd cs → readout cs true = -readout cs false = act (-1) 1 true (readout cs false), and cs false ≠ 0 → readout cs false ∈ {Y, -Y}; (3) cs true = cs false → cs false = 0 ∧ readout cs false = 0.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: All 3 items and every conjunct over linearly ordered abelian group A and ℚ⁵ match complex_volume_sign_placement (explicitly stating that cs on UT(Σ_4) is modelled as a function of liftSign). RT3: Proof companion matches L'JL = εJ → LJ = εJL (liftSign = ε² = 1), sgn(-a) = -sgn(a) by trichotomy, and torsion-freeness 2·cs = 0 → cs = 0 in ordered AddCommGroup."
+      }
+    ]
+  }
+}

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Unit-valued characters of S₅ are trivial on even permutations",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-unit-characters-factor-through-sign",
     "papers/meqou-annexes/blocks/prop-bring-twist-flips-hypercharge"
   ],
   "proofs": [

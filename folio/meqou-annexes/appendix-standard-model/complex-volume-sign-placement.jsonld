@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The hypercharge sign in the complex volume",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-complex-volume-levi-sign-placement",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation",
     "papers/meqou-annexes/blocks/prop-braid-chirality-blind-to-hypercharge-sign"
   ],

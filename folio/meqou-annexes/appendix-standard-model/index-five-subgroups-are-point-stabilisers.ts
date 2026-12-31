@@ -6,7 +6,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:index-five-subgroups-are-point-stabilisers",
   title: "Index-five subgroups of S5 are point stabilisers",
-  uses: ["prop:strands-are-bring-elliptic-quotients"],
+  uses: [
+    "meqou-geometry-and-mass:prop:s5-index-five-subgroups-are-point-stabilisers",
+    "prop:strands-are-bring-elliptic-quotients",
+  ],
   lean: {
     ref: "qou:QOU.StandardModel.IndexFive.eq_stab_of_index_five",
   },

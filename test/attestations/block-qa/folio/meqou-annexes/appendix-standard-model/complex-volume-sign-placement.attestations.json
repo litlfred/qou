@@ -110,6 +110,23 @@
         },
         "reviewed_tree": "a14f0ab2b0bd78ca66344c4359d62eb2c6793b24",
         "evidence": "One Lean theorem states every item of the block, clause by clause as on the page; the written proof is unchanged and proves the same items."
+      },
+      {
+        "field_hash": {
+          "md": "0fdd5b0f2b4b",
+          "ts": "f39716e29094",
+          "lean": "dac55c2f4119",
+          "lean_statement": "38328ea0faa5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "ComplexVolumeSignPlacement.lean:109 (complex_volume_sign_placement); delegates general proof to meqou-geometry-and-mass:prop:complex-volume-levi-sign-placement.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States all 3 items (liftSign(ε) = +1 on UT(Σ_4) and impossibility of reflection-odd readout from a lift-orientation invariant; mirror-odd readout negation and ±Y values when cs(false) ≠ 0; amphichiral vanishing cs(false) = 0 and Y_K(false) = 0) matching complex_volume_sign_placement. RT3: Direct specialization of prop:complex-volume-levi-sign-placement."
       }
     ]
   }

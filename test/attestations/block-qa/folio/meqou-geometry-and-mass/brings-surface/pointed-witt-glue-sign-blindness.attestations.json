@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/pointed-witt-glue-sign-blindness",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/pointed-witt-glue-sign-blindness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "61b4e8e5dbb0",
+          "ts": "05cdc720a4e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "MathlibContrib.Data.Int.HyperchargeWittClass:212 (hypercharge_glue_witt_class, re-exported by QOU.StandardModel.HyperchargeWittClass): all 13 conjuncts across items 1–3 on G = ZMod 3 × ZMod 2 × ZMod 30 with qf ℓ = 20a² + 15b² + ℓn² ∈ ZMod 60.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: States diagFamily injectivity, IsUnit ℓ level condition ℓ ≡ 1 (mod 12) and n = ±5, |H_5^⊥| = 30 explicit span k·(0,0,12) + j·(1,1,5), quotient form 12·q_{(5)}(k) with q_{(5)}(k)=2k² non-degenerate and anisotropic on ZMod 5, injective isotropic Lagrangian k·(1,2) in (ZMod 5)², and negY additivity/involution/isometry + isotropy invariance under negY and -qf ℓ. RT3: Proof companion matches every modular arithmetic and exhaustive check step."
+      }
+    ]
+  }
+}

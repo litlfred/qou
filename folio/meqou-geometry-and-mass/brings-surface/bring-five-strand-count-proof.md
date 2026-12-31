@@ -1,0 +1,1 @@
+A bijection between $S_n$ and $S_5$ equates their cardinalities, giving $n! = 5! = 120$. For $n \le 1$ one has $n! = 1 \neq 120$, while on $n > 1$ the factorial function $n \mapsto n!$ is strictly increasing and hence injective, forcing $n = 5$. $\square$

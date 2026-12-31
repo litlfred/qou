@@ -75,6 +75,21 @@
         },
         "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
+      },
+      {
+        "field_hash": {
+          "md": "f62ab88d8f87",
+          "ts": "396d81d80eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "MathlibContrib.Data.Int.HyperchargeWittClass:212 (hypercharge_glue_witt_class); delegates general proof to meqou-geometry-and-mass:prop:pointed-witt-glue-sign-blindness.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States all 3 items and all conjuncts of hypercharge_glue_witt_class (diagFamily injectivity, unit ℓ ≡ 1 mod 12 and n = ±5, |H_5^⊥| = 30 explicit span reducing q_1 to 12·q_{(5)} with non-degenerate anisotropic (ℤ/5, 2k²) and order-5 Lagrangian k·(1,2) in (ℤ/5)², and additive involution/isometry/isotropy invariance of ν and -q_ℓ), keeping level 1 and n = 30Y named choices explicit. RT3: Direct specialization of prop:pointed-witt-glue-sign-blindness."
       }
     ]
   }

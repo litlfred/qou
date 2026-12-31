@@ -7,7 +7,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hypercharge-sign-is-bring-orientation",
   title: "The hypercharge sign is the orientation of Bring's surface",
-  uses: ["prop:bring-twist-flips-hypercharge", "meqou-geometry-and-mass:prop:bring-reflection-parity"],
+  uses: [
+    "meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation",
+    "prop:bring-twist-flips-hypercharge",
+    "meqou-geometry-and-mass:prop:bring-reflection-parity",
+  ],
   lean: {
     ref: "qou:QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item",
   },

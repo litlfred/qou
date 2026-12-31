@@ -1,0 +1,3 @@
+*Let $H \le S_5$ be a subgroup of index $5$ (equivalently, of order $24$). Then $H = \mathrm{Stab}(i)$ for some $i \in \{0, 1, 2, 3, 4\}$.*
+
+Consequently, every transitive five-element $S_5$-set is $S_5$-equivariantly isomorphic to $\{0, 1, 2, 3, 4\}$ with the natural permutation action: any identification of five strands with a transitive five-point geometric family on :refterm[Bring's surface]{#meqou-foundations:brings-surface}—such as the five elliptic quotients $\mathcal{B}/\mathrm{Alt}(i)$ of [the elliptic-quotient proposition](#prop:strands-as-bring-elliptic-quotients)—uses the same five point-stabiliser subgroups.

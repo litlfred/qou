@@ -75,6 +75,23 @@
         },
         "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
         "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "f145c190670e",
+          "ts": "1a37f13fd7d1",
+          "lean": "55de33afb6ad",
+          "lean_statement": "e5c79bba7921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "HyperchargeSignIsBringOrientation.lean:125 (hypercharge_sign_is_bring_orientation_every_item) over [CommRing R]; delegates general proof to meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States items (1), (2), (3), and all-12 colour-isospin S_3 × S_2 behavior (including exact ℤ-stabiliser characterisation) over [CommRing R] matching hypercharge_sign_is_bring_orientation_every_item. RT3: Direct specialization of prop:levi-grading-sign-is-bring-orientation."
       }
     ]
   }

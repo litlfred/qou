@@ -91,6 +91,23 @@
         },
         "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "9990dcb3510a",
+          "ts": "a19ec37711dc",
+          "lean": "5e7b50d9e546",
+          "lean_statement": "32b6377ade24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "StrandsAreBringEllipticQuotients.lean:100 (strands_are_elliptic_quotients) over [CommRing R]; delegates general proof to meqou-geometry-and-mass:prop:strands-as-bring-elliptic-quotients.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States all 3 items over [CommRing R] (conjugation equivariance of Stab(i) and Alt(i), Alt(i) invariance and odd Stab(i) negation of u_i = 5e_i - (1,...,1), and Alt(0)-invariant traceless y = c u_0) with physical strand identification explicitly marked as modelling identification. RT3: Delegates cleanly to prop:strands-as-bring-elliptic-quotients."
       }
     ]
   }

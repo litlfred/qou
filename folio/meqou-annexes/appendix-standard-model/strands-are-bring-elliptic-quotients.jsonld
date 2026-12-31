@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Each strand is an elliptic quotient of Bring's surface",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-strands-as-bring-elliptic-quotients",
     "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus"
   ],

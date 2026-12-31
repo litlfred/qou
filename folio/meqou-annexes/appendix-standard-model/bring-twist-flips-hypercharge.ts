@@ -7,7 +7,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-twist-flips-hypercharge",
   title: "Bring's sign twist exchanges hypercharge with its negative",
-  uses: ["prop:strand-charges-are-holomorphic-differentials", "prop:chirality-sign-is-hypercharge-sign"],
+  uses: [
+    "meqou-geometry-and-mass:prop:bring-orientation-twist-flips-levi-grading",
+    "prop:strand-charges-are-holomorphic-differentials",
+    "prop:chirality-sign-is-hypercharge-sign",
+  ],
   lean: {
     ref: "qou:QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge",
   },

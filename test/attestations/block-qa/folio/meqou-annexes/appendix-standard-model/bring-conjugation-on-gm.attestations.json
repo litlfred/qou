@@ -75,6 +75,23 @@
         },
         "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "9a54983b0cd2",
+          "ts": "d09678e592ab",
+          "lean": "524130a76eea",
+          "lean_statement": "de34dce35978"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "BringConjugationOnGm.lean:59 (bring_conjugation_on_gm); delegates general proof to meqou-geometry-and-mass:prop:bring-conjugation-on-multiplicative-group.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States both items (|q|² = 1 → c(q) = q⁻¹; q ∈ ℝ, q > 1 → c(q) = q ∧ q ≠ q⁻¹) matching bring_conjugation_on_gm, keeping the choice of locus on G_m open in Consequence. RT3: Delegates directly to prop:bring-conjugation-on-multiplicative-group."
       }
     ]
   }
