@@ -155,6 +155,28 @@
         "reviewed_at": "2026-12-31T12:01:00.000Z",
         "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
         "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "9f24037955f1",
+          "ts": "d46478e769ad",
+          "lean": "b7dbc43fd3c8",
+          "lean_statement": "f2f743731765"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-fn-phase2-vol35-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:24:40.104289Z",
+        "reviewed_sha": "9bbca4d972b3124e5d5654a6da19ea6a2e26497c",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: Phase 2B F/N retirement replaced only retired anchor ':refterm[N34]{#named-choice-n34}' with direct link to '[axiom S0 of the Standard Model](#meqou-standard-model:def:standard-model)' in closing Majorana remark; all theorem hypotheses, charge equations, and conclusions are byte-identical.",
+        "carried_from": {
+          "reviewer": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "reviewed_at": "2026-12-31T12:01:00.000Z",
+          "md": "1d355b09768e"
+        }
       }
     ]
   }

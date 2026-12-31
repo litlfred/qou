@@ -17,7 +17,8 @@
     "papers/meqou-standard-model/blocks/def-lepton-number-categorical",
     "papers/meqou-standard-model/blocks/def-beta-decay-skein",
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
-    "papers/meqou-annexes/blocks/prop-even-strand-generation"
+    "papers/meqou-annexes/blocks/prop-even-strand-generation",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-lepton-number-categorical",
   "tags": [
