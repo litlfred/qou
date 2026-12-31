@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:51:29.885110+00:00",
-  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:05:05.323551+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "assertions": [
     {
       "name": "cl3_full_orbit_sum_closed_form",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 362,
+  "durationMs": 127,
   "computation": "cyclotomic-cl3-orbit-sum-general-probe",
   "scriptFile": "cyclotomic_cl3_orbit_sum_general_probe.py",
-  "scriptHash": "9b009a67eec9",
-  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "scriptHash": "d2cf36e5e748",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,12 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -104,5 +107,7 @@
         "half_residue": "0.0"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "classical Clausen-3 cyclotomic orbit sum and odd-N reflection identity; never reads q0"
 }

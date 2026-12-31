@@ -15,7 +15,9 @@
   "title": "Comparison with measurement for the $\\widehat{A}$-genus carrier, Plancherel and factor-$2$ identities (fitted offset $12$)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+    "papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality",
     "papers/meqou-standard-model/blocks/rem-proton-muon-subtraction-offset-twelve-instance",
+    "papers/meqou-empirics/blocks/rem-proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison",
     "papers/meqou-standard-model/blocks/rem-calibration-inputs",
     "papers/meqou-standard-model/blocks/rem-vol41-from-connector"
   ],

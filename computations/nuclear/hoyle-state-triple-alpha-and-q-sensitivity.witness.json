@@ -1,0 +1,370 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:00:54.875206+00:00",
+  "commitSha": "6c2ebcb42c9279a3d78f13335db1c3d8b3561394",
+  "assertions": [
+    {
+      "name": "sympy_all_6_hoyle_and_q_sensitivity_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact polynomial and calculus verification"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "115-dps flint.arb vs 110-dps mpmath cross-check"
+    },
+    {
+      "name": "equilateral_vs_linear_chain_exact_5over6_and_1over6_relief",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Cleared 3-alpha K_4 Coulomb geometry"
+    },
+    {
+      "name": "qou_k4_he4_binding_within_1pct_and_be8_unbound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit QOU K_4 4He and 8Be cluster binding"
+    },
+    {
+      "name": "dilated_120deg_k4_hoyle_coulomb_matches_lattice_eft_3p5_MeV_within_0p05",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit dilated 2*d_NN 120-deg Hoyle Coulomb vs Epelbaum PRL 2013 (3.5 +/- 0.5 MeV)"
+    },
+    {
+      "name": "boltzmann_100keV_shift_at_T8_exceeds_1e5_rate_factor",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact triple-alpha Boltzmann sensitivity at T = 10^8 K"
+    },
+    {
+      "name": "qou_constructive_sign_lock_all_sensitivity_arms_negative_no_cancellation",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU constructive Hoyle sign-lock theorem"
+    },
+    {
+      "name": "coupled_qou_anthropic_window_strictly_tighter_than_pure_em_floor",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Anthropic stellar-carbon window tightening under coupled q_0 variation"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 282,
+  "computation": "hoyle-state-triple-alpha-and-q-sensitivity",
+  "scriptFile": "hoyle_state_triple_alpha_and_q_sensitivity_probe.py",
+  "scriptHash": "77646ffe3751",
+  "scriptCommitSha": "6c2ebcb42c9279a3d78f13335db1c3d8b3561394",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/hoyle_state_triple_alpha_and_q_sensitivity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/hoyle_state_triple_alpha_and_q_sensitivity_probe.py"
+  },
+  "description": "115-dps flint.arb + 110-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) certifying QOU K_4 alpha-cluster resonances (4He, 8Be +91.84 keV unbound threshold, 12C g.s. & Hoyle 0_2^+ 7.6542 MeV), exact 5/6 equilateral-vs-chain Coulomb relief, triple-alpha Boltzmann sensitivity at T_8 = 1, and exact coupled q_0-elasticity anthropic stellar-carbon window |delta q / q_0|_Hoyle.",
+  "parameters": {
+    "flint_work_dps": 115,
+    "mpmath_work_dps": 110,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.HoyleStateTripleAlphaAndQSensitivityBridge",
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] theorems, QOU K_4 dilogarithm weights & exact q_0-elasticities vs Tier-2 continuum 3-alpha Bose-gas / residual 1-3 tail dynamics and external Epelbaum-Meissner lattice-EFT nuclear derivatives (fitted_parameters = 0, fake_retirements = 0).",
+      "tier1_exact_qou_algebra_and_k4_clusters": [
+        "Stage-T2 Lean 4 theorems (HoyleStateTripleAlphaAndQSensitivityBridge.lean): exact 5/6 equilateral-vs-chain Coulomb ratio, obtuse-triangle Hoyle Coulomb bracket, 8Be-elimination identity 2 E_chain = 4 E_Be8 + e_aa, Sierpinski 2:1 16O/12C ratio, Boltzmann triple-alpha sensitivity, QOU constructive sign-lock (zero EM-vs-strong cancellation), strict coupled window tightening, and two-sided 8Be/Hoyle q_0 pinch",
+        "Exact zero-fit QOU K_4 alpha binding B_QOU(4He) = 28.43578 MeV (+0.495% vs AME2020), touching D_3 dimer e_aa^FCC = 1.92049 MeV, dilated 120-deg Hoyle Coulomb E_C^H = 3.50002 MeV, and 115/110-dps dual-engine q_0-elasticities (kappa_alpha = -6.86193, kappa_Xq = +20.78707, kappa_{B(4He)/m_p} = +10.82021)"
+      ],
+      "tier2_continuum_3alpha_and_external_eft": [
+        "Continuum few-body 3-alpha zero-point kinetic energy & residual 1-3 tail attraction (~0.48 MeV separating the discrete 2-bond 8Be-anchored chain +0.863 MeV from observed +0.37945 MeV)",
+        "External Epelbaum-Krebs-Lahde-Lee-Meissner (PRL 2013 / Sci. Bull. 2015) lattice-EFT quark-mass derivatives c_mq in [-4.0, -2.5] MeV (evaluated alongside QOU's zero-external-EFT internal K_4 coupled arm; selected = 'none')"
+      ]
+    },
+    "sympy_exact_certification": {
+      "identities_checked": 6,
+      "defects": {
+        "equilateral_vs_chain_5over6_defect": 0,
+        "obtuse_triangle_coulomb_bracket_defect": 0,
+        "be8_elimination_and_hoyle_excitation_defect": 0,
+        "sierpinski_o16_c12_two_to_one_defect": 0,
+        "boltzmann_rate_derivative_defect": 0,
+        "q0_elasticity_propagation_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_diff": "2.6547943744320862758e-88",
+      "coulomb_5over6_cleared_resid": "0",
+      "coulomb_1over6_cleared_resid": "1.0151767349262596893e-115",
+      "per_observable_diffs": {
+        "b_he4_MeV": "6.82645443633814e-111",
+        "e_aa_fcc_MeV": "7.36612238862494e-112",
+        "ec_120_hoyle_MeV": "2.84163195756884e-111",
+        "kappa_alpha_full": "1.36823717814383e-89",
+        "kappa_alpha_bare": "6.94384898681152e-89",
+        "kappa_mu_full": "2.64233380899335e-88",
+        "kappa_Xq_TypeB": "2.65479437443209e-88",
+        "kappa_b_he4_over_mp": "1.41372238544471e-88",
+        "boltzmann_exp_100keV_T8": "2.94864631057356e-111"
+      }
+    },
+    "qou_k4_alpha_and_coulomb_geometry_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "b_pn_MeV": "2.652995326025428446243641044698620155649267998131231623749948558769408823867002881196",
+      "b_like_MeV": "0.8005544734529000594621521679578127470528105035192984835214582025824601440920092752752",
+      "w_face_MeV": "3.237640453415069085234932956855460015003688151074163790106704526667822483320138011770",
+      "w_tet_MeV": "3.951124829644446635610997323532902290497924049842656250798626303832425421865718853720",
+      "coul_unit_e2_over_dNN_MeV": "0.6789965464376738528762708823310289708199273094915743106063579359766022889627169658512",
+      "B_QOU_4He_MeV": "28.43578034787456302757332678333381949639544234421126056266179711476966864983558401029",
+      "B_AME2020_4He_MeV": "28.295662400000000000",
+      "B_QOU_4He_rel_err_pct": "0.495192322744715",
+      "d_NN_fm": "2.120725396144554729695890367577249013920502765665410836782787523915351959681419533183",
+      "R_aa_FCC_sqrt2_dNN_fm": "2.999158617296683956356705592541660521774955773010277690919421294601167932287730421946",
+      "R_aa_Hoyle_2_dNN_fm": "4.241450792289109459391780735154498027841005531330821673565575047830703919362839066366",
+      "e_aa_FCC_MeV": "1.920492249553302800199514039963748669273411179903106610034447569737665458450674110382",
+      "E_C_equilateral_FCC_MeV": "5.761476748659908400598542119891246007820233539709319830103342709212996375352022331145",
+      "E_C_chain_FCC_MeV": "4.801230623883257000498785099909371673183527949757766525086118924344163646126685275954",
+      "E_C_120deg_FCC_MeV": "4.949781216362794912988110753604541654125951947370193007139562089370839720000570068460",
+      "E_C_relief_tri_minus_chain_FCC_MeV": "0.9602461247766514000997570199818743346367055899515533050172237848688327292253370551908",
+      "e_aa_Hoyle_2dNN_MeV": "1.357993092875347705752541764662057941639854618983148621212715871953204577925433931702",
+      "E_C_chain_Hoyle_2dNN_MeV": "3.394982732188369264381354411655144854099636547457871553031789679883011444813584829256",
+      "E_C_120deg_Hoyle_2dNN_MeV": "3.500023863479929871324477657222027391191449035508015318381835720844017953922260959889"
+    },
+    "experimental_ame2020_tunl_reference": {
+      "B_4He_MeV": "28.295662400000000000",
+      "B_8Be_MeV": "56.499484800000000000",
+      "B_12C_MeV": "92.161735200000000000",
+      "B_16O_MeV": "127.61931520000000000",
+      "Q_2alpha_to_8Be_MeV": "-0.091840000000000000000",
+      "E_8Be_above_2alpha_keV": "91.840000000000000000",
+      "Q_3alpha_to_12C_gs_MeV": "7.2747480000000000000",
+      "E_star_Hoyle_0_2_plus_MeV": "7.6542000000000000000",
+      "eps_Hoyle_above_3alpha_keV": "379.45200000000000000",
+      "eps_Hoyle_above_8Be_plus_alpha_keV": "287.61200000000000000",
+      "Q_12C_plus_alpha_to_16O_MeV": "7.1619176000000000000"
+    },
+    "alpha_cluster_zero_fit_arms": {
+      "arm1_n44_21820_global_functional": {
+        "B_4He_MeV": "28.435780347874563028",
+        "B_12C_MeV": "93.364272375506473443",
+        "B_16O_MeV": "135.86559876728253960",
+        "Q_3alpha_to_12C_MeV": "8.0569313318827843607",
+        "Q_3alpha_err_MeV": "0.782183331882784",
+        "Q_12C_alpha_to_16O_MeV": "14.065546043901503133"
+      },
+      "arm2_k4_ikeda_sierpinski_bare": {
+        "B_4He_MeV": "28.435780347874563028",
+        "B_8Be_MeV": "54.951068446195823255",
+        "B_12C_MeV": "95.463836251116351360",
+        "B_16O_MeV": "134.05611180648357666",
+        "Q_2alpha_to_8Be_MeV": "-1.9204922495533028002",
+        "Be8_unbound": true,
+        "Q_3alpha_to_12C_MeV": "10.156495207492662277",
+        "E_star_1bond_broken_chain_MeV": "4.3457445272742054924",
+        "E_star_2bond_broken_chain_MeV": "9.6517351793250623849"
+      },
+      "arm3_k4_ikeda_fm3n_cluster": {
+        "B_4He_MeV": "28.316407455679078253",
+        "B_8Be_MeV": "54.712323559850671266",
+        "B_12C_MeV": "91.495781525565891328",
+        "B_16O_MeV": "126.35874813977362615",
+        "Q_2alpha_to_8Be_MeV": "-1.9204913515074852395",
+        "Be8_unbound": true,
+        "Q_3alpha_to_12C_MeV": "6.5465591585286565696",
+        "Q_3alpha_err_MeV": "-0.728188841471343",
+        "V_aa_FM_MeV": "4.1026786357295216567",
+        "E_star_1bond_broken_chain_MeV": "3.1424325109528702566",
+        "E_star_2bond_broken_chain_MeV": "7.2451111466823919133",
+        "E_star_2bond_err_vs_Hoyle_MeV": "-0.409088853317608"
+      },
+      "arm4_be8_anchored_2bond_hoyle_identity": {
+        "two_times_E_Be8_keV": "183.68000000000000000",
+        "eps_H_chain_2dNN_MeV": "0.86267654643767385288",
+        "eps_H_120deg_2dNN_MeV": "0.96771767772923445982",
+        "eps_H_chain_FCC_MeV": "1.1439261247766514001",
+        "tier2_continuum_residual_2dNN_chain_MeV": "0.483224546437674"
+      }
+    },
+    "triple_alpha_boltzmann_sensitivity": {
+      "T8_1.0": {
+        "kB_T_keV": "8.6173332621451774337",
+        "dln_rate_deps_MeV_inv": "-116.04518121550082606",
+        "eps_H_over_kBT": "44.033576102584219450",
+        "rate_factor_minus_50keV": "331.04657014252355740",
+        "rate_factor_plus_50keV": "0.0030207230347363991936",
+        "rate_factor_minus_60keV": "1056.4936989196059181",
+        "rate_factor_plus_60keV": "0.00094652717855546356979",
+        "rate_factor_minus_100keV": "109591.83160312876966",
+        "rate_factor_plus_100keV": "9.1247676525870811689e-6"
+      },
+      "T8_1.5": {
+        "kB_T_keV": "12.925999893217766150",
+        "dln_rate_deps_MeV_inv": "-77.363454143667217374",
+        "eps_H_over_kBT": "29.355717401722812967",
+        "rate_factor_minus_50keV": "47.854861294181942862",
+        "rate_factor_plus_50keV": "0.020896518618090261591",
+        "rate_factor_minus_60keV": "103.73164716003496032",
+        "rate_factor_plus_60keV": "0.0096402595290636949858",
+        "rate_factor_minus_100keV": "2290.0877494853930553",
+        "rate_factor_plus_100keV": "0.00043666449035619293594"
+      },
+      "T8_2.0": {
+        "kB_T_keV": "17.234666524290354867",
+        "dln_rate_deps_MeV_inv": "-58.022590607750413030",
+        "eps_H_over_kBT": "22.016788051292109725",
+        "rate_factor_minus_50keV": "18.194685216912205689",
+        "rate_factor_plus_50keV": "0.054961104744504537602",
+        "rate_factor_minus_60keV": "32.503748997917238994",
+        "rate_factor_plus_60keV": "0.030765681831473580553",
+        "rate_factor_minus_100keV": "331.04657014252355740",
+        "rate_factor_plus_100keV": "0.0030207230347363991936"
+      }
+    },
+    "qou_q0_elasticities_85dps": {
+      "kappa_alpha_full": "-6.861933022781511065371888643224525932147238647718808213465250276063579718417305140117",
+      "kappa_alpha_bare": "-6.844046446703979097701540051921022399557243098741691244364414983415256901946327080887",
+      "kappa_alpha_4pi_ref": "-6.8333902929700000000",
+      "kappa_mu_mp_over_me": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034967",
+      "kappa_Xq_TypeB": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559279",
+      "R_Xq_over_alpha": "-3.029331769564615082076094173277504329977174485923497956676679275724018598726026084273",
+      "kappa_b_pn_fixed_me": "-10.11244362740891040933387178289729516515210937823827836337343183131522965190051119406",
+      "kappa_B_strong_4He_fixed_me": "-10.17677992134328289634600853211719444572647892313017796958909141704934229476602877253",
+      "kappa_B_strong_4He_over_mp": "10.82020548255562673823788609862905396082672851089111229479983925803892567204768157714"
+    },
+    "hoyle_q0_sensitivity_and_anthropic_window": {
+      "sens1_pure_em_qou_120deg_dilated_full_kappa": {
+        "description": "Pure EM floor using QOU dilated 120-deg Hoyle Coulomb E_C^H = 3.500 MeV and full kappa_alpha = -6.8619",
+        "c_EM_MeV": "3.5000238634799298713",
+        "c_strong_MeV": "0",
+        "S_EM_d_epsH_d_lnq_MeV": "-24.016929329336257997",
+        "S_strong_d_epsH_d_lnq_MeV": "0",
+        "S_total_d_epsH_d_lnq_MeV": "-24.01692932933625799666087783870014653393684303565593263644167598041548938194648097799",
+        "anthropic_abs_dq_over_q_100keV": "0.004163729618750709886796008468969119522684005081672521258984160572300994781721805673784",
+        "anthropic_abs_dq_over_q_100keV_pct": "0.416372961875071",
+        "anthropic_abs_dq_over_q_60keV_pct": "0.249823777125043",
+        "implied_abs_dalpha_over_alpha_pct": "2.85712337688390",
+        "implied_abs_dstrong_over_strong_pct": "0"
+      },
+      "sens1b_pure_em_qou_120deg_dilated_4pi_kappa": {
+        "description": "Pure EM floor using QOU dilated 120-deg Hoyle Coulomb E_C^H = 3.500 MeV and 4pi-ref kappa_alpha = -6.8334",
+        "c_EM_MeV": "3.5000238634799298713",
+        "c_strong_MeV": "0",
+        "S_EM_d_epsH_d_lnq_MeV": "-23.917029093867109267",
+        "S_strong_d_epsH_d_lnq_MeV": "0",
+        "S_total_d_epsH_d_lnq_MeV": "-23.91702909386710926712502678001664899103110072210894072926050022278471498182477878130",
+        "anthropic_abs_dq_over_q_100keV": "0.004181121309320243296060387136692943950121076136928434995974031745047685408491423547184",
+        "anthropic_abs_dq_over_q_100keV_pct": "0.418112130932024",
+        "anthropic_abs_dq_over_q_60keV_pct": "0.250867278559215",
+        "implied_abs_dalpha_over_alpha_pct": "2.85712337688390",
+        "implied_abs_dstrong_over_strong_pct": "0"
+      },
+      "sens2_pure_em_epelbaum_prl2013": {
+        "description": "Pure EM floor using Epelbaum et al. PRL 2013 lattice-EFT d(eps_H)/d(ln alpha) = +3.9 MeV",
+        "c_EM_MeV": "3.9000000000000000000",
+        "c_strong_MeV": "0",
+        "S_EM_d_epsH_d_lnq_MeV": "-26.761538788847893155",
+        "S_strong_d_epsH_d_lnq_MeV": "0",
+        "S_total_d_epsH_d_lnq_MeV": "-26.76153878884789315495036570857565113537423072610335203251447607664796090182749004646",
+        "anthropic_abs_dq_over_q_100keV": "0.003736705904283506428752052016325292800859624489724324217794861931048661953547635160421",
+        "anthropic_abs_dq_over_q_100keV_pct": "0.373670590428351",
+        "anthropic_abs_dq_over_q_60keV_pct": "0.224202354257010",
+        "implied_abs_dalpha_over_alpha_pct": "2.56410256410256",
+        "implied_abs_dstrong_over_strong_pct": "0"
+      },
+      "sens3_qou_internal_k4_coupled_zero_external_eft": {
+        "description": "Pure QOU internal K_4 coupled arm (E_C^H = 3.500 MeV, V_H = 3.121 MeV, kappa_{B(4He)/m_p} = +10.820, zero external EFT derivatives)",
+        "c_EM_MeV": "3.5000238634799298713",
+        "c_strong_MeV": "-3.1205718634799298713",
+        "S_EM_d_epsH_d_lnq_MeV": "-24.016929329336257997",
+        "S_strong_d_epsH_d_lnq_MeV": "-33.765228785934365957",
+        "S_total_d_epsH_d_lnq_MeV": "-57.78215811527062395328382101512806077266639269996487592315403540682367259055458122719",
+        "anthropic_abs_dq_over_q_100keV": "0.001730638024985295201724141680660155309533721328719512365962751176535905560520110707690",
+        "anthropic_abs_dq_over_q_100keV_pct": "0.173063802498530",
+        "anthropic_abs_dq_over_q_60keV_pct": "0.103838281499118",
+        "implied_abs_dalpha_over_alpha_pct": "1.18755222141280",
+        "implied_abs_dstrong_over_strong_pct": "1.87258590462651"
+      },
+      "sens4_epelbaum_meissner_central_coupled": {
+        "description": "Epelbaum-Meissner lattice-EFT central coupled arm (c_EM = +3.5 MeV, c_mq = -2.5 MeV) mapped via QOU (kappa_alpha, kappa_Xq)",
+        "c_EM_MeV": "3.5000000000000000000",
+        "c_strong_MeV": "-2.5000000000000000000",
+        "S_EM_d_epsH_d_lnq_MeV": "-24.016765579735288729",
+        "S_strong_d_epsH_d_lnq_MeV": "-51.967679266341457733",
+        "S_total_d_epsH_d_lnq_MeV": "-75.98444484607674646133796506419430237014560150272579274904290682943231167231588197239",
+        "anthropic_abs_dq_over_q_100keV": "0.001316058835496818563430622081374566007020711972759554613298379324052865528207372593799",
+        "anthropic_abs_dq_over_q_100keV_pct": "0.131605883549682",
+        "anthropic_abs_dq_over_q_60keV_pct": "0.0789635301298091",
+        "implied_abs_dalpha_over_alpha_pct": "0.903070758321900",
+        "implied_abs_dstrong_over_strong_pct": "2.73570093834934"
+      },
+      "sens5_epelbaum_meissner_steep_coupled": {
+        "description": "Epelbaum-Meissner lattice-EFT steep coupled arm (c_EM = +3.9 MeV, c_mq = -4.0 MeV) mapped via QOU (kappa_alpha, kappa_Xq)",
+        "c_EM_MeV": "3.9000000000000000000",
+        "c_strong_MeV": "-4.0000000000000000000",
+        "S_EM_d_epsH_d_lnq_MeV": "-26.761538788847893155",
+        "S_strong_d_epsH_d_lnq_MeV": "-83.148286826146332372",
+        "S_total_d_epsH_d_lnq_MeV": "-109.9098256149942255270085334092291897075826567032392944355777254577836131543959924176",
+        "anthropic_abs_dq_over_q_100keV": "0.0009098367633690222357816331960568485646611861184657199633403087336605492019338905514915",
+        "anthropic_abs_dq_over_q_100keV_pct": "0.0909836763369022",
+        "anthropic_abs_dq_over_q_60keV_pct": "0.0545902058021413",
+        "implied_abs_dalpha_over_alpha_pct": "0.624323893190254",
+        "implied_abs_dstrong_over_strong_pct": "1.89128420413950"
+      }
+    },
+    "be8_binding_two_sided_pinch": {
+      "E_Be8_above_2alpha_MeV": "0.091840000000000000000",
+      "S_Be8_pure_EM_MeV": "-13.178289187205759178",
+      "S_Be8_QOU_K4_coupled_MeV": "-32.964682283510086273",
+      "dq_over_q_to_bind_Be8_pure_EM_pct": "0.696903814261138",
+      "dq_over_q_to_bind_Be8_QOU_coupled_pct": "0.278601198731835"
+    },
+    "runtime_ms": 2381
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
