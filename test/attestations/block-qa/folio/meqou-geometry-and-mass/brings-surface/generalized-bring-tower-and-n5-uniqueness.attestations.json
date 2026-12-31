@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a0c5eab32635",
+          "ts": "08adfb25e8bb",
+          "lean": "2cd71b330031"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-k8-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "c8f6b2a948c9b0cc01b3188f530d81a69bc44af2",
+        "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder ([CommRing R]), helper-definition (bringDegree, bringAdjunctionShiftTwice, bringTwoGMinusTwo, bringGenus with Euclidean floor div 2), hypothesis, and 6-item conjunct equivalence between generalized-bring-tower-and-n5-uniqueness.md and QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.generalized_bring_tower_n5_uniqueness_and_hurwitz_package (0 sorry, [propext, Classical.choice, Quot.sound], 0 [Field]/Matrix binders, 0 particle terms in Vol IB), with complete explanatory derivations in -proof.md."
+      }
+    ]
+  }
+}

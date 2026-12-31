@@ -1,0 +1,20 @@
+Evaluating [the generalized $S_N$ Bring power-sum curve tower theorem](#meqou-geometry-and-mass:thm:generalized-bring-tower-and-n5-uniqueness) across $N = 3, \dots, 10$ via exact SymPy algebra and dual $130$-dps FLINT/`arb` versus $120$-dps `mpmath` arithmetic (reported to $85$ decimal places, maximum dual-engine discrepancy $2.23 \times 10^{-116}$, `selected = "none"`, `fitted_parameters = 0`, :refterm[proton]{#meqou-standard-model:categorical-proton}-pinned :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0 \approx 1.10997858275$ \cite{bring1786,klein1884ikosaeder,hurwitz1892,edge1978,codata2022}) quantifies the extremal position of :refterm[Bring's surface]{#meqou-foundations:brings-surface} ($B_5$, $g = 4$) in the infinite $S_N$ tower:
+
+1. *Global maximum $S_N$ Hurwitz symmetry density at $N = 5$ and super-factorial genus explosion.* For every $N \ge 5$, the hyperbolic area $4\pi(g(B_N) - 1)$, the $S_N$ Hurwitz symmetry density $N! / \bigl(84(g(B_N) - 1)\bigr)$, and the orbifold fundamental-domain area $4\pi(g(B_N) - 1) / N!$ evaluate to:
+
+| Curve $B_N$ | Degree $(N - 2)!$ | Genus $g(B_N)$ | $H_1$ rank $2g$ | Moduli $3g - 3$ | $|S_N| / \bigl(84(g - 1)\bigr)$ | Hyperbolic area $4\pi(g - 1)$ | Orbifold area $4\pi(g - 1) / N!$ |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| $B_3$ | $1$ | $0$ | $0$ | $0$ | — | $0$ | — |
+| $B_4$ | $2$ | $0$ | $0$ | $0$ | — | $0$ | — |
+| $B_5$ (Bring) | $6$ | $4$ | $8$ | $9$ | $10 / 21 \approx 47.6190\%$ | $12\pi \approx 37.6991118431$ | $\pi / 10 \approx 0.314159265359$ |
+| $B_6$ | $24$ | $49$ | $98$ | $144$ | $5 / 28 \approx 17.8571\%$ | $192\pi \approx 603.185789489$ | $4\pi / 15 \approx 0.837758040957$ |
+| $B_7$ | $120$ | $481$ | $962$ | $1{,}440$ | $1 / 8 = 12.5000\%$ | $1920\pi \approx 6031.85789489$ | $8\pi / 21 \approx 1.19679720137$ |
+| $B_8$ | $720$ | $4{,}681$ | $9{,}362$ | $14{,}040$ | $4 / 39 \approx 10.2564\%$ | $18720\pi \approx 58810.6144752$ | $13\pi / 28 \approx 1.45859658917$ |
+| $B_9$ | $5{,}040$ | $47{,}881$ | $95{,}762$ | $143{,}640$ | $12 / 133 \approx 9.0226\%$ | $191520\pi \approx 601677.825016$ | $19\pi / 36 \approx 1.65806278939$ |
+| $B_{10}$ | $40{,}320$ | $524{,}161$ | $1{,}048{,}322$ | $1{,}572{,}480$ | $15 / 182 \approx 8.2418\%$ | $2096640\pi \approx 6586788.82122$ | $26\pi / 45 \approx 1.81514242207$ |
+
+   Thus $B_5$ attains both the unique minimal hyperbolic genus ($g = 4$, skipping $g = 1, 2, 3$ completely) and the global maximum $S_N$ Hurwitz symmetry density $10 / 21 \approx 47.619\%$ (with orbifold fundamental-domain area exactly $\pi / 10$, matching the $(2, 4, 5)$ Schwarz triangulation), after which the density decays monotonically toward $1 / 21 \approx 4.762\%$ as $N \to \infty$ while the genus jumps by a factor of $12.25\times$ already at $N = 6$.
+
+2. *Contrast against one-base-coordinate hyperelliptic branched covers.* By Item 5 of the theorem, breaking $S_N$ permutation symmetry to a double cover of $\mathbb{P}^1$ with $2g + 2$ branch points populates every intermediate genus $g = 0, 1, 2, 3, 4, 5, \dots$ smoothly (including the elliptic torus at $g = 1$, Bolza surface at $g = 2$ with $|\mathrm{Aut}| = 48$, and Klein quartic at $g = 3$ with $|\mathrm{Aut}| = 168$), whereas enforcing $S_N$ power-sum symmetry eliminates $g \in \{1, 2, 3\}$ and all $g \in \{5, \dots, 48\}$ identically.
+
+3. *Open physical and architectural selection boundary.* All algebraic-geometry identities above carry zero Standard Model assumptions (`selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`). Deciding whether extended non-Standard-Model QOU channel budgets realize Regime A (replacing the base surface by $B_N$ with $2g \ge 98$ for $N \ge 6$) or Regime B (retaining the fixed minimal-hyperbolic $N = 5$ spacetime base with $(g, 2g, \dim \mathcal{M}_g) = (4, 8, 9)$ and appending linear internal fiber channels $r_D + N_H + N_g$) remains an open physical model-selection premise quarantined in `GenericQOUCurveTowerPremise` (zero global instances).

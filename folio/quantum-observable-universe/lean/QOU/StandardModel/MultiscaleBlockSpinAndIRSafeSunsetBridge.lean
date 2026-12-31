@@ -366,4 +366,87 @@ theorem multiscale_unconditional_window_and_honest_gap_quarantine
 
 end HonestQuarantine
 
+/-- **Bundled Ring-First Package Theorem:** Unites all unconditional Stage-`T2` spectral,
+dyadic-shell, noncommutative block-spin Schur-complement, and contraction-window identities
+over any strictly ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
+and any associative ring `[Ring A]` (`0 sorry`, zero `[Field]` or `Matrix` binders):
+1. Momentum-shift Plancherel defect (weak and strict), cubic AM–GM sunset identity, and
+   simultaneous zero-mode pileup suppression;
+2. Worst-case `(4, 1, 1)` sunset strict domination over naive factorization and cleared
+   multiplicative headroom lift;
+3. Dyadic shell list-sum nonnegativity, telescoping bound and UV fluctuation-to-gap suppression,
+   and dyadic-trace intrinsic-dimension reduction;
+4. Exact 8-equation noncommutative `2 × 2` block-spin Schur-complement inverse over `[Ring A]`,
+   quadratic off-diagonal perturbation bound, and unconditional finite-volume window with
+   explicit positive remaining gap. -/
+theorem multiscale_block_spin_and_ir_safe_sunset_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {A : Type*} [Ring A] :
+    ((∀ w v_p v_r : R, 0 ≤ w →
+        2 * v_p * v_r + (v_p - v_r) ^ 2 = v_p ^ 2 + v_r ^ 2 ∧
+        2 * (w * (v_p * v_r)) ≤ w * (v_p ^ 2 + v_r ^ 2))
+      ∧ (∀ w v_p v_r : R, 0 < w → v_p ≠ v_r →
+        2 * (w * (v_p * v_r)) < w * (v_p ^ 2 + v_r ^ 2))
+      ∧ (∀ a b c : R, 0 ≤ a → 0 ≤ b → 0 ≤ c →
+        2 * (a ^ 3 + b ^ 3 + c ^ 3 - 3 * (a * b * c)) =
+          (a + b + c) * ((a - b) ^ 2 + (b - c) ^ 2 + (c - a) ^ 2) ∧
+        3 * (a * b * c) ≤ a ^ 3 + b ^ 3 + c ^ 3)
+      ∧ (∀ a b c M : R, 0 < M → M < a → b ≤ M → 0 ≤ c → c ≤ M →
+        a * b * c ≤ a * M ^ 2 ∧ a * M ^ 2 < a ^ 3 ∧ a * b * c < a ^ 3))
+    ∧ ((∀ inv_d B_1 G_link : R, 0 < inv_d → 0 ≤ B_1 → B_1 < inv_d * G_link →
+        inv_d ^ 4 * B_1 ^ 2 < inv_d ^ 6 * G_link ^ 2)
+      ∧ (∀ c_1 C_naive C_sun t_naive t_sun L : R,
+        0 < C_sun → 0 < t_naive → 1 < L →
+        C_naive * t_naive = c_1 → C_sun * t_sun = c_1 → L * C_sun ≤ C_naive →
+        t_naive < t_sun ∧ L * t_naive ≤ t_sun))
+    ∧ ((∀ gs : List R, (∀ g ∈ gs, 0 ≤ g) → 0 ≤ listSum gs)
+      ∧ (∀ t g_j G_rem G_tot σ_0 σ_j Δ_0 Δ_j : R,
+        0 ≤ t → 0 ≤ G_rem → g_j + G_rem = G_tot →
+        0 < σ_0 → σ_j ≤ σ_0 → 0 < Δ_0 → Δ_0 < Δ_j →
+        5 * t * g_j ≤ 5 * t * G_tot ∧ σ_j * Δ_0 < σ_0 * Δ_j)
+      ∧ (∀ N_IR N_UV V E_max E_UV : R,
+        N_IR + N_UV = V → 0 < N_UV → E_UV < E_max →
+        4 * N_IR * E_max + 4 * N_UV * E_UV < 4 * V * E_max ∧
+        4 * V * E_max - (4 * N_IR * E_max + 4 * N_UV * E_UV) = 4 * N_UV * (E_max - E_UV)))
+    ∧ ((∀ D_II D_IU D_UI D_UU U_inv S_inv : A,
+        D_UU * U_inv = 1 → U_inv * D_UU = 1 →
+        (D_II - D_IU * U_inv * D_UI) * S_inv = 1 →
+        S_inv * (D_II - D_IU * U_inv * D_UI) = 1 →
+        let inv_II : A := S_inv
+        let inv_IU : A := -(S_inv * D_IU * U_inv)
+        let inv_UI : A := -(U_inv * D_UI * S_inv)
+        let inv_UU : A := U_inv + U_inv * D_UI * S_inv * D_IU * U_inv
+        (D_II * inv_II + D_IU * inv_UI = 1) ∧
+        (D_II * inv_IU + D_IU * inv_UU = 0) ∧
+        (D_UI * inv_II + D_UU * inv_UI = 0) ∧
+        (D_UI * inv_IU + D_UU * inv_UU = 1) ∧
+        (inv_II * D_II + inv_IU * D_UI = 1) ∧
+        (inv_II * D_IU + inv_IU * D_UU = 0) ∧
+        (inv_UI * D_II + inv_UU * D_UI = 0) ∧
+        (inv_UI * D_IU + inv_UU * D_UU = 1))
+      ∧ (∀ u_gap y_II y_IU : R,
+        0 < y_IU → y_IU < 1 → y_IU ^ 2 < u_gap * (1 - y_II) →
+        0 < u_gap * (1 - y_II) - y_IU ^ 2 ∧ y_IU ^ 2 < y_IU)
+      ∧ (∀ X_0 X_ν P B α c_1 C_eff R_2 V_var t_phys t_old t_plat : R,
+        0 < α → 0 < t_phys → 0 ≤ V_var →
+        X_ν = X_0 - c_1 * t_phys + R_2 →
+        R_2 ≤ C_eff * t_phys ^ 2 →
+        P = X_ν - V_var →
+        C_eff * t_phys < c_1 →
+        0 < t_old → t_old < t_plat → t_plat < t_phys →
+        X_ν < X_0 ∧ P < X_0 ∧ B + α * P < B + α * X_0 ∧
+        0 < t_plat ∧ 0 < t_plat - t_old ∧ 0 < t_phys - t_plat)) := by
+  exact ⟨⟨plancherel_shift_defect_identity,
+      plancherel_shift_strict_when_distinct,
+      sunset_cubic_am_gm_identity,
+      sunset_eliminates_simultaneous_zero_mode_pileup⟩,
+    ⟨sunset_411_strictly_beats_naive_i6,
+      sunset_headroom_lift_multiplicative⟩,
+    ⟨listSum_nonneg,
+      dyadic_shell_telescoping_and_uv_suppression,
+      dyadic_trace_lieb_tropp_beats_uniform_max⟩,
+    ⟨cleared_schur_complement_block_spin_identity,
+      block_spin_schur_perturbation_quadratic_in_off_diag,
+      multiscale_unconditional_window_and_honest_gap_quarantine⟩⟩
+
 end QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge
