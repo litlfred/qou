@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:09:02.470139+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2026-12-30T22:17:34.104403+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "canonical_factor_reaches_closure",
@@ -17,8 +17,8 @@
   "durationMs": 6,
   "computation": "qbeta-residue-followup-residual-2x",
   "scriptFile": "qbeta_residue_followup_residual_2x.py",
-  "scriptHash": "b6d33afdfa20",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "a2e3db528a69",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -215,5 +215,11 @@
         "muon_tier": "NEAR-1PCT"
       }
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.10997858275138080759166909561076887987449912187357873607281",
+    "muon": "1.10997859564273904668179512938000175270006556102901155697405"
+  },
+  "q0AnchorReason": "evaluates canonical 2x residual basket at proton pin Q_PROTON_50 and cross-anchors hits against muon pin Q_MUON_50"
 }

@@ -15,6 +15,7 @@
   "title": "The selected offset $k_{\\mathrm{sub}} = 12$ in the proton--muon subtraction residual",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+    "papers/meqou-standard-model/blocks/thm-proton-twelve-koszul-augmentation-and-cusp-neutrality",
     "papers/meqou-standard-model/blocks/rem-calibration-inputs"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
