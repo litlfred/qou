@@ -10,7 +10,7 @@ tags:
     - instanton
     - bring
 created_at: 2026-12-31T23:06:39Z
-updated_at: 2026-12-31T23:06:39Z
+updated_at: 2026-12-31T23:45:14Z
 parent: qou-8lxd
 related:
     - qou-8w53
@@ -83,6 +83,19 @@ Fallback D: state the two pages for dim_R H = 4 only, and say that no explicit m
 2. Written proofs: conformal invariance on two-forms in dimension 4 (so d(e^s Theta) and the cylinder give the same equation); flatness of static solutions on a closed base; the cone identification.
 3. Test B: compute star^2 on two-forms of the four-dimensional calculus. Test C: the state bundle over B against the paper's transition functions.
 4. Exact before/after for the two instanton pages, agreed with the editor session, to the owner through the manager. Draft PR only.
+
+## Results (branch `claude/solitons-by-sector-2026-12-31`, no PR yet)
+
+Note `docs/audits/2026-12-31-solitons-by-sector.md`; Lean `MathlibExt/BogomolnyReduction.lean`, `QOU/Core/DimensionalReduction.lean`: lean-direct, no sorry, standard axioms; 16 strangler ratchets clean.
+
+- Correction to question 1: it missed `QOU/Core/SelfDualityDegree.lean` and `docs/audits/2026-09-04-the-cr-dimension-decision-full-context.md`, which already have the dimension obstruction and already suggested T*S as the four-manifold.
+- Plan 1 and 2 done. s-invariant self-duality is F_M = -*_3 D(Phi) for ds ^ vol, and + for the other orientation; the star on two-forms is conformally invariant in dimension 4; on a closed base such solutions are flat (Stokes is a hypothesis in Lean).
+- Test B: fails at q = 1 for the central metric with q real (both real forms have an odd number of minus signs, so star^2 = -1). No star was computed at q != 1.
+- Test C: topology allows it, but the connection of `rem:brings-qou-4tuple` item 4 has non-central holonomy, so the reduction to vortices does not apply to it.
+- New candidate E (A with the vertex blown up): F = d(f Theta) with f = n exp(-kappa int a/b^2) is anti-self-dual, of finite action, with quantised flux k = 6n through Bring's surface as exceptional divisor. Existence is proved in the note, algebra in Lean.
+- `self-dual-curvature`: the corrected sentence also needs the connection to be pulled back from a closed four-dimensional quotient; on a general five-dimensional M the difference of the two norms is not topological either.
+
+Open: owner's choice of text and direction; reading the papers (arXiv is blocked in this container); agreement with the editor session on the two pages.
 
 ## Literature checked
 
