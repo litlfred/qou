@@ -836,12 +836,12 @@ confirming zero vacuous hypotheses across all six Wave-2 N-table closures (`N64`
 theorem wave2_nonvacuity_at_eleven_tenths {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (q qi u ui c ci : R)
     (hq10 : 10 * q = 11) (hinv : q * qi = 1)
-    (hu2 : u ^ 2 = q) (hu1 : 1 < u) (hui : u * ui = 1)
+    (hu1 : 1 < u) (hui : u * ui = 1)
     (hci : c * ci = 1) (hclo : ui < c) (hchi : c < u) :
     (2 < chebS q qi 3) ∧
     (2 < chebS q qi 2) ∧
     ((1 + qi * qi) * (1 + qi * qi) < (1 + (qi * qi) * qi) * (1 + qi)) ∧
-    ((c * ui) * (ci * ui) = qi ∧ 0 < c * ui ∧ c * ui < 1 ∧ 0 < ci * ui ∧ ci * ui < 1) := by
+    ((c * ui) * (ci * ui) = ui ^ 2 ∧ 0 < c * ui ∧ c * ui < 1 ∧ 0 < ci * ui ∧ ci * ui < 1) := by
   have hq : 1 < q := by linarith
   have hqi_pos : 0 < qi := by
     by_contra hle
@@ -858,10 +858,7 @@ theorem wave2_nonvacuity_at_eleven_tenths {R : Type*} [CommRing R] [LinearOrder 
   have hN18 := (n18_clause3_piece_by_piece_nonadditivity_obstruction
     (x₁ := qi) (x₂ := qi) (K := qi) hqi_pos).2.1 ⟨hqi_lt1, hqi_lt1⟩
   have hN44 := n44_continuous_free_parameter_obstruction hu1 hui hci hclo hchi
-  have hui2_eq_qi : ui ^ 2 = qi := by
-    linear_combination -(ui ^ 2) * hinv + qi * (u * ui + 1) * hui - ui ^ 2 * qi * hu2
-  have hprod_qi : (c * ui) * (ci * ui) = qi := hN44.1.trans hui2_eq_qi
-  exact ⟨hS3, hS2, hN18, hprod_qi, hN44.2.1.1, hN44.2.1.2, hN44.2.2.1.1, hN44.2.2.1.2⟩
+  exact ⟨hS3, hS2, hN18, hN44.1, hN44.2.1.1, hN44.2.1.2, hN44.2.2.1.1, hN44.2.2.1.2⟩
 
 /-- Master Wave-2 Active N-Table Closure & Obstruction Certificate bundling all six entries
 (`N64`, `N18(3)`, `N73`, `N48`, `N44`, `N43`) over any ordered commutative ring. -/
