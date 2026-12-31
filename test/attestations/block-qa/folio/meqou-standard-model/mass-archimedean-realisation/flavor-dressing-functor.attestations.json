@@ -1017,6 +1017,24 @@
         "severity": "major",
         "evidence": "Closing claim asserts by disparaging the alternative: Sums over flavors in hadronic mass formulas become natural transformations of functors RATHER THAN AD-HOC WEIGHTED SUMS. The rhetorical work is done by the pejorative ad-hoc, and the positive half is the weaker of the two - Flavor is a DISCRETE category, so a functor out of it is just a function on six objects and a family of morphisms into R_{>0} is not obviously a natural transformation of anything. Not the substantive-contrast false positive: no mathematical alternative is being distinguished.",
         "notes": "STRUCTURAL - not fixed inline; the sentence makes a categorical claim that needs checking, not trimming. Proposed: state what the framing buys, or delete. If the natural-transformation claim is meant seriously it needs the two functors and the naturality square written out; as printed it is an assertion about a discrete category where naturality is vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "04d948d4ae6d",
+          "ts": "0c443d7d713b",
+          "lean": "267ed083a29c",
+          "lean_statement": "cfc42079a8f0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/flavor-dressing-functor.md:37 still closes with 'Sums over flavors in hadronic mass formulas become natural transformations of functors rather than ad-hoc weighted sums.'",
+        "notes": "Cold re-review (qou-vstf Batch 13): pejorative 'rather than ad-hoc weighted sums' negation-contrast over a discrete category remains in live .md."
       }
     ],
     "trap-rhetorical-pivot": [

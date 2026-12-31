@@ -680,6 +680,20 @@
         "severity": "minor",
         "evidence": "Paragraphs 2-4 are fifteen consecutive sentences of the identical shape 'The <Block Title> <kind> <verb>s <object>' ('The Normal form ... conjecture identifies ...', 'The Calibration inputs ... remark establishes ...', 'The Exactly three ... proposition proves ...', 'The Two-tier scaling ... remark and Three parameters ... proposition track ...'). Block titles are spliced in as bare noun phrases with no quoting or linking, so a sentence like 'The Habiro ring, Z-hat ring, Algebraic quantum volume, Quantum dilogarithm stratified, and Q-Pochhammer partial product definitions establish the brane-tower layer' has a five-deep noun pile as its subject. It parses on the page and stalls completely aloud.",
         "notes": "proposed (structural, NOT applied): render the block titles as links or italics so the sentence boundaries are visible, and vary the verb/shape; or replace the enumeration with a short narrative of the section's argument, since the block list is already in the chapter manifest. RIGOR (not a trap), THREE FINDINGS: (1) CAL LABEL DEFECT -- 'The Exactly three calibration inputs proposition (m_e, m_mu/m_e, Q_beta(n))' puts Q_beta in the THIRD slot. Per the 2026-06-26 ruling, m_mu/m_e AND Q_beta are BOTH CAL-2 proxies (Q_beta = hbar/D_beta), and CAL-3 is D_pi with proxy m_pi -- which this very block's own closing paragraph states correctly. The two triples in one block disagree. (2) 7a -- 'pinned numerically by the lepton ratio m_mu/m_e through the Skein relation m_mu/m_e = Vol(4_1)/hbar_q^2': that identity is not the skein relation, which is L_+ - L_- = (q - q^{-1}) L_0. (3) 'The three inputs align with the three Wedderburn channels of H_3(R,q)' conflicts with the alignment the chapter actually proves two blocks later (the three real DOF of H^1(Bring) = 2W), and AGENTS.md warns specifically against substituting a different three-fold decomposition here."
+      },
+      {
+        "field_hash": {
+          "md": "6b59ca7d4365",
+          "ts": "74efddfc2db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the 15-sentence unlinked 'The <Block Title> <kind> <verb>s' template was completely rewritten into four fluent narrative paragraphs with explicit block links."
       }
     ]
   }

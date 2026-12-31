@@ -469,6 +469,20 @@
         "severity": "minor",
         "evidence": "'Block-multiplicativity holds exactly to 4 digits' is self-contradictory (exact vs 4 digits) and violates the standing rule against reporting limited-precision agreement as exact -- especially since the same paragraph claims 50 dps. The Significance section closes on 'a closed-form formula computable in microseconds for any (Z,N)', a marketing-register speed claim.",
         "notes": "proposed (structural): 'agrees to the 4 digits reported' or quote the actual residual at 50 dps; drop 'in microseconds' or replace with the measured complexity claim already given (O(1) exponentiation)."
+      },
+      {
+        "field_hash": {
+          "md": "ae17ec5d5133",
+          "ts": "91f77edb145b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved over any commutative ring with explicit ascending-vs-interleaved scope; 'holds exactly to 4 digits' and 'computable in microseconds' were removed."
       }
     ],
     "trap-nonspeakable": [

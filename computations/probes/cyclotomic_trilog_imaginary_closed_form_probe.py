@@ -95,7 +95,7 @@ def main() -> int:
             name="im_li3_zeta_n_closed_form_all_n_1_to_12",
             computed=max_residue,
             expected=0,
-            tolerance=1e-40,
+            tolerance="1e-40",
             unit=(
                 "max over n ∈ {1, …, 12} of "
                 "|Im Li_3(ζ_n)_mpmath − (n−1)(n−2)π³/(3n³)|"
@@ -108,17 +108,20 @@ def main() -> int:
         )
     )
 
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "classical Im Li_3(zeta_n) = (n-1)(n-2)*pi^3/(3*n^3) cyclotomic identity; never reads q0",
+    })
     print(f"\nWitness: {out}")
     print()
     print(f"{'n':<4} {'Im Li_3(ζ_n)':<25} {'(n-1)(n-2)π³/(3n³)':<25} {'residue':<12}")
     for r in results:
         print(f"  {r['n']:<2}   "
-              f"{float(mpf(r['Im_Li3_zeta_n_direct'])):<25.20f} "
-              f"{float(mpf(r['closed_form_value'])):<25.20f} "
-              f"{float(mpf(r['residue'])):<12.2e}")
+              f"{mp.nstr(mpf(r['Im_Li3_zeta_n_direct']), 21):<25s} "
+              f"{mp.nstr(mpf(r['closed_form_value']), 21):<25s} "
+              f"{mp.nstr(mpf(r['residue']), 3):<12s}")
     print()
-    print(f"max residue across n = 1…12: {float(max_residue):.2e}")
+    print(f"max residue across n = 1…12: {mp.nstr(max_residue, 3)}")
     return 0
 
 
