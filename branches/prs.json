@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T11:22:41Z",
- "generatedBy": "preview-index.yml run 52955473185",
+ "generatedAt": "2026-12-31T12:04:05Z",
+ "generatedBy": "preview-index.yml run 52961006099",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,30 +110,30 @@
  },
  "prs": [
   {
-   "number": 22207,
-   "title": "docs(sm): deep 2-hop audit, KG linking, Draft 3 S0\u2013S2 alignment & Milnor polish of SM axioms dependents",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "28aba7107bfabc78eeaacfccbd053625ca68ac7a",
-   "branch": "antigravity/w7-sm-2hop-deep-audit",
-   "updatedAt": "2026-12-31T11:11:03Z",
-   "createdAt": "2026-12-31T11:11:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22206,
    "title": "Deep 2-hop audit: Option B rigor, KG linking, L4 fixes, & Milnor polish for QOU & Vol 1 strand dependencies",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+   "head": "f403827f88f60f8f6bf10547a42ecd82cee01a0b",
    "branch": "antigravity/w9-qou-2hop-deep-audit",
-   "updatedAt": "2026-12-31T11:03:32Z",
+   "updatedAt": "2026-12-31T11:59:13Z",
    "createdAt": "2026-12-31T11:03:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22197,
+   "title": "Editorial cleanup: Vol 4 (meqou-empirics) & Vol 5 (meqou-annexes) reader-prose audit/workflow scrub",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eec3863f7b19695c05e22b65310c10e36e17d460",
+   "branch": "antigravity/w9-vol45-editorial-audit-wording-cleanup",
+   "updatedAt": "2026-12-31T11:58:30Z",
+   "createdAt": "2026-12-31T10:28:15Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -144,24 +144,66 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "7aea538cbdde386b3a8dd59b0e07cf7ca0a48096",
+   "head": "97edc281d54cef562db7c0795dca45267d49990b",
    "branch": "antigravity/w11-qu-2hop-deep-audit",
-   "updatedAt": "2026-12-31T11:02:22Z",
+   "updatedAt": "2026-12-31T11:57:43Z",
    "createdAt": "2026-12-31T11:02:21Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 22204,
-   "title": "Composite Q_beta & Q_alpha correlated cancellation, fixed-level Strutinsky-BCS, Dirac K+L+TFSD, and derived-Q_alpha WKB (2,060 AME2020 + 507 NUBASE2020)",
+   "number": 22192,
+   "title": "Five-Root Attack \u2014 Root 5 (Attacks 5A + 5B): Kramers\u2013Kronig Dispersion (K = K_lit), TRK/Bethe-Log Strangulation, & Faddeev Quantum Dilogarithm (\u0127_q vs ln q)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "21e8eabdf246600b570e47a68954391b09149214",
-   "branch": "antigravity/w8-composite-qbeta-qalpha-correlated-cancellation",
-   "updatedAt": "2026-12-31T11:01:41Z",
-   "createdAt": "2026-12-31T11:01:40Z",
+   "head": "ab958c196931c1daa8ded6f2ea411bdbbb95f623",
+   "branch": "antigravity/w12-root5-kk-dispersion-and-faddeev-dilog-attack",
+   "updatedAt": "2026-12-31T11:57:28Z",
+   "createdAt": "2026-12-31T09:51:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22194,
+   "title": "Vol 3 editorial cleanup: remove audit and meta-drafting wording from reader prose",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5534faf0f190214febb6854ff38c74ebac3d111d",
+   "branch": "antigravity/w6-vol3-editorial-audit-wording-cleanup",
+   "updatedAt": "2026-12-31T11:56:36Z",
+   "createdAt": "2026-12-31T10:19:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22208,
+   "title": "chore(scorecard): post-Train-8 epistemic rewiring, zero Unclassified, Derived CH4/CO2, & filled sigma_pred",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "719d467b4434f69383b52f89bf78f22f1c7beda9",
+   "branch": "antigravity/w13-scorecard-epistemic-rewire-post-train8",
+   "updatedAt": "2026-12-31T11:55:48Z",
+   "createdAt": "2026-12-31T11:55:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22185,
+   "title": "feat(foundations): Roots 2, 4, 5 QU/QOU pullback, exact duals, strangulation traps, and full literature audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fb649b4c6a02cc5deef9557155e46bbb39de3678",
+   "branch": "antigravity/w11-roots245-lit-pullback-dual-strangulation",
+   "updatedAt": "2026-12-31T11:51:49Z",
+   "createdAt": "2026-12-31T09:29:42Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -172,38 +214,38 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "f1cad746782682484eadd12df3b8725add53c845",
+   "head": "33a0670b9703d0a42bd852a3f88d187eb82a4fba",
    "branch": "antigravity/w10-clean-sm-axioms-hecke-strand",
-   "updatedAt": "2026-12-31T10:59:02Z",
+   "updatedAt": "2026-12-31T11:50:04Z",
    "createdAt": "2026-12-31T10:59:00Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 22202,
-   "title": "alpha(qou-afb4/F36): Phase 3 Balaban multiscale RG, Peierls polymer, Fan-Hoffman diamagnetic collapse & Form C Bloch-B3 lock",
+   "number": 22184,
+   "title": "Clean Vol 1 -> Vol 3 Completeness Exposition: Early Generic-QOU Exhaustion & Corollarial SM Application",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "db769927805155725700d5df43be1b56a5b37d58",
-   "branch": "antigravity/w2-alpha-infvol-phase3-balaban-rg",
-   "updatedAt": "2026-12-31T10:48:31Z",
-   "createdAt": "2026-12-31T10:46:13Z",
+   "head": "09e339454c9701fe97a3bb677d992e96f8334c70",
+   "branch": "antigravity/w5-clean-vol1-vol3-completeness-exposition",
+   "updatedAt": "2026-12-31T11:48:11Z",
+   "createdAt": "2026-12-31T09:27:30Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 22199,
-   "title": "bib(references): formalize Tao (2016, 2022), Knutson-Tao (1999), and Ulmer (2002, 2011) prior-art citations",
+   "number": 22180,
+   "title": "feat(standard_model): Wave-2 Cluster 2A Conjecture Discharge & Cross-Class Collapse across all 9 EW & Weak-Decay Lean Classes",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "3faa816ed992e27f33e9d4f398617e20d94abe28",
-   "branch": "antigravity/w4-terence-tao-citations-and-prior-art",
-   "updatedAt": "2026-12-31T10:43:46Z",
-   "createdAt": "2026-12-31T10:30:23Z",
+   "head": "4fa74849b10f41424d0b5425a55bf46e275f8d5c",
+   "branch": "antigravity/w6-cluster2a-ew-weak-conjecture-discharge",
+   "updatedAt": "2026-12-31T11:38:25Z",
+   "createdAt": "2026-12-31T09:15:18Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -222,62 +264,6 @@
    "thread": {}
   },
   {
-   "number": 22200,
-   "title": "Tighten Vol 0 intro-key-results into sharp volume-ordered bullets",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "727abd9790105aeb5bb6a61b7d225c3c75b55332",
-   "branch": "antigravity/w5-intro-key-results-sharp-bullets",
-   "updatedAt": "2026-12-31T10:43:14Z",
-   "createdAt": "2026-12-31T10:43:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22198,
-   "title": "Lean 4 Formalization of Knutson\u2013Tao (1999) n = 3 Hive Polytope, Saturation Theorem, Weyl\u2013Horn Inequalities & SU(3) Tensor Decompositions (knutson-tao1999)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1909a9c1f834c766df51765eca53df7e1822db65",
-   "branch": "antigravity/w12-knutson-tao-1999-hive-saturation-lean",
-   "updatedAt": "2026-12-31T10:30:13Z",
-   "createdAt": "2026-12-31T10:30:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22197,
-   "title": "Editorial cleanup: Vol 4 (meqou-empirics) & Vol 5 (meqou-annexes) reader-prose audit/workflow scrub",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "34f97f8230def299b417fd2dfe2da6ec6504dcec",
-   "branch": "antigravity/w9-vol45-editorial-audit-wording-cleanup",
-   "updatedAt": "2026-12-31T10:28:16Z",
-   "createdAt": "2026-12-31T10:28:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22196,
-   "title": "feat(fluid-dynamics,lean): Stage-T2 Tao (2016) averaged Navier\u2013Stokes dyadic cascade barrier (tao2016)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2b5d4af14970ed530a79d389fef915b37d9f5317",
-   "branch": "antigravity/w10-tao2016-averaged-ns-barrier-lean",
-   "updatedAt": "2026-12-31T10:26:32Z",
-   "createdAt": "2026-12-31T10:26:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22195,
    "title": "Editorial Cleanup (Vol 1 & Vol 2): Remove Audit & Workflow Wording from Reader Prose",
    "stage": "merge",
@@ -288,230 +274,6 @@
    "branch": "antigravity/w5-vol12-editorial-audit-wording-cleanup",
    "updatedAt": "2026-12-31T10:19:42Z",
    "createdAt": "2026-12-31T10:19:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22194,
-   "title": "Vol 3 editorial cleanup: remove audit and meta-drafting wording from reader prose",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "80806296c2b263cbd0bae770e6c78789b44062da",
-   "branch": "antigravity/w6-vol3-editorial-audit-wording-cleanup",
-   "updatedAt": "2026-12-31T10:19:06Z",
-   "createdAt": "2026-12-31T10:19:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22193,
-   "title": "fix(pipeline): cover all 5 meqou-* volumes in voice-leak ratchet, add L5:audit-meta, and enable .githooks/pre-commit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ee750edbfca0179f3f3d8b589c415241d70aaed0",
-   "branch": "antigravity/w11-voice-leak-ratchet-5vol-and-l5-audit-warn",
-   "updatedAt": "2026-12-31T10:19:01Z",
-   "createdAt": "2026-12-31T10:19:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22184,
-   "title": "Clean Vol 1 -> Vol 3 Completeness Exposition: Early Generic-QOU Exhaustion & Corollarial SM Application",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "495dd7e84d744bdb7d6ed00e15cda593000c3bc5",
-   "branch": "antigravity/w5-clean-vol1-vol3-completeness-exposition",
-   "updatedAt": "2026-12-31T09:54:02Z",
-   "createdAt": "2026-12-31T09:27:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22192,
-   "title": "Five-Root Attack \u2014 Root 5 (Attacks 5A + 5B): Kramers\u2013Kronig Dispersion (K = K_lit), TRK/Bethe-Log Strangulation, & Faddeev Quantum Dilogarithm (\u0127_q vs ln q)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6592db4bd4dc051814257aa06118a31314458ee0",
-   "branch": "antigravity/w12-root5-kk-dispersion-and-faddeev-dilog-attack",
-   "updatedAt": "2026-12-31T09:51:48Z",
-   "createdAt": "2026-12-31T09:51:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22191,
-   "title": "feat(nuclear,lean): Cluster 2D Stage-T2 discharge & minimal-leaf reduction for all 13 nuclear hypothesis classes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5b1b2b207e4d1b0e856a1722fbd08e01efaff000",
-   "branch": "antigravity/w10-cluster2d-nuclear-conjecture-discharge",
-   "updatedAt": "2026-12-31T09:46:36Z",
-   "createdAt": "2026-12-31T09:46:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22190,
-   "title": "feat(nuclear): Root 4 Attack (4A+4B) \u2014 Lieb-Simon variational sandwich O(A^-2/3), One-Density lock, & Strutinsky Friedel-Yukawa bound",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d0dec460689a4d0945a4f64bebbcb7f39149e5e0",
-   "branch": "antigravity/w4-root4-lieb-simon-strutinsky-yukawa-attack",
-   "updatedAt": "2026-12-31T09:41:09Z",
-   "createdAt": "2026-12-31T09:41:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22189,
-   "title": "Target 5 Mission 9: ^8Be 1D Dimer ZPE, Isovector Oscillator, Coulomb-Coupled Deformation, Strutinsky Hexadecapole & First Zero-Fit Sub-1.30 MeV / 4/4 < 1.40 MeV Nuclear Mass Table",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "976e91f45ed64450881f80f0a37117d6d72d4c48",
-   "branch": "antigravity/w1-nuclear-mission9-n152-8be-sub132",
-   "updatedAt": "2026-12-31T09:40:54Z",
-   "createdAt": "2026-12-31T09:40:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22188,
-   "title": "Root 1 direct attack: Ocneanu trace dual, 3-wall strangulation & factorization descent",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "666fe4cce71bb71d9b0e621e855aeb5d322618dd",
-   "branch": "antigravity/w6-root1-ocneanu-trace-dual-factorization-attack",
-   "updatedAt": "2026-12-31T09:39:45Z",
-   "createdAt": "2026-12-31T09:39:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22187,
-   "title": "MassTheory: Root 3 direct attack \u2014 quadruple rigidity strangulation of substrate normalizations (3A+3B+3C+3D)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "839a098d7ab2d32bdb61f9a4548c402a199e591b",
-   "branch": "antigravity/w9-root3-triple-rigidity-substrate-normalizations-attack",
-   "updatedAt": "2026-12-31T09:39:18Z",
-   "createdAt": "2026-12-31T09:39:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22186,
-   "title": "Bridge A: field-by-field algebraic discharge & minimal-leaf factorization of BridgeAFactorizableAction",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "30cfcdf1798daf8c91ae39312a4f3b7a9f9b896c",
-   "branch": "antigravity/w7-bridge-a-factorizable-discharge",
-   "updatedAt": "2026-12-31T09:34:54Z",
-   "createdAt": "2026-12-31T09:34:54Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22185,
-   "title": "feat(foundations): Roots 2, 4, 5 QU/QOU pullback, exact duals, strangulation traps, and full literature audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0f385891f1b673a015a546da354de41369fa651e",
-   "branch": "antigravity/w11-roots245-lit-pullback-dual-strangulation",
-   "updatedAt": "2026-12-31T09:29:43Z",
-   "createdAt": "2026-12-31T09:29:42Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22183,
-   "title": "feat(folio,lean): close final 2 cited-only math blocks to 100% Lean coverage & formalize all 17 prose-only Vol 1-2 conjectures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c6158f1cc1f9372252ac3be0be42e9c0ed83199d",
-   "branch": "antigravity/w4-close-final-cited-and-vol12-conjectures",
-   "updatedAt": "2026-12-31T09:23:15Z",
-   "createdAt": "2026-12-31T09:23:14Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22182,
-   "title": "Wave-2 Cluster 2E: Discharge & Formal Leaf Factorization of All 7 Category 6 Structural, Collision & Deconfinement Hypotheses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "de6280e45e685d3154b21ea73b15617d422125e7",
-   "branch": "antigravity/w12-cluster2e-cat6-structural-discharge",
-   "updatedAt": "2026-12-31T09:19:37Z",
-   "createdAt": "2026-12-31T09:19:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22181,
-   "title": "Foundations: Five-Root strategic blueprint \u2014 lit review, QU/QOU pullback, dual statements, & strangulation inequalities",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0b59ae8b5a8c09ed45c9bf79166d404909870841",
-   "branch": "antigravity/w9-five-roots-lit-pullback-dual-strangulation",
-   "updatedAt": "2026-12-31T09:18:56Z",
-   "createdAt": "2026-12-31T09:18:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22180,
-   "title": "feat(standard_model): Wave-2 Cluster 2A Conjecture Discharge & Cross-Class Collapse across all 9 EW & Weak-Decay Lean Classes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b495d838013034d2c5ffad236f3cf4d33644bbd9",
-   "branch": "antigravity/w6-cluster2a-ew-weak-conjecture-discharge",
-   "updatedAt": "2026-12-31T09:15:20Z",
-   "createdAt": "2026-12-31T09:15:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22179,
-   "title": "feat(algebra): Vol 1 -> Vol 3 q-Koszul UV cutoff (a_0, a_2) and unified All-6 unwanted terms certificate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2130b1c082b50b1ab74a3dbeb97a37cd0cca36dc",
-   "branch": "antigravity/w11-koszul-uv-cutoff-all6-unwanted-terms",
-   "updatedAt": "2026-12-31T09:00:53Z",
-   "createdAt": "2026-12-31T09:00:52Z",
    "author": "litlfred",
    "thread": {}
   },
