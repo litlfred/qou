@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:31:16Z",
- "generatedBy": "preview-index.yml run 53055637004",
+ "generatedAt": "2026-12-31T23:34:40Z",
+ "generatedBy": "preview-index.yml run 53055850638",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22312,
+   "title": "N5: cite the two single-rule negatives in the lepton-ladder details block",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "99f24bb8ae3764b56a657a215ea67bdcb11d6c9e",
+   "branch": "claude/n5-details-cite-single-rule-negatives-2026-12-31",
+   "updatedAt": "2026-12-31T23:31:48Z",
+   "createdAt": "2026-12-31T23:31:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
   {
    "number": 22311,
    "title": "stabilize(witness): Wave-28 zero-drift float64-guard drain across 20 stamped witnesses (-43 -> 0 hits)",
@@ -219,18 +236,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22264,
-   "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "69144fba1ba8d47264297aadf9cec86120cf7705",
-   "branch": "claude/mass-identity-c-kz-loop-draft-2026-12-31",
-   "updatedAt": "2026-12-31T23:19:07Z",
-   "createdAt": "2026-12-31T22:17:11Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22304,
