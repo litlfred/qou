@@ -1,60 +1,69 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.866Z\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:29
+msgctxt "title"
+msgid "A bar-invariant combination of the Hoefsmit coupling"
+msgstr ""
+
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:60
+msgctxt "title"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "Base canonique de Lusztig, correspondance AJ et limite inverse"
+
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:4
 msgctxt "title"
 msgid "Stochastic Mechanics"
 msgstr "Mécanique stochastique"
 
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:40
 msgctxt "title"
-msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
-msgstr "Noyaux de Markov stochastiques, portée de l'onde pilote et règle de dérivation de la moyenne logarithmique"
+msgid "The Markov closure of $\\sigma_1^2$"
+msgstr ""
 
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Markov braid-closure axioms and polynomial bar-involution tables"
-msgstr "Axiomes de fermeture de tresse de Markov et tables polynomiales d'involution barre"
-
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
-msgstr "Décomposition barre de Leibniz de $c_5$ et marches de Bratteli de Temperley–Lieb"
-
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "The Markov closure map and $c_k$ extraction"
-msgstr "L'application de fermeture de Markov et l'extraction des $c_k$"
-
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
-msgstr "Le foncteur de limite classique, l'effondrement du gap quantique et la tour de déformation de Hochschild"
-
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Wigner obstruction reduction and twisted Hochschild tables"
-msgstr "Réduction de l'obstruction de Wigner et tables de Hochschild tordues"
-
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:50
 msgctxt "title"
 msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
 msgstr "L'infinitésimal de Reeb et la commutation des tresses sous Galois motivique"
 
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts:18
 msgctxt "title"
-msgid "Classical limit: implications"
-msgstr "Limite classique : conséquences"
+msgid "The stochastic reading"
+msgstr ""
 
-#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
-msgctxt "title"
-msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
-msgstr "Base canonique de Lusztig, correspondance AJ et limite inverse"
+#~ msgctxt "title"
+#~ msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+#~ msgstr "Noyaux de Markov stochastiques, portée de l'onde pilote et règle de dérivation de la moyenne logarithmique"
+
+#~ msgctxt "title"
+#~ msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+#~ msgstr "Axiomes de fermeture de tresse de Markov et tables polynomiales d'involution barre"
+
+#~ msgctxt "title"
+#~ msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+#~ msgstr "Décomposition barre de Leibniz de $c_5$ et marches de Bratteli de Temperley–Lieb"
+
+#~ msgctxt "title"
+#~ msgid "The Markov closure map and $c_k$ extraction"
+#~ msgstr "L'application de fermeture de Markov et l'extraction des $c_k$"
+
+#~ msgctxt "title"
+#~ msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+#~ msgstr "Le foncteur de limite classique, l'effondrement du gap quantique et la tour de déformation de Hochschild"
+
+#~ msgctxt "title"
+#~ msgid "Wigner obstruction reduction and twisted Hochschild tables"
+#~ msgstr "Réduction de l'obstruction de Wigner et tables de Hochschild tordues"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: implications"
+#~ msgstr "Limite classique : conséquences"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"
