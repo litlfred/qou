@@ -353,8 +353,50 @@
 
 <ul>
   <li><strong>Command line.</strong> From the repository root: <code class="language-plaintext highlighter-rouge">python3 -u scripts/generate-accuracy-scorecard.py</code>.</li>
-  <li><strong>GitHub Actions.</strong> No workflow in this checkout runs its command.</li>
+  <li><strong>GitHub Actions.</strong> 6 workflow line(s) run its command:</li>
 </ul>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>workflow</th>
+      <th>line</th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/litlfred/qou/blob/HEAD/.github/workflows/accuracy-scorecard-sync.yml#L85"><code class="language-plaintext highlighter-rouge">.github/workflows/accuracy-scorecard-sync.yml</code></a></td>
+      <td>85</td>
+      <td><code class="language-plaintext highlighter-rouge">python3 scripts/generate-accuracy-scorecard.py --write</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/litlfred/qou/blob/HEAD/.github/workflows/accuracy-scorecard-sync.yml#L86"><code class="language-plaintext highlighter-rouge">.github/workflows/accuracy-scorecard-sync.yml</code></a></td>
+      <td>86</td>
+      <td><code class="language-plaintext highlighter-rouge">python3 scripts/generate-accuracy-scorecard.py --check --qa-report</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/litlfred/qou/blob/HEAD/.github/workflows/accuracy-scorecard-sync.yml#L87"><code class="language-plaintext highlighter-rouge">.github/workflows/accuracy-scorecard-sync.yml</code></a></td>
+      <td>87</td>
+      <td><code class="language-plaintext highlighter-rouge">python3 scripts/generate-accuracy-scorecard.py --self-test</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/litlfred/qou/blob/HEAD/.github/workflows/accuracy-scorecard-sync.yml#L114"><code class="language-plaintext highlighter-rouge">.github/workflows/accuracy-scorecard-sync.yml</code></a></td>
+      <td>114</td>
+      <td><code class="language-plaintext highlighter-rouge">python3 scripts/generate-accuracy-scorecard.py --write</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/litlfred/qou/blob/HEAD/.github/workflows/accuracy-scorecard-sync.yml#L115"><code class="language-plaintext highlighter-rouge">.github/workflows/accuracy-scorecard-sync.yml</code></a></td>
+      <td>115</td>
+      <td><code class="language-plaintext highlighter-rouge">python3 scripts/generate-accuracy-scorecard.py --check --qa-report</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/litlfred/qou/blob/HEAD/.github/workflows/paper-pdf.yml#L137"><code class="language-plaintext highlighter-rouge">.github/workflows/paper-pdf.yml</code></a></td>
+      <td>137</td>
+      <td><code class="language-plaintext highlighter-rouge">python3 scripts/generate-accuracy-scorecard.py --write</code></td>
+    </tr>
+  </tbody>
+</table></div>
 
 <p>As an API: <a href="../api/#produce-scripts-generate-accuracy-scorecard">its operation</a> in the <a href="../openapi.json">OpenAPI document</a> and the <a href="../mcp-tools.json">MCP tool list</a> of its layer.</p>
 
