@@ -15,5 +15,6 @@ export default proposition({
   ],
   lean: {
     ref: "qou:QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact",
+    validation: "leanok",
   },
 });

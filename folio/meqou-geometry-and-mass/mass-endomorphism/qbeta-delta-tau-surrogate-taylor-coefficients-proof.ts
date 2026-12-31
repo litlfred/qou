@@ -5,7 +5,7 @@ export default proof({
   title: "Proof of the Taylor coefficients of the surrogate $\\Delta\\mathrm{tr}_M$",
   uses: [
     "prop:qbeta-delta-tau-surrogate-taylor-coefficients",
-    "conj:qbeta-per-block-chi-closed-forms",
+    "prop:qbeta-per-block-chi-closed-forms",
   ],
   authorNotes: [
     {
