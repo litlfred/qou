@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T12:07:06Z",
- "generatedBy": "preview-index.yml run 52961008142",
+ "generatedAt": "2026-12-31T12:19:06Z",
+ "generatedBy": "preview-index.yml run 52963139562",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,160 +110,6 @@
  },
  "prs": [
   {
-   "number": 22176,
-   "title": "feat(nuclear): discharge WeakAmplitudeIsWeightTrace on H3(q) V^3, C3 NucleonSplitScale for Pathway A1, & +35.37 eV zero-fit residual audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "55275d0774a2cb81858f5e381381ff6b70080b10",
-   "branch": "antigravity/w4-neutron-split-c3-weak-trace-closure",
-   "updatedAt": "2026-12-31T12:04:28Z",
-   "createdAt": "2026-12-31T08:53:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22201,
-   "title": "Refactor F & N tables: shrink Vol 1 intro to 1,671 words and move clean archive to Vol 5 Annex C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b55419d0ad9763f11bef40a101e10b78201cc623",
-   "branch": "antigravity/w6-fn-table-vol1-shrink-vol5-annex",
-   "updatedAt": "2026-12-31T12:04:00Z",
-   "createdAt": "2026-12-31T10:43:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22206,
-   "title": "Deep 2-hop audit: Option B rigor, KG linking, L4 fixes, & Milnor polish for QOU & Vol 1 strand dependencies",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f403827f88f60f8f6bf10547a42ecd82cee01a0b",
-   "branch": "antigravity/w9-qou-2hop-deep-audit",
-   "updatedAt": "2026-12-31T11:59:13Z",
-   "createdAt": "2026-12-31T11:03:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22197,
-   "title": "Editorial cleanup: Vol 4 (meqou-empirics) & Vol 5 (meqou-annexes) reader-prose audit/workflow scrub",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eec3863f7b19695c05e22b65310c10e36e17d460",
-   "branch": "antigravity/w9-vol45-editorial-audit-wording-cleanup",
-   "updatedAt": "2026-12-31T11:58:30Z",
-   "createdAt": "2026-12-31T10:28:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22205,
-   "title": "docs(foundations): deep 2-hop audit, glossary linking, Option B alignment, and Milnor one-voice polish of QU axioms",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "97edc281d54cef562db7c0795dca45267d49990b",
-   "branch": "antigravity/w11-qu-2hop-deep-audit",
-   "updatedAt": "2026-12-31T11:57:43Z",
-   "createdAt": "2026-12-31T11:02:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22192,
-   "title": "Five-Root Attack \u2014 Root 5 (Attacks 5A + 5B): Kramers\u2013Kronig Dispersion (K = K_lit), TRK/Bethe-Log Strangulation, & Faddeev Quantum Dilogarithm (\u0127_q vs ln q)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ab958c196931c1daa8ded6f2ea411bdbbb95f623",
-   "branch": "antigravity/w12-root5-kk-dispersion-and-faddeev-dilog-attack",
-   "updatedAt": "2026-12-31T11:57:28Z",
-   "createdAt": "2026-12-31T09:51:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22194,
-   "title": "Vol 3 editorial cleanup: remove audit and meta-drafting wording from reader prose",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5534faf0f190214febb6854ff38c74ebac3d111d",
-   "branch": "antigravity/w6-vol3-editorial-audit-wording-cleanup",
-   "updatedAt": "2026-12-31T11:56:36Z",
-   "createdAt": "2026-12-31T10:19:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22208,
-   "title": "chore(scorecard): post-Train-8 epistemic rewiring, zero Unclassified, Derived CH4/CO2, & filled sigma_pred",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "719d467b4434f69383b52f89bf78f22f1c7beda9",
-   "branch": "antigravity/w13-scorecard-epistemic-rewire-post-train8",
-   "updatedAt": "2026-12-31T11:55:48Z",
-   "createdAt": "2026-12-31T11:55:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22185,
-   "title": "feat(foundations): Roots 2, 4, 5 QU/QOU pullback, exact duals, strangulation traps, and full literature audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fb649b4c6a02cc5deef9557155e46bbb39de3678",
-   "branch": "antigravity/w11-roots245-lit-pullback-dual-strangulation",
-   "updatedAt": "2026-12-31T11:51:49Z",
-   "createdAt": "2026-12-31T09:29:42Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22203,
-   "title": "Paper: Vol 0 def:hecke-strand, Option B def:quantum-observable-universe decoupling, and clean def:standard-model restatement",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "33a0670b9703d0a42bd852a3f88d187eb82a4fba",
-   "branch": "antigravity/w10-clean-sm-axioms-hecke-strand",
-   "updatedAt": "2026-12-31T11:50:04Z",
-   "createdAt": "2026-12-31T10:59:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22184,
-   "title": "Clean Vol 1 -> Vol 3 Completeness Exposition: Early Generic-QOU Exhaustion & Corollarial SM Application",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "09e339454c9701fe97a3bb677d992e96f8334c70",
-   "branch": "antigravity/w5-clean-vol1-vol3-completeness-exposition",
-   "updatedAt": "2026-12-31T11:48:11Z",
-   "createdAt": "2026-12-31T09:27:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22180,
    "title": "feat(standard_model): Wave-2 Cluster 2A Conjecture Discharge & Cross-Class Collapse across all 9 EW & Weak-Decay Lean Classes",
    "stage": "merge",
@@ -274,20 +120,6 @@
    "branch": "antigravity/w6-cluster2a-ew-weak-conjecture-discharge",
    "updatedAt": "2026-12-31T11:38:25Z",
    "createdAt": "2026-12-31T09:15:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22195,
-   "title": "Editorial Cleanup (Vol 1 & Vol 2): Remove Audit & Workflow Wording from Reader Prose",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9ad5b0f8f69e8dc6e19deeec5d30706f6f2fcc53",
-   "branch": "antigravity/w5-vol12-editorial-audit-wording-cleanup",
-   "updatedAt": "2026-12-31T10:19:42Z",
-   "createdAt": "2026-12-31T10:19:41Z",
    "author": "litlfred",
    "thread": {}
   },
