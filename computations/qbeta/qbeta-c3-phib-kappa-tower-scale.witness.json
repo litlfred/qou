@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:46:13.011948+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-30T22:17:32.148838+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "kappa_tower_tightens_scale_stays_anchor_blind",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "qbeta-c3-phib-kappa-tower-scale",
   "scriptFile": "qbeta_c3_phib_kappa_tower_scale_probe.py",
-  "scriptHash": "799d6202818f",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "adec1d7056d8",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -77,5 +78,11 @@
       "anchor_blind": true,
       "note": "tightens smooth scale; exact S = 1/u^3 ladder representation (#3636), not Im V_b"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
+  "q0AnchorReason": "deliberate cross-anchor comparison evaluating Im V_b kappa_1..kappa_4 tower at both proton and muon pins"
 }
