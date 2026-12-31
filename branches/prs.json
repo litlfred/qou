@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:59:33Z",
- "generatedBy": "preview-index.yml run 52882622065",
+ "generatedAt": "2026-12-31T02:02:34Z",
+ "generatedBy": "preview-index.yml run 52882956330",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,20 +120,6 @@
    "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
    "updatedAt": "2026-12-31T01:57:14Z",
    "createdAt": "2026-12-30T19:23:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21985,
-   "title": "CMB spectral distortions (mu & y), 217.5 GHz tSZ null crossing, and SU(7)_dark / Silk-damping audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9ee68520e4e4bb9363f121e74aabfacc8cd670b9",
-   "branch": "antigravity/w12-cmb-spectral-distortions-tsz-null-2026-12-30",
-   "updatedAt": "2026-12-31T01:45:34Z",
-   "createdAt": "2026-12-30T19:49:39Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1947,62 +1933,6 @@
    "branch": "antigravity/w6-qcd-asymptotic-freedom-tev-2026-12-30",
    "updatedAt": "2026-12-30T19:58:49Z",
    "createdAt": "2026-12-30T19:58:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21996,
-   "title": "gravity: UHECR GZK cutoff, exact quartic LIV destruction, and 4D A_4^* continuum protection",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ea1833fb711fcd4f450a481e3de893ec4a017d6e",
-   "branch": "antigravity/w11-gzk-cutoff-uhecr-a4star-liv-2026-12-30",
-   "updatedAt": "2026-12-30T19:58:38Z",
-   "createdAt": "2026-12-30T19:58:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21995,
-   "title": "feat(standard_model): BCS Superconductivity Universal Ratios, Ideal 3D BEC Critical Threshold & U(1) Fluxoid/London Coherence Bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f4eabba53807eff3153d02f7440bcede3ed7c0c9",
-   "branch": "antigravity/w4-m20-bcs-bec-coherence-2026-12-30",
-   "updatedAt": "2026-12-30T19:57:45Z",
-   "createdAt": "2026-12-30T19:57:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21993,
-   "title": "JWST LRD broad-line peak-shape cuspiness (beta), GR-subtracted causal red-lag, & M_BH scaling test",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "493cc149bf73463cdb5debf4c77ae00ccaf9a26a",
-   "branch": "antigravity/w13-jwst-lrd-peak-shape-mbh-scaling-2026-12-30",
-   "updatedAt": "2026-12-30T19:55:21Z",
-   "createdAt": "2026-12-30T19:55:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21992,
-   "title": "docs(folio): Wave-8 strictly disjoint Vol 1/4 integration (#21966, #21967, #21968, #21969, #21971, #21972, #21976, #21978)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7a5a406d47ee0f500552f37fd5584724bf09de58",
-   "branch": "antigravity/w7-vol14-wave8-uncond-cl-bbn-gmr-dis-k3-dd-casimir-2026-12-30",
-   "updatedAt": "2026-12-30T19:54:23Z",
-   "createdAt": "2026-12-30T19:54:22Z",
    "author": "litlfred",
    "thread": {}
   },
