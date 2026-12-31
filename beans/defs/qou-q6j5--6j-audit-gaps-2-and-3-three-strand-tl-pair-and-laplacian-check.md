@@ -2,14 +2,14 @@
 # qou-q6j5
 $schema: bean/1.0.0
 title: '6j audit gaps 2 and 3: three-strand Temperley-Lieb pair from the Jimbo operators; exact Laplacian check of the q-Racah recursion'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - mathlibext
     - six-j
 created_at: 2026-12-31T21:30:00Z
-updated_at: 2026-12-31T23:00:00Z
+updated_at: 2026-12-31T22:50:00Z
 parent: qou-q6ji
 ---
 
@@ -36,3 +36,7 @@ Gaps 2 and 3 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection
   - Left: the bridge T1End = toLin' (T1 q) etc. (only if it lowers the file's matrix count); not started. After 22246 lands, rebase 22269 onto main.
 
 - 2026-12-31 23:00Z: stage 1 PR 22246 MERGED (eb56cd562dd). Stage 2 PR 22269 rebased onto main and READY at c8670e8c2dfdf0bfab87424674ae63e78d1e2496 (label ready-to-merge; KG PASS; strangler clean, 16 ratchets; sources identical to the compiled head). When it merges, gap 2 is closed in the End form; the only thing left on this bean is the optional bridge to the coordinate T1 q, T2 q (only if it lowers the matrix count). Close the bean then, or keep it for the bridge.
+
+## Closed
+
+2026-12-31: PR 22269 merged (true 2026-12-31T22:47:49Z b50e723877f). Gap 2 is closed in the Module.End form (QOU.Nuclear.ThreeStrand.isTLPair, .braid, in QOU/Nuclear/SpectralDualityTransferThree.lean); gap 3 is closed with a negative result (PR 22243). Merged for this bean: 22239, 22243, 22246, 22269. Not done, by choice: the equality of T1End, T2End with the coordinate operators T1 q, T2 q; by my estimate it would not lower the file matrix count, so it was not attempted. Open a new bean if it is wanted.
