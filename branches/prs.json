@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:32:23Z",
- "generatedBy": "preview-index.yml run 52879161518",
+ "generatedAt": "2026-12-31T01:35:17Z",
+ "generatedBy": "preview-index.yml run 52879510630",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -2255,48 +2255,6 @@
    "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
    "updatedAt": "2026-12-30T19:32:12Z",
    "createdAt": "2026-12-30T19:32:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21959,
-   "title": "gravity: Hawking cubic-lifetime PBH survival window, SU(7)_dark boost, and GRAVITY 2020 S2 precession",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "67d3095945111949651815867f39687ae25bbb86",
-   "branch": "antigravity/w11-hawking-pbh-s2-precession-2026-12-30",
-   "updatedAt": "2026-12-30T19:29:41Z",
-   "createdAt": "2026-12-30T19:29:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21951,
-   "title": "feat(standard_model,lean): DESI 2024 DR1 BAO (7 bins), Alcock-Paczynski F_AP, closed-form Pfaff 2F1 growth f*sigma_8 & S_8 tension audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9bcae0b9aad91a74a24cc033d958b8cf03a5fc49",
-   "branch": "antigravity/w12-desi-bao-ap-s8-growth-2026-12-30",
-   "updatedAt": "2026-12-30T19:22:15Z",
-   "createdAt": "2026-12-30T19:22:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21949,
-   "title": "gravity: Kerr frame-dragging (GP-B/LAGEOS/LARES), exact ISCO radiative efficiency, and Penrose extraction ceiling",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ea1660c4932e14583f49bd6daba7e81e9db445e6",
-   "branch": "antigravity/w11-kerr-frame-dragging-isco-penrose-2026-12-30",
-   "updatedAt": "2026-12-30T19:19:06Z",
-   "createdAt": "2026-12-30T19:19:05Z",
    "author": "litlfred",
    "thread": {}
   },
