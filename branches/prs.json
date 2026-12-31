@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:28:34Z",
- "generatedBy": "preview-index.yml run 52870248635",
+ "generatedAt": "2026-12-31T00:31:26Z",
+ "generatedBy": "preview-index.yml run 52870782767",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1294,23 +1294,6 @@
    "createdAt": "2026-12-30T23:09:44Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22070,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 17)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "103bec0047b6e3e81a27a41927515aaa023ce668",
-   "branch": "claude/vstf-batch17-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T23:09:34Z",
-   "createdAt": "2026-12-30T23:09:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 22068,
