@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:41:12Z",
- "generatedBy": "preview-index.yml run 53056650808",
+ "generatedAt": "2026-12-31T23:45:20Z",
+ "generatedBy": "preview-index.yml run 53057229918",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,14 +110,145 @@
  },
  "prs": [
   {
-   "number": 22288,
-   "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
+   "number": 22314,
+   "title": "Atomic-mass errors: the witnessed 0.49 % mean / 0.62 % max over Z = 1..10 (owner card 2026-12-31)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bfc4fff0c35b202f997b17df4cf0fe897929377f",
+   "branch": "claude/rho-k-mass-errors-witnessed-2026-12-31",
+   "updatedAt": "2026-12-31T23:43:27Z",
+   "createdAt": "2026-12-31T23:34:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22325,
+   "title": "K\u2080 lift and 'rest mass' sentences \u2192 binding cost (five pages, draft for review)",
    "stage": "draft",
    "labels": [],
-   "head": "0a001462e6e03e3fe5ea30743dad580e1f25387a",
+   "head": "1e1c95756f16839637c4744e5918ffe372c5671c",
+   "branch": "claude/k0-lift-and-rest-mass-binding-cost-2026-12-31",
+   "updatedAt": "2026-12-31T23:43:26Z",
+   "createdAt": "2026-12-31T23:43:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22324,
+   "title": "N26: the Borromean word is not the cheapest zero-linking body in the colour-fidelity chart (preregistered probe)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6692a1de40cc84f865fda264d62cf0b82f832596",
+   "branch": "claude/n26-borromean-vs-longer-word-colour-comparison-2026-12-31",
+   "updatedAt": "2026-12-31T23:43:19Z",
+   "createdAt": "2026-12-31T23:43:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22323,
+   "title": "vol0(braids-and-knots): pull up 13 Annex C Hecke, flag, Schur\u2013Weyl & exclusion-channel blocks (qou-axp1 A2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e95eb2c4af868d1cdde02beaeb0c1e67007485b2",
+   "branch": "claude/axp1-tranche-a2-hecke-flags-vol0-2026-12-31",
+   "updatedAt": "2026-12-31T23:43:06Z",
+   "createdAt": "2026-12-31T23:43:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22322,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A4): promote 10 Annex C exterior-algebra, Levi-grading, and split-bundle invariance theorems into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "62eccf57aaf9aeb99aefaa4af714401cef11bd38",
+   "branch": "claude/axp1-tranche-a4-exterior-anomaly-vol0-2026-12-31",
+   "updatedAt": "2026-12-31T23:42:43Z",
+   "createdAt": "2026-12-31T23:42:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22320,
+   "title": "stabilize(witness): Wave-29 zero-drift float64-guard drain across 20 stamped witnesses (-31 -> 0 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e79d01e12c3ae5cd2daeabeb67a94e199913c3ab",
+   "branch": "claude/stabilize-witness-q0-wave29-2026-12-31",
+   "updatedAt": "2026-12-31T23:42:03Z",
+   "createdAt": "2026-12-31T23:42:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22321,
+   "title": "Accuracy page: unified neutron lifetime follows Pathway A1 to Selected; trace of the rows built on A1",
+   "stage": "draft",
+   "labels": [],
+   "head": "85038a05b85a927e2f503d79b428e81c2906e28f",
+   "branch": "claude/pathway-a1-dependent-rows-2026-12-31",
+   "updatedAt": "2026-12-31T23:42:01Z",
+   "createdAt": "2026-12-31T23:42:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22319,
+   "title": "docs(vol0+vol1): VSTF Phase-2 remediation Batch R10 (15 remaining Vol 0 + Vol I non-PROVABLE blocks + 17 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d2bf64d013e83cc4c2c31a41334b0dbd4103bc34",
+   "branch": "claude/vstf-phase2-remediate-batch-r10-2026-12-31",
+   "updatedAt": "2026-12-31T23:41:34Z",
+   "createdAt": "2026-12-31T23:41:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22288,
+   "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
+   "stage": "ready",
+   "labels": [],
+   "head": "b7a590c4645bdd11ea032cbc182d345a49e2a3d8",
    "branch": "claude/knot-volume-all-colours-2026-12-31",
-   "updatedAt": "2026-12-31T23:40:09Z",
+   "updatedAt": "2026-12-31T23:41:33Z",
    "createdAt": "2026-12-31T22:53:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22318,
+   "title": "Reference clean-up: retire duplicate record garoufalidis2013; np scattering lengths cited to their sources",
+   "stage": "draft",
+   "labels": [],
+   "head": "7a62f547014529139d6a2806c2ef31a2fdf7a704",
+   "branch": "claude/reference-cleanup-garoufalidis-np-scattering-2026-12-31",
+   "updatedAt": "2026-12-31T23:41:27Z",
+   "createdAt": "2026-12-31T23:41:27Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -137,30 +268,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 22316,
-   "title": "bw-mass-decomposition-dictionary: powers of A may be compared; fitted coefficients still may not (qou-pnhy)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e87faa9e05e95b4a5cca2dc2a57743ea3134d5f9",
-   "branch": "claude/bw-dictionary-scaling-exponents-2026-12-31",
-   "updatedAt": "2026-12-31T23:35:24Z",
-   "createdAt": "2026-12-31T23:35:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22314,
-   "title": "Atomic-mass errors: the witnessed 0.49 % mean / 0.62 % max over Z = 1..10 (owner card 2026-12-31)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bfc4fff0c35b202f997b17df4cf0fe897929377f",
-   "branch": "claude/rho-k-mass-errors-witnessed-2026-12-31",
-   "updatedAt": "2026-12-31T23:34:24Z",
-   "createdAt": "2026-12-31T23:34:24Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22311,
