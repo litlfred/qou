@@ -1021,6 +1021,22 @@
         "severity": "minor",
         "evidence": "Block-final sentence is a summary closer: 'The archimedean topological formula emerges cleanly as the q -> q_0 specialisation of this pre-realisation identity.'",
         "notes": "STRUCTURAL, same sentence as the superlative flag. Proposed: delete or replace with the cross-reference to prop:topological-mass-formula that the proof already carries."
+      },
+      {
+        "field_hash": {
+          "md": "36e97db9c143",
+          "ts": "b0db1d3d5ac7",
+          "lean": "9e0985841e27",
+          "lean_statement": "5d32f721e3d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: redundant closing summary ('emerges cleanly as the q -> q_0 specialisation...') replaced by concrete cross-references to def:vacuum-volume-scale and prop:vacuum-volume-scale-not-mass."
       }
     ],
     "trap-performed-warmth": [
@@ -1057,6 +1073,22 @@
         "severity": "minor",
         "evidence": "De-hedged closing pair: 'The algebraic identity bypasses complex-analytic limits, asymptotic scaling, and hyperbolic volume conjectures. The archimedean topological formula emerges cleanly as the q -> q_0 specialisation of this pre-realisation identity.' Also 'occur strictly within Q(q)'.",
         "notes": "STRUCTURAL. Proposed: state what the identity does rather than what it avoids, and drop 'cleanly'. NOTE the 'bypasses ... hyperbolic volume conjectures' claim is contradicted by the block's own proof sibling, whose final step is 'identification with Vol(K)/hbar_{q_0}^2 via the volume conjecture'."
+      },
+      {
+        "field_hash": {
+          "md": "36e97db9c143",
+          "ts": "b0db1d3d5ac7",
+          "lean": "9e0985841e27",
+          "lean_statement": "5d32f721e3d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'occur strictly within Q(q)', 'bypasses ... hyperbolic volume conjectures', and 'emerges cleanly' removed; volume-conjecture dependency stated explicitly at line 16."
       }
     ],
     "trap-nonspeakable": [

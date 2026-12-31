@@ -124,7 +124,7 @@ def main() -> int:
         s = S(n, q1)
         ok = abs(s - I_TELEPHONE[n]) < mp.mpf('1e-8')
         s_ok = s_ok and ok
-        print(f"     n={n}:  S(n)={float(s):.4f}   I(n)={I_TELEPHONE[n]}   {'✓' if ok else '✗'}")
+        print(f"     n={n}:  S(n)={mp.nstr(s, 6)}   I(n)={I_TELEPHONE[n]}   {'✓' if ok else '✗'}")
 
     # 2. EXACT q=1 variable-coefficient kernel from the telephone recurrence
     print("\n2. EXACT q=1 kernel  a_D(n) = ((n−1)/n)a_D(n−1) + ((n−1)(n−2)/n)a_D(n−2):")
@@ -134,7 +134,7 @@ def main() -> int:
         rhs = (mp.mpf(n - 1) / n) * aD(n - 1, q1) + (mp.mpf((n - 1) * (n - 2)) / n) * aD(n - 2, q1)
         ok = abs(lhs - rhs) < mp.mpf('1e-12')
         kernel_ok = kernel_ok and ok
-        print(f"     n={n}:  a_D={float(lhs):.5f}   recurrence={float(rhs):.5f}   "
+        print(f"     n={n}:  a_D={mp.nstr(lhs, 7)}   recurrence={mp.nstr(rhs, 7)}   "
               f"{'MATCH' if ok else 'MISS'}")
     print("     (variable coefficients ⇒ super-exponential; the fixed-τ depth-2 is the n≤4 shadow.)")
 
@@ -147,7 +147,7 @@ def main() -> int:
         Dn = S(n, q0) - (S(n - 1, q0) + qint(n - 1, q0) * S(n - 2, q0))
         if n == 3:
             c3_exact = abs(cn - qn1) < mp.mpf('1e-30')
-        print(f"     n={n}:  c_n={float(cn):.5f}   [n−1]_q={float(qn1):.5f}   D(n)={float(Dn):+.3e}")
+        print(f"     n={n}:  c_n={mp.nstr(cn, 7)}   [n−1]_q={mp.nstr(qn1, 7)}   D(n)={mp.nstr(Dn, 4)}")
     print("     c_2=[1]_q, c_3=[2]_q EXACT (D=0); Habiro tail D(n) grows from n≥4 (q→1 ⇒ D→0).")
 
     ok = s_ok and kernel_ok and c3_exact
@@ -183,7 +183,10 @@ def main() -> int:
                     "(Lean-proved from the telephone recurrence); c_3=[2]_q exact (D=0). So τ is an "
                     "exact q-rational of derived anchors (not a fit); the fixed-τ depth-2 is the "
                     "n≤4 shadow of this derived super-exp kernel."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates q-telephone Habiro tail D(n) at canonical proton pin q_parameter.Q_50_DIGIT_STR",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")
