@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T02:45:00Z
-updated_at: 2026-12-31T15:46:50Z
+updated_at: 2026-12-31T17:19:27Z
 parent: qou-5vkl
 ---
 
@@ -50,3 +50,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 - Item 1 (Pauling 1931 vs thermochemistry source): OPEN, `meqou-foundations/introduction/accuracy-dashboard.md:34`; companion `organic-gb-confinement-toolbox-comparison.md` has no thermochemistry key. The dashboard block is produced by `scripts/generate-accuracy-scorecard.py`, so the fix may belong in the generator.
 - Item 2 (Kohn–Rossi n = 1 vacuity): OPEN, `meqou-foundations/quantum-observable-universes/levi-generalisation.md:2`.
 - Item 3 (`takata2004.json`): fixed (`85452f008b`).
+
+## PR opened 2026-12-31T17:19:27Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Draft PR #22240 (@ `48cadaaf9c76`) covers item 2 (Kohn–Rossi range empty at n = 1). Item 1 (Pauling 1931 on the accuracy dashboard and the organic comparison block) stays OPEN: it needs a choice of thermochemistry source and a change to `scripts/generate-accuracy-scorecard.py`; the owner's answer kept it out of this PR. This bean stays in-progress for item 1 only.

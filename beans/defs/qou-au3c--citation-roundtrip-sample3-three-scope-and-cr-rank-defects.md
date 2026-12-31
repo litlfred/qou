@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T02:02:00Z
-updated_at: 2026-12-31T15:46:50Z
+updated_at: 2026-12-31T17:19:27Z
 parent: qou-5vkl
 ---
 
@@ -54,3 +54,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 - Item 3 (BQP Jones plat-closure scope): OPEN, `speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.md:4`.
 - `hikami2001.json`: fixed. `tong-sm-lectures.json`: OPEN (no `issued`, note does not say undated).
 - Companions (TFS cite, swampland proton pin): fixed.
+
+## PR opened 2026-12-31T17:19:27Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Draft PR #22240 (`claude/citation-scope-au3c-au4c-2026-12-31` @ `48cadaaf9c76`): item 1 (rank 2; U(2) to SU(2) from the volume form), item 3 (plat closure, k ≥ 5, k ≠ 6) and the `tong-sm-lectures.json` note. Owner tap relayed by the swarm manager: "A Open with all three (Recommended)". KG-UPDATE PASS. With that PR every item of this bean is addressed; close on merge.
