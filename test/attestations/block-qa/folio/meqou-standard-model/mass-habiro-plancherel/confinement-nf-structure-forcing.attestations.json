@@ -845,6 +845,23 @@
         "severity": "minor",
         "evidence": "Seven intensifiers in the four-sentence closing paragraph: 'consistently returned an exact zero duality gap', 'rigidly falls into the active set every time', 'bounded structurally', 'in all instances', 'conform strictly'. This is the de-hedged rewrite pattern, and it inflates a six-row bench into a universal.",
         "notes": "proposed (structural, 4 sentences -- not applied): 'Across the six-compound bench (n = 3, 4) the duality gap was 0 in every case, the maximizer lay in the active set 6/6, and the observed deviation stayed within the compound-length scale.' -- i.e. report the bench as a bench."
+      },
+      {
+        "field_hash": {
+          "md": "7c7dfcef989c",
+          "ts": "717facd79140",
+          "lean": "845c0016465d",
+          "lean_statement": "2d55da7d7bee"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: confinement-nf-structure-forcing.md:3,13 still retains 'resides strictly inside', 'in all instances', and 'conform strictly to the continuous strong-duality theorem predictions.'"
       }
     ],
     "trap-nonspeakable": [
@@ -864,6 +881,23 @@
         "severity": "minor",
         "evidence": "'The deviation bounded structurally to small expected length scales in all instances.' has no finite verb, and 'The test outputs conform strictly to the continuous strong-duality theorem predictions.' invokes a 'continuous strong-duality theorem' that does not exist (LP/SDP strong duality is not 'continuous').",
         "notes": "proposed: fold both into the single sentence proposed above."
+      },
+      {
+        "field_hash": {
+          "md": "7c7dfcef989c",
+          "ts": "717facd79140",
+          "lean": "845c0016465d",
+          "lean_statement": "2d55da7d7bee"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: confinement-nf-structure-forcing.md:13 still retains the verbless sentence 'The deviation bounded structurally to small expected length scales in all instances.' and invokes a nonexistent 'continuous strong-duality theorem'."
       }
     ]
   }

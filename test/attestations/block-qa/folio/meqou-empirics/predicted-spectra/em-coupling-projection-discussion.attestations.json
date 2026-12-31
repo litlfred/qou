@@ -374,6 +374,21 @@
         "severity": "minor",
         "evidence": "'At the fundamental level, no contour integrals, no factors of $2\\pi i$, and no renormalisation-group running are required.' - a reflex three-item denial list immediately after the sentence it restates ('These results turn $\\alpha_{EM}$ into a topological invariant of the Bring fibration'). Items 1 and 2 are not independent: factors of $2\\pi i$ are what contour integrals produce, so the third item is padded to reach three. Only 'no renormalisation-group running' carries content the preceding sentence does not.",
         "notes": "Structural (physics claim at stake), not edited. Proposed fix: 'These results turn $\\alpha_{EM}$ into a topological invariant of the Bring fibration, fixed at $q_0$ without renormalisation-group running.' - folds the one load-bearing denial into the positive claim and drops the two redundant ones. The substantive numbered list of three structural results earlier in the block is a genuine enumeration and passes."
+      },
+      {
+        "field_hash": {
+          "md": "f78ad25e5135",
+          "ts": "e2d503801923"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-projection-discussion.md:8 still retains the padded denial triple 'no contour integrals, no factors of 2 pi i, and no renormalisation-group running are required.'"
       }
     ],
     "trap-closing-aphorism": [
@@ -478,6 +493,21 @@
         "severity": "minor",
         "evidence": "Two noun-pile sentences that stall aloud: 'The Bring-supported quantum observable universe has a forced force-carrier sector with categorical complexity $[9]_q\\cdot[10]_q\\in R$.' (four stacked pre-modifiers before the head noun, then a second modifier chain) and 'This puts the correction structurally outside the pre-archimedean substrate ring $R=\\mathbb{Z}[q^{\\pm1/2},(q-q^{-1})^{-1}]$.'",
         "notes": "Structural (math-adjacent), not edited. Proposed fix for the first: 'On a Bring-supported quantum observable universe the force-carrier sector is therefore forced, and its categorical complexity is $[9]_q\\cdot[10]_q\\in R$.' The second is acceptable once the first is split."
+      },
+      {
+        "field_hash": {
+          "md": "f78ad25e5135",
+          "ts": "e2d503801923"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-projection-discussion.md:6,58 still retains the stacked-modifier sentences 'The Bring-supported quantum observable universe has a forced force-carrier sector...' and 'structurally outside the pre-archimedean aether ring...'."
       }
     ]
   }

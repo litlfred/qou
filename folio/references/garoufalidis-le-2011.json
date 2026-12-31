@@ -32,6 +32,8 @@
   },
   "volume": "15",
   "page": "2135-2180",
-  "URL": "https://arxiv.org/abs/math/0508100",
-  "note": "arXiv:math/0508100. Appendix proves the volume conjecture for the BORROMEAN RINGS using Habiro's cyclotomic expansion (habiro2000) — the strongest published Borromean asymptotic result; no AJ/recurrence-ideal statement for the Borromean exists in the literature as of 2026-07 (ds4b check, PR #3434). Metadata verified via search snippets, PDF body not read in-sandbox."
+  "URL": "https://doi.org/10.2140/gt.2011.15.2135",
+  "note": "arXiv:math/0508100. Appendix proves the volume conjecture for the BORROMEAN RINGS using Habiro's cyclotomic expansion (habiro2000) — the strongest published Borromean asymptotic result; no AJ/recurrence-ideal statement for the Borromean exists in the literature as of 2026-07 (ds4b check, PR #3434). Metadata verified via search snippets, PDF body not read in-sandbox.",
+  "issue": "4",
+  "DOI": "10.2140/gt.2011.15.2135"
 }

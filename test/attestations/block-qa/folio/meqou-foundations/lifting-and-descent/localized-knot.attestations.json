@@ -945,6 +945,23 @@
         "severity": "minor",
         "evidence": "Definition carries five unearned intensifiers / is-avoidance substitutions: 'A localized knot defines a pair' (should be 'is a pair'), 'formally designates', 'acts as a section', 'strictly carries the knot', 'natively inhabits', 'rigorously resolved by the blowup'.",
         "notes": "proposed: 'is a pair', 'designates', 'is a section', 'carries', 'inhabits', 'resolved' \u2014 de-hedging residue family"
+      },
+      {
+        "field_hash": {
+          "md": "71798f59b2fd",
+          "ts": "fafa5adc3707",
+          "lean": "9ac11dbb7fb9",
+          "lean_statement": "a7070e157bcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): rewritten cleanly ('A localized knot is a pair (p, K)...') eliminating all five de-hedging intensifiers and 'is'-substitutions."
       }
     ],
     "trap-nonspeakable": [

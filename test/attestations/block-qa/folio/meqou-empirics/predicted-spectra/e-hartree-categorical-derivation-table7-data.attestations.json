@@ -180,6 +180,21 @@
         "severity": "minor",
         "evidence": "The 'Hypothesised?' column used ALL-CAPS 'DOMINANT' and bolded 'ZERO!' with an exclamation mark -- reflex maximum-strength presentation inside a numeric data table. Checked what the superlative asserts before judging it style: -0.1363 IS the largest magnitude in the column and the (2,2) entry IS exactly zero, so the content is accurate; only the presentation was inflated.",
         "notes": "FIX APPLIED: 'no - DOMINANT' -> 'no - dominant'; 'yes - **ZERO!**' -> 'yes - zero'. Content preserved."
+      },
+      {
+        "field_hash": {
+          "md": "cafe6994cd0c",
+          "ts": "a10eaaf89be2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): all-caps 'DOMINANT' and '**ZERO!**' were replaced by lowercase 'no — dominant' and 'yes — zero'."
       }
     ],
     "trap-nonspeakable": [
