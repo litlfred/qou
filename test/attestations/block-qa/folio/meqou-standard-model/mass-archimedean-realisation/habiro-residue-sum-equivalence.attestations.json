@@ -753,6 +753,22 @@
         "severity": "minor",
         "evidence": "'All differences fall within the relative tolerance 10^{-9} — the two paths agree to machine epsilon. This is direct empirical evidence for the analytic identity stated above.' The sentence escalates from the stated 1e-9 tolerance to 'machine epsilon' and then to 'direct empirical evidence', and the table reports two of the three relative differences as a bare 0. AGENTS.md is explicit that agreement at the 1e-16 floor is the resolution of the arithmetic, not evidence about the mathematics — and the same block says the analytic identification 'remains open'.",
         "notes": "proposed (structural, not applied — it changes an epistemic claim): keep the table, replace the two sentences with 'Both paths agree to the 1e-9 cross-validation tolerance; the residual differences are at the resolution of the arithmetic and do not by themselves distinguish the two constructions.' Also state the relative differences as '< 1e-15' rather than 0."
+      },
+      {
+        "field_hash": {
+          "md": "c87536869561",
+          "ts": "a7c4dc3728ac",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: proved in Lean with 85-dps three-path Convention-D cross-check scoped explicitly ('not used as a premise'); 'agree to machine epsilon' and 'direct empirical evidence' removed."
       }
     ],
     "trap-nonspeakable": [

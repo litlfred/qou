@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:03:49.410109+00:00",
-  "commitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T23:52:11.431832+00:00",
+  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "assertions": [
     {
       "name": "taylor_C_n_matches_proved_exact_closed_form",
@@ -21,11 +21,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9517,
+  "durationMs": 5078,
   "computation": "keystone-wlambda-defect-dn-subleading",
   "scriptFile": "keystone_wlambda_defect_dn_subleading.py",
-  "scriptHash": "732b4b99fd8d",
-  "scriptCommitSha": "e80f10c18ddf6c0c45324a6c288e550ec37665ec",
+  "scriptHash": "1e30e59b382e",
+  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 60,
@@ -33,12 +33,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -181,5 +184,7 @@
     ],
     "held_out_validated": true
   },
-  "verdict": "D(n) IS a clean polynomial in n of degree 6 (constant Δ^6). The W_λ defect's h⁴ coefficient is therefore a SECOND exact, q₀-free falsifiable target: the geometric index's 4th heat-kernel coefficient must equal D(n). Combined with the leading cubic C(n), the keystone gate now carries two exact polynomial targets per n, not one. No fit — D(n) extracted by high-precision Taylor expansion (method-validated: the h² coeff reproduces the proved-exact C(n) to 0.0), degree proven by finite differences (Δ⁶ constant to ~1e-120), closed form by exact interpolation + held-out validation. The exact closed form is D(n) = (828·n^1 + -625·n^2 + 5070·n^3 + -6745·n^4 + 1572·n^5 + -100·n^6)/1036800, interpolated from n=2..8 and VALIDATED on held-out n=[9, 10]."
+  "verdict": "D(n) IS a clean polynomial in n of degree 6 (constant Δ^6). The W_λ defect's h⁴ coefficient is therefore a SECOND exact, q₀-free falsifiable target: the geometric index's 4th heat-kernel coefficient must equal D(n). Combined with the leading cubic C(n), the keystone gate now carries two exact polynomial targets per n, not one. No fit — D(n) extracted by high-precision Taylor expansion (method-validated: the h² coeff reproduces the proved-exact C(n) to 0.0), degree proven by finite differences (Δ⁶ constant to ~1e-120), closed form by exact interpolation + held-out validation. The exact closed form is D(n) = (828·n^1 + -625·n^2 + 5070·n^3 + -6745·n^4 + 1572·n^5 + -100·n^6)/1036800, interpolated from n=2..8 and VALIDATED on held-out n=[9, 10].",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "extracts h^4 Taylor coefficient D(n) of 1-Z(n) about h=0 (q=1 classical limit); never evaluates q0"
 }

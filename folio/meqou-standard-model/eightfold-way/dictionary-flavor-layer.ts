@@ -41,6 +41,15 @@ export default remark({
       date: "2026-11-23",
       body: "Framed meson clasp injectivity (`qou-8fw2`, `qou-3ttt`, `qou-qpj9`, `qou-8fl1`): `QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean` proves `Dmeson_K0_generationPair_swapped` (`D̄⁰ ↦ (4,2) ≠ (2,4) ↤ K⁰`), `claspMarkovTrace_separates_Dbar0_K0`, and `framedMesonClaspDatum_injective` across all five dictionary mesons (`pion`, `kaon`, `etaPhi`, `Dmeson`, `K0`).",
     },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-12 integration of PR #22023 (QOU.StandardModel.CharmMixingDirectCPAndGammaAngleBridge; " +
+        "witness charm-mixing-direct-cp-and-gamma-angle.witness.json): unitarity-triangle angle " +
+        "gamma = 65.50 deg (-0.036 sigma), exact quartic GIM cancellation in D^0 mixing, and " +
+        "strictly negative Delta A_CP sign lock.",
+    },
   ],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/dictionary-flavor-layer-0.svg", blockIndex: 0, hash: "23e461b5ae60" },

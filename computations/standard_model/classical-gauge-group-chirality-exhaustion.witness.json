@@ -1,0 +1,1218 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:31:38.776137+00:00",
+  "commitSha": "8bbdae5df2dc00f1bdb626749ae80c65eeb0d681",
+  "assertions": [
+    {
+      "name": "bn_opposite_weight_cubic_trace_irrational",
+      "computed": "0e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "bn_opposite_weight_cubic_trace_irrational_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "cn_opposite_weight_quintic_trace_irrational",
+      "computed": "0e-126",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "cn_opposite_weight_quintic_trace_irrational_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su2_lie_dim",
+      "computed": "3.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su2_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su2_fund_cubic_trace",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su2_fund_cubic_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su2_antisym2_anomaly_ratio",
+      "computed": "-2.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-2",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su2_antisym2_anomaly_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su2_georgi_chiral_family_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su2_georgi_chiral_family_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su3_lie_dim",
+      "computed": "8.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su3_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su3_fund_cubic_trace",
+      "computed": "-6.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-6",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su3_fund_cubic_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su3_antisym2_anomaly_ratio",
+      "computed": "-1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su3_antisym2_anomaly_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su3_georgi_chiral_family_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su3_georgi_chiral_family_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su4_lie_dim",
+      "computed": "15.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su4_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su4_fund_cubic_trace",
+      "computed": "-24.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-24",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su4_fund_cubic_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su4_antisym2_anomaly_ratio",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su4_antisym2_anomaly_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su4_georgi_chiral_family_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su4_georgi_chiral_family_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su5_lie_dim",
+      "computed": "24.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "24",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su5_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su5_fund_cubic_trace",
+      "computed": "-60.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-60",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su5_fund_cubic_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su5_antisym2_anomaly_ratio",
+      "computed": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su5_antisym2_anomaly_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su5_georgi_chiral_family_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su5_georgi_chiral_family_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su6_lie_dim",
+      "computed": "35.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "35",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su6_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su6_fund_cubic_trace",
+      "computed": "-120.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-120",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su6_fund_cubic_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su6_antisym2_anomaly_ratio",
+      "computed": "2.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su6_antisym2_anomaly_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su6_georgi_chiral_family_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su6_georgi_chiral_family_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su7_lie_dim",
+      "computed": "48.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "48",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su7_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su7_fund_cubic_trace",
+      "computed": "-210.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-210",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su7_fund_cubic_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su7_antisym2_anomaly_ratio",
+      "computed": "3.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su7_antisym2_anomaly_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "su7_georgi_chiral_family_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "su7_georgi_chiral_family_residual_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so6_lie_dim",
+      "computed": "15.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so6_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so6_weyl_spinor_dim",
+      "computed": "4.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so6_weyl_spinor_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so6_spinor_conjugacy_sign",
+      "computed": "-1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so6_spinor_conjugacy_sign_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so8_lie_dim",
+      "computed": "28.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "28",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so8_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so8_weyl_spinor_dim",
+      "computed": "8.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so8_weyl_spinor_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so8_spinor_conjugacy_sign",
+      "computed": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so8_spinor_conjugacy_sign_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so10_lie_dim",
+      "computed": "45.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "45",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so10_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so10_weyl_spinor_dim",
+      "computed": "16.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so10_weyl_spinor_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so10_spinor_conjugacy_sign",
+      "computed": "-1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so10_spinor_conjugacy_sign_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so14_lie_dim",
+      "computed": "91.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "91",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so14_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so14_weyl_spinor_dim",
+      "computed": "64.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "64",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so14_weyl_spinor_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "so14_spinor_conjugacy_sign",
+      "computed": "-1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-1",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "so14_spinor_conjugacy_sign_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "iso_dim_SU2_minus_SO3",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "iso_dim_SU2_minus_SO3_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "iso_dim_SU2_minus_Sp2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "iso_dim_SU2_minus_Sp2_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "iso_dim_Sp4_minus_SO5",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "iso_dim_Sp4_minus_SO5_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "iso_dim_SU4_minus_SO6",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "iso_dim_SU4_minus_SO6_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU3_SU2_U1_dim",
+      "computed": "12.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU3_SU2_U1_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU3_SU2_U1_rank",
+      "computed": "4.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU3_SU2_U1_rank_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU3_SU2_U1_weyl_count",
+      "computed": "15.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU3_SU2_U1_weyl_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU5_SU2_U1_dim",
+      "computed": "28.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "28",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU5_SU2_U1_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU5_SU2_U1_rank",
+      "computed": "6.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU5_SU2_U1_rank_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU5_SU2_U1_weyl_count",
+      "computed": "23.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "23",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU5_SU2_U1_weyl_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU7_SU2_U1_dim",
+      "computed": "52.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "52",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU7_SU2_U1_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU7_SU2_U1_rank",
+      "computed": "8.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU7_SU2_U1_rank_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "chiral_product_SU7_SU2_U1_weyl_count",
+      "computed": "31.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "31",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "chiral_product_SU7_SU2_U1_weyl_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "gap_SU5_minus_SM_dim",
+      "computed": "12.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "gap_SU5_minus_SM_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "gap_SO10_minus_SU5_dim",
+      "computed": "21.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "21",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "gap_SO10_minus_SU5_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    },
+    {
+      "name": "gap_E6_minus_SO10_dim",
+      "computed": "33.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "33",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "dimensionless",
+      "source": "exact_lie_cartan_algebra"
+    },
+    {
+      "name": "gap_E6_minus_SO10_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_120dps"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 164,
+  "computation": "classical-gauge-group-chirality-exhaustion",
+  "scriptFile": "classical_gauge_group_chirality_exhaustion_probe.py",
+  "scriptHash": "550372428cc7",
+  "scriptCommitSha": "8bbdae5df2dc00f1bdb626749ae80c65eeb0d681",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 120,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/classical_gauge_group_chirality_exhaustion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/classical_gauge_group_chirality_exhaustion_probe.py"
+  },
+  "description": "128-dps flint.arb + 120-dps mpmath + exact SymPy (85-dps parity, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=independent, fake_retirements=0) exhaustively classifying classical Cartan gauge families A_n, B_n, C_n, D_n by cubic anomaly, spinor reality, Witten Sp(2n) parity, and minimal chiral selection (SU(3) x SU(2) x U(1) < SU(5) < SO(10) < E_6).",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "precision": {
+      "flint_arb_dps": "128",
+      "mpmath_dps": "120",
+      "parity_tolerance": "1e-85",
+      "certified_quantities": "54",
+      "max_dual_engine_gap": "0.0"
+    },
+    "sympy_exact_verification": {
+      "sympy_opposite_weight_odd_powers_1_3_5_7_residual": "0",
+      "sympy_suN_cartan_trace_residual": "0",
+      "sympy_suN_fund_cubic_residual": "0",
+      "sympy_suN_antisym2_ratio_N_minus_4_residual": "0",
+      "sympy_georgi_chiral_family_anomaly_residual": "0",
+      "sympy_suN_fund_cubic_closed_form": "-N*(N - 1)*(N - 2)",
+      "sympy_suN_antisym2_ratio_closed_form": "N - 4"
+    },
+    "classical_cartan_suN_table": {
+      "SU(2)": {
+        "cartan_type": "A_1",
+        "rank": "1",
+        "lie_dim": "3",
+        "fund_cubic_trace_H": "0",
+        "A_antisym2": "-2",
+        "complex_fundamental": "false_pseudoreal",
+        "georgi_chiral_rep_dim": "none_vectorlike"
+      },
+      "SU(3)": {
+        "cartan_type": "A_2",
+        "rank": "2",
+        "lie_dim": "8",
+        "fund_cubic_trace_H": "-6",
+        "A_antisym2": "-1",
+        "complex_fundamental": "true",
+        "georgi_chiral_rep_dim": "none_vectorlike"
+      },
+      "SU(4)": {
+        "cartan_type": "A_3",
+        "rank": "3",
+        "lie_dim": "15",
+        "fund_cubic_trace_H": "-24",
+        "A_antisym2": "0",
+        "complex_fundamental": "true",
+        "georgi_chiral_rep_dim": "none_vectorlike"
+      },
+      "SU(5)": {
+        "cartan_type": "A_4",
+        "rank": "4",
+        "lie_dim": "24",
+        "fund_cubic_trace_H": "-60",
+        "A_antisym2": "1",
+        "complex_fundamental": "true",
+        "georgi_chiral_rep_dim": "15"
+      },
+      "SU(6)": {
+        "cartan_type": "A_5",
+        "rank": "5",
+        "lie_dim": "35",
+        "fund_cubic_trace_H": "-120",
+        "A_antisym2": "2",
+        "complex_fundamental": "true",
+        "georgi_chiral_rep_dim": "27"
+      },
+      "SU(7)": {
+        "cartan_type": "A_6",
+        "rank": "6",
+        "lie_dim": "48",
+        "fund_cubic_trace_H": "-210",
+        "A_antisym2": "3",
+        "complex_fundamental": "true",
+        "georgi_chiral_rep_dim": "42"
+      }
+    },
+    "classical_cartan_so2n_table": {
+      "SO(2)": {
+        "cartan_type": "D_1",
+        "rank": "1",
+        "lie_dim": "1",
+        "weyl_spinor_dim": "1",
+        "conjugacy_sign": "-1",
+        "spinor_reality": "complex_chiral",
+        "cubic_anomaly_free_automatically": "true"
+      },
+      "SO(4)": {
+        "cartan_type": "D_2",
+        "rank": "2",
+        "lie_dim": "6",
+        "weyl_spinor_dim": "2",
+        "conjugacy_sign": "1",
+        "spinor_reality": "self_conjugate_vectorlike",
+        "cubic_anomaly_free_automatically": "true"
+      },
+      "SO(6)": {
+        "cartan_type": "D_3",
+        "rank": "3",
+        "lie_dim": "15",
+        "weyl_spinor_dim": "4",
+        "conjugacy_sign": "-1",
+        "spinor_reality": "complex_chiral",
+        "cubic_anomaly_free_automatically": "false_iso_SU4"
+      },
+      "SO(8)": {
+        "cartan_type": "D_4",
+        "rank": "4",
+        "lie_dim": "28",
+        "weyl_spinor_dim": "8",
+        "conjugacy_sign": "1",
+        "spinor_reality": "self_conjugate_vectorlike",
+        "cubic_anomaly_free_automatically": "true"
+      },
+      "SO(10)": {
+        "cartan_type": "D_5",
+        "rank": "5",
+        "lie_dim": "45",
+        "weyl_spinor_dim": "16",
+        "conjugacy_sign": "-1",
+        "spinor_reality": "complex_chiral",
+        "cubic_anomaly_free_automatically": "true"
+      },
+      "SO(12)": {
+        "cartan_type": "D_6",
+        "rank": "6",
+        "lie_dim": "66",
+        "weyl_spinor_dim": "32",
+        "conjugacy_sign": "1",
+        "spinor_reality": "self_conjugate_vectorlike",
+        "cubic_anomaly_free_automatically": "true"
+      },
+      "SO(14)": {
+        "cartan_type": "D_7",
+        "rank": "7",
+        "lie_dim": "91",
+        "weyl_spinor_dim": "64",
+        "conjugacy_sign": "-1",
+        "spinor_reality": "complex_chiral",
+        "cubic_anomaly_free_automatically": "true"
+      }
+    },
+    "chiral_product_table": {
+      "SU(3)xSU(2)xU(1)": {
+        "lie_dim": "12",
+        "cartan_rank": "4",
+        "chiral_weyl_states_no_nuR": "15",
+        "witten_parity_satisfied": "true"
+      },
+      "SU(5)xSU(2)xU(1)": {
+        "lie_dim": "28",
+        "cartan_rank": "6",
+        "chiral_weyl_states_no_nuR": "23",
+        "witten_parity_satisfied": "true"
+      },
+      "SU(7)xSU(2)xU(1)": {
+        "lie_dim": "52",
+        "cartan_rank": "8",
+        "chiral_weyl_states_no_nuR": "31",
+        "witten_parity_satisfied": "true"
+      },
+      "SU(3)xSU(3)xU(1)": {
+        "lie_dim": "17",
+        "cartan_rank": "5",
+        "chiral_weyl_states_no_nuR": "22",
+        "witten_parity_satisfied": "na_or_nonminimal"
+      }
+    },
+    "minimal_chiral_architecture_hierarchy": {
+      "minimal_chiral_product": {
+        "group": "SU(3) x SU(2) x U(1)",
+        "lie_dim": "12",
+        "cartan_rank": "4",
+        "chiral_weyl_states": "15"
+      },
+      "minimal_chiral_simple_complex_fund": {
+        "group": "SU(5)",
+        "representation": "5-bar + 10",
+        "lie_dim": "24",
+        "cartan_rank": "4",
+        "chiral_weyl_states": "15"
+      },
+      "minimal_anomaly_free_complex_spinor": {
+        "group": "SO(10)",
+        "representation": "16",
+        "lie_dim": "45",
+        "cartan_rank": "5",
+        "chiral_weyl_states": "16"
+      },
+      "minimal_exceptional_complex": {
+        "group": "E_6",
+        "representation": "27",
+        "lie_dim": "78",
+        "cartan_rank": "6",
+        "chiral_weyl_states": "27"
+      }
+    },
+    "comparison_boundary_tier2_topology": {
+      "status": "quarantined_homotopy_and_exceptional_inputs",
+      "witten_1982_pi4_Sp2n": "Z_2 (requires even count of fundamental Weyl multiplets)",
+      "okubo_1977_cubic_casimir_theorem": "Only A_n = SU(n+1) (n >= 2, incl. D_3 = SO(6) = SU(4)) has nonzero d_abc",
+      "slansky_1981_complex_simple_algebras": "Only A_n (n >= 2), D_{2k+1} = SO(4k+2), and E_6 admit complex irreps"
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure classical Lie/Cartan algebraic exhaustion across A_n, B_n, C_n, D_n (independent of q_0 anchor choice).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0
+}
