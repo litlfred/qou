@@ -2,11 +2,11 @@
 # qou-0nqs
 $schema: bean/1.0.0
 title: 'GAP: derive nu_q = hbar_q/2 or record it as a modelling choice'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T15:52:43Z
-updated_at: 2026-12-31T15:50:00Z
+updated_at: 2026-12-31T22:50:00Z
 parent: qou-qrrb
 targets:
     - 'rem:schrodinger-jet-coaction'
@@ -36,3 +36,5 @@ q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stok
 2026-12-31 (session_01EucfRm6SxmV46zcaaJMjVb): state on origin/main. rem:q-navier-stokes-viscosity derives nu_q = hbar_q/2 from "take the viscosity to be Nelson D" (1/2 = D m/hbar; hbar_q from the owner chart). prop:viscosity-half-not-forced (Lean ViscosityRoutes.viscosity_half_not_forced) records the negatives; prop:euclidean-cole-hopf-viscosity (Lean) gives nu = D exactly in the Euclidean sign only. Only open item: the identification nu = D, which is not in intro-named-choices (neither counted nor identification). Decision question sent to swarm manager #2 for an owner card: (1, rec.) register as an identification (not counted) and close; (2) counted named choice; (3) keep open for a real-time derivation. Default: keep open. Status stays in-progress until the owner answers.
 
 2026-12-31: OWNER taps ~17:15Z (via swarm manager #2): "A Uncounted identification (Recommended)" and "A Merge paragraphs (Recommended)". PR #22245 (head 84c6e9d29) adds N75 "Viscosity reading" (uncounted identification) and merges the two rem:madelung-fluid chart paragraphs. Ready, label ready-to-merge, handed to the acting merge manager. Close on merge with the merge commit.
+
+2026-12-31T22:50Z (session_01EucfRm6SxmV46zcaaJMjVb): COMPLETED. PR #22245 merged, merge commit 1cf403b2ef3686305949beee0e39a619be8fdfdf. Result: folio/meqou-foundations/introduction/intro-named-choices.md row N75 "Viscosity reading" (uncounted identification; exact in the Euclidean sign, an identification in real time; q-NS results with nu_q > 0 cite it as a hypothesis), owner taps "A Uncounted identification (Recommended)" then "A Uncounted, scoped (Recommended)". The derivation status is in rem:q-navier-stokes-viscosity, prop:viscosity-half-not-forced and prop:euclidean-cole-hopf-viscosity. Follow-ups: the hypothesis wording in the q-NS result blocks, and the double viscous term (qou-ep3y item 2, awaiting the owner card).
