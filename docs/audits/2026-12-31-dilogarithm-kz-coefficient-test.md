@@ -209,6 +209,14 @@ data. Setting $z$ to $|\hat V_i|$ would be an identification, not a derivation.
 | T3b | ordinary KZ gives $\mathrm{Li}_2^q$ | **FAIL** (pole $z/(1+z)$ at order $h^2$; branch points at $-q^{2k+1}$) |
 | T4 | $z$ derived or chosen | **IDENTIFICATION** |
 
+Precision gates: `scripts/precision-gates.sh --changed` was run on this branch after installing
+`tools/qou-substrate` (the first run stopped at the preflight because that package was missing). It
+exits 1 with twelve red gates, and none of them names this probe or its witness: `grep dilogarithm` over
+the log finds only the branch name. The red gates list files from other arcs already on `main`
+(for example the tautological-assertion ratchet, 8 against a bound of 1). They are not caused by this
+change and are not fixed here. The probe computes in exact sympy, and its only mpmath values are the
+three quadrature checks, which are written to the witness as booleans.
+
 Lean: none. This container has no `lean` binary (`which lean` empty). Nothing was formalised, and no
 content block was edited.
 
