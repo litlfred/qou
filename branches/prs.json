@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:45:24Z",
- "generatedBy": "preview-index.yml run 52895936456",
+ "generatedAt": "2026-12-31T03:55:21Z",
+ "generatedBy": "preview-index.yml run 52897185457",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -305,51 +305,6 @@
    "branch": "antigravity/w11-general-tower-t22-superfluid-bec-vortex-2026-12-30",
    "updatedAt": "2026-12-31T00:15:26Z",
    "createdAt": "2026-12-31T00:15:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22153,
-   "title": "Foundations (General Tower Pillar T23): d-Dimensional Casimir Vacuum Energy, Bernoulli-Zeta Reflection, and Universal Luscher Flux-Tube Term (d = 1..7)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eb7fddb3022d1d399b93e06c9b6aeb03e21399ee",
-   "branch": "antigravity/w4-t23-casimir-bernoulli-luscher-2026-12-30",
-   "updatedAt": "2026-12-31T00:14:53Z",
-   "createdAt": "2026-12-31T00:14:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22152,
-   "title": "bibliography,qa(stabilization): drain 0-overlap data-source cites, sync delta .ts cites, and fix 9 cross-paper \\ref links (qou-au9r Wave 32)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "57abe85de0bddce7482c9123edd2d422baf63fc1",
-   "branch": "claude/post-wave-delta-citation-and-ref-hygiene-2026-12-30",
-   "updatedAt": "2026-12-31T00:13:11Z",
-   "createdAt": "2026-12-31T00:13:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22151,
-   "title": "feat(qou): General Tower Pillar T14 \u2014 Sp(2g, F_2), Siegel modular rings (g=1..5), & direct 136-char Bring J_8 = 0 certification",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "16753073b4b19ac42bdd24c7b3b19aefea1b32d2",
-   "branch": "antigravity/w10-general-tower-t14-sp2g-siegel-2026-12-30",
-   "updatedAt": "2026-12-31T00:12:20Z",
-   "createdAt": "2026-12-31T00:12:19Z",
    "author": "litlfred",
    "thread": {}
   },
