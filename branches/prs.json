@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T16:19:59Z",
- "generatedBy": "preview-index.yml run 52997625657",
+ "generatedAt": "2026-12-31T16:55:50Z",
+ "generatedBy": "preview-index.yml run 53003520251",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,103 @@
  },
  "prs": [
   {
+   "number": 22237,
+   "title": "Probes: two-colour engine and a bivariate recursion guess for nucleon lift word a (qou-mtrc)",
+   "stage": "draft",
+   "labels": [],
+   "head": "37045aff0ac0bcf9eb441e77764c40d6e05f3c8c",
+   "branch": "claude/mtrc-colour-tower-recurrence",
+   "updatedAt": "2026-12-31T16:52:03Z",
+   "createdAt": "2026-12-31T16:32:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22238,
+   "title": "beans(qou-rtxm, qou-10v9): mark 11 verified-landed beans completed",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5f7faa14c60fa305bca96974ed9415fdef56ecee",
+   "branch": "antigravity/w9-beans-sweep-rtxm-10v9",
+   "updatedAt": "2026-12-31T16:33:02Z",
+   "createdAt": "2026-12-31T16:33:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22236,
+   "title": "feat(qou-10v9): Stage-T2 Lean bridge + 130/120-dps certification for qou-l4t2 two-loop c2 and qou-zfe1 colours (zf1g Kubo step)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a69f8b86a617a8b2153180014bd132b368807949",
+   "branch": "antigravity/w8-10v9-alpha-c2-and-colours",
+   "updatedAt": "2026-12-31T16:29:58Z",
+   "createdAt": "2026-12-31T16:29:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22234,
+   "title": "Lean (qou-stm0 / qou-690z): drain 7 T3/T4 modules to pure Stage-T2 [CommRing R] and shrink 3 strangler baselines",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f658895928e6adc28d27cdba8b2d86621c89d74f",
+   "branch": "antigravity/w10-stm0-strangler-drain",
+   "updatedAt": "2026-12-31T16:23:51Z",
+   "createdAt": "2026-12-31T16:23:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22233,
+   "title": "feat(lean,vol1): prove Cluster B Wave 2 exact algebraic cores (Klein syzygy, Schur obstruction, QU-1 R-matrix, Whipple descent)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "13c2e650a2cbf5c9b977a4f519da939108d19db0",
+   "branch": "antigravity/w12-rtxm-vol1-cluster-b-wave2",
+   "updatedAt": "2026-12-31T16:23:17Z",
+   "createdAt": "2026-12-31T16:23:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22230,
+   "title": "km42: measure brane-tower T2/T3 under -Li2^q beside Phi_q (measure only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f37d1aa88ed365be185b905681f1e3437ca71c6b",
+   "branch": "claude/km42-t2t3-li2q-convergence-probe-2026-12-31",
+   "updatedAt": "2026-12-31T16:21:52Z",
+   "createdAt": "2026-12-31T16:05:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22232,
+   "title": "chore(ratchet): drain pre-transcription baseline (-287 net) & lift HorizonCorpusArea to Stage T2 (qou-1bug)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "76c240e070a8d597aadcfc51b2235cf5d19fc6cc",
+   "branch": "antigravity/w4-stab-ratchets-1bug-rklc",
+   "updatedAt": "2026-12-31T16:20:07Z",
+   "createdAt": "2026-12-31T16:20:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22231,
    "title": "Close qou-9nf0 & qou-bf0z: bundle 4 propositions, formalise Habiro weighted ratio, align Markov trace ratio",
    "stage": "merge",
@@ -139,18 +236,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
-  },
-  {
-   "number": 22230,
-   "title": "km42: measure brane-tower T2/T3 under -Li2^q beside Phi_q (measure only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9962323732ee6dfb9f6416a9b7873b7b10910c37",
-   "branch": "claude/km42-t2t3-li2q-convergence-probe-2026-12-31",
-   "updatedAt": "2026-12-31T16:05:06Z",
-   "createdAt": "2026-12-31T16:05:06Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22229,
