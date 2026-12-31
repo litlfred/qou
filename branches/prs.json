@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:38:29Z",
- "generatedBy": "preview-index.yml run 52879848350",
+ "generatedAt": "2026-12-31T01:41:32Z",
+ "generatedBy": "preview-index.yml run 52880277376",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,16 @@
  },
  "prs": [
   {
-   "number": 21961,
-   "title": "JWST LRD neutral-H cocoon 3D geometry, pulled-outflow asymmetry, & QOU chromatic trough-center discriminant",
+   "number": 21976,
+   "title": "feat(casimir): Stage-T2 Casimir vacuum energy (\u03c0\u00b2/240), PFA sphere-plate (\u03c0\u00b3/360), 300 K thermal crossover & 4D A_4* UV clearance",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "18c85f36a89e22956187c5b0b03ac9ea44e79de1",
-   "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
-   "updatedAt": "2026-12-31T01:35:20Z",
-   "createdAt": "2026-12-30T19:32:11Z",
+   "head": "a7c49ec11cbe998c2ce90daa1742eb50b48d996a",
+   "branch": "antigravity/w14d-casimir-vacuum-pfa-uv-2026-12-30",
+   "updatedAt": "2026-12-31T01:41:10Z",
+   "createdAt": "2026-12-30T19:41:57Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -130,10 +130,24 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "9b1a7c4cf15b0a6ffa45714345781bdb4e4d728c",
+   "head": "3ec529a0c9f18bacdf0939aa4716c8d5dbb3f336",
    "branch": "antigravity/w10-ntable-wave2-n64-sweep-2026-12-30",
-   "updatedAt": "2026-12-31T01:25:04Z",
+   "updatedAt": "2026-12-31T01:40:34Z",
    "createdAt": "2026-12-30T19:03:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21961,
+   "title": "JWST LRD neutral-H cocoon 3D geometry, pulled-outflow asymmetry, & QOU chromatic trough-center discriminant",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "18c85f36a89e22956187c5b0b03ac9ea44e79de1",
+   "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
+   "updatedAt": "2026-12-31T01:35:20Z",
+   "createdAt": "2026-12-30T19:32:11Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2157,62 +2171,6 @@
    "branch": "antigravity/w8-precision-bbn-lithium-q-sensitivity-2026-12-30",
    "updatedAt": "2026-12-30T19:44:10Z",
    "createdAt": "2026-12-30T19:44:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21976,
-   "title": "feat(casimir): Stage-T2 Casimir vacuum energy (\u03c0\u00b2/240), PFA sphere-plate (\u03c0\u00b3/360), 300 K thermal crossover & 4D A_4* UV clearance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2c4fe4e6c7912c8c7cfb2bf8e1759bddd4d2a1b7",
-   "branch": "antigravity/w14d-casimir-vacuum-pfa-uv-2026-12-30",
-   "updatedAt": "2026-12-30T19:41:58Z",
-   "createdAt": "2026-12-30T19:41:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21971,
-   "title": "alpha(qou-afb4): infinite-volume Huang-Tropp localization, unitary Carr\u00e9 du Champ & Landau-gauge Ward reduction",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "17740fdecf16cc09d693f6adcc83f40299c7cc99",
-   "branch": "antigravity/alpha-infvol-unconditional-tphys-2026-12-30",
-   "updatedAt": "2026-12-30T19:38:17Z",
-   "createdAt": "2026-12-30T19:38:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21969,
-   "title": "Open F-Table Structural Bridges Sweep: pure Stage-T2 closures and obstructions (F48 15-orbit Cl(A4*), F41, F42, F44, F45, F33, F38, F49) + Complete F-Table Ledger",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c9fdbf214a544cb0fcd9e553874c5c89d7b6074e",
-   "branch": "antigravity/w10-open-ftable-bridges-sweep-2026-12-30",
-   "updatedAt": "2026-12-30T19:35:20Z",
-   "createdAt": "2026-12-30T19:35:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21968,
-   "title": "feat(kaon,ckm,lean): Kaon K_{l3}, Ademollo\u2013Gatto, Callan\u2013Treiman & first-row CKM unitarity (CAA) audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ccd31522fb58e11f1c0a585c2e35d6938151612",
-   "branch": "antigravity/w5-kaon-kl3-ademollo-gatto-unitarity-2026-12-30",
-   "updatedAt": "2026-12-30T19:34:06Z",
-   "createdAt": "2026-12-30T19:34:05Z",
    "author": "litlfred",
    "thread": {}
   },
