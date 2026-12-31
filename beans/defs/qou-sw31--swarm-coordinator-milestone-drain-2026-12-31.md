@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T15:29:51Z
+updated_at: 2026-12-31T15:32:08Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -38,6 +38,7 @@ This is the swarm work item (handover document) of the coordinator session under
 ## 3. Peers (other swarm work items under qou-swrm)
 
 - `qou-ho13` — QOU project swarm handover, keeper heartbeat every ~16 min (last seen 2026-12-31T15:15Z). No live thread sections at that time.
+- **Swarm-1** (active merge manager per its own note, issue #18883 comment 8258155423, 2026-12-31 15:29Z): 13 workers; its claims table is honoured (W1 `qou-jv66`; W2 `qou-mc2c` `qou-mabf` `qou-ro86` `qou-hfb3` `qou-otpr`; W4 `qou-1bug`; W5 `qou-9nf0` `qou-bf0z`; W6 Vol 0 QOU gaps + `qou-cj01`; W7 `qou-5vkl` closure audit; W8 `qou-l4t2` `qou-zfe1` + `computations/alpha|atomic|chemistry`; W9 `qou-agvb`; W10 `qou-690z` `qou-tnz3`; W11 `intro-named-choices.*`; W12 Vol 1 + `qou-z3k1`; W13 `intro-chapter-overview.*`; W14 `folio/meqou-standard-model/`, `QOU/StandardModel/`, `qou-x09d`, `qou-huev`). Owner directive relayed there: external conjectures stay external; clean up current results and close internal derivation gaps.
 - `qou-sw29` — Antigravity drain of `qou-5vkl` (last push 2026-12-31T08:34Z). Its exclusion zones are honoured: #21606/#21627, #21617, #21530, #20368, #21602, #21624, #21634, `qou-afb0..afb6`, #21632, and its beans `qou-7aum`, `qou-po7i`, `qou-y48h`, `qou-sm3f`, `qou-m8zb`, `qou-en18`.
 - Rule for children: claim a bean (status in-progress + a dated note naming the session) and push before working; if the bean is already in-progress or named in a peer's item, leave it.
 
@@ -47,16 +48,16 @@ Items were picked from `todo` beans with no open children that are not named in 
 
 | Child session | Lane | Active (first) | Queued (next) |
 |---|---|---|---|
-| session_01EucfRqfVRenZDWsqBJLfS1 | N-table | `qou-tr1n` introduction .pot/.po refresh (N18 row); named-choices baseline 19 → 12 | `qou-nq18` N18/N20 extensivity; `qou-p9vd` N26; `qou-mqag` N5 |
-| session_01EucfRoSvKFzH2GwGT1vKdZ | vacuum strata / strangler | `qou-690z` Tranche 4 (demote gratuitous T3/T4 hypotheses) | `qou-mp5s` post-#21664 gate-script findings; AetherExt vs the 12-29 mixed-partials ruling |
-| session_01EucfRpt9tZKHoAX6iuAxzo | 6j / q-Askey | `qou-mtrc` q-difference recurrence in colour k, test q-Askey type | `qou-xg15` q-6j state sums at real q; audit gaps 2 and 3 |
-| session_01EucfRq5DQ2E9WYR3PV4nNj | filtration | `qou-fst8` all-length proof of the degree-2 symbol | `qou-q64u` Milnor = leading Vassiliev bridge in Lean |
-| session_01EucfRosd83tRSqn9uD9X2X | mass tower | `qou-7jok` joint graded tower over 4_1 / 5_2 / B_3 | `qou-8p6w` topological mass dilogarithm gap; `km42` |
-| session_01EucfRoPjLK5N2ghvXT4GRo | scorecard audit | one bean per imported formula (owner 2026-12-30: "imported formulas need to be tracked and derived"); PR #21758 | `qou-b090` ACCURACY §5.1 row 4; `qou-y4ay` |
-| session_01EucfRpmx5vQ5s5BZrP4uTV | Bring / q-NS | `qou-qs4d` polynomial quantum stress, Madelung decomposition | `qou-geon` Bring geometry: derive the unstated choices |
-| session_01EucfRm6SxmV46zcaaJMjVb | ν_q / ASEP | `qou-0nqs` derive ν_q = ħ_q/2 or record it as a choice | `qou-asp3`; `qou-a9s4` literature ingest |
-| session_01EucfRqm6G9mfzrAwgFGDgH | editor | `qou-mc2c` mass-class definition drift vs def:mass-identity; PR #21745 | `qou-pnhy` |
-| session_01EucfRny51KLFhBaEx13gAW | review | `qou-6nd0` adjudicate the 57 C→D witness value changes | `qou-d0g8` QA of PR #21757; PR #21761 |
+| session_01EucfRqfVRenZDWsqBJLfS1 | N-table | `qou-nq18` N18/N20 extensivity (Lean side); `scripts/named-choices-baseline.json` 19 → 12 | `qou-p9vd` N26; `qou-mqag` N5. `qou-tr1n` (.pot/.po) only AFTER Swarm-1 W11 lands Option D on `intro-named-choices.*` |
+| session_01EucfRoSvKFzH2GwGT1vKdZ | vacuum strata / strangler | `qou-qdwi` Tranche 5 (monograph hypothesis alignment) | AetherExt vs the 12-29 mixed-partials ruling; `qou-mp5s`. NOT `qou-690z` / `qou-tnz3` (Swarm-1 W10); `qou-sm5m` is already in-progress elsewhere |
+| session_01EucfRpt9tZKHoAX6iuAxzo | 6j / q-Askey | `qou-mtrc` q-difference recurrence in colour k, test q-Askey type | audit gaps 2 and 3; `qou-xg15` |
+| session_01EucfRq5DQ2E9WYR3PV4nNj | filtration | `qou-fst8` all-length proof of the degree-2 symbol (already its own) | `qou-q64u` Milnor = leading Vassiliev bridge in Lean |
+| session_01EucfRosd83tRSqn9uD9X2X | mass tower | `qou-7jok` joint graded tower over 4_1 / 5_2 / B_3 | `qou-8p6w`; `km42` |
+| session_01EucfRoPjLK5N2ghvXT4GRo | scorecard audit | one bean per imported formula (owner 2026-12-30); PR #21758 | `qou-b090`; `qou-y4ay` |
+| session_01EucfRpmx5vQ5s5BZrP4uTV | closure sweep (b9cj) | SHA-verified closure of already-landed beans under `b9cj` (slice 2 of Swarm-1's note) | its own `qou-sscx` follow-ups. NOT Vol 1 blocks (`folio/meqou-geometry-and-mass/` is Swarm-1 W12) |
+| session_01EucfRm6SxmV46zcaaJMjVb | ν_q / closure sweep (qou-lpep) | `qou-0nqs` derive ν_q = ħ_q/2 or record it as a choice (bean + Lean/probe; Vol 1 text only by agreement with W12) | SHA-verified closure sweep of `qou-lpep`; `qou-asp3` |
+| session_01EucfRqm6G9mfzrAwgFGDgH | editor | `qou-au2c` .. `qou-au8c` citation round-trip defect batches still at todo; PR #21745 | `qou-pnhy`. NOT `qou-mc2c` (Swarm-1 W2) |
+| session_01EucfRny51KLFhBaEx13gAW | review / closure sweep (qou-10v9, qou-0uga) | `qou-6nd0` adjudicate the 57 C→D witness value changes | SHA-verified closure sweep of `qou-10v9` and `qou-0uga`; PR #21761. NOT `computations/alpha|atomic|chemistry` (Swarm-1 W8) |
 
 ## 5. Standing owner directives relayed in this swarm
 
@@ -75,3 +76,4 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 ## Heartbeat log
 
 - 2026-12-31T15:29:51Z created; ten assignment messages going out.
+- 2026-12-31T15:32:08Z table revised against Swarm-1's claims (issue #18883): dropped qou-690z and qou-mc2c, moved two children to closure sweeps.
