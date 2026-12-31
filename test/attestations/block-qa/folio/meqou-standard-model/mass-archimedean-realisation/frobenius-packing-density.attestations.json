@@ -391,6 +391,21 @@
         "severity": "major",
         "evidence": "Block-final 'This categorical structure derives the {m_e, 2m_e} threshold directly from the Frobenius pairing without phenomenological tuning.' — a quotable derivation-and-no-tuning closer that adds nothing to the case formula above it, and that sits under a **Superseded** banner declaring the very density it claims to derive 'the structurally-wrong leading-order ansatz'.",
         "notes": "PROPOSED (structural, not applied — the no-tuning claim is provenance the author may want kept, and the supersession makes the wording a scope question): drop the sentence, or re-scope to 'The {m_e, 2m_e} threshold follows from block activation alone; no parameter is fitted.'"
+      },
+      {
+        "field_hash": {
+          "md": "7a79ee827fe4",
+          "ts": "77cdb8127785"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of frobenius-packing-density.md: 'derives the {m_e, 2m_e} threshold directly ... without phenomenological tuning' replaced by honest candidate/refutation scope under canonical y_{[1^{12}]} = 0.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -428,6 +443,21 @@
         "severity": "major",
         "evidence": "'This categorical structure derives the {m_e, 2m_e} threshold directly from the Frobenius pairing' restates the displayed case formula and the sentence 'Populating the alt block mandates its antiparticle partner by CPT symmetry, doubling the density' — third statement of the same fact.",
         "notes": "Same sentence as trap-closing-aphorism; one deletion clears both."
+      },
+      {
+        "field_hash": {
+          "md": "7a79ee827fe4",
+          "ts": "77cdb8127785"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of frobenius-packing-density.md: redundant derivation restatement replaced by the canonical two-row dominance refutation paragraph.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -482,6 +512,22 @@
         "severity": "minor",
         "evidence": "'Mass computes as the geometric volume scaled by the discrete fractional volume occupied within the Wedderburn module.' — 'Mass computes as' is not English (the verb has lost its passive), and the sentence then stacks volume-scaled-by-volume-occupied-within-module with no breath. Reads as compression damage rather than authored prose.",
         "notes": "PROPOSED: 'Mass is computed as the geometric volume, scaled by the fraction of the Wedderburn module the state occupies.' Not applied: 'discrete fractional volume occupied within the Wedderburn module' may name a defined quantity, so the rewrite needs the author."
+      },
+      {
+        "field_hash": {
+          "md": "7a79ee827fe4",
+          "ts": "77cdb8127785"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-packing-density.md:26 still reads 'Mass computes as the geometric volume scaled by the discrete fractional volume occupied within the Wedderburn module.'",
+        "notes": "Cold re-review (qou-vstf Batch 14): 'Mass computes as ... volume scaled by ... volume occupied within' remains in live .md."
       }
     ]
   }

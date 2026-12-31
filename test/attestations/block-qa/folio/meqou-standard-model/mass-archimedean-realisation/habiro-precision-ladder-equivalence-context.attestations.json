@@ -53,6 +53,22 @@
         "severity": "major",
         "evidence": "The block's opening, before any heading, is a single ~57-word sentence built on the concede-then-reframe template: 'While the existence of the Habiro expansion for quantum invariants with integer coefficients is a standard result in quantum topology, its application here uses the strictly finite nature of this algebraic ladder to eliminate arbitrary truncation choices ..., anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace.' The concession exists only to launch the second clause, which carries the whole significance claim; this is the softened form of the novelty-closer template, moved to the front.",
         "notes": "proposed (structural, not applied): migrate the sentence to authorNotes per AGENTS.md 4d, or replace with the plain positive statement the block already supports — 'The Habiro expansion of the atomic Markov trace terminates at finite M, so no truncation order has to be chosen.' Note the block's own later scope section makes the honest version of this point already."
+      },
+      {
+        "field_hash": {
+          "md": "5d69b5ba4c48",
+          "ts": "6a3032ff060a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.md:1 still opens with the ~57-word concede-then-reframe sentence ('While the existence of the Habiro expansion ... is a standard result in quantum topology, its application here uses...').",
+        "notes": "Cold re-review (qou-vstf Batch 14): opening concede-then-reframe pivot remains in live .md."
       }
     ],
     "trap-em-dash": [
@@ -191,6 +207,22 @@
         "severity": "minor",
         "evidence": "Same opening sentence: three stacked prepositional layers ('the existence of the Habiro expansion for quantum invariants with integer coefficients'), an abstract-noun subject for the main clause ('its application here'), and a dangling participial tail ('anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace') whose subject is not the clause's subject. It parses on the page and stalls aloud.",
         "notes": "proposed (structural, not applied): same fix as the rhetorical-pivot finding — one rewrite discharges both."
+      },
+      {
+        "field_hash": {
+          "md": "5d69b5ba4c48",
+          "ts": "6a3032ff060a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.md:1 retains three stacked prepositional layers, abstract subject 'its application here', and dangling participle 'anchoring the observable spectrum directly to...'.",
+        "notes": "Cold re-review (qou-vstf Batch 14): 57-word dangling-participle opening sentence remains in live .md."
       }
     ]
   }
