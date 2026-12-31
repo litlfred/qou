@@ -85,8 +85,8 @@ def main():
     print()
     print(f"q₀ = {mp.nstr(q, 15)}")
     print(f"u₀ = q^{{1/2}} = {mp.nstr(u, 15)}")
-    print(f"eigenvalue b·ℏ² = {float(eigenvalue):.10e}")
-    print(f"b² = (h²+3)/(h²+4) = {float(b_sq):.10f}")
+    print(f"eigenvalue b·ℏ² = {mp.nstr(eigenvalue, 11)}")
+    print(f"b² = (h²+3)/(h²+4) = {mp.nstr(b_sq, 11)}")
     print()
 
     print(f"{'m':>3s}  {'a_m(u₀)':>15s}  {'(u;u)_m':>15s}  {'contribution':>15s}  {'cumulative':>18s}")
@@ -97,15 +97,15 @@ def main():
         poch_m = qpochhammer(u, m) if m > 0 else mpf(1)
         contrib = a_m * poch_m
         habiro_sum += contrib
-        print(f"{m:3d}  {float(a_m):+15.4f}  {float(poch_m):+15.6e}  {float(contrib):+15.6e}  {float(habiro_sum):+18.10e}")
+        print(f"{m:3d}  {mp.nstr(a_m, 6):>15s}  {mp.nstr(poch_m, 7):>15s}  {mp.nstr(contrib, 7):>15s}  {mp.nstr(habiro_sum, 11):>18s}")
 
     print()
-    print(f"Habiro sum (M=8, terminates): {float(habiro_sum):.15e}")
+    print(f"Habiro sum (M=8, terminates): {mp.nstr(habiro_sum, 16)}")
 
     # Compare to Lean-proved Borromean Markov trace
     tr_M = (4 + h ** 2 - 3 * h ** 4 - h ** 6) / (h ** 2 + 4)
-    print(f"Lean-proved tr_M(β_Bor):      {float(tr_M):.15e}")
-    print(f"Match: {float(abs(habiro_sum - tr_M) / abs(tr_M) * 1e6):.2f} ppm")
+    print(f"Lean-proved tr_M(β_Bor):      {mp.nstr(tr_M, 16)}")
+    print(f"Match: {mp.nstr(abs(habiro_sum - tr_M) / abs(tr_M) * mpf('1e6'), 4)} ppm")
     print()
 
     # Now: the precision ladder from Q_β witness
@@ -120,8 +120,8 @@ def main():
     # Q_N = Q_A · Π(1 + c_k · eigenvalue^k)
     # with c_2 = -1 (PROVED), eigenvalue = b·ℏ² (DERIVED)
     # and c_k from Habiro coefficients (PR #1311)
-    print(f"Q_A (N=0 base)  = {float(Q_A):.15f}")
-    print(f"Q_AME (CODATA)  = {float(Q_AME):.15f}")
+    print(f"Q_A (N=0 base)  = {mp.nstr(Q_A, 16)}")
+    print(f"Q_AME (CODATA)  = {mp.nstr(Q_AME, 16)}")
     print(f"Dashboard Q_β   = 5.7 ppb (N=3 categorical)")
     print()
 
@@ -171,7 +171,10 @@ def main():
         source="Habiro M=8 sum converges (normalization differs from Wenzl tr_M)",
     )
 
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Habiro M=8 chain at canonical proton pin q_parameter.Q_MP and proton-anchored q-beta-operator-valued-N3",
+    })
 
 
 if __name__ == "__main__":

@@ -466,6 +466,21 @@
         "severity": "minor",
         "evidence": "Closing sentence 'The entire baryon mass originates directly from the Borromean linking.' is an unqualified absolute ('entire', 'directly') and it contradicts the sibling conjecture in the same chapter, which gives m(B) = m_{B_3}(q_0) + m_e*S(B) -- i.e. an orientation-dependent Skein term also contributes.",
         "notes": "proposed (structural, NOT applied -- meaning is at stake): 'The Borromean linking carries the common baryon mass scale; the orientation dependence sits in the Skein term S(B) (see conj:borromean-baryon-mass-formula).'"
+      },
+      {
+        "field_hash": {
+          "md": "bca4c58d844c",
+          "ts": "58240ffb5af1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: borromean-baryon-interpretation.md:3 still closes with the unqualified absolute 'The entire baryon mass originates directly from the Borromean linking.'"
       }
     ],
     "trap-nonspeakable": [

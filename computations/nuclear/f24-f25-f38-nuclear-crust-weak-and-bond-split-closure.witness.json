@@ -1,0 +1,624 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0 + sympy 1.14.0",
+  "computedAt": "2026-12-30T22:55:29.795916+00:00",
+  "commitSha": "3667b6fd24e043071269547a90910f61e223cea8",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact SymPy verification of all 8 F38/F24/F25 Stage-T2 polynomial identities (0 defects)"
+    },
+    {
+      "name": "f38_even_bond_split_strictly_optimal_and_fcc_d12_exact_quarter",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "F38: w_i = min(1, 3/d) uniquely minimizes convex bond-saturation cost; FCC d=12 -> exact 1/4"
+    },
+    {
+      "name": "f24_pure_QOU_outer_crust_starts_56Fe_monotonic_Ye_and_hits_neutron_drip_scale",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "F24: Pure zero-fit QOU outer crust reproduces monotonic neutronization & O(4e11 g/cm^3) neutron drip without BPS tables"
+    },
+    {
+      "name": "f25_native_QOU_delta_rv_within_0p5sigma_of_Seng2018_and_exact_Vud_antitonicity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "F25: Native QOU Delta_R^V = 0.024737 (+0.304 sigma vs Seng 2018), exact |V_ud| antitonicity, and 3.115x 0nu-bb lift"
+    },
+    {
+      "name": "dual_engine_flint120_vs_mpmath100_parity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent 120-dps python-flint arb vs 100-dps mpmath certification (0 quadrature calls, < 1e-80)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 290,
+  "computation": "f24-f25-f38-nuclear-crust-weak-and-bond-split-closure",
+  "scriptFile": "f24_f25_f38_nuclear_crust_weak_and_bond_split_closure_probe.py",
+  "scriptHash": "5f93a799278a",
+  "scriptCommitSha": "3667b6fd24e043071269547a90910f61e223cea8",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/f24_f25_f38_nuclear_crust_weak_and_bond_split_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/f24_f25_f38_nuclear_crust_weak_and_bond_split_closure_probe.py"
+  },
+  "description": "Zero-fit 120/100/85-dps dual-engine (flint.arb + mpmath + exact SymPy) closure & audit of open F-table nuclear seams F38 (S_d-symmetry & Cauchy-Schwarz uniqueness of even bond split min(1, 3/d)), F24 (pure QOU outer-crust BPS equilibrium sequence & neutron drip without external BPS/NV tables), and F25 (native QOU Delta_R^V, superallowed |V_ud|^2 sensitivity, and 0nu-beta-beta quartic g_A^4 closure ledger).",
+  "contentBlock": "QOU.Nuclear.F24F25F38NuclearCrustWeakAndBondSplitClosureBridge",
+  "parameters": {
+    "flint_working_dps": 120,
+    "mpmath_crosscheck_dps": 100,
+    "output_dps": 85,
+    "duration_ms": 10267
+  },
+  "data": {
+    "protocol": {
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "quadrature_calls": 0,
+      "flint_working_dps": 120,
+      "mpmath_crosscheck_dps": 100,
+      "output_dps": 85,
+      "lean_module": "QOU.Nuclear.F24F25F38NuclearCrustWeakAndBondSplitClosureBridge",
+      "audit_doc": "docs/audits/2026-12-30-f24-f25-f38-nuclear-crust-weak-and-bond-split-closure-audit.md"
+    },
+    "derived_zero_fit_qou_scales_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_c_MeV_fm": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
+      "alpha_em": "0.007297352564300000000000000000000000000000000000000000000000000000000000000000000000000",
+      "r0_FCC_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "B_sat_QOU_L10_MeV": "16.13451148459150177367371148797902448614187603677666124944233230858520596335283648789",
+      "a_surf_FCC111_MeV": "17.87746720745257392898498163187814230061840375947032790241525523762041142403195864578",
+      "a_coul_FCC_MeV": "0.7371453806312583634550023192394901770127211915900825360367976270896355696323727536138",
+      "J_sym_QOU_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+      "kappa_SV_q0": "2.027066138900418357361851485582461356033168659873746906555015917876351895476524517233",
+      "w_tet_MeV": "3.951124829644446635610997323532902290497924049842656250798626303832425421865718853720",
+      "Delta_Kramers_3wtet_MeV": "11.85337448893333990683299197059870687149377214952796875239587891149727626559715656116",
+      "hw0_pref_MeV": "43.22663600872617758580124046066361115225143477137701655442399298150036889778352042426"
+    },
+    "sympy_exact_verification": {
+      "total_symbolic_defects": 0,
+      "checks_count": 8,
+      "checks": {
+        "f38_lagrange_variance_d3_defect": "0",
+        "f38_lagrange_variance_d4_defect": "0",
+        "f38_lagrange_variance_d6_defect": "0",
+        "f38_lagrange_variance_d12_defect": "0",
+        "f24_ws_euler_4_over_3_defect": "0",
+        "f24_neutron_drip_balance_defect": "0",
+        "f25_vud_radiative_sensitivity_defect": "0",
+        "f25_zeronu_quartic_gA_defect": "0"
+      }
+    },
+    "pillar1_F38_even_bond_split_closure": {
+      "status": "Closed conditionally on S_d-symmetry + maximal saturation OR any strictly convex per-bond saturation cost",
+      "coordination_ladder": [
+        {
+          "d": 1,
+          "geometry": "deuteron_dimer",
+          "W_total_valence": "1.000000000",
+          "w_even_min_1_3_over_d": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "1.0000000000000",
+          "perturbation_1pct_convex_gap": "saturated_unique_polytope_vertex",
+          "lagrange_variance_identity_resid": "0"
+        },
+        {
+          "d": 2,
+          "geometry": "triton_helion_triangle",
+          "W_total_valence": "2.000000000",
+          "w_even_min_1_3_over_d": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "2.0000000000000",
+          "perturbation_1pct_convex_gap": "saturated_unique_polytope_vertex",
+          "lagrange_variance_identity_resid": "0"
+        },
+        {
+          "d": 3,
+          "geometry": "He4_tetrahedron_saturation",
+          "W_total_valence": "3.000000000",
+          "w_even_min_1_3_over_d": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "3.0000000000000",
+          "perturbation_1pct_convex_gap": "saturated_unique_polytope_vertex",
+          "lagrange_variance_identity_resid": "0"
+        },
+        {
+          "d": 4,
+          "geometry": "diamond_coordination",
+          "W_total_valence": "3.000000000",
+          "w_even_min_1_3_over_d": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "2.2500000000000",
+          "perturbation_1pct_convex_gap": "0.00020000000",
+          "lagrange_variance_identity_resid": "nan"
+        },
+        {
+          "d": 6,
+          "geometry": "simple_cubic_coordination",
+          "W_total_valence": "3.000000000",
+          "w_even_min_1_3_over_d": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "1.5000000000000",
+          "perturbation_1pct_convex_gap": "0.00020000000",
+          "lagrange_variance_identity_resid": "nan"
+        },
+        {
+          "d": 8,
+          "geometry": "BCC_bulk_coordination",
+          "W_total_valence": "3.000000000",
+          "w_even_min_1_3_over_d": "0.3750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "1.1250000000000",
+          "perturbation_1pct_convex_gap": "0.00020000000",
+          "lagrange_variance_identity_resid": "nan"
+        },
+        {
+          "d": 12,
+          "geometry": "FCC_bulk_coordination",
+          "W_total_valence": "3.000000000",
+          "w_even_min_1_3_over_d": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sum_w_sq_even": "0.75000000000000",
+          "perturbation_1pct_convex_gap": "0.00020000000",
+          "lagrange_variance_identity_resid": "nan"
+        }
+      ],
+      "all_d_ge_4_strictly_convex_optimal": true
+    },
+    "pillar2_F24_outer_crust_BPS_closure": {
+      "status": "Outer-crust BPS equilibrium sequence & neutron drip natively derived in QOU without external BPS/NV tables; inner-crust 3D pasta NV continuum & CODATA (G, GM_sun) honestly quarantined",
+      "comparison_boundary_references": {
+        "BPS1971_rho_drip_g_cm3": "4.3e11",
+        "Pearson2018_BSk24_rho_drip_g_cm3": "4.31e11",
+        "Pearson2018_BSk24_P_drip_dyn_cm2": "7.84e29"
+      },
+      "arms": {
+        "QOU_zero_fit_LDM_BPS": {
+          "arm_name": "QOU_zero_fit_LDM_BPS",
+          "sequence_nuclides": [
+            "56Fe",
+            "64Ni",
+            "66Ni",
+            "84Se",
+            "82Ge",
+            "80Zn",
+            "78Ni",
+            "122Zr",
+            "120Sr",
+            "118Kr",
+            "116Se"
+          ],
+          "sequence_count": 11,
+          "Y_e_strictly_decreasing": true,
+          "sequence_details": [
+            {
+              "nuclide": "56Fe",
+              "Z": 26,
+              "A": 56,
+              "Y_e": "0.4642857143",
+              "onset_P_dyn_cm2": "1.6021766e+17",
+              "onset_rho_g_cm3": "nan",
+              "onset_mu_e_MeV": "nan"
+            },
+            {
+              "nuclide": "64Ni",
+              "Z": 28,
+              "A": 64,
+              "Y_e": "0.4375000000",
+              "onset_P_dyn_cm2": "7.0058232e+17",
+              "onset_rho_g_cm3": "2759.2475",
+              "onset_mu_e_MeV": "0.5139283412"
+            },
+            {
+              "nuclide": "66Ni",
+              "Z": 28,
+              "A": 66,
+              "Y_e": "0.4242424242",
+              "onset_P_dyn_cm2": "5.5979300e+25",
+              "onset_rho_g_cm3": "2.4510624e+8",
+              "onset_mu_e_MeV": "2.478707344"
+            },
+            {
+              "nuclide": "84Se",
+              "Z": 34,
+              "A": 84,
+              "Y_e": "0.4047619048",
+              "onset_P_dyn_cm2": "2.8621401e+27",
+              "onset_rho_g_cm3": "4.8053244e+9",
+              "onset_mu_e_MeV": "6.458395626"
+            },
+            {
+              "nuclide": "82Ge",
+              "Z": 32,
+              "A": 82,
+              "Y_e": "0.3902439024",
+              "onset_P_dyn_cm2": "4.6803013e+27",
+              "onset_rho_g_cm3": "7.1897518e+9",
+              "onset_mu_e_MeV": "7.292214147"
+            },
+            {
+              "nuclide": "80Zn",
+              "Z": 30,
+              "A": 80,
+              "Y_e": "0.3750000000",
+              "onset_P_dyn_cm2": "2.0465511e+28",
+              "onset_rho_g_cm3": "2.2549130e+10",
+              "onset_mu_e_MeV": "10.51928227"
+            },
+            {
+              "nuclide": "78Ni",
+              "Z": 28,
+              "A": 78,
+              "Y_e": "0.3589743590",
+              "onset_P_dyn_cm2": "8.9489353e+28",
+              "onset_rho_g_cm3": "7.1066375e+10",
+              "onset_mu_e_MeV": "15.18952956"
+            },
+            {
+              "nuclide": "122Zr",
+              "Z": 40,
+              "A": 122,
+              "Y_e": "0.3278688525",
+              "onset_P_dyn_cm2": "2.3929698e+29",
+              "onset_rho_g_cm3": "1.6419621e+11",
+              "onset_mu_e_MeV": "19.47475644"
+            },
+            {
+              "nuclide": "120Sr",
+              "Z": 38,
+              "A": 120,
+              "Y_e": "0.3166666667",
+              "onset_P_dyn_cm2": "3.9130928e+29",
+              "onset_rho_g_cm3": "2.4551537e+11",
+              "onset_mu_e_MeV": "22.00966965"
+            },
+            {
+              "nuclide": "118Kr",
+              "Z": 36,
+              "A": 118,
+              "Y_e": "0.3050847458",
+              "onset_P_dyn_cm2": "6.3988669e+29",
+              "onset_rho_g_cm3": "3.6804125e+11",
+              "onset_mu_e_MeV": "24.87497048"
+            },
+            {
+              "nuclide": "116Se",
+              "Z": 34,
+              "A": 116,
+              "Y_e": "0.2931034483",
+              "onset_P_dyn_cm2": "1.0463717e+30",
+              "onset_rho_g_cm3": "5.5328439e+11",
+              "onset_mu_e_MeV": "28.11360853"
+            }
+          ],
+          "drip_nuclide": "116Se",
+          "drip_Z": 34,
+          "drip_A": 116,
+          "drip_Y_e": "0.293103448276",
+          "drip_mu_e_MeV": "28.11360853125243691524662923266769758479352200958372509035742361946476902514485478774",
+          "drip_W_L_MeV": "-34.169447276048",
+          "drip_x_fermi": "55.007870557575",
+          "drip_P_MeV_fm3": "0.0006530938723993715732551560178254985726996838971866718675212374805805009272950031752200",
+          "drip_P_dyn_cm2": "1.046371742e+30",
+          "drip_rho_g_cm3": "5.532843945e+11",
+          "drip_rho_rel_err_vs_BPS1971_pct": "28.670789",
+          "drip_rho_rel_err_vs_BSk24_pct": "28.372249",
+          "stage_t2_drip_balance_rel_resid": "1.5524349e-121",
+          "drip_mu_e_pos_and_lattice_stabilized": true
+        },
+        "QOU_zero_fit_shell_BPS": {
+          "arm_name": "QOU_zero_fit_shell_BPS",
+          "sequence_nuclides": [
+            "56Fe",
+            "62Ni",
+            "64Ni",
+            "66Ni",
+            "82Ge",
+            "78Ni",
+            "120Sr",
+            "118Kr",
+            "116Se"
+          ],
+          "sequence_count": 9,
+          "Y_e_strictly_decreasing": true,
+          "sequence_details": [
+            {
+              "nuclide": "56Fe",
+              "Z": 26,
+              "A": 56,
+              "Y_e": "0.4642857143",
+              "onset_P_dyn_cm2": "1.6021766e+17",
+              "onset_rho_g_cm3": "nan",
+              "onset_mu_e_MeV": "nan"
+            },
+            {
+              "nuclide": "62Ni",
+              "Z": 28,
+              "A": 62,
+              "Y_e": "0.4516129032",
+              "onset_P_dyn_cm2": "7.0126349e+17",
+              "onset_rho_g_cm3": "2674.1953",
+              "onset_mu_e_MeV": "0.5139300373"
+            },
+            {
+              "nuclide": "64Ni",
+              "Z": 28,
+              "A": 64,
+              "Y_e": "0.4375000000",
+              "onset_P_dyn_cm2": "1.1471094e+18",
+              "onset_rho_g_cm3": "3549.6781",
+              "onset_mu_e_MeV": "0.5144782794"
+            },
+            {
+              "nuclide": "66Ni",
+              "Z": 28,
+              "A": 66,
+              "Y_e": "0.4242424242",
+              "onset_P_dyn_cm2": "9.2763782e+25",
+              "onset_rho_g_cm3": "3.5562937e+8",
+              "onset_mu_e_MeV": "2.793065022"
+            },
+            {
+              "nuclide": "82Ge",
+              "Z": 32,
+              "A": 82,
+              "Y_e": "0.3902439024",
+              "onset_P_dyn_cm2": "4.7551841e+27",
+              "onset_rho_g_cm3": "7.2751652e+9",
+              "onset_mu_e_MeV": "7.320994867"
+            },
+            {
+              "nuclide": "78Ni",
+              "Z": 28,
+              "A": 78,
+              "Y_e": "0.3589743590",
+              "onset_P_dyn_cm2": "2.0813167e+28",
+              "onset_rho_g_cm3": "2.3819681e+10",
+              "onset_mu_e_MeV": "10.55808420"
+            },
+            {
+              "nuclide": "120Sr",
+              "Z": 38,
+              "A": 120,
+              "Y_e": "0.3166666667",
+              "onset_P_dyn_cm2": "3.9873084e+29",
+              "onset_rho_g_cm3": "2.4898873e+11",
+              "onset_mu_e_MeV": "22.11320932"
+            },
+            {
+              "nuclide": "118Kr",
+              "Z": 36,
+              "A": 118,
+              "Y_e": "0.3050847458",
+              "onset_P_dyn_cm2": "6.5223401e+29",
+              "onset_rho_g_cm3": "3.7333869e+11",
+              "onset_mu_e_MeV": "24.99403295"
+            },
+            {
+              "nuclide": "116Se",
+              "Z": 34,
+              "A": 116,
+              "Y_e": "0.2931034483",
+              "onset_P_dyn_cm2": "1.0669082e+30",
+              "onset_rho_g_cm3": "5.6138437e+11",
+              "onset_mu_e_MeV": "28.25047793"
+            }
+          ],
+          "drip_nuclide": "116Se",
+          "drip_Z": 34,
+          "drip_A": 116,
+          "drip_Y_e": "0.293103448276",
+          "drip_mu_e_MeV": "28.25047793074050437321182968402624348126731466799137670058269680189899391582173265117",
+          "drip_W_L_MeV": "-34.335854002892",
+          "drip_x_fermi": "55.275761331931",
+          "drip_P_MeV_fm3": "0.0006659117238400000156184392609176893778293326732798561046105339720419484252715480088034",
+          "drip_P_dyn_cm2": "1.066908204e+30",
+          "drip_rho_g_cm3": "5.613843678e+11",
+          "drip_rho_rel_err_vs_BPS1971_pct": "30.554504",
+          "drip_rho_rel_err_vs_BSk24_pct": "30.251593",
+          "stage_t2_drip_balance_rel_resid": "1.5524349e-121",
+          "drip_mu_e_pos_and_lattice_stabilized": true
+        },
+        "AME2020_HFB24_BPS_control": {
+          "arm_name": "AME2020_HFB24_BPS_control",
+          "sequence_nuclides": [
+            "56Fe",
+            "62Ni",
+            "64Ni",
+            "66Ni",
+            "86Kr",
+            "84Se",
+            "82Ge",
+            "80Zn",
+            "122Zr",
+            "120Sr",
+            "118Kr"
+          ],
+          "sequence_count": 11,
+          "Y_e_strictly_decreasing": true,
+          "sequence_details": [
+            {
+              "nuclide": "56Fe",
+              "Z": 26,
+              "A": 56,
+              "Y_e": "0.4642857143",
+              "onset_P_dyn_cm2": "1.6021766e+17",
+              "onset_rho_g_cm3": "nan",
+              "onset_mu_e_MeV": "nan"
+            },
+            {
+              "nuclide": "62Ni",
+              "Z": 28,
+              "A": 62,
+              "Y_e": "0.4516129032",
+              "onset_P_dyn_cm2": "6.4362253e+23",
+              "onset_rho_g_cm3": "9515932.9",
+              "onset_mu_e_MeV": "0.9819085409"
+            },
+            {
+              "nuclide": "64Ni",
+              "Z": 28,
+              "A": 64,
+              "Y_e": "0.4375000000",
+              "onset_P_dyn_cm2": "8.6881695e+25",
+              "onset_rho_g_cm3": "3.2874407e+8",
+              "onset_mu_e_MeV": "2.749905187"
+            },
+            {
+              "nuclide": "66Ni",
+              "Z": 28,
+              "A": 66,
+              "Y_e": "0.4242424242",
+              "onset_P_dyn_cm2": "6.1808343e+26",
+              "onset_rho_g_cm3": "1.4540398e+9",
+              "onset_mu_e_MeV": "4.419637981"
+            },
+            {
+              "nuclide": "86Kr",
+              "Z": 36,
+              "A": 86,
+              "Y_e": "0.4186046512",
+              "onset_P_dyn_cm2": "1.0094314e+27",
+              "onset_rho_g_cm3": "2.1372848e+9",
+              "onset_mu_e_MeV": "4.995384417"
+            },
+            {
+              "nuclide": "84Se",
+              "Z": 34,
+              "A": 84,
+              "Y_e": "0.4047619048",
+              "onset_P_dyn_cm2": "1.6485667e+27",
+              "onset_rho_g_cm3": "3.1833831e+9",
+              "onset_mu_e_MeV": "5.634759174"
+            },
+            {
+              "nuclide": "82Ge",
+              "Z": 32,
+              "A": 82,
+              "Y_e": "0.3902439024",
+              "onset_P_dyn_cm2": "1.1728037e+28",
+              "onset_rho_g_cm3": "1.4306664e+10",
+              "onset_mu_e_MeV": "9.162291532"
+            },
+            {
+              "nuclide": "80Zn",
+              "Z": 30,
+              "A": 80,
+              "Y_e": "0.3750000000",
+              "onset_P_dyn_cm2": "3.1281296e+28",
+              "onset_rho_g_cm3": "3.1002449e+10",
+              "onset_mu_e_MeV": "11.69239120"
+            },
+            {
+              "nuclide": "122Zr",
+              "Z": 40,
+              "A": 122,
+              "Y_e": "0.3278688525",
+              "onset_P_dyn_cm2": "5.1087476e+28",
+              "onset_rho_g_cm3": "5.1617123e+10",
+              "onset_mu_e_MeV": "13.24589254"
+            },
+            {
+              "nuclide": "120Sr",
+              "Z": 38,
+              "A": 120,
+              "Y_e": "0.3166666667",
+              "onset_P_dyn_cm2": "8.3434208e+28",
+              "onset_rho_g_cm3": "7.7091072e+10",
+              "onset_mu_e_MeV": "14.96329310"
+            },
+            {
+              "nuclide": "118Kr",
+              "Z": 36,
+              "A": 118,
+              "Y_e": "0.3050847458",
+              "onset_P_dyn_cm2": "1.3626172e+29",
+              "onset_rho_g_cm3": "1.1543265e+11",
+              "onset_mu_e_MeV": "16.90413809"
+            }
+          ],
+          "drip_nuclide": "118Kr",
+          "drip_Z": 36,
+          "drip_A": 118,
+          "drip_Y_e": "0.305084745763",
+          "drip_mu_e_MeV": "27.59521512868616519125727779520632300374614326408975545165019598815679507070983799295",
+          "drip_W_L_MeV": "-36.891393706867",
+          "drip_x_fermi": "53.993229207351",
+          "drip_P_MeV_fm3": "0.0006050374808755194820556032737023962333675396511137385575575268228292295079178225468176",
+          "drip_P_dyn_cm2": "9.693769146e+29",
+          "drip_rho_g_cm3": "5.026006738e+11",
+          "drip_rho_rel_err_vs_BPS1971_pct": "16.883878",
+          "drip_rho_rel_err_vs_BSk24_pct": "16.612685",
+          "stage_t2_drip_balance_rel_resid": "0",
+          "drip_mu_e_pos_and_lattice_stabilized": true
+        }
+      }
+    },
+    "pillar3_F25_weak_radiative_and_matrix_elements_audit": {
+      "delta_rv_QOU_native": "0.02473687783230792779178854218310547009486680419463741082126166896375568113352978311514",
+      "box_VA_QOU_native_3L": "0.003807853295641703691607622247555439565946353688388352981113694178619459769121828202983",
+      "delta_rv_Seng2018_ref": "0.02467",
+      "delta_rv_QOU_pull_sigma_vs_Seng2018": "0.30399015",
+      "Vud_at_QOU_delta_rv_and_HT2020_Ft": "0.9736370492432588391636849456823610140571668846030755540188828363822126642567562676191",
+      "Vud_at_Seng2018_delta_rv_and_HT2020_Ft": "0.9736688222398679143525054266123904321276038401976655153650379584907806663443624361121",
+      "Vud_shift_QOU_minus_Seng2018": "-3.1772997e-5",
+      "Vud_HT2020_published_ref": "0.97373",
+      "Q1_axial_quench_21826": "0.7527021132519654015937793516202361378301755988749046813260281571031679641636802336367",
+      "Gorchtein_Q1_dNS_E_pct_21826": "-0.06646193908",
+      "Q1_fourth_power_0nubb_quench_21849": "0.3209907676328505594589241930759897542157407974693993518905584393364641502820626179153",
+      "T12_0nubb_enhancement_factor_inv_Q1_4": "3.11535439905",
+      "stage_t2_vud_sensitivity_resid": "1.0541846e-121",
+      "closure_ledger": {
+        "closed_in_QOU": [
+          "Inner weak radiative correction Delta_R^V = 0.024737 (+0.304 sigma vs Seng 2018; 0 external dispersion)",
+          "Universal in-medium Gamow-Teller/superallowed axial quenching Q1 = 0.752702 -> delta_NS,E = -0.0665% (#21826)",
+          "Fourth-power 2nu-beta-beta & 0nu-beta-beta axial quenching factor Q1^4 = 0.32099 -> 3.115x T1/2 lift (#21849)"
+        ],
+        "remaining_tier2_continuum_seams_fake_retirements_0": [
+          "Shell-model isospin-breaking delta_C and nuclear-structure delta_NS,A (Hardy-Towner 2020)",
+          "Bare continuum 0nu-beta-beta nuclear matrix elements M_0nu and Dirac-Coulomb phase space G_0nu/G_2nu",
+          "F20 free nucleon (g_A, mu_S) Cloudy-Bag R_Bor dependence and AME2020 Q_beta in tritium mirror arm"
+        ]
+      },
+      "upstream_witness_sources": [
+        "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
+        "computations/standard_model/pion-axial-dressing-mucap-gp-and-superallowed-dns.witness.json",
+        "computations/standard_model/double-beta-fourth-power-quenching-and-0nu-discovery.witness.json"
+      ],
+      "double_beta_48Ca_M2nu_ref_loaded": "0.03483348033576851965771511121487465102262550242222654206162239258744945185151473749905"
+    },
+    "cross_engine_certification": {
+      "max_flint120_vs_mpmath100_diff": "1.2692539e-84",
+      "max_flint_arb_ball_radius": "6.8504067e-119",
+      "max_stage_t2_algebraic_resid": "1.5524349e-121",
+      "elapsed_seconds_str": "10.2671"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

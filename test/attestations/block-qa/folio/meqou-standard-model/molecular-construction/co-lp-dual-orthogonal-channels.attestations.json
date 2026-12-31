@@ -132,6 +132,21 @@
         "severity": "major",
         "evidence": "The closing paragraph restates paragraph 4: 'CO is isoelectronic with N_2. Both carry three shared orthogonal channels with the same Hecke-algebra structure.' The isoelectronic claim appears twice in this block and again in prop:co-lp-dual-binding.",
         "notes": "PROPOSED (not applied - math-adjacent): drop the final two sentences, or fold the D_0 sentence into paragraph 4. | NOT FIXED, flagged: the same closing sentence asserts D_0(CO)=11.09 eV 'is consistent with three occupied channels' while the block's cited witness gives sigma_channel_eV=0.8645, so 3*b_sigma=2.59 eV - a 4.3x UNDERbind, and the block's own limitation (ii) says the equal-channel model OVERbinds. See the trap-superlative entry."
+      },
+      {
+        "field_hash": {
+          "md": "67b0b3ff8a8d",
+          "ts": "388d01185dcb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: co-lp-dual-orthogonal-channels.md:29 still repeats 'CO is isoelectronic with N_2. Both carry three shared orthogonal channels...' from .md:25 while claiming D_0(CO) ~ 11.09 eV 'is consistent with three occupied channels' right after .md:27 notes 3 b_sigma (~2.59 eV) underbinds D_0."
       }
     ],
     "trap-performed-warmth": [
