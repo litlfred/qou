@@ -41,3 +41,18 @@ second-order difference operator). Koekoek, Lesky, Swarttouw (2010), §14.2 (q-R
 standard form `B(x)(y(x+1) − y(x)) + D(x)(y(x−1) − y(x))` has zero row sums up to the eigenvalue term). The last
 item is the reason to expect H in SOME gauge; whether the Racah-sum gauge of the Lean is that gauge is what is
 tested.
+
+## Result (2026-12-31, `sg_row_sum_probe.out.txt`)
+
+H FAILS. At δ = 3, 5 and 7: 1156 label tuples with at least two admissible j (1245 skipped), 10311 pairs, and
+every pair fails; the smallest failing case is (j₂, j₃, j₅, j₆) = (1, 1, 1, 1), j = 1, j′ = 2. So in the
+Racah-sum gauge of the Lean the row sum `coefUp + midP + coefDn` is not `W(j)` times a function of `j₄` alone:
+the recursion is not "Laplacian plus (eigenvalue − constant) × weight" in that gauge.
+
+Instrument control, added after the first run and not part of H: the transcribed `coefUp`, `midP`, `coefDn`
+satisfy the proved recursion with the Racah column on 2891 label tuples (entries 0..4) at δ = 3 and 5, zero
+failures. The first run (before the control was added) gave the same H lines.
+
+Not tested: any other gauge (the unitary one needs square roots; the q-Racah polynomial gauge of
+Koekoek–Lesky–Swarttouw §14.2, where zero row sums hold by construction for the difference equation in the
+polynomial variable). A statement in one of those gauges needs its own entry here first.
