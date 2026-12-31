@@ -5600,6 +5600,7 @@ import QOU.Nuclear.CoefficientPurity
 import QOU.Nuclear.ColorTubeExtensiveChannelAndSpectralPairWeight
 import QOU.Nuclear.CompleteStructureExclusion
 import QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade
+import QOU.Nuclear.CompositeQBetaQAlphaCorrelatedCancellationBridge
 import QOU.Nuclear.ConfinementBlockDecomposition
 import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.Nuclear.ContactWeightWenzlTrace
