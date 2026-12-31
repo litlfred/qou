@@ -10,8 +10,20 @@ Sign onset n_2 = 10 is proved in Lean (YoungDiagramTailThirdInstance.nuDepthTwo_
 Audit: docs/audits/2026-11-27-covariance-kernel-depth-two-tail.md.  No fit; nothing wired.
 """
 from fractions import Fraction as F
-from math import comb, factorial
 import sys
+
+
+def factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    return factorial(n) // (factorial(k) * factorial(n - k))
 
 
 def parts(n, m=None):

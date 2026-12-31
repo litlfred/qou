@@ -576,7 +576,13 @@ def main():
                 "z_- = z - (q - q^-1); Ocneanu/HOMFLY form at a^2 = z/z_-"),
     )
     _wb.add_parameter("n_lambda_equalities_checked", n_checked)
-    out = _wb.save()
+    out = _wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic verification of Wenzl Markov-trace weights y_lambda(q) "
+            "in indeterminate q; never evaluates numerical q0"
+        ),
+    })
     print("witness written:", out)
     return 0 if all_match else 1
 
