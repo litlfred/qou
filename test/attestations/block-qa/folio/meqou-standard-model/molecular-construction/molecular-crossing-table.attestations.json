@@ -610,6 +610,20 @@
         "severity": "minor",
         "evidence": "Four spaced dashes in ~25 lines of prose, each appending an explanatory afterthought where a colon or full stop belongs: 'only electromagnetic interactions remain - the strong force is confined'; '(sigma, repulsive) - the strong pp crossing only operates'; 'are identity - neutrons from different atoms do not interact'; 'retains the EM attraction - this is the covalent bond channel'. Density, not any single use, is the tell.",
         "notes": "STRUCTURAL by volume (4 sites, more than the 2-sentence inline budget). Proposed: replace each with a full stop or colon, e.g. 'only electromagnetic interactions remain: the strong force is confined within each nucleus.'"
+      },
+      {
+        "field_hash": {
+          "md": "cf359b639de0",
+          "ts": "5c9b62db0af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: all four spaced em-dashes were replaced by subordinating clauses, semicolons, colons, and full stops (0 em-dashes remain)."
       }
     ],
     "trap-triples": [

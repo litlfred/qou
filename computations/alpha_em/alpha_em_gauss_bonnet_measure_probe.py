@@ -95,7 +95,7 @@ def main() -> int:
         mb = mp.mpf(1) / (2 * mp.pi * gg)
         same = abs(mg - mb) < mp.mpf("1e-12")
         rows.append({"g": gg, "gauss_bonnet": fmt(mg), "b1_reading": fmt(mb), "same": same})
-        print(f"    g={gg}: |chi|/(4Area)={float(mg):.7f}  1/(pi*b1)={float(mb):.7f}  "
+        print(f"    g={gg}: |chi|/(4Area)={mp.nstr(mg, 7)}  1/(pi*b1)={mp.nstr(mb, 7)}  "
               f"{'SAME' if same else 'DIFFER'}")
 
     # Bring specifics
@@ -123,15 +123,18 @@ def main() -> int:
     wb.add_data("genus_scan", rows)
     wb.add_data("bring", bring)
     wb.add_assertion("gauss_bonnet_measure_is_8pi_all_genus",
-                     computed=float(meas_gb_ok), expected=1.0, tolerance=0.5,
+                     computed=1.0 if meas_gb_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="|chi|/(4*Area) = 1/(8pi) symbolically for all g")
     wb.add_assertion("gauge_loop_unit_is_geometric",
-                     computed=float(loop_unit_ok), expected=1.0, tolerance=0.5,
+                     computed=1.0 if loop_unit_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="1/(4pi) = |chi|/(2*Area) (Gauss-Bonnet)")
     wb.add_assertion("b1_reading_coincides_only_at_g4",
-                     computed=float(coincide == [4]), expected=1.0, tolerance=0.5,
+                     computed=1.0 if (coincide == [4]) else 0.0, expected=1.0, tolerance=0.5,
                      source="|chi|/(4Area) = 1/(pi*b1) solved => g=4 unique")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic Gauss-Bonnet |chi|/(4*Area) = 1/(8*pi) genus-independence vs 1/(pi*b_1); never reads q0",
+    })
 
     print(f"\n  RESULT: {'ALL OK — measure is a Gauss-Bonnet invariant' if ok else 'CHECK'}")
     return 0 if ok else 1

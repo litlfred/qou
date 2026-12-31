@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beiraodaveiga2002",
+  "type": "article-journal",
+  "title": "On the regularizing effect of the vorticity direction in incompressible viscous flows",
+  "author": [
+    {
+      "family": "Beirão da Veiga",
+      "given": "Hugo"
+    },
+    {
+      "family": "Berselli",
+      "given": "Luigi C."
+    }
+  ],
+  "container-title": "Differential and Integral Equations",
+  "volume": "15",
+  "issue": "3",
+  "page": "345-356",
+  "publisher": "Khayyam Publishing",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.57262/die/1356060864",
+  "URL": "https://doi.org/10.57262/die/1356060864"
+}
