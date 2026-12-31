@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:00:54Z",
- "generatedBy": "preview-index.yml run 53052153304",
+ "generatedAt": "2026-12-31T23:12:20Z",
+ "generatedBy": "preview-index.yml run 53053514662",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,47 @@
  },
  "prs": [
   {
+   "number": 22285,
+   "title": "N5: no linear braid-trace readout of the lepton ladder is Koide for 1 \u2264 q \u2264 3 (Lean, preregistered)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2a27962222defc3f5b034e3dae6a2dfdade391ff",
+   "branch": "claude/n5-single-trace-rule-koide-obstruction-2026-12-31",
+   "updatedAt": "2026-12-31T23:12:01Z",
+   "createdAt": "2026-12-31T22:50:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22295,
+   "title": "q-NS: one viscous term (definition \u03bd_q \u0394_q v; Archimedean stress form) \u2014 owner card 'A One term'",
+   "stage": "draft",
+   "labels": [],
+   "head": "dc1a3bccba6472c8406513f93771aea2c7166ce7",
+   "branch": "claude/nu-q-viscous-terms-check-2026-12-31",
+   "updatedAt": "2026-12-31T23:07:03Z",
+   "createdAt": "2026-12-31T23:07:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22279,
+   "title": "Citations: nine Crossref-verified records replace raw or secondary citations (qou-au6c, qou-au7c, qou-au8c)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9df0ef6e30a55d77969f900110114f9f60deef94",
+   "branch": "claude/citation-hygiene-au6c-au7c-au8c-2026-12-31",
+   "updatedAt": "2026-12-31T23:03:28Z",
+   "createdAt": "2026-12-31T22:40:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22292,
    "title": "docs(meqou-standard-model): VSTF Phase-2 remediation Batch R6 (15 non-PROVABLE blocks + 20 pass attestations)",
    "stage": "merge",
@@ -142,18 +183,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22277,
-   "title": "The correct statement behind the dilogarithm conjecture: a Heisenberg multiplicative integral over a simplex (Lean + audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4d93aa9cd4ca790a498050c4801fb5aaa7c38cc2",
-   "branch": "claude/dilogarithm-heisenberg-simplex-2026-12-31",
-   "updatedAt": "2026-12-31T22:59:07Z",
-   "createdAt": "2026-12-31T22:39:21Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22276,
@@ -211,21 +240,6 @@
    "thread": {}
   },
   {
-   "number": 22285,
-   "title": "N5: no linear braid-trace readout of the lepton ladder is Koide for 1 \u2264 q \u2264 3 (Lean, preregistered)",
-   "stage": "draft",
-   "labels": [],
-   "head": "2a27962222defc3f5b034e3dae6a2dfdade391ff",
-   "branch": "claude/n5-single-trace-rule-koide-obstruction-2026-12-31",
-   "updatedAt": "2026-12-31T22:58:06Z",
-   "createdAt": "2026-12-31T22:50:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
    "number": 22288,
    "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
    "stage": "draft",
@@ -253,18 +267,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22286,
-   "title": "Habiro's theorem, stage 3 (abstract): C_k-equivalent elements agree modulo filtration degree k (Lean, qou-q64u)",
-   "stage": "draft",
-   "labels": [],
-   "head": "91d7d00dd94228451fcb6292c7352762d25c12d7",
-   "branch": "claude/habiro-clasper-s3-filtered-units-2026-12-31",
-   "updatedAt": "2026-12-31T22:51:56Z",
-   "createdAt": "2026-12-31T22:51:56Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22284,
@@ -475,18 +477,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22279,
-   "title": "Citations: nine Crossref-verified records replace raw or secondary citations (qou-au6c, qou-au7c, qou-au8c)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6d73cb15acc780aabfa05b400f2f22e914a66177",
-   "branch": "claude/citation-hygiene-au6c-au7c-au8c-2026-12-31",
-   "updatedAt": "2026-12-31T22:40:52Z",
-   "createdAt": "2026-12-31T22:40:52Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22278,
