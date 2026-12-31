@@ -104,6 +104,21 @@
         "severity": "major",
         "evidence": "Half the block is a contentless significance closer: 'This structural existence theorem underpins the harmonic analysis on the categorical Frobenius-Hopf algebra A.' It names no property, no decomposition and no consequence - 'underpins' is doing all the work - and it is placed exactly where a quotable line goes.",
         "notes": "Proposed (not applied: the replacement needs content only the author can supply): either delete the sentence and let the block be the one concrete statement it actually makes, or replace it with the specific fact intended, e.g. 'These projections are the Peter-Weyl idempotents of A' - which is checkable, whereas 'underpins the harmonic analysis' is not."
+      },
+      {
+        "field_hash": {
+          "md": "b6f76657b166",
+          "ts": "3589d45ae2de"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/quantum-observable-universes/categorical-fourier-transform-exists-harmonic.md:1 still closes a two-sentence remark with the content-free significance clause 'would underpin the harmonic analysis on the categorical Frobenius-Hopf algebra A.'"
       }
     ],
     "trap-meta-commentary": [
