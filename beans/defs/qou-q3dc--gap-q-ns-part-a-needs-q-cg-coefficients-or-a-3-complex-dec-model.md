@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T18:40:00Z
-updated_at: 2026-12-05T08:46:07Z
+updated_at: 2026-12-31T15:51:04Z
 parent: qou-a3n3
 targets:
     - 'conj:regularity-breakdown'
@@ -153,3 +153,7 @@ Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Status note; Part A stays open. New on main: PR #21140 (commit fba9dd9e13d, 2026-12-28) restates the sign law of the triad coupling over an ordered commutative ring (q_ns_gamma_sign_law.lean, q_ns_triad_eigen_signs.lean, q_ns_triple_product_positivity.lean). The q-Clebsch–Gordan triad coefficients (or a 3-complex DEC model) asked for here are still not on main.

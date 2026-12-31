@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-10-12T20:57:49Z
-updated_at: 2026-11-29T10:25:10Z
+updated_at: 2026-12-31T15:51:04Z
 parent: qou-vo9t
 targets:
     - 'thm:ns-singularity-descartes'
@@ -50,3 +50,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+Status note; stays open (it audits the corpus's regularity claims). New on main: PR #22196 (commit 2b5d4af1497, 2026-12-31) adds QOU/FluidDynamics/TaoAveragedNSBarrierBridge.lean, a Stage-T2 cited formalisation of Tao (2016)'s averaged-NS dyadic cascade barrier, plus audit docs/audits/2026-12-31-tao2016-averaged-ns-barrier-lean.md. The bean's per-claim verdicts and the gaps in the q-NS proof sketch are not changed by it; the barrier is now available in Lean for citing.
