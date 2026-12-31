@@ -11,7 +11,7 @@ tags:
     - unstaffed
 parent: qou-10v9
 created_at: 2026-12-10T15:00:00Z
-updated_at: 2026-12-31T23:20:00Z
+updated_at: 2026-12-31T23:55:00Z
 ---
 
 Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion ("anything outstaning on accuract? Q_alpha bad still") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arms; `selected = "none"`).
@@ -29,3 +29,20 @@ Two things a worker should know before starting:
 - The 12-17 audit left the Form C rows for the owner (one of six candidates for the order-alpha^2 term; made canonical by the owner on 2026-12-15); card option B was not taken, so they stay Conditional.
 
 No proof work was attempted in this pass.
+
+## 2026-12-31 23:55Z — Cottingham half read, corpus first (session_01EucfRoPjLK5N2ghvXT4GRo); no proof PR opened, and why
+
+**Finding: the two Cottingham classes carry no hypothesis that a proof could discharge.**
+
+- `CottinghamInelasticBreitDarwinSplitClass` (`QOU/EightfoldWay/CottinghamInelasticAndBreitDarwin.lean`, line 200) has four fields: `dmStrong` equals the Type-B character expression times `mP`; `dmNet = dmStrong + dmBorn + dmPolInel + dmRecoil`; `mN = mP + dmNet`; `qBeta = dmNet - me`. `CottinghamTypeBNucleonSplitClass` (`DiquarkQuadrupoleIsobaricIdentity.lean`, line 273) is the same with one electromagnetic term.
+- Every field is a definition of one symbol by the others. The electromagnetic terms `dmBorn`, `dmPolInel`, `dmRecoil`, `dmEM` are free parameters of the class: nothing ties them to the Cottingham formula or to the model. An instance therefore exists for any numbers one likes. The file proves this itself: `cottinghamInelasticBreitDarwinSplitClass_rational_consistent` builds one over the rationals at `q = 2` with `dmBorn = -48`, `dmPolInel = -25`, `dmRecoil = -1`.
+- So "an instance proved from the model" (this item's done-when) can be written in a few lines and would establish nothing; it would be the vacuous discharge this item forbids ("never by adding an instance that assumes the conclusion"). I did not write it.
+
+**Where the unproved content actually is** (none of it inside these classes):
+1. The reading that the model's neutron-proton split IS strong term plus electromagnetic self-energy plus recoil: an identification (`ident:type-b-higgs-pole-split` and the Cottingham conjecture block).
+2. The value of the electromagnetic term: the Cottingham formula with the Walker–Loud subtraction and a dipole form factor, imported from the literature (External formula), evaluated at the anchor `q * Λ_D = m_p`, which is a hypothesis (qou-ef87).
+3. The choice of pathway A1 among five (Selected; audit `docs/audits/2026-12-31-pathway-a1-obstruction-check.md`, PR #22297 merged).
+
+**Proposed for this item** (for the swarm manager / owner; nothing changed): split it. Keep the Form C half here. Replace the Cottingham half by qou-ef87 (derive the anchor, settle A3) plus one item to state point 1 as an identification block with the model quantity named in Lean, so that the row's label rests on something a reader can check. As they stand, the two classes should not be cited on the page as the "conjecture" the row is conditional on.
+
+Form C half: not read in this pass.
