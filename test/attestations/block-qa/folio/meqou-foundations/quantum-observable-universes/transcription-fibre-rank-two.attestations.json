@@ -233,6 +233,28 @@
         },
         "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
         "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-delta (md c212769b5222) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "2b014fa98fb3",
+          "ts": "3d81afb6417f",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against MathlibExt.TranscriptionFibreRankTwo.transcription_fibre_rank_two: items 1-3 (classical specialization n=2, Bichon rank-2 standard form and emergent positive-definite metric, polynomial growth / Noetherian vacuum algebra iff n <= 2) match Lean verbatim; only Option B degree-two explicitness and L4b cleanup were applied.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "0cf38643d6d8"
+        }
       }
     ]
   }
