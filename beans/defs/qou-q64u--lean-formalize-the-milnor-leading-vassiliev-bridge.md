@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-31T22:49:24Z
+updated_at: 2026-12-31T23:05:08Z
 parent: b9cj
 ---
 
@@ -110,3 +110,5 @@ Papers obtained through export.arxiv.org (arxiv.org itself is not an allowed hos
 - 2026-12-31: paper intake PR #22254 merged into main as 681ab2810eec8928910b51e586d738a42bd8c1fa. Next: converse inclusion Γ_{k-1} ≤ ckSubgroup g k for generating families (no cache needed).
 
 - 2026-12-31: PR #22274 merged into main as 9ce5c0c74d9e1e38950f15359f439b71cc336869 (ckSubgroup_eq_lcs: for a generating family the C_k subgroup is the lower-central-series term). Next: S3 in abstract form, units of a filtered ring (session_01EucfRq5DQ2E9WYR3PV4nNj).
+
+- 2026-12-31: S3 (abstract form) ready as PR #22286, head 91d7d00dd94228451fcb6292c7352762d25c12d7: QOU/BraidsAndKnots/Clasper/FilteredUnits.lean (RingFiltration; lcs_sub_one_mem; CkRel.sub_mem; CkRel.functional_eq). Lean-only; lean-direct exit 0, KG PASS, strangler clean. Left for S3: the augmentation-ideal instance for Z[G]; the closed-braid statement (waits on qou-cr35).
