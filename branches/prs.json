@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:04:38Z",
- "generatedBy": "preview-index.yml run 52866959882",
+ "generatedAt": "2026-12-31T00:07:25Z",
+ "generatedBy": "preview-index.yml run 52867234866",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,62 @@
   }
  },
  "prs": [
+  {
+   "number": 22142,
+   "title": "Foundations (General Tower Pillar T15): Polya Transience, Mermin-Wagner IR Threshold, Wilson-Fisher Critical Dimension, and Four-Way Watson Triple Integrals (d = 1..7)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a8091af5a48116dbf07da3eaefc38d1bdbc0114a",
+   "branch": "antigravity/w4-t15-polya-watson-critical-dim-2026-12-30",
+   "updatedAt": "2026-12-31T00:06:56Z",
+   "createdAt": "2026-12-31T00:06:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22141,
+   "title": "General Tower Pillar T12: D = d + 1 Seeley\u2013DeWitt Spectral Action (a\u2080..a\u2088) & Conformal-Anomaly / Marginal-a\u2084 Uniqueness at d = 3",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0e1faeeca5009af6c2b3c7741b4600ca17adc4f6",
+   "branch": "antigravity/w5-general-tower-seeley-dewitt-t12-2026-12-30",
+   "updatedAt": "2026-12-31T00:05:38Z",
+   "createdAt": "2026-12-31T00:05:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22140,
+   "title": "General Tower Pillar T13: Permutohedral A_n* Lattice Geometry, Covering Thickness, Pyramid G(A_n*) & E_8/D_n Comparison (n=1..8)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9828623fcf7d948abbfdaa08ef829be21bece50f",
+   "branch": "antigravity/w11-general-tower-t13-anstar-covering-kissing-voronoi-2026-12-30",
+   "updatedAt": "2026-12-31T00:05:12Z",
+   "createdAt": "2026-12-31T00:05:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22139,
+   "title": "feat(nuclear): Track-1 r-process waiting points, beta-delayed neutron windows, and Saha equilibrium",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e956aa06c5bb3addc535c68c50e371a5ee6ecb33",
+   "branch": "antigravity/w9-rprocess-beta-delayed-saha-2026-12-30",
+   "updatedAt": "2026-12-31T00:05:05Z",
+   "createdAt": "2026-12-31T00:05:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21893,
    "title": "docs(vol2,vol3): integrate Dec 30 flagship results across disjoint folio blocks (#21835, #21836, #21837, #21849, #21851, #21852, #21862)",
