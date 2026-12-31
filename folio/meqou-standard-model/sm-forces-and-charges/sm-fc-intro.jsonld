@@ -13,6 +13,10 @@
   "label": "prose:sm-fc-intro",
   "kind": "prose",
   "title": "Reading guide",
+  "cites": [
+    "references/klute2020-mit-8701",
+    "references/tong-sm-lectures"
+  ],
   "text": "sm-fc-intro.md",
   "provenance": "authored"
 }

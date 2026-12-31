@@ -1190,7 +1190,7 @@ def render_markdown_tables(res: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         "The complete per-reference index of these works, grouped by publisher or "
-        "owner, is in [the closed-access reference index](#app:closed-access-index)."
+        "owner, is in [the closed-access reference index](#meqou-annexes:app:closed-access-index)."
     )
     lines.append("")
     lines.append(END_MARKER)
