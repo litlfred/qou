@@ -1,0 +1,257 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:30:02.154303+00:00",
+  "commitSha": "1f6794a7b22d1f6e3b3a637da0541e5dd103e18a",
+  "assertions": [
+    {
+      "name": "Dual-engine FLINT 150-dps vs mpmath 140-dps max discrepancy across all certified quantities",
+      "computed": "2.51920354033765828192161209585633517358890832476113574605796e-139",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-120",
+      "source": "python-flint 150-dps arb vs mpmath 140-dps"
+    },
+    {
+      "name": "Exact Weinberg 7:-2 & 9:7 isospin identity max residual",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-130",
+      "source": "QOU.StandardModel.PionPionScatteringAdlerZeroAndPioniumBridge.weinberg_pipi_seven_to_minus_two_cleared"
+    },
+    {
+      "name": "Deser-Trueman pionium quadratic scaling residual",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-130",
+      "source": "QOU.StandardModel.PionPionScatteringAdlerZeroAndPioniumBridge.deser_trueman_pionium_quadratic_scaling"
+    },
+    {
+      "name": "All Stage-T2 Weinberg 7:-2, Adler zero, pionium lifetime, and f_0(500) checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.PionPionScatteringAdlerZeroAndPioniumBridge.mission18_pipi_pionium_premise_closure"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 225,
+  "computation": "pion-pion-scattering-adler-zero-and-pionium",
+  "scriptFile": "pion_pion_scattering_adler_zero_and_pionium_probe.py",
+  "scriptHash": "f8ba80e618ba",
+  "scriptCommitSha": "1f6794a7b22d1f6e3b3a637da0541e5dd103e18a",
+  "precisionMetadata": {
+    "compute_dps": 140,
+    "output_dps": 60,
+    "guard_digits": 80,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/pion_pion_scattering_adler_zero_and_pionium_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/pion_pion_scattering_adler_zero_and_pionium_probe.py --write"
+  },
+  "description": "Certified 105-dps proton-pinned dual-engine (FLINT 150-dps + mpmath 140-dps, 0 quadrature) witness for Pion-Pion Scattering (Weinberg 7:-2 law, 1-loop Gasser-Leutwyler, 2-loop CGL), Exact Adler Zero, Deser-Trueman Pionium (A_{2pi}) Lifetime vs CERN DIRAC & NA48/2, and f_0(500) Chiral Unitarity Threshold (selected = 'none', fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "work_dps": 140,
+    "flint_dps": 150,
+    "output_dps": 105,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "protocol": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps": 140,
+      "flint_dps": 150,
+      "output_dps": 105,
+      "quadrature_calls": 0,
+      "lean_bridge": "QOU.StandardModel.PionPionScatteringAdlerZeroAndPioniumBridge",
+      "audit_doc": "docs/audits/2026-12-30-pion-pion-scattering-adler-zero-and-pionium-audit.md"
+    },
+    "upstream_witness_sha256": {
+      "goldstone_21807": "b92df51303f595a6c40695a815c5e01a37ed41159d64e7b7f35bcc96e525d216",
+      "weinberg_21818": "12d4535f79e7b9809921b99edca28fbad909728d64609c37290092e16b86553f",
+      "alpha_21837": "0045da9cdcbc2bb9392073fd6c622dba8fd8f96f448179b1c81cf9adee8a4540",
+      "dgmly_splitting": "d9e83ca32404232120df81d879746fdfcb566d92a6874bacd30be5155780b72e"
+    },
+    "stage_t2_symbolic_verification": {
+      "all_polynomial_defects_zero": true,
+      "defects": {
+        "weinberg_7_to_minus_2": "0",
+        "weinberg_isospin_diff_9": "0",
+        "weinberg_ratio_9_over_7": "0",
+        "adler_zero_vanishing": "0",
+        "adler_threshold_3mpi2": "0",
+        "adler_s0_minus_mpi2": "0",
+        "f0_500_unitarity_crossing": "0",
+        "deser_trueman_quadratic_scaling": "0"
+      }
+    },
+    "pillar1_pipi_scattering_chiral_ladder": {
+      "Weinberg_LO_QOU": {
+        "a0_0_105dps": "0.156942345305357924438746028274055262212348764469537186771476462541812852347274929400538074675021243832642",
+        "a0_0_short": "0.156942345305",
+        "a0_2_105dps": "-0.044840670087245121268213150935444360632099646991296339077564703583375100670649979828725164192863212523612",
+        "a0_2_short": "-0.0448406700872",
+        "a0_minus_a2_105dps": "0.201783015392603045706959179209499622844448411460833525849041166125187953017924909229263238867884456356254",
+        "a0_minus_a2_short": "0.201783015393",
+        "relation_2a0_plus_7a2_residual": "0.0",
+        "relation_7diff_minus_9a0_residual": "0.0",
+        "sign_opposition_a2_lt_0_lt_a0": true
+      },
+      "GasserLeutwyler_1Loop_QOU": {
+        "a0_0_105dps": "0.197429015563595944580292438447154595682315380705090923519115068592543092505490656845980674458127215184409",
+        "a0_0_short": "0.197429015564",
+        "a0_2_105dps": "-0.0440833117449094871145970805567616962462828561198105492451098646874188769712076621766038561742620996357249",
+        "a0_2_short": "-0.0440833117449",
+        "a0_minus_a2_105dps": "0.241512327308505431694889519003916291928598236824901472764224933279961969476698319022584530632389314820134",
+        "a0_minus_a2_short": "0.241512327309",
+        "pull_a0_2_vs_NA48_2": "-0.268934487479"
+      },
+      "CGL_2001_2Loop_Roy_benchmark": {
+        "a0_0": "0.220 +- 0.005",
+        "a0_2": "-0.0444 +- 0.0010",
+        "a0_minus_a2": "0.265 +- 0.004",
+        "pull_a0_0_vs_NA48_2": "-0.212765957447",
+        "pull_a0_2_vs_NA48_2": "-0.340909090909",
+        "pull_diff_vs_NA48_2": "0.55"
+      }
+    },
+    "pillar2_adler_zero_and_f0_500_threshold": {
+      "Adler_zero_A_at_mpi2": "0.0",
+      "threshold_A_at_4mpi2_105dps": "6.76181374695037756857138044673298877227081338670724220701264244443005019748245298822809666251256250986508",
+      "threshold_A_at_4mpi2_short": "6.76181374695",
+      "subthreshold_A_at_0_105dps": "-2.25393791565012585619046014891099625742360446223574740233754748147668339916081766274269888750418750328836",
+      "subthreshold_A_at_0_short": "-2.25393791565",
+      "QOU_chiral_unitarity_sqrt_s_MeV_105dps": "476.395095489359139782748503812289016760340130188633651380667299464900134842487063703380494578839803464918",
+      "QOU_chiral_unitarity_sqrt_s_MeV_short": "476.395095489",
+      "QOU_21818_m_sigma_bare_MeV_short": "537.808215162",
+      "QOU_21818_m_sigma_rho_over_sqrt_q2_MeV_short": "546.740197244",
+      "CCL2006_pole_Re_MeV": "441",
+      "CCL2006_pole_halfwidth_MeV": "272",
+      "CCL2006_pole_modulus_MeV_105dps": "518.136082511148802544431659227115565881367661246552215579874391457038329735228463487228444886937815913219",
+      "CCL2006_pole_modulus_MeV_short": "518.136082511",
+      "both_QOU_scales_inside_PDG_400_550_window": true
+    },
+    "pillar3_deser_trueman_pionium_vs_DIRAC": {
+      "p_star_MeV_short": "35.5091240927",
+      "strict_chiral_log_lifetime_shortening": true,
+      "quadratic_scaling_residual": "0.0",
+      "by_chiral_order": {
+        "Weinberg_LO_QOU_bare": {
+          "a0_minus_a2_105dps": "0.201783015392603045706959179209499622844448411460833525849041166125187953017924909229263238867884456356254",
+          "a0_minus_a2_short": "0.201783015393",
+          "radiative_factor_1_plus_deltaA": "1.0",
+          "Gamma_eV_105dps": "0.124851179374711756741275440197934945208946621318718225728505688053508422893217561292674210441450903383769",
+          "Gamma_eV_short": "0.124851179375",
+          "tau_fs_105dps": "5.27197228089075558618566314784223892834936396427581223709046451537333098476812999585997593227496821244436",
+          "tau_fs_short": "5.27197228089",
+          "pull_sigma_vs_DIRAC_2011": "7.57847243175"
+        },
+        "Weinberg_LO_QOU_plus_rad": {
+          "a0_minus_a2_105dps": "0.201783015392603045706959179209499622844448411460833525849041166125187953017924909229263238867884456356254",
+          "a0_minus_a2_short": "0.201783015393",
+          "radiative_factor_1_plus_deltaA": "1.058",
+          "Gamma_eV_105dps": "0.132092547778445038632269415729415172031065525355203882820759017960611911421024179847649314647055055780028",
+          "Gamma_eV_short": "0.132092547778",
+          "tau_fs_105dps": "4.98296056794967446709419957262971543322246121387127810689079821868934875686968808682417384903116088132737",
+          "tau_fs_short": "4.98296056795",
+          "pull_sigma_vs_DIRAC_2011": "6.54628774268"
+        },
+        "GasserLeutwyler_1Loop_QOU_plus_rad": {
+          "a0_minus_a2_105dps": "0.241512327308505431694889519003916291928598236824901472764224933279961969476698319022584530632389314820134",
+          "a0_minus_a2_short": "0.241512327309",
+          "radiative_factor_1_plus_deltaA": "1.058",
+          "Gamma_eV_105dps": "0.189229005686984379483731032039392345238897907255578520390295089494601082856274381742284239267403889393072",
+          "Gamma_eV_short": "0.189229005687",
+          "tau_fs_105dps": "3.47838828677665763345983660478359597044556506385377903299728169900794796388851569839057197715615965735426",
+          "tau_fs_short": "3.47838828678",
+          "pull_sigma_vs_DIRAC_2011": "1.17281530992"
+        },
+        "CGL_2Loop_Roy_plus_rad": {
+          "a0_minus_a2_105dps": "0.265",
+          "a0_minus_a2_short": "0.265",
+          "radiative_factor_1_plus_deltaA": "1.058",
+          "Gamma_eV_105dps": "0.227824722140280198086145291232583175922529972967119786228527408868401013508702554520718657212009480217929",
+          "Gamma_eV_short": "0.22782472214",
+          "tau_fs_105dps": "2.88911559165521243348136708382085447911745453541915279300952795724702942641592165722786780456269552771257",
+          "tau_fs_short": "2.88911559166",
+          "pull_sigma_vs_DIRAC_2011": "-1.00340157056"
+        },
+        "NA48_2_exp_plus_rad": {
+          "a0_minus_a2_105dps": "0.2639",
+          "a0_minus_a2_short": "0.2639",
+          "radiative_factor_1_plus_deltaA": "1.058",
+          "Gamma_eV_105dps": "0.225937272583939954348950012215335691893765733551348470878867103262056449241714614909545871059223791424821",
+          "Gamma_eV_short": "0.225937272584",
+          "tau_fs_105dps": "2.91325087433487475866245974964852288968333373418327508007017627127860191208960785091363560891887799878287",
+          "tau_fs_short": "2.91325087433",
+          "pull_sigma_vs_DIRAC_2011": "-0.91057356025"
+        }
+      }
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "mpmath_140dps",
+        "python_flint_150dps_arb"
+      ],
+      "num_certified_quantities": 31,
+      "max_abs_discrepancy": "2.5192e-139",
+      "tolerance": "1e-120",
+      "all_passed": true
+    },
+    "comparison_boundary_experimental": {
+      "note": "Strictly isolated NA48/2 (2010), DIRAC (2011), CGL (2001), and CCL (2006) benchmarks; zero experimental values enter QOU derivations or parameter fitting.",
+      "NA48_2_2010": {
+        "a0_0": {
+          "central": "0.2210",
+          "err": "0.0047"
+        },
+        "a0_2": {
+          "central": "-0.0429",
+          "err": "0.0044"
+        },
+        "a0_minus_a2": {
+          "central": "0.2639",
+          "err": "0.0020"
+        }
+      },
+      "DIRAC_2011_pionium_tau_fs": {
+        "central": "3.15",
+        "err_hi": "0.28",
+        "err_lo": "0.26"
+      },
+      "CGL_2001_Roy": {
+        "a0_0": "0.220 +- 0.005",
+        "a0_2": "-0.0444 +- 0.0010",
+        "diff": "0.265 +- 0.004"
+      },
+      "CCL_2006_f0_500_pole_MeV": {
+        "Re": "441",
+        "Im_neg": "272"
+      }
+    },
+    "elapsed_ms": 286
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

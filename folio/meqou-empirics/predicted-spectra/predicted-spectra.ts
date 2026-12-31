@@ -128,6 +128,7 @@ export default chapter({
         "em-coupling-fixed-point",
         "em-coupling-fixed-point-proof",
         "alpha-em-form-b-c-pin-sensitivity-comparison",
+        "adstar-generic-homology-rhombus-and-small-t-window-comparison",
       ],
     }),
     section({
@@ -424,6 +425,7 @@ export default chapter({
         "golden-skew-dual-node-table-data",
         "golden-skew-dual-node-comparison",
         "golden-skew-dual-node-interpretation",
+        "generic-aether-hilbert-bring-genus-and-loop-koszul-comparison",
       ],
     }),
     section({
