@@ -40,7 +40,8 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps(80)
+DPS = 80
+set_compute_dps(DPS)
 
 from q_parameter import Q_MP  # noqa: E402
 
@@ -129,6 +130,13 @@ def _li2q_plus_product(x):
 # ── volume sources (existing producers, read-only) ───────────────────────
 
 def volumes(source, Z, N):
+    try:
+        return _volumes(source, Z, N)
+    finally:
+        mp.mp.dps = DPS  # callees call set_compute_dps(), which resets to 70
+
+
+def _volumes(source, Z, N):
     from mass_at_3A_proper import per_generator_V_hat_3A
     if source == "V_G":
         v = per_generator_V_hat_3A(Z, N, q=Q_MP, mode="per_generator_grouped")
@@ -147,6 +155,7 @@ def volumes(source, Z, N):
 def t1(Z, N):
     from mass_at_3A_proper import interleaved_block_V_hat_3A
     d = interleaved_block_V_hat_3A(Z, N, q=Q_MP, include_inter=(Z + N > 1))
+    mp.mp.dps = DPS
     return abs(mp.mpf(d["total_trace"]))
 
 

@@ -259,3 +259,9 @@ error was already at the 80-digit floor, because it required a strict decrease.
 That was a bug in the classifier, not a change of criterion. It was fixed to
 "at the floor, or still strictly decreasing" and the probe was re-run. No T1,
 T2, T3, R or amplification value changed between the two runs.
+
+The volume producers call `set_compute_dps()`, which reset the global precision
+to 70 digits partway through the first runs. The probe now puts it back to 80
+after each call. The volumes themselves are computed at the producers' own
+70-digit default; the kernels and sums are at 80. The printed values did not
+change.
