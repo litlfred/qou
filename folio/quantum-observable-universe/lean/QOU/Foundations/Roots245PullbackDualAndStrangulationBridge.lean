@@ -410,10 +410,9 @@ end Root4NuclearDensityAndStrutinsky
 section Root5aLambCutMoment
 
 private theorem finset_sum_le_sum {R ι : Type*}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [DecidableEq ι]
     (s : Finset ι) (f g : ι → R) (h : ∀ i ∈ s, f i ≤ g i) :
     ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert a s ha ih =>
@@ -434,7 +433,7 @@ Over any ordered commutative ring:
    energies `E_min ≤ E i ≤ E_max`, the weighted spectral moment is strictly
    trapped inside `[E_min, E_max]`. -/
 theorem root5a_lamb_cut_moment_mellin_dual_and_pinch {R : Type*} {ι : Type*}
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [DecidableEq ι]
     {C0 L_Bethe K_lo K K_hi dHO E_min E_max : R}
     (hC0 : 0 < C0) (hKlo : K_lo ≤ K) (hKhi : K ≤ K_hi)
     (s : Finset ι) (f E : ι → R)
