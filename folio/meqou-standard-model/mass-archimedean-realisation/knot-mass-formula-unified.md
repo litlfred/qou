@@ -1,4 +1,4 @@
-*The categorical mass of the vortex $\varrho$ is:*
+*This conjecture proposes that the categorical mass of the vortex $\varrho$ takes the form:*
 
 $$
   \boxed{
@@ -16,7 +16,7 @@ $$
 
 *where $\mathrm{Li}_2^q(z)$ is the symmetric q-dilogarithm. This integrates the Briggs–Klein expansion over each resolved defect.*
 
-The descended piece evaluates the basic topological trace. The :refterm[brane]{#meqou-annexes:brane} tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the :refterm[aether]{#meqou-annexes:aether}'s universal algebra representation overhead.
+The descended term evaluates the base Markov trace. The :refterm[brane]{#meqou-annexes:brane} tower sums the single-generator and pairwise $q$-dilogarithm contributions of the braid diagram, and the Frobenius co-Casimir term adds the $m_e$-scaled trace of $C_{\dim_q}^{H_n(R, q)}$ over the :refterm[aether]{#meqou-annexes:aether} algebra.
 
 The terms $-\mathrm{Li}_2^q(-|\hat V_i|)$ contain an absolute value, so they are archimedean. The tower is [not invariant under conjugation or the Markov moves](#ident:mass-endomorphism-tower).
 
