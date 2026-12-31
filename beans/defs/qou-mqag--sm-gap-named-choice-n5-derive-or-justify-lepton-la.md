@@ -2,13 +2,13 @@
 # qou-mqag
 $schema: bean/1.0.0
 title: 'SM gap (named choice N5): derive or justify "lepton ladder T(2,2g) and its genus-shift pairing m = g+1"'
-status: completed
+status: todo
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-31T23:34:51Z
+updated_at: 2026-12-31T23:35:35Z
 parent: qou-4iop
 ---
 
@@ -58,3 +58,7 @@ Owner card tap relayed 2026-12-31: "A Land, then test log (Recommended)".
 All three PRs are merged on main: 22285 (linear readouts, last commit on the file 2a27962222), 22303 (logarithm of the parameter-free Markov trace, 8575744f0a), 22312 (one sentence in rem:lepton-ladder-details citing both, 99f24bb8ae). Owner card taps relayed 2026-12-31: "A Test one trace rule", "A Land, then test log", "A Add it"; all three are rows in docs/coordination/owner-rulings.md.
 What this bean's question now has: two exact negatives, scope (a) — no linear braid-trace readout for 1 ≤ q ≤ 3; no logarithm of the parameter-free rank-two Markov trace for q ≥ 1. No derivation of a single rule. The N5 row stays an adopted assumption; its wording says rung 2 is a calibration (PR 22255).
 Not covered, left for whoever takes it up: logarithms of traces with free weights or at other Markov parameters; rules that differ between generations; q < 1; the sharp threshold for the linear class as an equivalence; that the real logarithm satisfies the two hypotheses of no_log_readout_koide (standard, not formalised).
+
+## 2026-12-31T23:35:35Z — reopened (swarm manager #2, https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ)
+Reopened under AGENTS.md rule 13a (owner, 2026-09-06): "Don't close beans with open conjectures". "What would discharge it" above asks for a derivation, a proof of necessity or a citation; none exists, and the N5 row stays an adopted assumption. The two exact negatives (PRs 22285, 22303, 22312) stand as recorded, scope (a), and need no rework.
+**Missing before this can close:** one of the three discharges above. Untested classes: logarithms of traces with free weights or at other Markov parameters; rules that differ between generations. Not claimed by anyone.
