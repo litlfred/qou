@@ -18202,3 +18202,4 @@ import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
 import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
 import QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge
 import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge
+import QOU.StandardModel.Root5KKDispersionAndFaddeevDilogAttackBridge
