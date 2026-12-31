@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:type-b-higgs-pole-split-comparison",
   title:
-    "Strong $n\\text{--}p$ isospin splitting, proton--muon Type-B boundary counterterm, and dimensional unit audit at the comparison boundary",
+    "Strong $n\\text{--}p$ isospin splitting, proton--muon Type-B boundary counterterm, and dimensional unit verification at the comparison boundary",
   interprets: "meqou-standard-model:prop:type-b-higgs-pole-split",
   uses: [
     "meqou-standard-model:prop:type-b-higgs-pole-split",

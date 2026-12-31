@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:nonabelian-koszul-and-generic-strand-pullback-comparison",
   title:
-    "Odd-colour cover-rank audit, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and $\\mathrm{SU}(7)_{\\mathrm{dark}}$ asymmetric dark-baryon bracket at 85 dps",
+    "Odd-colour cover-rank analysis, non-Abelian Casimir--Koszul shifts, weak-before-colour asymptotic-freedom loss, and $\\mathrm{SU}(7)_{\\mathrm{dark}}$ asymmetric dark-baryon bracket at 85 dps",
   interprets:
     "meqou-standard-model:thm:nonabelian-koszul-and-generic-strand-pullback",
   computation: {

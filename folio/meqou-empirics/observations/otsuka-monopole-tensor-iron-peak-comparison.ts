@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:otsuka-monopole-tensor-iron-peak-comparison",
   title:
-    "Zero-parameter $85$-dps $A = 17\\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron scorecard ($327$ nuclides, ${}^{16}\\mathrm{O} / {}^{40}\\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\\mathrm{Fe}$ closure)",
+    "Zero-parameter $85$-dps $A = 17\\dots 56$ iron-peak Otsuka monopole tensor and $T = 0$ quasideuteron comparison ($327$ nuclides, ${}^{16}\\mathrm{O} / {}^{40}\\mathrm{Ca}$ zero-shift invariants, and ${}^{56}\\mathrm{Fe}$ closure)",
   interprets: "meqou-standard-model:prop:otsuka-monopole-tensor-iron-peak",
   uses: [
     "meqou-standard-model:prop:otsuka-monopole-tensor-iron-peak",
