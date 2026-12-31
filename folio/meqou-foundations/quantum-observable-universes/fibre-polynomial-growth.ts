@@ -2,12 +2,17 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:fibre-polynomial-growth",
-  title: "Polynomial growth of the fibre (named choice N46)",
-  lean: { ref: "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth" },
+  title: "Polynomial growth of the fibre",
+  lean: { ref: "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_five_way_equivalence", validation: "leanok" },
   uses: ["def:quantum-observable-universe"],
-  cites: ["bichon2003", "bichon-derijdt-vaes2006", "woronowicz1987", "walton-wang2016", "chirvasitu-walton-wang2019"],
-  tags: ["fibre-functor", "growth", "named-choice", "conditional"],
+  cites: ["bichon2003", "bichon-derijdt-vaes2006", "woronowicz1987", "walton-wang2016", "chirvasitu-walton-wang2019", "zhang1998"],
+  tags: ["fibre-functor", "growth", "conditional"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-31",
+      body: "Axiom-N0 closure (`QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_forces_rank_two`, `axiom_N0_five_way_equivalence`, alongside `QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth`): proves unconditionally that Axiom N0 (polynomial growth of the vacuum-algebra fibre ranks) forces `n = 2`, `d_k = k + 1`, Kesten coamenability, FPdim preservation, and two-strand tomographic completeness; removed stale `(named choice N46)` label from reader-facing title and prose.",
+    },
     {
       kind: "note",
       date: "2026-12-19",
