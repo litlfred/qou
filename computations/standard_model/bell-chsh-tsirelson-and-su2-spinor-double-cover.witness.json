@@ -1,0 +1,261 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:03:52.050423+00:00",
+  "commitSha": "27099dbc94911921802178f454fdf5ce03e0ceba",
+  "assertions": [
+    {
+      "name": "sympy_all_11_classical_tsirelson_su2_and_wilson_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification of BellCHSHClassicalTsirelsonAndSU2SpinorDoubleCoverBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "python-flint (128-dps) vs mpmath (120-dps) across 29 quantities; max_rel_err=3.55983680489e-120"
+    },
+    {
+      "name": "internal_tsirelson_spinor_and_wilson_residuals_below_1e_115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "optimal singlet 2*sqrt(2), spinor 360/720 deg, SU(2) Wilson gauge trace; max=0e-127"
+    },
+    {
+      "name": "strict_classical_quantum_pr_box_hierarchy_2_lt_2sqrt2_lt_4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BellCHSHClassicalTsirelsonAndSU2SpinorDoubleCoverBridge.chsh_classical_quantum_pr_strict_hierarchy"
+    },
+    {
+      "name": "chsh_angle_sweep_peaks_strictly_at_pi_over_4_tsirelson_limit",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "S(pi/2) < S(pi/8) < S(pi/3) < S(pi/6) < S(pi/4) = 2*sqrt(2)"
+    },
+    {
+      "name": "zero_fit_and_zero_fake_retirements_contract",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "selected=none, fitted_parameters=0, fake_retirements=0, F26=OPEN"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 736,
+  "computation": "bell-chsh-tsirelson-and-su2-spinor-double-cover",
+  "scriptFile": "bell_chsh_tsirelson_and_su2_spinor_double_cover_probe.py",
+  "scriptHash": "062def11a977",
+  "scriptCommitSha": "27099dbc94911921802178f454fdf5ce03e0ceba",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bell_chsh_tsirelson_and_su2_spinor_double_cover_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bell_chsh_tsirelson_and_su2_spinor_double_cover_probe.py"
+  },
+  "description": "Zero-fit dual-engine 128/120/85-dps certification of Bell-CHSH classical ceiling (S^2 <= 4), non-commutative Landau-Tsirelson 3-term Sum-of-Squares bound (S^2 <= 8, S_Q = 2*sqrt(2)), SU(2) 2pi -> -1 / 4pi -> +1 spinor double cover, and local SU(2) gauge-invariant Wilson-loop trace (Issue #21933).",
+  "auditOnly": "docs/audits/2026-12-30-bell-chsh-tsirelson-and-su2-spinor-double-cover-closure.md",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "f26_status": "OPEN",
+    "issue_grounding": "#21933",
+    "flint_dps": 128,
+    "mpmath_dps": 120,
+    "output_dps": 85,
+    "numerical_quadrature_calls": 0,
+    "lean_module": "QOU.StandardModel.BellCHSHClassicalTsirelsonAndSU2SpinorDoubleCoverBridge",
+    "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/BellCHSHClassicalTsirelsonAndSU2SpinorDoubleCoverBridge.lean",
+    "dual_engine_quantity_count": 29,
+    "max_cross_engine_rel_err": "3.55983680489e-120",
+    "max_internal_residual": "0e-127",
+    "sympy_stage_t2_polynomial_defects": {
+      "classical_chsh_all_16_assignments_sq_eq_4": 0,
+      "landau_identity_pauli_tensor_4x4": 0,
+      "tsirelson_3term_sos_pauli_tensor_4x4": 0,
+      "tsirelson_optimal_bell_state_saturation_2sqrt2": 0,
+      "tsirelson_3term_sos_arbitrary_angle_phi": 0,
+      "singlet_optimal_chsh_equals_2sqrt2": 0,
+      "su2_2pi_spinor_neg_one": 0,
+      "su2_4pi_spinor_plus_one": 0,
+      "su2_to_so3_two_to_one_kernel": 0,
+      "quat_cyclic_trace_invariance": 0,
+      "quat_euler_four_square_norm": 0,
+      "su2_triangular_wilson_loop_local_gauge_invariance": 0
+    },
+    "readable_summary": {
+      "S_classical": "2",
+      "S_tsirelson_2sqrt2": "2.82842712474619",
+      "S_PR_box": "4",
+      "tsirelson_excess_over_classical_pct": "41.4213562373",
+      "P_win_classical": "0.75",
+      "P_win_quantum_tsirelson": "0.853553390593274",
+      "P_win_PR_box": "1",
+      "S_sweep_pi_over_8": "2.38895516517",
+      "S_sweep_pi_over_6": "2.59807621135",
+      "S_sweep_pi_over_4_opt": "2.82842712474619",
+      "S_sweep_pi_over_3": "2.50000000000",
+      "su2_wilson_tr_value": "0.397525275543755",
+      "su2_wilson_gauge_diff": "0e-126"
+    },
+    "internal_mathematical_residuals": {
+      "singlet_S_convA_minus_2sqrt2": "0e-127",
+      "singlet_S_convB_minus_2sqrt2": "0e-127",
+      "sweep_pi_4_minus_2sqrt2": "0e-127",
+      "S_Q_squared_minus_8": "0e-127",
+      "Pwin_Q_minus_cos2_pi_8": "0e-128",
+      "spinor_intensity_at_360deg": "0e-129",
+      "spinor_intensity_at_720deg_minus_1": "0e-128",
+      "su2_wilson_trace_gauge_diff": "0e-126",
+      "su2_wilson_norm_minus_1": "0e-127"
+    },
+    "certified_values_85dps": {
+      "sqrt_2": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "S_tsirelson_2sqrt2": "2.828427124746190097603377448419396157139343750753896146353359475981464956924214077701",
+      "tsirelson_excess_over_classical_frac": "0.4142135623730950488016887242096980785696718753769480731766797379907324784621070388504",
+      "tsirelson_excess_over_classical_pct": "41.42135623730950488016887242096980785696718753769480731766797379907324784621070388504",
+      "gap_PR_minus_tsirelson": "1.171572875253809902396622551580603842860656249246103853646640524018535043075785922299",
+      "ratio_PR_over_tsirelson": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "P_win_classical_CHSH": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "P_win_quantum_tsirelson": "0.8535533905932737622004221810524245196424179688442370182941699344976831196155267597126",
+      "P_win_quantum_cos2_pi_8": "0.8535533905932737622004221810524245196424179688442370182941699344976831196155267597126",
+      "P_win_PR_box": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "singlet_E00": "-0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "singlet_E01_convA": "-0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "singlet_E10": "-0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "singlet_E11_convA": "0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "singlet_S_optimal_convA": "2.828427124746190097603377448419396157139343750753896146353359475981464956924214077701",
+      "singlet_E01_convB": "0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "singlet_E11_convB": "-0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+      "singlet_S_optimal_convB": "2.828427124746190097603377448419396157139343750753896146353359475981464956924214077701",
+      "spinor_I_0deg": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "spinor_I_180deg": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "spinor_I_540deg": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "spinor_I_720deg_4pi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "su2_wilson_tr_original": "0.3975252755437551920959219614860906759329638427357364589112164217112416588580472109474",
+      "su2_wilson_tr_gauge_transformed": "0.3975252755437551920959219614860906759329638427357364589112164217112416588580472109474",
+      "su2_wilson_norm_sq": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "S_sweep_pi_over_8": "2.388955165168770496656089584159965993705905315105300416911492558214058988543217383908",
+      "S_sweep_pi_over_6": "2.598076211353315940291169512258808550414207880715570942083710469177899525363200055622",
+      "S_sweep_pi_over_4_opt": "2.828427124746190097603377448419396157139343750753896146353359475981464956924214077701",
+      "S_sweep_pi_over_3": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "spinor_I_360deg_2pi_destructive": "0e-129",
+      "S_sweep_pi_over_2": "0e-128"
+    },
+    "cross_engine_rel_errors": {
+      "sqrt_2": "3.55983680489e-120",
+      "S_tsirelson_2sqrt2": "0.0",
+      "tsirelson_excess_over_classical_frac": "0.0",
+      "tsirelson_excess_over_classical_pct": "0.0",
+      "gap_PR_minus_tsirelson": "0.0",
+      "ratio_PR_over_tsirelson": "3.4229200047e-120",
+      "P_win_classical_CHSH": "0.0",
+      "P_win_quantum_tsirelson": "3.40276773327e-121",
+      "P_win_quantum_cos2_pi_8": "2.26851182218e-121",
+      "P_win_PR_box": "0.0",
+      "singlet_E00": "6.8458400094e-121",
+      "singlet_E01_convA": "6.8458400094e-121",
+      "singlet_E10": "6.8458400094e-121",
+      "singlet_E11_convA": "5.47667200752e-121",
+      "singlet_S_optimal_convA": "1.36916800188e-121",
+      "singlet_E01_convB": "5.47667200752e-121",
+      "singlet_E11_convB": "6.8458400094e-121",
+      "singlet_S_optimal_convB": "0.0",
+      "spinor_I_0deg": "0.0",
+      "spinor_I_180deg": "0.0",
+      "spinor_I_540deg": "9.68147978712e-122",
+      "spinor_I_720deg_4pi": "0.0",
+      "su2_wilson_tr_original": "1.33949064638e-120",
+      "su2_wilson_tr_gauge_transformed": "1.0959468925e-120",
+      "su2_wilson_norm_sq": "1.93629595742e-121",
+      "S_sweep_pi_over_8": "6.48416005677e-121",
+      "S_sweep_pi_over_6": "1.9377297199e-120",
+      "S_sweep_pi_over_4_opt": "1.36916800188e-121",
+      "S_sweep_pi_over_3": "1.54903676594e-121"
+    },
+    "comparison_boundary_experimental": {
+      "policy": "Experimental Bell tests and 4pi neutron spinor interferometry records are strictly quarantined here and NEVER enter any witness assertion.",
+      "hensen_2015_nature_526_682": {
+        "citation": "B. Hensen et al., Nature 526, 682-686 (2015), arXiv:1508.05949",
+        "system": "Delft diamond NV electron spins separated by 1.3 km (245 event-ready trials)",
+        "S_obs": "2.42",
+        "S_sigma": "0.20",
+        "p_value": "0.039",
+        "z_above_classical_2": "2.1",
+        "z_vs_tsirelson_2sqrt2": "-2.0421356"
+      },
+      "giustina_2015_prl_115_250401": {
+        "citation": "M. Giustina et al., Phys. Rev. Lett. 115, 250401 (2015), arXiv:1511.03190",
+        "system": "Vienna loophole-free polarization-entangled photons",
+        "p_value_upper": "3.74e-31",
+        "significance_sigma": "11.5"
+      },
+      "shalm_2015_prl_115_250402": {
+        "citation": "L. K. Shalm et al., Phys. Rev. Lett. 115, 250402 (2015), arXiv:1511.03189",
+        "system": "NIST loophole-free entangled photons",
+        "p_value_unadjusted": "5.9e-9",
+        "p_value_adjusted": "2.3e-7"
+      },
+      "storz_2023_nature_617_265": {
+        "citation": "S. Storz et al., Nature 617, 265-270 (2023)",
+        "system": "ETH Zurich superconducting transmon qubits across 30 m cryogenic waveguide (> 1e6 trials)",
+        "S_obs": "2.0747",
+        "S_sigma": "0.0033",
+        "p_value_upper": "1e-108",
+        "z_above_classical_2": "22.636364",
+        "z_vs_tsirelson_2sqrt2": "-228.40216"
+      },
+      "neutron_4pi_interferometry_1975_1978": {
+        "citations": [
+          "H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, U. Bonse, Phys. Lett. A 54, 425-427 (1975)",
+          "S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, Phys. Rev. Lett. 35, 1053-1055 (1975)",
+          "H. Rauch, A. Wilfing, W. Bauspiess, U. Bonse, Z. Phys. B 29, 281-284 (1978)"
+        ],
+        "rauch_1978_primary_deg": "716.8 +/- 3.8",
+        "rauch_1978_z_vs_720deg": "-0.84210526",
+        "rauch_1978_z_vs_360deg": "93.894737",
+        "werner_rauch_benchmark_715p8_deg": "715.8 +/- 3.8",
+        "benchmark_715p8_z_vs_720deg": "-1.1052632",
+        "benchmark_715p8_z_vs_360deg": "93.631579",
+        "verdict": "Confirms SU(2) 4pi = 720 deg spinor double-cover within ~1 sigma while ruling out classical SO(3) 360 deg periodicity at > 93 sigma."
+      },
+      "honesty_boundary": {
+        "f26_status": "OPEN",
+        "fake_retirements": 0,
+        "note": "No experimental Bell test has ever exceeded Tsirelson's 2*sqrt(2) ceiling; Popescu-Rohrlich S = 4 boxes remain unphysical under algebraic star-ring quantum mechanics."
+      }
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure algebraic Bell-CHSH / Landau-Tsirelson sum-of-squares, SU(2) spinor double-cover, and local gauge-invariant Wilson-loop identities; completely independent of q_0 pin."
+}
