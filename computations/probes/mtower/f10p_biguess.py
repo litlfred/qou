@@ -14,21 +14,24 @@ from f10n_guess import nullspace_modp  # noqa: E402
 from f10p_binewton import binewton  # noqa: E402
 
 
-def try_shape(C, bmax, A, P, S, D, e=4):
+def try_shape(C, bmax, A, P, S, D, e=4, Dm=None, nmax=None):
+    Dn = D
+    Dm = D if Dm is None else Dm
     imax = max(i for i, _ in S)
     jmax = max(j for _, j in S)
     rows = []
-    zp = [pow(A, e * t, P) for t in range(bmax + 1)]
-    for n in range(0, bmax - imax + 1):
+    zp = [pow(A, e * t, P) for t in range(max(bmax, nmax or 0) + 1)]
+    nlim = bmax if nmax is None else nmax
+    for n in range(0, nlim - imax + 1):
         for m in range(0, bmax - jmax + 1):
             vals = [C[(n + i, m + j)] for i, j in S]
             if not any(vals):
                 continue
             mono = []
             pn = 1
-            for dn in range(D + 1):
+            for dn in range(Dn + 1):
                 pm = 1
-                for dm in range(D + 1):
+                for dm in range(Dm + 1):
                     mono.append(pn * pm % P)
                     pm = pm * zp[m] % P
                 pn = pn * zp[n] % P
