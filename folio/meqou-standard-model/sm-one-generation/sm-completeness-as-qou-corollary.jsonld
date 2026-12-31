@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:sm-completeness-from-generic-qou",
+  "kind": "corollary",
+  "title": "Standard Model completeness as a specialization of generic-QOU completeness",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
+    "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger",
+    "papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-sm-completeness-from-generic-qou"
+  ],
+  "tags": [
+    "completeness",
+    "standard-model",
+    "specialization",
+    "operator-exhaustion",
+    "unwanted-terms"
+  ],
+  "leanRef": "qou:QOU.Foundations.GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge.general_tower_unique_sm_qou_slice",
+  "text": "sm-completeness-as-qou-corollary.md",
+  "provenance": "authored"
+}

@@ -7,6 +7,9 @@ export default prose({
     "gqou-operator-multi-index",
   ],
   uses: [
+    "thm:generic-qou-completeness",
+    "rem:generic-qou-unwanted-terms-ledger",
+    "rem:generic-qou-completeness-reader-guide",
     "meqou-annexes:prop:gauge-hecke-braid-three-faithful",
     "tbl:intro-sm-26-parameters",
     "meqou-annexes:app:standard-model",

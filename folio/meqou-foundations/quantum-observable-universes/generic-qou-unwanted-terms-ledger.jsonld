@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-qou-unwanted-terms-ledger",
+  "kind": "remark",
+  "title": "The six unwanted terms: algebraic fate and honest open ledger",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter"
+  ],
+  "tags": [
+    "unwanted-terms",
+    "completeness",
+    "generic-qou",
+    "reflection-positivity",
+    "cosmological-constant",
+    "higgs-hierarchy",
+    "open-problem"
+  ],
+  "text": "generic-qou-unwanted-terms-ledger.md",
+  "provenance": "authored"
+}

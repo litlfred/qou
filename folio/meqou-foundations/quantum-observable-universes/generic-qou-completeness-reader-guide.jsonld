@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-qou-completeness-reader-guide",
+  "kind": "remark",
+  "title": "Specialization funnel to the Standard Model slice",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
+    "papers/meqou-foundations/blocks/rem-generic-qou-unwanted-terms-ledger"
+  ],
+  "tags": [
+    "completeness",
+    "generic-qou",
+    "selection-funnel",
+    "standard-model-specialization"
+  ],
+  "leanRef": "qou:QOU.Foundations.GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge.general_tower_unique_sm_qou_slice",
+  "text": "generic-qou-completeness-reader-guide.md",
+  "provenance": "authored"
+}
