@@ -5981,6 +5981,7 @@ import QOU.Nuclear.SimplicialRegimeBoundary
 import QOU.Nuclear.SiteCentredThreeFour
 import QOU.Nuclear.SiteRegionWall
 import QOU.Nuclear.SixOneShapeDiscriminant
+import QOU.Nuclear.SolarLuminosityCNOAndSNONeutralCurrentBridge
 import QOU.Nuclear.SpacingFromOneOperator
 import QOU.Nuclear.SpectralDualityTransfer
 import QOU.Nuclear.SpectralDualityTransferThree
@@ -18035,6 +18036,10 @@ import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
 
 import QOU.StandardModel.CMBSpectralDistortionsAndTSZNullCrossingBridge
+import QOU.StandardModel.JwstNeutralHydrogenCocoonShapeBridge
+import QOU.StandardModel.N64AndRemainingActiveNTableWave2ClosureBridge
+import QOU.StandardModel.AharonovBohmDiracQuantizationAndMonopoleBridge
+import QOU.StandardModel.RadiativeBsGammaAndChiralKaonTwoPhotonBridge
 import QOU.StandardModel.OpenFTableWave2RemainingSeamsClosureBridge
 import QOU.MassTheory.AdlerRatioThresholdStaircaseAndDrellYanColorBridge
 import QOU.Gravity.ChristodoulouGWMemoryAndBMSFluxBalanceBridge
