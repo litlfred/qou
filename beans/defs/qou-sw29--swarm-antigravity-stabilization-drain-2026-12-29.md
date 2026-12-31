@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-31T00:30:20Z
+updated_at: 2026-12-31T00:45:21Z
 ---
 
 ## Role & Peer Coordination
@@ -123,3 +123,5 @@ updated_at: 2026-12-31T00:30:20Z
 - **2026-12-31T00:00:18Z:** Train 15 active (`1` landed in Train 15, `origin/main @ 1859c120293b`, `159` cumulative on `litlfred/qou`); `165` open `ready-to-merge` (`147` `antigravity/*`, max `#22137`); `S1` `#22131` (W21 crossed `202` drains, W22 active), `S7` `#22125` (B21 `<50` traps left, B22 `41->0` finish active), `S2` W32 & `S5` K7 active; `#22030` `OPEN`.
 
 - **2026-12-31T00:30:20Z:** Train 15 running (`11` landed in Train 15, `origin/main @ ff79ec1e0114`, `169` cumulative on `litlfred/qou`); `183` open `ready-to-merge` (`171` `antigravity/*`, max `#22165`); `S7` hit `qou-vstf` `480->0` (`#22143`) & `S5` finished Slice K7 (`#22147`); subagents paused on 429 individual quota (`resets ~20:50Z`), Train 15 zero-token merge steward continues uninterrupted; `#22030` `OPEN`.
+
+- **2026-12-31T00:45:21Z:** Train 15 running (`15` landed in Train 15, `origin/main @ 32e7e50c793d`, `173` cumulative on `litlfred/qou`); `180` open `ready-to-merge` (`172` `antigravity/*`, max `#22166`); subagents 429-paused (~`20:50Z` reset); `#22030` `OPEN`.
