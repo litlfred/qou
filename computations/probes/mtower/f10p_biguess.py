@@ -42,7 +42,7 @@ if __name__ == "__main__":
     T = json.loads(Path(sys.argv[1]).read_text())
     nm = sys.argv[2]
     P, A = T["P"], T["A"]
-    C, bmax = binewton(T, nm)
+    C, bmax, nmax = binewton(T, nm)
     shapes = {
         "S6 = {0,1} x {0,1,2}": [(i, j) for i in (0, 1) for j in (0, 1, 2)],
         "S4 = {(0,0),(0,1),(1,1),(1,2)}": [(0, 0), (0, 1), (1, 1), (1, 2)],

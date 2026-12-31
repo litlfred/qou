@@ -92,3 +92,17 @@ degree-7 system on S7 also has nullity 1. Anything else is a failure of the gues
 The same pipeline is then applied to the other lift words (b, f with W = 4; c, d with W = 3), acceptance rule
 unchanged (nullity 1, ≥ 10 spare rows, same shape at a second A). The shapes for those words are not known in
 advance, so those are guesses in the same sense, not confirmations.
+
+## Amendment 3 (2026-12-31, written while the A = 7 confirmation is still running)
+
+Added step, conditional on the guessed bivariate recursion of word a (`f10p_diagonal.py`):
+
+- C_{n,m} is generated for n ≤ K from rows n = 0, 1 by the recursion (solved for the (2,2) shift), and the
+  one-colour sequence y_k = J_{k,k}/Δ_k² = Σ C_{n,m} h_n(X_k) h_m(X_k) is formed for k ≤ K. y_k is a function of
+  z = A^{4k}.
+- Checks that do not depend on the guess: the generated C equals the table for every (n, m) with m ≤ 60, and
+  y_k equals the engine value for every k ≤ 60. First run (K = 300): both hold with zero mismatches.
+- A recursion of y_k in k is then guessed with the F10n rule (nullity 1, ≥ 10 held-out rows, same (r, D) at a
+  second A). Any recursion found this way is a guess resting on a guess, and is to be re-tested against the
+  independent F10n engine values of J_k (k ≤ 450) before it is reported as accepted. First run (K = 300, order
+  ≤ 8): none. A run with K = 2000, order ≤ 12 is started now.

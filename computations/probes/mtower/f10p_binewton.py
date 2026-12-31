@@ -17,22 +17,23 @@ def binewton(T, nm):
     X = [pow((pow(A, 2 * (a + 1), P) + pow(Ai, 2 * (a + 1), P)) % P, 2, P) for a in range(bmax + 1)]
     idel = [pow(((pow(A, 2 * (b + 1), P) - pow(Ai, 2 * (b + 1), P)) * hi * (-1) ** b) % P, P - 2, P) for b in range(bmax + 1)]
     C = {}
-    for n in range(bmax + 1):
+    nmax = max(len(v) for v in tab.values()) - 1
+    for n in range(nmax + 1):
         d = [(tab[str(b)][n] if n < len(tab[str(b)]) else 0) * idel[b] % P for b in range(bmax + 1)]
         for m in range(1, bmax + 1):
             for b in range(bmax, m - 1, -1):
                 d[b] = (d[b] - d[b - 1]) * pow((X[b] - X[b - m]) % P, P - 2, P) % P
         for m in range(bmax + 1):
             C[(n, m)] = d[m]
-    return C, bmax
+    return C, bmax, nmax
 
 
 if __name__ == "__main__":
     T = json.loads(Path(sys.argv[1]).read_text())
     nm = sys.argv[2]
-    C, bmax = binewton(T, nm)
-    for n in range(0, 7):
-        print(n, "".join("x" if C[(n, m)] else "." for m in range(0, 16)))
+    C, bmax, nmax = binewton(T, nm)
+    for n in range(0, 13):
+        print("%2d" % n, "".join("x" if C[(n, m)] else "." for m in range(0, 26)))
     supp_ok = all((C[(n, m)] != 0) == (n <= m <= 2 * n) for n in range(bmax // 2 + 1) for m in range(bmax + 1))
     print("support exactly n <= m <= 2n for n <=", bmax // 2, ":", supp_ok)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
