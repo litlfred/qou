@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/99f98adac46deea456981e30c140742d90b609f1}{\texttt{99f98adac}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/eb84c00fda27f447fd05507e8f8b8d5285719660}{\texttt{eb84c00fd}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/99f98adac46deea456981e30c140742d90b609f1}{\texttt{99f98adac}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/eb84c00fda27f447fd05507e8f8b8d5285719660}{\texttt{eb84c00fd}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1936,6 +1936,8 @@ $q$-Collatz lifts to Syracuse orbits; bounded orbits cycle & Collatz orbits stud
 \end{adjustbox}
 
 \textbf{Instances of external conjectures.} The first row of the classical table proves two cases of the Kashaev–Murakami–Murakami volume conjecture. Both cases were already known; the proof given here keeps the algebra over the Habiro ring and confines the analysis to one limit.
+
+\textbf{Further commutative-ring classifications.} Four structural reductions reinforce the table above over arbitrary commutative rings: (i) the complete three-parameter affine classification of $H_3(R, q)$ separability averages (existing if and only if $[2]_q [3]_q$ is a unit, universally annihilating the off-diagonal Pauli-type form factor, and separating over $\mathbb{F}_8$ from tracial averaging which additionally requires $2$ to be a unit); (ii) the complete classification of diagonal star-involutions on $\mathrm{SU}_q(2)$ versus $\mathrm{SU}_q(1,1)$, establishing the spatial isotropy dichotomy, universal null-vector structure, torsion-free Holst collapse, and deck-root orientation lock; (iii) the $D$-dimensional multiplicative pair-density hierarchy separating the mean spacing $d = 3a$ from the mode $2a$ and proving the exact $27/8$ regular-simplex versus close-packed density ratio; and (iv) the exact Verma vacuum-passivity equivalence $E <\allowbreak{} 0 \iff \lambda =\allowbreak{} q -\allowbreak{} q^{-1} >\allowbreak{} 0 \iff 1 <\allowbreak{} q$.
  \clearpage
 \chapter{Author's Note}
 \label{chap:authors-note}
@@ -5529,6 +5531,8 @@ One strand acts on another by going once around it. This section turns that rema
 Four results then describe a strand of degree $k$ when its crossing has two eigenvalues. \hyperref[prop:two-eigenvalue-strand]{The volume form alone gives its coform}. \hyperref[prop:strand-dimension-duality]{The degree is the size of the strand}, counted with $q$, and taking strands away from the volume form gives the antistrands, $Y^* \cong \Lambda^{k-1} Y$. When $Y$ has only scalar endomorphisms, \hyperref[prop:strand-pair-endomorphisms]{two copies of it can only be left alone or crossed}, under conditions on $q$ that hold for an elementary strand over a field. Finally, \hyperref[prop:exterior-states-of-a-sum]{the exterior states of two strands together} are the products of the exterior states of each.
 
 No force is named here. Which strands a universe has is a separate datum.
+
+On three-strand configurations governed by the Hecke algebra $H_3(R, q)$, \hyperref[def:average-over-strands]{averaging over strands} admits a complete algebraic classification over any commutative ring $R$: every $H_3$-bimodule intertwiner is fixed by its identity-row seed $y_0$ via $E_y(X) = \mathrm{casimir}(X y_0)$, and a separability average satisfying $\mathrm{casimir}(y_0) = 1$ exists if and only if $[2]_q [3]_q$ is a unit in $R$ (failing over $\mathbb{Z}$ at $q = 1$ and whenever $[2]_q [3]_q = 0$). Whenever $[2]_q [3]_q$ is invertible, the averages form a three-parameter affine space over $\ker(\mathrm{casimir}) =\allowbreak{} \operatorname{span}\{s -\allowbreak{} t,\; st -\allowbreak{} ts,\; sts -\allowbreak{} s -\allowbreak{} h\,st\}$; across the entire three-parameter family, every average locks both the symmetric and alternating blocks identically ($S\,E_y(X) = S\,X$ and $N\,E_y(X) = N\,X$) and annihilates the off-diagonal Pauli-type form factor universally. Imposing traciality restricts the seed to the centre $Z(H_3)$ and requires $2$ to be invertible as well, yielding a unique tracial average $E_Z$ when both $2$ and $[2]_q [3]_q$ are units and an explicit characteristic-two separation over $\mathbb{F}_8$, where separability averages exist even though no tracial average does.
 
 \begin{definition}[{Phase operator, carrier and force of a strand}]
   \label{def:strand-force}
