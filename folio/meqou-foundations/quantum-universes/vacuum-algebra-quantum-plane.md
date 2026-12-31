@@ -1,4 +1,4 @@
-Take the rank-two self-duality of the [loop-sign proposition](#prop:self-dual-loop-sign): $V$ has basis $e_0, e_1$ over a commutative ring $S$, and the cup is $\cup = a\, e_0 \otimes e_1 + b\, e_1 \otimes e_0$ with $a, b$ units. The cup is the single relation of the [vacuum algebra](#def:fundamental-object), so writing $x$ and $y$ for the images of $e_0$ and $e_1$,
+Take the rank-two self-duality of the [loop-sign proposition](#prop:self-dual-loop-sign): $V$ has basis $e_0, e_1$ over a :refterm[commutative ring]{#meqou-annexes:commutative-ring} $S$, and the cup is $\cup = a\, e_0 \otimes e_1 + b\, e_1 \otimes e_0$ with $a, b$ units. The cup is the single relation of the [vacuum algebra](#def:fundamental-object), so writing $x$ and $y$ for the images of $e_0$ and $e_1$,
 $$
   \mathrm{Vac}(V) = S\langle x, y\rangle / (a\, xy + b\, yx), \qquad xy = -a^{-1} b\; yx .
 $$
