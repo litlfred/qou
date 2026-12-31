@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:42:36Z",
- "generatedBy": "preview-index.yml run 53010311506",
+ "generatedAt": "2026-12-31T17:46:15Z",
+ "generatedBy": "preview-index.yml run 53010421225",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,21 @@
   }
  },
  "prs": [
+  {
+   "number": 22248,
+   "title": "Narrow two over-broad statements: exceptional-object kernel, mass-identity-C \u03a3-independence",
+   "stage": "ready",
+   "labels": [],
+   "head": "fa94a50023fdb3ae3b4b803cb8c97145197f5908",
+   "branch": "claude/narrow-two-overbroad-statements-2026-12-31",
+   "updatedAt": "2026-12-31T17:43:32Z",
+   "createdAt": "2026-12-31T17:43:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
   {
    "number": 22247,
    "title": "compute_t2_t3_from_vols: evaluate \u2212Li\u2082^q(\u2212|V\u0302|), refuse arguments outside the proved domain",
