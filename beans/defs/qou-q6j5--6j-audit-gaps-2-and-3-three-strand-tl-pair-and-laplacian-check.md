@@ -9,7 +9,7 @@ tags:
     - mathlibext
     - six-j
 created_at: 2026-12-31T21:30:00Z
-updated_at: 2026-12-31T23:30:00Z
+updated_at: 2026-12-31T22:30:00Z
 parent: qou-q6ji
 ---
 
@@ -28,3 +28,9 @@ Gaps 2 and 3 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection
   - Stage 2, NOT yet a PR (needs 22239 and 22246 on main): antisymm1, antisymm2 for T1End, T2End (the q-antisymmetriser vanishes), then IsHeckePairAntisymmZero and IsTLPair. Both antisymmetriser proofs already compile against stage 1 (prototype kept by the session; proof is ext, fin_cases on the 8 basis indices, simp [T1End, T2End, braidEnd_apply], then ring1 or linear_combination c * hxy with c one of -(x f(0,1,0)), f(1,0,0)(y-x), -(x f(1,0,1)), f(1,1,0)(y-x) + x f(1,0,1), f(1,1,0)(y-x)).
   - Bridge to the Matrix T1 q, T2 q of SpectralDualityTransferThree: not started; only if it lowers that file's matrix count (idea: define T1 q as LinearMap.toMatrix' of T1End and re-derive T1_sq from T1End_sq).
 - PR 22243 (gap 3) READY at 60bf20790bac43a7ecab89c2aa63cf68ff6c4894. PR 22237 (qou-mtrc probes) merged 17:23Z as 1de38063ec.
+
+- 2026-12-31 22:30Z (real clock; the two notes above stamped 23:30Z and 22:30Z were written about 17:35Z and 17:22Z, my timestamps ran ahead):
+  - Merged: PR 22239 (generic Hecke pair lemma) and PR 22243 (gap 3, negative), both 17:3xZ.
+  - Stage 1 REWORKED, PR 22246 READY at 4942006e9122202624d5428f02600aeb127abafe: the first form (new file QOU/Nuclear/ThreeStrandBraidEnd.lean) crossed the pre-transcription ratchet (a new module with Module.End is a NEW post-transcription module, 0 -> 3). Remedy per the matrix-to-end skill: an existing tracked home. The End section now sits at the end of QOU/Nuclear/SpectralDualityTransferThree.lean (namespace QOU.Nuclear.ThreeStrand). Whole file compiles on v4.35.0; KG PASS; strangler clean (16 ratchets); no Matrix token added.
+  - Stage 2, PR https://github.com/litlfred/qou/pull/22269 (draft until the strangler diff is back), head 2f55e30de106356d61e7f7c2e654ac4f831c5c67, branch claude/three-strand-tl-pair, STACKED on 22246: antisymm1, antisymm2, isHeckePairAntisymmZero, isTLPair, braid for T1End, T2End. Whole file compiles; KG PASS; axioms propext, Classical.choice, Quot.sound.
+  - Left: the bridge T1End = toLin' (T1 q) etc. (only if it lowers the file's matrix count); not started. After 22246 lands, rebase 22269 onto main.
