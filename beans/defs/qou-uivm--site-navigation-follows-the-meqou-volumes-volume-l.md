@@ -2,14 +2,14 @@
 # qou-uivm
 $schema: bean/1.0.0
 title: 'Site navigation follows the MEQOU volumes: volume landing pages, Part banners, README contents table'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - site
     - structure
 created_at: 2026-12-11T14:45:00Z
-updated_at: 2026-12-24T00:50:54Z
+updated_at: 2026-12-31T16:25:00Z
 parent: qou-ufju
 ---
 
@@ -47,3 +47,7 @@ Live on gh-pages (published 2026-12-22 15:53Z): the rail and front page group ch
 2026-12-22: PR #17659 is on main (issue #17658 closed). Last step: once the next site publish has run, check that the volume pages list the 15 key results, then complete.
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: look at the published volume pages for the 15 key results, then close.
+
+## 2026-12-31 — Verified Closed
+
+All MEQOU volume-navigation deliverables are live on `origin/main` (`3e204429f3da`) and `origin/gh-pages` (`site-publish.yml` succeeded 2026-12-31T15:16:44Z): PR `#17659` (`46` `key-result` tags across `folio/`), 5-volume split PR `#21664`, Vol 0 key-results PR `#22200`, and 5-volume chapter guide PR `#22220`. `README.md` groups contents by all 5 volumes, `origin/gh-pages:index.html` links all 5 published volume sites (`meqou-foundations`, `meqou-geometry-and-mass`, `meqou-standard-model`, `meqou-empirics`, `meqou-annexes`), and `en/meqou-foundations/index.html` renders `Key results` with zero `"No key result"` placeholders.

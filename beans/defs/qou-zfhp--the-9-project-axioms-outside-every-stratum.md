@@ -2,14 +2,14 @@
 # qou-zfhp
 $schema: bean/1.0.0
 title: 'The 9 project axioms that sit outside every stratum'
-status: in-progress
+status: completed
 type: epic
 priority: medium
 tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-31T16:25:00Z
 parent: qou-stm0
 ---
 
@@ -30,3 +30,7 @@ Re-measured on main 9c4af644b with a comment-aware scan: the Lean library declar
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).
+
+## 2026-12-31 — Verified Closed
+
+All 9 project axioms and content-block sibling axioms are proved or retired (`#10961`, `#12969`, and merged PR `#13019` `acc7d41efd6f`). Verified on `origin/main` (`3e204429f3da`): a full comment-aware scan of all `33,583` `.lean` files under `folio/` confirms `0` live `axiom` declarations.

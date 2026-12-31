@@ -2,14 +2,14 @@
 # qou-wbd3
 $schema: bean/1.0.0
 title: Drain the strangler debt admitted to land Weil's bound (22 pre-transcription files, 11 base-ring files, 4 per-theorem units)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:05:00Z
-updated_at: 2026-12-24T07:21:49Z
+updated_at: 2026-12-31T16:25:00Z
 parent: qou-stm0
 ---
 
@@ -48,3 +48,7 @@ The 4 WeilRH per-theorem units are drained in litlfred/qou#18730, which is with 
 
 ## 2026-12-24 07:20Z owner ruling
 litlfred chose "Keep these 17" on the card in 'Derive electric charge from braid writhe', so the 17 Weil-bound files stay as permanent exceptions. litlfred then wrote "Fix others". The ruling is recorded in owner-rulings.md on the qou-fbrh branch. Close when PRs 18716, 18721 and 18730 merge and the exceptions entry lands.
+
+## 2026-12-31 — Verified Closed
+
+All three closing PRs merged on 2026-12-24 (`#18716` `0bd17ca85839`, `#18721` `7934c46be2a6`, `#18730` `8a59dfb0e9c4`). Verified on `origin/main` (`3e204429f3da`): `0` `WeilRH` entries remain in `docs/audits/transcendental-per-theorem-baseline.json`, the owner ruling "Keep these 17" is recorded at `docs/coordination/owner-rulings.md:2243`, and all 17 permanent base-ring exception entries are in `docs/audits/base-ring-exceptions.json`.

@@ -2,12 +2,12 @@
 # qou-1504
 $schema: bean/1.0.0
 title: 'Result-completeness scope mismatches left: buchberger, skewed-biderivation, integration, cohomologous, rank-divisible-by-four, q-gl-obstruction-calc, q-hecke-eigenvalue'
-status: todo
+status: completed
 type: task
 parent: qou-lpep
 priority: normal
 created_at: 2026-12-12T02:44:18Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-31T16:25:00Z
 targets:
     - 'thm:buchberger'
     - 'prop:integration'
@@ -20,3 +20,7 @@ Status after PR 13708 (2026-12-12): narrowed jacobi-gs, pbw, pbw-corollary, ugb-
 ## Filed 2026-12-15
 
 Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-31 — Verified Closed
+
+Both remaining targets are resolved and verified `validation: "leanok"` on `origin/main` (`3e204429f3da`): `thm:buchberger-criterion` (`folio/leitner2005-formal-groups/groebner-shirshov-bases/buchberger.ts`, proved in merged PR `#18761`, 2026-12-24) and `prop:integration` (`folio/leitner2005-formal-groups/commutative-approximation/integration.ts`, proved completely in merged PR `#21370`, 2026-12-28). `docs/audits/result-completeness-baseline.json` is at `{"structural": 0, "agreement": 0}`.
