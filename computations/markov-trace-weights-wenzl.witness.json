@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:17:08.318947+00:00",
-  "commitSha": "6e9c05100a137786ea1b339b5c6851f6fc00dbab",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:05:44.549083+00:00",
+  "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "assertions": [
     {
       "name": "hook_content_closed_form_equals_solved_block_weight_exactly",
@@ -14,26 +14,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1376,
+  "durationMs": 2247,
   "computation": "markov-trace-weights-wenzl",
   "scriptFile": "markov_trace_weights_wenzl.py",
-  "scriptHash": "c13861fa44c5",
-  "scriptCommitSha": "ae3821bfc52c5b2fffb3b7df03da5241c629e34a",
+  "scriptHash": "7483e965d24f",
+  "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -337,5 +340,7 @@
   },
   "n_lambda_checked": 51,
   "all_match": true,
-  "verdict": "closed form CONFIRMED exactly at all sampled rational s, all lambda |- n <= 5"
+  "verdict": "closed form CONFIRMED exactly at all sampled rational s, all lambda |- n <= 5",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic verification of Wenzl Markov-trace weights y_lambda(q) in indeterminate q; never evaluates numerical q0"
 }
