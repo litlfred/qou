@@ -188,6 +188,20 @@
         "severity": "minor",
         "evidence": "'Finally, the $b_3$ local minimum establishes the categorical anchor that the next chapter compares against CODATA.'",
         "notes": "NOTATION DEFECT caught on this read: '$b_3$' lowercase italic appears nowhere else -- the Borromean operator is $\\mathcal{B}_3$ throughout the chapter (prop:nuclear-operator-regimes, prf:nucleon-ordering-factorization, sec:particle-interactions-intro), and $b_i$ is the NF basis symbol in def:lp-stable. Two distinct objects one glyph apart. Also: the .ts declares NO `label` field, alone among the prose blocks in this batch."
+      },
+      {
+        "field_hash": {
+          "md": "0c76500c385e",
+          "ts": "18a95f0aed1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten with proper label prose:outro-particle-interactions; the lowercase '$b_3$ local minimum' notation clash was removed."
       }
     ],
     "trap-nonspeakable": [

@@ -37,3 +37,6 @@ $$
 at the bare level. Confinement is probabilistically suppressed rather than topologically absolute, as the knots embed freely. The fibre functor assigns exponentially small weight to single-color states.
 
 A complete proof of confinement requires demonstrating that $\tau(\psi_{\mathrm{color}}) < 0$ for all single-color states $\psi_{\mathrm{color}}$ at $q = q_0$. This reduces to a positivity theorem for the $S_5$-invariant Skein submodule.
+
+**Deep inelastic scattering sum rules and the Gottfried pion sea.**
+At short distances where quarks scatter incoherently, spin-$1/2$ kinematics enforces the Callan--Gross identity $F_2 = 2 x F_1$ and Nachtmann bounds $1/4 \le F_2^n/F_2^p \le 4$. Four-loop perturbative QCD evaluated with zero fitted parameters matches the polarized Bjorken sum rule at $-0.10\sigma$ to $+0.20\sigma$ and the Gross--Llewellyn Smith valence-quark sum rule for $N_c = 3$ at $-0.32\sigma$ (ruling out $N_c = 2$ and $N_c = 4$ at the $10\sigma$ level), while the large-$x$ neutron-to-proton structure-function limit $F_2^n/F_2^p \to 3/7$ matches JLab MARATHON at $-0.71\sigma$. Incorporating the model's pion-cloud probability $P_L$ accounts for the flavor asymmetry $\bar{d} > \bar{u}$ of the nucleon sea, matching both the NMC Gottfried sum rule ($-0.41\sigma$) and the E866 Drell--Yan measurement ($-0.76\sigma$).

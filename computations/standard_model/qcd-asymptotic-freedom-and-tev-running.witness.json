@@ -1,0 +1,398 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:56:02.509260+00:00",
+  "commitSha": "85c000db25fb1e3670f33852e1f7747be75e53b1",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 3 algebraic sections of QCDAsymptoticFreedomCasimirWindowAndTeVRunningBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.567979197078459663e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max FLINT vs mpmath relative diff across 67 pure derived quantities"
+    },
+    {
+      "name": "flint_arb_ball_radius_tight",
+      "computed": "4.7216139639373811713e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max FLINT Arb relative ball radius across 67 pure derived quantities"
+    },
+    {
+      "name": "asymptotic_freedom_monotonicity_and_lambda_rg_invariance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict monotone decrease of alpha_s(mu) from 1.777 GeV to 2000 GeV, Lambda^(5) < Lambda^(4) < Lambda^(3), and Lambda^(5) RG invariance < 1e-100"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 282,
+  "computation": "qcd-asymptotic-freedom-and-tev-running",
+  "scriptFile": "qcd_asymptotic_freedom_and_tev_running_probe.py",
+  "scriptHash": "a5d6fd61d1ca",
+  "scriptCommitSha": "85c000db25fb1e3670f33852e1f7747be75e53b1",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qcd_asymptotic_freedom_and_tev_running_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qcd_asymptotic_freedom_and_tev_running_probe.py"
+  },
+  "description": "Certified 120/115/85-dps dual FLINT+mpmath + SymPy witness for QOU.MassTheory.QCDAsymptoticFreedomCasimirWindowAndTeVRunningBridge: complete 4-decade 4-loop QCD running ladder (M_tau = 1.777 GeV -> 2000 GeV LHC), exact 4-loop Lambda_MSbar^(5,4,3) (0 quadrature calls), and Gross-Wilczek-Politzer / Caswell-Jones / Banks-Zaks conformal windows for SU(3) and SU(7)_dark (selected='none', fitted_parameters=0, fake_retirements=0, 0 measurement-based gates).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "raw_float64_count": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85,
+      "lean_module": "QOU.MassTheory.QCDAsymptoticFreedomCasimirWindowAndTeVRunningBridge",
+      "upstream_continuity": [
+        "#21770",
+        "#21900",
+        "#21967",
+        "#21981"
+      ]
+    },
+    "sympy_stage_t2_certifications": {
+      "section1_gwp_caswell_jones_casimir_defects": 0,
+      "section2_rg_monotonicity_and_threshold_step_defects": 0,
+      "section3_banks_zaks_ir_fixed_point_defects": 0
+    },
+    "upstream_anchors_85dps": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_s_MZ_21900_85dps": "0.1178757475757304250640213",
+      "alpha_s_mt_nf6_85dps": "0.1083729820262161240097441669946104762128395704655715941423956763292086560392513727945",
+      "alpha_s_mb_nf4_85dps": "0.2243425689836033731376023211058307377677379831650778737020809405810054475133678248234",
+      "alpha_s_mc_nf3_85dps": "0.3791347548977181573578101419271414237150693168804902881257103643070122369568957242108"
+    },
+    "pillar1_4decade_running_ladder": [
+      {
+        "scale_id": "M_tau_1p777GeV",
+        "mu_GeV": "1.77686",
+        "n_f": 3,
+        "alpha_s_4L_85dps": "0.3103685220622713415512934227174481869384273017920178295194591893573324453786963730455",
+        "inv_alpha_s_85dps": "3.221976227986687444536959002690956990700991153506645352346397152420999938200108989164",
+        "benchmark_source": "PDG 2024 tau-decay compilation",
+        "pull_sigma": "-0.259391"
+      },
+      {
+        "scale_id": "m_b_4p18GeV",
+        "mu_GeV": "4.18",
+        "n_f": 5,
+        "alpha_s_4L_85dps": "0.2241443766679556358395152621231999800756106213090807776170968089325162730656122772497",
+        "inv_alpha_s_85dps": "4.461410162796036149346430071132045192194613987840762528164540173049853446782355932491",
+        "benchmark_source": "PDG 2024 heavy-quarkonia / lattice",
+        "pull_sigma": "-0.142604"
+      },
+      {
+        "scale_id": "Upsilon_10p5GeV",
+        "mu_GeV": "10.5",
+        "n_f": 5,
+        "alpha_s_4L_85dps": "0.1759318120944541882266428989011490426806996065593711845174781510598170301082071636091",
+        "inv_alpha_s_85dps": "5.68402034910616660994463956143658395872433012148709397718750782533751899265555942651",
+        "benchmark_source": "PDG 2024 Upsilon / e+e-",
+        "pull_sigma": "-0.258523"
+      },
+      {
+        "scale_id": "PETRA_34GeV",
+        "mu_GeV": "34.0",
+        "n_f": 5,
+        "alpha_s_4L_85dps": "0.1386135369467942855902596031446795878396146916611287120675989172853020224433860279907",
+        "inv_alpha_s_85dps": "7.214302600068867182897957059012511415813283892855317156407313027204873303621559209685",
+        "benchmark_source": "PDG 2024 e+e- event shapes / R",
+        "pull_sigma": "-0.397744"
+      },
+      {
+        "scale_id": "Z_pole_91p188GeV",
+        "mu_GeV": "91.1876",
+        "n_f": 5,
+        "alpha_s_4L_85dps": "0.1178757475757304250640213",
+        "inv_alpha_s_85dps": "8.483509293186371820822779209007301646746900363156027554766194460367043110303968200565",
+        "benchmark_source": "PDG 2024 world average",
+        "pull_sigma": "-0.138058"
+      },
+      {
+        "scale_id": "ttbar_173GeV",
+        "mu_GeV": "173.0",
+        "n_f": 6,
+        "alpha_s_4L_85dps": "0.1076086866214230405252610078807575460134230938889503647002034802463093060230542510543",
+        "inv_alpha_s_85dps": "9.292930072811772264970072351818319039377749614044586798632389999835324428557616946278",
+        "benchmark_source": "CMS/ATLAS ttbar compilation",
+        "pull_sigma": "-0.10404"
+      },
+      {
+        "scale_id": "LHC_jets_500GeV",
+        "mu_GeV": "500.0",
+        "n_f": 6,
+        "alpha_s_4L_85dps": "0.09514270260362010497190599227933332460377898970306241031728569799111202989149923731215",
+        "inv_alpha_s_85dps": "10.51052758261620778092986393877691555338595330437389161861688254816602862688861366933",
+        "benchmark_source": "ATLAS 2023 / CMS 2024 inclusive jets",
+        "pull_sigma": "0.17027"
+      },
+      {
+        "scale_id": "CMS_multijet_1500GeV",
+        "mu_GeV": "1500.0",
+        "n_f": 6,
+        "alpha_s_4L_85dps": "0.08498448095225593783954759306959323925227592961712619116423039411002293065712183560355",
+        "inv_alpha_s_85dps": "11.76685423967932945607131318981526604110154941334663096570405074997061609944354450048",
+        "benchmark_source": "CMS 2024 13 TeV multi-jet running",
+        "pull_sigma": "0.147877"
+      },
+      {
+        "scale_id": "LHC_frontier_2000GeV",
+        "mu_GeV": "2000.0",
+        "n_f": 6,
+        "alpha_s_4L_85dps": "0.08267698671526144140467996151595047242685914213087918987304875499774356019542596823562",
+        "inv_alpha_s_85dps": "12.09526422925871866216728637232813428805157825962634770290344246213382526601542934721"
+      }
+    ],
+    "pillar2_exact_4loop_lambda_msbar": {
+      "Lambda_MSbar_nf5_MeV_85dps": "207.181674209512931595356572259219460440426505130686399689260675718836170392027776183",
+      "Lambda_MSbar_nf5_from_34GeV_MeV_85dps": "207.181674209512931595356572259219460440426505130686399689260675718836170392027776183",
+      "Lambda_nf5_RG_invariance_rel_err": "6.4856198e-101",
+      "Lambda_nf5_pull_vs_PDG2024_sigma": "-0.0681938",
+      "Lambda_MSbar_nf4_MeV_85dps": "286.8509267299462217411144935890028438155716574621305811677452843697530708722662688647",
+      "Lambda_nf4_pull_vs_PDG2024_sigma": "-0.224934",
+      "Lambda_MSbar_nf3_MeV_85dps": "327.3964187730590850856077278505178324894900652177125575974852479688061296278899453013",
+      "Lambda_nf3_pull_vs_PDG2024_sigma": "-0.328827"
+    },
+    "pillar3_banks_zaks_conformal_windows": {
+      "su3_asymptotic_freedom_max_nf": 16,
+      "su3_banks_zaks_window_nf_range": [
+        9,
+        16
+      ],
+      "su7_dark_asymptotic_freedom_max_nf": 38,
+      "su7_dark_banks_zaks_window_nf_range": [
+        19,
+        38
+      ],
+      "su3_table": [
+        {
+          "N_c": 3,
+          "n_f": 0,
+          "b0_api_85dps": "2.75",
+          "b1_api_85dps": "6.375",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 3,
+          "n_f": 3,
+          "b0_api_85dps": "2.25",
+          "b1_api_85dps": "4.0",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 3,
+          "n_f": 4,
+          "b0_api_85dps": "2.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "b1_api_85dps": "3.208333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 3,
+          "n_f": 5,
+          "b0_api_85dps": "1.916666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "b1_api_85dps": "2.416666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 3,
+          "n_f": 6,
+          "b0_api_85dps": "1.75",
+          "b1_api_85dps": "1.625",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 3,
+          "n_f": 8,
+          "b0_api_85dps": "1.416666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "b1_api_85dps": "0.04166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 3,
+          "n_f": 9,
+          "b0_api_85dps": "1.25",
+          "b1_api_85dps": "-0.75",
+          "regime": "banks_zaks_conformal_window",
+          "alpha_s_IR_fixed_point_2L_85dps": "5.235987755982988730771072305465838140328615665625176368291574320513027343810348331047"
+        },
+        {
+          "N_c": 3,
+          "n_f": 12,
+          "b0_api_85dps": "0.75",
+          "b1_api_85dps": "-3.125",
+          "regime": "banks_zaks_conformal_window",
+          "alpha_s_IR_fixed_point_2L_85dps": "0.7539822368615503772310344119870806922073206558500253970339867021538759375086901596707"
+        },
+        {
+          "N_c": 3,
+          "n_f": 16,
+          "b0_api_85dps": "0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "b1_api_85dps": "-6.291666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "regime": "banks_zaks_conformal_window",
+          "alpha_s_IR_fixed_point_2L_85dps": "0.04161049872304361905248534282489407793638634966059742809238337208354723716935376157123"
+        },
+        {
+          "N_c": 3,
+          "n_f": 17,
+          "b0_api_85dps": "-0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "b1_api_85dps": "-7.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "regime": "ir_free_loss_of_asymptotic_freedom"
+        }
+      ],
+      "su7_dark_table": [
+        {
+          "N_c": 7,
+          "n_f": 0,
+          "b0_api_85dps": "6.416666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "b1_api_85dps": "34.70833333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 7,
+          "n_f": 6,
+          "b0_api_85dps": "5.416666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "b1_api_85dps": "23.3869047619047619047619047619047619047619047619047619047619047619047619047619047619",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 7,
+          "n_f": 18,
+          "b0_api_85dps": "3.416666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "b1_api_85dps": "0.7440476190476190476190476190476190476190476190476190476190476190476190476190476190476",
+          "regime": "asymptotically_free_confining"
+        },
+        {
+          "N_c": 7,
+          "n_f": 19,
+          "b0_api_85dps": "3.25",
+          "b1_api_85dps": "-1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "regime": "banks_zaks_conformal_window",
+          "alpha_s_IR_fixed_point_2L_85dps": "8.933904108645974521878142121201086326935700479472957178397498684375352905376406839848"
+        },
+        {
+          "N_c": 7,
+          "n_f": 28,
+          "b0_api_85dps": "1.75",
+          "b1_api_85dps": "-18.125",
+          "regime": "banks_zaks_conformal_window",
+          "alpha_s_IR_fixed_point_2L_85dps": "0.3033261872431524506101862576959520026121404937327688378872360296021339978483236274537"
+        },
+        {
+          "N_c": 7,
+          "n_f": 38,
+          "b0_api_85dps": "0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "b1_api_85dps": "-36.99404761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "regime": "banks_zaks_conformal_window",
+          "alpha_s_IR_fixed_point_2L_85dps": "0.007076797610660837544404989117604672627314621334071034834054581543412619418826536762798"
+        },
+        {
+          "N_c": 7,
+          "n_f": 39,
+          "b0_api_85dps": "-0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "b1_api_85dps": "-38.88095238095238095238095238095238095238095238095238095238095238095238095238095238095",
+          "regime": "ir_free_loss_of_asymptotic_freedom"
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 67,
+      "max_rel_diff_flint_vs_mpmath": "1.56797919708e-115",
+      "worst_diff_quantity": "Lambda_nf5_MeV",
+      "max_flint_arb_rel_radius": "4.72161396394e-117",
+      "worst_rad_quantity": "Lambda_nf3_MeV"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: Published PDG 2024 QCD running compilation, CMS 2024 multi-jet/ttbar, and ATLAS 2023 jet-running measurements enter strictly as post-derivation comparison targets.",
+      "running_ladder_pdg2024_cms_atlas": {
+        "M_tau_1p777GeV": {
+          "alpha_s": "0.314",
+          "unc": "0.014",
+          "source": "PDG 2024 tau-decay compilation"
+        },
+        "m_b_4p18GeV": {
+          "alpha_s": "0.225",
+          "unc": "0.006",
+          "source": "PDG 2024 heavy-quarkonia / lattice"
+        },
+        "Upsilon_10p5GeV": {
+          "alpha_s": "0.178",
+          "unc": "0.008",
+          "source": "PDG 2024 Upsilon / e+e-"
+        },
+        "PETRA_34GeV": {
+          "alpha_s": "0.141",
+          "unc": "0.006",
+          "source": "PDG 2024 e+e- event shapes / R"
+        },
+        "Z_pole_91p188GeV": {
+          "alpha_s": "0.1180",
+          "unc": "0.0009",
+          "source": "PDG 2024 world average"
+        },
+        "ttbar_173GeV": {
+          "alpha_s": "0.1079",
+          "unc": "0.0028",
+          "source": "CMS/ATLAS ttbar compilation"
+        },
+        "LHC_jets_500GeV": {
+          "alpha_s": "0.0947",
+          "unc": "0.0026",
+          "source": "ATLAS 2023 / CMS 2024 inclusive jets"
+        },
+        "CMS_multijet_1500GeV": {
+          "alpha_s": "0.0846",
+          "unc": "0.0026",
+          "source": "CMS 2024 13 TeV multi-jet running"
+        }
+      },
+      "lambda_msbar_pdg2024_MeV": {
+        "Lambda_5_MeV": "208",
+        "Lambda_5_unc_MeV": "12",
+        "Lambda_4_MeV": "290",
+        "Lambda_4_unc_MeV": "14",
+        "Lambda_3_MeV": "332",
+        "Lambda_3_unc_MeV": "14"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
+}
