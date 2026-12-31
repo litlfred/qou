@@ -49,12 +49,18 @@ export default chapter({
       blocks: [
         "proton-decay-and-rare-fcnc-falsifiers",
         "dense-matter-and-palatini-gravity-falsifiers",
+        "generic-gravity-planck-and-koszul-supertrace-comparison",
       ],
     }),
     section({
       title: "Beyond the Standard Model: Evidence",
       label: "sec:predictions-beyond-sm",
-      blocks: ["testing-relations", "beyond-sm-evidence", "w-r-searches"],
+      blocks: [
+        "testing-relations",
+        "beyond-sm-evidence",
+        "w-r-searches",
+        "photon-twisted-koszul-and-generic-bsm-comparison",
+      ],
     }),
     section({
       title: "Epistemic Boundary and Falsification Summary",

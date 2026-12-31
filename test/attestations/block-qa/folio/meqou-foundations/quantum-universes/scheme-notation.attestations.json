@@ -702,6 +702,22 @@
         "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/scheme-notation.md (22 lines, kind=prose, title=\"Notation: group schemes and projective spaces over R\"). 'Every construction in this paper is formulated once over an arbitrary commutative ring $R$ and specialises to any base' - contradicted inside this same chapter: prop:positive-definite-dagger requires End(1) to be a formally-real ordered field, prop:frobenius-pairing-unique requires $A$ simple, and def:rigid-monoidal-category's antisymmetriser needs $k!$ invertible.",
         "notes": "PROPOSED (not applied - a scope correction): 'Every construction in this paper is formulated once over an arbitrary commutative ring $R$' -> 'Constructions in this paper are stated over an arbitrary commutative ring $R$ wherever the argument permits; blocks that need an ordering, a field, or invertible integers say so.'"
+      },
+      {
+        "field_hash": {
+          "md": "677f429117dc",
+          "ts": "cc147c9446ab"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/scheme-notation.md:1-2 still opens 'Every construction in this paper is formulated once over an arbitrary commutative ring R and specialises to any base', overstating generality for blocks requiring ordered rings, fields, or invertible q^k - 1.",
+        "notes": "Cold re-review (qou-vstf Batch 11): unqualified universal ring-generality claim remains in live .md."
       }
     ],
     "trap-nonspeakable": [

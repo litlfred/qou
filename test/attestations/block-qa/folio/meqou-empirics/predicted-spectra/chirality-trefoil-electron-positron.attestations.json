@@ -594,6 +594,21 @@
         "reviewed_sha": "eab758691e95d0500415fd2cf9a5525bbc661f7e",
         "severity": "minor",
         "evidence": "Unchanged by this PR: under the 'Open questions' heading, item 3 'The full theory models chirality reversal as a continuous rotation rather than a discrete flip' and item 4 'The QOU involutive axiom implies the CPT theorem' are stated as settled results without qualification. The new paragraphs themselves are measured."
+      },
+      {
+        "field_hash": {
+          "md": "37db7e11e695",
+          "ts": "2e48b85642ce"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/chirality-trefoil-electron-positron.md:27-29 under Open questions still states 'The full theory models chirality reversal as a continuous rotation rather than a discrete flip.' and 'The QOU involutive axiom implies the CPT theorem.' as settled claims."
       }
     ],
     "trap-nonspeakable": [

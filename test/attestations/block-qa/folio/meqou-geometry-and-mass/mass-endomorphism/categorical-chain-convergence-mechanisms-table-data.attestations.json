@@ -169,6 +169,22 @@
         "severity": "minor",
         "evidence": "Row N=3 carries the bolded unqualified claim \"clears 1 ppb on Q_beta\" and is refuted by its own cell: 0.0094 ppm = 9.4 ppb, i.e. 9.4x ABOVE 1 ppb. Recomputed from the parent block's own bound ",
         "notes": "R_N| <= hbar_q^{2(N+1)}/(1-hbar_q^2) with hbar_q=(q-1)/q at q0=1.1099785827513808 (mpmath, 40 dps): N=3 -> 9.38065 ppb; the first rung that clears 1 ppb is N=4 -> 0.0921 ppb. Every printed value in the column reproduces the bound exactly, so the numbers are right and only the annotation is wrong.|STRUCTURAL / math-adjacent, not edited. Proposed: move the bold to the N=4 row and restate N=3 as \"Hopf-Jones rung - clears 10 ppb on Q_beta\" (or \"9.4 ppb\"). The same error is in the parent prose, folio/meqou-geometry-and-mass/mass-endomorphism/categorical-chain-convergence-mechanisms.md: \"truncation at N = 3 suffices for 1 ppb precision\" should read N = 4. Note also that this table cannot discriminate the q0 pins: proton 1.1099785827513808 and muon 1.10997859555733471 give identical values to all printed digits (both 9914.52 ppm at N=0)."
+      },
+      {
+        "field_hash": {
+          "md": "34c2c13919c4",
+          "ts": "7190a2d6628b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "severity": "minor",
+        "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-chain-convergence-mechanisms-table-data.md:6 row N=3 still claims '**Hopf-Jones rung — clears 1 ppb on Q_beta**' next to '**0.0094 ppm**' (0.0094 ppm = 9.4 ppb > 1 ppb; 1 ppb is cleared at N=4).",
+        "notes": "Cold re-review (qou-vstf Batch 11): self-refuted 'clears 1 ppb' annotation on N=3 row remains in live .md."
       }
     ],
     "trap-nonspeakable": [

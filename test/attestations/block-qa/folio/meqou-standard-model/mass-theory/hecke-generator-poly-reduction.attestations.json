@@ -684,6 +684,21 @@
         "severity": "minor",
         "evidence": "The pivotal sentence runs ~65 words with a nested em-dash aside that introduces three new symbols before the main clause lands: \"Hence whenever a braid word has a **monotone** generator sequence — as the multi-nucleon atom word beta_atom does, each nucleon contributing sigma_{3k}, sigma_{3k+1} and one interface crossing sigma_{3k+2} without revisiting a generator — every per-generator operator O_g is a single-generator polynomial, and its seminormal diagonal is a single alpha_g D(delta'_g) + beta_g.\" It parses on the page and stalls aloud.",
         "notes": "NOT fixed (math-adjacent, subject-verb separated by a symbol-bearing aside). Proposed fix: split into two sentences — \"Suppose a braid word has a **monotone** generator sequence. Then every per-generator operator $O_g$ is a single-generator polynomial, and its seminormal diagonal is a single $\\alpha_g D(\\delta'_g) + \\beta_g$.\" — and move the beta_atom illustration into its own following sentence."
+      },
+      {
+        "field_hash": {
+          "md": "789c58ff4c46",
+          "ts": "0d174d2b26e1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: hecke-generator-poly-reduction.md:27-33 still retains the 65-word nested-em-dash sentence 'Hence whenever a braid word has a monotone generator sequence — as the multi-nucleon atom word beta_atom does ... — every per-generator operator O_g is...'."
       }
     ]
   }

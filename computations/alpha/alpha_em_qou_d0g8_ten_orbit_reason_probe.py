@@ -413,7 +413,13 @@ def main() -> int:
         },
     )
 
-    out_path = wb.save()
+    out_path = wb.save(
+        {
+            "q0Anchor": "comparison",
+            "q0Values": {"proton": fmt(q_p, 52), "muon": fmt(q_m, 52)},
+            "q0AnchorReason": "evaluates both canonical proton and muon q0 pins via q0_comparison",
+        }
+    )
     witness_obj = wb.build()
     print(f"Wrote witness to {out_path} (allPassed={witness_obj['allPassed']})")
     return 0 if witness_obj["allPassed"] else 1

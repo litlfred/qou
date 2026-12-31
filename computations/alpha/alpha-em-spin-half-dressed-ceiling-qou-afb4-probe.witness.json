@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-30T13:01:05.276185+00:00",
-  "commitSha": "7d1ed669568aeca3de0ca59d7af2b1707459126a",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:04:52.937449+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "assertions": [
     {
       "name": "cl_a4star_5_generator_relations_exact",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 4,
   "computation": "alpha-em-spin-half-dressed-ceiling-qou-afb4-probe",
   "scriptFile": "alpha_em_spin_half_dressed_ceiling_qou_afb4_probe.py",
-  "scriptHash": "b03fcb15dbec",
-  "scriptCommitSha": "7d1ed669568aeca3de0ca59d7af2b1707459126a",
+  "scriptHash": "df7284a7b036",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,
@@ -82,13 +82,15 @@
     "truncation_bound": "1e-52"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -193,5 +195,11 @@
         "sumPosTraceExact": "172275/128"
       }
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873579",
+    "muon": "1.109978595642739046681795129380001752700065561029012"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins via q0_comparison"
 }

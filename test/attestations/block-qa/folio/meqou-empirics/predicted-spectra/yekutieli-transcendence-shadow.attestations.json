@@ -390,6 +390,21 @@
         "severity": "major",
         "evidence": "Paragraph 3 ends on the paired epigram 'The tower never terminates. No polynomial envelope binds the resulting volumes.' - two short quotable clauses restating what the paragraph has already asserted twice ('The cosimplicial structure theorem guarantees an infinite tower', 'The algebraic independence of the volumes is the transcendence shadow ...').",
         "notes": "proposed: delete both sentences; the paragraph's claim is complete at 'the transcendence shadow of the non-vanishing motivic Galois character'."
+      },
+      {
+        "field_hash": {
+          "md": "20fd12c8d565",
+          "ts": "12b052549275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): the paired epigram 'The tower never terminates. No polynomial envelope binds the resulting volumes.' was removed."
       }
     ],
     "trap-meta-commentary": [
@@ -460,6 +475,21 @@
         "severity": "minor",
         "evidence": "'The classes kappa_n never vanish' (para 1), 'The obstruction classes kappa_n never simultaneously vanish' (para 3) and 'kappa_n cannot vanish at the corresponding cyclotomic levels' (para 3) are three DIFFERENT claims - universal, joint, and level-restricted - stated in the same unqualified register as if interchangeable. The strongest is asserted first and never supported.",
         "notes": "proposed: pick the claim the corpus actually supports (the level-restricted one) and state it once. Not applied - choosing among the three is a mathematical decision, and it is also reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "20fd12c8d565",
+          "ts": "12b052549275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): re-scoped (qou-lx8f) to state consistently that Kummer classes vanish at n | chi(A) and persist on cofinal non-dividing levels, with explicit faithfulness and grading hypotheses."
       }
     ],
     "trap-nonspeakable": [
