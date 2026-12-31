@@ -9,7 +9,7 @@ tags:
     - mathlibext
     - six-j
 created_at: 2026-12-31T21:30:00Z
-updated_at: 2026-12-31T22:30:00Z
+updated_at: 2026-12-31T23:00:00Z
 parent: qou-q6ji
 ---
 
@@ -34,3 +34,5 @@ Gaps 2 and 3 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection
   - Stage 1 REWORKED, PR 22246 READY at 4942006e9122202624d5428f02600aeb127abafe: the first form (new file QOU/Nuclear/ThreeStrandBraidEnd.lean) crossed the pre-transcription ratchet (a new module with Module.End is a NEW post-transcription module, 0 -> 3). Remedy per the matrix-to-end skill: an existing tracked home. The End section now sits at the end of QOU/Nuclear/SpectralDualityTransferThree.lean (namespace QOU.Nuclear.ThreeStrand). Whole file compiles on v4.35.0; KG PASS; strangler clean (16 ratchets); no Matrix token added.
   - Stage 2, PR https://github.com/litlfred/qou/pull/22269 (draft until the strangler diff is back), head 2f55e30de106356d61e7f7c2e654ac4f831c5c67, branch claude/three-strand-tl-pair, STACKED on 22246: antisymm1, antisymm2, isHeckePairAntisymmZero, isTLPair, braid for T1End, T2End. Whole file compiles; KG PASS; axioms propext, Classical.choice, Quot.sound.
   - Left: the bridge T1End = toLin' (T1 q) etc. (only if it lowers the file's matrix count); not started. After 22246 lands, rebase 22269 onto main.
+
+- 2026-12-31 23:00Z: stage 1 PR 22246 MERGED (eb56cd562dd). Stage 2 PR 22269 rebased onto main and READY at c8670e8c2dfdf0bfab87424674ae63e78d1e2496 (label ready-to-merge; KG PASS; strangler clean, 16 ratchets; sources identical to the compiled head). When it merges, gap 2 is closed in the End form; the only thing left on this bean is the optional bridge to the coordinate T1 q, T2 q (only if it lowers the matrix count). Close the bean then, or keep it for the bridge.
