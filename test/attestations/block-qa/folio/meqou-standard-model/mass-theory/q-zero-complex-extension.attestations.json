@@ -986,6 +986,22 @@
         "severity": "minor",
         "evidence": "Block-final sentence: 'The unit-circle case forms the boundary, the real-axis case forms the Im(q)=0 specialization, and the general complex case sits between them.' The three items are not parallel - two are special cases and the third is the ambient region - and the geometry is wrong: the real axis q>1 lies INSIDE the open region |q|>1, not opposite the unit circle, so nothing 'sits between them'.",
         "notes": "Proposed (structural - it is a geometric claim, not just rhythm): 'The unit circle |q|=1 is the boundary of the admissible region |q|>1; the real axis q>1 is the Im(q)=0 slice of its interior.'"
+      },
+      {
+        "field_hash": {
+          "md": "2af37686c564",
+          "ts": "6dc2ef760632",
+          "lean": "a7c028f7b140"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-zero-complex-extension.md:15 still ends on the geometrically inaccurate three-part partition 'The unit-circle case forms the boundary, the real-axis case forms the Im(q) = 0 specialization, and the general complex case sits between them.'"
       }
     ],
     "trap-closing-aphorism": [

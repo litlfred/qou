@@ -1023,6 +1023,22 @@
         "severity": "minor",
         "evidence": "Five unqualified intensifiers in a four-sentence block, and they overstate the evidence the block itself supplies: the weight rests STRICTLY on the intertwining partition; restricts the orbit PRECISELY to size p; must allocate EXACTLY ONE tied hook-like part; T_{2,9} maps EXCLUSIVELY to (2,1,1) and T_{3,5} maps EXCLUSIVELY to (3,1). The support offered is Empirical evaluation on two torus knots at n = 4.",
         "notes": "STRUCTURAL (each intensifier is part of a claim, so trimming changes what is asserted). Proposed: state the general rule as a conjecture or give the derivation, and report the two evaluations as what they are - two data points, with their witness. Per the repository's tiered-reporting rule this should read as near-match / empirical, not as an exclusivity theorem."
+      },
+      {
+        "field_hash": {
+          "md": "a3ef2664626e",
+          "ts": "328089df84c5",
+          "lean": "1ca2f016450b",
+          "lean_statement": "c5de8f8a297c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten as rem:force-carrier-channels-generic-q giving the exact H_4(q) character table refuting single-channel exclusivity; 'STRICTLY', 'PRECISELY', 'EXACTLY ONE', and 'EXCLUSIVELY' removed."
       }
     ],
     "trap-nonspeakable": [
