@@ -2,7 +2,7 @@
 # qou-mc2c
 $schema: bean/1.0.0
 title: "Mass-class per-component [2]_q^{-c} definition drift vs def:mass-identity on braid-trace-never-zero and vacuum-volume-scale-not-mass"
-status: todo
+status: in-progress
 type: bug
 priority: high
 parent: qou-5vkl
@@ -15,7 +15,7 @@ targets:
   - "prop:vacuum-volume-scale-not-mass"
   - "def:mass-identity"
 created_at: 2026-12-30T00:46:00Z
-updated_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 ## Defect (surfaced during S2 Wave-2 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -46,3 +46,5 @@ updated_at: 2026-12-30T02:05:00Z
 - [ ] `braid-trace-never-zero.ts` points `lean.ref` to a single sorry-free bundled theorem covering all stated clauses of `prop:braid-trace-never-zero` for all $n \ge 1$.
 - [ ] `vacuum-volume-scale-not-mass.ts` `lean.ref` bundles both the general ring clause (`ne_vacuumVolumeScale`) and the braid mass-class corollary (`massClass_ne_vacuumVolumeScale`) in a single sorry-free theorem.
 - [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestation passes on both blocks.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

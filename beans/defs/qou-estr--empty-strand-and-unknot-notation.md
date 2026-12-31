@@ -2,14 +2,14 @@
 # qou-estr
 $schema: bean/1.0.0
 title: 'Notation: ∅ for the empty strand, ◯ for the unknot, "the vacuum loop"; finish after PR 21542 and open the PR'
-status: in-progress
+status: completed
 type: task
 parent: qou-s028
 priority: normal
 tags:
     - notation
 created_at: 2026-12-29T16:40:00Z
-updated_at: 2026-12-29T20:20:00Z
+updated_at: 2026-12-31T15:35:00Z
 ---
 
 **Handed over 2026-12-29 20:20Z (owner: "agent taking over"). No PR is open.** The owner has approved one PR for this work; the merge manager merges it. PR 21537 is closed in favour of this branch.
@@ -31,3 +31,6 @@ updated_at: 2026-12-29T20:20:00Z
 - [ ] Regenerate the index: `bun run folio-assistant-sci/pipeline/generate-index.ts quantum-observable-universe --out notation/definition-index.md --headings h2`, then `bun scripts/gen-volume-indices.ts`.
 - [ ] `scripts/kg-update-check.sh`, result-completeness ratchet, `scripts/paper-preflight.sh`, strangler ratchet. Four `lean-unresolved` findings (frobenius-relation, module-connection-twist, positive-definite-dagger, vacuum-restriction-braided) come from main's Lean split into MathlibContrib, not from this branch.
 - [ ] Open one PR, ready for review. The move of 384 blocks to Volume I (thread "Move five chapters to Volume I") goes after it.
+
+## 2026-12-31 — Verified Closed
+PR `#21630` (`61a689ae08`, merged 2026-12-29) landed the `∅` empty-strand and `◯` unknot / vacuum-loop notation across the monograph (`253` files in `meqou-foundations` verified on `origin/main`).

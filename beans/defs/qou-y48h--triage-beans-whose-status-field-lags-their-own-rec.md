@@ -2,13 +2,13 @@
 # qou-y48h
 $schema: bean/1.0.0
 title: Triage beans whose status field lags their own recorded outcome
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-30T11:55:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -133,3 +133,6 @@ Re-audited `qou-5vkl` descendants and store-wide high-priority / merge-handoff c
   - `qou-w3yy`: `check-bean-parents.ts` at `0` violations and `0` real bean warnings in `check-beans.sh`; awaiting open PR `#21688` (`beans/defs/README.md` skip).
   - `qou-vstf`: post-`#21664` census recorded (`862 / 872` `fail` verdicts stale, `24` refreshed in open PRs `#21658..#21723`); awaiting upstream `cat-harness-tools#2756`.
   - `qou-tnz5` (`43` Drinfeld/KZ/Kohno modules / `286` debt still in `transcendental-per-theorem-baseline.json`) and `qou-9f1c` (Issues `#8010` & `#9104` still open under `qou-rlqb`).
+
+## 2026-12-31 — Verified Closed
+Verified landed-bean reconciliation completed through `origin/main` `8238b4b1a4d` (31 stale landed/superseded `qou-5vkl` beans closed/scrapped and `0` off-vocabulary statuses remaining).

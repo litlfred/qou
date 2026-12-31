@@ -1,7 +1,7 @@
 ---
 # qou-f2dd
 title: 'Recast the F and N tables on the Standard Model axioms; the second weak doublet'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - standard-model
     - n-table
 created_at: 2026-12-29T16:38:35Z
-updated_at: 2026-12-29T17:08:16Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-x2v3
 ---
 
@@ -37,3 +37,6 @@ parent: qou-x2v3
 2. If wanted, move the Lean obstruction from the project file into `MathlibExt.ElementaryStrand` with a statement in the paper.
 
 **Waits on.** The owner's approval to merge #21562, and before it, by the merge steward: #21542, #21549, #21557 and the PR of the Standard Model axioms (not opened yet).
+
+## 2026-12-31 — Verified Closed
+PR `#21562` (`5b4e317eae`, merged 2026-12-29) landed the recast F/N tables, and PR `#21717` (`f708c473cb`, merged 2026-12-30) completed the sole remaining cold 4-key `proof-narrative-lean-equiv` `pass` checks on `prop:strands-joined` and `prop:further-line`.

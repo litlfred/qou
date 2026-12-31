@@ -7,7 +7,7 @@ priority: high
 tags:
     - coordinate-free
 created_at: 2026-12-28T20:58:00Z
-updated_at: 2026-12-28T21:36:33Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-x2v3
 ---
 
@@ -27,3 +27,5 @@ Evidence: `docs/audits/2026-12-28-coordinate-free-networks-analysis.md`.
 
 
 2026-12-28: built as scripts/chart-in-definition-audit.py (selftest, baseline, verdict file), a warning row in scripts/lean-qa.py; PR #21410. Reads definitions only. Left: statements and proofs, and making it strict once the 12 restatements are done.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

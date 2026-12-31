@@ -2,7 +2,7 @@
 # qou-ro86
 $schema: bean/1.0.0
 title: Align conj:three-calibration-inputs value-ring claim (Z[q_0^{+-1/2}] vs Q(q_0) and periods) in prose and ThreeCalibrationInputs.lean
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - stabilization
     - needs-owner-decision
 created_at: 2026-12-30T03:58:36Z
-updated_at: 2026-12-30T03:58:36Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,5 @@ Live root-cause finding from Wave-7 `qsb4` adversarial-review triage on `origin/
   - **Option A:** Widen the dimensionless value ring in `conj:three-calibration-inputs`, `prf:three-calibration-inputs-sketch`, and `ThreeCalibrationFactorisation` from $\mathbb{Z}[q_0^{\pm 1/2}]$ to $\mathbb{Q}(q_0^{1/2})$ for rational $q$-number/Hecke observables and explicitly state the closed transcendental period generators ($\pi, G, \mathrm{Vol}(4_1), \mathrm{Li}_s(q_0^{-m})$) for Archimedean sector evaluations, keeping zero extra fitted parameters beyond $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$.
   - **Option B:** Scope `conj:three-calibration-inputs` strictly to cleared-denominator Hecke/Laurent polynomial invariants (where $(q_0 - 1)^r [k]_{q_0}^s \hat{\mathcal{O}}(q_0) \in \mathbb{Z}[q_0^{\pm 1/2}]$) and separate the rational/period readout into a companion statement.
 - Cross-references: `qsb4`, `qou-tm3c`.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)

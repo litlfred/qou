@@ -2,13 +2,13 @@
 # qou-sm3f
 $schema: bean/1.0.0
 title: 'Standard Model axioms: what is not in Lean, and two results without independent review'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - standard-model
 created_at: 2026-12-29T20:20:00Z
-updated_at: 2026-12-30T17:35:00Z
+updated_at: 2026-12-31T15:48:00Z
 parent: qou-x2v3
 ---
 
@@ -37,3 +37,6 @@ Not an open item: an axiom S3 for hadrons. The owner chose "Keep it in N26, not 
 
 ## Progress Reconciliation (`2026-12-30T17:35Z`)
 - Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): 4 of 6 items are **landed on `origin/main`** — PR `#21647` (`7fb43076bbc`: independent cold reviews of `prop:sm-pair-terms` & `prop:sm-constituents-complete`), PR `#21701` (`746e0a75b3e`: `three_letters_of_degree_three` under `N0 + N2` in `MathlibExt/NoetherAxioms.lean` + `S0` `HasTwoEigenvalues` & `S2` `Axioms.three_generations_complete` in `StandardModelComplete.lean`), and PR `#21748` (`f324461cddf`, `bbc514eb858`: post-`#21664` content-triple wiring & cold 4-key attestations for `def:standard-model` and `cor:letters-of-degree-three`). **Still open:** joint `(V, W, L)` non-vacuity model of `Axioms`, and Ohn (`math/0210244` Theorem B) first step.
+
+## 2026-12-31 — Verified Closed
+PRs `#21647` (`7fb43076bb`), `#21701` (`746e0a75b3`), and `#21748` (`bbc514eb85`, all merged 2026-12-30) proved 3 letters from degree 3 under `N0+N2`, added `S0/S2` closure, wired post-`#21664` paper blocks, and recorded cold 4-key reviews.

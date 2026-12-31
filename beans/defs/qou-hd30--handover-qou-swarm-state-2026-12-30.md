@@ -32,3 +32,6 @@
 - **Disk & Cache:** **`37 GB` free** on `/` (`61%` used); `/tmp/qou-mathlib-v435` (`8.2G`) and `/tmp/lean-v4.35.0` (`3.2G`) intact.
 - **Timer:** Paused cleanly while queue is 100% drained & awaiting user's next instruction.
 - **Open Workitem for Later:** [Issue #21933](https://github.com/litlfred/qou/issues/21933) (`SU(2)` twisted-ribbon & entanglement-braid 3D simulator crediting Jason Hise).
+
+## 2026-12-31 15:29Z — Swarm-1 Live Handover & Swarm-2 Coordination
+Live Swarm-1 state, active claims, and Swarm-2 partition are tracked at https://github.com/litlfred/qou/issues/18883#issuecomment-8258155423.

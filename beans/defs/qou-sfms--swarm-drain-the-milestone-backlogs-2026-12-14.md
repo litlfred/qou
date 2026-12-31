@@ -1,14 +1,14 @@
 ---
 # qou-sfms
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-27T16:01:29Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-swrm
 ---
 
@@ -857,3 +857,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 - 2026-12-27, lane R5-N1: PR 20911 (Masbaum 3.2) opened and handed over; Sauloy 4.1 proved, card posted; Murakami-Yokota limit corrected, checks running.
 
 2026-12-27 (cited results): PR 20951 (Murakami-Yokota) merged as 85292dd065; PRs 20975 (Dimofte-Garoufalidis 1.10) and 20976 (Sauloy 4.1) opened; Shi 1.1 and 1.2 proved, card posted.
+
+## 2026-12-31 — Verified Closed
+Dec 14 milestone-backlog drain swarm concluded with `0/49` open children remaining; live coordination transferred to `qou-ho13` and `qou-hd30`.

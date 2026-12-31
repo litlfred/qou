@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-25T15:10:00Z
+updated_at: 2026-12-31T15:35:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -52,3 +52,5 @@ Owner thread: https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?threa
 
 ## 2026-12-25T15:10Z result (S4 thread)
 Conditional on the named premise `HiggsCovariantWordCustodialShadow`: the classical shadow of the Jucys–Murphy covariant derivative on X_H = End V acts as SU(2)_L on the left and g'B·T3R on the right, with the kinetic word the pivotal norm. Given it, all four vertex words (HWW, HZZ, HHWW, HHZZ) and rho = 1 in ring form (m_W² N² = m_Z² g², N = g² + g'²) are proved: Lean `HiggsGaugeVertexWordsCustodialRho.lean`, branch claude/huev-rho-custodial-2026-12-25 @8b77e7ef3ee (no PR yet; owner card pending). A Y = 0 triplet vev gives defect 4 g² v_T² N², so the custodial vacuum is what forces rho = 1. Note: #19212 `n12_custodial_rho_and_sirlin_shift_closure` assumes m_Z c_W = m_W, so its rho_0 = 1 holds by definition. Open: derive the premise; the q ≠ 1 Schur argument. Audit docs/audits/2026-12-25-huev-rho-custodial.md.
+
+Claimed by Swarm-1 (2026-12-31 15:29Z)
