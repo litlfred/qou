@@ -172,6 +172,20 @@
         "severity": "minor",
         "evidence": "Two bare intensifiers in a 4-sentence block: 'The knot-factor distills directly from a Plancherel-weighted Wedderburn block sum' and 'Downstream binding-energy models rely strictly on the explicit knot-factor outputs'. Neither 'directly' nor 'strictly' is doing work a qualified statement would not.",
         "notes": "Proposed (not applied, since 'strictly' may be carrying an intended exclusivity claim): 'distills directly from' -> 'distills from'; 'rely strictly on' -> 'rely only on' if exclusivity is meant, else 'rely on'. Suspected de-hedging-intensifier sweep damage rather than original drafting."
+      },
+      {
+        "field_hash": {
+          "md": "a8aa61da590f",
+          "ts": "d52c531f4005"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: rewritten cleanly; 'distills directly from' and 'rely strictly on' removed."
       }
     ],
     "trap-nonspeakable": [

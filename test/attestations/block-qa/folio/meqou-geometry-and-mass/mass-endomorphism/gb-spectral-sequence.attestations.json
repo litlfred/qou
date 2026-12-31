@@ -1110,6 +1110,22 @@
         "severity": "minor",
         "evidence": "\"The identity d o d = 0 is a classical theorem for any associative R-algebra. It holds verbatim for H_n(R,q).\" The unqualified \"verbatim\" carries a real equivocation: the definition asserts d o d = 0 for d = d_H + d_F + d_YB, the sum of the three REWRITING rules, whereas the classical theorem cited is about the HOCHSCHILD differential, a different operator introduced two paragraphs later. Nothing in the block connects the two, so \"verbatim\" transfers a result about d_Hochschild onto d_GS.",
         "notes": "STRUCTURAL, not edited. Proposed: either prove d_GS o d_GS = 0 directly, or restate the definition to say the filtered differential algebra structure is carried by the Hochschild differential on C^bullet, with the three GS rules defining the filtration rather than the differential. Related substantive items for the coordinating session, all in this block: (1) \"Each rule lowers filtration degree\" is false for d_F and d_YB as written - sigma_i sigma_j -> sigma_j sigma_i and the Yang-Baxter move both preserve word length; only the Hecke relation lowers it. (2) The convergence conditions are mislabelled: \"Bounded below: J^0 = H_n(R,q)\" is exhaustiveness, and \"Exhaustive: intersect_l J^l = 0\" is separatedness/Hausdorff. (3) The proposition types tr_M as H_n(R,q) -> C while its own proof says Markov-trace values live in R and that \"complex numbers appear only as a derived embedding\"; the arrow should land in R. (4) The convergence display switches to E_infty^{p,q}, using q as a cohomological bidegree in a block where q is the Hecke parameter - a live symbol collision against the notation register; the block uses E_r^{l,*} everywhere else."
+      },
+      {
+        "field_hash": {
+          "md": "01e2520f9a15",
+          "ts": "9f1b55406f69",
+          "lean": "f25e8ada463f",
+          "lean_statement": "07f846b6b662"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten and proved on the Coxeter length filtration with the genuine Hochschild differential d; equivocal 'holds verbatim' transfer to a rewriting map removed."
       }
     ],
     "trap-nonspeakable": [
@@ -1129,6 +1145,22 @@
         "severity": "minor",
         "evidence": "Systematic copular substitution across the block - \"is\" replaced by \"forms\"/\"provides\"/\"constitutes\" about eight times: \"R forms the categorical base ring\", \"This forms the target of the fibre functor\", \"tr_M forms a d-closed linear functional\", \"The Markov trace forms a cyclic 0-cochain\", \"J^bullet provides an ideal-filtration\", \"These provide the classical convergence conditions\", plus the nominalisation \"This filtration maintains compatibility with the Hochschild differential\".",
         "notes": "STRUCTURAL (block-wide, ~8 sites; a partial fix would leave the register inconsistent), not edited. Proposed: restore the plain copula throughout - \"R is the categorical base ring\", \"tr_M is a d-closed linear functional\", \"This filtration is compatible with the Hochschild differential ..., so (C^bullet, d, F^bullet) is a filtered Hochschild complex\". This matches the known \"is -> forms/provides\" sweep-damage class."
+      },
+      {
+        "field_hash": {
+          "md": "01e2520f9a15",
+          "ts": "9f1b55406f69",
+          "lean": "f25e8ada463f",
+          "lean_statement": "07f846b6b662"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten in direct mathematical prose; all ~8 'forms'/'provides'/'maintains compatibility' copular substitutions removed."
       }
     ]
   }

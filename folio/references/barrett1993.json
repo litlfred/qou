@@ -37,6 +37,7 @@
     ]
   },
   "DOI": "10.1006/aima.1998.1800",
-  "URL": "https://arxiv.org/abs/hep-th/9310164",
-  "note": "Published in Adv. Math. 143(2) (1999), 357–375 (DOI 10.1006/aima.1998.1800); arXiv:hep-th/9310164 (1993 preprint; id 'barrett1993' retained for cross-ref stability). Defines spherical monoidal categories, the tensor ideal of negligible morphisms, and the semisimplified quotient category. Published/alternate copy also at library/1-s20-s000187089891800x-main/."
+  "URL": "https://doi.org/10.1006/aima.1998.1800",
+  "note": "Published in Adv. Math. 143(2) (1999), 357–375 (DOI 10.1006/aima.1998.1800); arXiv:hep-th/9310164 (1993 preprint; id 'barrett1993' retained for cross-ref stability). Defines spherical monoidal categories, the tensor ideal of negligible morphisms, and the semisimplified quotient category. Published/alternate copy also at library/1-s20-s000187089891800x-main/.",
+  "publisher": "Elsevier BV"
 }
