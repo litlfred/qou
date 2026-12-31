@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:50:32Z",
- "generatedBy": "preview-index.yml run 52881283340",
+ "generatedAt": "2026-12-31T01:59:33Z",
+ "generatedBy": "preview-index.yml run 52882622065",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,20 @@
  },
  "prs": [
   {
+   "number": 21952,
+   "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1aac8d674efb4f80969111434692416528fb7e8d",
+   "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
+   "updatedAt": "2026-12-31T01:57:14Z",
+   "createdAt": "2026-12-30T19:23:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21985,
    "title": "CMB spectral distortions (mu & y), 217.5 GHz tSZ null crossing, and SU(7)_dark / Silk-damping audit",
    "stage": "merge",
@@ -120,48 +134,6 @@
    "branch": "antigravity/w12-cmb-spectral-distortions-tsz-null-2026-12-30",
    "updatedAt": "2026-12-31T01:45:34Z",
    "createdAt": "2026-12-30T19:49:39Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21927,
-   "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3ec529a0c9f18bacdf0939aa4716c8d5dbb3f336",
-   "branch": "antigravity/w10-ntable-wave2-n64-sweep-2026-12-30",
-   "updatedAt": "2026-12-31T01:40:34Z",
-   "createdAt": "2026-12-30T19:03:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21961,
-   "title": "JWST LRD neutral-H cocoon 3D geometry, pulled-outflow asymmetry, & QOU chromatic trough-center discriminant",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "18c85f36a89e22956187c5b0b03ac9ea44e79de1",
-   "branch": "antigravity/w13-jwst-cocoon-shape-reconstruction-2026-12-30",
-   "updatedAt": "2026-12-31T01:35:20Z",
-   "createdAt": "2026-12-30T19:32:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21952,
-   "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1aac8d674efb4f80969111434692416528fb7e8d",
-   "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
-   "updatedAt": "2026-12-31T01:19:28Z",
-   "createdAt": "2026-12-30T19:23:13Z",
    "author": "litlfred",
    "thread": {}
   },
