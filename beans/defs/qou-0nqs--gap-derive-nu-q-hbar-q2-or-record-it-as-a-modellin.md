@@ -2,11 +2,11 @@
 # qou-0nqs
 $schema: bean/1.0.0
 title: 'GAP: derive nu_q = hbar_q/2 or record it as a modelling choice'
-status: completed
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T15:52:43Z
-updated_at: 2026-12-31T22:50:00Z
+updated_at: 2026-12-31T23:45:00Z
 parent: qou-qrrb
 targets:
     - 'rem:schrodinger-jet-coaction'
@@ -38,3 +38,5 @@ q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stok
 2026-12-31: OWNER taps ~17:15Z (via swarm manager #2): "A Uncounted identification (Recommended)" and "A Merge paragraphs (Recommended)". PR #22245 (head 84c6e9d29) adds N75 "Viscosity reading" (uncounted identification) and merges the two rem:madelung-fluid chart paragraphs. Ready, label ready-to-merge, handed to the acting merge manager. Close on merge with the merge commit.
 
 2026-12-31T22:50Z (session_01EucfRm6SxmV46zcaaJMjVb): COMPLETED. PR #22245 merged, merge commit 1cf403b2ef3686305949beee0e39a619be8fdfdf. Result: folio/meqou-foundations/introduction/intro-named-choices.md row N75 "Viscosity reading" (uncounted identification; exact in the Euclidean sign, an identification in real time; q-NS results with nu_q > 0 cite it as a hypothesis), owner taps "A Uncounted identification (Recommended)" then "A Uncounted, scoped (Recommended)". The derivation status is in rem:q-navier-stokes-viscosity, prop:viscosity-half-not-forced and prop:euclidean-cole-hopf-viscosity. Follow-ups: the hypothesis wording in the q-NS result blocks, and the double viscous term (qou-ep3y item 2, awaiting the owner card).
+
+2026-12-31T23:45Z (session_01EucfRm6SxmV46zcaaJMjVb): REOPENED (status todo) on the swarm manager's AGENTS.md rule 13a check: N75 is an adopted identification, so a bean whose subject is deriving nu_q may not be closed because the value was recorded. Results on main: PR #22315 (merge 596b64cc863eb0d9803c17f5c11300cbfc1e1767), owner tap "A Those six (Recommended)": conj:q-ns-wellposedness, conj:q-ns-nonlinear-uniqueness, conj:critical-exponent, conj:regularity-breakdown and def:qns-unit-layers carry the sentence "Here nu_q is read as a viscosity through the identification N75, which this statement uses as a hypothesis."; prop:kelvin-dispersion-derivation carries a variant. PR #22295 (merge 0c3f2fe4849309c5519530800e4cdcbfc828fa51) leaves one viscous term nu_q Delta_q v in def:q-navier-stokes. STILL MISSING to close by derivation: (a) a real-time mechanism that makes Nelson's D dissipative (the Madelung fluid is dispersive; only the Euclidean sign gives nu = D exactly, prop:euclidean-cole-hopf-viscosity); (b) an intrinsic reason for the chart factor hbar_q (one Reeb step, c_q = 1) that is not a unit convention. If either is derived, N75 moves from identification to proposition. Literature leads in docs/audits/2026-11-30-qns-nu-q-derivation-options.md (Nelson, Kirkwood, KMO). Not claimed.
