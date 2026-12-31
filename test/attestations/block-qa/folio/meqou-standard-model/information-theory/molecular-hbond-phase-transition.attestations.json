@@ -458,6 +458,20 @@
         "severity": "minor",
         "evidence": "~16 intensifiers: securely anchor, explicitly embodies, rigorously represents(x3 rigorously), strictly gated, entirely governs, effortlessly matches, firmly(x3), fundamentally demands, confidently falls, perfectly recover",
         "notes": "proposed: strip the intensifying adverbs throughout (securely/explicitly/rigorously/strictly/entirely/effortlessly/firmly/fundamentally/actively/confidently/perfectly/physically); meaning is unchanged without them. Touches ~12 sentences -> structural, not fixed inline."
+      },
+      {
+        "field_hash": {
+          "md": "0281f1bd89e4",
+          "ts": "4dc789ca22a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: all ~16 decorative intensifiers ('securely anchor', 'explicitly embodies', 'rigorously represents', 'strictly gated', 'effortlessly matches', 'perfectly recover') stripped; prose integrates core-valence Koszul hybridization and near-match figures soberly."
       }
     ],
     "trap-nonspeakable": [

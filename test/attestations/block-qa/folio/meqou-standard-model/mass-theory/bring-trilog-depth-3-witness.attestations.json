@@ -781,6 +781,20 @@
         "severity": "major",
         "evidence": "Final sentence is a placed significance closer: 'This constitutes the first depth-3 canonical witness, subjecting the graded-Mikusinski correspondence to falsifiability tests at depths 2 and 3.'",
         "notes": "proposed (structural, NOT applied): state what the witness verifies and at what precision; move the 'first' claim to authorNotes if it is worth recording at all."
+      },
+      {
+        "field_hash": {
+          "md": "2cab83f48af9",
+          "ts": "2e6a5fff152f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'This constitutes the first depth-3 canonical witness, subjecting the graded-Mikusinski correspondence to strict numerical falsification beyond depth 2.' was replaced in .md:14 by 'The witness makes the graded-Mikusinski correspondence testable at depths 2 and 3.'"
       }
     ],
     "trap-meta-commentary": [
@@ -854,6 +868,21 @@
         "severity": "minor",
         "evidence": "Five unqualified intensifiers in 118 words: 'verifies this equivalence to 50 decimal places', 'confirms the sum identically', 'a strict 50-digit cross-validation', 'cleanly matches', 'the first depth-3 canonical witness', 'constitute the primary candidate'.",
         "notes": "proposed: re-hedge; see also the RIGOR note, which says the 'primary candidate' claim is not merely unhedged but probably wrong."
+      },
+      {
+        "field_hash": {
+          "md": "2cab83f48af9",
+          "ts": "2e6a5fff152f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: bring-trilog-depth-3-witness.md:13 still retains sweep-substituted 'The canonical evaluation verifies this equivalence to 50 decimal places. The Bring-orbit functional equation confirms the sum identically...' without naming the witness or separating numerical agreement from algebraic identity."
       }
     ],
     "trap-nonspeakable": [
