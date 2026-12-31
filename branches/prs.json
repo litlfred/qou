@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:01:22Z",
- "generatedBy": "preview-index.yml run 53045011754",
+ "generatedAt": "2026-12-31T22:04:50Z",
+ "generatedBy": "preview-index.yml run 53045199427",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,33 +110,118 @@
  },
  "prs": [
   {
-   "number": 22252,
-   "title": "prop:qbeta-per-block-chi-closed-forms: operators in place of matrices (chart-in-definition audit)",
+   "number": 22246,
+   "title": "Lean: the three-strand braiding as module endomorphisms (gap 2 refactor, stage 1)",
    "stage": "draft",
    "labels": [],
-   "head": "24a9f7706d46a761e53811b51d97f3f7fce60085",
-   "branch": "claude/qbeta-per-block-chi-operator-wording-2026-12-31",
-   "updatedAt": "2026-12-31T22:01:06Z",
-   "createdAt": "2026-12-31T22:01:06Z",
+   "head": "4942006e9122202624d5428f02600aeb127abafe",
+   "branch": "claude/three-strand-braid-end",
+   "updatedAt": "2026-12-31T22:04:09Z",
+   "createdAt": "2026-12-31T17:36:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22253,
+   "title": "Bring's pair-coordinate (colour) projection: cubic in the pair coordinates, link cover, loops (geometry only)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2c9bebf64a40a6667905c75331871060b7d3bede",
+   "branch": "claude/bring-pair-coordinate-colour-projection-2026-12-31",
+   "updatedAt": "2026-12-31T22:03:48Z",
+   "createdAt": "2026-12-31T22:01:43Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 22249,
-   "title": "Habiro's theorem, stage 1: commutator trees and group-level C_k-equivalence (Lean, qou-q64u)",
+   "number": 22258,
+   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "93c0ee397169cb403e9461ef8209fdd604e56303",
-   "branch": "claude/habiro-clasper-stage1-commutator-trees-2026-12-31",
-   "updatedAt": "2026-12-31T21:58:40Z",
-   "createdAt": "2026-12-31T17:49:29Z",
+   "head": "8918615be90c6530f648e351bb73210fba1c3216",
+   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:03:45Z",
+   "createdAt": "2026-12-31T22:03:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
+  },
+  {
+   "number": 22256,
+   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bc65bd44f61e2b6c9244778e03621677b238f5e9",
+   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
+   "updatedAt": "2026-12-31T22:03:25Z",
+   "createdAt": "2026-12-31T22:03:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22257,
+   "title": "Unified mass formula: state it as a conjecture and write the miss beside it (draft, wording for owner approval)",
+   "stage": "draft",
+   "labels": [],
+   "head": "44d71fdd337c81ef9da3dc68aa8228cb61c27ec8",
+   "branch": "claude/knot-mass-formula-state-the-miss-2026-12-31",
+   "updatedAt": "2026-12-31T22:03:20Z",
+   "createdAt": "2026-12-31T22:03:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22255,
+   "title": "N5: rung 2 is a calibration through the vacuum volume scale (wording)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "593f2b63f1f639ab65b6ac98f529d79677a401ab",
+   "branch": "claude/n5-rung-two-calibration-wording-2026-12-31",
+   "updatedAt": "2026-12-31T22:02:25Z",
+   "createdAt": "2026-12-31T22:02:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22254,
+   "title": "Library: reference-only records for the three Habiro papers (qou-q64u)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3df83083e7569202b0319f616f7bd232caad35cd",
+   "branch": "claude/habiro-papers-intake-2026-12-31",
+   "updatedAt": "2026-12-31T22:02:13Z",
+   "createdAt": "2026-12-31T22:02:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22228,
+   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
+   "stage": "draft",
+   "labels": [],
+   "head": "6e82014fc53362e5e32af4c82a9f1949d51db5b4",
+   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
+   "updatedAt": "2026-12-31T22:01:18Z",
+   "createdAt": "2026-12-31T15:55:52Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22251,
@@ -164,48 +249,6 @@
    "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
    "updatedAt": "2026-12-31T18:07:16Z",
    "createdAt": "2026-12-31T08:42:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22248,
-   "title": "Narrow two over-broad statements: exceptional-object kernel, mass-identity-C \u03a3-independence",
-   "stage": "ready",
-   "labels": [],
-   "head": "fa94a50023fdb3ae3b4b803cb8c97145197f5908",
-   "branch": "claude/narrow-two-overbroad-statements-2026-12-31",
-   "updatedAt": "2026-12-31T17:43:32Z",
-   "createdAt": "2026-12-31T17:43:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   }
-  },
-  {
-   "number": 22246,
-   "title": "Lean: the three-strand braiding as module endomorphisms (gap 2 refactor, stage 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "584b7405cd8174f028559cf1dfc7334a9d5a96f7",
-   "branch": "claude/three-strand-braid-end",
-   "updatedAt": "2026-12-31T17:36:30Z",
-   "createdAt": "2026-12-31T17:36:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
-   "number": 22228,
-   "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
-   "stage": "draft",
-   "labels": [],
-   "head": "c949ef50b897dc5bee4e8b048f11ea210772f99b",
-   "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
-   "updatedAt": "2026-12-31T17:32:52Z",
-   "createdAt": "2026-12-31T15:55:52Z",
    "author": "litlfred",
    "thread": {}
   },
