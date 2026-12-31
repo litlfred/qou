@@ -167,6 +167,20 @@
         "severity": "minor",
         "evidence": "L18 is one 120-word sentence carrying five distinct claims (binding fraction plateau, nucleon-mass gap, spectral correction, cross-isotope spread, witness pointer) joined by semicolons and parentheticals.",
         "notes": "proposed: break at \"Validated on the three light compound nuclei\"; the witness pointer becomes its own sentence."
+      },
+      {
+        "field_hash": {
+          "md": "01e6961620b4",
+          "ts": "a40998e38a69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 120-word 5-claim semicolon run-on broken into five separate sentences in line 12."
       }
     ],
     "voice-branch-jargon": [

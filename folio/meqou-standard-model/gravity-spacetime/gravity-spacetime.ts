@@ -48,6 +48,8 @@ export default chapter({
         "scalar-curvature-coupling-no-source-proof",
         "gabriels-horn-differential-redshift",
         "gabriels-horn-differential-redshift-proof",
+        "generic-gravity-planck-and-koszul-supertrace-pullback",
+        "generic-gravity-planck-and-koszul-supertrace-pullback-proof",
         "outro-gravity-spacetime",
       ],
     }),

@@ -491,6 +491,21 @@
         "severity": "major",
         "evidence": "Opening sentence asserted by denial: \"is not an auxiliary construction. It is the archimedean descent of the categorical trace\". The positive clause carries the whole claim; the denial adds only emphasis.",
         "notes": "FIXED: \"... is not an auxiliary construction. It is the archimedean descent of ...\" -> \"... is the archimedean descent of ...\". Content and the :refterm[descent] link preserved."
+      },
+      {
+        "field_hash": {
+          "md": "bc305003754c",
+          "ts": "ed0762ec52c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): the opening denial 'is not an auxiliary construction. It is...' was replaced by the direct positive statement."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -582,6 +597,21 @@
         "severity": "major",
         "evidence": "Final paragraph narrated its own emphasis: \"The uniqueness ([Proposition (ii)]) is the key point. Schur orthogonality leaves no freedom in the weighting.\" The second sentence already places the emphasis.",
         "notes": "FIXED: both sentences -> \"Schur orthogonality leaves no freedom in the weighting ([Proposition (ii)](#prop:rj-canonical-inner-product)).\" Cross-reference retained."
+      },
+      {
+        "field_hash": {
+          "md": "bc305003754c",
+          "ts": "ed0762ec52c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): 'The uniqueness ... is the key point.' was removed; the final paragraph states the Schur-orthogonality uniqueness claim directly."
       }
     ],
     "trap-thesis-restatement": [

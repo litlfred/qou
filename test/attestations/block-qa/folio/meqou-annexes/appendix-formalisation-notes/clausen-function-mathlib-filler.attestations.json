@@ -644,6 +644,21 @@
         "severity": "minor",
         "evidence": "The Lean-provenance paragraph is two ~55-word sentences that parse only on the page. Sentence 2 separates subject from verb by a 15-word em-dash parenthetical ('the figure-eight case of the Kashaev volume conjecture - the limit $(2\\pi/N)\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3) = \\mathrm{Vol}(4_1)$ - is itself machine-proved, sorry-free, in ... by a Riemann-sum squeeze ... with the exact transcendental target $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$'), then states the SAME identity a second time in its trailing clause. Sentence 1 semicolon-joins two independent clauses carrying a 3-item list and two parentheticals. Register also breaks with the rest of the block, which is uniformly short declaratives.",
         "notes": "Structural - splitting spans two sentences and touches inline math, so not fixed inline. Proposed: 'The Lean library file ClausenFunctionMathlibFiller.lean provides the Cl_2 series definition and the boundary/volume carriers. The integral-side definition, the derivative Cl_2 prime(theta) = -log(2 sin(theta/2)), and the series-integral bridge (the classical Zagier identity) are machine-proved in QOU/Knot/Clausen.lean. Building on that, FigureEightVolumeSqueeze.lean proves the figure-eight case of the Kashaev volume conjecture sorry-free, by a Riemann-sum squeeze of the Kashaev log-sum against the Clausen primitive: (2 pi/N) log <4_1>_N -> 2 Cl_2(pi/3) = Vol(4_1).' Drop the duplicated trailing identity."
+      },
+      {
+        "field_hash": {
+          "md": "0466e88d7154",
+          "ts": "4c0a1d9750ca"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:17 still consists of two ~55-word sentences with a 15-word em-dash parenthetical and duplicated Vol(4_1) = 2 Cl_2(pi/3) trailing clause."
       }
     ]
   }

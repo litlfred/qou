@@ -625,6 +625,20 @@
         "severity": "major",
         "evidence": "Three consecutive restatements of one claim: '...gives the VSEPR molecular geometry from Phi_1 minimisation. It provides the braid-theoretic origin of the VSEPR rule. The linear triatomic case isolates molecular geometry as a consequence of Phi_1 minimisation...'. 'braid-theoretic origin of VSEPR' also opens two sibling blocks (co2-vsepr-and-per-bond-energy, co2-double-bond-symmetry).",
         "notes": "FIXED: deleted the middle duplicate 'It provides the braid-theoretic origin of the VSEPR rule.' Remaining two sentences differ (mechanism vs scope) and were kept."
+      },
+      {
+        "field_hash": {
+          "md": "24a3c5cb79c4",
+          "ts": "3f0ef2eedd97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; the three-fold VSEPR restatement was replaced by distinct per-block summaries."
       }
     ],
     "trap-performed-warmth": [

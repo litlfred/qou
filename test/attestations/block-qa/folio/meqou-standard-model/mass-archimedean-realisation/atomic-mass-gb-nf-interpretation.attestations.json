@@ -518,6 +518,22 @@
         "severity": "major",
         "evidence": "Line ~112: 'the formula demonstrates that rho_K is categorically self-determined and not an ad-hoc calibration scalar' asserts by denying; the mirror-pair 'not a function of (A, n-strands) alone' is substantive math and passes.",
         "notes": "proposed: state positively — 'the muon-anchored Hecke energy fixes rho_K without a separate calibration scalar' — and drop 'and not an ad-hoc calibration scalar'; meaning-bearing (canonical-discipline adjacent), so not auto-fixed."
+      },
+      {
+        "field_hash": {
+          "md": "4e6b97aeb593",
+          "ts": "4b5423d3ce24"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md:112 still states 'the formula demonstrates that rho_K is categorically self-determined and not an ad-hoc calibration scalar'.",
+        "notes": "Cold re-review (qou-vstf Batch 13): pejorative negation-contrast remains in live .md."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -656,6 +672,22 @@
         "severity": "minor",
         "evidence": "'Exact canonical derivation matching CODATA' (form table), 'The definitive resolution is the muon-anchored Hecke energy identity', '(muon-anchored) is the definitive structural mass form', 'rendering CODATA fits unnecessary', 'a clean JSJ/q-CLT trace extrapolation'. Post-2026-07-04 honest status is +1.35 ppb de-fitted round-trip (~437x L2 miss), so 'Exact ... matching CODATA' also overstates accuracy.",
         "notes": "proposed: 'canonical muon-anchored derivation (+1.35 ppb de-fitted round-trip)' for the table cell; 'definitive' -> drop (twice); 'rendering CODATA fits unnecessary' -> 'without a proton-mass fit'; 'clean' -> drop. Math/claim-bearing, so flagged rather than edited."
+      },
+      {
+        "field_hash": {
+          "md": "4e6b97aeb593",
+          "ts": "4b5423d3ce24"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md still retains 'Exact canonical derivation matching CODATA' (:10), 'The definitive resolution is the muon-anchored Hecke energy identity' (:99-100), 'a clean JSJ/q-CLT trace extrapolation' (:112), and '(muon-anchored) is the definitive structural mass form' (:120).",
+        "notes": "Cold re-review (qou-vstf Batch 13): 'Exact'/'definitive' superlatives remain in live .md."
       }
     ],
     "trap-nonspeakable": [

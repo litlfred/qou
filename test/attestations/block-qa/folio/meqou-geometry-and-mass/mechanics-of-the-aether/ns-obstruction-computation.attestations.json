@@ -638,6 +638,22 @@
         "severity": "minor",
         "evidence": "~15 inflated sites remain: 'safely evades zero', 'forcibly zeroes out', 'strictly dictates', 'absolutely avoids zero', 'stubbornly persists', 'operates uniformly as NS-singular', 'mathematically diverge', 'cleanly segregates'",
         "notes": "structural: strip intensifiers throughout proof; replace 'avoids zero' -> 'is nonzero', 'zeroes out' -> 'vanishes'. Two ungrammatical worst sites already fixed under trap-nonspeakable."
+      },
+      {
+        "field_hash": {
+          "md": "d072f575f853",
+          "ts": "edd5e7ed37e7",
+          "lean": "a5ebfdef8b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of ns-obstruction-computation.md: completely rewritten as conj:ns-obstruction-computation with sober sheaf-cohomological scoping; all ~15 inflated adverbs ('safely evades zero', 'forcibly zeroes out', 'stubbornly persists', etc.) removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

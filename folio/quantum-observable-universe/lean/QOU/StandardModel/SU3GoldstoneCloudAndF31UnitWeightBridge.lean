@@ -517,4 +517,116 @@ theorem su3_goldstone_cloud_and_f31_unit_weight_capstone :
 
 end ConcreteWitnesses
 
+/-! ## §5. Unconditional Bundled Monograph Package (`thm:su3-goldstone-cloud-and-unit-tetrahedron-weight`) -/
+
+/-- **Unconditional Bundled Stage-`T2` Package for `thm:su3-goldstone-cloud-and-unit-tetrahedron-weight`:**
+Combines all four commutative-ring and strict-ordered-ring pillars:
+1. Exact static `SU(6) × SU(3)` 56-plet `(π, K, η)` cloud sum rules, exact DGG and LFR invariance,
+   and the ordered static `(Δ - N)` vs `GMO` no-go inequality;
+2. Cleared discrete-shell algebraic Jensen convexity `16 a b - (3 a + b)(a + 3 b) = -3 (x_η - x_π)² < 0`;
+3. Cleared `3×`-scaled recoil-split `8 ↔ 10` sum rules, static-limit recovery, and 4:1 recoil
+   obstruction breaking;
+4. Functorial uniqueness of the unital simplicial augmentation `φ : ℤ →+ R` (`φ 1 = m_e`),
+   cleared proton Bloch identity under `F31UnitWeightPremise`, and non-unit tetrahedron weight
+   exclusion bounds. -/
+theorem su3_goldstone_cloud_and_f31_unit_weight_package :
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (ePi eK eEta gmoBare : R),
+      0 ≤ eEta →
+      eEta ≤ eK →
+      (gmoDefect (cloudStaticN ePi eK eEta) (cloudStaticLambda ePi eK eEta)
+          (cloudStaticSigma ePi eK eEta) (cloudStaticXi ePi eK eEta) =
+          4 * mesonGMOComb ePi eK eEta ∧
+        decCur1 (cloudStaticDelta ePi eK eEta) (cloudStaticSigmaStar ePi eK eEta)
+          (cloudStaticXiStar ePi eK eEta) = 2 * mesonGMOComb ePi eK eEta ∧
+        decCur2 (cloudStaticSigmaStar ePi eK eEta) (cloudStaticXiStar ePi eK eEta)
+          (cloudStaticOmega ePi eK eEta) = 2 * mesonGMOComb ePi eK eEta ∧
+        dggDefect (cloudStaticN ePi eK eEta) (cloudStaticLambda ePi eK eEta)
+          (cloudStaticSigma ePi eK eEta) (cloudStaticDelta ePi eK eEta)
+          (cloudStaticSigmaStar ePi eK eEta) = 0 ∧
+        lfrDefect (cloudStaticN ePi eK eEta) (cloudStaticLambda ePi eK eEta)
+          (cloudStaticSigma ePi eK eEta) (cloudStaticXi ePi eK eEta)
+          (cloudStaticDelta ePi eK eEta) (cloudStaticSigmaStar ePi eK eEta)
+          (cloudStaticXiStar ePi eK eEta) (cloudStaticOmega ePi eK eEta) = 0 ∧
+        cloudStaticDelta ePi eK eEta - cloudStaticN ePi eK eEta = 24 * ePi - 4 * eEta ∧
+        (cloudStaticDelta ePi eK eEta - cloudStaticN ePi eK eEta) +
+            6 * gmoDefect (cloudStaticN ePi eK eEta) (cloudStaticLambda ePi eK eEta)
+              (cloudStaticSigma ePi eK eEta) (cloudStaticXi ePi eK eEta) =
+          96 * (eK - eEta) + 20 * eEta) ∧
+      (0 ≤ (cloudStaticDelta ePi eK eEta - cloudStaticN ePi eK eEta) +
+            6 * gmoDefect (cloudStaticN ePi eK eEta) (cloudStaticLambda ePi eK eEta)
+              (cloudStaticSigma ePi eK eEta) (cloudStaticXi ePi eK eEta) ∧
+        (gmoBare + gmoDefect (cloudStaticN ePi eK eEta) (cloudStaticLambda ePi eK eEta)
+            (cloudStaticSigma ePi eK eEta) (cloudStaticXi ePi eK eEta) < 0 →
+          6 * gmoBare < cloudStaticDelta ePi eK eEta - cloudStaticN ePi eK eEta))) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (L2 xPi xEta : R),
+      xPi ≠ xEta →
+      4 * L2 + 3 * xEta + xPi = (L2 + xPi) + 3 * (L2 + xEta) ∧
+      16 * (L2 + xPi) * (L2 + xEta) -
+          (3 * (L2 + xPi) + (L2 + xEta)) * (4 * L2 + 3 * xEta + xPi) =
+        -3 * (xEta - xPi) ^ 2 ∧
+      16 * (L2 + xPi) * (L2 + xEta) -
+          (3 * (L2 + xPi) + (L2 + xEta)) * (4 * L2 + 3 * xEta + xPi) < 0) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (e0Pi e0K e0Eta epPi epK epEta emPi emK emEta : R),
+      emPi = 4 * epPi →
+      epK ≤ emK →
+      0 ≤ e0Eta →
+      mesonGMOComb e0Pi e0K e0Eta < 0 →
+      mesonGMOComb epPi epK epEta < 0 →
+      (gmoDefect (cloudRecoil3N e0Pi e0K e0Eta epPi epK epEta)
+          (cloudRecoil3Lambda e0Pi e0K e0Eta epPi epK epEta)
+          (cloudRecoil3Sigma e0Pi e0K e0Eta epPi epK epEta)
+          (cloudRecoil3Xi e0Pi e0K e0Eta epPi epK epEta) =
+          4 * (mesonGMOComb e0Pi e0K e0Eta + 2 * mesonGMOComb epPi epK epEta) ∧
+        decCur1 (cloudRecoil3Delta e0Pi e0K e0Eta emPi emK emEta)
+          (cloudRecoil3SigmaStar e0Pi e0K e0Eta emPi emK emEta)
+          (cloudRecoil3XiStar e0Pi e0K e0Eta emPi emK emEta) =
+          2 * (5 * mesonGMOComb e0Pi e0K e0Eta - 2 * mesonGMOComb emPi emK emEta) ∧
+        cloudRecoil3Delta e0Pi e0K e0Eta emPi emK emEta -
+            cloudRecoil3N e0Pi e0K e0Eta epPi epK epEta =
+          3 * ((32 * epPi - 8 * emPi) + 8 * (epK - emK) - 4 * e0Eta) ∧
+        cloudRecoil3N e0Pi e0K e0Eta e0Pi e0K e0Eta = 3 * cloudStaticN e0Pi e0K e0Eta ∧
+        cloudRecoil3Delta e0Pi e0K e0Eta e0Pi e0K e0Eta = 3 * cloudStaticDelta e0Pi e0K e0Eta) ∧
+      (gmoDefect (cloudRecoil3N e0Pi e0K e0Eta epPi epK epEta)
+          (cloudRecoil3Lambda e0Pi e0K e0Eta epPi epK epEta)
+          (cloudRecoil3Sigma e0Pi e0K e0Eta epPi epK epEta)
+          (cloudRecoil3Xi e0Pi e0K e0Eta epPi epK epEta) < 0 ∧
+        cloudRecoil3Delta e0Pi e0K e0Eta emPi emK emEta -
+            cloudRecoil3N e0Pi e0K e0Eta epPi epK epEta ≤ 0)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (mE v3 fBor hbar mMu mP bulk : R) (φ : ℤ →+ R) (k : ℤ),
+      φ 1 = mE →
+      hbar ^ 2 * mMu = tetVolumeReadout v3 2 * mE →
+      mP + φ 12 = 2 * fBor * mMu →
+      1 < v3 →
+      k ≠ 1 →
+      (∀ n : ℤ, φ n = tetUnitAugmentation mE n) ∧
+      (φ 12 = 12 * mE ∧
+        mP + 12 * mE = 2 * fBor * mMu ∧
+        hbar ^ 2 * mP = mE * (fBor * tetVolumeReadout v3 4 - 12 * hbar ^ 2)) ∧
+      ((bulk - 12 * v3) - (bulk - 12) = 12 * (1 - v3) ∧
+        (bulk - 12 * v3) - (bulk - 12) < 0 ∧
+        (bulk - 12 * (k : R)) - (bulk - 12) = 12 * (1 - (k : R)) ∧
+        (12 : R) ≤ |(bulk - 12 * (k : R)) - (bulk - 12)|)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro R _ _ _ ePi eK eEta gmoBare heEta heK
+    have hs := static_su3_cloud_exact_sum_rules ePi eK eEta
+    have hng := static_su3_cloud_deltaN_gmo_no_go (ePi := ePi) (gmoBare := gmoBare) heEta heK
+    exact ⟨⟨hs.1, hs.2.1.1, hs.2.1.2, hs.2.2.1.1, hs.2.2.1.2, hs.2.2.2.1.1, hs.2.2.2.2.2⟩, hng⟩
+  · intro R _ _ _ L2 xPi xEta hne
+    have hj := discrete_shell_algebraic_jensen_cleared L2 xPi xEta
+    exact ⟨hj.1, hj.2, discrete_shell_algebraic_jensen_strict_neg (L2 := L2) hne⟩
+  · intro R _ _ _ e0Pi e0K e0Eta epPi epK epEta emPi emK emEta hrec hK hEta hD0 hDp
+    have hr := recoil_split_8_10_cloud_identities e0Pi e0K e0Eta epPi epK epEta emPi emK emEta
+    have hbr := recoil_split_breaks_static_nogo (epEta := epEta) (emEta := emEta) hrec hK hEta hD0 hDp
+    exact ⟨⟨hr.1, hr.2.1.1, hr.2.2.1, hr.2.2.2.1, hr.2.2.2.2⟩, hbr⟩
+  · intro R _ _ _ mE v3 fBor hbar mMu mP bulk φ k h1 hMu hP hv3 hk
+    let hprem : F31UnitWeightPremise R mE v3 fBor hbar mMu mP :=
+      { phi := φ, unit_weight := h1, muon_bulk := hMu, baryon_cusp_neutral := hP }
+    exact ⟨tetUnitAugmentation_unique mE φ h1,
+      hprem.to_cleared_proton_identity,
+      non_unit_tetrahedron_weight_shifts (bulk := bulk) hv3 k hk⟩
+
 end QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge

@@ -508,6 +508,21 @@
         "severity": "minor",
         "evidence": "'Indexed by standard Young tableaux with at most two rows, this basis emerges from contractions with the volume form along the unital Groebner-Shirshov route, its dimension governed by the hook-length formula.' - fronted participle, embedded prepositional chain and a trailing absolute clause; four distinct ideas in one unspeakable sentence.",
         "notes": "proposed: split into three sentences (index set; construction; dimension). Not applied: exceeds the two-sentence inline bound."
+      },
+      {
+        "field_hash": {
+          "md": "43341eddb787",
+          "ts": "164111a09a03"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of vectors-hadrons-intro.md: rewritten into two clear paragraphs on quantum Schur-Weyl duality, Temperley-Lieb comodule maps, ballot numbers, and Gelfand-Tsetlin intertwiners; 4-clause fronted-participle sentence eliminated.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ]
   }
