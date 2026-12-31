@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T17:40:00Z
+updated_at: 2026-12-31T17:55:00Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -96,3 +96,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 - **2026-12-31 17:40Z merge lane.** LANDED (merge commits, SHA-pinned, `scripts/kg-update-check.sh --check` PASS on each would-be merge tree): #22223 → 99acf0de75, #22232 → ff79d2997b, #22221 → d827a837bf (main now d827a837bf). Lean was not re-verified by the merge lane. #22234 not merged: conflicts with main after #22232 (docs/audits/pre-transcription-baseline.json).
   Owner taps ~17:22–17:25Z, verbatim: #22231 + #22233 "Approve both (Recommended)"; #22229 "A Resolve and land (Recommended)"; Q10 "B Fix, and refuse out-of-range inputs" (Lean and paper state −Li₂^q(−|V̂|); compute to match and refuse |V̂| outside the proved domain); #22237 "Approve (Recommended)".
   In progress: #22231, #22233, #22237, #21745 (97ec76098e, to be marked ready), then conflict repairs on #22234 and #22229 (mechanical conflicts only; prose conflicts come back to the owner). Waiting on authors: #21765, #21758 (dirty), then #22224. Filtration session: qou-q64u claimed, staged plan S0–S7 in the bean (owner chose "B Formalise Habiro's theorem"); arXiv reachable via export.arxiv.org.
+
+- **2026-12-31 17:55Z heartbeat.** Owner instructions since 17:40Z, verbatim: "when give status updates , show math/phys narrative progress, table of miletsone workitem proggress.."; "questions = cards PLEASE!!!"; #22240 + #21765 "Land both (Recommended)"; viscosity "A Uncounted, scoped (Recommended)" (row says exact in the Euclidean sign, an identification in real time; q-NS blocks cite it as a hypothesis) after asking "any issues making this identification…"; mass integral: "do we need top mass integral?  what is the missing gap?", then "explore on brings surface canocnial triangulations... we have V on central pentagon, others are in ED that go around holes..", then "ED = exceptional divisor of projection to (quantum/projective?)-sphere", and card "A Explore, tension recorded (Recommended)" (F4: a non-zero summand adds a geometric mass term, in tension with the 12-27 ruling); 6j gap 2 "C Endomorphism refactor first". All relayed.
+  Landing queue (agent running, no result yet): #22231, #22233, #22237, #21745, #21765 3bc2dc0206, #22240 48cadaaf9c, then conflict repairs #22234, #22229. Queued after: #22239 92c0dd7e78 (Lean only). HELD: #22242 bba49be2a9 (ring restatements; its card closed unanswered — part (b) of prop:tower-trace-weights-quantum-dimensions has no Lean). Drafts: #22224, #22228, #22230, #22241, #22243.
+  Milestone open counts 17:45Z: qou-10v9 544 (87 new ef-beans), b9cj 320, qou-0uga 215, qou-rtxm 205, qou-5vkl 175, qou-lpep 149, qou-stm0 59.
