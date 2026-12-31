@@ -725,6 +725,22 @@
         "severity": "minor",
         "evidence": "De-hedging intensifier cluster in the closing paragraph: 'suppressing higher roots unconditionally', 'The expansion explicitly isolates', 'the rigorous algebraic substrate' — three unearned qualifiers in four sentences.",
         "notes": "FIXED (2 of 3): 'suppressing higher roots unconditionally.' -> 'suppressing higher roots.'; 'The expansion explicitly isolates' -> 'The expansion isolates'. KEPT: 'rigorous' is load-bearing here, since the block's whole point is that the analytic picture was not rigorous."
+      },
+      {
+        "field_hash": {
+          "md": "e96cc25f9f03",
+          "ts": "9aea31444c7e",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: restated and proved in Lean (full_pole_structure_mass_trace); 'suppressing higher roots unconditionally', 'explicitly isolates', and 'rigorous algebraic substrate' removed."
       }
     ],
     "trap-nonspeakable": [

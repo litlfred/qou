@@ -244,7 +244,10 @@ def main() -> int:
                 "Δ_λ pre-flight checklist."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic q->1 classical-limit Taylor and Hopf-link shadow gate; never reads q0",
+    })
     print(f"  Witness: qbeta-q-eq-one-shadow-gate-probe.witness.json")
     return 0 if all_pass else 1
 

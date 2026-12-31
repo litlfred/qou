@@ -424,6 +424,21 @@
         "severity": "minor",
         "evidence": "Part 3 states its conclusion and then restates it twice: 'This establishes an explicit classical/quantum split' is followed by 'The normalized weights form a classical probability measure \u2026 while the character computes a quantum-amplitude sum' and then by 'The partition $\\lambda$ serves as the classical label, and the SYT paths represent the quantum trajectories' \u2014 the third sentence is the second one with the nouns swapped, and it is the block's last line.",
         "notes": "proposed: delete the final sentence; the middle one already assigns both roles. Flagged rather than deleted because Part 3 is the interpretive payload of the whole remark and the author may want the label/trajectory vocabulary retained."
+      },
+      {
+        "field_hash": {
+          "md": "0cd32b8eaf52",
+          "ts": "2dc2176f966f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: markov-lambda-knot-operations.md:12 still repeats the classical/quantum split three times in succession, ending on 'The partition lambda serves as the classical label, and the SYT paths represent the quantum trajectories.'"
       }
     ],
     "trap-performed-warmth": [
@@ -460,6 +475,21 @@
         "severity": "minor",
         "evidence": "'Knot operations separate SHARPLY', 'Hecke-generator amplitudes NEVER mix irreps', 'it does so EXCLUSIVELY by adding a single box'. The middle one is exactly true and earns itself; the outer two are decoration on claims already stated precisely one clause away.",
         "notes": "proposed: 'Knot operations split into two classes.' and 'and it does so by adding a single box along a Young-graph edge.'|note for \u00a74d: the block opens with a '> **Superseded.**' banner in PROSE; per \u00a74d that is an authorNote (kind: deprecated) with a 'see' pointer, not block text."
+      },
+      {
+        "field_hash": {
+          "md": "0cd32b8eaf52",
+          "ts": "2dc2176f966f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: markov-lambda-knot-operations.md:7 still doubles the exclusivity quantifier ('Only the Markov II stabilization move changes lambda, and it does so exclusively by adding a single box...')."
       }
     ],
     "trap-nonspeakable": [

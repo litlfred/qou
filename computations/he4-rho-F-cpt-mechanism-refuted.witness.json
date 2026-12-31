@@ -1,8 +1,8 @@
 {
   "engine": "python (mpf 50 dps; reads ⁴He H₁₂ witness)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T18:42:02.300583+00:00",
-  "commitSha": "151581a42ec30dbc2a80fa9a098b781b9a7bc95b",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:17:29.558940+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "alt_block_empty_cpt_doubling_refuted",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "he4-rho-F-cpt-mechanism-refuted",
   "scriptFile": "he4_rho_F_cpt_mechanism_refuted.py",
-  "scriptHash": "e8208b4d9b79",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "3a8e3d130465",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -54,5 +54,8 @@
     "n_nonzero_blocks": 7,
     "max_rows_among_nonzero": 2,
     "rho_F_data_implied": "1.88916937086"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 4He H_12 two-row dominance at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
