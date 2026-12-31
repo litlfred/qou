@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:56:17Z",
- "generatedBy": "preview-index.yml run 52865934694",
+ "generatedAt": "2026-12-31T00:01:33Z",
+ "generatedBy": "preview-index.yml run 52866653969",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,79 @@
   }
  },
  "prs": [
+  {
+   "number": 22137,
+   "title": "feat(foundations): General Tower Pillar T9 knot, link & braid topology + spin-statistics exhaustion (d=1..7)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eec13c9cbe936203b7fe87114850390c0a266b9d",
+   "branch": "antigravity/w13-general-tower-pillar-t9-2026-12-30",
+   "updatedAt": "2026-12-31T00:00:16Z",
+   "createdAt": "2026-12-31T00:00:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22135,
+   "title": "feat(foundations): General Tower Pillar T7 \u2014 d-dimensional quantum atoms, fall-to-center collapse (d>=4) & SO(d) shell capacities",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a556d3c95e375da4e81a46132ed0916f9bae33fc",
+   "branch": "antigravity/w6-general-tower-t7-quantum-atoms-shell-capacity-2026-12-30",
+   "updatedAt": "2026-12-30T23:59:13Z",
+   "createdAt": "2026-12-30T23:59:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22133,
+   "title": "feat(foundations): General Tower Pillar T4 \u2014 Master Selection-Funnel Certificate & 8-Universe Non-SM QOU Atlas",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f4438cdb16e69df5ac012c688ea68baaf0e7f22f",
+   "branch": "antigravity/w8-general-tower-t4-master-funnel-2026-12-30",
+   "updatedAt": "2026-12-30T23:58:52Z",
+   "createdAt": "2026-12-30T23:58:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22132,
+   "title": "Foundations (General Tower Pillar T8): Hadamard-Huygens Sharp Propagation, p-Form Hodge Self-Duality, Conformal Tracelessness, and d-Dimensional Blackbody Law (d = 1..7)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "112248207350f9d230f07cdb0d86065f8c382888",
+   "branch": "antigravity/w4-t8-huygens-hodge-pform-blackbody-2026-12-30",
+   "updatedAt": "2026-12-30T23:58:49Z",
+   "createdAt": "2026-12-30T23:58:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22131,
+   "title": "stabilize(witness): drain 20 Wave-21 q0-anchor-missing probes and 42 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e612f67e5445e5c3b1e45db03897c856f4c8304e",
+   "branch": "claude/stabilize-witness-assertions-q0-wave21-2026-12-30",
+   "updatedAt": "2026-12-30T23:57:25Z",
+   "createdAt": "2026-12-30T23:57:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
   {
    "number": 22130,
    "title": "docs(folio): Wave-18 General Tower & Track-2 Pillars Vol 1-4 integration (#22103-#22107, #22109-#22113)",
@@ -870,23 +943,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
-  },
-  {
-   "number": 22069,
-   "title": "docs(q-geometry,predicted-spectra): wire Koszul Slice K6 Hilbert-Bring-theta and A_d* small-t bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "df99b9fc79f0462b709d5fcb5632b0f7bb8adcd0",
-   "branch": "claude/koszul-slice-k6-paper-wiring-2026-12-30",
-   "updatedAt": "2026-12-30T23:08:56Z",
-   "createdAt": "2026-12-30T23:08:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
    }
   },
   {
