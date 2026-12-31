@@ -43,6 +43,12 @@ export default remark({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Wave-14 F38, F24, and F25 nuclear-weak closure (#22056): added Lagrange-variance strict convexity proof of w_i = min(1, 3/d) without a priori S_d symmetry (F38), 11-stage pure zero-fit QOU outer-crust BPS equilibrium ladder and neutron drip rho_drip = 5.533e11 g/cm^3 (F24 inner-crust pasta and G_N kept open), and native Delta_R^V = 0.024737 (+0.304 sigma vs Seng 2018) plus 3.115x 0vbb half-life lift (F25 shell-model delta_C and M_0v kept open). Backed by 11 Lean theorems and 120/100/85-dps dual-engine witness (max_diff 1.27e-84, 0 fits, 0 fake retirements).",
+      see: "docs/audits/2026-12-30-vol34-wave14-bhseeds-superrad-ftable.md",
+    },
+    {
       kind: "status",
       date: "2026-12-08",
       body:
