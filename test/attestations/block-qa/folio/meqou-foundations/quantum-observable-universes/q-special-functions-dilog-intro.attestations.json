@@ -483,6 +483,21 @@
         "severity": "minor",
         "evidence": "\"the framework's central transcendental object\" - unqualified maximal claim, the whole of a one-sentence section preamble.",
         "notes": "FLAGGED, not fixed (a claim, not a construction). The corpus separates two q-dilogarithms - Faddeev Phi_q vs Rogers Li_2^q, the 'context-sorting' named in the AGENTS.md canonical cheat-sheet - so the definite singular plus 'central' glosses a documented two-object split. proposed: name which one, and drop 'central'."
+      },
+      {
+        "field_hash": {
+          "md": "3e62cd3a7421",
+          "ts": "ec007a3ea7d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-special-functions-dilog-intro.md: rewritten into two sober paragraphs explaining the restricted scope of Li_2^q (five-term-not-rank-one) and algebraic Bloch-group classes; 'the framework's central transcendental object' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

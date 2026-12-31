@@ -593,6 +593,21 @@
         "severity": "major",
         "evidence": "The block ends 'The structural scaffolding for these tasks is complete.' immediately after a '## Remaining content' list of three unfinished tasks, and it restates the earlier '## Closed content' paragraph, which already said the same thing in three sentences.",
         "notes": "proposed: delete the closing sentence (the '## Closed content' section already carries it, and the placement directly after three open tasks reads as an overclaim)."
+      },
+      {
+        "field_hash": {
+          "md": "97ecfbfc6495",
+          "ts": "35e148aec96d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:13 still ends with 'The structural scaffolding for these tasks is complete.' after repeating Closed content in Remaining content."
       }
     ],
     "trap-performed-warmth": [

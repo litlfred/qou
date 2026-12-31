@@ -7,8 +7,10 @@ nav_order: 1
 # Quantum Observable Universe — documentation
 
 This site renders the repository's `docs/` tree. **The paper itself is not here** —
-it lives as content objects under `folio/quantum-observable-universe/`, and the
+it lives as content objects across the five `folio/meqou-*` volumes and companion papers under `folio/`, and the
 `.md` file of each block is its authoritative human-readable face.
+
+> **Reproduce and verify everything from scratch (no AI tooling required):** see **[How to Build and Independently Verify (`HOW-TO-BUILD.md`)](HOW-TO-BUILD.md)** (also published on the main site at [`litlfred.github.io/qou/how-to-build/`](https://litlfred.github.io/qou/how-to-build/)).
 
 What is here is the working record around that paper.
 
@@ -58,6 +60,7 @@ no `workflow_call:` trigger.
 
 ## Elsewhere
 
-- **The paper** — `folio/quantum-observable-universe/`
+- **How to build & verify** — [`HOW-TO-BUILD.md`](HOW-TO-BUILD.md) (companion `MathlibContrib` guide: [`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md))
+- **The papers** — `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/` and companion `folio/*` papers
 - **The work plan** — `beans/defs/`, via the `beans` CLI
 - **Agent instructions** — [`AGENTS.md`](https://github.com/litlfred/qou/blob/main/AGENTS.md)

@@ -333,6 +333,79 @@ theorem core_valence_koszul_int_nonvacuous :
     (4 * (3 : ℤ) = 3 * (4 : ℤ)) := by
   decide
 
+/-- **Unconditional four-part Stage-`T2` package theorem for `thm:core-valence-koszul-hybridization-and-bond-angles`.**
+Bundles every universal `[CommRing R]` and `[IsStrictOrderedRing R]` identity and strict inequality
+of the four-part monograph theorem directly without wrapping them inside a conditional premise record:
+1. Coupled core–valence Koszul Poincaré factorization, Schur `l = 1` valence-`p` projection
+   `κ_p = n_p d_3` (`0` at `n_p = 0`, `d_3` at `n_p = 1`), spin-1 excess square `d_3 - 3 = (q - q⁻¹)²`,
+   and strict Row-2 → Row-3..5 Kutzelnigg switch `0 < 1 < 3 < d_3 < 2 d_3 < 3 d_3` with `2 d_3 < 2 d_3 + d_5`;
+2. Coupled `V_bond ⊕ V_lone` trace conservation (`4 s_Td = 1 ⇒ 3 c_Td = -1`,
+   `s_L15 = 1 - 3 s_B15`, `2 s_L16 = 1 - 2 s_B16`), homopair Coulson orthogonality factorization
+   `(1 - s)² c² - s² = ((1 - s) c + s)((1 - s) c - s)`, and cleared heteroleptic `K_4` simplex lock
+   `6 (4 f_{NH_3} - 3 f_{H_2O}) = 0` (with exact cancellation `4 f_{NH_3} = 3 f_{H_2O}` over ordered rings);
+3. Strict Pauling–Coulson barrier monotonicity `0 < u_1 < u_2 ⇒ s_2 < s_1 ∧ c_1 < c_2` across
+   stationary roots in `(0, 1/2)`;
+4. Tetrahedral `K_4` hydrogen-bond Koszul cooperativity identity `q (c_coop - 1) = (q - 1)²`
+   for `c_coop = [2]_q - 1` and unconditional strict enhancement `1 < c_coop ∧ l_bare < c_coop * l_bare`. -/
+theorem core_valence_koszul_hybridization_and_cooperativity_package :
+    (∀ {R : Type*} [CommRing R] (pCore pVal pTotal nS nP nD d1 d3 d5 rankCore kappaP q qInv : R),
+      pTotal = pCore * pVal →
+      rankCore = nS * d1 + nP * d3 + nD * d5 →
+      kappaP = nP * d3 →
+      q * qInv = 1 →
+      d3 = q ^ 2 + 1 + qInv ^ 2 →
+      (pTotal - pCore * pVal = 0 ∧
+        rankCore - kappaP = nS * d1 + nD * d5 ∧
+        (nP = 0 → kappaP = 0) ∧
+        (nP = 1 → kappaP = d3) ∧
+        d3 - 3 = (q - qInv) ^ 2)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q qInv d3 d5 : R),
+      0 < q → q ≠ 1 → q * qInv = 1 → d3 = q ^ 2 + 1 + qInv ^ 2 → 0 < d5 →
+      (3 < d3 ∧ (0 : R) < 1 ∧ (1 : R) < d3 ∧ d3 < 2 * d3 ∧ 2 * d3 < 3 * d3 ∧ 2 * d3 < 2 * d3 + d5)) ∧
+    (∀ {R : Type*} [CommRing R] (sTd cTd sB15 sL15 sB16 sL16 fNH3 fH2O s c : R),
+      sTd + sTd + sTd + sTd = 1 →
+      (1 - sTd) * cTd = -sTd →
+      3 * sB15 + sL15 = 1 →
+      2 * sB16 + 2 * sL16 = 1 →
+      6 * fNH3 = 3 →
+      6 * fH2O = 4 →
+      (4 * sTd = 1 ∧ 3 * cTd = -1 ∧ (1 - sTd) * (1 - sTd) * cTd ^ 2 = sTd * sTd ∧
+        sL15 = 1 - 3 * sB15 ∧ 2 * sL16 = 1 - 2 * sB16 ∧ 6 * (4 * fNH3 - 3 * fH2O) = 0 ∧
+        (1 - s) * (1 - s) * c ^ 2 - s * s = ((1 - s) * c + s) * ((1 - s) * c - s))) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (fNH3 fH2O u1 u2 s1 s2 c1 c2 : R),
+      6 * fNH3 = 3 → 6 * fH2O = 4 →
+      0 < u1 → u1 < u2 → 0 < s1 → 0 < s2 → 2 * s1 < 1 → 2 * s2 < 1 →
+      4 * ((u1 + 1) ^ 2 + 3) * s1 * (1 - s1) = 3 →
+      4 * ((u2 + 1) ^ 2 + 3) * s2 * (1 - s2) = 3 →
+      (1 - s1) * c1 = -s1 → (1 - s2) * c2 = -s2 →
+      (4 * fNH3 = 3 * fH2O ∧ s2 < s1 ∧ c1 < c2)) ∧
+    (∀ {R : Type*} [CommRing R] (q qInv d2 cCoop : R),
+      q * qInv = 1 → d2 = q + qInv → cCoop = d2 - 1 →
+      q * (cCoop - 1) = (q - 1) ^ 2) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (q qInv d2 cCoop lBare lCoop : R),
+      0 < q → q ≠ 1 → q * qInv = 1 → d2 = q + qInv → cCoop = d2 - 1 →
+      0 < lBare → lCoop = cCoop * lBare →
+      (1 < cCoop ∧ lBare < lCoop)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro R _ pCore pVal pTotal nS nP nD d1 d3 d5 rankCore kappaP q qInv hP hR hS hI hd3
+    have hdec := core_valence_koszul_exact_rank_decomposition pCore pVal pTotal nS nP nD d1 d3 d5 rankCore kappaP hP hR hS
+    exact ⟨hdec.1, hdec.2.1, hdec.2.2.1, hdec.2.2.2, spin1_quantum_dim_excess_square q qInv d3 hI hd3⟩
+  · intro R _ _ _ q qInv d3 d5 hq hq1 hI hd3 hd5
+    exact row2_to_row5_kutzelnigg_koszul_switch q qInv d3 d5 hq hq1 hI hd3 hd5
+  · intro R _ sTd cTd sB15 sL15 sB16 sL16 fNH3 fH2O s c hTd hC h15 h16 hN hH
+    have hcb := coulson_bent_trace_sum_rule_and_heteroleptic_lock sTd cTd sB15 sL15 sB16 sL16 fNH3 fH2O hTd hC h15 h16 hN hH
+    exact ⟨hcb.1, hcb.2.1, hcb.2.2.1, hcb.2.2.2.1, hcb.2.2.2.2.1, hcb.2.2.2.2.2,
+      coulson_orthogonality_homopair_factorization s c⟩
+  · intro R _ _ _ fNH3 fH2O u1 u2 s1 s2 c1 c2 hN hH hu1 hu12 hs1 hs2 hh1 hh2 hst1 hst2 hc1 hc2
+    have hm := pauling_coulson_barrier_monotonicity u1 u2 s1 s2 c1 c2 hu1 hu12 hs1 hs2 hh1 hh2 hst1 hst2 hc1 hc2
+    exact ⟨heteroleptic_simplex_ratio_exact fNH3 fH2O hN hH, hm.1, hm.2⟩
+  · intro R _ q qInv d2 cCoop hI hd2 hC
+    exact water_k4_koszul_cooperativity_identity q qInv d2 cCoop hI hd2 hC
+  · intro R _ _ _ q qInv d2 cCoop lBare lCoop hq hq1 hI hd2 hC hB hL
+    exact water_k4_koszul_cooperativity_strict_enhancement q qInv d2 cCoop lBare lCoop hq hq1 hI hd2 hC hB hL
+
 end ConditionalPremiseAndCapstone
 
 end QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge

@@ -51,6 +51,21 @@
         "severity": "minor",
         "evidence": "Caption closed '...; it is supporting data, not a free-standing argument' - assertion by denying the opposite, and redundant after the sentence already said it is the input to the shell-correction step.",
         "notes": "FIXED: '...input to the shell-correction step; it is supporting data, not a free-standing argument.' -> '...input to the shell-correction step.'"
+      },
+      {
+        "field_hash": {
+          "md": "ea8295b3f226",
+          "ts": "e95db516c3cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): the trailing denial '; it is supporting data, not a free-standing argument' was removed; caption ends cleanly on content."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -142,6 +157,21 @@
         "severity": "minor",
         "evidence": "Same clause narrated the block's own status within the document rather than stating content.",
         "notes": "FIXED by the same deletion as trap-negation-contrast."
+      },
+      {
+        "field_hash": {
+          "md": "ea8295b3f226",
+          "ts": "e95db516c3cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): document-status narration removed from caption; zero meta-commentary remains."
       }
     ],
     "trap-thesis-restatement": [

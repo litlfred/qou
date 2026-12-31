@@ -508,6 +508,21 @@
         "severity": "major",
         "evidence": "Fixed one instance; one structural instance remains. Remaining: the Implications paragraph closes 'The finer O(alpha^2) correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.' - the positive claim is already made by the preceding weight argument, so the denial adds only emphasis.",
         "notes": "fix applied: 'The $\\\\pi$ in $2/(3\\\\pi)$ is the unique archimedean shadow of substrate pentagon data, not an external import.' -> 'The $\\\\pi$ in $2/(3\\\\pi)$ is the unique archimedean shadow of substrate pentagon data.' | proposed for the remaining one: delete 'It is not a categorical-level closed form.' - but see the trap-thesis-restatement note, the whole Implications paragraph needs rework and carries an internal contradiction that should be resolved in the same edit."
+      },
+      {
+        "field_hash": {
+          "md": "52a01dc30155",
+          "ts": "58fdf006090b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:62 still closes Implications with the redundant denial 'It is not a categorical-level closed form.'"
       }
     ],
     "trap-rhetorical-pivot": [
@@ -673,6 +688,21 @@
         "severity": "major",
         "evidence": "The Implications section opens with the bolded thesis 'The correction is a genuine two-loop effect.' and closes the same seven-sentence paragraph with 'The finer O(alpha^2) correction is a genuine two-loop vacuum-polarisation effect.' - the identical claim, restated, with nothing added between except the weight argument that supports it.",
         "notes": "proposed: delete the final two sentences of the Implications paragraph, leaving the weight argument to carry the bolded thesis. NOTE - the same edit must resolve an internal contradiction: this paragraph calls the alpha/(4 pi) term 'a genuine two-loop vacuum-polarisation effect' while the block's own last line calls it 'a Schwinger-like 1-loop self-coupling'. One of the two is wrong; an editor should not pick silently."
+      },
+      {
+        "field_hash": {
+          "md": "52a01dc30155",
+          "ts": "58fdf006090b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:61-62 still bookends Implications with 'The correction is a genuine two-loop effect.' and 'The finer O(alpha^2) correction is a genuine two-loop vacuum-polarisation effect.'"
       }
     ],
     "trap-performed-warmth": [
@@ -724,6 +754,21 @@
         "severity": "minor",
         "evidence": "Three unqualified maximal claims: 'Decisively ruled out' (bolded, in the ruled-out table); 'A direct closed-form correction in any natural q-arithmetic basis at low degree is impossible.'; 'An additive form yields a striking numerical match'.",
         "notes": "proposed: 'impossible' -> 'not found by this search'; 'Decisively ruled out' -> 'Ruled out at 100 dps over this basis'; drop 'striking'. Not fixed inline: 'impossible' is also a scope-(b) structural exclusion under AGENTS.md 'Before declaring refuted / ruled out' - it rests on a PSLQ null result over a 54-element basis, which is a scope-(a) negative ('this search, at this degree, found nothing'), and no proved invariant is cited. Re-scoping it is an epistemic change, not a prose fix."
+      },
+      {
+        "field_hash": {
+          "md": "52a01dc30155",
+          "ts": "58fdf006090b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:40,46,66 still asserts '**Decisively ruled out**', 'A direct closed-form correction in any natural q-arithmetic basis at low degree is impossible.', and 'striking numerical match'."
       }
     ],
     "trap-nonspeakable": [
@@ -758,6 +803,21 @@
         "severity": "minor",
         "evidence": "'The substrate pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group B(C).' - a six-noun subject-plus-object chain that stalls aloud; 'the quantum observable universe mass-formula state sum' reads as an expanded QOU acronym spliced mid-chain. Also 'Quantum electrodynamics first requires a two-loop diagram at this rung.' in Implications.",
         "notes": "proposed: 'Pentagon coherence on the substrate factors the QOU mass-formula state sum through a class in the Bloch group B(C).' and 'In QED, the first diagram at this rung is two-loop.'"
+      },
+      {
+        "field_hash": {
+          "md": "52a01dc30155",
+          "ts": "58fdf006090b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:57,62 still retains the six-noun chain 'The aether pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group B(C).' and 'Quantum electrodynamics first requires a two-loop diagram at this rung.'"
       }
     ]
   }

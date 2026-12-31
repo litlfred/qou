@@ -1309,6 +1309,23 @@
         "severity": "minor",
         "evidence": "'The pair {T(2,3), T(2,4)} is the SMALLEST NON-TRIVIAL torus-knot pair on the substrate's Hecke-algebra surface' and 'factors UNIQUELY' both assert minimality/uniqueness with no argument and no cited proposition. The Lean sibling named in the block does not establish either; per its own description meson_ratio_via_alpha_shift 'proves the factorisation using the specific indices', which presupposes the indices rather than showing no other pair works.",
         "notes": "Proposed: either cite where minimality and uniqueness are proved, or restate as 'the pair ... realises the factorisation' and drop 'smallest' and 'uniquely'."
+      },
+      {
+        "field_hash": {
+          "md": "c8cac3fd4f65",
+          "ts": "277414acc9a2",
+          "lean": "b071c016bf34",
+          "lean_statement": "11a3b5f5403f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: meson-color-tube-uniqueness.md:1,9 still asserts 'factors uniquely through the torus knots T(2, 3) and T(2, 4)' and 'is the smallest non-trivial torus-knot pair' without proof or citation on a remark block."
       }
     ],
     "trap-nonspeakable": [
