@@ -2,11 +2,11 @@
 # qou-0nqs
 $schema: bean/1.0.0
 title: 'GAP: derive nu_q = hbar_q/2 or record it as a modelling choice'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T15:52:43Z
-updated_at: 2026-12-14T16:36:27Z
+updated_at: 2026-12-31T15:50:00Z
 parent: qou-qrrb
 targets:
     - 'rem:schrodinger-jet-coaction'
@@ -30,3 +30,5 @@ q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stok
 2026-12-14: PR #13091 merged (c20aface1e). nu_q = hbar_q/2 now reads as Nelson D in the owner-chosen q-connection chart, in units with c_q = 1. Still open: the identification nu = D (a modelling step; exact only in the Euclidean reading, route C), and the chart sentence for rem:madelung-fluid / rem:hamilton-jacobi-phase and def:q-heat-equation (audit 2026-12-07-nu-q-which-half §5).
 
 2026-12-17 (session_01EucfRm6SxmV46zcaaJMjVb, PR #15427 draft): chart check, probe M1-M4 exact. Jet-coaction (kinetic -1/2 hbar_q Delta in Reeb phase s) split in fluid time t = c s gives m = hbar_q c, Bohm prefactor hbar_q/(2c), D = 1/(2c). The Madelung/HJ blocks as written hold iff c = t_P (the owner-chosen q-NS chart, c_q = 1), where m = 1; in Reeb time m = hbar_q. So the m=1 vs m=hbar_q "inconsistency" is two time units, not two masses. Chart sentences drafted for rem:madelung-fluid and rem:hamilton-jacobi-phase (owner review). def:q-heat-equation: coefficient 1 or hbar_q^2 in the q-NS chart depending on the reading of "t in units of t_P"; never nu_q; owner question, not edited.
+
+2026-12-31: CLAIMED by session_01EucfRm6SxmV46zcaaJMjVb (swarm-2 slot, manager session_01EucfRmMzrEARLFNgZfhwsQ, work item qou-sw31). Goal: bring to a decision (Lean/probe result or two options for the owner).
