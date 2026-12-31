@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T17:55:00Z
+updated_at: 2026-12-31T17:33:20Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -100,3 +100,6 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 - **2026-12-31 17:55Z heartbeat.** Owner instructions since 17:40Z, verbatim: "when give status updates , show math/phys narrative progress, table of miletsone workitem proggress.."; "questions = cards PLEASE!!!"; #22240 + #21765 "Land both (Recommended)"; viscosity "A Uncounted, scoped (Recommended)" (row says exact in the Euclidean sign, an identification in real time; q-NS blocks cite it as a hypothesis) after asking "any issues making this identification…"; mass integral: "do we need top mass integral?  what is the missing gap?", then "explore on brings surface canocnial triangulations... we have V on central pentagon, others are in ED that go around holes..", then "ED = exceptional divisor of projection to (quantum/projective?)-sphere", and card "A Explore, tension recorded (Recommended)" (F4: a non-zero summand adds a geometric mass term, in tension with the 12-27 ruling); 6j gap 2 "C Endomorphism refactor first". All relayed.
   Landing queue (agent running, no result yet): #22231, #22233, #22237, #21745, #21765 3bc2dc0206, #22240 48cadaaf9c, then conflict repairs #22234, #22229. Queued after: #22239 92c0dd7e78 (Lean only). HELD: #22242 bba49be2a9 (ring restatements; its card closed unanswered — part (b) of prop:tower-trace-weights-quantum-dimensions has no Lean). Drafts: #22224, #22228, #22230, #22241, #22243.
   Milestone open counts 17:45Z: qou-10v9 544 (87 new ef-beans), b9cj 320, qou-0uga 215, qou-rtxm 205, qou-5vkl 175, qou-lpep 149, qou-stm0 59.
+
+- **2026-12-31 17:34Z merge lane** (entries above stamped 17:40Z and 17:55Z were written ahead of the clock; the real times were about 17:20Z and 17:27Z). LANDED since: #22233 → c623ea003ed, #22237 → 1de38063ece, #21745 → df8928e4690, #21765 → 9e7c0a6ead3, #22240 → 0e086a0953e. Not merged: #22231 (reason not yet reported). In progress: #22234 repair (new head 1bdea44e8c), #22229. Queued: #22244 0a99eefc1b (owner "A Land when Lean build confirms (Recommended)"; both modules reported clean on v4.35), #22239 92c0dd7e78 (Lean only). Waiting: #22245 (ν_q row needs the scope sentence), #22242 held.
+  Owner pointers for the mass-integral exploration, verbatim, relayed: "see the ullustrations of partricles on brings surface ..."; "see also the proejciton in the brane towerr...". F4 tension bean: qou-t6pk.
