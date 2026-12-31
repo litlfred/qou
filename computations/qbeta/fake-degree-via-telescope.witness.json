@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-29T17:32:33.049034+00:00",
-  "commitSha": "e451b631e31002f973331cef1d03a9103217259f",
+  "computedAt": "2026-12-31T23:15:09.163009+00:00",
+  "commitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "assertions": [
     {
       "name": "convention_bridge_q2_X0",
@@ -27,26 +27,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 12,
   "computation": "fake-degree-via-telescope",
   "scriptFile": "fake_degree_via_telescope_probe.py",
-  "scriptHash": "5459d67b1f76",
-  "scriptCommitSha": "4e1f63fd5e1327d7d8157b7b82f1ccd250973b45",
+  "scriptHash": "d6c710b3ec8c",
+  "scriptCommitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

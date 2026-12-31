@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:34:10.537214+00:00",
-  "commitSha": "b1b7a995c3728280f8dde0f6d98f285078374216",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:15:08.303151+00:00",
+  "commitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "assertions": [
     {
       "name": "mirror_pair_difference_equals_h_over_2",
@@ -39,26 +39,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "v9-one-plus-q-categorical-derivation-probe",
   "scriptFile": "v9_one_plus_q_categorical_derivation_probe.py",
-  "scriptHash": "a8725c19f9e4",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "679b05c1cef7",
+  "scriptCommitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
