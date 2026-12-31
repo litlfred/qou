@@ -184,6 +184,8 @@ export default chapter({
         "root-of-unity-truncation",
         "root-of-unity-truncation-interpretation",
         "tv-rt-string-net-root-of-unity-only",
+        "six-j-hyperbolic-asymptotics-real-q",
+        "six-j-volume-root-of-unity",
         "quantum-integers-vanish-only-at-roots-of-unity",
         "quantum-integers-vanish-only-at-roots-of-unity-proof",
         "hyperbolic-overlap-saturation",
