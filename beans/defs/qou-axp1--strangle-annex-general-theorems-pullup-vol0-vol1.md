@@ -13,7 +13,7 @@ tags:
     - annexes
     - non-standard-model
 created_at: 2026-12-31T22:39:22Z
-updated_at: 2026-12-31T22:58:33Z
+updated_at: 2026-12-31T23:14:28Z
 parent: qou-stm0
 related: [qou-sm5m, qou-v5c1, qou-pt00, qou-dq3c]
 ---
@@ -44,7 +44,8 @@ Whenever an Annex theorem (especially in Annex C `appendix-standard-model`, Anne
 - [ ] **Tranche A3 (Annex C Bring & `S_5` Geometry -> Vol 1 `brings-surface`):** Generalize & pull `strand-count-from-bring`, `bring-twist-flips-hypercharge`, `units-see-only-the-sign-of-s5`, `hypercharge-sign-is-bring-orientation`, `strands-are-bring-elliptic-quotients`, `bring-conjugation-on-gm`, `index-five-subgroups-are-point-stabilisers`, `stokes-area-on-bring`, `complex-volume-sign-placement`, `hypercharge-glue-witt-class`.
 - [ ] **Tranche A4 (Annex C Exterior Algebra & Anomaly Cubics -> Vol 0/1):** Generalize to odd-rank exterior algebra `Lambda^even R^(2k+1)` & Fermat-cubic balance over `[CommRing R]`: `odd-strands-force-chirality`, `hypercharge-fermat-cubic`, `weyl-fermion-count-mod-sixteen`, `colour-strand-count`, `fermi-pair-wedge`, `btest-weinberg-unification-scale-free`, `weak-triplet-quadratic-extension`, `label-trading-one-factor`.
 - [ ] **Tranche A5 (Annex C Cayley / Plancherel / Koszul / Transfer Cores -> Vol 1):** Generalize & pull `skew-cayley-ckm-cleared-unitarity`, `higgs-plancherel-and-spectral-quartic`, `photon-twisted-koszul-and-generic-bsm-pullback`, `two-port-transfer-channel-calculus`, `tetrahedral-drift-sweedler-mean-and-euler-operator`, `quantum-pressure-gradient-braided-origin`, `gqou-multiindex-transfer-and-quantum-pressure-unification`, `kaplan-manohar-ellipse-chain`.
-- [ ] **Tranche A6 (Annex H & J -> Vol 1):** Pull the 25/31 particle-free Lean-verified Stokes blocks (`appendix-knot-stokes-data`) and 19/49 particle-free general transfer-matrix blocks (`appendix-transfer-matrices`) into Vol 1 (`knot-volumes` / `mass-endomorphism` / `braid-networks`).
+- [x] **Tranche A6a (Annex H -> Vol 1):** Pull all 31/31 non-proof + 25 `-proof` blocks (56 blocks, 171 files incl. `fivetwo-cubic-field.lean`) of `appendix-knot-stokes-data` into new Vol 1 chapter `folio/meqou-geometry-and-mass/knot-stokes-data/` (`chap:knot-stokes-data`) — **PR #22299** (`1bae4cc4ddd`, `ready-to-merge`, `merge-guard PASS`): 0 particle words (`three-particle chain` -> `three-strand chain`), 30 QA attestations moved + 6 refreshed, Annex H kept as thin signpost `prose:knot-stokes-data-signpost`, `QOUBlocks` shadow glob updated, `paper-preflight` PASS (Vol 1 / Annexes), `16/16` ratchets clean.
+- [ ] **Tranche A6b (Annex J -> Vol 0/1):** Pull the 19/49 particle-free general transfer-matrix blocks (`appendix-transfer-matrices`) into Vol 0/1.
 
 ## Guardrails
 - Check `docs/audits/matrix-use-baseline.json` and `scripts/strangler-ratchet-diff.py --fast --jobs 1` before moving any `.lean`-backed block so chapter-keyed baselines stay 16/16 clean.
