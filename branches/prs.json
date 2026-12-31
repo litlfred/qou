@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:31:44Z",
- "generatedBy": "preview-index.yml run 53048776406",
+ "generatedAt": "2026-12-31T22:47:29Z",
+ "generatedBy": "preview-index.yml run 53050656428",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,344 @@
  },
  "prs": [
   {
+   "number": 22264,
+   "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
+   "stage": "ready",
+   "labels": [],
+   "head": "67ba4f6d8673ab466a8e39bfa7d72dbc9d6a4300",
+   "branch": "claude/mass-identity-c-kz-loop-draft-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:56Z",
+   "createdAt": "2026-12-31T22:17:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22172,
+   "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c4426b7ba68e0a3127eb13cede6afdf645eedf3c",
+   "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:27Z",
+   "createdAt": "2026-12-31T08:42:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22262,
+   "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "56fdef749e20893912518258c4bce6b0340ebb30",
+   "branch": "claude/stabilize-witness-q0-wave22-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:26Z",
+   "createdAt": "2026-12-31T22:12:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22266,
+   "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c52785501197f104e43f1d1347bf742b9129dcb7",
+   "branch": "claude/koszul-slice-k9-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:25Z",
+   "createdAt": "2026-12-31T22:18:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22236,
+   "title": "feat(qou-10v9): Stage-T2 Lean bridge + 130/120-dps certification for qou-l4t2 two-loop c2 and qou-zfe1 colours (zf1g Kubo step)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a69f8b86a617a8b2153180014bd132b368807949",
+   "branch": "antigravity/w8-10v9-alpha-c2-and-colours",
+   "updatedAt": "2026-12-31T22:45:25Z",
+   "createdAt": "2026-12-31T16:29:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22258,
+   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8918615be90c6530f648e351bb73210fba1c3216",
+   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:24Z",
+   "createdAt": "2026-12-31T22:03:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22265,
+   "title": "docs(vstf): Phase-2 Batch R2 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e22e0434a46761864d0289cad1b2f0b6683174d1",
+   "branch": "claude/vstf-phase2-remediate-batch-r2-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:23Z",
+   "createdAt": "2026-12-31T22:17:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22256,
+   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bc65bd44f61e2b6c9244778e03621677b238f5e9",
+   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:23Z",
+   "createdAt": "2026-12-31T22:03:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22268,
+   "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8af7dabc6dc05897ae4cc153f9f6ee51629a39e2",
+   "branch": "claude/sync-intro-key-results-accuracy-2026-12-31",
+   "updatedAt": "2026-12-31T22:45:22Z",
+   "createdAt": "2026-12-31T22:20:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22271,
+   "title": "Binding cost: rename the colour\u2013fidelity mass tower and add composite costs over prime pieces (owner taps A, C)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5137564cd083232f3283d20373e7166696330d65",
+   "branch": "claude/mass-tower-binding-cost-rename-2026-12-31",
+   "updatedAt": "2026-12-31T22:44:59Z",
+   "createdAt": "2026-12-31T22:29:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22283,
+   "title": "stabilize(witness): drain 20 Wave-24 q0-anchor-missing probes and 9 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b5f35165185da5790eacb7bfb533774b1e870993",
+   "branch": "claude/stabilize-witness-q0-wave24-2026-12-31",
+   "updatedAt": "2026-12-31T22:44:36Z",
+   "createdAt": "2026-12-31T22:44:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22274,
+   "title": "Habiro's theorem, stage 1: C_k subgroup equals the lower-central-series term for a generating family (Lean, qou-q64u)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "328fda096d4eca8e34f5e17851826cda6c283f66",
+   "branch": "claude/habiro-clasper-lcs-equality-2026-12-31",
+   "updatedAt": "2026-12-31T22:43:39Z",
+   "createdAt": "2026-12-31T22:31:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 22269,
+   "title": "Lean: Temperley-Lieb pair on three strands over Module.End (gap 2 refactor, stage 2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c8670e8c2dfdf0bfab87424674ae63e78d1e2496",
+   "branch": "claude/three-strand-tl-pair",
+   "updatedAt": "2026-12-31T22:43:08Z",
+   "createdAt": "2026-12-31T22:20:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22282,
+   "title": "docs,site(how-to-build): update meqou-complete PDF instructions and wire visualizer links",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d8f3efa08c6e24c7367f93dd5b04e2856d8dc930",
+   "branch": "claude/how-to-build-links-and-verify-2026-12-31",
+   "updatedAt": "2026-12-31T22:42:52Z",
+   "createdAt": "2026-12-31T22:42:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22280,
+   "title": "docs(vstf): Phase-2 Batch R4 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c31b6e8811f6a09ffa644c2f75a6b243390b89d1",
+   "branch": "claude/vstf-phase2-remediate-batch-r4-2026-12-31",
+   "updatedAt": "2026-12-31T22:42:35Z",
+   "createdAt": "2026-12-31T22:42:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22224,
+   "title": "Accuracy page: External formula for 12 further Bridge-module rows (follow-up to #21758)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c24838608de83d00087e88a355591188a399f666",
+   "branch": "claude/imported-formula-ledger-12-more-rows-2026-12-31",
+   "updatedAt": "2026-12-31T22:41:02Z",
+   "createdAt": "2026-12-31T15:50:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 21758,
+   "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "15c238428652090af429bc22b0181fde6d4a1c54",
+   "branch": "claude/imported-formula-ledger-2026-12-30",
+   "updatedAt": "2026-12-31T22:41:01Z",
+   "createdAt": "2026-12-30T13:04:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22279,
+   "title": "Citations: nine Crossref-verified records replace raw or secondary citations (qou-au6c, qou-au7c, qou-au8c)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6d73cb15acc780aabfa05b400f2f22e914a66177",
+   "branch": "claude/citation-hygiene-au6c-au7c-au8c-2026-12-31",
+   "updatedAt": "2026-12-31T22:40:52Z",
+   "createdAt": "2026-12-31T22:40:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22278,
+   "title": "Translations: Vol 0 Introduction \u2014 refresh introduction.pot and translate 100% across 5 UN locales (817/817)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6d8111e06f797e6af8bb0779d57164f8b16d9818",
+   "branch": "claude/refresh-vol0-intro-translations-2026-12-31",
+   "updatedAt": "2026-12-31T22:39:59Z",
+   "createdAt": "2026-12-31T22:39:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22277,
+   "title": "The correct statement behind the dilogarithm conjecture: a Heisenberg multiplicative integral over a simplex (Lean + audit)",
+   "stage": "draft",
+   "labels": [],
+   "head": "4d93aa9cd4ca790a498050c4801fb5aaa7c38cc2",
+   "branch": "claude/dilogarithm-heisenberg-simplex-2026-12-31",
+   "updatedAt": "2026-12-31T22:39:21Z",
+   "createdAt": "2026-12-31T22:39:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22276,
+   "title": "Card B: log-of-coloured-traces binding cost \u2014 Acz\u00e9l step (Lean), zeros, links, convergence",
+   "stage": "draft",
+   "labels": [],
+   "head": "0a583a6ecc32adad6b018095473be79e523d735b",
+   "branch": "claude/log-coloured-trace-binding-cost-2026-12-31",
+   "updatedAt": "2026-12-31T22:35:04Z",
+   "createdAt": "2026-12-31T22:35:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22275,
+   "title": "feat(meqou): Koszul Slice K10 \u2014 wire Generic-QOU supertrace/Veltman & flavor/Yukawa/FCNC/Jarlskog bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "96e0678506b251f302afb56c17609d076774617f",
+   "branch": "claude/koszul-slice-k10-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:32:10Z",
+   "createdAt": "2026-12-31T22:32:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
    "number": 22273,
    "title": "stabilize(witness): drain 19 Wave-23 q0-anchor-missing probes and 9 float64 hits",
    "stage": "merge",
@@ -156,173 +494,6 @@
    }
   },
   {
-   "number": 22269,
-   "title": "Lean: Temperley-Lieb pair on three strands over Module.End (gap 2 refactor, stage 2)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c8670e8c2dfdf0bfab87424674ae63e78d1e2496",
-   "branch": "claude/three-strand-tl-pair",
-   "updatedAt": "2026-12-31T22:29:47Z",
-   "createdAt": "2026-12-31T22:20:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
-   "number": 22271,
-   "title": "Binding cost: rename the colour\u2013fidelity mass tower and add composite costs over prime pieces (owner taps A, C)",
-   "stage": "draft",
-   "labels": [],
-   "head": "0c2ceea33c781fd5a788d70c742391e4ffa2f7f7",
-   "branch": "claude/mass-tower-binding-cost-rename-2026-12-31",
-   "updatedAt": "2026-12-31T22:29:29Z",
-   "createdAt": "2026-12-31T22:29:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22172,
-   "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c4426b7ba68e0a3127eb13cede6afdf645eedf3c",
-   "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
-   "updatedAt": "2026-12-31T22:25:25Z",
-   "createdAt": "2026-12-31T08:42:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22268,
-   "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8af7dabc6dc05897ae4cc153f9f6ee51629a39e2",
-   "branch": "claude/sync-intro-key-results-accuracy-2026-12-31",
-   "updatedAt": "2026-12-31T22:20:22Z",
-   "createdAt": "2026-12-31T22:20:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22267,
-   "title": "Unified mass formula, Stage A: it does not give the mass of the unknot",
-   "stage": "draft",
-   "labels": [],
-   "head": "cf1c05e9f954124a81b1c2c6aa38c3939f0809b9",
-   "branch": "claude/unified-mass-formula-stage-a-2026-12-31",
-   "updatedAt": "2026-12-31T22:19:32Z",
-   "createdAt": "2026-12-31T22:19:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22266,
-   "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c52785501197f104e43f1d1347bf742b9129dcb7",
-   "branch": "claude/koszul-slice-k9-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:19:03Z",
-   "createdAt": "2026-12-31T22:18:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22265,
-   "title": "docs(vstf): Phase-2 Batch R2 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e22e0434a46761864d0289cad1b2f0b6683174d1",
-   "branch": "claude/vstf-phase2-remediate-batch-r2-2026-12-31",
-   "updatedAt": "2026-12-31T22:17:33Z",
-   "createdAt": "2026-12-31T22:17:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22264,
-   "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
-   "stage": "draft",
-   "labels": [],
-   "head": "e97c5f20497079bb7589056cf59b9045275efd7c",
-   "branch": "claude/mass-identity-c-kz-loop-draft-2026-12-31",
-   "updatedAt": "2026-12-31T22:17:11Z",
-   "createdAt": "2026-12-31T22:17:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22262,
-   "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "56fdef749e20893912518258c4bce6b0340ebb30",
-   "branch": "claude/stabilize-witness-q0-wave22-2026-12-31",
-   "updatedAt": "2026-12-31T22:13:07Z",
-   "createdAt": "2026-12-31T22:12:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22258,
-   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8918615be90c6530f648e351bb73210fba1c3216",
-   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:03:45Z",
-   "createdAt": "2026-12-31T22:03:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22256,
-   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bc65bd44f61e2b6c9244778e03621677b238f5e9",
-   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
-   "updatedAt": "2026-12-31T22:03:25Z",
-   "createdAt": "2026-12-31T22:03:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22228,
    "title": "audit(qou-8p6w): G2 + G3 of conj:topological-mass-dilogarithm",
    "stage": "draft",
@@ -331,37 +502,6 @@
    "branch": "claude/qou-8p6w-g2-g3-2026-12-31",
    "updatedAt": "2026-12-31T22:01:18Z",
    "createdAt": "2026-12-31T15:55:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22251,
-   "title": "i18n(vol0-frontmatter): translate 100% of meqou-foundations & authors-note across 5 UN locales",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4936fb6dc6fd739a597538fead605455a9775cca",
-   "branch": "claude/refresh-vol0-frontmatter-translations-2026-12-31",
-   "updatedAt": "2026-12-31T19:21:04Z",
-   "createdAt": "2026-12-31T19:19:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22245,
-   "title": "N75 viscosity reading (uncounted identification) + one Madelung chart paragraph (owner cards 2026-12-31)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "84c6e9d294c3ca4a10c98edaacd49974064a865c",
-   "branch": "claude/nu-q-identification-madelung-2026-12-31",
-   "updatedAt": "2026-12-31T17:27:35Z",
-   "createdAt": "2026-12-31T17:27:34Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -383,34 +523,6 @@
    }
   },
   {
-   "number": 22238,
-   "title": "beans(qou-rtxm, qou-10v9): mark 11 verified-landed beans completed",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5f7faa14c60fa305bca96974ed9415fdef56ecee",
-   "branch": "antigravity/w9-beans-sweep-rtxm-10v9",
-   "updatedAt": "2026-12-31T16:33:02Z",
-   "createdAt": "2026-12-31T16:33:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22236,
-   "title": "feat(qou-10v9): Stage-T2 Lean bridge + 130/120-dps certification for qou-l4t2 two-loop c2 and qou-zfe1 colours (zf1g Kubo step)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a69f8b86a617a8b2153180014bd132b368807949",
-   "branch": "antigravity/w8-10v9-alpha-c2-and-colours",
-   "updatedAt": "2026-12-31T16:29:58Z",
-   "createdAt": "2026-12-31T16:29:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22230,
    "title": "km42: measure brane-tower T2/T3 under -Li2^q beside Phi_q (measure only)",
    "stage": "draft",
@@ -421,38 +533,6 @@
    "createdAt": "2026-12-31T16:05:06Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22224,
-   "title": "Accuracy page: External formula for 12 further Bridge-module rows (follow-up to #21758)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e595f39df24021843efa16fc5f5cb7fa8b375dab",
-   "branch": "claude/imported-formula-ledger-12-more-rows-2026-12-31",
-   "updatedAt": "2026-12-31T15:50:27Z",
-   "createdAt": "2026-12-31T15:50:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 21758,
-   "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "49bc6ae556b89417f9b432aefdadf9035933ef95",
-   "branch": "claude/imported-formula-ledger-2026-12-30",
-   "updatedAt": "2026-12-31T15:47:20Z",
-   "createdAt": "2026-12-30T13:04:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
   },
   {
    "number": 21811,
