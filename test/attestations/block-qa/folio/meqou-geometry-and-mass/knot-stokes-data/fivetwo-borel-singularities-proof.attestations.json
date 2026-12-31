@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/knot-stokes-data/fivetwo-borel-singularities-proof",
+    "path": "folio/meqou-geometry-and-mass/knot-stokes-data/fivetwo-borel-singularities-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0941b31b78b2",
+          "ts": "357e04c7760a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "24763af18cb36c5aff4aaa157a0e273a78595966",
+        "evidence": "Statement and proof compared with QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel and third_lead: series, both leading coefficients, slit functions, integer Stokes constants, steps 1 to 7."
+      },
+      {
+        "field_hash": {
+          "md": "0fc2416d2d8c",
+          "ts": "357e04c7760a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "0bd3dd64afc05335a47564a7e45c212392a6f133",
+        "evidence": "Statement and proof compared with QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel, third_lead, expo_volume and QOU.Transcendental.VolumeTriple.volFiveTwoBloch_eq_vol: volume, series, both leading coefficients, slit functions, integer Stokes constants, steps 1 to 8."
+      }
+    ]
+  }
+}

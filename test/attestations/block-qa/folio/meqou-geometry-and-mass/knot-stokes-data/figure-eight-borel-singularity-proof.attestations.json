@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/knot-stokes-data/figure-eight-borel-singularity-proof",
+    "path": "folio/meqou-geometry-and-mass/knot-stokes-data/figure-eight-borel-singularity-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7ce2a322cb15",
+          "ts": "c8b2202da996"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "272f7584380dfe3cb2bb9facb42d248ad2a8cade",
+        "evidence": "Steps follow the Lean chain: state_step, state_conj, state_inv (1); kernel_eq_exp, integral_two_thirds, saddle_zero, kernel_saddle_line, state_zero_le, state_neg_eq, state_neg_le (2); state_zero_series, state_crude, state_axis (3); state_jump, real_jump, sec_jump, CuspGrowth.norm_le_of_axes, state_sectors (4); CauchyHeine.exists_borel_singularity (5); exponent_near, state_limit (6)."
+      }
+    ]
+  }
+}

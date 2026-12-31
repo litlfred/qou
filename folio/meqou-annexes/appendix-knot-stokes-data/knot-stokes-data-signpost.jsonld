@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prose-knot-stokes-data-signpost",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:knot-stokes-data-signpost",
+  "kind": "prose",
+  "title": "Signpost: promoted to Volume 1 ($q$-Series Stokes Data of $4_1$ and $5_2$)",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/chap-knot-stokes-data",
+    "papers/meqou-geometry-and-mass/blocks/sec-fivetwo-habiro-identities",
+    "papers/meqou-geometry-and-mass/blocks/sec-fivetwo-stokes-and-collision-sdp",
+    "papers/meqou-geometry-and-mass/blocks/sec-tetrahedron-index-stokes"
+  ],
+  "tags": [
+    "five-two",
+    "figure-eight",
+    "stokes-data",
+    "signpost"
+  ],
+  "text": "knot-stokes-data-signpost.md",
+  "provenance": "authored"
+}

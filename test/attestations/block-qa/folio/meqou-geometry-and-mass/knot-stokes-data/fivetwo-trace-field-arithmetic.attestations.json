@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/knot-stokes-data/fivetwo-trace-field-arithmetic",
+    "path": "folio/meqou-geometry-and-mass/knot-stokes-data/fivetwo-trace-field-arithmetic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "371963554d4c",
+          "ts": "6c3a27cc4326"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0e143b69d77e0360f4fedc6d5e898337cc6627e7",
+        "evidence": "Read after taking in main (gluing criterion block landed): the page now links both prop:gluing-criterion (every Im z > 0 gives the complete structure) and prop:shape-field-is-invariant-trace-field; nothing remains cited here except Mostow rigidity on the remark. The edge and cusp equations compared with hyperbolic_knot_shape_fields as before: same four knots, shapes, exponents; the divisibility argument is the Lean one."
+      },
+      {
+        "field_hash": {
+          "md": "3ef4c921df70",
+          "ts": "356e332d55dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a6a-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "Remark text unchanged (only cross-paper link prefixes `meqou-geometry-and-mass:` stripped to local Volume 1 refs for `prop:hyperbolic-knot-shape-fields`, `prop:gluing-criterion`, and `prop:shape-field-is-invariant-trace-field` on promotion from Annex H to Volume 1 `knot-stokes-data`). No `lean.ref`; cites classical results explicitly."
+      }
+    ]
+  }
+}

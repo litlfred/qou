@@ -96,6 +96,7 @@ export const meqouVolumes: MeqouVolume[] = [
     title: "Geometry and Mass",
     chapters: [
       "q-geometry",
+      "knot-stokes-data",
       "brings-surface",
       "mass-endomorphism",
       "climax-volume-mass",
