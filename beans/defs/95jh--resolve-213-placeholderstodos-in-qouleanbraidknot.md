@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-22T02:25:51Z
-updated_at: 2026-11-29T10:24:43Z
+updated_at: 2026-12-31T22:33:52Z
 parent: qou-5p7n
 ---
 
@@ -57,3 +57,7 @@ resweep 2026-06-25 (count-actionable-placeholders.ts, #2796 session): 0 uncited 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2026-12-31 (b9cj sweep qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV): re-measured on main. All three defs are still present (Demazure.lean:7, TritiumWitness.lean:51, DeuteronWitness.lean:51), and HeckeAlgebra.lean:9 still imports Demazure. Not done; binning needs an owner card, as the body says.
