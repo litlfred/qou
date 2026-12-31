@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garoufalidis2013",
+  "library": {
+    "docId": "arxiv-1304.2705v1",
+    "dir": "library/arxiv-1304.2705v1",
+    "pdf": "library/arxiv-1304.2705v1/1304.2705v1.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 14,
+    "arxiv": "1304.2705v1",
+    "alternates": [
+      "stateintegralsqseries"
+    ]
+  },
+  "type": "article-journal",
+  "title": "From state integrals to q-series",
+  "author": [
+    {
+      "family": "Garoufalidis",
+      "given": "Stavros"
+    },
+    {
+      "family": "Kashaev",
+      "given": "Rinat"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1304.2705",
+  "note": "PDF library/arxiv-1304.2705v1/ — arXiv:1304.2705v1 (2013), published in Math. Res. Lett. 24(3) (2017), 781–801.",
+  "container-title": "Mathematical Research Letters",
+  "volume": "24",
+  "issue": "3",
+  "page": "781-801",
+  "DOI": "10.4310/MRL.2017.v24.n3.a8"
+}
