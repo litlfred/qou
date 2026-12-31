@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:17:45Z",
- "generatedBy": "preview-index.yml run 53046945867",
+ "generatedAt": "2026-12-31T22:24:02Z",
+ "generatedBy": "preview-index.yml run 53047886187",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,81 @@
  },
  "prs": [
   {
+   "number": 22268,
+   "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8af7dabc6dc05897ae4cc153f9f6ee51629a39e2",
+   "branch": "claude/sync-intro-key-results-accuracy-2026-12-31",
+   "updatedAt": "2026-12-31T22:20:22Z",
+   "createdAt": "2026-12-31T22:20:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22269,
+   "title": "Lean: Temperley-Lieb pair on three strands over Module.End (gap 2 refactor, stage 2)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2f55e30de106356d61e7f7c2e654ac4f831c5c67",
+   "branch": "claude/three-strand-tl-pair",
+   "updatedAt": "2026-12-31T22:20:21Z",
+   "createdAt": "2026-12-31T22:20:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22267,
+   "title": "Unified mass formula, Stage A: it does not give the mass of the unknot",
+   "stage": "draft",
+   "labels": [],
+   "head": "cf1c05e9f954124a81b1c2c6aa38c3939f0809b9",
+   "branch": "claude/unified-mass-formula-stage-a-2026-12-31",
+   "updatedAt": "2026-12-31T22:19:32Z",
+   "createdAt": "2026-12-31T22:19:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22266,
+   "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c52785501197f104e43f1d1347bf742b9129dcb7",
+   "branch": "claude/koszul-slice-k9-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:19:03Z",
+   "createdAt": "2026-12-31T22:18:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22265,
+   "title": "docs(vstf): Phase-2 Batch R2 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e22e0434a46761864d0289cad1b2f0b6683174d1",
+   "branch": "claude/vstf-phase2-remediate-batch-r2-2026-12-31",
+   "updatedAt": "2026-12-31T22:17:33Z",
+   "createdAt": "2026-12-31T22:17:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
    "number": 22264,
    "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
    "stage": "draft",
@@ -120,21 +195,6 @@
    "createdAt": "2026-12-31T22:17:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22263,
-   "title": "qou-mqfl: Lean proof that the Bring [[60,8]] code has k = 8 over GF(2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "596d8a3923885ab32811ae8970a06c991419c82f",
-   "branch": "claude/bring-code-k8-lean-2026-12-31",
-   "updatedAt": "2026-12-31T22:17:08Z",
-   "createdAt": "2026-12-31T22:13:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
   },
   {
    "number": 22246,
@@ -152,18 +212,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 22260,
-   "title": "Stage B: a bounded slot functional is never extensive; classify the extensive slot forms (Lean + audit)",
-   "stage": "draft",
-   "labels": [],
-   "head": "13147e06eed71839950b299d08f9021060e7f63d",
-   "branch": "claude/mass-tower-extensivity-stage-b-2026-12-31",
-   "updatedAt": "2026-12-31T22:16:08Z",
-   "createdAt": "2026-12-31T22:10:45Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22254,
