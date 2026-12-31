@@ -16,11 +16,12 @@
       ]
     ]
   },
-  "container-title": "Hopf algebras in noncommutative geometry",
+  "container-title": "Hopf Algebras in Noncommutative Geometry and Physics",
   "collection-title": "Lecture Notes in Pure and Applied Mathematics",
   "volume": "239",
-  "page": "245-255",
+  "page": "245-256",
   "publisher": "Marcel Dekker",
   "URL": "https://arxiv.org/abs/math/0210244",
-  "note": "Read in arXiv:math/0210244v1: Theorem B (the quantum three-space of a quantum SL(3) over C is never a Sklyanin algebra). Journal data from the arXiv record, which gives the book title as \"Hopf algebras in noncommutative geometry\"."
+  "note": "Read in arXiv:math/0210244v1: Theorem B (the quantum three-space of a quantum SL(3) over C is never a Sklyanin algebra). Journal data from the arXiv record, which gives the book title as \"Hopf algebras in noncommutative geometry\".",
+  "DOI": "10.1201/9780429187629-14"
 }

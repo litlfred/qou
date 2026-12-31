@@ -669,6 +669,21 @@
         "severity": "minor",
         "evidence": "'A particle is a field configuration in perfect equilibrium with respect to the $q$-deformed geometry.' The equilibrium is the exact condition Delta_q alpha = 0; 'perfect' is an unqualified intensifier that adds no content. The identical intensifier appears in rem:q-laplacian-interpretation ('in perfect $q$-equilibrium'), so the two blocks together carry a duplicated superlative gloss on the same definition.",
         "notes": "NOT FIXED. PROPOSED: 'A particle is a field configuration in equilibrium with respect to the $q$-deformed geometry.' Deferred so it lands together with the identical phrase in rem:q-laplacian-interpretation. Separately and more seriously, this block's opening hypothesis is mathematically wrong - see the batch anomaly report on 'positive-definiteness'."
+      },
+      {
+        "field_hash": {
+          "md": "dcfa3d46bdad",
+          "ts": "421f51c93ca5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-harmonic-particle.md: rewritten to 'A form alpha is a particle when Delta_q only rescales it...'; 'in perfect equilibrium' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

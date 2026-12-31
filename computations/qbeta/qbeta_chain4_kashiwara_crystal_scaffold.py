@@ -170,9 +170,9 @@ def main() -> None:
     print("Q_β Chain 4 — Kashiwara crystal diagnostic SCAFFOLD")
     print("=" * 78)
     print()
-    print(f"Target: residue A = {float(RESIDUE_A):.3e}")
-    print(f"ℏ_q^15 = {float(h15):.3e}")
-    print(f"A / ℏ_q^15 ≈ {float(prefactor_target):.4f}  "
+    print(f"Target: residue A = {Decimal(RESIDUE_A):.3e}")
+    print(f"ℏ_q^15 = {Decimal(h15):.3e}")
+    print(f"A / ℏ_q^15 ≈ {Decimal(prefactor_target):.4f}  "
           "(O(1) prefactor target)")
     print()
 
@@ -212,8 +212,9 @@ def main() -> None:
     print("| Candidate | value | ratio_to_target | tier |")
     print("|-----------|-------|------------------|------|")
     for name, r in results.items():
-        print(f"| {name:35s} | {float(Fraction(r['value'])):5.3f} | "
-              f"{float(Decimal(r['ratio_to_target'])):15.4f} | {r['tier']} |")
+        _vf = Fraction(r["value"])
+        print(f"| {name:35s} | {Decimal(_vf.numerator) / Decimal(_vf.denominator):5.3f} | "
+              f"{Decimal(r['ratio_to_target']):15.4f} | {r['tier']} |")
     print()
 
     print("VERDICT (Step 1):")
@@ -282,7 +283,10 @@ def main() -> None:
             "step_4": "audit doc with TIERED findings",
         },
     )
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates A / hbar_q^15 prefactor target using proton-pinned H_Q_SUBSTRATE = 0.0922502",
+    })
     print(f"  Witness: {out_path.name}")
 
 

@@ -62,6 +62,23 @@
         "severity": "minor",
         "evidence": "6 spaced em-dashes in 667 words; several append material that a comma or full stop would carry",
         "notes": "proposed: reduce to the true parentheticals; no meaning at stake"
+      },
+      {
+        "field_hash": {
+          "md": "0976fb028b98",
+          "ts": "217bcfc08de2",
+          "lean": "945db1f45195",
+          "lean_statement": "dda5b5dc10cf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-knot-stokes-data/fivetwo-saddle-sum-rule.md still carries 6 spaced em-dashes in ~665 words, several appending clauses ('— so the closed form is a statement...', '— Ohtsuki's theorem, untouched')."
       }
     ],
     "trap-triples": [

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-30T14:01:14.589372+00:00",
-  "commitSha": "23804c824889b987631d31c91ff918bc05dacee8",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:04:47.331107+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "assertions": [
     {
       "name": "disjoint_link_schatten_crosses_t_phys_through_eta_0p20_on_4to4",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 6,
   "computation": "alpha-em-cyclic-wick-schatten-and-gaussian-tail-probe",
   "scriptFile": "alpha_em_cyclic_wick_schatten_and_gaussian_tail_probe.py",
-  "scriptHash": "7cfa9f27b81e",
-  "scriptCommitSha": "23804c824889b987631d31c91ff918bc05dacee8",
+  "scriptHash": "7fad2df8fcea",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,
@@ -42,13 +42,15 @@
     "truncation_bound": "1e-52"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -91,5 +93,11 @@
       "uncond_gain_vs_PR21784_proton": "173882.0126301146747681181024699587779803717572681727",
       "t_phys_over_t_uncond_proton": "11.27013275361142427113082822163009848711570340290899"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873579",
+    "muon": "1.109978595642739046681795129380001752700065561029012"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins via q0_comparison"
 }

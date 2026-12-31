@@ -460,6 +460,20 @@
         "severity": "minor",
         "evidence": "Opening thesis sentence: 'The correspondence between the Feynman path integral formalism and the QOU categorical trace is STRICT.' A maximal, unqualified characterisation of a dictionary, asserted before any of it is shown and never supported - the block's own table row for Hilbert space says 'no metric completion' and the row for regularisation says 'Absent', which are disanalogies, not strictness.",
         "notes": "STRUCTURAL (removing the word deletes an assertion, so not fixed inline). Proposed: 'The following table sets out the correspondence between the Feynman path-integral formalism and the QOU categorical trace.' RIGOR (reported, not fixed): (1) UNSUPPORTED AGREEMENT CLAIM: 'The categorical trace admits three independent evaluation methods, EACH PRODUCING THE SAME FINITE ANSWER without regularisation.' The three formulas printed are structurally unrelated - ||MI int_Sigma(grad_A q, L ^ F^+)||, ||tr_ribbon(rho(beta))||.(q-1)^2, and (q-1)^2 sum |c_w|.|q-q^{-1}| - and no witness, cross-check or citation is given for their agreement. Under the derive-then-check discipline this needs a witness or an explicit 'conjectured'. (2) VERIFIED CORRECT: (q-1)^2 = c_q^{-2} with c_q = 1/(q-1), so route 2 is an energy-to-mass conversion; and the Hecke step sigma_i^2 -> (q-q^{-1})sigma_i + 1 is the SS7a form with the SS7a generator."
+      },
+      {
+        "field_hash": {
+          "md": "47db891ca04e",
+          "ts": "b7110c7f9c24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten around thm:feynman-history-vs-spectral-collapse; 'is STRICT' and all-caps 'EACH PRODUCING THE SAME FINITE ANSWER' were removed."
       }
     ],
     "trap-nonspeakable": [

@@ -1002,6 +1002,22 @@
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "major",
         "evidence": "folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md:66 line begins '. Combining ...' — a stray period after the display math, which renders as a lone '.' paragraph; item headings (:61, :75) are title-case slogans ('Electroweak Bring Seifert–Hodge Zero-Mode (1/π) and 1-Loop Schwinger Fixed Point'); :42 'It reads σ5^8' has the wrong antecedent; :53/:55 contradict."
+      },
+      {
+        "field_hash": {
+          "md": "e244cf453de8",
+          "ts": "c71accfa4c4d",
+          "lean": "94e048d99297"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): block kind in .ts is identification (ident:electroweak-higgs-torus-link-triplet), outside expo-milnor-clarity applies_to (EXPO_NARRATIVE_KINDS)."
       }
     ],
     "milnor-brevity": [

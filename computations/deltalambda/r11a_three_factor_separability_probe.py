@@ -96,7 +96,7 @@ def main() -> int:
         row = []
         for Al in (1, 2, 3):
             v = ladders[Al].get(k)
-            row.append(f"{float(v[1]):8.3f}" if v else f"{'—':>8}")
+            row.append(f"{mp.nstr(v[1], 4):>8s}" if v else f"{'—':>8}")
         star = "  ★ peak" if k == 3 else ""
         print(f"  {k:>2} | {' '.join(row)}{star}")
 
@@ -113,7 +113,7 @@ def main() -> int:
             peak = ladders[Al][3][1]
             norms.append(v[1] / peak if v else None)
         present = [x for x in norms if x is not None]
-        cells = " ".join(f"{float(x):8.3f}" if x is not None else f"{'—':>8}" for x in norms)
+        cells = " ".join(f"{mp.nstr(x, 4):>8s}" if x is not None else f"{'—':>8}" for x in norms)
         # spread among positive entries (k=1 has sign noise near zero → skip)
         pos = [x for x in present if x > mp.mpf("0.02")]
         spread = (max(pos) / min(pos)) if len(pos) >= 2 else mp.nan
@@ -121,11 +121,11 @@ def main() -> int:
         if k in (2, 4) and len(pos) >= 2 and spread > mp.mpf("1.5"):
             separable = False
             flag = "  ← envelope varies with A_light ⇒ NOT separable"
-        print(f"  {k:>2} | {cells}   {float(spread):6.2f}x{flag}")
+        print(f"  {k:>2} | {cells}   {mp.nstr(spread, 3):>6s}x{flag}")
     print(f"\n  (T1) multiplicative separability: {'HOLDS' if separable else 'REFUTED'}"
           f" — the k=2 normalized envelope varies "
-          f"{float(ladders[1][2][1]/ladders[1][3][1]):.3f}/{float(ladders[2][2][1]/ladders[2][3][1]):.3f}"
-          f"/{float(ladders[3][2][1]/ladders[3][3][1]):.3f} across A_light=1/2/3.")
+          f"{mp.nstr(ladders[1][2][1]/ladders[1][3][1], 4)}/{mp.nstr(ladders[2][2][1]/ladders[2][3][1], 4)}"
+          f"/{mp.nstr(ladders[3][2][1]/ladders[3][3][1], 4)} across A_light=1/2/3.")
 
     # ---- (T2) Brunnian hard-gate: does the miss vanish below k=3? ----
     print("\n--- (T2) Brunnian triple hard-gate  miss(k<3) ?= 0 ---")
@@ -140,11 +140,11 @@ def main() -> int:
     nonzero_below = [(k, Al, iso, m) for (k, Al, iso, m) in below if abs(m) > mp.mpf("0.2")]
     for k, Al, iso, m in below:
         tag = "  ← NONZERO below k=3" if abs(m) > mp.mpf("0.2") else "  (≈0, closed)"
-        print(f"   k={k} A_light={Al} {iso:>4}: miss={float(m):7.3f}{tag}")
+        print(f"   k={k} A_light={Al} {iso:>4}: miss={mp.nstr(m, 4):>7s}{tag}")
     hardgate = len(nonzero_below) == 0
     print(f"\n  (T2) pure Brunnian hard-gate: {'HOLDS' if hardgate else 'REFUTED'} — "
           f"{len(nonzero_below)} isotope(s) carry nonzero miss at k<3 "
-          f"(e.g. ¹⁰B {float(ladders[2][2][1]):.2f}, ¹¹B {float(ladders[3][2][1]):.2f} MeV). The μ̄₁₂₃ triple")
+          f"(e.g. ¹⁰B {mp.nstr(ladders[2][2][1], 4)}, ¹¹B {mp.nstr(ladders[3][2][1], 4)} MeV). The μ̄₁₂₃ triple")
     print("  structure grounds the k=3 PEAK (first irreducible 3-cluster term), not a hard gate.")
 
     # ---- Net structural conclusion ----
@@ -185,7 +185,10 @@ def main() -> int:
                 "(T1), and the miss is nonzero at k=2 so a pure Brunnian triple hard-gate is "
                 "also refuted (T2). Honest structure = additive 2-channel (k=3-peaked 3-cluster "
                 "⊕ A_light-graded pairwise). Scope-(a); no fit."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "three-factor multiplicative separability test on q0-independent deuteron-ladder-falsification residuals; never reads q0",
+    })
     print(f"\nWitness: {out}")
     return 0
 
