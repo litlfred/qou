@@ -11,6 +11,7 @@ export default proposition({
   ],
   lean: { ref: "qou:QOU.MassTheory.StaircaseShellWeight.shell_expression_eq_zero" },
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Owner card 2026-12-31 (\"A Restate all three (Recommended)\"): stated over a commutative ring with q^2 + 1, the hook products and t units, matching the Lean `shell_expression_eq_zero` (which needs only q^2 + 1 a unit); the field case is the closing remark." },
     {
       kind: "note",
       date: "2026-12-27",

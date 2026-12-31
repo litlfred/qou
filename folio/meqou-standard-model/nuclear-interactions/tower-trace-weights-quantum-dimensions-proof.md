@@ -4,7 +4,7 @@ $$
 $$
 So all $w_m$ are determined by $w_0$. The quantum integers satisfy $[2]_q\,[m+2]_q = [m+3]_q + [m+1]_q$: multiply $[m+2]_q = q^{m+1} + q^{m-1} + \dots + q^{-m-1}$ by $q$ and by $q^{-1}$, and collect the terms. With $[1]_q = 1$, the numbers $w_0\,[m+1]_q$ satisfy the same recursion with the same start. Hence $w_m = w_0\,[m+1]_q$ by induction. Conversely, for $w_m = [m+1]_q$ the two relations hold, and multiplying them by $s^{n+1}$ gives the equations for every $n$.
 
-*(b)* Put $f_{n,k} = \binom{n}{k} - \binom{n}{k-1}$, with $f_{n,0} = 1$, and $y(n, m) = [m+1]_q / [2]_q^{\,n}$. Put $y(n,-1) = 0$, which agrees with $[0]_q = 0$. By (a) and its converse,
+*(b)* Put $f_{n,k} = \binom{n}{k} - \binom{n}{k-1}$, with $f_{n,0} = 1$, and $y(n, m) = [m+1]_q\, s^{\,n}$. Put $y(n,-1) = 0$, which agrees with $[0]_q = 0$. By (a) and its converse,
 $$
   y(n, m) = y(n+1, m+1) + y(n+1, m-1) \qquad (m \ge 0).
 $$
