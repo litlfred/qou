@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:56:53Z",
- "generatedBy": "preview-index.yml run 52874436836",
+ "generatedAt": "2026-12-31T01:02:04Z",
+ "generatedBy": "preview-index.yml run 52875092883",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,16 @@
  },
  "prs": [
   {
-   "number": 21919,
-   "title": "feat(standard_model,lean): CMB recombination (z_*=1089.9), closed-form sound horizon (r_s, theta_s), SU(7)_dark Delta N_eff & Hubble-tension audit",
+   "number": 21920,
+   "title": "gravity: gravitational lensing sum rules, TDCOSMO MST degeneracy, and chromatic nabla P_Q delay null bound",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "fd90e436f6f097cd381115699679fa85712164df",
-   "branch": "antigravity/w12-cmb-sound-horizon-hubble-tension-2026-12-30",
-   "updatedAt": "2026-12-31T00:56:26Z",
-   "createdAt": "2026-12-30T18:55:56Z",
+   "head": "4ec7ba0d67530283908a71bf337cc1f9e388e10a",
+   "branch": "antigravity/w11-gravitational-lensing-tdcosmo-2026-12-30",
+   "updatedAt": "2026-12-31T01:01:26Z",
+   "createdAt": "2026-12-30T18:57:16Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2591,20 +2591,6 @@
    "branch": "antigravity/w4-m15-lfu-and-clfv-2026-12-30",
    "updatedAt": "2026-12-30T19:01:29Z",
    "createdAt": "2026-12-30T19:01:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21920,
-   "title": "gravity: gravitational lensing sum rules, TDCOSMO MST degeneracy, and chromatic nabla P_Q delay null bound",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a1ee75f1aaac664c8d82343f61e5e611c75fd5c4",
-   "branch": "antigravity/w11-gravitational-lensing-tdcosmo-2026-12-30",
-   "updatedAt": "2026-12-30T18:57:16Z",
-   "createdAt": "2026-12-30T18:57:16Z",
    "author": "litlfred",
    "thread": {}
   },
