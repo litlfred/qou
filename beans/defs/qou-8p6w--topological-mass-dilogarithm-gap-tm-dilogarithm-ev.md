@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T15:42:02Z
+updated_at: 2026-12-31T15:56:50Z
 parent: qou-v2om
 ---
 
@@ -39,3 +39,10 @@ Recommendation (lead's judgement): keep the block a conjecture; record G1–G3 a
 ## 2026-12-31T15:42:02Z — OWNER CARD (relayed by swarm manager #2)
 
 Verbatim: *"A Gaps G2 + G3 first (Recommended)"* ("Decide whether the integrand is central and the chart form derivable; block stays a conjecture."). Applied: G2 and G3 only; no G1 formalisation; the block stays a conjecture and this bean stays open.
+
+## 2026-12-31T15:56:50Z — G2/G3 result (draft PR #22228, audit docs/audits/2026-12-31-qou-8p6w-g2-g3.md)
+
+- **G2: UNDERDEFINED, and as the corpus stands it cuts AGAINST the conjecture.** Both crossed modules the corpus names for the mass integral, (G,G,Ad,id) (mass-identity-C.md:13) and the scalar (G_n, O_M^×, a↦a·1) (lem:ccg-crossed-module-structure), have injective feedback, so h₀ = 0. Worse: E_i ≅ ℙ¹ is closed, so Yekutieli's 2-D Stokes theorem gives Φ(MI) = 1, hence MI ∈ ker Φ = {1} and every seminorm gives summand 0 ≠ −Li₂^q(−z_i). A non-zero summand needs one of: a crossed module with non-trivial central ker Φ; non-vanishing fake curvature at the blow-up centre; or an integral over a disc with boundary instead of closed E_i. Lean (lean-direct, v4.35, Mathlib cache, standard axioms): inert_eq_zero_of_injective, eq_one_of_feedback_eq_one, seminorm_eq_zero_of_feedback_eq_one, feedback_ne_one_of_seminorm_ne_zero (source in audit §5; to be placed in MathlibContrib next to CrossedModuleSurfaceHolonomy).
+- **G3: UNDERDEFINED; only an identification can close it.** No block maps E_i to the Briggs–Klein chart (w₁, w₂ on Bring's surface); z_i is opaque in Lean; the radial density ln_q(1+t)/t is never computed from (∇_A q, L∧F⁺). Choosing it to reproduce −Li₂^q would be fitting to the target.
+- **Side finding:** lem:topological-mass-transient-localisation places E_i ≅ ℙ¹ inside the 2-disc D_i ⊂ Σ, impossible as an embedding (invariance of domain). Separate bean opened.
+- **Next:** owner card on which crossed module governs MI∫_{E_i} (audit §6). Bean stays open; block stays a conjecture.
