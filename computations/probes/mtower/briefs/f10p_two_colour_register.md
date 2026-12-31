@@ -128,3 +128,6 @@ Added step, conditional on the guessed bivariate recursion of word a (`f10p_diag
   word f exist in that box with 1432 spare rows, but the registered rule asks for nullity 1, so no single
   recursion is accepted. Open: a minimal generator (smaller shift set or sparse support) of that 7-dimensional
   space.
+- Word b (`f10p_bisearch_b_A3.out.txt`, A = 3, rows n ≤ 60): no bivariate recursion in the shift boxes 2×2
+  (degree ≤ 12), 3×2 and 2×3 (≤ 10), 4×2, 3×3 and 2×4 (≤ 9), 4×3 and 4×4 (≤ 7). A lower bound only; the full
+  n range and larger shapes were not run.
