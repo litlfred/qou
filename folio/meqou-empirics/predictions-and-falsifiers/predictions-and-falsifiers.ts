@@ -50,6 +50,7 @@ export default chapter({
         "proton-decay-and-rare-fcnc-falsifiers",
         "dense-matter-and-palatini-gravity-falsifiers",
         "generic-gravity-planck-and-koszul-supertrace-comparison",
+        "gs-confinement-character-and-koszul-determinant-comparison",
       ],
     }),
     section({
@@ -60,6 +61,7 @@ export default chapter({
         "beyond-sm-evidence",
         "w-r-searches",
         "photon-twisted-koszul-and-generic-bsm-comparison",
+        "anick-koszul-homological-and-cubic-braid-comparison",
       ],
     }),
     section({

@@ -1,0 +1,845 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:41:47.487890+00:00",
+  "commitSha": "b1e45738e047208e9b18746bda8bce6074251c29",
+  "assertions": [
+    {
+      "name": "G2_root_count_kostant",
+      "computed": "12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "G2_root_count_kostant_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "G2_lie_dim",
+      "computed": "14.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "14",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "G2_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "G2_min_faithful_rep_dim",
+      "computed": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "7",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "G2_min_faithful_rep_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "G2_extra_bosons_over_SM",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "G2_extra_bosons_over_SM_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "F4_root_count_kostant",
+      "computed": "48.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "48",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "F4_root_count_kostant_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "F4_lie_dim",
+      "computed": "52.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "52",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "F4_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "F4_min_faithful_rep_dim",
+      "computed": "26.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "26",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "F4_min_faithful_rep_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "F4_extra_bosons_over_SM",
+      "computed": "40.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "40",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "F4_extra_bosons_over_SM_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E6_root_count_kostant",
+      "computed": "72.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "72",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E6_root_count_kostant_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E6_lie_dim",
+      "computed": "78.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "78",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E6_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E6_min_faithful_rep_dim",
+      "computed": "27.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "27",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E6_min_faithful_rep_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E6_extra_bosons_over_SM",
+      "computed": "66.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "66",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E6_extra_bosons_over_SM_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E7_root_count_kostant",
+      "computed": "126.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "126",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E7_root_count_kostant_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E7_lie_dim",
+      "computed": "133.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "133",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E7_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E7_min_faithful_rep_dim",
+      "computed": "56.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "56",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E7_min_faithful_rep_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E7_extra_bosons_over_SM",
+      "computed": "121.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "121",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E7_extra_bosons_over_SM_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E8_root_count_kostant",
+      "computed": "240.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "240",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E8_root_count_kostant_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E8_lie_dim",
+      "computed": "248.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "248",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E8_lie_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E8_min_faithful_rep_dim",
+      "computed": "248.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "248",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E8_min_faithful_rep_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "E8_extra_bosons_over_SM",
+      "computed": "236.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "236",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "E8_extra_bosons_over_SM_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "weyl_inversion_cubic_trace_irrational",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "weyl_inversion_cubic_trace_irrational_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_extra_bosons_SM_QOU",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_extra_bosons_SM_QOU_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_extra_bosons_SU5",
+      "computed": "12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_extra_bosons_SU5_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_extra_bosons_SO10",
+      "computed": "33.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "33",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_extra_bosons_SO10_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_extra_bosons_E6",
+      "computed": "66.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "66",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_extra_bosons_E6_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_E6_exotic_weyl_per_gen",
+      "computed": "12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_E6_exotic_weyl_per_gen_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_E6_exotic_weyl_3gen",
+      "computed": "36.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "36",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_E6_exotic_weyl_3gen_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_SU5_higgs_color_triplets",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_SU5_higgs_color_triplets_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "ledger_SO10_higgs_color_triplets",
+      "computed": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_cartan_killing_algebra"
+    },
+    {
+      "name": "ledger_SO10_higgs_color_triplets_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_su5_dim_tau_at_Mx_4e14GeV",
+      "computed": "1295258231583113001751630498067.219251388284037781103235323143775568060269946919372034824301938408838",
+      "expected": "1295258231583113001751630498067.219251388284037781103235323143775568060269946919372034824301938408838",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "yr",
+      "source": "dimensional_d6_leptoquark_scaling"
+    },
+    {
+      "name": "emp_su5_dim_tau_at_Mx_4e14GeV_dual_engine_parity",
+      "computed": "2.8574684782056874555e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_su5_dim_tau_at_Mx_1e15GeV",
+      "computed": "50596024671215351630923066330750.75200735484522582434512981030373312735429480153797011032429446909525",
+      "expected": "50596024671215351630923066330750.75200735484522582434512981030373312735429480153797011032429446909525",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "yr",
+      "source": "dimensional_d6_leptoquark_scaling"
+    },
+    {
+      "name": "emp_su5_dim_tau_at_Mx_1e15GeV_dual_engine_parity",
+      "computed": "5.4863394781549199146e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_superK2020_exclusion_factor_Mx_4e14GeV",
+      "computed": "18529.12370274327718815019923915144644207228875971550083452940639442429392777571527632413116414612789",
+      "expected": "18529.12370274327718815019923915144644207228875971550083452940639442429392777571527632413116414612789",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "ratio",
+      "source": "SuperK_2020_PRD_102_112011"
+    },
+    {
+      "name": "emp_superK2020_exclusion_factor_Mx_4e14GeV_dual_engine_parity",
+      "computed": "4.0625105918257237435e-126",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_superK2020_exclusion_factor_Mx_1e15GeV",
+      "computed": "474.3455667902278960166451005222770289170505922487168213639528036972619245510583110738977578021408741",
+      "expected": "474.3455667902278960166451005222770289170505922487168213639528036972619245510583110738977578021408741",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "ratio",
+      "source": "SuperK_2020_PRD_102_112011"
+    },
+    {
+      "name": "emp_superK2020_exclusion_factor_Mx_1e15GeV_dual_engine_parity",
+      "computed": "2.8853058180580424315e-128",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_superK2020_implied_Mx_floor_GeV",
+      "computed": "4666848595714535.779422174869594687387976159937813243649604244535091865306412429267849783996112852742",
+      "expected": "4666848595714535.779422174869594687387976159937813243649604244535091865306412429267849783996112852742",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "GeV",
+      "source": "SuperK_2020_PRD_102_112011"
+    },
+    {
+      "name": "emp_superK2020_implied_Mx_floor_GeV_dual_engine_parity",
+      "computed": "6.0910604095575581359e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_hyperK2018_projected_Mx_floor_GeV",
+      "computed": "6667620928338891.235377128095746420862310209544995839766322329792204967527148754248184285881032037849",
+      "expected": "6667620928338891.235377128095746420862310209544995839766322329792204967527148754248184285881032037849",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "GeV",
+      "source": "HyperK_2018_arXiv_1805_04163"
+    },
+    {
+      "name": "emp_hyperK2018_projected_Mx_floor_GeV_dual_engine_parity",
+      "computed": "1.0151767349262596893e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "emp_hyperK_over_superK_Mx_leverage",
+      "computed": "1.428720214849399784970631789334631046227393803305958627081231251671902894212031356762690340769910058",
+      "expected": "1.428720214849399784970631789334631046227393803305958627081231251671902894212031356762690340769910058",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "ratio",
+      "source": "HyperK_2018_vs_SuperK_2020"
+    },
+    {
+      "name": "emp_hyperK_over_superK_Mx_leverage_dual_engine_parity",
+      "computed": "3.6066322725725530394e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "qou_product_group_d6_gauge_leptoquark_width",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "GeV",
+      "source": "exact_zero_leptoquark_product_group"
+    },
+    {
+      "name": "qou_product_group_d6_gauge_leptoquark_width_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 432,
+  "computation": "exceptional-lie-chirality-and-gut-leptoquark-obstruction",
+  "scriptFile": "exceptional_lie_chirality_and_gut_leptoquark_obstruction_probe.py",
+  "scriptHash": "b09166a4341a",
+  "scriptCommitSha": "b1e45738e047208e9b18746bda8bce6074251c29",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 130,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/exceptional_lie_chirality_and_gut_leptoquark_obstruction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/exceptional_lie_chirality_and_gut_leptoquark_obstruction_probe.py"
+  },
+  "description": "135-dps flint.arb + 130-dps mpmath + exact SymPy (95-dps parity, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=independent, fake_retirements=0) completing Cartan-Killing exceptional Lie-group chirality exhaustion (E_6 unique among G_2, F_4, E_6, E_7, E_8), unwanted GUT extra-boson/exotic/doublet-triplet ledgers, and d=6 proton-decay scaling vs Super-K 2020 and Hyper-K 2018.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "precision": {
+      "flint_arb_dps": "135",
+      "mpmath_dps": "130",
+      "parity_tolerance": "1e-95",
+      "certified_quantities": "37",
+      "max_dual_engine_gap": "5.4863394781549e-99"
+    },
+    "sympy_exact_verification": {
+      "sympy_weyl_inversion_odd_powers_1_3_5_7_residual": "0",
+      "sympy_dim6_fourth_power_scaling_residual": "0",
+      "sympy_lifetime_cleared_identity_residual": "0"
+    },
+    "exceptional_lie_algebras": {
+      "G2": {
+        "rank": "2",
+        "roots": "12",
+        "lie_dim": "14",
+        "coxeter_h": "6",
+        "dual_coxeter_hv": "4",
+        "simply_laced": "false",
+        "min_faithful_rep_dim": "7",
+        "minus_one_in_Weyl": "true",
+        "reality": "real_orthogonal",
+        "chiral_capable": "false",
+        "extra_gauge_bosons_over_SM": "2"
+      },
+      "F4": {
+        "rank": "4",
+        "roots": "48",
+        "lie_dim": "52",
+        "coxeter_h": "12",
+        "dual_coxeter_hv": "9",
+        "simply_laced": "false",
+        "min_faithful_rep_dim": "26",
+        "minus_one_in_Weyl": "true",
+        "reality": "real_orthogonal",
+        "chiral_capable": "false",
+        "extra_gauge_bosons_over_SM": "40"
+      },
+      "E6": {
+        "rank": "6",
+        "roots": "72",
+        "lie_dim": "78",
+        "coxeter_h": "12",
+        "dual_coxeter_hv": "12",
+        "simply_laced": "true",
+        "min_faithful_rep_dim": "27",
+        "minus_one_in_Weyl": "false",
+        "reality": "complex_chiral",
+        "chiral_capable": "true",
+        "extra_gauge_bosons_over_SM": "66"
+      },
+      "E7": {
+        "rank": "7",
+        "roots": "126",
+        "lie_dim": "133",
+        "coxeter_h": "18",
+        "dual_coxeter_hv": "18",
+        "simply_laced": "true",
+        "min_faithful_rep_dim": "56",
+        "minus_one_in_Weyl": "true",
+        "reality": "pseudoreal_symplectic",
+        "chiral_capable": "false",
+        "extra_gauge_bosons_over_SM": "121"
+      },
+      "E8": {
+        "rank": "8",
+        "roots": "240",
+        "lie_dim": "248",
+        "coxeter_h": "30",
+        "dual_coxeter_hv": "30",
+        "simply_laced": "true",
+        "min_faithful_rep_dim": "248",
+        "minus_one_in_Weyl": "true",
+        "reality": "real_adjoint",
+        "chiral_capable": "false",
+        "extra_gauge_bosons_over_SM": "236"
+      }
+    },
+    "gut_extra_boson_exotic_and_higgs_ledger": {
+      "SM_QOU_product": {
+        "lie_dim": "12",
+        "extra_gauge_bosons": "0",
+        "extra_weyl_per_gen_over_15": "0 (1 with nu_R)",
+        "colored_higgs_triplets": "0",
+        "d6_gauge_leptoquark_proton_decay": "0 (exact)"
+      },
+      "SU5_minimal": {
+        "lie_dim": "24",
+        "extra_gauge_bosons": "12 (X, Y leptoquarks)",
+        "extra_weyl_per_gen_over_15": "0",
+        "colored_higgs_triplets": "3 (5_H = 3 + 2)",
+        "d6_gauge_leptoquark_proton_decay": "present (M_X^-4)"
+      },
+      "SO10_minimal": {
+        "lie_dim": "45",
+        "extra_gauge_bosons": "33",
+        "extra_weyl_per_gen_over_15": "1 (nu_R in 16)",
+        "colored_higgs_triplets": "6 (10_H = 6 + 4)",
+        "d6_gauge_leptoquark_proton_decay": "present (M_X^-4)"
+      },
+      "E6_minimal": {
+        "lie_dim": "78",
+        "extra_gauge_bosons": "66",
+        "extra_weyl_per_gen_over_15": "12 (27 = 16 + 10 + 1; 36 across 3 gen)",
+        "colored_higgs_triplets": "exotics in 27_H",
+        "d6_gauge_leptoquark_proton_decay": "present (M_X^-4)"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "status": "quarantined_tier2_proton_decay_benchmarks",
+      "super_kamiokande_2020": {
+        "citation": "A. Takenaka et al. (Super-Kamiokande), Phys. Rev. D 102, 112011 (2020), arXiv:2010.16098",
+        "channel": "p -> e^+ pi^0",
+        "tau_lower_bound_yr_90CL": "2.4e34",
+        "implied_Mx_floor_GeV_at_alphaGUT_1_42": "4.6668485957145e+15"
+      },
+      "hyper_kamiokande_2018": {
+        "citation": "K. Abe et al. (Hyper-Kamiokande Design Report), arXiv:1805.04163 (2018)",
+        "channel": "p -> e^+ pi^0",
+        "projected_sensitivity_yr": "1.0e35",
+        "projected_Mx_floor_GeV_at_alphaGUT_1_42": "6.6676209283389e+15",
+        "Mx_reach_multiplier_over_SuperK": "1.4287202148494"
+      },
+      "minimal_non_susy_su5_failure": {
+        "tau_dim_yr_at_Mx_4e14GeV": "1.2952582315831e+30",
+        "superK_exclusion_factor_at_4e14GeV": "18529.123702743",
+        "tau_dim_yr_at_Mx_1e15GeV": "5.0596024671215e+31",
+        "superK_exclusion_factor_at_1e15GeV": "474.34556679023"
+      }
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure Cartan-Killing exceptional Lie algebra exhaustion and d=6 dimensional leptoquark scaling (independent of q_0 anchor choice).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0
+}

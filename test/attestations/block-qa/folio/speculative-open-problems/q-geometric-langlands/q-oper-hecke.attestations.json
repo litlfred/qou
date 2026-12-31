@@ -926,6 +926,20 @@
         "severity": "minor",
         "evidence": "Opens 'We **explicitly construct** q-Hecke eigensheaves from q-opers.' The construction is M = L_q^{-1}(delta), i.e. it routes through the inverse of an equivalence that conj:q-geometric-langlands only conjectures to exist; the sibling proof-sketch block hedges correctly ('Under the conjectured equivalence L_q'), this one does not.",
         "notes": "proposed (NOT applied - math claim): 'Assuming the q-Geometric Langlands equivalence, every q-oper determines a q-Hecke eigensheaf.' Reported as ANOMALY 26."
+      },
+      {
+        "field_hash": {
+          "md": "f1a672ff4247",
+          "ts": "a87136e15e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved as prop:q-oper-hecke (CategoryTheory.Eigenobject.skyscraper_eigenobject); 'We explicitly construct q-Hecke eigensheaves from q-opers' was replaced by an explicit affine-chart equivalence hypothesis (.md:17)."
       }
     ],
     "trap-nonspeakable": [
