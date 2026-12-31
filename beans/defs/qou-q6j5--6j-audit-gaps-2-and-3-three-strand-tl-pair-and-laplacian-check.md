@@ -9,7 +9,7 @@ tags:
     - mathlibext
     - six-j
 created_at: 2026-12-31T21:30:00Z
-updated_at: 2026-12-31T22:30:00Z
+updated_at: 2026-12-31T23:30:00Z
 parent: qou-q6ji
 ---
 
@@ -22,3 +22,9 @@ Gaps 2 and 3 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection
 - 2026-12-31 22:30Z: gap 2 generic half: PR 22239 READY (head 92c0dd7e786071bb09681c18a78d76ac608e86f9, label ready-to-merge; KG PASS, strangler clean, 16 ratchets).
 - 2026-12-31 22:30Z: gap 3 DONE, NEGATIVE: PR https://github.com/litlfred/qou/pull/22243 (draft until the strangler diff is back), head 60bf20790b, branch claude/sg-row-sum-check. Preregistered (commit 7863460b77) exact check in the Racah-sum gauge: coefUp + midP + coefDn is not [2j][2j+1][2j+2] times a function of j4 alone; all 10311 pairs fail at delta = 3, 5, 7. Control added afterwards: the transcribed coefficients satisfy the proved recursion on 2891 tuples. Unitary and q-Racah polynomial gauges not tested. Audit sentence updated in the same PR.
 - Left on this bean: the owner decision for the concrete half of gap 2 (see above). Close the bean when 22239 and 22243 merge and that decision is recorded.
+
+- 2026-12-31 23:30Z: OWNER RULING relayed by the coordinator (card tap ~17:40Z on the gap 2 question): "C Endomorphism refactor first" ("Restate the three-strand operators as module endomorphisms, then prove it there."). Matrix count may only go down. Staged:
+  - Stage 1, PR https://github.com/litlfred/qou/pull/22246 (draft until the strangler diff is back), head 584b7405cd8174f028559cf1dfc7334a9d5a96f7, branch claude/three-strand-braid-end: QOU/Nuclear/ThreeStrandBraidEnd.lean. slot12, slot23 (ring maps), braidEnd x y (R-check as Module.End on Fin 2 x Fin 2 -> R), T1End, T2End, Hecke relation for all three. No Matrix token. lean-direct v4.35.0 exit 0; KG PASS.
+  - Stage 2, NOT yet a PR (needs 22239 and 22246 on main): antisymm1, antisymm2 for T1End, T2End (the q-antisymmetriser vanishes), then IsHeckePairAntisymmZero and IsTLPair. Both antisymmetriser proofs already compile against stage 1 (prototype kept by the session; proof is ext, fin_cases on the 8 basis indices, simp [T1End, T2End, braidEnd_apply], then ring1 or linear_combination c * hxy with c one of -(x f(0,1,0)), f(1,0,0)(y-x), -(x f(1,0,1)), f(1,1,0)(y-x) + x f(1,0,1), f(1,1,0)(y-x)).
+  - Bridge to the Matrix T1 q, T2 q of SpectralDualityTransferThree: not started; only if it lowers that file's matrix count (idea: define T1 q as LinearMap.toMatrix' of T1End and re-derive T1_sq from T1End_sq).
+- PR 22243 (gap 3) READY at 60bf20790bac43a7ecab89c2aa63cf68ff6c4894. PR 22237 (qou-mtrc probes) merged 17:23Z as 1de38063ec.
