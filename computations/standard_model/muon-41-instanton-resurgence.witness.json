@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T13:03:57.329916+00:00",
-  "commitSha": "b689cf49dd377fcd322bb6637cce8a72168f8116",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:05:01.752954+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "assertions": [
     {
       "name": "sympy_all_five_algebraic_identities_zero_defect",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 103,
+  "durationMs": 16,
   "computation": "muon-41-instanton-resurgence",
   "scriptFile": "muon_41_instanton_resurgence_probe.py",
-  "scriptHash": "9807cc998764",
-  "scriptCommitSha": "b689cf49dd377fcd322bb6637cce8a72168f8116",
+  "scriptHash": "51eb6ab5eb79",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -282,5 +284,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
 }

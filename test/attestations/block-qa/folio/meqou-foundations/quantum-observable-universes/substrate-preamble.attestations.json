@@ -434,6 +434,21 @@
         "severity": "major",
         "evidence": "Block ends 'The substrate requires no external arena: it is simultaneously the algebra of observables and the space on which those observables act.' The first clause is a quotable flourish; the colon clause carries the content, and that content is already the whole of rem:aether-self-duality-physical.",
         "notes": "fix applied: 'The substrate requires no external arena: it is simultaneously the algebra of observables and the space on which those observables act.' -> 'The substrate is simultaneously the algebra of observables and the space on which those observables act.'"
+      },
+      {
+        "field_hash": {
+          "md": "bb735f6c0925",
+          "ts": "3125cd9a9a70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of substrate-preamble.md: rewritten as sec:algebraic-layer-preamble ending on Woronowicz's differential-calculus caution; closing slogan ('The substrate requires no external arena...') removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [

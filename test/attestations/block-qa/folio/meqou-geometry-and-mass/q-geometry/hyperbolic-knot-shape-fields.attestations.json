@@ -167,6 +167,24 @@
         "severity": "major",
         "evidence": "Block ends \"The mathematics recorded here is classical - Thurston, Neumann-Zagier, Neumann-Reid, and the arithmetic-invariant computations of snap. What is contributed is the exact, mechanically checked form.\" The second sentence appears in near-identical form as the closing line of gluing-certification-mechanical-reach.md (\"What is contributed is the exact, mechanically checked form, and the measurement of how far it reaches before anything breaks\"), so the construction is a template applied twice in this chapter, not a sentence written for this block.",
         "notes": "Structural (novelty disclaimer, meaning at stake); not edited. Proposed: fold the disclaimer into the Scope section it duplicates and end on the last mathematical sentence, or differentiate the two blocks' closers so the chapter does not repeat one line."
+      },
+      {
+        "field_hash": {
+          "md": "7726a892e322",
+          "ts": "54baf6055c06",
+          "lean": "fdbed983c470",
+          "lean_statement": "95c159017c79"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "severity": "major",
+        "evidence": "folio/meqou-geometry-and-mass/q-geometry/hyperbolic-knot-shape-fields.md:40 still closes with the template line 'What is contributed is the exact, mechanically checked form.'",
+        "notes": "Cold re-review (qou-vstf Batch 12): duplicated chapter template closer remains in live .md."
       }
     ],
     "trap-meta-commentary": [

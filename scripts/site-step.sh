@@ -303,6 +303,15 @@ accuracy)
   # should also have an en/ version an be properly harnessed"). No redirect from
   # the old /accuracy/ (owner, 2026-11-28: "Breaking changes are okay. Clean break").
   python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/en/accuracy/index.html"
+  python3 -I - "$DIR/en/accuracy/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    note = '<p>Reproduce every witness, Lean 4 proof, and typeset PDF from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md">docs/HOW-TO-BUILD.md</a>.</p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        p.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
   python3 scripts/generate-accuracy-scorecard.py --check --qa-report \
     || echo "::warning::site-step accuracy: --check failed (reported, not gated; see test/results/compute-qa/accuracy-scorecard.json)"
   ;;
@@ -379,7 +388,8 @@ lean)
 <body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul>
-<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p></main></body></html>
+<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p>
+<p>Reproduce and kernel-check every proof from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md">MathlibContrib build guide</a>.</p></main></body></html>
 HTML
     python3 -I scripts/build-lean-unlisted-pages.py --out "$DIR/en/lean/without-blocks" \
       --lean-site "$DIR/en/lean" --ref "${SITE_COMMIT:-$(git rev-parse HEAD)}"
@@ -476,9 +486,12 @@ python-api)
     || echo "::warning::site-step python-api: the builder failed; the hub has no Python table"
   ;;
 repo-files)
-  mkdir -p "$DIR/contributing"
+  mkdir -p "$DIR/contributing" "$DIR/how-to-build"
   cp LICENSE "$DIR/LICENSE.txt"
   python3 -I scripts/site-extras.py --contributing CONTRIBUTING.md --out "$DIR/contributing/index.html"
+  python3 -I scripts/site-extras.py --contributing docs/HOW-TO-BUILD.md \
+    --title "How to build and verify | Quantum Observable Universe" \
+    --out "$DIR/how-to-build/index.html"
   ;;
 simulations)
   # The double-slit simulation, /en/simulations/double-slit/ (owner, 2026-11-28:

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:03:56.082898+00:00",
-  "commitSha": "87a02c84fe32f9ccf3bd669e8fba76c5b060b850",
+  "computedAt": "2026-12-30T22:17:30.396930+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "theorem_e_tate_rationality_jonquiere_inversion",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 343,
+  "durationMs": 294,
   "computation": "jonquiere-cyclotomic-general",
   "scriptFile": "jonquiere_cyclotomic_general.py",
-  "scriptHash": "ec7d433b0666",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "fdd424833d5c",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,7 +51,7 @@
     "reproduce": "python3 -u computations/jonquiere_cyclotomic_general.py"
   },
   "description": "Numerical verification at 50 dps of two general theorems subsuming PR #635 rounds A and B from `n = 3` to all depths n >= 2: (E) Tate-rationality of the 'wrong-parity' part of Li_n(zeta_K) via Jonquière inversion (Im for n odd, Re for n even); closed form involves Bernoulli polynomial B_n(1/K). (F) Orbit-sum sum_{k=1..N-1} Cl_n(2 pi k/N) reduces to (N^{1-n} - 1) zeta(n) for n odd, vanishes for n even. Verified at n in [2, 3, 4, 5], K in [3, 4, 5, 6, 7]; max residual below 1e-45 in both theorems.",
-  "timestamp": "2026-08-30T14:03:55.917070+00:00",
+  "timestamp": "2026-12-30T22:17:30.371238+00:00",
   "precision_decimal_digits": 70,
   "tested_depths": [
     2,
@@ -478,5 +479,7 @@
     ],
     "max_residual_str": "3.622271631530684947003647716355116712273012479255655275833045955974201e-71",
     "all_below_1e_45": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Jonquiere polylogarithm Bernoulli-polynomial inversion and Clausen orbit-sum identities; never reads q0"
 }
