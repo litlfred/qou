@@ -4867,6 +4867,7 @@ import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.MassTheory.BridgeACupCapTL
 import QOU.MassTheory.BridgeACupCapTLInstance
 import QOU.MassTheory.BridgeADeligneGauge
+import QOU.MassTheory.BridgeAFactorizableDischarge
 import QOU.MassTheory.BridgeAFusionFreeness
 import QOU.MassTheory.BridgeAFusionSemisimple
 import QOU.MassTheory.BridgeAFusionTLBraided
