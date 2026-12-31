@@ -45,3 +45,50 @@ Validation, all required before any guess (a failure voids the run):
    bound in the F10n form.
 
 No physical comparison is made. No measured value enters. Nothing is fitted or selected.
+
+## Amendment 1 (2026-12-31, after validation and the first H1 run; before any recursion guess)
+
+Two statements above were wrong as written. Both are corrected here, and what was actually run is recorded.
+
+- V3. The relation between the two engines on the diagonal was not predicted in advance: my predicted monomial
+  was wrong. The relation was then read off from the data and is the exact monomial
+  F12f = (−1)^k A^{k(k+2)·wr} · (Kauffman–Lins bracket), the same for the six lift words and for the controls
+  trefoil (wr 4) and T # T (wr 6), k ≤ 8. V3 is therefore a consistency check of that fixed form over
+  8 words × 8 colours, not a blind prediction. The curl direction (the closure of a positive generator is a kink
+  of value curl⁻¹) was fixed by V4 and V5, which are blind (known Hopf and unknot values).
+- H1. The bound c ≤ 2b was wrong: B meets a spanning disc of A in W points, where W is the wrapping number of B
+  in the solid torus S³ ∖ A, and W can exceed the braid index 2 of B. The corrected statement is c ≤ W·b,
+  c ≡ W·b (mod 2). First run (`f10p_h1_beta_A3.out.txt`, W = 2): H1 holds for word a and fails for b–f. The
+  fixed annihilators for W = 2, 3, 4 were then run for b = 1, 2, 3: W = 2 for a; W = 3 for c, d, e; W = 4 for b, f
+  (W ≤ 4 because each word has at most 8 mixed crossings). No coefficient is fitted in this step: for each W
+  the annihilator is fixed. From here on every β table solve is over-determined by 6 values of a, which
+  re-tests H1 with the word's W at every b.
+
+The recursion step (item 3) is unchanged, with z a power of A in b.
+
+## Amendment 2 (2026-12-31, after the first recursion guesses; before the confirmation run below)
+
+What was run that the register did not list, all exact and all exploratory (chosen after seeing data):
+
+- Line recursions of β_c(b) (item 3, as registered), A = 3, b ≤ 60: found only for word c along the top lines
+  (order 1, z-degree 4, 8, 12, 21 for c = W·b − 2j, j = 0..3; order 2 for j = 4); none of order ≤ 4 for a, d;
+  none in the c direction or at fixed c. Not yet repeated at the second A.
+- Change of basis to Habiro's (Newton) coefficients ω_n(b) (`f10p_habiro.py`), exact, nothing fitted.
+  Word a: ω_n(b) at fixed n has order 1 in b, and the fixed-annihilator test T1 (`f10p_askey.py`) gives
+  (−1)^b ω_n(b) [b−n]!/[b+n+1]! = a Laurent polynomial in A^{4b} of span [−n, n], n ≤ 18.
+- T2 (`f10p_askey.py`), a three-term recursion in n with coefficients linear in A^{±4b}: FAILS for n ≥ 2.
+  Negative result, kept.
+- Double Newton coefficients C_{n,m} (`f10p_binewton.py`): support exactly n ≤ m ≤ 2n for word a, n ≤ 30.
+- Bivariate guess (`f10p_biguess.py`), word a: one recursion with shifts
+  S7 = {(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,2)}, degree ≤ 7 in each of A^{4n}, A^{4m}, 218 monomials;
+  nullity 1 with 625 spare rows at A = 3 and at A = 5, the same monomial support at both; none at degree 6.
+  By the acceptance rule this is an accepted GUESS. It is not proved.
+
+Confirmation, registered now and not yet run: word a at a third value A = 7 and with b ≤ 80 (the data above
+stop at b = 60). Fixed in advance: the shift set S7, degree 7, and the 218-monomial support found above.
+Pass: the system restricted to that support has nullity exactly 1 on the b ≤ 80 data at A = 7, and the full
+degree-7 system on S7 also has nullity 1. Anything else is a failure of the guess and is reported as such.
+
+The same pipeline is then applied to the other lift words (b, f with W = 4; c, d with W = 3), acceptance rule
+unchanged (nullity 1, ≥ 10 spare rows, same shape at a second A). The shapes for those words are not known in
+advance, so those are guesses in the same sense, not confirmations.
