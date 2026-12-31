@@ -517,6 +517,22 @@
         "severity": "minor",
         "evidence": "'The first $360^\\circ$ rotation addresses the physical state in space' - 'addresses' has no reading here.",
         "notes": "FLAGGED, NOT fixed: meaning is at stake and the intended verb is not recoverable from the block. Separately FIXED in the same block: 'Quantum torsion identifies the failure of the algebra of states to commute' -> 'measures the failure ...', restoring the parallel with the preceding sentence 'Classical torsion measures the failure ...'."
+      },
+      {
+        "field_hash": {
+          "md": "9e856dd78a3e",
+          "ts": "d2fb13a5bba6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/quantum-torsion-motivation.md:5 still reads 'The first 360^circ rotation addresses the physical state in space'.",
+        "notes": "Cold re-review (qou-vstf Batch 10): corporate/nonspeakable verb 'addresses the physical state in space' remains in live .md."
       }
     ]
   }

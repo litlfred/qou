@@ -769,7 +769,13 @@ def main() -> None:
             if args.dry_run:
                 print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
             else:
-                out_path = wb.save()
+                out_path = wb.save(
+                    {
+                        "q0Anchor": "comparison",
+                        "q0Values": {"proton": fmt_mp(qp_m), "muon": fmt_mp(qmu_m)},
+                        "q0AnchorReason": "evaluates both canonical proton and muon q0 pins for the F31/F33 proton-muon seam triangulation audit",
+                    }
+                )
                 print(f"Wrote certified 85-dps witness: {out_path}")
     finally:
         flint.ctx.dps = prev_flint_dps

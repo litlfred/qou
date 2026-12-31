@@ -733,6 +733,23 @@
         "severity": "minor",
         "evidence": "'This is the canonical non-trivial bar-involution in QOU' plus the unqualified 'the bar-symmetric subring is exactly $R[X^2]$' stated for an arbitrary commutative ring. The Lean proves only the inclusion (even powers are bar-symmetric); the reverse fails whenever 2 is a zero divisor.",
         "notes": "PROPOSED (structural, math - not applied): qualify to 'a canonical non-trivial bar-involution' and add the hypothesis that 2 is a non-zero-divisor in R to the 'exactly' claim (also in the .ts title)."
+      },
+      {
+        "field_hash": {
+          "md": "71001a77178a",
+          "ts": "a58e02dcd58f",
+          "lean": "6c5935e31656",
+          "lean_statement": "8bc5aa65e7ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of polynomial-bar-involution.md: both the proposition statement and Categorical role now explicitly qualify equality with R[X^2] by 'when 2 is not a zero divisor in R' and note strictness over F_2.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

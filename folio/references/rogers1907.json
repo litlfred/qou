@@ -22,5 +22,7 @@
   },
   "note": "Rogers's original paper on dilogarithm functional equations (later the 'Rogers pentagon' / 'Rogers L-function'), Proc. London Math. Soc. (2) 4(1) (1907), 169-189, DOI 10.1112/plms/s2-4.1.169 (verified 2026-12-30 against Crossref). Cited in QRogersPentagonArchimedean.lean.",
   "issue": "1",
-  "DOI": "10.1112/plms/s2-4.1.169"
+  "DOI": "10.1112/plms/s2-4.1.169",
+  "publisher": "London Mathematical Society",
+  "URL": "https://doi.org/10.1112/plms/s2-4.1.169"
 }
