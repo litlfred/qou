@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:01:33Z",
- "generatedBy": "preview-index.yml run 52866653969",
+ "generatedAt": "2026-12-31T00:04:38Z",
+ "generatedBy": "preview-index.yml run 52866959882",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 21893,
+   "title": "docs(vol2,vol3): integrate Dec 30 flagship results across disjoint folio blocks (#21835, #21836, #21837, #21849, #21851, #21852, #21862)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "232822da217977d15b84f9bfce0460ab8ce0e101",
+   "branch": "antigravity/w7-vol23-flagship-results-integration-2026-12-30",
+   "updatedAt": "2026-12-31T00:02:51Z",
+   "createdAt": "2026-12-30T18:29:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22138,
+   "title": "feat(geometry): general-tower Riemann-Weyl-Ricci and Lovelock gravity exhaustion (Pillar T11)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3655b4d4193489933c0d849623151dcd69a1b92",
+   "branch": "antigravity/w14o-general-tower-riemann-weyl-lovelock-2026-12-30",
+   "updatedAt": "2026-12-31T00:01:56Z",
+   "createdAt": "2026-12-31T00:01:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22137,
    "title": "feat(foundations): General Tower Pillar T9 knot, link & braid topology + spin-statistics exhaustion (d=1..7)",
@@ -671,23 +699,6 @@
    }
   },
   {
-   "number": 22092,
-   "title": "stabilize(witness): Wave 20 zero-drift q0Anchor + float64 drain across 20 pairs (qou-po7i)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5585fefd5d6af90b7b4ebef5a61c7de5f4d6095b",
-   "branch": "claude/stabilize-witness-assertions-q0-wave20-2026-12-30",
-   "updatedAt": "2026-12-30T23:26:47Z",
-   "createdAt": "2026-12-30T23:26:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
    "number": 22091,
    "title": "Precision Electron g-2: Exact 1/2/3-Loop Analytic QED, 4/5-Loop Remainder Certification, and Rb-QOU-Cs Bracketing at QOU Form-C alpha(0)",
    "stage": "merge",
@@ -1190,23 +1201,6 @@
    "thread": {}
   },
   {
-   "number": 22049,
-   "title": "stabilize(witness): Wave 19 zero-drift q0Anchor + float64 drain across 20 pairs (qou-po7i)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "88d39bad780bb63864aec393a83b8267d4e9b497",
-   "branch": "claude/stabilize-witness-assertions-q0-wave19-2026-12-30",
-   "updatedAt": "2026-12-30T22:51:27Z",
-   "createdAt": "2026-12-30T22:51:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
    "number": 22050,
    "title": "gravity/hadron: F14 gravity-cell origin, F26 dilation boundary, and F30 native replacement audit",
    "stage": "merge",
@@ -1336,23 +1330,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22036,
-   "title": "fix(computations): Wave 18 q0Anchor stamp + 100-hit float64 cleanup across 20 probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1adbfcbe9468184126cde3b71b42d760dbf1a674",
-   "branch": "claude/stabilize-witness-assertions-q0-wave18-2026-12-30",
-   "updatedAt": "2026-12-30T22:24:56Z",
-   "createdAt": "2026-12-30T22:24:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
    }
   },
   {
@@ -2442,20 +2419,6 @@
    "branch": "antigravity/w12-cmb-sound-horizon-hubble-tension-2026-12-30",
    "updatedAt": "2026-12-30T18:55:57Z",
    "createdAt": "2026-12-30T18:55:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21893,
-   "title": "docs(vol2,vol3): integrate Dec 30 flagship results across disjoint folio blocks (#21835, #21836, #21837, #21849, #21851, #21852, #21862)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6306eedd185e1b06e2e070f78cc16943a263672b",
-   "branch": "antigravity/w7-vol23-flagship-results-integration-2026-12-30",
-   "updatedAt": "2026-12-30T18:29:39Z",
-   "createdAt": "2026-12-30T18:29:38Z",
    "author": "litlfred",
    "thread": {}
   },
