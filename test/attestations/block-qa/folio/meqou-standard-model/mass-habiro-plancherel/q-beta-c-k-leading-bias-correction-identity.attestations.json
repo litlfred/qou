@@ -722,6 +722,22 @@
         "severity": "major",
         "evidence": "'This agreement validates the generating-function hypothesis.' One consistency check at one rung does not validate a hypothesis, and the proposition it sits under is explicitly CONDITIONAL ('If the extraction bias is leading-order linear in u_0'). Restating a single agreement as validation of the antecedent is the 'conditional-proved != premise-established' pattern AGENTS.md names. Verified arithmetic, which does check out: the extracted c_2-hat = -1.017116 gives a +1.71 percent relative bias, and c_3^alg * u_0 = -2 * 0.00852 = -0.01704, i.e. +1.70 percent of c_2 = -1 - so the SIGNATURE matches, which is what the block may claim.",
         "notes": "PROPOSED (not applied - this is an epistemic-tier change to a claim, not a rewording): 'This agreement is consistent with the generating-function hypothesis at the k = 2 rung.' Note also that a bias of the assumed form is what produces the match, so the check is close to a self-test: the same u_0 that defines the correction is the one whose size is being recognised."
+      },
+      {
+        "field_hash": {
+          "md": "5eed6c3763ac",
+          "ts": "0cda71cbebf5",
+          "lean": "581587eab850",
+          "lean_statement": "6cd3b0ebea75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: trimmed to the pure ring identity over any commutative ring R; 'This agreement validates the generating-function hypothesis.' removed."
       }
     ],
     "trap-nonspeakable": [

@@ -35,5 +35,16 @@ export default prose({
         "(`QOU.GravitySpacetime.FeffermanLorentzianHorizonEntropy`, bean qou-3ucg), while " +
         "keeping dynamical Einstein perturbation equations explicitly conjectural.",
     },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-6 integration of PR #21949 (QOU.Gravity.KerrFrameDraggingISCOAndPenroseExtractionBridge; " +
+        "witness kerr-frame-dragging-isco-and-penrose-extraction.witness.json): exact BPT ISCO " +
+        "polynomial and universal Novikov-Thorne identity 3 r_ISCO (1 - eta)^2 = 3 r_ISCO - 2 " +
+        "(3.77% -> 5.72% -> 42.26%), Christodoulou-Ruffini Penrose extraction ceiling 29.29%, " +
+        "and Schiff polar-orbit precession matching Gravity Probe B (-0.11 sigma geodetic, " +
+        "-0.26 sigma frame-dragging) plus LAGEOS/LARES; F26 (G_N) remains explicitly open.",
+    },
   ],
 });

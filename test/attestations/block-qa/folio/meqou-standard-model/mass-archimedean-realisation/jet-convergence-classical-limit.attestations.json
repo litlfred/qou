@@ -861,6 +861,23 @@
         "severity": "minor",
         "evidence": "Final sentence: 'The q-deformation critically enhances the standard channel at low k, explaining why the nuclear topology dominates binding exclusively at physical energy scales.' Two unqualified intensifiers ('critically', 'exclusively'); 'dominates ... exclusively' is self-conflicting - dominance is not exclusivity - and 'explaining why' asserts an explanation the conjecture has not established.",
         "notes": "proposed (math-adjacent, so not fixed inline): 'The q-deformation enhances the standard channel at low k, which is consistent with nuclear topology dominating binding at physical energy scales.'"
+      },
+      {
+        "field_hash": {
+          "md": "b546e1185f45",
+          "ts": "bd01d629556d",
+          "lean": "86ffe2092ca6",
+          "lean_statement": "48b7b3f9d6da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of jet-convergence-classical-limit.md: restated and proved as prop:jet-convergence-classical-limit ((2n-5)s_{(2,1)} <= n-1); 'critically enhances ... dominates binding exclusively' removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

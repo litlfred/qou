@@ -31,6 +31,15 @@ export default remark({
       date: "2026-12-09",
       body: "85-dps proton-pinned zero-parameter benchmark comparison for prop:otsuka-monopole-tensor-iron-peak, certified in computations/nuclear/otsuka-monopole-tensor-pf.witness.json (0 float64, 0 fitted parameters, selectedArm = 'none') for bean qou-w5n3.",
     },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-12 integration of PR #22019 (QOU.Nuclear.NuclearRotationalBandsSuperfluidInertiaAndGrodzinsBridge; " +
+        "witness nuclear-rotational-bands-superfluid-inertia-and-grodzins.witness.json): R_(4/2) " +
+        "collective triad, 10/10 superfluid moment-of-inertia bracket J_irrot < J_exp < J_rigid " +
+        "with zero-fit Migdal pairing inertia, and Grodzins E(2_1^+) B(E2) product rule.",
+    },
   ],
   computation: {
     engine: "mpmath",

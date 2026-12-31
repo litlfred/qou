@@ -13,7 +13,7 @@
       "given": "Konrad"
     }
   ],
-  "container-title": "Comm. Math. Phys.",
+  "container-title": "Communications in Mathematical Physics",
   "issued": {
     "date-parts": [
       [
@@ -21,6 +21,11 @@
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/q-alg/9512001",
-  "note": "arXiv:q-alg/9512001. Lemma l-invmetrika, Cor. f-symmmetrik, Thm t-lcza read from the arXiv TeX source 2026-12-18. UNVERIFIED: volume and pages (recorded elsewhere as 185, 177--196)."
+  "URL": "https://doi.org/10.1007/s002200050086",
+  "note": "arXiv:q-alg/9512001. Lemma l-invmetrika, Cor. f-symmmetrik, Thm t-lcza read from the arXiv TeX source 2026-12-18. Comm. Math. Phys. 185(1), 177-196 (1997) (verified via Crossref).",
+  "volume": "185",
+  "issue": "1",
+  "page": "177-196",
+  "publisher": "Springer",
+  "DOI": "10.1007/s002200050086"
 }
