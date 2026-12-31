@@ -100,3 +100,8 @@ Order: Q10 compute fix, then 2, then 1.
 - C, torsion: PASS classically (Alexander chart); OPEN q-deformed.
 - All three agree in the MMR limit (−log Δ). M2 equals none of them.
 - Free choices sent for a card.
+
+## 2026-12-31 ~23:10Z: job 1 draft #22264 (head e97c5f2049)
+- def:mass-identity-C is rewritten as the traced KZ loop integral (from prop:mass-identity-kz-every-coupling). The gauge-field surface integral is not recovered.
+- conj:topological-mass-dilogarithm is reframed as a statement about the MI norm over E_i, not the mass. Second equality proved; first equality open. Caveat sent: under the corpus crossed module MI = 1 (G2, #22228).
+- KG edge removals need consent. Recommendation: make the block a remark (judgement).
