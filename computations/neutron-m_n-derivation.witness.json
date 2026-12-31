@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:43:52.838520+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2026-12-30T23:20:49.250545+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "durationMs": 0,
   "computation": "neutron-m_n-derivation",
   "scriptFile": "derive_m_n_hecke_path_a.py",
-  "scriptHash": "7eb5754d6b2a",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "a590eb46a1cd",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,5 +41,8 @@
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },
-  "owner_directive_2026_05_10": "do workplans 2 phase 2; make sure no fitting; all should be derived"
+  "owner_directive_2026_05_10": "do workplans 2 phase 2; make sure no fitting; all should be derived",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "derives Path-A neutron T1+T4 partial sum from proton-anchored mass-formula-6term-mpfr-50dps.witness.json"
 }

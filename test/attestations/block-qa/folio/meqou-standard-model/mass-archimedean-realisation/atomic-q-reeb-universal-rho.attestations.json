@@ -71,6 +71,21 @@
         "severity": "minor",
         "evidence": "An UNSPACED em-dash pair, inconsistent with the rest of the chapter: 'the absolute scale $\\rho \\approx 18.5$ MeV/rad-or equivalently, the per-block coefficient $\\rho_\\lambda$-remains the central underdetermined problem'.",
         "notes": "fix applied: replaced the dash pair with commas - '$\\rho \\approx 18.5$ MeV/rad, or equivalently the per-block coefficient $\\rho_\\lambda$, remains the central underdetermined problem'. Content unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f79958de48f6",
+          "ts": "8a3cb5d9cdbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of atomic-q-reeb-universal-rho.md: rewritten cleanly with zero em-dashes.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-triples": [
@@ -175,6 +190,21 @@
         "severity": "major",
         "evidence": "'This constitutes a **1.67% genuine prediction** of the mirror asymmetry directly from the $q$-Reeb phase shifts, formally establishing that the rotation channels capture the structural origin of the $A=3$ binding split.' - 'genuine' is a defensive intensifier and 'formally establishing' claims proof status for a numerical agreement that is 1.67% off. Reinforced two paragraphs later by 'Crucially, **there are no empirical fits**' and 'the central underdetermined problem'.",
         "notes": "NOT fixed - 'formally establishing' is an epistemic claim, so rewording changes what the block asserts. proposed: 'The ratio is a parameter-free prediction of the mirror asymmetry from the $q$-Reeb phase shifts, 1.67% above the AME value; it locates the structural origin of the $A=3$ binding split in the rotation channels.' Drop 'genuine' and 'Crucially' as bare intensifiers; keep '**there are no empirical fits**', which is a required anti-fit statement. NOTE the arithmetic is sound: 1.1173/1.0990 - 1 = 1.665%, and the AME ratio 1.0990 reproduces from B(3H)/B(3He) = 8.4818/7.7180 = 1.09896."
+      },
+      {
+        "field_hash": {
+          "md": "f79958de48f6",
+          "ts": "8a3cb5d9cdbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of atomic-q-reeb-universal-rho.md: rewritten into a sober 2-paragraph conjecture statement ('Neither rho nor the proportionality is derived...'); '1.67% genuine prediction', 'formally establishing', and 'Crucially' removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

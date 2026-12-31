@@ -1007,6 +1007,23 @@
         "severity": "minor",
         "evidence": "De-hedging intensifier flood: 'correlate strictly', 'descends directly', 'mapping cleanly', 'mapping explicitly', 'aggregates all deeper-strata residues', 'without requiring speculative contour assumptions' - six unqualified intensifiers across four sentences, none carrying content (the assignments are exact or they are not; 'cleanly'/'directly' add nothing).",
         "notes": "STRUCTURAL - not fixed inline (spans 4 sentences and is math-adjacent). Proposed: 'correlate strictly to' -> 'are identified with'; 'descends directly to the identity base mapping cleanly to' -> 'descends to the identity base and maps to'; 'mapping explicitly to' -> 'mapping to'; drop 'without requiring speculative contour assumptions' (a claim about method, not about the identification). Fix together with the term-count defect recorded on trap-nonspeakable."
+      },
+      {
+        "field_hash": {
+          "md": "949c380ce21a",
+          "ts": "c2f56d66294e",
+          "lean": "9565b9f92c1a",
+          "lean_statement": "dde32086debf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: e-infinity-page-identifications.md:1,14 still retains 'correlate strictly to', 'descends directly ... mapping directly to', 'mapping explicitly to', and 'aggregates all deeper-strata residues'."
       }
     ],
     "trap-nonspeakable": [
@@ -1026,6 +1043,23 @@
         "severity": "minor",
         "evidence": "Stacked participial/noun chains that stall aloud: 'Terms 2 and 3 isolate single-generator and pair-tower functional limits mapping explicitly to E_inf^{1,*} and E_inf^{2,*}'; and 'Term 6 aggregates all deeper-strata residues spanning l>=3 mapping to the algebraic elliptic-curve residues without requiring speculative contour assumptions' - three unpunctuated post-modifiers on one verb.",
         "notes": "STRUCTURAL. Proposed: 'Terms 2 and 3 isolate the single-generator and pair-tower functional limits; they map to E_inf^{1,*} and E_inf^{2,*} respectively.' / 'Term 6 aggregates the deeper-strata residues (l >= 3), which map to the elliptic-curve residues.' RIGOR (reported separately, not part of this criterion): the block says 'six-term categorical mass formula' but the display shows THREE summands, and the prose identifies only Terms 1, 2, 3 and 6 - Terms 4 and 5 are never assigned to a page. Also the index l in 'spanning l >= 3' is undefined here and collides with l = ln q used in the sibling block prop:eigenvalue-product-expansion."
+      },
+      {
+        "field_hash": {
+          "md": "949c380ce21a",
+          "ts": "c2f56d66294e",
+          "lean": "9565b9f92c1a",
+          "lean_statement": "dde32086debf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: e-infinity-page-identifications.md:14 still retains unpunctuated participial chains ('isolate single-generator and pair-tower functional limits mapping explicitly to...', 'aggregates all deeper-strata residues spanning l >= 3 mapping to...')."
       }
     ]
   }

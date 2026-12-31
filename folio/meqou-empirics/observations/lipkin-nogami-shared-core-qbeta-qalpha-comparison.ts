@@ -28,6 +28,8 @@ export default remark({
     "davies-nix1976",
     "froman1957",
     "thomas1927-tf",
+    "scott1952",
+    "schwinger1981",
     "ame2020tables",
   ],
   computation: {
