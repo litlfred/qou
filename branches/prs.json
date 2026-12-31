@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T22:47:29Z",
- "generatedBy": "preview-index.yml run 53050656428",
+ "generatedAt": "2026-12-31T22:50:49Z",
+ "generatedBy": "preview-index.yml run 53050919625",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,53 @@
   }
  },
  "prs": [
+  {
+   "number": 22285,
+   "title": "N5: no linear braid-trace readout of the lepton ladder is Koide for 1 \u2264 q \u2264 3 (Lean, preregistered)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2a27962222defc3f5b034e3dae6a2dfdade391ff",
+   "branch": "claude/n5-single-trace-rule-koide-obstruction-2026-12-31",
+   "updatedAt": "2026-12-31T22:50:02Z",
+   "createdAt": "2026-12-31T22:50:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22284,
+   "title": "feat(meqou): Koszul Slice K11 \u2014 wire Strong-CP real-q EDM bounds & quantum-plane Hochschild-Koszul cohomology bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1ecd32e5f443394cbcfb7d49a743c5d7993d7502",
+   "branch": "claude/koszul-slice-k11-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T22:49:25Z",
+   "createdAt": "2026-12-31T22:49:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22224,
+   "title": "Accuracy page: External formula for 12 further Bridge-module rows (follow-up to #21758)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c24838608de83d00087e88a355591188a399f666",
+   "branch": "claude/imported-formula-ledger-12-more-rows-2026-12-31",
+   "updatedAt": "2026-12-31T22:48:36Z",
+   "createdAt": "2026-12-31T15:50:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
   {
    "number": 22264,
    "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
@@ -252,18 +299,6 @@
    "thread": {}
   },
   {
-   "number": 22271,
-   "title": "Binding cost: rename the colour\u2013fidelity mass tower and add composite costs over prime pieces (owner taps A, C)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5137564cd083232f3283d20373e7166696330d65",
-   "branch": "claude/mass-tower-binding-cost-rename-2026-12-31",
-   "updatedAt": "2026-12-31T22:44:59Z",
-   "createdAt": "2026-12-31T22:29:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22283,
    "title": "stabilize(witness): drain 20 Wave-24 q0-anchor-missing probes and 9 float64 hits",
    "stage": "merge",
@@ -278,40 +313,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22274,
-   "title": "Habiro's theorem, stage 1: C_k subgroup equals the lower-central-series term for a generating family (Lean, qou-q64u)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "328fda096d4eca8e34f5e17851826cda6c283f66",
-   "branch": "claude/habiro-clasper-lcs-equality-2026-12-31",
-   "updatedAt": "2026-12-31T22:43:39Z",
-   "createdAt": "2026-12-31T22:31:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   }
-  },
-  {
-   "number": 22269,
-   "title": "Lean: Temperley-Lieb pair on three strands over Module.End (gap 2 refactor, stage 2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c8670e8c2dfdf0bfab87424674ae63e78d1e2496",
-   "branch": "claude/three-strand-tl-pair",
-   "updatedAt": "2026-12-31T22:43:08Z",
-   "createdAt": "2026-12-31T22:20:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
   },
   {
@@ -346,38 +347,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22224,
-   "title": "Accuracy page: External formula for 12 further Bridge-module rows (follow-up to #21758)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c24838608de83d00087e88a355591188a399f666",
-   "branch": "claude/imported-formula-ledger-12-more-rows-2026-12-31",
-   "updatedAt": "2026-12-31T22:41:02Z",
-   "createdAt": "2026-12-31T15:50:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 21758,
-   "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "15c238428652090af429bc22b0181fde6d4a1c54",
-   "branch": "claude/imported-formula-ledger-2026-12-30",
-   "updatedAt": "2026-12-31T22:41:01Z",
-   "createdAt": "2026-12-30T13:04:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
   },
   {
