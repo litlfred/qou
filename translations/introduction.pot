@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-12-31T12:39:28.816Z\n"
+"POT-Creation-Date: 2026-12-31T22:23:34.388Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: en\n"
@@ -527,16 +527,12 @@ msgstr ""
 msgid ":refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier)"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:24
-msgid ":refterm[N1]{#meqou-annexes:named-choice-n1}"
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-named-choices.md:13
 msgid ":refterm[N12]{#named-choice-n12}, :refterm[N64]{#named-choice-n64}"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:17
-msgid ":refterm[N18]{#named-choice-n18}, :refterm[Ocneanu--Jones ribbon trace]{#meqou-annexes:named-choice-n13}"
+msgid ":refterm[N18]{#named-choice-n18}, :refterm[Ocneanu--Jones Markov trace]{#meqou-annexes:markov-trace}"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:11
@@ -547,16 +543,12 @@ msgstr ""
 msgid ":refterm[N26]{#named-choice-n26}"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:8
-msgid ":refterm[N26]{#named-choice-n26}, :refterm[N1]{#meqou-annexes:named-choice-n1}"
+#: folio/meqou-foundations/introduction/intro-named-choices.md:28
+msgid ":refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37}"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:9
-msgid ":refterm[N26]{#named-choice-n26}, :refterm[N23]{#meqou-annexes:named-choice-n23}, :refterm[N1]{#meqou-annexes:named-choice-n1}"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:28
-msgid ":refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37}"
+msgid ":refterm[N26]{#named-choice-n26}, $H_3(q)$ centre projection"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:7
@@ -564,15 +556,11 @@ msgid ":refterm[N26]{#named-choice-n26}, axiom S0"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:29
-msgid ":refterm[N26]{#named-choice-n26}, axiom S0, :refterm[exclusion principle]{#meqou-annexes:named-choice-n36}"
+msgid ":refterm[N26]{#named-choice-n26}, axiom S0, <a0>Fermi pair wedge</a0>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-eightfold-status.md:9
-msgid ":refterm[N34]{#meqou-annexes:named-choice-n34}, :refterm[N9]{#meqou-annexes:named-choice-n9} (<a0>Eightfold Way</a0>); exact flavour $\\mathrm{SU}(3)_{\\mathrm{f}}$ and the breaking spurion: none (open)"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-eightfold-status.md:6
-msgid ":refterm[N34]{#meqou-annexes:named-choice-n34}; the exclusion principle (cited premise, former :refterm[N36]{#meqou-annexes:named-choice-n36}) (<a0>Fermi pair wedge</a0>)"
+#: folio/meqou-foundations/introduction/intro-named-choices.md:8
+msgid ":refterm[N26]{#named-choice-n26}, braided $H_n(q)$ action (<a0>QOU</a0>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:7
@@ -583,20 +571,12 @@ msgstr ""
 msgid ":refterm[N37]{#named-choice-n37}, :refterm[Ocneanu--Jones Markov trace]{#meqou-annexes:markov-trace}"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-eightfold-status.md:5
-msgid ":refterm[N42]{#meqou-annexes:named-choice-n42} (which rests on :refterm[N34]{#meqou-annexes:named-choice-n34}; <a0>neutral lepton fixes charges</a0>); sign of charge: :refterm[N37]{#named-choice-n37}; running: <a1>categorical $\\theta_W$</a1>"
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-named-choices.md:16
 msgid ":refterm[N47]{#named-choice-n47}, :refterm[N18]{#named-choice-n18}, :refterm[N64]{#named-choice-n64}"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:10
 msgid ":refterm[N5]{#named-choice-n5} (supersedes the retired N39 premise); complement involution and curve filter: none beyond the stated premises"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-eightfold-status.md:8
-msgid ":refterm[N8]{#meqou-annexes:named-choice-n8}, :refterm[N34]{#meqou-annexes:named-choice-n34}, :refterm[N37]{#named-choice-n37} (<a0>strand-slot separation</a0>, <a1>slot from even shape</a1>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:69
@@ -710,10 +690,6 @@ msgstr ""
 msgid "<a0>$q$-Collatz lifts to Syracuse orbits</a0>; <a1>bounded orbits cycle</a1>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:33
-msgid "<a0>$q$-Hyperbolic Geometry</a0> sets that trace beside the geometry of the knot's complement, whose volume over $\\hbar_q^2$ is the <a1>vacuum volume scale</a1>."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-classification.md:19
 #: folio/meqou-foundations/introduction/intro-classification.md:20
 msgid "<a0>accuracy dashboard</a0>"
@@ -735,10 +711,6 @@ msgstr ""
 msgid "<a0>Bring's curve has genus $4$ ($\\chi = -6$)</a0> and its <a1>cone orders</a1>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:25
-msgid "<a0>Bring's Surface</a0> studies the genus-four curve itself: Euler characteristic $-6$, eight independent loops, symmetry group $S_5$. Its colour tubes give coordinates for fields, and the knots that fit on it run out at genus four."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:23
 msgid "<a0>Classical specialisation forces fibre rank two</a0>"
 msgstr ""
@@ -755,16 +727,16 @@ msgstr ""
 msgid "<a0>Continued fractions as Stern–Brocot words</a0> and <a1>staged Lawvere cuts</a1>"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:16
+msgid "<a0>Dynamics of the Vacuum</a0> builds the pre-transcription dynamics of $(\\mathbf{C}, A)$ before any observability axiom: the vacuum ring $k$ and aether ring $k_q$, jet orders, braid and Hecke relations, strands and exterior forces, quantum-plane calculus, and the $q$-exponential and $q$-logarithm."
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:11
 msgid "<a0>Garland–Oppenheim local-to-global sums of squares</a0>"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:13
 msgid "<a0>Gell-Mann–Okubo</a0>, <a1>Ademollo–Gatto</a1> and <a2>Wigner $\\mathrm{SU}(4)$</a2> relations"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:39
-msgid "<a0>Gravity and Spacetime Emergence</a0> reads the curvature term of the action as gravity (<a1>named choice N28</a1>) and shows how contact geometry gives a large-scale spacetime."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:21
@@ -775,68 +747,48 @@ msgstr ""
 msgid "<a0>inertial mass</a0>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:66
-msgid "<a0>Information-Theoretic Perspectives</a0> shows the mechanics is Turing-complete. From the causal speed $c_q = 1/(q - 1)$ (<a1>information speed of light</a1>) it derives rest energy $E(0) = m_{\\mathrm{in}} c_q^{2}$ (<a2>mass–energy equivalence</a2>), and the same for a whole braid under one stated identification (<a3>rest energy of a braid class</a3>)."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:9
 msgid "<a0>Jacobi triple product</a0>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:27
-msgid "<a0>Knots, Particles, and Confinement</a0> builds the knot–particle dictionary: quarks and nucleons from pair production, the :refterm[hadron]{#meqou-standard-model:hadron} algebra, the :refterm[Borromean baryon]{#meqou-standard-model:borromean-baryon}, the electroweak torus-link triplet, and the confinement hierarchy up to atomic shells."
+#: folio/meqou-foundations/introduction/chapter-overview.md:38
+msgid "<a0>Knots, Particles, and Confinement</a0> builds the :refterm[hadron]{#meqou-standard-model:hadron} algebra, the :refterm[Borromean baryon]{#meqou-standard-model:borromean-baryon}, the electroweak torus-link triplet, and the confinement hierarchy up to atomic shells. <a1>The Eightfold Way and Flavor Structure</a1> assembles these braids into the meson octet and baryon decuplet, separating exact $A_2$ three-strand braiding symmetry from approximate flavour $\\mathfrak{sl}_3$. Three chapters then carry out the exact mass pipeline over $\\mathbb{Q}(q)$: <a2>Mass Analysis</a2> sets out the transfer-matrix and three-invariant Wedderburn spine together with the Borromean proton relation $m_{\\mathfrak{p}}/m_e = 2\\,\\mathrm{Vol}(4_1)F_{\\mathrm{Bor}}(q)/\\hbar_q^{2} - 12$; <a3>Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower</a3> sums traces across the brane tower through $z$-Habiro completion, Gröbner–Shirshov ideals, and linear-programming operator selection; and <a4>Post-Wall Archimedean Period and Three-Calibration Realisation</a4> crosses from algebraic rings to hyperbolic periods via ideal-tetrahedron gluing, Rogers–Abel identities, and the three-calibration realisation."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:10
 msgid "<a0>Kron reduction and Schur complements</a0>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:18
-msgid "<a0>Lifting and Descent</a0> asks when local data glue into global data. An object lifts exactly when one obstruction class vanishes (the :refterm[quantum lifting condition]{#yekutieli-lifting-condition}), and the :refterm[descent projection]{#descent-involution} separates what can be observed from what passes through unseen."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-classification.md:16
 msgid "<a0>Markov trace selection</a0>; <a1>roles of the states</a1>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:35
-msgid "<a0>Mass Analysis</a0> puts it together into one exact pipeline over $\\mathbb{Q}(q)$, calibrated by three measurements and nothing else. The proton relation $m_{\\mathfrak{p}}/m_e = 2\\,\\mathrm{Vol}(4_1)F_{\\mathrm{Bor}}(q)/\\hbar_q^{2} - 12$ fixes $q_0$."
+#: folio/meqou-foundations/introduction/chapter-overview.md:28
+msgid "<a0>Models of QOUs</a0> lays out the five-step arc from categories to numbers and exhibits realisations of the axioms over the reals, $p$-adic numbers, and finite fields, with :refterm[Bring's surface]{#brings-surface} of genus four as the state space. <a1>Lifting and Descent</a1> builds the recursive brane and jet tower, proves that local data glue globally when the :refterm[quantum lifting condition]{#yekutieli-lifting-condition} vanishes, and uses the :refterm[descent projection]{#descent-involution} to separate observable from unseen sectors. <a2>Braids and Knots</a2> replaces continuum path integrals with braids in the Iwahori–Hecke algebra $H_n(q)$, equipped with the Jones–Markov trace and the word-independent :refterm[crossing energy]{#meqou-standard-model:crossing-energy} $\\mathfrak{E}_{\\mathrm{cross}} = w\\cosh\\lambda + d\\sinh\\lambda$ ($q = e^{\\lambda}$), built from writhe $w$ and HOMFLY-PT trace degree $d$. <a3>Quantum Networks and Entanglement</a3> develops finite electrical and strand networks over any commutative ring: Kirchhoff's laws, Kron reduction (Schur complement), Kron-exact refinements, and network towers."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:68
-msgid "<a0>Measurement and Observation</a0> puts the observer inside the theory: a measurement is an open braid map."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:16
-msgid "<a0>Models of QOUs</a0> shows the axioms realised over the real numbers, over $p$-adic numbers and over finite fields. The real model is the one that meets experiment; the others are arithmetic mirrors of it. The state space is :refterm[Bring's surface]{#brings-surface}, of genus four."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:59
-msgid "<a0>Molecular Construction from Nucleon Braids</a0> and <a1>Organic Chemistry from Hopf Chains</a1> carry the braids up to molecules, from water's bond angle to the benzene ring."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:37
-msgid "<a0>Nuclear Interactions and Binding</a0> binds nucleons: braids of many nucleons are put in normal form by Gröbner–Shirshov reduction, and the binding comes from strand networks on tetrahedral cells."
+#: folio/meqou-foundations/introduction/chapter-overview.md:40
+msgid "<a0>Nuclear Interactions and Binding</a0> reduces multi-nucleon braids to normal form by Gröbner–Shirshov rewriting and derives nuclear binding, $\\beta$-decay, and transition $Q$-values from tetrahedral strand networks. <a1>Molecular Construction from Nucleon Braids</a1> and <a2>Organic Chemistry from Hopf Chains</a2> extend nucleon braids to covalent bonds, molecular geometries, carbon chains, rings, and aromaticity, from $\\mathrm{H}_2$ and water to benzene."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:7
 msgid "<a0>Nuclear isospin</a0> is carried on a dedicated rank-two label $F$ distinct from the weak doublet $V$, so each quark strand carries $W \\boxtimes F$ with weight $f = Q - B/2 = \\pm \\tfrac12$ on up- and down-type quarks. While the existence of two quark states per doublet follows from axiom S1, taking $F$ to be a separate $U_q(\\mathfrak{sl}_2)$ doublet at $q$ is assumed; its relative crossing orientation with $W$ remains open."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:44
-msgid "<a0>Physical Observations</a0> sets the numbers against measurement. Three inputs calibrate: the electron mass sets the scale, the proton-to-electron ratio fixes $q_0 \\approx 1.10998$ (<a1>which pin the numbers use</a1>), and the charged-pion mass sets the meson scale. Everything else is computed, and each result is reported against the target of one hundredth of the experimental error bar."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-classification.md:18
 msgid "<a0>post-transcription Koide trace</a0>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:23
-msgid "<a0>Quantum Networks and Entanglement</a0> treats strands as electrical networks: Kirchhoff's laws, Kron reduction and its exact refinements, done over any commutative ring."
+#: folio/meqou-foundations/introduction/chapter-overview.md:60
+msgid "<a0>Pre-Registered Predictions and Falsifiers</a0> separates post-dictions from forward experimental tests, locking down falsifiable predictions for DUNE and Hyper-Kamiokande neutrino oscillations, FRIB exotic nuclear masses, JUNO and KATRIN neutrino mass hierarchy, ${}^{229}\\mathrm{Th}$ nuclear-clock constant-drift bounds, n2EDM strong-CP limits, and dense-matter and gravitational observables."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:6
-msgid "<a0>Quantum Observable Universes</a0> adds the requirements that observation imposes: a fundamental strand whose vacuum states grow slowly and whose laws come from one volume form, no hidden symmetry, duals, and a non-degenerate trace. The result is a :refterm[quantum observable universe]{#quantum-observable-universe} (QOU). With one named assumption on how state spaces grow, the symmetry group $G$ comes out as $G = \\mathrm{SU}_2(R)$, with a coordinate $q$ and a direction of ordering (<a1>rank two</a1>); the :refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition} then fixes the genus of the state space at four. The dynamics is one endomorphism of $A$. It is built from the categorical Dirac operator, which mixes the connection $\\nabla$ with its part along the internal time flow $\\xi$, which is what remains visible of the category's <a2>clock</a2>, the twist, after transcription:"
+#: folio/meqou-foundations/introduction/chapter-overview.md:18
+msgid "<a0>Quantum Observable Universes</a0> adds the requirements imposed by observation—a fundamental strand whose vacuum algebra is Noetherian and whose laws derive from one volume form, no hidden symmetry, duals, and a non-degenerate trace—defining a :refterm[quantum observable universe]{#quantum-observable-universe} (QOU). Under one named assumption on state-space growth, the symmetry group is forced to $G = \\mathrm{SU}_2(R)$ with deformation coordinate $q$ and ordering direction (<a1>rank two</a1>); the :refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition} then fixes the genus of the state space at four. The dynamics is one endomorphism of $A$, built from the categorical Dirac operator, which combines the connection $\\nabla$ with its contraction along the internal time flow $\\xi$ induced by the category's <a2>clock</a2>:"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:14
+msgid "<a0>Quantum Universes</a0> establishes the categorical skeleton. A :refterm[quantum universe]{#quantum-universe} is a :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} $\\mathbf{C}$ of processes together with one shared object $A$, the <a1>Frobenius–Hopf aether</a1>, through which every observer sees every process. Writing it down over a commutative ring $R$ with a transcription functor $\\tau$ gives a model $(\\mathbf{C}, A, \\tau)$, carrying a differential module $\\Omega^1(\\tau A)$, a compatible invariant integral $\\int_{\\tau(A)}$, and Tannaka–Krein reconstruction of the symmetry group from its representations."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-classification.md:8
@@ -851,16 +803,8 @@ msgstr ""
 msgid "<a0>Star-positivity from Wedderburn weights</a0> and <a1>bar-involution folding</a1>"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:64
-msgid "<a0>Stochastic Mechanics</a0> turns the Markov trace into a random process."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:29
-msgid "<a0>The Eightfold Way and Flavor Structure</a0> assembles these braids into the meson octet and baryon decuplet, and separates two things with the same $A_2$ root type: the symmetry of three-strand braiding, which always holds, and flavour $\\mathfrak{sl}_3$, which holds only approximately."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:31
-msgid "<a0>The Mass Endomorphism</a0> defines mass as a trace: the Jones–Markov trace of the :refterm[Hecke mass element]{#meqou-standard-model:hecke-mass-element}, paired with a complex volume whose real part gives binding energy and whose imaginary part gives $\\beta$-decay energy."
+#: folio/meqou-foundations/introduction/chapter-overview.md:33
+msgid "<a0>The Mass Endomorphism</a0> defines mass as the Jones–Markov trace of the :refterm[Hecke mass element]{#meqou-standard-model:hecke-mass-element}, paired with a complex volume whose real part governs binding energy and whose imaginary part governs $\\beta$-decay energy. <a1>$q$-Hyperbolic Geometry</a1> connects that algebraic trace to the hyperbolic geometry of knot complements, Möbius and knot-operator shadow-price energies, and the <a2>vacuum volume scale</a2> $\\mathrm{Vol}(K)/\\hbar_q^2$. <a3>Mechanics of the Aether</a3> derives continuum properties of the vacuum medium—quantum pressure, the $q$-Navier–Stokes obstruction, the Reeb clock, thermal entropy and temperature, channels, classical limits, and horizons—without naming particles or measured inputs. <a4>Fluid Dynamics of the Brane</a4> develops the $q$-deformed Navier–Stokes equation on the brane, braided-strand vortex spectra, and modular tensor categories at roots of unity."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:8
@@ -984,7 +928,7 @@ msgid "$\\Delta m_{np} = 1.293368\\;\\mathrm{MeV}$ ($+35.4\\;\\mathrm{eV}$, $+0.
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:46
-msgid "$\\Delta m_{np}$, $(m_b, m_s, m_d)$, & $3 \\times 3$ $V_{\\mathrm{CKM}}$ ($J_{\\mathrm{CP}}, \\alpha$) :refterm[conditional]{#meqou-annexes:estimate-status-conditional} ($m_b, m_s, m_d$ on the <a0>heavy-quark Yukawa boundary locks</a0>; $\\Delta m_{np}$ and $V_{\\mathrm{CKM}}$ on the conjectures cited in the next column); $m_{K^\\pm}/m_{\\pi^\\pm}$ :refterm[selected]{#meqou-annexes:estimate-status-selected} (:refterm[N40]{#meqou-annexes:named-choice-n40}); $m_s/\\hat m = 2[3]_q[4]_q - 1$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on N40 and leading-order GMOR (<a1>strange ratio from the kaon--pion core</a1>)"
+msgid "$\\Delta m_{np}$, $(m_b, m_s, m_d)$, & $3 \\times 3$ $V_{\\mathrm{CKM}}$ ($J_{\\mathrm{CP}}, \\alpha$) :refterm[conditional]{#meqou-annexes:estimate-status-conditional} ($m_b, m_s, m_d$ on the <a0>heavy-quark Yukawa boundary locks</a0>; $\\Delta m_{np}$ and $V_{\\mathrm{CKM}}$ on the conjectures cited in the next column); $m_{K^\\pm}/m_{\\pi^\\pm}$ :refterm[selected]{#meqou-annexes:estimate-status-selected} (<a1>minimal $(3,4)$ uniqueness</a1>); $m_s/\\hat m = 2[3]_q[4]_q - 1$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on that core and leading-order GMOR (<a2>strange ratio from the kaon--pion core</a2>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:24
@@ -1008,7 +952,7 @@ msgid "$\\mathrm{Cal}_e$ $m_e$ (<a0>three-calibration discipline</a0>); pure-$(2
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:45
-msgid "$\\mathrm{Cal}_q$ ($m_{\\mathfrak{p}}/m_e$, pinning $q_0^{(p)}$) and $\\mathrm{Cal}_\\pi$ ($m_{\\pi^\\pm}$) anchor light composite :refterm[Borromean baryon]{#meqou-standard-model:borromean-baryon} and :refterm[meson]{#meqou-standard-model:categorical-meson} braids (<a0>three-calibration discipline</a0>); Pendleton--Ross quasi-infrared focusing from the top boundary $y_t(M_R^{(k_R)}) = g_U(q_0) = 0.53867$, with $k_R = 14$ the free named integer F2 of the named-choice register, and the quadratic $\\Lambda^2 K^5 \\times \\Lambda^2 K^5$ charm lock $9 y_\\tau^2 y_c = [3]_{q_0}^2 y_\\mu^2 y_t$ ($c_{10} = [3]_q^2$ is derived from <a1>premise B</a1>, not chosen: it is the norm $g\\,\\overline{g}$ of the $q$-Clebsch $g = -q^4[3]_q$, not $g^2$, and in norm form the lock is the lepton-square lock $y_\\tau y_\\tau'\\, y_c = y_\\mu y_\\mu'\\, y_t$; <a2>charm-lock coefficient from premise B</a2>), shown over the quark--lepton window $M_Z(q_0^2-1)^{-k}$, $k \\in [6,8]$, with no arm selected (<a3>Pendleton--Ross & Georgi--Jarlskog heavy quarks</a3>); Weinberg--Dashen--Kaplan--Manohar chiral ellipse extraction ($0 < m_u < m_d < m_s$ strictly proved, $m_u = 0$ excluded; <a4>cleared Kaplan--Manohar ellipse</a4>), with the strange ratio $2 m_s = (2[3]_q[4]_q - 1)(m_u + m_d)$ derived from leading-order GMOR and the kaon--pion core :refterm[N40]{#meqou-annexes:named-choice-n40}, not postulated (<a5>strange ratio from the kaon--pion core</a5>)"
+msgid "$\\mathrm{Cal}_q$ ($m_{\\mathfrak{p}}/m_e$, pinning $q_0^{(p)}$) and $\\mathrm{Cal}_\\pi$ ($m_{\\pi^\\pm}$) anchor light composite :refterm[Borromean baryon]{#meqou-standard-model:borromean-baryon} and :refterm[meson]{#meqou-standard-model:categorical-meson} braids (<a0>three-calibration discipline</a0>); Pendleton--Ross quasi-infrared focusing from the top boundary $y_t(M_R^{(k_R)}) = g_U(q_0) = 0.53867$, with seesaw exponent $k_R = 14$ (free integer premise), and the quadratic $\\Lambda^2 K^5 \\times \\Lambda^2 K^5$ charm lock $9 y_\\tau^2 y_c = [3]_{q_0}^2 y_\\mu^2 y_t$ ($c_{10} = [3]_q^2$ is derived from <a1>premise B</a1>, not chosen: it is the norm $g\\,\\overline{g}$ of the $q$-Clebsch $g = -q^4[3]_q$, not $g^2$, and in norm form the lock is the lepton-square lock $y_\\tau y_\\tau'\\, y_c = y_\\mu y_\\mu'\\, y_t$; <a2>charm-lock coefficient from premise B</a2>), shown over the quark--lepton window $M_Z(q_0^2-1)^{-k}$, $k \\in [6,8]$, with no arm selected (<a3>Pendleton--Ross & Georgi--Jarlskog heavy quarks</a3>); Weinberg--Dashen--Kaplan--Manohar chiral ellipse extraction ($0 < m_u < m_d < m_s$ strictly proved, $m_u = 0$ excluded; <a4>cleared Kaplan--Manohar ellipse</a4>), with the strange ratio $2 m_s = (2[3]_q[4]_q - 1)(m_u + m_d)$ derived from leading-order GMOR and the $(3,4)$ strange-meson core (<a5>minimal $(3,4)$ uniqueness</a5>, <a6>strange ratio from the kaon--pion core</a6>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md:7
@@ -1496,16 +1440,8 @@ msgstr ""
 msgid "Abelian fibre channel :refterm[conditional]{#meqou-annexes:estimate-status-conditional}"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:34
-msgid "Across all sectors, the remaining algebraic and analytical boundaries reduce to five irreducible structural problems:"
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:17
 msgid "Across these $27$ operator terms sit the $26$ free parameters of the Dirac-neutrino Standard Model ($19$ massless-neutrino parameters plus $7$ neutrino masses and Dirac PMNS mixing parameters; $28$ if neutrinos are Majorana with $2$ additional phases). Exactly three physical measurements calibrate the framework ($m_e$ [$\\mathrm{Cal}_e$], $m_{\\mathfrak{p}}/m_e$ fixing $q_0^{(p)}$ [$\\mathrm{Cal}_q$], and $m_{\\pi^\\pm}$ [$\\mathrm{Cal}_\\pi$]); zero parameters are fitted (<a0>three-calibration discipline</a0>; <a1>Standard Model parameter summary</a1>)."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:38
-msgid "Action-sector identification: identifying microscopic two-body exchange with the non-abelian, two-eigenvalue Temperley--Lieb aether colimit at $q > 1$."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:3
@@ -1520,10 +1456,6 @@ msgstr ""
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:14
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:49
 msgid "Agreement"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:38
-msgid "Algebraic uniqueness holds up to this empirical identification; see <a0>Volume 5 Annex C</a0>."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:22
@@ -1548,18 +1480,6 @@ msgstr ""
 msgid "An observer learns about nature by building instruments with an intent and using them to make observations. The more energy goes into building and running an instrument, the finer the observation it returns. No observation so far has met a floor: the resolution of nature appears to be unbounded. The capacity to resolve it, however, is always finite, and it grows with the energy invested in the measurement. An observation is therefore never a completed real number. It is a pair of rational bounds, \"larger than this and smaller than that\", and a higher-energy instrument narrows the bracket. In mathematical terms an observation is a cut: a located pair of lower and upper bounds, in the sense of Dedekind and Lawvere, while the completed real line is an idealisation corresponding to unlimited energy."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:42
-msgid "Analytic continuation and dispersion: establishing continuum analytic continuation of $q$-series, modular $L$-functions, and dispersive radiative/hadronic integrals beyond the discrete algebraic ring."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:39
-msgid "Analytic gauge and strong-coupling dynamics: deriving four-dimensional Yang--Mills confinement, the mass gap, and non-perturbative gauge running beyond algebraic Casimir scaling and perturbative evolution."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:14
-msgid "and its trace is a <a0>categorical action</a0>. The <a1>canonical action</a1> adds one term from the curvature of $\\int_A$, which no power of $\\mathcal{D}_\\nabla$ can supply (<a2>powers of the Dirac operator</a2>); reading that term as gravity is a <a3>named choice</a3> (N28). Varying in $\\psi$ gives the transport equation $\\mathcal{D}_\\nabla\\psi = 0$, and varying in $\\nabla$ gives the discrete Ampère law in the abelian finite case (<a4>variational equations</a4>); with a $q$-wedge product the <a5>Yang–Mills equation</a5> has a correction, and the <a6>Einstein equation</a6> comes from varying the frame, given N28."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro.md:14
 msgid "And sometimes the order does not matter at all. If two things happen far apart and neither touches the other, it makes no difference which one is written down first: doing this here and then that there is the same as doing that there and then this here. Order matters only where processes actually meet. That small observation turns out to be the seed of the mathematics. A description of nature needs two ways of putting processes together, one after the other and side by side, and a rule that processes which never meet can slide past each other freely. Mathematicians already have a name for exactly this arrangement: a :refterm[monoidal category]{#meqou-annexes:monoidal-category}. The things are its objects, the processes are its morphisms, putting processes one after the other is composition, putting them side by side is the monoidal product, and the sliding rule comes built in. Category theory is the mathematics of processes."
 msgstr ""
@@ -1568,15 +1488,23 @@ msgstr ""
 msgid "and the parameter $q$ that labels the family is the :refterm[aether]{#meqou-annexes:aether} parameter (<a0>definition</a0>). On $\\mathrm{SU}(2)$, with left-invariant forms $\\omega_1,\\omega_2,\\omega_3$ and the Hopf fibre $S^1 \\to S^3 \\to S^2$ generated by the vector field $\\xi$ dual to $\\omega_3$, the projection $\\pi_V$ keeps only the fibre component: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>Reeb vector on $\\mathrm{SU}(2)$</a1>). At $q = 1$ the operator $d_q$ is the ordinary derivative and the classical calculus returns. Away from $q = 1$ every construction in the paper acquires a $q$-dependence, and a single small quantity,"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:9
+msgid "Annexes"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:9
+msgid "Annexes A–K"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-key-results.md:43
 msgid "Annexes."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:70
-msgid "Annexes. The <a0>Reference Atlas</a0> tabulates braids, particles, nuclei and molecules. Further annexes hold the <a1>algorithms</a1>, the <a2>Standard Model interface</a2>, the <a3>non-Archimedean and surreal extensions</a3>, the <a4>formal verification architecture</a4>, the <a5>notation and glossary</a5> and the <a6>classical results used by reference</a6>. Analogical readings of open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, P versus NP, Collatz) live in a companion paper, so that proved algebra here stays separate from unproved analogy."
+#: folio/meqou-foundations/introduction/chapter-overview.md:62
+msgid "Annexes. Eleven annexes collect reference tables, algorithms, extensions, and supporting infrastructure: Annex A, the <a0>Reference Atlas</a0> of braids, particles, nuclei, and molecules; Annex B, <a1>Computational and Dual-Certificate Algorithms</a1>; Annex C, the <a2>Standard Model Interface, Gauge Anomalies, and 26-Parameter Register</a2>; Annex D, <a3>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</a3>; Annex E, <a4>Formal Verification Architecture, MathlibExt, and Reservoir Libraries</a4>; Annex F, <a5>Notation Register, Categorical Glossary, and Index of Definitions</a5> (including per-volume indices); Annex G, <a6>Classical Results Used by Reference</a6>; Annex H, <a7>The $q$-Series Stokes Data of $4_1$ and $5_2$</a7>; Annex I, <a8>Finite Duality over Ordered Rings</a8>; Annex J, <a9>Transfer Matrices, Interaction Matrices and Pauli Witnesses</a9>; and Annex K, <a10>Index of Closed-Access References</a10>. Analogies with classical open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, P versus NP, Collatz) live in a separate companion paper, keeping proved algebra apart from unproved analogy."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:46
+#: folio/meqou-foundations/introduction/chapter-overview.md:47
 msgid "As a concrete instance, the fine-structure constant $\\alpha$ satisfies the conditional two-loop Bring–Schwinger fixed-point equation (<a0>EM coupling fixed point</a0>, <a1>two-loop Bloch–Schwinger fixed point</a1>). Writing $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ for the balanced quantum integer, $h := q - q^{-1}$ for the Hecke skein step, and $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ for the trilogarithm, the self-consistent coupling relation reads"
 msgstr ""
 
@@ -1584,8 +1512,8 @@ msgstr ""
 msgid "Assumed or open"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:57
-msgid "At the proton-pinned local ambient patch parameter $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$, using zero electromagnetic input, where $[2]_{q_0} \\approx 2.010897$ and $h_0 := q_0 - q_0^{-1} \\approx 0.209060$), the four terms evaluate in sequence: the bare $9/10$-strand holonomy gives $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (with $[9]_{q_0} \\approx 10.363518$ and $[10]_{q_0} \\approx 11.894275$); the genus-$4$ Bring Gauss–Bonnet zero mode $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$ adds $+0.212206591$, bringing tree plus zero mode to $137.035415444$; the one-loop Habiro self-energy $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ adds $+0.000583683$, giving the one-loop Form-B fixed point $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ against CODATA 2022 \\cite{codata2022}); and the two-loop weight-three Bloch defect $+c_2\\alpha^2$ with $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ adds $+0.000000047$, giving the conditional two-loop Form-C fixed point $1/\\alpha \\approx 137.035999174$ against the CODATA 2022 measurement $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, within $1\\sigma$). Three algebraic ingredients in this equation are proved: the $[9]_q[10]_q$ Clebsch–Gordan parabolic index algebra, the zero-mode ratio $b_1/\\mathrm{Area} = 2/(3\\pi)$ from the genus-$4$ Bring tiling and Gauss–Bonnet, and the bar-odd vertex-pair scalar $-h^2$. Named conditional premises still gate the full relation: the two-strand index selection $N = 9$ together with the leading factor $q$, the per-loop period share $\\mu_1 = 1/(8\\pi)$, the Dyson additive self-energy assembly, and the two-loop Bloch-defect coefficient $c_2$, alongside the integer $12$ in the proton pin fixing $q_0$."
+#: folio/meqou-foundations/introduction/chapter-overview.md:58
+msgid "At the proton-pinned local ambient patch parameter $q_0 \\approx 1.109978582751$ (using zero electromagnetic input, where $[2]_{q_0} \\approx 2.010897$ and $h_0 := q_0 - q_0^{-1} \\approx 0.209060$), the four terms evaluate in sequence: the bare $9/10$-strand holonomy gives $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (with $[9]_{q_0} \\approx 10.363518$ and $[10]_{q_0} \\approx 11.894275$); the genus-$4$ Bring Gauss–Bonnet zero mode $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$ adds $+0.212206591$, bringing tree plus zero mode to $137.035415444$; the one-loop Habiro self-energy $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ adds $+0.000583683$, giving the one-loop Form-B fixed point $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ against CODATA 2022 \\cite{codata2022}); and the two-loop weight-three Bloch defect $+c_2\\alpha^2$ with $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ adds $+0.000000047$, giving the conditional two-loop Form-C fixed point $1/\\alpha \\approx 137.035999174$ against the CODATA 2022 measurement $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, within $1\\sigma$). Three algebraic ingredients in this equation are proved: the $[9]_q[10]_q$ Clebsch–Gordan parabolic index algebra, the zero-mode ratio $b_1/\\mathrm{Area} = 2/(3\\pi)$ from the genus-$4$ Bring tiling and Gauss–Bonnet, and the bar-odd vertex-pair scalar $-h^2$. Named conditional premises still gate the full relation: the two-strand index selection $N = 9$ together with the leading factor $q$, the per-loop period share $\\mu_1 = 1/(8\\pi)$, the Dyson additive self-energy assembly, and the two-loop Bloch-defect coefficient $c_2$, alongside the integer $12$ in the proton pin fixing $q_0$."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:14
@@ -1596,8 +1524,28 @@ msgstr ""
 msgid "axiom N0, :refterm[N48]{#named-choice-n48}"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/intro-eightfold-status.md:9
+msgid "Axiom S0 and <a0>the Eightfold Way</a0>; exact flavour $\\mathrm{SU}(3)_{\\mathrm{f}}$ and the breaking spurion: none (open)"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/intro-eightfold-status.md:6
+msgid "Axiom S0 and the exclusion principle (<a0>Fermi pair wedge</a0>)"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/intro-eightfold-status.md:5
+msgid "Axiom S0 of <a0>the Standard Model</a0> and <a1>neutral lepton fixes charges</a1>; sign of charge: :refterm[N37]{#named-choice-n37}; running: <a2>categorical $\\theta_W$</a2>"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/intro-eightfold-status.md:8
+msgid "Axiom S0, <a0>neutrino unknot</a0>, and :refterm[N37]{#named-choice-n37} (<a1>strand-slot separation</a1>, <a2>slot from even shape</a2>)"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-named-choices.md:25
 msgid "axiom S0, axiom N0"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:5
+msgid "Axioms, vacuum dynamics, models, lifting/descent, braids, and networks over a commutative ring $R$; no particle names or empirical inputs"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/pre-transcription-functor-boundary-spine-proof.md:25
@@ -1640,6 +1588,10 @@ msgstr ""
 msgid "Braid and matrix-power checks look like a separate primality test"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/intro-named-choices.md:24
+msgid "braided $H_n(q)$ action (<a0>QOU</a0>)"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-key-results.md:13
 msgid "Bring's genus-$4$ state space (proved modulo Archimedean condition). Realising the axioms over $\\mathbb{R}$ singles out <a0>Bring's surface</a0> (genus $4$, $S_5$ symmetry, Euler characteristic $-6$) as the canonical interaction manifold."
 msgstr ""
@@ -1674,6 +1626,10 @@ msgstr ""
 msgid "Categorical separation of the two $\\mathrm{U}(1)$ factors and scale running from $\\tfrac{3}{8}$ to $M_Z$ (Conditional / Open)."
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:3
+msgid "Chapters"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:35
 msgid "Chiral $V - A$ doublet action & universality :refterm[derived]{#meqou-annexes:estimate-status-derived}"
 msgstr ""
@@ -1705,7 +1661,7 @@ msgid "Clause 3. Suppose toward a contradiction that some family of isomorphisms
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:36
-msgid "Cleared $6 Y_{Q_L} = +1$ derived over $[\\mathrm{CommRing}\\ R]$ from $Y_{\\nu_R} = 0$ (:refterm[N42]{#meqou-annexes:named-choice-n42}, <a0>neutral lepton fixes charges</a0>); Bring--Schwinger fixed point $1/\\alpha = q[9]_q[10]_q + \\tfrac{2g}{4\\pi(g-1)} + \\alpha H(1 - h^2\\alpha) + \\Delta_2$ (<a1>EM fixed point</a1>, <a2>two-loop Bloch--Schwinger</a2>)"
+msgid "Cleared $6 Y_{Q_L} = +1$ derived over any commutative ring from $Y_{\\nu_R} = 0$ (<a0>neutral lepton fixes charges</a0>); Bring--Schwinger fixed point $1/\\alpha = q[9]_q[10]_q + \\tfrac{2g}{4\\pi(g-1)} + \\alpha H(1 - h^2\\alpha) + \\Delta_2$ (<a1>EM fixed point</a1>, <a2>two-loop Bloch--Schwinger</a2>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:14
@@ -1721,7 +1677,7 @@ msgid "Colour exterior square $\\Lambda^2 W \\cong W^\\vee$ ($\\dim = 3$, <a0>ev
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:31
-msgid "Colour fundamental $W$ (:refterm[N34]{#meqou-annexes:named-choice-n34}, <a0>colour stabilizer action</a0>, <a1>confinement SDP</a1>); closed-form Lambert-$W_{-1}$ upward RG flow across $N_f = 3 \\to 4 \\to 5$ from reflection-dressed $\\Lambda_{\\overline{\\mathrm{MS}}}^{(3)}(q_0) = (q_0^2+2)m_{\\mathfrak{p}}/[3]_{q_0}^2 = 327.342\\;\\mathrm{MeV}$ and bare cell $m_{\\mathfrak{p}}/[3]_{q_0} = 308.266\\;\\mathrm{MeV}$ (<a2>two-loop upward QCD compression</a2>, <a3>strong-coupling summary</a3>)"
+msgid "Colour fundamental $W$ (axiom S0, <a0>colour stabilizer action</a0>, <a1>confinement SDP</a1>); closed-form Lambert-$W_{-1}$ upward RG flow across $N_f = 3 \\to 4 \\to 5$ from reflection-dressed $\\Lambda_{\\overline{\\mathrm{MS}}}^{(3)}(q_0) = (q_0^2+2)m_{\\mathfrak{p}}/[3]_{q_0}^2 = 327.342\\;\\mathrm{MeV}$ and bare cell $m_{\\mathfrak{p}}/[3]_{q_0} = 308.266\\;\\mathrm{MeV}$ (<a2>two-loop upward QCD compression</a2>, <a3>strong-coupling summary</a3>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:23
@@ -1788,7 +1744,7 @@ msgid "Conditional"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:42
-msgid "Conditional Bring--Schwinger fixed point $v_{\\mathrm{weak}} = N_v m_{\\mathfrak{p}}$ (<a0>electroweak vev fixed point</a0>, <a1>electroweak triplet</a1>, :refterm[N12]{#named-choice-n12}, :refterm[N15]{#meqou-annexes:named-choice-n15}, $\\mathrm{Cal}_q$ $m_{\\mathfrak{p}}$; competing Sweedler jet ${lqd_qou.computations.probes.sm8w_ewsb_vew_mh_mz_rg.sm8w_ewsb_vew_mh_mz_rg_probe.data.part_a_sweedler_and_vev_reconciliation.S1_GF_mp2_rel_err_pct | precision: 3}\\%$)"
+msgid "Conditional Bring--Schwinger fixed point $v_{\\mathrm{weak}} = N_v m_{\\mathfrak{p}}$ (<a0>electroweak vev fixed point</a0>, <a1>electroweak triplet</a1>, :refterm[N12]{#named-choice-n12}, $\\mathrm{Cal}_q$ $m_{\\mathfrak{p}}$; competing Sweedler jet ${lqd_qou.computations.probes.sm8w_ewsb_vew_mh_mz_rg.sm8w_ewsb_vew_mh_mz_rg_probe.data.part_a_sweedler_and_vev_reconciliation.S1_GF_mp2_rel_err_pct | precision: 3}\\%$)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:17
@@ -1828,7 +1784,7 @@ msgid "Custodial $\\rho_{\\mathrm{tree}} = 1$; $m_Z/m_W$ within $175\\;\\mathrm{
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:6
-msgid "Decomposition $\\mathbf{5} = C \\oplus V$ into colour triplet plus weak doublet follows from the volume forms of the colour and weak objects (<a0>named choice</a0> N34); Fermi antisymmetry on matter pairs is the exclusion principle, a cited premise (<a1>named choices</a1>), except for the colour-singlet and bonded pairs, where it is forced; vector-like $\\mathbf{5} \\oplus \\mathbf{\\bar 5}$ also cancels the cubic trace and is not yet excluded beyond a single-parity slice."
+msgid "Decomposition $\\mathbf{5} = C \\oplus V$ into colour triplet plus weak doublet follows from the volume forms of the colour and weak strands (axiom S0 of <a0>the Standard Model</a0>); Fermi antisymmetry on matter pairs is the exclusion principle (cited premise), except for the colour-singlet and bonded pairs, where it is forced; vector-like $\\mathbf{5} \\oplus \\mathbf{\\bar 5}$ also cancels the cubic trace and is not yet excluded beyond a single-parity slice."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:3
@@ -1874,15 +1830,11 @@ msgid "Division-free formalization (proved). Core algebraic theorems are mechani
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:34
-msgid "Division-free trace ratio $\\operatorname{Tr}(T_3^2)/\\operatorname{Tr}(Q_{\\mathrm{EM}}^2) = 3/8$ (<a0>neutral lepton fixes charges</a0>, :refterm[N42]{#meqou-annexes:named-choice-n42}, :refterm[N34]{#meqou-annexes:named-choice-n34}); two-stage Left--Right chiral threshold running across $M_R^{(k=14)}(q_0) = 6.936 \\times 10^{10}\\;\\mathrm{GeV}$ and $\\Lambda_{\\mathrm{EWB}}(q_0)$ (<a1>two-stage Weinberg RG</a1>, <a2>two-stage Weinberg identification</a2>, <a3>categorical $\\theta_W$</a3>); axial $g_A^{(0)}$ (<a4>weak axial & Cabibbo Cayley</a4>)"
+msgid "Division-free trace ratio $\\operatorname{Tr}(T_3^2)/\\operatorname{Tr}(Q_{\\mathrm{EM}}^2) = 3/8$ (<a0>neutral lepton fixes charges</a0>, axiom S0); two-stage Left--Right chiral threshold running across $M_R^{(k=14)}(q_0) = 6.936 \\times 10^{10}\\;\\mathrm{GeV}$ and $\\Lambda_{\\mathrm{EWB}}(q_0)$ (<a1>two-stage Weinberg RG</a1>, <a2>two-stage Weinberg identification</a2>, <a3>categorical $\\theta_W$</a3>); axial $g_A^{(0)}$ (<a4>weak axial & Cabibbo Cayley</a4>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:32
 msgid "Dual colour wedge $\\Lambda^2 W \\cong W^\\vee$ carries identical quadratic Casimir under <a0>colour stabilizer action</a0>, <a1>confinement SDP</a1>, and <a2>two-loop upward QCD compression</a2>"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:61
-msgid "Dynamics, information, emergence. <a0>Fluid Dynamics of the Brane</a0> derives a $q$-deformed Navier–Stokes equation, with vortices as braided strands."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-functor-boundary-architecture.md:25
@@ -1890,7 +1842,7 @@ msgid "Each layer retains strictly the structure required by its theorems and wi
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:1
-msgid "Each named choice below is adopted rather than derived; its full statement appears in the linked block, and every block that depends on it refers back here. Beyond the three experimental calibrations $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$ fixing the mass scale and aether parameter $q_0$, and the three axioms S0--S2 of <a0>the Standard Model</a0> fixing the strand content, charges, and generation count, the framework adopts a small explicit list of assumptions. There are 12 active choices, alongside four physical identifications (N26, N12, N72, N74) and three sign or root conventions (N32, N37, N45) that are listed separately and not counted. Among the active choices, three form the top level of the dependency hierarchy (:refterm[N18]{#named-choice-n18}, :refterm[N28]{#named-choice-n28}, :refterm[N47]{#named-choice-n47}), while the deeper structural boundaries organize into five irreducible open roots summarized below. The complete archive of retired choices, sector premises ($F_1$--$F_{49}$), derived consequences, and cited literature premises lives in Volume 5 (<a1>archival register of retired choices and sector premises</a1>)."
+msgid "Each named choice below is adopted rather than derived; its full statement appears in the linked block, and every block that depends on it refers back here. Beyond the three experimental calibrations $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$ fixing the mass scale and aether parameter $q_0$, and the three axioms S0--S2 of <a0>the Standard Model</a0> fixing the strand content, charges, and generation count, the framework adopts a small explicit list of assumptions. There are 12 active choices, alongside four physical identifications (N26, N12, N72, N74) and three sign or root conventions (N32, N37, N45) that are listed separately and not counted. Among the active choices, three form the top level of the dependency hierarchy (:refterm[N18]{#named-choice-n18}, :refterm[N28]{#named-choice-n28}, :refterm[N47]{#named-choice-n47}); open analytic and dynamical questions are stated as conjectures in the chapters where they arise."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:117
@@ -1924,6 +1876,14 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:21
 msgid "Electroweak scale $v_{\\mathrm{weak}}$ (GeV)"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:8
+msgid "Empirical comparisons over $R = \\mathbb{R}$: predicted spectra, experimental observations under three calibrations, and pre-registered falsifiers; nothing in Volumes 0–2 depends on it"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:8
+msgid "Empirics"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:30
@@ -2044,10 +2004,6 @@ msgstr ""
 msgid "First-order perturbation theory over the reals"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:32
-msgid "Five irreducible open roots."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-key-results.md:17
 msgid "Fluid transport and quantum walks (proved algebra; viscosity open). Braided vortex ensembles obey a $q$-deformed Navier–Stokes equation (<a0>fluid dynamics</a0>), with the viscosity coefficient open. The Markov trace generates a discrete quantum random walk."
 msgstr ""
@@ -2062,10 +2018,6 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/pre-transcription-functor-boundary-spine.md:19
 msgid "for every family of natural tensor-comparison isomorphisms $\\mu_{X,Y} \\colon \\omega(X) \\otimes \\omega(Y) \\xrightarrow{\\sim} \\omega(X \\otimes Y)$ in $\\mathbf{E}$, $\\omega$ cannot intertwine the braiding of $\\mathbf{D}_R$ with the symmetric braiding of $\\mathbf{E}$ (realizing the chiral gerbe fibre obstruction of Bressler, Nest, and Tsygan \\cite{bressler-nest-tsygan2002a} and Bressler, Gorokhovsky, Nest, and Tsygan \\cite{bressler-gorokhovsky-nest-tsygan2007,bressler-gorokhovsky-nest-tsygan2008}); and"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:44
-msgid "For the complete record of retired choices, sector premises ($F_1$--$F_{49}$), results derived given the choices above, and cited literature premises, see the <a0>archival register of retired choices and sector premises</a0> in Volume 5."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:10
@@ -2090,8 +2042,12 @@ msgstr ""
 msgid "Formulas involve square roots of $q$-numbers"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:3
-msgid "Foundations. <a0>Quantum Universes</a0> sets up the skeleton. A :refterm[quantum universe]{#quantum-universe} is a :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} $\\mathbf{C}$ of processes, together with one shared object $A$, the <a1>Frobenius–Hopf aether</a1>, through which every observer sees every process. Writing it down over a commutative ring $R$ with a transcription functor $\\tau$ gives a model $(\\mathbf{C}, A, \\tau)$. On that model the differential module $\\Omega^1(\\tau A)$ differentiates. When the aether has an invariant integral, $\\int_{\\tau(A)}$ integrates, and the two are compatible. From the symmetry group's representations alone the group itself is rebuilt (Tannaka–Krein)."
+#: folio/meqou-foundations/introduction/chapter-overview.md:5
+msgid "Foundations"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:42
+msgid "Four closing chapters treat spacetime, random dynamics, computation, and observers. <a0>Gravity and Spacetime Emergence</a0> reads the curvature term of the action as gravity (<a1>named choice N28</a1>) and lifts strictly pseudoconvex contact CR three-manifolds via Fefferman's circle bundle to four-dimensional Lorentzian spacetime. <a2>Stochastic Mechanics</a2> turns the Markov trace into a discrete random process. <a3>Information-Theoretic Perspectives</a3> shows that braid dynamics is Turing-complete and derives rest energy $E(0) = m_{\\mathrm{in}} c_q^{2}$ (<a4>mass–energy equivalence</a4>) from the causal Lieb–Robinson speed $c_q = 1/(q - 1)$ (<a5>information speed of light</a5>), extending to a full braid class under one stated identification (<a6>rest energy of a braid class</a6>). <a7>Measurement and Observation</a7> places the observer inside the state bundle, representing measurement as an open braid map."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:27
@@ -2150,20 +2106,8 @@ msgstr ""
 msgid "Generation: one copy of the Standard Model matter content, two quarks and two leptons with all their colours and handedness. The observed world has three."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:40
-msgid "Governs calibration, lepton volume, and spectral-action premises ($F_{31}$--$F_{35}$, $F_{45}$, $F_{48}$)."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:41
-msgid "Governs nuclear length, packing, and many-body premises (:refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}, :refterm[N48]{#named-choice-n48}, $F_{20}$, $F_{28}$, $F_{37}$--$F_{38}$, $F_{49}$)."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:39
-msgid "Governs strong-coupling hadron and ultraviolet gauge-coupling premises ($F_1$--$F_{10}$, $F_{36}$, $F_{47}$)."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:42
-msgid "Governs weak radiative boxes, chiral dispersion, and cosmological-bridge premises ($F_{22}$--$F_{30}$, $F_{41}$--$F_{44}$, $F_{46}$)."
+#: folio/meqou-foundations/introduction/chapter-overview.md:6
+msgid "Geometry and Mass"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:5
@@ -2255,7 +2199,7 @@ msgid "In this framework a particle is a braid: a word in the crossings $\\sigma
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:46
-msgid "Inelastic Cottingham & Breit--Darwin recoil $\\Delta m_{np}$ (<a0>inelastic Cottingham & Breit--Darwin</a0>, <a1>Borromean diquark--quadrupole split</a1>, <a2>four-strand boundary pole</a2>, <a3>decay energy scale</a3>); $y_b = y_\\tau$ at the unification scale $M_U = \\Lambda_{\\mathrm{EWB}}$ (no separate Pati--Salam stage below $M_R$) and the Georgi--Jarlskog Clebsch taken as the $q$-Clebsch $g = -q^{\\pm 4}[3]_q$ (a named premise; its $q = 1$ value $-3$ gives $y_\\mu = 3 y_s$, $y_d = 3 y_e$; under <a4>premise B</a4> the mass-square ratio is its norm $g\\,\\overline{g} = [3]_q^2$, which is the derived charm-lock coefficient $c_{10}$), shown over the quark--lepton window $M_Z(q_0^2-1)^{-k}$, $k \\in [6,8]$ (named choice F19), with no arm selected; the run with the boundary at $M_U$ and Left--Right Yukawa running is open (<a5>heavy-quark Georgi--Jarlskog</a5>); common-$2\\;\\mathrm{GeV}$ two-sector complex skew-Cayley $V_{\\mathrm{CKM}} = U_u^\\dagger U_d$ and Bring-$\\mathbb{Z}_5$ pentagon holonomy (<a6>complex skew-Cayley CKM</a6>, <a7>common-scale CKM texture</a7>, <a8>cleared skew-Cayley CKM unitarity</a8>, <a9>electroweak unitarity triangle</a9>); selected $(3,4)$ strange-meson channel (:refterm[N40]{#meqou-annexes:named-choice-n40}, <a10>minimal $(3,4)$ uniqueness</a10>)"
+msgid "Inelastic Cottingham & Breit--Darwin recoil $\\Delta m_{np}$ (<a0>inelastic Cottingham & Breit--Darwin</a0>, <a1>Borromean diquark--quadrupole split</a1>, <a2>four-strand boundary pole</a2>, <a3>decay energy scale</a3>); $y_b = y_\\tau$ at the unification scale $M_U = \\Lambda_{\\mathrm{EWB}}$ (no separate Pati--Salam stage below $M_R$) and the Georgi--Jarlskog Clebsch taken as the $q$-Clebsch $g = -q^{\\pm 4}[3]_q$ (a named premise; its $q = 1$ value $-3$ gives $y_\\mu = 3 y_s$, $y_d = 3 y_e$; under <a4>premise B</a4> the mass-square ratio is its norm $g\\,\\overline{g} = [3]_q^2$, which is the derived charm-lock coefficient $c_{10}$), shown over the quark--lepton window $M_Z(q_0^2-1)^{-k}$, $k \\in [6,8]$ (<a5>beyond-SM table</a5>), with no branch selected; the run with the boundary at $M_U$ and Left--Right Yukawa running is open (<a6>heavy-quark Georgi--Jarlskog</a6>); common-$2\\;\\mathrm{GeV}$ two-sector complex skew-Cayley $V_{\\mathrm{CKM}} = U_u^\\dagger U_d$ and Bring-$\\mathbb{Z}_5$ pentagon holonomy (<a7>complex skew-Cayley CKM</a7>, <a8>common-scale CKM texture</a8>, <a9>cleared skew-Cayley CKM unitarity</a9>, <a10>electroweak unitarity triangle</a10>); selected $(3,4)$ strange-meson channel (<a11>minimal $(3,4)$ uniqueness</a11>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:27
@@ -2264,10 +2208,6 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:28
 msgid "Instances of external conjectures. The first row of the classical table proves two cases of the <a0>Kashaev–Murakami–Murakami volume conjecture</a0>. Both cases were already known; the proof given here keeps the algebra over the Habiro ring and confines the analysis to one limit."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:41
-msgid "Interacting nuclear many-body limit: deriving the short-range relativistic vector--scalar mean field, spin--orbit coupling, and continuum barrier tunneling directly from the multi-nucleon braid complex."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:18
@@ -2335,7 +2275,7 @@ msgid "Mass from traces and hyperbolic volume (proved; pinned in Volume 3). Mass
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:8
-msgid "Mass readout along the <a0>charged lepton braids</a0>: the hyperbolic volume rule sets rung $2$ via the calibration $\\mathrm{Cal}_q$, while the Koide trace on the rank-two fibre sets rung $3$ conditionally on the <a1>Koide fibre generation weight</a1>. Whether a single rule spans all three rungs, together with the orientation mapping the neutron--proton trace difference to the mass difference, remains open (<a2>details</a2>)."
+msgid "Mass readout along the <a0>charged lepton braids</a0>: rung $2$ is fixed by the calibration $\\mathrm{Cal}_q$ through the <a1>vacuum volume scale</a1> and is not derived from the braid trace, while the Koide trace on the rank-two fibre sets rung $3$ conditionally on the <a2>Koide fibre generation weight</a2>. Whether a single rule spans all three rungs, together with the orientation mapping the neutron--proton trace difference to the mass difference, remains open (<a3>details</a3>)."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:10
@@ -2371,7 +2311,7 @@ msgid "Methane bond angle $\\theta(\\mathrm{CH_4})$ ($T_d$ vector sum, deg)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:25
-msgid "Mixed wedge $W \\otimes V \\subset \\Lambda^2 K^5$ ($\\dim = 6$, <a0>even-strand generation</a0>, <a1>Fermi pair wedge</a1>, :refterm[N34]{#meqou-annexes:named-choice-n34}); pre-fibre $3\\mathrm{D}$ zero-drift Kostant--Quillen--Bismut spinor (<a2>Woronowicz $3\\mathrm{D}$ spinor</a2>); $g(\\Sigma_4) - 1 = 3$ windings (<a3>strand count from Bring</a3>)"
+msgid "Mixed wedge $W \\otimes V \\subset \\Lambda^2 K^5$ ($\\dim = 6$, <a0>even-strand generation</a0>, <a1>Fermi pair wedge</a1>, axiom S0); pre-fibre $3\\mathrm{D}$ zero-drift Kostant--Quillen--Bismut spinor (<a2>Woronowicz $3\\mathrm{D}$ spinor</a2>); $g(\\Sigma_4) - 1 = 3$ windings (<a3>strand count from Bring</a3>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:7
@@ -2600,10 +2540,6 @@ msgstr ""
 msgid "Open mechanisms. The neutron–proton mass difference, the binding of nuclei beyond pairwise terms (<a0>value and magnitude</a0>), quark and lepton mixing, and the running of couplings are not captured. Their misses are reported in <a1>the Standard Model parameter table</a1> and the <a2>accuracy dashboard</a2>."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:36
-msgid "Open structural problem"
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-key-results.md:23
 msgid "Operator completeness (proved exhaustion; one conjecture open). Gauge-invariant exhaustion yields $27$ low-energy Standard Model operators (with massive neutrinos), plus $8$ UV operators unified by one transfer matrix (<a0>completeness synopsis</a0>; <a1>operator exhaustion</a1>; <a2>unification</a2>). The algebra forbids a fourth generation and sets $\\bar{\\theta}_{\\mathrm{QCD}} = 0$ at leading order. One gauge-neutral branch stays open: :refterm[balanced-writhe knot energy]{#meqou-annexes:balanced-writhe-knot-energy} (<a3>completeness question</a3>)."
 msgstr ""
@@ -2640,6 +2576,10 @@ msgstr ""
 msgid "Part 3. Resting on a selection (a choice or fit) or not yet classified ($1$ rows)"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:7
+msgid "Particle definitions, Standard Model guides, confinement, flavour, exact mass pipeline over $\\mathbb{Q}(q)$, nuclei, molecules, organic chemistry, gravity, stochasticity, information, and measurement"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-classification.md:22
 msgid "Particle words. Each named particle word, with its selection status (proved selection, formal proof pending, or named choice), is listed in <a0>the two-photon hadron table</a0>."
 msgstr ""
@@ -2658,10 +2598,6 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:20
 msgid "Physical identifications and conventions (not counted)."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/chapter-overview.md:41
-msgid "Physical realization. <a0>Predicted Particle Spectra</a0> lists the fundamental fermions as knots and builds mesons, nucleons and atomic shells from them."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-opening.md:1
@@ -2734,16 +2670,24 @@ msgstr ""
 msgid "Quantity"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:6
+msgid "Quantum geometry, Bring's genus-$4$ surface, the mass endomorphism, $q$-hyperbolic knot volumes, continuum aether mechanics, and brane fluids; no particle names"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-classification.md:8
 msgid "Rank two of the transcription functor $\\tau$"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:73
-msgid "Reading routes. For the particle and nuclear numbers, read <a0>Braids and Knots</a0>, the <a1>mass chapters</a1> and <a2>Physical Observations</a2> first, taking the axioms through the concrete example $\\mathcal{C} = \\mathrm{Rep}(U_q(\\mathfrak{sl}_2))$, $A = \\mathcal{O}_q(\\mathrm{SU}(2))$. For the axiomatics, read the foundations in order. The calibration rules are in <a3>Mathematics and measurement</a3>."
+#: folio/meqou-foundations/introduction/chapter-overview.md:65
+msgid "Reading routes. For particle, nuclear, and coupling comparisons, begin with the <a0>accuracy dashboard</a0>, <a1>Braids and Knots</a1>, <a2>Particles</a2>, the <a3>mass chapters</a3>, and Volume 3 (<a4>Physical Observations</a4> and <a5>Pre-Registered Predictions and Falsifiers</a5>), taking the axioms through the concrete model $\\mathcal{C} = \\mathrm{Rep}(U_q(\\mathfrak{sl}_2))$, $A = \\mathcal{O}_q(\\mathrm{SU}(2))$. For the axiomatics and geometry over general rings, read Volumes 0 and 1 in order. For machine verification and exact-arithmetic reproducibility, consult <a6>Mathematics and measurement</a6> together with Annexes B and E."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:24
 msgid "Real numbers built as limits in a field of fractions"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:22
+msgid "reducing to the ordinary covariant derivative at $q = 1$. Coupled to a state $\\psi \\colon \\emptystrand \\to A$, it gives the <a0>categorical Lagrangian</a0>"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-structure-to-numbers.md:79
@@ -2752,6 +2696,10 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-key-results.md:45
 msgid "Reference atlas and exact algorithms. Tabulates braids, particles, nuclei, and molecules (<a0>Reference Atlas</a0>), reproducible exact-arithmetic algorithms (<a1>algorithms</a1>), and the $27/35$-operator Standard Model catalogue (<a2>Standard Model annex</a2>)."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:9
+msgid "Reference atlas, exact algorithms, Standard Model register, surreal extensions, formal verification architecture, notation and glossary, classical results, Stokes data, finite duality, transfer matrices, and closed-access index"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-named-choices.md:16
@@ -2788,30 +2736,6 @@ msgstr ""
 msgid "Ring-free coalgebra transport and convolution naturality. For all functionals $\\varphi, \\psi \\colon \\mathcal{A} \\to \\mathbb{I}$ and every morphism $f_0 \\colon X_0 \\to Y_0$ in $\\mathbf{C}$,"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:36
-msgid "Root"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:38
-msgid "Root 1"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:39
-msgid "Root 2"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:40
-msgid "Root 3"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:41
-msgid "Root 4"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:42
-msgid "Root 5"
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-named-choices.md:28
 msgid "Root naming $q$ versus $q^{-1}$: selects which root of $x^2 - \\delta x + 1 = 0$ ($\\delta = q + q^{-1}$) is called $q$. Exchanging $q \\leftrightarrow q^{-1}$ fixes the bar-even observable ring $\\mathbb{Z}[\\delta]$ and replaces every word by its mirror; antiparticles are the dual processes of axiom W0 and share their particle's mass at the same $q$, while their mirror picture is evaluated in $\\mathrm{Vac}(V)^{\\mathrm{op}}$ at $q^{-1}$ (<a0>antiparticle mass readout</a0>)."
 msgstr ""
@@ -2820,8 +2744,8 @@ msgstr ""
 msgid "Row"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-named-choices.md:36
-msgid "Scope and archival link"
+#: folio/meqou-foundations/introduction/chapter-overview.md:3
+msgid "Scope and ring boundary"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:48
@@ -2873,7 +2797,7 @@ msgid "Space and action"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-key-results.md:5
-msgid "Spin-$1/2$, charge, and discrete Maxwell (proved modulo finiteness axiom). Requiring a braided monoidal category's vacuum ideal to stabilize finitely (<a0>quantum observable universe</a0>; :refterm[finiteness axiom]{#meqou-annexes:named-choice-n46}) forces a rank-$2$ fibre (<a1>rank two</a1>). This generator yields spin-$1/2$, $\\mathrm{SU}_q(2)$, integer charge from braid writhe (net signed crossing count), Kirchhoff's laws, and discrete Maxwell equations."
+msgid "Spin-$1/2$, charge, and discrete Maxwell (proved modulo finiteness axiom). Requiring a braided monoidal category's vacuum ideal to stabilize finitely (<a0>quantum observable universe</a0>, axiom N0) forces a rank-$2$ fibre (<a1>rank two</a1>). This generator yields spin-$1/2$, $\\mathrm{SU}_q(2)$, integer charge from braid writhe (net signed crossing count), Kirchhoff's laws, and discrete Maxwell equations."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:43
@@ -2931,10 +2855,6 @@ msgstr ""
 msgid "Structural completeness is proved first in this volume for a generic quantum observable universe with arbitrary $(d, r_V, r_W, N_g, N_H, q > 1)$—covering classical and exceptional Lie algebras, $H_n(q)$ state-space completeness, Molien–Chevalley operator exhaustion, equivariant Hochschild collapse to one universal $q$, spectral-action heat-kernel traces with discrete reflection positivity, and single-Hamiltonian nuclear pullback (<a0>generic completeness</a0>)—and is then applied as a corollary in the Standard Model volume (<a1>specialization funnel</a1>). What follows summarizes the concrete operator-by-operator comparison on the Standard Model slice."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:20
-msgid "Structural mechanics. <a0>Braids and Knots</a0> replaces the continuum path integral with braids in the Iwahori–Hecke algebra $H_n(q)$, where a braid carries the :refterm[crossing energy]{#meqou-standard-model:crossing-energy} $\\mathfrak{E}_{\\mathrm{cross}} = w\\cosh\\lambda + d\\sinh\\lambda$ with $q = e^{\\lambda}$, built from its writhe $w$ and the degree $d$ of its HOMFLY-PT trace, so that it depends on the braid and not on the word that writes it. Particles are braids: the :refterm[neutrino]{#meqou-standard-model:neutrino-knot} is the unknot, the :refterm[electron]{#meqou-standard-model:electron-knot} is $\\sigma_0\\sigma_1\\sigma_0$ closing to the Hopf link, the heavier leptons are the torus links $T(2,4)$ and $T(2,6)$, and the :refterm[photon]{#meqou-standard-model:photon} is the four-term element $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$."
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-classification.md:5
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:3
 msgid "Structure"
@@ -2942,10 +2862,6 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-classification.md:3
 msgid "Structures."
-msgstr ""
-
-#: folio/meqou-foundations/introduction/intro-named-choices.md:40
-msgid "Substrate normalizations: fixing overall dimensional anchors, continuum heat-kernel cutoff normalizations, and non-perturbative resurgence multipliers linking topological invariants to physical units."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:11
@@ -2966,7 +2882,7 @@ msgid "The :refterm[photon]{#meqou-standard-model:photon} stands apart. It is no
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-classification.md:8
-msgid "The <a0>continuum axiom</a0> (N0, former :refterm[N46]{#meqou-annexes:named-choice-n46})"
+msgid "The <a0>continuum axiom</a0> (axiom N0)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-opening.md:5
@@ -3042,7 +2958,7 @@ msgid "The full tower: eight more terms. Allow a varying $q$ and the higher leve
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:8
-msgid "The Georgi--Glashow slot map from states to strand slots is forced by the charges once matter is the even part (<a0>slot from even shape</a0>; former named choice N38); what stays open is which half is matter (<a1>named choice</a1> N37)."
+msgid "The Georgi--Glashow slot map from states to strand slots is forced by the charges once matter is the even part (<a0>slot from even shape</a0>); what stays open is which half is matter (:refterm[N37]{#named-choice-n37})."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-particles-as-knots.md:27
@@ -3065,12 +2981,12 @@ msgstr ""
 msgid "The model's operators compared with the Standard Model"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/intro-structure-to-numbers.md:74
-msgid "The order matters. The categorical steps fix shapes (which knots, which blocks, which weights) without reference to any measurement; the measured world enters only at step five, in the three numbers described next."
+#: folio/meqou-foundations/introduction/chapter-overview.md:1
+msgid "The monograph Models and Empirics of Quantum Observable Universes is organised as four numbered volumes—from Volume 0 through Volume 3—together with a collected Annexes volume. Volumes 0 through 2 work over arbitrary commutative rings $R$ and the rational function field $\\mathbb{Q}(q)$ with zero experimental citations; comparison with measurement is confined to Volume 3 over $R = \\mathbb{R}$, where Standard Model quantities are set beside experiment from one algebraic skeleton and one :refterm[aether deformation parameter]{#aether-parameter} $q$ (<a0>Table</a0>, <a1>accuracy dashboard</a1>)."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:1
-msgid "The paper runs in four parts: the axioms, the machinery that turns braids into numbers, the comparison with the measured world, and what the same machinery says about motion, information and measurement. Its destination is one table: Standard Model quantities set beside experiment, each computed from one algebraic skeleton and one :refterm[aether deformation parameter]{#aether-parameter} $q$ (<a0>Table</a0>)."
+#: folio/meqou-foundations/introduction/intro-structure-to-numbers.md:74
+msgid "The order matters. The categorical steps fix shapes (which knots, which blocks, which weights) without reference to any measurement; the measured world enters only at step five, in the three numbers described next."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-math-highlights.md:21
@@ -3094,7 +3010,7 @@ msgid "The question is therefore not what the universe is in isolation, but what
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:9
-msgid "The rank-$3$ object $W$ is the colour fundamental (<a0>named choice</a0> N34), and the same $W$ is used as the carrier of the flavour weights, so flavour $\\mathrm{SU}(3)$ is only approximate and the two roles are not separated; the multiplet weight results hold on the derived flavour triple $u, d, s$ as approximate $\\mathrm{SU}(3)_{\\mathrm{f}}$ statements, while the count $\\dim \\mathrm{Sym}^3 W = 10$ now counts colour monomials; a flavour object carrying an exact $\\mathrm{SU}(3)_{\\mathrm{f}}$ action is not constructed (Open); the breaking spurion $t_s - t$ is not supplied by the labelled mass trace, where the $s$ and $d$ strands carry the same label $W \\boxtimes F$, so $m_s/\\hat m$ needs a generation-carrying datum or a named choice (Open); strange mass scale and second-order $\\mathcal{O}(\\varepsilon^2)$ multiplet splittings (Open)."
+msgid "The rank-$3$ object $W$ is the colour fundamental of axiom S0 (<a0>the Standard Model</a0>), and the same $W$ is used as the carrier of the flavour weights, so flavour $\\mathrm{SU}(3)$ is only approximate and the two roles are not separated; the multiplet weight results hold on the derived flavour triple $u, d, s$ as approximate $\\mathrm{SU}(3)_{\\mathrm{f}}$ statements, while the count $\\dim \\mathrm{Sym}^3 W = 10$ now counts colour monomials; a flavour object carrying an exact $\\mathrm{SU}(3)_{\\mathrm{f}}$ action is not constructed (Open); the breaking spurion $t_s - t$ is not supplied by the labelled mass trace, where the $s$ and $d$ strands carry the same label $W \\boxtimes F$, so $m_s/\\hat m$ needs a generation-carrying datum or a named choice (Open); strange mass scale and second-order $\\mathcal{O}(\\varepsilon^2)$ multiplet splittings (Open)."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-structure-to-numbers.md:1
@@ -3111,6 +3027,10 @@ msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-model-and-measurement.md:40
 msgid "The standard applied to each comparison is strict: a prediction is counted as meeting its target only when its residual is below one hundredth of the experimental uncertainty. The observations chapter reports every residual against that standard, including the misses, which at present are the majority. A derived quantity that misses is reported as a miss rather than tuned away, because only an untuned model can be corrected by what its errors teach. <a0>Table</a0> groups all twenty-six parameters of the Standard Model (including massive neutrinos) against these three calibrations, recording for each value whether it is a calibration, derived, conditional on named hypotheses, selected, or open."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:7
+msgid "The Standard Model and Matter"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-eightfold-status.md:1
@@ -3194,15 +3114,19 @@ msgid "Three measured numbers are admitted, and only three. They are the calibra
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:23
-msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</a0>, :refterm[N34]{#meqou-annexes:named-choice-n34}) giving $N_c^2 - 1 = 8$ channels; $T(2,9)$ strong-binding knot, positivity of the :refterm[Frobenius pairing]{#frobenius-pairing} <a1>confinement SDP</a1>, and <a2>two-loop QCD upward compression</a2>"
+msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</a0>, axiom S0 of <a1>the Standard Model</a1>) giving $N_c^2 - 1 = 8$ channels; $T(2,9)$ strong-binding knot, positivity of the :refterm[Frobenius pairing]{#frobenius-pairing} <a2>confinement SDP</a2>, and <a3>two-loop QCD upward compression</a3>"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro.md:51
 msgid "Time passes for all things, also for a strand that meets no other. Left alone, it can still turn once about itself, and whatever happens to it can happen before that turn or after it with the same result. This one turn is the <a0>time operator</a0> $T$, called the twist in the literature. When two strands are taken together, the turn of the pair is the turn of each of them and one full meeting of the two."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/introduction.ts:70
+#: folio/meqou-foundations/introduction/chapter-overview.md:3
+msgid "Title"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-worked-miniature.ts:11
+#: folio/meqou-foundations/introduction/introduction.ts:70
 #. Title of note block "prose:intro-worked-miniature"
 msgctxt "title"
 msgid "A worked miniature: the Solomon link from braid word to measurement"
@@ -3212,11 +3136,6 @@ msgstr ""
 #. Title of prose block "prose:accuracy-dashboard"
 msgctxt "title"
 msgid "Accuracy dashboard"
-msgstr ""
-
-#: folio/meqou-foundations/introduction/introduction.ts:16
-msgctxt "title"
-msgid "Chapter overview"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-classification.ts:9
@@ -3231,7 +3150,7 @@ msgctxt "title"
 msgid "Derivation status of the Eightfold Way and first-generation multiplet structure"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/introduction.ts:20
+#: folio/meqou-foundations/introduction/introduction.ts:77
 msgctxt "title"
 msgid "For physicists"
 msgstr ""
@@ -3248,17 +3167,18 @@ msgctxt "title"
 msgid "From two photons to nucleons and nuclei"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/introduction.ts:4
+#: folio/meqou-foundations/introduction/introduction.ts:37
+#: folio/meqou-foundations/introduction/introduction.ts:41
 msgctxt "title"
 msgid "Introduction"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/introduction.ts:12
+#: folio/meqou-foundations/introduction/introduction.ts:49
 msgctxt "title"
 msgid "Key results"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/introduction.ts:29
+#: folio/meqou-foundations/introduction/introduction.ts:103
 msgctxt "title"
 msgid "Mathematics"
 msgstr ""
@@ -3281,7 +3201,7 @@ msgctxt "title"
 msgid "Observation as a cut"
 msgstr ""
 
-#: folio/meqou-foundations/introduction/introduction.ts:14
+#: folio/meqou-foundations/introduction/introduction.ts:56
 msgctxt "title"
 msgid "Philosophical Ramblings"
 msgstr ""
@@ -3328,6 +3248,11 @@ msgctxt "title"
 msgid "The model's operators compared with the Standard Model"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/introduction.ts:63
+msgctxt "title"
+msgid "Volume and chapter overview"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-why-not-the-reals.ts:5
 #. Title of prose block "prose:intro-why-not-the-reals"
 msgctxt "title"
@@ -3339,7 +3264,7 @@ msgid "To compare them, each allowed operator gets an address. The address is it
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:41
-msgid "Torus-link triplet $\\{T(2,4), T(2,6), T(2,8)\\}$ (:refterm[N12]{#named-choice-n12}, :refterm[N15]{#meqou-annexes:named-choice-n15}, <a0>electroweak triplet</a0>) with quantum-dimension step $([2]_q/2)^2 = 1 + h^2/4$"
+msgid "Torus-link triplet $\\{T(2,4), T(2,6), T(2,8)\\}$ (:refterm[N12]{#named-choice-n12}, <a0>electroweak triplet</a0>) with quantum-dimension step $([2]_q/2)^2 = 1 + h^2/4$"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:48
@@ -3347,7 +3272,7 @@ msgid "Total"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:34
-msgid "trace ratio $\\tfrac38$ :refterm[derived]{#meqou-annexes:estimate-status-derived}; $\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on <a0>the two readings in F8</a0>; two-stage $M_Z$ running & $g_A^{(0)}$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional}"
+msgid "trace ratio $\\tfrac38$ :refterm[derived]{#meqou-annexes:estimate-status-derived}; $\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on <a0>the equal-norm strand-weight premise</a0>; two-stage $M_Z$ running & $g_A^{(0)}$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional}"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-functor-boundary-architecture.md:1
@@ -3383,11 +3308,11 @@ msgid "Under polynomial growth the rank is two, with rational unitarity and no s
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:22
-msgid "Unitarity forces rank-$2$ fundamental fibre $\\tau(V)$ (<a0>rank-two fibre theorem</a0>), fixing $\\dim\\mathfrak{su}(2) = 3$; weak torus-link carriers $\\{T(2,4), T(2,6)\\}$ (:refterm[N15]{#meqou-annexes:named-choice-n15}, <a1>electroweak triplet</a1>, <a2>Weinberg RG locks</a2>)"
+msgid "Unitarity forces rank-$2$ fundamental fibre $\\tau(V)$ (<a0>rank-two fibre theorem</a0>), fixing $\\dim\\mathfrak{su}(2) = 3$; weak torus-link carriers $\\{T(2,4), T(2,6)\\}$ (:refterm[N12]{#named-choice-n12}, <a1>electroweak triplet</a1>, <a2>Weinberg RG locks</a2>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:47
-msgid "Unknot carrier $\\unknot$ (:refterm[N8]{#meqou-annexes:named-choice-n8}) gives $m_{\\nu_1} = m_\\nu^{(0)} = 0$; zero-strand $\\nu_R = \\Lambda^0 K^5$ ($B - L = -1$) locks Majorana $M_R$ to the Weinberg $B - L$ threshold $M_R^{(k=14)}(q_0) = 6.936 \\times 10^{10}\\;\\mathrm{GeV}$ ($m_{D,3} = \\sqrt{q_0}\\,m_\\tau(q_0)$, $m_{\\nu_2}/m_{\\nu_3} = 4 h_0^2$, closed-form $1$-loop dim-$5$ Weinberg suppression $\\kappa_3(M_Z)/\\kappa_3(M_R) = 0.733\\text{--}0.757$ \\cite{antusch-drees-kersten-lindner-ratz2001}), while the residual $\\mathbb{Z}_2$ of $A_4 \\subset S_5 = \\mathrm{Aut}(\\Sigma_4)$ fixes one trimaximal PMNS column ($\\mathrm{TM}_2$), leaving one angle and one phase free \\cite{lam2008-horizontal-symmetry} (<a0>Weinberg-locked Bring-$A_4$ seesaw & PMNS</a0>, <a1>Bring-$A_4$ seesaw identification</a1>, <a2>dim-$5$ Weinberg RG</a2>)"
+msgid "Unknot carrier $\\unknot$ (<a0>neutrino knot</a0>) gives $m_{\\nu_1} = m_\\nu^{(0)} = 0$; zero-strand $\\nu_R = \\Lambda^0 K^5$ ($B - L = -1$) locks Majorana $M_R$ to the Weinberg $B - L$ threshold $M_R^{(k=14)}(q_0) = 6.936 \\times 10^{10}\\;\\mathrm{GeV}$ ($m_{D,3} = \\sqrt{q_0}\\,m_\\tau(q_0)$, $m_{\\nu_2}/m_{\\nu_3} = 4 h_0^2$, closed-form $1$-loop dim-$5$ Weinberg suppression $\\kappa_3(M_Z)/\\kappa_3(M_R) = 0.733\\text{--}0.757$ \\cite{antusch-drees-kersten-lindner-ratz2001}), while the residual $\\mathbb{Z}_2$ of $A_4 \\subset S_5 = \\mathrm{Aut}(\\Sigma_4)$ fixes one trimaximal PMNS column ($\\mathrm{TM}_2$), leaving one angle and one phase free \\cite{lam2008-horizontal-symmetry} (<a1>Weinberg-locked Bring-$A_4$ seesaw & PMNS</a1>, <a2>Bring-$A_4$ seesaw identification</a2>, <a3>dim-$5$ Weinberg RG</a3>)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md:14
@@ -3407,31 +3332,67 @@ msgid "Uses real inner products and spectral gaps"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:33
-msgid "Vectorlike colour equality :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (:refterm[N34]{#meqou-annexes:named-choice-n34}); KMS $\\Gamma_{\\mathfrak{p}} = 0$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on <a0>baryon-number superselection</a0>"
+msgid "Vectorlike colour equality :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (axiom S0); KMS $\\Gamma_{\\mathfrak{p}} = 0$ :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on <a0>baryon-number superselection</a0>"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:32
-msgid "Vectorlike colour equality :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (:refterm[N34]{#meqou-annexes:named-choice-n34}); upward $\\alpha_s$ :refterm[selected]{#meqou-annexes:estimate-status-selected} (row 11)"
+msgid "Vectorlike colour equality :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (axiom S0); upward $\\alpha_s$ :refterm[selected]{#meqou-annexes:estimate-status-selected} (row 11)"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-26-parameters.md:33
 msgid "Vectorlike QCD parity ($g_{3,R}^d = g_{3,L}$); $\\Gamma_{\\mathfrak{p}} = 0$ (vs $\\tau_{\\mathfrak{p}} > 10^{34}\\;\\mathrm{yr}$)"
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:3
+msgid "Volume"
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:5
+msgid "Volume 0"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-key-results.md:3
 msgid "Volume 0 — Foundations."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:11
+msgid "Volume 0 — Foundations. <a0>Introduction</a0> sets out the three-calibration discipline, key results with derivation status, motivation, this overview, a worked miniature on the Solomon link, and separate entry paths for physicists and mathematicians. <a1>Author's Note</a1> records the status of the monograph, the machine-verification and computation stack, contribution rules, and open-access reference accounting."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:6
+msgid "Volume 1"
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-key-results.md:11
 msgid "Volume 1 — Geometry and Mass."
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:30
+msgid "Volume 1 — Geometry and Mass. <a0>$q$-Geometry</a0> constructs the discrete geometric toolbox over $R$: quantum integers and $q^k$ scales, $q$-tetrahedra and hinge folding, edge $q$-Weyl algebras, $q$-geodesics, simplicial non-abelian Stokes on shaped tetrahedra, the Podleś sphere, and the hyperelliptic quintic leading to Bring's curve. <a1>Bring's Surface</a1> examines the genus-four curve itself—Euler characteristic $-6$, eight independent homology loops, automorphism group $S_5$—developing colour-tube field coordinates, cohomological defects, and the genus-four ceiling on embedded knots."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:7
+msgid "Volume 2"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-key-results.md:19
 msgid "Volume 2 — The Standard Model and Matter."
 msgstr ""
 
+#: folio/meqou-foundations/introduction/chapter-overview.md:35
+msgid "Volume 2 — The Standard Model and Matter. <a0>Particles</a0> opens Volume 2 by defining each particle of the Standard Model as a braid class: the :refterm[neutrino]{#meqou-standard-model:neutrino-knot} is the unknot, the :refterm[electron]{#meqou-standard-model:electron-knot} is $\\sigma_0\\sigma_1\\sigma_0$ closing to the Hopf link, the heavier leptons are the torus links $T(2,4)$ and $T(2,6)$, the :refterm[photon]{#meqou-standard-model:photon} is the four-term Hecke element $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$, and quarks, gluons, hadrons, and antiparticles are defined in the same algebra. Five self-contained conceptual guides—<a1>Forces and Charges</a1>, <a2>QED</a2>, <a3>QCD</a3>, <a4>The Weak Force</a4>, and <a5>One Generation</a5>—introduce gauge groups, electric charge, colour confinement, weak handedness, symmetry breaking, and the sixteen-state generation grid keyed directly to these braid constructions."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:8
+msgid "Volume 3"
+msgstr ""
+
 #: folio/meqou-foundations/introduction/intro-key-results.md:29
 msgid "Volume 3 — Empirics."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:44
+msgid "Volume 3 — Empirics. Volume 3 sets $R = \\mathbb{R}$ and collects every experimental comparison; nothing in Volumes 0–2 depends on it. <a0>Predicted Particle Spectra</a0> evaluates the algebraic pipeline over $\\mathbb{R}$ for fundamental fermions, mesons, nucleons, atomic shells, and couplings. <a1>Physical Observations</a1> places those numbers beside published experimental measurements under three calibration inputs: the electron mass fixes the unit of mass, the proton-to-electron mass ratio fixes $q_0 \\approx 1.10998$ (<a2>which pin the numbers use</a2>), and the charged-pion mass fixes the meson scale. Every remaining quantity is computed from those inputs and reported beside its experimental uncertainty."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/accuracy-dashboard.md:33
@@ -3478,16 +3439,16 @@ msgstr ""
 msgid "Whether the Physics Standard Model is itself complete with respect to the symmetry-admissible operator algebra $\\mathcal{O}_{\\mathrm{QOU}}$ exhausted from $(H_n(R, q), \\mathrm{tr}_M, \\Sigma_4, \\Lambda_{\\mathrm{FCC}})$ separates into a proved $35$-operator active catalog and a single low-energy formal question (<a0>Standard Model completeness synopsis and Rows 28--36 catalog</a0>; <a1>operator-exhaustion comparison theorem</a1>; <a2>multi-index, transfer-matrix, and quantum-pressure unification</a2>; <a3>Physics Standard Model completeness formal question</a3>). On the flat-modulus, single-doublet ($1H$: the one electroweak Higgs doublet, with mass word $T(2,8)$ under :refterm[N12]{#named-choice-n12}; the ultraviolet $(2,1)$-hook state $H_2$ is not a carrier and lies outside the slice), mass-dimension $d \\le 4$ slice, $\\mathcal{O}_{\\mathrm{QOU}}^{(\\mathrm{flat},1H,d\\le 4)}$ coincides element-for-element with Rows 1--27 above ($\\mathcal{O}_{\\mathrm{QOU}}^{(\\mathrm{flat},1H,d\\le 4)} \\triangle \\mathcal{O}_{\\mathrm{SM}}^{(27)} = \\emptyset$), proving the $25$-term massless-neutrino Physics Standard Model incomplete at $d \\le 4$ by the two $\\Lambda^0 K^5$ operators in rows 10 and 27 while eliminating fourth-generation ($N_g \\ge 4$) and non-zero tree-level $\\bar\\theta_{\\mathrm{QCD}}$ freedoms (<a4>flat $d \\le 4$ operator exhaustion</a4>; <a5>full-tower incompleteness</a5>); across the full active tower, $\\mathcal{O}_{\\mathrm{QOU}}^{\\mathrm{active}} \\setminus \\mathcal{O}_{\\mathrm{SM}}^{(27)}$ contains eight explicit beyond-Standard-Model operator terms (Rows 28--35, tabulated immediately below), while Row 36 partitions the flat low-energy projection below $M_{H_2}(q_0)$ exclusively between <a6>infrared completeness</a6> ($\\mathcal{O}_{\\mathrm{QOU}}^{\\mathrm{IR,flat}} \\setminus \\mathcal{O}_{\\mathrm{SM}}^{(27)} = \\emptyset$) and <a7>infrared incompleteness</a7> via $G_{\\mathrm{SM}}$-neutral topological knot states in $\\ker\\rho_{G_{\\mathrm{SM}}}$."
 msgstr ""
 
-#: folio/meqou-foundations/introduction/chapter-overview.md:10
-msgid "which is the ordinary covariant derivative at $q = 1$. Coupled to a state $\\psi \\colon \\emptystrand \\to A$ it gives the <a0>categorical Lagrangian</a0>"
-msgstr ""
-
 #: folio/meqou-foundations/introduction/intro-particles-as-knots.md:96
 msgid "which says that a crossing has exactly two eigenvalues, $q$ and $-q^{-1}$. At $q = 1$ the equation reads $\\sigma_i^2 = 1$ and the algebra is the group algebra $\\mathbb{C}[S_n]$ of the symmetric group, which a first course in representation theory splits into matrix blocks, one for each irreducible representation. For $n = 3$ the splitting is $\\mathbb{C}[S_3] \\cong \\mathbb{C} \\oplus \\mathbb{C} \\oplus M_2(\\mathbb{C})$, of total dimension six; the deformation keeps this shape."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md:9
 msgid "whose three factors come from the $(3,2)$ split of $K^5$ on Bring's surface, the symmetries of the tetrahedral cell, and the bar involution $q \\leftrightarrow q^{-1}$. Every operator lands in one of eight families: gauge curvature, kinetic terms, gauge currents, scalar terms, Yukawa couplings, contact terms, derivative terms, and a gauge-silent sector (<a0>the unification theorem</a0>)."
+msgstr ""
+
+#: folio/meqou-foundations/introduction/chapter-overview.md:26
+msgid "whose trace is the <a0>categorical action</a0>. The <a1>canonical action</a1> adds one curvature term from $\\int_A$ that no power of $\\mathcal{D}_\\nabla$ supplies (<a2>powers of the Dirac operator</a2>); reading that term as gravity is <a3>named choice N28</a3>. Varying in $\\psi$ yields transport $\\mathcal{D}_\\nabla\\psi = 0$; varying in $\\nabla$ yields the discrete Ampère law in the abelian finite case (<a4>variational equations</a4>), a $q$-corrected <a5>Yang–Mills equation</a5>, and—given N28—the <a6>Einstein equation</a6> from frame variation."
 msgstr ""
 
 #: folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md:18
