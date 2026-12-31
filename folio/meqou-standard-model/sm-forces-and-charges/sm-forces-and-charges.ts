@@ -62,6 +62,8 @@ export default chapter({
         "sm-fc-beyond-sm-intro",
         "coupled-qou-beyond-sm-predictive-system",
         "coupled-qou-beyond-sm-predictive-system-proof",
+        "nonabelian-koszul-and-generic-strand-pullback",
+        "nonabelian-koszul-and-generic-strand-pullback-proof",
       ],
     }),
   ],

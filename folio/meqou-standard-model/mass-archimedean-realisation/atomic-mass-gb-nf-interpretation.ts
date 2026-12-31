@@ -22,5 +22,5 @@ export default remark({
     "rem:wedderburn-functional-atomic-reading",
     "conj:knot-mass-formula-unified",
   ],
-  cites: ["kassel1995", "jones1987", "codata2022"],
+  cites: ["kassel1995", "jones1987", "wenzl1988", "codata2022"],
 });
