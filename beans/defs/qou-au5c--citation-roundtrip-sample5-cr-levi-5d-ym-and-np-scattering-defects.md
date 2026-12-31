@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T03:05:00Z
-updated_at: 2026-12-31T23:03:44Z
+updated_at: 2026-12-31T23:41:47Z
 parent: qou-5vkl
 ---
 
@@ -74,3 +74,6 @@ Item 4 prose (`rho-k-graded-expansion-accuracy.md:15`, "muon-anchored nucleon an
 
 ## Finding 2026-12-31T23:03:44Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 PROSE vs WITNESS mismatch, not fixed: `rho-k-graded-expansion-accuracy.md:15` says "0.19% mean error and 0.30% maximum error across the published Z = 1..10 table"; the declared witness `computations/rho-k-graded-atomic-mass.witness.json` has `mean_abs_err_pct = 0.4939`, `max_abs_err_pct = 0.6201` over 10 rows (`q0Anchor: muon`). Reported to the swarm manager for the compute lane. Items 1 and 2 are parked by owner card ("B Settle dimension first"); item 3 waits on the dashboard-source card.
+
+## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Owner card 2026-12-31 ~23:30Z (relayed by the swarm manager). Draft PR #22314 (@ `bfc4fff0c35b`): the block's error figures now come from the witness through the value template (0.49 % mean, 0.62 % max, Z = 1..10; '60 decimal places'). Draft PR #22318 (@ `7a62f5470145`): item 3, the dashboard cites `ericson-weise1988`, `dumbrajs1983` for the np scattering lengths. Items 1 and 2 stay parked (dimension research first).

@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:33:00Z
-updated_at: 2026-12-31T23:20:35Z
+updated_at: 2026-12-31T23:41:47Z
 parent: qou-5vkl
 ---
 
@@ -87,3 +87,6 @@ Item 1: PR #22293 merged as `8f384ca3a6`. Open: item 3 (owner consent to retire 
 
 ## Update 2026-12-31T23:20:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 PR #22279 merged as `3248469d41`: items 4, 5.1 and 5.5 are on main. Open: item 3 (retirement of `garoufalidis2013.json`; question with exact steps is with the swarm manager for an owner card) and the unsupported "0.18 % mean, Z = 1..20" figure (origin: `docs/audits/2026-05-04-per-derivation-weights-result.md:9`, 0.18 % on A ≤ 9 for a different assembly; correction options with the swarm manager).
+
+## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Owner card 2026-12-31 ~23:30Z (relayed). Draft PR #22318 (@ `7a62f5470145`): item 3, `garoufalidis2013.json` and its attestation retired to the Recycle Bin (`cat/cat-harness/fsh-guts` @ `fdfc72e173`), library fields carried into `garoufalidis-kashaev2017.json`. Draft PR #22314: the unsupported '0.18 %, Z = 1..20' in the interpretation block becomes the witnessed 0.49 % over Z = 1..10. With both merged every item of this bean is addressed.

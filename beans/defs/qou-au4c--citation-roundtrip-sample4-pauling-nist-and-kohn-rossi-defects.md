@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T02:45:00Z
-updated_at: 2026-12-31T17:50:06Z
+updated_at: 2026-12-31T23:41:47Z
 parent: qou-5vkl
 ---
 
@@ -56,3 +56,6 @@ Draft PR #22240 (@ `48cadaaf9c76`) covers item 2 (Kohn–Rossi range empty at n 
 
 ## Update 2026-12-31T17:50:06Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 PR #22240 merged as `0e086a0953`: item 2 (Kohn–Rossi, n = 1) is on main. Item 3 was fixed earlier. Still open: item 1 only (bond energies cited to Pauling 1931 on the accuracy dashboard and the organic comparison block); waiting on a card for the source and a change to `scripts/generate-accuracy-scorecard.py`.
+
+## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Item 1 (bond-energy source) was not offered on the 23:30Z card; still open, unchanged.

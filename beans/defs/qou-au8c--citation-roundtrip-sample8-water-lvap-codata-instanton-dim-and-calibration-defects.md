@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:55:00Z
-updated_at: 2026-12-31T23:20:35Z
+updated_at: 2026-12-31T23:41:47Z
 parent: qou-5vkl
 ---
 
@@ -67,3 +67,6 @@ Draft PR #22279 (@ `6d73cb15acc7`) covers item 4.2 (`nielsen1981`, `hughes1980`,
 
 ## Update 2026-12-31T23:20:35Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 PR #22279 merged as `3248469d41`: item 4.2 is on main. Open: item 1 (dashboard source card) and item 2 (parked by owner card "B Settle dimension first").
+
+## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Item 1 (water latent-heat source) was not offered on the 23:30Z card; still open. Item 2 parked (dimension research).

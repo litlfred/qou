@@ -2,14 +2,14 @@
 # qou-pnhy
 $schema: bean/1.0.0
 title: 'Amend bw-mass-decomposition-dictionary: exponents are not numerology'
-status: todo
+status: in-progress
 pr: 8359
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:58Z
-updated_at: 2026-12-22T10:51:10Z
+updated_at: 2026-12-31T23:41:47Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,6 @@ _2026-12-22T10:42:14Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open content change, released.** `observations/bw-mass-decomposition-dictionary.md` is on main and still declines term-mapping; amending it to permit exponent-fingerprinting is a content change, which needs the owner's card. Listed on this lane's research card.
 Checked against qou `main` at `9f00384e0b`.
+
+## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+Claimed. Owner card 2026-12-31 ~23:30Z (relayed), option "Scaling exponents": powers of A may be compared with the model, fitted coefficients still may not, no reason given in the text. Draft PR #22316 (@ `e87faa9e05e9`). Close on merge.
