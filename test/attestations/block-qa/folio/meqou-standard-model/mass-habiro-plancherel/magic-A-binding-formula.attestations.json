@@ -1048,6 +1048,23 @@
         "severity": "minor",
         "evidence": "'This is DRAMATICALLY tighter than the alpha-shift formula … which misses ${}^4_2He$ by -79%%' compares a formula carrying a free prefactor against one that does not. The block itself concedes two paragraphs later (via the context remark) that 'the categorical derivation of the integer 2 … is not closed' and that rho_F 'is consumed as an input hypothesis', so the +5.9%% is a one-parameter fit's residual, not a parameter-free prediction — yet the .ts carries a 'no-fitting' tag. The comparison may well be right; 'dramatically' is doing work the epistemics do not support.",
         "notes": "proposed: 'The magic-A form misses by +5.9%% with rho_F = 2 taken as an input; the alpha-shift form misses by -79%% with no free prefactor.' State the parameter count on both sides.|note for the §3b-cond axis, not a trap: the conditional banner names conj:magic-numbers-bring and prop:gravity-spectral-prefactor, but uses[] lists neither (only prop:binding-alpha-shift-extension, prop:diagrammatic-double-magic-lr-fusion, rem:strutinsky-from-graded-trace). §3b-cond requirement 4 is that the conjecture appear explicitly in uses[]."
+      },
+      {
+        "field_hash": {
+          "md": "5b2f89a39813",
+          "ts": "8d4db0ddf824",
+          "lean": "78b6baf8125e",
+          "lean_statement": "1cfb30183d69"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: magic-A-binding-formula.md:26-28 still asserts 'This is dramatically tighter than the alpha-shift formula ... which misses ^4_2He by -79%' when comparing an unclosed rho_F = 2 input hypothesis against a zero-prefactor formula."
       }
     ],
     "trap-nonspeakable": [

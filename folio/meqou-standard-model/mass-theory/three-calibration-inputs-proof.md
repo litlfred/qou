@@ -24,7 +24,7 @@ constrained by:
 
 3. **Naturality.** The electron is the simplest charged lepton; the
    relation between $m_{\mathfrak{p}}/m_e$ and $q_0$ has $\mathrm{Vol}(4_1)$, the
-   smallest volume of a hyperbolic link complement in $S^3$ \cite{kegel2024}, as its volume; the free-neutron decay is the
+   smallest volume of a hyperbolic link complement in $S^3$ \cite{cao-meyerhoff2001,kegel2024}, as its volume; the free-neutron decay is the
    simplest hadronic decay (one crossing change, no nuclear
    environment).
 

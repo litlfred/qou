@@ -1,0 +1,226 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:44:42.246263+00:00",
+  "commitSha": "e531d374e75c342a01de734c699c4f0cc023faa0",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "count=10"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_below_1e110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxRelDiff=3.21744845184e-115"
+    },
+    {
+      "name": "flint_certified_radius_below_1e112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxFlintRad=8.41551211148e-118"
+    },
+    {
+      "name": "f47_strict_vmd_coupling_trichotomy_qKoszul_lt_Sakurai_lt_qDef",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "gSq_qKoszul < gSq_Sakurai < gSq_qDef at q_0"
+    },
+    {
+      "name": "f36_woronowicz_haar_normalization_and_screening_gap_pos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "w1 + w2 = 1 and 0 < w2 < w1"
+    },
+    {
+      "name": "f26_hierarchy_exponential_amplification_exceeds_10x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exp(251/99) > 10, e^3 > 10, q_0^27 > 10"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 128,
+  "computation": "open-ftable-wave2-remaining-seams",
+  "scriptFile": "open_ftable_wave2_remaining_seams_probe.py",
+  "scriptHash": "1a803ed08b35",
+  "scriptCommitSha": "e531d374e75c342a01de734c699c4f0cc023faa0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/open_ftable_wave2_remaining_seams_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/open_ftable_wave2_remaining_seams_probe.py"
+  },
+  "description": "Exact SymPy algebraic identities and dual-engine 120/115/85-dps FLINT+mpmath witnesses for Open F-Table Sweep Wave 2 (F43, F46, F47, F31, F36, F26).",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "workDpsFlint": 120,
+    "workDpsMpmath": 115,
+    "outputDps": 85
+  },
+  "data": {
+    "symbolicIdentities": {
+      "identities": {
+        "f43_axial_lift_exact": "0",
+        "f43_dipole_radius_transfer": "0",
+        "f46_quintic_factorisation": "0",
+        "f47_q2_sub_2_eq_Qgap": "0",
+        "f47_3q2_sub_2q3_eq_neg_Qgap_poly": "0",
+        "f47_3_sub_q3_eq_neg_Qgap_poly": "0",
+        "f47_ir_cut_scaling_invariance": "0",
+        "f31_unit_weight_linear_shift": "0",
+        "f36_haar_average_deviation": "0",
+        "f26_one_percent_inverse_coupling_jump": "0"
+      },
+      "count": 10,
+      "allZero": true
+    },
+    "dualEngine": {
+      "q0Anchor": "proton",
+      "workDpsFlint": 120,
+      "workDpsMpmath": 115,
+      "outputDps": 85,
+      "quantities": {
+        "q0": {
+          "flintMid": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flintRad": "9.45457012265e-122",
+          "mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "relDiff": "1.82918256388e-115"
+        },
+        "f43_axial_lift_benchmark": {
+          "flintMid": "0.08000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "9.92351682147e-122",
+          "mpmath": "0.08",
+          "relDiff": "5.94830118121e-116"
+        },
+        "f43_dipole_radius_shift": {
+          "flintMid": "3.200692041522491349480968858131487889273356401384083044982698961937716262975778546713",
+          "flintRad": "1.34337545648e-119",
+          "mpmath": "3.200692041522491349480968858131487889273356401384083044982698961937716262975778546713",
+          "relDiff": "0.0"
+        },
+        "f46_quintic_ratio_243_32": {
+          "flintMid": "7.593750000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "7.59375",
+          "relDiff": "0.0"
+        },
+        "f47_gSq_qKoszul": {
+          "flintMid": "24.90681448504064119568689674840333475479055876354265211527116937785643526996782079004",
+          "flintRad": "2.50167810479e-119",
+          "mpmath": "24.90681448504064119568689674840333475479055876354265211527116937785643526996782079004",
+          "relDiff": "1.46732383137e-115"
+        },
+        "f47_gSq_Sakurai": {
+          "flintMid": "25.13274122871834590770114706623602307357735519500084656779955673846253125028967198902",
+          "flintRad": "1.54903677171e-120",
+          "mpmath": "25.13274122871834590770114706623602307357735519500084656779955673846253125028967198902",
+          "relDiff": "6.46281581902e-116"
+        },
+        "f47_gSq_qDef": {
+          "flintMid": "25.26967529429531637961787482194958651531711909512530733485316593764418263022877642202",
+          "flintRad": "8.02459466383e-120",
+          "mpmath": "25.26967529429531637961787482194958651531711909512530733485316593764418263022877642202",
+          "relDiff": "1.60694860239e-115"
+        },
+        "f47_ratio_qKoszul_over_Sakurai": {
+          "flintMid": "0.9910106604917594205547768410026418835979147659558034998192600505340858551038945069552",
+          "flintRad": "1.15329717592e-120",
+          "mpmath": "0.9910106604917594205547768410026418835979147659558034998192600505340858551038945069552",
+          "relDiff": "3.84144480755e-116"
+        },
+        "f47_ratio_qDef_over_Sakurai": {
+          "flintMid": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+          "flintRad": "5.74893915918e-121",
+          "mpmath": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+          "relDiff": "2.52418896198e-115"
+        },
+        "f31_unit_weight_slope_norm": {
+          "flintMid": "204.8026597598724437934587195466468442430303779483754375257955254611208345036968148159",
+          "flintRad": "8.41551211148e-118",
+          "mpmath": "204.8026597598724437934587195466468442430303779483754375257955254611208345036968148159",
+          "relDiff": "0.0"
+        },
+        "f36_haar_w1": {
+          "flintMid": "0.5519818550262050728383264292681950677830993020808955179235442833280691271334681456293",
+          "flintRad": "2.17425539825e-121",
+          "mpmath": "0.5519818550262050728383264292681950677830993020808955179235442833280691271334681456293",
+          "relDiff": "2.29893592897e-116"
+        },
+        "f36_haar_w2": {
+          "flintMid": "0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543707",
+          "flintRad": "1.94447961163e-121",
+          "mpmath": "0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543707",
+          "relDiff": "1.41620482663e-116"
+        },
+        "f36_haar_screening_gap": {
+          "flintMid": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+          "flintRad": "4.11873500988e-121",
+          "mpmath": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+          "relDiff": "1.37316404231e-115"
+        },
+        "f26_exp_1pct_at_S251": {
+          "flintMid": "12.62089199091651230093630752108830396587899517794896171667482039162540091500178647012",
+          "flintRad": "6.44264415263e-120",
+          "mpmath": "12.62089199091651230093630752108830396587899517794896171667482039162540091500178647012",
+          "relDiff": "3.21744845184e-115"
+        },
+        "f26_e_cubed": {
+          "flintMid": "20.08553692318766774092852965458171789698790783855415014437893422969884587809197373120",
+          "flintRad": "9.88529795169e-120",
+          "mpmath": "20.0855369231876677409285296545817178969879078385541501443789342296988458780919737312",
+          "relDiff": "4.04341388058e-116"
+        },
+        "f26_q0_pow27": {
+          "flintMid": "16.72993196973968069934525577240592177587105603293516522931725873783001263940109126101",
+          "flintRad": "4.03122208163e-119",
+          "mpmath": "16.72993196973968069934525577240592177587105603293516522931725873783001263940109126101",
+          "relDiff": "2.91265280484e-115"
+        }
+      },
+      "maxRelDiffFlintVsMpmath": "3.21744845184e-115",
+      "maxFlintRad": "8.41551211148e-118",
+      "checks": {
+        "dualEngineAgreeBelow1e110": true,
+        "flintRadiusBelow1e112": true,
+        "f47StrictVmdTrichotomyVerified": true,
+        "f36HaarNormalizationAndOrderingVerified": true,
+        "f26ExponentialAmplificationAbove10x": true
+      }
+    }
+  }
+}

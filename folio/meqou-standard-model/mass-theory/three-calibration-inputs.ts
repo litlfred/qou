@@ -9,7 +9,7 @@ export default conjecture({
     ref: "qou:QOU.BraidKnot.ThreeCalibrationFactorisation",
     validation: "not_checked",
   },
-  cites: ["codata2022"],
+  cites: ["codata2022", "pdg2024", "cao-meyerhoff2001", "kegel2024"],
   tags: [
     "calibration",
     "three-parameters",
