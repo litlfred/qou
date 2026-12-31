@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-06-28T21:14:46Z
-updated_at: 2026-12-31T15:42:02Z
+updated_at: 2026-12-31T16:22:34Z
 parent: qou-2002
 ---
 
@@ -37,3 +37,12 @@ Still gated, not worked. One premise of the gate has moved: the divergence was a
 ## 2026-12-31T15:42:02Z — OWNER CARD (relayed by swarm manager #2)
 
 Verbatim: *"A Measure only (Recommended)"* ("One exact probe of T2/T3 convergence; nothing wired; the gate stays."). Applied: one exact-arithmetic probe of level-2/level-3 convergence under the symmetric q-dilogarithm; diagnostic only, nothing wired to the dashboard; the "do not wire Φ_q T2/T3" gate stays. Claimed by the mass-tower lane (session https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X).
+
+## RESULT — measure-only probe (draft PR #22230, docs/audits/2026-12-31-km42-t2t3-li2q-convergence.md; preregistration 16e984b0f3)
+
+Proton q₀, z_D, Hecke units, 80-digit kernels, three read-only |V̂| sources (V_G grouped, V_I interleaved, V_P per-gen volumes); nuclei p, n, ²H, ³H, ³He, ⁴He; Φ_q and −Li₂^q(−x) side by side.
+- **The blow-up is gone.** Under −Li₂^q, T2 and T3 are O(1–14) where Φ_q gave 1e4–1e9. The ³He−³H mirror amplification is 0.75–0.81 (it cannot exceed 1, since −Li₂^q(−x) has slope ≤ 1 for x ≥ 0), against 5e4–2e9 under Φ_q. C2 (amplification ≤ 10) PASSES.
+- **A scaling mismatch remains.** (|T2|+|T3|)/T1 is ~3 at A = 1, 30–43 at A = 2, 164–436 at A = 3, and 1332–1951 at ⁴He. T1 shrinks with each added nucleon while the number of tower terms grows. C1 (ratio ≤ 1e3) FAILS at ⁴He. So it is "still divergent" in the preregistered sense, but as a scaling mismatch, not a pathology. The tower is also still larger for ³He than ³H (wrong ordering, as found 2026-06-18).
+- **C3:** some V_G/V_P arguments exceed q₀ (up to 1.645), where the Li₂^q series diverges; values there exist only through the proved log-product identity.
+- **Side finding, not fixed:** `_li_2_q_util.compute_t2_t3_from_vols` (lines 686–717, used by derive_m_p_hecke_full_tower_50dps.py:272) computes Li₂^q(+|V̂|), not the −Li₂^q(−|V̂|) that knot-mass-formula-unified.md:9-11 states; Li₂^q(+x) has a pole at x = q. An owner decision on which is intended.
+Nothing wired; the adhb gate stays. Scope (a): this measures one construction, it excludes nothing.
