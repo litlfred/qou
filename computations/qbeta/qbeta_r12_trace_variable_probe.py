@@ -158,7 +158,13 @@ def main() -> int:
         unit="bool (0 = no rational root ⇒ irreducible cubic over Q)",
         source="rational root test on C(y).")
     w.set_audit_only("docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md")
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact algebraic rational-root and trace-variable test on C(y) "
+            "at the zeta_4 cyclotomic fibre; never evaluates physical q0"
+        ),
+    })
     print(f"\nWitness: {out}")
     return 0
 

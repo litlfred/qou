@@ -146,7 +146,13 @@ def main() -> int:
         source="exact ℤ[q] division; cyclotomic content is Φ₁·Φ₂ only.")
     w.set_audit_only(
         "docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md")
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact algebraic analysis of the zeta_4 cyclotomic fibre over Q(i); "
+            "never evaluates physical q0"
+        ),
+    })
     print(f"\nWitness: {out}")
     return 0
 

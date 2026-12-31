@@ -198,7 +198,7 @@ def main() -> int:
     qp, qm = q_at(50), q_muon_at(50)
     op, om = odd_fn(qp), odd_fn(qm)
     dln = (mp.log(abs(om)) - mp.log(abs(op))) / (qm - qp)
-    anchor_smooth = abs(float(dln)) < 1e3
+    anchor_smooth = abs(dln) < 1000
     print("\n[3] bar-odd SHAPE at the substrate anchors (5₂):")
     print(f"    odd(proton) = {mp.nstr(op, 10)}   odd(muon) = {mp.nstr(om, 10)}")
     print(f"    d ln|odd|/dq ≈ {mp.nstr(dln, 6)}  (O(10⁰) ⇒ anchor-smooth: odd")
@@ -235,7 +235,7 @@ def main() -> int:
     j_odd_fn = sp.lambdify(_q, J_odd["5_2"], "mpmath")
     jop, jom = j_odd_fn(qp), j_odd_fn(qm)
     j_dln = (mp.log(abs(jom)) - mp.log(abs(jop))) / (qm - qp)
-    j_smooth = abs(float(j_dln)) < 1e3
+    j_smooth = abs(j_dln) < 1000
     print(f"    anchor SHAPE: proton={mp.nstr(jop,8)} muon={mp.nstr(jom,8)} "
           f"d ln|odd|/dq={mp.nstr(j_dln,6)} (anchor-smooth: {j_smooth})")
 
@@ -332,7 +332,13 @@ def main() -> int:
                      source="framing-invariant 𝔙_q = 0-framing J_K: bar-odd(J_4_1)=0 (amphichiral "
                             "control), bar-odd(J_5_2)!=0 chiral (CS channel), anchor-smooth — the "
                             "knot-invariant assembly the framing normalization required")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": (
+            "compares 5_2 categorical Markov bar-odd datum and Jones CS channel "
+            "across both canonical proton q_at(50) and muon q_muon_at(50) pins"
+        ),
+    })
     print("\n  RESULT: 𝔙_q(5₂) categorical bar-odd datum built by block + gated (4₁ "
           "control); fibre-level, G3 wall stays open.")
     return 0 if verdict else 1

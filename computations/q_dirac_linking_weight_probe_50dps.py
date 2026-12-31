@@ -45,8 +45,21 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
-from math import factorial, prod
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
+
+
+def _prod(vals) -> int:
+    out = 1
+    for v in vals:
+        out *= v
+    return out
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -86,7 +99,7 @@ def classical_dim(partition):
     'classical d_λ' column used to be a hand-written conditional on the
     partition shape; it is this now.
     """
-    return factorial(sum(partition)) // prod(hooks(partition))
+    return _factorial(sum(partition)) // _prod(hooks(partition))
 
 
 def conjugate(partition):
@@ -363,7 +376,7 @@ def main():
     w.add_assertion(
         name="sum_of_squared_dimensions_equals_order_of_S4",
         computed=sum_d_squared,
-        expected=factorial(4),
+        expected=_factorial(4),
         tolerance=0,
         source=(
             "Route A: Σ_λ d_λ² over the five partitions in `parts_4`, "
@@ -429,7 +442,13 @@ def main():
         ),
     )
 
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "scans H_4 q-Dirac linking weights over generic sample grid "
+            "[1.05, 1.08, 1.11, 1.14, 1.17]; never evaluates physical q0"
+        ),
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 
