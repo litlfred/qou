@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-mtwr
 created_at: 2026-11-30T13:35:00Z
-updated_at: 2026-12-31T17:30:00Z
+updated_at: 2026-12-31T19:40:00Z
 targets:
     - 'rem:colour-tower-ladder'
 ---
@@ -34,3 +34,9 @@ Plan: exact arithmetic only; extend symbolic J_k past k = 6, then guess the recu
   - GUESS (accepted by the register's rule, not proved): C_{n,m} of word a obeys one bivariate recursion with shifts {(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,2)}, degree 7 in each of A^{4n}, A^{4m}, 218 monomials; nullity 1 with 625 spare rows at A = 3 and A = 5, same support. Confirmation at A = 7, b <= 80 registered before running; running now.
   - Negative: no three-term recursion in n with coefficients linear in A^{+-4b} for the polynomial factor of omega_n(b) (n >= 2), so not of the classical q-Askey three-term shape in that variable. No one-direction recursion of order <= 4 for C_{n,n+j}.
   - Open: words b, f (support ceil(n/2) <= m <= 3n and <= 2n; search running), c, d (odd W); the recursion in the single colour k (the bean's question) is the diagonal a = b = k and is not yet derived from the bivariate one.
+
+- 2026-12-31 19:40Z: PR https://github.com/litlfred/qou/pull/22237 (draft; head 129f5c59c04d925474be3385d1b261060c90f5a9; probe files only; KG check PASS).
+  - The confirmation registered before running PASSES: word a at A = 7, b <= 80, fixed 218-monomial support, nullity 1 (1833 rows). The bivariate recursion of word a is a once-confirmed GUESS, not proved.
+  - Conditional on it: the one-colour sequence y_k = J_{k,k}/Delta_k^2 of word a (generated to k = 2000, equal to the engine for k <= 60) has no recursion of order <= 12 with (r+1)(D+1) <= K - r - 10, z = A^{4k}, A = 3 only. So the bean's literal recursion in k is large; the small object is the two-colour recursion.
+  - Word c: first-order top-line recursions of beta, same at A = 3 and A = 5. Word f: no accepted bivariate recursion (boxes up to 3x3, degree <= 8 on the full table). Word b: search unfinished. c, d in the Habiro basis (odd W): not set up.
+  - Handover: to continue, (1) finish b, f with larger shift boxes and separate degrees (f10p_biguess.try_shape, Dm and nmax arguments); (2) set up the double Newton step for odd W (c, d); (3) reconstruct the word-a recursion's coefficients as rational functions of A from several A values, then prove it (creative telescoping on the fusion sum) or state it as a conjecture block on an owner card; (4) p and n are averages of four words, so their recursions are sums of the word recursions. Lean setup not needed for this bean.
