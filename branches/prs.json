@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T10:18:39Z",
- "generatedBy": "preview-index.yml run 52946605571",
+ "generatedAt": "2026-12-31T11:05:36Z",
+ "generatedBy": "preview-index.yml run 52953004744",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,202 @@
   }
  },
  "prs": [
+  {
+   "number": 22206,
+   "title": "Deep 2-hop audit: Option B rigor, KG linking, L4 fixes, & Milnor polish for QOU & Vol 1 strand dependencies",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+   "branch": "antigravity/w9-qou-2hop-deep-audit",
+   "updatedAt": "2026-12-31T11:03:32Z",
+   "createdAt": "2026-12-31T11:03:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22205,
+   "title": "docs(foundations): deep 2-hop audit, glossary linking, Option B alignment, and Milnor one-voice polish of QU axioms",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7aea538cbdde386b3a8dd59b0e07cf7ca0a48096",
+   "branch": "antigravity/w11-qu-2hop-deep-audit",
+   "updatedAt": "2026-12-31T11:02:22Z",
+   "createdAt": "2026-12-31T11:02:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22204,
+   "title": "Composite Q_beta & Q_alpha correlated cancellation, fixed-level Strutinsky-BCS, Dirac K+L+TFSD, and derived-Q_alpha WKB (2,060 AME2020 + 507 NUBASE2020)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "21e8eabdf246600b570e47a68954391b09149214",
+   "branch": "antigravity/w8-composite-qbeta-qalpha-correlated-cancellation",
+   "updatedAt": "2026-12-31T11:01:41Z",
+   "createdAt": "2026-12-31T11:01:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22203,
+   "title": "Paper: Vol 0 def:hecke-strand, Option B def:quantum-observable-universe decoupling, and clean def:standard-model restatement",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f1cad746782682484eadd12df3b8725add53c845",
+   "branch": "antigravity/w10-clean-sm-axioms-hecke-strand",
+   "updatedAt": "2026-12-31T10:59:02Z",
+   "createdAt": "2026-12-31T10:59:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22202,
+   "title": "alpha(qou-afb4/F36): Phase 3 Balaban multiscale RG, Peierls polymer, Fan-Hoffman diamagnetic collapse & Form C Bloch-B3 lock",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "db769927805155725700d5df43be1b56a5b37d58",
+   "branch": "antigravity/w2-alpha-infvol-phase3-balaban-rg",
+   "updatedAt": "2026-12-31T10:48:31Z",
+   "createdAt": "2026-12-31T10:46:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22199,
+   "title": "bib(references): formalize Tao (2016, 2022), Knutson-Tao (1999), and Ulmer (2002, 2011) prior-art citations",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3faa816ed992e27f33e9d4f398617e20d94abe28",
+   "branch": "antigravity/w4-terence-tao-citations-and-prior-art",
+   "updatedAt": "2026-12-31T10:43:46Z",
+   "createdAt": "2026-12-31T10:30:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22201,
+   "title": "Refactor F & N tables: shrink Vol 1 intro to 1,671 words and move clean archive to Vol 5 Annex C",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bb14aa3c2ae83b5b298132ac5a1b5af889fa3341",
+   "branch": "antigravity/w6-fn-table-vol1-shrink-vol5-annex",
+   "updatedAt": "2026-12-31T10:43:16Z",
+   "createdAt": "2026-12-31T10:43:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22200,
+   "title": "Tighten Vol 0 intro-key-results into sharp volume-ordered bullets",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "727abd9790105aeb5bb6a61b7d225c3c75b55332",
+   "branch": "antigravity/w5-intro-key-results-sharp-bullets",
+   "updatedAt": "2026-12-31T10:43:14Z",
+   "createdAt": "2026-12-31T10:43:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22198,
+   "title": "Lean 4 Formalization of Knutson\u2013Tao (1999) n = 3 Hive Polytope, Saturation Theorem, Weyl\u2013Horn Inequalities & SU(3) Tensor Decompositions (knutson-tao1999)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1909a9c1f834c766df51765eca53df7e1822db65",
+   "branch": "antigravity/w12-knutson-tao-1999-hive-saturation-lean",
+   "updatedAt": "2026-12-31T10:30:13Z",
+   "createdAt": "2026-12-31T10:30:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22197,
+   "title": "Editorial cleanup: Vol 4 (meqou-empirics) & Vol 5 (meqou-annexes) reader-prose audit/workflow scrub",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "34f97f8230def299b417fd2dfe2da6ec6504dcec",
+   "branch": "antigravity/w9-vol45-editorial-audit-wording-cleanup",
+   "updatedAt": "2026-12-31T10:28:16Z",
+   "createdAt": "2026-12-31T10:28:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22196,
+   "title": "feat(fluid-dynamics,lean): Stage-T2 Tao (2016) averaged Navier\u2013Stokes dyadic cascade barrier (tao2016)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2b5d4af14970ed530a79d389fef915b37d9f5317",
+   "branch": "antigravity/w10-tao2016-averaged-ns-barrier-lean",
+   "updatedAt": "2026-12-31T10:26:32Z",
+   "createdAt": "2026-12-31T10:26:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22195,
+   "title": "Editorial Cleanup (Vol 1 & Vol 2): Remove Audit & Workflow Wording from Reader Prose",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9ad5b0f8f69e8dc6e19deeec5d30706f6f2fcc53",
+   "branch": "antigravity/w5-vol12-editorial-audit-wording-cleanup",
+   "updatedAt": "2026-12-31T10:19:42Z",
+   "createdAt": "2026-12-31T10:19:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22194,
+   "title": "Vol 3 editorial cleanup: remove audit and meta-drafting wording from reader prose",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "80806296c2b263cbd0bae770e6c78789b44062da",
+   "branch": "antigravity/w6-vol3-editorial-audit-wording-cleanup",
+   "updatedAt": "2026-12-31T10:19:06Z",
+   "createdAt": "2026-12-31T10:19:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22193,
+   "title": "fix(pipeline): cover all 5 meqou-* volumes in voice-leak ratchet, add L5:audit-meta, and enable .githooks/pre-commit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ee750edbfca0179f3f3d8b589c415241d70aaed0",
+   "branch": "antigravity/w11-voice-leak-ratchet-5vol-and-l5-audit-warn",
+   "updatedAt": "2026-12-31T10:19:01Z",
+   "createdAt": "2026-12-31T10:19:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22184,
    "title": "Clean Vol 1 -> Vol 3 Completeness Exposition: Early Generic-QOU Exhaustion & Corollarial SM Application",
@@ -306,34 +502,6 @@
    "thread": {}
   },
   {
-   "number": 22178,
-   "title": "ci(lean,accuracy): resumable v4.35.0 lake-cache-refresh + fothleitner2003 + automated ACCURACY.md CI sync",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fe2a12015f75a66d875349a49417d303c8c04374",
-   "branch": "antigravity/w13-ci-lean-cache-and-accuracy-sync",
-   "updatedAt": "2026-12-31T08:58:30Z",
-   "createdAt": "2026-12-31T08:58:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22177,
-   "title": "StandardModel: KoideBalance S_3 amplitude-lock discharge & exact 2-loop 3-threshold neutrino seesaw RG audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "99c0ffd83c41f2d239ff3be1b877467d7a3c6d0a",
-   "branch": "antigravity/w9-neutrino-seesaw-rg-koide-discharge",
-   "updatedAt": "2026-12-31T08:57:05Z",
-   "createdAt": "2026-12-31T08:57:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22176,
    "title": "feat(nuclear): discharge WeakAmplitudeIsWeightTrace on H3(q) V^3, C3 NucleonSplitScale for Pathway A1, & +35.37 eV zero-fit residual audit",
    "stage": "merge",
@@ -348,62 +516,6 @@
    "thread": {}
   },
   {
-   "number": 22175,
-   "title": "Wave-2 Clusters 2B + 2C Discharge: QED Lamb, Kashaev Carrier, Proton \u0393_p = 0, charge_Q, \u03bc_p/\u03bc_n & sin\u00b2\u03b8_W = 3/8",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cc74dab402881d5a0f18d4c77b42bdb0eae43471",
-   "branch": "antigravity/w12-cluster2bc-qed-kashaev-structural-discharge",
-   "updatedAt": "2026-12-31T08:52:33Z",
-   "createdAt": "2026-12-31T08:52:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22171,
-   "title": "W5 Gap Closure: Dynamical Gauss-Law Discharge of ProtonKoszulAugmentationPremise, Koszul Discharge of MuonLeptonRelation, & Route-II vs. Route-III 211.21 ppb Resolution",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4955f189b67ab6173958aab5ddaea6477dca7e22",
-   "branch": "antigravity/w5-proton12-muon-unconditional-closure",
-   "updatedAt": "2026-12-31T08:51:58Z",
-   "createdAt": "2026-12-31T08:40:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22174,
-   "title": "docs(accuracy): public-release scorecard & paper dashboard sync with best landed models",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a99ed972d673511e8d3837063cd62afced5e2f21",
-   "branch": "antigravity/w13-accuracy-scorecard-mission8-sync",
-   "updatedAt": "2026-12-31T08:50:02Z",
-   "createdAt": "2026-12-31T08:50:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22173,
-   "title": "fix(lean,ci): repair qou/leitner2005/fothleitner2003 Lake manifests & 18-library Lean v4.35.0 audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "131ee8465d5b8e0c94945354f0d2b74b8ae7ef3a",
-   "branch": "antigravity/w10-lean-18lib-audit-fixes",
-   "updatedAt": "2026-12-31T08:47:42Z",
-   "createdAt": "2026-12-31T08:47:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22172,
    "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
    "stage": "ready",
@@ -412,34 +524,6 @@
    "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
    "updatedAt": "2026-12-31T08:42:29Z",
    "createdAt": "2026-12-31T08:42:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22169,
-   "title": "feat(standard_model): Unify |V_ub|, |V_us|, m_K/m_\u03c0 minimal premises & Dashen threshold, and two-stage Sweedler m_b closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ffc44f0d37a3100c587ed45bac5e3afc371db3d",
-   "branch": "antigravity/w6-flavor-vub-mkmpi-mb-closure",
-   "updatedAt": "2026-12-31T08:20:34Z",
-   "createdAt": "2026-12-31T08:10:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22170,
-   "title": "Category 3 Molecular Closure: \u03b8(H\u2082S) Selected\u2192Conditional, Zero-Fit L_vap(H\u2082O) & Exhaustive 7-Row VSEPR Classification",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "638417c786dda659e03d2b78cd7bdf90259ce91a",
-   "branch": "antigravity/w12-molecular-h2s-lvap-vsepr-closure",
-   "updatedAt": "2026-12-31T08:10:37Z",
-   "createdAt": "2026-12-31T08:10:36Z",
    "author": "litlfred",
    "thread": {}
   },
