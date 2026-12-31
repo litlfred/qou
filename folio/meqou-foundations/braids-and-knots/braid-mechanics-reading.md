@@ -16,7 +16,7 @@ Read as a chain $u_{n+1} + u_{n-1} - 2u_n = -k u_n$, the fusion step has $k = 2 
 
 **Orthogonal polynomials as spring chains.** A three-term recurrence is a spring chain whose constants are its recurrence coefficients, and Favard's positivity condition is the condition that every spring restores. For the continuous $q$-Hermite polynomials \cite{koekoek-lesky-swarttouw2010} the constants are $(1 - q^{n})/4$. At $q > 1$ they are negative, and the truncated Jacobi matrix has non-real eigenvalues; after $q \mapsto q^{-1}$ they are positive. The $q$-Jacobi polynomials and the zeros of the Hahn–Exton $q$-Bessel function are likewise stated for $0 < q < 1$ \cite{koekoek-lesky-swarttouw2010, koelink-swarttouw-1994, koelink1994}, so at an aether value $q > 1$ they enter through $q^{-1}$. The Chebyshev chain of the fusion step is the positive case.
 
-**A Coulomb spring constant.** The annular holonomy factor $q^{-2}$ of Remark \ref{rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark} enters as a conductance, that is, as a spring constant $\kappa = q^{2}$ in the resistance picture.
+**A Coulomb spring constant.** The annular holonomy factor $q^{-2}$ of [the Kashiwara crystal and Watson FCC Coulomb benchmark](#meqou-empirics:rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark) enters as a conductance, that is, as a spring constant $\kappa = q^{2}$ in the resistance picture.
 
 **Two readings that are not derivations.**
 
