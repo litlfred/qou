@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:35:19Z",
- "generatedBy": "preview-index.yml run 52871375700",
+ "generatedAt": "2026-12-31T00:38:50Z",
+ "generatedBy": "preview-index.yml run 52871941845",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -952,23 +952,6 @@
    "createdAt": "2026-12-30T23:33:36Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22102,
-   "title": "qa(attestations): drain 30 stale trap-* stores in qou-vstf batch 19 (118 -> 88)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e170917473e08ae72d18dfd9c0f0b925bccaabae",
-   "branch": "claude/vstf-batch19-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T23:33:14Z",
-   "createdAt": "2026-12-30T23:33:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 22101,
