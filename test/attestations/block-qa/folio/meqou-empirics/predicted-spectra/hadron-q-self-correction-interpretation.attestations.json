@@ -640,6 +640,21 @@
         "severity": "minor",
         "evidence": "Two maximum-strength claims, both of which fail against the block's own formula. (1) 'For $^{3}\\mathrm{H}$ ($A = 3$), the shift $\\Delta q_{eff} = (2/9)\\times\\hbar_q^2 \\approx 0.00218$ is the maximum correction.' The function (A-1)/A^2 has its integer maximum at A = 2, not A = 3: f(2) = 1/4 = 0.25 against f(3) = 2/9 = 0.2222, giving Delta q_eff = 0.0024543 at A = 2 versus 0.0021816 at A = 3. The claim is true only when restricted to beta-decaying nuclides (A >= 3, since the A = 2 systems are stable or unbound), and the block does not say so. (2) 'A shift of $\\Delta q/q_0 \\sim 0.1$--$0.4\\%$' - the upper end exceeds what the formula can produce. Computed across A: 0.221% at A = 2, 0.197% at A = 3, 0.166% at A = 4, 0.0967% at A = 8, 0.0080% at A = 100. The global maximum over all A is 0.221%, so 0.4% overstates the achievable ceiling by a factor of 1.8, and the interval's lower end 0.1% corresponds to A around 8.",
         "notes": "Structural (numerical corrections), not edited. Proposed fix: '...is the largest correction among beta-decaying nuclides (the formula peaks at A = 2, which does not beta-decay).' and 'A shift of $\\Delta q/q_0$ between 0.02% and 0.2%, depending on A, ...' - or state the A range the 0.1-0.4% interval is meant to cover."
+      },
+      {
+        "field_hash": {
+          "md": "e8604bda6e9f",
+          "ts": "5216671f5893"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/hadron-q-self-correction-interpretation.md:21-23 still claims 'Delta q / q_0 ~ 0.1--0.4%' (above the 0.221% global ceiling) and calls A = 3 'the maximum correction' (the formula peaks at A = 2)."
       }
     ],
     "trap-nonspeakable": [
@@ -659,6 +674,21 @@
         "severity": "minor",
         "evidence": "The opening paragraph runs three consecutive agentless nominalisations: 'The signed-crossing excess $\\binom{p}{2}-\\binom{n}{2}$ acts as a topological self-deformation of the substrate field.' ('acts as' for 'is'), 'Nuclear linking density $\\ell_{\\mathrm{net}}/A^2$ drives this.' (a four-word nominal subject and a pronoun object with no clear antecedent - 'this' points back to the whole preceding clause), and 'This provides a geometric mechanism for nuclear self-correction.' Three sentences, three abstract subjects, no agent.",
         "notes": "Structural, not edited. Proposed fix: 'The signed-crossing excess $\\binom{p}{2}-\\binom{n}{2}$, normalised by the nuclear linking density $\\ell_{\\mathrm{net}}/A^2$, deforms the substrate field: a nucleus shifts its own effective $q$.' One further item reported to the batch: 'This embodies $q$-deformed energy balance, overriding classical conservation.' - 'overriding classical conservation' overstates what the block shows, which is that Q is evaluated at a shifted q rather than that conservation fails. 'embodies' also joins the is-substitution cluster."
+      },
+      {
+        "field_hash": {
+          "md": "e8604bda6e9f",
+          "ts": "5216671f5893"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/hadron-q-self-correction-interpretation.md:1,17 still opens with three consecutive agentless nominalisations ('acts as... Nuclear linking density ... drives this. This provides...') and 'embodies q-deformed energy balance, overriding classical conservation.'"
       }
     ]
   }

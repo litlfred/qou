@@ -657,6 +657,21 @@
         "severity": "minor",
         "evidence": "Both sentences of a two-sentence block are noun-pile constructions. 'The reciprocal node bar-duality ($\\varphi^{-2}$ and $\\varphi^2$) functions as a two-sided stability margin.' has a four-word compound subject and uses 'functions as' where 'is' is meant. 'This margin provides a boundary condition for bounding spectral gaps.' pairs 'boundary' with 'bounding' and turns the verb into 'provides', leaving no agent. Read aloud, neither sentence lands.",
         "notes": "Structural (the 'functions as' -> 'is' swap changes what is asserted from a role to an identity, which is the author's call), not edited. Proposed fix: 'The two reciprocal nodes $\\varphi^{-2}$ and $\\varphi^2$ bracket the physical band, giving a two-sided stability margin that bounds the spectral gap from either side.' Two items reported to the batch: (i) 'functions as' joins 'acting as' in prf:gauge-conformal-invariance and 'serving as' in prf:golden-quartet-galois - a three-block cluster of the is-substitution pattern; (ii) the block is titled 'Mathematical novelty of the skew-dual stability margin' but states no novelty, the same defect as rem:gauge-coupling-uniqueness-novelty."
+      },
+      {
+        "field_hash": {
+          "md": "0ed96b157303",
+          "ts": "7aa13eb9d85e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/golden-skew-dual-node-interpretation.md:1 still pairs 'The reciprocal node bar-duality ... functions as a two-sided stability margin' with 'provides a boundary condition for bounding spectral gaps'."
       }
     ]
   }

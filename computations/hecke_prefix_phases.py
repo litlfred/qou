@@ -221,7 +221,13 @@ def main():
         "pieces must still meet on the nose across an interleaving of two "
         "lineages. Five structural descriptions in this arc have failed under "
         "measurement, one of them about this same assembly.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov prefix lineage phase "
+            "check over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  pre  |A|  |B|  head  shares  YQ  loop-groups")
     for r in rows:

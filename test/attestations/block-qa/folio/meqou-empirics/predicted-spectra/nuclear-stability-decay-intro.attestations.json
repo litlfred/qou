@@ -599,6 +599,21 @@
         "severity": "major",
         "evidence": "Paragraph 2 said the same thing twice in consecutive sentences: 'Parity non-conservation follows directly from the Skein relation at $q \\neq 1$. It is an automatic structural consequence.' 'Follows directly from' and 'is an automatic structural consequence' assert one fact; the second sentence names no mechanism, no scope and no consequence the first did not. It is the restatement construction, sitting mid-paragraph rather than at block end.",
         "notes": "FIXED inline (one sentence, pure prose, no math, no claim lost). before -> 'Parity non-conservation follows directly from the Skein relation at $q \\neq 1$. It is an automatic structural consequence. Nuclear spin-parity assignments tie to ...' ; after -> 'Parity non-conservation follows directly from the Skein relation at $q \\neq 1$. Nuclear spin-parity assignments tie to ...'. Math delimiters re-checked after the edit: balanced. TWO OBSERVATIONS not fixed. (1) 'A numerical witness verifies this' (of the lepton-tower continuant) is unbacked as far as I can trace: the block it points at, rem:lepton-tower-witness, is titled a numerical witness and claims recurrence residuals bounded by 1e-12, but its .ts carries no computation/witness field and I found no computations/*.witness.json for it. I did independently recompute that block's tower values at 40 dps and they are correct, so the numbers are sound \u2014 it is the word 'witness' that has nothing behind it. (2) Register: the intro is built almost entirely from very short flat declaratives ('The lepton tower follows.' 'Transition rates follow.' 'A numerical witness verifies this.'), and 'This yields the universality of leptonic tau decays' does not follow from the continuant sentence before it. Reads as sweep-flattened prose rather than a drafted intro."
+      },
+      {
+        "field_hash": {
+          "md": "d1c053eb4b21",
+          "ts": "0467123ec1a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): rewritten into cohesive three-paragraph section prose with no mid-paragraph restatement."
       }
     ],
     "trap-performed-warmth": [
