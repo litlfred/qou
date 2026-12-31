@@ -29,6 +29,6 @@ $$
   \frac{\hbar_q}{4}\frac{[k]_q^2}{L_q^2},
 $$
 
-where $\Gamma_q = [j]_q[j+1]_q$ is the quantised circulation at intensity level $j$, $a_q$ the $q$-deformed core radius and $\nu_q = \hbar_q/2$ the viscosity.
+where $\Gamma_q = [j]_q[j+1]_q$ is the quantised circulation at intensity level $j$, $a_q$ the $q$-deformed core radius and $\nu_q = \hbar_q/2$ the viscosity, read as one through the identification [N75](#meqou-foundations:named-choice-n75).
 
 Under these hypotheses mode $k$ decays on the timescale $\tau_k = 1/\gamma_k^{(q)} = 4L_q^2 / (\hbar_q[k]_q^2)$. Since $[k]_q \geq q^{k-1}$, this timescale falls at least like $q^{-2k}$, and the factor $e^{-t/\tau_k}$ at a fixed time $t > 0$ is **doubly exponentially** small in $k$.

@@ -4,7 +4,7 @@ $$
   [V_1]\,[V_{k+1}] = [V_{k+2}] + [V_k].
 $$
 
-*For a braid word $W$ with slot arguments $x_k(W)$ and slot functional $f$ as in the [colour–fidelity mass tower](#def:mass-tower-colour-fidelity), the* $K_0$-valued mass *of $W$ is*
+*For a braid word $W$ with slot arguments $x_k(W)$ and slot functional $f$ as in the [colour–fidelity binding cost](#def:mass-tower-colour-fidelity), the* $K_0$-valued mass *of $W$ is*
 
 $$
   \mathbf M(W) = \sum_{k \ge 0} \bigl(f\bigl(x_k(W)\bigr) - f(1)\bigr)\,[V_k]
@@ -13,7 +13,7 @@ $$
 
 *Its coefficient on $[V_k]$ is the colour-$k$ slot. A* state *is an additive map $\varphi : K_0 \otimes \mathbb R \to \mathbb R$ with $\varphi[V_0] = 1$, and the scalar mass in the state $\varphi$ is $\varphi(\mathbf M(W))$.*
 
-Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-loop-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The scalar mass of the colour–fidelity tower is the Markov state applied to $\mathbf M(W)$:
+Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-loop-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The binding cost of the colour–fidelity chart is the Markov state applied to $\mathbf M(W)$:
 
 $$
   \mathcal M(W) = \varphi_{\mathrm{M}}\bigl(\mathbf M(W)\bigr),
