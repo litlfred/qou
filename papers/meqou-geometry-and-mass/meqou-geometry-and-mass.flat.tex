@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/24145c25bda16b7d41d2cc6aa6f7e27e9a059a50}{\texttt{24145c25b}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/4c0f4d8b9dbc04c3bd74df7af195ad5cdf9b841d}{\texttt{4c0f4d8b9}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/24145c25bda16b7d41d2cc6aa6f7e27e9a059a50}{\texttt{24145c25b}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/4c0f4d8b9dbc04c3bd74df7af195ad5cdf9b841d}{\texttt{4c0f4d8b9}})}
 \end{center}
 
 \vspace{0.8em}
@@ -8845,6 +8845,8 @@ The first group surrounds the construction of the surface: the physical regimes 
 
 The largest group rewrites the colour geometry of \hyperref[prop:color-elliptic]{the colour cubic} in colour-tube coordinates: aggregate quantities, the defining constraints, the $C_5$ action, the cubic pairing, T-duality, and the subloci on which colour confinement is read. The last group supports \hyperref[prop:brings-smoothness-resolution]{the smoothness section}: regularity of the Briggs–Klein chart, the colour ratio at a branch point, radial projection, and the colourings of the Bring map with their relation to the four-colour theorem, followed by the dictionary behind \hyperref[prop:ramified-disc-fusion]{ramified-disc fusion}.
 
+\textbf{The generalized Bring curve tower $\mathcal{B}_N$ and the surface dichotomy for general QOUs.} Extending Bring's defining equations $p_1 = \dots = p_{N-2} = 0$ in $\mathbb{P}^{N-1}$ to every $N \ge 3$ produces a smooth $S_N$-symmetric complete-intersection curve tower (each Newton-equivalent trinomial $T^N + a T + b$ admits at most one double root) whose exact adjunction genus satisfies $2(2g(\mathcal{B}_N) -\allowbreak{} 2) =\allowbreak{} (N -\allowbreak{} 2)!(N^2 -\allowbreak{} 5N +\allowbreak{} 2)$. The resulting genus sequence is $g =\allowbreak{} 0, 0, 4, 49, 481, 4{,}681, 47{,}881$ for $N = 3,\dots,9$ with superfactorial growth $N g(\mathcal{B}_N) <\allowbreak{} g(\mathcal{B}_{N+1})$ for all $N \ge 5$: no elliptic ($g = 1$) curve exists anywhere in the tower, and Bring's surface at $N = 5$ ($g = 4$) is the unique hyperbolic curve of genus below $49$, simultaneously attaining the global maximum Hurwitz symmetry density $\vert S_5\vert /[84(4 -\allowbreak{} 1)] =\allowbreak{} 10/21 \approx\allowbreak{} 47.62\%$ (dropping monotonically to $17.86\%$ at $N = 6$ and $4.76\%$ as $N \to \infty$). For a general QOU beyond the minimal $N = 5$ realization, this establishes a sharp geometric dichotomy: either one breaks $S_N$ symmetry by starting from a single base coordinate $\mathbb{P}^1$ and adding branched channels two at a time ($2g - 2 = -4 + (2g + 2)$, stepping smoothly through $g = 0, 1, 2, 3, 4,\dots$), or one keeps Bring's minimal-hyperbolic $N = 5$ surface as the shared base and appends linear internal fibre channels without inflating the base genus to $g \ge 49$.
+
 \phantomsection\label{rem:primordial-vortex}\phantomsection\label{rem:geometric-drag}\phantomsection\label{rem:euler-characteristic-of-the-regular-representation}\phantomsection\label{rem:fourier-mukai-and-orlov}\phantomsection\label{rem:aggregate-color-quantities}\phantomsection\label{rem:color-tube-constraints}\phantomsection\label{rem:c5-color-tube}\phantomsection\label{rem:intrinsic-color-cubic-pairing}\phantomsection\label{rem:color-tube-fibers-remark}\phantomsection\label{rem:t-duality-color-tube}\phantomsection\label{rem:color-tube-subloci}\phantomsection\label{rem:pure-colour-sublocus}\phantomsection\label{rem:brings-smoothness-chart-regularity}\phantomsection\label{rem:briggs-klein-chart-remark}\phantomsection\label{rem:colour-ratio-branch-point}\phantomsection\label{rem:radial-projection}\phantomsection\label{rem:ramified-disc-fusion-interpretation}\section{Compléments sur le cône tétraplectique: Complements on Bring's Cone}
 \label{sec:brings-complements-spectral}
 \sectionannot{sec:brings-complements-spectral}
@@ -8856,6 +8858,8 @@ These notes support the middle of the chapter: the spectral resolvents and the B
 The first group prepares the resolvent basis: the \hyperref[rem:bring-tree-cotree]{tree–cotree computation} of the first \refterm{meqou-annexes:cohomology}{cohomology} of the Bring map, \hyperref[rem:cyclotomic-reduction]{cyclotomic reduction}, and the constraints and $\mathrm{Sp}(1)$ dynamics of \hyperref[def:quaternionic-spectral-resolvents]{the quaternionic resolvents}. The second reads \hyperref[def:bring-cone-tetraplectic-structure]{the tetraplectic structure} and its Reeb triad as an internal $\mathrm{SU}(2)$, with a note on \hyperref[rem:tetraplectic-su2-gauge-reading]{what that reading is not}, and interprets \hyperref[prop:jet-sw-tau-decomposition]{the jet decomposition}. The third surrounds \hyperref[prop:descartes-elliptic-curve]{the Descartes elliptic curve}: its invariants and classical limit, the golden-ratio fibre with $j = 1728$, its stability in $q$, and examples of \hyperref[def:archimedean-condition]{the Descartes condition} and of descent to one dimension. The fourth describes the light cone of an affine chart, the base-ring generality of \hyperref[cor:descartes-braid-structure]{the braid-structure corollary} and a derivation of \hyperref[cor:descartes-knot-eigenbasis]{knot-eigenbasis completeness}.
 
 The last notes concern the spectrum of the surface itself: $q$-hyperbolic geometry, the character table of the full symmetry group used in \hyperref[prop:bring-harmonic-types]{the harmonic classification}, \hyperref[rem:bring-first-eigenvalue-cuts]{rigorous cuts on the first eigenvalue} from theorems in the literature, and a Joukowski folding linked to the Askey–Wilson algebra.
+
+\textbf{Discrete Osterwalder--Schrader reflection positivity and resolution of truncation ghosts.} Truncating a continuum heat-kernel expansion at finite order introduces unphysical negative-norm poles: degree-$1$ truncation $1 + x$ creates a real Stelle spin-$2$ ghost whose partial fraction $1/p^2 - 1/(p^2 + m_2^2)$ violates Källén--Lehmann positivity and flips the static potential repulsive below $r_c = \ln(4/3)/m_2$, while degree-$2$ truncation $(x + 1)^2 + 1 = 0$ generates a complex-conjugate Lee--Wick ghost pair. By contrast, any discrete positive self-adjoint QOU transfer operator $T = \sum_i w_i P_i$ ($w_i \ge 0$) satisfies exact Osterwalder--Schrader reflection positivity $C(2t) =\allowbreak{} \sum_i w_i (\psi_i \lambda_i^t)^2 \ge\allowbreak{} 0$ with strictly non-negative spectral weights, bounded $A_d^*$ Brillouin dispersion $0 \le a_0^2 \omega^2 \le 4$, and an invertible entire form factor ($u \cdot u^{-1} = 1$, modeling $e^{p^2/\Lambda^2}$) that carries zero spurious poles and yields an everywhere-attractive finite potential $-(GM/r)\,\mathrm{erf}(m_2 r/2)$. Equally transparently, this lattice UV finiteness cures only the truncation ghosts: it does not solve the $a_0$ vacuum-energy gap ($120.5$ decades at the Planck scale) or the $a_2$ quadratic scalar-mass hierarchy ($32.6$ decades), both of which remain explicitly open.
 
 \phantomsection\label{rem:bring-tree-cotree}\phantomsection\label{rem:cyclotomic-reduction}\phantomsection\label{rem:quaternionic-spectral-resolvents-remark}\phantomsection\label{rem:omega-constraints}\phantomsection\label{rem:spectral-dynamics}\phantomsection\label{rem:color-tube-interpretation}\phantomsection\label{rem:bring-cone-tetraplectic-structure-remark}\phantomsection\label{rem:tetraplectic-su2-gauge-reading}\phantomsection\label{rem:jet-sw-tau-decomposition-interpretation}\phantomsection\label{rem:color-sector-coords-remark}\phantomsection\label{rem:descartes-elliptic-invariants}\phantomsection\label{rem:golden-ratio-degeneration-brings}\phantomsection\label{rem:descartes-elliptic-curve-interpretation}\phantomsection\label{rem:archimedean-calabi-yau}\phantomsection\label{rem:descent-one-dim}\begin{remark}[{Light cone of an affine chart}]
   \label{rem:light-cone-affine}
@@ -10485,7 +10489,58 @@ obstruction and constructs no motivic Galois character; it is a
 different result.
 \end{conjecture}
 
-\phantomsection\label{rem:qou-motivic-galois-instance-verification}\phantomsection\label{ex:qou-motivic-galois-instance-per-cell}\section{Categorical mass foundations: eigenspace decompositions}
+\phantomsection\label{rem:qou-motivic-galois-instance-verification}\phantomsection\label{ex:qou-motivic-galois-instance-per-cell}\begin{theorem}[{Anick--Koszul quadratic diagonal collapse, non-Koszul nil-Coxeter and $q$-Serre obstructions, and cubic-braid spectral quantization}]
+  \label{thm:anick-koszul-homological-and-cubic-braid-unification}
+  \blockannot[compiled]{thm:anick-koszul-homological-and-cubic-braid-unification}{QOU.GrobnerShirshov.AnickKoszulUnification.anick_koszul_homological_and_cubic_braid_package}{meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification.md}
+  \uses{prop:gb-spectral-sequence, meqou-foundations:def:hecke-normal-form, meqou-foundations:def:aether-parameter, meqou-foundations:def:brings-surface}
+Let $\Sigma$ be an alphabet type and let $O$ be a finite list of obstruction words over $\Sigma$ (Hecke normal form). Let $R$ be a \refterm{commutative-ring}{commutative ring} (hereafter the base \refterm{ring} $R$) with quantum-plane braiding weight $q \in R$ (aether deformation parameter), grading variable $t \in R$, Temperley--Lieb loop scalar $\delta \in R$, projector overlap element $c \in R$, off-diagonal projector elements $b, b' \in R$ satisfying $b b' = c(1 - c)$, and degree index $d_{\mathrm{deg}} \in \mathbb{N}$. Let $A$ be an associative ring equipped with elements $T_1, T_2 \in A$ satisfying the cubic braid relation $T_1 T_2 T_1 = T_2 T_1 T_2$. Comparing the \hyperref[prop:gb-spectral-sequence]{length-filtration spectral sequence} with monic rewriting resolutions yields four algebraic families \cite{shirshov1962,bergman1978,weibel1994,geckpfeiffer2000,bokut2001,polishchuk-positselski2005}:
+
+\begin{enumerate}
+  \item \emph{Anick $n$-chains, quadratic Koszul diagonal collapse, and braided quantum-plane $\mathbb{A}_q^2$ exactness.} For words $u, w$ over $\Sigma$, write $u \sqsubseteq_{\mathrm{suf}} w$ when $u$ is a suffix of $w$ and $u \sqsubseteq_{\mathrm{pre}} w$ when $u$ is a prefix of $w$, and write $\mathrm{HasObsSuf}(O, w)$ when some $v \in O$ satisfies $v \sqsubseteq_{\mathrm{suf}} w$. Define a minimal overlap step $\mathrm{MinStep}(O, w_{\mathrm{prev}}, w_{\mathrm{next}})$ to hold when $w_{\mathrm{prev}} \ne []$, $w_{\mathrm{next}} \ne []$, some $v \in O$ satisfies $v \sqsubseteq_{\mathrm{suf}} w_{\mathrm{prev}} \mathbin{+\!+} w_{\mathrm{next}}$ with $\vert w_{\mathrm{next}}\vert  <\allowbreak{} \vert v\vert $, and every prefix $p \sqsubseteq_{\mathrm{pre}} w_{\mathrm{next}}$ with $p \ne []$ and $p \ne w_{\mathrm{next}}$ satisfies $\neg\,\mathrm{HasObsSuf}(O, w_{\mathrm{prev}} \mathbin{+\!+} p)$. Define $\mathrm{IsAnickChain}(O, n, \mathrm{cs})$ inductively for $n \in \mathbb{N}$ and lists of words $\mathrm{cs}$ by $\mathrm{IsAnickChain}(O, 0, [[x]])$ for every $x \in \Sigma$, and $\mathrm{IsAnickChain}(O, n +\allowbreak{} 1, \mathrm{ws} \mathbin{+\!+} [w_{\mathrm{last}}, w_{\mathrm{next}}])$ whenever $\mathrm{IsAnickChain}(O, n, \mathrm{ws} \mathbin{+\!+} [w_{\mathrm{last}}])$ and $\mathrm{MinStep}(O, w_{\mathrm{last}}, w_{\mathrm{next}})$; set $\mathrm{chainWord}(\mathrm{cs})$ to the concatenation of $\mathrm{cs}$ and $\mathrm{chainDeg}(\mathrm{cs}) :=\allowbreak{} \vert \mathrm{chainWord}(\mathrm{cs})\vert $. On coefficient maps $f, g, h : \mathbb{N} \times \mathbb{N} \to\allowbreak{} R$ of $\mathbb{A}_q^2$, set $(f \cdot_q x)(0, \beta) := 0$, $(f \cdot_q x)(\alpha +\allowbreak{} 1, \beta) :=\allowbreak{} q^\beta f(\alpha, \beta)$, $(f \cdot y)(\alpha, 0) := 0$, $(f \cdot y)(\alpha, \beta +\allowbreak{} 1) :=\allowbreak{} f(\alpha, \beta)$, $d_1^{(q)}(f, g)(\alpha, \beta) :=\allowbreak{} (f \cdot_q x)(\alpha, \beta) +\allowbreak{} (g \cdot y)(\alpha, \beta)$, $d_2^{(q)}(h) :=\allowbreak{} \bigl(h \cdot y,\; (\alpha, \beta) \mapsto\allowbreak{} -q\,(h \cdot_q x)(\alpha, \beta)\bigr)$, $s_0(f) :=\allowbreak{} \bigl((\alpha, \beta) \mapsto\allowbreak{} \text{if } \beta =\allowbreak{} 0 \text{ then } f(\alpha +\allowbreak{} 1, 0) \text{ else } 0,\; (\alpha, \beta) \mapsto\allowbreak{} f(\alpha, \beta +\allowbreak{} 1)\bigr)$, and $s_1(f, g)(\alpha, \beta) :=\allowbreak{} f(\alpha, \beta +\allowbreak{} 1)$. Then:
+\begin{itemize}
+  \item for every $n \in \mathbb{N}$ and word list $\mathrm{cs}$, $\mathrm{IsAnickChain}(O, n, \mathrm{cs}) \implies \vert \mathrm{cs}\vert  =\allowbreak{} n +\allowbreak{} 1$, and $\mathrm{IsAnickChain}(O, 1, \mathrm{cs}) \implies \exists v \in O,\; \mathrm{chainWord}(\mathrm{cs}) =\allowbreak{} v$;
+  \item if $\vert v\vert  = 2$ for every $v \in O$, then for every $n \in \mathbb{N}$ and $\mathrm{cs}$ with $\mathrm{IsAnickChain}(O, n, \mathrm{cs})$ one has $\mathrm{chainDeg}(\mathrm{cs}) =\allowbreak{} n +\allowbreak{} 1$ and $\vert w\vert  = 1$ for every $w \in \mathrm{cs}$;
+  \item for all $h, f : \mathbb{N} \times \mathbb{N} \to\allowbreak{} R$, pairs $(f_1, f_2) : (\mathbb{N} \times \mathbb{N} \to\allowbreak{} R)^2$, and bidegrees $p_{\mathrm{idx}} \in \mathbb{N} \times \mathbb{N}$, one has $d_1^{(q)}(d_2^{(q)}(h))(p_{\mathrm{idx}}) =\allowbreak{} 0$, $p_{\mathrm{idx}} \ne (0, 0) \implies d_1^{(q)}(s_0(f))(p_{\mathrm{idx}}) =\allowbreak{} f(p_{\mathrm{idx}})$, $d_2^{(q)}(s_1(f_1, f_2))_j(p_{\mathrm{idx}}) +\allowbreak{} s_0(d_1^{(q)}(f_1, f_2))_j(p_{\mathrm{idx}}) =\allowbreak{} f_j(p_{\mathrm{idx}})$ for both components $j \in \{1, 2\}$, and $s_1(d_2^{(q)}(h))(p_{\mathrm{idx}}) =\allowbreak{} h(p_{\mathrm{idx}})$;
+  \item in $\mathbb{Z}$ (casting natural-number quotients $\lfloor \cdot / 2 \rfloor$ into $\mathbb{Z}$), $(d_{\mathrm{deg}} +\allowbreak{} 3) -\allowbreak{} 2(d_{\mathrm{deg}} +\allowbreak{} 2) +\allowbreak{} (d_{\mathrm{deg}} +\allowbreak{} 1) =\allowbreak{} 0$ and
+\[
+\left\lfloor \frac{(d_{\mathrm{deg}} + 5)(d_{\mathrm{deg}} + 4)}{2} \right\rfloor - 3\left\lfloor \frac{(d_{\mathrm{deg}} + 4)(d_{\mathrm{deg}} + 3)}{2} \right\rfloor + 3\left\lfloor \frac{(d_{\mathrm{deg}} + 3)(d_{\mathrm{deg}} + 2)}{2} \right\rfloor - \left\lfloor \frac{(d_{\mathrm{deg}} + 2)(d_{\mathrm{deg}} + 1)}{2} \right\rfloor = 0.
+\]
+\end{itemize}
+  \item \emph{Off-diagonal nil-Coxeter Anick chains, Fröberg power-series obstructions, and Bring--Hecke Hilbert unification.} Set $O_{\mathrm{NC}_3} :=\allowbreak{} [[0, 0], [1, 1], [1, 0, 1]]$ over $\{0, 1\}$ and $O_{\mathrm{NC}_4} :=\allowbreak{} [[0, 0], [1, 1], [2, 2], [2, 0], [1, 0, 1], [2, 1, 2], [2, 1, 0, 2]]$ over $\{0, 1, 2\}$, and define $h_{\mathrm{Br}} : \mathbb{N} \to\allowbreak{} \mathbb{Z}$ by $h_{\mathrm{Br}}(0) := 1$, $h_{\mathrm{Br}}(1) := 4$, and $h_{\mathrm{Br}}(k +\allowbreak{} 2) :=\allowbreak{} 6(k +\allowbreak{} 2) -\allowbreak{} 3$ for $k \in \mathbb{N}$ (\refterm{meqou-foundations:brings-surface}{Bring's surface}, Bring's surface). Then:
+\begin{itemize}
+  \item $\mathrm{IsAnickChain}(O_{\mathrm{NC}_3}, 1, [[1], [0, 1]])$ with $\mathrm{chainDeg}([[1], [0, 1]]) =\allowbreak{} 3$, $\mathrm{IsAnickChain}(O_{\mathrm{NC}_3}, 2, [[1], [0, 1], [1]])$ with $\mathrm{chainDeg}([[1], [0, 1], [1]]) =\allowbreak{} 4$, $\mathrm{IsAnickChain}(O_{\mathrm{NC}_3}, 2, [[1], [0, 1], [0, 1]])$ with $\mathrm{chainDeg}([[1], [0, 1], [0, 1]]) =\allowbreak{} 5$, and $\mathrm{IsAnickChain}(O_{\mathrm{NC}_4}, 1, [[2], [1, 0, 2]])$ with $\mathrm{chainDeg}([[2], [1, 0, 2]]) =\allowbreak{} 4$;
+  \item every sequence $b_{\mathrm{nc}} : \mathbb{N} \to\allowbreak{} \mathbb{Z}$ satisfying $b_{\mathrm{nc}}(0) = 1$, $b_{\mathrm{nc}}(1) -\allowbreak{} 2 b_{\mathrm{nc}}(0) =\allowbreak{} 0$, $b_{\mathrm{nc}}(2) -\allowbreak{} 2 b_{\mathrm{nc}}(1) +\allowbreak{} 2 b_{\mathrm{nc}}(0) =\allowbreak{} 0$, and $b_{\mathrm{nc}}(k +\allowbreak{} 3) -\allowbreak{} 2 b_{\mathrm{nc}}(k +\allowbreak{} 2) +\allowbreak{} 2 b_{\mathrm{nc}}(k +\allowbreak{} 1) -\allowbreak{} b_{\mathrm{nc}}(k) =\allowbreak{} 0$ for all $k \in \mathbb{N}$ obeys $b_{\mathrm{nc}}(1) = 2$, $b_{\mathrm{nc}}(2) = 2$, $b_{\mathrm{nc}}(3) = 1$, $b_{\mathrm{nc}}(4) = 0$, $b_{\mathrm{nc}}(5) = 0$, and $b_{\mathrm{nc}}(6) = 1$;
+  \item every sequence $b_{\mathrm{sr}} : \mathbb{N} \to\allowbreak{} \mathbb{Z}$ with $b_{\mathrm{sr}}(0) = 1$, $b_{\mathrm{sr}}(1) = 2$, $b_{\mathrm{sr}}(2) = 0$, $b_{\mathrm{sr}}(3) = -2$, and $b_{\mathrm{sr}}(4) = -1$ satisfies $b_{\mathrm{sr}}(3) < 0$, $b_{\mathrm{sr}}(4) < 0$, and $(1 +\allowbreak{} m_{\mathrm{int}})^2(1 -\allowbreak{} m_{\mathrm{int}}^2) =\allowbreak{} b_{\mathrm{sr}}(0) +\allowbreak{} b_{\mathrm{sr}}(1) m_{\mathrm{int}} +\allowbreak{} b_{\mathrm{sr}}(2) m_{\mathrm{int}}^2 +\allowbreak{} b_{\mathrm{sr}}(3) m_{\mathrm{int}}^3 +\allowbreak{} b_{\mathrm{sr}}(4) m_{\mathrm{int}}^4$ for every $m_{\mathrm{int}} \in \mathbb{Z}$;
+  \item in $R$, $(1 -\allowbreak{} t)^3(1 +\allowbreak{} 2t +\allowbreak{} 2t^2 +\allowbreak{} t^3) =\allowbreak{} (1 -\allowbreak{} t)(1 -\allowbreak{} t^2)(1 -\allowbreak{} t^3)$, while in $\mathbb{Z}$ one has $h_{\mathrm{Br}}(0) = 1$, $h_{\mathrm{Br}}(1) -\allowbreak{} 2 h_{\mathrm{Br}}(0) =\allowbreak{} 2$, $h_{\mathrm{Br}}(2) -\allowbreak{} 2 h_{\mathrm{Br}}(1) +\allowbreak{} h_{\mathrm{Br}}(0) =\allowbreak{} 2$, $h_{\mathrm{Br}}(3) -\allowbreak{} 2 h_{\mathrm{Br}}(2) +\allowbreak{} h_{\mathrm{Br}}(1) =\allowbreak{} 1$, and $h_{\mathrm{Br}}(k_{\mathrm{br}} +\allowbreak{} 4) -\allowbreak{} 2 h_{\mathrm{Br}}(k_{\mathrm{br}} +\allowbreak{} 3) +\allowbreak{} h_{\mathrm{Br}}(k_{\mathrm{br}} +\allowbreak{} 2) =\allowbreak{} 0$ for every $k_{\mathrm{br}} \in \mathbb{N}$.
+\end{itemize}
+  \item \emph{Two-dimensional $(2, 1)$ Temperley--Lieb overlap lock and cubic-braid spectral \refterm{polynomial}.} On arrays $M, N : \{\mathrm{true}, \mathrm{false}\}^2 \to\allowbreak{} R$ with entrywise addition $+$, subtraction $-$, scalar product $(r \cdot M)(i, j) := r M(i, j)$, identity $I_2(i, j) := 1$ for $i = j$ and $0$ for $i \ne j$, zero array $0_2(i, j) := 0$, and composition $(M \circ N)(i, j) :=\allowbreak{} M(i, \mathrm{true}) N(\mathrm{true}, j) +\allowbreak{} M(i, \mathrm{false}) N(\mathrm{false}, j)$, define $e_1(\mathrm{true}, \mathrm{true}) :=\allowbreak{} \delta$ and $e_1(i, j) := 0$ otherwise, and define $e_2(\mathrm{true}, \mathrm{true}) :=\allowbreak{} \delta c$, $e_2(\mathrm{true}, \mathrm{false}) :=\allowbreak{} \delta b$, $e_2(\mathrm{false}, \mathrm{true}) :=\allowbreak{} \delta b'$, and $e_2(\mathrm{false}, \mathrm{false}) :=\allowbreak{} \delta(1 -\allowbreak{} c)$. Then $e_1 \circ e_1 = \delta \cdot e_1$, $e_2 \circ e_2 = \delta \cdot e_2$, and $(e_1 +\allowbreak{} e_2 -\allowbreak{} \delta \cdot I_2) \circ (e_1 +\allowbreak{} e_2 -\allowbreak{} \delta \cdot I_2) =\allowbreak{} (\delta^2 c) \cdot I_2$; whenever $\delta$ is left-regular in $R$ ($\forall r \in R,\; \delta r =\allowbreak{} 0 \implies r =\allowbreak{} 0$),
+\[
+(e_1 \circ e_2 \circ e_1 = e_1 \;\land\; e_2 \circ e_1 \circ e_2 = e_2) \iff \delta^2 c = 1;
+\]
+and whenever $\delta^2 c = 1$,
+\[
+\bigl(e_1 + e_2 - (\delta + 1)\cdot I_2\bigr) \circ \bigl(e_1 + e_2 - (\delta - 1)\cdot I_2\bigr) = 0_2.
+\]
+  \item \emph{Jucys--Murphy commutativity and $H_3$ Burnside dimension \refterm{partition}.} In the associative ring $A$, $(T_1 T_1)\bigl(T_2 (T_1 T_1) T_2\bigr) =\allowbreak{} \bigl(T_2 (T_1 T_1) T_2\bigr)(T_1 T_1)$, and in $\mathbb{N}$, $1^2 + 1^2 + 2^2 = 6$ and $1 + 2 + 2 + 1 = 6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:anick-koszul-homological-and-cubic-braid-unification}
+  \blockannot[drafted]{prf:anick-koszul-homological-and-cubic-braid-unification}{}{meqou-geometry-and-mass/mass-endomorphism/anick-koszul-homological-and-cubic-braid-unification-proof.md}
+  \uses{thm:anick-koszul-homological-and-cubic-braid-unification}
+The four families separate quadratic monic rewriting systems from cubic-braid quotients over an arbitrary \refterm{commutative-ring}{commutative ring}: minimal overlap bounds force quadratic Anick tails to have unit length and collapse to the braided Koszul complex, cubic and quartic Coxeter overlaps push Anick chains off the Koszul diagonal and create gaps or negative terms in formal Fröberg inverses, enforcing $e_1 \circ e_2 \circ e_1 = e_1$ on rank-$1$ projectors eliminates the continuous overlap parameter via $\delta^2 c = 1$, and repeated associativity rewrites commute the Jucys--Murphy squares.
+
+For Item 1, structural induction on $\mathrm{IsAnickChain}(O, n, \mathrm{cs})$ gives $\vert \mathrm{cs}\vert  = 1$ at $n = 0$ and increments $\vert \mathrm{cs}\vert $ by $1$ at each overlap step, while inversion at $n = 1$ shows $\mathrm{cs} =\allowbreak{} [[x], w_{\mathrm{next}}]$ with $v \sqsubseteq_{\mathrm{suf}} [x] \mathbin{+\!+} w_{\mathrm{next}}$ and $\vert w_{\mathrm{next}}\vert  <\allowbreak{} \vert v\vert $, forcing the prefix before $v$ to be empty so $\mathrm{chainWord}(\mathrm{cs}) =\allowbreak{} v \in O$. When $\vert v\vert  = 2$ for every $v \in O$, any minimal overlap step satisfies $0 <\allowbreak{} \vert w_{\mathrm{next}}\vert  <\allowbreak{} 2$, hence $\vert w_{\mathrm{next}}\vert  = 1$; induction on $n$ then gives $\vert w\vert  = 1$ for every block $w \in \mathrm{cs}$ and $\mathrm{chainDeg}(\mathrm{cs}) =\allowbreak{} n +\allowbreak{} 1$. On $\mathbb{A}_q^2$, case analysis on $(\alpha, \beta) \in \mathbb{N} \times \mathbb{N}$ gives $((h \cdot y) \cdot_q x)(\alpha, \beta) =\allowbreak{} q\,((h \cdot_q x) \cdot y)(\alpha, \beta)$, so $d_1^{(q)}(d_2^{(q)}(h)) = 0$, while evaluating $d_1^{(q)}(s_0(f))$ on $(\alpha, \beta) \ne (0, 0)$, $d_2^{(q)}(s_1(f_1, f_2)) +\allowbreak{} s_0(d_1^{(q)}(f_1, f_2))$, and $s_1(d_2^{(q)}(h))$ verifies all three contracting-homotopy identities over the base \refterm{ring} $R$. In $\mathbb{Z}$, parity case analysis on $d_{\mathrm{deg}}$ writes each product $(d_{\mathrm{deg}} +\allowbreak{} j +\allowbreak{} 1)(d_{\mathrm{deg}} +\allowbreak{} j) =\allowbreak{} 2 a_j$ exactly, after which $2(a_4 - 3 a_3 + 3 a_2 - a_1) = 0$ cancels identically.
+
+For Item 2, finite suffix checks confirm that $[1] \mathbin{+\!+} [0, 1] =\allowbreak{} [1, 0, 1] \in O_{\mathrm{NC}_3}$ has no obstruction suffix on its proper nonempty prefix $[1] \mathbin{+\!+} [0] = [1, 0]$ (giving an Anick $1$-chain of degree $3$), that extending $[0, 1]$ by $[1]$ (via $[1, 1] \in O_{\mathrm{NC}_3}$) and by $[0, 1]$ (via $[1, 0, 1] \in O_{\mathrm{NC}_3}$) gives Anick $2$-chains of degrees $4$ and $5$, and that $[2] \mathbin{+\!+} [1, 0, 2] =\allowbreak{} [2, 1, 0, 2] \in O_{\mathrm{NC}_4}$ avoids obstruction suffixes on $[2, 1]$ and $[2, 1, 0]$ (giving an Anick $1$-chain of degree $4$). Unrolling the linear recurrence for $b_{\mathrm{nc}}$ at $k = 0, 1, 2, 3$ uniquely yields $b_{\mathrm{nc}}(1) = 2$, $b_{\mathrm{nc}}(2) = 2$, $b_{\mathrm{nc}}(3) = 1$, $b_{\mathrm{nc}}(4) = 0$, $b_{\mathrm{nc}}(5) = 0$, and $b_{\mathrm{nc}}(6) = 1$, while substituting $b_{\mathrm{sr}}(0..4) =\allowbreak{} (1, 2, 0, -2, -1)$ expands $(1 +\allowbreak{} m_{\mathrm{int}})^2(1 -\allowbreak{} m_{\mathrm{int}}^2) =\allowbreak{} 1 +\allowbreak{} 2 m_{\mathrm{int}} -\allowbreak{} 2 m_{\mathrm{int}}^3 -\allowbreak{} m_{\mathrm{int}}^4$ with $b_{\mathrm{sr}}(3) = -2 < 0$ and $b_{\mathrm{sr}}(4) = -1 < 0$. Ring \refterm{polynomial} expansion gives $(1 -\allowbreak{} t)^3(1 +\allowbreak{} 2t +\allowbreak{} 2t^2 +\allowbreak{} t^3) =\allowbreak{} (1 -\allowbreak{} t)(1 -\allowbreak{} t^2)(1 -\allowbreak{} t^3)$, and direct evaluation at degrees $0, 1, 2, 3$ together with $6(k_{\mathrm{br}} +\allowbreak{} 4) -\allowbreak{} 3 -\allowbreak{} 2(6(k_{\mathrm{br}} +\allowbreak{} 3) -\allowbreak{} 3) +\allowbreak{} (6(k_{\mathrm{br}} +\allowbreak{} 2) -\allowbreak{} 3) =\allowbreak{} 0$ verifies the $h_{\mathrm{Br}}$ recurrence.
+
+For Item 3, entrywise evaluation on $\{\mathrm{true}, \mathrm{false}\}^2$ using $b b' = c(1 - c)$ yields $e_1 \circ e_1 = \delta \cdot e_1$, $e_2 \circ e_2 = \delta \cdot e_2$, and $(e_1 +\allowbreak{} e_2 -\allowbreak{} \delta \cdot I_2)^{\circ 2} =\allowbreak{} (\delta^2 c) \cdot I_2$. The $(\mathrm{true}, \mathrm{true})$ entry of $e_1 \circ e_2 \circ e_1 - e_1$ equals $\delta^3 c -\allowbreak{} \delta =\allowbreak{} \delta(\delta^2 c -\allowbreak{} 1)$; when $\delta$ is left-regular, $e_1 \circ e_2 \circ e_1 = e_1$ implies $\delta^2 c = 1$, and conversely $\delta^2 c = 1$ together with $b b' = c(1 - c)$ forces all four entries of $e_1 \circ e_2 \circ e_1 - e_1$ and $e_2 \circ e_1 \circ e_2 - e_2$ to vanish, as well as all four entries of $\bigl(e_1 +\allowbreak{} e_2 -\allowbreak{} (\delta +\allowbreak{} 1)\cdot I_2\bigr) \circ \bigl(e_1 +\allowbreak{} e_2 -\allowbreak{} (\delta -\allowbreak{} 1)\cdot I_2\bigr)$.
+
+For Item 4, applying $T_1 T_2 T_1 = T_2 T_1 T_2$ three times inside the associative ring $A$ gives $(T_1 T_1)(T_2 T_1 T_1 T_2) =\allowbreak{} T_1(T_1 T_2 T_1)(T_1 T_2) =\allowbreak{} T_1(T_2 T_1 T_2)(T_1 T_2) =\allowbreak{} (T_1 T_2 T_1)(T_2 T_1 T_2) =\allowbreak{} (T_2 T_1 T_2)(T_1 T_2 T_1) =\allowbreak{} (T_2 T_1)(T_2 T_1 T_2) T_1 =\allowbreak{} (T_2 T_1)(T_1 T_2 T_1) T_1 =\allowbreak{} (T_2 T_1 T_1 T_2)(T_1 T_1)$, while $1^2 + 1^2 + 2^2 = 6 = 1 + 2 + 2 + 1$ holds by arithmetic.
+\end{proof}
+
+\section{Categorical mass foundations: eigenspace decompositions}
 \label{sec:categorical-mass-eigenspaces}
 \sectionannot{sec:categorical-mass-eigenspaces}
 \phantomsection\label{sec:categorical-mass-foundations-intro}
@@ -14593,6 +14648,60 @@ $c_k$ & $-1$ & $3/2$ & $1/2$ & $-15$ & $-135/4$ & $-238/3$ & $-1211/8$ & $-4559/
 
 All of them lie in $\mathbb{Z}[1/6]$. The rungs exist because $R(0) \neq 0$: a power series with nonzero constant term factors uniquely as a product $\prod_k (1 + c_k x^k)$, the $k$-th rung being fixed by the coefficient of $x^k$ once the lower rungs are known.
 \end{definition}
+
+\begin{theorem}[{Koszul--Skein shift identities, Borromean $(2, 1)$ character factorization, ordered-ring determinant bound equivalence, and multi-threshold regime separation}]
+  \label{thm:gs-confinement-character-and-koszul-determinant-unification}
+  \blockannot[compiled]{thm:gs-confinement-character-and-koszul-determinant-unification}{QOU.GrobnerShirshov.GSConfinementKoszulUnification.gs_confinement_character_and_koszul_determinant_package}{meqou-geometry-and-mass/mass-endomorphism/gs-confinement-character-and-koszul-determinant-unification.md}
+  \uses{prop:borromean-markov-trace-closed-form, meqou-foundations:def:aether-parameter}
+Let $R$ be a strictly linearly ordered \refterm{commutative-ring}{commutative ring} (hereafter the ordered base \refterm{ring} $R$). Fix reciprocal deformation elements $q, p \in R$ (aether deformation parameter), a reciprocal two-strand share element $s_4 \in R$, and threshold-square elements $h_{D,\mathrm{sq}}, h_{N,\mathrm{sq}} \in R$ satisfying $q p = 1$ and $s_4(q + p) = 1$. Define in $R$ the two-sided skein step $h := q - p$, the symmetric quantum integers $[2]_q := q + p$ and $[3]_q := q^2 + 1 + p^2$, the self-dual shift scalar $K_{W,W^*} := [2]_q - 2$, the single-step $(2, 1)$ character $\chi_{(2,1)}(V_0; q, p) :=\allowbreak{} -(1 +\allowbreak{} h^2)$, the three-fold Borromean $(2, 1)$ character \refterm{polynomial} $\chi_{(2,1)}(V_0^3; q, p) :=\allowbreak{} 2 -\allowbreak{} 3 h^4 -\allowbreak{} h^6$ (\hyperref[prop:borromean-markov-trace-closed-form]{Borromean Markov trace closed form}), and the squared unit-deficit factor $\kappa_0(p) := (1 - p)^2$. Then the following four families of algebraic and ordered-ring laws hold \cite{hoefsmit1974,jones1987,murasugi1996,polishchuk-positselski2005}:
+
+\begin{enumerate}
+  \item \emph{Koszul--Skein ring identities and $(2, 1)$ Borromean character factorizations.} In $R$,
+\[
+[3]_q = 3 + h^2, \qquad 1 + h^2 = [3]_q - 2, \qquad [2]_q^2 - 1 = [3]_q,
+\]
+\[
+h^2 = K_{W,W^*}([2]_q + 2), \qquad q K_{W,W^*} = (q - 1)^2, \qquad [3]_q^2 - 9 = K_{W,W^*}([2]_q + 2)([3]_q + 3),
+\]
+together with $\chi_{(2,1)}(V_0; q, p) =\allowbreak{} -([3]_q -\allowbreak{} 2)$ and the two equivalent factorizations
+\[
+\chi_{(2,1)}(V_0^3; q, p) = ([3]_q - 2)\bigl(3 - ([3]_q - 2)^2\bigr) = \bigl(1 + K_{W,W^*}([2]_q + 2)\bigr)\Bigl(3 - \bigl(1 + K_{W,W^*}([2]_q + 2)\bigr)^2\Bigr).
+\]
+  \item \emph{Reciprocal $[2]_q$-share complement and linear shift-scalar identities.} In $R$ (casting the natural-number differences $2 - 2 = 0$ and $3 - 2 = 1$ into $R$),
+\[
+[2]_q^2(1 - s_4^2) = [3]_q, \qquad (2 - 2)\cdot [3]_q = 0, \qquad (3 - 2)\cdot [3]_q = [3]_q, \qquad 1 + K_{W,W^*} = [2]_q - 1.
+\]
+  \item \emph{Ordered-ring $(2, 1)$ character sign equivalences and threshold reversal.} In the strictly linearly ordered commutative ring $R$, one has $0 < [3]_q - 2$ and $\chi_{(2,1)}(V_0; q, p) < 0$, together with the square-root-free sign equivalences
+\[
+0 \le \chi_{(2,1)}(V_0^3; q, p) \iff ([3]_q - 2)^2 \le 3 \iff \bigl(1 + K_{W,W^*}([2]_q + 2)\bigr)^2 \le 3,
+\]
+\[
+0 < \chi_{(2,1)}(V_0^3; q, p) \iff ([3]_q - 2)^2 < 3,
+\]
+and the strict sign reversal $3 <\allowbreak{} ([3]_q -\allowbreak{} 2)^2 \implies \chi_{(2,1)}(V_0^3; q, p) <\allowbreak{} 0$.
+  \item \emph{Strict interior window $1 < q \le 5/4$ and multi-threshold regime separation.} In $R$:
+\begin{itemize}
+  \item if $1 < q$, then $0 < \kappa_0(p)$;
+  \item if $1 < q$ and $4 q \le 5$, then $0 < \chi_{(2,1)}(V_0^3; q, p)$, $([3]_q - 2)^2 < 3$, and $0 < [3]_q^2 - 9$;
+  \item if $1 < q$, $0 \le h_{D,\mathrm{sq}}$, $h_{D,\mathrm{sq}} <\allowbreak{} h_{N,\mathrm{sq}}$, and $(1 + h_{N,\mathrm{sq}})^2 = 3$, then $h_{D,\mathrm{sq}} <\allowbreak{} h^2 \le\allowbreak{} h_{N,\mathrm{sq}}$ implies $0 \le \chi_{(2,1)}(V_0^3; q, p)$ and $0 < \kappa_0(p)$, whereas $h_{N,\mathrm{sq}} < h^2$ implies $\chi_{(2,1)}(V_0^3; q, p) < 0$ and $0 < \kappa_0(p)$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:gs-confinement-character-and-koszul-determinant-unification}
+  \blockannot[drafted]{prf:gs-confinement-character-and-koszul-determinant-unification}{}{meqou-geometry-and-mass/mass-endomorphism/gs-confinement-character-and-koszul-determinant-unification-proof.md}
+  \uses{thm:gs-confinement-character-and-koszul-determinant-unification}
+The four families reduce sixth-degree skein characters and multi-threshold orderings to quadratic completions in $u := 1 + h^2 = [3]_q - 2$ over a strictly linearly ordered \refterm{commutative-ring}{commutative ring}: substituting $q p = 1$ expresses every character and difference of squares through $u$ and $K_{W,W^*}$, strict positivity $u = 1 + h^2 > 0$ makes the sign of $\chi_{(2,1)}(V_0^3; q, p) =\allowbreak{} u(3 -\allowbreak{} u^2)$ agree identically with the sign of $3 - u^2$, and linear rational bounds on $1 < q \le 5/4$ trap $400 u \le 481$ inside $u^2 < 3$.
+
+For Item 1, using $q p = 1$ in the base \refterm{ring} $R$ gives $[3]_q =\allowbreak{} (q -\allowbreak{} p)^2 +\allowbreak{} 2(q p) +\allowbreak{} 1 =\allowbreak{} 3 +\allowbreak{} h^2$, whence $1 + h^2 = [3]_q - 2$ and $[2]_q^2 -\allowbreak{} 1 =\allowbreak{} q^2 +\allowbreak{} 2(q p) +\allowbreak{} p^2 -\allowbreak{} 1 =\allowbreak{} [3]_q$. Likewise, $h^2 =\allowbreak{} (q +\allowbreak{} p)^2 -\allowbreak{} 4(q p) =\allowbreak{} ([2]_q -\allowbreak{} 2)([2]_q +\allowbreak{} 2) =\allowbreak{} K_{W,W^*}([2]_q +\allowbreak{} 2)$ and $q K_{W,W^*} =\allowbreak{} q^2 +\allowbreak{} q p -\allowbreak{} 2 q =\allowbreak{} (q -\allowbreak{} 1)^2$, so $[3]_q^2 -\allowbreak{} 9 =\allowbreak{} ([3]_q -\allowbreak{} 3)([3]_q +\allowbreak{} 3) =\allowbreak{} h^2([3]_q +\allowbreak{} 3) =\allowbreak{} K_{W,W^*}([2]_q +\allowbreak{} 2)([3]_q +\allowbreak{} 3)$. Substituting $1 + h^2 = [3]_q - 2$ gives $\chi_{(2,1)}(V_0; q, p) =\allowbreak{} -([3]_q -\allowbreak{} 2)$, while expanding the \refterm{polynomial} $(1 +\allowbreak{} h^2)\bigl(3 -\allowbreak{} (1 +\allowbreak{} h^2)^2\bigr) =\allowbreak{} (1 +\allowbreak{} h^2)(2 -\allowbreak{} 2 h^2 -\allowbreak{} h^4) =\allowbreak{} 2 -\allowbreak{} 3 h^4 -\allowbreak{} h^6 =\allowbreak{} \chi_{(2,1)}(V_0^3; q, p)$ and replacing $1 + h^2$ by $[3]_q - 2$ or $1 + K_{W,W^*}([2]_q + 2)$ gives both factorizations.
+
+For Item 2, squaring $s_4 [2]_q = 1$ yields $[2]_q^2 s_4^2 = 1$, so $[2]_q^2(1 -\allowbreak{} s_4^2) =\allowbreak{} [2]_q^2 -\allowbreak{} 1 =\allowbreak{} [3]_q$ by Item 1. Natural-number subtraction gives $2 - 2 = 0$ and $3 - 2 = 1$, whose casts multiply $[3]_q$ to $0$ and $[3]_q$, while $1 +\allowbreak{} K_{W,W^*} =\allowbreak{} 1 +\allowbreak{} ([2]_q -\allowbreak{} 2) =\allowbreak{} [2]_q -\allowbreak{} 1$.
+
+For Item 3, since $h^2 \ge 0$ in any linearly ordered commutative ring, $0 < 1 \le 1 + h^2 = [3]_q - 2$, which immediately implies $\chi_{(2,1)}(V_0; q, p) =\allowbreak{} -([3]_q -\allowbreak{} 2) <\allowbreak{} 0$. Because the first factor $[3]_q - 2 > 0$ in $\chi_{(2,1)}(V_0^3; q, p) =\allowbreak{} ([3]_q -\allowbreak{} 2)\bigl(3 -\allowbreak{} ([3]_q -\allowbreak{} 2)^2\bigr)$ is strictly positive, the product is nonnegative (respectively strictly positive, strictly negative) if and only if $3 - ([3]_q - 2)^2 \ge 0$ (respectively $> 0$, $< 0$), yielding $0 \le\allowbreak{} \chi_{(2,1)}(V_0^3; q, p) \iff ([3]_q -\allowbreak{} 2)^2 \le\allowbreak{} 3$, its $K_{W,W^*}$ restatement via $[3]_q -\allowbreak{} 2 =\allowbreak{} 1 +\allowbreak{} K_{W,W^*}([2]_q +\allowbreak{} 2)$, $0 <\allowbreak{} \chi_{(2,1)}(V_0^3; q, p) \iff ([3]_q -\allowbreak{} 2)^2 <\allowbreak{} 3$, and $3 <\allowbreak{} ([3]_q -\allowbreak{} 2)^2 \implies \chi_{(2,1)}(V_0^3; q, p) <\allowbreak{} 0$.
+
+For Item 4, if $1 < q$, then $1 - p \ne 0$ (since $p = 1$ would force $q = q \cdot 1 = 1$), so $\kappa_0(p) = (1 - p)^2 > 0$. If in addition $4 q \le 5$, positivity $q > 1 > 0$ and $q p = 1$ force $0 < p < 1$ and $4 = 4(q p) \le 5 p$; hence $0 < h = q - p$ and $20 h = 20 q - 20 p \le 25 - 16 = 9$, giving $400 h^2 = (20 h)^2 \le 81$ and $0 < 400(1 + h^2) \le 481$, so $400^2(1 +\allowbreak{} h^2)^2 \le\allowbreak{} 481^2 =\allowbreak{} 231{,}361 <\allowbreak{} 480{,}000 =\allowbreak{} 3 \cdot 400^2$, i.e., $([3]_q - 2)^2 < 3$ (hence $0 < \chi_{(2,1)}(V_0^3; q, p)$ by Item 3) and $[3]_q^2 -\allowbreak{} 9 =\allowbreak{} (3 +\allowbreak{} h^2)^2 -\allowbreak{} 9 =\allowbreak{} 6 h^2 +\allowbreak{} h^4 >\allowbreak{} 0$. Finally, when $1 < q$, $0 \le\allowbreak{} h_{D,\mathrm{sq}} <\allowbreak{} h_{N,\mathrm{sq}}$, and $(1 + h_{N,\mathrm{sq}})^2 = 3$, monotonicity of squaring on positive elements gives $(1 +\allowbreak{} h^2)^2 \le\allowbreak{} (1 +\allowbreak{} h_{N,\mathrm{sq}})^2 =\allowbreak{} 3$ for $h_{D,\mathrm{sq}} <\allowbreak{} h^2 \le\allowbreak{} h_{N,\mathrm{sq}}$ (so $0 \le \chi_{(2,1)}(V_0^3; q, p)$) and $(1 +\allowbreak{} h^2)^2 >\allowbreak{} (1 +\allowbreak{} h_{N,\mathrm{sq}})^2 =\allowbreak{} 3$ for $h_{N,\mathrm{sq}} < h^2$ (so $\chi_{(2,1)}(V_0^3; q, p) < 0$), with $0 < \kappa_0(p)$ throughout.
+\end{proof}
 
 \section{Per-block $\chi$ closed forms, $\Delta\mathrm{tr}_M$ machinery, and canonical Markov weights}
 \label{sec:hecke-chi-per-block-delta-tau-canonical-weights}
@@ -21588,6 +21697,8 @@ With these in hand, \hyperref[sec:ns-approaches]{the critical-exponent section} 
 
 \textbf{Isotropic $A_4^*$ Voronoi stencil and ensemble viscosity.} While the internal single-sector quantum viscosity $\nu_q = (q - 1)/(2q)$ vanishes as $q \to 1^+$ (collapsing to inviscid Euler flow), pulling an interacting ensemble back through the relaxation transfer operator on the four-dimensional $A_4^*$ Voronoi combination $3 S_1(A_4^*) + S_2(A_4^*)$ (exact second- and fourth-rank isotropy with sound speed $c_s^2 = 1/6$, projecting on the spatial slice to twelve face-centred cubic, sixteen body-centred cubic, and two rest vectors) yields exact convective momentum flux and positive Chapman–Enskog shear viscosity $\nu_{\mathrm{ens}} =\allowbreak{} c_s^2(\tau_{\mathrm{coll}} -\allowbreak{} \tfrac{1}{2}\Delta t)$ that remains finite as $q \to 1^+$ for any ensemble with finite classical collision rate. This separates the $\nu_q \to 0$ Euler collapse cleanly from fixed-viscosity classical Navier–Stokes hydrodynamics, while leaving classical three-dimensional global smoothness open.
 
+\textbf{General-tower $A_{d+1}^*$ fluid isotropy, Tangherlini horizon thermodynamics, and Friedmann scaling across $d = 1, \dots, 6$ (top-down exhaustion).} Lifting the permutohedral lattice construction to arbitrary spatial dimension $d \ge 1$ ($N = d + 2$) unifies both continuum fluid isotropy and emergent gravitational scaling into one exact algebraic ladder. Every $A_{d+1}^*$ lattice satisfies exact cleared second-moment projector isotropy $\sum_a w_{a,i} w_{a,j} =\allowbreak{} N(N\delta_{ij} -\allowbreak{} 1)$, while fourth-rank two-shell fluid isotropy on the hyperplane $\sum u_a = 0$ obeys the single identity $(6 - d)S_1 + S_2 = 3(\sum u_a^2)^2$: at $d = 1$ ($A_2^*$) the first shell alone is isotropic, at $d = 3$ ($A_4^*$) the weight $6 - d = 3$ recovers the exact $3 S_1 + S_2$ Voronoi ratio directly as a special case, at $d = 6$ ($A_7^*$) the first-shell weight hits zero so the second shell alone is isotropic, and for every $d \ge 7$ the negative weight $6 - d < 0$ obstructs positive two-shell fluid isotropy altogether. Across the same spatial ladder ($d = 2, \dots, 6$), $d$-dimensional Tangherlini horizons obey the cleared Hawking temperature law $4\pi r_s T_H(d) = d - 2$ and exact Smarr relation $(d -\allowbreak{} 1) T_H S_{\mathrm{BH}} =\allowbreak{} (d -\allowbreak{} 2) M$: at $d = 2$ gravity is topological with zero propagating metric tensor modes and $d - 2 = 0$; at $d = 3$ space uniquely combines two transverse-traceless tensor modes, linear horizon radius $r_s = 2GM$, quadratic entropy $S_{\mathrm{BH}} \propto M^2$, and strictly stable bound Keplerian orbits ($(d - 2)(4 - d) > 0 \iff d = 3$); and for $d = 4, 5, 6$ the metric tensor mode count climbs to $5, 9, 14$ with sub-quadratic entropy $S_{\mathrm{BH}} \propto M^{3/2}, M^{4/3}, M^{5/4}$. In homogeneous cosmology, the general-tower Friedmann equation $d(d - 1)H^2 = 16\pi G_d \rho$ gives traceless radiation equation of state $w_{\mathrm{rad}} = 1/d$ ($\rho_{\mathrm{rad}} \propto a^{-(d+1)}$), expansion exponents $p_{\mathrm{rad}} = 2/(d + 1)$ and $p_{\mathrm{mat}} = 2/d$, deceleration identity $p(1 + q_{\mathrm{dec}}) = 1$, and acceleration threshold $w_{\mathrm{accel}} = 2/d - 1$, recovering the familiar $d = 3$ laws ($t^{1/2}$ radiation, $t^{2/3}$ dust, $w < -1/3$) as one theorem-selected rung.
+
 \phantomsection\label{sec:brane-fluid}
 This section uses \hyperref[chap:brings-surface]{\emph{Bring's Surface}}, \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the Aether}} and \emph{Nuclear Interactions and Binding}.
 
@@ -23376,6 +23487,11 @@ C.~H. Bennett.
 \newblock {Logical Reversibility of Computation}.
 \newblock {\em IBM Journal of Research and Development}, 17(6):525--532, 1973.
 
+\bibitem{bergman1978}
+George~M. Bergman.
+\newblock {The diamond lemma for ring theory}.
+\newblock {\em Advances in Mathematics}, 29(2):178--218, 1978.
+
 \bibitem{bhattacharyya2008}
 Sayantani Bhattacharyya, Veronika~E. Hubeny, Shiraz Minwalla, and Mukund
   Rangamani.
@@ -23425,6 +23541,11 @@ David Bohm.
 Gabriella B{\"o}hm, Florian Nill, and Korn{\'{e}}l Szlach{\'{a}}nyi.
 \newblock {Weak Hopf Algebras I: Integral Theory and C*-structure}.
 \newblock {\em Journal of Algebra}, 1999.
+
+\bibitem{bokut2001}
+L.~A. Bokut and L.-S. Shiao.
+\newblock {Gr{\"o}bner-Shirshov bases for Coxeter groups}.
+\newblock {\em Communications in Algebra}, 29(9):4305--4319, 2001.
 
 \bibitem{bolza1887}
 Oskar Bolza.
@@ -24260,6 +24381,11 @@ Hitoshi Murakami and Yoshiyuki Yokota.
   surgery spaces}.
 \newblock 2004.
 
+\bibitem{murasugi1996}
+Kunio Murasugi.
+\newblock {\em {Knot Theory and Its Applications}}.
+\newblock Birkh{\"a}user, 1996.
+
 \bibitem{murphy1992}
 G.~E. Murphy.
 \newblock {On the representation theory of the symmetric groups and associated
@@ -24480,6 +24606,11 @@ Y.~Shi.
 \newblock {Both Toffoli and Controlled-NOT need little help to do universal
   quantum computation}.
 \newblock {\em Quantum Information and Computation}, 3(1):84--92, 2003.
+
+\bibitem{shirshov1962}
+A.~I. Shirshov.
+\newblock {Some algorithmic problems for Lie algebras}.
+\newblock {\em Sibirskii Matematicheskii Zhurnal}, 3:292--296, 1962.
 
 \bibitem{stanley1999}
 Richard~P. Stanley.
