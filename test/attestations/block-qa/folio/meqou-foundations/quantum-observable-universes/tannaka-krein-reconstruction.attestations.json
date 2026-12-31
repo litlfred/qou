@@ -1139,6 +1139,23 @@
         "severity": "minor",
         "evidence": "'The deformation parameter $q$ is entirely determined by the braiding.' - 'entirely' adds nothing to 'determined' and overstates a claim the block does not argue.",
         "notes": "fix applied: 'is entirely determined by the braiding' -> 'is determined by the braiding'."
+      },
+      {
+        "field_hash": {
+          "md": "a0a56605ee27",
+          "ts": "273b82d7435a",
+          "lean": "c62d175664f8",
+          "lean_statement": "d941754e0d19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of tannaka-krein-reconstruction.md: restated over [CommRing R] ('The parameter q there is fixed by the braiding through its eigenvalue on S^2 V'); 'entirely' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

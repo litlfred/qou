@@ -168,7 +168,10 @@ def main() -> int:
                 "requiring the Hoefsmit-rep construction."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic q->1 pole singularity analysis of scalar q-Pochhammer c_k candidates; never reads q0",
+    })
     print(f"  Witness: qbeta-ck-scalar-route-singularity-probe.witness.json")
     return 0
 

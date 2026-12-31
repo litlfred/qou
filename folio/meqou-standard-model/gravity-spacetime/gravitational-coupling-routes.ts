@@ -15,6 +15,7 @@ export default remark({
   },
   uses: [
     "conj:gravitational-coupling-fefferman",
+    "thm:generic-gravity-planck-and-koszul-supertrace-pullback",
     "meqou-foundations:def:q-yang-mills-levi",
     "meqou-foundations:def:categorical-dirac-operator",
     "meqou-geometry-and-mass:def:gravitational-constant",

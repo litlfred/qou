@@ -565,6 +565,23 @@
         "severity": "major",
         "evidence": "closer: 'The choice of q_0 is not free - it's locked by the unitarity requirement...'",
         "notes": "fixed: 'It is not an independent posit, but a consequence of existing unitarity.' merged into prior sentence. Remaining closer is structural + math-adjacent overclaim: Wenzl's range is all of R>0, so unitarity locks q_0's regime, not its value. Proposed: 'The real positive range is exactly Wenzl's unitarity range, so the unitarity requirement fixes the regime of q_0, though not its value.' Not edited."
+      },
+      {
+        "field_hash": {
+          "md": "9aec0f0c147c",
+          "ts": "dbd5f7c23769",
+          "lean": "2078aab1e6e0",
+          "lean_statement": "92ac96ee4584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): restated as prop:haploid-aether-q-system; the rhetorical negation-contrast closer was replaced by the mathematical scope statement that every q in R_{>0} satisfies Wenzl's criterion equally while q_0 is fixed elsewhere by calibration."
       }
     ],
     "trap-rhetorical-pivot": [
