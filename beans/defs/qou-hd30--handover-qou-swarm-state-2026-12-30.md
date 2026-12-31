@@ -1,4 +1,4 @@
-# QOU Swarm Living Handover — 2026-12-31 `04:01 UTC`
+# QOU Swarm Living Handover — 2026-12-31 `04:21 UTC`
 
 > **Role Boundary (2026-12-31T00:14Z Owner Ruling):** **ACTIVE MERGE MANAGER.** User explicitly ruled: *"you are now merge manager"*. Running verified Merge Trains in `/home/antigravity/worktrees/merge-train` with ALL 6 blocking gates (`fsh-guts-deletion-guard`, `check-ts-string-escapes`, `literature-first-check`, `no-orphan-lean-audit`, `kg-update-check --check`, `strangler-ratchet-diff --fast --jobs 4`), SHA-preserving additive `QOU.lean` import resolution (never `git rebase` or `--force` on 2-step witnesses), NEVER passing `--delete-branch`, and verifying EVERY landed PR with `verify-merge-replay.py` (`MISSING: 0`).
 > **Synced Living Stores:**
@@ -6,25 +6,26 @@
 > 2. GitHub Work Item: [Issue #18883](https://github.com/litlfred/qou/issues/18883)
 > 3. Local Artifact: [`swarm_handover.md`](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/56cb533c-a588-4497-ab75-c83984c8c6c7/swarm_handover.md)
 
-## 1. Active Merge Manager Status (`04:01 UTC`)
-- **`origin/main` tip:** `a6af0705e463` (`docs(vol1,vol2,vol3,vol4): Wave-20 disjoint General-Tower master integration`).
-- **Open `ready-to-merge` Non-Draft Queue:** **`34`** Ready PRs (`6` fresh `>= #21900`: `#22163..#22167` landing right now + `#22030` standalone; `28` older `< #21900`) — **down from `212 → 34` (`-178` PRs cleared!!)**
-- **Milestone: `166` PRs Landed Directly So Far (`171` in ~2 min; `0` Lost Commits, `0` Failed Replays!):**
-  - **Train 1B:** `14 / 14` landed (`+3` peer-merged = `17 / 17`).
-  - **Train 2:** `27 / 27` landed (`#21882, #21924..#21991`).
-  - **Train 3:** `29 / 29` landed (`#21927, #21961, #21985, #21992..#22026`).
-  - **Train 4 (`30 / 30` Clean Sweep):** `27 / 27` landed (`+2` peer-merged).
-  - **Train 5 (`30 / 30` Clean Sweep):** `28 / 28` landed (`+1` peer-merged).
-  - **Train 6 (`30 / 30` Clean Sweep):** `30 / 30` landed (`#22116..#22150`, `0` failed!).
-  - **Train 7 (`16 / 16` Clean Sweep — 4th Consecutive 100% Clean Sweep!):**
-    - Batch 7A (`8/8`: `#22151..#22158`, including Grand 16-Lock Matrix `#22158`) + first 3 of Batch 7B (`#22159, #22161, #22162` [Wave 20!]) landed cleanly; final 5 (`#22163..#22167` — T28, T29, Wave 21 `#22165`, Nuclear Mission 8 `#22166`, `1/α` Phase 2 `#22167`) landing right now (~2 min left!), immediately triggering **`paper-pdf.yml`** on `main`!
-- **Next Steps Right After Train 7 Completes (~2 min):**
-  1. Monitor the freshly triggered **`paper-pdf.yml`** workflow run (~8–10 min on GitHub Actions) and deliver the **brand-new combined 5-volume PDF** containing ALL `171` newly landed PRs (Waves 1–21, Track-2 Pillars `1–12`, General QOU Tower Pillars `T1–T29`, Nuclear Missions 7–8, `1/α` inf-vol Phases 1–2)!
-  2. Triage the **`28` older `< #21900` Ready PRs** + standalone `#22030` (`index.lock.json` composite PDF PR) in **Train 8**!
+## 1. Active Merge Manager Status (`04:21 UTC`) — 100% OF CLEAN QUEUE DRAINED!
+- **`origin/main` tip:** `b693a4fb6dc3` (`Merge pull request #22167` — `1/α` Infinite-Volume Phase 2!).
+- **Open `ready-to-merge` Non-Draft Queue:** **`29`** Ready PRs (down from **`212 → 29`** — **`-183` PRs cleared!!**, **`0` remaining `antigravity/*` PRs open!**):
+  - **`171` PRs Landed Directly Across Trains 1B–7** (`+6` peer-merged = **`177`** cleared; **`0` failed merges, `0` lost commits**, all verified via `verify-merge-replay.py` `MISSING: 0`!):
+    - **Train 1B:** `14` landed (`#21921..#21975`, `+3` peer-merged).
+    - **Train 2:** `27` landed (`#21882, #21924..#21991`).
+    - **Train 3:** `29` landed (`#21927, #21961, #21985, #21992..#22026` — Waves 8–11, `#22000`, `#22015`, `#22020`, `#22026`).
+    - **Train 4 (`30/30` Clean Sweep):** `27` landed (`#22041..#22076`, `+2` peer-merged — complete F-Table 49/49 & N-Table DAG closures, Waves 12–14).
+    - **Train 5 (`30/30` Clean Sweep):** `28` landed (`#22040, #22081..#22115`, `+1` peer-merged — Track-2 Exhaustion Pillars `1–10` including `1B–4B`, Bring Tower spine `#22097`, Unified 114/114 F+N DAG `#22087`, 12-digit `a_e` `#22091`, 13-obs EWPO `#22109`, Nuclear Mission 7 `#22115`, Waves 15–17).
+    - **Train 6 (`30/30` Clean Sweep):** `30` landed (`#22116..#22150` — Pillars `11–12`, 9-channel Higgs, 15-digit `H 1S–2S`, General QOU Tower Pillars `T1–T19`, Waves 18–19, + 4 peer QA/Koszul PRs).
+    - **Train 7 (`16/16` Clean Sweep):** `16` landed (`#22151..#22167` — General QOU Tower Pillars `T14, T20–T29`, Grand 16-Lock Matrix `#22158`, Waves 20–21 `#22162, #22165`, Nuclear Mission 8 `#22166` [verified byte-identical], `1/α` Phase 2 `#22167`, + peer `#22152`).
+  - **Train 8 Triage Complete (`29` Remaining PRs — All Require Author/Owner Action):**
+    - **`28 / 28` older `< #21900` peer `claude/*` PRs** (`#20814..#21765`, including 10 stacked 1,000–2,100-file `g0novz` PRs) have genuine git merge conflicts against post-5-volume-split `origin/main` (`owner-rulings.md`, `q-integer-carrier-baseline.json`, `.github/workflows/lake-cache-refresh.yml`, moved `folio/meqou-*` paths).
+    - **`1` standalone platform repin (`#22030`):** `claude/option-p2-meqou-complete-composite-pdf` bumps `index.lock.json` + `.github/workflows/{compute-qa,paper-pdf,site-publish}.yml` (deferred pending platform repin / workflow authorization).
+- **Fresh 5-Volume PDF Rebuild (`b693a4fb6dc3`, Containing ALL `171` Newly Landed PRs!):**
+  - [`paper-pdf.yml` run `52898349867`](https://github.com/litlfred/qou/actions/runs/52898349867) is in final step 6 (`Build and publish`, `task-5934` watching); will immediately download all 5 volumes and build the updated bookmarked combined PDF (`QOU_All_5_Volumes_b693a4fb6dc3.pdf`) the moment it finishes!
 - **Disk & Cache:** **`37 GB` free** on `/` (`61%` used); `/tmp/qou-mathlib-v435` (`8.2G`) and `/tmp/lean-v4.35.0` (`3.2G`) intact.
-- **Next Timer:** `task-5896` (`sleep 580` → `04:10 UTC` silent half-tick; next 20-min full report + triple handover sync at `04:20 UTC`).
+- **Next Timer:** `task-5939` (`sleep 580` → `04:30 UTC` silent half-tick; next 20-min full report + triple handover sync at `04:40 UTC`).
 
-## 2. Deliverables & Fleet Status (`04:01 UTC`)
-- **Latest 5-Volume PDFs Delivered (`c0af6548a97e`, `01:01 UTC`, `0` LaTeX errors):** Combined bookmarked 2,753-page PDF (`QOU_All_5_Volumes_c0af6548a97e.pdf`) + all 5 individual volume PDFs saved locally and bookmarked; **brand-new rebuild firing automatically in ~2 min** right on top of `#22167`!
-- **Worker Fleet (`0` active / `13` idle, `0` extra worktrees):** All 13 workers (`W1, W2, W4–W14`) idle & on-call.
+## 2. Deliverables & Fleet Status (`04:21 UTC`)
+- **5-Volume PDFs Delivered (`c0af6548a97e`, `01:01 UTC`, 2,753 pages, `0` errors):** Updated `b693a4fb6dc3` rebuild finishing right now!
+- **Worker Fleet (`0` active / `13` idle, `0` extra worktrees):** All 13 workers (`W1, W2, W4–W14`) idle & ready for next user direction.
 - **Open Workitem for Later:** [Issue #21933](https://github.com/litlfred/qou/issues/21933) (`SU(2)` twisted-ribbon & entanglement-braid 3D simulator crediting Jason Hise).
