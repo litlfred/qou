@@ -1,0 +1,292 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T22:48:58.083969+00:00",
+  "commitSha": "270d50a9ffd61da89818cffa8e5e8a62bb9dc79b",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_ring_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge (SymPy exact verification)"
+    },
+    {
+      "name": "flint_160dps_vs_mpmath_150dps_cross_engine_agreement_below_1e_minus_135",
+      "computed": "3.6974202e-146",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Independent python-flint (160 dps) vs mpmath (150 dps) across 61 quantities (worst: F3_remainder_oh8)"
+    },
+    {
+      "name": "f3_bring_koszul_5term_alternating_sandwich_and_geom_mean_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge.f3_oh4_koszul_normalization_and_alternating_sandwich"
+    },
+    {
+      "name": "f3_m1_suppression_strict_and_21770_cross_certified_within_1e_minus_80",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge.f3_mass_splitting_ratio_m1_suppression_and_monotonicity"
+    },
+    {
+      "name": "f10_full_3x3_pmns_unitarity_jarlskog_an_invariance_and_pure12_octant_lock",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge.f10_hodge_dual_12_lower_octant_and_jarlskog_lock"
+    },
+    {
+      "name": "f10_21809_five_pmns_arms_cross_certified_within_1e_minus_80",
+      "computed": "2.4288792134568506350e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness verification of all 5 two-sector Hodge-dual PMNS arms against merged #21809"
+    },
+    {
+      "name": "f10_pure12_lower_octant_vs_cupA_upper_octant_strict_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge.f10_skew_cayley_23_octant_flip_identity"
+    },
+    {
+      "name": "f10_seesaw_2x2_det_3x3_scale_invariance_and_f3_dirac_link_exact",
+      "computed": "0e-158",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge.f10_typeI_seesaw_3x3_scale_invariance_and_f3_link"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 121,
+  "computation": "f3-f10-neutrino-doublet-mean-pmns-and-seesaw-closure",
+  "scriptFile": "f3_f10_neutrino_doublet_mean_pmns_and_seesaw_closure_probe.py",
+  "scriptHash": "fb13d955ca2b",
+  "scriptCommitSha": "270d50a9ffd61da89818cffa8e5e8a62bb9dc79b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f3_f10_neutrino_doublet_mean_pmns_and_seesaw_closure_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f3_f10_neutrino_doublet_mean_pmns_and_seesaw_closure_probe.py --write"
+  },
+  "description": "Unified F-Table Gaps F3 & F10 (Neutrino Sector): Bring/Koszul O(h^4) doublet-mean alternating sandwich, two-sector Hodge-dual 3x3 PMNS & octant flip, and Type-I seesaw closure + scale invariance (160/150/120-dps, zero fitted parameters)",
+  "data": {
+    "q0Anchor": "proton",
+    "q0AnchorReason": "Reads proton-pinned q_0 from merged #21857, neutrino mass arms from merged #21770, and Hodge-dual PMNS / N70 seesaw anchors from merged #21809 without calling q_at.",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F3F10NeutrinoDoubletMeanPMNSAndSeesawClosureBridge",
+    "f_table_closure_status": {
+      "F3": "Narrowed & algebraically closed on the custodial bidoublet O(h^4) Koszul series (exact 5-term alternating sandwich + m_1-suppression); continuum tau_Phi readout selecting k = -1 stays explicitly quarantined in F3ContinuumNormalizationPremise (fake_retirements = 0).",
+      "F10": "Unified across #21770 and #21809 (3x3 skew-Cayley PMNS unitarity, a_nu-invariant Jarlskog, pure-1-2 lower-octant lock, 2-3 octant flip, 2x2/3x3 Type-I seesaw closure & exact seesaw-scale invariance of ratios); irreducible absolute Majorana scale M_R (Volume II) and DUNE/Hyper-K-decidable 2-3 octant bit stay explicitly quarantined in F10SeesawScaleAndOctantPremise (fake_retirements = 0)."
+    },
+    "upstream_witnesses": {
+      "21857": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "21770": "computations/standard_model/light-top-quark-and-neutrino-mass-bridge.witness.json",
+      "21809": "computations/standard_model/hodge-dual-pmns-and-baryon-pion-cloud-bridge.witness.json",
+      "q0_proton_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "max_cross_err_vs_21770": "4.5991303842389616353e-85",
+      "max_cross_err_vs_21809": "2.4288792134568506350e-84"
+    },
+    "precision_contract": {
+      "flint_internal_dps": 160,
+      "mpmath_internal_dps": 150,
+      "witness_output_dps": 120,
+      "dual_engine_certified_quantities": 61,
+      "flint_vs_mpmath_max_rel_err": "3.6974202e-146",
+      "flint_vs_mpmath_worst_quantity": "F3_remainder_oh8"
+    },
+    "sympy_stage_t2_defects": {
+      "f3_oh4_koszul_series_defect": 0,
+      "f3_m1_suppression_defect": 0,
+      "f10_lower_octant_lock_defect": 0,
+      "f10_23_skew_cayley_octant_flip_defect": 0,
+      "f10_seesaw_2x2_3x3_closure_defect": 0
+    },
+    "pillar1_f3_oh4_koszul_and_m1_suppression_120dps": {
+      "h0": "0.209060298795639315430846213129674943859757495263024555381696054458975898918249902366474998550671074993998725995033706316",
+      "q2": "2.01089686670712229975249197809186281588924074848413291676393242590462202823071613990752500144932892500600127400496629368",
+      "koszul_oh4_lower_4h2_minus_h4": "0.172914601465799659657740768102593336681477344198404307530325349257806717860234901860730299102486089128611494242567640806",
+      "r_inv_k_minus_1_16h2_over_q2sq": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218023618855097538017793560165525754559874",
+      "koszul_oh6_upper_4h2_minus_h4_plus_h6_over_4": "0.172935473722592414512938495142694234865658574578735502399509733511121786587910592979639323570334527414632498083187159417",
+      "r_0_k_0_4h2": "0.174824834130087957608077342709553239072855842854024436143803187421161121475751609455359329038159995219384834896382294784",
+      "r_mul_k_plus_1_q2sq_h2": "0.176735066794376255558413917316513141464234341509644564757281025584515525091268317049988358973833901310158175550196948762",
+      "remainder_oh6_exact": "2.0646659986042344137735592519484450e-5",
+      "remainder_oh8_exact": "2.2559680671251105999144758141373442e-7",
+      "R_nu_m1_zero_k_minus_1": "0.0299066000443270671569199538328718860326229307239797882640256203624750514799612300860029038394634771515920761600263507995",
+      "R_nu_m1_zero_k_0": "0.0305637226286127672053851937113584382620559784899220578156454106136704578482673215140644789707824974523734504610344636513",
+      "R_nu_m1_zero_k_plus_1": "0.0312352838348126365409319364595115239604664069744081041937006603566328997486621750373539501119497870109051023492149913306",
+      "qou_21770_five_arms_m1_suppression": {
+        "F3_markov_m1_zero": {
+          "r_m2_over_m3": "0.17293524812578570200187850369511282",
+          "rho_m1_over_m2": "0",
+          "R_nu_dm21_over_dm31": "0.0299066000443270671569199538328718860326229307239797882640256203624750514799612300861347306160217597167178319883039039005",
+          "m1_suppression_r2_minus_Rnu": "0e-162",
+          "pull_sigma_NuFIT60_IC24_isolated": "0.133250055408834",
+          "pull_sigma_NuFIT60_IC19_isolated": "0.508250055408834"
+        },
+        "F3_markov_m1_over_m2_q3inv2": {
+          "r_m2_over_m3": "0.17293524812578570200187850369511282",
+          "rho_m1_over_m2": "0.10794301383287159718827676075542809",
+          "R_nu_dm21_over_dm31": "0.0295684409796117455861125342476598159144647753596040466795070191064514540180406308696920227209771888265137952846064034049",
+          "m1_suppression_r2_minus_Rnu": "0.000338159064715321570807419585212",
+          "pull_sigma_NuFIT60_IC24_isolated": "-0.289448775485318",
+          "pull_sigma_NuFIT60_IC19_isolated": "0.0855512245146820"
+        },
+        "F3_markov_m1_over_m2_ad": {
+          "r_m2_over_m3": "0.17293524812578570200187850369511282",
+          "rho_m1_over_m2": "0.10396371005241014567665285853639014",
+          "R_nu_dm21_over_dm31": "0.0295929216999080755367108555864340718560042124927508783704801901071636279805896271388663898294651548266828434951064025713",
+          "m1_suppression_r2_minus_Rnu": "0.000313678344418991620209098246438",
+          "pull_sigma_NuFIT60_IC24_isolated": "-0.258847875114906",
+          "pull_sigma_NuFIT60_IC19_isolated": "0.116152124885094"
+        },
+        "F3_markov_geometric_seesaw_ladder": {
+          "r_m2_over_m3": "0.17293524812578570200187850369511282",
+          "rho_m1_over_m2": "0.17293524812578570200187850369511282",
+          "R_nu_dm21_over_dm31": "0.0290381671920928464480975114665465112145425356037282479754341592282467109506336151726551602441563489781935233956753907161",
+          "m1_suppression_r2_minus_Rnu": "0.000868432852234220708822442366325",
+          "pull_sigma_NuFIT60_IC24_isolated": "-0.952291009883942",
+          "pull_sigma_NuFIT60_IC19_isolated": "-0.577291009883942"
+        },
+        "F3_classical4_geometric_seesaw_ladder": {
+          "r_m2_over_m3": "0.17482483413008795760807734270955324",
+          "rho_m1_over_m2": "0.17482483413008795760807734270955324",
+          "R_nu_dm21_over_dm31": "0.0296572855782806401273863568767294738470730708038025549617435391133281476426450855005354223298736703500587210007909384816",
+          "m1_suppression_r2_minus_Rnu": "0.000906437050332127077998836834629",
+          "pull_sigma_NuFIT60_IC24_isolated": "-0.178393027149200",
+          "pull_sigma_NuFIT60_IC19_isolated": "0.196606972850800"
+        }
+      }
+    },
+    "pillar2_f10_hodge_dual_pmns_120dps": {
+      "pure12_lower_octant_lock_residual": "0e-159",
+      "jarlskog_a_nu_invariance_max_rel_err_4_points": "0",
+      "max_3x3_unitarity_err": "0",
+      "arms": {
+        "Hodge_Pure_12_exact_theorem_point": {
+          "sin2_theta13": "0.0210387601812839587553127419464194276194326353329978148787027368609433700748477829090574856090045997252251252785688158073",
+          "sin2_theta12": "0.299842589403151303771108831171761188374555427214121748646297283411161872463905070061480684045353254378863857688830839600",
+          "sin2_theta23": "0.489254548941498483347356028555888729921718780813722799458869336872538677182905606396275989854568860476756510898090286582",
+          "J_CP_PMNS": "-0.0319474746645936325953507789462922857841574505962057007129683574963275893299105936586329260745525920949956538201991635794",
+          "delta_CP_deg": "259.20571680298253967822851048942653",
+          "unitarity_max_err": "0"
+        },
+        "Hodge_Cup_A_upper": {
+          "sin2_theta13": "0.0223832037962221064491240130599728068375580526533228296421563357508152113018086744344397371686182602520767427137169756733",
+          "sin2_theta12": "0.299254794811781569276387633492838003359858936683246148320424398521482343548698101650308912867629794018565674626194331385",
+          "sin2_theta23": "0.561066062816317624712697016387296394505470434731738412711677339474755518210999340617987299240844342528862520218872712311",
+          "J_CP_PMNS": "-0.0326941980611684983269473730664395809627850711853571907936471460168670086150589557502639434452053002680240687628408089572",
+          "delta_CP_deg": "259.61998877434107022894576414872163",
+          "unitarity_max_err": "0"
+        },
+        "Hodge_Cup_C_upper": {
+          "sin2_theta13": "0.0223163431232800686428554069456498087709230740691451812100896474847993962259668590471266830015476446054410762028501486222",
+          "sin2_theta12": "0.299285237129061126068508770770798492668312765374485495444784179490096369823655314396176446260944276113297797998520377997",
+          "sin2_theta23": "0.557434733378398982166803004644100679939552258905242043899899672018196494329404279506812052038740752932204212860132990151",
+          "J_CP_PMNS": "-0.0326750845278095637685968240728378704636456797896734245605908632251114183715120486771777048937579503291300265628145790130",
+          "delta_CP_deg": "259.60141508346503964936019781171327",
+          "unitarity_max_err": "0"
+        },
+        "Hodge_Cup_G_lower_stage4A": {
+          "sin2_theta13": "0.0219412431384301608096941477783392844470340142952292763784381700952180701777718190159467073706236642300973366169708280467",
+          "sin2_theta12": "0.300554129994250212385750339138549756000351510468466950995741079933627161277234400033926232126638304771191740245007577461",
+          "sin2_theta23": "0.473855878285244333931973653302637664033664667863308809496355308561519890886123020102378842759097348187489361761679559791",
+          "J_CP_PMNS": "-0.0327148602001304606793756492896197083603568032647307328929327166481382959779293401463980977521391338648978459924125040562",
+          "delta_CP_deg": "260.52598328447840780290166010376631",
+          "unitarity_max_err": "0"
+        },
+        "Single_Sector_Hodge_Obstruction_Control": {
+          "sin2_theta13": "0.0211570836991128043101428958004209868038142415269305563785339938376971587463301253105396123864003353665578987879891105051",
+          "sin2_theta12": "0.340538126988773928337041470086959105853916139473003724126988040090532329376095807487113240446262836717917437819057856295",
+          "sin2_theta23": "0.489192809516839107494437794869561341219125790790494413809517939864201505935856288769330139330605744923123843271413215557",
+          "J_CP_PMNS": "-0.0335508232369691429801860436732454674521174684539893178775467643819641961402113668598368224099973344038964391981299732184",
+          "delta_CP_deg": "275.87097659129793597032377581868804",
+          "unitarity_max_err": "0"
+        }
+      }
+    },
+    "pillar3_f10_typeI_seesaw_and_f3_link_120dps": {
+      "F3_F10_Dirac_ratio_mD2_over_mD3_4ad": "0.415854840209640582706611434145560542264794416647164143388354266624553017067745165033902473209538855728735149058177598223",
+      "F3_F10_dirac_link_rel_err": "0e-159",
+      "seesaw_2x2_determinant_rel_err": "0e-158",
+      "seesaw_3x3_scale_invariance_max_rel_err": "0",
+      "scale_invariance_table": {
+        "Lambda_13_1p61e10_GeV": {
+          "M_R_GeV": "16095000572.600000000",
+          "m1_meV": "4.065009333919219762028677",
+          "m2_meV": "37.65884599269279755816424",
+          "m3_meV": "217.7626967366500314575692",
+          "m2_over_m3": "0.17293524812578570200187850369511282",
+          "R_nu_dm21_over_dm31": "0.029568440979611745586112534247659816",
+          "scale_invariance_rel_err": "0e-158"
+        },
+        "M_NR_2L_3p57e10_GeV": {
+          "M_R_GeV": "35720476180.400000000",
+          "m1_meV": "1.831619691367774448169456",
+          "m2_meV": "16.96839495517213550573895",
+          "m3_meV": "98.11993297531831599802760",
+          "m2_over_m3": "0.17293524812578570200187850369511282",
+          "R_nu_dm21_over_dm31": "0.029568440979611745586112534247659816",
+          "scale_invariance_rel_err": "0e-158"
+        },
+        "Lambda_14_6p94e10_GeV": {
+          "M_R_GeV": "69359320634.700000000",
+          "m1_meV": "0.9432953921454910641749892",
+          "m2_meV": "8.738827633680836158966417",
+          "m3_meV": "50.53236820364456152197256",
+          "m2_over_m3": "0.17293524812578570200187850369511282",
+          "R_nu_dm21_over_dm31": "0.029568440979611745586112534247659816",
+          "scale_invariance_rel_err": "0e-158"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "note": "All external oscillation data (NuFIT 6.0 IC24/IC19) are strictly isolated here and never enter any assertion.",
+      "NuFIT_6p0_IC24_NO": "Delta m^2_21/Delta m^2_31 = 0.0298 +/- 0.0008, sin^2 theta_13 = 0.02195 +/- 0.00058, sin^2 theta_12 = 0.308 +/- 0.012, sin^2 theta_23 = 0.561 (+0.012/-0.015) (JHEP 12, 216, 2024)",
+      "NuFIT_6p0_IC19_NO": "Delta m^2_21/Delta m^2_31 = 0.0295 +/- 0.0008, sin^2 theta_23 = 0.470 (+0.017/-0.013)",
+      "F3_ladder_pulls_m1_0_vs_IC24": {
+        "k_minus_1_r_inv": "0.133250055409",
+        "k_0_r_0": "0.954653285766",
+        "k_plus_1_r_mul": "1.79410479352"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads proton-pinned q_0 from merged #21857, neutrino mass arms from merged #21770, and Hodge-dual PMNS / N70 seesaw anchors from merged #21809 without calling q_at.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

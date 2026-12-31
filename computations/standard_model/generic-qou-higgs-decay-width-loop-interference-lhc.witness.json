@@ -1,0 +1,364 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:46:05.458797+00:00",
+  "commitSha": "87e519f07331990ecfdac901dc648dc6a745db39",
+  "assertions": [
+    {
+      "name": "sympy_exact_generic_higgs_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all Stage-T2 theorems in GenericQOUHiggsDecayWidthLoopInterferenceAndLHCAuditBridge.lean"
+    },
+    {
+      "name": "nine_channel_branching_ratio_unitarity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact unitarity sum_{i=1}^9 BR_i = 1 across bb, WW*, gg, tautau, cc, ZZ*, gamgam, Zgamma, mumu"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "2.1586254598762158858e-129",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 61 derived quantities (135-dps Arb vs 130-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "2.2188718880445555812e-132",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max certified FLINT Arb ball radius across all 61 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 62,
+  "computation": "generic-qou-higgs-decay-width-loop-interference-lhc",
+  "scriptFile": "generic_qou_higgs_decay_width_loop_interference_lhc_probe.py",
+  "scriptHash": "eac93bf08347",
+  "scriptCommitSha": "87e519f07331990ecfdac901dc648dc6a745db39",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 60,
+    "guard_digits": 70,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_qou_higgs_decay_width_loop_interference_lhc_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_qou_higgs_decay_width_loop_interference_lhc_probe.py"
+  },
+  "data": {
+    "policy_and_governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "q0_anchor": "proton",
+      "lean_companion": "QOU.StandardModel.GenericQOUHiggsDecayWidthLoopInterferenceAndLHCAuditBridge"
+    },
+    "sympy_stage_t2_certifications": {
+      "pillar1_tree_color_custodial_defects": 0,
+      "pillar2_loop_generic_rV_Ng_defects": 0,
+      "pillar3_signal_strength_defects": 0,
+      "total_defects": 0
+    },
+    "pillar1_generic_rV_and_Ng_exclusions": {
+      "generic_rV_color_and_diphoton_ladder": [
+        {
+          "r_V": "1",
+          "Q_t_anomaly_locked_15dps": "1.0",
+          "F_gamgam_LET_85dps": "-5.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "amp_gamgam_finite_mH_15dps": "-6.95478779504733",
+          "Gamma_gamgam_ratio_to_SM_15dps": "1.14627524149466",
+          "Gamma_bb_over_tautau_15dps": "3.01033038923215"
+        },
+        {
+          "r_V": "3",
+          "Q_t_anomaly_locked_15dps": "0.666666666666667",
+          "F_gamgam_LET_85dps": "-5.222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "amp_gamgam_finite_mH_15dps": "-6.49590144521985",
+          "Gamma_gamgam_ratio_to_SM_15dps": "1.0",
+          "Gamma_bb_over_tautau_15dps": "9.03099116769644"
+        },
+        {
+          "r_V": "5",
+          "Q_t_anomaly_locked_15dps": "0.6",
+          "F_gamgam_LET_85dps": "-4.6",
+          "amp_gamgam_finite_mH_15dps": "-5.85346055546139",
+          "Gamma_gamgam_ratio_to_SM_15dps": "0.811982254042004",
+          "Gamma_bb_over_tautau_15dps": "15.0516519461607"
+        },
+        {
+          "r_V": "7",
+          "Q_t_anomaly_locked_15dps": "0.571428571428571",
+          "F_gamgam_LET_85dps": "-3.952380952380952380952380952380952380952380952380952380952380952380952380952380952381",
+          "amp_gamgam_finite_mH_15dps": "-5.18479758856992",
+          "Gamma_gamgam_ratio_to_SM_15dps": "0.63706648538361",
+          "Gamma_bb_over_tautau_15dps": "21.072312724625"
+        }
+      ],
+      "generic_Ng_gluon_fusion_exclusion_ladder": [
+        {
+          "N_g": "3",
+          "heavy_quarks_n_Q": "1",
+          "gg_rate_enhancement": "1",
+          "Gamma_H_total_MeV_15dps": "3.98157295621248",
+          "mu_ZZ_ggF_amplification_15dps": "1.0"
+        },
+        {
+          "N_g": "4",
+          "heavy_quarks_n_Q": "3",
+          "gg_rate_enhancement": "9",
+          "Gamma_H_total_MeV_15dps": "6.86943275414113",
+          "mu_ZZ_ggF_amplification_15dps": "5.21646515635665"
+        },
+        {
+          "N_g": "5",
+          "heavy_quarks_n_Q": "5",
+          "gg_rate_enhancement": "25",
+          "Gamma_H_total_MeV_15dps": "12.6451523499984",
+          "mu_ZZ_ggF_amplification_15dps": "7.87173781305405"
+        },
+        {
+          "N_g": "6",
+          "heavy_quarks_n_Q": "7",
+          "gg_rate_enhancement": "49",
+          "Gamma_H_total_MeV_15dps": "21.3087317437844",
+          "mu_ZZ_ggF_amplification_15dps": "9.1557337715005"
+        }
+      ]
+    },
+    "pillar2_qou_zero_fit_9channel_higgs_suite": {
+      "m_H_QOU_GeV_85dps": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "v_weak_QOU_GeV_85dps": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "M_W_QOU_GeV_85dps": "80.3659",
+      "M_Z_QOU_GeV_85dps": "91.1874",
+      "m_t_QOU_GeV_85dps": "172.513538892458",
+      "m_b_at_mH_QOU_GeV_85dps": "2.768437469381587614219606816978331147368233727694290877692853549373503770837874694915",
+      "m_c_at_mH_QOU_GeV_85dps": "0.6291488524380224825611235385321940467209779418508923898561799323703103978061852936643",
+      "m_tau_QOU_GeV_85dps": "1.77696903",
+      "m_mu_QOU_GeV_85dps": "0.1056583755392975579039670179354549764654231126424062759501303564295740465417565992578",
+      "alpha_s_at_mH_85dps": "0.1125653006372459101379761392837292734959688427371519448544025429259430295929858606785",
+      "Gamma_H_total_9ch_MeV_85dps": "3.981572956212477087428241441175659070510385309241636794566745240234258371215416372097",
+      "BR_sum_9ch_85dps": "1.0",
+      "Gamma_bb_over_tautau_85dps": "9.030991167696442065021869303867851142874420636064954715551859753293577465434263377473",
+      "Gamma_tautau_over_mumu_85dps": "282.506557063775882872463095903093049262742277477192437546082392058696828454548257683",
+      "diphoton_AW_one_85dps": "-8.331446844529751374882921958145391629228370704478931700533297913712598821980211508177",
+      "diphoton_At_em_85dps": "1.835545399309900372485575154637380448841602770380226606535030696923739938547750684657",
+      "diphoton_sign_flip_boost_85dps": "2.449661800866131459479967317128701510847999163670145310563189419089708035951797774336",
+      "Zgamma_AW_85dps": "5.830602654469288542839736070665024651775458959192933092983753442290559434816196575835",
+      "Zgamma_At_85dps": "-0.3246771595513284518127766859070011423725961705119593584928058826542675014876874513005",
+      "partial_widths_MeV_85dps": {
+        "bb": "2.340263187856689635902980877395282498403335286799675394548807954941515090521993092577",
+        "WW": "0.7967743026595146348463243024574303502101887718805591050331294297114131066736446547768",
+        "gg": "0.3609824747410813019984128949631813632957693162668661610543423322625629519512271016668",
+        "tautau": "0.2591369146974402956923742015789504605071809866466841920000395972850687026420358582103",
+        "cc": "0.1212025450356441516286436125807828253368506705022797325838177633328862796397465421303",
+        "ZZ": "0.08680330180889314139913495481273709381502995653855291063979133130646325812182985035159",
+        "gamgam": "0.009162511832133570242820226202468680239095080653628107670711224935454762769304635382345",
+        "Zgamma": "0.006330440058778669417686829607600782615105682257918762217983706286728340891977877678588",
+        "mumu": "0.0009172775223016862998635415772250160878295576954724288181219001721658780036567593236577"
+      },
+      "branching_ratios_85dps": {
+        "bb": "0.5877735291036574009650313308497337042913432577034865641224974794398580644757749913235",
+        "WW": "0.200115459749720754535218456156701673863090197377263909664310545929884694196957348977",
+        "gg": "0.09066328275558475833233561315714336960190016832572451284743165229797584952050242499009",
+        "tautau": "0.06508405535885185602805438833233198658394729450134009107315867059010915447002634651847",
+        "cc": "0.03044087007034015132016488662818100906420278984116873756578081919985082118973719816667",
+        "ZZ": "0.0218012586391148055259259336442406347169256071693824743564673434524819818394168461258",
+        "gamgam": "0.002301229170706827498133009739107470926294448195470891540291359855380453413892132145685",
+        "Zgamma": "0.001589934462685466556060673537199356336257747280155457704170181956916417646084379382214",
+        "mumu": "0.0002303806893379792390757079553607946160384896060073611258919472775425632476083323705796"
+      }
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python-flint (flint.arb)",
+        "mpmath"
+      ],
+      "flint_dps": 135,
+      "flint_bits": 460,
+      "mpmath_work_dps": 130,
+      "output_dps": 85,
+      "certified_quantity_count": 61,
+      "max_rel_diff_15dps": "2.15862545987622e-129",
+      "max_rel_diff_quantity": "Gamma_ZZ_MeV",
+      "max_arb_rad_15dps": "2.21887188804456e-132",
+      "max_arb_rad_quantity": "Ng6_mu_ZZ_ggF",
+      "zero_raw_json_floats": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: LHCHWG YR4 (2016), ATLAS (2022 Nature), CMS (2022 Nature), ATLAS+CMS H->Zgamma evidence (2024 PRL), and PDG 2024 Higgs branching ratios and signal strengths enter strictly as post-derivation diagnostic comparison targets; zero measured literals enter any algebraic proof, derivation, or pass/fail gate.",
+      "sources": {
+        "Ellis_Gaillard_Nanopoulos_1976": "J. Ellis, M. K. Gaillard, D. V. Nanopoulos, Nucl. Phys. B 106 (1976) 292",
+        "SVVZ_1979": "M. A. Shifman, A. I. Vainshtein, M. B. Voloshin, V. I. Zakharov, Sov. J. Nucl. Phys. 30 (1979) 711",
+        "Keung_Marciano_1984": "W.-Y. Keung and W. J. Marciano, Phys. Rev. D 30 (1984) 248",
+        "Bergstrom_Hulth_1985": "L. Bergstrom and G. Hulth, Nucl. Phys. B 259 (1985) 137",
+        "Djouadi_2008": "A. Djouadi, Phys. Rep. 457 (2008) 1-216 [hep-ph/0503172]",
+        "LHCHWG_YR4_2016": "D. de Florian et al. (LHC Higgs Cross Section WG), CERN-2017-002-M (2016)",
+        "ATLAS_2022_Nature": "ATLAS Collaboration, Nature 607 (2022) 52-59",
+        "CMS_2022_Nature": "CMS Collaboration, Nature 607 (2022) 60-68",
+        "ATLAS_CMS_Zgamma_2024": "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132 (2024) 021803",
+        "PDG_2024": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001"
+      },
+      "lhchwg_yr4_sm_reference_at_125p2GeV": {
+        "Gamma_H_total_MeV": "4.07",
+        "BR_bb_pct": "58.09",
+        "BR_WW_pct": "21.52",
+        "BR_gg_pct": "8.18",
+        "BR_tautau_pct": "6.256",
+        "BR_cc_pct": "2.884",
+        "BR_ZZ_pct": "2.641",
+        "BR_gamgam_pct": "0.2270",
+        "BR_Zgamma_pct": "0.1541",
+        "BR_mumu_pct": "0.02171"
+      },
+      "lhc_run2_run3_signal_strengths_pdg2024": {
+        "mu_global": {
+          "val": "1.05",
+          "unc": "0.06"
+        },
+        "mu_gamgam": {
+          "val": "1.10",
+          "unc": "0.06"
+        },
+        "mu_ZZ": {
+          "val": "1.02",
+          "unc": "0.08"
+        },
+        "mu_WW": {
+          "val": "1.00",
+          "unc": "0.08"
+        },
+        "mu_tautau": {
+          "val": "0.91",
+          "unc": "0.09"
+        },
+        "mu_bb": {
+          "val": "0.99",
+          "unc": "0.12"
+        },
+        "mu_mumu": {
+          "val": "1.21",
+          "unc": "0.35"
+        },
+        "mu_Zgamma": {
+          "val": "2.2",
+          "unc": "0.7"
+        }
+      },
+      "diagnostic_Gamma_H_rel_vs_YR4_pct_15dps": "-2.17265463851408",
+      "diagnostic_Ng4_ZZ_exclusion_sigma_15dps": "52.4558144544581",
+      "diagnostic_wrong_sign_top_diphoton_exclusion_sigma_15dps": "22.4943633477689",
+      "diagnostic_9channel_table": [
+        {
+          "channel": "bb",
+          "Gamma_QOU_MeV_15dps": "2.34026318785669",
+          "BR_QOU_pct_15dps": "58.7773529103657",
+          "BR_YR4_pct": "58.09",
+          "rel_diff_vs_YR4_pct_15dps": "1.18325513920768",
+          "mu_QOU_predicted_15dps": "1.01183255139208",
+          "mu_LHC_obs": "0.99 +/- 0.12",
+          "pull_sigma_vs_LHC_15dps": "0.181937928267306"
+        },
+        {
+          "channel": "WW",
+          "Gamma_QOU_MeV_15dps": "0.796774302659515",
+          "BR_QOU_pct_15dps": "20.0115459749721",
+          "BR_YR4_pct": "21.52",
+          "rel_diff_vs_YR4_pct_15dps": "-7.00954472596619",
+          "mu_QOU_predicted_15dps": "0.929904552740338",
+          "mu_LHC_obs": "1.00 +/- 0.08",
+          "pull_sigma_vs_LHC_15dps": "-0.876193090745774"
+        },
+        {
+          "channel": "gg",
+          "Gamma_QOU_MeV_15dps": "0.360982474741081",
+          "BR_QOU_pct_15dps": "9.06632827555848",
+          "BR_YR4_pct": "8.18",
+          "rel_diff_vs_YR4_pct_15dps": "10.8353089921574"
+        },
+        {
+          "channel": "tautau",
+          "Gamma_QOU_MeV_15dps": "0.25913691469744",
+          "BR_QOU_pct_15dps": "6.50840553588519",
+          "BR_YR4_pct": "6.256",
+          "rel_diff_vs_YR4_pct_15dps": "4.03461534343327",
+          "mu_QOU_predicted_15dps": "1.04034615343433",
+          "mu_LHC_obs": "0.91 +/- 0.09",
+          "pull_sigma_vs_LHC_15dps": "1.44829059371481"
+        },
+        {
+          "channel": "cc",
+          "Gamma_QOU_MeV_15dps": "0.121202545035644",
+          "BR_QOU_pct_15dps": "3.04408700703402",
+          "BR_YR4_pct": "2.884",
+          "rel_diff_vs_YR4_pct_15dps": "5.5508670954929"
+        },
+        {
+          "channel": "ZZ",
+          "Gamma_QOU_MeV_15dps": "0.0868033018088931",
+          "BR_QOU_pct_15dps": "2.18012586391148",
+          "BR_YR4_pct": "2.641",
+          "rel_diff_vs_YR4_pct_15dps": "-17.4507435095994",
+          "mu_QOU_predicted_15dps": "0.825492564904006",
+          "mu_LHC_obs": "1.02 +/- 0.08",
+          "pull_sigma_vs_LHC_15dps": "-2.43134293869992"
+        },
+        {
+          "channel": "gamgam",
+          "Gamma_QOU_MeV_15dps": "0.00916251183213357",
+          "BR_QOU_pct_15dps": "0.230122917070683",
+          "BR_YR4_pct": "0.2270",
+          "rel_diff_vs_YR4_pct_15dps": "1.37573439237126",
+          "mu_QOU_predicted_15dps": "1.01375734392371",
+          "mu_LHC_obs": "1.10 +/- 0.06",
+          "pull_sigma_vs_LHC_15dps": "-1.43737760127146"
+        },
+        {
+          "channel": "Zgamma",
+          "Gamma_QOU_MeV_15dps": "0.00633044005877867",
+          "BR_QOU_pct_15dps": "0.158993446268547",
+          "BR_YR4_pct": "0.1541",
+          "rel_diff_vs_YR4_pct_15dps": "3.17550049873242",
+          "mu_QOU_predicted_15dps": "1.03175500498732",
+          "mu_LHC_obs": "2.2 +/- 0.7",
+          "pull_sigma_vs_LHC_15dps": "-1.66892142144668"
+        },
+        {
+          "channel": "mumu",
+          "Gamma_QOU_MeV_15dps": "0.000917277522301686",
+          "BR_QOU_pct_15dps": "0.0230380689337979",
+          "BR_YR4_pct": "0.02171",
+          "rel_diff_vs_YR4_pct_15dps": "6.11731429662793",
+          "mu_QOU_predicted_15dps": "1.06117314296628",
+          "mu_LHC_obs": "1.21 +/- 0.35",
+          "pull_sigma_vs_LHC_15dps": "-0.425219591524916"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Proton-anchored fundamental scale q_0 (zero fitted parameters, selected = none); all 9 Higgs decay channels and generic (r_V, N_g) exclusions evaluated strictly on QOU native zero-fit inputs."
+}

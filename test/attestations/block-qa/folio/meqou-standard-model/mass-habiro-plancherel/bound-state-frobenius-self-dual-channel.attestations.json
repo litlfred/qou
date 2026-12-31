@@ -430,6 +430,21 @@
         "severity": "major",
         "evidence": "The final two sentences restate the opening claim without adding content: the block asserts the transpose relation, then closes 'The Frobenius self-dual structure stems fundamentally from the genus-4 Bring requirement ... It forces exactly two permissible channels that happen to be exact transpose pairs.'",
         "notes": "proposed: keep one sentence naming the genus-4 origin of the two-channel restriction and delete the restatement."
+      },
+      {
+        "field_hash": {
+          "md": "875819d2cc43",
+          "ts": "5fe45c33c7c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: bound-state-frobenius-self-dual-channel.md:9 still closes with the redundant restatement 'The Frobenius self-dual structure stems fundamentally from the genus-4 Bring requirement ... It forces exactly two permissible channels that happen to be exact transpose pairs.'"
       }
     ],
     "trap-performed-warmth": [
@@ -467,6 +482,21 @@
         "severity": "minor",
         "evidence": "Six unqualified intensifiers in 118 words: 'match identically', 'remains completely invariant', 'evaluates cleanly', 'precisely mapping', 'stems fundamentally', 'forces exactly two ... exact transpose pairs'. The density is the de-hedging pattern rather than any single claim.",
         "notes": "proposed (structural, NOT applied): re-hedge to what is actually established -- dimensions and tableau counts do match; see the RIGOR note for the weights claim, which is not merely over-stated but appears false at q != 1."
+      },
+      {
+        "field_hash": {
+          "md": "875819d2cc43",
+          "ts": "5fe45c33c7c5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: bound-state-frobenius-self-dual-channel.md:1,7,9 still retains 'act as strict transpose partitions', 'match identically', 'remains completely invariant', 'precisely mapping', 'stems fundamentally', and 'forces exactly two permissible channels' (contradicted at generic q by rem:force-carrier-channels-generic-q)."
       }
     ],
     "trap-nonspeakable": [
