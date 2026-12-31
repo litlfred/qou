@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:28:42Z",
- "generatedBy": "preview-index.yml run 52886392848",
+ "generatedAt": "2026-12-31T02:31:56Z",
+ "generatedBy": "preview-index.yml run 52886663216",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1524,62 +1524,6 @@
    "branch": "antigravity/w13-qou-seed-mass-lrd-density-2026-12-30",
    "updatedAt": "2026-12-30T22:51:17Z",
    "createdAt": "2026-12-30T22:51:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22047,
-   "title": "feat(standard_model): Unify F3 O(h^4) Koszul Doublet-Mean & F10 Two-Sector Hodge-Dual PMNS + Type-I Seesaw Closure Bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8032bdf5b8f7c584f97107f225cc96faf1045f10",
-   "branch": "antigravity/w4-f3-f10-neutrino-closure-2026-12-30",
-   "updatedAt": "2026-12-30T22:51:00Z",
-   "createdAt": "2026-12-30T22:50:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22046,
-   "title": "docs(folio): Wave-12 strictly disjoint Vol 3/4 integration (#22014, #22018, #22019, #22020, #22021, #22023, #22024)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "978195e56c751cf5822db267500526f6851a058e",
-   "branch": "antigravity/w7-vol34-wave12-weinberg-quarkonia-rot-wd-cnb-gamma-llr-2026-12-30",
-   "updatedAt": "2026-12-30T22:49:06Z",
-   "createdAt": "2026-12-30T22:49:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22043,
-   "title": "StandardModel: GHZ Mermin Nonlocality, Peres-Mermin 3\u00d73 Contextuality & SU(2) Entanglement-Braid YBE",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "83675833cba82f39fcac320a7be16dcb0e3a41c1",
-   "branch": "antigravity/w14g-ghz-peres-mermin-braid-2026-12-30",
-   "updatedAt": "2026-12-30T22:45:09Z",
-   "createdAt": "2026-12-30T22:45:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22041,
-   "title": "feat(standard-model): Oklo 149Sm (1.80 Gyr) & 187Re/187Os (4.56 Gyr) Coupled QOU Bounds & Unbroken 8-Epoch 13.8-Gyr Ladder",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2273a109bf185d04e2ef6d00e963ca3efbed9d6c",
-   "branch": "antigravity/w13-oklo-sm149-re187-coupled-q-drift-2026-12-30",
-   "updatedAt": "2026-12-30T22:41:04Z",
-   "createdAt": "2026-12-30T22:41:03Z",
    "author": "litlfred",
    "thread": {}
   },
