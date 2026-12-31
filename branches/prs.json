@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:29:20Z",
- "generatedBy": "preview-index.yml run 52878717792",
+ "generatedAt": "2026-12-31T01:32:23Z",
+ "generatedBy": "preview-index.yml run 52879161518",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -2297,62 +2297,6 @@
    "branch": "antigravity/w11-kerr-frame-dragging-isco-penrose-2026-12-30",
    "updatedAt": "2026-12-30T19:19:06Z",
    "createdAt": "2026-12-30T19:19:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21946,
-   "title": "feat(tau,hvp,lean): exclusive hadronic tau decays & exact CVC isospin-breaking HVP audit (Koszul m_rho)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e147f406b9a829aaa21da005ece5272f64133159",
-   "branch": "antigravity/w5-tau-exclusive-cvc-isospin-2026-12-30",
-   "updatedAt": "2026-12-30T19:18:59Z",
-   "createdAt": "2026-12-30T19:18:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21945,
-   "title": "feat(hqet): HQET spin-flavor 1/m_Q hyperfine invariant, Bjorken/Uraltsev sum rules, and exclusive vs. inclusive |V_cb|/|V_ub| audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "76c9e17b229f687a399ec725a807787aeee34ea8",
-   "branch": "antigravity/w6-hqet-spin-flavor-vcb-audit-2026-12-30",
-   "updatedAt": "2026-12-30T19:18:49Z",
-   "createdAt": "2026-12-30T19:18:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21937,
-   "title": "feat(standard_model,lean): 21-cm Cosmic Dawn (EDGES/SARAS 3/HERA), SU(7)_dark Lyman-alpha WDM floor & cosmic |Delta q/q_0|(z) ladder",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c6ce576890ea65ce9b41181816f3ace2be97c888",
-   "branch": "antigravity/w12-cosmic-dawn-21cm-dm-structure-2026-12-30",
-   "updatedAt": "2026-12-30T19:08:59Z",
-   "createdAt": "2026-12-30T19:08:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21936,
-   "title": "gravity: bright standard sirens (GW170817/NGC 4993), 4D A4* GW damping, running Planck mass (alpha_M), and GWTC-3 m_g bound",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "76820a0aeff8ad6f53d635125036129e1f525c44",
-   "branch": "antigravity/w11-standard-siren-gw-damping-2026-12-30",
-   "updatedAt": "2026-12-30T19:08:19Z",
-   "createdAt": "2026-12-30T19:08:18Z",
    "author": "litlfred",
    "thread": {}
   },
