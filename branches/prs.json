@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:12:20Z",
- "generatedBy": "preview-index.yml run 53053514662",
+ "generatedAt": "2026-12-31T23:15:35Z",
+ "generatedBy": "preview-index.yml run 53053602317",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,93 @@
   }
  },
  "prs": [
+  {
+   "number": 22302,
+   "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
+   "stage": "ready",
+   "labels": [],
+   "head": "8750f6ac3428b2b0fd3801e30d1c4889f9c980f7",
+   "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:15:21Z",
+   "createdAt": "2026-12-31T23:15:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22300,
+   "title": "Replace conj:topological-mass-dilogarithm by a cited Heisenberg simplex proposition (draft, owner reads first)",
+   "stage": "draft",
+   "labels": [],
+   "head": "4b0019aad3c1cea100cec430dd909601c0c7b43a",
+   "branch": "claude/dilogarithm-heisenberg-proposition-2026-12-31",
+   "updatedAt": "2026-12-31T23:14:49Z",
+   "createdAt": "2026-12-31T23:14:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22299,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A6a): promote Annex H knot Stokes data into Volume 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1bae4cc4ddd69d2f131cbdb9ab7a7d8d0cab1709",
+   "branch": "claude/axp1-tranche-a6a-stokes-vol1-2026-12-31",
+   "updatedAt": "2026-12-31T23:14:10Z",
+   "createdAt": "2026-12-31T23:14:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22298,
+   "title": "docs(meqou-foundations): VSTF Phase-2 remediation Batch R7 (15 non-PROVABLE blocks + 16 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b34f67ba354c98b90fdbcb5aacd6ed6b8c5787ec",
+   "branch": "claude/vstf-phase2-remediate-batch-r7-2026-12-31",
+   "updatedAt": "2026-12-31T23:13:50Z",
+   "createdAt": "2026-12-31T23:13:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22297,
+   "title": "Audit: Pathway A1 neutron-proton split, were the other four pathways ruled out independently?",
+   "stage": "draft",
+   "labels": [],
+   "head": "2730dfec5b0395d8ee98259a0eafc5f3e0a0d711",
+   "branch": "claude/pathway-a1-obstruction-check-2026-12-31",
+   "updatedAt": "2026-12-31T23:13:41Z",
+   "createdAt": "2026-12-31T23:13:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22296,
+   "title": "stabilize(witness): drain 20 Wave-26 probes (8 q0-anchor + 12 float64, -15 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aa51c78bcc31b4be8f1e99f42b2643a6854b259a",
+   "branch": "claude/stabilize-witness-q0-wave26-2026-12-31",
+   "updatedAt": "2026-12-31T23:12:26Z",
+   "createdAt": "2026-12-31T23:12:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22285,
    "title": "N5: no linear braid-trace readout of the lepton ladder is Koide for 1 \u2264 q \u2264 3 (Lean, preregistered)",
