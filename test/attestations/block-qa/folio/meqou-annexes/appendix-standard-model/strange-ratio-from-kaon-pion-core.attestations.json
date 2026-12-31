@@ -72,6 +72,23 @@
         },
         "reviewed_tree": "976c8e43525881fa4bf5c16d6186a5b906b989ce",
         "evidence": "Link repointed to prop:kaplan-manohar-ellipse-chain only; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "5b0983a47e61",
+          "ts": "f6732fad7371",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:01:00.000Z",
+        "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
       }
     ]
   }
