@@ -571,6 +571,22 @@
         "severity": "major",
         "evidence": "'No prefactor is a free fit.' asserts by denying, and the sentence that immediately follows describes the very thing denied: 'Each is the unique scalar making the depth-k stratum reproduce its Bethe--Weizsaecker counterpart.' A scalar defined as the one that makes a stratum reproduce an empirical Bethe--Weizsaecker coefficient is obtained by inverting against that coefficient — which is what a fit is. The denial does not survive contact with its own next sentence, and the block's own Table 2 lists four of the seven coefficients as 'open'.",
         "notes": "Proposed (structural — this is a claim, not a wording choice): either state the positive derivation ('alpha_k is the Plancherel weight w_{Lambda_k}(1), computed from the stratum alone') and drop the comparison-to-BW framing, or keep the framing and label the prefactors 'matched to' rather than 'derived'. As written the block trips the AGENTS.md anti-laundering rule: 'derive, then check - never fit'."
+      },
+      {
+        "field_hash": {
+          "md": "c4db16b75964",
+          "ts": "8acf7e05dd87",
+          "lean": "cffbee847974",
+          "lean_statement": "7f369ae85275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: restated and proved showing every coefficient sequence occurs; negation-contrast ('No prefactor is a free fit...') removed."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -675,6 +691,22 @@
         "severity": "major",
         "evidence": "The block closes on 'We require neither truncation nor fitting.' — a four-word restatement of 'No prefactor is a free fit' from the opening, adding nothing and placed as a terminal flourish. It also does not follow from the sentence before it: 'The sum of w_lambda(1) over Lambda_k is <= 1. Thus each coefficient is automatically bounded.' Boundedness of a weight sum says nothing about whether the coefficient was fitted; a fitted coefficient can be bounded.",
         "notes": "Proposed: delete the closing sentence, or replace it with what the boundedness argument actually gives ('so no truncation is needed to make the stratum sum converge')."
+      },
+      {
+        "field_hash": {
+          "md": "c4db16b75964",
+          "ts": "8acf7e05dd87",
+          "lean": "cffbee847974",
+          "lean_statement": "7f369ae85275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: thesis restatement ('We require neither truncation nor fitting.') removed."
       }
     ],
     "trap-performed-warmth": [

@@ -1,0 +1,242 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T23:09:43.220357+00:00",
+  "commitSha": "30a57cb9fad6dbb24b37995a9699f9dd98aafb14",
+  "assertions": [
+    {
+      "name": "sympy_all_7_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "SymPy exact Z/Q verification of all 7 N28/N47/N18 forced & obstruction identities"
+    },
+    {
+      "name": "dual_engine_128_120_dps_agreement",
+      "computed": "1.490561323e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "rel_err",
+      "source": "FLINT 128-dps arb vs mpmath 120-dps cross-engine agreement across all 25 quantities"
+    },
+    {
+      "name": "internal_algebraic_residuals",
+      "computed": "3.87259191485e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "unit": "abs_res",
+      "source": "FLINT + mpmath verification of Hecke non-involution gap, 64/27 FCC density ratio, and cocycle defect"
+    },
+    {
+      "name": "n47_fcc_mode_to_mean_exact_27_over_8",
+      "computed": "27.00000000000000000000000",
+      "expected": "27",
+      "passed": true,
+      "tolerance": "1e-20",
+      "unit": "cleared_num",
+      "source": "Exact N47 FCC saturation density ratio 8 * (n_mode / n_mean) = 27"
+    },
+    {
+      "name": "n18_clause2_hecke_gap_ratio_unity",
+      "computed": "1.000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-20",
+      "unit": "ratio",
+      "source": "Exact N18(2) Hecke non-involution obstruction (q_0^2 - 1) / (h * q_0) = 1 > 0"
+    },
+    {
+      "name": "minimal_irreducible_kernel_exact_5_atoms",
+      "computed": "5",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "atoms",
+      "source": "Exact 3-root minimal irreducible kernel: 2 (N28) + 1 (N47) + 2 (N18) = 5 atoms"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 368,
+  "computation": "top-level-ntable-root-choices-n28-n47-n18-reduction",
+  "scriptFile": "top_level_ntable_root_choices_n28_n47_n18_reduction_probe.py",
+  "scriptHash": "6cbe312847dd",
+  "scriptCommitSha": "30a57cb9fad6dbb24b37995a9699f9dd98aafb14",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/top_level_ntable_root_choices_n28_n47_n18_reduction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/top_level_ntable_root_choices_n28_n47_n18_reduction_probe.py"
+  },
+  "description": "Zero-fit 128/120/85-dps dual-engine (FLINT arb + mpmath + SymPy) deep reduction of the 3 top-level N-table root choices (N28, N47, N18) separating all forced algebraic clauses (D=4, A_4^* isotropy, Holst collapse, 2a=lambda_pi, r_V=3, N_cal=3, N18(1) lambda>0) from the exact minimal irreducible 5-atom premise kernel (fake_retirements = 0, F26 honestly OPEN).",
+  "auditOnly": "docs/audits/2026-12-30-top-level-ntable-root-choices-n28-n47-n18-reduction.md",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "f26_status": "OPEN",
+    "flint_dps": 128,
+    "mpmath_dps": 120,
+    "output_dps": 85,
+    "numerical_quadrature_calls": 0,
+    "lean_module": "QOU.StandardModel.TopLevelNTableRootChoicesN28N47N18ReductionBridge",
+    "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/TopLevelNTableRootChoicesN28N47N18ReductionBridge.lean",
+    "dual_engine_quantity_count": 25,
+    "max_cross_engine_rel_err": "1.490561323e-121",
+    "max_internal_residual": "3.87259191485e-121",
+    "sympy_stage_t2_polynomial_defects": {
+      "n28_d4_fivefold_uniqueness": 0,
+      "n28_16_coframe_signs_8_pos_8_neg_same_metric": 0,
+      "n47_3d_moment_ladder_exact": 0,
+      "n18_clause2_hecke_eigenvalues_never_involution": 0,
+      "n18_clause3_cocycle_identity": 0,
+      "n18_ncal_three_unique_k1_m1": 0,
+      "kernel_census_2_plus_1_plus_2_eq_5": 0
+    },
+    "top_level_root_kernel_census": {
+      "top_level_roots": [
+        "N28",
+        "N47",
+        "N18"
+      ],
+      "top_level_root_count": 3,
+      "n28_forced": [
+        "D = 4 spacetime fivefold uniqueness (#22040)",
+        "A_4^* quartic isotropy weights (7-d, 1) = (3, 1), c_s^2 = 1/6 (#21836, #22040)",
+        "Lorentzian metric invariance across all 16 diagonal sign flips s_a = ±1",
+        "Compact SU_q(2) spatial isotropy vs SU_q(1,1) null vector (#21902)",
+        "Torsion-free Holst elimination (R_Holst = 0 kills Barbero-Immirzi ratio)"
+      ],
+      "n28_irreducible_atoms": [
+        "N28-A: Z_2 coframe orientation sign det(E) = ±1 (non-forced by g_munu)",
+        "N28-B: single overall gravity soldering scale kappa (F26, honestly OPEN)"
+      ],
+      "n47_forced": [
+        "Clause (1) two-strand multiplicative range halving 2*a = lambda_pi",
+        "Exact 3D pair-density moment ladder: r_mode = 2a < r_mean = 3a < r_rms = 2*sqrt(3)*a",
+        "Exact variance 3 a^2 > 0, skewness 6 a^3 > 0, FCC density ratios 27/8 and (64/27)^(1/2)"
+      ],
+      "n47_irreducible_atoms": [
+        "N47-A: discrete 3D spacing estimator selector (mean d = 3a over mode 2a / RMS 2*sqrt(3)*a)"
+      ],
+      "n18_forced": [
+        "Color rank r_V = 3 unique generation-independent B_unif & Witten parity (#22014)",
+        "Confining calibration count N_cal = 3 <=> k_conf = 1 & m_irr = 1 (#21875)",
+        "Clause (1) sign lock lambda = q - q^-1 > 0 <=> q > 1 (0 free choices left in Clause 1)"
+      ],
+      "n18_irreducible_atoms": [
+        "N18-A: Clause (2) scalar-flip level independence (obstructed by Hecke sigma^2 - 1 = h*sigma != 0)",
+        "N18-B: Clause (3) piece-by-piece prime-link additivity (obstructed by cocycle -K(1-x1)(1-x2) < 0)"
+      ],
+      "total_irreducible_atoms": 5,
+      "f26_status": "OPEN",
+      "fake_retirements": 0
+    },
+    "readable_summary": {
+      "N28_reduction": "D=4, A_4^* (3,1) isotropy, metric sign-invariance, SU_q(2) isotropy, & torsion-free Holst collapse ALL FORCED -> 2 atoms (Z_2 det(E)=±1 + F26 scale)",
+      "N47_reduction": "2a=lambda_pi forced; 3D moments mode=2a < mean=3a < rms=3.4641016a (FCC n_mode/n_mean=3.375, n_mean=0.14828 vs n_mode=0.50044 fm^-3) -> 1 atom (mean selector)",
+      "N18_reduction": "r_V=3, N_cal=3, & Clause(1) h=0.20906030>0 ALL FORCED; Clause(2) obstructed by q_0^2-1=0.23205245>0, Clause(3) by cocycle=-0.22522957<0 -> 2 atoms (Clauses 2 & 3)",
+      "total_minimal_kernel": "3 top-level roots -> 2 + 1 + 2 = 5 minimal irreducible atomic premises (fake_retirements = 0)"
+    },
+    "internal_mathematical_residuals": {
+      "flint_n18_hecke_plus_gap": "0e-128",
+      "flint_n18_hecke_minus_gap": "0e-128",
+      "flint_n47_mean_over_rms_sq_64_27": "0e-127",
+      "flint_n18_clause3_cocycle": "0e-127",
+      "mpmath_n18_hecke_plus_gap": "7.26110984034e-122",
+      "mpmath_n47_mean_over_rms_sq_64_27": "3.87259191485e-121",
+      "mpmath_n18_clause3_cocycle": "4.84073989356e-122"
+    },
+    "certified_values_85dps": {
+      "n28_spacetime_dim_D": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n28_a4star_sound_speed_sq": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "n28_coframe_orientation_z2_order": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n47_r_mode_over_a": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n47_r_mean_over_a": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n47_r_rms_over_a": "3.464101615137754587054892683011744733885610507620761256111613958903866033817600074162",
+      "n47_std_dev_over_a": "1.732050807568877293527446341505872366942805253810380628055806979451933016908800037081",
+      "n47_rel_width_sigma_over_mean": "0.5773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+      "n47_skewness_gamma1": "1.154700538379251529018297561003914911295203502540253752037204652967955344605866691387",
+      "n47_fcc_density_mode_over_mean": "3.375000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n47_fcc_density_mean_over_rms": "1.539600717839002038691063414671886548393604670053671669382939537290607126141155588517",
+      "n47_fcc_density_mode_over_rms": "5.196152422706631880582339024517617100828415761431141884167420938355799050726400111243",
+      "n47_nFCC_lam3_at_mode": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "n47_nFCC_lam3_at_mean": "0.4190262407031392737190188812473179492058287038153920216819791816268836973221057892890",
+      "n47_nFCC_lam3_at_rms": "0.2721655269759086775774760083006545991073274978507411253814102852501067086063683362822",
+      "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "n18_clause1_lambda_h_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "n18_Qabs_bulk_gap_q0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "n18_clause2_hecke_gap_plus_channel_q0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "n18_clause2_hecke_gap_minus_channel_q0": "0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700",
+      "n18_clause3_cocycle_defect_m0_half": "-0.2252295709889353730402057206202734840036854066526385451727795464307057661640582796926",
+      "n18_N_cal_minimum_confining": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n18_r_V_unique_color_rank": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "emp_n47_fcc_n_mean_fm_neg3": "0.1482781943151223518531814089156474482936746490375663601037270331157593201838728378788",
+      "emp_n47_fcc_n_mode_fm_neg3": "0.5004389058135379375044872550903101379911519405017864653500787367656877056205708278410"
+    },
+    "cross_engine_rel_errors": {
+      "n28_spacetime_dim_D": "0.0",
+      "n28_a4star_sound_speed_sq": "0.0",
+      "n28_coframe_orientation_z2_order": "0.0",
+      "n47_r_mode_over_a": "0.0",
+      "n47_r_mean_over_a": "0.0",
+      "n47_r_rms_over_a": "0.0",
+      "n47_std_dev_over_a": "0.0",
+      "n47_rel_width_sigma_over_mean": "0.0",
+      "n47_skewness_gamma1": "0.0",
+      "n47_fcc_density_mode_over_mean": "0.0",
+      "n47_fcc_density_mean_over_rms": "1.25766111628e-121",
+      "n47_fcc_density_mode_over_rms": "1.490561323e-121",
+      "n47_nFCC_lam3_at_mode": "0.0",
+      "n47_nFCC_lam3_at_mean": "4.84073989356e-122",
+      "n47_nFCC_lam3_at_rms": "0.0",
+      "q0_proton_anchor": "0.0",
+      "n18_clause1_lambda_h_q0": "9.68147978712e-122",
+      "n18_Qabs_bulk_gap_q0": "4.53819365021e-123",
+      "n18_clause2_hecke_gap_plus_channel_q0": "2.42036994678e-122",
+      "n18_clause2_hecke_gap_minus_channel_q0": "7.26110984034e-122",
+      "n18_clause3_cocycle_defect_m0_half": "2.42036994678e-122",
+      "n18_N_cal_minimum_confining": "0.0",
+      "n18_r_V_unique_color_rank": "0.0",
+      "emp_n47_fcc_n_mean_fm_neg3": "0.0",
+      "emp_n47_fcc_n_mode_fm_neg3": "9.68147978712e-122"
+    },
+    "comparison_boundary_experimental": {
+      "nuclear_saturation_context": {
+        "citation": "PDG 2024 & standard nuclear saturation benchmark (n_0 ≈ 0.16 fm^-3, hbar*c/m_pi ≈ 1.414 fm)",
+        "hbar_c_over_mpi_fm": "1.4138",
+        "n0_saturation_fm_neg3": "0.16"
+      },
+      "calibration_count_context_pr21875": {
+        "citation": "QOU General Calibration-Count Theorem (#21875): N_cal = 2 + k_conf^(light-quark) + (m_irr - 1) = 3",
+        "N_cal_SM": "3",
+        "r_V_SM": "3"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates N18 Clause (1) h(q_0), Clause (2) Hecke non-involution gap q_0^2 - 1, and Clause (3) cocycle defect at proton-anchored q_0.",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "fake_retirements": 0,
+  "leanModule": "QOU.StandardModel.TopLevelNTableRootChoicesN28N47N18ReductionBridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

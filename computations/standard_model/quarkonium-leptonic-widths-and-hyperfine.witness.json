@@ -1,0 +1,231 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:11:57.355166+00:00",
+  "commitSha": "6b64b4952ca056908e715880134d604586e5f6dc",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 4 algebraic sections of QuarkoniumLeptonicWidthsAndHyperfineBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "7.5168765084088248235e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max FLINT vs mpmath relative diff across 51 pure derived quantities"
+    },
+    {
+      "name": "flint_arb_ball_radius_tight",
+      "computed": "9.0802572588393373569e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max FLINT Arb relative ball radius across 51 pure derived quantities"
+    },
+    {
+      "name": "cornell_radial_brackets_and_bss_diagnostic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Coulomb (1/27, 1/8) < Cornell extracted |psi_nS(0)|^2/|psi_1S(0)|^2 < Linear (1), G_3S < G_2S < G_1S, and BSS 2-loop > 1-loop at mu=m_Q"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 58,
+  "computation": "quarkonium-leptonic-widths-and-hyperfine",
+  "scriptFile": "quarkonium_leptonic_widths_and_hyperfine_probe.py",
+  "scriptHash": "62ba336efd09",
+  "scriptCommitSha": "6b64b4952ca056908e715880134d604586e5f6dc",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quarkonium_leptonic_widths_and_hyperfine_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quarkonium_leptonic_widths_and_hyperfine_probe.py"
+  },
+  "description": "Certified 120/115/85-dps dual FLINT+mpmath + SymPy witness for QOU.MassTheory.QuarkoniumLeptonicWidthsAndHyperfineBridge: 1-loop/2-loop Van Royen-Weisskopf leptonic widths and color-charge universality, wavefunction-free NRQCD hyperfine-to-leptonic ratio (J/psi-eta_c & Upsilon-eta_b), wavefunction-free Mackenzie-Lepage 3-gluon-to-leptonic ratio R_{ggg/ll}, and 1S-2S-3S spin-averaged COG & Cornell scaling hierarchy (selected='none', fitted_parameters=0, fake_retirements=0, 0 measurement-based gates).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "raw_float64_count": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85,
+      "lean_module": "QOU.MassTheory.QuarkoniumLeptonicWidthsAndHyperfineBridge",
+      "upstream_continuity": [
+        "#21770",
+        "#21793",
+        "#21860",
+        "#21900",
+        "#21997"
+      ]
+    },
+    "sympy_stage_t2_certifications": {
+      "section1_vrw_universality_and_2loop_defects": 0,
+      "section2_wf_free_hyperfine_to_leptonic_defects": 0,
+      "section3_wf_free_mackenzie_lepage_ggg_defects": 0,
+      "section4_cog_and_cornell_bracket_defects": 0
+    },
+    "upstream_anchors_85dps": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_0_21793_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_s_MZ_21900_85dps": "0.1178757475757304250640213",
+      "alpha_s_MUps_nf5_85dps": "0.1802815591843749723598534310553787725538161848027638484835505801771060527658303183197",
+      "alpha_s_mb_nf4_85dps": "0.2243425689836033731376023211058307377677379831650778737020809405810054475133678248234",
+      "alpha_s_MJpsi_nf4_85dps": "0.2491455383406487353732924726398646417927384922778446473704469876147497679574949633988",
+      "alpha_s_mc_nf3_85dps": "0.379134754897718157357810141927141423715069316880490288128388168610382225154458421119"
+    },
+    "pillar1_vrw_radiative_and_universality": {
+      "C_VRW_1L_mb_85dps": "0.6191442261368000161031996930277650108639815897973058828924884949320340392423288604188",
+      "C_VRW_1L_mc_85dps": "0.3563608497076691224818500083169265110227539685976364512063421806715535169584706017096",
+      "C_VRW_1L_MJpsi_85dps": "0.5770373975871405124000888959294843178435786289043027067822862015835052979694238406564",
+      "BSS_2L_rate_coeff_bb_85dps": "-81.98888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+      "BSS_2L_rate_coeff_cc_85dps": "-82.88888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+      "BSS_2L_amp_bb_at_mb_85dps": "0.5823914616682614937066176730171422469561210788340720906981447788013760342772210893412",
+      "BSS_2L_amp_cc_at_mc_85dps": "0.02279019401571484823512609256596442847149856348878274989737855301600688718529599600173",
+      "BSS_2L_over_1L_amp_ratio_bb_85dps": "1.19300095726914088705798502406654389761005141852164223636138076528906993723272065168",
+      "BSS_2L_over_1L_amp_ratio_cc_85dps": "2.036514498971828167147271458059724711217067521234040916104932943968912700248589111778",
+      "color_charge_universality_ratio_Ups_over_Jpsi_85dps": "0.9692585895117540687160940325497287522603978300180831826401446654611211573236889692586",
+      "extracted_wf_ratio_LO_Ups_over_Jpsi_85dps": "9.044910901057383292196511348301872212682217882296713482382218598248640593571174648175",
+      "extracted_wf_ratio_1L_VRW_Ups_over_Jpsi_85dps": "5.205979476450435624012449172666791752732662788380027242009014923587108724917256856113"
+    },
+    "pillar2_wf_free_hyperfine_to_leptonic": {
+      "C_HFS_1L_mb_85dps": "0.8081538738574612782797446720878061388212785977217522685466494558672571254668159856441",
+      "C_HFS_1L_mc_85dps": "0.6757836270545506994632666936128349315630886761646737269425090080591376634937776777334",
+      "bottomonium_1S": {
+        "R_HFS_over_Gee_LO_alpha0_85dps": "33703.19065836415506032590322766596363206123919599148672827243584774191446528783329123",
+        "R_HFS_over_Gee_NLO_alpha0_85dps": "43991.95363875604120421655094958566265779260366865853444122165742670987635206725392733",
+        "R_HFS_over_Gee_NLO_alphaMUps_85dps": "40818.00456861908444870628286383814610843777224876341062594250694254215441386499904452",
+        "R_HFS_over_Gee_VRWonly_alphaMUps_85dps": "50507.7138018129322374926778766515370729638367902686154416895105870690623103092498132",
+        "R_HFS_over_Gee_PDG2024": "46492.537",
+        "dHFS_pred_NLO_alpha0_MeV_85dps": "58.94921787593309521365017827244478796144208891600243615123702095179123431177012026262",
+        "dHFS_pred_NLO_alphaMUps_MeV_85dps": "54.69612612194957316126641903754311578530661481334297023876295930300648691457909871966",
+        "dHFS_pred_VRWonly_alphaMUps_MeV_85dps": "67.68033649442932919824018835471305967777154129895994469186394418667254349581439474969",
+        "pull_NLO_alpha0_vs_PDG2024_sigma": "-1.04712",
+        "pull_VRWonly_alphaMUps_vs_PDG2024_sigma": "1.68136"
+      },
+      "charmonium_1S": {
+        "R_HFS_over_Gee_LO_alpha0_85dps": "14239.44081078954009942602562793835348937878840751330303041973842100624510500845609744",
+        "R_HFS_over_Gee_NLO_alpha0_85dps": "27002.91282344211716710563003693453924647914895510404551100653217225533624921734581168",
+        "R_HFS_over_Gee_NLO_alphaMJpsi_85dps": "25819.68084132896417118041161613440331327249002436677175060176633002965678611934589756",
+        "R_HFS_over_Gee_PDG2024": "20433.996",
+        "dHFS_pred_NLO_alpha0_MeV_85dps": "149.3261079136349079340941341042480020330296937217253716758661229125720094581719223386",
+        "dHFS_pred_NLO_alphaMJpsi_MeV_85dps": "142.7828350525491718666276762372232503223968698347482477808277678050640020272399828135",
+        "rel_err_NLO_alpha0_pct": "32.147",
+        "rel_err_NLO_alphaMJpsi_pct": "26.3565"
+      }
+    },
+    "pillar3_wf_free_mackenzie_lepage_ggg": {
+      "prefactor_bb_10_pi2_minus_9_over_9pi_85dps": "0.3075596421507524384697062695269381861965508622743219372410359991640822765223681855622",
+      "prefactor_cc_10_pi2_minus_9_over_36pi_85dps": "0.07688991053768810961742656738173454654913771556858048431025899979102056913059204639055",
+      "Rggg_Ups1S_LO_MUps_alpha0_85dps": "33.84173378236988896652766648636975871422042546304691059401563956270861408351089005179",
+      "Rggg_Ups1S_LO_MUps_alphaMUps_85dps": "31.40010683503314802750555507547842637464449627992059949487049801710578822010558157633",
+      "Rggg_Ups1S_NLO_MUps_alphaMUps_85dps": "47.79746755969487909413637485121826039208447393701209410196821100408505175677843255998",
+      "Rggg_Ups1S_NLO_mb_alphaMUps_85dps": "62.36591365135804280146176820631494473624085275629353584203910713586164846386957998334",
+      "Rggg_Ups1S_PDG2024_85dps": "32.94354838709677419354838709677419354838709677419354838709677419354838709677419354839",
+      "alpha_s_LO_extracted_Ups1S_85dps": "0.1786723004580932866670015577205292085171483891769830383819193290661948711532954209541",
+      "alpha_s_LO_ext_vs_QOU_MUps_rel_pct": "-0.892636",
+      "Rggg_Jpsi_LO_MJpsi_alpha0_85dps": "22.3304790481409785886076389008295527817075415250573351966684801163461000315670509911",
+      "Rggg_Jpsi_PDG2024_85dps": "10.73522023111706581812091776921788645118070674928822642773404789817451013230614637414",
+      "alpha_s_LO_extracted_Jpsi_85dps": "0.1951749546370610347124683955793118601143171036597632751382182909232227130544289766369"
+    },
+    "pillar4_1s2s3s_cog_and_cornell_scaling": {
+      "M_bar_bb_1S_GeV_85dps": "9.444975",
+      "M_bar_bb_2S_GeV_85dps": "10.0173",
+      "M_bar_cc_1S_GeV_85dps": "3.06865",
+      "M_bar_cc_2S_GeV_85dps": "3.67399775",
+      "wf_ratio_Ups2S_over_Ups1S_85dps": "0.5126934260689184121286017374729664082930482766249736774973668957639396885624223734318",
+      "wf_ratio_Ups3S_over_Ups1S_85dps": "0.3960851166087230528829064917593127723624363631997519208654608742721979249901057104242",
+      "wf_ratio_psi2S_over_Jpsi_85dps": "0.596911498146238954039206774192579951183033249280004208116899108447829945576061665412",
+      "coulomb_benchmark_2S_1S": "0.125",
+      "coulomb_benchmark_3S_1S": "0.037037037037",
+      "linear_confinement_benchmark_nS_1S": "1.0"
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 51,
+      "max_rel_diff_flint_vs_mpmath": "7.51687650841e-114",
+      "worst_diff_quantity": "cv_amp_2L_cc",
+      "max_flint_arb_rel_radius": "9.08025725884e-118",
+      "worst_rad_quantity": "cv_amp_2L_cc"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: Published PDG 2024 charmonium and bottomonium masses, leptonic widths, hyperfine splittings, and 3-gluon branching fractions enter strictly as post-derivation comparison targets.",
+      "charmonium_pdg2024": {
+        "M_Jpsi_GeV": "3.096900",
+        "M_etac_1S_GeV": "2.9839",
+        "dHFS_1S_MeV": "113.0",
+        "dHFS_1S_unc_MeV": "0.5",
+        "Gamma_ee_Jpsi_keV": "5.53",
+        "Gamma_ee_Jpsi_unc_keV": "0.10",
+        "M_psi2S_GeV": "3.686097",
+        "M_etac_2S_GeV": "3.6377",
+        "dHFS_2S_MeV": "48.4",
+        "Gamma_ee_psi2S_keV": "2.33",
+        "Gamma_ee_psi2S_unc_keV": "0.04",
+        "BR_Jpsi_ee_pct": "5.971",
+        "BR_Jpsi_ee_unc_pct": "0.032",
+        "BR_Jpsi_ggg_pct": "64.1",
+        "BR_Jpsi_ggg_unc_pct": "1.0"
+      },
+      "bottomonium_pdg2024": {
+        "M_Ups1S_GeV": "9.46040",
+        "M_etab_1S_GeV": "9.3987",
+        "dHFS_1S_MeV": "62.3",
+        "dHFS_1S_unc_MeV": "3.2",
+        "Gamma_ee_Ups1S_keV": "1.340",
+        "Gamma_ee_Ups1S_unc_keV": "0.018",
+        "M_Ups2S_GeV": "10.0234",
+        "M_etab_2S_GeV": "9.9990",
+        "dHFS_2S_MeV": "24.4",
+        "Gamma_ee_Ups2S_keV": "0.612",
+        "Gamma_ee_Ups2S_unc_keV": "0.011",
+        "M_Ups3S_GeV": "10.3551",
+        "Gamma_ee_Ups3S_keV": "0.443",
+        "Gamma_ee_Ups3S_unc_keV": "0.008",
+        "BR_Ups1S_ll_pct": "2.48",
+        "BR_Ups1S_ll_unc_pct": "0.04",
+        "BR_Ups1S_ggg_pct": "81.7",
+        "BR_Ups1S_ggg_unc_pct": "0.7"
+      },
+      "nrqcd_radiative_benchmarks": {
+        "bss1998_cv2_bb_nf4": "-44.55",
+        "bss1998_cv2_cc_nf3": "-45.0",
+        "ml1981_cg_MUps": "9.1",
+        "ml1981_cg_mb": "0.43",
+        "alpha_running_MJpsi_inv": "134.0",
+        "alpha_running_MUps_inv": "132.0"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
+}
