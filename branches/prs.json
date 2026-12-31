@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T08:21:27Z",
- "generatedBy": "preview-index.yml run 52930329714",
+ "generatedAt": "2026-12-31T10:01:05Z",
+ "generatedBy": "preview-index.yml run 52944088191",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,312 @@
   }
  },
  "prs": [
+  {
+   "number": 22184,
+   "title": "Clean Vol 1 -> Vol 3 Completeness Exposition: Early Generic-QOU Exhaustion & Corollarial SM Application",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "495dd7e84d744bdb7d6ed00e15cda593000c3bc5",
+   "branch": "antigravity/w5-clean-vol1-vol3-completeness-exposition",
+   "updatedAt": "2026-12-31T09:54:02Z",
+   "createdAt": "2026-12-31T09:27:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22192,
+   "title": "Five-Root Attack \u2014 Root 5 (Attacks 5A + 5B): Kramers\u2013Kronig Dispersion (K = K_lit), TRK/Bethe-Log Strangulation, & Faddeev Quantum Dilogarithm (\u0127_q vs ln q)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6592db4bd4dc051814257aa06118a31314458ee0",
+   "branch": "antigravity/w12-root5-kk-dispersion-and-faddeev-dilog-attack",
+   "updatedAt": "2026-12-31T09:51:48Z",
+   "createdAt": "2026-12-31T09:51:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22191,
+   "title": "feat(nuclear,lean): Cluster 2D Stage-T2 discharge & minimal-leaf reduction for all 13 nuclear hypothesis classes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5b1b2b207e4d1b0e856a1722fbd08e01efaff000",
+   "branch": "antigravity/w10-cluster2d-nuclear-conjecture-discharge",
+   "updatedAt": "2026-12-31T09:46:36Z",
+   "createdAt": "2026-12-31T09:46:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22190,
+   "title": "feat(nuclear): Root 4 Attack (4A+4B) \u2014 Lieb-Simon variational sandwich O(A^-2/3), One-Density lock, & Strutinsky Friedel-Yukawa bound",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d0dec460689a4d0945a4f64bebbcb7f39149e5e0",
+   "branch": "antigravity/w4-root4-lieb-simon-strutinsky-yukawa-attack",
+   "updatedAt": "2026-12-31T09:41:09Z",
+   "createdAt": "2026-12-31T09:41:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22189,
+   "title": "Target 5 Mission 9: ^8Be 1D Dimer ZPE, Isovector Oscillator, Coulomb-Coupled Deformation, Strutinsky Hexadecapole & First Zero-Fit Sub-1.30 MeV / 4/4 < 1.40 MeV Nuclear Mass Table",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "976e91f45ed64450881f80f0a37117d6d72d4c48",
+   "branch": "antigravity/w1-nuclear-mission9-n152-8be-sub132",
+   "updatedAt": "2026-12-31T09:40:54Z",
+   "createdAt": "2026-12-31T09:40:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22188,
+   "title": "Root 1 direct attack: Ocneanu trace dual, 3-wall strangulation & factorization descent",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "666fe4cce71bb71d9b0e621e855aeb5d322618dd",
+   "branch": "antigravity/w6-root1-ocneanu-trace-dual-factorization-attack",
+   "updatedAt": "2026-12-31T09:39:45Z",
+   "createdAt": "2026-12-31T09:39:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22187,
+   "title": "MassTheory: Root 3 direct attack \u2014 quadruple rigidity strangulation of substrate normalizations (3A+3B+3C+3D)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "839a098d7ab2d32bdb61f9a4548c402a199e591b",
+   "branch": "antigravity/w9-root3-triple-rigidity-substrate-normalizations-attack",
+   "updatedAt": "2026-12-31T09:39:18Z",
+   "createdAt": "2026-12-31T09:39:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22186,
+   "title": "Bridge A: field-by-field algebraic discharge & minimal-leaf factorization of BridgeAFactorizableAction",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "30cfcdf1798daf8c91ae39312a4f3b7a9f9b896c",
+   "branch": "antigravity/w7-bridge-a-factorizable-discharge",
+   "updatedAt": "2026-12-31T09:34:54Z",
+   "createdAt": "2026-12-31T09:34:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22185,
+   "title": "feat(foundations): Roots 2, 4, 5 QU/QOU pullback, exact duals, strangulation traps, and full literature audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0f385891f1b673a015a546da354de41369fa651e",
+   "branch": "antigravity/w11-roots245-lit-pullback-dual-strangulation",
+   "updatedAt": "2026-12-31T09:29:43Z",
+   "createdAt": "2026-12-31T09:29:42Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22183,
+   "title": "feat(folio,lean): close final 2 cited-only math blocks to 100% Lean coverage & formalize all 17 prose-only Vol 1-2 conjectures",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c6158f1cc1f9372252ac3be0be42e9c0ed83199d",
+   "branch": "antigravity/w4-close-final-cited-and-vol12-conjectures",
+   "updatedAt": "2026-12-31T09:23:15Z",
+   "createdAt": "2026-12-31T09:23:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22182,
+   "title": "Wave-2 Cluster 2E: Discharge & Formal Leaf Factorization of All 7 Category 6 Structural, Collision & Deconfinement Hypotheses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "de6280e45e685d3154b21ea73b15617d422125e7",
+   "branch": "antigravity/w12-cluster2e-cat6-structural-discharge",
+   "updatedAt": "2026-12-31T09:19:37Z",
+   "createdAt": "2026-12-31T09:19:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22181,
+   "title": "Foundations: Five-Root strategic blueprint \u2014 lit review, QU/QOU pullback, dual statements, & strangulation inequalities",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0b59ae8b5a8c09ed45c9bf79166d404909870841",
+   "branch": "antigravity/w9-five-roots-lit-pullback-dual-strangulation",
+   "updatedAt": "2026-12-31T09:18:56Z",
+   "createdAt": "2026-12-31T09:18:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22180,
+   "title": "feat(standard_model): Wave-2 Cluster 2A Conjecture Discharge & Cross-Class Collapse across all 9 EW & Weak-Decay Lean Classes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b495d838013034d2c5ffad236f3cf4d33644bbd9",
+   "branch": "antigravity/w6-cluster2a-ew-weak-conjecture-discharge",
+   "updatedAt": "2026-12-31T09:15:20Z",
+   "createdAt": "2026-12-31T09:15:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22179,
+   "title": "feat(algebra): Vol 1 -> Vol 3 q-Koszul UV cutoff (a_0, a_2) and unified All-6 unwanted terms certificate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2130b1c082b50b1ab74a3dbeb97a37cd0cca36dc",
+   "branch": "antigravity/w11-koszul-uv-cutoff-all6-unwanted-terms",
+   "updatedAt": "2026-12-31T09:00:53Z",
+   "createdAt": "2026-12-31T09:00:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22178,
+   "title": "ci(lean,accuracy): resumable v4.35.0 lake-cache-refresh + fothleitner2003 + automated ACCURACY.md CI sync",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fe2a12015f75a66d875349a49417d303c8c04374",
+   "branch": "antigravity/w13-ci-lean-cache-and-accuracy-sync",
+   "updatedAt": "2026-12-31T08:58:30Z",
+   "createdAt": "2026-12-31T08:58:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22177,
+   "title": "StandardModel: KoideBalance S_3 amplitude-lock discharge & exact 2-loop 3-threshold neutrino seesaw RG audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "99c0ffd83c41f2d239ff3be1b877467d7a3c6d0a",
+   "branch": "antigravity/w9-neutrino-seesaw-rg-koide-discharge",
+   "updatedAt": "2026-12-31T08:57:05Z",
+   "createdAt": "2026-12-31T08:57:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22176,
+   "title": "feat(nuclear): discharge WeakAmplitudeIsWeightTrace on H3(q) V^3, C3 NucleonSplitScale for Pathway A1, & +35.37 eV zero-fit residual audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "30fa0950ff432185b454d89f9a090c77a1913714",
+   "branch": "antigravity/w4-neutron-split-c3-weak-trace-closure",
+   "updatedAt": "2026-12-31T08:53:24Z",
+   "createdAt": "2026-12-31T08:53:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22175,
+   "title": "Wave-2 Clusters 2B + 2C Discharge: QED Lamb, Kashaev Carrier, Proton \u0393_p = 0, charge_Q, \u03bc_p/\u03bc_n & sin\u00b2\u03b8_W = 3/8",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cc74dab402881d5a0f18d4c77b42bdb0eae43471",
+   "branch": "antigravity/w12-cluster2bc-qed-kashaev-structural-discharge",
+   "updatedAt": "2026-12-31T08:52:33Z",
+   "createdAt": "2026-12-31T08:52:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22171,
+   "title": "W5 Gap Closure: Dynamical Gauss-Law Discharge of ProtonKoszulAugmentationPremise, Koszul Discharge of MuonLeptonRelation, & Route-II vs. Route-III 211.21 ppb Resolution",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4955f189b67ab6173958aab5ddaea6477dca7e22",
+   "branch": "antigravity/w5-proton12-muon-unconditional-closure",
+   "updatedAt": "2026-12-31T08:51:58Z",
+   "createdAt": "2026-12-31T08:40:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22174,
+   "title": "docs(accuracy): public-release scorecard & paper dashboard sync with best landed models",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a99ed972d673511e8d3837063cd62afced5e2f21",
+   "branch": "antigravity/w13-accuracy-scorecard-mission8-sync",
+   "updatedAt": "2026-12-31T08:50:02Z",
+   "createdAt": "2026-12-31T08:50:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22173,
+   "title": "fix(lean,ci): repair qou/leitner2005/fothleitner2003 Lake manifests & 18-library Lean v4.35.0 audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "131ee8465d5b8e0c94945354f0d2b74b8ae7ef3a",
+   "branch": "antigravity/w10-lean-18lib-audit-fixes",
+   "updatedAt": "2026-12-31T08:47:42Z",
+   "createdAt": "2026-12-31T08:47:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22172,
+   "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
+   "stage": "ready",
+   "labels": [],
+   "head": "00e98d5ea18151b56c8bc88aff71231db172aafd",
+   "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
+   "updatedAt": "2026-12-31T08:42:29Z",
+   "createdAt": "2026-12-31T08:42:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22169,
    "title": "feat(standard_model): Unify |V_ub|, |V_us|, m_K/m_\u03c0 minimal premises & Dashen threshold, and two-stage Sweedler m_b closure",
