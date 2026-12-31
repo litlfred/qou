@@ -319,6 +319,7 @@ export default chapter({
         "balanced-writhe-neutral-state-low-strands-proof",
         "second-doublet-rung-not-fixed",
         "sm-operator-comparison-tables",
+        "appendix-named-choices-archive",
       ],
     }),
   ],
