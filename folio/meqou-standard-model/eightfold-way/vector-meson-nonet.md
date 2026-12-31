@@ -60,7 +60,7 @@ one parameter --- the parameter on which the two nonets disagree.
 unavailable at $\dim V = 2$: the alternating channel vanishes below $N = 3$,
 so the $\eta'$ and its vector counterpart do not
 exist framework-side.  The vector nonet therefore inherits the $N = 3$ problem
-of [the open-problems ledger](#sec:eightfold-open-problems) in full.
+of [the open-problems inventory](#sec:eightfold-open-problems) in full.
 
 What is recorded here is a statement about the **target**, not about prospects.
 Of the eightfold way's three headline quantitative successes, two are proved

@@ -29,9 +29,9 @@ axiom W2 that names the volume quotient antisymmetric.
 
 The integer-power Iwahori–Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ has
 eigenvalues $q$ and $-q^{-1}$ and the same idempotents built from them. It comes from
-the half-power relation of the theorem by the substitution $q^{1/2} \mapsto q$, not
+the $q^{1/2}$ relation of the theorem by the substitution $q^{1/2} \mapsto q$, not
 by a rescaling of $c_{A,A}$: a rescaling keeps the ratio of the two eigenvalues,
-which is $-q$ for the half-power relation and $-q^{2}$ for the integer-power one.
+which is $-q$ for the $q^{1/2}$ relation and $-q^{2}$ for the integer-power one.
 
 The squared weights $(\dim_q V_\pm)^2 / [2]_q$ do not sum to $1$: with the values
 above their sum is $([3]_q^{\,2} + 1)/[2]_q$, which is $5$ at $q = 1$.

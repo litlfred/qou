@@ -1,7 +1,7 @@
 This section collects the open problems of this chapter, each stated
 with a falsifiable test.
 
-**Consolidated ledger.**
+**Consolidated inventory.**
 Every structural ingredient the chapter uses, with its tier
 ([the root-system section](#sec:a2-root-system)).  Items marked *open*
 name the missing object precisely.  The "Where" column points to the
@@ -70,7 +70,7 @@ Gell-Mann--Nishijima relation.
    The octonion $G_2$ route supplies a colour $\mathrm{SU}(3)_{\mathrm{c}}$ candidate
    that **passes** the gate: the singlet count $0$ of
    $\mathrm{Sym}^2(\mathbf{3})$ is proved over $\mathbb{Q}$, together with
-   $\mathbf{3} \not\cong \bar{\mathbf{3}}$ (see the ledger).  Whether it yields *flavour*
+   $\mathbf{3} \not\cong \bar{\mathbf{3}}$ (see the inventory).  Whether it yields *flavour*
    $\mathrm{SU}(3)_{\mathrm{f}}$ is untested.
 
    **What such a construction must supply is a theorem, and it is one

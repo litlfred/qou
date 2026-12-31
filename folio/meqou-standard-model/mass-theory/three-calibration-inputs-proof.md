@@ -39,7 +39,7 @@ providing the symbolic-to-numeric bridge for the hadronic energy
 scale.
 
 The forbidden-substitution clauses are not mathematically
-necessary; they are *editorial* — they are the conditions under
-which the paper's "three-parameter" claim is honest.
+necessary; they are *methodological* — they are the conditions under
+which the paper's "three-parameter" count holds without circularity.
 
 $\square$

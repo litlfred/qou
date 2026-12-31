@@ -49,7 +49,7 @@ q_0)$, and the exact Habiro evaluation of that map lands at the
 aether's *intrinsic* accuracy (improving once the derived low-order
 $\mathrm{tr}_M$ corrections of the [asymptotic representation-theoretic $\mathrm{tr}_M$ expansion](#conj:tau-M-asymptotic-rep-theory) are
 included; specific intrinsic-accuracy and ladder-correction figures
-live in the archimedean witness ledger, not here).
+belong to the archimedean numerical record, not here).
 Reaching experiment-grade precision requires higher-order
 corrections that are **not** currently derived from the $a_m$;
 attempts to read them off as a "precision ladder" tuned the
