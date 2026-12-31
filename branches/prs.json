@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:02:34Z",
- "generatedBy": "preview-index.yml run 52882956330",
+ "generatedAt": "2026-12-31T02:05:58Z",
+ "generatedBy": "preview-index.yml run 52883398400",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1863,76 +1863,6 @@
    "branch": "antigravity/w5-b-oscillations-sin2beta-phis-2026-12-30",
    "updatedAt": "2026-12-30T20:01:11Z",
    "createdAt": "2026-12-30T20:01:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22001,
-   "title": "docs(folio): Wave-9 strictly disjoint Vol 1/3/4 integration (#21979, #21980, #21981, #21982, #21983, #21985, #21986, #21989)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "29726cc9d2af36bce5ab840747eaa20997ae1f23",
-   "branch": "antigravity/w7-vol14-wave9-f4149-metrology-adler-isgqr-bms-cmb-bsg-ab-2026-12-30",
-   "updatedAt": "2026-12-30T20:01:10Z",
-   "createdAt": "2026-12-30T20:01:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22000,
-   "title": "feat(nuclear): Mission 5 \u2014 Strutinsky-Renormalized Collective ZPE Shatters Zero-Fit Global RMS < 1.500 MeV (1.478 MeV / 8.81 ppm, 0.0972% 2D, 22 Lean Theorems)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "77a40266a2b36f3f71b85bbe5f895de26722753f",
-   "branch": "antigravity/target5-strutinsky-renorm-zpe-sub15mev-2026-12-30",
-   "updatedAt": "2026-12-30T20:01:10Z",
-   "createdAt": "2026-12-30T20:01:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21999,
-   "title": "feat(generic-qou): pure Stage-T2 [CommRing R] coupled (V,W,W*) Koszul pullback & BSM rank architecture",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2f6ff2de64325a268169b4559448f1444da5f458",
-   "branch": "antigravity/w10-generic-qou-koszul-bsm-2026-12-30",
-   "updatedAt": "2026-12-30T19:59:25Z",
-   "createdAt": "2026-12-30T19:59:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21998,
-   "title": "Cosmic birefringence (C_ell^EB rotation beta), 2x2 Faraday separation, and axion-free beta=0 falsification audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "beb230f6f5a2a32b98bc2f933831a432877feb7e",
-   "branch": "antigravity/w12-cosmic-birefringence-faraday-parity-2026-12-30",
-   "updatedAt": "2026-12-30T19:58:59Z",
-   "createdAt": "2026-12-30T19:58:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21997,
-   "title": "feat(qcd): Stage-T2 asymptotic-freedom Casimir/Banks-Zaks windows & 4-decade M_tau-to-2TeV QCD running",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "14e449da07228bbadd2b577d79d416e5267f3e99",
-   "branch": "antigravity/w6-qcd-asymptotic-freedom-tev-2026-12-30",
-   "updatedAt": "2026-12-30T19:58:49Z",
-   "createdAt": "2026-12-30T19:58:48Z",
    "author": "litlfred",
    "thread": {}
   },
