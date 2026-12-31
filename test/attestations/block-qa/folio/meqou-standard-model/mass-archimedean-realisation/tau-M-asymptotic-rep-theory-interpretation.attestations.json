@@ -625,6 +625,21 @@
         "severity": "major",
         "evidence": "Section '### 2. Jucys-Murphy elements (diagonal eigenphase envelope)' has been REPLACED IN ITS ENTIRETY by a variant of the token-substitution boilerplate: 'We rigorously evaluate the canonical values using formal trace definitions.' The block's title promises 'Four complementary rep-theory anchors', the Synthesis still asserts 'Jucys-Murphy supplies the complementary diagonal eigenphase envelope', and the diagram still has a 'JM eigenphase envelope' node -- all pointing at content that is gone. The parent proposition's .ts authorNotes even discusses the JM anchor's c_1 = 0 in detail, so the deleted material was substantive.",
         "notes": "PROPOSED (not applied -- content recovery): restore section 2 from git history. NOTE FOR THE SWEEP: this is a PARAPHRASE of the sentence found elsewhere ('We rigorously evaluate the canonical values using formal trace definitions' vs 'The canonical values are rigorously evaluated via formal trace definitions'), so a fixed-string scan for one form will undercount. Measured over content/ with a loose pattern: SIX distinct .md files in this chapter, eight occurrences -- recomputed-low-isotope-mass-table.md (x3), recomputed-low-isotope-mass-table-table4-data.md, rho-k-graded-expansion-table1-data.md, q-hecke-seminormal-character-closure.md, chi-per-irrep-cyclotomic-closed-forms.md, and this block. Three of the six had a whole section or a whole table replaced."
+      },
+      {
+        "field_hash": {
+          "md": "fcc23c550b0b",
+          "ts": "6ce6f65c1fd2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "major",
+        "evidence": "Cold re-review: tau-M-asymptotic-rep-theory-interpretation.md:13-15 Section '2. Jucys-Murphy elements (diagonal eigenphase envelope)' still consists solely of the 1-sentence destroyed-content stub ('One rigorously evaluates the canonical values using formal trace definitions.') while the Synthesis and diagram still reference the missing JM envelope."
       }
     ],
     "trap-performed-warmth": [
@@ -662,6 +677,21 @@
         "severity": "major",
         "evidence": "'Thus, c_k^(lambda) **is** the k-th Ohtsuki invariant of F'; 'This **forms the canonical home** of the rungs'; '**We refute** the real-x archimedean closure of c_3'; '1. Kashiwara crystal (**the load-bearing anchor**)'.",
         "notes": "REPORT ONLY. (1) 'We refute the real-x archimedean closure of c_3' is a durable refutation with NO (a)/(b) scope classification, which AGENTS.md STRICT requires before writing 'refuted / ruled out' in a content block. As it happens the corpus DOES hold a qualifying invariant for this one -- the dc_3/dq ~ 4.6e6 smoothness argument (PR #1821) -- so the fix is to cite it and label the claim scope (b), not to weaken it. (2) TECHNICAL DEFECT in anchor 1: 'For each irreducible representation V_lambda of U_q(sl_n) (and hence H_n(q)), the Kashiwara crystal B(lambda) contains dim V_lambda vertices (one per standard Young tableau)'. These are two different modules with two different dimensions. B(lambda) for U_q(sl_n) has one vertex per SEMIstandard Young tableau -- for lambda = (2,1) over sl_3 that is 8 -- while one vertex per STANDARD tableau is f^lambda = 2, the dimension of the H_3(q)-irrep. The drawing that follows shows 2 vertices, so the block is using the H_n(q)/SYT picture under the U_q(sl_n) crystal's name. Proposed: state it as the standard-tableau basis of the Specht module V_(2,1) of H_3(q), with the f-tilde_1 edge as the crystal-theoretic image. (3) 'This forms the canonical home' is the forms-for-is verb substitution again. EVERYTHING IN SECTION 3 IS EXEMPLARY and should not be re-flagged."
+      },
+      {
+        "field_hash": {
+          "md": "fcc23c550b0b",
+          "ts": "6ce6f65c1fd2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: tau-M-asymptotic-rep-theory-interpretation.md:5,15,23 still retains 'rigorously evaluates', 'This forms the canonical home of the rungs', unscoped 'One refutes the real-x archimedean closure of c_3', and conflates U_q(sl_n) Kashiwara crystal vertices (SSYT) with H_n(q) SYT dimension in Anchor 1."
       }
     ],
     "trap-nonspeakable": [

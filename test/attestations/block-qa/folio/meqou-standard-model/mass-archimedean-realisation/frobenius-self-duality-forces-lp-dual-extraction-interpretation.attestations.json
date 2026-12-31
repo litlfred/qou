@@ -616,6 +616,22 @@
         "severity": "major",
         "evidence": "Block-final clause 'there is no other choice.' \u2014 a five-word emphatic closer appended by semicolon to an already-complete claim, with no argument in this 54-word remark to support the uniqueness it asserts.",
         "notes": "PROPOSED (not applied \u2014 deleting it removes an assertion, so it is a meaning change): either drop the clause, or make it carry its weight by pointing at where it is proved: '; by prop:frobenius-self-duality-forces-lp-dual-extraction this is the only form a tau-extracted observable can take.'"
+      },
+      {
+        "field_hash": {
+          "md": "fc5b8e2e0e83",
+          "ts": "c3b29840c158"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction-interpretation.md:7 still closes with '; there is no other choice.'",
+        "notes": "Cold re-review (qou-vstf Batch 14): unsupported emphatic closer '; there is no other choice.' remains in live .md."
       }
     ],
     "trap-meta-commentary": [
