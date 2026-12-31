@@ -3171,6 +3171,7 @@ import QOU.BraidsAndKnots.PhotonSixJ
 import QOU.BraidsAndKnots.PlancherelViaRecipe
 import QOU.BraidsAndKnots.PoincareSphereBorelSectors
 import QOU.BraidsAndKnots.PositiveFullTwistCrossingNumber
+import QOU.BraidsAndKnots.PositiveWordPoleOrder
 import QOU.BraidsAndKnots.PureBraidGenerators
 import QOU.BraidsAndKnots.QBetaCanonicalMarkovWeightsInstance
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
