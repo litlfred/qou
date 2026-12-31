@@ -13,7 +13,7 @@ tags:
     - annexes
     - non-standard-model
 created_at: 2026-12-31T22:39:22Z
-updated_at: 2026-12-31T23:14:28Z
+updated_at: 2026-12-31T23:31:21Z
 parent: qou-stm0
 related: [qou-sm5m, qou-v5c1, qou-pt00, qou-dq3c]
 ---
@@ -45,7 +45,8 @@ Whenever an Annex theorem (especially in Annex C `appendix-standard-model`, Anne
 - [ ] **Tranche A4 (Annex C Exterior Algebra & Anomaly Cubics -> Vol 0/1):** Generalize to odd-rank exterior algebra `Lambda^even R^(2k+1)` & Fermat-cubic balance over `[CommRing R]`: `odd-strands-force-chirality`, `hypercharge-fermat-cubic`, `weyl-fermion-count-mod-sixteen`, `colour-strand-count`, `fermi-pair-wedge`, `btest-weinberg-unification-scale-free`, `weak-triplet-quadratic-extension`, `label-trading-one-factor`.
 - [ ] **Tranche A5 (Annex C Cayley / Plancherel / Koszul / Transfer Cores -> Vol 1):** Generalize & pull `skew-cayley-ckm-cleared-unitarity`, `higgs-plancherel-and-spectral-quartic`, `photon-twisted-koszul-and-generic-bsm-pullback`, `two-port-transfer-channel-calculus`, `tetrahedral-drift-sweedler-mean-and-euler-operator`, `quantum-pressure-gradient-braided-origin`, `gqou-multiindex-transfer-and-quantum-pressure-unification`, `kaplan-manohar-ellipse-chain`.
 - [x] **Tranche A6a (Annex H -> Vol 1):** Pull all 31/31 non-proof + 25 `-proof` blocks (56 blocks, 171 files incl. `fivetwo-cubic-field.lean`) of `appendix-knot-stokes-data` into new Vol 1 chapter `folio/meqou-geometry-and-mass/knot-stokes-data/` (`chap:knot-stokes-data`) — **PR #22299** (`1bae4cc4ddd`, `ready-to-merge`, `merge-guard PASS`): 0 particle words (`three-particle chain` -> `three-strand chain`), 30 QA attestations moved + 6 refreshed, Annex H kept as thin signpost `prose:knot-stokes-data-signpost`, `QOUBlocks` shadow glob updated, `paper-preflight` PASS (Vol 1 / Annexes), `16/16` ratchets clean.
-- [ ] **Tranche A6b (Annex J -> Vol 0/1):** Pull the 19/49 particle-free general transfer-matrix blocks (`appendix-transfer-matrices`) into Vol 0/1.
+- [x] **Tranche A6b-prep (Ring-first Hecke transfer-matrix core -> Vol 0):** Promoted `def:hecke-transfer-matrix-operator` (`QOU.Archimedean.transferMatrixOf`), `prop:hecke-transfer-matrix-identities` + `-proof` (`QOU.Confinement.RingFirst.transfer_matrix_identities`), and `def:hecke-chebyshev-crossing-coefficients` into Volume 0 `folio/meqou-foundations/dynamics-of-the-vacuum/` (`sec:vacuum-transfer`) — **PR #22309** (`c991e978233`, `ready-to-merge`, `merge-guard PASS`, strictly disjoint from `#22302` / `#22299` / `#22289` / `#22284` / `#22275`): 0 particle words, Vol 2 specializations (`def:transfer-matrix-operator`, `prop:transfer-matrix-identities`, `def:chebyshev-torus-coefficients`) wired in place, 4 attestations written/refreshed, `paper-preflight` PASS (Vol 0 / Vol 2), `16/16` ratchets clean.
+- [ ] **Tranche A6b (Annex J -> Vol 0/1, post-#22302):** Pull the remaining particle-free general transfer-matrix blocks from `appendix-transfer-matrices` into Vol 0/1 once `#22302` lands.
 
 ## Guardrails
 - Check `docs/audits/matrix-use-baseline.json` and `scripts/strangler-ratchet-diff.py --fast --jobs 1` before moving any `.lean`-backed block so chapter-keyed baselines stay 16/16 clean.
