@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T15:37:44Z
+updated_at: 2026-12-31T15:42:02Z
 parent: qou-v2om
 ---
 
@@ -35,3 +35,7 @@ Statement (meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarith
 
 No mass-as-volume premise: the statement is a q-dilogarithm, consistent with #21133.
 Recommendation (lead's judgement): keep the block a conjecture; record G1–G3 as its tracking decomposition; do NOT start the G1 formalisation unless the owner wants that project. G2 and G3 are the mathematically informative gaps and should be attacked before G1.
+
+## 2026-12-31T15:42:02Z — OWNER CARD (relayed by swarm manager #2)
+
+Verbatim: *"A Gaps G2 + G3 first (Recommended)"* ("Decide whether the integrand is central and the chart form derivable; block stays a conjecture."). Applied: G2 and G3 only; no G1 formalisation; the block stays a conjecture and this bean stays open.

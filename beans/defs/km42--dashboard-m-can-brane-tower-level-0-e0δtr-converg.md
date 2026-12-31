@@ -2,14 +2,14 @@
 # km42
 $schema: bean/1.0.0
 title: 'Dashboard m_can brane tower: level-0 E0·Δtr + convergent higher orders (fix divergent impl)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-06-28T21:14:46Z
-updated_at: 2026-11-27T14:18:13Z
+updated_at: 2026-12-31T15:42:02Z
 parent: qou-2002
 ---
 
@@ -33,3 +33,7 @@ Only non-gated slice = a *display-only* robustness fix (show T1, label higher or
 ## 2026-12-31T15:36:45Z — re-check (swarm qou-sw31, mass-tower lane; session https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X)
 
 Still gated, not worked. One premise of the gate has moved: the divergence was attributed to the archimedean Φ_q, and #21133 (2026-12-27) rewrote every tower text with the bounded symmetric q-dilogarithm −Li₂^q(−|V|). Whether T2/T3 still diverge with −Li₂^q is unmeasured. Re-scoping needs the owner (ask-before-changing); raised with swarm manager #2.
+
+## 2026-12-31T15:42:02Z — OWNER CARD (relayed by swarm manager #2)
+
+Verbatim: *"A Measure only (Recommended)"* ("One exact probe of T2/T3 convergence; nothing wired; the gate stays."). Applied: one exact-arithmetic probe of level-2/level-3 convergence under the symmetric q-dilogarithm; diagnostic only, nothing wired to the dashboard; the "do not wire Φ_q T2/T3" gate stays. Claimed by the mass-tower lane (session https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X).
