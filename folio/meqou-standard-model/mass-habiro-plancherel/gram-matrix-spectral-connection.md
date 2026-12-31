@@ -1,143 +1,55 @@
-> **Domain of $G^{-1}$: the Temperley–Lieb quotient $H_n/\mathrm{rad} \cong \mathrm{TL}_n$.** At the Markov parameter $z = q^3/(q^2+1)$, the relation $z(q^2+1) = q^3$ forces
-> $y_{(1^3)} = 0$ *exactly*, so on the full Hecke algebra $H_n$ ($n \ge 3$) the $(1^3)$ block lies in the radical of the trace
-> form, $\det G = 0$ identically — not "numerically singular", zero — and $G^{-1}$ does not
-> exist on $H_n$.
->
-> **Block-diagonal verification.** The Wedderburn paragraph
-> below derives $G_{\lambda\mu} = \delta_{\lambda\mu}\,\tau(e_\lambda)$ — block
-> diagonal with the *weights themselves* on the diagonal. So
-> $\det G = \prod_\lambda \tau(e_\lambda)^{\,\cdot}$, and $z = q^3/(q^2+1)$ sends every $\ell(\lambda) \ge 3$
-> factor to zero. The very next line then writes down
-> $G^{-1}_{\lambda\mu} = \delta_{\lambda\mu}\,[n]_q!/(\dim_q(\lambda)\dim(\lambda))$,
-> which for that block is a division by zero.
->
-> Nothing structural is lost, only relocated. The radical is a two-sided ideal,
-> so $\mathrm{tr}_M$ descends and the induced pairing on the quotient **is**
-> non-degenerate. Ranks: $\mathrm{corank}\,G = 1$ at $n = 3$, $10 = 3^2 + 1^2$ at
-> $n = 4$, $78 = 6^2+5^2+4^2+1^2$ at $n = 5$; what survives is
-> $\sum \dim^2 = C_n$ — the Catalan numbers $5, 14, 42$.
->
-> Both halves are proved: the vanishing (the $(1^3)$ block lies in the radical,
-> hence $\det G = 0$) and the descent of the pairing to a non-degenerate pairing
-> on the quotient.
+**Domain of $G^{-1}$: the Temperley–Lieb quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$.**
+At the Markov parameter $z = q^3/(q^2+1)$, the relation $z(q^2+1) = q^3$ forces $y_\lambda = 0$ identically for every partition $\lambda$ with $\ell(\lambda) \geq 3$ (starting with $(1^3)$ at $n = 3$). Consequently, on the full Hecke algebra $H_n(R, q)$ ($n \geq 3$), every block with $\ell(\lambda) \geq 3$ lies in the radical $\mathrm{rad}\,\mathrm{tr}_M$ of the trace pairing, so $\det G = 0$ identically and $G^{-1}$ does not exist on $H_n$. Because the radical is a two-sided ideal, $\mathrm{tr}_M$ descends to a non-degenerate pairing on the Temperley–Lieb quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$, where $G^{-1}$ is well defined. The corank of $G$ is $1$ at $n = 3$, $10 = 3^2 + 1^2$ at $n = 4$, and $78 = 6^2 + 5^2 + 4^2 + 1^2$ at $n = 5$; the surviving quotient dimension is $\sum_{\ell(\lambda) \le 2} \dim(\lambda)^2 = C_n$ (the Catalan numbers $5, 14, 42$).
 
 **Role of the Gram matrix.**
-*The **Gram matrix** $G$ of the Markov pairing is the common
-algebraic object that encodes:*
+The Gram matrix $G$ of the Markov pairing enters four parts of the construction:
 
-1. *The **Frobenius algebra structure** of the **quotient**
-   $H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$: the pairing
-   $\langle x, y \rangle_\tau := \tau(x \cdot y)$ is non-degenerate
-   iff $\det G \neq 0$
-   ([Frobenius Gram matrix](#meqou-geometry-and-mass:prop:frobenius-gram-matrix)). At $z = q^3/(q^2+1)$ that holds on the quotient and **fails on $H_n$ itself**, where
-   $\det G = 0$ exactly — see the note above.*
-2. *The **inverse** $G^{-1}$ — which exists on that quotient, **not** on $H_n$ at $z = q^3/(q^2+1)$ — enters the **Frobenius co-Casimir**
-   ([Frobenius universal](#thm:frobenius-codim-universal)):
-   $C_{\dim_q} = \sum_{i, j} (G^{-1})_{ij} \cdot b_i \cdot b_j$
-   in a non-central-idempotent basis (standard Frobenius
-   identity), with $i, j$ running over the :refterm[two-row stratum]{#two-row-stratum} only.*
-3. *The **spectral-sequence pairing**: each $E_\infty^{p, *}$ is
-   paired with $\mathrm{tr}_M$ via the Gram matrix restricted to
-   the stratum — so $E_\infty^{p, *}(T_w) \to R$ is really
-   $T_w \mapsto G_{T_w, *}$ projected to the stratum.*
-4. *The **knot-factor :refterm[Frobenius pairing]{#meqou-foundations:frobenius-pairing}**
-   ([knot factor Frobenius pairing](#conj:knot-factor-frobenius-pairing))
-   computes $G_{\beta, \beta^*}$ for braid-mirror pairs — the
-   :refterm[chirality factor]{#meqou-geometry-and-mass:frobenius-self-pairing-chirality} $a_K$ of Term 5 is a normalised Gram-matrix
-   entry.*
+1. **Frobenius algebra structure on the quotient** $H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$: the pairing $\langle x, y \rangle_\tau := \tau(x \cdot y)$ is non-degenerate if and only if $\det G \neq 0$ ([Frobenius Gram matrix](#meqou-geometry-and-mass:prop:frobenius-gram-matrix)). At $z = q^3/(q^2+1)$, non-degeneracy holds on the quotient $\mathrm{TL}_n$ and fails on $H_n$ itself, where $\det G = 0$.
+2. **Frobenius co-Casimir** ([Frobenius universal](#thm:frobenius-codim-universal)): the inverse $G^{-1}$ on the quotient $\mathrm{TL}_n$ defines $C_{\dim_q} = \sum_{i, j} (G^{-1})_{ij} \cdot b_i \cdot b_j$ in a non-central-idempotent basis, with $i, j$ running over the :refterm[two-row stratum]{#two-row-stratum} only.
+3. **Spectral-sequence pairing**: each $E_\infty^{p, *}$ is paired with $\mathrm{tr}_M$ via the Gram matrix restricted to the corresponding stratum, so the evaluation $E_\infty^{p, *}(T_w) \to R$ is given by projecting $T_w \mapsto G_{T_w, *}$ onto that stratum.
+4. **Knot-factor :refterm[Frobenius pairing]{#meqou-foundations:frobenius-pairing}** ([knot factor Frobenius pairing](#conj:knot-factor-frobenius-pairing)): the pairing evaluates $G_{\beta, \beta^*}$ for braid-mirror pairs, so the :refterm[chirality factor]{#meqou-geometry-and-mass:frobenius-self-pairing-chirality} $a_K$ of Term 5 is a normalised Gram-matrix entry.
 
-**Gram matrix in the three derived terms.**
+**Gram matrix in the six terms.**
 
-| term | Gram matrix role |
+| Term | Gram matrix role |
 |---|---|
-| Term 1 (descended) | $G_{T_w, \mathbf{1}} = \tau(T_w)$ — single matrix entry |
+| Term 1 (descended) | $G_{T_w, \mathbf{1}} = \tau(T_w)$ (single matrix entry) |
 | Term 2, 3 (:refterm[brane]{#meqou-annexes:brane} tower) | $G_{\sigma_i, \sigma_i} = \tau(\sigma_i^2) = hz + 1$; pair $G_{\sigma_i \sigma_j, \sigma_j \sigma_i}$ |
-| Term 4 (Frobenius co-Casimir) | $\tau(C_{\dim_q}) = \mathrm{tr}(G^{-1} \cdot D)$ where $D_{ij} = \delta_{ij}/\dim_q$ per block basis — on the non-degenerate quotient $H_n/\mathrm{rad} \cong \mathrm{TL}_n$ ($G$ is singular on $H_n$ at $z = q^3/(q^2+1)$) |
+| Term 4 (Frobenius co-Casimir) | $\tau(C_{\dim_q}) = \mathrm{tr}(G^{-1} \cdot D)$ where $D_{ij} = \delta_{ij}/\dim_q$ per block basis on the non-degenerate quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$ |
 | Term 5 (chirality) | $a_K = G_{\beta, \beta^*} / G_{\mathbf{1}, \mathbf{1}}$ |
 | Term 6 (jet-prefix) | $G$ restricted to higher filtration strata |
 
 **Gram matrix for $H_3(R, q)$ over $R$.**
 
-*Basis: $\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}$.
-Markov trace on :refterm[standard basis]{#meqou-foundations:su2-basis} ([Markov trace factorization](#thm:markov-trace-factorization)):
-$\tau(T_w) = z^{\ell(w)}$ when the reduced word of $w$ uses each
-generator at most once, where $\ell(w)$ is the length.  So $\tau(1) = 1$, $\tau(\sigma_i) = z$,
-$\tau(\sigma_i \sigma_j) = z^2$. The naïve length rule $z^{\ell(w)}$
-**fails for adjacent triples** (the rule assumes the rightmost
-generator lies in the proper sub-algebra; this fails for
-$\sigma_0\sigma_1\sigma_0$ since $\sigma_1\sigma_0 \notin H_2$).
-The canonical Ocneanu--Wenzl recursion gives
-$\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z$.*
+Take the :refterm[standard basis]{#meqou-foundations:su2-basis} $\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}$ of $H_3(R, q)$. By [Markov trace factorization](#thm:markov-trace-factorization), $\tau(T_w) = z^{\ell(w)}$ whenever the reduced word of $w$ uses each generator at most once, giving $\tau(1) = 1$, $\tau(\sigma_i) = z$, and $\tau(\sigma_i \sigma_j) = z^2$ for $i \neq j$. For the repeated-generator triple $\sigma_0\sigma_1\sigma_0$, the Ocneanu--Wenzl recursion gives $\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z$ (since $\sigma_1\sigma_0 \notin H_2$).
 
-*Gram matrix $G_{ij} = \tau(b_i b_j^{-1})$ (cyclic self-pairing).
-The first-row/column entries shown as $z^3$ below are uncorrected: by the
-recursion just quoted they should read $hz^2 + z$:*
+With pairing $G_{ij} = \tau(b_i b_j)$, the first row, first column, and leading diagonal entries are:
 
 $$
   G \;=\;
   \begin{pmatrix}
-    1 & z & z & z^2 & z^2 & z^3 \\
+    1 & z & z & z^2 & z^2 & hz^2 + z \\
     z & 1 + hz & * & * & * & * \\
     z & * & 1 + hz & * & * & * \\
     z^2 & * & * & * & * & * \\
     z^2 & * & * & * & * & * \\
-    z^3 & * & * & * & * & *
+    hz^2 + z & * & * & * & * & *
   \end{pmatrix},
 $$
 
-*with off-diagonal entries computed via Hecke relations.*
+with the remaining off-diagonal entries determined by the Hecke relations. At $z = q^3/(q^2+1)$, $\det G = 0$ identically in $q$ because the relation $z(q^2+1) = q^3$ places the $(1^3)$ block in the trace radical. Thus $H_3$ is not a Frobenius algebra under $\mathrm{tr}_M$, whereas its $5$-dimensional quotient $H_3/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_3$ is.
 
-*At $z = q^3/(q^2+1)$, $\det G = 0$ at $q = q_0$ and at every generic $q$:
-the vanishing is forced by the pin $z(q^2+1) = q^3$, not by a coincidence at a
-special point, so "generically" does not rescue it. $H_3$ is **not** a Frobenius
-algebra under $\mathrm{tr}_M$; the $5$-dimensional quotient
-$H_3/\mathrm{rad} \cong \mathrm{TL}_3$ is.*
+**Gram and Wedderburn conjugation.**
+In the central-idempotent basis $\{e_\lambda\}$ of $H_n(R, q)$, the Gram matrix is block-diagonal for any Markov trace:
 
-**Gram $\leftrightarrow$ Wedderburn conjugation.**
-*In the central-idempotent basis $\{e_\lambda\}$, the Gram matrix
-is **block-diagonal**: $G_{\lambda, \mu} = \delta_{\lambda \mu}
-\cdot \tau(e_\lambda^2) = \delta_{\lambda \mu} \cdot \tau(e_\lambda)
-= \delta_{\lambda \mu} \cdot \frac{\dim_q(\lambda) \cdot \dim(\lambda)}{[n]_q!}$.
-The inverse — on the surviving blocks only, since at $z = q^3/(q^2+1)$ the
-radical blocks have $\tau(e_\lambda) = 0$ — is
-$G^{-1}_{\lambda, \mu} = \delta_{\lambda \mu} \cdot \frac{[n]_q!}{\dim_q(\lambda) \cdot \dim(\lambda)}$.
-Summing $G^{-1}$ diagonal times $1/\dim_q$ gives exactly the Frobenius
-co-Casimir trace $\sum_\lambda 1/\dim_q(\lambda)$ — recovering
-([Frobenius universal](#thm:frobenius-codim-universal)).*
+$$
+  G_{\lambda, \mu} = \delta_{\lambda\mu}\,\tau(e_\lambda^2) = \delta_{\lambda\mu}\,\tau(e_\lambda).
+$$
 
-***The inversion in the previous sentence is only valid block-by-block on the
-surviving blocks.** The block-diagonal form $G_{\lambda\mu} =
-\delta_{\lambda\mu}\tau(e_\lambda)$ holds for any trace and is the
-sharpest statement in this remark: it shows $\det G$ is a product of the
-Wedderburn weights, so $G$ inverts **iff every weight is nonzero**. At $z = q^3/(q^2+1)$ that fails for $n \geq 3$ — $y_\lambda = 0$
-for every $\lambda$ with $\ell(\lambda) \geq 3$, since the fibre is the
-two-dimensional fundamental of $\mathrm{SU}_q(2)$ and no three-row partition
-survives Schur–Weyl. For those $\lambda$ the displayed $G^{-1}_{\lambda\lambda}$
-divides by zero, and the co-Casimir sum $\sum_\lambda 1/\dim_q(\lambda)$ must run
-over the two-row stratum only. Restricted there, every statement above stands
-unchanged — which is precisely the sense in which the Frobenius structure
-survives on $\mathrm{TL}_n$.*
+Hence $\det G$ is a product of powers of the Wedderburn weights $\tau(e_\lambda)$, so $G$ is invertible on $H_n$ if and only if every weight is nonzero. At $z = q^3/(q^2+1)$, Schur--Weyl duality on the two-dimensional fundamental of $\mathrm{SU}_q(2)$ forces $y_\lambda = 0$ for every partition with $\ell(\lambda) \geq 3$, so inversion is valid only block-by-block on the surviving two-row stratum $\ell(\lambda) \leq 2$. Restricted to the quotient $\mathrm{TL}_n$, each surviving block satisfies $G_{\lambda, \mu} = \delta_{\lambda\mu}\,(\dim_q(\lambda)\,\dim(\lambda))/[n]_q!$ with inverse $G^{-1}_{\lambda, \mu} = \delta_{\lambda\mu}\,[n]_q!/(\dim_q(\lambda)\,\dim(\lambda))$, and summing the diagonal of $G^{-1}$ weighted by $1/\dim_q$ over the two-row stratum recovers the Frobenius co-Casimir trace $\sum_{\ell(\lambda) \le 2} 1/\dim_q(\lambda)$ of [Frobenius universal](#thm:frobenius-codim-universal).
 
-*The quantum dimensions $\dim_q(\lambda)$ entering this Wedderburn block structure
-are the Wedderburn-block face of the $q$-Laplacian spectral tower
-([the $q$-Laplacian spectral tower](#meqou-foundations:prop:q-laplacian-spectral-tower)):
-at a root of unity $q = e^{i\pi/\kappa}$ they truncate to the finite
-Verlinde/ADE set, so the Gram matrix becomes finite block-diagonal
-modular-tensor data there.*
+The quantum dimensions $\dim_q(\lambda)$ entering this Wedderburn block structure are the Wedderburn-block face of the $q$-Laplacian spectral tower ([the $q$-Laplacian spectral tower](#meqou-foundations:prop:q-laplacian-spectral-tower)): at a root of unity $q = e^{i\pi/\kappa}$ they truncate to the finite Verlinde/ADE set, so the Gram matrix becomes finite block-diagonal modular-tensor data there.
 
 **Gram-matrix rank and the spectral sequence.**
 
-*The filtration $J^\bullet(q)$ induces a block structure on $G$:
-entries $G_{ij}$ with $b_i \in J^p$ and $b_j \in J^{q}$ sit in
-the $(p, q)$-block.  The filtered Gram matrix has **block-triangular**
-shape in the standard basis (since $\tau(J^p \cdot J^q) \subset J^{p+q}$
-generically), and its **diagonal blocks** $G^{(p)} :=
-G|_{J^p/J^{p+1}}$ are the **pairings on $E_0^{p, *}$**.  The
-spectral-sequence differentials $d_r$ are encoded in the
-**off-diagonal** blocks of $G$ under filtered inversion.*
-
-*So the Gram matrix is the **single algebraic object** whose
-block structure generates the entire spectral sequence and its
-mass-term identification.  Computing $G$ explicitly for $H_3(R, q)$
-([spectral-sequence H3 explicit](#prop:spectral-sequence-h3-explicit))
-is equivalent to computing all pages $E_r^{p, *}$.*
+The filtration $J^\bullet(q)$ induces a block structure on $G$: entries $G_{ij}$ with $b_i \in J^p$ and $b_j \in J^q$ sit in the $(p, q)$-block. The filtered Gram matrix has block-triangular shape in the standard basis (since $\tau(J^p \cdot J^q) \subset J^{p+q}$ generically), and its diagonal blocks $G^{(p)} := G|_{J^p/J^{p+1}}$ give the pairings on $E_0^{p, *}$. The off-diagonal blocks of $G$ under filtered inversion encode the coupling data associated with higher spectral-sequence differentials $d_r$, as computed explicitly for $H_3(R, q)$ in [spectral-sequence H3 explicit](#prop:spectral-sequence-h3-explicit).
