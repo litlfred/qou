@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/permutohedral-anstar-covering-kissing-and-voronoi",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/permutohedral-anstar-covering-kissing-and-voronoi"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8778d494b81a",
+          "ts": "98d11b610583",
+          "lean": "5d3d2e1bf464"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k12-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "Cold line-by-line review against QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge.permutohedral_anstar_covering_kissing_and_voronoi_package: all 6 conjuncts (exact n=1..8 kissing and Voronoi-facet tables, dual-below-primal kissing for m>=3, deep-hole sum-of-squares 3*sum(2k-n)^2 = n(n+1)(n+2), covering-to-packing ratio 3*R_cov^2 = (n+2)*R_pack^2 with n=1, n=4, and n+2<3n for n>1, D4 vs A4* covering dominance 8*theta_D4 = 5*s5*theta_A4, 64*theta_D4^2 = 125*theta_A4^2, theta_A4 < theta_D4, and cleared integer second-moment numerators + E8 kissing hierarchy) match all hypotheses and conclusions verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

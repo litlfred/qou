@@ -231,4 +231,47 @@ def a8Star_rung_int_model : PermutohedralLatticeRung ℤ where
   h_ratio := rfl
   covering_optimality_open_for_n_ge_6 := True
 
+/-- Bundled Stage-`T2` monograph package uniting the exact `n = 1..8` kissing-number and
+Voronoi-facet table, strict dual-below-primal kissing inequality for `n ≥ 3`,
+first-principles deep-hole sum-of-squares identity `3 * ∑_{k=0}^n (2k - n)^2 = n(n + 1)(n + 2)`,
+exact covering-to-packing ratio `3 R_cov^2 = (n + 2) R_pack^2` (specializing to `R_cov^2 = 2 R_pack^2`
+at `n = 4` and beating `ℤ^n` for `n > 1`), exact `A_4^*` vs `D_4` covering dominance
+`64 θ_{D_4}^2 = 125 θ_{A_4^*}^2`, and cleared facet-pyramid second moments / `E_8` kissing contrast. -/
+theorem permutohedral_anstar_covering_kissing_and_voronoi_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    (nNat mNat : ℕ) (hm3 : 3 ≤ mNat)
+    (n R_cov_sq R_pack_sq pi_sq s5 theta_D4 theta_A4 : R)
+    (hn : 0 < n)
+    (hcov : 12 * (n + 1) * R_cov_sq = n * (n + 2))
+    (hpack : 4 * (n + 1) * R_pack_sq = n)
+    (hs5_pos : 0 < s5) (hs5_sq : s5 ^ 2 = 5)
+    (hA4_pos : 0 < theta_A4)
+    (hD4 : 4 * theta_D4 = pi_sq)
+    (hA4 : 5 * s5 * theta_A4 = 2 * pi_sq) :
+    ((anStarKissing 1 = 2 ∧ anStarKissing 2 = 6 ∧ anStarKissing 3 = 8 ∧ anStarKissing 4 = 10 ∧
+      anStarKissing 5 = 12 ∧ anStarKissing 6 = 14 ∧ anStarKissing 7 = 16 ∧ anStarKissing 8 = 18) ∧
+     (anPrimalKissing 1 = 2 ∧ anPrimalKissing 2 = 6 ∧ anPrimalKissing 3 = 12 ∧ anPrimalKissing 4 = 20 ∧
+      anPrimalKissing 5 = 30 ∧ anPrimalKissing 6 = 42 ∧ anPrimalKissing 7 = 56 ∧ anPrimalKissing 8 = 72) ∧
+     (anStarVoronoiFacets 1 = 2 ∧ anStarVoronoiFacets 2 = 6 ∧ anStarVoronoiFacets 3 = 14 ∧
+      anStarVoronoiFacets 4 = 30 ∧ anStarVoronoiFacets 5 = 62 ∧ anStarVoronoiFacets 6 = 126 ∧
+      anStarVoronoiFacets 7 = 254 ∧ anStarVoronoiFacets 8 = 510)) ∧
+    anStarKissing mNat < anPrimalKissing mNat ∧
+    (3 * ∑ k ∈ Finset.range (nNat + 1), ((2 * (k : ℤ) - (nNat : ℤ)) ^ 2) =
+      (nNat : ℤ) * ((nNat : ℤ) + 1) * ((nNat : ℤ) + 2)) ∧
+    (3 * R_cov_sq = (n + 2) * R_pack_sq ∧
+      (n = 1 → R_cov_sq = R_pack_sq) ∧
+      (n = 4 → R_cov_sq = 2 * R_pack_sq) ∧
+      (1 < n → n + 2 < 3 * n)) ∧
+    (8 * theta_D4 = 5 * s5 * theta_A4 ∧
+      64 * theta_D4 ^ 2 = 125 * theta_A4 ^ 2 ∧
+      theta_A4 < theta_D4) ∧
+    ((24 * (1 : ℤ) = 24 ∧ 54 * (5 : ℤ) = 270 ∧ 128 * (19 : ℤ) = 2432 ∧ 1875 * (389 : ℤ) = 729375) ∧
+      (anStarKissing 8 < anPrimalKissing 8 ∧ anPrimalKissing 8 < 240)) := by
+  exact ⟨anStar_kissing_and_facets_table_n1_to_n8,
+    anStar_kissing_lt_primal_for_n_ge_3 mNat hm3,
+    anStar_deep_hole_sum_of_squares nNat,
+    anStar_covering_to_packing_ratio_exact hn hcov hpack,
+    a4Star_strictly_beats_d4_covering hs5_pos hs5_sq hA4_pos hD4 hA4,
+    anStar_quantizer_cleared_and_e8_contrast⟩
+
 end QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge

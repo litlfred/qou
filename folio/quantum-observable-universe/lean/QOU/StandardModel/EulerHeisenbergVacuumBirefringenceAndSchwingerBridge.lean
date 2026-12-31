@@ -482,4 +482,61 @@ theorem eh_vacuum_birefringence_and_schwinger_capstone
     hLux.hMe hLux.hMPl hLux.hKPl hLux.hR2 hLux.hR4 hLux.hHier
   exact ⟨⟨h1.1, h1.2.1, h2.2.2⟩, ⟨h5, h6.1⟩, h9, ⟨h7.1, h8.2.2, hLux.hF26Open⟩⟩
 
+/-- Bundled Stage-`T2` monograph package uniting `eh_vacuum_birefringence_and_schwinger_capstone`
+with the full `7 : 4` Cotton--Mouton identities (`7 Δn_biref = 3 Δn_7`, `30 π B_cr^2 Δn_biref = α B^2`),
+strict ordering `0 < Δn_4 < Δn_7`, quadratic `B^2` Cotton--Mouton scaling, exact `973/10125`
+factorization and `ω^6` cross-section scaling, `Pb` `Z^4 > 45,000,000`, `LUXE` boost identity
+`χ_e m_e^2 c^3 = γ_e e ħ E_lab`, and full `A_4^*` quadratic/quartic Planck suppression
+(`R_4 = R_2^2`, `K_Pl^2 R_2 ≤ 1`, `K_Pl^4 R_4 ≤ 1`). -/
+theorem eh_vacuum_birefringence_lbl_and_schwinger_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (hPv : PvlasBirefringencePremise R)
+    (hLbl : LhcUpcLblPremise R)
+    (hMag : IxpeMagnetarPremise R)
+    (hLux : LuxeStrongFieldPremise R)
+    (kCM B1 B2 dn1 dn2 w2 sig2 : R)
+    (hCM1 : dn1 = kCM * B1 ^ 2)
+    (hCM2 : dn2 = kCM * B2 ^ 2)
+    (hLbl2 : 10125 * hLbl.pi * hLbl.me ^ 8 * sig2 = 973 * hLbl.alpha ^ 4 * w2 ^ 6) :
+    (4 * hPv.dn7 = 7 * hPv.dn4 ∧ 4 * hPv.dnBiref = 3 * hPv.dn4 ∧
+      7 * hPv.dnBiref = 3 * hPv.dn7 ∧
+      30 * hPv.pi * hPv.Bcr ^ 2 * hPv.dnBiref = hPv.alpha * hPv.Bext ^ 2 ∧
+      0 < hPv.dn4 ∧ hPv.dn4 < hPv.dn7 ∧ 0 < hPv.dnBiref ∧
+      dn2 * B1 ^ 2 = dn1 * B2 ^ 2) ∧
+    ((973 : R) = 7 * 139 ∧ (10125 : R) = 3 ^ 4 * 5 ^ 3 ∧
+      sig2 * hLbl.w ^ 6 = hLbl.sig * w2 ^ 6 ∧
+      10125 * hLbl.pi * hLbl.me ^ 2 * hLbl.K ^ 6 * hLbl.sig ≤ 973 * hLbl.alpha ^ 4 ∧
+      (82 : R) ^ 4 = (45212176 : R) ∧ (45000000 : R) < (82 : R) ^ 4) ∧
+    (4 * hMag.Bcr ^ 2 < hMag.Bmag ^ 2) ∧
+    (hLux.e * hLux.hbar * hLux.Bcr = hLux.me ^ 2 * hLux.c ^ 2 ∧
+      hLux.chi * hLux.me ^ 2 * hLux.c ^ 3 = hLux.gamma * hLux.e * hLux.hbar * hLux.Elab ∧
+      hLux.R4 = hLux.R2 ^ 2 ∧
+      hLux.KPl ^ 2 * hLux.R2 ≤ 1 ∧
+      hLux.KPl ^ 4 * hLux.R4 ≤ 1 ∧
+      hLux.f26_retired = false) := by
+  have h1 := eh_birefringence_seven_to_four_and_three_quarter_law
+    hPv.pi hPv.alpha hPv.Bext hPv.Bcr hPv.dn7 hPv.dn4 hPv.dnBiref
+    hPv.hPi hPv.hBcr hPv.hdn7 hPv.hdn4 hPv.hBiref
+  have h2 := eh_strict_positive_birefringence
+    hPv.pi hPv.alpha hPv.Bext hPv.Bcr hPv.dn7 hPv.dn4 hPv.dnBiref
+    hPv.hPi hPv.hAlpha hPv.hBext hPv.hBcr hPv.hdn7 hPv.hdn4 hPv.hBiref
+  have h3 := eh_cotton_mouton_quadratic_scaling kCM B1 B2 dn1 dn2 hCM1 hCM2
+  have h4 := eh_lbl_973_over_10125_factorization_and_cleared_law
+    hLbl.pi hLbl.alpha hLbl.me hLbl.w w2 hLbl.sig sig2 hLbl.hPi hLbl.hMe hLbl.hSig hLbl2
+  have h5 := eh_lbl_steep_subthreshold_suppression
+    hLbl.pi hLbl.alpha hLbl.me hLbl.w hLbl.K hLbl.sig
+    hLbl.hMe hLbl.hw hLbl.hK hLbl.hSub hLbl.hSig
+  have h6 := upc_pbpb_z4_photon_flux_enhancement (R := R)
+  have h9 := magnetar_supercritical_field_ratio hMag.Bcr hMag.Bmag hMag.hBcr hMag.hSuper
+  have h7 := schwinger_critical_field_cleared_identities
+    hLux.e hLux.hbar hLux.c hLux.me hLux.Ecr hLux.Bcr hLux.gamma hLux.Elab hLux.chi
+    hLux.hc hLux.hEcr hLux.hBcr hLux.hChi
+  have h8 := aether_planck_quartic_eh_suppression
+    hLux.me hLux.MPl hLux.R2 hLux.R4 hLux.KPl
+    hLux.hMe hLux.hMPl hLux.hKPl hLux.hR2 hLux.hR4 hLux.hHier
+  exact ⟨⟨h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2.1, h2.2.2, h3⟩,
+    ⟨h4.1, h4.2.1, h4.2.2, h5, h6.1, h6.2⟩,
+    h9,
+    ⟨h7.1, h7.2, h8.1, h8.2.1, h8.2.2, hLux.hF26Open⟩⟩
+
 end QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge

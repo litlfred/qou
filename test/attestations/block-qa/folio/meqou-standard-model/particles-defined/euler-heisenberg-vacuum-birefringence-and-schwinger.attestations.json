@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/particles-defined/euler-heisenberg-vacuum-birefringence-and-schwinger",
+    "path": "folio/meqou-standard-model/particles-defined/euler-heisenberg-vacuum-birefringence-and-schwinger"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75bf4f1aecda",
+          "ts": "e93628e7e5cd",
+          "lean": "45bac51e98cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k12-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "Cold line-by-line review against QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge.eh_vacuum_birefringence_lbl_and_schwinger_package: all 4 grouped conjuncts (Euler-Heisenberg 7:4 birefringence identities, strict positivity 0<dn4<dn7 and 0<dnBiref, quadratic Cotton-Mouton scaling; 973=7*139, 10125=3^4*5^3, omega^6 scaling, sub-threshold ceiling, Pb Z^4=45212176>45000000; supercritical magnetar 4*Bcr^2 < Bmag^2; Schwinger B_cr identity, LUXE chi_e boost identity, A4* Planck suppression R4=R2^2, KPl^2*R2<=1, KPl^4*R4<=1, and f26_retired=false) match all hypotheses and conclusions verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      }
+    ]
+  }
+}
