@@ -981,6 +981,23 @@
         "severity": "major",
         "evidence": "'This vanishing is precisely Axiom 3 of the quantum observable universe framework.' restates the block's own bolded heading and the display immediately above it.",
         "notes": "FIXED. before: '... = 0 ... $$\\n\\nThis vanishing is precisely Axiom 3 of the quantum observable universe framework. It ensures that ...' after: '... $$\\n\\nIt ensures that ...'. Also in the same block: 'the construction dynamically shifts, replacing the base category with' -> 'one replaces the base category with', matching the sibling proof's own wording."
+      },
+      {
+        "field_hash": {
+          "md": "9135b3b9109d",
+          "ts": "eef1851ded92",
+          "lean": "72c1e4ca7fc2",
+          "lean_statement": "815bdd5e36ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of qou-exists-axiom-3.md: restated as a measurability condition on a chosen bundle realisation rather than an axiom; 'This vanishing is precisely Axiom 3 of the quantum observable universe framework.' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-performed-warmth": [

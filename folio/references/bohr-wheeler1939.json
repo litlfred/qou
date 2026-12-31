@@ -25,5 +25,7 @@
     ]
   },
   "note": "Liquid-drop deformation energy (2/5)E_s a^2 - (1/5)E_C a^2 for a quadrupole distortion. Cited by QOU/Nuclear/DeformedShellQuadrupole.lean (bean qou-jn4w, D18). DOI resolves at doi.org (checked 2026-12-05). Light ingest: citation only.",
-  "issue": "5"
+  "issue": "5",
+  "publisher": "American Physical Society",
+  "URL": "https://doi.org/10.1103/PhysRev.56.426"
 }

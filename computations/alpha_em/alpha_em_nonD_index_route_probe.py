@@ -256,7 +256,7 @@ def main() -> int:
     })
     wb.add_assertion(
         "index_trace_equals_b1_exact",
-        computed=trace_index, expected=B1, tolerance=1e-6,
+        computed=trace_index, expected=B1, tolerance="1e-06",
         source="Tr_{H1}(1)=-zeta_{Delta1}(0)=-b1*E_L(0)=2g=8, integer/area-free/q-independent "
                "(Epstein E_L(0)=-1 machinery, merged #3834)")
     wb.add_assertion(
@@ -270,7 +270,10 @@ def main() -> int:
         expected=1.0, tolerance=0.5,
         source="the count reading gives the exact integer b1=8 where every D object "
                "misses; the reciprocal FORM + pi remain the residual wall (orthogonal, open)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads D_obs(q0) from proton-anchored alpha-em-2I-total-quantum-dimension-gate-test.witness.json",
+    })
     print("\n  RESULT: b1 enters as the mode-COUNT index Tr_H1(1)=2g=8 (exact, area-free,")
     print("          q-independent) -- the non-D route SUCCEEDS for the count where D failed.")
     print("          Residual wall = reciprocal form (1/b1 vs b1, orthogonal) + pi only.")

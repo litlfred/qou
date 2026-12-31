@@ -18,6 +18,7 @@ platform for browsing, reviewing, and exploring the work.
 | | |
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
+| **Build & verify** | [How to Build & Independently Verify](docs/HOW-TO-BUILD.md) (Lean 4, PDFs, site, 80-dps witnesses; web view: [litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)) |
 | **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) · [build status](https://litlfred.github.io/qou/papers/status.html): which commit each PDF is from, and whether the latest build failed |
 | **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
@@ -532,29 +533,33 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 <!-- folio:workflows:end -->
 
-## Building
+## Building & Independent Verification
 
-### Content validation and paper build
+Complete, copy-pasteable instructions to reproduce and verify every Lean 4 proof (fast cached or cold zero-trust from source), 80-decimal-place numerical witness, typeset PDF, and interactive HTML/WebGL page on a clean machine **with no AI tooling required** live in **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)**, alongside the companion `MathlibContrib` guide in **[`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md)**).
+
+### Quickstart: platform bootstrap, content validation, and PDF build
 
 ```bash
-bun install                          # Install dependencies (root + mounted platform layers)
-bun run scripts/run-validate.ts folio/quantum-observable-universe   # Validate content objects
-bash scripts/build-paper-pdf.sh       # Render LaTeX from the content objects and build the PDF
+bash scripts/setup-folio-assistant.sh                                      # Mount pinned platform layers (index.lock.json) + bun install
+bash scripts/kg-update-check.sh --check                                    # Verify JSON-LD Knowledge Graph nodes
+bun run scripts/run-validate.ts folio/meqou-foundations                    # Validate content objects (meqou-foundations .. meqou-annexes)
+bash scripts/build-paper-pdf.sh --paper meqou-foundations --out-dir build/pdf/meqou-foundations
 ```
 
-### Lean formalization
+### Lean 4 formalization (`leanprover/lean4:v4.35.0`)
 
 ```bash
-cd folio/quantum-observable-universe/lean
-lake build                           # Build all Lean modules
+python3 scripts/gen-lean-blocks-shadow.py --write                          # Generate block/audit shadow symlinks
+lake exe cache get                                                         # Download upstream Mathlib v4.35.0 .olean cache
+lake build QOU                                                             # Build core QOU libraries (or pass $(python3 scripts/lean-build-coverage.py --targets) for all 18 libraries)
 ```
 
-### Folio Assistant
+### 80-dps witnesses, observational scorecard, and static site
 
 ```bash
-cd folio-assistant && bun install
-bun run start                        # Start MCP server
-bun run start:http                   # Start in HTTP mode
+python3 scripts/generate-accuracy-scorecard.py --self-test                 # Run 80-dps algebraic & metrology self-tests
+python3 scripts/generate-accuracy-scorecard.py --check                     # Verify ACCURACY.md against all upstream witnesses
+QOU_PDF_CONCURRENT=0 bash scripts/build-site.sh                            # Build complete interactive site into _site/
 ```
 
 ### Schema documentation
