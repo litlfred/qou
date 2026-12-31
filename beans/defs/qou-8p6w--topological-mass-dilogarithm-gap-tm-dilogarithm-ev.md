@@ -117,3 +117,8 @@ Order: Q10 compute fix, then 2, then 1.
 - Correct form: in INN(Heisenberg), with α = e₀dt/t + e₁ds/(1+s) and β forced by fake curvature, MI over the simplex {0<s<t<z} = exp(Li₂(−z)e₀₁) (Hain 1994). Lean core HeisenbergIteratedIntegral. The q-version (one integration made Jackson, either order) holds as exact series identities. Not over E_i, not a mass.
 - Proposed card: retire the conjecture and add prop:dilogarithm-heisenberg-simplex-integral. The conjecture stays open in its current label until the owner decides, so the bean stays in-progress.
 - Taps: #22264 approved, and "Remark"; conj:knot-mass-formula-unified → Recycle Bin (the vacuum session retires it).
+
+## 2026-12-31 ~23:59Z: merges and heads
+- #22271 (binding cost + sum rule) MERGED.
+- #22264 ready, head 67ba4f6d86: rem:mass-identity-C (a remark, approved), coupling shift renamed ν. Left for a later card: the c clash in the proposition, the old lean.ref, and the volume-index-i count.
+- K₀-lift naming and the two "rest masses" pages were sent as a question for a card.
