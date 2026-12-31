@@ -13,6 +13,10 @@
   "label": "prose:sm-og-intro",
   "kind": "prose",
   "title": "Reading guide",
+  "uses": [
+    "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
+    "papers/meqou-foundations/blocks/sec-generic-qou-completeness"
+  ],
   "text": "sm-og-intro.md",
   "provenance": "authored"
 }

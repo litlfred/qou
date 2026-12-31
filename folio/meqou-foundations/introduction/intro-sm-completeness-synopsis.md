@@ -1,5 +1,7 @@
 **The model's operators compared with the Standard Model**
 
+Structural completeness is proved first in this volume for a *generic* quantum observable universe with arbitrary $(d, r_V, r_W, N_g, N_H, q > 1)$—covering classical and exceptional Lie algebras, $H_n(q)$ state-space completeness, Molien–Chevalley operator exhaustion, equivariant Hochschild collapse to one universal $q$, spectral-action heat-kernel traces with discrete reflection positivity, and single-Hamiltonian nuclear pullback ([generic completeness](#thm:generic-qou-completeness))—and is then applied as a corollary in the Standard Model volume ([specialization funnel](#rem:generic-qou-completeness-reader-guide)). What follows summarizes the concrete operator-by-operator comparison on the Standard Model slice.
+
 The Standard Model is a list of 27 terms ([the parameter ledger](#tbl:intro-sm-26-parameters)). This paper does not start from that list. It starts from the :refterm[Hecke algebra]{#meqou-annexes:hecke-algebra} $H_n(R, q)$ with its trace $\mathrm{tr}_M$, Bring's surface $\Sigma_4$ and the face-centred cubic cell, and asks which operators those structures allow. The natural question is then whether the two lists agree.
 
 To compare them, each allowed operator gets an address. The address is its :defterm[operator multi-index]{#gqou-operator-multi-index} under the local symmetry group
