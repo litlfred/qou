@@ -17,7 +17,11 @@
     "papers/meqou-foundations/blocks/def-universal-frame",
     "papers/meqou-foundations/blocks/prop-strands-determine-aether",
     "papers/meqou-foundations/blocks/thm-comodule-universe",
-    "papers/meqou-foundations/blocks/prop-haar-pairing-time"
+    "papers/meqou-foundations/blocks/prop-haar-pairing-time",
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/prop-haar-integral-facts",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-oq-su2-universal-frame"
