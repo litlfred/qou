@@ -1,7 +1,10 @@
 # Solitons by sector: what the fourth direction can be (2026-12-31)
 
-Bean `qou-s4ld`. Lean: `folio/quantum-observable-universe/lean/QOU/Core/DimensionalReduction.lean`
-(checked with `lean`-direct, no `sorry`, only `propext`, `Classical.choice`, `Quot.sound`).
+Bean `qou-s4ld`. Lean, under `folio/quantum-observable-universe/lean/`: the general statements are in
+`MathlibExt/BogomolnyReduction.lean` (namespace `Bogomolny`), and the statement for the connection of four
+derivations of a Frobenius–Hopf object is `QOU/Core/DimensionalReduction.lean`
+(`connection_selfDual_iff_bogomolny`). Both check with `lean`-direct, without `sorry`, on the axioms `propext`,
+`Classical.choice` and `Quot.sound` only.
 No content block is changed here. The proposed text for the two instanton pages is in §7.
 
 Labels: **proved** (here, in Lean or in prose as said), **classical** (standard, cited),

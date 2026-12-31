@@ -1114,6 +1114,7 @@ import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
 import MathlibExt.BlochSuslinAndGoncharovB3
 import MathlibExt.BlockEmbedding
+import MathlibExt.BogomolnyReduction
 import MathlibExt.BoundedOrderWronskian
 import MathlibExt.BoxIsotopy
 import MathlibExt.BraidBlocks
