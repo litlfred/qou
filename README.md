@@ -499,6 +499,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 | Workflow | Purpose |
 |----------|---------|
+| `accuracy-scorecard-sync.yml` | Accuracy scorecard sync |
 | `atomic-mass-gen-check.yml` | Atomic-mass generated-file drift |
 | `build-lean-mcp.yml` | Build Paper Assistant Image |
 | `build.yml` | build |
