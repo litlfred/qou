@@ -12,7 +12,7 @@
   ],
   "label": "conj:topological-mass-dilogarithm",
   "kind": "conjecture",
-  "title": "Symmetric q-dilogarithm evaluation of exceptional-divisor contributions",
+  "title": "Symmetric q-dilogarithm evaluation of the multiplicative integral over an exceptional divisor",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-topological-mass-holonomy",
     "papers/meqou-geometry-and-mass/blocks/lem-topological-mass-transient-localisation",
