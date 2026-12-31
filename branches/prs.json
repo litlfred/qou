@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:58:15Z",
- "generatedBy": "preview-index.yml run 52897480272",
+ "generatedAt": "2026-12-31T04:01:19Z",
+ "generatedBy": "preview-index.yml run 52897848688",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -193,62 +193,6 @@
    "branch": "antigravity/w14q-general-tower-jordan-magic-square-2026-12-30",
    "updatedAt": "2026-12-31T00:20:59Z",
    "createdAt": "2026-12-31T00:20:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22162,
-   "title": "docs(vol1-4): Wave-20 strictly disjoint General-Tower master integration (T4, T7\u2013T13, T15\u2013T19 & r-process)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "973a7e2773f0388292460bb7b47e98b34f7fd9aa",
-   "branch": "antigravity/w7-vol1234-wave20-general-tower-master-2026-12-30",
-   "updatedAt": "2026-12-31T00:20:57Z",
-   "createdAt": "2026-12-31T00:20:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22161,
-   "title": "feat(foundations): General Tower Pillar T27 \u2014 Debye T^d Crystal Phonons, Rotational Equipartition Lock (d=3), & Sommerfeld C/T Metals",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4cb399edb0f09e42b7a67c626582fecdaf9ad510",
-   "branch": "antigravity/w6-general-tower-t27-debye-equipartition-sommerfeld-2026-12-30",
-   "updatedAt": "2026-12-31T00:19:35Z",
-   "createdAt": "2026-12-31T00:19:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22159,
-   "title": "General-Tower Pillar T25: d-Dimensional Black-Hole Tidal Love Numbers, Quadrupole GW Radiation & Hulse-Taylor Audit (d = 3..7)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "acbd3d9a5190e693c67a5a9240199447545339b6",
-   "branch": "antigravity/w12-general-tower-bh-love-gw-hulsetaylor-2026-12-30",
-   "updatedAt": "2026-12-31T00:18:40Z",
-   "createdAt": "2026-12-31T00:18:39Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22158,
-   "title": "feat(foundations): General Tower Master Synthesis Pillar T26 \u2014 Grand 16-Lock Overdetermination Matrix (d=1..9, 5 domains)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "394be36f50339a638a26bf8449f33f9e9c8add76",
-   "branch": "antigravity/w13-general-tower-pillar-t26-2026-12-30",
-   "updatedAt": "2026-12-31T00:18:10Z",
-   "createdAt": "2026-12-31T00:18:09Z",
    "author": "litlfred",
    "thread": {}
   },
