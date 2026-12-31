@@ -15,7 +15,11 @@
   "title": "Emergence of the gauge group",
   "uses": [
     "papers/meqou-foundations/blocks/thm-channel-ranks",
-    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-su2-emergence"

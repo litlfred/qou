@@ -39,6 +39,21 @@
         "severity": "major",
         "evidence": "calibration-lengths-proof.md Item 1 repeats 'the one-parameter family λ_C (m_e/m_π)^e'; correct family for m_π exponent e is λ_C (m_π/m_e)^e. Items 2-4 of the proof are correct and match the linear_combination certificates in CalibrationLengths.lean.",
         "notes": "Change '(m_e/m_π)^e' to '(m_π/m_e)^e' in calibration-lengths.md item 1, calibration-lengths-proof.md Item 1, and the CalibrationLengths.lean module docstring line 18; optionally add a field-valued conjunct ħ c⁻¹ m_e^(-1-e) m_π^e = (ħ/(m_e c))·(m_π/m_e)^e."
+      },
+      {
+        "field_hash": {
+          "md": "7380ac06efd7",
+          "ts": "a0af2ac7029f"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:calibration-lengths, companion proof block for prop:calibration-lengths); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-substantive": [

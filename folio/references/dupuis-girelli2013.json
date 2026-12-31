@@ -9,7 +9,7 @@
     "pages": 29,
     "sections": 22
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Observables in loop quantum gravity with a cosmological constant",
   "author": [
     {
@@ -24,9 +24,15 @@
   "issued": {
     "date-parts": [
       [
-        2013
+        2014
       ]
     ]
   },
-  "note": "PDF library/13116841v1/"
+  "note": "PDF library/13116841v1/ — arXiv:1311.6841v1 [gr-qc], published in Phys. Rev. D 90 (2014), 104037.",
+  "container-title": "Physical Review D",
+  "volume": "90",
+  "issue": "10",
+  "page": "104037",
+  "DOI": "10.1103/PhysRevD.90.104037",
+  "URL": "https://arxiv.org/abs/1311.6841"
 }

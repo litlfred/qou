@@ -16,7 +16,7 @@ export default proposition({
   cites: ["jones1987"],
   defines: [],
   lean: {
-    ref: "qou:QOU.Mass.CombinerRecursion.tr_atomWord_succ_colimit",
+    ref: "qou:QOU.Mass.CombinerRecursion.operator_valued_combiner_convergence",
   },
   tags: [
     "combiner",

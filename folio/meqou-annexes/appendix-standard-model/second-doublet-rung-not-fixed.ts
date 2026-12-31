@@ -10,6 +10,7 @@ export default remark({
   interprets: "meqou-empirics:conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
   uses: [
     "meqou-empirics:conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+    "meqou-standard-model:def:bring-resolvent",
   ],
   tags: ["appendix", "standard-model", "two-higgs-doublet", "hecke-algebra", "no-go", "named-choice"],
   authorNotes: [

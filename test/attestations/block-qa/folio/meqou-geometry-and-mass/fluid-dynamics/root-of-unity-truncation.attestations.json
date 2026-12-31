@@ -75,6 +75,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: label references replaced by titles, and the sentence 'This establishes exactly the regularity breakdown regime' removed; the earlier defects (Verlinde written as an integral, kappa used for two things, the unproved NS equivalence) remain. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean: a `def` returning two fields of `RootOfUnityTruncationContext` (self-assuming context). Inline proof: Verlinde written as \u222b\u2080\u00b9 S_ik S_jk/S_0k dk (it is a finite sum \u03a3_k S_ik S_jk S\u0304_lk/S_0k, and the output index is missing); \u03ba is used both for the truncation level and the aspect ratio \u03ba(t); mode count (\u03ba\u22121)/2 vs (\u03ba\u22122)/2 inconsistent; Bernstein's inequality applied in t to spatial Fourier modes; the boxed NS equivalence is never derived. Checked: [\u03ba]_q = 0 at q = e^{i\u03c0/\u03ba} \u2713, so the simple objects are j \u2264 (\u03ba\u22122)/2 \u2713"
+      },
+      {
+        "field_hash": {
+          "md": "b1d60deba6a7",
+          "ts": "ae0d56350895"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:root-of-unity-truncation); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [
@@ -677,6 +692,21 @@
         "severity": "minor",
         "evidence": "pervasive maximal adverbs, ~40 sites: 'rigorously demands', 'forcibly', 'flawlessly approaches', 'effortlessly can', 'definitively blows up', 'perfectly equating', 'completely outlaws', 'absolutely finite-dimensional'",
         "notes": "proposed: block-wide adverb strip, meaning unchanged: 'rigorously demands'->'requires', 'flawlessly holds'->'holds', 'mechanically guarantees'->'guarantees', delete filler 'cleanly/strictly/exactly/safely' where non-mathematical; structural (>2 sentences), not edited"
+      },
+      {
+        "field_hash": {
+          "md": "b1d60deba6a7",
+          "ts": "ae0d56350895"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of root-of-unity-truncation.md: completely rewritten as conj:root-of-unity-truncation with sober conditional scoping; all ~40 maximal adverbs ('rigorously demands', 'flawlessly approaches', 'completely outlaws', etc.) eliminated.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-nonspeakable": [
@@ -696,6 +726,21 @@
         "severity": "minor",
         "evidence": "adverb-stacked chains stall aloud, e.g. 'The strict mathematical sequence traversing these rigidly finite-dimensional systems flawlessly approaches the pure infinite-dimensional classical baseline.'",
         "notes": "proposed: same rewrite as trap-superlative; short declaratives ('As kappa->inf these finite-dimensional systems approach the classical limit.')"
+      },
+      {
+        "field_hash": {
+          "md": "b1d60deba6a7",
+          "ts": "ae0d56350895"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of root-of-unity-truncation.md: adverb-stacked chains replaced by clear, speakable mathematical sentences throughout.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ]
   }

@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:transcendental-accounting",
   title:
-    "Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth",
+    "Transcendental-period register: every period in the paper, indexed by Goncharov depth",
   interprets: "rem:algebraic-core-survives",
   uses: [
     "meqou-geometry-and-mass:rem:chirality-period-pairing",

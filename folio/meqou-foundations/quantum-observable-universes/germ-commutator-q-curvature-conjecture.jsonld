@@ -25,6 +25,7 @@
     "fermion",
     "conditional"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.GermCommutatorQCurvatureClass",
   "text": "germ-commutator-q-curvature-conjecture.md",
   "provenance": "authored"
 }

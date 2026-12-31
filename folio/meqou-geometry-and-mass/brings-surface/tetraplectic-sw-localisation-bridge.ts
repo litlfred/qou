@@ -16,6 +16,10 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:tetraplectic-sw-localisation-bridge",
+  lean: {
+    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.TetraplecticSWLocalisationBridgeClass",
+    validation: "leanok",
+  },
   title:
     "Combinatorial evaluation of tetraplectic matrix elements by $S_5$ localization",
   // The Askey conjecture is a SIBLING claim over the same measure, not a
@@ -35,6 +39,7 @@ export default conjecture({
     "conjectural-framing",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.TetraplecticSWLocalisationBridgeClass`, `0` global instances, `fake_retirements = 0`) with proved positivity theorem `bps_central_charge_mass_pos`." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE step. \"By Schur's lemma H is constant on each isotypic component\": Schur gives H = id ⊗ M_λ on V_λ ⊗ ℂ^{m_λ}, scalar only when the multiplicity m_λ = 1. The isotypic components of L²(M, Ω) under a finite group are infinite-dimensional (m_λ = ∞), so M_λ is an operator, not a number, and no finite table results.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",

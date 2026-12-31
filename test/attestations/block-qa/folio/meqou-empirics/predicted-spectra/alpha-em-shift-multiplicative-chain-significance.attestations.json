@@ -674,6 +674,21 @@
         "severity": "minor",
         "evidence": "Closing paragraph is four consecutive 'It <verb>s ...' sentences ('It restricts ... It eliminates ... It prevents ... It precludes ...'), a flattened bullet list read aloud as staccato. Each clause has real content, so the defect is form, not substance.",
         "notes": "proposed: restore as a bulleted list under 'The torus-braid case is the clean limit of the atomic-braid shift framework:' with the four items as bullets; not fixed inline because it changes block structure rather than prose. CONVENTION NOTE (no defect): the atomic denominator row D(u) = 2^{2A+1} u^shift (1+u^2)^{3A-1} carries the (1+u^2) factor, which is the convention-D signature (z = q^3/(q^2+1)); no convention-C form (sqrt q/(q+1), 1/[2]_v) appears anywhere in this block."
+      },
+      {
+        "field_hash": {
+          "md": "cec0cbee8291",
+          "ts": "ef08b1d760fb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-shift-multiplicative-chain-significance.md:9 still flattens a four-item list into four consecutive staccato 'It <verb>s ...' sentences ('It restricts ... It eliminates ... It prevents ... It precludes ...')."
       }
     ]
   }

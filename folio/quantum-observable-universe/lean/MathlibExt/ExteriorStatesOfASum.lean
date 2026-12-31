@@ -1,4 +1,5 @@
 import MathlibExt.StrandAntisymmetriser
+import MathlibExt.RigidTensorDual
 import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 /-!
@@ -501,5 +502,135 @@ theorem mixed_rule_unit {c c' z : R} (hz : IsUnit z) {i j : ℕ} {Z : C}
     · have := h.mixed hg
       rw [Linear.comp_smul, smul_smul, ← pow_succ', ← Word.inversions_swap hg, key] at this
       rw [one_smul]; exact this
+
+/-- **A product of two lines is a line**: if `L₁` and `L₂` each have an exact dual pairing whose
+evaluation is an isomorphism, then `MathlibExt.tensorExactPairing` equips `L₁ ⊗ L₂` with dual
+`D₂ ⊗ D₁` whose evaluation is an isomorphism. -/
+theorem IsLine.tensor {L₁ L₂ : C} (h₁ : IsLine L₁) (h₂ : IsLine L₂) : IsLine (L₁ ⊗ L₂) := by
+  obtain ⟨D₁, p₁, i₁⟩ := h₁
+  obtain ⟨D₂, p₂, i₂⟩ := h₂
+  let _ : ExactPairing L₁ D₁ := p₁
+  let _ : ExactPairing L₂ D₂ := p₂
+  let _ : IsIso (ε_ L₁ D₁) := i₁
+  let _ : IsIso (ε_ L₂ D₂) := i₂
+  refine ⟨D₂ ⊗ D₁, MathlibExt.tensorExactPairing L₁ D₁ L₂ D₂, ?_⟩
+  have heq : (𝟙 ((D₂ ⊗ D₁) ⊗ L₁ ⊗ L₂) ⊗≫ D₂ ◁ ε_ L₁ D₁ ▷ L₂ ⊗≫ ε_ L₂ D₂) =
+      (α_ D₂ D₁ (L₁ ⊗ L₂)).hom ≫ (D₂ ◁ (α_ D₁ L₁ L₂).inv) ≫ (D₂ ◁ (ε_ L₁ D₁ ▷ L₂)) ≫
+        (D₂ ◁ (λ_ L₂).hom) ≫ ε_ L₂ D₂ := by monoidal
+  change IsIso (𝟙 ((D₂ ⊗ D₁) ⊗ L₁ ⊗ L₂) ⊗≫ D₂ ◁ ε_ L₁ D₁ ▷ L₂ ⊗≫ ε_ L₂ D₂)
+  rw [heq]
+  infer_instance
+
+/-- **Complete package for `prop:exterior-states-of-a-sum-splitting`**:
+1. Direct-sum splitting `Λⁿ(X ⊕ Y) ≅ ⨁_{i+j=n} Λⁱ X ⊗ Λʲ Y` by universal property (`sum_splits`);
+2. Individual `(i, j)` universality, sector vanishing whenever `k < i ∨ l < j` (so every sector
+   above level `k + l`, and every off-diagonal sector `(i, j) ≠ (k, l)` at level `i + j = k + l`,
+   vanishes, leaving `det X ⊗ det Y` at top level `k + l`), closure of lines under tensor product
+   (`IsLine (det X ⊗ det Y)`), triviality of `det X ⊗ det Y` when `det X` and `det Y` are trivial,
+   and factorization of the sum's volume form as the tensor product of the two volume forms;
+3. Multiplicative natural phases `φ_X = r • 𝟙_X`, `φ_Y = s • 𝟙_Y` acting on `Λⁱ X ⊗ Λʲ Y` by `rⁱ sʲ`;
+4. Uniqueness of the mixed rule up to a scalar when `End(X ⊗ Y)` is scalar (`mixed_rule_unique`),
+   and invariance of the exterior states up to isomorphism when `β_{Y,X}` is scaled by a unit `z`
+   (`mixed_rule_unit` and universal property for `Family c c' z`). -/
+theorem exterior_states_of_a_sum_complete {c c' : R} {n : ℕ}
+    (E : ∀ i, ExteriorPower c X i) (E' : ∀ j, ExteriorPower c' Y j)
+    {DX DY : C} {D DXc DE : ℕ → C}
+    [ExactPairing X DX] [ExactPairing Y DY]
+    [∀ j, ExactPairing (copies Y j) (D j)]
+    [∀ i, ExactPairing (DXc i) (copies X i)]
+    [∀ i, ExactPairing (DE i) (E i).obj]
+    [Limits.HasBiproduct fun p : {p : ℕ × ℕ // p.1 + p.2 = n} => (E p.1.1).obj ⊗ (E' p.1.2).obj] :
+    (∀ {Z : C} {f : ∀ (p : {p : ℕ × ℕ // p.1 + p.2 = n}) (w : Word p.1.1 p.1.2), obj X Y w ⟶ Z},
+      (∀ p, Family c c' 1 X Y (f p)) →
+      ∃! m : (Limits.biproduct fun p : {p : ℕ × ℕ // p.1 + p.2 = n} =>
+          (E p.1.1).obj ⊗ (E' p.1.2).obj) ⟶ Z,
+        ∀ p w, state (E p.1.1) (E' p.1.2) w ≫
+          Limits.biproduct.ι (fun p : {p : ℕ × ℕ // p.1 + p.2 = n} =>
+            (E p.1.1).obj ⊗ (E' p.1.2).obj) p ≫ m = f p w) ∧
+    (∀ i j : ℕ,
+      Family c c' 1 X Y (state (E i) (E' j)) ∧
+      (∀ {Z : C} {f : ∀ w : Word i j, obj X Y w ⟶ Z}, Family c c' 1 X Y f →
+        ∃! m : (E i).obj ⊗ (E' j).obj ⟶ Z, ∀ w, state (E i) (E' j) w ≫ m = f w) ∧
+      (∀ {k l : ℕ}, HasDegree c X k → HasDegree c' Y l →
+        (k < i ∨ l < j) →
+        ∀ {Z : C} {f : ∀ w : Word i j, obj X Y w ⟶ Z}, Family c c' 1 X Y f →
+          (∀ w, f w = 0) ∧ 𝟙 ((E i).obj ⊗ (E' j).obj) = 0) ∧
+      (∀ {k l : ℕ}, HasDegree c X k → HasDegree c' Y l →
+        (k + l < i + j ∨ (i + j = k + l ∧ (i, j) ≠ (k, l))) →
+        ∀ {Z : C} {f : ∀ w : Word i j, obj X Y w ⟶ Z}, Family c c' 1 X Y f →
+          (∀ w, f w = 0) ∧ 𝟙 ((E i).obj ⊗ (E' j).obj) = 0) ∧
+      (IsLine (E i).obj → IsLine (E' j).obj → IsLine ((E i).obj ⊗ (E' j).obj)) ∧
+      (Nonempty ((E i).obj ≅ 𝟙_ C) → Nonempty ((E' j).obj ≅ 𝟙_ C) →
+        Nonempty ((E i).obj ⊗ (E' j).obj ≅ 𝟙_ C)) ∧
+      (∀ (a : (E i).obj ≅ 𝟙_ C) (b : (E' j).obj ≅ 𝟙_ C) (w : Word i j),
+        state (E i) (E' j) w ≫ ((a ⊗ᵢ b) ≪≫ λ_ (𝟙_ C)).hom =
+          sort X Y w ≫ (((E i).π ≫ a.hom) ⊗ₘ ((E' j).π ≫ b.hom)) ≫ (λ_ (𝟙_ C)).hom) ∧
+      (∀ (φ : CategoryPhase C) {r s : R}, φ.app X = r • 𝟙 X → φ.app Y = s • 𝟙 Y →
+        φ.app ((E i).obj ⊗ (E' j).obj) = (r ^ i * s ^ j) • 𝟙 _)) ∧
+    ((∀ e : X ⊗ Y ⟶ X ⊗ Y, ∃ s : R, e = s • 𝟙 _) →
+      ∀ g : Y ⊗ X ⟶ X ⊗ Y, ∃ s : R, g = s • (β_ Y X).hom) ∧
+    (∀ {i j : ℕ} {z : R}, IsUnit z →
+      (∀ {Z : C} (f : ∀ w : Word i j, obj X Y w ⟶ Z),
+        Family c c' 1 X Y f ↔ Family c c' z X Y fun w => z ^ w.inversions • f w) ∧
+      Family c c' z X Y (fun w => z ^ w.inversions • state (E i) (E' j) w) ∧
+      (∀ {Z : C} {f : ∀ w : Word i j, obj X Y w ⟶ Z}, Family c c' z X Y f →
+        ∃! m : (E i).obj ⊗ (E' j).obj ⟶ Z,
+          ∀ w, (z ^ w.inversions • state (E i) (E' j) w) ≫ m = f w)) := by
+  refine ⟨fun h => sum_splits (D := D) (DE := DE) E E' h, fun i j => ?_, mixed_rule_unique,
+    fun {i j z} hz => ?_⟩
+  · obtain ⟨h1, h2, _, h4, h5⟩ :=
+      exterior_states_of_a_sum (DX := DX) (DY := DY) (D := D j) (D' := DXc i) (DE := DE i)
+        (E i) (E' j)
+    have hvan : ∀ {k l : ℕ}, HasDegree c X k → HasDegree c' Y l → (k < i ∨ l < j) →
+        ∀ {Z : C} {f : ∀ w : Word i j, obj X Y w ⟶ Z}, Family c c' 1 X Y f →
+          (∀ w, f w = 0) ∧ 𝟙 ((E i).obj ⊗ (E' j).obj) = 0 := by
+      intro k l hX hY hij Z f hf
+      have hfz : ∀ w, f w = 0 := fun w => by
+        obtain ⟨F, hF, e⟩ := family_eq_sort hf
+        have z : F = 0 := by
+          rcases hij with hi | hj
+          · exact hF.zero_left (D := D j) fun g hg => antisymm_zero_of_lt (D := DX) hX hi g hg
+          · exact hF.zero_right (D := DXc i) fun g hg => antisymm_zero_of_lt (D := DY) hY hj g hg
+        rw [e, z, Limits.comp_zero]
+      have hstz : ∀ w, state (E i) (E' j) w = 0 := fun w => by
+        obtain ⟨F, hF, e⟩ := family_eq_sort h1
+        have z : F = 0 := by
+          rcases hij with hi | hj
+          · exact hF.zero_left (D := D j) fun g hg => antisymm_zero_of_lt (D := DX) hX hi g hg
+          · exact hF.zero_right (D := DXc i) fun g hg => antisymm_zero_of_lt (D := DY) hY hj g hg
+        rw [e, z, Limits.comp_zero]
+      obtain ⟨_, _, huniq⟩ := h2 h1
+      have hid0 : 𝟙 ((E i).obj ⊗ (E' j).obj) = 0 :=
+        (huniq (𝟙 _) (fun w => Category.comp_id _)).trans
+          (huniq 0 (fun w => by rw [Limits.comp_zero, hstz w])).symm
+      exact ⟨hfz, hid0⟩
+    refine ⟨h1, h2, fun hX hY hij _ _ hf => hvan hX hY hij hf,
+      fun {k l} hX hY htop _ _ hf => hvan hX hY ?_ hf,
+      IsLine.tensor, h4, fun a b w => ?_, h5⟩
+    · rcases htop with hgt | ⟨heq, hne⟩
+      · omega
+      · by_contra hc
+        have hi : i ≤ k := by omega
+        have hj : j ≤ l := by omega
+        exact hne (Prod.ext (by omega) (by omega))
+    · simp only [state, Iso.trans_hom, tensorIso_hom, Category.assoc]
+      congr 1
+      rw [← Category.assoc ((E i).π ▷ copies Y j), ← tensorHom_def, ← Category.assoc,
+        tensorHom_comp_tensorHom]
+  · have h1 := (exterior_states_of_a_sum (DX := DX) (DY := DY) (D := D j) (D' := DXc i)
+      (DE := DE i) (E i) (E' j)).1
+    refine ⟨fun f => mixed_rule_unit hz f, (mixed_rule_unit hz _).1 h1, fun {Z f} hf => ?_⟩
+    obtain ⟨u, rfl⟩ := hz
+    have hf' : Family c c' 1 X Y (fun w => ((u⁻¹ : Rˣ) : R) ^ w.inversions • f w) := by
+      refine (mixed_rule_unit (Units.isUnit u) _).2 ?_
+      have heq : (fun w => (u : R) ^ w.inversions • ((u⁻¹ : Rˣ) : R) ^ w.inversions • f w) = f := by
+        funext w
+        rw [smul_smul, ← mul_pow, Units.mul_inv, one_pow, one_smul]
+      rwa [heq]
+    obtain ⟨m, hm, huniq⟩ :=
+      state_universal (D := D j) (D' := DE i) (E i) (E' j) hf'
+    refine ⟨m, fun w => ?_, fun m' hm' => huniq m' fun w => ?_⟩
+    · rw [Linear.smul_comp, hm w, smul_smul, ← mul_pow, Units.mul_inv, one_pow, one_smul]
+    · rw [← hm' w, Linear.smul_comp, smul_smul, ← mul_pow, Units.inv_mul, one_pow, one_smul]
 
 end MathlibExt.ForceOfAStrand

@@ -1,0 +1,242 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:52:02.510528+00:00",
+  "commitSha": "0ebb10366b0445ce188e28ca05514b2406bd91d5",
+  "assertions": [
+    {
+      "name": "sympy_all_6_solar_sno_and_gamow_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact symbolic verification"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "115-dps flint.arb vs 110-dps mpmath cross-check"
+    },
+    {
+      "name": "qou_zero_fit_Q_eff_within_0p1pct_of_26p731_MeV",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit QOU Q_eff = B(4He) - 2 Q_n"
+    },
+    {
+      "name": "bahcall_luminosity_sum_rule_borexino_consistent_with_unity_within_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bahcall solar neutrino-to-photon luminosity conservation"
+    },
+    {
+      "name": "sno_triangle_active_conversion_above_15sigma_and_matches_qou_21867_msw_within_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SNO CC/ES/NC triangle vs #21867 QOU zero-fit MSW P_ee(8B)"
+    },
+    {
+      "name": "borexino_cno_favors_gs98_hz_over_agss09_lz_while_preserving_abundance_problem",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Borexino 2020/2022 CNO vs B16-GS98/AGSS09"
+    },
+    {
+      "name": "gamow_8B_thermometer_pins_solar_core_Tc_below_0p15pct",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Solar-core 8B T_c^25 thermometer"
+    },
+    {
+      "name": "solar_core_8B_q0_thermostat_positive_slope_and_sub_1e_minus_3_ceiling",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Solar-core Gamow-peak q_0-thermostat"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 323,
+  "computation": "solar-luminosity-cno-and-sno-nc",
+  "scriptFile": "solar_luminosity_cno_and_sno_nc_probe.py",
+  "scriptHash": "1656c7d223a3",
+  "scriptCommitSha": "0ebb10366b0445ce188e28ca05514b2406bd91d5",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/solar_luminosity_cno_and_sno_nc_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/solar_luminosity_cno_and_sno_nc_probe.py"
+  },
+  "description": "115-dps flint.arb + 110-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) certifying the Solar pp-CNO Bahcall luminosity sum rule (Q_eff = 26.752 MeV QOU vs 26.731 MeV exp, L_nu/L_sun = 1.028 +/- 0.093 from Borexino), SNO CC/ES/NC active-flavor triangle (67.2-68.3% conversion matching #21867 MSW 67.0% within 0.7 sigma), Borexino 2020/2022 CNO discovery (~1.0% of L_sun, favoring GS98 HZ over AGSS09 LZ), and the solar-core 8B T_c^25 0.12% thermometer and Gamow q_0 thermostat (|Delta q/q_0| <= 3.3e-4 to 7.4e-4).",
+  "parameters": {
+    "flint_work_dps": 115,
+    "mpmath_work_dps": 110,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "T_core_solar_K": "1.57e7"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.SolarLuminosityCNOAndSNONeutralCurrentBridge",
+      "premise_structure": "QOU.Nuclear.SolarLuminosityCNOAndSNONeutralCurrentBridge.SolarLuminosityCNOAndSNOContinuumPremise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] solar conservation / SNO triangle / Gamow-peak identities, QOU zero-fit Q_eff & #21867 MSW P_ee(8B) vs Tier-2 Borexino / SNO measurements and B16-GS98 vs B16-AGSS09 solar metallicity models (fitted_parameters = 0, fake_retirements = 0, selected = 'none').",
+      "tier1_exact_qou_algebra_and_inputs": [
+        "Stage-T2 Lean 4 theorems (SolarLuminosityCNOAndSNONeutralCurrentBridge.lean): Q_eff = B(4He) - 2 Q_n, Bahcall pp + CNO luminosity sum rule closure, model-independent SNO CC < ES < NC <-> 0 < Phi_mutau triangle & P_ee + P_mutau = 1, Gamow-peak 3n = tau - 2 & 25/4 8B/pp thermometer, and positive QOU solar thermostat S_q = c_alpha kappa_alpha > 0",
+        "Upstream zero-fit QOU inputs: Q_eff^FM = 26.7517 MeV (+0.077% vs 26.7310 MeV), #21867 MSW P_ee(8B) = 0.32985-0.33099 (active conversion 66.90-67.02%), and #21857 kappa_alpha_full = -6.86193"
+      ],
+      "tier2_continuum_quarantined_premises": [
+        "Zero-global-instance Lean structure SolarLuminosityCNOAndSNOContinuumPremise quarantining Borexino 2018/2020/2022 fluxes, SNO 2002/2013 combined NC/CC/ES fluxes, and the open B16-GS98 (HZ) vs B16-AGSS09 (LZ) Solar Abundance Problem (Vinyoles et al. 2017)"
+      ]
+    },
+    "sympy_exact_certification": {
+      "identities_checked": 6,
+      "defects": {
+        "solar_qeff_mass_binding_defect": 0,
+        "bahcall_luminosity_closure_defect": 0,
+        "sno_triangle_proportions_defect": 0,
+        "sno_unitarity_complement_defect": 0,
+        "gamow_temperature_exponent_defect": 0,
+        "gamow_alpha_elasticity_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_diff": "2.8143947657707682619e-110",
+      "per_observable_diffs": {
+        "Q_eff_AME_MeV": "3.87025978423287e-111",
+        "Q_eff_QOU_FM_MeV": "1.10300982603208e-110",
+        "K_sun_MeV_cm2_s": "1.13669669651591e-111",
+        "tau_pp_gamow": "1.83564257209366e-111",
+        "tau_17_gamow": "2.67340702082421e-110",
+        "tau_114_gamow": "2.81439476577077e-110"
+      }
+    },
+    "solar_qeff_and_bahcall_luminosity_sum_rule_85dps": {
+      "Q_eff_AME2020_PDG_MeV": "26.73099558000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Q_eff_QOU_FM3N_PathwayA1_MeV": "26.75166958946733352650246007546121502400012805111054569096157383200993521423102547532",
+      "Q_eff_QOU_bare_K4_PathwayA1_MeV": "26.87104248166281830121332678333381949639544234421126056266179711476966864983558401029",
+      "Q_eff_QOU_FM3N_rel_err_pct": "0.0773409632479",
+      "K_sun_W_per_m2": "1361.1664654085754512",
+      "K_sun_MeV_per_cm2_s": "849573284569.9305406041359026049981036652672648510293543707292212334631111304675269842",
+      "Borexino_L_nu_over_L_sun": "1.02680913080205",
+      "Borexino_L_nu_over_L_sun_unc": "0.0926522493869374",
+      "B16_GS98_L_nu_over_L_sun": "1.00490667528881",
+      "Borexino_CNO_luminosity_fraction_pct": "0.991769570148",
+      "B16_GS98_HZ_CNO_luminosity_fraction_pct": "0.722363507809",
+      "B16_AGSS09_LZ_CNO_luminosity_fraction_pct": "0.519568834510",
+      "Borexino_CNO_pull_vs_GS98_HZ_sigma": "1.88563073352",
+      "Borexino_CNO_pull_vs_AGSS09_LZ_sigma": "3.63628700189"
+    },
+    "sno_active_flavor_triangle_and_qou_msw_21867": {
+      "r_ES_cross_section_ratio": "0.1553000000",
+      "SNO_2002_PRL": {
+        "Phi_CC_1e6": "1.760000000",
+        "Phi_ES_obs_1e6": "2.390000000",
+        "Phi_ES_triangle_pred_1e6": "2.27714900000",
+        "Phi_NC_1e6": "5.090000000",
+        "Phi_mutau_1e6": "3.33000000000",
+        "Phi_mutau_significance_sigma": "5.12793407223",
+        "strict_CC_lt_ES_lt_NC": true
+      },
+      "SNO_2013_PRC_combined": {
+        "Phi_NC_1e6": "5.250000000",
+        "P_ee_8B_obs": "0.3170000000",
+        "Phi_CC_inferred_1e6": "1.66425000000",
+        "Phi_ES_inferred_1e6": "2.22111697500",
+        "Phi_mutau_inferred_1e6": "3.58575000000",
+        "active_conversion_fraction_pct": "68.3000000000",
+        "active_conversion_significance_sigma": "19.2965711780"
+      },
+      "QOU_21867_zero_fit_MSW_8B": {
+        "Hodge_Cup_A_P_ee_8B": "0.3298475042460617903168322775686035721366974555149536330258869122461977340760937576705",
+        "Hodge_Cup_A_active_conversion_pct": "67.0152495753938",
+        "Hodge_Cup_A_pull_vs_SNO2013_sigma": "0.713750235892",
+        "Hodge_Cup_G_P_ee_8B": "0.3309878704155518197906243941888882914086750656654086781429383670656291497137065412852",
+        "Hodge_Cup_G_active_conversion_pct": "66.9012129584448",
+        "Hodge_Cup_G_pull_vs_SNO2013_sigma": "0.777103911975"
+      }
+    },
+    "gamow_peak_thermometer_and_q0_thermostat": {
+      "kB_T_core_keV": "1.35292132215679",
+      "tau_pp": "13.499891553021829661",
+      "n_pp_Tc_exponent": "3.83329718434061",
+      "tau_pBe7_8B": "40.993621811423498720",
+      "n_pBe7_Tc_exponent": "12.9978739371412",
+      "tau_pN14_CNO": "60.825342609592333315",
+      "n_pN14_CNO_Tc_exponent": "19.6084475365308",
+      "dlnPhi8B_over_dlnPhipp_25over4": "6.25",
+      "SNO2013_Phi8B_1sig_rel_pct": "3.04761904762",
+      "solar_core_Tc_thermometer_1sig_pct": "0.121904761905",
+      "thermostat_q0_arms": {
+        "thermo1_pure_gamow_pBe7_8B": {
+          "description": "Direct p + 7Be Gamow-peak alpha-tunneling elasticity c_alpha = -(2/3) tau_17 at T_c = 15.7 MK",
+          "c_alpha": "-27.329081207615665813",
+          "S_q_dlnPhi_dlnq": "187.5303248208155545002872512934857221488666637446450617721468556309193610195829151911",
+          "obs_2sig_rel_tol_pct": "6.09523809524",
+          "solar_2sig_abs_dq_over_q": "0.0003250267977225587323192468518151653677095544927579499805164007503027935999683036295654",
+          "solar_2sig_abs_dq_over_q_pct": "0.0325026797722559"
+        },
+        "thermo2_ssm_fixed_Lsun_hydrostatic_8B": {
+          "description": "Self-consistent fixed-L_sun Standard Solar Model hydrostatic thermostat (c_alpha = -12, Coc+2007 / Ekstrom+2010)",
+          "c_alpha": "-12.000000000000000000",
+          "S_q_dlnPhi_dlnq": "82.34319627337813278446266371869431118576686377262569856158300331276295662100766168140",
+          "obs_2sig_rel_tol_pct": "6.09523809524",
+          "solar_2sig_abs_dq_over_q": "0.0007402236458009231782670731613292008595988589465358661307631726491982111298456267746359",
+          "solar_2sig_abs_dq_over_q_pct": "0.0740223645800923"
+        },
+        "thermo3_cno_gamow_pN14_Borexino": {
+          "description": "Direct p + 14N CNO bottleneck Gamow-peak elasticity c_alpha = -(2/3) tau_1,14 at T_c = 15.7 MK",
+          "c_alpha": "-40.550228406394888877",
+          "S_q_dlnPhi_dlnq": "278.2529513831739761586546720221395092885002745952188625029083768050668140088596266613",
+          "obs_2sig_rel_tol_pct": "23.8805970149",
+          "solar_2sig_abs_dq_over_q": "0.0008582333770842956334857487354648650270578916675755174331319515945028633865583695345804",
+          "solar_2sig_abs_dq_over_q_pct": "0.0858233377084296"
+        }
+      }
+    },
+    "runtime_ms": 2612
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

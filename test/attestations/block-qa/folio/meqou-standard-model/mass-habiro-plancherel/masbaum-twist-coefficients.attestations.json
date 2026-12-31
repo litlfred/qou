@@ -88,6 +88,20 @@
         },
         "reviewed_tree": "8184c7d9cccfaad0e7b44a3eef68cd0ba0ac12cf",
         "evidence": "Main merged in; statement, proof and Lean reread, unchanged by the merge."
+      },
+      {
+        "field_hash": {
+          "md": "a931b9da81f3",
+          "ts": "bd4412df02bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-wave32-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "781e097dcb65260680cd9137de5176c80040a785",
+        "evidence": "Cold independent verification after replacing cross-paper raw \\ref{thm:coloured-jones-twist-knots} in closing commentary with #meqou-geometry-and-mass:thm:coloured-jones-twist-knots: Parts 1-2 of prop:masbaum-twist-coefficients / prf:masbaum-twist-coefficients match QCalculus.MasbaumTwist.masbaum_theorem_3_2 (masbaum_coeff_eval, masbaum_coeff_unique) and Parts 3-5 match QOU.HeckeTemperleyLieb.MasbaumMeridian (meridian_mul_jw, twist_mul_jw, omega_mul_jw, omega_unique; 0 sorry, 0 custom axioms)."
       }
     ]
   }

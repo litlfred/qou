@@ -139,6 +139,21 @@
         },
         "severity": "major",
         "evidence": "The page describes an observation as intentional interaction; whether this physical reading stays is the author's choice."
+      },
+      {
+        "field_hash": {
+          "md": "a4ce0c6744e1",
+          "ts": "34bcd06a6cbc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/measurement-observation/observation-braid.md:5 still describes observation as 'three Planck steps of intentional interaction with the state bundle'; preserving [qsb4 triage] author-choice hold at current file hashes."
       }
     ],
     "da-vacuous": [
@@ -439,6 +454,21 @@
         },
         "severity": "major",
         "evidence": "The page describes an observation as intentional interaction; whether this physical reading stays is the author's choice."
+      },
+      {
+        "field_hash": {
+          "md": "a4ce0c6744e1",
+          "ts": "34bcd06a6cbc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/measurement-observation/observation-braid.md:5 still describes observation as 'three Planck steps of intentional interaction with the state bundle'; preserving [qsb4 triage] author-choice hold at current file hashes."
       }
     ],
     "da-reproducibility": [

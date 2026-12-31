@@ -6,4 +6,4 @@ On the fifteen-strand $K_3$ model of ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$, the
 
 **Literature.** Of the measured 764 keV mirror difference, the Coulomb force accounts for about 650–690 keV; the rest is charge-symmetry breaking of the strong force (Okamoto–Nolen–Schiffer; Nogga et al. 2003; Miller, Opper, Stephenson 2006). So the conjecture is expected to fail at about the 10 % level of the mirror difference.
 
-**Scoring.** The row uses the production derived Coulomb energy, not the measured mirror split; with the measured split the row only restates the neutron row.
+**Evaluation.** The row uses the production derived Coulomb energy, not the measured mirror split; with the measured split the row only restates the neutron row.

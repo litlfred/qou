@@ -25,7 +25,7 @@ $$
   \approx  4.186 \text{MeV}.
 $$
 
-Read heuristically as $m_e c_q^2 / t_P$, this is the $q$-Planck reading audited in [energy scale $E_0$ and the Planck time](#rem:energy-scale-planck).
+Read heuristically as $m_e c_q^2 / t_P$, this is the $q$-Planck reading examined in [energy scale $E_0$ and the Planck time](#rem:energy-scale-planck).
 
 **Candidate backup energy scale — tower-summed form, $\mathfrak{E}_0^{\text{full}}$.**
 Multiplying by the ruled full-tower factor $1/(1 - \hbar_q^2)$ (whose geometric-series derivation remains open) gives:

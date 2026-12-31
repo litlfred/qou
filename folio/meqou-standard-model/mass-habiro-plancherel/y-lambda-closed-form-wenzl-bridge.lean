@@ -39,6 +39,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 
 namespace QOU.BraidsAndKnots
 
@@ -114,6 +115,7 @@ structure Partition (n : ℕ) where
   nonincr : List.Pairwise (· ≥ ·) parts
 
 /-- Content `c(i, j) := j - i` for the cell at row `i`, column `j` (0-indexed). -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- Hook length `h(i, j) = arm(i, j) + leg(i, j) + 1` for the cell at row `i`,

@@ -529,6 +529,20 @@
         "severity": "minor",
         "evidence": "'with |alpha| = q^{1/2} by construction --- the critical-line property is visibly forced by the compactness of the gauge group.' The dash appends an editorial afterthought rather than joining two clauses.",
         "notes": "fix applied: '--- the critical-line property is visibly forced by' -> '. The critical-line property is forced by'"
+      },
+      {
+        "field_hash": {
+          "md": "3ba4049f5078",
+          "ts": "8250a66df5ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: '--- the critical-line property is visibly forced' was replaced by a full stop in .md:14 (0 em-dashes remain)."
       }
     ],
     "trap-triples": [
@@ -638,6 +652,21 @@
         "severity": "minor",
         "evidence": "'visibly forced'; 'wild, unconstrained error terms'; 'a critical phase of exact balance between order and disorder'. Chased per the brief: the superlative sits on an over-claim - a flat SU(2) connection's holonomy is the image of a pi_1 representation and need NOT lie in U(1) (any non-abelian representation is a counterexample), so 'visibly forced by compactness' is false as stated.",
         "notes": "'visibly' removed with the em-dash fix. Remaining superlatives left in place (structural). Math over-claim reported as ANOMALY 9; the s = 1/2 - i*phi/ln q sign slip as ANOMALY 17."
+      },
+      {
+        "field_hash": {
+          "md": "3ba4049f5078",
+          "ts": "8250a66df5ab"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: although .md:31 adds a Scope paragraph, geometric-rh-exposition.md:9-15 still asserts 'Since SU(2) is compact, the holonomy of a flat connection lies in U(1) \\subset SU(2): any closed loop yields a pure phase e^{i\\phi}... The critical-line property is forced by the compactness of the gauge group', which is false for non-abelian flat SU(2) representations and inserts the q^{1/2} modulus by hand."
       }
     ],
     "trap-nonspeakable": [

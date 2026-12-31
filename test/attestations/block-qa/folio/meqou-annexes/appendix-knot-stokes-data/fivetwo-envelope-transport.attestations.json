@@ -24,6 +24,23 @@
         "severity": "major",
         "evidence": "two section headers assert by denying: 'The one exceptional point is not a fudge' and 'Non-vacuity is proved, not assumed'",
         "notes": "proposed: 'The one exceptional point' and 'Non-vacuity'; both sections already state the positive claim in their first sentence. Header rewrites left to the author since they are the block's structure."
+      },
+      {
+        "field_hash": {
+          "md": "399c7294dd93",
+          "ts": "f4568324eca4",
+          "lean": "6dcb20149a06",
+          "lean_statement": "623357afc4c7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: fivetwo-envelope-transport.md:16,36 still retains both negation-contrast section headers ('The one exceptional point is not a fudge' and 'Non-vacuity is proved, not assumed')."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -233,6 +250,26 @@
           "reviewer": "agent:proof-drain-molecular-binding-2026-12-07",
           "reviewed_at": "2026-12-07T23:42:54.714Z",
           "md": "b681582bce81"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "cff026a234dd",
+          "ts": "f4568324eca4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-vol45-editorial-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.007275Z",
+        "reviewed_sha": "34f97f8230def299b417fd2dfe2da6ec6504dcec",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: editorial prose cleanup changed only 'honest response' -> 'direct response' in commentary; theorem statement, hypotheses, and proof steps are byte-identical.",
+        "carried_from": {
+          "reviewer": "agent:format-carryforward-2026-12-18",
+          "reviewed_at": "2026-12-18T14:16:51.870479Z",
+          "md": "399c7294dd93"
         }
       }
     ]

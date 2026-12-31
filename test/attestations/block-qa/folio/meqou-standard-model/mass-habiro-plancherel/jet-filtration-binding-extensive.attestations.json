@@ -179,6 +179,23 @@
           "agent_date": "2026-07-07"
         },
         "evidence": "Block contains unsupported statements or placeholders (sorry/admit/TODO). Author resolution needed."
+      },
+      {
+        "field_hash": {
+          "md": "c66792d82246",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): QOU.Mass.jetBinding_extensive (QOU/MassTheory/JetFiltrationExtensive.lean:77-82) proves monotonicity A <= A' -> jetBinding me aD w A <= jetBinding me aD w A' and strict increase at 2 <= A + 1 under inhabited sign hypotheses (0 <= me, forall n, 0 <= aD n, forall n, 0 <= w n). Zero sorry, zero custom axioms, no false/contradictory premise; .md:52-108 and -proof.md:111-127 state scope boundaries explicitly."
       }
     ],
     "proof-no-decide-masking": [
@@ -888,6 +905,23 @@
         "severity": "minor",
         "evidence": "Three spaced em-dashes in a short block, all appending rather than parenthesising: '... structurally lacked - a bounded per-block phase cannot grow with the nucleon number A'; '(the surd-branch falling-factorial growth) - the quantitative extensive channel;'; 'The proof is elementary - monotonicity of a finite sum of non-negative terms over the nested index sets'. The third stands in for a colon.",
         "notes": "proposed (three separate sentences, so above the 2-sentence inline bar): colon in 'The proof is elementary: monotonicity of a finite sum ...'; semicolon or new sentence for 'structurally lacked'; the list-item dash can become a parenthetical."
+      },
+      {
+        "field_hash": {
+          "md": "c66792d82246",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: jet-filtration-binding-extensive.md:26,34,47,53 still retains four clause-appending spaced em-dashes ('The proof is elementary — monotonicity...', '— the quantitative extensive channel', 'settled as a growth class — the period is...', 'not a closed form for lw — it outgrows it')."
       }
     ],
     "trap-triples": [

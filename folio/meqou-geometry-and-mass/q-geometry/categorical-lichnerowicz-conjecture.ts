@@ -2,6 +2,10 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:categorical-lichnerowicz",
+  lean: {
+    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass",
+    validation: "leanok",
+  },
   title:
     "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = (\\mathfrak{D}^{c}_\\nabla)^2 - c(R^q_\\nabla)$",
   uses: [
@@ -16,6 +20,7 @@ export default conjecture({
   tracking: ["qou-vr0o"],
   tags: ["lichnerowicz", "weitzenbock", "q-laplacian", "categorical-dirac", "spin-geometry"],
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass`, `0` global instances, `fake_retirements = 0`) with proved classical limit `categorical_lichnerowicz_classical_limit`." },
     {
       kind: "status",
       date: "2026-12-27",

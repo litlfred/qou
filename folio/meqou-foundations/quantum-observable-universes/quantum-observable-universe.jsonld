@@ -19,6 +19,9 @@
     "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
     "papers/meqou-foundations/blocks/def-snake-identity",
     "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-tannaka-dual",
+    "papers/meqou-foundations/blocks/prop-haar-integral-facts",
     "papers/unital-groebner-bases/blocks/def-admissible-system"
   ],
   "examples": [
@@ -34,7 +37,9 @@
     "category-theory"
   ],
   "defines": [
-    "quantum-observable-universe"
+    "quantum-observable-universe",
+    "nontrivial-quantum-observable-universe",
+    "rank-two-qou"
   ],
   "leanRef": "qou:QOU.Core.FunctorialModels.NoetherUniverse",
   "text": "quantum-observable-universe.md",

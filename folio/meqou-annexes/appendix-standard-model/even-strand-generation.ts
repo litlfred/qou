@@ -9,7 +9,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:even-strand-generation",
   title: "One generation is the even part of five odd strands",
-  uses: ["prop:fermi-pair-wedge", "prop:hecke-sign-channel-is-fermi"],
+  uses: ["prop:fermi-pair-wedge", "prop:hecke-sign-channel-is-fermi", "meqou-standard-model:def:standard-model"],
   cites: ["baez-huerta2010"],
   lean: {
     ref: "qou:QOU.StandardModel.OddExterior.even_strand_generation",

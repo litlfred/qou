@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.JimboColour.ColourCrossingGaugeAction",
     validation: "not_checked",
   },
-  uses: ["meqou-foundations:def:gauge-action-groupoid", "conj:sm-gauge-truncation", "prop:sm-colour-schur-weyl-commutant", "meqou-standard-model:def:nuclear-isospin", "meqou-standard-model:def:labelled-mass-trace"],
+  uses: ["meqou-foundations:def:gauge-action-groupoid", "conj:sm-gauge-truncation", "prop:sm-colour-schur-weyl-commutant", "meqou-standard-model:def:nuclear-isospin", "meqou-standard-model:def:labelled-mass-trace", "meqou-standard-model:def:standard-model"],
   cites: [
     "baez2002",
     "dubois-violette2016",

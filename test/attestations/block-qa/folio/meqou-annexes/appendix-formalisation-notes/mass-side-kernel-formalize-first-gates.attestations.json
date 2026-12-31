@@ -38,6 +38,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "mass-side-kernel-formalize-first-gates.lean:219-223 extends three classes; md:1 'all four mass-side gates'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "ad9205071625",
+          "ts": "26fbfd964581",
+          "lean": "7113b672401e",
+          "lean_statement": "76b919ff3616"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:mass-side-kernel-formalize-first-gates, renamed from prop:mass-side-kernel-formalize-first-gates); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

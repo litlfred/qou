@@ -72,6 +72,22 @@
         "severity": "critical",
         "evidence": "lean/QOU/BraidKnot/six_term_mass_formula_complete.lean does not establish the .md claim. Before this branch: SixTermMassFormulaContext carried cat_mass and term1..term6 as opaque fields plus a field claim_six_term_sum asserting the sum, and six_term_mass_formula_complete returned that field (AGENTS.md 3b-cond item 5). Now the file declares six_term_mass_formula_complete as a Prop-valued def over caller-supplied data and proves nothing about it. None of the six terms the .md names (|tr_M(T_w)|, the Phi_q vertex sums, m_e*tau(C_dim_q), a_K*C_K, the cyclotomic residue sum) is encoded anywhere in the file.",
         "notes": "Repaired on this branch to AGENTS.md 1a disposition 3 (name the claim, assert nothing). A sorry (disposition 2) would have been WRONG here and that is proved in-file rather than argued: not_sixTermSplit_of_independent refutes the schema at free data (1 != 0+...+0), so a sorry would read as \"true, not yet proved\" over a refutable statement; sixTermSplit_sum shows the schema constrains nothing about the terms. Verdict stays fail because the block kind is theorem and the .md claim is still unencoded - the repair made the gap visible, it did not close it. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "77aba34e7419",
+          "ts": "dbbce2efd232",
+          "lean": "3ea6e3904f38"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): restated 2026-12-07 (owner card 2026-12-07 17:19Z, bean qou-z4ti) to kind definition (def:six-term-mass-expression); proof-statement-integrity has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -656,6 +672,21 @@
         "severity": "minor",
         "evidence": "Four unqualified maxima in three consecutive sentences: the mass 'breaks CLEANLY into six derived terms'; 'EVERY term evaluates UNIQUELY from the canonical braid word and substrate parameter'; 'The formulation STRICTLY enforces the Markov trace invariance across ALL observables'; 'The breakdown identifies EXACTLY the origin of isospin and parity violations'.",
         "notes": "REFUTED BY THE BLOCK'S OWN SIBLING TABLE, which marks Terms 2 and 3 'PATHOLOGICAL at q_0 archimedean' — two of the six do not evaluate at the substrate, so 'cleanly' and 'every term evaluates uniquely' are false as written; the table also qualifies Term 5 as Markov-invariant only 'within sign list', against 'strictly ... across all observables'. The .ts nonetheless sets computation.status = verified. PROPOSED: state the six-term split and say which terms are archimedean-pathological, rather than claiming uniform evaluation. THREE FURTHER NON-TRAP FINDINGS. (i) DIMENSIONS: only Term 4 carries an explicit m_e; if m(rho) is in MeV then Terms 1, 2, 3 and 6 are dimensionless traces being added to an MeV quantity, and if every term is implicitly in m_e units then Term 4's explicit m_e is redundant. No unit convention is stated. (ii) UNDEFINED z AND UNSTATED CONVENTION: Term 3 carries a factor z^2 with z never defined in the block. If it is the Markov parameter, the block does not say which convention, and convention D (z = q^3/(q^2+1) = 0.6126880371) is canonical while C (z = sqrt q/(q+1) = 0.4993203342) is excised. I cannot tell from the block which is meant and am reporting it as unstated rather than guessing; z^2 differs by a factor 1.506 between them (0.37536 vs 0.24932). (iii) With the explicit m_e, m(rho) reads as an absolute MeV mass, excised as a framework prediction on 2026-08-11. Also: the sibling table's computation column is sweep-damaged in 3 of 6 rows and cites a witness file that does not exist — see the verdict recorded there."
+      },
+      {
+        "field_hash": {
+          "md": "77aba34e7419",
+          "ts": "dbbce2efd232",
+          "lean": "3ea6e3904f38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten as def:six-term-mass-expression; 'breaks cleanly', 'every term evaluates uniquely', 'strictly enforces ... across all observables', and 'identifies exactly' all removed."
       }
     ],
     "trap-nonspeakable": [

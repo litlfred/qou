@@ -97,6 +97,7 @@ export default chapter({
         "exterior-states",
         "raising-maps",
         "raising-maps-proof",
+        "hecke-strand",
         "two-eigenvalue-strand",
         "two-eigenvalue-strand-proof",
         "strand-dimension-duality",

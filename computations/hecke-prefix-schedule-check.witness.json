@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:19:27.874890+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-30T23:20:50.976438+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "chains_where_the_dead_pair_is_later_rewritten",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 95,
+  "durationMs": 74,
   "computation": "hecke-prefix-schedule-check",
   "scriptFile": "hecke_prefix_schedule_check.py",
-  "scriptHash": "e55c2b2d4175",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "e8f91c026761",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,15 +32,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -270,5 +270,7 @@
     "Follows the engine's deg-lex schedule. The tail showed that schedule can violate a lemma hypothesis where a reordering does not, so every count here is a statement about THIS order only -- including the clash that forces the cancellation. A different prefix schedule might not produce it; none has been searched for.",
     "The clash is measured against the block contexts of the LIVE terms at T_pre, i.e. against the contexts tailChain would use. It is not a sweep of every hypothesis of every lemma along the prefix -- the prefix assembly itself has not been attempted.",
     "a = 3..5, b in {a+1, a+2}. The diagonal is excluded, as in the tail measurements."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Bokut-Shiao Grobner-Shirshov list-model schedule check over Z[h]; never evaluates a numerical q0"
 }

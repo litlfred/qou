@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:muon-cone-bloch-mass",
   title: "The cone-sum Bloch mass satisfies the pre-archimedean lepton relation",
-  lean: { ref: "qou:QOU.MassTheory.MuonRelation.coneBlochMass_relation", validation: "trivial" },
+  lean: { ref: "qou:QOU.MassTheory.MuonRelation.muon_cone_bloch_mass", validation: "trivial" },
   uses: [
     "prop:muon-lepton-relation-pre-archimedean",
     "rem:vol41-from-connector",

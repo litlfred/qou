@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:sm-params-higgs-mass",
   title:
-    "Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality ledger",
+    "Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality summary",
   interprets: "thm:higgs-plancherel-and-spectral-quartic",
   uses: [
     "thm:higgs-plancherel-and-spectral-quartic",
