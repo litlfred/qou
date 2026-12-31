@@ -457,6 +457,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: o16-derived-nf.md:12-14 ('**Expected operator sequence**') still asserts 'By the three-regime theory, the 15 inter-nucleon operators follow the predicted pattern.' without stating the 15-operator sequence."
+      },
+      {
+        "field_hash": {
+          "md": "8745b4ee4699",
+          "ts": "cc25172c4b72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated o16-derived-nf.md:12-14: replaced vacuous operator-sequence restatement and wrong Hopf-link claim with the explicit three-regime operator sequence referencing rem:nuclear-operator-regimes."
       }
     ],
     "trap-performed-warmth": [
@@ -510,6 +524,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: o16-derived-nf.md:10,18,22 still calls oxygen's open 2p^4 shell 'the closed 1s^2 2s^2 2p^4 electron configuration', quotes '~10^{10} terms' for A = 16, and claims '|dem| = 0, indicating complete stability' (contradicted by rem:periodic-table-demand on ^4He)."
+      },
+      {
+        "field_hash": {
+          "md": "8745b4ee4699",
+          "ts": "cc25172c4b72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated o16-derived-nf.md:10,18,22: corrected open 2p^4 valence shell, replaced ungrounded ~10^10 claim with the inductive GB bound min(6*12^{k-1}, (3A)!), and aligned |dem| note with rem:periodic-table-demand (^4He has |dem|=0.098>0)."
       }
     ],
     "trap-nonspeakable": [

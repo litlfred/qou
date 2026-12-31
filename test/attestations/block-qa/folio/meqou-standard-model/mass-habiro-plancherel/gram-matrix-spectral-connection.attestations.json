@@ -568,6 +568,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: gram-matrix-spectral-connection.md:3,7,18,33,34,41,45,53,55,101,105,112,118 still retains ~15 spaced em-dashes across the layered correction blockquote and body."
+      },
+      {
+        "field_hash": {
+          "md": "ce0614d0b21a",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated gram-matrix-spectral-connection.md: eliminated all ~15 spaced em-dashes across the block."
       }
     ],
     "trap-triples": [
@@ -619,6 +633,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: gram-matrix-spectral-connection.md:139-141 still closes with 'So the Gram matrix is the **single algebraic object** whose block structure generates the entire spectral sequence and its mass-term identification.'"
+      },
+      {
+        "field_hash": {
+          "md": "ce0614d0b21a",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated gram-matrix-spectral-connection.md: replaced the closing slogan with an accurate statement of how the filtered Gram blocks organise E_0^{p,*} pairings and off-diagonal couplings."
       }
     ],
     "trap-meta-commentary": [
@@ -653,6 +681,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: gram-matrix-spectral-connection.md:6-13,33,73-74,108-111 still narrates and corrects its own adjacent lines in-place ('The very next line then writes down... which for that block is a division by zero', 'entries shown as z^3 below are uncorrected', 'The inversion in the previous sentence is only valid...')."
+      },
+      {
+        "field_hash": {
+          "md": "ce0614d0b21a",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated gram-matrix-spectral-connection.md: removed all in-place self-corrections and meta-commentary; put hz^2 + z directly into the H_3 Gram matrix with G_{ij} = tau(b_i b_j) and stated quotient inversion cleanly."
       }
     ],
     "trap-thesis-restatement": [
@@ -721,6 +763,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: gram-matrix-spectral-connection.md:111,117,139-143 still asserts 'is the sharpest statement in this remark', 'every statement above stands unchanged', 'the single algebraic object whose block structure generates the entire spectral sequence', and 'Computing G explicitly ... is equivalent to computing all pages E_r^{p,*}'."
+      },
+      {
+        "field_hash": {
+          "md": "ce0614d0b21a",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated gram-matrix-spectral-connection.md: removed unproved superlatives ('sharpest statement in this remark', 'every statement above stands unchanged', 'single algebraic object', 'equivalent to computing all pages')."
       }
     ],
     "trap-nonspeakable": [
