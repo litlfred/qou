@@ -905,6 +905,23 @@
         "severity": "minor",
         "evidence": "Three spaced em-dashes in a short block, all appending rather than parenthesising: '... structurally lacked - a bounded per-block phase cannot grow with the nucleon number A'; '(the surd-branch falling-factorial growth) - the quantitative extensive channel;'; 'The proof is elementary - monotonicity of a finite sum of non-negative terms over the nested index sets'. The third stands in for a colon.",
         "notes": "proposed (three separate sentences, so above the 2-sentence inline bar): colon in 'The proof is elementary: monotonicity of a finite sum ...'; semicolon or new sentence for 'structurally lacked'; the list-item dash can become a parenthetical."
+      },
+      {
+        "field_hash": {
+          "md": "c66792d82246",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: jet-filtration-binding-extensive.md:26,34,47,53 still retains four clause-appending spaced em-dashes ('The proof is elementary — monotonicity...', '— the quantitative extensive channel', 'settled as a growth class — the period is...', 'not a closed form for lw — it outgrows it')."
       }
     ],
     "trap-triples": [

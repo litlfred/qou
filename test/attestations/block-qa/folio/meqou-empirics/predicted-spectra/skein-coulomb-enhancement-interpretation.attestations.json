@@ -322,6 +322,21 @@
         "severity": "major",
         "evidence": "Two instances. (1) \"**This is not an ad hoc correction.** We evaluate precisely the same Skein polynomial on the complete outgoing link rather than truncating at the weak vertex.\" (2) \"These are **not** small perturbative corrections. They change decay rates by factors of 1.4 to 5.\" In both, the following sentence states the positive claim.",
         "notes": "FIXED: (1) bolded denial deleted, positive sentence kept verbatim. (2) -> \"These enhancements change decay rates by factors of 1.4 to 5.\" (also repairs the dangling \"They\"). Table 1 checked: the factors do run 1.4 to 5.0."
+      },
+      {
+        "field_hash": {
+          "md": "50de87e3eab8",
+          "ts": "c8ccd95fd77f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): both 'This is not an ad hoc correction.' and 'These are not small perturbative corrections.' were removed."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -467,6 +482,21 @@
         "severity": "minor",
         "evidence": "The $\\sim 10$--$17\\%$ residual in the verification table stems **entirely** from discrete nuclear structure effects. (no residual decomposition is given anywhere in the block) and \"This unifies the electromagnetic and weak interactions through the single deformation parameter $q$.\"",
         "notes": "proposed: \"is consistent with discrete nuclear structure effects\" and \"couples the electromagnetic and weak sectors through the same deformation parameter\". Not edited (claims, not constructions)."
+      },
+      {
+        "field_hash": {
+          "md": "50de87e3eab8",
+          "ts": "c8ccd95fd77f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/skein-coulomb-enhancement-interpretation.md:20,23 still asserts 'sets the overall decay-rate scale entirely from q' and 'This unifies the electromagnetic and weak interactions through the single deformation parameter q.'"
       }
     ],
     "trap-nonspeakable": [
