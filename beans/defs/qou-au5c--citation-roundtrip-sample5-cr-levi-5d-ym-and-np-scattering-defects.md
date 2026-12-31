@@ -2,14 +2,14 @@
 # qou-au5c
 $schema: bean/1.0.0
 title: 'Citation round-trip Sample 5 ([420:540]): fix CR rank-2/rank-4 Levi & 5D contact Yang-Mills attributions, Nijmegen np scattering-length source, and 3 reference metadata records'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
   - citations
   - stabilization
 created_at: 2026-12-30T03:05:00Z
-updated_at: 2026-12-31T15:46:50Z
+updated_at: 2026-12-31T22:41:12Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 - Item 2 (5D contact Yang–Mills attribution; 'self-dual part is c_2'): OPEN, `meqou-foundations/models-of-qous/self-dual-curvature.md:3,5`.
 - Item 3 (np scattering lengths): PARTLY; dashboard `accuracy-dashboard.md:37` still cites `pdg2024`; the comparison block now cites `ericson-weise1988, dumbrajs1983` (`791d13e82c`).
 - Item 4 prose ('muon-anchored nucleon and electron masses'): OPEN, `meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.md:15`. Item 4 reference records: fixed (murakami2004a pages read 547-555 against this bean's 543–552; not re-verified externally).
+
+## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Claimed. All four open items change what the paper states (item 1 SU(2) over GL(2) wording, item 2 5D contact Yang–Mills attribution and the c_2 sentence, item 3 dashboard np-scattering source, item 4 'muon-anchored' prose); exact before/after wording goes to the swarm manager for an owner card before any PR.

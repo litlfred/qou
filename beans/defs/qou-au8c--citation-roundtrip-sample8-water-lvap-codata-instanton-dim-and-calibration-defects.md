@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:55:00Z
-updated_at: 2026-12-31T15:46:50Z
+updated_at: 2026-12-31T22:41:12Z
 parent: qou-5vkl
 ---
 
@@ -61,3 +61,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 - Item 2 (instanton, dim_R H = 4 hypothesis): OPEN, `meqou-foundations/models-of-qous/instanton.md:1`.
 - Item 3 (CAL-2 m_p wording): fixed (`3477466357`).
 - Item 4.1: fixed (`791d13e82c`). 4.2 ('due to Nielsen and Hughes', no keys): OPEN, `meqou-annexes/appendix-standard-model/heat-step-and-reflection-form-scope.md:3`. 4.3: fixed.
+
+## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Draft PR #22279 (@ `6d73cb15acc7`) covers item 4.2 (`nielsen1981`, `hughes1980`, `hughes1981`). CORRECTION to this bean: the DOI 10.1016/0370-2693(80)90594-8 given above for Hughes 1980 resolves on Crossref to Fröhlich–Morchio–Strocchi, Phys. Lett. B 97, 249–252; Hughes, 'Some comments on asymptotic freedom', pp. 246–248, is 10.1016/0370-2693(80)90593-6. Still open: item 1 (water vaporisation source; dashboard generator) and item 2 (instanton dim hypothesis; statement change).

@@ -9,7 +9,7 @@ tags:
     - citations
     - stabilization
 created_at: 2026-12-30T04:33:00Z
-updated_at: 2026-12-31T15:46:50Z
+updated_at: 2026-12-31T22:41:12Z
 parent: qou-5vkl
 ---
 
@@ -73,3 +73,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 - Item 3: PARTLY; no block cites `garoufalidis2013`, but `folio/references/garoufalidis2013.json` and `schema/references.ts:2679` remain (retiring a record goes to fsh-guts, never a plain delete).
 - Item 4 (Roberts TF constant): OPEN; three blocks still cite only `thomas1927-tf` for the trial-density constant; no Roberts 1968 record.
 - Item 5.1 (`kashaev-tirkkonen2014`): PARTLY; year 2003 inside, key not renamed, DOI in record differs from this bean's, note says 'No DOI asserted'. 5.2 fixed. 5.3 not re-checked (bean says no defect). 5.4 fixed. 5.5 (raw 'Parker et al., 2018', 'Morel et al., 2020'): OPEN, `meqou-empirics/observations/fine-structure-data.md:5-6`.
+
+## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Draft PR #22279 (@ `6d73cb15acc7`) covers item 4 (`roberts1968`, Crossref-verified to exist as Phys. Rev. 170, 8–11; the paper was not read, the attribution of the constant is this bean's) and item 5.5 (`parker2018`, `morel2020`). Still open: item 1 (statement change, needs a card), item 3 (retiring `garoufalidis2013.json` needs the owner's consent), item 5.1 (`kashaev-tirkkonen2014`: record DOI and this bean's DOI disagree).

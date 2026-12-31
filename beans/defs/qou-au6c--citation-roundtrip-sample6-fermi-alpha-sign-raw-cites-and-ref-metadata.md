@@ -2,14 +2,14 @@
 # qou-au6c
 $schema: bean/1.0.0
 title: 'Citation round-trip Sample 6 ([540:660]): fix hadron-half-life-fermi muon/alpha sign drift, Goldberger-Treiman/Witten-Veneziano raw citations, zhang1998 note, and 3 reference records'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
   - citations
   - stabilization
 created_at: 2026-12-30T04:04:00Z
-updated_at: 2026-12-31T15:46:50Z
+updated_at: 2026-12-31T22:41:12Z
 parent: qou-5vkl
 ---
 
@@ -57,3 +57,6 @@ Every item re-read on `origin/main` @ `8238b4b1a4` (paths under `folio/`; the pa
 - Item 1 (Fermi muon/alpha sign): fixed (`791d13e82c`).
 - Item 2: PARTLY; `meqou-standard-model/eightfold-way/chiral-relations-leave-pion-decay-constant-free.md:16` still cites `ericson-weise1988` for Goldberger–Treiman and has raw '(Witten, Nucl. Phys. B 156 (1979) 269; Veneziano, …)' with no reference records; the FCC Poisson companion is fixed.
 - Item 3 (`zhang1998` note): fixed. Item 4 (three reference records): fixed.
+
+## Update 2026-12-31T22:41:12Z (editor session_01EucfRqm6G9mfzrAwgFGDgH, swarm qou-sw31)
+Claimed. Item 2 is in draft PR #22279 (@ `6d73cb15acc7`): `goldberger-treiman1958` beside `ericson-weise1988`; `witten1979-u1`, `veneziano1979` in place of the raw journal strings; all three records Crossref-verified. With that PR every item of this bean is addressed; close on merge.
