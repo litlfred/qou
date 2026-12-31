@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:19:41Z",
- "generatedBy": "preview-index.yml run 53054346419",
+ "generatedAt": "2026-12-31T23:22:57Z",
+ "generatedBy": "preview-index.yml run 53054448425",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,37 @@
   }
  },
  "prs": [
+  {
+   "number": 22295,
+   "title": "q-NS: one viscous term (definition \u03bd_q \u0394_q v; Archimedean stress form) \u2014 owner card 'A One term'",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f5e3476eb3afb1fe187428413d383bd8c119a729",
+   "branch": "claude/nu-q-viscous-terms-check-2026-12-31",
+   "updatedAt": "2026-12-31T23:21:54Z",
+   "createdAt": "2026-12-31T23:07:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22306,
+   "title": "stabilize(witness): drain 23 float64 hits across 20 Wave-27 stamped probes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0b72fba33c326f7bc21ff78d882e0d88d565d52d",
+   "branch": "claude/stabilize-witness-q0-wave27-2026-12-31",
+   "updatedAt": "2026-12-31T23:20:14Z",
+   "createdAt": "2026-12-31T23:20:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22264,
    "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
@@ -253,18 +284,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22295,
-   "title": "q-NS: one viscous term (definition \u03bd_q \u0394_q v; Archimedean stress form) \u2014 owner card 'A One term'",
-   "stage": "draft",
-   "labels": [],
-   "head": "dc1a3bccba6472c8406513f93771aea2c7166ce7",
-   "branch": "claude/nu-q-viscous-terms-check-2026-12-31",
-   "updatedAt": "2026-12-31T23:07:03Z",
-   "createdAt": "2026-12-31T23:07:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22292,
