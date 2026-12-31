@@ -129,3 +129,8 @@ Order: Q10 compute fix, then 2, then 1.
 - T3a PASS (mixed Jackson/ordinary). T3b FAIL (ordinary KZ cannot give Li₂^q). T4: z is an identification.
 - Owner tap "A Replace it": replacement draft in progress (retire the conjecture; add prop:dilogarithm-heisenberg-simplex-integral).
 - #22276 and #22277 marked ready; heads sent.
+
+## 2027-01-01 ~00:20Z: replacement draft #22300 (head 7f6569b17e) for the owner card "A Replace it"
+- conj:topological-mass-dilogarithm and its sketch retired to fsh-guts (reason: G2). prop:dilogarithm-heisenberg-simplex-integral, its proof and the q-version remark added, with tiers labelled. Six pages repaired. KG PASS.
+- Gap: Hain 1994 locator.
+- The owner reads the exact text before merge. Once it merges, this bean's original conjecture is resolved by replacement. Status stays in-progress until it lands, and the Lean formalisation of the analytic part remains open.
