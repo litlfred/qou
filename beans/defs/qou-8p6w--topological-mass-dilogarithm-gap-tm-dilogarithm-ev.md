@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T15:56:50Z
+updated_at: 2026-12-31T17:24:15Z
 parent: qou-v2om
 ---
 
@@ -46,3 +46,8 @@ Verbatim: *"A Gaps G2 + G3 first (Recommended)"* ("Decide whether the integrand 
 - **G3: UNDERDEFINED; only an identification can close it.** No block maps E_i to the Briggs–Klein chart (w₁, w₂ on Bring's surface); z_i is opaque in Lean; the radial density ln_q(1+t)/t is never computed from (∇_A q, L∧F⁺). Choosing it to reproduce −Li₂^q would be fitting to the target.
 - **Side finding:** lem:topological-mass-transient-localisation places E_i ≅ ℙ¹ inside the 2-disc D_i ⊂ Σ, impossible as an embedding (invariance of domain). Separate bean opened.
 - **Next:** owner card on which crossed module governs MI∫_{E_i} (audit §6). Bean stays open; block stays a conjecture.
+
+## RESULT — crossed-module exploration (owner: "explore... see what works and fits with rest of corpus"; #22228 commit 252c0d1f2e, audit §7)
+
+Common facts: F1 the corpus already fixes INN(G_q) via quantum flatness (vanishing fake curvature); F2 an integrand pulled back from M gives MI = 1 on E_i (or any disc in it) whatever the crossed module, so a non-zero summand needs a singular or vertical integrand, which the corpus lacks; F3 hypothesis (c) forces a distributional transient part, outside Yekutieli's smooth MI; F4 any non-zero summand adds a geometric term, in tension with owner ruling 2026-12-27 "the mass is the braid trace with no geometric factor".
+Verdicts (not ranked by matching −Li₂^q): A0 INN/scalar dead for a non-zero summand; B1 shifted band dead; B3 finite bands dead for continuous z_i; C non-vanishing fake curvature conflicts with quantum flatness and the instanton derivation (dead). Live but each needs new choices or a restatement: B2 central extension (3 new choices; conflicts with INN and the Killing norm, which vanishes on the centre; no z_i); D disc inside E_i (fixes domain; z_i = radius in the affine coordinate); D′ base disc D_i ⊂ Σ (most consistent; removes qou-q4ol; z_i = residue/monodromy at p_i; changes the statement, needs a singular integrand). E (E_i as state-bundle fibre) only repairs the domain. Lean not run (no v4.35 Lie/topology oleans in the cache).
