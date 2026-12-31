@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-17T15:12:12.878942+00:00",
-  "commitSha": "7cba36244980f427b757b361e770bc5297ead920",
+  "computedAt": "2026-12-31T22:24:54.355661+00:00",
+  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "assertions": [
     {
       "name": "untransformed_grading_holds",
@@ -42,22 +42,36 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 14,
   "computation": "qbeta-dladder-qborel-2adic-transport",
   "scriptFile": "qbeta_dladder_qborel_2adic_transport_probe.py",
-  "scriptHash": "e5abfd6f78e5",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "58f9977f753f",
+  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_dladder_qborel_2adic_transport_probe.py",
+      "43"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_dladder_qborel_2adic_transport_probe.py 43"
   },
   "description": "Formalize-first step of the D-ladder Jackson q-Borel acceleration program: exact 2-adic transport of the bar-parity grading (anchor QOU.QBeta.DLadderTwoAdicGrading.bDen_two_adic_graded, KC22) through the scalar acceleration family. Result: the grading in gap form g_k = v2(a_k)-v2(b_k) is invariant under EVERY scalar transform (valuation additivity — one-line, Lean-able), hence permissive: no obstruction to any q-Borel resummation shape. The absolute law v2(den b_k)=0 iff k odd is preserved verbatim exactly by 2-adically-unit factorial bases (notably Jackson base 2, the graded prime's own base) and destroyed by classical /k!. v2([k]_Q!) cross-checked against the LTE closed form. Scope-(a) structural-exact; no c_k wired; no fit.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
@@ -102,5 +116,7 @@
     "lean_anchor": "qou:QOU.QBeta.DLadderTwoAdicGrading.bDen_two_adic_graded",
     "verdict": "2-adic transport of the bar-parity grading through the scalar q-Borel/acceleration family (exact, k=1..21): the signed component gap g_k = v₂(a_k)−v₂(b_k) is INVARIANT under every scalar transform (valuation additivity), so the ℤ/2 grading survives into every accelerated plane — the invariant is PERMISSIVE (no obstruction to resummation), scope: structural-exact, not a refutation. The absolute law v₂(den b_k)=0 ⟺ k odd transports by −v₂(f_k): preserved verbatim by 2-adically-unit bases (Jackson base 2 — the unique graded prime's own base: [j]_2 = 2^j−1 odd), destroyed by classical ÷k! (Legendre). v₂([k]_Q!) verified against the LTE closed form. No c_k wired; no fit.",
     "scope": "(a)/structural-exact — permissive invariant; no wiring"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "verifies exact 2-adic valuation and q-Borel transport laws over Q for the D-ladder series; never evaluates q0"
 }
