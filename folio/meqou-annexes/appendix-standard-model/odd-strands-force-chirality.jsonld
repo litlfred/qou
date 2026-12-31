@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Chiral matter forces an odd number of strands",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
     "papers/meqou-annexes/blocks/prop-even-strand-generation"
   ],
   "tags": [

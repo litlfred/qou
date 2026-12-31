@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-split-bundle-label-trading-one-factor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:split-bundle-label-trading-one-factor",
+  "kind": "proof",
+  "title": "Proof: label-trading braid crossing forces a common eigenvalue pair",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-label-trading-one-factor"
+  ],
+  "text": "split-bundle-label-trading-one-factor-proof.md",
+  "provenance": "authored"
+}

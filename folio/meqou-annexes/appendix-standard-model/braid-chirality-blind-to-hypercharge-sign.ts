@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:braid-chirality-blind-to-hypercharge-sign",
   title: "Braid chirality on the unit tangent bundle cannot fix the hypercharge sign",
-  uses: ["prop:hypercharge-sign-is-bring-orientation"],
+  uses: ["meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign", "prop:hypercharge-sign-is-bring-orientation"],
   lean: {
     ref: "qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_lift",
   },

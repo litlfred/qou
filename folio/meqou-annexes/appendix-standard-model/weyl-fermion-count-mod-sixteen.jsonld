@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "One generation cancels the mod-16 anomaly only with the neutral singlet",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-even-exterior-z16-neutral-singlet",
     "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant",
     "papers/meqou-annexes/blocks/prop-hypercharge-glue-witt-class"
   ],

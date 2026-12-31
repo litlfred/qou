@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-levi-grading-fermat-cubic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:levi-grading-fermat-cubic",
+  "kind": "proof",
+  "title": "Proof: rational cubic balance on a $(3, 2)$ split exterior module reduces to Fermat's cubic",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic"
+  ],
+  "text": "levi-grading-fermat-cubic-proof.md",
+  "provenance": "authored"
+}

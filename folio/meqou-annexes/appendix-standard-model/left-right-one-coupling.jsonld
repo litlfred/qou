@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "One symmetry between a colour and an isospin strand leaves one coupling in the left--right stage",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
     "papers/meqou-annexes/blocks/prop-one-more-strand-symmetry"
   ],
   "cites": [

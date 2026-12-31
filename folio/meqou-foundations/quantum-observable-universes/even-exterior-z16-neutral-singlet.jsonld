@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-even-exterior-z16-neutral-singlet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:even-exterior-z16-neutral-singlet",
+  "kind": "proposition",
+  "title": "The $\\mathbb{Z}/16$ count of $\\Lambda^{\\mathrm{even}} R^5$ vanishes only with the neutral singlet $\\Lambda^0$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic"
+  ],
+  "tags": [
+    "exterior-algebra",
+    "levi-grading",
+    "z16-count",
+    "neutral-singlet"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
+  "text": "even-exterior-z16-neutral-singlet.md",
+  "provenance": "authored"
+}

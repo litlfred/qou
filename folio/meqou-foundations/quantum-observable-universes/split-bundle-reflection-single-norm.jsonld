@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-reflection-single-norm",
+  "kind": "proposition",
+  "title": "One cross-block permutation with rank-$2$ reflection invariance collapses a full $R^5$ bilinear form to one norm",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-split-bundle-reflection-single-norm"
+  ],
+  "tags": [
+    "split-bundle",
+    "levi-grading",
+    "bilinear-form",
+    "reflection",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LeftRightOneCoupling.left_right_one_coupling",
+  "text": "split-bundle-reflection-single-norm.md",
+  "provenance": "authored"
+}

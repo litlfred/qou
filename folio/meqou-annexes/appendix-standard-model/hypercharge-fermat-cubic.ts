@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:hypercharge-fermat-cubic",
   title: "Gauge anomalies and Fermat's cubic",
   lean: { ref: "qou:QOU.StandardModel.AnomalyFreeHypercharge.hypercharge_fermat_cubic" },
-  uses: ["conj:sm-hypercharge-invariant"],
+  uses: ["meqou-foundations:prop:levi-grading-fermat-cubic", "conj:sm-hypercharge-invariant"],
   cites: ["lohitsiri-tong2020-hypercharge-flt", "geng-marshak1989", "minahan-ramond-warner1990"],
   tags: ["appendix", "standard-model", "hypercharge", "anomaly", "number-theory", "key-result"],
   proofs: ["prf:hypercharge-fermat-cubic"],

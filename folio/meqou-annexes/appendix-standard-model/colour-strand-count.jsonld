@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Three colour strands from complex colour and a weak doublet",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique",
     "papers/meqou-annexes/blocks/prop-strand-count-from-bring",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation"
   ],

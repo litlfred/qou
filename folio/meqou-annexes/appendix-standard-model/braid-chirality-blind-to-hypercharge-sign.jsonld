@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Braid chirality on the unit tangent bundle cannot fix the hypercharge sign",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation"
   ],
   "tags": [

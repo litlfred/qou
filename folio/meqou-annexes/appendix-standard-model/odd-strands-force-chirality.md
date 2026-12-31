@@ -27,3 +27,5 @@ $x = 0$), as $\mathbb{Q}$ has; in characteristic $2$ it gives nothing.
 sign), and why $n = 5$ rather than another odd number. A single charge such as the
 electric charge can still have a symmetric spectrum on chiral matter; chirality here is a
 statement about states, not about one charge.
+
+*Volume 0 core:* Standard Model specialization of Volume 0 [chiral even-exterior space forces an odd strand count](#meqou-foundations:prop:odd-rank-exterior-chirality) (interpreting the even exterior space as chiral matter and diagonal trace-zero gradings as charges).

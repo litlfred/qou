@@ -58,6 +58,22 @@
         },
         "reviewed_tree": "b01123c65c138fdabe088afa4110b1b828706b05",
         "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "60ef3167607c",
+          "ts": "b1e392ea9faf",
+          "lean": "5ac398963439",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a4-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
+        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:exclusion-channel-exterior-square` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `465a007cdb97`)."
       }
     ]
   }

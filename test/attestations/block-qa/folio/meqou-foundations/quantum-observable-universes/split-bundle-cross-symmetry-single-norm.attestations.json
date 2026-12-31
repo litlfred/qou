@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/split-bundle-cross-symmetry-single-norm",
+    "path": "folio/meqou-foundations/quantum-observable-universes/split-bundle-cross-symmetry-single-norm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "53118097c88b",
+          "ts": "3df7e5c08521",
+          "lean": "8ae947cd34de",
+          "lean_statement": "d72f99217c45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a4-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
+        "evidence": "Read particle-free Volume 0 statement against verified Lean theorem (lean hash `8ae947cd34de`, lean_statement hash `d72f99217c45`): all quantified hypotheses, ring assumptions, and items match the Lean theorem statement verbatim; 0 sorry, standard axioms."
+      }
+    ]
+  }
+}

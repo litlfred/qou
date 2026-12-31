@@ -9,7 +9,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fermi-pair-wedge",
   title: "Fermi exchange puts a strand pair in the exterior square",
-  uses: ["prop:neutral-lepton-fixes-charges"],
+  uses: ["meqou-foundations:prop:exclusion-channel-exterior-square", "prop:neutral-lepton-fixes-charges"],
   lean: {
     ref: "qou:QOU.EightfoldWay.FermiPairWedge.fermi_pair_wedge",
   },

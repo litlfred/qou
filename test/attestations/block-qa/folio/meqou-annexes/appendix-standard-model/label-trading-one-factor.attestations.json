@@ -24,6 +24,22 @@
         "reviewed_tree": "95fd4bc1c2b15aca27bfb7cf9b5dca591a38a147",
         "evidence": "All five items match label_trading_one_factor in hypotheses and conclusions; the operators were recomputed from the crossing on all three places for both kinds; item 1 was checked for all integer coefficients in [-3,3] with units nonzero; item 2 is satisfiable (a=2, b=-1, kappa=1, beta*gamma=2).",
         "notes": "Blind review in two rounds; six faults of the first round were fixed before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "7609a0fcb2e8",
+          "ts": "2a69179a9f5c",
+          "lean": "13cee244e344",
+          "lean_statement": "ab9eda30af6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a4-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
+        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:split-bundle-label-trading-one-factor` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `ab9eda30af6f`)."
       }
     ]
   }

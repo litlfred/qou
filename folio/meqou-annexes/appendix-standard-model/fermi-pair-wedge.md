@@ -22,3 +22,5 @@ cubic trace is imposed as a consistency condition, and it does not exclude vecto
 since $5 \oplus \bar 5$ also cancels. What this proposition removes from the matter-content input
 is the choice of $\Lambda^2$ over $\mathrm{Sym}^2$ for a strand pair, and the relative
 multiplicity of $\bar 5$ and $\Lambda^2 5$.
+
+*Volume 0 core:* Standard Model specialization of Volume 0 [exclusion-channel exchange places a strand pair in $\Lambda^2 R^5$](#meqou-foundations:prop:exclusion-channel-exterior-square) (identifying the exclusion channel with Fermi exchange and the Levi grading $Y_0$ with hypercharge).

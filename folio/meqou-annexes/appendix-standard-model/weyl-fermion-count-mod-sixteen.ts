@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:weyl-fermion-count-mod-sixteen",
   title: "One generation cancels the mod-16 anomaly only with the neutral singlet",
-  uses: ["conj:sm-hypercharge-invariant", "prop:hypercharge-glue-witt-class"],
+  uses: ["meqou-foundations:prop:even-exterior-z16-neutral-singlet", "conj:sm-hypercharge-invariant", "prop:hypercharge-glue-witt-class"],
   lean: {
     ref: "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
   },
