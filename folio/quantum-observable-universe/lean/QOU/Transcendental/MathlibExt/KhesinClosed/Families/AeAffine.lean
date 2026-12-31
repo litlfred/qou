@@ -20,20 +20,29 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M] {ν : Measure M} {P : Type*}
 
-/-- A family of curves that is spread out off the point `m`. -/
-structure Fam (I : ModelWithCorners ℝ KhesinCorrected.E3 H) {M : Type*} [MetricSpace M]
-    [ChartedSpace H M] [MeasurableSpace M] (ν : Measure M) (m : M) {P : Type*}
+/-- A family of curves that is spread out off the point `m`, with two measures: `ν₀` says which
+starting points matter (the `misses` clause holds for `ν₀`-almost every curve), and `ν` bounds
+where the curves spread to. `Fam` is the case `ν₀ = ν`; the boundary case (bean qou-uw6b) takes
+`ν₀` to be `ν` restricted to the orbits that stay in a compact set. -/
+structure Fam2 (I : ModelWithCorners ℝ KhesinCorrected.E3 H) {M : Type*} [MetricSpace M]
+    [ChartedSpace H M] [MeasurableSpace M] (ν₀ ν : Measure M) (m : M) {P : Type*}
     (a : P → M → ℝ → M) : Prop where
   smooth : ∀ p x, PiecewiseC1 I (a p x) 1
   meas : ∀ p, ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun x => a p x t
   spread : ∀ U ∈ 𝓝 m, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ p, ∀ t ∈ Icc (0 : ℝ) 1, (∀ x, a p x t ∈ U) ∨
-    ∀ A, MeasurableSet A → ν {x | a p x t ∈ A} ≤ C * ν A
+    ∀ A, MeasurableSet A → ν₀ {x | a p x t ∈ A} ≤ C * ν A
   misses : ∀ p, ∀ b : ℝ → M, PiecewiseC1 I b 1 → (∀ t ∈ Icc (0 : ℝ) 1, b t ≠ m) →
-    ∀ᵐ x ∂ν, Apart (a p x) b
+    ∀ᵐ x ∂ν₀, Apart (a p x) b
   speed : ∀ ℓ : Gauge I M, IsGauge ℓ → ∃ C : ℝ, 0 ≤ C ∧ ∀ p x, ∀ᵐ t : ℝ, t ∈ Icc (0 : ℝ) 1 →
     ℓ (a p x t) (vel (a p x) t) ≤ C
   equi : ∀ ε > 0, ∃ δ > 0, ∀ p x, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, dist s t < δ →
     dist (a p x s) (a p x t) < ε
+
+/-- A family of curves that is spread out off the point `m`. -/
+abbrev Fam (I : ModelWithCorners ℝ KhesinCorrected.E3 H) {M : Type*} [MetricSpace M]
+    [ChartedSpace H M] [MeasurableSpace M] (ν : Measure M) (m : M) {P : Type*}
+    (a : P → M → ℝ → M) : Prop :=
+  Fam2 I ν ν m a
 
 variable {m : M} {a b : P → M → ℝ → M}
 

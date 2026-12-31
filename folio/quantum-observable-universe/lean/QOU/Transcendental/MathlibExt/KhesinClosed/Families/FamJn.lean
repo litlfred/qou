@@ -19,12 +19,12 @@ namespace MathlibExt.KhesinClosed
 noncomputable section
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
-  {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M] {ν : Measure M} {P : Type*}
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M] {ν₀ ν : Measure M} {P : Type*}
 variable {m : M} {a b : P → M → ℝ → M}
 
 /-- **Joining two families.** -/
-theorem Fam.jn (ha : Fam I ν m a) (hb : Fam I ν m b) (h : ∀ p x, a p x 1 = b p x 0) :
-    Fam I ν m fun p x => jn (a p x) (b p x) where
+theorem Fam2.jn (ha : Fam2 I ν₀ ν m a) (hb : Fam2 I ν₀ ν m b) (h : ∀ p x, a p x 1 = b p x 0) :
+    Fam2 I ν₀ ν m fun p x => jn (a p x) (b p x) where
   smooth := fun p x => piecewiseC1_jn (ha.smooth p x) (hb.smooth p x) (h p x)
   meas := fun p t ht => by
     rcases le_or_gt t (1 / 2) with h1 | h1
@@ -86,6 +86,12 @@ theorem Fam.jn (ha : Fam I ν m a) (hb : Fam I ν m b) (h : ∀ p x, a p x 1 = b
     rcases le_total s t with h3 | h3
     · exact hle p x s hs t ht h3 hd
     · rw [dist_comm]; exact hle p x t ht s hs h3 (by rwa [dist_comm])
+
+
+/-- `Fam` is `Fam2` with one measure. -/
+theorem Fam.jn (ha : Fam I ν m a) (hb : Fam I ν m b) (h : ∀ p x, a p x 1 = b p x 0) :
+    Fam I ν m fun p x => jn (a p x) (b p x) :=
+  Fam2.jn ha hb h
 
 end
 

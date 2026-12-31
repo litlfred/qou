@@ -197,7 +197,9 @@ def main() -> int:
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     m_p_val = mp.mpf(str(M_P_MEV_VALIDATION))
     m_n_val = mp.mpf(str(M_N_MEV_VALIDATION))
-    m_p_pred, m_n_pred = proton_neutron_mass_mev()
+    # Plain mpf: the facade's formattable wrapper propagates through every operation
+    # and costs about a third of the run (qou-z7oh); values are unchanged.
+    m_p_pred, m_n_pred = (mp.mpf(x) for x in proton_neutron_mass_mev())
     set_compute_dps(WORK_DPS)
     m_n_avg = half * (m_p_pred + m_n_pred)
 

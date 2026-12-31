@@ -761,7 +761,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     inv_alpha: Object.freeze({
       name: "inv_alpha",
       description:
-        "Inverse fine-structure constant 1/α (CODATA).  Canonical witness pending.",
+        "Inverse fine-structure constant 1/α (CODATA 2022, measured).  For the measured value use the CODATA 2022 library dataset entry inverse-fine-structure-constant, as other CODATA values do.",
       symbol: "\\alpha^{-1}",
       // REPOINTED 2026-09-26. This read
       // `computations/alpha/alpha-high-precision.witness.json`, which DOES NOT
@@ -776,6 +776,14 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       // "provide a placeholder `witnessFile` pointing at the closest EXISTING
       // witness". The previous pointer failed the word "existing"; identifying
       // the canonical one is bean `qou-v6so` option 2 and is still open.
+      //
+      // 2026-12-27 (qou-v6so): no block uses `:val[inv_alpha]`. This is a
+      // MEASURED value, and blocks take measured CODATA values from the library
+      // dataset (`library/codata-2022/values.json`, key
+      // `inverse-fine-structure-constant`, 137.035999177 ± 0.000000021), e.g.
+      // `mass-comparison-table-table1-data.md`. That is the source to cite; the
+      // witness field below holds the same digits. `needsReview` stays true so
+      // the codemod keeps skipping this entry.
       witnessFile:
         "computations/alpha-em-4pi-fixed-point-solve.witness.json",
       witnessPath: "data.CODATA_alpha_inv",

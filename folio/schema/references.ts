@@ -2566,6 +2566,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "blanchet1998-hecke-modular" },
   { id: "cairns1951-schoenflies" },
   { id: "brown1960-schoenflies" },
+  { id: "brown1962-collar" },
   { id: "duval-kook-lee-martin-simplicial-resistance" },
   { id: "conway-torquato2006-tetrahedra" },
   { id: "gromada2020-thesis" },

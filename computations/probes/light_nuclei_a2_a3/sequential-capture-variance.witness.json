@@ -1624,10 +1624,10 @@
   }
  ],
  "scriptFile": "sequential_capture_variance_probe.py",
- "scriptHash": "ffca56cec22c",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "acd4054ca834579b71efc749a4d8c8ad5436dac1",
- "computedAt": "2026-12-19T13:37:47.580131+00:00",
+ "scriptHash": "8b2186064abf",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+ "computedAt": "2026-12-27T15:27:38.018579+00:00",
  "durationMs": 0,
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
