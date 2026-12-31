@@ -228,6 +228,23 @@
         },
         "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
         "evidence": "The field is now named; the duality items are OrderedRing.strong_duality_of_inv, which asks for inverses of positive elements. Statement unchanged otherwise."
+      },
+      {
+        "field_hash": {
+          "md": "2861381f37b4",
+          "ts": "1b63b8428119",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:holography-worker-confinement-part2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T23:19:12.000Z",
+        "reviewed_sha": "84129dd29e76d2b77abac0b89186df5012088d01",
+        "notes": "Only the sentence relating the parts to conj:confinement-nf-structure-forcing changed (owner card 2026-12-31, 'A Drop part 2'): part 2 (T1) is the conjecture's claim and part 1 its strong duality. The proposition statement, its three parts and the Lean (hash unchanged) are unchanged, so narrative and Lean still agree."
       }
     ],
     "voice-scholarly-default": [
