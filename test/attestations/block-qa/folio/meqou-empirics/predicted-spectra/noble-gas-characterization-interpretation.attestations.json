@@ -501,6 +501,21 @@
         "severity": "major",
         "evidence": "Persists, same finding as main: the set-off blockquote slogan (now 'Full shell = no free linking site.', reworded by this PR but the same pull-quote device) and the unchanged closer 'This topological characterization replaces heuristic chemistry with a rigid sub-Hopf link invariant.' The companion 'It formally binds empirical ionization energy peaks to crossing-energy maxima' is contradicted by the parent's caveat.",
         "notes": "Full read after PR #8847: first remark rewritten for e^- = σ₀σ₁σ₀ ∈ B₃ (positive half twist, writhe 3, closure the Hopf link; correct), blockquote now 'Full shell = no free linking site.', second remark unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "733af0916499",
+          "ts": "81c833b1b638"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): the aphoristic closer 'replaces heuristic chemistry with a rigid sub-Hopf link invariant' was replaced by a plain scope statement ending on the uncomputed crossing-energy step."
       }
     ],
     "trap-meta-commentary": [
@@ -636,6 +651,21 @@
         "severity": "minor",
         "evidence": "Persists, identical to main: 'replaces heuristic chemistry with a rigid sub-Hopf link invariant' and 'formally binds empirical ionization energy peaks…' are maximum-strength and underived.",
         "notes": "Full read after PR #8847: first remark rewritten for e^- = σ₀σ₁σ₀ ∈ B₃ (positive half twist, writhe 3, closure the Hopf link; correct), blockquote now 'Full shell = no free linking site.', second remark unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "733af0916499",
+          "ts": "81c833b1b638"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): both 'replaces heuristic chemistry with a rigid sub-Hopf link invariant' and 'formally binds empirical ionization energy peaks...' were replaced by 'Linking it to ionization-energy peaks would need a crossing-energy computation that is not yet done.'"
       }
     ],
     "trap-nonspeakable": [

@@ -670,6 +670,20 @@
         "severity": "minor",
         "evidence": "The second paragraph is written in pipeline register rather than prose: \"This output yields the Feynman eigenbasis decomposition with explicit categorical-trace evaluations. The subsequent sub-section consumes this trace collapse as its substrate-level input for the Kashaev volume bridge.\" \"This output\", \"yields\", \"consumes ... as its substrate-level input\" describe data moving between stages of a build, not an argument moving between sections, and the first sentence's subject (\"This output\") has no referent in the text.",
         "notes": "Structural (two sentences, but the referent needs supplying). Proposed: \"The Feynman eigenbasis decomposition established here carries explicit categorical-trace evaluations; the next sub-section takes the trace collapse as its substrate-level input for the Kashaev volume bridge.\""
+      },
+      {
+        "field_hash": {
+          "md": "46877886bee7",
+          "ts": "336b10541827"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; the pipeline-register 'This output yields... consumes this trace collapse as its substrate-level input' was replaced by clear mathematical prose introducing thm:feynman-history-vs-spectral-collapse."
       }
     ]
   }

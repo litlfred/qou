@@ -1058,6 +1058,22 @@
         "severity": "minor",
         "evidence": "'This correction anchors the post-tau pentagon as the definitive identity for the analytic Volume-conjecture framework.' - 'definitive' is a maximum-strength claim for a relation the block's own .ts authorNotes describe as numerically evidenced to 1-5% with the formal proof open. 'the formal testable prediction' in the next sentence repeats the pattern with a second definite article.",
         "notes": "Proposed (structural, meaning at stake): 'This correction is the post-tau form of the pentagon used in the analytic Volume-conjecture setting. The O((q-1)^2) residual is the testable prediction for archimedean convergence.' Separately: define alpha and beta, and consider demoting the kind, since the manifest calls the q-deformation open."
+      },
+      {
+        "field_hash": {
+          "md": "d83944daa3b0",
+          "ts": "4096f893e48b",
+          "lean": "d03163bcb754",
+          "lean_statement": "ba90aecdff38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: restated and proved (qRogers_pentagon_explicit) with explicit closed-form remainder bounds and alpha, beta definitions; 'definitive identity' and 'the formal testable prediction' removed."
       }
     ],
     "trap-nonspeakable": [
