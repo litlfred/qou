@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:46:15Z",
- "generatedBy": "preview-index.yml run 53010421225",
+ "generatedAt": "2026-12-31T18:01:33Z",
+ "generatedBy": "preview-index.yml run 53012849645",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,47 @@
   }
  },
  "prs": [
+  {
+   "number": 22250,
+   "title": "Mixed-cable proof: name the block units without matrix language (audit regression)",
+   "stage": "draft",
+   "labels": [],
+   "head": "47aa57084d6f29ed2b444a5fac3d101245a7d062",
+   "branch": "claude/mixed-cable-proof-chart-wording-2026-12-31",
+   "updatedAt": "2026-12-31T17:51:32Z",
+   "createdAt": "2026-12-31T17:51:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22231,
+   "title": "Close qou-9nf0 & qou-bf0z: bundle 4 propositions, formalise Habiro weighted ratio, align Markov trace ratio",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a2e9e85d3c29f46fed8d53ad05580f37950b3f4a",
+   "branch": "antigravity/w5-stab-9nf0-bf0z",
+   "updatedAt": "2026-12-31T17:50:51Z",
+   "createdAt": "2026-12-31T16:09:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22249,
+   "title": "Habiro's theorem, stage 1: commutator trees and group-level C_k-equivalence (Lean, qou-q64u)",
+   "stage": "draft",
+   "labels": [],
+   "head": "93c0ee397169cb403e9461ef8209fdd604e56303",
+   "branch": "claude/habiro-clasper-stage1-commutator-trees-2026-12-31",
+   "updatedAt": "2026-12-31T17:49:29Z",
+   "createdAt": "2026-12-31T17:49:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22248,
    "title": "Narrow two over-broad statements: exceptional-object kernel, mass-identity-C \u03a3-independence",
@@ -234,20 +275,6 @@
    "branch": "claude/km42-t2t3-li2q-convergence-probe-2026-12-31",
    "updatedAt": "2026-12-31T16:21:52Z",
    "createdAt": "2026-12-31T16:05:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22231,
-   "title": "Close qou-9nf0 & qou-bf0z: bundle 4 propositions, formalise Habiro weighted ratio, align Markov trace ratio",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c91ae095ca5fbecbc9fa71c17e74366a97cbc3df",
-   "branch": "antigravity/w5-stab-9nf0-bf0z",
-   "updatedAt": "2026-12-31T16:09:39Z",
-   "createdAt": "2026-12-31T16:09:38Z",
    "author": "litlfred",
    "thread": {}
   },
