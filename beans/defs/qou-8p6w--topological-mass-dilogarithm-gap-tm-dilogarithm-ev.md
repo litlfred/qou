@@ -134,3 +134,8 @@ Order: Q10 compute fix, then 2, then 1.
 - conj:topological-mass-dilogarithm and its sketch retired to fsh-guts (reason: G2). prop:dilogarithm-heisenberg-simplex-integral, its proof and the q-version remark added, with tiers labelled. Six pages repaired. KG PASS.
 - Gap: Hain 1994 locator.
 - The owner reads the exact text before merge. Once it merges, this bean's original conjecture is resolved by replacement. Status stays in-progress until it lands, and the Lean formalisation of the analytic part remains open.
+
+## 2027-01-01 ~00:40Z: #22264 merged; #22300 ready (head 2c077cd536)
+- Owner approved #22300 ("A Approve"). Main merged in; #22264's reworded conjecture copy retired as a second bin entry (fsh-guts 108920c80f). Owner-rulings row added. Hain locator: bean qou-h9l4.
+- Owner "A Rename, show me the text" for the K₀ lift and "rest masses": draft in progress.
+- When #22300 lands, the original conjecture is resolved by replacement. Remaining in this bean: Lean formalisation of the analytic part of the Heisenberg proposition (Riemann sums, Fubini, Yekutieli Stokes); qou-q4ol and qou-t6pk stay open.
