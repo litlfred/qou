@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:37:53Z",
- "generatedBy": "preview-index.yml run 53056191127",
+ "generatedAt": "2026-12-31T23:41:12Z",
+ "generatedBy": "preview-index.yml run 53056650808",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,18 @@
  },
  "prs": [
   {
+   "number": 22288,
+   "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
+   "stage": "draft",
+   "labels": [],
+   "head": "0a001462e6e03e3fe5ea30743dad580e1f25387a",
+   "branch": "claude/knot-volume-all-colours-2026-12-31",
+   "updatedAt": "2026-12-31T23:40:09Z",
+   "createdAt": "2026-12-31T22:53:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22317,
    "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
    "stage": "draft",
@@ -124,21 +136,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
-   "number": 22297,
-   "title": "Pathway A1 neutron-proton rows: Selected, with a way back (check of the four reasons, owner card 2026-12-31)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9eea2e2ce35eea47922c49c769a40b0103461f2e",
-   "branch": "claude/pathway-a1-obstruction-check-2026-12-31",
-   "updatedAt": "2026-12-31T23:36:32Z",
-   "createdAt": "2026-12-31T23:13:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
   },
   {
@@ -420,18 +417,6 @@
    "branch": "claude/axp1-tranche-a1-finite-duality-vol0-2026-12-31",
    "updatedAt": "2026-12-31T22:58:09Z",
    "createdAt": "2026-12-31T22:58:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22288,
-   "title": "knot volume: equal coloured Jones in every colour gives equal volume, conditional on the volume conjecture",
-   "stage": "draft",
-   "labels": [],
-   "head": "0a001462e6e03e3fe5ea30743dad580e1f25387a",
-   "branch": "claude/knot-volume-all-colours-2026-12-31",
-   "updatedAt": "2026-12-31T22:53:20Z",
-   "createdAt": "2026-12-31T22:53:20Z",
    "author": "litlfred",
    "thread": {}
   },
