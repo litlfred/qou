@@ -29,6 +29,7 @@
     "gauss-bonnet",
     "harmonic-forms"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation",
   "text": "bring-harmonic-area-ratio.md",
   "provenance": "authored"
 }
