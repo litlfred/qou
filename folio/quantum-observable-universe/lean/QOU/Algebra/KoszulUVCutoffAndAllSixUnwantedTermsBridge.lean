@@ -414,4 +414,53 @@ def smAllSixUnwantedTerms_vol3_rat_model : GenericQOUAllSixUnwantedTerms ℚ whe
   h_n_ge_3 := by norm_num
   a0_and_a2_physical_scale_obstruction_open := True
 
+/-- Bundled Stage-`T2` monograph package uniting the Koszul bicomplex Poincaré product,
+classical `m = 0, 1, 2` moment vanishing and `n = 1..5` leading finite residuals,
+linear-mass Koszul tower supertrace vanishing, Cauchy `q`-Koszul moment vanishing (`m < n`)
+and strict residual positivity (`1 < q`), unweighted geometric mass-tower closed form,
+odd-syzygy multiplicity balance (`N_even = N_odd = 2^{n-1}`), the unified all-6 unwanted terms
+master certificate, and the `(r_V, r_W) = (3, 2)` physical `Str_phys(1)` obstruction. -/
+theorem koszul_uv_cutoff_and_all_six_unwanted_terms_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    (rV rW nLin nQ mQ pGeo : ℕ) (t M0_sq Delta_sq q N_even N_odd two_pow_nm1 : R)
+    (S : GenericQOUAllSixUnwantedTerms R)
+    (hnLin : 3 ≤ nLin) (hmQ : mQ < nQ) (hq1 : 1 < q)
+    (hsum : N_even + N_odd = 2 * two_pow_nm1) (hdiff : N_even - N_odd = 0)
+    (hE0 : 0 ≤ S.E_probe) (hEM : S.E_probe < S.M_Pl) (hqS : 1 < S.q_sub) :
+    ((1 - t) ^ rV * (1 - t) ^ rW = (1 - t) ^ (rV + rW)) ∧
+    (koszulAltMoment nLin 0 = 0 ∧ koszulAltMoment nLin 1 = 0 ∧ koszulAltMoment nLin 2 = 0 ∧
+      koszulAltMoment 1 1 = -1 ∧ koszulAltMoment 2 2 = 2 ∧ koszulAltMoment 3 3 = -6 ∧
+      koszulAltMoment 4 4 = 24 ∧ koszulAltMoment 5 5 = -120) ∧
+    ((∑ k ∈ Finset.range (nLin + 1), ((-1 : ℤ) ^ k * (Nat.choose nLin k : ℤ) : ℤ) * (1 : R) = 0) ∧
+      (∑ k ∈ Finset.range (nLin + 1),
+        ((-1 : ℤ) ^ k * (Nat.choose nLin k : ℤ) : ℤ) * (M0_sq + (k : R) * Delta_sq) = 0) ∧
+      (∑ k ∈ Finset.range (nLin + 1),
+        ((-1 : ℤ) ^ k * (Nat.choose nLin k : ℤ) : ℤ) * (M0_sq + (k : R) * Delta_sq) ^ 2 = 0)) ∧
+    (qKoszulMomentCleared nQ mQ q = 0 ∧ 0 < qKoszulMomentCleared nQ nQ q ∧
+      (∑ k ∈ Finset.range (nQ + 1),
+        ((-1 : R) ^ k * (Nat.choose nQ k : R)) * (q ^ (2 * pGeo)) ^ k =
+          (1 - q ^ (2 * pGeo)) ^ nQ)) ∧
+    (N_even = two_pow_nm1 ∧ N_odd = two_pow_nm1) ∧
+    (S.e3_cubic = 0 ∧ S.E_probe ^ 2 < S.M_Pl ^ 2 ∧ 6 * S.xi_higgs = 1 ∧ 0 ≤ S.T_spec ^ 2 ∧
+      qKoszulMomentCleared (S.rV_nat + S.rW_nat) 0 S.q_sub = 0 ∧
+      qKoszulMomentCleared (S.rV_nat + S.rW_nat) 1 S.q_sub = 0 ∧
+      0 < qKoszulMomentCleared (S.rV_nat + S.rW_nat) (S.rV_nat + S.rW_nat) S.q_sub) ∧
+    ((koszulAltMoment (3 + 2) 0 = 0 ∧ koszulAltMoment (3 + 2) 1 = 0 ∧
+      koszulAltMoment (3 + 2) 2 = 0) ∧
+      (genericPhysicalStr1 3 2 1 1 3 0 = -62 ∧ genericPhysicalStr1 3 2 1 1 3 1 = -68 ∧
+       genericPhysicalStr1 3 2 1 7 3 0 = 34 ∧ genericPhysicalStr1 3 2 1 7 3 1 = 28)) := by
+  have hRes := koszul_leading_finite_residuals
+  exact ⟨koszul_bicomplex_poincare_product rV rW t,
+    ⟨koszul_moment_vanishing_m0 nLin (by omega),
+      koszul_moment_vanishing_m1 nLin (by omega),
+      koszul_moment_vanishing_m2 nLin hnLin,
+      hRes.1, hRes.2.1, hRes.2.2.1, hRes.2.2.2.1, hRes.2.2.2.2⟩,
+    koszul_linear_mass_tower_supertraces nLin hnLin M0_sq Delta_sq,
+    ⟨q_koszul_all_moments_vanish nQ mQ hmQ q,
+      q_koszul_leading_residual_pos nQ hq1,
+      unweighted_koszul_geometric_mass_tower nQ pGeo q⟩,
+    koszul_even_odd_multiplicity_balance hsum hdiff,
+    generic_qou_all_six_unwanted_terms_master S hE0 hEM hqS,
+    sm_vol3_koszul_specialization_and_str1_obstruction⟩
+
 end QOU.Algebra.KoszulUVCutoffAndAllSixUnwantedTermsBridge

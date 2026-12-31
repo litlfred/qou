@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/general-tower-clifford-bott-and-anomaly-parity",
+    "path": "folio/meqou-foundations/lifting-and-descent/general-tower-clifford-bott-and-anomaly-parity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0874bf5353d1",
+          "ts": "eec33c8f5265",
+          "lean": "67900f48d99a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k13-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6f272501b200b70fdf23a869abd246d0a457b55",
+        "evidence": "Cold line-by-line review against QOU.Foundations.GeneralTowerCliffordBottSpinor.general_tower_clifford_bott_and_anomaly_parity_package: all 7 grouped conjuncts (Weyl iff odd d, Bott mod-8 exhaustive real vs symplectic dichotomy, mod-8 periodicity of all 4 classes, exact d=1..9 Dirac and odd-d Weyl dimensions, Majorana-Weyl {1,9}, symplectic-only {4,5,6}, d=3 complex-chiral+massive-Majorana uniqueness and no-doubling identities, odd-d anomaly-polygon ladder, D mod 4 = 2 Pontryagin divisibility lock and d=3 uniqueness, and ring-generic opposite-weight odd vanishing vs even positivity) match verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

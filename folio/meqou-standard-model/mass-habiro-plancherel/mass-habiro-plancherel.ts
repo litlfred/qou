@@ -58,6 +58,8 @@ export default chapter({
         "shell-closure-normal-form",
         "shell-closure-normal-form-proof",
         "gs-quotient-ideals-i8-i9",
+        "koszul-uv-cutoff-and-all-six-unwanted-terms",
+        "koszul-uv-cutoff-and-all-six-unwanted-terms-proof",
       ],
     }),
     section({

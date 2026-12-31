@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/koszul-uv-cutoff-and-all-six-unwanted-terms",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/koszul-uv-cutoff-and-all-six-unwanted-terms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "51d5e8cfd9e9",
+          "ts": "d587191a08a7",
+          "lean": "3ca6c546eef7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k13-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6f272501b200b70fdf23a869abd246d0a457b55",
+        "evidence": "Cold line-by-line review against QOU.Algebra.KoszulUVCutoffAndAllSixUnwantedTermsBridge.koszul_uv_cutoff_and_all_six_unwanted_terms_package: all 7 grouped conjuncts (Koszul bicomplex product, classical m=0,1,2 moment vanishing and n=1..5 leading finite residuals, linear mass-squared tower supertrace vanishing, Cauchy q-Koszul vanishing for m<n and strict residual positivity for 1<q plus unweighted geometric sum, odd-syzygy multiplicity balance, unified all-six unwanted-terms master certificate, and (3,2) specialization with non-zero physical Str_phys(1) in {-62,-68,+34,+28}) match verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

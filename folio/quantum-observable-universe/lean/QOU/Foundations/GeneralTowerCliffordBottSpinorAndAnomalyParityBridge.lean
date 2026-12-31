@@ -401,6 +401,61 @@ theorem general_tower_clifford_bott_anomaly_capstone (d : ℕ) :
     by unfold weylComplexDim; decide,
     by unfold anomalyPolygonVertices; decide⟩
 
+/-- Bundled Stage-`T2` monograph package uniting Bott mod-8 spinor reality/chirality exhaustion,
+the `d = 1..9` Dirac and Weyl dimension census, Majorana--Weyl (`d ∈ {1, 9}`) and symplectic-only
+(`d ∈ {4, 5, 6}`) windows, `d = 3` (`D = 4`) no-doubling and uniqueness theorems, odd-`d`
+anomaly-polygon ladder and Alvarez-Gaumé--Witten `D ≡ 2 (mod 4)` parity dichotomy, and
+ring-generic opposite-weight trace vanishing vs positivity over any strictly ordered `[CommRing R]`. -/
+theorem general_tower_clifford_bott_and_anomaly_parity_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    (d d19 d18 dOdd mPoly : ℕ) (w : R)
+    (hd19_lo : 1 ≤ d19) (hd19_hi : d19 ≤ 9)
+    (hd18_lo : 1 ≤ d18) (hd18_hi : d18 ≤ 8)
+    (hodd : Odd dOdd) (hw : w ≠ 0) :
+    (hasWeylSpinor d ↔ Odd d) ∧
+    ((hasRealMajoranaStructure d ∨ isSymplecticMajoranaOnly d) ∧
+      ¬ (hasRealMajoranaStructure d ∧ isSymplecticMajoranaOnly d)) ∧
+    ((hasRealMajoranaStructure (d + 8) ↔ hasRealMajoranaStructure d) ∧
+      (hasMassiveMajorana (d + 8) ↔ hasMassiveMajorana d) ∧
+      (hasMajoranaWeyl (d + 8) ↔ hasMajoranaWeyl d) ∧
+      (hasComplexChiralWeyl (d + 8) ↔ hasComplexChiralWeyl d)) ∧
+    ((diracComplexDim 1 = 2 ∧ diracComplexDim 2 = 2 ∧ diracComplexDim 3 = 4 ∧
+      diracComplexDim 4 = 4 ∧ diracComplexDim 5 = 8 ∧ diracComplexDim 6 = 8 ∧
+      diracComplexDim 7 = 16 ∧ diracComplexDim 8 = 16 ∧ diracComplexDim 9 = 32) ∧
+     (weylComplexDim 1 = 1 ∧ weylComplexDim 3 = 2 ∧ weylComplexDim 5 = 4 ∧
+      weylComplexDim 7 = 8 ∧ weylComplexDim 9 = 16)) ∧
+    ((hasMajoranaWeyl d19 ↔ (d19 = 1 ∨ d19 = 9)) ∧
+      (isSymplecticMajoranaOnly d19 ↔ (d19 = 4 ∨ d19 = 5 ∨ d19 = 6)) ∧
+      ((hasComplexChiralWeyl d18 ∧ hasMassiveMajorana d18) ↔ d18 = 3) ∧
+      (2 * weylComplexDim 3 = 4 ∧ diracComplexDim 3 = 4 ∧
+        minimalIrrepRealDim 3 = 4 ∧ cliffordDim 3 = 16)) ∧
+    ((anomalyPolygonVertices 1 = 2 ∧ anomalyPolygonVertices 3 = 3 ∧
+      anomalyPolygonVertices 5 = 4 ∧ anomalyPolygonVertices 7 = 5 ∧
+      anomalyPolygonVertices 9 = 6) ∧
+      (hasPureGravitationalAnomaly d ↔ (d + 1) % 4 = 2) ∧
+      (hasPureGravitationalAnomaly d19 ↔ (d19 = 1 ∨ d19 = 5 ∨ d19 = 9)) ∧
+      ((hasPureGravitationalAnomaly dOdd ↔ Even (anomalyPolygonVertices dOdd)) ∧
+        (¬ hasPureGravitationalAnomaly dOdd ↔ Odd (anomalyPolygonVertices dOdd))) ∧
+      (((hasWeylSpinor d19 ∧ ¬ hasPureGravitationalAnomaly d19) ↔ (d19 = 3 ∨ d19 = 7)) ∧
+        ((hasWeylSpinor d19 ∧ ¬ hasPureGravitationalAnomaly d19 ∧ hasMassiveMajorana d19) ↔ d19 = 3) ∧
+        ((hasWeylSpinor d19 ∧ ¬ hasPureGravitationalAnomaly d19) → 2 ≤ weylComplexDim d19))) ∧
+    (w ^ (2 * mPoly + 1) + (-w) ^ (2 * mPoly + 1) = 0 ∧
+      (0 : R) < w ^ (2 * mPoly + 2) + (-w) ^ (2 * mPoly + 2)) := by
+  exact ⟨weyl_spinor_exists_iff_odd_spatial_dim d,
+    bott_mod8_majorana_vs_symplectic_partition d,
+    bott_periodicity_mod8_invariance d,
+    tower_d1_to_d9_dirac_and_weyl_dimensions,
+    ⟨majorana_weyl_in_d1_to_d9_iff_d1_or_d9 d19 hd19_lo hd19_hi,
+      symplectic_only_in_d1_to_d9_iff_d4_d5_d6 d19 hd19_lo hd19_hi,
+      d3_unique_complex_chiral_massive_majorana_in_d1_to_d8 d18 hd18_lo hd18_hi,
+      d3_weyl_majorana_no_doubling_identity⟩,
+    ⟨anomaly_polygon_ladder_odd_d,
+      pure_gravitational_anomaly_iff_D_mod4_eq_2 d,
+      pure_gravitational_anomaly_in_d1_to_d9_iff_d1_d5_d9 d19 hd19_lo hd19_hi,
+      chiral_anomaly_polygon_parity_dichotomy dOdd hodd,
+      general_tower_d3_uniqueness_in_d1_to_d9 d19 hd19_lo hd19_hi⟩,
+    polygon_parity_opposite_weight_dichotomy w mPoly hw⟩
+
 end Tier2ContinuumQuarantineAndCapstone
 
 end QOU.Foundations.GeneralTowerCliffordBottSpinor
