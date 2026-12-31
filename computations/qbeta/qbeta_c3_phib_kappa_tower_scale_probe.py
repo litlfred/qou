@@ -131,7 +131,14 @@ def main() -> int:
     wb.add_assertion("kappa_tower_tightens_scale_stays_anchor_blind",
                      computed=1.0 if (tightened and anchor_blind) else 0.0, expected=1.0, tolerance=0.5,
                      source="summing kappa1..kappa4 shifts Im V_b 0.0578->0.0548 (odd rungs only) and stays anchor-blind at both anchors")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "proton": mp.nstr(q_at(50), 50),
+            "muon": mp.nstr(q_muon_at(50), 50),
+        },
+        "q0AnchorReason": "deliberate cross-anchor comparison evaluating Im V_b kappa_1..kappa_4 tower at both proton and muon pins",
+    })
     print("\n  RESULT: κ₁..κ₄ tightens Im 𝔙_b to 0.0548; odd rungs→Im (bar-odd), even→Re; anchor-blind")
     print("          (exact S sign-flip stays the 1/u³ representation, merged #3636).")
     return 0

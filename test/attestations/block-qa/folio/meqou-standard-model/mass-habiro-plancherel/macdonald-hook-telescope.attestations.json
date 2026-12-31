@@ -903,6 +903,22 @@
         "severity": "minor",
         "evidence": "The closing pair states an unmeasured complexity claim at maximum strength: 'This algebraic collapse removes the nested polynomial denominators ENTIRELY. It reduces evaluation cost FROM EXPONENTIAL SERIES SUMMATION to a single $O(n)$ product.' No complexity is established for the pre-telescope route anywhere in the block, and the wired witness (y-lambda-macdonald-telescope) is a value check, not a timing.",
         "notes": "proposed: 'The telescoped form evaluates as a single product over the cells of $\\lambda$.' Report a measured cost only if the witness carries one."
+      },
+      {
+        "field_hash": {
+          "md": "44c9809afe39",
+          "ts": "4fc443390bbd",
+          "lean": "958911aeffd2",
+          "lean_statement": "45fb5ba7cb6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: restated and proved over any commutative ring (sum_dim_hookContent); 'removes ... ENTIRELY' and 'FROM EXPONENTIAL SERIES SUMMATION' replaced by accurate 'from a sum over all partitions of n to a single O(n) product over the boxes of lambda.'"
       }
     ],
     "trap-nonspeakable": [

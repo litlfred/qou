@@ -16,6 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-symmetric-block-domain-weight",
     "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term",
+    "papers/meqou-standard-model/blocks/thm-row2-coulson-bent-and-bcs-alpha-preformation",
+    "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
     "papers/meqou-foundations/blocks/def-bar-involution",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-trefoil-cinquefoil-channel",
     "papers/meqou-geometry-and-mass/blocks/lem-quintic-gauss-sum-sqrt5"

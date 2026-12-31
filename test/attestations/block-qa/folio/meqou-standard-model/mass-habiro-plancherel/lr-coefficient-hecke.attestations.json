@@ -742,6 +742,23 @@
         "severity": "major",
         "evidence": "The closing paragraph carries the corpus's named sweep-damage substitution, twice in two sentences: 'THE CANONICAL FORMALISM computes $c^\\lambda_{\\mu\\nu}$ by direct LR-tableau enumeration with Yamanouchi pruning. THE CANONICAL $A=2,3,4$ atomic decompositions rely on precomputed tables.' A formalism does not enumerate tableaux — a script does — so the first sentence has lost the producer name it originally carried, and the second reads as 'canonical' substituted over a word like 'current'. The block's .ts declares no computation.script, so the reader has no way to recover what was named. Third sentence in the same paragraph is also agentless: 'The skew-SYT primitive $f^{\\lambda/\\mu}$ counts all standard Young tableaux of skew shape and WEIGHTS ALL CHAINS.'",
         "notes": "proposed: name the producer explicitly ('computations/… enumerates $c^\\lambda_{\\mu\\nu}$ by LR-tableau enumeration with Yamanouchi pruning') and restore the intended adjective in the second sentence. Flagged, not fixed: recovering the script name is not something I can do from this block, and guessing it would launder the defect."
+      },
+      {
+        "field_hash": {
+          "md": "2695e48a28a2",
+          "ts": "9d23034565d3",
+          "lean": "cfa93375064b",
+          "lean_statement": "b699781404a3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: lr-coefficient-hecke.md:21 still retains the token-substitution sweep artefacts 'The canonical formalism computes c^lambda_{mu nu} by direct LR-tableau enumeration...', 'The canonical A=2,3,4 atomic decompositions...', and 'weights all chains.'"
       }
     ]
   }

@@ -606,6 +606,21 @@
         "severity": "major",
         "evidence": "Block-final sentence: 'Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\\alpha_k$ constitutes a mathematically novel physical framework unique to the Quantum Observable Universe.' A concessive-then-elevate closer that adds no mathematics and sits after the block's real last point ('Step (i) is the open work; step (ii) is mechanical').",
         "notes": "NOT fixed - deleting it removes an authorial novelty claim, which is a meaning change and outside the mechanical-fix budget. proposed: delete the sentence from the .md and, if the claim is to be kept, move it to the .ts as authorNotes [{kind:'note', body:'...'}] per AGENTS.md section 4d (author-tracking / significance claims belong in authorNotes, not in scholarly prose). The block already ends correctly at 'Step (i) is the open work; step (ii) is mechanical once (i) is fixed.'"
+      },
+      {
+        "field_hash": {
+          "md": "5006e4bd6fdc",
+          "ts": "5f7f0d6de605"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of alpha-k-derivation-procedure-proof.md: rewritten into a 4-item ring-first proof ending at QED; concessive-then-elevate novelty closer removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -677,6 +692,21 @@
         "severity": "minor",
         "evidence": "Same closing sentence: 'constitutes a mathematically novel physical framework unique to the Quantum Observable Universe' - two unqualified maximum-strength markers ('novel', 'unique to') asserted about the authors' own work, in a proof block.",
         "notes": "NOT fixed - same sentence as the trap-closing-aphorism finding; see the proposed authorNotes migration there. Also noted: 'was historically the first method used in this paper' (line 16) is author-tracking status in prose, an AGENTS.md section 4d authorNotes candidate."
+      },
+      {
+        "field_hash": {
+          "md": "5006e4bd6fdc",
+          "ts": "5f7f0d6de605"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of alpha-k-derivation-procedure-proof.md: self-assessed novelty/uniqueness superlatives ('mathematically novel physical framework unique to...') removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

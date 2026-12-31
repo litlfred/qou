@@ -121,6 +121,20 @@
         "severity": "major",
         "evidence": "The block narrates its own claim status instead of stating it: \"This proposition asserts no new physics. It clarifies the underlying mechanism: ...\" - and misnames its own kind (this is a rem: block, not a proposition).",
         "notes": "FIX APPLIED: \"This proposition asserts no new physics. It clarifies the underlying mechanism: the mass formula\" -> \"The identification introduces no new physics. The mechanism is that the mass formula\"."
+      },
+      {
+        "field_hash": {
+          "md": "a5bacdcc48ab",
+          "ts": "7f68b156e91a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'This proposition asserts no new physics. It clarifies the underlying mechanism:' fixed to 'The identification introduces no new physics. The mechanism is that...'."
       }
     ],
     "trap-thesis-restatement": [
@@ -191,6 +205,21 @@
         "severity": "minor",
         "evidence": "Block-final noun chain: \"The identification governs the Pieri-shift dynamics of the Hecke photon and the spectral distribution of the archimedean remainder.\" Four stacked technical genitives, no verb between them.",
         "notes": "proposed (not applied - the terms are load-bearing): split into two clauses naming what governs what."
+      },
+      {
+        "field_hash": {
+          "md": "a5bacdcc48ab",
+          "ts": "7f68b156e91a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: wedderburn-as-noncomm-fourier-context.md:3 still closes with the four-genitive noun chain ('governs the Pieri-shift dynamics of the Hecke photon and the spectral distribution of the archimedean remainder')."
       }
     ]
   }

@@ -639,6 +639,23 @@
         "severity": "minor",
         "evidence": "\"It **explicitly** measures the failure of commutativity and normal-form flatness\" — \"explicitly\" carries no content here (the map is defined by an explicit formula two lines above, and the verb is already \"measures\"); it is a bare intensifier of the de-hedging class.",
         "notes": "FIXED inline: \"It explicitly measures the failure of commutativity\" -> \"It measures the failure of commutativity\". One word, pure prose, no meaning change. $$ delimiters re-verified balanced."
+      },
+      {
+        "field_hash": {
+          "md": "e780d0dcc1ef",
+          "ts": "4832aa526ca1",
+          "lean": "482a0da50a14",
+          "lean_statement": "d47b77477f6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): restated (2026-12-26, qou-31mb) on the Birman-Murakami-Wenzl algebra BMW_n(R) over [CommRing R] with 'explicitly measures' removed."
       }
     ],
     "trap-nonspeakable": [

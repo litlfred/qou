@@ -873,41 +873,12 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Adv. Math.: Enciso, Lucà & Peralta-Salas 2017 ───────────────
   // Smooth NS solutions reconnecting vortex lines/tubes of any topology.
-  ref({
-    id: "enciso2017",
-    type: "article-journal",
-    title: "Vortex reconnection in the three dimensional Navier–Stokes equations",
-    author: [
-      { family: "Enciso", given: "Alberto" },
-      { family: "Lucà", given: "Renato" },
-      { family: "Peralta-Salas", given: "Daniel" },
-    ],
-    "container-title": "Advances in Mathematics",
-    volume: "309",
-    page: "452-486",
-    DOI: "10.1016/j.aim.2017.01.025",
-    issued: { "date-parts": [[2017]] },
-    URL: "https://arxiv.org/abs/1606.06176",
-  }),
+  { id: "enciso2017" },
 
   // ── Ann. Math.: Ebin & Marsden 1970 ─────────────────────────────
   // Incompressible flow on a compact Riemannian manifold; the
   // deformation-tensor form of the viscous term.
-  ref({
-    id: "ebin-marsden1970",
-    type: "article-journal",
-    title: "Groups of diffeomorphisms and the motion of an incompressible fluid",
-    author: [
-      { family: "Ebin", given: "David G." },
-      { family: "Marsden", given: "Jerrold E." },
-    ],
-    "container-title": "Annals of Mathematics",
-    volume: "92",
-    issue: "1",
-    page: "102-163",
-    issued: { "date-parts": [[1970]] },
-    DOI: "10.2307/1970699",
-  }),
+  { id: "ebin-marsden1970" },
 
   // ── PRL: Christenson et al. 1964 (CP violation in kaons) ────────
   { id: "christenson1964" },
@@ -1639,38 +1610,9 @@ const ORDER: Array<FileSlot | Reference> = [
   //          owner 2026-10-13). Bibliographic data confirmed via secondary
   //          sources (docs/audits/2026-10-12-ns-v1-geometric-depletion.md §1);
   //          primary texts not held in library/; DOI confirmed 2026-12-29 (OpenAlex).
-  ref({
-    id: "constantin1993",
-    type: "article-journal",
-    title:
-      "Direction of vorticity and the problem of global regularity for the Navier-Stokes equations",
-    author: [
-      { family: "Constantin", given: "Peter" },
-      { family: "Fefferman", given: "Charles" },
-    ],
-    "container-title": "Indiana University Mathematics Journal",
-    issued: { "date-parts": [[1993]] },
-    volume: "42",
-    issue: "3",
-    page: "775-789",
-    DOI: "10.1512/iumj.1993.42.42034",
-  }),
+  { id: "constantin1993" },
 
-  ref({
-    id: "beiraodaveiga2002",
-    type: "article-journal",
-    title:
-      "On the regularizing effect of the vorticity direction in incompressible viscous flows",
-    author: [
-      { family: "Beirão da Veiga", given: "Hugo" },
-      { family: "Berselli", given: "Luigi C." },
-    ],
-    "container-title": "Differential and Integral Equations",
-    issued: { "date-parts": [[2002]] },
-    volume: "15",
-    issue: "3",
-    page: "345-356",
-  }),
+  { id: "beiraodaveiga2002" },
 
   // ── Townsend: viscous vortex-core strain dynamics ───────────────
   // Used by fluid-dynamics/townsend-biot-savart-strain.md and

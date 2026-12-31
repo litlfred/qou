@@ -77,7 +77,7 @@ def main() -> None:
     print(f"Predicted: -(12/25) · ζ(3)             = {PREDICTED_ORBIT_SUM}")
     print(f"Residual                                = {ORBIT_SUM_RESIDUAL}")
     print(f"Residual < 1e-40                       = "
-          f"{float(ORBIT_SUM_RESIDUAL) < 1e-40}")
+          f"{bool(ORBIT_SUM_RESIDUAL < mpf('1e-40'))}")
     print()
     print(f"Antisymmetric (genuinely-new depth-3 generator):")
     print(f"  Cl_3(2π/5) - Cl_3(4π/5) = {CL_3_DIFFERENCE}")
@@ -182,7 +182,10 @@ def main() -> None:
                "multiplication formula sum_k Li_3(zeta_5^k) = -(24/25) zeta(3) "
                "restricted to real parts; bar is this file's own 1e-40",
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Cl_3(2*pi/5) + Cl_3(4*pi/5) = -(12/25)*zeta(3) depth-3 Clausen orbit sum; never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 
