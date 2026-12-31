@@ -596,6 +596,21 @@
         "severity": "major",
         "evidence": "block-final 'The contact geometry on $\\mathcal{S}$ generates universal computation natively.'",
         "notes": "FLAGGED, not fixed - it repeats the preceding paragraph's claim as an epigram, and 'natively' is unqualified. proposed: delete."
+      },
+      {
+        "field_hash": {
+          "md": "1a23f68bc061",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of reeb-contact-universal-computer.md: block-final aphorism ('The contact geometry on mathcal{S} generates universal computation natively.') removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -633,6 +648,22 @@
         "severity": "major",
         "evidence": "the whole final paragraph restates the block: 'The same Reeb flow that replaces the prime-counting logarithm by a periodic-orbit spectrum acts metrically as a universal computer.'",
         "notes": "FLAGGED. 'acts metrically' has no definition here and reads as a substituted adverb. proposed: keep only the one new claim (the roots-of-unity specialisation) and cut the rest."
+      },
+      {
+        "field_hash": {
+          "md": "1a23f68bc061",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/reeb-contact-universal-computer.md:7 opens the closing paragraph with 'The same Reeb flow that replaces the prime-counting logarithm by a periodic-orbit spectrum acts metrically as a universal computer.', restating paragraphs 1 and 2.",
+        "notes": "Cold re-review (qou-vstf Batch 10): thesis-restatement sentence in paragraph 4 remains in live .md."
       }
     ],
     "trap-performed-warmth": [
@@ -688,6 +719,22 @@
         "severity": "minor",
         "evidence": "'every fibre $\\mathcal{S}_p$ inherits the structural capacity to embed a Turing-complete Reeb flow' - noun-chain hedge that stalls aloud.",
         "notes": "FLAGGED. Ties to anomaly 1: the sentence it depends on quantifies incorrectly over Reeb fields. Two copulas in the same block were FIXED: 'Universal computation acts as a property ...' -> 'is a property ...'; 'The discrete roots-of-unity specialisations form the quantum-mechanical shadow' -> 'are the quantum-mechanical shadow'."
+      },
+      {
+        "field_hash": {
+          "md": "1a23f68bc061",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/reeb-contact-universal-computer.md:5 still reads 'every fibre mathcal{S}_p inherits the structural capacity to embed a Turing-complete Reeb flow'.",
+        "notes": "Cold re-review (qou-vstf Batch 10): abstract padding ('inherits the structural capacity to embed') remains in live .md."
       }
     ]
   }

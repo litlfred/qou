@@ -670,6 +670,21 @@
         "severity": "minor",
         "evidence": "'The Hopf-algebra and representation-category viewpoints act equivalently across fibres.'",
         "notes": "FIXED: 'viewpoints act equivalently across fibres' -> 'viewpoints are equivalent across fibres'. Separately flagged (not a trap): the block writes $\\mathrm{Rep}$ where AGENTS.md section 7 requires bold $\\mathbf{Rep}$ for categories."
+      },
+      {
+        "field_hash": {
+          "md": "f5b1ba73bbb8",
+          "ts": "9cbb52c60c1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of quantum-gauge-group-category.md: 'viewpoints act equivalently across fibres' repaired to 'viewpoints are equivalent across fibres'; three short, clear sentences.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ]
   }
