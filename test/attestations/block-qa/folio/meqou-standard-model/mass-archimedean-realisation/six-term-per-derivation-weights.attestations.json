@@ -723,6 +723,21 @@
         "severity": "minor",
         "evidence": "'The atomic binding energy derives directly from the SIX terms. It requires ZERO empirical parameter fits' — both absolutes are undercut by the block's own proof sibling.",
         "notes": "PROPOSED: say how many terms actually contribute and for which atoms. THE PROOF SIBLING RECORDS: T_4's bound-free differential 'vanishes ... identically', and T_6 'currently returns 0 for A >= 5 atoms' — so for 8 of the 12 tabulated atoms only THREE of the six terms contribute. The proof's Open-questions section states this plainly; this block does not. On 'zero empirical parameter fits': the proof lists three hardcoded constants, E_0,beta = 0.78233341 MeV (CODATA beta-decay Q, i.e. the CAL-2 proxy), alpha = m_e x 8G = 3.74446989 MeV, and m_e (CAL-1). Taking calibration inputs is not fitting, so the claim is defensible in kind — but the p and n rows of the sibling tables are 0.000 BY CONSTRUCTION (they are the free-particle baseline), and the headline 0.184% mean includes them; over the 10 genuinely predicted rows it is 0.2209%. Also, alpha's hardcoded value is high by 2.73 ppm against its own definition (recomputed m_e x 8G = 3.744459660 at 25 dps with CODATA m_e = 0.51099895069 and 8G = 7.327724753417752), and Term T_3 in the sibling table carries an undefined z^2 whose convention is unstated (D, z = q^3/(q^2+1) = 0.6126880371, is canonical; C, z = sqrt q/(q+1) = 0.4993203342, is excised)."
+      },
+      {
+        "field_hash": {
+          "md": "fe38e6ea1e82",
+          "ts": "c4c83517b2e5",
+          "lean": "d11be51d388c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten with explicit comparison-boundary section; 'derives directly from the six terms. It requires zero empirical parameter fits' removed."
       }
     ],
     "trap-nonspeakable": [
