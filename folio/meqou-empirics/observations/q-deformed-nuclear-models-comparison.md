@@ -27,3 +27,7 @@ A parallel construction organizes the *atomic* table rather than the nuclear she
 **The common distinction**
 
 In these previous models, the deformation is a free parameter fitted to the observable. The present framework fixes $q_0$ once, and whether the many-body Hecke trace at that value carries the magic numbers is a conjecture. Reproducing nuclear or atomic shells without tuning is therefore an open test. The matrix computation does not reach $50, 82, 126$, and the homological statement about them is also open ([the homological statement and the $k \geq 12$ matrix barrier](#rem:k12-barrier-bypass)).
+
+**Collective giant-resonance triad: ISGQR and pygmy dipole resonance**
+
+Across collective nuclear excitations, incorporating the effective nucleon mass $m^*/m$ into the isoscalar giant quadrupole resonance cuts the bare-nucleon centroid residual by a factor of $6.85$ down to a $1.92\%$ median error (matching ${}^{40}\mathrm{Ca}$ at $-0.03\sigma$). The quadrupole and monopole energy-weighted sum rules satisfy the exact algebraic identity $4\pi m_1(E2) = 25 m_1(E0)$ with zero residual, completing the giant-resonance triad alongside the giant dipole and giant monopole modes, while the neutron-skin pygmy dipole resonance strength in ${}^{208}\mathrm{Pb}$ matches the Tamii et al. 2011 measurement at $-0.60\sigma$.

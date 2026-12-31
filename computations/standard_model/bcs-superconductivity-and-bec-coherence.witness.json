@@ -1,0 +1,347 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:55:44.271745+00:00",
+  "commitSha": "198b5c5173af2b217721bafa9bf5fac7cb42c433",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_ring_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge (SymPy exact polynomial verification)"
+    },
+    {
+      "name": "flint_160dps_vs_mpmath_150dps_cross_engine_agreement_below_1e_minus_135",
+      "computed": "3.89551334e-150",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Independent python-flint (160 dps) vs mpmath (150 dps) across 47 quantities (worst: exp_jump_pct_dev_Al_weak_coupling)"
+    },
+    {
+      "name": "bcs_specific_heat_jump_exact_and_strictly_inside_1_to_3_over_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.bcs_specific_heat_jump_sandwich"
+    },
+    {
+      "name": "bcs_universal_gap_ratio_bracketed_at_3p5277539777",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact BCS 2 Delta_0 / (k_B T_c) = 2 pi e^{-gamma_E}"
+    },
+    {
+      "name": "bcs_condensation_energy_si_and_cgs_identities_exact_to_1e_minus_145",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.bcs_gap_and_condensation_energy_cleared"
+    },
+    {
+      "name": "bcs_isotope_effect_heavier_mass_strictly_lowers_Tc",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.bcs_isotope_effect_strict_mass_suppression"
+    },
+    {
+      "name": "bec_critical_threshold_zeta_3_over_2_and_cusp_cV_exceeds_3_over_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.bec_cusp_heat_capacity_above_classical"
+    },
+    {
+      "name": "bec_condensate_fraction_squared_law_exact_and_strictly_decreasing_to_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.bec_condensate_fraction_squared_law_bounds"
+    },
+    {
+      "name": "bec_rb87_and_na23_phase_space_density_lock_and_wavelength_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.bec_critical_density_cubic_wavelength_lock"
+    },
+    {
+      "name": "cooper_pair_fluxoid_halving_exact_to_1e_minus_145",
+      "computed": "0e-160",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.cooper_pair_charge_doubling_fluxoid_halving"
+    },
+    {
+      "name": "london_penetration_depth_exact_and_strictly_decreasing_with_carrier_density",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BCSSuperconductivityAndBECCoherenceBridge.london_penetration_depth_density_monotonicity"
+    },
+    {
+      "name": "upstream_merged_bcs_and_bec_witnesses_cross_certified_within_1e_minus_80",
+      "computed": "3.3938352506255734587e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness verification against merged bcs-superconductivity-and-abrikosov-bridge and bec-fermi-gas-pauli-landau-and-lorenz-bridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 87,
+  "computation": "bcs-superconductivity-and-bec-coherence",
+  "scriptFile": "bcs_superconductivity_and_bec_coherence_probe.py",
+  "scriptHash": "b53b90d1dd64",
+  "scriptCommitSha": "198b5c5173af2b217721bafa9bf5fac7cb42c433",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bcs_superconductivity_and_bec_coherence_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bcs_superconductivity_and_bec_coherence_probe.py --write"
+  },
+  "description": "Mission 20 zero-fit Macroscopic Quantum Coherence: BCS universal ratios (2 pi e^{-gamma_E}, 12/(7 zeta(3)), condensation energy & isotope scaling), Ideal 3D BEC threshold (zeta(3/2), T^{3/2} condensate fraction, cusp heat capacity), and U(1) fluxoid / London bridge (160/150/105-dps)",
+  "data": {
+    "q0Anchor": "proton",
+    "q0AnchorReason": "Reads proton-pinned q_0 and Form C alpha_em_inv from merged upstream witness #21857 to derive QOU vacuum permeability mu_0 = 2 alpha R_K / c for the London penetration depth bridge.",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.BCSSuperconductivityAndBECCoherenceBridge",
+    "upstream_witnesses": {
+      "21857": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "bcs_abrikosov": "computations/standard_model/bcs-superconductivity-and-abrikosov-bridge.witness.json",
+      "bec_fermi_gas": "computations/standard_model/bec-fermi-gas-pauli-landau-and-lorenz-bridge.witness.json",
+      "q0_proton_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "max_cross_witness_rel_err": "3.3938352506255734587e-85"
+    },
+    "precision_contract": {
+      "flint_internal_dps": 160,
+      "mpmath_internal_dps": 150,
+      "witness_output_dps": 105,
+      "dual_engine_certified_quantities": 47,
+      "flint_vs_mpmath_max_rel_err": "3.89551334e-150",
+      "flint_vs_mpmath_worst_quantity": "exp_jump_pct_dev_Al_weak_coupling"
+    },
+    "sympy_stage_t2_defects": {
+      "bcs_gap_and_condensation_energy_defect": 0,
+      "bcs_specific_heat_jump_and_isotope_defect": 0,
+      "bec_condensate_and_cusp_defect": 0,
+      "london_and_fluxoid_defect": 0
+    },
+    "pillar1_bcs_universal_ratios_105dps": {
+      "euler_gamma": "0.577215664901532860606512090082402431042159335939923598805767234884867726777664670936947063291746749514631",
+      "exp_euler_gamma": "1.78107241799019798523650410310717954916964521430343020535766587651284107681358829370757421648841828033482",
+      "zeta_3": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587360933525814620",
+      "r_BCS_2Delta0_over_kBTc": "3.52775397772409138138532426908667907017205445793350140462687064224211582518015543464784037273437887782696",
+      "Delta0_over_kBTc": "1.76387698886204569069266213454333953508602722896675070231343532112105791259007771732392018636718943891348",
+      "DeltaC_over_Cn": "1.42612692442406994631393076369405268757209668182924813590800628491049922143831083797948400398279766416850",
+      "Econd_over_gammaS_Tc2_pi_free": "0.236427563765395048545765072266579589132970154517274628090181743890863751436234321663212328121681446622938",
+      "gammaS_Tc2_over_Econd": "4.22962527750060070363721787875929996949727698369640061135303771789233619215518595155285090500113195553891",
+      "SI_mu0_gammaS_Tc2_over_Bc0_sq": "2.11481263875030035181860893937964998474863849184820030567651885894616809607759297577642545250056597776946",
+      "CGS_gammaS_Tc2_over_Hc0_sq_Tinkham": "0.168291442585162530626404292388668104616952148984725687002261054472158704530086372799658674483193846934253",
+      "near_Tc_gap_prefactor": "3.06325628156355121779689744583431342053560674428419426876912608787839372486072263909983579105128991605667",
+      "isotope_Tc_ratio_Hg204_over_Hg198_alpha_half": "0.985184366143778007860790298953722550690777088146097691961862030239566685348787065571757647428179930127907",
+      "isotope_Tc_ratio_Sn124_over_Sn112_alpha_half": "0.950381926622982926359701586474197035613654860318192613536187950816617669572355625472069135328327111515351"
+    },
+    "pillar2_ideal_3d_bec_coherence_105dps": {
+      "zeta_3_over_2": "2.61237534868548834334856756792407163057080065240006340757332824881492776768827286099624386812631195238298",
+      "zeta_5_over_2": "1.34148725725091717975676969334861213662303762950598651125379672834091892381318544158176108599869799447029",
+      "cV_cusp_Tc_minus_over_NkB": "1.92567167548195449340478960354544919073434534204069104045697602511216688458208296619882929061818633557745",
+      "cV_excess_over_classical_3_2": "0.425671675481954493404789603545449190734345342040691040456976025112166884582082966198829290618186335577452",
+      "S_Tc_over_NkB": "1.28378111698796966226985973569696612715623022802712736030465068340811125638805531079921952707879089038497",
+      "U_Tc_over_NkBTc": "0.770268670192781797361915841418179676293738136816276416182790410044866753832833186479531716247274534230981",
+      "condensate_fraction_curve": {
+        "t_0p10": {
+          "T_over_Tc": "1/10",
+          "condensate_fraction_N0_over_N": "0.968377223398316206680011064555672814662804448606747831731424951472074055613607617786557518916206997048127",
+          "squared_law_residual": "0e-162"
+        },
+        "t_0p25": {
+          "T_over_Tc": "1/4",
+          "condensate_fraction_N0_over_N": "0.875000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "squared_law_residual": "0"
+        },
+        "t_0p50": {
+          "T_over_Tc": "1/2",
+          "condensate_fraction_N0_over_N": "0.646446609406726237799577818947575480357582031155762981705830065502316880384473240287403116418089606816247",
+          "squared_law_residual": "0e-160"
+        },
+        "t_0p75": {
+          "T_over_Tc": "3/4",
+          "condensate_fraction_N0_over_N": "0.350480947161671014927207621935297862396448029821107264479072382705525118659199986094570179966031784121640",
+          "squared_law_residual": "0e-160"
+        },
+        "t_0p90": {
+          "T_over_Tc": "9/10",
+          "condensate_fraction_N0_over_N": "0.146185031754537580360298743003165995895720112382191456748473689745999501567405680237053010737588920299416",
+          "squared_law_residual": "0e-160"
+        },
+        "t_1p00": {
+          "T_over_Tc": "1/1",
+          "condensate_fraction_N0_over_N": "0",
+          "squared_law_residual": "0"
+        }
+      },
+      "atomic_bec_critical_phase_space": {
+        "Rb87_Anderson1995_170nK": {
+          "T_c_K": "1.70000000000000e-7",
+          "lambda_dB_m": "4.54195280017113964033603728114000238858835610298338334102236760168458428045259146630303977427642945001167e-7",
+          "lambda_dB_um": "0.454195280017113964033603728114",
+          "n_c_m_minus_3": "27880960218036855597.5088371229234458549441459226897853318229788509930529256310265869025878301263004931317",
+          "n_c_cm_minus_3": "27880960218036.8555975088371229",
+          "phase_space_n_lam3_rel_err_vs_zeta32": "0e-159"
+        },
+        "Na23_Davis1995_2uK": {
+          "T_c_K": "2.00000000000000e-6",
+          "lambda_dB_m": "2.57464645232560791385679310473705906021260221763798870861929201892414073267142295801091512660063109619127e-7",
+          "lambda_dB_um": "0.257464645232560791385679310474",
+          "n_c_m_minus_3": "153067424579873277347.893631361254771998141075840578040854264147460547110790653249690995310008373732535735",
+          "n_c_cm_minus_3": "153067424579873.277347893631361",
+          "phase_space_n_lam3_rel_err_vs_zeta32": "0e-159"
+        }
+      }
+    },
+    "pillar3_u1_fluxoid_and_london_bridge_105dps": {
+      "Phi_0_Cooper_pair_Wb": "2.06783384846192932308111541214749734017154565493432355224324161501908409431965289789640010440946175975751e-15",
+      "Phi_single_electron_Wb": "4.13566769692385864616223082429499468034309130986864710448648323003816818863930579579280020881892351951501e-15",
+      "fluxoid_halving_rel_err": "0e-160",
+      "mu0_QOU_FormC_N_per_A2": "1.25663706129852656942911288597825908486409477639430645644344884002271398739140453809749457502551726772446e-6",
+      "london_penetration_depth_ladder": {
+        "ref_1e28_m3": {
+          "n_s_m_minus_3": "1e28",
+          "lambda_L_m": "5.31409326693594356817826628335037308963556020759690062209602933900999671834139223476122468880246237698221e-8",
+          "lambda_L_nm": "53.1409326693594356817826628335",
+          "london_equation_rel_err": "0e-159"
+        },
+        "Nb_5p56e28_m3": {
+          "n_s_m_minus_3": "5.56e28",
+          "lambda_L_m": "2.25367754015096902168838533023915984328591037404128437724159669695877209417146014074605517973666033996176e-8",
+          "lambda_L_nm": "22.5367754015096902168838533024",
+          "london_equation_rel_err": "0e-159"
+        },
+        "Al_1p81e29_m3": {
+          "n_s_m_minus_3": "1.81e29",
+          "lambda_L_m": "1.24907893689343142283044992991874091861206106236716675843910642965040257206972755613011833624937467133196e-8",
+          "lambda_L_nm": "12.4907893689343142283044992992",
+          "london_equation_rel_err": "0e-159"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "note": "All external superconductivity calorimetry/tunneling/Eliashberg measurements and dilute atomic BEC trap densities are strictly isolated here and never enter assertions.",
+      "bcs_gap_ratio_elements_vs_weak_coupling": {
+        "Al_weak_coupling": {
+          "exp_2Delta0_over_kBTc": "3.43",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "-2.77099759057",
+          "regime": "weak-coupling BCS (Tinkham 2004)"
+        },
+        "Zn_weak_coupling": {
+          "exp_2Delta0_over_kBTc": "3.44",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "-2.48753111125",
+          "regime": "weak-coupling BCS (Tinkham 2004)"
+        },
+        "Sn_weak_coupling": {
+          "exp_2Delta0_over_kBTc": "3.50",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "-0.786732235279",
+          "regime": "weak-coupling BCS (Tinkham 2004)"
+        },
+        "In_intermediate": {
+          "exp_2Delta0_over_kBTc": "3.63",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "2.89833199598",
+          "regime": "weak/intermediate coupling (Tinkham 2004)"
+        },
+        "Nb_Eliashberg_strong": {
+          "exp_2Delta0_over_kBTc": "3.80",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "7.71726214455",
+          "regime": "strong-coupling Eliashberg (Carbotte 1990)"
+        },
+        "Pb_Eliashberg_strong": {
+          "exp_2Delta0_over_kBTc": "4.38",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "24.1583179456",
+          "regime": "strong-coupling Eliashberg (Carbotte 1990)"
+        },
+        "Hg_Eliashberg_strong": {
+          "exp_2Delta0_over_kBTc": "4.60",
+          "BCS_weak_coupling_universal": "3.52775397772409",
+          "exp_minus_BCS_pct": "30.3945804908",
+          "regime": "strong-coupling Eliashberg (Carbotte 1990)"
+        }
+      },
+      "bcs_specific_heat_jump_elements_vs_weak_coupling": {
+        "Al_weak_coupling": {
+          "exp_DeltaC_over_Cn": "1.45",
+          "BCS_weak_coupling_universal": "1.42612692442407",
+          "exp_minus_BCS_pct": "1.67397972558",
+          "regime": "weak-coupling BCS"
+        },
+        "V_weak_coupling": {
+          "exp_DeltaC_over_Cn": "1.49",
+          "BCS_weak_coupling_universal": "1.42612692442407",
+          "exp_minus_BCS_pct": "4.47877916629",
+          "regime": "weak-coupling BCS"
+        },
+        "Sn_intermediate": {
+          "exp_DeltaC_over_Cn": "1.60",
+          "BCS_weak_coupling_universal": "1.42612692442407",
+          "exp_minus_BCS_pct": "12.1919776282",
+          "regime": "moderate coupling"
+        },
+        "Pb_Eliashberg_strong": {
+          "exp_DeltaC_over_Cn": "2.71",
+          "BCS_weak_coupling_universal": "1.42612692442407",
+          "exp_minus_BCS_pct": "90.0251621078",
+          "regime": "strong-coupling Eliashberg (Carbotte 1990)"
+        }
+      },
+      "bec_experimental_benchmarks": {
+        "Anderson_1995_JILA_Rb87": "T_c ~ 170 nK, peak n ~ 2.5e12 to 3e13 cm^-3 (Science 269, 198, 1995); uniform ideal n_c(170 nK) = 2.792e13 cm^-3",
+        "Davis_1995_MIT_Na23": "T_c ~ 2 uK, peak n ~ 1.5e14 cm^-3 (PRL 75, 3969, 1995); uniform ideal n_c(2 uK) = 1.528e14 cm^-3"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads proton-pinned q_0 and Form C alpha_em_inv from merged upstream witness #21857 to derive QOU vacuum permeability mu_0 = 2 alpha R_K / c for the London penetration depth bridge.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

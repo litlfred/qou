@@ -10,7 +10,7 @@
     "sections": 47,
     "arxiv": "1704.02352v2"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Gaussian fluctuations of Jack-deformed random Young diagrams",
   "author": [
     {
@@ -25,10 +25,16 @@
   "issued": {
     "date-parts": [
       [
-        2018
+        2019
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/1704.02352",
-  "note": "PDF library/arxiv-1704.02352v2/ - Companion to dolega-feray2014."
+  "URL": "https://doi.org/10.1007/s00440-018-0854-9",
+  "note": "PDF library/arxiv-1704.02352v2/ - Companion to dolega-feray2014.",
+  "container-title": "Probability Theory and Related Fields",
+  "volume": "174",
+  "issue": "1-2",
+  "page": "133-176",
+  "publisher": "Springer",
+  "DOI": "10.1007/s00440-018-0854-9"
 }
