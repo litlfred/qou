@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:22:57Z",
- "generatedBy": "preview-index.yml run 53054448425",
+ "generatedAt": "2026-12-31T23:31:16Z",
+ "generatedBy": "preview-index.yml run 53055637004",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,98 @@
  },
  "prs": [
   {
-   "number": 22295,
-   "title": "q-NS: one viscous term (definition \u03bd_q \u0394_q v; Archimedean stress form) \u2014 owner card 'A One term'",
+   "number": 22311,
+   "title": "stabilize(witness): Wave-28 zero-drift float64-guard drain across 20 stamped witnesses (-43 -> 0 hits)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "f5e3476eb3afb1fe187428413d383bd8c119a729",
-   "branch": "claude/nu-q-viscous-terms-check-2026-12-31",
-   "updatedAt": "2026-12-31T23:21:54Z",
-   "createdAt": "2026-12-31T23:07:03Z",
+   "head": "b9d894e4b0fd97448fb77a1473934f238d98f59a",
+   "branch": "claude/stabilize-witness-q0-wave28-2026-12-31",
+   "updatedAt": "2026-12-31T23:30:45Z",
+   "createdAt": "2026-12-31T23:30:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22310,
+   "title": "docs(meqou-empirics): VSTF Phase-2 remediation Batch R9 (12 remaining Vol III non-PROVABLE blocks + 12 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4027aa470c9c8914df62a0be23e438a2957f7c9e",
+   "branch": "claude/vstf-phase2-remediate-batch-r9-2026-12-31",
+   "updatedAt": "2026-12-31T23:30:21Z",
+   "createdAt": "2026-12-31T23:30:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22309,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A6b-prep): promote ring-first Hecke transfer-matrix operator, identities, and Chebyshev coefficients into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c991e9782333ae47af99a60e23c2fc4e860c1135",
+   "branch": "claude/axp1-tranche-a6b-transfer-matrix-vol1-2026-12-31",
+   "updatedAt": "2026-12-31T23:30:21Z",
+   "createdAt": "2026-12-31T23:30:19Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22305,
+   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
+   "stage": "draft",
+   "labels": [],
+   "head": "2e55242d60fbe7633c7c7ca5b13afc62015005e6",
+   "branch": "claude/confinement-drop-part2-2026-12-31",
+   "updatedAt": "2026-12-31T23:29:08Z",
+   "createdAt": "2026-12-31T23:17:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22308,
+   "title": "Koszul Slice K14: Wire Generic-QOU CPT exhaustion & 4-loop QCD alpha_s/R(s) bridges into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a24ff62e48efb7aae931b4986db3c0ab5aa15250",
+   "branch": "claude/koszul-slice-k14-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:27:43Z",
+   "createdAt": "2026-12-31T23:27:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22307,
+   "title": "docs(meqou-empirics): VSTF Phase-2 remediation Batch R8 (15 non-PROVABLE blocks + 24 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3c537084e3e183633538d08745a9c15b5103268c",
+   "branch": "claude/vstf-phase2-remediate-batch-r8-2026-12-31",
+   "updatedAt": "2026-12-31T23:24:20Z",
+   "createdAt": "2026-12-31T23:24:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 22306,
@@ -153,18 +233,6 @@
    "thread": {}
   },
   {
-   "number": 22305,
-   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
-   "stage": "draft",
-   "labels": [],
-   "head": "84129dd29e76d2b77abac0b89186df5012088d01",
-   "branch": "claude/confinement-drop-part2-2026-12-31",
-   "updatedAt": "2026-12-31T23:17:34Z",
-   "createdAt": "2026-12-31T23:17:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22304,
    "title": "vol1(brings-surface): pull up 11 Annex C Bring, S\u2085, Witt-glue & Stokes theorems (qou-axp1 A3)",
    "stage": "merge",
@@ -179,21 +247,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22303,
-   "title": "N5: the logarithm of the Markov trace on the lepton ladder is not Koide for any q \u2265 1 (Lean, preregistered)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8575744f0ae3f52f3f3016bb7b13723424536aac",
-   "branch": "claude/n5-log-trace-rule-koide-obstruction-2026-12-31",
-   "updatedAt": "2026-12-31T23:16:00Z",
-   "createdAt": "2026-12-31T23:15:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
   },
   {
