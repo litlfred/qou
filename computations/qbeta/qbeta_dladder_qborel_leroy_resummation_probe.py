@@ -228,7 +228,14 @@ def main() -> int:
                f"estimator-dependent (vs the log-fit C≈0.06) — the q-Gevrey "
                f"non-fixed-index signature. The resummed singularity is NOT "
                f"resolved at k={KMAX}; no instanton action claimed.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "imports D-ladder series from "
+            "qbeta_dladder_generating_function_structure_probe oriented by "
+            "proton pin q_parameter.Q_MP"
+        ),
+    })
     print("\n  scope-(a): confirms mild divergence (3rd method) + measures the "
           "(estimator-dependent) order; resummed singularity unresolved at k=21, "
           "no ID. q-Borel/acceleration proper stays #3683 territory.")
