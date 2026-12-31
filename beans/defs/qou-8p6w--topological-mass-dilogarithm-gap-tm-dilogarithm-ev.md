@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-12-31T17:33:37Z
+updated_at: 2026-12-31T17:36:25Z
 parent: qou-v2om
 ---
 
@@ -56,3 +56,8 @@ Verdicts (not ranked by matching −Li₂^q): A0 INN/scalar dead for a non-zero 
 
 Projection: the degree-3 map π₃ : B → ℙ¹ of the figures (B ⊂ ℙ¹×ℙ¹ bidegree (3,3)), branched over the 12 icosahedron corners; target sphere is projective (Lean PodlesFamilyBring: no Podleś sphere at q ≠ 1). Two canonical triangulations (24 vertices, 90 edges, 60 triangles, A₅-invariant, swapped by odd permutations). "Central pentagon" in figure code is a two-sheet pentagon; the corpus says which pentagon carries V³ is a choice.
 Key derived facts: no exceptional divisor in the corpus goes round a handle (divisors are points, the six S_c, B, ruling lines, S_p); the handle-winding loops are lifts in B of loops round branch points. Brane-tower conjecture brane-boundary-exceptional-object holds at level 1 for S = span(ω) (adjoint, simple) but fails for larger S (infinite-rank kernels); its ℙ¹ is the Killing-null conic. No block joins π₃ and the tower; a chain exists only at q = 1 under that conjecture + reading ℂ⁴ as 2×2 matrices, and then E_i is the BASE of π₃. Per domain (INN, vanishing fake curvature): pentagon face — integrand undefined on B, value = boundary holonomy, new choices; handle cycle — integrand undefined, a path-ordered holonomy not a 2-D integral, new choices; whole closed B — reduced value 1 (Schreiber–Waldorf), no A₅-invariant marking; exceptional spheres — MI = 1. F2: if B sits over E_i, any integrand pulled back from M is 1 on all of B. Side flag: mass-identity-C's "value does not depend on Σ" holds for spanning discs only. Nothing adopted; Lean not run (no v4.35 Lie/topology oleans).
+
+## OWNER CARD TAPS 2026-12-31 ~17:36Z (relayed by swarm manager #2)
+1. On "No domain in the paper makes the tower-edge mass integral non-trivial … What next?": verbatim *"B Restate as loop holonomy"* ("Closest to your picture; needs new choices (loop, base point, trace) and is in tension with the 27 Dec mass ruling."), not the recommended option; chosen knowing the tension. Applied, staged: (a) a DRAFT PR restating conj:topological-mass-dilogarithm as the trace of a handle holonomy on B (kind stays conjecture; Lean first, over a commutative ring where possible, as holonomy along an explicit word in the lifts under π₃ of the loops round the branch points); (b) each needed choice (loop or class, base point, trace, connection on B) classified as forced, removed or free, with the free ones sent for cards and none picked; (c) no loop chosen or ranked by matching −Li₂^q(−x), and any computed value preregistered; (d) the block states the tension with the 12-27 ruling and links qou-t6pk.
+2. On "Fix two statements found too broad …?": verbatim *"A Fix both in one PR (Recommended)"* ("Wording narrowed to what holds; no number moves."). Applied: one PR restricting S in brane-boundary-exceptional-object and limiting Σ-independence in mass-identity-C to spanning discs.
+Order: Q10 compute fix, then 2, then 1.
