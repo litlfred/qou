@@ -4,7 +4,7 @@ $$
 $$
 *and for $0 < z < 1$ let $\Delta_z = \{0 < s < t < z\}$, oriented by $ds \wedge dt$. Vanishing fake curvature forces $\beta = -e_{01}\, ds \wedge dt / ((1+s)t)$, and*
 $$
-\mathrm{MI}\!\!\int_{\Delta_z} (\alpha, \beta) = \exp\bigl(\mathrm{Li}_2(-z)\, e_{01}\bigr).
+\mathrm{MI}\!\!\int_{\Delta_z} (\alpha, \beta) = \exp\bigl(\mathrm{Li}_2(-z)\, e_{01}\bigr),
 $$
 *where $\mathrm{Li}_2(x) = \sum_{n \ge 1} x^n / n^2$. By the two-dimensional Stokes theorem this is the holonomy of $\alpha$ round $\partial \Delta_z$, with a tangential base point at $t = 0$. Its diagonal edge $s = t$ carries the depth-two connection of Knizhnik and Zamolodchikov $e_0\, dt/t + e_1\, dt/(1+t)$ of $\mathbb P^1 \setminus \{0, -1, \infty\}$.*
 
