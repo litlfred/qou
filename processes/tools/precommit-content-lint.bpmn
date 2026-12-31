@@ -60,7 +60,7 @@ WHY ONE GENERAL PROCESS WITH SPECIFIC TOOLS (owner, 2026-12-30 12:28Z). Each con
     </bpmn:laneSet>
 
     <bpmn:startEvent id="StartEvent_Commit" name="Author runs&#10;git commit">
-      <bpmn:documentation>Triggered when `scripts/pretooluse-bash-dispatch.sh` intercepts a `git commit` command (or when an author runs `precommit-content-lint` tools directly before committing).</bpmn:documentation>
+      <bpmn:documentation>Triggered on `git commit` via BOTH standard git hooks (`.githooks/pre-commit`, auto-enabled by `scripts/session-start.d/15-enable-githooks.sh` via `core.hooksPath=.githooks`) AND `scripts/pretooluse-bash-dispatch.sh` (Claude Code `PreToolUse` hook), or when an author runs `precommit-content-lint` tools directly before committing.</bpmn:documentation>
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
 
@@ -94,8 +94,8 @@ WHY ONE GENERAL PROCESS WITH SPECIFIC TOOLS (owner, 2026-12-30 12:28Z). Each con
       <bpmn:outgoing>Flow_Ts2</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:serviceTask id="Task_MdProse" name="Narrative prose&#10;(folio/**/*.md)">
-      <bpmn:documentation>`scripts/precommit-voice-ratchet-warn.sh` -> `folio/pipeline/voice-leak-ratchet.ts` on touched `.md` files. Flags new formalisation talk, backticked identifiers, first-person commentary, and forward links above the locked baseline.</bpmn:documentation>
+    <bpmn:serviceTask id="Task_MdProse" name="Narrative prose&#10;(folio/meqou-*/**/*.md)">
+      <bpmn:documentation>Dual execution via `.githooks/pre-commit` (`scripts/precommit-voice-ratchet-warn.sh --git-hook`, staged files) and `scripts/pretooluse-bash-dispatch.sh` (`scripts/precommit-voice-ratchet-warn.sh`, PreToolUse JSON stdin) -> `folio/pipeline/voice-leak-ratchet.ts --dirs ... --files ...` across all 5 split `folio/meqou-*` volumes (`meqou-foundations`, `meqou-geometry-and-mass`, `meqou-standard-model`, `meqou-empirics`, `meqou-annexes`, plus legacy `quantum-observable-universe` when present). Flags L1–L5 regressions above the locked baseline: formalisation talk (L1), backticked identifiers (L2), first/second person (L3), premature q and forward links (L4), and internal project/audit/meta-drafting jargon including `L5:audit-meta` (`audit`, `unwanted terms`, `ledger`, `transparent accounting`, `honest obstruction/gap`, `Wave/Mission/Pillar/Target/Arm/Cluster`, `PR #`, `bean qou-`, `fake retirement`, `quarantine`, `ratchet`, `strangler`, `scorecard`, `worktree`).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="one-voice-audit" />
         <cat-harness.processes:bean op="note" />
