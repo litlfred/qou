@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:17:38Z",
- "generatedBy": "preview-index.yml run 52884908054",
+ "generatedAt": "2026-12-31T02:20:50Z",
+ "generatedBy": "preview-index.yml run 52885236705",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,21 @@
  },
  "prs": [
   {
-   "number": 21952,
-   "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
+   "number": 22030,
+   "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "026094b030ac8085f5415fe4b2fdd6883fd6405f",
-   "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
-   "updatedAt": "2026-12-31T02:06:55Z",
-   "createdAt": "2026-12-30T19:23:13Z",
+   "head": "cb20ef4db760669942a69b988efe1dc2b4fc5829",
+   "branch": "claude/option-p2-meqou-complete-composite-pdf-2026-12-30",
+   "updatedAt": "2026-12-31T02:19:09Z",
+   "createdAt": "2026-12-30T21:01:35Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 22167,
@@ -1593,23 +1596,6 @@
    "createdAt": "2026-12-30T21:52:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22030,
-   "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cb20ef4db760669942a69b988efe1dc2b4fc5829",
-   "branch": "claude/option-p2-meqou-complete-composite-pdf-2026-12-30",
-   "updatedAt": "2026-12-30T21:01:39Z",
-   "createdAt": "2026-12-30T21:01:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22029,
