@@ -13,7 +13,7 @@ tags:
     - annexes
     - non-standard-model
 created_at: 2026-12-31T22:39:22Z
-updated_at: 2026-12-31T22:43:07Z
+updated_at: 2026-12-31T22:45:21Z
 parent: qou-stm0
 related: [qou-sm5m, qou-v5c1, qou-pt00, qou-dq3c]
 ---
@@ -56,8 +56,8 @@ Every block pulled up into Volumes 0–1 under Tranches A2–A5 uses these canon
 
 | SM term (Vol 2 / Annex C) | Approved Vol 0–1 general term | Mathematical definition |
 |---|---|---|
-| Charge line / Coulomb charge | **Additive strand grading** (or **writhe character**) | Homomorphism `B_n -> Z` / per-strand framing weight `Q : R^n -> R` |
-| Hypercharge (`Y`, `Y_0`) | **Trace-zero Levi grading** (or **balanced split grading**) | Unique trace-zero, cubic-vanishing weight on `R^(p+r) = R^p + R^r` |
+| Charge line / Coulomb charge | **Writhe character** | Homomorphism `B_n -> Z` / per-strand framing weight `Q : R^n -> R` |
+| Hypercharge (`Y`, `Y_0`) | **Levi grading** | Unique trace-zero, cubic-vanishing weight on `R^(p+r) = R^p + R^r` |
 | Colour (3) + weak (2) strands | **Split strand bundle `(p, r)`** | `p` unordered (exterior) strands + `r` order-sensitive (flag/doublet) strands |
 | One generation / 16 Weyl states / `nu_R` | **Even exterior module `Lambda^even R^(2k+1)`** (and **trivial singlet `Lambda^0`**) | `Z_2`-graded exterior algebra of an odd-rank free `R`-module (`rank = 2^(2k)`) |
 | Fermi pair / Fermi channel | **Alternating (sign) channel** of `H_n(q)` | Hecke sign representation `T_i |-> -q^-1` (`Lambda^2 V`) |
