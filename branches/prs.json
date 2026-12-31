@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:30:26Z",
- "generatedBy": "preview-index.yml run 52894149669",
+ "generatedAt": "2026-12-31T03:33:25Z",
+ "generatedBy": "preview-index.yml run 52894498427",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -613,62 +613,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
    }
-  },
-  {
-   "number": 22130,
-   "title": "docs(folio): Wave-18 General Tower & Track-2 Pillars Vol 1-4 integration (#22103-#22107, #22109-#22113)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "20b1e8131cf77b76b0e015a6c2698224db9ee05c",
-   "branch": "antigravity/w7-vol1234-wave18-general-tower-and-pillars-2026-12-30",
-   "updatedAt": "2026-12-30T23:54:00Z",
-   "createdAt": "2026-12-30T23:53:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22129,
-   "title": "feat(qou): General Tower Pillar T1 \u2014 Dual surface tower (B_N & H_g) period matrices, 2g calibrations, theta & Schottky exhaustion",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aab40f71deca2358561758a2adb4eadda0a3a965",
-   "branch": "antigravity/w10-general-tower-t1-period-schottky-2026-12-30",
-   "updatedAt": "2026-12-30T23:53:43Z",
-   "createdAt": "2026-12-30T23:53:42Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22128,
-   "title": "Track-2 Pillar 12: Generic-QOU Str(1) Diophantine Exhaustion & 2-Loop SM RG Veltman Str(M\u00b2) Audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ee7ac5e03a1ea0dc94b71bc83d7b6af4fe3f0fe",
-   "branch": "antigravity/w5-supertrace-diophantine-veltman-2026-12-30",
-   "updatedAt": "2026-12-30T23:53:24Z",
-   "createdAt": "2026-12-30T23:53:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22127,
-   "title": "General Tower Pillar T3: A_{d+1}* Fluid Isotropy, d-Dim Tangherlini Gravity/Hawking/Smarr & Friedmann Cosmology (d=1..6)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ef023044264a45c1a8dd46879b367ef808cbee9",
-   "branch": "antigravity/w11-general-tower-t3-adstar-fluid-gravity-cosmo-2026-12-30",
-   "updatedAt": "2026-12-30T23:53:20Z",
-   "createdAt": "2026-12-30T23:53:19Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21811,
