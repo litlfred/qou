@@ -105,3 +105,14 @@ that is, minus h times the log of its symmetric (bosonic) Koszul partner at −x
 5. **Whether to pursue the B Verma link:** it needs the paper's E_N definition, through an ingestion request (arxiv.org is blocked here).
 
 Default if the owner says nothing: nothing in the paper changes, and this audit stands as a record.
+
+## Stage A constraints (draft #22267, received 2026-12-31 ~22:20Z)
+
+Stage A (the vacuum-strata session, `QOU/LiftingDescent/UnifiedMassFormulaNotMass.lean`) shows the following, with an arbitrary function in place of Li₂^q:
+- On one strand the unified formula forces m_e = 0 at the unknot.
+- On two strands it forces |z| + 2m_e ≤ 1 whenever the dilogarithm term is ≤ 0.
+- With the number of strands and the trace fixed, its value is constant exactly when the tower term is (`unifiedRHS_eq_iff_tower_eq`).
+
+So a replacement may not add a strand-dependent term to a trace normalised to 1 on the unknot. Any tower term must vanish on B₁ and be fixed by stabilisation, not left free.
+
+All three routes meet these constraints: each is a Markov invariant, so it is fixed by stabilisation, and each vanishes on the unknot (R1, R3). The one unresolved item is Stage A's request for an exact conjugate pair with different towers, which would refute the formula without normalisation. It concerns the V̂_i chart of `conj:knot-mass-formula-unified`, not these routes.
