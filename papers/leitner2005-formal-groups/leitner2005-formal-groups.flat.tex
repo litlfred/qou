@@ -125,6 +125,13 @@
 \renewcommand{\HyPsd@Warning}[1]{}
 \makeatother
 
+\titleformat{\part}[display]{\normalfont\LARGE\bfseries\raggedright}{\partname\ \thepart}{0.6em}{\Huge\bfseries\raggedright}\titlespacing*{\part}{0pt}{2em}{2em}
+
+\newcommand{\volumepart}[2]{\clearpage\phantomsection \ifx\relax#1\relax
+    \addcontentsline{toc}{part}{#2}\vspace*{2em}{\noindent\Huge\bfseries\raggedright #2\par}\vspace{2em}\else
+    \addcontentsline{toc}{part}{#1: #2}\vspace*{2em}{\noindent\LARGE\bfseries\raggedright #1\par\vspace{0.6em}\Huge\bfseries\raggedright #2\par}\vspace{2em}\fi
+}
+
 \titleclass{\chapter}{straight}       \titleformat{\chapter}[display]{\normalfont\bfseries\raggedright}{\fontsize{96pt}{96pt}\selectfont\bfseries\thechapter \hfill }{2em}{\Huge\bfseries\raggedright}\titlespacing*{\chapter}{0pt}{0pt}{2em}
 
 \titleformat{name=\chapter,numberless}[block]{\normalfont\Huge\bfseries\raggedright}{}{0pt}{\Huge\bfseries\raggedright}\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{2em}
@@ -305,7 +312,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9}{\texttt{8238b4b1a}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/3e204429f3da9f1b33d688fbb24afe4ef983ec92}{\texttt{3e204429f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -328,7 +335,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9}{\texttt{8238b4b1a}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/3e204429f3da9f1b33d688fbb24afe4ef983ec92}{\texttt{3e204429f}})}
 \end{center}
 
 \vspace{0.8em}

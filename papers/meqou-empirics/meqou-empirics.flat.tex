@@ -125,6 +125,13 @@
 \renewcommand{\HyPsd@Warning}[1]{}
 \makeatother
 
+\titleformat{\part}[display]{\normalfont\LARGE\bfseries\raggedright}{\partname\ \thepart}{0.6em}{\Huge\bfseries\raggedright}\titlespacing*{\part}{0pt}{2em}{2em}
+
+\newcommand{\volumepart}[2]{\clearpage\phantomsection \ifx\relax#1\relax
+    \addcontentsline{toc}{part}{#2}\vspace*{2em}{\noindent\Huge\bfseries\raggedright #2\par}\vspace{2em}\else
+    \addcontentsline{toc}{part}{#1: #2}\vspace*{2em}{\noindent\LARGE\bfseries\raggedright #1\par\vspace{0.6em}\Huge\bfseries\raggedright #2\par}\vspace{2em}\fi
+}
+
 \titleclass{\chapter}{straight}       \titleformat{\chapter}[display]{\normalfont\bfseries\raggedright}{\fontsize{96pt}{96pt}\selectfont\bfseries\thechapter \hfill }{2em}{\Huge\bfseries\raggedright}\titlespacing*{\chapter}{0pt}{0pt}{2em}
 
 \titleformat{name=\chapter,numberless}[block]{\normalfont\Huge\bfseries\raggedright}{}{0pt}{\Huge\bfseries\raggedright}\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{2em}
@@ -246,7 +253,7 @@
 
 
 \renewcommand{\sourcebase}{\foliorepobase/blob/main/folio/}
-\renewcommand{\leansrcbase}{\foliorepobase/blob/main/folio/meqou-empirics/lean/}
+\renewcommand{\leansrcbase}{\foliorepobase/blob/main/folio/quantum-observable-universe/lean/}
 \newunicodechar{≫}{\unimathsafe{\gg}}
 \DeclareUnicodeCharacter{22A5}{\unimathsafe{\bot}}
 \DeclareUnicodeCharacter{22A4}{\unimathsafe{\top}}
@@ -341,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9}{\texttt{8238b4b1a}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/3e204429f3da9f1b33d688fbb24afe4ef983ec92}{\texttt{3e204429f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9}{\texttt{8238b4b1a}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/3e204429f3da9f1b33d688fbb24afe4ef983ec92}{\texttt{3e204429f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -468,9 +475,9 @@ Input & Operation & Output & Physical meaning \\
 $T_{2,3}$ (backup $e^-$; partner of $u$; primary $e^-: 2^2_1$) & Global mirror $\sigma$ & $T_{2,3}^{\sigma}$ (backup $e^+$; partner of $d$) & Particle $\to$ antiparticle / weak partner \\
 $T_{2,5}$ (backup $\mu^-$; partner of $c$; primary $\mu^-: 4^2_1$) & Global mirror $\sigma$ & $T_{2,5}^{\sigma}$ (backup $\mu^+$; partner of $s$) & Muon $\to$ antimuon (two-strand backup; partners of $c$, $s$) \\
 $T_{2,7}$ (backup $\tau^-$; partner of $b^{\sigma}$; primary $\tau^-: T(2,6)$) & Global mirror $\sigma$ & $T_{2,7}^{\sigma}$ (backup $\tau^+$; partner of $b$) & Tau $\to$ antitau (two-strand backup; partners of $b^{\sigma}$, $b$) \\
-$T_{1,0}$ ($\nu$) & Global mirror $\sigma$ & $T_{1,0}^{\sigma}$ ($\nu^{\sigma}$) & \refterm{meqou-standard-model:neutrino-knot}{Neutrino} $\to$ antineutrino \\
+$T_{1,0}$ ($\nu$) & Global mirror $\sigma$ & $T_{1,0}^{\sigma}$ ($\nu^{\sigma}$) & Neutrino $\to$ antineutrino \\
 $4_1$ ($\mathfrak{K}_H$) & Global mirror $\sigma$ & $4_1$ ($\mathfrak{K}_H$) & Self-mirror (amphichiral Higgs mass mechanism) \\
-$\mathfrak{n}$ = $[u,d,d]_p$ & Local $\sigma$ at one $d$ & $\mathfrak{p}$ = $[u,u,d]_p$ & \refterm{meqou-standard-model:beta-decay-skein}{Beta decay} ($n \to p$) \\
+$\mathfrak{n}$ = $[u,d,d]_p$ & Local $\sigma$ at one $d$ & $\mathfrak{p}$ = $[u,u,d]_p$ & Beta decay ($n \to p$) \\
 $T_{2,3} \oplus T_{2,3}$ & Skein at crossing & $4_1$ & lepton-partner pair of $\mathfrak{u}\mathfrak{u}$ $\to$ figure-eight (Higgs mass mechanism) \\
 \bottomrule
 \end{tabular}
@@ -482,12 +489,12 @@ $T_{2,3} \oplus T_{2,3}$ & Skein at crossing & $4_1$ & lepton-partner pair of $\
   \caption{Three-component Borromean combinations $\mathcal{B}_3(K_1, K_2, K_3)$ and baryon assignments}
   \label{tbl:linking-relations-table-table3-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llll>{\raggedright\arraybackslash}p{0.587\linewidth}}
+\begin{tabular}{l l l l l}
 \toprule
 $K_1$ & $K_2$ & $K_3$ & Result & Physical baryon \\
 \midrule
-$T_{2,3}$ & $T_{2,3}$ & $T_{2,3}^{\sigma}$ & $\mathcal{B}_3(u,u,d)$ & \refterm{meqou-standard-model:categorical-proton}{Proton} $\mathfrak{p}$ \\
-$T_{2,3}$ & $T_{2,3}^{\sigma}$ & $T_{2,3}^{\sigma}$ & $\mathcal{B}_3(u,d,d)$ & \refterm{meqou-standard-model:categorical-neutron}{Neutron} $\mathfrak{n}$ \\
+$T_{2,3}$ & $T_{2,3}$ & $T_{2,3}^{\sigma}$ & $\mathcal{B}_3(u,u,d)$ & Proton $\mathfrak{p}$ \\
+$T_{2,3}$ & $T_{2,3}^{\sigma}$ & $T_{2,3}^{\sigma}$ & $\mathcal{B}_3(u,d,d)$ & Neutron $\mathfrak{n}$ \\
 $T_{2,3}$ & $T_{2,3}^{\sigma}$ & $T_{2,5}^{\sigma}$ & $\mathcal{B}_3(u,d,s)$ & Lambda $\Lambda$ \\
 $T_{2,3}$ & $T_{2,3}$ & $T_{2,5}^{\sigma}$ & $\mathcal{B}_3(u,u,s)$ & Sigma\allowbreak{}$^+$ $\Sigma^+$ \\
 $T_{2,3}^{\sigma}$ & $T_{2,3}^{\sigma}$ & $T_{2,5}^{\sigma}$ & $\mathcal{B}_3(d,d,s)$ & Sigma\allowbreak{}$^-$ $\Sigma^-$ \\
@@ -540,15 +547,15 @@ $\mathfrak{s} \to \mathfrak{u}$ in $\Lambda$ & $L_0^{-}$ & $e^- \sqcup T_{1,0}^{
 \phantomsection\label{prose:intro-pair-production-knot-operators}
 This section uses \emph{Particles}, \emph{Knots, Particles, and Confinement} and \emph{Nuclear Interactions and Binding}.
 
-Once the lepton words are fixed, the next question is how particles are made. In the model a creation event is a product in the \refterm{meqou-annexes:hecke-algebra}{Hecke algebra}: two photon classes multiply, and the normal form of the product says which knot operators come out. This section turns that into a selection rule.
+Once the lepton words are fixed, the next question is how particles are made. In the model a creation event is a product in the Hecke algebra: two photon classes multiply, and the normal form of the product says which knot operators come out. This section turns that into a selection rule.
 
-The target is the knot-operator selection theorem: the outgoing operators are those whose pairing with the incoming state, under the \refterm{meqou-geometry-and-mass:frobenius-dual-h3}{Frobenius dual} of the \refterm{meqou-annexes:markov-trace}{Markov trace}, is positive. The route has three steps. First, the transition functional $\mathcal{Q}_q$ is read crossing by crossing (\hyperref[rem:Q-value-transition-properties]{its properties}), including the $\tau$-decay value. Second, the computation of $\gamma\gamma$ products shows that photon pairs \hyperref[prop:gamma-gamma-generates-particles]{generate the whole operator basis}, with a product table. Third, the canonical bilinear form on the representation ring supplies the pairing that the selection theorem uses. The section closes with the minimum-action postulate, stated as a postulate, and the multi-channel reading. The second step is computational, while the third is the conceptual step.
+The target is the knot-operator selection theorem: the outgoing operators are those whose pairing with the incoming state, under the Frobenius dual of the Markov trace, is positive. The route has three steps. First, the transition functional $\mathcal{Q}_q$ is read crossing by crossing (\hyperref[rem:Q-value-transition-properties]{its properties}), including the $\tau$-decay value. Second, the computation of $\gamma\gamma$ products shows that photon pairs \hyperref[prop:gamma-gamma-generates-particles]{generate the whole operator basis}, with a product table. Third, the canonical bilinear form on the representation ring supplies the pairing that the selection theorem uses. The section closes with the minimum-action postulate, stated as a postulate, and the multi-channel reading. The second step is computational, while the third is the conceptual step.
 
 \phantomsection\label{rem:Q-value-transition-properties}\begin{proposition}[{$\gamma\gamma$ production generates the operator basis}]
   \label{prop:gamma-gamma-generates-particles}
   \blockannot[compiled]{prop:gamma-gamma-generates-particles}{QOU.Archimedean.GammaGammaGeneration.gamma_gamma_span_top}{meqou-empirics/predicted-spectra/gamma-gamma-generates-particles.md}
   \uses{meqou-standard-model:def:breit-wheeler-pair-production}
-\emph{Two independent photons multiplied in the Iwahori--Hecke algebra $H_3(q)$ reach every operator of the six-element basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+\allowbreak{}, L_-\allowbreak{}, e^-\allowbreak{}\}$. The \refterm{meqou-standard-model:photon}{photon} and the elementary crossings generate the whole particle catalogue through pair production.}
+\emph{Two independent photons multiplied in the Iwahori--Hecke algebra $H_3(q)$ reach every operator of the six-element basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+\allowbreak{}, L_-\allowbreak{}, e^-\allowbreak{}\}$. The photon and the elementary crossings generate the whole particle catalogue through pair production.}
 
 \textbf{Proof.} Write two colored photons with independent color weights:
 \[
@@ -609,7 +616,7 @@ This section uses \emph{Particles}.
 
 Pair production makes quark–antiquark pairs. Confinement allows only closed links with trivial total colour, and this section builds the two simplest such states.
 
-The \hyperref[rem:meson-formation-chain]{meson formation chain} describes the two-component link formed by a quark and an antiquark strand along one colour tube. A baryon needs three strands, and they close into the Borromean rings $\mathcal{B}_3$: no two of the three are linked, yet the three cannot be pulled apart. The main result is the existence of the categorical proton, the minimal Borromean closure bounded by the hadronic scale $\mathfrak{E}_0$. Three tables give its \refterm{meqou-foundations:hecke-normal-form}{Hecke normal-form} coefficients, first for the bare Borromean core, then for the typed quark-pair crossings, and then for the full eleven-crossing word, so the existence proof can be checked term by term.
+The \hyperref[rem:meson-formation-chain]{meson formation chain} describes the two-component link formed by a quark and an antiquark strand along one colour tube. A baryon needs three strands, and they close into the Borromean rings $\mathcal{B}_3$: no two of the three are linked, yet the three cannot be pulled apart. The main result is the existence of the categorical proton, the minimal Borromean closure bounded by the hadronic scale $\mathfrak{E}_0$. Three tables give its Hecke normal-form coefficients, first for the bare Borromean core, then for the typed quark-pair crossings, and then for the full eleven-crossing word, so the existence proof can be checked term by term.
 
 \phantomsection\label{rem:meson-formation-chain}\begin{table}[htbp]
   \centering
@@ -713,7 +720,7 @@ The central result is the crossing-count criterion: a torus-knot composite is st
 \phantomsection\label{prose:intro-em-completeness-gauge-coupling}
 This section uses \emph{The Mass Endomorphism}, \emph{Knots, Particles, and Confinement} and \emph{Mass Analysis}.
 
-The electromagnetic coupling is the first constant the model must produce, and it is not a free parameter. The photon spectrum fills the two-strand colour-neutral subspace, so $\alpha_{\mathrm{EM}}$ is fixed by the spectral data of the two-strand \refterm{meqou-annexes:hecke-algebra}{Hecke algebra}.
+The electromagnetic coupling is the first constant the model must produce, and it is not a free parameter. The photon spectrum fills the two-strand colour-neutral subspace, so $\alpha_{\mathrm{EM}}$ is fixed by the spectral data of the two-strand Hecke algebra.
 
 The section works toward the projection formula: the antisymmetric two-strand singlet gives $1/\alpha_{\mathrm{EM}}$ as the product $q[9]_q[10]_q$ of quantum integers. The \hyperref[rem:force-carrier-spectral-interpretation]{force-carrier remark} explains first why the carrier sector adds no free parameters. After the proof, the \hyperref[rem:em-completeness-interpretation]{completeness remark} argues that nothing is missing from the projection, and the \hyperref[rem:em-coupling-projection-interpretation]{classical-limit remark} checks $q \to 1$. The section ends with the conjectured Chern–Simons correction (\hyperref[rem:em-coupling-chern-simons]{correction form}) and the \hyperref[def:cs-gram-determinant-ratio]{Gram-determinant ratio} that it uses. The correction is a conjecture, and the bare formula does not depend on it.
 
@@ -729,7 +736,7 @@ The section works toward the projection formula: the antisymmetric two-strand si
 \textbf{Base term} & $\lambda_V \cdot A$ (volume holonomy) & $q \cdot [9]_q \cdot [10]_q$ ($R$-matrix eigenvalue $\times$ $q$-dimensions) \\
 \textbf{Divisor correction} & $-\lambda_S \cdot A^{2/3}$ (surface nucleons) & $(\mathrm{CS}_1 +\allowbreak{} \mathrm{CS}_2) \cdot \hbar_q^2$ (force-carrier blow-up centres) \\
 \textbf{Sign} & Negative (reduces binding) & Positive (increases $1/\alpha$) \\
-\textbf{Origin} & Nuclear boundary (fewer neighbors) & Crossing degeneracies on \refterm{meqou-foundations:brings-surface}{Bring's surface} \\
+\textbf{Origin} & Nuclear boundary (fewer neighbors) & Crossing degeneracies on Bring's surface \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -739,7 +746,7 @@ The section works toward the projection formula: the antisymmetric two-strand si
   \label{def:cs-gram-determinant-ratio}
   \blockannot[compiled]{def:cs-gram-determinant-ratio}{QOU.Archimedean.csGramDetRatio}{meqou-empirics/predicted-spectra/cs-gram-determinant-ratio.md}
   \uses{rem:em-coupling-chern-simons}
-Let $G^{\mathrm{cl}}_{\mathrm{CS}}$ and $G^{q}_{\mathrm{CS}}$ be the $2 \times 2$ Gram matrices of the classical and the $q$-deformed Chern--Simons pairing on the rank-$2$ sublattice spanned by the force carriers $T_{2,9}$ and $T_{3,5}$ on \refterm{meqou-foundations:brings-surface}{Bring's surface} (\hyperref[rem:em-coupling-chern-simons]{Chern--Simons descent correction}), both written in one common basis, with $\det G^{q}_{\mathrm{CS}} \neq 0$. The \textbf{\defterm{cs-gram-determinant-ratio}{Gram-determinant ratio}} is
+Let $G^{\mathrm{cl}}_{\mathrm{CS}}$ and $G^{q}_{\mathrm{CS}}$ be the $2 \times 2$ Gram matrices of the classical and the $q$-deformed Chern--Simons pairing on the rank-$2$ sublattice spanned by the force carriers $T_{2,9}$ and $T_{3,5}$ on Bring's surface (\hyperref[rem:em-coupling-chern-simons]{Chern--Simons descent correction}), both written in one common basis, with $\det G^{q}_{\mathrm{CS}} \neq 0$. The \textbf{\defterm{cs-gram-determinant-ratio}{Gram-determinant ratio}} is
 \[
   \kappa \;:=\; \frac{\det G^{\mathrm{cl}}_{\mathrm{CS}}}{\det G^{q}_{\mathrm{CS}}}.
 \]
@@ -762,7 +769,7 @@ There are two conjectural sources and one proved structure. The \hyperref[conj:e
   \blockannot[drafted]{conj:em-coupling-bring-zero-mode}{QOU.Archimedean.bring_zero_mode_additive_form}{meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md}
   \uses{meqou-standard-model:prop:exterior-square-borromean, meqou-standard-model:prop:em-coupling-projection}
 \textbf{Conditional on the additive self-consistency postulate and the $[10]_q$ tree coefficient.}
-\emph{Let $g = 4$ denote the genus of \refterm{meqou-foundations:brings-surface}{Bring's surface}. This is the unique Riemann surface supporting the genus-$4$ torus knots $T_{2,9}$ and $T_{3,5}$ (force-carrier uniqueness). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then}
+\emph{Let $g = 4$ denote the genus of Bring's surface. This is the unique Riemann surface supporting the genus-$4$ torus knots $T_{2,9}$ and $T_{3,5}$ (force-carrier uniqueness). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then}
 \[
   \frac{1}{\alpha_{EM}}
   \;=\;
@@ -902,7 +909,7 @@ The ratio has two classical inputs, and the rest is arithmetic.
   \uses{prop:bring-harmonic-area-ratio, conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:force-carrier-bring-uniqueness, meqou-geometry-and-mass:prop:jet-sw-tau-decomposition, meqou-foundations:prop:alpha-em-habiro-bar-involution}
 \emph{The topological arithmetic is classical: $b_1 = 2g$ by Hodge theory and $\mathrm{Area} = 4\pi(g-1)$ by Gauss–Bonnet. What is conjectured is that their ratio is the photon infrared zero-mode contribution to $1/\alpha_{EM}$; that identification also rests on the upstream conditional uniqueness of $\tau_{\mathrm{arch}}$.}
 
-\textbf{Conjecture (\refterm{meqou-standard-model:photon}{photon} infrared zero-mode on \refterm{meqou-foundations:brings-surface}{Bring's surface}).} \emph{Let $M_g$ be a closed orientable genus-$g$ hyperbolic surface of constant curvature $-1$. The photon infrared zero-mode contribution to $1/\alpha_{EM}$ at zero external momentum is the harmonic $1$-form sector $H^1(M_g)$ normalized by the surface area:}
+\textbf{Conjecture (photon infrared zero-mode on Bring's surface).} \emph{Let $M_g$ be a closed orientable genus-$g$ hyperbolic surface of constant curvature $-1$. The photon infrared zero-mode contribution to $1/\alpha_{EM}$ at zero external momentum is the harmonic $1$-form sector $H^1(M_g)$ normalized by the surface area:}
 \[
   \delta\!\left(\tfrac{1}{\alpha_{EM}}\right)_{\mathrm{IR}}
   \;=\; \frac{\dim H^1(M_g)}{\mathrm{Area}(M_g)}
@@ -959,7 +966,7 @@ Residual & $-468\;\mathrm{ppb}$ \\
 \end{tabular}
 \end{adjustbox}
 
-All rows are evaluated at the \textbf{\refterm{meqou-standard-model:categorical-proton}{proton}} pin $q_0$, the production default, and compared against the
+All rows are evaluated at the \textbf{proton} pin $q_0$, the production default, and compared against the
 \textbf{CODATA-2022} adjustment.
 
 The $\alpha^{-1}_{\mathrm{CS}}$ row is the Chern--Simons tower summed to \textbf{all
@@ -974,7 +981,7 @@ truncation order to choose.
   \blockannot[compiled]{prop:em-coupling-fixed-point}{QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root}{meqou-empirics/predicted-spectra/em-coupling-fixed-point.md}
   \uses{meqou-standard-model:prop:em-coupling-projection, conj:em-coupling-bring-zero-mode, prop:bring-harmonic-area-ratio}
 \textbf{Theorem (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization class).}
-\emph{Let $q$ be the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} and write}
+\emph{Let $q$ be the aether deformation parameter and write}
 \[
   T \;=\; q\cdot[9]_q\cdot[10]_q + \frac{2}{3\pi},
   \qquad
@@ -1027,9 +1034,9 @@ The cubic has at most three roots, and its constant term $-1$ excludes $\alpha =
 \phantomsection\label{sec:em-completeness-gauge-coupling-e-hartree-categorical-preamble}
 This section uses \emph{The Mass Endomorphism} and \emph{Mass Analysis}.
 
-With $\alpha_{\mathrm{EM}}$ and the electron mass unit $m_e$ fixed, atomic physics has its natural scales: the Hartree energy $E_h =\allowbreak{} \alpha_{\mathrm{EM}}^2 m_e c^2$ and the Bohr radius $a_0 =\allowbreak{} \hbar/(\alpha_{\mathrm{EM}} m_e c)$. This section asks whether both follow from the \refterm{meqou-annexes:hecke-algebra}{Hecke} data without further input.
+With $\alpha_{\mathrm{EM}}$ and the electron mass unit $m_e$ fixed, atomic physics has its natural scales: the Hartree energy $E_h =\allowbreak{} \alpha_{\mathrm{EM}}^2 m_e c^2$ and the Bohr radius $a_0 =\allowbreak{} \hbar/(\alpha_{\mathrm{EM}} m_e c)$. This section asks whether both follow from the Hecke data without further input.
 
-Both answers are conjectures, and the section treats them as such. The \hyperref[conj:e-hartree-categorical-derivation]{Hartree conjecture} derives $E_h$ by the vanishing of a first jet. Thirteen tables follow, and they are diagnostics rather than proofs. They separate the Markov-trace and quantum-dimension layers, list the scales of $h$, $h^4$ and $\alpha_{\mathrm{EM}}^2$ at $q_0$, align the $H_4(q)$ \refterm{meqou-annexes:wedderburn-decomposition}{Wedderburn blocks} with the force-carrier knots, and compare bare with dressed character weights. A reader after the main line can skip from the conjecture to the \hyperref[conj:bohr-radius-categorical]{Bohr-radius conjecture}, which carries the same construction over to $a_0$, and to the remark on \hyperref[rem:bohr-radius-categorical-interpretation]{what is new} in a purely Hecke-algebraic Bohr radius.
+Both answers are conjectures, and the section treats them as such. The \hyperref[conj:e-hartree-categorical-derivation]{Hartree conjecture} derives $E_h$ by the vanishing of a first jet. Thirteen tables follow, and they are diagnostics rather than proofs. They separate the Markov-trace and quantum-dimension layers, list the scales of $h$, $h^4$ and $\alpha_{\mathrm{EM}}^2$ at $q_0$, align the $H_4(q)$ Wedderburn blocks with the force-carrier knots, and compare bare with dressed character weights. A reader after the main line can skip from the conjecture to the \hyperref[conj:bohr-radius-categorical]{Bohr-radius conjecture}, which carries the same construction over to $a_0$, and to the remark on \hyperref[rem:bohr-radius-categorical-interpretation]{what is new} in a purely Hecke-algebraic Bohr radius.
 
 \begin{conjecture}[{Conjectured categorical derivation of $E_h = m_e c_q^2 \alpha_{EM}^2$ via $J^1$-vanishing in the molecular LP dual}]
   \label{conj:e-hartree-categorical-derivation}
@@ -1370,7 +1377,7 @@ $(1,1,1,1)$ & $-0.010$ & $-0.006$ \\
   \label{conj:bohr-radius-categorical}
   \blockannot[spec]{conj:bohr-radius-categorical}{QOU.Archimedean.bohr_radius_categorical}{meqou-empirics/predicted-spectra/bohr-radius-categorical.md}
   \uses{meqou-standard-model:prop:curvature-rank-no-gb-stratification, prop:bohr-model-from-scale-balance, cor:bohr-model-physical-scale, conj:bohr-model-closure, cor:bohr-kinetic-scale-from-dirac}
-\textbf{Proposition.} The dressed atomic \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} $T^{\mathrm{dressed}} \in H_n(q)$ with eigenvalues $(q^{2k+1}, -q^{-(2k+1)})$ at electronic shell $k$ admits a candidate categorical length scale
+\textbf{Proposition.} The dressed atomic transfer matrix $T^{\mathrm{dressed}} \in H_n(q)$ with eigenvalues $(q^{2k+1}, -q^{-(2k+1)})$ at electronic shell $k$ admits a candidate categorical length scale
 \[
   a_{0}^{\mathrm{cat}}
   \;=\;
@@ -1393,8 +1400,8 @@ A full categorical derivation requires defining $\Phi_{1}^{\mathrm{kin}}$ and $\
   \item \textbf{Symbolic crossing-type tracking.} Compute $V_i$ symbolically in $q$. Track the contributions of intra-atomic dressed versus inter-atomic bare crossings as distinct monomials.
   \item \textbf{Spectral-gap matching.} Define purely Hecke-algebraic spectral gaps $\Delta_{\mathrm{kin}}(k) :=\allowbreak{} \log\vert q^{2k+1}/q^{-(2k+1)}\vert  =\allowbreak{} (4k+\allowbreak{}2)\log q$ and $\Delta_{\mathrm{Coul}} :=\allowbreak{} \log\vert q/q^{-1}\vert  =\allowbreak{} 2\log q$.
   \item \textbf{Length-grading of the Hecke algebra.} Introduce an axiomatic length grading on $H_n(q)$. Assign length $\ell_b$ to bare generators $\sigma_{i,\mathrm{bare}}$ and $\ell_d \cdot (2k+1)$ to dressed generators $\sigma_{i,\mathrm{dressed},k}$.
-  \item \textbf{Gröbner–Shirshov spectral sequence decomposition.} Decompose the molecular Markov trace via the spectral sequence (collapse of the Gröbner–Shirshov spectral sequence). The \refterm{meqou-foundations:curvature-rank}{curvature-rank} does not split it further, since every standard basis word has rank $\infty$, so the kinetic and Coulomb contributions are not separated by curvature rank.
-  \item \textbf{Functorial uniqueness from $q \to 1$ smoothness.} Demand the \refterm{meqou-standard-model:archimedean-realization-functor}{archimedean realization functor} commutes smoothly with the $q \to 1$ limit. This recovers the standard Hartree formula $E_h = m_e c^2 \alpha_{EM}^2$.
+  \item \textbf{Gröbner–Shirshov spectral sequence decomposition.} Decompose the molecular Markov trace via the spectral sequence (collapse of the Gröbner–Shirshov spectral sequence). The curvature-rank does not split it further, since every standard basis word has rank $\infty$, so the kinetic and Coulomb contributions are not separated by curvature rank.
+  \item \textbf{Functorial uniqueness from $q \to 1$ smoothness.} Demand the archimedean realization functor commutes smoothly with the $q \to 1$ limit. This recovers the standard Hartree formula $E_h = m_e c^2 \alpha_{EM}^2$.
 \end{enumerate}
 
 The Gröbner–Shirshov spectral sequence and symbolic crossing-type tracking are the primary paths to resolving the multiplicative mixing of the transfer-matrix update.
@@ -1470,7 +1477,7 @@ Expressing the relationship as a trace ratio on the $q$-dimension layer reformul
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
 \toprule
-Quantity & \refterm{meqou-standard-model:categorical-proton}{Proton} anchor $q_0$ (primary) & Muon anchor $q_0^{(\mu)}$ (comparison) \\
+Quantity & Proton anchor $q_0$ (primary) & Muon anchor $q_0^{(\mu)}$ (comparison) \\
 \midrule
 $q$ & $1.1099785828$ & $1.1099785956$ \\
 $h = q - q^{-1}$ & $0.20906030$ & $0.20906032$ \\
@@ -1587,8 +1594,8 @@ Second-order Weber–Fechner asymptote & large-$d$ limit of $\mathrm{arsinh}(\et
 \toprule
 Fitted $\eta$ & Verdict on the direct $q_0 \leftrightarrow \text{color}$ identification \\
 \midrule
-$\eta \in [0.08, 0.13]$ & \textbf{Confirmation.} The \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} $q_0$ predicts macroscopic color perception with no rescaling. \\
-$\eta \in [0.02, 0.50]$ but outside $[0.08, 0.13]$ & \textbf{Refinement.} A scale renormalization $q_{\mathrm{color}} = q_0^{\,\alpha}$ between \refterm{meqou-annexes:aether}{aether} and retinal cone-cell physics is required. The exponent $\alpha$ derives from the cone-spectral-response cascade. \\
+$\eta \in [0.08, 0.13]$ & \textbf{Confirmation.} The aether deformation parameter $q_0$ predicts macroscopic color perception with no rescaling. \\
+$\eta \in [0.02, 0.50]$ but outside $[0.08, 0.13]$ & \textbf{Refinement.} A scale renormalization $q_{\mathrm{color}} = q_0^{\,\alpha}$ between aether and retinal cone-cell physics is required. The exponent $\alpha$ derives from the cone-spectral-response cascade. \\
 $\eta \notin [0.02, 0.50]$ or the $\mathrm{arsinh}$ form is rejected at $p < 0.001$ & \textbf{Falsification of the direct identification.} Either chromaticity projection decouples retinal perception from the Skein metric, or the $q$-chromaticity construction does not lift to macroscopic color perception via the standard functor. \\
 \bottomrule
 \end{tabular}
@@ -1652,15 +1659,15 @@ This visualization frames the valley of stability as a Diophantine approximation
 \textbf{Controls:}
 
 \begin{itemize}
-  \item \textbf{$q$ slider:} Varies the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} from $1.0$ (classical, no Coulomb) to $2.0$ (deep quantum). Default: the \refterm{meqou-annexes:aether}{aether} $q$.
+  \item \textbf{$q$ slider:} Varies the aether deformation parameter from $1.0$ (classical, no Coulomb) to $2.0$ (deep quantum). Default: the aether $q$.
   \item \textbf{View:} Toggles between the $(p, n)$-plane and the $(A, n/p)$-plane.
 \end{itemize}
 
 \textbf{Display:}
 
 \begin{itemize}
-  \item \textbf{Blue curve:} Continuous beta-stability line $p^*(A) = A/(2 + cA^{2/3})$ from the \refterm{meqou-standard-model:skein-binding-lagrangian}{Skein binding Lagrangian}.
-  \item \textbf{Green dots:} Integer lattice points $(p_{\mathrm{stab}}, n_{\mathrm{stab}})$ for observed stable \refterm{meqou-standard-model:isotope-word}{isotopes}.
+  \item \textbf{Blue curve:} Continuous beta-stability line $p^*(A) = A/(2 + cA^{2/3})$ from the Skein binding Lagrangian.
+  \item \textbf{Green dots:} Integer lattice points $(p_{\mathrm{stab}}, n_{\mathrm{stab}})$ for observed stable isotopes.
   \item \textbf{Red segments:} Diophantine error $\varepsilon(A)$ (vertical distance from each lattice point to the curve).
   \item \textbf{Gold diamonds:} Stability pairs (shell closures).
   \item \textbf{Shaded band:} Valley width (range of $p$ values within one beta-decay half-life of the stable isotope).
@@ -1824,7 +1831,7 @@ $e^-$ ($\sigma_0\sigma_1\sigma_0$) & $(0,1,0)$ & $+0.4750$ & $20.5\%$ \\
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l c c c c}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $A$ & $A \bmod 2$ & Observed $J$ & Consistent \\
+Nucleus & $A$ & $A \bmod 2$ & Observed $J$ & Consistent \\
 \midrule
 ${}^{1}\mathrm{H}$ & 1 & odd & $1/2$ & $\checkmark$ \\
 ${}^{2}\mathrm{H}$ & 2 & even & $1$ & $\checkmark$ \\
@@ -1846,7 +1853,7 @@ This section uses \emph{Particles}, \emph{Mass Analysis} and \emph{Nuclear Inter
 
 The $\beta$ endpoint energy comes from the imaginary part of the complex volume, but the rate needs more: the squared matrix element of the skein transition and the phase space. This section builds the half-life formula and separates what the model computes from what it takes as input.
 
-In the ratio of parent and daughter \refterm{meqou-annexes:markov-trace}{Markov traces}, the exponential growth of each trace cancels, but this ratio is not the squared matrix element, which stays an input. The formula is the hadron half-life, with remarks on its derivation, its sensitivity at $q_0$, and its relation to the Fermi constant. The KMS passivity proposition treats the free neutron: the axial coupling, the Cabibbo weight and a lifetime evaluated at the proton anchor. The last part defines the self-deformation of $q$ by linking density and proves its sign. This is the postulated correction to the classical fifth-power law, and it is labelled as a postulate.
+In the ratio of parent and daughter Markov traces, the exponential growth of each trace cancels, but this ratio is not the squared matrix element, which stays an input. The formula is the hadron half-life, with remarks on its derivation, its sensitivity at $q_0$, and its relation to the Fermi constant. The KMS passivity proposition treats the free neutron: the axial coupling, the Cabibbo weight and a lifetime evaluated at the proton anchor. The last part defines the self-deformation of $q$ by linking density and proves its sign. This is the postulated correction to the classical fifth-power law, and it is labelled as a postulate.
 
 \phantomsection\label{rem:hadron-half-life-derivation}\phantomsection\label{rem:hadron-half-life-comparison}\phantomsection\label{rem:hadron-half-life-fermi}\phantomsection\label{rem:weak-kms-neutron-lifetime-comparison}\begin{table}[htbp]
   \centering
@@ -1855,7 +1862,7 @@ In the ratio of parent and daughter \refterm{meqou-annexes:markov-trace}{Markov 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l l l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $(p, n)$ & $A$ & $\ell_{\mathrm{net}}$ & $\delta q$ & $\delta q / q_0$ \\
+Nucleus & $(p, n)$ & $A$ & $\ell_{\mathrm{net}}$ & $\delta q$ & $\delta q / q_0$ \\
 \midrule
 ${}^{3}\mathrm{H}$ & $(1, 2)$ & 3 & $-1$ & $-0.0011$ & $-0.10\%$ \\
 ${}^{14}\mathrm{C}$ & $(6, 8)$ & 14 & $-13$ & $-0.0007$ & $-0.06\%$ \\
@@ -1876,7 +1883,7 @@ This section uses \emph{Particles}, \emph{Mass Analysis} and \emph{Nuclear Inter
 
 Two things stand between the half-life formula and real $\beta$ emitters. One is the Coulomb pull of the nucleus on the outgoing electron. The other is a normal-form algorithm that can handle braid words with many nucleons. This section supplies both.
 
-On the Coulomb side, the \hyperref[rem:skein-coulomb-enhancement]{skein–Coulomb enhancement} counts electron–proton crossing insertions, which reproduces the Fermi enhancement. Two tables cover six test nuclei and their $\log ft$ classes. The \hyperref[conj:annular-blob-coulomb-and-sylvester-decay]{annular-blob conjecture} extends this to larger cores by Poisson holonomy and a Sylvester determinant. On the algebraic side, the \hyperref[rem:groebner-nf-computation]{normal-form computation} reduces nuclear words modulo the \refterm{meqou-annexes:groebner-shirshov-basis}{Gröbner–Shirshov} quotient ideals. Its tables show the Coxeter-length strata collapsing into factorial histogram polynomials, and the \hyperref[rem:kummer-shell-closure]{Kummer remark} reads shell closure as $\mu_n$ torsion. The \hyperref[rem:nf-computation-strategy]{strategy remark} is purely computational. The \hyperref[rem:skein-shell-correction]{shell-correction remark} then factors the doubly magic $N = Z$ nuclei into $\alpha$-cluster sub-links.
+On the Coulomb side, the \hyperref[rem:skein-coulomb-enhancement]{skein–Coulomb enhancement} counts electron–proton crossing insertions, which reproduces the Fermi enhancement. Two tables cover six test nuclei and their $\log ft$ classes. The \hyperref[conj:annular-blob-coulomb-and-sylvester-decay]{annular-blob conjecture} extends this to larger cores by Poisson holonomy and a Sylvester determinant. On the algebraic side, the \hyperref[rem:groebner-nf-computation]{normal-form computation} reduces nuclear words modulo the Gröbner–Shirshov quotient ideals. Its tables show the Coxeter-length strata collapsing into factorial histogram polynomials, and the \hyperref[rem:kummer-shell-closure]{Kummer remark} reads shell closure as $\mu_n$ torsion. The \hyperref[rem:nf-computation-strategy]{strategy remark} is purely computational. The \hyperref[rem:skein-shell-correction]{shell-correction remark} then factors the doubly magic $N = Z$ nuclei into $\alpha$-cluster sub-links.
 
 \phantomsection\label{rem:skein-coulomb-enhancement}\begin{table}[htbp]
   \centering
@@ -1885,7 +1892,7 @@ On the Coulomb side, the \hyperref[rem:skein-coulomb-enhancement]{skein–Coulom
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $Z_d$ & $\langle F_q \rangle$ & Effect on $\Gamma_\beta$ \\
+Nucleus & $Z_d$ & $\langle F_q \rangle$ & Effect on $\Gamma_\beta$ \\
 \midrule
 ${}^{3}\mathrm{H}$ & 2 & $1.4$ & $+40\%$ \\
 ${}^{14}\mathrm{C}$ & 7 & $1.5$ & $+50\%$ \\
@@ -1905,7 +1912,7 @@ ${}^{210}\mathrm{Bi}$ & 84 & $5.0$ & $+400\%$ \\
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $\log ft$ & Classification & $\lvert\mathcal{M}\rvert^2$ \\
+Nucleus & $\log ft$ & Classification & $\lvert\mathcal{M}\rvert^2$ \\
 \midrule
 ${}^{3}\mathrm{H}$ & 3.05 & Superallowed & $\sim 6$ \\
 ${}^{14}\mathrm{C}$ & 9.04 & Hindered allowed & $\sim 10^{-6}$ \\
@@ -1970,9 +1977,9 @@ whose $2 \times 2$ determinant equals $(1 +\allowbreak{} g_{PP})(1 -\allowbreak{
   \caption{Pauli factors $F_{\mathrm{Pauli}}^{(A)}$ across light nuclei, in characters}
   \label{tbl:groebner-nf-computation-table3-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{c c c c c}
+\begin{tabular}{cc>{\raggedright\arraybackslash}p{0.352\linewidth}cc}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $(Z, N)$ & $F_{\mathrm{Pauli}}^{(A)} =\allowbreak{} (-1)^{\binom{A}{2}} q^{2(\binom{N}{2}-\binom{Z}{2})}$ & at $q_0$ & Magic? \\
+Nucleus & $(Z, N)$ & $F_{\mathrm{Pauli}}^{(A)} =\allowbreak{} (-1)^{\binom{A}{2}} q^{2(\binom{N}{2}-\binom{Z}{2})}$ & at $q_0$ & Magic? \\
 \midrule
 ${}^4\mathrm{He}$ & $(2, 2)$ & $1$ & $1$ & $\star\star$ doubly magic \\
 ${}^5\mathrm{He}$ & $(2, 3)$ & $q^{4}$ & $\approx 1.518$ &  \\
@@ -2015,7 +2022,7 @@ $6$ & $[2]_r^2 \cdot [3]_r^2 \cdot [5]_r$ \\
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.387\linewidth}>{\raggedright\arraybackslash}p{0.434\linewidth}}
 \toprule
-Length $\ell$ & Physical meaning & Role in the \refterm{meqou-standard-model:stable-nucleus}{nucleus} \\
+Length $\ell$ & Physical meaning & Role in the nucleus \\
 \midrule
 $0$ & Identity $\mathbf{1}$ — no crossings active & The bare, unperturbed configuration \\
 $1$ & Single $\sigma_i$ — one crossing active & A single nucleon-pair interaction \\
@@ -2032,9 +2039,9 @@ $L_{\max}$ & All crossings in the chain active & The fully correlated state (dom
   \caption{Closed $\alpha$-cluster sub-link decompositions of doubly magic $N = Z$ nuclei}
   \label{tbl:skein-shell-correction-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{rrl>{\raggedright\arraybackslash}p{0.155\linewidth}l}
+\begin{tabular}{r r l l l}
 \toprule
-$p$ & $n$ & \refterm{meqou-standard-model:stable-nucleus}{Nucleus} & Closed sub-links & Shell type \\
+$p$ & $n$ & Nucleus & Closed sub-links & Shell type \\
 \midrule
 2 & 2 & $^4$He & $\mathcal{N}(2,2)$ is itself closed & doubly-closed \\
 8 & 8 & $^{16}$O & $4 \times \mathcal{N}(2,2)$ & $\alpha$-cluster \\
@@ -2596,10 +2603,10 @@ Which nuclei are stable & $p^*(A)$ from the beta-stability line at $q$ & From $q
 Sensitivity to $q$ & $\partial \ln \Gamma / \partial \ln q \approx\allowbreak{} 48$ & Exact \\
 Ground-state ordering & Minimum $\Phi_q$ over braid representatives & Computed (A $\le$ 14 exhaustive) \\
 Markov trace & $\mathrm{tr}(\mathcal{N}) =\allowbreak{} \prod_i \hat{V}_i$ & \textbf{Theorem} \\
-Trace sign structure & $\mathrm{sign}(\mathrm{tr})$ per \refterm{meqou-standard-model:stable-nucleus}{nucleus} & Exact (Singular) \\
+Trace sign structure & $\mathrm{sign}(\mathrm{tr})$ per nucleus & Exact (Singular) \\
 Hecke step count & $\Delta(\text{R2 steps}) = -1$ universally & Computed \\
 Writhe change & $\Delta w = A - 1$ & Computed \\
-Emission topology & $L_0^{-} =\allowbreak{} T_{2,3} \sqcup T_{1,0}^{\sigma}$ ($\beta^-$: $e^- + \nu_e^{\sigma}$) & Two-strand torus-knot model only (trefoil \refterm{meqou-standard-model:electron-knot}{electron}; not re-derived for $e^- = \sigma_0\sigma_1\sigma_0$) \\
+Emission topology & $L_0^{-} =\allowbreak{} T_{2,3} \sqcup T_{1,0}^{\sigma}$ ($\beta^-$: $e^- + \nu_e^{\sigma}$) & Two-strand torus-knot model only (trefoil electron; not re-derived for $e^- = \sigma_0\sigma_1\sigma_0$) \\
 Shell blocking & $e_i p_n = 0$ in TL (Jones--Wenzl kills smoothing) & Algebraic \\
 Nucleon masses & $m_\mathfrak{p} =\allowbreak{} \mathcal{S}_{\mathfrak{u}\mathfrak{u}} +\allowbreak{} 2\mathcal{S}_{\mathfrak{u}\mathfrak{d}}$ & Not predicted: the two dressed quark masses can reproduce any $(m_\mathfrak{p}, m_\mathfrak{n})$ \\
 Mass splitting & $m_n -\allowbreak{} m_p =\allowbreak{} [2]_q(\mu_\mathfrak{d} -\allowbreak{} \mu_\mathfrak{u})/(q^{1/2} +\allowbreak{} q^{-1/2})$ & Algebraic identity at $1/(q^{1/2}+q^{-1/2})$; the per-quark split itself is a fitted ansatz \\
@@ -2636,7 +2643,7 @@ $5$ & no & no & no & no &  &  \\
 \phantomsection\label{prose:gs-ideals-palindromic-closure-intro}
 This section uses \emph{Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower}.
 
-The shell-closure normal form of Volume II shows palindromic Coxeter-length histograms at closed shells. This section explains why, through two quotient ideals of the \refterm{meqou-annexes:hecke-algebra}{Hecke algebra}.
+The shell-closure normal form of Volume II shows palindromic Coxeter-length histograms at closed shells. This section explains why, through two quotient ideals of the Hecke algebra.
 
 The two ideals are defined in one block: $I_8$ removes non-adjacent free commutators, and $I_9$ truncates saturated shell blocks. The main theorem is the \hyperref[thm:optimal-normal-form-valley]{valley collapse}. Modulo $I_8 + I_9$, a prefix-closed normal-form support of size up to $A!$ collapses to exactly $A$ terms. The \hyperref[conj:optimal-normal-form-valley-coefficients]{coefficient conjecture} proposes that nuclear normal forms in the valley have such a support, with trace-tracking coefficients. The remaining tables and remarks are evidence for $A = 3$ to $6$: dominant Coxeter words, incremental energies, coefficient sizes, and the palindromic histograms themselves.
 
@@ -2670,7 +2677,7 @@ The raw normal form of the sequential build contains up to $A!$ terms. Applying 
   + c_{A-1} \cdot \sigma_{A-2}.
 \]
 
-That the Gröbner--Shirshov normal form of a \refterm{meqou-standard-model:stable-nucleus}{nucleus} in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as \hyperref[conj:optimal-normal-form-valley-coefficients]{a conjecture}.
+That the Gröbner--Shirshov normal form of a nucleus in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as \hyperref[conj:optimal-normal-form-valley-coefficients]{a conjecture}.
 \end{theorem}
 
 \begin{proof}[{Proof that a prefix-closed normal-form support collapses to exactly $A$ terms}]
@@ -2692,11 +2699,11 @@ Recall the two absorption rules of the quotient ideals, both relative to the sup
   \label{conj:optimal-normal-form-valley-coefficients}
   \blockannot[drafted]{conj:optimal-normal-form-valley-coefficients}{}{meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md}
   \uses{thm:optimal-normal-form-valley, meqou-standard-model:prop:shell-closure-normal-form, meqou-standard-model:def:transfer-matrix-operator}
-For every \refterm{meqou-standard-model:stable-nucleus}{nucleus} $\mathcal{N}(Z, N)$ in the valley of stability, $N \geq Z - 1$, with $A = Z + N \geq 2$:
+For every nucleus $\mathcal{N}(Z, N)$ in the valley of stability, $N \geq Z - 1$, with $A = Z + N \geq 2$:
 
 \begin{enumerate}
   \item the Gröbner--Shirshov normal form of the sequentially built nucleus (shell closure normal form) has a prefix-closed support that contains the empty word and every generator $\sigma_0, \ldots, \sigma_{A-2}$, so that \hyperref[thm:optimal-normal-form-valley]{the optimal normal form theorem} applies and leaves exactly $A$ terms;
-  \item the surviving coefficient of $\sigma_i$ is the Markov-traced volume $c_i = \hat{V}_i(q)$ of the \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} chain at that generator.
+  \item the surviving coefficient of $\sigma_i$ is the Markov-traced volume $c_i = \hat{V}_i(q)$ of the transfer matrix chain at that generator.
 \end{enumerate}
 
 \textbf{Status.} Part 1 is supported by a partial argument: multiplying a prefix-closed support by a crossing factor $c\,\sigma_k + d$ with $d \neq 0$ keeps it prefix-closed, because every new word $w\,\sigma_k$ has its prefix $w$ still present. The argument does not control the Hecke reductions and cancellations that follow each multiplication, and it does not use the valley condition, whose role is open. Part 2 has no proof.
@@ -2852,7 +2859,7 @@ This section uses \emph{Mass Analysis} and \emph{Post-Wall Archimedean Period an
 
 Volume II finds the sign of the nuclear Skein polynomial in closed form: protons always contribute positive factors, and only a neutron with an odd number of nucleons after it can contribute a negative one. This section lists the data behind that result over $\mathbb{R}$.
 
-Four tables come in order. They list the \refterm{meqou-annexes:hecke-algebra}{Hecke} eigenvalues for $pp$, $nn$ and $pn$ pairs, the signs of the traced volumes for the alternating order, the cancellation in the normal form as $A$ grows, and the values in the $q$-factorial inequality. The \hyperref[rem:skein-finiteness-bound-interpretation]{remark} says what the sign does and does not bound.
+Four tables come in order. They list the Hecke eigenvalues for $pp$, $nn$ and $pn$ pairs, the signs of the traced volumes for the alternating order, the cancellation in the normal form as $A$ grows, and the values in the $q$-factorial inequality. The \hyperref[rem:skein-finiteness-bound-interpretation]{remark} says what the sign does and does not bound.
 
 \begin{table}[htbp]
   \centering
@@ -2937,7 +2944,7 @@ This section uses \emph{Knots, Particles, and Confinement}, \emph{Mass Analysis}
 
 The sign of the Skein polynomial does not see individual decays. Resolving individual $\mathcal{Q}_q$-values needs a basis in which the transition operator is diagonal. The embeddable torus knots on $\Sigma_4$ provide one.
 
-The result is the spectral decomposition: over the torus-knot basis, which is self-dual and graded by jet order, the expansion of $\mathcal{Q}_q$ stops at degree two. Tables give the jet-order stratification, the \refterm{meqou-annexes:markov-trace}{Markov traces} of the basis knots and a geometric reading of each factor. A comparison evaluates the degree-two shell factor at the aether deformation parameter. The \hyperref[rem:spectral-decomposition-qvalue-interpretation]{self-dual remark} explains why the decomposition is exact, and the \hyperref[rem:spectral-decomposition-qvalue-geometric]{error remark} says where it is not. The \hyperref[rem:rj-inner-product-interpretation]{Rosso–Jones remark} reads the inner product as the archimedean descent of the categorical trace, which leads to the explicit \hyperref[rem:shell-construction-rules]{shell-construction rules}.
+The result is the spectral decomposition: over the torus-knot basis, which is self-dual and graded by jet order, the expansion of $\mathcal{Q}_q$ stops at degree two. Tables give the jet-order stratification, the Markov traces of the basis knots and a geometric reading of each factor. A comparison evaluates the degree-two shell factor at the aether deformation parameter. The \hyperref[rem:spectral-decomposition-qvalue-interpretation]{self-dual remark} explains why the decomposition is exact, and the \hyperref[rem:spectral-decomposition-qvalue-geometric]{error remark} says where it is not. The \hyperref[rem:rj-inner-product-interpretation]{Rosso–Jones remark} reads the inner product as the archimedean descent of the categorical trace, which leads to the explicit \hyperref[rem:shell-construction-rules]{shell-construction rules}.
 
 \begin{table}[htbp]
   \centering
@@ -2966,9 +2973,9 @@ $\geq 3$ & $\emptyset$ on $\Sigma_4$ & Tower terminates (null jet) \\
 \toprule
 Factor & Geometry \\
 \midrule
-$\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})$ & \refterm{meqou-foundations:exceptional-divisor}{Exceptional divisor} levels traversed (\refterm{meqou-geometry-and-mass:color-tube-fibers}{color tube} degrees) \\
+$\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})$ & Exceptional divisor levels traversed (color tube degrees) \\
 $\hbar_q = (q-1)/q$ & Action quantum per divisor step (discrete fiber spacing) \\
-$m_e / 3$ & Mass per crossing of the \refterm{meqou-standard-model:electron-knot}{electron} word ($\sigma_0\sigma_1\sigma_0$ has $3$ letters; the backup trefoil $\tau(2,3)$ has $3$ crossings) \\
+$m_e / 3$ & Mass per crossing of the electron word ($\sigma_0\sigma_1\sigma_0$ has $3$ letters; the backup trefoil $\tau(2,3)$ has $3$ crossings) \\
 $F(\tau(k^*), N)$ & Spectral projection onto the active divisor \\
 \bottomrule
 \end{tabular}
@@ -3052,7 +3059,7 @@ Fr & 87 & 7 & 4.07 & 1 \\
   \blockannot[spec]{conj:hydrogen-shell-writhe}{QOU.BringsSurface.hydrogen_shell_writhe_ruled}{meqou-empirics/predicted-spectra/hydrogen-shell-writhe.md}
   \uses{meqou-standard-model:def:electron-knot}
 \textbf{Proposition (conditional on Quarks as Borromean-linked unknots in the exceptional divisor).}
-Let $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ be the electron word (electron knot), whose closure is the Hopf link, Hopf-linked to a \refterm{meqou-standard-model:categorical-proton}{proton} anchor. For $n \geq 1$ let the level-$n$ word be
+Let $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ be the electron word (electron knot), whose closure is the Hopf link, Hopf-linked to a proton anchor. For $n \geq 1$ let the level-$n$ word be
 \[
   e_n = \sigma_0\sigma_1\sigma_0\,\sigma_2\sigma_3\cdots\sigma_n \in B_{n+2},
   \qquad e_1 = e^-,
@@ -3067,7 +3074,7 @@ obtained from $e^-$ by $n - 1$ strand-adding curls. Let $w$ be the writhe (expon
 
 \textbf{Single-component trefoil model.} In the alternative model where the shell-$n$ electron is the two-strand word $\sigma_0^{2n+1} \in B_2$ (closing to $T_{2,2n+1}$, with ground state $T_{2,3}$), the shell number is $n = (w - 1)/2$ with $w = 2n + 1$. The two models agree at the ground state $w = 3$, $n = 1$ and diverge for $n \geq 2$.
 
-\textbf{Archimedean specialisation.} What follows evaluates generic $q$-deformation identities at the real-valued \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} $q_0$. The categorical identities remain valid over any abstract coefficient ring.
+\textbf{Archimedean specialisation.} What follows evaluates generic $q$-deformation identities at the real-valued aether deformation parameter $q_0$. The categorical identities remain valid over any abstract coefficient ring.
 \end{conjecture}
 
 \phantomsection\label{rem:hydrogen-orbitals}\phantomsection\label{rem:hydrogen-orbital-tables}\section{Topological mass and volume-tower transcendence}
@@ -3105,13 +3112,13 @@ Here $q > 1$ represents the aether deformation parameter and $\hbar_q$ represent
   \caption{Summary of torus-knot, torus-link, and Hopf-linking notation}
   \label{tbl:knot-formula-table-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.873\linewidth}}
+\begin{tabular}{l l}
 \toprule
 Symbol & Meaning \\
 \midrule
 $T_{m,n}$ & Torus knot generator (winding numbers $m, n$) \\
 $T(2,n)$ & Torus link ($n$ even) or knot ($n$ odd) \\
-$\oplus$ & Hopf linking on \refterm{meqou-foundations:exceptional-divisor}{exceptional divisor} $\mathcal{S}_c$ \\
+$\oplus$ & Hopf linking on exceptional divisor $\mathcal{S}_c$ \\
 $[\cdot,\cdot,\cdot]_p$ & Color-tube linking through $(r,g,b)$ fibers \\
 $\sigma$ & Skein crossing change (transmutation) \\
 $K^{\sigma}$ & Mirror (antiparticle) of knot $K$ \\
@@ -3130,13 +3137,13 @@ $N \cdot K$ & $N$ copies of knot $K$ in a multi-component link \\
 \toprule
 Particle & Symbol & Knot formula & $g$ & Crossings \\
 \midrule
-\refterm{meqou-standard-model:photon}{Photon} & $\gamma$ & $\mathbf{1}_{B_4}$ (4-strand id; closure $= 4 \cdot \unknot$) & $0$ & $0$ \\
-\refterm{meqou-standard-model:neutrino-knot}{Neutrino} & $\nu$ & $\unknot$ (1-strand) & $0$ & $0$ \\
-\refterm{meqou-standard-model:electron-knot}{Electron} & $e^-$ & $\sigma_0\sigma_1\sigma_0$, closure Hopf link $T_{2,2}$ (backup: $T_{2,3}$) & $0$ & $2$ \\
+Photon & $\gamma$ & $\mathbf{1}_{B_4}$ (4-strand id; closure $= 4 \cdot \unknot$) & $0$ & $0$ \\
+Neutrino & $\nu$ & $\unknot$ (1-strand) & $0$ & $0$ \\
+Electron & $e^-$ & $\sigma_0\sigma_1\sigma_0$, closure Hopf link $T_{2,2}$ (backup: $T_{2,3}$) & $0$ & $2$ \\
 Muon & $\mu^-$ & $T_{2,5}$ (two-strand torus-knot model; three-strand word $4^2_1$) & $2$ & $5$ \\
 Tau & $\tau^-$ & $T_{2,7}$ (two-strand torus-knot model; three-strand word $\sigma_0^6\sigma_1^{-1} \to T(2,6)$) & $3$ & $7$ \\
-\refterm{meqou-standard-model:up-quark}{Up quark} & $\mathfrak{u}$ & unknot strand, $\sigma_i$ (partner $e^-$) & $0$ & $0$ \\
-\refterm{meqou-standard-model:down-quark}{Down quark} & $\mathfrak{d}$ & unknot strand, $\sigma_i^{-1}$ (partner $e^+$) & $0$ & $0$ \\
+Up quark & $\mathfrak{u}$ & unknot strand, $\sigma_i$ (partner $e^-$) & $0$ & $0$ \\
+Down quark & $\mathfrak{d}$ & unknot strand, $\sigma_i^{-1}$ (partner $e^+$) & $0$ & $0$ \\
 Strange quark & $\mathfrak{s}$ & unknot strand, $\sigma_i^{-1}$ (partner $T_{2,5}^{\sigma}$) & $0$ & $0$ \\
 Charm quark & $\mathfrak{c}$ & unknot strand, $\sigma_i$ (partner $T_{2,5}$) & $0$ & $0$ \\
 Bottom quark & $\mathfrak{b}$ & unknot strand, $\sigma_i^{-1}$ (partner $T_{2,7}^{\sigma}$) & $0$ & $0$ \\
@@ -3169,12 +3176,12 @@ Higgs boson $h$ (mass word) & $H$ & $T(2,8)$ & $2$ & $8$ \\
   \caption{Composite Borromean and Hopf-linked topological formulas for baryons and mesons}
   \label{tbl:knot-formula-table-table4-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.258\linewidth}}
+\begin{tabular}{l l l}
 \toprule
 Particle & Symbol & Knot formula \\
 \midrule
-\refterm{meqou-standard-model:categorical-proton}{Proton} & $\mathfrak{p}$ & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
-\refterm{meqou-standard-model:categorical-neutron}{Neutron} & $\mathfrak{n}$ & $[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
+Proton & $\mathfrak{p}$ & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
+Neutron & $\mathfrak{n}$ & $[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
 $\pi^+$ &  & $\mathfrak{u} \oplus\allowbreak{} \mathfrak{d}^{\sigma}$ \\
 $\pi^0$ &  & $(\mathfrak{u} \oplus\allowbreak{} \mathfrak{u}^{\sigma} +\allowbreak{} \mathfrak{d} \oplus\allowbreak{} \mathfrak{d}^{\sigma})/\!\sqrt{2}$ \\
 $K^+$ &  & $\mathfrak{u} \oplus\allowbreak{} \mathfrak{s}^{\sigma}$ \\
@@ -3192,7 +3199,7 @@ $\Sigma^+$ &  & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{s}]_p \oplus\allowbreak{
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $A$ & $Z$ & Knot formula \\
+Nucleus & $A$ & $Z$ & Knot formula \\
 \midrule
 Hydrogen & $1$ & $1$ & $\mathfrak{p} \oplus e^-$ \\
 Deuterium & $2$ & $1$ & $\mathfrak{p} \oplus\allowbreak{} \mathfrak{n} \oplus\allowbreak{} e^-\allowbreak{}$ \\
@@ -3397,7 +3404,7 @@ super-classical & $q^{*}_{\mathrm{gold}} =\allowbreak{} \varphi^2 \approx\allowb
 \phantomsection\label{sec:topological-mass-pl-sw-duality-preamble}
 This section uses \emph{Mass Analysis} and \emph{Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower}.
 
-The residue calculus of the \refterm{meqou-annexes:markov-trace}{Markov trace} and the thimble decomposition of Seiberg–Witten theory describe the same periods from two sides. Each \refterm{meqou-annexes:groebner-shirshov-basis}{Gröbner–Shirshov} reduction step is a Picard–Lefschetz transition, and each cyclotomic pole is a critical locus. This section uses that duality to bound where the aether deformation parameter can lie.
+The residue calculus of the Markov trace and the thimble decomposition of Seiberg–Witten theory describe the same periods from two sides. Each Gröbner–Shirshov reduction step is a Picard–Lefschetz transition, and each cyclotomic pole is a critical locus. This section uses that duality to bound where the aether deformation parameter can lie.
 
 The confinement band and bar $T$-duality are proved in Volume II. Here a \hyperref[rem:bar-self-dual-confinement-band-comparison]{comparison} places $q_0$ inside the band. The bar-transfer principle is the tool that makes one-sided bounds two-sided for free, for any property invariant under the bar involution. Two symmetry results finish the section. The golden quartet $\{\pm\varphi^{\pm1}\}$ is one Galois orbit, and the dihedral $D_4$ action acts on the moduli line.
 
@@ -3407,9 +3414,9 @@ The confinement band and bar $T$-duality are proved in Volume II. Here a \hyperr
 \phantomsection\label{prose:jwst-aeon-initiations-intro}
 This section uses \emph{Mass Analysis} and \emph{Gravity and Spacetime Emergence}.
 
-At the edge of the positive region of the \refterm{meqou-annexes:hecke-algebra}{Hecke} Gram pairing, admissible density matrices lose rank. This section asks what that boundary geometry predicts, and tests it against an observation: the compact "Little Red Dots" seen by JWST at redshift 4–9 \cite{matthee2024,greene2024}.
+At the edge of the positive region of the Hecke Gram pairing, admissible density matrices lose rank. This section asks what that boundary geometry predicts, and tests it against an observation: the compact "Little Red Dots" seen by JWST at redshift 4–9 \cite{matthee2024,greene2024}.
 
-The mathematics comes first. The spectrahedral collapse proves a rank drop for an auxiliary Gram pencil and contrasts it with the canonical Markov parameter, whose positivity lives on the \refterm{meqou-annexes:temperley-lieb-algebra}{Temperley–Lieb} quotient. Remarks give the dissolution hierarchy, a bootstrap analogy and the prior art. \hyperref[conj:tilting-module-rigidity]{Tilting rigidity} at the root-of-unity boundary is stated as a conjecture. Gauge conformal invariance of the photon–electron transfer matrix is proved, and it leads to the differential $q$-redshift theorem: the conformal lapse cancels and Balmer flux is conserved through a Gabriel's-horn throat. The \hyperref[conj:three-phase-balmer-cutoff]{three-phase cutoff} is conditional. The closing comparison applies these results to the Little Red Dot spectra, with no fitted parameter.
+The mathematics comes first. The spectrahedral collapse proves a rank drop for an auxiliary Gram pencil and contrasts it with the canonical Markov parameter, whose positivity lives on the Temperley–Lieb quotient. Remarks give the dissolution hierarchy, a bootstrap analogy and the prior art. \hyperref[conj:tilting-module-rigidity]{Tilting rigidity} at the root-of-unity boundary is stated as a conjecture. Gauge conformal invariance of the photon–electron transfer matrix is proved, and it leads to the differential $q$-redshift theorem: the conformal lapse cancels and Balmer flux is conserved through a Gabriel's-horn throat. The \hyperref[conj:three-phase-balmer-cutoff]{three-phase cutoff} is conditional. The closing comparison applies these results to the Little Red Dot spectra, with no fitted parameter.
 
 On cosmological scales, photon-number conservation in an axion-free vacuum (where real-$q$ orientation locks strong CP without introducing photon--axion dimming) enforces the Etherington distance-duality law $d_L = (1+z)^2 d_A$ with $\eta_{\mathrm{DD}} = 1$ to $1.94 \times 10^{-121}$, clearing Pantheon+ and DESI cosmic-transparency bounds. The same reciprocity fixes Tolman surface-brightness dimming $(1+z)^{-4}$ to a factor of $216\times$ relative to static tired-light scaling at JWST redshift $z = 5$, and maps the Planck--SH0ES Hubble offset identically onto a Type Ia supernova absolute-magnitude shift $\Delta M_B = +0.1758\;\mathrm{mag}$.
 
@@ -3417,11 +3424,11 @@ On cosmological scales, photon-number conservation in an axion-free vacuum (wher
   \label{conj:tilting-module-rigidity}
   \blockannot[spec]{conj:tilting-module-rigidity}{QOU.Archimedean.tilting_module_rigidity}{meqou-empirics/predicted-spectra/tilting-module-rigidity.md}
   \uses{meqou-standard-model:prop:spectrahedral-phase-collapse}
-\emph{Conjecturally, the extreme vertices of the collapsed spectrahedron are uniquely determined by the tilting modules of the \refterm{meqou-standard-model:cemetery-group}{Cemetery group}. These modules act as invariant tensor structures. They restrict the kernel of $G(q)$ and force the non-zero eigenvalues of the collapsed state to be generated exclusively by words in $q$ and $q^{-1}$.}
+\emph{Conjecturally, the extreme vertices of the collapsed spectrahedron are uniquely determined by the tilting modules of the Cemetery group. These modules act as invariant tensor structures. They restrict the kernel of $G(q)$ and force the non-zero eigenvalues of the collapsed state to be generated exclusively by words in $q$ and $q^{-1}$.}
 \end{conjecture}
 
 \phantomsection\label{rem:tilting-module-rigidity-context}\phantomsection\label{prose:eigenspace-invariance-intro}
-When the \refterm{meqou-standard-model:photon}{photon}–\refterm{meqou-standard-model:electron-knot}{electron} \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} $T_{\gamma e}$ is evaluated across a spatially varying local modulus $q_{\mathrm{local}}(t)$, the variance of the Reeb flow broadens the radiative transition pathways while preserving the relative ratios of the \refterm{meqou-annexes:wedderburn-decomposition}{Wedderburn} eigenspaces. The following theorem proves that gauge conformal invariance protects the higher-order emission pole ratios against distortion under local shifts of $q$.
+When the photon–electron transfer matrix $T_{\gamma e}$ is evaluated across a spatially varying local modulus $q_{\mathrm{local}}(t)$, the variance of the Reeb flow broadens the radiative transition pathways while preserving the relative ratios of the Wedderburn eigenspaces. The following theorem proves that gauge conformal invariance protects the higher-order emission pole ratios against distortion under local shifts of $q$.
 
 \phantomsection\label{rem:gauge-conformal-invariance-interpretation}\begin{conjecture}[{[Conditional] Three-phase Gabriel's-horn Balmer cutoff}]
   \label{conj:three-phase-balmer-cutoff}
@@ -3447,9 +3454,9 @@ Gabriel's horn $r = 1/x$, $x \ge 1$, has volume $\pi(1 - 1/X) \to \pi$ but surfa
 \end{remark}
 
 \phantomsection\label{prose:outro-predicted-spectra}
-This completes the derivation of the predicted particle, nuclear, and atomic spectra. From the first-generation lepton knot assignments, Breit–Wheeler pair creation, and Borromean nucleon uniqueness through the genus-$4$ torus-knot force carriers, the categorical Hartree and Bohr scales, the Diophantine stability valley, \refterm{meqou-standard-model:hadron}{hadron} half-life recurrences, and the Rumer–Jones periodic-table shell closures, the categorical pipeline produces a parameter-free family of spectral laws.
+This completes the derivation of the predicted particle, nuclear, and atomic spectra. From the first-generation lepton knot assignments, Breit–Wheeler pair creation, and Borromean nucleon uniqueness through the genus-$4$ torus-knot force carriers, the categorical Hartree and Bohr scales, the Diophantine stability valley, hadron half-life recurrences, and the Rumer–Jones periodic-table shell closures, the categorical pipeline produces a parameter-free family of spectral laws.
 
-The next chapter, \hyperref[chap:observations]{Physical Observations}, evaluates these symbolic laws at the calibrated \refterm{meqou-annexes:aether}{aether} modulus $q_0 \approx 1.1100$, confronts every sector with CODATA 2022 \cite{codata2022}, PDG 2024 \cite{pdg2024}, and AME 2020 \cite{ame2020} precision measurements, and formulates concrete experimental falsifiability tests.
+The next chapter, \hyperref[chap:observations]{Physical Observations}, evaluates these symbolic laws at the calibrated aether modulus $q_0 \approx 1.1100$, confronts every sector with CODATA 2022 \cite{codata2022}, PDG 2024 \cite{pdg2024}, and AME 2020 \cite{ame2020} precision measurements, and formulates concrete experimental falsifiability tests.
 
 \phantomsection\label{sec:molecular-spectra-identifiers}\phantomsection\label{rem:molecular-spectra-identifiers} \clearpage
 \chapter{Physical Observations}
@@ -3480,7 +3487,7 @@ The model has one free parameter, the aether deformation parameter $q$. If the m
 
 \hyperref[rem:einstein-aether]{Einstein's 1920 remark} on a relativistic ether gives the physical picture behind the word "aether". \hyperref[rem:aether-consistency-window]{The consistency window} inverts lepton mass ratios, $\alpha_{\mathrm{EM}}^{-1}$, nucleon mass ratios and β-decay $Q$-values, and finds that the resulting values of $q$ lie in a narrow window around $q_0$. \hyperref[rem:aether-consistency-window-interpretation]{Its interpretation} explains why this overdetermination is a test and not a fit. The tables give the determinations, the comparisons, and the sensitivities $\partial\ln(\mathrm{obs})/\partial\ln q$, which say how strongly each observable constrains $q$.
 
-\hyperref[rem:three-calibration-discipline]{The homogeneity remark} then shows, by induction along the derivation chain, that each step preserves $\mathbb{Q}(q)$-rationality. So no measured value enters a formula except through the three named inputs. \hyperref[rem:three-calibration-discipline-discussion]{The discussion} relates those inputs to the \refterm{meqou-annexes:cohomology}{cohomological} data of the discipline.
+\hyperref[rem:three-calibration-discipline]{The homogeneity remark} then shows, by induction along the derivation chain, that each step preserves $\mathbb{Q}(q)$-rationality. So no measured value enters a formula except through the three named inputs. \hyperref[rem:three-calibration-discipline-discussion]{The discussion} relates those inputs to the cohomological data of the discipline.
 
 Strong-field gravitational environments and sub-parsec active-galactic throats test whether the local deformation parameter $q(x)$ or Madelung quantum pressure $\nabla P_Q$ varies near compact objects. Across five strong-field channels, Event Horizon Telescope observations of M87* and Sgr A* ($\vert \Phi\vert /c^2 \approx\allowbreak{} 0.19\text{--}0.33$) tighten the chromatic quantum-pressure bound by a factor of $3\,520$ over extragalactic Balmer stacks to $\vert A_{\mathrm{QP}}\vert  <\allowbreak{} 4.115 \times 10^4\;\mathrm{m}^{-2}$ ($86\;\mathrm{GHz}$), Double Pulsar timing tightens it further to $< 0.0661\;\mathrm{m}^{-2}$, and white-dwarf Fe V/Ni V spectroscopy of G191--B2B ($\vert \Delta\Phi\vert /c^2 =\allowbreak{} 4.9 \times 10^{-5}$) locks the local linear gravitational slope of $q(x)$ to $\vert \xi_q\vert  < 0.1272$. Radial monotonicity theorems from horizon to parsec scales enforce that any observable parsec-scale signal would require either an unphysical radial steepness $k \ge 8.75$ or a boundary-layer localization within $141.4\,\xi_{\mathrm{GP}}$ of the horizon. Directly inside the $r \sim 0.01\;\mathrm{pc}$ broad-line throat of JWST Little Red Dots, exact Schrödinger--Gordon Balmer self-absorption deblending ($\tau_{\mathrm{H}\alpha}/\tau_{\mathrm{H}\beta} =\allowbreak{} 7.249415$) and red-wing ablation collapse an apparent $+2.80\sigma$ raw shift to $+0.10\sigma$, expose a $25.4\sigma$ metastable $\mathrm{He\,I}\,\lambda 10833$ P-Cygni absorption artifact in JADES-GN-28074, and establish a clean joint $0.01\;\mathrm{pc}$ inner-throat null ($\vert A_{\mathrm{QP,inner}}\vert  <\allowbreak{} 2.811 \times 10^9\;\mathrm{m}^{-2}$, $\hbar\Omega_{\mathrm{QP,inner}} <\allowbreak{} 0.0930\;\mathrm{eV}$ at $95\%$ confidence).
 
@@ -3507,13 +3514,13 @@ $\Gamma_\beta$ (half-life) & $\approx 48$ & 1\% shift in $q$ $\to$ 50\% shift in
 \emph{The QOU column is the $m_e$-scaled realization of the dimensionless mass ratio ($\mathrm{Cal}_e$ sets the MeV scale by fiat); absolute mass in MeV is not an independent framework prediction.}
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.248\linewidth}lll>{\raggedright\arraybackslash}p{0.248\linewidth}}
+\begin{tabular}{llll>{\raggedright\arraybackslash}p{0.331\linewidth}}
 \toprule
 Particle & QOU (MeV) & Observed (MeV) & Sig figs & Status \\
 \midrule
 $\mu^-$ & $105.658$ & $105.658$ & 6 & $\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ comparison \\
-\refterm{meqou-standard-model:categorical-proton}{Proton} & $938.272^{\dagger}$ & $938.272$ & 6 & $\mathrm{Cal}_q$ numerical $q_0$ pin; $\rho_K^{\mathrm{LO}}$ input \\
-\refterm{meqou-standard-model:categorical-neutron}{Neutron} & $939.565^{\dagger}$ & $939.565$ & 6 & $\rho_K^{\mathrm{LO}}$ empirical input (not ab initio) \\
+Proton & $938.272^{\dagger}$ & $938.272$ & 6 & $\mathrm{Cal}_q$ numerical $q_0$ pin; $\rho_K^{\mathrm{LO}}$ input \\
+Neutron & $939.565^{\dagger}$ & $939.565$ & 6 & $\rho_K^{\mathrm{LO}}$ empirical input (not ab initio) \\
 $n$--$p$ splitting & $1.293^{\dagger}$ & $1.293$ & 4 & $\rho_K^{\mathrm{LO}}$ input difference (not ab initio) \\
 $\pi^{\pm}$ & $139.570^{\ddagger}$ & $139.570$ & 6 & $\mathrm{Cal}_\pi$ calibration input \\
 $K^{\pm}$ & $493.677$ & $493.677$ & 6 & Derived $m_K/m_\pi$ ratio \\
@@ -3534,13 +3541,13 @@ ${}^{\ddagger}$ \emph{Calibration input ($\mathrm{Cal}_\pi$).} The charged-pion 
   \caption{Dimensionless observables evaluated at $q_0$ versus experimental measurements}
   \label{tbl:substrate-consistency-window-table2-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}lll}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.214\linewidth}lll}
 \toprule
 Quantity & QOU formula & QOU value & Measured & Discrepancy \\
 \midrule
 $\alpha_{\mathrm{EM}}^{-1}$ & CS-corrected $q[9]_q[10]_q\bigl(1 +\allowbreak{} \delta_{\mathrm{CS}}/(1-\allowbreak{}\delta_{\mathrm{CS}}\kappa)\bigr)$ & $137.035935$ & $137.035999177$ & $-468\;\mathrm{ppb}$ \\
 EM/strong ratio & $\tanh(\ln q)$ & $0.104$ & $\sim 0.1$ & Constituent scale \\
-\refterm{meqou-foundations:information-speed-of-light}{Speed of light} & $c_q = 1/(q-1)$ & $9.093$ & --- & Reeb units \\
+Speed of light & $c_q = 1/(q-1)$ & $9.093$ & --- & Reeb units \\
 $E/m$ ratio & $c_q^2 = 1/(q-1)^2$ & $82.68$ & --- & Reeb units \\
 $\delta_{\mathrm{CP}}$ (kaons) & $\sim n_c \cdot \theta_{\mathrm{res}}$ & $\sim 10^{-3}$ & $\sim 2 \times 10^{-3}$ & Right order \\
 \bottomrule
@@ -3551,7 +3558,7 @@ $\delta_{\mathrm{CP}}$ (kaons) & $\sim n_c \cdot \theta_{\mathrm{res}}$ & $\sim 
 $q[9]_q[10]_q/(1-\allowbreak{}\delta_{\mathrm{CS}})$, is the Chern-Simons tower resummed with
 the Gram factor $\kappa$ set to $1$; the $-2.1\;\mathrm{ppm}$ is that form at the
 muon pin ($-2.128\;\mathrm{ppm}$). The derived $\kappa$ is the Witten
-\refterm{cs-gram-determinant-ratio}{Gram-determinant ratio} $\approx 1.722$, not $1$, and at the standing \refterm{meqou-standard-model:categorical-proton}{proton} pin
+\refterm{cs-gram-determinant-ratio}{Gram-determinant ratio} $\approx 1.722$, not $1$, and at the standing proton pin
 the resummed residual is $-468\;\mathrm{ppb}$. That correction remains
 conjectural: $\kappa$ rests on an unproved step
 (\hyperref[rem:em-coupling-chern-simons]{Chern-Simons correction}).
@@ -3575,7 +3582,7 @@ Tritium half-life & $t_{1/2}({}^3\mathrm{H})$ & $\sim 1.109$--$1.112$ & NUBASE20
 
 \emph{The $q$ value is unchanged by the CODATA vintage.} Inverting the bare form $\alpha^{-1}_{\mathrm{bare}} =\allowbreak{} q\,[9]_q\,[10]_q$ for the $2018$ and $2022$ central values ($137.035999084$, $137.035999177$) gives $1.11023043771$ and $1.11023043782$ — a shift of $1.1 \times 10^{-10}$, \textbf{five} orders of magnitude below the $\pm 0.00002$ quoted. Only the source label moved.
 
-These are the \emph{electromagnetic} determination of $q$, not the \refterm{meqou-annexes:aether}{aether} anchor $q_0 = 1.10997858\ldots$; the bare form gives $136.8232$ at $q_0$, and the gap to the measured $137.036$ is the Chern–Simons dressing. Both figures and the shift hold at 40 decimal places, where the ratio of the quoted $\pm 0.00002$ uncertainty to the vintage shift is $1.82\times10^{5}$ (five orders of magnitude).
+These are the \emph{electromagnetic} determination of $q$, not the aether anchor $q_0 = 1.10997858\ldots$; the bare form gives $136.8232$ at $q_0$, and the gap to the measured $137.036$ is the Chern–Simons dressing. Both figures and the shift hold at 40 decimal places, where the ratio of the quoted $\pm 0.00002$ uncertainty to the vintage shift is $1.82\times10^{5}$ (five orders of magnitude).
 \end{table}
 
 \phantomsection\label{rem:three-calibration-discipline}\phantomsection\label{rem:three-calibration-discipline-discussion}\section{Particle Identification Conjectures}
@@ -3586,17 +3593,17 @@ This section uses \emph{Knots, Particles, and Confinement}.
 
 The torus link $T(2,8)$ is the mass word of the Higgs boson, and the figure-eight knot $4_1$ is the Higgs mass mechanism. This section records the topological fact that one candidate rests on, and states that candidate as a conjecture.
 
-The torus-link proposition concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. \hyperref[conj:higgs-t28]{The Higgs conjecture} takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on \refterm{meqou-foundations:brings-surface}{Bring's surface} whose Seifert surface spans all three exceptional divisors. The conjecture is an identification, not a theorem; the doublet itself is one strand, not this word.
+The torus-link proposition concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. \hyperref[conj:higgs-t28]{The Higgs conjecture} takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on Bring's surface whose Seifert surface spans all three exceptional divisors. The conjecture is an identification, not a theorem; the doublet itself is one strand, not this word.
 
 \begin{conjecture}[{$T(2,8)$ as the mass word of the Higgs, the link spanning three exceptional divisors}]
   \label{conj:higgs-t28}
   \blockannot[spec]{conj:higgs-t28}{QOU.HiggsT28.HiggsAsT28}{meqou-empirics/observations/higgs-t28.md}
   \uses{meqou-standard-model:prop:torus-link-t2n-genus, meqou-standard-model:def:confined-particle, meqou-standard-model:prop:fermion-boson-knot-link, meqou-standard-model:rem:fermion-boson-weight, meqou-standard-model:def:borromean-quark}
-\emph{The torus link $T(2,8)$ is the mass word of the Higgs boson $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the \refterm{meqou-foundations:brings-surface}{Bring's surface} whose Seifert surface spans all three exceptional divisors simultaneously.}
+\emph{The torus link $T(2,8)$ is the mass word of the Higgs boson $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the Bring's surface whose Seifert surface spans all three exceptional divisors simultaneously.}
 
 \textbf{The three exceptional divisors.}
 
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (color tube coordinates). The \refterm{meqou-annexes:brane}{brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (Borromean quark) lies at the intersection of these three divisors.
+The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (color tube coordinates). The brane tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (Borromean quark) lies at the intersection of these three divisors.
 
 The torus links $T(2, 2k)$ have Seifert genus $k - 1$ (the torus-link proposition), and on the Bring's surface they interact with the exceptional divisors by genus:
 
@@ -3636,11 +3643,11 @@ A particle (knot or link) acquires mass by crossing with $T(2,8)$. The crossing 
 \]
 where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and the link $L$.
 
-Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The \refterm{meqou-standard-model:photon}{photon} ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see confined-particle) has zero crossings with $T(2, 8)$ and remains massless.
+Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The photon ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see confined-particle) has zero crossings with $T(2, 8)$ and remains massless.
 
 \textbf{Mass of the word, assigned to $h$.}
 
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three \refterm{meqou-foundations:exceptional-divisor}{exceptional divisor} volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
+The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three exceptional divisor volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
 \[
   m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
   \cdot c_{\mathcal{B}}
@@ -3648,7 +3655,7 @@ The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional 
 
 Here $c_{\mathcal{B}}$ denotes the common Borromean reference term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ of the Borromean baryon mass formula, recorded as a near-form resting on an acknowledged calibration input rather than a standalone scale factor. Because torus links carry zero hyperbolic complement volume, this $\sim 125$ GeV surface-area estimate remains heuristic, and the quantitative evaluation proceeds through the Plancherel trace hierarchy below.
 
-The value stems from the genus-$3$ Seifert surface volume, determined by the three \refterm{meqou-geometry-and-mass:color-tube-fibers}{color tube} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) =\allowbreak{} \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+\allowbreak{}q^{-1})\cdot 2P_m(h) =\allowbreak{} q^{2m+1}+\allowbreak{}q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the electroweak tree) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
+The value stems from the genus-$3$ Seifert surface volume, determined by the three color tube volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) =\allowbreak{} \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+\allowbreak{}q^{-1})\cdot 2P_m(h) =\allowbreak{} q^{2m+1}+\allowbreak{}q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the electroweak tree) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
 \[
   m_H^{(W)} \;=\; m_W\,\frac{P_4(h_0)}{P_2(h_0)}\,\frac{6}{5}\,\frac{[2]_{q_0}}{2}\,C_{\mathrm{loop}},
   \qquad
@@ -3697,7 +3704,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Mass Analys
 
 Leptons carry no colour, so their mass ratios are the cleanest place to read the aether deformation parameter. This volume fixes $q_0$ by the proton pin. This section asks what the lepton sector says about the same parameter, and how far apart the two pins are.
 
-\hyperref[rem:epistemic-status-of-calibrations]{The epistemic-status remark} says which calibrations are inputs and which are checks. \hyperref[rem:mu-p-residual-two-readings]{The $\mu$–$p$ residual} records that the lepton pin and the proton pin do not meet, and states two readings of the gap. Neither reading is chosen by the size of its miss. \hyperref[rem:skein-mass-relation]{The skein mass relation} separates two masses: the single-level mass is a \refterm{meqou-annexes:markov-trace}{Markov trace} and obeys the linear skein relation, its absolute value satisfies only an inequality, and \hyperref[prop:no-skein-mass-relation]{a mass proportional to volume obeys no skein relation}, by one crossing of the figure-eight knot.
+\hyperref[rem:epistemic-status-of-calibrations]{The epistemic-status remark} says which calibrations are inputs and which are checks. \hyperref[rem:mu-p-residual-two-readings]{The $\mu$–$p$ residual} records that the lepton pin and the proton pin do not meet, and states two readings of the gap. Neither reading is chosen by the size of its miss. \hyperref[rem:skein-mass-relation]{The skein mass relation} separates two masses: the single-level mass is a Markov trace and obeys the linear skein relation, its absolute value satisfies only an inequality, and \hyperref[prop:no-skein-mass-relation]{a mass proportional to volume obeys no skein relation}, by one crossing of the figure-eight knot.
 
 The rest of the section is numerical. \hyperref[rem:knot-volumes-verification]{The SnapPy check} recomputes the hyperbolic volumes quoted in Volumes I and II. \hyperref[rem:building-block-knots]{The building-block catalogue} tabulates the knots and links, their invariants, and their values at $q_0$. These are checks of quoted numbers, and no proof depends on them.
 
@@ -3764,7 +3771,7 @@ such relation exists. The step holds over any field, with the three volumes as i
 Quantity & Computed & Expected & Tolerance \\
 \midrule
 $m_\mu / m_e$ & $206.7682827$ & $206.7682827$ & $10^{-7}$ \\
-\refterm{meqou-annexes:aether}{Aether} $q$ & $1.10998$ & $1.10997$ & $10^{-3}$ \\
+Aether $q$ & $1.10998$ & $1.10997$ & $10^{-3}$ \\
 $\hbar_q = 1 - 1/q$ & $0.09908$ & $0.09907$ & $10^{-3}$ \\
 \bottomrule
 \end{tabular}
@@ -3802,8 +3809,8 @@ $\mathrm{Vol}(L6a4)$ — Borromean & $7.32772475342$ & $7.32772475341775$ & $10^
 \toprule
 Knot & $T_{m,n}$ & AB index & Genus & Crossings & Visual & Particle & Jones $J(q)$ & Vol \\
 \midrule
-Unknot & $T_{1,0}$ & $0_1$ & $0$ & $0$ & ○ & $\nu$ (\refterm{meqou-standard-model:neutrino-knot}{neutrino}) & $1$ & $0$ \\
-\refterm{meqou-standard-model:antineutrino-knot}{Mirror unknot} & $T_{1,0}^{\sigma}$ & $0_1$ & $0$ & $0$ & ⊙ & $\nu^{\sigma}$ (antineutrino) & $1$ & $0$ \\
+Unknot & $T_{1,0}$ & $0_1$ & $0$ & $0$ & ○ & $\nu$ (neutrino) & $1$ & $0$ \\
+Mirror unknot & $T_{1,0}^{\sigma}$ & $0_1$ & $0$ & $0$ & ⊙ & $\nu^{\sigma}$ (antineutrino) & $1$ & $0$ \\
 Left trefoil & $T_{2,3}$ & $3_1$ & $1$ & $3$ & ● & Alt. $e^-$ model (primary $e^-$ is $\sigma_0\sigma_1\sigma_0 \in B_3 \to\allowbreak{} T(2,2)$); partner label of $\mathfrak{u}$ & $-q^{-4} + q^{-3} + q^{-1}$ & $0$ \\
 Right trefoil & $T_{2,3}^{\sigma}$ & $3_1^{\sigma}$ & $1$ & $3$ & ○ & Alt. $e^+$ model (primary $e^+$ is $(\sigma_0\sigma_1\sigma_0)^{-1} \in B_3$); partner label of $\mathfrak{d}$ & $-q^{4} + q^{3} + q$ & $0$ \\
 Cinquefoil & $T_{2,5}$ & $5_1$ & $2$ & $5$ & ● & Alt. $\mu^-$ model (primary $\mu^-$ is $\sigma_0^4\sigma_1^{-1} \in B_3 \to\allowbreak{} T(2,4)$); partner label of $\mathfrak{c}$ / $\mathfrak{s}$ & $-q^{-7} +\allowbreak{} q^{-6} -\allowbreak{} q^{-5} +\allowbreak{} q^{-4} +\allowbreak{} q^{-2}$ & $0$ \\
@@ -3926,13 +3933,13 @@ Particle & Knot & $n_c$ & $\mathrm{Vol}$ & $\mathfrak{E}_{\mathrm{cross}}(q)$ & 
 $\nu$ & $\unknot$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
 $e^-$ (alt. $B_2$) & $T_{2,3}$ (primary $2^2_1$) & $3$ & $0$ & $3q = 3.330$ & $3\mathfrak{E}_{\times}$ & $3\mathfrak{E}_{\times}\mu_0$ \\
 $e^+$ (alt. $B_2$) & $T_{2,3}^{\sigma}$ (primary $(2^2_1)^{\sigma}$) & $3$ & $0$ & $3q^{-1} = 2.703$ & $3\mathfrak{E}_{\times}$ & $3\mathfrak{E}_{\times}\mu_0$ \\
-$\mu^-$ & $4^2_1 = T(2,4)$ (alt. $T_{2,5}$) & $4$ (alt. $5$) & $0$ & $5\mathfrak{E}_{\times}$ (alt.) & via $4_1$ (Higgs mass mechanism) period coupling & $207.1\mu_0$ ($+211\;\mathrm{ppb}$ at \refterm{meqou-standard-model:categorical-proton}{proton} $q_0$) \\
+$\mu^-$ & $4^2_1 = T(2,4)$ (alt. $T_{2,5}$) & $4$ (alt. $5$) & $0$ & $5\mathfrak{E}_{\times}$ (alt.) & via $4_1$ (Higgs mass mechanism) period coupling & $207.1\mu_0$ ($+211\;\mathrm{ppb}$ at proton $q_0$) \\
 $\tau^-$ & $6^2_1 = T(2,6)$ (alt. $T_{2,7}$) & $6$ (alt. $7$) & $0$ & $7\mathfrak{E}_{\times}$ (alt.) & post-$\tau$ $\operatorname{tr}_R$ Koide $Q=2/3$ resolvent & $3477.44\,m_e$ (derived) \\
 $u,d$ (quarks) & $T_{2,3}$ & $3$ & $0$ & $3q$ & $3\mathfrak{E}_{\times}$ & (bound; see below) \\
 $c$ & $T_{2,5}$ & $5$ & $0$ & $5q = 5.550$ & $5\mathfrak{E}_{\times}$ & $5\mathfrak{E}_{\times}\mu_0$ \\
 $\mathfrak{K}_H$ (Higgs mass mechanism) & $4_1$ & $4$ & $2.0299$ & $4\mathfrak{E}_{\times}$ & $\mathrm{Vol}/\hbar_q^2 +\allowbreak{} 4\mathfrak{E}_{\times}$ & mass mechanism \\
 Proton $\mathfrak{p}$ & $\mathcal{B}_3(u,u,d) \oplus\allowbreak{} \mathcal{L}_H$ & — & $7.328$ & (internal) & $\mathfrak{v}_q(\mathcal{B}_3) =\allowbreak{} \mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ (vacuum volume scale, not a mass) & proton relation \\
-\refterm{meqou-standard-model:categorical-neutron}{Neutron} $\mathfrak{n}$ & $\mathcal{B}_3(u,d,d) \oplus\allowbreak{} \mathcal{L}_H$ & — & $7.328$ & (internal) & $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2 +\allowbreak{} \delta_{\mathrm{Skein}}$ & proton mass $+\ \delta_{\mathrm{Skein}}$ \\
+Neutron $\mathfrak{n}$ & $\mathcal{B}_3(u,d,d) \oplus\allowbreak{} \mathcal{L}_H$ & — & $7.328$ & (internal) & $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2 +\allowbreak{} \delta_{\mathrm{Skein}}$ & proton mass $+\ \delta_{\mathrm{Skein}}$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -4024,7 +4031,7 @@ $p$ & Element & $n_{\mathrm{pred}}$ & $q_{\min}$ & $q_{\max}$ & Width \\
 \textbf{Existing data sets.}
 
 \begin{itemize}
-  \item CODATA \cite{codata2022} recommended values of fundamental constants (\refterm{meqou-standard-model:electron-knot}{electron}, muon, tau masses; fine-structure constant).
+  \item CODATA \cite{codata2022} recommended values of fundamental constants (electron, muon, tau masses; fine-structure constant).
   \item Particle Data Group (PDG \cite{pdg2024}) Review of Particle Physics.
   \item Precision atomic spectroscopy measurements (hydrogen, muonium, positronium).
 \end{itemize}
@@ -4039,7 +4046,7 @@ $p$ & Element & $n_{\mathrm{pred}}$ & $q_{\min}$ & $q_{\max}$ & Width \\
 \textbf{Potential new experiments.}
 
 \begin{itemize}
-  \item High-precision comparisons of the electron--muon and muon--tau mass ratios against values computed from the \refterm{meqou-geometry-and-mass:mass-identity}{mass identity} with specific $q$ and $\chi(\mathcal{S})$.
+  \item High-precision comparisons of the electron--muon and muon--tau mass ratios against values computed from the mass identity with specific $q$ and $\chi(\mathcal{S})$.
   \item Lattice calculations of QOU vortex masses to compare with QCD lattice results.
 \end{itemize}
 
@@ -4071,7 +4078,7 @@ ${}^{16}\mathrm{O}$ & 8 & 8 & 16 & 7.9762 & $1$ & $-5.275$ \\
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l r r r l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & Knot formula & LO output (MeV) & Observed (MeV) & $\Delta$ = CODATA \cite{codata2022} binding & Source \\
+Nucleus & Knot formula & LO output (MeV) & Observed (MeV) & $\Delta$ = CODATA \cite{codata2022} binding & Source \\
 \midrule
 Deuteron & $\mathfrak{p} \oplus \mathfrak{n}$ & $1877.838$ † & $1875.613$ & $-2.225$ MeV & CODATA \\
 Tritium & $\mathfrak{p} \oplus 2\mathfrak{n}$ & $2817.403$ † & $2808.921$ & $-8.482$ MeV & AME2020 \cite{ame2020} \\
@@ -4089,12 +4096,12 @@ ${}^4\mathrm{He}$ & $2\mathfrak{p} \oplus 2\mathfrak{n}$ & $3755.675$ † & $372
 \emph{The LO output column is the $m_e$-scaled realization of the dimensionless mass ratio ($m_e$ sets the MeV energy unit); absolute mass in MeV is not an independent prediction.}
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.178\linewidth}lrrl}
+\begin{tabular}{l l r r l}
 \toprule
 Particle & Knot formula & LO output (MeV) & Observed (MeV) & Source \\
 \midrule
-\refterm{meqou-standard-model:categorical-proton}{Proton} & $[u,u,d]_p \oplus \mathcal{L}_H$ & $938.272$ † & $938.272$ & CODATA \cite{codata2022} \\
-\refterm{meqou-standard-model:categorical-neutron}{Neutron} & $[u,d,d]_p \oplus \mathcal{L}_H$ & $939.565$ † & $939.565$ & CODATA \\
+Proton & $[u,u,d]_p \oplus \mathcal{L}_H$ & $938.272$ † & $938.272$ & CODATA \cite{codata2022} \\
+Neutron & $[u,d,d]_p \oplus \mathcal{L}_H$ & $939.565$ † & $939.565$ & CODATA \\
 $n$-$p$ split &  & $1.293$ † & $1.293$ & CODATA \\
 $\pi^{\pm}$ & $u \oplus d^{\sigma}$ & $139.570$ & $139.570$ & PDG \cite{pdg2024} \\
 $K^{\pm}$ & $u \oplus s^{\sigma}$ & $493.677$ & $493.677$ & PDG \\
@@ -4114,7 +4121,7 @@ Particle & Knot formula & Mass formula & QOU (MeV) & Observed (MeV) & Source \\
 \midrule
 $\nu$ & $\unknot$ & no tree-level ring mass & $0$ & $< 0.8 \times 10^{-6}$ & KATRIN \\
 $e^-$ & $\sigma_0\sigma_1\sigma_0 \to T(2,2)$ (alt. $T_{2,3}$) & $\mathcal{S}_{\mathfrak{u}\mathfrak{u}}(q) / 3$ (overall MeV scale input) & $0.51100$ & $0.51100$ & CODATA \cite{codata2022} \\
-$\mu^-$ & $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ (alt. $T_{2,5}$) & $m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ (Conditional on the \hyperref[conj:muon-lepton-relation]{lepton relation}, at \refterm{meqou-standard-model:categorical-proton}{proton} $q_0$, $+211.21\;\mathrm{ppb}$; muon pin on hold) & $105.658$ & $105.658$ & CODATA \\
+$\mu^-$ & $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ (alt. $T_{2,5}$) & $m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ (Conditional on the \hyperref[conj:muon-lepton-relation]{lepton relation}, at proton $q_0$, $+211.21\;\mathrm{ppb}$; muon pin on hold) & $105.658$ & $105.658$ & CODATA \\
 $\tau^-$ & $\sigma_0^6\sigma_1^{-1} \to T(2,6)$ (alt. $T_{2,7}$) & $m_e\,(m_\tau/m_e)_{\mathrm{Koide}}$ (Derived via post-$\tau$ $\operatorname{tr}_R$, $Q = 2/3$ at $\dim\tau(V) = 2$, $+0.44\,\sigma_{\mathrm{exp}}$) & $1776.97$ & $1776.93 \pm 0.09$ & PDG \cite{pdg2024} \\
 \bottomrule
 \end{tabular}
@@ -4582,7 +4589,7 @@ Under the conjecture the split is fixed by the origin value of the lattice Green
 \begin{conjecture}[{FCC discrete Poisson Coulomb for the helium-3 to tritium split}]
   \label{conj:fcc-discrete-poisson-coulomb}
   \blockannot[drafted]{conj:fcc-discrete-poisson-coulomb}{QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass}{meqou-empirics/observations/fcc-discrete-poisson-coulomb.md}
-The Coulomb part of the ${}^3\mathrm{He}$–${}^3\mathrm{H}$ binding difference is the energy of one nearest-neighbour proton pair on the face-centred cubic grid with coordinate unit $a$, measured by the lattice Green function of the twelve-neighbour discrete Laplacian with no smearing factor: $e_{{}^3\mathrm{He}} = s\,G(1,1,0)$, where $G$ is the random-walk normalised Green function and $s = \alpha\,(\hbar c/a)\,(2\pi/3)$. The nuclear length \refterm{meqou-foundations:named-choice-n47}{N47} fixes $a$: the neighbour $(1,1,0)$ lies at $\sqrt2\,a$, and the nearest-neighbour spacing is $\tfrac32\bar\lambda_\pi$, so $a =\allowbreak{} \tfrac{3}{2\sqrt2}\bar\lambda_\pi$. With $G(x)$ close to $3/(2\pi\vert x\vert )$ far from the origin, the scale $s$ is the one that gives Coulomb's law at large distance.
+The Coulomb part of the ${}^3\mathrm{He}$–${}^3\mathrm{H}$ binding difference is the energy of one nearest-neighbour proton pair on the face-centred cubic grid with coordinate unit $a$, measured by the lattice Green function of the twelve-neighbour discrete Laplacian with no smearing factor: $e_{{}^3\mathrm{He}} = s\,G(1,1,0)$, where $G$ is the random-walk normalised Green function and $s = \alpha\,(\hbar c/a)\,(2\pi/3)$. The nuclear length N47 fixes $a$: the neighbour $(1,1,0)$ lies at $\sqrt2\,a$, and the nearest-neighbour spacing is $\tfrac32\bar\lambda_\pi$, so $a =\allowbreak{} \tfrac{3}{2\sqrt2}\bar\lambda_\pi$. With $G(x)$ close to $3/(2\pi\vert x\vert )$ far from the origin, the scale $s$ is the one that gives Coulomb's law at large distance.
 
 The lattice facts are not part of the conjecture. The discrete Poisson equation $G(0) - G(1,1,0) = 1$, the octahedral symmetry and the Watson normalisation are classical theorems about the lattice Green function \cite{watson1939-triple,inoue1974,mano1974,joyce1998}. Under the conjecture they eliminate the nearest-neighbour value: $e_{{}^3\mathrm{He}} = s\,(G(0) - 1)$, so the only lattice input is Watson's origin value $G(0) =\allowbreak{} 9\,\Gamma(1/3)^6/(2^{14/3}\pi^4)$.
 
@@ -4834,7 +4841,7 @@ This section uses \emph{Braids and Knots}, \emph{Particles}, \emph{Knots, Partic
 
 The third group answers three questions: how a nucleon shares its bonds, how the β-decay functional is built, and how lepton and proton masses relate to volumes.
 
-\textbf{Bonds.} \hyperref[conj:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[conj:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any \refterm{meqou-annexes:markov-trace}{Markov trace}, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
+\textbf{Bonds.} \hyperref[conj:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[conj:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
 
 \textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[conj:em-coupling-form-b-additive]{Form B} is the rival zero-defect statement for $\alpha_{\mathrm{EM}}$.
 
@@ -5094,7 +5101,7 @@ $t\,(h^2 +\allowbreak{} 4) =\allowbreak{} 4 +\allowbreak{} h^2 -\allowbreak{} 3h
   \item \emph{Let $M, m, v \in F$ with $v > 0$, $M\,(1 - q^{-1})^2 = v$, $M \ge 16v$ and $m + 12 > 2M$. Then $m \neq 2M\,\vert t\vert  - 12$.}
 \end{enumerate}
 
-\textbf{One root for two powers.} The \hyperref[prop:normaliser-power-from-mass-relations]{mass relations exclude} the normaliser $[3]_q!$ and leave the powers $q^{-3}$ and $q^3$. By items 1 and 2 these are one Borromean observable, read at the two roots $q$ and $q^{-1}$ of $x^2 - \delta x + 1 = 0$. Row \refterm{meqou-foundations:named-choice-n32}{N32} of the register is the convention that names one of these roots $q$ for the whole register. If the normaliser and the Planck constant $\hbar_q = 1 - q^{-1}$ are read at the same root, the choice between the two powers is that convention and not a further choice. That they are read at the same root is an explicit sign-alignment assumption between the Borromean normaliser and $\hbar_q$. It is not part of the convention, and it is not proved here.
+\textbf{One root for two powers.} The \hyperref[prop:normaliser-power-from-mass-relations]{mass relations exclude} the normaliser $[3]_q!$ and leave the powers $q^{-3}$ and $q^3$. By items 1 and 2 these are one Borromean observable, read at the two roots $q$ and $q^{-1}$ of $x^2 - \delta x + 1 = 0$. Row N32 of the register is the convention that names one of these roots $q$ for the whole register. If the normaliser and the Planck constant $\hbar_q = 1 - q^{-1}$ are read at the same root, the choice between the two powers is that convention and not a further choice. That they are read at the same root is an explicit sign-alignment assumption between the Borromean normaliser and $\hbar_q$. It is not part of the convention, and it is not proved here.
 
 \textbf{The projector.} The three normalisers are closures of the colour singlet in three scalings. The labelled mass trace scales the singlet to an idempotent instead, with colour factor $1$. Item 3 says that with this factor the \hyperref[conj:muon-lepton-relation]{lepton} and proton relations have no common solution, when a proton with twelve electrons weighs more than two muons and the muon weighs at least $16\,\mathrm{Vol}(4_1)$ electrons. Here $M = m_\mu/m_e$, $m = m_p/m_e$ and $v = \mathrm{Vol}(4_1)$. The inequalities are observations, used as hypotheses, and both relations are conjectures. What is still chosen is the scaling of the singlet with coefficient $1$ on the identity braid.
 \end{proposition}
@@ -5511,9 +5518,9 @@ For every $q > 1$ the second slope is positive. A drift of $q$ therefore moves t
 \phantomsection\label{sec:mass-predictions-method-feynman-qou-comparison-preamble}
 This section uses \emph{Mass Analysis}.
 
-The Bethe–Weizsäcker formula fits five coefficients to nuclear masses. Perturbative field theory computes masses loop by loop. This section asks how the \refterm{meqou-annexes:wedderburn-decomposition}{Wedderburn} channel expansion of Volume II compares with each, and then states what the atomic mass formula actually tests.
+The Bethe–Weizsäcker formula fits five coefficients to nuclear masses. Perturbative field theory computes masses loop by loop. This section asks how the Wedderburn channel expansion of Volume II compares with each, and then states what the atomic mass formula actually tests.
 
-\hyperref[rem:feynman-qou-comparison]{The SEMF comparison} pairs each Bethe–Weizsäcker term with a \refterm{meqou-annexes:hecke-algebra}{Hecke} channel of the same scaling and tabulates both formulas against measured masses. The Wedderburn formula has no fitted coefficient. The model neutron–proton splitting defines the split from the quark contents $uud$ and $udd$, and \hyperref[rem:neutron-proton-mass-splitting-comparison]{its comparison} evaluates the traced-volume closed forms at $q_0$.
+\hyperref[rem:feynman-qou-comparison]{The SEMF comparison} pairs each Bethe–Weizsäcker term with a Hecke channel of the same scaling and tabulates both formulas against measured masses. The Wedderburn formula has no fitted coefficient. The model neutron–proton splitting defines the split from the quark contents $uud$ and $udd$, and \hyperref[rem:neutron-proton-mass-splitting-comparison]{its comparison} evaluates the traced-volume closed forms at $q_0$.
 
 \hyperref[rem:mass-formula-validation]{The validation remark} is explicit about what is circular. Recombining CODATA \cite{codata2022} nucleon masses with AME2020 \cite{ame2020} binding energies reproduces atomic masses by construction. The informative rows are those in which a binding energy or $Q$-value is computed rather than taken as input, and its tables keep the two kinds apart.
 
@@ -5689,9 +5696,9 @@ Sign & $-$ & $+$ & $+$ & $-$ & $+$ & $-$ \\
   \caption{Confinement-certificate coverage of stable isotopes across $Z = 1$ to $20$}
   \label{tbl:mass-formula-validation-table9-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.523\linewidth}rr}
+\begin{tabular}{l r r r}
 \toprule
-$Z$ range & Stable \refterm{meqou-standard-model:isotope-word}{isotopes} & With certificate & Coverage \\
+$Z$ range & Stable isotopes & With certificate & Coverage \\
 \midrule
 1--5 & 7 & 7 & 100\% \\
 6--10 & 10 & 7 & 70\% \\
@@ -5722,7 +5729,7 @@ Under the algebraic framework of the Miyazawa exchange and pion-scale theorem ev
 
 \begin{enumerate}
   \item \emph{Two-body isovector pion-exchange magnetic shift.} On the mirror-invariant spin-up constituent-quark state with one-body spin--isospin element $G_0(q_0) = 3 - 4/[3]_{q_0}$ and $(2,1)$ axial depletion $d(q_0) = [3]_{q_0}/[2]_{q_0}^2$, two-pion $G$-parity protects the one-nucleon axial coupling $g_A(q_0) = d(q_0)\,G_0(q_0)$ while the dimensionless two-quark pion-in-flight and pair-current shift $\delta G_{\mathrm{MEC}}(q_0, m_{\pi^\pm}/m_p(q_0)) >\allowbreak{} 0$ \cite{miyazawa1951,ericson-weise1988} enters the isovector magnetic element $G_{\mathrm{mag}} =\allowbreak{} G_0(q_0) +\allowbreak{} \delta G_{\mathrm{MEC}}$ across the parameter-free Reeb-step ($\hbar_{q_0}\,d(q_0)\,m_{\pi^\pm}/m_p$), skein-crossing ($\tfrac{1}{2}(q_0 -\allowbreak{} q_0^{-1})\,d(q_0)\,m_{\pi^\pm}/m_p$), one-loop chiral ($\tfrac{1}{2\pi}\,d(q_0)^2\,m_{\pi^\pm}/m_p$), and Jucys--Murphy diquark ($h_{q_0}^2(h_{q_0}^2+\allowbreak{}2)/[3]_{q_0} \cdot m_{\pi^\pm}/m_p$) channels.
-  \item \emph{Sweedler heavy-doublet threshold between Pati--Salam unification and the electroweak scale.} Below the Pati--Salam color--lepton threshold $M_{4C}^{(k_U)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_U}$ ($y_b = y_\tau$ \cite{chanowitz-ellis-gaillard1977,buras-ellis-gaillard-nanopoulos1978}), the second Higgs doublet $H_2$, a non-carrier Hecke $(2,1)$-hook state of $H_3(q)$ in the ultraviolet threshold sector rather than an electroweak torus-link carrier, decouples at an integer Sweedler rung $M_{H_2}^{(k_H)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_H}$, where $k_H$ is a free named integer with $1 \le k_H \le k_R$ ($k_H = 0$ is excluded by the one-doublet count of \refterm{meqou-foundations:named-choice-n12}{N12}, and no structural route fixes $k_H$, second-doublet rung remark); this item takes the rungs below $M_{4C}^{(k_U)}$, $1 \le k_H \le 6$. At the rung it switches the bottom--tau top-Yukawa anomalous-dimension coefficient from $c_{\mathrm{top}}^{(2\mathrm{HDM})} =\allowbreak{} +1/2$ above $M_{H_2}^{(k_H)}$ to $c_{\mathrm{top}}^{(1\mathrm{HDM})} =\allowbreak{} -3/2$ below $M_{H_2}^{(k_H)}$.
+  \item \emph{Sweedler heavy-doublet threshold between Pati--Salam unification and the electroweak scale.} Below the Pati--Salam color--lepton threshold $M_{4C}^{(k_U)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_U}$ ($y_b = y_\tau$ \cite{chanowitz-ellis-gaillard1977,buras-ellis-gaillard-nanopoulos1978}), the second Higgs doublet $H_2$, a non-carrier Hecke $(2,1)$-hook state of $H_3(q)$ in the ultraviolet threshold sector rather than an electroweak torus-link carrier, decouples at an integer Sweedler rung $M_{H_2}^{(k_H)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_H}$, where $k_H$ is a free named integer with $1 \le k_H \le k_R$ ($k_H = 0$ is excluded by the one-doublet count of N12, and no structural route fixes $k_H$, second-doublet rung remark); this item takes the rungs below $M_{4C}^{(k_U)}$, $1 \le k_H \le 6$. At the rung it switches the bottom--tau top-Yukawa anomalous-dimension coefficient from $c_{\mathrm{top}}^{(2\mathrm{HDM})} =\allowbreak{} +1/2$ above $M_{H_2}^{(k_H)}$ to $c_{\mathrm{top}}^{(1\mathrm{HDM})} =\allowbreak{} -3/2$ below $M_{H_2}^{(k_H)}$.
   \item \emph{Pion-Compton dimensional maps for nucleon scattering, dipole polarizabilities, and thermal deconfinement.} Combining $\bar\lambda_\pi$, \hyperref[conj:deuteron-counit-skein-binding]{the counit-skein deuteron binding energy} $B_d(q_0) =\allowbreak{} \tfrac{1}{3}m_e [3]_{q_0}[4]_{q_0}(1 +\allowbreak{} h_{q_0}^2)$, the grounded Borromean baryon Tait-network compliance $D_\infty(q_0) =\allowbreak{} D_{\infty,\mathrm{num}}(q_0)/\Delta(q_0)$, and the gyrator modulus $\gamma(q_0) = (1 + q_0^{-1})/2$ maps the ${}^3S_1$ effective range $r_{0t} \in \{\tfrac{6}{5}\bar\lambda_\pi, D_\infty(q_0)\tfrac{6}{5}\bar\lambda_\pi\}$ to $a_t =\allowbreak{} [\gamma_d(1 -\allowbreak{} \tfrac{1}{2}\gamma_d r_{0t})]^{-1}$, the sub-saddle compliance excess $D_\infty(q_0) - 1 > 0$ to $a_s \in \{-\allowbreak{}\bar\lambda_\pi/[2(D_\infty(q_0)-\allowbreak{}1)], -\bar\lambda_\pi/[2\gamma(q_0)(D_\infty(q_0)-\allowbreak{}1)]\}$ and ${}^1S_0$ crossover $E_{\mathrm{lab}} \in \{\alpha_{\mathrm{SM}}(q_0) m_{\pi^\pm}, \gamma(q_0)^2\alpha_{\mathrm{SM}}(q_0) m_{\pi^\pm}\}$, the Goldberger--Treiman chiral loop volume $\tfrac{5\pi}{6}\alpha_{\mathrm{EM}}(q_0)(m_{\pi^\pm}/m_p)^2\bar\lambda_\pi^3$ to $(\alpha_E^{(p)}, \beta_M^{(p)})$, and the algebraic deconfinement roots $q_D$ and $q_N$ to the thermal crossover temperature $T_c$ \cite{hotqcd2019}.
 \end{enumerate}
 
@@ -5772,11 +5779,11 @@ ${}^{210}\mathrm{Bi} \to\allowbreak{} {}^{210}\mathrm{Po}$ & $1.1611549$ & $\app
   \caption{Weak-decay Fermi constants expressed in $q$-deformed Skein and $\mathrm{SU}_q(2)$ quantities}
   \label{tbl:hadron-half-life-verification-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.37\linewidth}l>{\raggedright\arraybackslash}p{0.37\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.235\linewidth}l>{\raggedright\arraybackslash}p{0.505\linewidth}}
 \toprule
 Standard constant & $q$-decomposition & Source \\
 \midrule
-$m_e$ (\refterm{meqou-standard-model:electron-knot}{electron} mass) & $3m_e/3$ & Calibration input $\mathrm{Cal}_e$, not derived from the electron word $\sigma_0\sigma_1\sigma_0 \in B_3$; $m_e/3$ is only the unit in which $N_v$ is defined \\
+$m_e$ (electron mass) & $3m_e/3$ & Calibration input $\mathrm{Cal}_e$, not derived from the electron word $\sigma_0\sigma_1\sigma_0 \in B_3$; $m_e/3$ is only the unit in which $N_v$ is defined \\
 $s$ (Skein parameter) & $q^{1/2} - q^{-1/2}$ & Skein amplitude \\
 $[2]_q$ (vertex factor) & $q + q^{-1}$ & Categorical dim of $\mathrm{SU}_q(2)$ fund. rep. \\
 $v$ (weak scale) & $N_v \cdot m_e/3$ & Topological invariant $N_v := 3v/m_e$, open (\hyperref[conj:n-v-leading-order-derivation]{leading-order derivation}) \\
@@ -5794,7 +5801,7 @@ $G_F^2 m_e^5$ (rate scale) & $243m_e/3/(2N_v^4)$ & $m_e$ + $N_v$ (from $v = N_v 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l c l l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $A$ & $\binom{A}{2}$ & $Q^{\mathrm{exp}}$ (MeV) & $t_{1/2}^{\mathrm{obs}}$ \\
+Nucleus & $A$ & $\binom{A}{2}$ & $Q^{\mathrm{exp}}$ (MeV) & $t_{1/2}^{\mathrm{obs}}$ \\
 \midrule
 ${}^{3}\mathrm{H}$ & 3 & 3 & $0.01861 \pm 0.00001$ & $12.32 \pm 0.02$ yr \\
 ${}^{14}\mathrm{C}$ & 14 & 91 & $0.15648 \pm 0.00004$ & $5730 \pm 40$ yr \\
@@ -5814,7 +5821,7 @@ ${}^{210}\mathrm{Bi}$ & 210 & 21945 & $1.16270 \pm 0.00006$ & $5.012 \pm 0.005$ 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l c c c c}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $t_{1/2}^{\mathrm{pred}}$ & $t_{1/2}^{\mathrm{corr}}$ & $t_{1/2}^{\mathrm{obs}}$ & Ratio (corr/obs) \\
+Nucleus & $t_{1/2}^{\mathrm{pred}}$ & $t_{1/2}^{\mathrm{corr}}$ & $t_{1/2}^{\mathrm{obs}}$ & Ratio (corr/obs) \\
 \midrule
 ${}^{3}\mathrm{H}$ & 13.0 yr & 12.4 yr & $12.32 \pm 0.02$ yr & 1.01 \\
 ${}^{14}\mathrm{C}$ & 6800 yr & 6690 yr & $5730 \pm 40$ yr & 1.17 \\
@@ -5834,7 +5841,7 @@ ${}^{210}\mathrm{Bi}$ & 5.8 d & 5.79 d & $5.012 \pm 0.005$ d & 1.16 \\
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l c c c c}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $t_{1/2}^{\mathrm{pred}}$ & $t_{1/2}^{\mathrm{obs}}$ & Ratio & Error \\
+Nucleus & $t_{1/2}^{\mathrm{pred}}$ & $t_{1/2}^{\mathrm{obs}}$ & Ratio & Error \\
 \midrule
 ${}^{3}\mathrm{H}$ & $12.28$ yr & $12.32 \pm 0.02$ yr & $0.997$ & $-0.3\%$ \\
 ${}^{14}\mathrm{C}$ & $5896$ yr & $5730 \pm 40$ yr & $1.029$ & $+2.9\%$ \\
@@ -5854,7 +5861,7 @@ ${}^{210}\mathrm{Bi}$ & $5.022$ d & $5.012 \pm 0.005$ d & $1.002$ & $+0.2\%$ \\
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l c c c c c c}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $\mathcal{Q}_{\mathrm{bare}}$ & $T_{k^*}$ & $F(T_{k^*}, N)$ & $Q^{\mathrm{pred}}$ & $Q^{\mathrm{exp}}$ & Error \\
+Nucleus & $\mathcal{Q}_{\mathrm{bare}}$ & $T_{k^*}$ & $F(T_{k^*}, N)$ & $Q^{\mathrm{pred}}$ & $Q^{\mathrm{exp}}$ & Error \\
 \midrule
 ${}^{3}\mathrm{H}$ & $0.01739$ & $T_{2,3}$ & $1$ & $0.01739$ & $0.01861 \pm 0.00001$ & $-6.5\%$ \\
 ${}^{14}\mathrm{C}$ & $0.14936$ & $T_{2,5}$ & $1$ & $0.14936$ & $0.15648 \pm 0.00004$ & $-4.6\%$ \\
@@ -5981,9 +5988,9 @@ Two separate claims about the prefactor $120$ should not be run together, becaus
   \caption{Log-$ft$ values, sub-link shell-breaking status, and half-life residuals for ${}^3\mathrm{H}$, ${}^{14}\mathrm{C}$, and ${}^{60}\mathrm{Co}$}
   \label{tbl:half-life-shell-worked-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l l l}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.305\linewidth}l>{\raggedright\arraybackslash}p{0.27\linewidth}l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & Transition type & $\log ft$ & Sub-link status & Residual \\
+Nucleus & Transition type & $\log ft$ & Sub-link status & Residual \\
 \midrule
 ${}^{3}\mathrm{H}$ & Mirror (superallowed) & 3.05 & No sub-links ($A = 3$) & \textbf{1\%} \\
 ${}^{14}\mathrm{C}$ & Shell-blocked ($n = 8$) & 9.04 & Breaks $n = 8$ closure & \textbf{17\%} \\
@@ -6013,9 +6020,9 @@ Binding is $\operatorname{Re}\mathfrak{V}$ and the decay endpoint is $\operatorn
   \caption{Computational results for the trace ratio $\hat{V}^{\mathrm{par}} / \hat{V}^{\mathrm{dau}}$ across the six verification nuclei (${}^{3}\mathrm{H}$, ${}^{14}\mathrm{C}$, ${}^{60}\mathrm{Co}$, ${}^{90}\mathrm{Sr}$, ${}^{137}\mathrm{Cs}$, ${}^{210}\mathrm{Bi}$), showing that the squared ratio spans 10 orders of magnitude.}
   \label{tbl:trace-ratio-interpretation-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l c r r}
+\begin{tabular}{lcr>{\raggedright\arraybackslash}p{0.27\linewidth}}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & Affected gens & $\prod \lvert\hat{V}^{\mathrm{par}}/\hat{V}^{\mathrm{dau}}\rvert$ & squared ratio, relative \\
+Nucleus & Affected gens & $\prod \lvert\hat{V}^{\mathrm{par}}/\hat{V}^{\mathrm{dau}}\rvert$ & squared ratio, relative \\
 \midrule
 ${}^{3}\mathrm{H}$ & $\sigma_0, \sigma_1$ & $1.09$ & $1.00$ (ref) \\
 ${}^{14}\mathrm{C}$ & $\sigma_0$--$\sigma_6$ & $1.72$ & $2.47$ \\
@@ -6032,7 +6039,7 @@ ${}^{210}\mathrm{Bi}$ & $\sigma_0$--$\sigma_{83}$ & $271{,}454$ & $6.2 \times 10
   \label{conj:double-magic-delta-i-bound}
   \blockannot[drafted]{conj:double-magic-delta-i-bound}{QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture}{meqou-empirics/observations/double-magic-delta-i-bound.md}
   \uses{rem:torus-knot-shell-binding}
-\emph{Let $(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}$ be the Bring shell indices of an isotope's \refterm{meqou-standard-model:categorical-proton}{proton} and \refterm{meqou-standard-model:categorical-neutron}{neutron} magic numbers. Define $\Delta i := i_N - i_Z$. Then every empirically observed doubly-magic isotope has}
+\emph{Let $(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}$ be the Bring shell indices of an isotope's proton and neutron magic numbers. Define $\Delta i := i_N - i_Z$. Then every empirically observed doubly-magic isotope has}
 \[
   \Delta i \;\in\; \{-1, 0, 1\}.
 \]
@@ -6064,7 +6071,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Post-Wall A
 
 Direct diagonalisation of $H_A(q)$ grows factorially with $A$ and stalls near $k = 12$ strands. This section shows how the magic numbers can be reached anyway, and compares the result with other accounts of nuclear shells.
 
-The section first checks the $\Delta I$ bound of the previous section against data (\hyperref[tbl:double-magic-delta-i-bound-table1-data]{table}). \hyperref[conj:magic-numbers-from-q]{The magic-numbers conjecture} proposes that a \refterm{meqou-annexes:wedderburn-decomposition}{Wedderburn}-weighted character signal, computed from $q_0$ alone, carries nuclear shell structure. \hyperref[rem:magic-numbers-from-q-computation]{The computation remark} records how the signal was evaluated and how it depends on $q$. A geometric reading as ranks of symmetric lattices in the homology of Bring's surface is not possible: \hyperref[prop:bring-lattice-ranks]{such ranks are divisible by four}, and four of the seven magic numbers are not. \hyperref[rem:k12-barrier-bypass]{The barrier-bypass remark} explains why the matrix computation stops before $k = 12$, and why a homological statement would not meet that limit.
+The section first checks the $\Delta I$ bound of the previous section against data (\hyperref[tbl:double-magic-delta-i-bound-table1-data]{table}). \hyperref[conj:magic-numbers-from-q]{The magic-numbers conjecture} proposes that a Wedderburn-weighted character signal, computed from $q_0$ alone, carries nuclear shell structure. \hyperref[rem:magic-numbers-from-q-computation]{The computation remark} records how the signal was evaluated and how it depends on $q$. A geometric reading as ranks of symmetric lattices in the homology of Bring's surface is not possible: \hyperref[prop:bring-lattice-ranks]{such ranks are divisible by four}, and four of the seven magic numbers are not. \hyperref[rem:k12-barrier-bypass]{The barrier-bypass remark} explains why the matrix computation stops before $k = 12$, and why a homological statement would not meet that limit.
 
 The rest of the section places the result in context. It covers \hyperref[rem:q-deformed-nuclear-models-comparison]{other $q$-deformed nuclear models}, \hyperref[rem:shell-threading-energy]{the shell threading energy}, and two dictionaries to classical nuclear physics, \hyperref[rem:bw-mass-decomposition-dictionary]{Bethe–Weizsäcker} and \hyperref[rem:strutinsky-from-graded-trace]{Strutinsky}. The claims here are conjectures with their evidence. Nothing new is proved.
 
@@ -6095,7 +6102,7 @@ ${}^{208}\mathrm{Pb}$ & 82 & 126 & $(6, 7)$ & $1$ \\
 \begin{conjecture}[{Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure}]
   \label{conj:magic-numbers-from-q}
   \blockannot[spec]{conj:magic-numbers-from-q}{QOU.AtomicMass.magic_numbers_from_q}{meqou-empirics/observations/magic-numbers-from-q.md}
-\emph{The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is \textbf{conjectured} to carry nuclear shell structure.}
+\emph{The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the aether deformation parameter $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is \textbf{conjectured} to carry nuclear shell structure.}
 
 \emph{For each partition $\lambda \vdash k$ with Wedderburn weight $w_\lambda =\allowbreak{} \dim_q(\lambda)^2/[k]_q!$, the nuclear braid $\mathcal{N}(Z, Z)$ has character $\chi_\lambda(Z)$ computed from the Hoefsmit seminormal matrices. The cumulative Wedderburn-weighted signal}
 \[
@@ -6165,7 +6172,7 @@ The closures are identities over $\mathbb{N}$, and the two comparisons hold over
   \label{prop:bring-lattice-ranks}
   \blockannot[drafted]{prop:bring-lattice-ranks}{QOU.BringsSurface.RieraRodriguez.four_dvd_finrank_of_stable}{meqou-empirics/observations/bring-lattice-ranks.md}
   \uses{meqou-foundations:def:brings-coordinate-ring}
-\emph{Let $B$ be \refterm{meqou-foundations:brings-surface}{Bring's surface}, with its action of $S_5$, and let $L \subset H_1(B, \mathbb{Z})^{k}$ be a subgroup that is stable under $S_5$. Then the rank of $L$ is divisible by $4$. In particular, it is not $2$, $50$, $82$ or $126$.}
+\emph{Let $B$ be Bring's surface, with its action of $S_5$, and let $L \subset H_1(B, \mathbb{Z})^{k}$ be a subgroup that is stable under $S_5$. Then the rank of $L$ is divisible by $4$. In particular, it is not $2$, $50$, $82$ or $126$.}
 
 It is enough that $L$ is stable under one element of order $5$.
 
@@ -6289,7 +6296,7 @@ Gravity is the open item. \hyperref[rem:gravity-emergent]{The emergent-gravity r
 
 \begin{itemize}
   \item Statistical analysis of cosmic-web filament handedness as a probe of global $q$-torsion.
-  \item Void-shape analysis to detect signatures of monodromy fixed points in the \refterm{meqou-annexes:brane}{brane} tower.
+  \item Void-shape analysis to detect signatures of monodromy fixed points in the brane tower.
 \end{itemize}
 
 \section{Nuclear Stability}
@@ -6330,16 +6337,16 @@ Uranium & 238 & 92 & 146 & 91.58 & 0.42 & 1.59 &  \\
   \caption{Constituent quark and electron unknot/braid components of the ground-state hydrogen atom}
   \label{tbl:hydrogen-knot-structure-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.362\linewidth}r>{\raggedright\arraybackslash}p{0.362\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.441\linewidth}r>{\raggedright\arraybackslash}p{0.282\linewidth}}
 \toprule
 Component & Knot type & Count & Role \\
 \midrule
-$\nu_r$ & Unknot $\unknot$ & 1 & \refterm{meqou-standard-model:up-quark}{Up quark} (color $r$) \\
+$\nu_r$ & Unknot $\unknot$ & 1 & Up quark (color $r$) \\
 $\nu_g$ & Unknot $\unknot$ & 1 & Up quark (color $g$) \\
-$\nu_b$ & Unknot $\unknot$ & 1 & \refterm{meqou-standard-model:down-quark}{Down quark} (color $b$) \\
+$\nu_b$ & Unknot $\unknot$ & 1 & Down quark (color $b$) \\
 $\mathcal{B}_3$ & Borromean link & 1 & Color confinement \\
 $\mathcal{L}_H$ & Hopf link $T(2,2)$ & 1 & Baryon binding \\
-$e^-$ & Positive Hopf link $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) & 1 & \refterm{meqou-standard-model:electron-knot}{Electron} \\
+$e^-$ & Positive Hopf link $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) & 1 & Electron \\
 $\oplus$ & Hopf link & 1 & Electron--proton binding \\
 \bottomrule
 \end{tabular}
@@ -6351,15 +6358,15 @@ $\oplus$ & Hopf link & 1 & Electron--proton binding \\
   \caption{Hyperbolic-volume and crossing contributions to the hydrogen mass budget}
   \label{tbl:hydrogen-knot-structure-table2-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.364\linewidth}>{\raggedright\arraybackslash}p{0.364\linewidth}}
 \toprule
 Source & Mechanism & Mass \\
 \midrule
-\refterm{meqou-standard-model:categorical-proton}{Proton} $\mathfrak{p}$ & Proton relation $m_p =\allowbreak{} 2\,(m_\mu F_{\mathrm{Bor}} -\allowbreak{} 6\, m_e)$ & $m_p$ (a calibration: it fixes $q_0$) \\
+Proton $\mathfrak{p}$ & Proton relation $m_p =\allowbreak{} 2\,(m_\mu F_{\mathrm{Bor}} -\allowbreak{} 6\, m_e)$ & $m_p$ (a calibration: it fixes $q_0$) \\
 $\mathrm{Vol}(\mathcal{B}_3) \approx\allowbreak{} 7.328$ & Borromean volume & none: its vacuum volume scale is not a mass \\
 $\mathrm{Vol}(T_{2,3}) = 0$ & Trefoil (torus knot) & $0$ \\
 $\mathrm{Vol}(\mathcal{L}_H) = 0$ & Hopf link (torus link) & $0$ \\
-Vacuum drag & \refterm{meqou-standard-model:electron-knot}{Electron} mass & $0.511$ MeV \\
+Vacuum drag & Electron mass & $0.511$ MeV \\
 \textbf{Total} &  & \textbf{$m_p + m_e$} (binding $-13.6$ eV neglected) \\
 \bottomrule
 \end{tabular}
@@ -6373,7 +6380,7 @@ Vacuum drag & \refterm{meqou-standard-model:electron-knot}{Electron} mass & $0.5
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l}
 \toprule
-Transition & $\Delta E$ & \refterm{meqou-standard-model:photon}{Photon} $\lambda$ & Series \\
+Transition & $\Delta E$ & Photon $\lambda$ & Series \\
 \midrule
 $1 \to 2$ & $10.2$ eV & $121.6$ nm & Lyman-$\alpha$ \\
 $1 \to 3$ & $12.1$ eV & $102.6$ nm & Lyman-$\beta$ \\
@@ -6459,7 +6466,7 @@ Neutron-star cores test the model at extreme density. Laboratory measurements te
 
 The first is the fine-structure constant. \hyperref[sec:photonic-hall-data]{The photonic Hall data} list Chern-insulator and kagome measurements. \hyperref[rem:fine-structure-observation]{The fine-structure comparison} evaluates $\alpha_{\mathrm{EM}}$ from the EM coupling projection at $q_0$ and compares it with CODATA 2022 \cite{codata2022} (\hyperref[sec:fine-structure-data]{data sets}).
 
-The second is colour. \hyperref[rem:color-confinement-observation]{Confinement as chromatic positivity} starts from Feynman's remark that three positive primaries cannot reach every visible colour, and compares the three colour tubes with the CIE colour space. \hyperref[rem:physics-names-knot-operations]{The dictionary of physics names} lists which \refterm{meqou-annexes:hecke-algebra}{Hecke} structure each named physical object is, and which entries depend on $q_0$.
+The second is colour. \hyperref[rem:color-confinement-observation]{Confinement as chromatic positivity} starts from Feynman's remark that three positive primaries cannot reach every visible colour, and compares the three colour tubes with the CIE colour space. \hyperref[rem:physics-names-knot-operations]{The dictionary of physics names} lists which Hecke structure each named physical object is, and which entries depend on $q_0$.
 
 The third is the lepton sector. \hyperref[rem:lepton-discrepancies]{The lepton discrepancies} separate the generations by two structural criteria and look at $g-2$ and lepton-flavour-universality data (\hyperref[sec:lepton-anomalies-data]{data sets}).
 
@@ -6497,7 +6504,7 @@ Observable & Predicted from $q$ & Experimental & Chapter \\
 \midrule
 $\alpha_{\mathrm{EM}}^{-1}$ (CS-corrected) & $137.0359351$ & $137.0359351$ & §7.3 (here) \\
 $m_n / m_p$ & from Skein mass formula & $1.0013784$ & \hyperref[rem:mass-comparison-table]{mass comparison} \\
-$\tau_{1/2}$ ratios & from \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} & PDG \cite{pdg2024} values & \hyperref[ex:hadron-half-life-verification]{half-life verification} \\
+$\tau_{1/2}$ ratios & from transfer matrix & PDG \cite{pdg2024} values & \hyperref[ex:hadron-half-life-verification]{half-life verification} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -6510,7 +6517,7 @@ $\tau_{1/2}$ ratios & from \refterm{meqou-standard-model:transfer-matrix-operato
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.387\linewidth}>{\raggedright\arraybackslash}p{0.258\linewidth}}
 \toprule
-Quantity & QOU prediction ($q = q_0$, \refterm{meqou-standard-model:categorical-proton}{proton} pin) & CODATA 2022 \cite{codata2022} \\
+Quantity & QOU prediction ($q = q_0$, proton pin) & CODATA 2022 \cite{codata2022} \\
 \midrule
 $q^{-1}$ & $0.900918284$ & — \\
 $[9]_q$ & $10.3635176$ & — \\
@@ -6543,15 +6550,15 @@ $\kappa \approx 1.9153$, which differs from the Witten value by $11.2\%$
 \textbf{Existing data sets.}
 
 \begin{itemize}
-  \item \textbf{CODATA 2022} \cite{codata2022} (NIST, current recommended): $\alpha^{-1} \approx\allowbreak{} 137.035999177(21)$ (relative uncertainty $1.5 \times 10^{-10}$). Determined from the \refterm{meqou-standard-model:electron-knot}{electron} $g - 2$ (with tenth-order QED) together with the Rb and Cs atom-recoil measurements. This is the value the comparison table below uses.
+  \item \textbf{CODATA 2022} \cite{codata2022} (NIST, current recommended): $\alpha^{-1} \approx\allowbreak{} 137.035999177(21)$ (relative uncertainty $1.5 \times 10^{-10}$). Determined from the electron $g - 2$ (with tenth-order QED) together with the Rb and Cs atom-recoil measurements. This is the value the comparison table below uses.
   \item \textbf{CODATA 2018} \cite{codata2018} (NIST, superseded): $\alpha^{-1} \approx\allowbreak{} 137.035999084(21)$. Kept as a comparison vintage only; it is not the current value. The $2018 \to 2022$ shift is $9.3 \times 10^{-8}$, or $0.679\;\mathrm{ppb}$.
   \item \textbf{Cs-133 recoil} (Parker et al., 2018): $\alpha^{-1} \approx\allowbreak{} 137.035999046(27)$. Independent of $g - 2$.
   \item \textbf{Rb-87 recoil} (Morel et al., 2020): $\alpha^{-1} \approx\allowbreak{} 137.035999206(11)$. The most precise determination to date.
 \end{itemize}
 
-\textbf{Chern-Simons correction: \refterm{meqou-foundations:descent}{descent} decomposition of the coupling.}
+\textbf{Chern-Simons correction: descent decomposition of the coupling.}
 
-The bare coupling $q \cdot [9]_q \cdot [10]_q =\allowbreak{} 136.823$ captures the base holonomy of the electromagnetic endomorphism. The Chern-Simons invariants of the force-carrier torus knots provide the \refterm{meqou-foundations:exceptional-divisor}{exceptional divisor} correction:
+The bare coupling $q \cdot [9]_q \cdot [10]_q =\allowbreak{} 136.823$ captures the base holonomy of the electromagnetic endomorphism. The Chern-Simons invariants of the force-carrier torus knots provide the exceptional divisor correction:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l}
@@ -6576,7 +6583,7 @@ The correction enters as a geometric tower whose ratio carries the Gram-determin
 \]
 where $\delta_{\mathrm{CS}} =\allowbreak{} (\mathrm{CS}(T_{2,9}) +\allowbreak{} \mathrm{CS}(T_{3,5})) \cdot ([2]_q/2) \cdot \hbar_q^2 / \alpha^{-1}_{\mathrm{bare}} \approx\allowbreak{} 0.0015506$, with $[2]_q/2 = \cosh\ln q$ the normalised trace of the pivotal element on $V_1$, whose use as a scale is the choice named in the electroweak tree, and $\kappa =\allowbreak{} \det G^{\mathrm{cl}}_{\mathrm{CS}} / \det G^{q}_{\mathrm{CS}} \approx\allowbreak{} 1.7216$ is the ratio of the classical to the $q$-deformed Gram determinant \textbf{of the Chern--Simons pairing} (\hyperref[def:cs-gram-determinant-ratio]{Gram-determinant ratio}). The structural closure of $\kappa$ is an open problem; the identification is unproved (\hyperref[rem:em-coupling-chern-simons]{EM coupling Chern-Simons}, \hyperref[rem:alpha-em-derivation-open-problems]{open problems}).
 
-\textbf{Distinction between the Chern–Simons pairing matrix $G_{\mathrm{CS}}$ and the Hecke Markov Gram matrix $G$.} To distinguish the Chern–Simons intersection pairing from the $6 \times 6$ Hecke Markov Gram matrix $G$ on $H_3(q)$, the Chern–Simons matrix is denoted throughout by $G_{\mathrm{CS}}$. $G_{\mathrm{CS}}$ is the $2 \times 2$ Chern--Simons pairing Gram of the force-carrier pair $(T_{2,9}, T_{3,5})$ on \refterm{meqou-foundations:brings-surface}{Bring's surface} --- diagonal $\mathrm{CS}_i + \pi^2 s_i^2 / c_i^2$, off-diagonal $\pi^2 \ell^2 / (c_1 c_2)$, with the $q$-deformation replacing $m, n$ by $[m]_q, [n]_q$. It is \textbf{not} the $6 \times 6$ Markov--Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$ of the $H_3(q)$ normal-form basis (Frobenius Gram matrix). At $q_0$:
+\textbf{Distinction between the Chern–Simons pairing matrix $G_{\mathrm{CS}}$ and the Hecke Markov Gram matrix $G$.} To distinguish the Chern–Simons intersection pairing from the $6 \times 6$ Hecke Markov Gram matrix $G$ on $H_3(q)$, the Chern–Simons matrix is denoted throughout by $G_{\mathrm{CS}}$. $G_{\mathrm{CS}}$ is the $2 \times 2$ Chern--Simons pairing Gram of the force-carrier pair $(T_{2,9}, T_{3,5})$ on Bring's surface --- diagonal $\mathrm{CS}_i + \pi^2 s_i^2 / c_i^2$, off-diagonal $\pi^2 \ell^2 / (c_1 c_2)$, with the $q$-deformation replacing $m, n$ by $[m]_q, [n]_q$. It is \textbf{not} the $6 \times 6$ Markov--Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$ of the $H_3(q)$ normal-form basis (Frobenius Gram matrix). At $q_0$:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
@@ -6614,7 +6621,7 @@ The prediction $\alpha^{-1}(q) =\allowbreak{} [9]_q [10]_q / q^{-1}$ depends ste
 
 \begin{itemize}
   \item \textbf{Neutron-to-proton mass ratio}: $q \approx q_0$ (via the Skein mass formula).
-  \item \textbf{Tritium half-life}: $q \approx 1.109$--$1.112$ (via the \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} calculation).
+  \item \textbf{Tritium half-life}: $q \approx 1.109$--$1.112$ (via the transfer matrix calculation).
 \end{itemize}
 
 The consistency window $q \in [1.109, 1.112]$ accommodates all three determinations.
@@ -6633,14 +6640,14 @@ $m_W \approx 80.4$ GeV & $\sim 128.0$ & $\sim 1.1005$ \\
 \end{tabular}
 \end{adjustbox}
 
-The running of $\alpha^{-1}$ from $137$ to $128$ corresponds to a $\sim 1\%$ decrease in $q$. The Reeb flow on the Bring's surface drives this running. At higher energies (shorter distances), the effective $q$ decreases toward the \refterm{meqou-foundations:classical-limit-functor}{classical limit} $q = 1$.
+The running of $\alpha^{-1}$ from $137$ to $128$ corresponds to a $\sim 1\%$ decrease in $q$. The Reeb flow on the Bring's surface drives this running. At higher energies (shorter distances), the effective $q$ decreases toward the classical limit $q = 1$.
 
 \textbf{Planned observations.}
 
 \begin{itemize}
-  \item \textbf{FNAL muon $g - 2$} (Run 4+5): Tightens the $\alpha$ extraction. Tests whether the muon couples to the same $q$ as the electron, probing generation-dependent \refterm{meqou-annexes:aether}{aether} coupling.
+  \item \textbf{FNAL muon $g - 2$} (Run 4+5): Tightens the $\alpha$ extraction. Tests whether the muon couples to the same $q$ as the electron, probing generation-dependent aether coupling.
   \item \textbf{PSI muonium spectroscopy}: Directly measures $\alpha_{\mathrm{EM}}$ at the muonic scale. Sensitive to $q$-corrections depending on lepton generation (Reeb degree).
-  \item \textbf{Electron EDM} (ACME III, JILA): Constrains CP-violating phases in the \refterm{meqou-standard-model:crossing-energy}{crossing energy} decomposition. Tests whether the symmetric/antisymmetric split of the Skein algebra holds exactly.
+  \item \textbf{Electron EDM} (ACME III, JILA): Constrains CP-violating phases in the crossing energy decomposition. Tests whether the symmetric/antisymmetric split of the Skein algebra holds exactly.
 \end{itemize}
 
 \phantomsection\label{rem:color-confinement-observation}\begin{table}[htbp]
@@ -6656,8 +6663,8 @@ Three primaries $(r, g, b)$ & Three color tubes $(c_r, c_g, c_b) =\allowbreak{} 
 Spectral colors (pure wavelengths) & Pure knot types in $\mathrm{Sk}_q$ \\
 Chromaticity diagram (2-simplex) & $q$-chromaticity triangle \\
 Negative coefficients needed & $-q^{-1}[L_-]$ in Skein relation \\
-No three primaries span all colors & No single \refterm{meqou-geometry-and-mass:color-tube-fibers}{color tube} spans all Skein elements positively \\
-White = equal mix of all three & Color-neutral = $S_5$-invariant = \refterm{meqou-standard-model:hadron}{hadron} \\
+No three primaries span all colors & No single color tube spans all Skein elements positively \\
+White = equal mix of all three & Color-neutral = $S_5$-invariant = hadron \\
 Visible gamut (convex hull) & Physical gamut (positive $\tau$-evaluation) \\
 \bottomrule
 \end{tabular}
@@ -6674,15 +6681,15 @@ Visible gamut (convex hull) & Physical gamut (positive $\tau$-evaluation) \\
 Physics name & Categorical structure & Block kind & Depends on $q_0$? & Reference \\
 \midrule
 Quark (up, down) & Strand of the canonical Borromean baryon $T_p, T_n \in H_3(R, q)$ & NF basis element & Definition only & borromean-baryon \\
-\refterm{meqou-standard-model:categorical-proton}{Proton} / \refterm{meqou-standard-model:categorical-neutron}{neutron} & Closed 3-strand Borromean braid in $H_3(R, q)$ at \refterm{meqou-foundations:curvature-rank}{curvature-rank} 0 & $\Lambda_0$ Wedderburn block & Through $\dim_q V_{(3)}$ & borromean-baryon-interpretation \\
+Proton / neutron & Closed 3-strand Borromean braid in $H_3(R, q)$ at curvature-rank 0 & $\Lambda_0$ Wedderburn block & Through $\dim_q V_{(3)}$ & borromean-baryon-interpretation \\
 Alpha particle ($^4$He) & Closed-shell sub-block: $\beta_\alpha = $ tensor of 4 baryon NFs in $H_{12}(R, q)$ at curvature-rank 3 & $\Lambda_3$ chirality cell & Through Plancherel weight $w_{(3,3,3,3)}$ & chirality-residue-mass-term \\
-\refterm{meqou-standard-model:gluon}{Gluon} & State of a quark strand and an antiquark strand in the colour octet $\mathrm{Ad} \subset W \otimes W^*$ and the isospin singlet; not a braid word & Element of $\mathrm{Ad} \boxtimes \emptystrand$ & Definition only & gluon \\
-\refterm{meqou-standard-model:photon}{Photon} & $B_3$-conjugacy class of $\gamma(\varphi) =\allowbreak{} \mathbf{1} +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\,\sigma_0\sigma_1^{-1}$ in $H_3(R, q)$ & Conjugacy class in $H_3(R, q)$ & Definition only & photon \\
-\refterm{meqou-standard-model:electron-knot}{Electron} & Braid word $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the positive Hopf link & Braid word; image $T_{w_0}$ in $H_3(q)$ & Definition only & electron \\
+Gluon & State of a quark strand and an antiquark strand in the colour octet $\mathrm{Ad} \subset W \otimes W^*$ and the isospin singlet; not a braid word & Element of $\mathrm{Ad} \boxtimes \emptystrand$ & Definition only & gluon \\
+Photon & $B_3$-conjugacy class of $\gamma(\varphi) =\allowbreak{} \mathbf{1} +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\,\sigma_0\sigma_1^{-1}$ in $H_3(R, q)$ & Conjugacy class in $H_3(R, q)$ & Definition only & photon \\
+Electron & Braid word $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the positive Hopf link & Braid word; image $T_{w_0}$ in $H_3(q)$ & Definition only & electron \\
 Pauli weight (sym vs alt) & Ratio of trivial-block ($\Lambda_0$) to alternating-block ($\Lambda_{n-1}$) traces & Cross-stratum ratio & Through $q^n$ vs $q^{-n}$ Markov scaling & pauli-factor-wedderburn \\
 Wigner $np$-pairing & Self-conjugate restricted weight at $\Lambda_3$ chirality cell & Chirality sub-stratum & Through Wedderburn projection on $c_\lambda = 0$ & mass-tower-coefficient-stratification, chirality-residue-mass-term \\
 Color confinement & Spectral-sequence collapse to centre $Z(H_n(R, q))$ — chirality channel = gauge-invariant background & $D_q^2 = 0$ kernel & Through $D_q^2(\lambda) =\allowbreak{} (q^{c_\lambda} -\allowbreak{} q^{-c_\lambda})^2 / (q -\allowbreak{} q^{-1})^2$ & confinement-categorical, curvature-rank confinement reading \\
-CP-violation discriminant & Imaginary part of alternating/symmetric character ratio under complex \refterm{meqou-annexes:aether}{aether} $q$ & Cross-channel imaginary part & Through analytic continuation $q \to q e^{i\theta}$ & — \\
+CP-violation discriminant & Imaginary part of alternating/symmetric character ratio under complex aether $q$ & Cross-channel imaginary part & Through analytic continuation $q \to q e^{i\theta}$ & — \\
 Borromean energy scale & $m_e \cdot 8 G$ with $G$ Catalan's constant ($8G = \mathrm{Vol}(\mathcal{B}_3)$) & none: it is not the prefactor of the tail $\Lambda_{\geq 4}$ & a choice of unit & Borromean energy scale, tail prefactor \\
 \bottomrule
 \end{tabular}
@@ -6735,7 +6742,7 @@ These are readings of residuals, not fits. No measured value changes $q_0$.
 \textbf{Planned observations.}
 
 \begin{itemize}
-  \item MUSE (MUon \refterm{meqou-standard-model:categorical-proton}{proton} Scattering Experiment, PSI): simultaneous electron--proton and muon--proton scattering under identical conditions.
+  \item MUSE (MUon proton Scattering Experiment, PSI): simultaneous electron--proton and muon--proton scattering under identical conditions.
   \item High-precision muonic deuterium and muonic helium spectroscopy to extend the puzzle to heavier nuclei.
 \end{itemize}
 
@@ -6743,7 +6750,7 @@ These are readings of residuals, not fits. No measured value changes $q_0$.
 
 \begin{itemize}
   \item Precision comparison of the proton charge radius extracted from muonic versus electronic hydrogen. This is interpreted through the generation-dependent $q$-correction predicted by the Reeb decomposition.
-  \item Tau-hydrogen spectroscopy (if feasible at future facilities) to test the third-generation coupling to the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter}.
+  \item Tau-hydrogen spectroscopy (if feasible at future facilities) to test the third-generation coupling to the aether deformation parameter.
 \end{itemize}
 
 \phantomsection\label{rem:entropic-gravity}\phantomsection\label{sec:entropic-gravity-data}
@@ -6982,7 +6989,7 @@ The statements are identities in a commutative ring: $1/\lambda$, $1/d$ and $1/A
 \textbf{Potential new experiments.}
 
 \begin{itemize}
-  \item A dedicated \refterm{meqou-annexes:aether}{Aether} Telescope prototype: a cryogenically cooled, slowly rotating single crystal (using ultra-pure silicon or quartz) instrumented with SQUID magnetometers and phonon sensors. This tests for orientation-dependent modulation of the vacuum noise floor.
+  \item A dedicated Aether Telescope prototype: a cryogenically cooled, slowly rotating single crystal (using ultra-pure silicon or quartz) instrumented with SQUID magnetometers and phonon sensors. This tests for orientation-dependent modulation of the vacuum noise floor.
   \item Comparative resonance measurements across crystals possessing varying lattice symmetries (cubic, hexagonal, trigonal). This maps the dependence of $\nu_{\mathrm{res}}$ on lattice geometry to constrain the local value of $q$.
   \item Archival re-analysis of resonant-bar detector data (AURIGA, NAUTILUS, EXPLORER) isolating residual orientation-dependent signals that are consistent with $q$-torsion anisotropy rather than gravitational wave backgrounds.
 \end{itemize}
@@ -6991,7 +6998,7 @@ The statements are identities in a commutative ring: $1/\lambda$, $1/d$ and $1/A
 \label{sec:breit-wheeler-pair-creation}
 \sectionannot{sec:breit-wheeler-pair-creation}
 \phantomsection\label{sec:breit-wheeler-pair-creation-intro}
-At high photon energy two photons can create an electron–positron pair. In the model this process is the elementary \refterm{meqou-annexes:hecke-algebra}{Hecke} vertex at which two photon modes produce a lepton word and its mirror, so it tests that vertex directly.
+At high photon energy two photons can create an electron–positron pair. In the model this process is the elementary Hecke vertex at which two photon modes produce a lepton word and its mirror, so it tests that vertex directly.
 
 \hyperref[rem:pair-creation-energy]{The pair-creation energy remark} separates the possible meanings of "converting an electron into a positron" and the cost of each.
 
@@ -7056,14 +7063,14 @@ The argument never divides. It holds in any commutative ring with an involution,
   \caption{Six standard quantum-field-theory concepts (on-shell particle, virtual particle, propagator, vacuum polarisation, loop correction, off-shell lifetime) paired with their QOU realisations in the recursive brane-tower picture.}
   \label{tbl:vacuum-polarization-virtual-pairs-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.721\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.563\linewidth}}
 \toprule
 QFT concept & QOU realization \\
 \midrule
 On-shell particle & Knot configuration at level $A_0$ \\
-Virtual particle & Excitation at level $A_n$ ($n \geq 1$) in \refterm{meqou-annexes:brane}{brane} tower \\
+Virtual particle & Excitation at level $A_n$ ($n \geq 1$) in brane tower \\
 Propagator & Projection $A_n \to A_0$ (collapses virtual structure) \\
-Vacuum polarization & Virtual pair within \refterm{meqou-foundations:exceptional-divisor}{exceptional divisor} $\mathcal{S}_p$ \\
+Vacuum polarization & Virtual pair within exceptional divisor $\mathcal{S}_p$ \\
 Loop correction & Skein resolution of transient R-II crossing pair \\
 Off-shell lifetime & Bounded by $\hbar_{q_n} / (2\Delta E)$ at tower level $n$ \\
 \bottomrule
@@ -7091,7 +7098,7 @@ Sakharov required C and CP violation for baryogenesis. The Standard Model CKM ph
 
 \textbf{QOU interpretation.}
 
-In the \hyperref[prop:mirror-conjugation-unit-circle]{complex chirality rotation} framework the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} is complex, $q = \vert q\vert e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
+In the \hyperref[prop:mirror-conjugation-unit-circle]{complex chirality rotation} framework the aether deformation parameter is complex, $q = \vert q\vert e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
 \[
 \delta_{\mathrm{CP}} = \frac{\lVert\mathfrak{E}_+\rVert - \lVert\mathfrak{E}_-\rVert}{\lVert\mathfrak{E}_+\rVert + \lVert\mathfrak{E}_-\rVert}.
 \]
@@ -7100,7 +7107,7 @@ In the \hyperref[prop:mirror-conjugation-unit-circle]{complex chirality rotation
 \[
 \delta_{\mathrm{CP}} = \frac{r^2 - 1}{r^2 + 1}, \qquad r = \lvert q\rvert,
 \]
-for \textbf{every} $\theta$. This is an exact identity, not a leading order: $\theta$ is bound on the left-hand side and absent from the right. At the \refterm{meqou-annexes:aether}{aether} anchor $\delta_{\mathrm{CP}} \approx\allowbreak{} 0.10396$, which coincides with $\tanh(\ln r)$ and with the count-to-signed channel ratio of the $n_- = 0$ crossing sector.
+for \textbf{every} $\theta$. This is an exact identity, not a leading order: $\theta$ is bound on the left-hand side and absent from the right. At the aether anchor $\delta_{\mathrm{CP}} \approx\allowbreak{} 0.10396$, which coincides with $\tanh(\ln r)$ and with the count-to-signed channel ratio of the $n_- = 0$ crossing sector.
 
 The asymmetry is therefore supplied by $r > 1$, that is, by the aether being deformed at all, and not by a residual phase. Consequently:
 
@@ -7127,7 +7134,7 @@ Because real-$q$ orientation locks the strong vacuum angle without introducing a
 \phantomsection\label{sec:non-comm-probability-q-clt-intro}
 This section uses \emph{Mass Analysis} and \emph{Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower}.
 
-The Hecke tower with its \refterm{meqou-annexes:markov-trace}{Markov trace} is a non-commutative probability space. The trace plays the role of expectation, and braid generators play the role of random variables. This section makes that precise and asks what happens when many of them are averaged.
+The Hecke tower with its Markov trace is a non-commutative probability space. The trace plays the role of expectation, and braid generators play the role of random variables. This section makes that precise and asks what happens when many of them are averaged.
 
 The algebraic GNS embedding is proved: a positive trace turns $H_\infty(q)$ into a pre-Hilbert space on which the algebra acts. \hyperref[rem:algebraic-gns-completion]{The completion remark} states what the proposition does not prove, namely the von Neumann completion. \hyperref[rem:algebraic-gns-embedding-interpretation]{Its interpretation} identifies the expected type II$_1$ factor with the Jones–Wenzl subfactor (the inclusion of operator algebras completed from the braid algebras). \hyperref[tbl:non-commutative-probability-dictionary-table-data]{The dictionary} translates classical probability into these terms, and the $q$-Plancherel measure is the corresponding probability measure on partitions.
 
@@ -7145,7 +7152,7 @@ The central computation is the centred Hecke variance. It is positive for every 
 Classical probability & QOU non-commutative analogue \\
 \midrule
 Sample space $(\Omega, \mathcal{F}, P)$ & $(H_\infty(q), \mathrm{tr}_M)$ — normalised trace, \textbf{not} faithful: $\mathrm{tr}_M$ vanishes on the three-row antisymmetriser ideal; the type II$_1$ factor is the GNS completion of the quotient \\
-Random variable $X \colon \Omega \to \mathbb{R}$ & Braid \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} $\sigma_i \in H_\infty(q)$ \\
+Random variable $X \colon \Omega \to \mathbb{R}$ & Braid transfer matrix $\sigma_i \in H_\infty(q)$ \\
 Expectation $\mathbb{E}[X] = \int X\, dP$ & $\mathrm{tr}_M(\sigma_i)$ \\
 Moment $\mathbb{E}[X^k]$ & $\mathrm{tr}_M(\sigma_i^k)$ \\
 Joint moment $\mathbb{E}[X_1 X_2 \cdots X_k]$ & $\mathrm{tr}_M(\sigma_{i_1} \sigma_{i_2} \cdots \sigma_{i_k}) =\allowbreak{} J_K(q)$ — Jones polynomial of the closed braid $K$, up to writhe and loop normalisation \\
@@ -7398,7 +7405,7 @@ Particles traverse slits in a barrier with knot volume $\mathrm{Vol}(K)$. The ca
 \textbf{Parameters.}
 
 \begin{itemize}
-  \item $q$ — \refterm{meqou-foundations:aether-parameter}{aether deformation parameter}.
+  \item $q$ — aether deformation parameter.
   \item $D$ — slit separation.
   \item $d$ — slit width.
   \item $w$ — barrier thickness.
@@ -7419,10 +7426,10 @@ This analytical plotter evaluates the interference intensity envelope for the $q
 
 \begin{enumerate}
   \item \textbf{Mode 1 (Massive particle)}: $q$-harmonic form scattering.
-  \item \textbf{Mode 2 (\refterm{meqou-standard-model:photon}{Photon})}: Julia-set envelope scattering.
+  \item \textbf{Mode 2 (Photon)}: Julia-set envelope scattering.
 \end{enumerate}
 
-\textbf{Default view and parameter-free vacuum prediction}: Extending earlier electrostatic-biprism single-electron buildup demonstrations by Pier Giorgio Merli, Gian Franco Missiroli, and Giulio Pozzi \cite{merli-missiroli-pozzi1976} and by Akira Tonomura, Junji Endo, Tsuyoshi Matsuda, Takeshi Kawasaki, and Hiroshi Ezawa \cite{tonomura1989}, the $600\;\mathrm{eV}$ \refterm{meqou-standard-model:electron-knot}{electron} diffraction experiment of Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan \cite{bach2013} combines gold-coated silicon-nitride double slits made by focused-ion-beam milling with single-electron recording. Across the slit aperture, the local aether $q$ profile relaxes to $q_{\mathrm{local}}(y) \to 1$ in exterior vacuum and departs from unity only within the evanescent Yukawa or Compton boundary layers of the two slit walls at $y = \pm a / 2$:
+\textbf{Default view and parameter-free vacuum prediction}: Extending earlier electrostatic-biprism single-electron buildup demonstrations by Pier Giorgio Merli, Gian Franco Missiroli, and Giulio Pozzi \cite{merli-missiroli-pozzi1976} and by Akira Tonomura, Junji Endo, Tsuyoshi Matsuda, Takeshi Kawasaki, and Hiroshi Ezawa \cite{tonomura1989}, the $600\;\mathrm{eV}$ electron diffraction experiment of Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan \cite{bach2013} combines gold-coated silicon-nitride double slits made by focused-ion-beam milling with single-electron recording. Across the slit aperture, the local aether $q$ profile relaxes to $q_{\mathrm{local}}(y) \to 1$ in exterior vacuum and departs from unity only within the evanescent Yukawa or Compton boundary layers of the two slit walls at $y = \pm a / 2$:
 \[
   q_{\mathrm{local}}(y) - 1
   = \Delta q_{\mathrm{wall}}
@@ -7448,7 +7455,7 @@ with electromagnetic vertex projection reducing the electronic tail further to $
 \textbf{Parameters}:
 
 \begin{itemize}
-  \item $q$ --- \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} ($q = 1$ in exterior vacuum; slider explores illustrative $q > 1$ deformations)
+  \item $q$ --- aether deformation parameter ($q = 1$ in exterior vacuum; slider explores illustrative $q > 1$ deformations)
   \item $a$ --- slit width
   \item $d$ --- slit separation
   \item $\lambda$ --- de Broglie wavelength
@@ -7460,7 +7467,7 @@ with electromagnetic vertex projection reducing the electronic tail further to $
   \label{sim:brings-surface}
   \blockannot{sim:brings-surface}{}{meqou-empirics/observations/brings-surface-simulator.md}
   \uses{meqou-geometry-and-mass:def:quaternionic-spectral-resolvents}
-This is a 3D visualisation of quaternionic spectral resolvent coordinates on \refterm{meqou-foundations:brings-surface}{Bring's surface}.
+This is a 3D visualisation of quaternionic spectral resolvent coordinates on Bring's surface.
 
 The simulator renders the four $\beta$-branches of the spectral resolvent:
 
@@ -7487,7 +7494,7 @@ The simulator renders the four $\beta$-branches of the spectral resolvent:
   \label{sim:quantum-brings-surface}
   \blockannot{sim:quantum-brings-surface}{}{meqou-empirics/observations/quantum-brings-surface.md}
   \uses{meqou-geometry-and-mass:def:quaternionic-spectral-resolvents, meqou-geometry-and-mass:prop:color-elliptic, meqou-geometry-and-mass:def:color-tube-coordinates}
-This is an advanced interactive simulator of quantum \refterm{meqou-foundations:brings-surface}{Bring's surface}.
+This is an advanced interactive simulator of quantum Bring's surface.
 
 This extends the basic simulator with multi-canvas analysis panels:
 
@@ -7507,7 +7514,7 @@ This extends the basic simulator with multi-canvas analysis panels:
   \label{sim:beta-decay-halflife}
   \blockannot{sim:beta-decay-halflife}{}{meqou-empirics/observations/beta-decay-simulator.md}
   \uses{meqou-standard-model:cor:spectral-decomposition-qvalue, meqou-standard-model:def:transfer-matrix-operator}
-This simulator computes nuclear beta-decay half-lives from the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} $q$. It evaluates the \refterm{meqou-standard-model:transfer-matrix-operator}{transfer matrix} Skein polynomial.
+This simulator computes nuclear beta-decay half-lives from the aether deformation parameter $q$. It evaluates the transfer matrix Skein polynomial.
 
 \textbf{Computed quantities}
 
@@ -7549,7 +7556,7 @@ The verification nuclei and data are tabulated in \hyperref[tbl:beta-decay-simul
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l}
 \toprule
-\refterm{meqou-standard-model:stable-nucleus}{Nucleus} & $A$ & $\mathcal{Q}_{\mathrm{exp}}$ (MeV) & $t_{1/2}^{\mathrm{obs}}$ \\
+Nucleus & $A$ & $\mathcal{Q}_{\mathrm{exp}}$ (MeV) & $t_{1/2}^{\mathrm{obs}}$ \\
 \midrule
 ${}^{3}\mathrm{H}$ & 3 & $0.01861$ & $12.32$ yr \\
 ${}^{14}\mathrm{C}$ & 14 & $0.15648$ & $5730$ yr \\
@@ -7563,7 +7570,7 @@ ${}^{210}\mathrm{Bi}$ & 210 & $1.16270$ & $5.012$ d \\
 \end{table}
 
 \phantomsection\label{prose:outro-observations}
-This concludes the experimental evaluation of the \refterm{meqou-foundations:quantum-observable-universe}{Quantum Observable Universe} at the calibrated \refterm{meqou-annexes:aether}{aether} modulus $q_0 \approx 1.1100$. Across the aether consistency window, the charged-lepton and \refterm{meqou-standard-model:hadron}{hadron} mass tables, the electroweak boson sector, the twenty-decade $\beta$-decay half-life spectrum, the doubly magic shell closures, and the non-commutative $q$-Central Limit Theorem, the parameter-free predictions of the five-step categorical pipeline agree with CODATA 2022 \cite{codata2022}, PDG 2024 \cite{pdg2024}, and AME 2020 \cite{ame2020} benchmarks. The subsequent chapters extend these calibrated atomic and nuclear normal forms to covalent molecular bonding and macroscopic condensed-matter structures.
+This concludes the experimental evaluation of the Quantum Observable Universe at the calibrated aether modulus $q_0 \approx 1.1100$. Across the aether consistency window, the charged-lepton and hadron mass tables, the electroweak boson sector, the twenty-decade $\beta$-decay half-life spectrum, the doubly magic shell closures, and the non-commutative $q$-Central Limit Theorem, the parameter-free predictions of the five-step categorical pipeline agree with CODATA 2022 \cite{codata2022}, PDG 2024 \cite{pdg2024}, and AME 2020 \cite{ame2020} benchmarks. The subsequent chapters extend these calibrated atomic and nuclear normal forms to covalent molecular bonding and macroscopic condensed-matter structures.
 
 \section{Comparisons: Quantum Networks and Entanglement}
 \label{sec:comparisons-quantum-networks-and-entanglement}
@@ -7591,9 +7598,9 @@ Bring's surface enters Volume I through its $S_5$ symmetry, which makes quadrati
 \phantomsection\label{sec:comparisons-mass-endomorphism-intro}
 This section uses \emph{The Mass Endomorphism}.
 
-The mass endomorphism of Volume I gives the leading-order mass of a nucleus as a \refterm{meqou-annexes:markov-trace}{Markov trace} of its braid word. This section asks whether that trace can be computed reliably at $q_0$, and how its masses compare with measurement for the lightest nuclei $p, n, D, T, {}^3\mathrm{He}$.
+The mass endomorphism of Volume I gives the leading-order mass of a nucleus as a Markov trace of its braid word. This section asks whether that trace can be computed reliably at $q_0$, and how its masses compare with measurement for the lightest nuclei $p, n, D, T, {}^3\mathrm{He}$.
 
-\hyperref[rem:recomputed-low-isotope-mass-table]{The recomputed mass table} answers the first question. Three independent production paths to $\mathrm{tr}_M$ agree to the 60-digit serialisation floor, and the first table checks the canonical trace against the $q$-\refterm{meqou-annexes:hecke-algebra}{Hecke} seminormal partition sums for $A \le 3$. That is an internal check, not a comparison. The second table sets the resulting masses beside CODATA \cite{codata2022} and the measured binding energies. The remark then writes the atomic mass in its direct binding form, the constituent sum plus a character-weighted correction. That form makes plain that only the correction carries physical content, and the last two tables evaluate it. \hyperref[rem:categorical-mass-markov-comparison]{The Markov-trace comparison} closes the section. It evaluates the single-level mass of the Markov-trace formula at $q_0$ for the basic braid words and sets the values beside measurement.
+\hyperref[rem:recomputed-low-isotope-mass-table]{The recomputed mass table} answers the first question. Three independent production paths to $\mathrm{tr}_M$ agree to the 60-digit serialisation floor, and the first table checks the canonical trace against the $q$-Hecke seminormal partition sums for $A \le 3$. That is an internal check, not a comparison. The second table sets the resulting masses beside CODATA \cite{codata2022} and the measured binding energies. The remark then writes the atomic mass in its direct binding form, the constituent sum plus a character-weighted correction. That form makes plain that only the correction carries physical content, and the last two tables evaluate it. \hyperref[rem:categorical-mass-markov-comparison]{The Markov-trace comparison} closes the section. It evaluates the single-level mass of the Markov-trace formula at $q_0$ for the basic braid words and sets the values beside measurement.
 
 \phantomsection\label{rem:recomputed-low-isotope-mass-table}\begin{table}[htbp]
   \centering
@@ -7792,10 +7799,10 @@ Resonance energy & $\propto 6 -\allowbreak{} \tilde\Delta_{T(2,6)} \approx\allow
 \label{sec:comparisons-mechanics-of-the-aether}
 \sectionannot{sec:comparisons-mechanics-of-the-aether}
 \phantomsection\label{sec:comparisons-mechanics-of-the-aether-intro}
-The Mechanics of the Aether chapter states its Reeb-clock and heat-kernel results for a parameter $q$ in a ring, or for real $q > 1$. This section evaluates two of them at the aether value $q_0$, where they become numbers that can be set against computation and observation. The first is the count of Reeb operations per Planck step from the Planck computation note, which at $q_0$ gives the clock rate of the aether. The second is the computational protocol for traces of long braid words at $q_0$: exact \refterm{meqou-annexes:hecke-algebra}{Hecke} characters for small partitions, the Perron–Frobenius shortcut (keeping only the largest eigenvalue) for moderate ones, and the Plancherel–Gaussian envelope (a sum over the typical partitions only) beyond that, each a truncation of the Peter–Weyl heat-kernel expansion. Both rest only on the Vol I statements they cite; $q_0$ enters as the single input.
+The Mechanics of the Aether chapter states its Reeb-clock and heat-kernel results for a parameter $q$ in a ring, or for real $q > 1$. This section evaluates two of them at the aether value $q_0$, where they become numbers that can be set against computation and observation. The first is the count of Reeb operations per Planck step from the Planck computation note, which at $q_0$ gives the clock rate of the aether. The second is the computational protocol for traces of long braid words at $q_0$: exact Hecke characters for small partitions, the Perron–Frobenius shortcut (keeping only the largest eigenvalue) for moderate ones, and the Plancherel–Gaussian envelope (a sum over the typical partitions only) beyond that, each a truncation of the Peter–Weyl heat-kernel expansion. Both rest only on the Vol I statements they cite; $q_0$ enters as the single input.
 
 \phantomsection\label{sec:planck-computation-at-q0}
-At $q = q_0$ the count $n_R(q_0) = q_0/(q_0 - 1)$ of Reeb operations per Planck unit is roughly $10$, so a Planck-length region performs about ten polynomial evaluations per \refterm{meqou-geometry-and-mass:planck-time}{Planck time} (Planck computation). This is the microscopic computational rate of the aether at the observed scale: the clock speed of the \refterm{meqou-foundations:exceptional-divisor}{exceptional divisor} dynamics, which coarse-grains into the smooth Reeb flow.
+At $q = q_0$ the count $n_R(q_0) = q_0/(q_0 - 1)$ of Reeb operations per Planck unit is roughly $10$, so a Planck-length region performs about ten polynomial evaluations per Planck time (Planck computation). This is the microscopic computational rate of the aether at the observed scale: the clock speed of the exceptional divisor dynamics, which coarse-grains into the smooth Reeb flow.
 
 \phantomsection\label{rem:q-heat-kernel-computational-fallback}\section{Comparisons: Fluid Dynamics of the Brane}
 \label{sec:comparisons-fluid-dynamics}
@@ -7852,7 +7859,7 @@ Current global oscillation fits leave the atmospheric mixing angle $\theta_{23}$
 
 \subparagraph{The Binary Commitment}
 
-Within the Bring-surface $A_4 \subset S_5$ lepton mixing structure, the framing sign follows from \refterm{meqou-foundations:named-choice-n32}{N32}, which gives $J_{\mathrm{PMNS}} < 0$ and $\sin\delta_{\mathrm{CP}} < 0$; the opposite orientation sheet misses the measured solar angle by $6.4\sigma$, which is a check and not the selection. The four real parameters of the mixing matrix are named assignments (an open neutrino-sector assignment), and the discrete pair $(k_e, \varepsilon_{23})$ was reduced to two cases by matching the measured reactor angle. What remains is a single anti-correlated binary pair, Branch A (upper octant) and Branch B (lower octant), related by the approximate $\mu$–$\tau$ reflection exchange that flips the sign of $\Delta_{23} =\allowbreak{} \sin^2\theta_{23} -\allowbreak{} \tfrac{1}{2}$ while preserving the sign of $\sin\delta_{\mathrm{CP}}$:
+Within the Bring-surface $A_4 \subset S_5$ lepton mixing structure, the framing sign follows from N32, which gives $J_{\mathrm{PMNS}} < 0$ and $\sin\delta_{\mathrm{CP}} < 0$; the opposite orientation sheet misses the measured solar angle by $6.4\sigma$, which is a check and not the selection. The four real parameters of the mixing matrix are named assignments (an open neutrino-sector assignment), and the discrete pair $(k_e, \varepsilon_{23})$ was reduced to two cases by matching the measured reactor angle. What remains is a single anti-correlated binary pair, Branch A (upper octant) and Branch B (lower octant), related by the approximate $\mu$–$\tau$ reflection exchange that flips the sign of $\Delta_{23} =\allowbreak{} \sin^2\theta_{23} -\allowbreak{} \tfrac{1}{2}$ while preserving the sign of $\sin\delta_{\mathrm{CP}}$:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.253\linewidth}>{\raggedright\arraybackslash}p{0.253\linewidth}>{\raggedright\arraybackslash}p{0.253\linewidth}}
