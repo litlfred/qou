@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T22:14:31Z
+updated_at: 2026-12-31T22:24:02Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -119,3 +119,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 - **2026-12-31T22:14:31Z unified mass formula: corrections and routes.** The "m_p/m_e = 17.6" shown to the owner was a unit error in derive_m_p_hecke_full_tower_50dps.py (found by the mass-tower session, confirmed by the coordinator). Printed formula: 4.638; with T5, T6: 9.007; measured 1836.15. No scorecard, dashboard or canonical_mass uses it. Script fix #22261; wording #22257. Owner taps: "A 4.64, and fix the script (Recommended)", "A Approve (Recommended)"; then "resolve the issues you find".
   #22255 (N5 wording) LANDED → 8306f9b8ba.
   Owner leads, verbatim: "this is work of Kim on holonomy we can use, no?", "keep exploring", "could be log, or probably Koszul determininat or so from complex?", "for mass tower, can we pruse all A B C" (read as: log / Koszul determinant / torsion of a complex). Key source not in the corpus: Huynh–Lê, arXiv math/0503296, Thm 1 (coloured Jones = E_N of 1/det_q(I − qρ')); checked exactly on the trefoil at N = 2, 3. Also Kim–Kim–Yoon 1612.02928, 1904.06622. All three need library intake (not yet assigned).
+
+- **2026-12-31T22:24:02Z unified mass formula REFUTED as stated; owner taps.** Stage A (#22267, Lean UnifiedMassFormulaNotMass): at one strand the formula gives 1 + m_e, the defined mass of the unknot is 1. Owner: "A Recycle Bin (Recommended)" (exact text to be approved), "A Land (Recommended)" for #22267, and #22264 (mass-identity-C → traced KZ loop integral) "A Approve (Recommended)". Colour tower: "can we pruse all A B C" = the mass-tower session's cards A rename → "Binding cost (Recommended)", B log-of-coloured-traces class, C → "Add the pieces (Recommended)". (The previous entry's reading of A B C was wrong.)
+  Stage B (#22260): a bounded slot functional is never extensive; the extensive ones are λ log of multiplicative invariants (Aczél step not formalised).
+  LANDED: #22261 → ac68e9bfcc, #22257 → 761c1110da, #22263 → 06613cc845. Landing agent has #22260, #22246, #22254 and a review of ten PRs from the other swarm.
