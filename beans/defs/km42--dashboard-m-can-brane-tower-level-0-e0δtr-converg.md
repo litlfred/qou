@@ -46,3 +46,9 @@ Proton q₀, z_D, Hecke units, 80-digit kernels, three read-only |V̂| sources (
 - **C3:** some V_G/V_P arguments exceed q₀ (up to 1.645), where the Li₂^q series diverges; values there exist only through the proved log-product identity.
 - **Side finding, not fixed:** `_li_2_q_util.compute_t2_t3_from_vols` (lines 686–717, used by derive_m_p_hecke_full_tower_50dps.py:272) computes Li₂^q(+|V̂|), not the −Li₂^q(−|V̂|) that knot-mass-formula-unified.md:9-11 states; Li₂^q(+x) has a pole at x = q. An owner decision on which is intended.
 Nothing wired; the adhb gate stays. Scope (a): this measures one construction, it excludes nothing.
+
+## 2026-12-31 ~18:00Z: Q10 sign fix, PR #22247 (head b58707a3b5, awaiting owner approval)
+- compute_t2_t3_from_vols now uses −Li₂^q(−|V̂|) and raises Li2qOutsideProvedDomain when an argument is outside 0 < x < max(q, q⁻¹), the domain of neg_Li2q_neg_pos.
+- Proton: T2 3.3999→1.6641, T3 0.6244→0.3149, m_p/m_e 21.628→17.626, residual against CODATA 99.04%.
+- The production full channel (p, n, ²H, ³H, ³He) is inside the domain. The std arm of vhat_std_vs_full_tower_compare and a benchmark probe now refuse.
+- Follow-up: two stale docstrings (convergence_safe_vhat_tower.py, per_braid_tower.py).
