@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:59Z
-updated_at: 2026-12-31T22:35:00Z
+updated_at: 2026-12-31T22:50:00Z
 parent: qou-qrrb
 targets:
     - 'rem:tv-rt-string-net-root-of-unity-only'
@@ -18,3 +18,20 @@ Process (owner 2026-11-25): (1) Lean the PAPER's statement faithfully, in its ow
 2026-11-25 handover: created, not started. Stage: conjectured. Literature to ingest first is named in the body (PDFs go to qou-private).
 
 2026-12-31 22:35Z: CLAIMED by the 6j / q-Askey lane, https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo (swarm item qou-sw31). First step: corpus grep and literature check (Taylor-Woodward is now ingested as arxiv-math-0305113v3; Costantino to check), before any Lean.
+
+## 2026-12-31 22:50Z: corpus grep (six paths; corpus_search MCP not available, greps only). The body above is stale.
+
+Corrections to the body:
+- Both papers ARE in the bibliography (taylor-woodward2005, costantino2007) and in library/ as a light ingest (library/arxiv-math-0305113v3, library/arxiv-math-0611399v4; candidates and outline, no sections; PDFs in qou-private).
+- The pentagon is no longer only cited: prop:quantum-six-j-identities (MathlibExt.QuantumSixJ.quantum_sixJ_identities), and the target remark already uses it.
+- Process steps (1) and (2) are closed for both papers, beyond what was asked:
+  - Taylor-Woodward Thm 9.0.6 (hyperbolic tetrahedra), corrected statement, PROVED: QOU/Transcendental/TaylorWoodward/HyperbolicAsymptotics.lean, hyperbolic_asymptotics. Bean qou-q0qn completed.
+  - Costantino Thm 1.2, PROVED: QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Theorem.lean, sixJVolume. Bean qou-4q59 completed.
+  - No sorry in either tree.
+
+Still open:
+- No content block (.ts) points at either theorem. The target remark (folio/meqou-geometry-and-mass/fluid-dynamics/tv-rt-string-net-root-of-unity-only) says nothing about volumes or 6j asymptotics.
+- Step (3), the general statement: a STATE SUM (not one 6j symbol) at fixed real q0 deriving a volume the corpus assigns. Nothing claims, proves or refutes it. Regime caveat: Taylor-Woodward is a large-label limit with q = exp(pi/level) -> 1, and Costantino is at a root of unity, so neither is the "at fixed q0" statement. The remark itself says the infinite-label state sum's convergence is not established.
+- Nearest prior probe: computations/probes/tv_log_bridge (bean qou-k0za): log|TV| at spin-1 labels does not derive the cell weights. Vol(4_1) is proved in the corpus as a double Jackson sum (cone-sum-figure-eight-volume), not as a 6j state sum.
+
+Next step needs an owner decision (content change); question sent to the coordinator 2026-12-31. No Lean and no probe started.
