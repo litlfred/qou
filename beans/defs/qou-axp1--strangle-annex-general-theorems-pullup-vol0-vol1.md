@@ -2,7 +2,7 @@
 # qou-axp1
 $schema: bean/1.0.0
 title: 'Strangulation Pull-Up: generalize Annex C/H/I/J algebraic & geometric theorems into Volumes 0–1 for non-Standard-Model reuse'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
@@ -13,7 +13,7 @@ tags:
     - annexes
     - non-standard-model
 created_at: 2026-12-31T22:39:22Z
-updated_at: 2026-12-31T22:46:43Z
+updated_at: 2026-12-31T22:58:33Z
 parent: qou-stm0
 related: [qou-sm5m, qou-v5c1, qou-pt00, qou-dq3c]
 ---
@@ -39,7 +39,7 @@ Whenever an Annex theorem (especially in Annex C `appendix-standard-model`, Anne
 | Annexes A, B, E, F, G, K | 251 | 196 | 29 | Reference atlas, algorithms, Lean architecture, glossary, classical refs, closed-access index — stay in Annexes |
 
 ## Six Strictly Disjoint Pull-Up Tranches (Coordinate with `qou-v5c1` PRs `#21674`/`#21682`/`#21687`)
-- [ ] **Tranche A1 (Annex I -> Vol 0):** Pull all 10/10 particle-free Lean-verified blocks of `appendix-finite-duality` (finite duality over ordered rings) into `meqou-foundations`.
+- [x] **Tranche A1 (Annex I -> Vol 0):** Pull all 10/10 particle-free Lean-verified blocks of `appendix-finite-duality` (finite duality over ordered rings) into `meqou-foundations` — **PR #22289** (`b7a59e7bbdc`, `ready-to-merge`, `merge-guard PASS`): moved all 10 theorems + 10 `-proof` companions + 13 QA attestation sidecars into `folio/meqou-foundations/quantum-networks-and-entanglement/` under `sec:finite-duality-ordered-rings`, kept Annex I (`app:finite-duality`) via thin signpost `prose:finite-duality-signpost`, retargeted all 9 inbound `meqou-standard-model` callers + `chapter-overview.md` + `definition-index.md`, `paper-preflight` PASS (Vol 0 / Vol 2 / Annexes), `16/16` ratchets clean.
 - [ ] **Tranche A2 (Annex C Hecke & Flags -> Vol 0/1):** Generalize & pull `gauge-hecke-realization`, `gauge-hecke-braid-three-faithful`, `hecke-image-of-braid-words`, `hecke-algebra-of-flags`, `hecke-algebra-at-two-counts-flags`, `plaquette-loop-area-law`, `sm-colour-schur-weyl-commutant`, `sm-colour-homfly-level-three`, `hecke-sign-channel-is-fermi`, `markov-trace-keeps-both-channels`.
 - [ ] **Tranche A3 (Annex C Bring & `S_5` Geometry -> Vol 1 `brings-surface`):** Generalize & pull `strand-count-from-bring`, `bring-twist-flips-hypercharge`, `units-see-only-the-sign-of-s5`, `hypercharge-sign-is-bring-orientation`, `strands-are-bring-elliptic-quotients`, `bring-conjugation-on-gm`, `index-five-subgroups-are-point-stabilisers`, `stokes-area-on-bring`, `complex-volume-sign-placement`, `hypercharge-glue-witt-class`.
 - [ ] **Tranche A4 (Annex C Exterior Algebra & Anomaly Cubics -> Vol 0/1):** Generalize to odd-rank exterior algebra `Lambda^even R^(2k+1)` & Fermat-cubic balance over `[CommRing R]`: `odd-strands-force-chirality`, `hypercharge-fermat-cubic`, `weyl-fermion-count-mod-sixteen`, `colour-strand-count`, `fermi-pair-wedge`, `btest-weinberg-unification-scale-free`, `weak-triplet-quadratic-extension`, `label-trading-one-factor`.
