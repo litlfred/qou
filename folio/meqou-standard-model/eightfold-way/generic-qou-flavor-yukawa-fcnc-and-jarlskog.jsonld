@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+  "kind": "theorem",
+  "title": "Generic $(N_g, N_H)$ Yukawa flavor-parameter exhaustion, Glashow--Weinberg--Paschos $N_H = 1$ FCNC lock versus $N_H \\ge 2$ commutator obstruction, and Jarlskog $3 \\times 3$ CP-parity theorem",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-generic-qou-flavor-yukawa-fcnc-and-jarlskog"
+  ],
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/glashow-iliopoulos-maiani1970",
+    "references/jarlskog1985",
+    "references/weinberg1979"
+  ],
+  "tags": [
+    "flavor-physics",
+    "yukawa-couplings",
+    "fcnc",
+    "jarlskog-invariant",
+    "cp-violation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge.generic_qou_flavor_yukawa_fcnc_and_jarlskog_package",
+  "text": "generic-qou-flavor-yukawa-fcnc-and-jarlskog.md",
+  "leanSource": "generic-qou-flavor-yukawa-fcnc-and-jarlskog.lean",
+  "provenance": "authored"
+}

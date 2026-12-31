@@ -354,4 +354,74 @@ theorem conditional_generic_qou_fcnc_hierarchy {R : Type*}
     0 < P.jCP_exp ∧ 1000 * P.ew_vev_TeV < P.fcnc_scale_TeV :=
   ⟨P.hjCP_pos, P.hfcnc_hierarchy⟩
 
+/-- **Bundled Ring-First Package Theorem:** Unites all unconditional Stage-`T2`
+flavor-parameter exhaustion, minimal `N_g = 3` CP uniqueness, Glashow–Weinberg–Paschos
+`N_H = 1` tree-level FCNC absence, `N_H ≥ 2` multi-doublet parameter explosion and
+2HDM commutator FCNC obstruction, and `3 × 3` Jarlskog commutator-determinant /
+CP-parity theorems over any commutative ring `[CommRing R]` and finite generation
+index type `{ι : Type*} [Fintype ι] [DecidableEq ι]` (`0 sorry`, zero `[Field]` or
+`Matrix` binders). -/
+theorem generic_qou_flavor_yukawa_fcnc_and_jarlskog_package
+    {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι] :
+    ((∀ (Ng : ℕ), 1 ≤ Ng →
+        (2 * (2 * (Ng : R)) + (Ng : R) * ((Ng : R) - 1) + ((Ng : R) - 1) * ((Ng : R) - 2)
+          = 2 * ((Ng : R) ^ 2 + 1))
+        ∧ (2 * (2 * (Ng : R)) + (Ng : R) * ((Ng : R) - 1)
+            + ((Ng : R) - 1) * ((Ng : R) - 2) + 2 * ((Ng : R) - 1)
+          = 2 * ((Ng : R) ^ 2 + (Ng : R)))
+        ∧ (2 * Ng + mixingAngleCount Ng + diracCpPhaseCount Ng = quarkFlavorParams Ng 1)
+        ∧ (2 * Ng + mixingAngleCount Ng + diracCpPhaseCount Ng + (Ng - 1) = majoranaLeptonParamsNH1 Ng)
+        ∧ (diracCpPhaseCount Ng = 0 ↔ Ng = 1 ∨ Ng = 2)
+        ∧ (1 ≤ diracCpPhaseCount Ng ↔ 3 ≤ Ng)
+        ∧ (diracCpPhaseCount Ng = 1 ↔ Ng = 3))
+      ∧ ((quarkFlavorParams 1 1 = 2 ∧ totalDiracFlavorParams 1 1 = 4 ∧ totalMajoranaFlavorParamsNH1 1 = 4)
+        ∧ (quarkFlavorParams 2 1 = 5 ∧ totalDiracFlavorParams 2 1 = 10 ∧ totalMajoranaFlavorParamsNH1 2 = 11)
+        ∧ (quarkFlavorParams 3 1 = 10 ∧ totalDiracFlavorParams 3 1 = 20 ∧ totalMajoranaFlavorParamsNH1 3 = 22)
+        ∧ (quarkFlavorParams 4 1 = 17 ∧ totalDiracFlavorParams 4 1 = 34 ∧ totalMajoranaFlavorParamsNH1 4 = 37)
+        ∧ (quarkFlavorParams 5 1 = 26 ∧ totalDiracFlavorParams 5 1 = 52 ∧ totalMajoranaFlavorParamsNH1 5 = 56))
+      ∧ (totalDiracFlavorParams 3 1 = 20
+        ∧ totalMajoranaFlavorParamsNH1 3 = 22
+        ∧ totalDiracFlavorParams 3 2 = 92
+        ∧ totalMajoranaFlavorParamsNH1 3 + 72 = 94
+        ∧ quarkFlavorParams 3 2 - quarkFlavorParams 3 1 = 36))
+    ∧ ((∀ (v : R) (M Y UL UR D Yphys : ι → ι → R),
+        (∀ a b, M a b = v * Y a b) →
+        (∀ i j, ∑ a, ∑ b, UL i a * M a b * UR b j = D i j) →
+        (∀ i j, i ≠ j → D i j = 0) →
+        (∀ i j, Yphys i j = ∑ a, ∑ b, UL i a * Y a b * UR b j) →
+        ∀ i j, i ≠ j → v * Yphys i j = 0)
+      ∧ (∀ (Ng NH : ℕ), 1 ≤ NH →
+        ∀ (v1 v2 : R) (m : ι → R) (Y1 Y2 M Yperp : ι → ι → R),
+        (∀ i j, M i j = v1 * Y1 i j + v2 * Y2 i j) →
+        (∀ i j, Yperp i j = -v2 * Y1 i j + v1 * Y2 i j) →
+        (∀ i j, M i j = if i = j then m i else 0) →
+        (quarkFlavorParams Ng (NH + 1) = quarkFlavorParams Ng NH + 4 * Ng ^ 2)
+        ∧ (totalDiracFlavorParams Ng (NH + 1) = totalDiracFlavorParams Ng NH + 8 * Ng ^ 2)
+        ∧ (quarkFlavorParams 3 2 = 46 ∧ totalDiracFlavorParams 3 2 = 92)
+        ∧ (∀ i j,
+            (m i - m j) * Yperp i j
+              = (v1 ^ 2 + v2 ^ 2) * (∑ k, (Y1 i k * Y2 k j - Y2 i k * Y1 k j)))))
+    ∧ (∀ (u1 u2 u3 h12 h13 h21 h23 h31 h32 : R),
+        let det3 := det3ZeroDiag ((u1 - u2) * h12) ((u1 - u3) * h13) ((u2 - u1) * h21)
+                                 ((u2 - u3) * h23) ((u3 - u1) * h31) ((u3 - u2) * h32)
+        let det3NegT := det3ZeroDiag (-((u2 - u1) * h21)) (-((u3 - u1) * h31)) (-((u1 - u2) * h12))
+                                     (-((u3 - u2) * h32)) (-((u1 - u3) * h13)) (-((u2 - u3) * h23))
+        let det2 := -(((u1 - u2) * h12) * ((u2 - u1) * h21))
+        let det2NegT := -((-((u2 - u1) * h21)) * (-((u1 - u2) * h12)))
+        (det3 = (u1 - u2) * (u2 - u3) * (u3 - u1) * (h12 * h23 * h31 - h13 * h32 * h21))
+        ∧ ((u1 = u2 ∨ u2 = u3 ∨ u3 = u1) → det3 = 0)
+        ∧ ((h12 = h21 ∧ h23 = h32 ∧ h31 = h13) → det3 = 0)
+        ∧ (∀ d a1 a2 a3 b1 b2 b3 : R,
+            h12 = d * a1 * b2 → h23 = d * a2 * b3 → h31 = d * a3 * b1 →
+            h13 = d * a1 * b3 → h32 = d * a3 * b2 → h21 = d * a2 * b1 →
+            det3 = 0)
+        ∧ (det2NegT = det2 ∧ det2 - det2NegT = 0)
+        ∧ (det3NegT = -det3)) := by
+  exact ⟨⟨fun Ng hNg => single_higgs_flavor_parameter_exhaustion_identities (R := R) Ng hNg,
+      single_higgs_flavor_table_ng1_to_ng5,
+      qou_bring_compression_accounting⟩,
+    ⟨glashow_weinberg_paschos_nh1_fcnc_absence,
+      multi_higgs_parameter_explosion_and_fcnc_commutator_obstruction⟩,
+    jarlskog_3x3_commutator_determinant_and_degeneracy_vanishing⟩
+
 end QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge

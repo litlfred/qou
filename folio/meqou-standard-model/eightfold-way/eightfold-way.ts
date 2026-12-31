@@ -194,6 +194,8 @@ export default chapter({
         "cottingham-charge-sq-and-jucys-murphy-hyperfine-proof",
         "bag-pressure-balance-leaves-radius-free",
         "bag-pressure-balance-leaves-radius-free-proof",
+        "generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+        "generic-qou-flavor-yukawa-fcnc-and-jarlskog-proof",
       ],
     }),
 

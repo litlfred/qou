@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+    "path": "folio/meqou-standard-model/eightfold-way/generic-qou-flavor-yukawa-fcnc-and-jarlskog"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af13da945fd7",
+          "ts": "46e5988773d5",
+          "lean": "13f4eb591927"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-k10-flavor",
+          "version": "v1"
+        },
+        "reviewed_tree": "19dc28dd665fdda797dab3a6e2a49820d7394d0b",
+        "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder ([CommRing R], [Fintype ι] [DecidableEq ι]), 7 helper definitions, hypothesis, and 3-item/6-subclaim conjunct equivalence between generic-qou-flavor-yukawa-fcnc-and-jarlskog.md and QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge.generic_qou_flavor_yukawa_fcnc_and_jarlskog_package (0 sorry, [propext, Classical.choice, Quot.sound], 0 [Field]/Matrix binders), with complete explanatory derivations in -proof.md."
+      }
+    ]
+  }
+}

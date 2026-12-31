@@ -294,4 +294,63 @@ theorem supertrace_veltman_premises_nonvacuous_int :
   unfold veltmanMassSum
   norm_num
 
+/-- **Bundled Ring-First Package Theorem:** Unites all unconditional Stage-`T2`
+supertrace Diophantine exhaustion, parity-mod-4 graviton obstruction, generic-`r_V`
+Veltman quadratic-divergence sum-rule, and higher-order non-retirement theorems over
+any strictly ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
+(`0 sorry`, zero `[Field]` or `Matrix` binders). -/
+theorem generic_qou_supertrace_diophantine_and_veltman_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    ((∀ r_V N_g N_H : R,
+        visibleBosonDof r_V N_H = 2 * r_V ^ 2 + 4 * N_H + 6 ∧
+        visibleFermionDofWithNuR r_V N_g - visibleFermionDofNoNuR r_V N_g = 2 * N_g)
+      ∧ (visibleBosonDof (3 : ℤ) 1 = 28 ∧
+        visibleFermionDofNoNuR (3 : ℤ) 3 = 90 ∧
+        visibleFermionDofWithNuR (3 : ℤ) 3 = 96 ∧
+        totalSupertrace1 (3 : ℤ) 3 1 1 0 1 0 = -68 ∧
+        totalSupertrace1 (3 : ℤ) 3 1 1 0 0 0 = -62 ∧
+        totalSupertrace1 (3 : ℤ) 3 1 1 0 1 2 = -66 ∧
+        totalSupertrace1 (3 : ℤ) 3 1 1 0 0 2 = -60))
+    ∧ ((∀ r_D nf_D : R,
+        totalSupertrace1 (3 : R) 3 1 r_D nf_D 1 0 = 2 * (r_D * (r_D - 2 * nf_D) - 35) ∧
+        totalSupertrace1 (3 : R) 3 1 r_D nf_D 1 2 = 2 * (r_D * (r_D - 2 * nf_D) - 34) ∧
+        darkBosonDof (7 : R) = visibleFermionDofWithNuR (3 : R) 3 ∧
+        darkFermionDof (7 : R) 1 = visibleBosonDof (3 : R) 1 ∧
+        totalSupertrace1 (3 : R) 3 1 7 1 1 0 = 0 ∧
+        totalSupertrace1 (3 : R) 3 1 7 1 1 2 = 2)
+      ∧ (∀ r_D nf_D : ℤ, totalSupertrace1 (3 : ℤ) 3 1 r_D nf_D 1 2 ≠ 0)
+      ∧ (∀ r_D nf_D : ℤ, 2 ≤ r_D → 0 ≤ nf_D →
+        (totalSupertrace1 (3 : ℤ) 3 1 r_D nf_D 1 0 = 0 ↔
+          (r_D = 7 ∧ nf_D = 1) ∨ (r_D = 35 ∧ nf_D = 17)))
+      ∧ (∀ nf_D : ℤ, 0 ≤ nf_D →
+        totalSupertrace1 (3 : ℤ) 3 1 3 nf_D 1 0 < 0 ∧
+        totalSupertrace1 (3 : ℤ) 3 1 5 nf_D 1 0 < 0 ∧
+        totalSupertrace1 (3 : ℤ) 3 1 9 nf_D 1 0 ≠ 0))
+    ∧ ((∀ r_V mH2 mW2 mZ2 mt2 lam g2Sq g1Sq ytSq v2 : R,
+        mH2 = 2 * lam * v2 →
+        4 * mW2 = g2Sq * v2 →
+        4 * mZ2 = (g2Sq + g1Sq) * v2 →
+        2 * mt2 = ytSq * v2 →
+        4 * veltmanMassSum r_V mH2 mW2 mZ2 mt2 =
+          veltmanCouplingSum4 r_V lam g2Sq g1Sq ytSq * v2)
+      ∧ (∀ r_V r_V' mH2 mW2 mZ2 mt2 : R,
+        (3 * mH2 + 6 * mW2 + 3 * mZ2 < 4 * r_V * mt2 →
+          veltmanMassSum r_V mH2 mW2 mZ2 mt2 < 0) ∧
+        (veltmanMassSum r_V mH2 mW2 mZ2 mt2 = 0 ↔
+          3 * mH2 = 4 * r_V * mt2 - 6 * mW2 - 3 * mZ2) ∧
+        (r_V < r_V' → 0 < mt2 →
+          veltmanMassSum r_V' mH2 mW2 mZ2 mt2 < veltmanMassSum r_V mH2 mW2 mZ2 mt2))
+      ∧ (∀ str1 strM2 strM4 delta2L Lam2 : R,
+        str1 = 0 → strM2 = 0 →
+        str1 * Lam2 ^ 2 + strM2 * Lam2 + strM4 + delta2L = strM4 + delta2L)) := by
+  exact ⟨⟨visible_boson_and_fermion_dof_identities,
+      sm_visible_supertrace_strictly_negative⟩,
+    ⟨su7_dark_exact_supertrace_factorization_and_swap_duality,
+      parity_mod4_diophantine_obstruction_with_graviton_and_nuR,
+      sm_nuR_nograv_complete_diophantine_uniqueness,
+      odd_dark_ranks_3_5_9_no_zero_crossing⟩,
+    ⟨veltman_mass_to_coupling_exact_equivalence,
+      veltman_top_dominance_and_critical_higgs,
+      one_loop_supertrace_vanishing_does_not_retire_higher_orders⟩⟩
+
 end QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion

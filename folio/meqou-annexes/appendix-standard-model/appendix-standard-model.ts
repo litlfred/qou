@@ -22,6 +22,7 @@ export default chapter({
         "sm-lagrangian-selection-rules",
         "photon-twisted-koszul-and-generic-bsm-pullback",
         "photon-twisted-koszul-and-generic-bsm-pullback-proof",
+        "generic-qou-supertrace-diophantine-and-veltman-comparison",
       ],
     }),
     section({
@@ -285,6 +286,7 @@ export default chapter({
         "sm-term-lists",
         "sm-term-lists-proof",
         "sm-term-completeness-by-formula",
+        "generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison",
       ],
     }),
     section({
