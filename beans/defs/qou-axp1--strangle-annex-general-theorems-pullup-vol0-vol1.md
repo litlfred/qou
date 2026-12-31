@@ -13,7 +13,7 @@ tags:
     - annexes
     - non-standard-model
 created_at: 2026-12-31T22:39:22Z
-updated_at: 2026-12-31T22:45:21Z
+updated_at: 2026-12-31T22:46:07Z
 parent: qou-stm0
 related: [qou-sm5m, qou-v5c1, qou-pt00, qou-dq3c]
 ---
@@ -66,3 +66,6 @@ Every block pulled up into Volumes 0–1 under Tranches A2–A5 uses these canon
 | CKM / PMNS mixing matrix | **Cleared skew-Cayley unitary** | Division-free Cayley transform `(I - A)(I + A)^-1` over `[CommRing R]` |
 | Higgs Plancherel quartic | **Plancherel spectral quartic** | Polynomial relation between 2-row Hecke/Plancherel weight and quartic invariant |
 | Bring hypercharge orientation / Witt glue | **Bring orientation cocycle & Witt glue** | Action of `sgn(S_5)` and orientation reversal on Bring's 5 elliptic quotients |
+
+### Naming Principle (owner directive `2026-12-31T22:46:07Z`)
+Prefer crisp, mathematically standard AND physically suggestive terms in Volumes 0–1 (e.g. **writhe character**, **Levi grading**, **chiral** / **symmetric** / **antisymmetric**, **flat**, **spectral quartic**, **Bring orientation twist**, **Witt glue**, **skew-Cayley unitary**, **adjoint triplet**, **neutral singlet**) — zero Standard Model species names, maximum physical/geometric intuition.
