@@ -651,6 +651,21 @@
         "severity": "major",
         "evidence": "Closer restated the Pentagon<->Markov-trace link already in the conjecture statement, plus self-valuation.",
         "notes": "fixed: deleted closer 'This establishes a high-value cross-validation linking the geometric Pentagon to the topological Markov trace.' -> (removed)"
+      },
+      {
+        "field_hash": {
+          "md": "5eafb90ebb4e",
+          "ts": "75e389b2f41f",
+          "lean": "7cbde74ad163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: redundant self-valuing closer ('This establishes a high-value cross-validation...') removed."
       }
     ],
     "trap-performed-warmth": [
@@ -687,6 +702,21 @@
         "severity": "minor",
         "evidence": "'high-value' — unqualified self-valuation of the block's own result.",
         "notes": "fixed: removed with the deleted closer (same edit as trap-thesis-restatement)."
+      },
+      {
+        "field_hash": {
+          "md": "5eafb90ebb4e",
+          "ts": "75e389b2f41f",
+          "lean": "7cbde74ad163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 'high-value' removed."
       }
     ],
     "trap-nonspeakable": [
