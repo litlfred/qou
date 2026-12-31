@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T14:19:11Z",
- "generatedBy": "preview-index.yml run 52980233305",
+ "generatedAt": "2026-12-31T15:18:16Z",
+ "generatedBy": "preview-index.yml run 52988992794",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22214,
+   "title": "CI: regenerate 2 stale block .jsonld files (#22213) and include Lake subDir packages (MathlibContrib) in lean-direct-env.sh",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "66934bcd4674ddb13e5a2cb4758c8b97943eba83",
+   "branch": "antigravity/w10-ci-jsonld-and-axiom-guard",
+   "updatedAt": "2026-12-31T14:56:04Z",
+   "createdAt": "2026-12-31T14:56:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22172,
    "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
