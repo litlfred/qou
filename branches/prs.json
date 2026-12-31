@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:11:39Z",
- "generatedBy": "preview-index.yml run 52884161645",
+ "generatedAt": "2026-12-31T02:14:37Z",
+ "generatedBy": "preview-index.yml run 52884535224",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1681,76 +1681,6 @@
    "branch": "antigravity/w5-charm-mixing-directcp-gamma-2026-12-30",
    "updatedAt": "2026-12-30T20:15:36Z",
    "createdAt": "2026-12-30T20:15:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22021,
-   "title": "feat(standard_model): Cosmic Neutrino Background (C\u03bdB), Exact e+e- Reheating (4/11), N_eff = 3.044, SU(7)_dark Ceiling & PTOLEMY Kinematics Bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "42d0e322f7ff509d4c370a6141f325127258dca6",
-   "branch": "antigravity/w4-m22-cnb-neff-reheating-2026-12-30",
-   "updatedAt": "2026-12-30T20:15:21Z",
-   "createdAt": "2026-12-30T20:15:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22020,
-   "title": "feat(nuclear): white-dwarf Chandrasekhar mass limit, exact gamma=4/3 virial instability, Fe-56 core collapse, & HST Sirius B / 40 Eri B / Procyon B benchmarks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bf8e15a82867ce6e2fec7665c0f5899c787f789c",
-   "branch": "antigravity/w8-white-dwarf-chandrasekhar-2026-12-30",
-   "updatedAt": "2026-12-30T20:15:00Z",
-   "createdAt": "2026-12-30T20:14:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22019,
-   "title": "feat(nuclear,lean,docs): Nuclear rotational bands (R_4/2 triad), superfluid moment of inertia bracket & B(E2)/Grodzins product rule",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1b3e051bd1049ad4162395499c53886ee3332a33",
-   "branch": "antigravity/w9-nuclear-rotational-superfluid-grodzins-2026-12-30",
-   "updatedAt": "2026-12-30T20:14:54Z",
-   "createdAt": "2026-12-30T20:14:53Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22018,
-   "title": "feat(qcd): Stage-T2 quarkonium Van Royen-Weisskopf widths, wf-free hyperfine & Mackenzie-Lepage bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8d426633589fbef0332ce055e25e24125393f0ad",
-   "branch": "antigravity/w6-quarkonium-leptonic-hyperfine-2026-12-30",
-   "updatedAt": "2026-12-30T20:14:14Z",
-   "createdAt": "2026-12-30T20:14:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22015,
-   "title": "Empirical probes of QOU microscopic horizon wall (d_wall <= 141.4 xi_GP): GW echoes, ergoregion stability, EHT thermalization, & LISA/ET/CE tidal bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c97fe5ee685e07f5b4ecdeffa0c9120523ae9a87",
-   "branch": "antigravity/w12-horizon-wall-echo-empirical-bounds-2026-12-30",
-   "updatedAt": "2026-12-30T20:11:04Z",
-   "createdAt": "2026-12-30T20:11:02Z",
    "author": "litlfred",
    "thread": {}
   },
