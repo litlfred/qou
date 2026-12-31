@@ -8,7 +8,7 @@ priority: high
 tags:
     - strangler
 created_at: 2026-12-11T14:50:00Z
-updated_at: 2026-12-22T09:31:16Z
+updated_at: 2026-12-31T22:39:22Z
 ---
 
 Umbrella over the strangler fronts. Picks up Carl's outside session "Strangulation milestones" (Dec 11; it never started, only its title survives). A strangler is a strict `--check` ratchet in scripts/lean-qa.py; new crossings block in the merge queue (Carl's card Dec 4 20:34Z). Hub thread: "Keep every strangler closed".
@@ -30,7 +30,9 @@ Exit criteria: every child milestone closed; every strict gate above reads 0 (or
 
 Rules: baselines only shrink; a red gate on main is fixed forward by finding the crossing PR with scripts/strangler-ratchet-diff.py; never grow a baseline. No empirical values in formal proofs.
 
-Children: qou-tnz0, qou-stm1, qou-stm2, qou-sdx0, qou-ifwe, qou-nt00, qou-stm3.
+Children: qou-tnz0, qou-stm1, qou-stm2, qou-sdx0, qou-ifwe, qou-nt00, qou-stm3, qou-axp1.
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Now one of the 7 milestones: absorbs constructive strata (qou-ifwe), exact forms (qou-sdx0), tiny transcendental (qou-tnz0) and its former sub-milestones stm1–stm3 as epics.
+
+- 2026-12-31 (work item `qou-axp1`): added Annex-to-Vol-0/1 Strangulation Pull-Up epic on owner directive — generalize particle-free/algebraic theorems in Annexes C, H, I, J up to Volumes 0–1 for non-Standard-Model reuse (`related: qou-sm5m, qou-v5c1`).
