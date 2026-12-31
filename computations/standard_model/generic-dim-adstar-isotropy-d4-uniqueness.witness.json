@@ -1,0 +1,462 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:16:31.208996+00:00",
+  "commitSha": "5f989f67773dcf48985450ba9a347579ff2a5b94",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_adstar_and_d4_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "count=10"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_below_1e110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxRelDiff=2.88690883995e-115"
+    },
+    {
+      "name": "flint_certified_rel_radius_below_1e112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxFlintRelRad=1.84409138802e-121"
+    },
+    {
+      "name": "fivefold_spacetime_uniqueness_selects_d4_only",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Weyl>0 & Ehrenfest>0 & HodgeSD & YM_marginal & E=B iff d=4"
+    },
+    {
+      "name": "a4_star_recovers_21836_3S1_plus_S2_and_weyl_10",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Z=20, |S1|=10=dim(Weyl), |S1|+|S2|=30, w1=3"
+    },
+    {
+      "name": "d2_isotropic_and_d8_positive_weight_obstructed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Delta4(2)=0 and w1(8)=-1<0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 67,
+  "computation": "generic-dim-adstar-isotropy-d4-uniqueness",
+  "scriptFile": "generic_dim_adstar_isotropy_d4_probe.py",
+  "scriptHash": "9dfe524f6a06",
+  "scriptCommitSha": "5f989f67773dcf48985450ba9a347579ff2a5b94",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_dim_adstar_isotropy_d4_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_dim_adstar_isotropy_d4_probe.py"
+  },
+  "description": "Exact SymPy algebraic identities and dual-engine 120/115/85-dps FLINT+mpmath comparative table for Generic-Dimension A_d* Lattice Isotropy, Determinants, and Fivefold d=4 Spacetime Uniqueness Lock across d in {2, 3, 4, 5, 6, 8}.",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "workDpsFlint": 120,
+    "workDpsMpmath": 115,
+    "outputDps": 85
+  },
+  "data": {
+    "symbolicIdentities": {
+      "identities": {
+        "gram_diag_norm_sq": "0",
+        "gram_offdiag_inner": "0",
+        "shell2_norm_sq_2d_sub_1_over_d_plus_1": "0",
+        "two_shell_count_d_plus_1_d_plus_2": "0",
+        "isotropic_c2_universal_12": "0",
+        "isotropic_fourth_rank_cancellation": "0",
+        "single_simplex_quartic_anisotropy_defect": "0",
+        "ehrenfest_circular_orbit_second_deriv": "0",
+        "em_component_equality_d_sub_4_factor": "0",
+        "det_ad_times_det_adstar_eq_1": "0"
+      },
+      "count": 10,
+      "allZero": true
+    },
+    "dualEngine": {
+      "q0Anchor": "proton",
+      "workDpsFlint": 120,
+      "workDpsMpmath": 115,
+      "outputDps": 85,
+      "dimensionTable": {
+        "d=2": {
+          "d": 2,
+          "det_Ad": 3,
+          "det_AdStarExact": "1/3",
+          "coord_Z_Ad": 6,
+          "kissing_S1_AdStar": 6,
+          "twoShellCount": 12,
+          "isotropicWeightW1": 5,
+          "positiveWeightIsotropy": true,
+          "shell1NormSqExact": "2/3",
+          "shell2NormSqExact": "2/3",
+          "quarticAnisotropyDefect": "0",
+          "dimWeyl": 0,
+          "ehrenfestFactor": -3,
+          "hodgeTwoFormSelfDual": false,
+          "ymScaleInvariant": false,
+          "emComponentsEqual": false
+        },
+        "d=3": {
+          "d": 3,
+          "det_Ad": 4,
+          "det_AdStarExact": "1/4",
+          "coord_Z_Ad": 12,
+          "kissing_S1_AdStar": 8,
+          "twoShellCount": 20,
+          "isotropicWeightW1": 4,
+          "positiveWeightIsotropy": true,
+          "shell1NormSqExact": "3/4",
+          "shell2NormSqExact": "4/4",
+          "quarticAnisotropyDefect": "0.133333333333333333333333",
+          "dimWeyl": 0,
+          "ehrenfestFactor": 0,
+          "hodgeTwoFormSelfDual": false,
+          "ymScaleInvariant": false,
+          "emComponentsEqual": false
+        },
+        "d=4": {
+          "d": 4,
+          "det_Ad": 5,
+          "det_AdStarExact": "1/5",
+          "coord_Z_Ad": 20,
+          "kissing_S1_AdStar": 10,
+          "twoShellCount": 30,
+          "isotropicWeightW1": 3,
+          "positiveWeightIsotropy": true,
+          "shell1NormSqExact": "4/5",
+          "shell2NormSqExact": "6/5",
+          "quarticAnisotropyDefect": "0.250000000000000000000000",
+          "dimWeyl": 10,
+          "ehrenfestFactor": 1,
+          "hodgeTwoFormSelfDual": true,
+          "ymScaleInvariant": true,
+          "emComponentsEqual": true
+        },
+        "d=5": {
+          "d": 5,
+          "det_Ad": 6,
+          "det_AdStarExact": "1/6",
+          "coord_Z_Ad": 30,
+          "kissing_S1_AdStar": 12,
+          "twoShellCount": 42,
+          "isotropicWeightW1": 2,
+          "positiveWeightIsotropy": true,
+          "shell1NormSqExact": "5/6",
+          "shell2NormSqExact": "8/6",
+          "quarticAnisotropyDefect": "0.342857142857142857142857",
+          "dimWeyl": 35,
+          "ehrenfestFactor": 0,
+          "hodgeTwoFormSelfDual": false,
+          "ymScaleInvariant": false,
+          "emComponentsEqual": false
+        },
+        "d=6": {
+          "d": 6,
+          "det_Ad": 7,
+          "det_AdStarExact": "1/7",
+          "coord_Z_Ad": 42,
+          "kissing_S1_AdStar": 14,
+          "twoShellCount": 56,
+          "isotropicWeightW1": 1,
+          "positiveWeightIsotropy": true,
+          "shell1NormSqExact": "6/7",
+          "shell2NormSqExact": "10/7",
+          "quarticAnisotropyDefect": "0.416666666666666666666667",
+          "dimWeyl": 84,
+          "ehrenfestFactor": -3,
+          "hodgeTwoFormSelfDual": false,
+          "ymScaleInvariant": false,
+          "emComponentsEqual": false
+        },
+        "d=8": {
+          "d": 8,
+          "det_Ad": 9,
+          "det_AdStarExact": "1/9",
+          "coord_Z_Ad": 72,
+          "kissing_S1_AdStar": 18,
+          "twoShellCount": 90,
+          "isotropicWeightW1": -1,
+          "positiveWeightIsotropy": false,
+          "shell1NormSqExact": "8/9",
+          "shell2NormSqExact": "14/9",
+          "quarticAnisotropyDefect": "0.525000000000000000000000",
+          "dimWeyl": 300,
+          "ehrenfestFactor": -15,
+          "hodgeTwoFormSelfDual": false,
+          "ymScaleInvariant": false,
+          "emComponentsEqual": false
+        }
+      },
+      "quantities": {
+        "q0": {
+          "flintMid": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flintRad": "9.45457012265e-122",
+          "mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "relDiff": "1.82918256388e-115"
+        },
+        "d2_det_AdStar": {
+          "flintMid": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "9.51728188993e-116"
+        },
+        "d2_shell1_normSq": {
+          "flintMid": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "5.71036913396e-116"
+        },
+        "d2_shell2_normSq": {
+          "flintMid": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "5.71036913396e-116"
+        },
+        "d2_iso2_trace_factor": {
+          "flintMid": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "1.5",
+          "relDiff": "0.0"
+        },
+        "d2_quartic_anisotropy_defect": {
+          "flintMid": "0",
+          "flintRad": "0",
+          "mpmath": "0.0",
+          "relDiff": "0.0"
+        },
+        "d2_simplex_cosine": {
+          "flintMid": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "-0.5",
+          "relDiff": "0.0"
+        },
+        "d3_det_AdStar": {
+          "flintMid": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "0.25",
+          "relDiff": "0.0"
+        },
+        "d3_shell1_normSq": {
+          "flintMid": "0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "0.75",
+          "relDiff": "0.0"
+        },
+        "d3_shell2_normSq": {
+          "flintMid": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "1.0",
+          "relDiff": "0.0"
+        },
+        "d3_iso2_trace_factor": {
+          "flintMid": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "2.47449329138e-115"
+        },
+        "d3_quartic_anisotropy_defect": {
+          "flintMid": "0.1333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "2.42036994678e-122",
+          "mpmath": "0.1333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "2.37932047248e-115"
+        },
+        "d3_simplex_cosine": {
+          "flintMid": "-0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "-0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "9.51728188993e-116"
+        },
+        "d4_det_AdStar": {
+          "flintMid": "0.2000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "2.42036994678e-122",
+          "mpmath": "0.2",
+          "relDiff": "0.0"
+        },
+        "d4_shell1_normSq": {
+          "flintMid": "0.8000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.8",
+          "relDiff": "0.0"
+        },
+        "d4_shell2_normSq": {
+          "flintMid": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.2",
+          "relDiff": "0.0"
+        },
+        "d4_iso2_trace_factor": {
+          "flintMid": "1.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "1.25",
+          "relDiff": "0.0"
+        },
+        "d4_quartic_anisotropy_defect": {
+          "flintMid": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "0.25",
+          "relDiff": "0.0"
+        },
+        "d4_simplex_cosine": {
+          "flintMid": "-0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "-0.25",
+          "relDiff": "0.0"
+        },
+        "d5_det_AdStar": {
+          "flintMid": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "2.42036994678e-122",
+          "mpmath": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "2.09380201579e-115"
+        },
+        "d5_shell1_normSq": {
+          "flintMid": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "4.56829530717e-116"
+        },
+        "d5_shell2_normSq": {
+          "flintMid": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "relDiff": "2.47449329138e-115"
+        },
+        "d5_iso2_trace_factor": {
+          "flintMid": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.2",
+          "relDiff": "0.0"
+        },
+        "d5_quartic_anisotropy_defect": {
+          "flintMid": "0.3428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "0.3428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "relDiff": "1.11034955383e-115"
+        },
+        "d5_simplex_cosine": {
+          "flintMid": "-0.2000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "2.42036994678e-122",
+          "mpmath": "-0.2",
+          "relDiff": "0.0"
+        },
+        "d6_det_AdStar": {
+          "flintMid": "0.1428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "flintRad": "2.42036994678e-122",
+          "mpmath": "0.1428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "relDiff": "2.88690883995e-115"
+        },
+        "d6_shell1_normSq": {
+          "flintMid": "0.8571428571428571428571428571428571428571428571428571428571428571428571428571428571429",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.8571428571428571428571428571428571428571428571428571428571428571428571428571428571429",
+          "relDiff": "4.4413982153e-116"
+        },
+        "d6_shell2_normSq": {
+          "flintMid": "1.428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "relDiff": "2.84249485779e-115"
+        },
+        "d6_iso2_trace_factor": {
+          "flintMid": "1.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "2.82799233301e-115"
+        },
+        "d6_quartic_anisotropy_defect": {
+          "flintMid": "0.4166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "4.84073989356e-122",
+          "mpmath": "0.4166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "7.61382551195e-116"
+        },
+        "d6_simplex_cosine": {
+          "flintMid": "-0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "flintRad": "2.42036994678e-122",
+          "mpmath": "-0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "2.09380201579e-115"
+        },
+        "d8_det_AdStar": {
+          "flintMid": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "flintRad": "1.21018497339e-122",
+          "mpmath": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "relDiff": "9.99314598443e-116"
+        },
+        "d8_shell1_normSq": {
+          "flintMid": "0.8888888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.8888888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+          "relDiff": "1.42759228349e-116"
+        },
+        "d8_shell2_normSq": {
+          "flintMid": "1.555555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+          "flintRad": "1.93629595742e-121",
+          "mpmath": "1.555555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+          "relDiff": "2.77360786507e-115"
+        },
+        "d8_iso2_trace_factor": {
+          "flintMid": "1.125000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "1.125",
+          "relDiff": "0.0"
+        },
+        "d8_quartic_anisotropy_defect": {
+          "flintMid": "0.5250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "9.68147978712e-122",
+          "mpmath": "0.525",
+          "relDiff": "0.0"
+        },
+        "d8_simplex_cosine": {
+          "flintMid": "-0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "flintRad": "0",
+          "mpmath": "-0.125",
+          "relDiff": "0.0"
+        }
+      },
+      "maxRelDiffFlintVsMpmath": "2.88690883995e-115",
+      "maxFlintRelRad": "1.84409138802e-121",
+      "checks": {
+        "dualEngineAgreeBelow1e110": true,
+        "flintRelRadiusBelow1e112": true,
+        "uniqueFivefoldD4LockVerified": true,
+        "a4StarMatches21836AndWeyl10": true,
+        "d2ZeroDefectAndD8PositiveWeightObstructed": true
+      }
+    }
+  }
+}
