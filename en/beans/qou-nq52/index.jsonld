@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-nq52",
   "dcterms:title": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in…",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:30:00Z",
-  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-31T16:25:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt14/",
     "dcterms:identifier": "qou-nt14",
@@ -34,5 +34,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq52--n52-the-reference-mass-number-a-mathrm-ref-150-of.md"
   },
-  "dcterms:description": "Open question DR-1114 in the decision log (decisions/records/DR-1114.json): can named choice N52 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N50. Changing or retiring the choice needs the owner's card."
+  "dcterms:description": "Open question DR-1114 in the decision log (decisions/records/DR-1114.json): can named choice N52 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N50. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-31 — Verified Closed\n\n`decisions/records/DR-1114.json` on `origin/main` (`3e204429f3da`) has `\"status\": \"closed\"` (`N52: Relabelled a fit`). `N52` is absent from `scripts/named-choices-baseline.json`."
 }

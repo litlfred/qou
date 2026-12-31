@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-nq53",
   "dcterms:title": "N53: The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the Lipkin–Nogami…",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:30:00Z",
-  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-31T16:25:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt14/",
     "dcterms:identifier": "qou-nt14",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq53--n53-the-cap-tfrac-23-20-on-the-lipkin-nogami-to-un.md"
   },
-  "dcterms:description": "Open question DR-1115 in the decision log (decisions/records/DR-1115.json): can named choice N53 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N52. Changing or retiring the choice needs the owner's card."
+  "dcterms:description": "Open question DR-1115 in the decision log (decisions/records/DR-1115.json): can named choice N53 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N52. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-31 — Verified Closed\n\n`decisions/records/DR-1115.json` on `origin/main` (`3e204429f3da`) has `\"status\": \"closed\"` (`N53: Dropped, no longer a selected constant`, `topics: [\"named-choices\", \"retired\"]`). `N53` is absent from `scripts/named-choices-baseline.json`."
 }

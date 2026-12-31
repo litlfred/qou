@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1687,
+      "count": 1674,
       "unit": "open beans"
     }
   },
@@ -6217,7 +6217,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-28T21:14:46Z",
-      "updatedAt": "2026-12-31T15:42:02Z",
+      "updatedAt": "2026-12-31T16:22:34Z",
       "preview": "## SCOPE (2026-06-29) — GATED, do not naively \"fix\"\n\nThe \"divergent impl\" is the **owner-gated T2/T3 brane-tower trace-invariance pathology**, not a\nclean dashboard bug. T1 (level-0 `E0·Δtr`, `|tr_M|`) is the convergent canonical part; the\nhigher-order brane-tower terms (T2/T3) **diverge at q₀** because archimedean `Φ_q` is not\nMarkov-invariant (~10⁵× amplification; T−³He ≈ −737 MeV). All brane-to",
       "file": "beans/defs/km42--dashboard-m-can-brane-tower-level-0-e0δtr-converg.md",
       "page": "km42/"
@@ -11538,14 +11538,14 @@
     {
       "id": "qou-1504",
       "title": "Result-completeness scope mismatches left: buchberger, skewed-biderivation, integration, cohomologous, rank-divisible-by-four, q-gl-obstruction-calc, q-hecke-eigenvalue",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-lpep",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T02:44:18Z",
-      "updatedAt": "2026-12-15T16:00:00Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Owner chose narrow-and-track 2026-12-12. Evidence and fix options in PR 13708 body and .qa.json entries.\n\nStatus after PR 13708 (2026-12-12): narrowed jacobi-gs, pbw, pbw-corollary, ugb-main-theorem-statement, q-gl-obstruction-calc, q-hecke-eigenvalue; Lemma 3.6 retired to remark; Prop 2.2.5 demoted to conj:cohomologous (bean qou-1fyi); skewed-biderivation fixed Lean-side. STILL OPEN: thm:buchberg",
       "file": "beans/defs/qou-1504--result-completeness-scope-mismatches-left-buchberg.md",
       "page": "qou-1504/"
@@ -22634,14 +22634,14 @@
     {
       "id": "qou-5cni",
       "title": "Bohr model: identify the kinetic coefficient τ with the quantum-pressure coefficient (2mτ = ħ²)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-ktne",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T13:37:08Z",
-      "updatedAt": "2026-12-21T11:20:00Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Gap (ii) of conj:bohr-model-closure. Show that the degree −2 coefficient τ of the Bohr scale balance is ħ ν_q with ν_q = ħ/(2m) the quantum-pressure coefficient (qou-0nqs), i.e. 2mτ = ħ², the field kinetic of BohrScaleHypotheses (QOU.Observations.BohrModel). No fitting.\n\n## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nRe-measure",
       "file": "beans/defs/qou-5cni--bohr-model-identify-the-kinetic-coefficient-τ-wit.md",
       "page": "qou-5cni/"
@@ -50840,14 +50840,14 @@
     {
       "id": "qou-dr17",
       "title": "Drain the 130 units of per-theorem strangler debt admitted with PR 17877",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tnz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:00:00Z",
-      "updatedAt": "2026-12-24T08:11:39Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Issue: https://github.com/litlfred/qou/issues/17974. Admits are temporary (owner, 2026-12-19: \"Not permanent admit on strangulations. Need to fix once others land.\").\n\nScope, measured on main ac7da6de73 with `scripts/transcendental-per-theorem-audit.py --check` (all under `QOU/Transcendental/`):\n\n- `Representations/SU2Group.lean` 7, `Representations/SU2Irreducibles.lean` 10 (DR-1851)\n- `Knot/Milno",
       "file": "beans/defs/qou-dr17--drain-the-per-theorem-debt-admitted-with-17877.md",
       "page": "qou-dr17/"
@@ -66630,7 +66630,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-31T16:03:54Z",
+      "updatedAt": "2026-12-31T17:08:50Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -79528,14 +79528,14 @@
     {
       "id": "qou-lpdr",
       "title": "Drain the float LP/SDP solves the widened nonexact-compute ratchet exposed",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-sdx0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T19:55:00Z",
-      "updatedAt": "2026-12-22T16:06:12Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "qou-9l34 made linprog/milp/cp.Problem/clarabel.DefaultSolver count in the nonexact-compute `fit` cluster: 21 files, 51 hits admitted. Drain them with closed-form LPs and verified dual certificates (computations/exact_lp.py), exact in Q or at mp.dps with a recorded tolerance. Start with computations/pn_alpha_lp_dual.py, then tools/pyhecke/python/pyhecke/lp_dual_solver.py.\n\nDone when: each drained f",
       "file": "beans/defs/qou-lpdr--drain-float-lp-sdp-solves-exposed-by-qou-9l34.md",
       "page": "qou-lpdr/"
@@ -83908,7 +83908,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T13:35:00Z",
-      "updatedAt": "2026-12-31T17:30:00Z",
+      "updatedAt": "2026-12-31T20:30:00Z",
       "preview": "Owner, 2026-11-30, verbatim: \"bean for later - (computations/probes/mtower/f6b_link_id_probe.out.txt), not a torus or twist link. Answering the question means guessing the q-difference recurrence from symbolic J_k(q). That is the next research step if you want it.\" Earlier: \"I wonder if we will see recurrence relations in the continued fractions that are similar to to Q Jacobi or Q Bessel\".\n\nTask:",
       "file": "beans/defs/qou-mtrc--guess-q-difference-recurrence-of-nucleon-colour-towers.md",
       "page": "qou-mtrc/"
@@ -84732,14 +84732,14 @@
     {
       "id": "qou-n371",
       "title": "Issue #18371 status check 2026-12-25: top-level named choices, what is left",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-nt00",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-25T18:10:00Z",
-      "updatedAt": "2026-12-30T00:01:49Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Findings for GitHub issue #18371 (\"Top-level named choices: prove what follows, state what stays chosen\"), checked read-only on main 0cf9fb3600c by thread \"Drain Vol III–VI completeness findings\". No content changed. Rows belong to the N/F-table swarm.\n\n## State on main\n- All ten rows of the issue are counted choices: N18, N26, N28, N34, N47, N64, N70, plus N20, N43, N69 reopened by the owner tap ",
       "file": "beans/defs/qou-n371--issue-18371-status-check-2026-12-25.md",
       "page": "qou-n371/"
@@ -86674,7 +86674,7 @@
     {
       "id": "qou-nq01",
       "title": "N1: The four-term photon",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-nt02",
@@ -86683,8 +86683,8 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-12-11T16:30:00Z",
-      "updatedAt": "2026-12-11T16:30:00Z",
-      "preview": "Open question DR-1100 in the decision log (decisions/records/DR-1100.json): can named choice N1 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Neutral words\"). Rests on: nothing. Changing or retiring the choice needs the owner's card.",
+      "updatedAt": "2026-12-31T16:25:00Z",
+      "preview": "Open question DR-1100 in the decision log (decisions/records/DR-1100.json): can named choice N1 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Neutral words\"). Rests on: nothing. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-31 — Verified Closed\n\n`decisions/records/DR-1100.j",
       "file": "beans/defs/qou-nq01--n1-the-four-term-photon.md",
       "page": "qou-nq01/"
     },
@@ -86726,7 +86726,7 @@
     {
       "id": "qou-nq24",
       "title": "N24: The tower term is attractive: in the colour–fidelity chart the vacuum is the maximum of the tower…",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-nt06",
@@ -86735,7 +86735,7 @@
         "qou-nq18"
       ],
       "createdAt": "2026-12-11T16:30:00Z",
-      "updatedAt": "2026-12-11T16:30:00Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Open question DR-1108 in the decision log (decisions/records/DR-1108.json): can named choice N24 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)\"). Rests on: N18. Changing or retiring the choice needs the owner's car",
       "file": "beans/defs/qou-nq24--n24-the-tower-term-is-attractive-in-the-colour-fid.md",
       "page": "qou-nq24/"
@@ -86923,7 +86923,7 @@
     {
       "id": "qou-nq52",
       "title": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in…",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-nt14",
@@ -86934,15 +86934,15 @@
         "qou-nq50"
       ],
       "createdAt": "2026-12-11T16:30:00Z",
-      "updatedAt": "2026-12-11T16:30:00Z",
-      "preview": "Open question DR-1114 in the decision log (decisions/records/DR-1114.json): can named choice N52 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N50. Changing or retiring the choice needs the owner's card.",
+      "updatedAt": "2026-12-31T16:25:00Z",
+      "preview": "Open question DR-1114 in the decision log (decisions/records/DR-1114.json): can named choice N52 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N50. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-31 — Verified Closed\n\n`",
       "file": "beans/defs/qou-nq52--n52-the-reference-mass-number-a-mathrm-ref-150-of.md",
       "page": "qou-nq52/"
     },
     {
       "id": "qou-nq53",
       "title": "N53: The cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio in the Lipkin–Nogami…",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-nt14",
@@ -86951,8 +86951,8 @@
         "qou-nq52"
       ],
       "createdAt": "2026-12-11T16:30:00Z",
-      "updatedAt": "2026-12-11T16:30:00Z",
-      "preview": "Open question DR-1115 in the decision log (decisions/records/DR-1115.json): can named choice N53 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N52. Changing or retiring the choice needs the owner's card.",
+      "updatedAt": "2026-12-31T16:25:00Z",
+      "preview": "Open question DR-1115 in the decision log (decisions/records/DR-1115.json): can named choice N53 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N52. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-31 — Verified Closed\n\n`",
       "file": "beans/defs/qou-nq53--n53-the-cap-tfrac-23-20-on-the-lipkin-nogami-to-un.md",
       "page": "qou-nq53/"
     },
@@ -87563,15 +87563,15 @@
     {
       "id": "qou-nt14",
       "title": "N-table: Production nuclear arm, selected constants (N50–N54)",
-      "status": "todo",
+      "status": "completed",
       "type": "epic",
       "priority": "normal",
       "parent": "qou-0uga",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T16:30:00Z",
-      "updatedAt": "2026-12-30T00:01:49Z",
-      "preview": "Epic for the register group \"Production nuclear arm\" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice).\n\n## 2026-12-29 tracker hygiene (qou-w3yy)\nRe-pointed `parent` from epic `qou-nt00` to nearest legal milestone ancestor `qou-0uga` (`epic` requires a `milestone` parent).",
+      "updatedAt": "2026-12-31T16:25:00Z",
+      "preview": "Epic for the register group \"Production nuclear arm\" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice).\n\n## 2026-12-29 tracker hygiene (qou-w3yy)\nRe-pointed `parent` from epic `qou-nt00` to nearest legal milestone ancestor `qou-0uga` (`epic` requires a `milestone` parent).\n\n## 2026-12-31 — Verified Closed\n\nAll `5/5` child n",
       "file": "beans/defs/qou-nt14--n-table-production-nuclear-arm-selected-constants.md",
       "page": "qou-nt14/"
     },
@@ -95211,7 +95211,7 @@
     {
       "id": "qou-q64u",
       "title": "Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "b9cj",
@@ -95220,7 +95220,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-01T19:01:04Z",
-      "updatedAt": "2026-12-26T21:33:17Z",
+      "updatedAt": "2026-12-31T17:17:50Z",
       "preview": "The general proof of the exact-order Milnor law (order(D_A) = 2(A−1), i.e. leading coeff = μ̄(12…A) ≠ 0) rests on: the first non-vanishing Vassiliev invariant of an A-component Brunnian link at degree 2(A−1) is ±μ̄(12…A) = ±1. Currently CITATION-ONLY (Bar-Natan, 'On the Vassiliev knot invariants', 1995; Habegger–Masbaum, 'The Kontsevich integral and Milnor's invariants', 2000; Meilhan–Yasuhara). T",
       "file": "beans/defs/qou-q64u--lean-formalize-the-milnor-leading-vassiliev-bridge.md",
       "page": "qou-q64u/"
@@ -95329,6 +95329,21 @@
       "preview": "Closes gap 1 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection.md. New file QOU/Nuclear/FusionStepEigencolumnBridge.lean: isStationaryHarmonic_iff_isEigencolumn (a = 1, b = 0, c = 1, theta = l), chebU_eq_qInt_succ, qInt_succ_isStationaryHarmonic, harmonic_eq_qInt_succ. Lean only, no statement changed, no new q-integer carrier.\n\n- 2026-12-30: PR https://github.com/litlfred/qou/pul",
       "file": "beans/defs/qou-q6j4--6j-infra-fusion-step-is-a-tridiagonal-eigen-equation-qint-bridge.md",
       "page": "qou-q6j4/"
+    },
+    {
+      "id": "qou-q6j5",
+      "title": "6j audit gaps 2 and 3: three-strand Temperley-Lieb pair from the Jimbo operators; exact Laplacian check of the q-Racah recursion",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-q6ji",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-31T21:30:00Z",
+      "updatedAt": "2026-12-31T21:30:00Z",
+      "preview": "Gaps 2 and 3 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection.md. Claimed 2026-12-31 by https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo (swarm item qou-sw31).\n\n- 2026-12-31 21:30Z, gap 2, generic half DONE: PR https://github.com/litlfred/qou/pull/22239 (draft until the strangler diff is back), head 92c0dd7e786071bb09681c18a78d76ac608e86f9, branch claude/hecke-pair-tl-pai",
+      "file": "beans/defs/qou-q6j5--6j-audit-gaps-2-and-3-three-strand-tl-pair-and-laplacian-check.md",
+      "page": "qou-q6j5/"
     },
     {
       "id": "qou-q6jg",
@@ -105334,7 +105349,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-31T15:29:51Z",
-      "updatedAt": "2026-12-31T16:05:00Z",
+      "updatedAt": "2026-12-31T17:30:00Z",
       "preview": "Owner, 2026-12-31, in the coordinator session, verbatim: *\"work open items in milesontes.  one otehr active swarm amnager.\"* and *\"keep remtoe workitems up to date\"*. Owner, 2026-12-30, same session: *\"you are NOT the active merge manager\"*.\n\nThis is the swarm work item (handover document) of the coordinator session under `qou-swrm`. It replaces section 2d of `qou-ho13` (the 2026-12-30 fold-in), w",
       "file": "beans/defs/qou-sw31--swarm-coordinator-milestone-drain-2026-12-31.md",
       "page": "qou-sw31/"
@@ -111806,14 +111821,14 @@
     {
       "id": "qou-uivm",
       "title": "Site navigation follows the MEQOU volumes: volume landing pages, Part banners, README contents table",
-      "status": "in-progress",
+      "status": "completed",
       "type": "feature",
       "priority": "high",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:45:00Z",
-      "updatedAt": "2026-12-24T00:50:54Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Owner, 2026-12-11 14:25Z (card tap in project thread \"Plan the UI milestone\"): \"The qou site (all of it)\" on \"Which UI should the UI milestone cover?\". Survey of gh-pages and Actions at 14:30-14:45Z the same day.\n\nThe paper is now organised as MEQOU volumes (owner ruling 2026-11-28; new Volume IV for the gauge category, ruling 2026-12-10). The site and README still show the old flat chapter list:\n",
       "file": "beans/defs/qou-uivm--site-navigation-follows-the-meqou-volumes-volume-l.md",
       "page": "qou-uivm/"
@@ -117650,14 +117665,14 @@
     {
       "id": "qou-wbd3",
       "title": "Drain the strangler debt admitted to land Weil's bound (22 pre-transcription files, 11 base-ring files, 4 per-theorem units)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-stm0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T04:05:00Z",
-      "updatedAt": "2026-12-24T07:21:49Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Drain bean for the strangler debt admitted with Weil's bound for Bring's curve (bean qou-8e6n, issue #17602): PR #17919 (lower bound) and the final Weil's-bound PR from branch claude/project-thread-q0e601. Admission is pending the owner card \"Admit the reduced strangler debt and land Weil's bound?\" (2026-12-23).\n\nDebt to drain:\n\n- pre-transcription (stage 4 in docs/audits/pre-transcription-baselin",
       "file": "beans/defs/qou-wbd3--drain-weils-bound-strangler-debt.md",
       "page": "qou-wbd3/"
@@ -127474,14 +127489,14 @@
     {
       "id": "qou-zfhp",
       "title": "The 9 project axioms that sit outside every stratum",
-      "status": "in-progress",
+      "status": "completed",
       "type": "epic",
       "priority": "medium",
       "parent": "qou-stm0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-30T00:01:49Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Nine Lean axioms declared in qou, which 17 declarations depend on: HoefsmitMatrix_hecke_relation and HoefsmitMatrix_braid_relation (QOU.HeckeAlgebra.Hoefsmit), heckeFormalGenerator_T_relation (QOU.HeckeAlgebra.Formal), MarkovTrace_markov_axiom (QOU.HeckeAlgebra.MarkovTrace), three IwahoriHeckeAlgebra central-idempotent axioms (QOU.BraidKnot.IwahoriHeckeAPI), weierstrass_diff_eq_axiom (QOU.Archimed",
       "file": "beans/defs/qou-zfhp--the-9-project-axioms-outside-every-stratum.md",
       "page": "qou-zfhp/"
@@ -127671,14 +127686,14 @@
     {
       "id": "qou-zjf8",
       "title": "Resolve Derived vs Conditional discrepancies across scorecard, prose, Lean, beans",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-lpep",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:22:42Z",
-      "updatedAt": "2026-12-22T11:20:18Z",
+      "updatedAt": "2026-12-31T16:25:00Z",
       "preview": "Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuPeBmdRBni5JZUVQRXh3EgR (owner 2026-12-13 12:07Z). Audit of status words vs compiled Lean; muon history; Conditional rows grouped by Lean class. Listed in handoff qou-cohd.\n\n2026-12-13: PR #14074 / issue #14073 wording fixes and audit doc docs/audits/2026-12-13-derived-vs-conditional-audit.md. Owner cards pending: Derived-row relabels, Unclassified rows, T(3,5), ",
       "file": "beans/defs/qou-zjf8--resolve-derived-vs-conditional-discrepancies-acros.md",
       "page": "qou-zjf8/"
@@ -134947,12 +134962,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-nq01",
-      "blocks": "qou-nq26",
-      "detail": "blocks `qou-nq26` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-nq26",
       "blocks": "qou-nq32",
       "detail": "blocks `qou-nq32` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -135319,15 +135328,9 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-nq18",
-      "blocks": "qou-nq24",
-      "detail": "is completed but still blocks `qou-nq24`, which is todo"
-    },
-    {
-      "kind": "blocker-closed",
-      "bean": "qou-nq50",
-      "blocks": "qou-nq52",
-      "detail": "is completed but still blocks `qou-nq52`, which is todo"
+      "bean": "qou-nq01",
+      "blocks": "qou-nq26",
+      "detail": "is completed but still blocks `qou-nq26`, which is todo"
     },
     {
       "kind": "blocker-closed",
@@ -135530,13 +135533,13 @@
         "status": "todo",
         "epics": 25,
         "total": 1017,
-        "closed": 865,
-        "open": 152,
-        "inProgress": 37,
-        "todo": 115,
+        "closed": 868,
+        "open": 149,
+        "inProgress": 35,
+        "todo": 114,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.8505408062930186,
+        "share": 0.8534906588003933,
         "page": "qou-lpep/"
       },
       {
@@ -135564,8 +135567,8 @@
         "total": 725,
         "closed": 405,
         "open": 320,
-        "inProgress": 37,
-        "todo": 282,
+        "inProgress": 38,
+        "todo": 281,
         "draft": 1,
         "unclassified": 0,
         "share": 0.5586206896551724,
@@ -135578,13 +135581,13 @@
         "status": "in-progress",
         "epics": 41,
         "total": 587,
-        "closed": 365,
-        "open": 222,
-        "inProgress": 45,
-        "todo": 177,
+        "closed": 372,
+        "open": 215,
+        "inProgress": 44,
+        "todo": 171,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6218057921635435,
+        "share": 0.6337308347529813,
         "page": "qou-0uga/"
       },
       {
@@ -135609,20 +135612,20 @@
         "file": "beans/defs/qou-stm0--milestone-strangulation-every-strangler-ratchet-to-zero.md",
         "status": "todo",
         "epics": 17,
-        "total": 155,
-        "closed": 93,
-        "open": 62,
-        "inProgress": 40,
+        "total": 156,
+        "closed": 97,
+        "open": 59,
+        "inProgress": 37,
         "todo": 22,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6,
+        "share": 0.6217948717948718,
         "page": "qou-stm0/"
       }
     ],
     "orphanOpen": 0,
-    "openTotal": 1687,
-    "coveredOpen": 1680,
+    "openTotal": 1674,
+    "coveredOpen": 1667,
     "duplicateIds": 0
   }
 }

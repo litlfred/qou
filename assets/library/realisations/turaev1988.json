@@ -100,27 +100,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/meqou-foundations/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/meqou-foundations/quantum-observable-universes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/3e204429f3da9f1b33d688fbb24afe4ef983ec92/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/f5c90ea0fc0a03fa40fd0d770194b9c176d98281/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

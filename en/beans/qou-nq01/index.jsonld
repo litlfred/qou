@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-nq01",
   "dcterms:title": "N1: The four-term photon",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:30:00Z",
-  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-31T16:25:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt02/",
     "dcterms:identifier": "qou-nt02",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq01--n1-the-four-term-photon.md"
   },
-  "dcterms:description": "Open question DR-1100 in the decision log (decisions/records/DR-1100.json): can named choice N1 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Neutral words\"). Rests on: nothing. Changing or retiring the choice needs the owner's card."
+  "dcterms:description": "Open question DR-1100 in the decision log (decisions/records/DR-1100.json): can named choice N1 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Neutral words\"). Rests on: nothing. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-31 — Verified Closed\n\n`decisions/records/DR-1100.json` on `origin/main` (`3e204429f3da`) has `\"status\": \"closed\"` (`N1: Relabelled a Reading`). `N1` is absent from `scripts/named-choices-baseline.json` (retired N-anchor links drained in merged PRs `#22201`, `#22209`, `#22210`, `#22211`), and parent epic `qou-nt02` is already `completed`."
 }

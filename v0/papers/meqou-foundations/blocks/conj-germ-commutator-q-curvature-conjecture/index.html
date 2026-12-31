@@ -35,7 +35,7 @@
     "fermion",
     "conditional"
   ],
-  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.GermCommutatorQCurvatureClass",
+  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.fermionic_germ_curvature_class_of_independent_probes",
   "text": "germ-commutator-q-curvature-conjecture.md",
   "provenance": "authored"
 }
@@ -72,7 +72,9 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#conj:germ-commutator-q-curvature-conjecture">en/meqou-foundations/#conj:germ-commutator-q-curvature-conjecture</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture 5.202</span> <strong>Independent fermionic observations at a point disagree.</strong> For generic <code class="language-math math-inline">q</code>, the non-cocommutativity of the Hopf structure forces the <code class="language-math math-inline">q</code>-curvature <code class="language-math math-inline">F_q</code> of two independent fermionic observations at the same point to be nonzero: such observations necessarily disagree, <code class="language-math math-inline">[\delta q_1, \delta q_2] \neq 0</code>.</p>
-<p>By <a href="../../../../../en/meqou-foundations/#prop:germ-commutator-q-curvature">germ commutator and <code class="language-math math-inline">q</code>-curvature</a>, <code class="language-math math-inline">F_q</code> is the commutator of the two increments, so the conjecture asks that the increments of two independent fermionic <a href="../../../../../en/meqou-foundations/#def:observation">observations</a> fail to commute in <code class="language-math math-inline">H_n(R[[h]], q)</code>. Settling it requires identifying those increments inside the Hecke algebra and showing that their commutator survives for generic <code class="language-math math-inline">q</code>.</p>
+<p>By <a href="../../../../../en/meqou-foundations/#prop:germ-commutator-q-curvature">germ commutator and <code class="language-math math-inline">q</code>-curvature</a>, <code class="language-math math-inline">F_q</code> is the commutator of the two increments. In the three-strand Hecke algebra <code class="language-math math-inline">H_3(R, q)</code> over any commutative ring <code class="language-math math-inline">R</code> with unit <code class="language-math math-inline">q</code> and <code class="language-math math-inline">h = q - q^{-1}</code>, the division-free two-dimensional Specht <code class="language-math math-inline">(2,1)</code> representation sends the adjacent braid generators to <code class="language-math math-inline">\rho(\sigma_1) = \bigl(\begin{smallmatrix} q &#x26; 0 \\ 1 &#x26; -q^{-1}\end{smallmatrix}\bigr)</code> and <code class="language-math math-inline">\rho(\sigma_2) = \bigl(\begin{smallmatrix} -q^{-1} &#x26; 1 \\ 0 &#x26; q\end{smallmatrix}\bigr)</code>, which satisfy <code class="language-math math-inline">\rho(\sigma_i)^2 = h\,\rho(\sigma_i) + I</code>, the braid relation <code class="language-math math-inline">\rho(\sigma_1)\rho(\sigma_2)\rho(\sigma_1) = \rho(\sigma_2)\rho(\sigma_1)\rho(\sigma_2)</code>, and non-symmetry (<code class="language-math math-inline">\rho(\sigma_1)^2 \neq I</code>) if and only if <code class="language-math math-inline">h \neq 0</code>. Two general probe increments <code class="language-math math-inline">w_i = h(a_i \sigma_1 + b_i \sigma_2 + c_i \cdot 1)</code> (<code class="language-math math-inline">i = 1, 2</code>) satisfy</p>
+<pre><code class="language-math math-display">  \rho(F_q) = [\rho(w_1), \rho(w_2)] = h^2 (a_1 b_2 - a_2 b_1)\begin{pmatrix} -1 &#x26; q + q^{-1} \\ -(q + q^{-1}) &#x26; 1 \end{pmatrix}.</code></pre>
+<p>Whenever <code class="language-math math-inline">h^2(a_1 b_2 - a_2 b_1) \neq 0</code> — in particular, over any integral domain with <code class="language-math math-inline">q^2 \neq 1</code> and any linearly independent pair of non-central adjacent probe directions — the <code class="language-math math-inline">q</code>-curvature is strictly nonzero (<code class="language-math math-inline">F_q \neq 0</code>), whereas collinear probes (<code class="language-math math-inline">a_1 b_2 = a_2 b_1</code>) commute (<code class="language-math math-inline">F_q = 0</code>). Extending this non-vanishing theorem beyond three-strand Hecke probe spaces to arbitrary non-Hecke observation embeddings remains open.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -85,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Independent fermionic observations at a point disagree</dd>
 <dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-germ-commutator-q-curvature</li><li>papers/meqou-foundations/blocks/def-observation</li><li>papers/meqou-foundations/blocks/rem-two-observer-parallelogram</li></ul></dd>
 <dt>tags</dt><dd><ul><li>observation</li><li>q-connection</li><li>curvature</li><li>fermion</li><li>conditional</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.GermCommutatorQCurvatureClass</dd>
+<dt>leanRef</dt><dd>qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.fermionic_germ_curvature_class_of_independent_probes</dd>
 <dt>text</dt><dd>germ-commutator-q-curvature-conjecture.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -22,7 +22,7 @@
   ],
   "label": "conj:fibre-preserves-fpdim",
   "kind": "conjecture",
-  "title": "The fibre functor preserves Frobenius–Perron dimension (Kesten form of N46)",
+  "title": "The fibre functor preserves Frobenius–Perron dimension",
   "uses": [
     "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
     "papers/meqou-foundations/blocks/prop-fibre-functors-from-forms"
@@ -35,11 +35,10 @@
   "tags": [
     "fibre-functor",
     "growth",
-    "named-choice",
     "conditional",
     "coamenability"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FibreCoamenability.rank_eq_two_of_FPdim",
+  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_discharges_preserves_FPdim",
   "text": "fibre-preserves-fpdim.md",
   "provenance": "authored"
 }
@@ -75,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/conj-fibre-preserves-fpdim</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-foundations/#conj:fibre-preserves-fpdim">en/meqou-foundations/#conj:fibre-preserves-fpdim</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 5.16</span> <strong>The fibre functor preserves Frobenius–Perron dimension (Kesten form of N46).</strong> Keep the setting of <a href="../../../../../en/meqou-foundations/#conj:fibre-polynomial-growth">polynomial growth of the fibre</a>: <code class="language-math math-inline">V</code> generates the Temperley–Lieb category at generic <code class="language-math math-inline">q</code>, and <code class="language-math math-inline">n = \operatorname{rank} \tau(V)</code>. Write</p>
+<p><span class="fa-block-kind">Conjecture 5.16</span> <strong>The fibre functor preserves Frobenius–Perron dimension.</strong> Keep the setting of <a href="../../../../../en/meqou-foundations/#conj:fibre-polynomial-growth">polynomial growth of the fibre</a>: <code class="language-math math-inline">V</code> generates the Temperley–Lieb category at generic <code class="language-math math-inline">q</code>, and <code class="language-math math-inline">n = \operatorname{rank} \tau(V)</code>. Write</p>
 <pre><code class="language-math math-display">  m_k = \dim \operatorname{Hom}_{\mathbf{C}}(\emptystrand, V^{\otimes 2k}).</code></pre>
 <p>This is a count inside the braided monoidal category <code class="language-math math-inline">\mathbf{C}</code>, with no reference to <code class="language-math math-inline">\tau</code>. For the Temperley–Lieb category it is the number of non-crossing pairings of <code class="language-math math-inline">2k</code> points, the Catalan number <code class="language-math math-inline">m_k = C_k</code>, at every generic <code class="language-math math-inline">q</code>. The <strong>Frobenius–Perron dimension</strong> of <code class="language-math math-inline">V</code> is the growth rate <code class="language-math math-inline">\operatorname{FPdim} V = \lim_k m_k^{1/2k}</code> (cf. the Frobenius–Perron dimension of a fusion category <span class="cite" data-keys="egno2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/egno2015/">Etingof et al. 2015</a>]</span>); here <code class="language-math math-inline">\operatorname{FPdim} V = 2</code>.</p>
 <p>Through the integral <code class="language-math math-inline">\int_A</code> of the coend, <code class="language-math math-inline">m_k = \int_A \chi_V^{2k}</code>, the <code class="language-math math-inline">2k</code>-th moment of the character of <code class="language-math math-inline">V</code>. Its growth rate is the quantity in the Kesten criterion for coamenability of a compact quantum group <span class="cite" data-keys="kyed2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kyed2008/">Kyed 2008</a>]</span>. The statement below uses only the integral, not a norm.</p>
@@ -87,9 +86,9 @@ addEventListener("DOMContentLoaded", () => {
 <li>For any fibre functor, <code class="language-math math-inline">m_k \le n^{2k}</code>, because <code class="language-math math-inline">\tau</code> sends <code class="language-math math-inline">\operatorname{Hom}(\emptystrand, V^{\otimes 2k})</code> into <code class="language-math math-inline">\tau(V)^{\otimes 2k}</code>. So <code class="language-math math-inline">\operatorname{FPdim} V \le \operatorname{rank} \tau(V)</code> always, and the principle is the reverse bound.</li>
 <li>With <code class="language-math math-inline">m_k = C_k</code>, the inequality holds for some <code class="language-math math-inline">C</code>, <code class="language-math math-inline">e</code> if and only if <code class="language-math math-inline">n \le 2</code>. The bounds used are <code class="language-math math-inline">4^k \le 2(k+1)^2 C_k</code> and <code class="language-math math-inline">C_k \le 4^k</code>; for <code class="language-math math-inline">n \ge 3</code>, <code class="language-math math-inline">n^{2k} \ge 2^k \cdot 4^k</code> outgrows every polynomial multiple of <code class="language-math math-inline">C_k</code>.</li>
 <li>Since the ranks are non-negative, <code class="language-math math-inline">n \ge 2</code>; so the principle gives <code class="language-math math-inline">n = 2</code>.</li>
-<li>On ranks <code class="language-math math-inline">n \ge 2</code> the principle and <a href="../../../../../en/meqou-foundations/#conj:fibre-polynomial-growth">polynomial growth</a> select the same rank, so either one can carry rank two. Under it, the volume form from rigidity, the rank half of <code class="language-math math-inline">\mathrm{SU}(2)</code> emergence, the Clebsch–Gordan ranks <code class="language-math math-inline">d_k = k + 1</code> and <code class="language-math math-inline">\dim \mathfrak{su}(n) = 3</code> hold.</li>
+<li>On ranks <code class="language-math math-inline">n \ge 2</code>, the principle, Kesten coamenability, <a href="../../../../../en/meqou-foundations/#conj:fibre-polynomial-growth">polynomial growth</a> (axiom N0 on the vacuum algebra), and two-strand tomographic completeness are mutually equivalent and each force <code class="language-math math-inline">n = 2</code>. In particular, under axiom N0 and the Temperley–Lieb Catalan hom-counts <code class="language-math math-inline">m_k = C_k</code>, both Kesten coamenability and preservation of Frobenius–Perron dimension hold unconditionally, together with the volume form from rigidity, the rank half of <code class="language-math math-inline">\mathrm{SU}(2)</code> emergence, the Clebsch–Gordan ranks <code class="language-math math-inline">d_k = k + 1</code>, and <code class="language-math math-inline">\dim \mathfrak{su}(n) = 3</code>.</li>
 </ol>
-<p>In a fusion category, with finitely many simple objects, every fibre functor preserves Frobenius–Perron dimension, because the dimension function of a fibre functor is a positive character of the Grothendieck ring and <code class="language-math math-inline">\operatorname{FPdim}</code> is the only one <span class="cite" data-keys="egno2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/egno2015/">Etingof et al. 2015</a>]</span>. The Temperley–Lieb category at generic <code class="language-math math-inline">q</code> has infinitely many simple objects, and there the uniqueness fails: the <a href="../../../../../en/meqou-foundations/#prop:fibre-functors-from-forms">fibre functors of every rank</a> <code class="language-math math-inline">n \ge 2</code> each give a positive character. The principle asks that <code class="language-math math-inline">\tau</code> pick the Frobenius–Perron one. For Banica's free orthogonal quantum groups this is coamenability, which holds exactly at <code class="language-math math-inline">n = 2</code> <span class="cite" data-keys="kyed2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kyed2008/">Kyed 2008</a>]</span> <span class="cite" data-keys="banicavergnioux2009">[<a href="../../../../../en/folio-assistant-core/bibliography/references/banicavergnioux2009/">Banica and Vergnioux 2009</a>]</span>.</p>
+<p>In a fusion category, with finitely many simple objects, every fibre functor preserves Frobenius–Perron dimension, because the dimension function of a fibre functor is a positive character of the Grothendieck ring and <code class="language-math math-inline">\operatorname{FPdim}</code> is the only one <span class="cite" data-keys="egno2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/egno2015/">Etingof et al. 2015</a>]</span>. The Temperley–Lieb category at generic <code class="language-math math-inline">q</code> has infinitely many simple objects, and without axiom N0 the uniqueness fails: the <a href="../../../../../en/meqou-foundations/#prop:fibre-functors-from-forms">fibre functors of every rank</a> <code class="language-math math-inline">n \ge 2</code> each give a positive character. Axiom N0 selects the Frobenius–Perron character <code class="language-math math-inline">n = 2</code>. For Banica's free orthogonal quantum groups this is coamenability, which holds exactly at <code class="language-math math-inline">n = 2</code> <span class="cite" data-keys="kyed2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kyed2008/">Kyed 2008</a>]</span> <span class="cite" data-keys="banicavergnioux2009">[<a href="../../../../../en/folio-assistant-core/bibliography/references/banicavergnioux2009/">Banica and Vergnioux 2009</a>]</span>.</p>
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
 
@@ -99,11 +98,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>conj:fibre-preserves-fpdim</dd>
 <dt>kind</dt><dd>conjecture</dd>
-<dt>title</dt><dd>The fibre functor preserves Frobenius–Perron dimension (Kesten form of N46)</dd>
+<dt>title</dt><dd>The fibre functor preserves Frobenius–Perron dimension</dd>
 <dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/conj-fibre-polynomial-growth</li><li>papers/meqou-foundations/blocks/prop-fibre-functors-from-forms</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kyed2008</li><li>references/banicavergnioux2009</li><li>references/egno2015</li></ul></dd>
-<dt>tags</dt><dd><ul><li>fibre-functor</li><li>growth</li><li>named-choice</li><li>conditional</li><li>coamenability</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.FibreCoamenability.rank_eq_two_of_FPdim</dd>
+<dt>tags</dt><dd><ul><li>fibre-functor</li><li>growth</li><li>conditional</li><li>coamenability</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_discharges_preserves_FPdim</dd>
 <dt>text</dt><dd>fibre-preserves-fpdim.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
