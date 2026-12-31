@@ -215,7 +215,18 @@ def main() -> int:
         engine="mpmath",
     )
     builder.add_data("lean_uniqueness_ref", lean_uniqueness_ref("neutron"))
-    out_path = _save_silent_witness(builder)
+    from qou_substrate.witness import _q0_value_for_anchor
+    out_path = _save_silent_witness(
+        builder,
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": _q0_value_for_anchor("proton"),
+            "q0AnchorReason": (
+                "derives Path-A neutron T1+T4 partial sum from proton-anchored "
+                "mass-formula-6term-mpfr-50dps.witness.json"
+            ),
+        },
+    )
     print(f"\n  Wrote {Path(out_path).name}")
     return 0
 
@@ -226,12 +237,14 @@ def m_n_hecke_path_a_at_q0() -> mp.mpf:
     return mp.mpf(derive_m_n_hecke()["m_n_hecke_T1_plus_T4"])
 
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

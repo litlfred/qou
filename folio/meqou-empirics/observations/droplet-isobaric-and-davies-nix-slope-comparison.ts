@@ -47,5 +47,15 @@ export default remark({
       date: "2026-12-09",
       body: "85-dps proton-pinned comparison-boundary evaluation (`0` fitted parameters, `0` `float64`, `0` model-mixing) backed by `computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json` and `QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean` (bean `qou-w5n1`).",
     },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-8 integration of PR #21972 (QOU.Nuclear.GiantMonopoleResonanceAndIncompressibilityBridge; " +
+        "witness giant-monopole-resonance-and-incompressibility.witness.json): softened RMF arms " +
+        "hitting RCNP K_tau = -550 +/- 100 MeV at -0.17 sigma (HLS) and +0.14 sigma (N44), 208Pb " +
+        "GMR 14.00 vs 13.96 MeV (+0.19 sigma), and 1.76-1.80% median across all 7 RCNP/TAMU " +
+        "landmarks (vs linear Walecka +75.7%).",
+    },
   ],
 });
