@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ulmer2011",
+  "type": "chapter",
+  "title": "Elliptic curves over function fields",
+  "author": [
+    {
+      "family": "Ulmer",
+      "given": "Douglas"
+    }
+  ],
+  "container-title": "Arithmetic of L-functions",
+  "collection-title": "IAS/Park City Mathematics Series",
+  "collection-number": 18,
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "page": "211-280",
+  "URL": "https://arxiv.org/abs/1101.1939",
+  "note": "arXiv:1101.1939 [math.NT]. Lecture notes in Arithmetic of L-functions, IAS/Park City Mathematics Series, Vol. 18, Amer. Math. Soc., 2011, pp. 211-280."
+}
