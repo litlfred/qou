@@ -669,7 +669,13 @@ def main() -> None:
             if args.dry_run:
                 print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
             else:
-                out_path = wb.save()
+                out_path = wb.save(
+                    {
+                        "q0Anchor": "proton",
+                        "q0Value": fmt_mp(q0_m),
+                        "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)",
+                    }
+                )
                 print(f"Wrote certified 85-dps witness: {out_path}")
     finally:
         flint.ctx.dps = prev_flint_dps

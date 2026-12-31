@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-24T17:49:56.787010+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:32:27.005830+00:00",
+  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "assertions": [
     {
       "name": "crystal_pole[T_2_1]_equals_published_alpha_shift",
@@ -219,8 +219,8 @@
   "durationMs": 5,
   "computation": "crystal-pole-order",
   "scriptFile": "crystal_pole_order.py",
-  "scriptHash": "36fc3f0af224",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "197b7e4f9b44",
+  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -228,14 +228,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -714,5 +715,7 @@
       "audit_doc": "docs/audits/2026-05-08-crystal-r-matrix-sublemma-2-1.md",
       "conditional_on": "conj:crystal-graph-realization"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "combinatorial SYT axial-distance pole-order enumeration for torus-knot braids; never reads q0"
 }

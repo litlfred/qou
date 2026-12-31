@@ -644,6 +644,21 @@
         "severity": "minor",
         "evidence": "Sustained abstract-noun-subject construction - six instances in four paragraphs, which is concentration rather than incident: 'The $\\mathcal{Q}_q$-value specifies the $q$-deformed transition energy derived from the categorical action difference at production vertices.' (three stacked of-phrases after the object), 'Categorical relations govern particle production.', 'This mechanism dictates composite hadron formation.', 'Crossing reversal of left and right trefoils encodes chirality.', 'Stable nuclei represent nuclear ground states at a Skein energy minimum.', 'The categorical trace ratio tracks the running of $\\alpha_{EM}$ across generations.' Every one has an abstract noun phrase as subject and a nominalised object, with no agent; read aloud the paragraph has no rhythm.",
         "notes": "Structural (a whole-block register pass, well beyond two sentences), not edited. Proposed fix: rewrite the worst sentence as 'The $\\mathcal{Q}_q$-value is the $q$-deformed transition energy: the difference in categorical action across a production vertex.' and give the remaining five an agent or a concrete subject (e.g. 'A proton needs three pair productions' already does this and reads correctly). Two of the six also carry the synonym-swap pattern the sweep left behind: 'Stable nuclei REPRESENT nuclear ground states' and 'The valley of stability APPEARS AS a Diophantine constraint', both standing in for 'is'."
+      },
+      {
+        "field_hash": {
+          "md": "b9df31350496",
+          "ts": "79eef181751e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): completely rewritten into clear three-paragraph section orientation prose; all six abstract-noun-subject sentences were eliminated."
       }
     ]
   }

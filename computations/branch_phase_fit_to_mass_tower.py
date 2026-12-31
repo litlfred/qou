@@ -149,13 +149,16 @@ def main() -> None:
                 source="approach_1_multi_brane (tr-m-plus-tower-and-log)",
             )
 
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": "compares pentagon branch-phase combinations against proton-anchored mass-tower ratios from tr-m-plus-tower-and-log",
+        })
         print(f"Witness: {out}")
         print(f"\nFits:")
         for atom, (target, best_name, best_pred, err_pct) in fits_mp.items():
-            print(f"  {atom:>4}: observed={float(target):.4f}  "
-                  f"pred={float(best_pred):.4f} ({best_name})  "
-                  f"err={float(err_pct):+.2f}%")
+            print(f"  {atom:>4}: observed={mp.nstr(target, 5)}  "
+                  f"pred={mp.nstr(best_pred, 5)} ({best_name})  "
+                  f"err={mp.nstr(err_pct, 4)}%")
 
 
 if __name__ == "__main__":

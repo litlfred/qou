@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-30T13:14:06.976901+00:00",
-  "commitSha": "a3eff7b9cac583fa0755de2bc32ff358276c3245",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:04:49.327595+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "assertions": [
     {
       "name": "walk_gram_multiplicativity_no_go_rate_exceeds_delta_f_at_q0",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 160,
+  "durationMs": 5,
   "computation": "alpha-em-qou-afb4-all-orders-operator-tail-probe",
   "scriptFile": "alpha_em_qou_afb4_all_orders_operator_tail_probe.py",
-  "scriptHash": "f23511bd90f5",
-  "scriptCommitSha": "a3eff7b9cac583fa0755de2bc32ff358276c3245",
+  "scriptHash": "aef86c01b470",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,
@@ -66,13 +66,15 @@
     "truncation_bound": "1e-52"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -211,5 +213,11 @@
         "exactFraction": "185661492294406574625/268435456"
       }
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873579",
+    "muon": "1.109978595642739046681795129380001752700065561029012"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins via q0_comparison"
 }
