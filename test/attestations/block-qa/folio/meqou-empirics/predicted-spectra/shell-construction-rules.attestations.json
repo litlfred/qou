@@ -649,6 +649,21 @@
         "severity": "minor",
         "evidence": "Opening \"No external nuclear physics data is used.\" and Coverage \"produces a definite answer for any $(Z,N)$ from $q$ alone\", against Step 0's magic-number table M = {0,2,8,20,28,50,82,126} -- which the block's own conjecture (C1) calls \"currently observed but not derived in closed form from $q$\" -- and Step 7's $\\mu_0 = m_e/(3E_\\times)$, which carries the CAL-1 electron mass.",
         "notes": "proposed: \"no nuclear binding or mass data is used; the inputs are $q$, the empirical magic numbers (C1), and the electron mass scale.\" Structural; not edited. Arithmetic of the worked 60Co example was recomputed and is internally exact (see anomaly 9 for the comparison-target mislabel)."
+      },
+      {
+        "field_hash": {
+          "md": "12f10363b64e",
+          "ts": "6e0b9b0c79f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): both 'No external nuclear physics data is used.' and 'from q alone' were repaired (2026-12-25) to state explicitly that the observed magic numbers of conjecture (C1) and the m_e/3 scale enter alongside q, and the -94% 60Co ground-state residual is reported directly."
       }
     ],
     "trap-nonspeakable": [
