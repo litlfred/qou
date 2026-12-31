@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T17:35:55Z",
- "generatedBy": "preview-index.yml run 53009366598",
+ "generatedAt": "2026-12-31T17:39:14Z",
+ "generatedBy": "preview-index.yml run 53009566894",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,52 @@
  },
  "prs": [
   {
+   "number": 22229,
+   "title": "feat(lean,vol1): close qou-z3k1 LevelSufficiency vacuity and prove Vol 1 exact algebraic conjectures",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6a99596bf8981e88089d2e9f80cb0a08cc11e5a2",
+   "branch": "antigravity/w12-rtxm-vacuity-and-vol1-conjectures",
+   "updatedAt": "2026-12-31T17:37:21Z",
+   "createdAt": "2026-12-31T16:04:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22246,
+   "title": "Lean: the three-strand braiding as module endomorphisms (gap 2 refactor, stage 1)",
+   "stage": "draft",
+   "labels": [],
+   "head": "584b7405cd8174f028559cf1dfc7334a9d5a96f7",
+   "branch": "claude/three-strand-braid-end",
+   "updatedAt": "2026-12-31T17:36:30Z",
+   "createdAt": "2026-12-31T17:36:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22241,
+   "title": "Habiro's theorem on Brunnian links, stage 0: verbatim statements, citation fix, staged plan (qou-q64u)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d02455fa9e275439ef0353384436eb4ab0e2c1f6",
+   "branch": "claude/habiro-clasper-stage0-literature-2026-12-31",
+   "updatedAt": "2026-12-31T17:36:27Z",
+   "createdAt": "2026-12-31T17:21:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
    "number": 22243,
    "title": "Audit gap 3: preregistered row-sum check of the q-Schulten-Gordon recursion (negative)",
    "stage": "merge",
@@ -170,35 +216,6 @@
    }
   },
   {
-   "number": 22241,
-   "title": "Habiro's theorem on Brunnian links, stage 0: verbatim statements, citation fix, staged plan (qou-q64u)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d02455fa9e275439ef0353384436eb4ab0e2c1f6",
-   "branch": "claude/habiro-clasper-stage0-literature-2026-12-31",
-   "updatedAt": "2026-12-31T17:21:46Z",
-   "createdAt": "2026-12-31T17:21:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22239,
-   "title": "Lean: a Hecke pair killing the q-antisymmetriser is a Temperley-Lieb pair",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "92c0dd7e786071bb09681c18a78d76ac608e86f9",
-   "branch": "claude/hecke-pair-tl-pair",
-   "updatedAt": "2026-12-31T17:20:37Z",
-   "createdAt": "2026-12-31T17:11:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
    "number": 22238,
    "title": "beans(qou-rtxm, qou-10v9): mark 11 verified-landed beans completed",
    "stage": "merge",
@@ -249,20 +266,6 @@
    "branch": "antigravity/w5-stab-9nf0-bf0z",
    "updatedAt": "2026-12-31T16:09:39Z",
    "createdAt": "2026-12-31T16:09:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22229,
-   "title": "feat(lean,vol1): close qou-z3k1 LevelSufficiency vacuity and prove Vol 1 exact algebraic conjectures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a1bfeb4383f0a7686f56b5d54b3ed3897d54407d",
-   "branch": "antigravity/w12-rtxm-vacuity-and-vol1-conjectures",
-   "updatedAt": "2026-12-31T16:04:24Z",
-   "createdAt": "2026-12-31T16:04:23Z",
    "author": "litlfred",
    "thread": {}
   },
