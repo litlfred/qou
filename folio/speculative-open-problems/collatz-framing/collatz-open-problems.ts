@@ -12,5 +12,5 @@ export default remark({
     "meqou-annexes:prop:balanced-holonomy-exclusion",
   ],
   tags: ["collatz", "open-problem", "mod-2-reduction", "lifting"],
-  cites: ["hicksmullenyucaszavislak2008", "lagarias2010"],
+  cites: ["hicksmullenyucaszavislak2008", "lagarias2010", "tao2022"],
 });
