@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:35:54Z",
- "generatedBy": "preview-index.yml run 52887193618",
+ "generatedAt": "2026-12-31T02:39:26Z",
+ "generatedBy": "preview-index.yml run 52887625545",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1370,90 +1370,6 @@
    "branch": "antigravity/w14i-uncounted-ntable-closure-2026-12-30",
    "updatedAt": "2026-12-30T23:02:54Z",
    "createdAt": "2026-12-30T23:02:53Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22062,
-   "title": "docs(folio): Wave-13 strictly disjoint Vol 1-4 integration (#22040, #22041, #22043, #22047, #22050-#22053)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f01df52864e13d381bd380709359d2d8d5996951",
-   "branch": "antigravity/w7-vol1234-wave13-d4-oklo-ghz-f3f10-2026-12-30",
-   "updatedAt": "2026-12-30T23:02:23Z",
-   "createdAt": "2026-12-30T23:02:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22059,
-   "title": "feat(standard_model): F29 7-Domain Discrete-to-Continuum Bridge Reduction & Remaining F-Table Sweep (F15, F20, F31, F32, F33, F35)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ab08f9ece2b12aae68b1eaef9ca25ef44d5b9404",
-   "branch": "antigravity/w4-m25-f29-ftable-sweep-2026-12-30",
-   "updatedAt": "2026-12-30T23:02:12Z",
-   "createdAt": "2026-12-30T23:02:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22058,
-   "title": "gravity: F26 Planck-clock dilation geometric census and G_N / alpha_s(M_Z) precision-amplification wall",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3623699477e3bbff362a9a82e1b9da8966b004e3",
-   "branch": "antigravity/w11-f26-lambda-clock-geometric-census-2026-12-30",
-   "updatedAt": "2026-12-30T23:00:49Z",
-   "createdAt": "2026-12-30T23:00:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22056,
-   "title": "feat(nuclear,lean,docs): Close open F-table nuclear seams F38 (even bond split), F24 (pure QOU outer-crust BPS & drip) & F25 (weak radiative/matrix audit)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3e71c5a90cb8fada9903681ceb5994fd495ba69d",
-   "branch": "antigravity/w9-f24-f25-f38-nuclear-closure-2026-12-30",
-   "updatedAt": "2026-12-30T22:57:06Z",
-   "createdAt": "2026-12-30T22:57:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22055,
-   "title": "F22 first-principles two-loop electroweak Delta r / M_W and F27 cosmological epoch-invariance closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fb4d8c0be3f8ce842e3a02643074fc9df3a47697",
-   "branch": "antigravity/w12-f22-f27-closure-2026-12-30",
-   "updatedAt": "2026-12-30T22:56:27Z",
-   "createdAt": "2026-12-30T22:56:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22054,
-   "title": "StandardModel: F9 Skew-Cayley CKM chart pullback & F23 non-perturbative QCD lattice audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c41b69f754132193b8956cdee384ce6c8a26f4b9",
-   "branch": "antigravity/w5-f9-f23-ckm-lattice-closure-2026-12-30",
-   "updatedAt": "2026-12-30T22:55:34Z",
-   "createdAt": "2026-12-30T22:55:33Z",
    "author": "litlfred",
    "thread": {}
   },
