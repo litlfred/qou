@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:15:35Z",
- "generatedBy": "preview-index.yml run 53053602317",
+ "generatedAt": "2026-12-31T23:19:41Z",
+ "generatedBy": "preview-index.yml run 53054346419",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,59 @@
  },
  "prs": [
   {
-   "number": 22302,
-   "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
+   "number": 22264,
+   "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
    "stage": "ready",
    "labels": [],
-   "head": "8750f6ac3428b2b0fd3801e30d1c4889f9c980f7",
-   "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:15:21Z",
-   "createdAt": "2026-12-31T23:15:20Z",
+   "head": "69144fba1ba8d47264297aadf9cec86120cf7705",
+   "branch": "claude/mass-identity-c-kz-loop-draft-2026-12-31",
+   "updatedAt": "2026-12-31T23:19:07Z",
+   "createdAt": "2026-12-31T22:17:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22305,
+   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
+   "stage": "draft",
+   "labels": [],
+   "head": "84129dd29e76d2b77abac0b89186df5012088d01",
+   "branch": "claude/confinement-drop-part2-2026-12-31",
+   "updatedAt": "2026-12-31T23:17:34Z",
+   "createdAt": "2026-12-31T23:17:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22304,
+   "title": "vol1(brings-surface): pull up 11 Annex C Bring, S\u2085, Witt-glue & Stokes theorems (qou-axp1 A3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "10f963b4d50656c3da0be6755720a8deb9095f6e",
+   "branch": "claude/axp1-tranche-a3-bring-s5-vol1-2026-12-31",
+   "updatedAt": "2026-12-31T23:16:23Z",
+   "createdAt": "2026-12-31T23:16:21Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22303,
+   "title": "N5: the logarithm of the Markov trace on the lepton ladder is not Koide for any q \u2265 1 (Lean, preregistered)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8575744f0ae3f52f3f3016bb7b13723424536aac",
+   "branch": "claude/n5-log-trace-rule-koide-obstruction-2026-12-31",
+   "updatedAt": "2026-12-31T23:16:00Z",
+   "createdAt": "2026-12-31T23:15:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
   },
   {
@@ -129,12 +170,29 @@
    "title": "Replace conj:topological-mass-dilogarithm by a cited Heisenberg simplex proposition (draft, owner reads first)",
    "stage": "draft",
    "labels": [],
-   "head": "4b0019aad3c1cea100cec430dd909601c0c7b43a",
+   "head": "7f6569b17eb465322c5aaf136907441df1700e70",
    "branch": "claude/dilogarithm-heisenberg-proposition-2026-12-31",
-   "updatedAt": "2026-12-31T23:14:49Z",
+   "updatedAt": "2026-12-31T23:15:48Z",
    "createdAt": "2026-12-31T23:14:49Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22302,
+   "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8750f6ac3428b2b0fd3801e30d1c4889f9c980f7",
+   "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:15:23Z",
+   "createdAt": "2026-12-31T23:15:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 22299,
@@ -197,23 +255,6 @@
    }
   },
   {
-   "number": 22285,
-   "title": "N5: no linear braid-trace readout of the lepton ladder is Koide for 1 \u2264 q \u2264 3 (Lean, preregistered)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2a27962222defc3f5b034e3dae6a2dfdade391ff",
-   "branch": "claude/n5-single-trace-rule-koide-obstruction-2026-12-31",
-   "updatedAt": "2026-12-31T23:12:01Z",
-   "createdAt": "2026-12-31T22:50:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
    "number": 22295,
    "title": "q-NS: one viscous term (definition \u03bd_q \u0394_q v; Archimedean stress form) \u2014 owner card 'A One term'",
    "stage": "draft",
@@ -222,18 +263,6 @@
    "branch": "claude/nu-q-viscous-terms-check-2026-12-31",
    "updatedAt": "2026-12-31T23:07:03Z",
    "createdAt": "2026-12-31T23:07:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22279,
-   "title": "Citations: nine Crossref-verified records replace raw or secondary citations (qou-au6c, qou-au7c, qou-au8c)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9df0ef6e30a55d77969f900110114f9f60deef94",
-   "branch": "claude/citation-hygiene-au6c-au7c-au8c-2026-12-31",
-   "updatedAt": "2026-12-31T23:03:28Z",
-   "createdAt": "2026-12-31T22:40:52Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -270,30 +299,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22276,
-   "title": "Card B: log-of-coloured-traces binding cost \u2014 Acz\u00e9l step (Lean), zeros, links, convergence",
-   "stage": "ready",
-   "labels": [],
-   "head": "0a583a6ecc32adad6b018095473be79e523d735b",
-   "branch": "claude/log-coloured-trace-binding-cost-2026-12-31",
-   "updatedAt": "2026-12-31T22:59:05Z",
-   "createdAt": "2026-12-31T22:35:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22259,
-   "title": "audit: test the dilogarithm clue (\u2212Li\u2082(\u2212z) as a KZ coefficient) against the closed trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "e7c0e25e9f356562876e188c4b4081e4df3c8c62",
-   "branch": "claude/dilogarithm-kz-coefficient-test-2026-12-31",
-   "updatedAt": "2026-12-31T22:58:56Z",
-   "createdAt": "2026-12-31T22:05:56Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22290,
@@ -371,18 +376,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22264,
-   "title": "Draft: def:mass-identity-C as the traced KZ loop integral; dilogarithm conjecture separated from the mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "67ba4f6d8673ab466a8e39bfa7d72dbc9d6a4300",
-   "branch": "claude/mass-identity-c-kz-loop-draft-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:56Z",
-   "createdAt": "2026-12-31T22:17:11Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22172,
