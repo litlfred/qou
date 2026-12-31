@@ -238,13 +238,15 @@ theorem nucHeckeTrace_borromeanV3 (q : Rˣ) :
   have hqi : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have h1 : chiNF (q : R) (borromeanV3 h).v = 1 := by
     rw [borromeanV3_coords]
-    simp only [chiNF, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    change (1 - h ^ 4) + (q : R) * ((-h ^ 5 - h ^ 3) + h ^ 3) +
+        (q : R) ^ 2 * (-h ^ 2 + (h ^ 4 + h ^ 2)) + (q : R) ^ 3 * 0 = 1
     dsimp only [h]
     linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 4 * hqi
   have h2 : chi21H3 h (borromeanV3 h) = 2 - 3 * h ^ 4 - h ^ 6 := by
     simp only [chi21H3]
     rw [borromeanV3_coords]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    change 2 * (1 - h ^ 4) + h * ((-h ^ 5 - h ^ 3) + h ^ 3) -
+        (-h ^ 2) - (h ^ 4 + h ^ 2) = 2 - 3 * h ^ 4 - h ^ 6
     ring
   have hval : nucHeckeTrace q (borromeanV3 h) = 3 - 3 * h ^ 4 - h ^ 6 := by
     unfold nucHeckeTrace
