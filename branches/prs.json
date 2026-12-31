@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T00:41:48Z",
- "generatedBy": "preview-index.yml run 52872300656",
+ "generatedAt": "2026-12-31T00:45:06Z",
+ "generatedBy": "preview-index.yml run 52872831992",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -2526,23 +2526,6 @@
    "createdAt": "2026-12-30T19:05:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21929,
-   "title": "bib(references): enrich 32 disjoint CSL-JSON records with Crossref DOIs and journal venues (Batch 12, qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b0e72c59e16281d8aa9bf589b2978b40b7e85e81",
-   "branch": "claude/bibliography-csl-hygiene-batch12-2026-12-30",
-   "updatedAt": "2026-12-30T19:03:30Z",
-   "createdAt": "2026-12-30T19:03:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21927,
