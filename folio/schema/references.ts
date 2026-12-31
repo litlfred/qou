@@ -5211,6 +5211,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-31: Douglas Ulmer function-field BSD and large-rank elliptic curve prior art.
   { id: "ulmer2002" },
   { id: "ulmer2011" },
+  // 2026-12-31: mass-tower sources intake (referenced entries under library/).
+  { id: "huynh-le2007" },
+  { id: "kim-kim-yoon2018" },
+  { id: "kim-kim-yoon2023" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
