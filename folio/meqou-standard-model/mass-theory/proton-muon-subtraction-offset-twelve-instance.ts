@@ -10,6 +10,7 @@ export default remark({
   interprets: "prop:proton-muon-stokes-ahat-and-factor-two",
   uses: [
     "prop:proton-muon-stokes-ahat-and-factor-two",
+    "thm:proton-twelve-koszul-augmentation-and-cusp-neutrality",
     "rem:calibration-inputs",
   ],
   tags: ["proton", "muon", "fitted-input", "selected", "cal-q"],

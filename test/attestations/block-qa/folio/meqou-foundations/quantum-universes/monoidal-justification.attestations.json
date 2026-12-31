@@ -469,6 +469,21 @@
         "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/monoidal-justification.md (5 lines, kind=remark, title=\"Rationale for monoidal categories\"). Block closed 'These two perspectives make the rigid monoidal framework a well-motivated foundation.' - a final sentence restating the opening promise ('Two lines of reasoning converge') after both lines had been given.",
         "notes": "FIX APPLIED: deleted the trailing paragraph 'These two perspectives make the rigid monoidal framework a well-motivated foundation.'; block now ends on 'Locality and covariance force the monoidal structure.'"
+      },
+      {
+        "field_hash": {
+          "md": "eeade026e88e",
+          "ts": "cf2de759b551"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of monoidal-justification.md: trailing restatement ('These two perspectives make the rigid monoidal framework a well-motivated foundation.') deleted.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -507,6 +522,22 @@
         "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/monoidal-justification.md (5 lines, kind=remark, title=\"Rationale for monoidal categories\"). Three unqualified force-claims in five lines: 'The tensor product $\\otimes$ joining them is the grammar of any physical system possessing inputs and outputs'; 'The category of superselection sectors is automatically rigid braided monoidal'; 'Locality and covariance force the monoidal structure.' The middle one is substantively over-stated: the DHR/Doplicher-Haag-Roberts result needs 4D Minkowski space, Haag duality and finite statistics, none of which the block states, and in low spacetime dimension the sector category is braided but not symmetric and rigidity requires the finite-statistics hypothesis.",
         "notes": "PROPOSED (not applied - adds a physics hypothesis, beyond a register fix): qualify to 'Under the DHR hypotheses (Haag duality, finite statistics, 4D Minkowski), the category of superselection sectors is rigid braided monoidal', and soften 'any physical system' to 'a theory of composable processes'."
+      },
+      {
+        "field_hash": {
+          "md": "eeade026e88e",
+          "ts": "cf2de759b551"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/monoidal-justification.md:3-5 still states 'is the grammar of any physical system possessing inputs and outputs' and 'The category of superselection sectors is automatically rigid braided monoidal' without stating the DHR hypotheses (4D Minkowski, Haag duality, finite statistics).",
+        "notes": "Cold re-review (qou-vstf Batch 11): unqualified universal/DHR force-claims remain in live .md."
       }
     ],
     "trap-nonspeakable": [

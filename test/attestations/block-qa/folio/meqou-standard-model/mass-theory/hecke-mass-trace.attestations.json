@@ -631,6 +631,21 @@
         "severity": "major",
         "evidence": "The block-final clause narrates the document's own bookkeeping instead of stating a fact: \"...the archimedean (R-valued) readouts of the generic Markov-trace mass data; **the $R\\to\\mathbb{R}$ realisation is acknowledged here**.\" \"Is acknowledged here\" announces that an acknowledgement is being made; the acknowledgement is the sentence itself.",
         "notes": "NOT fixed. The same sentence needs an author decision on a second defect (it names a \"categorical mass-squared\" that appears nowhere else in the block — the proposition is about the mass, not its square), so a punctuation-level trim would leave the block in a worse half-corrected state. Proposed fix: \"**Archimedean specialisation.** The categorical mass, the hyperbolic volume $\\mathrm{vol}$, $\\hbar$, and the descended trace are the archimedean ($\\mathbb{R}$-valued) readouts of the generic Markov-trace mass data.\" Also: the sibling prop:hecke-markov-transition ends with a near-identical \"Archimedean specialisation\" paragraph whose \"What follows...\" has no referent — the two read as sweep-inserted boilerplate and should be checked as a class."
+      },
+      {
+        "field_hash": {
+          "md": "43b92444677e",
+          "ts": "f62907f32ce8",
+          "lean": "7e8881d213d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated and proved directly in the ground ring R; the sweep-inserted 'the R -> \\mathbb{R} realisation is acknowledged here' meta-commentary was completely removed."
       }
     ],
     "trap-thesis-restatement": [
@@ -701,6 +716,21 @@
         "severity": "minor",
         "evidence": "\"The categorical mass-squared, the hyperbolic volume $\\mathrm{vol} : \\mathbb{R}$ and $\\hbar : \\mathbb{R}$, and the descended trace are the archimedean ($\\mathbb{R}$-valued) readouts of the generic Markov-trace mass data\" is a three-item subject list carrying Lean-style TYPE ASCRIPTIONS (\"vol : R\", \"hbar : R\") into narrative prose; it parses on the page and stalls aloud, and a reader cannot say \"vol colon R\" in running text.",
         "notes": "NOT fixed (bundled with the meta-commentary fix above). Proposed fix as given under trap-meta-commentary: drop the ascriptions and let the \"(R-valued)\" gloss carry the typing."
+      },
+      {
+        "field_hash": {
+          "md": "43b92444677e",
+          "ts": "f62907f32ce8",
+          "lean": "7e8881d213d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: Lean type-signature leaks ('vol : \\mathbb{R}', '\\hbar : \\mathbb{R}') were removed in the ground-ring restatement."
       }
     ]
   }

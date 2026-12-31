@@ -167,7 +167,10 @@ def main() -> int:
     wb.add_assertion("meridian_sign_immune_to_any_modulus", str(bool(r2)), "True")
     wb.add_assertion("longitude_margin_positive_at_omega", str(bool(r3)), "True")
     wb.add_assertion("tolerance_exceeds_plausible_drift", str(bool(r4)), "True")
-    wb.save()
+    wb.save({
+        "q0Anchor": "muon",
+        "q0AnchorReason": "evaluates figure-8 cusp-shape drift robustness at c = log(q_muon_at(50))",
+    })
     print("\nwitness → qbeta-cusp-shape-drift-robustness.witness.json")
     ok = all([r1, r2, r3, r4])
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

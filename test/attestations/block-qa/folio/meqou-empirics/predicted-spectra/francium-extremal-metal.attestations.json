@@ -788,6 +788,21 @@
         "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
         "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pre-existing, identical in kind to main's finding: 'The highest electropositive character', 'The strongest metallic bonding tendency', 'the most electronegative element', 'parametrises the entire metallic-nonmetallic spectrum'. The fix softened the ionization bullet to 'A low ionization energy ... though caesium is lower'.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "639c8dd7b1c6",
+          "ts": "08c99e9318c7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): while qsb4 (2026-12-23) softened the alkali ionisation/electropositivity bullets, folio/meqou-empirics/predicted-spectra/francium-extremal-metal.md:36,44 still asserts 'makes fluorine the most electronegative element' and 'The filling fraction |R| / 2n^2 of the outermost sub-Hopf link parametrises the entire metallic-nonmetallic spectrum.'"
       }
     ],
     "trap-nonspeakable": [
