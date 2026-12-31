@@ -1,0 +1,229 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T23:01:07.313184+00:00",
+  "commitSha": "df66db3de9d7ed8314d0aa33ebe22b359f7254ba",
+  "assertions": [
+    {
+      "name": "sympy_all_9_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "SymPy exact Z/Q(q) certification of all 9 N12/N26/N72/N74/N32/N37/N45 identities"
+    },
+    {
+      "name": "dual_engine_128_120_dps_agreement",
+      "computed": "2.2237148886e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "rel_err",
+      "source": "FLINT 128-dps arb vs mpmath 120-dps cross-engine agreement across all 26 quantities"
+    },
+    {
+      "name": "internal_algebraic_residuals",
+      "computed": "1.93629595742e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "unit": "abs_res",
+      "source": "FLINT + mpmath internal checks of N32 sl_2/3/5 shifts, N45 dictionary, N72 144/[2]_q, N74 Lorentz boost"
+    },
+    {
+      "name": "n72_shared_lid_ratio_exact_24",
+      "computed": "24.00000000000000000000000",
+      "expected": "24",
+      "passed": true,
+      "tolerance": "1e-20",
+      "unit": "faces",
+      "source": "Exact Bring {5,4} shared-lid ratio (144/[2]_q) / (6/[2]_q) = 24"
+    },
+    {
+      "name": "n45_markov_dictionary_ratio_unity",
+      "computed": "1.000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-20",
+      "unit": "ratio",
+      "source": "Exact N45 dictionary lock z_OJ / (t * z_N45) = 1 at proton-anchored q_0"
+    },
+    {
+      "name": "uncounted_ntable_total_exact_7",
+      "computed": "7",
+      "expected": "7",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "rows",
+      "source": "Exact intro-named-choices.md uncounted tally: 4 identifications + 3 conventions = 7"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 386,
+  "computation": "uncounted-ntable-identifications-and-conventions",
+  "scriptFile": "uncounted_ntable_identifications_and_conventions_probe.py",
+  "scriptHash": "9434a2d7317a",
+  "scriptCommitSha": "df66db3de9d7ed8314d0aa33ebe22b359f7254ba",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/uncounted_ntable_identifications_and_conventions_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/uncounted_ntable_identifications_and_conventions_probe.py"
+  },
+  "description": "Zero-fit 128/120/85-dps dual-engine (FLINT arb + mpmath + SymPy) formal closure and convention-invariance audit of all 7 uncounted N-table entries from intro-named-choices.md: the 4 identifications (N12, N26, N72, N74 [former F34]) and 3 conventions (N32, N37, N45), evaluated at proton-anchored q_0 with fake_retirements = 0.",
+  "auditOnly": "docs/audits/2026-12-30-uncounted-ntable-identifications-and-conventions-closure.md",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "flint_dps": 128,
+    "mpmath_dps": 120,
+    "output_dps": 85,
+    "numerical_quadrature_calls": 0,
+    "lean_module": "QOU.StandardModel.UncountedNTableIdentificationsAndConventionsBridge",
+    "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/UncountedNTableIdentificationsAndConventionsBridge.lean",
+    "dual_engine_quantity_count": 26,
+    "max_cross_engine_rel_err": "2.2237148886e-121",
+    "max_internal_residual": "1.93629595742e-121",
+    "sympy_stage_t2_polynomial_defects": {
+      "n12_unique_triplet_T24_T26_T28": 0,
+      "n12_quantum_integer_cleared_identities": 0,
+      "n26_color_singlet_commutator_trivial": 0,
+      "n72_bring_tessellation_and_144_over_q2": 0,
+      "n74_lorentz_boost_mass_shell": 0,
+      "n32_deck_bar_even_and_slN_markov_shift": 0,
+      "n37_exterior_16_16_and_charge_sign_lock": 0,
+      "n45_markov_dictionary_and_hecke_transfer": 0,
+      "uncounted_4_plus_3_eq_7": 0
+    },
+    "uncounted_ntable_inventory": {
+      "identifications_4": [
+        "N12",
+        "N26",
+        "N72",
+        "N74"
+      ],
+      "conventions_3": [
+        "N32",
+        "N37",
+        "N45"
+      ],
+      "total_uncounted": 7,
+      "active_counted_total": 12,
+      "note_n74": "Former F34 (inertial mass readout); sits outside N1-N73 and explicitly audited here.",
+      "fake_retirements": 0
+    },
+    "readable_summary": {
+      "N12_qdims_at_q0": "[4]=4.109682411 < [6]=6.388086592 < [8]=8.945689818 (unique 2-comp torus links 0 < g < 4, genus sum 1+2+3=6)",
+      "N26_color_singlet": "det(g1 g2 g1^-1 g2^-1) = 1 on Lambda^3 W; lepton rungs 0 < 1 < 2 < 3",
+      "N72_bring_24_lids": "a=1/[2]=0.4972905456, 6/[2]=2.983743274, 144/[2]=71.60983857 (V=30, E=60, F=24, chi=-6)",
+      "N74_inertial_mass": "E'^2 - p'^2 = E^2 - p^2 exact; ratios invariant under overall unit scale kappa",
+      "N32_deck_invariance": "Z[delta] invariant; sl_2/3/5 z_N(q)-h = z_N(q^-1); naive positron trap q_0^6=1.870198027 vs q_0^-6=0.5347027351",
+      "N37_sign_convention": "Lambda^even(5) = 16 = Lambda^odd(5); -6 Y_QL Q_e = 1 invariant under eps -> -eps",
+      "N45_markov_dictionary": "z_OJ=0.6126880371 = t*z_N45 (t=-1.367551837, z_N45=-0.4480181450); Hecke (T-Q)(T+1)=0 exact"
+    },
+    "internal_mathematical_residuals": {
+      "flint_n32_sl2_markov_shift": "0e-128",
+      "flint_n32_sl3_markov_shift": "0e-128",
+      "flint_n32_sl5_markov_shift": "0e-128",
+      "flint_n45_zOJ_eq_t_zN45": "0e-128",
+      "flint_n72_shared_144_axis_cut": "0e-126",
+      "flint_n74_cosh2_minus_sinh2_eq_1": "0e-127",
+      "mpmath_n32_sl5_markov_shift": "0.0",
+      "mpmath_n45_zOJ_eq_t_zN45": "0.0",
+      "mpmath_n74_cosh2_minus_sinh2_eq_1": "1.93629595742e-121"
+    },
+    "certified_values_85dps": {
+      "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "n32_delta_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "n32_Qabs_q0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "n32_h_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "n32_h_sq_q0": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "n12_qdim_4_T24_W": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+      "n12_qdim_6_T26_Z": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043486",
+      "n12_qdim_8_T28_H": "8.945689817864391069818646559840249950035658998054519425669732732218641456581729724346",
+      "n12_ratio_q6_over_q4": "1.554399088054551019332676890925346631493968775294983101709051491939605949454046309346",
+      "n12_ratio_q8_over_q6": "1.400370782202867968966248780326740672109553664269501418753497555302848317339288933153",
+      "n72_axis_cut_inv_q2": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+      "n72_single_face_6_over_q2": "2.983743273629493335975035389989217791089144381971083858091165330465646891738172599734",
+      "n72_shared_24_faces_144_over_q2": "71.60983856710784006340084935974122698613946516730601259418796793117552540171614239361",
+      "n74_boost_cosh_1": "1.543080634815243778477905620757061682601529112365863704737402214710769063049223698964",
+      "n74_boost_sinh_1": "1.175201193643801456882381850595600815155717981334095870229565413013307567304323895607",
+      "n32_markov_z2_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "n32_markov_z3_q0": "0.4493048090902078605551512016090076241425559445697097361933075398257417268385533498336",
+      "n32_markov_z5_q0": "0.3227496504710157908592393825370361185967441957823804415735887766891375501623017976285",
+      "n32_c10_q3_sq_q0": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "n32_naive_mirror_positron_ratio_q0_pow6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+      "n32_naive_mirror_positron_ratio_q0_pow_neg6": "0.5347027350564906937416534930004478809004267522326424373486834565917502932025436216867",
+      "n45_Q_q0_sq": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+      "n45_t_neg_q0_cube": "-1.367551836951385187966724029909361000711097520772767876605907474103829544207030845487",
+      "n45_z_OJ_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "n45_z_N45_q0": "-0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543707"
+    },
+    "cross_engine_rel_errors": {
+      "q0_proton_anchor": "0.0",
+      "q0_inv": "9.68147978712e-122",
+      "n32_delta_q0": "1.92580334624e-121",
+      "n32_Qabs_q0": "2.2237148886e-121",
+      "n32_h_q0": "9.68147978712e-122",
+      "n32_h_sq_q0": "3.63055492017e-122",
+      "n12_qdim_4_T24_W": "0.0",
+      "n12_qdim_6_T26_Z": "0.0",
+      "n12_qdim_8_T28_H": "0.0",
+      "n12_ratio_q6_over_q4": "0.0",
+      "n12_ratio_q8_over_q6": "0.0",
+      "n72_axis_cut_inv_q2": "4.84073989356e-122",
+      "n72_single_face_6_over_q2": "0.0",
+      "n72_shared_24_faces_144_over_q2": "1.73052954391e-121",
+      "n74_boost_cosh_1": "0.0",
+      "n74_boost_sinh_1": "0.0",
+      "n32_markov_z2_q0": "0.0",
+      "n32_markov_z3_q0": "4.84073989356e-122",
+      "n32_markov_z5_q0": "4.84073989356e-122",
+      "n32_c10_q3_sq_q0": "0.0",
+      "n32_naive_mirror_positron_ratio_q0_pow6": "2.07068548863e-121",
+      "n32_naive_mirror_positron_ratio_q0_pow_neg6": "1.93629595742e-121",
+      "n45_Q_q0_sq": "0.0",
+      "n45_t_neg_q0_cube": "1.41588487186e-121",
+      "n45_z_OJ_q0": "0.0",
+      "n45_z_N45_q0": "0.0"
+    },
+    "comparison_boundary_experimental": {
+      "pdg2024_n12_ew_boson_ordering_GeV": {
+        "citation": "PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001, 2024)",
+        "m_W": "80.3692",
+        "m_Z": "91.1880",
+        "m_H": "125.20"
+      },
+      "pdg2024_n26_lepton_ordering_MeV": {
+        "m_e": "0.51099895000",
+        "m_mu": "105.6583755",
+        "m_tau": "1776.93"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates N12 quantum dimensions [4]_q<[6]_q<[8]_q, N72 Bring lid weights 6/[2]_q and 144/[2]_q, N32 sl_N Markov shifts & q_0^6 trap, and N45 dictionary z_OJ = t * z_N45 at proton-anchored q_0.",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "fake_retirements": 0,
+  "leanModule": "QOU.StandardModel.UncountedNTableIdentificationsAndConventionsBridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
