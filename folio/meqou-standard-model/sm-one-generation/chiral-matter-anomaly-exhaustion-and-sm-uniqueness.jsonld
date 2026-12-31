@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+  "kind": "theorem",
+  "title": "Generic-$r_V$ chiral matter anomaly exhaustion, sterile right-handed neutrino neutrality, unique $\\mathrm{U}(1)_{(B-L)_{r_V}}$, 4D selection, and three-generation bounds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-chiral-matter-anomaly-exhaustion-and-sm-uniqueness"
+  ],
+  "cites": [
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990",
+    "references/witten1982",
+    "references/bring1786"
+  ],
+  "tags": [
+    "anomaly-exhaustion",
+    "hypercharge",
+    "b-minus-l",
+    "witten-anomaly",
+    "three-generations"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ChiralMatterAnomalyExhaustion.chiral_matter_anomaly_exhaustion_package",
+  "text": "chiral-matter-anomaly-exhaustion-and-sm-uniqueness.md",
+  "leanSource": "chiral-matter-anomaly-exhaustion-and-sm-uniqueness.lean",
+  "provenance": "authored"
+}

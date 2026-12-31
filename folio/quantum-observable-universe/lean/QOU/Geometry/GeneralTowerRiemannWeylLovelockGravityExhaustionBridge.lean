@@ -375,6 +375,65 @@ theorem general_tower_riemann_weyl_lovelock_capstone
     by unfold nGrav; decide,
     by unfold nLovelockExtra; decide⟩
 
+/-- **Bundled Monograph Package (General-Tower Riemann–Weyl–Ricci & Lovelock Exhaustion):**
+Single Stage-`T2` (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and `ℕ`) theorem
+packaging every algebraic and combinatorial law of this module:
+1. Cleared polynomial Riemann = Ricci + Weyl identity, Weyl factorization, `D = 2`
+   Einstein-trace vanishing, `D = 3` Weyl vanishing, and strict Einstein-trace
+   invertibility for every `D > 2` with `R_scal ≠ 0`;
+2. Exact `ℕ` cleared equations and additive partition `nRiem D = nRic D + nWeyl D` (`D ≥ 3`);
+3. Exact Weyl-to-transverse-traceless-helicity lock (`d ≥ 2`);
+4. Exact Weyl and transverse-traceless-helicity propagation thresholds (`d ≥ 3`);
+5. Exact Lovelock second-order partition, zero-extra threshold (`d ≤ 3`), and topological
+   Gauss–Bonnet lock (`2 * 2 = 4`);
+6. Crown-jewel global `∀ d ≥ 1` Lovelock–Weyl uniqueness selecting `d = 3` (`D = 4`);
+7. Complete `d = 1..9` (`D = 2..10`) component and Lovelock census plus `D = 4` values. -/
+theorem general_tower_riemann_weyl_lovelock_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (D_ring R_scal : R) (hD_gt : (2 : R) < D_ring) (hR_ne : R_scal ≠ 0)
+    (D_nat d : ℕ) (hD_nat : 3 ≤ D_nat) (hd : 1 ≤ d) :
+    (riemClearedPoly D_ring = ricClearedPoly D_ring + weylClearedPoly D_ring
+      ∧ weylClearedPoly D_ring = (D_ring + 1) * (D_ring + 2) * (D_ring * (D_ring - 3))
+      ∧ einsteinTraceCleared (2 : R) R_scal = 0
+      ∧ weylClearedPoly (3 : R) = 0
+      ∧ einsteinTraceCleared D_ring R_scal ≠ 0)
+    ∧ (12 * nRiem D_nat = D_nat * D_nat * (D_nat * D_nat - 1)
+      ∧ 2 * nRic D_nat = D_nat * (D_nat + 1)
+      ∧ 12 * nWeyl D_nat = D_nat * (D_nat + 1) * (D_nat + 2) * (D_nat - 3)
+      ∧ nRiem D_nat = nRic D_nat + nWeyl D_nat)
+    ∧ (2 ≤ d → 6 * nWeyl (d + 1) = (d + 2) * (d + 3) * nGrav d)
+    ∧ ((0 < nWeyl (d + 1) ↔ 3 ≤ d) ∧ (0 < nGrav d ↔ 3 ≤ d))
+    ∧ ((2 ≤ d → nLovelockDyn (d + 1) = 1 + nLovelockExtra (d + 1))
+      ∧ (nLovelockExtra (d + 1) = 0 ↔ d ≤ 3)
+      ∧ (2 * 2 = 4))
+    ∧ (((0 < nWeyl (d + 1) ∧ nLovelockExtra (d + 1) = 0) ↔ d = 3)
+      ∧ ((0 < nGrav d ∧ nLovelockExtra (d + 1) = 0) ↔ d = 3))
+    ∧ ((nRiem 2 = 1 ∧ nRiem 3 = 6 ∧ nRiem 4 = 20 ∧ nRiem 5 = 50 ∧ nRiem 6 = 105
+        ∧ nRiem 7 = 196 ∧ nRiem 8 = 336 ∧ nRiem 9 = 540 ∧ nRiem 10 = 825)
+      ∧ (nWeyl 3 = 0 ∧ nWeyl 4 = 10 ∧ nWeyl 5 = 35 ∧ nWeyl 6 = 84
+        ∧ nWeyl 7 = 168 ∧ nWeyl 8 = 300 ∧ nWeyl 9 = 495 ∧ nWeyl 10 = 770)
+      ∧ (nGrav 1 = 0 ∧ nGrav 2 = 0 ∧ nGrav 3 = 2 ∧ nGrav 4 = 5 ∧ nGrav 5 = 9
+        ∧ nGrav 6 = 14 ∧ nGrav 7 = 20 ∧ nGrav 8 = 27 ∧ nGrav 9 = 35)
+      ∧ (nLovelockExtra 2 = 0 ∧ nLovelockExtra 3 = 0 ∧ nLovelockExtra 4 = 0
+        ∧ nLovelockExtra 5 = 1 ∧ nLovelockExtra 6 = 1 ∧ nLovelockExtra 7 = 2
+        ∧ nLovelockExtra 8 = 2 ∧ nLovelockExtra 9 = 3 ∧ nLovelockExtra 10 = 3)
+      ∧ nRic 4 = 10) := by
+  refine ⟨⟨riemann_eq_ricci_plus_weyl_cleared D_ring,
+      weyl_graviton_cleared_factorization D_ring,
+      einstein_trace_vanishes_at_D2 R_scal,
+      weyl_poly_vanishes_at_D3,
+      einstein_trace_nonzero_for_D_gt_two D_ring R_scal hD_gt hR_ne⟩,
+    exact_riemann_ricci_weyl_partition_nat D_nat hD_nat,
+    fun hd2 => exact_weyl_graviton_relation_nat d hd2,
+    weyl_and_graviton_propagation_threshold d hd,
+    lovelock_partition_and_zero_extra_threshold d hd,
+    lovelock_weyl_global_d3_uniqueness d hd,
+    ⟨tower_d1_to_d9_curvature_and_lovelock_census.1,
+      tower_d1_to_d9_curvature_and_lovelock_census.2.1,
+      tower_d1_to_d9_curvature_and_lovelock_census.2.2.1,
+      tower_d1_to_d9_curvature_and_lovelock_census.2.2.2,
+      by unfold nRic; decide⟩⟩
+
 end Tier2ContinuumQuarantineAndCapstone
 
 end QOU.Geometry.GeneralTowerRiemannWeylLovelock

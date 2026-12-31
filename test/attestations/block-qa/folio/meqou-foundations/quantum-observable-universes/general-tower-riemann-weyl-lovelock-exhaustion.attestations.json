@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/general-tower-riemann-weyl-lovelock-exhaustion",
+    "path": "folio/meqou-foundations/quantum-observable-universes/general-tower-riemann-weyl-lovelock-exhaustion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fae6e35152e2",
+          "ts": "9a80b4318ab6",
+          "lean": "d7fa4d35fa60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k15-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "268d88872f56b2f6ff0b30cd236428aa532f0768",
+        "evidence": "Cold line-by-line review against QOU.Geometry.GeneralTowerRiemannWeylLovelock.general_tower_riemann_weyl_lovelock_package: all hypotheses ([CommRing R] [LinearOrder R] [IsStrictOrderedRing R], 2 < D_ring, R_scal != 0, 3 <= D_nat, 1 <= d), cleared ring polynomials (P_Riem, P_Ric, P_Weyl, T_E), natural component and Lovelock counts with explicit truncated subtraction (a - b)_+ = max(a - b, 0) matching Lean Nat monus, and all 7 theorem conclusions (cleared Riemann=Ricci+Weyl algebra & trace invertibility, exact divisibilities & additive split for D_nat >= 3, Weyl-to-helicity proportionality for d >= 2, propagation thresholds d >= 3, Lovelock split & zero-extra threshold d <= 3 with 2*2=4, global Lovelock-Weyl uniqueness d=3, and complete D=2..10 census plus N_Ric(4)=10) match verbatim with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

@@ -546,6 +546,119 @@ theorem chiral_matter_anomaly_exhaustion_capstone
     (four_d_hypercharge_power_sum_identities r_V).2.2,
     (ggH_enhancement_values (R := R)).2.1⟩
 
+/-- **Bundled Monograph Package (Generic-`r_V` Chiral Matter Anomaly Exhaustion & SM Uniqueness):**
+Single Stage-`T2` (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and `ℕ`/`ℤ`) theorem
+packaging every algebraic exhaustion law of this module:
+1. `SU(r_V)^3` cancellation, universal 5-field `U(1)_Y^3` factorization, and complete
+   three-branch 5-field chiral anomaly exhaustion iff for any `r_V > 0`;
+2. Cleared generic-`r_V` electric-charge quantization, odd-rank `r_V = 2 k + 1` color-singlet
+   baryon `+1`/`0` charge quantization, concrete `r_V = 3, 5, 7` cubic factorizations, and
+   Witten `SU(2)_L` doublet parity `Even (r_nat + 1) ↔ Odd r_nat`;
+3. Universal 6-field (`+ ν^c`) cubic factorization and Dirac Yukawa sterile-neutrino
+   neutrality `y_ν = 0`;
+4. Unique Higgs-neutral flavor-universal `U(1)_{(B-L)_{r_V}}` extension cancelling all six
+   pure and mixed (`Y^2 X`, `Y X^2`) anomalies AND necessity of `ν^c` in the 5-field theory;
+5. 4D pure-hypercharge anomaly selection (`C_1 = 0`, `C_3 = 0`, `C_5 = 20 r_V^3 (r_V - 1)(r_V + 1) > 0`
+   for `r_V > 1`);
+6. Sequential heavy-quark gluon-fusion enhancement (`1, 9, 25` and `≥ 9` for `k ≥ 1`);
+7. Bring genus-4 Euler-characteristic 3-generation budget (`2*4 - 2 = 6 = 1 + 2 + 3 < 10`);
+8. Constructive `ℤ` non-vacuity certification at `r_V = 3, 5, 7`. -/
+theorem chiral_matter_anomaly_exhaustion_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (r_V y_Q y_u y_d y_L y_e y_ν k_gen : R)
+    (hr_gt1 : (1 : R) < r_V) (hk_ge1 : (1 : R) ≤ k_gen) (r_nat : ℕ) :
+    ((suRvCubicAnomaly : R) = 0
+      ∧ u1CubicAnomaly5 r_V y_Q y_u (-2 * y_Q - y_u) (-r_V * y_Q) (2 * r_V * y_Q)
+          = -(6 : R) * r_V * y_Q * (y_u + (r_V + 1) * y_Q) * (y_u - (r_V - 1) * y_Q)
+      ∧ ((suRvSqU1Anomaly y_Q y_u y_d = 0
+          ∧ su2SqU1Anomaly r_V y_Q y_L = 0
+          ∧ gravSqU1Anomaly5 r_V y_Q y_u y_d y_L y_e = 0
+          ∧ u1CubicAnomaly5 r_V y_Q y_u y_d y_L y_e = 0)
+        ↔ ((y_Q = 0 ∧ y_L = 0 ∧ y_e = 0 ∧ y_d = -y_u)
+          ∨ (y_u = -(r_V + 1) * y_Q ∧ y_d = (r_V - 1) * y_Q
+              ∧ y_L = -r_V * y_Q ∧ y_e = 2 * r_V * y_Q)
+          ∨ (y_u = (r_V - 1) * y_Q ∧ y_d = -(r_V + 1) * y_Q
+              ∧ y_L = -r_V * y_Q ∧ y_e = 2 * r_V * y_Q))))
+    ∧ ((2 * r_V * y_Q = 1 → y_u = -(r_V + 1) * y_Q → y_d = (r_V - 1) * y_Q
+          → y_L = -r_V * y_Q → y_e = 2 * r_V * y_Q →
+          2 * r_V * (-y_u) = r_V + 1 ∧ 2 * r_V * (-y_d) = -(r_V - 1)
+            ∧ 2 * r_V * ((-y_u) - (-y_d)) = 2 * r_V ∧ 2 * y_L = -1 ∧ y_e = 1)
+      ∧ (∀ k : R, 2 * (2 * k + 1) * y_Q = 1 → y_u = -((2 * k + 1) + 1) * y_Q
+          → y_d = ((2 * k + 1) - 1) * y_Q →
+          2 * (2 * k + 1) * ((k + 1) * (-y_u) + k * (-y_d)) = 2 * (2 * k + 1)
+            ∧ 2 * (2 * k + 1) * (k * (-y_u) + (k + 1) * (-y_d)) = 0)
+      ∧ (u1CubicAnomaly5 (3 : R) y_Q y_u (-2 * y_Q - y_u) (-3 * y_Q) (6 * y_Q)
+            = -(18 : R) * y_Q * (y_u + 4 * y_Q) * (y_u - 2 * y_Q)
+          ∧ u1CubicAnomaly5 (5 : R) y_Q y_u (-2 * y_Q - y_u) (-5 * y_Q) (10 * y_Q)
+            = -(30 : R) * y_Q * (y_u + 6 * y_Q) * (y_u - 4 * y_Q)
+          ∧ u1CubicAnomaly5 (7 : R) y_Q y_u (-2 * y_Q - y_u) (-7 * y_Q) (14 * y_Q)
+            = -(42 : R) * y_Q * (y_u + 8 * y_Q) * (y_u - 6 * y_Q))
+      ∧ (Even (r_nat + 1) ↔ Odd r_nat))
+    ∧ (u1CubicAnomaly6 r_V y_Q y_u (-2 * y_Q - y_u) (-r_V * y_Q) (2 * r_V * y_Q - y_ν) y_ν
+          = -(6 : R) * r_V * y_Q * (y_u + (1 - r_V) * y_Q + y_ν)
+              * (y_u + (1 + r_V) * y_Q - y_ν)
+      ∧ (∀ y_H : R, su2SqU1Anomaly r_V y_Q y_L = 0 → y_H = r_V * y_Q
+          → y_L + y_H + y_ν = 0 → y_ν = 0))
+    ∧ ((∀ x_Q x_u x_d x_L x_e x_ν : R,
+          x_u = -x_Q → x_d = -x_Q → x_e = -x_L → x_ν = -x_L
+          → su2SqU1Anomaly r_V x_Q x_L = 0 →
+          (x_L = -r_V * x_Q ∧ x_e = r_V * x_Q ∧ x_ν = r_V * x_Q)
+            ∧ suRvSqU1Anomaly x_Q x_u x_d = 0
+            ∧ gravSqU1Anomaly6 r_V x_Q x_u x_d x_L x_e x_ν = 0
+            ∧ u1CubicAnomaly6 r_V x_Q x_u x_d x_L x_e x_ν = 0
+            ∧ mixedY2XAnomaly6 r_V y_Q (-(r_V + 1) * y_Q) ((r_V - 1) * y_Q)
+                (-r_V * y_Q) (2 * r_V * y_Q) 0 x_Q x_u x_d x_L x_e x_ν = 0
+            ∧ mixedYX2Anomaly6 r_V y_Q (-(r_V + 1) * y_Q) ((r_V - 1) * y_Q)
+                (-r_V * y_Q) (2 * r_V * y_Q) 0 x_Q x_u x_d x_L x_e x_ν = 0)
+      ∧ (∀ x_Q x_u x_d x_L x_e : R,
+          x_u = -x_Q → x_d = -x_Q → x_e = -x_L
+          → su2SqU1Anomaly r_V x_Q x_L = 0
+          → gravSqU1Anomaly5 r_V x_Q x_u x_d x_L x_e = 0 → x_Q = 0))
+    ∧ (chiralHyperchargePowerSum r_V 1 = 0
+      ∧ chiralHyperchargePowerSum r_V 3 = 0
+      ∧ chiralHyperchargePowerSum r_V 5 = 20 * r_V ^ 3 * (r_V - 1) * (r_V + 1)
+      ∧ (0 : R) < chiralHyperchargePowerSum r_V 5)
+    ∧ (ggHHeavyQuarkEnhancement (0 : R) = 1
+      ∧ ggHHeavyQuarkEnhancement (1 : R) = 9
+      ∧ ggHHeavyQuarkEnhancement (2 : R) = 25
+      ∧ (9 : R) ≤ ggHHeavyQuarkEnhancement k_gen)
+    ∧ (2 * (4 : ℕ) - 2 = 6 ∧ 1 + 2 + 3 = 6 ∧ 1 + 2 + 3 + 4 = 10 ∧ (6 : ℕ) < 10)
+    ∧ ((u1CubicAnomaly5 (3 : ℤ) 1 (-4) 2 (-3) 6 = 0
+        ∧ chiralHyperchargePowerSum (3 : ℤ) 5 = 4320)
+      ∧ (u1CubicAnomaly5 (5 : ℤ) 1 (-6) 4 (-5) 10 = 0
+        ∧ chiralHyperchargePowerSum (5 : ℤ) 5 = 60000)
+      ∧ (u1CubicAnomaly5 (7 : ℤ) 1 (-8) 6 (-7) 14 = 0
+        ∧ chiralHyperchargePowerSum (7 : ℤ) 5 = 329280)) := by
+  have hr_pos : (0 : R) < r_V := by linarith
+  refine ⟨⟨suRv_cubic_anomaly_vanishes,
+      u1_cubic_exact_factorization_generic_rV r_V y_Q y_u,
+      five_field_chiral_anomaly_exhaustion_generic_rV r_V y_Q y_u y_d y_L y_e hr_pos⟩,
+    ⟨fun h_norm h_u h_d h_L h_e =>
+        cleared_electric_charge_quantization_generic_rV r_V y_Q y_u y_d y_L y_e
+          h_norm h_u h_d h_L h_e,
+      fun k h_norm h_u h_d => color_singlet_baryon_charges_odd_rV k y_Q y_u y_d h_norm h_u h_d,
+      sm_rV3_and_bsm_rV5_rV7_specializations y_Q y_u,
+      witten_su2_doublet_parity_iff_odd_rV r_nat⟩,
+    ⟨six_field_u1_cubic_factorization_generic_rV r_V y_Q y_u y_ν,
+      fun y_H h_weak h_H h_yuk =>
+        six_field_sterile_neutrino_neutrality_generic_rV r_V y_Q y_L y_H y_ν h_weak h_H h_yuk⟩,
+    ⟨fun x_Q x_u x_d x_L x_e x_ν h_xu h_xd h_xe h_xν h_weakX =>
+        u1_b_minus_l_uniqueness_and_full_anomaly_cancellation_generic_rV
+          r_V y_Q x_Q x_u x_d x_L x_e x_ν h_xu h_xd h_xe h_xν h_weakX,
+      fun x_Q x_u x_d x_L x_e h_xu h_xd h_xe h_weakX h_gravX5 =>
+        u1_b_minus_l_requires_right_handed_neutrino_generic_rV
+          r_V x_Q x_u x_d x_L x_e hr_pos h_xu h_xd h_xe h_weakX h_gravX5⟩,
+    ⟨(four_d_hypercharge_power_sum_identities r_V).1,
+      (four_d_hypercharge_power_sum_identities r_V).2.1,
+      (four_d_hypercharge_power_sum_identities r_V).2.2,
+      six_d_hypercharge_anomaly_strictly_positive r_V hr_gt1⟩,
+    ⟨(ggH_enhancement_values (R := R)).1,
+      (ggH_enhancement_values (R := R)).2.1,
+      (ggH_enhancement_values (R := R)).2.2,
+      ggH_enhancement_at_least_nine k_gen hk_ge1⟩,
+    bring_genus_four_three_generation_budget,
+    constructive_nonvacuity_rV3_rV5_rV7⟩
+
 end Tier2EmpiricalQuarantineAndNonVacuity
 
 end QOU.StandardModel.ChiralMatterAnomalyExhaustion
