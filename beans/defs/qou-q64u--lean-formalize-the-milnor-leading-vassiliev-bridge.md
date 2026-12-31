@@ -9,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-31T17:22:17Z
+updated_at: 2026-12-31T17:49:56Z
 parent: b9cj
 ---
 
@@ -92,3 +92,9 @@ S0 is blocked on access to the papers. Meanwhile S1 (definitions) can start, sin
 
 ## 2026-12-31 S0 up: draft PR #22241 (session_01EucfRq5DQ2E9WYR3PV4nNj)
 Papers obtained through export.arxiv.org (arxiv.org itself is not an allowed host; *.arxiv.org is) and read. Branch claude/habiro-clasper-stage0-literature-2026-12-31, head d02455fa9e275439ef0353384436eb4ab0e2c1f6: docs/audits/2026-12-31-habiro-clasper-plan.md (verbatim statements, model, stages) and a docstring-only citation fix in MilnorVassilievBridge.lean. Corrections to the plan note above: in Habiro (math/0510460) the results are Theorems 2 and 3; "Theorems 1.1, 1.2" is the numbering of Habiro–Meilhan (math/0510534), whose 1.1 restates them and whose 1.2 is the quadratic form (for links in S^3). The class field muBar_realized (separation by exactly ±1) is not a statement of either paper: owner question if the class is to change. S0 is no longer blocked. Next: S1 definitions.
+
+## 2026-12-31 S0 merged; S1 (group level) up as draft PR #22249 (session_01EucfRq5DQ2E9WYR3PV4nNj)
+- S0: PR #22241 merged 2026-12-31 (audit docs/audits/2026-12-31-habiro-clasper-plan.md, citation fix).
+- S1a: branch claude/habiro-clasper-stage1-commutator-trees-2026-12-31, head 93c0ee397169cb403e9461ef8209fdd604e56303. QOU/BraidsAndKnots/Clasper/CommutatorTree.lean (Mathlib only, sorry-free on v4.35): CTree, eval, ckSubgroup, CkRel (equivalence, monotone, congruence), three subgroups lemma with a normal target, lcs_commutator_le ([Γ_i, Γ_j] ≤ Γ_{i+j+1}), ckSubgroup_le_lcs. Lean-only. Gates running.
+- Still to do in S1: closed-braid level (CkEquiv on ClosedBraidEquiv classes, IsBrunnian, Milnor invariant) — blocked for lean-direct by the missing v4.35 qou olean cache (qou-cr35); and the paper intake into library/ (document-intake skill; PDFs are copyrighted arXiv preprints, so manifest and fair-use excerpts only).
+- Next provable step that needs no cache: the converse Γ_{k-1} ≤ ckSubgroup g k when g generates G, then S3 (C_k-equivalent ⇒ equal on invariants of degree < k) at the group-ring level.
