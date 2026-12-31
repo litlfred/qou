@@ -3088,6 +3088,7 @@ import QOU.BraidsAndKnots.HeckeFourStrandBrunnian
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
+import QOU.BraidsAndKnots.HeckeSecondOrderThreeStrands
 import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
 import QOU.BraidsAndKnots.HeckeTraceBrunnianMarkov
 import QOU.BraidsAndKnots.HeckeTraceCommutator
