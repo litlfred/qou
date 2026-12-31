@@ -104,6 +104,20 @@
         "severity": "major",
         "evidence": "Section-closing bolded line borrowed from a military idiom: '**This heuristic does not survive contact with the actual Phi_q.**' Rhetorical rather than informative \u2014 it does not say what the sweep found or why.",
         "notes": "FIXED: '**This heuristic does not survive contact with the actual $\\Phi_q$.**' -> '**The exhaustive sweep below refutes this heuristic.**' The block's own closing section ('Scalability') is by contrast a model of scope discipline and was left untouched."
+      },
+      {
+        "field_hash": {
+          "md": "ac8dc973a405",
+          "ts": "5f6b31ca403f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: '**This heuristic does not survive contact with the actual Phi_q.**' was removed and replaced by a direct statement of the exhaustive 210-interleaving test and why adjacent-strand commutativity collapses the heuristic."
       }
     ],
     "trap-meta-commentary": [

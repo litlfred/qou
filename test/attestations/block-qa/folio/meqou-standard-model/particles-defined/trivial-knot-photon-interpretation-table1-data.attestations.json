@@ -96,6 +96,20 @@
         "severity": "major",
         "evidence": "Row (1)'s interpretation cell read 'Two bare photon cores pass through each other. Light through light.' The second sentence is a four-word aphoristic fragment adding nothing to the first - a quotable line placed for effect in the table's opening row.",
         "notes": "fix applied: 'Two bare photon cores pass through each other. Light through light.' -> 'Two bare photon cores pass through each other.'"
+      },
+      {
+        "field_hash": {
+          "md": "49572de62621",
+          "ts": "37ca17e04f69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the four-word aphoristic fragment 'Light through light.' was removed from row (1) (.md:3)."
       }
     ],
     "trap-meta-commentary": [

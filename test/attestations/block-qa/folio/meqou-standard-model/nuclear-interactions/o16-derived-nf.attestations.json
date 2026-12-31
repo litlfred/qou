@@ -442,6 +442,21 @@
         "severity": "major",
         "evidence": "'## Expected operator sequence -- By the three-regime theory, the 15 inter-nucleon operators follow the predicted pattern.'",
         "notes": "A section heading followed by a sentence that names no pattern, states no sequence, and only asserts that a prediction is met. Either the sequence was removed or the section was never written. PROPOSED: give the 15-operator sequence, or delete the section."
+      },
+      {
+        "field_hash": {
+          "md": "c8fd0705e6fd",
+          "ts": "cc25172c4b72"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: o16-derived-nf.md:12-14 ('**Expected operator sequence**') still asserts 'By the three-regime theory, the 15 inter-nucleon operators follow the predicted pattern.' without stating the 15-operator sequence."
       }
     ],
     "trap-performed-warmth": [
@@ -480,6 +495,21 @@
         "severity": "minor",
         "evidence": "'yield the **closed** $1s^2 2s^2 2p^4$ electron configuration'; 'At $A = 16$, the unreduced braid word contains $\\sim 10^{10}$ terms ... reduces this to $\\leq 128$ normal-form terms within $\\leq 480$ Hecke steps'; 'the doubly-magic nucleus attains $|\\mathrm{def}| = 0$, indicating **complete stability**'.",
         "notes": "THREE unearned claims. (1) $1s^2 2s^2 2p^4$ is an OPEN shell -- 2p holds six electrons and oxygen has four; the electron count 8 is right but 'closed' is false (oxygen is not a noble gas, and the block's own subsidiary conjecture in rem:periodic-table-demand lists the noble gases as Z = 2, 10, 18, 36, 54, 86). (2) The '~10^10 terms' contradicts the chapter's own bound: rem:nuclear-reduction-algorithm gives O(2^{Z*N}), which at Z=N=8 is 2^64 = 1.8x10^19, nine orders of magnitude larger; and '<= 480 Hecke steps' contradicts that block's O(A^3) = 4096. (3) 'complete stability' at |def| = 0 is contradicted by rem:periodic-table-demand, which reports the only doubly-magic case actually computed, He-4, at |dem| = 0.098 and says explicitly that its stability 'arises from action minimization, not demand closure'. Also NOTATION DRIFT: this block writes |def| while its sibling table and rem:periodic-table-demand write |dem| for what appears to be the same quantity -- and ex:li6-derived-nf uses BOTH within one block."
+      },
+      {
+        "field_hash": {
+          "md": "c8fd0705e6fd",
+          "ts": "cc25172c4b72"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: o16-derived-nf.md:10,18,22 still calls oxygen's open 2p^4 shell 'the closed 1s^2 2s^2 2p^4 electron configuration', quotes '~10^{10} terms' for A = 16, and claims '|dem| = 0, indicating complete stability' (contradicted by rem:periodic-table-demand on ^4He)."
       }
     ],
     "trap-nonspeakable": [
