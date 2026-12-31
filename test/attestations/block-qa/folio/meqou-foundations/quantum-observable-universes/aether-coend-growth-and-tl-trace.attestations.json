@@ -135,6 +135,22 @@
         },
         "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
         "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the name of axiom N0 in a pointer changed (continuum instead of Noetherian). The equivalence with polynomial growth is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "50c15720fdec",
+          "ts": "029823d14c19",
+          "lean": "4f9f56219caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:01:00.000Z",
+        "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
       }
     ]
   }

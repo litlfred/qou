@@ -32,7 +32,7 @@ $$
   \bigl|\{9\}\bigr| \;=\; 1.
 $$
 
-Reading $\{3, 5, 7\}$ as the three fermion generations rests on the odd-winding ladder :refterm[N39]{#meqou-foundations:named-choice-n39}, which is retired; the lepton ladder in use is the even ladder :refterm[N5]{#meqou-foundations:named-choice-n5}.
+Reading $\{3, 5, 7\}$ as the three fermion generations rests on the odd-winding ladder :refterm[N39]{#meqou-annexes:named-choice-n39}, which is retired; the lepton ladder in use is the even ladder :refterm[N5]{#meqou-foundations:named-choice-n5}.
 
 4. *Seifert satellite Alexander factorisation and Hecke continuant specialization.* The alternating two-strand Alexander polynomial $\widetilde{\Delta}_{T(2, n)}(X) := \sum_{k=0}^{n-1}(-1)^k X^k \in R[X]$ satisfies $(X + 1)\,\widetilde{\Delta}_{T(2, 2g+1)}(X) = X^{2g+1} + 1$ and evaluates at $X = -q^2$ to the Hecke continuant $\widetilde{\Delta}_{T(2, n)}(-q^2) = \sum_{k=0}^{n-1} q^{2k} = [n]_{q^2}$. At $n = 9$, $\widetilde{\Delta}_{T(2, 9)}(X)$ splits over $R[X]$ into the trefoil factor times its $X \mapsto X^3$ satellite companion \cite{seifert1950},
 
