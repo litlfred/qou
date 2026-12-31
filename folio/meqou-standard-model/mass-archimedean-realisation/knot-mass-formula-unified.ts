@@ -20,8 +20,9 @@ export default conjecture({
     "thm:frobenius-codim-universal",
     "conj:knot-factor-frobenius-pairing",
     "def:atomic-mass-gb-nf",
+    "meqou-geometry-and-mass:prop:braid-trace-never-zero",
   ],
-  cites: ["kassel1995"],
+  cites: ["kassel1995", "codata2022"],
   tags: [
     "mass",
     "knot",

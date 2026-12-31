@@ -1,0 +1,9 @@
+word b, A = 3, m <= 60; rows use n <= 60
+box 2x2: none up to D = 12
+box 3x2: none up to D = 10
+box 2x3: none up to D = 10
+box 4x2: none up to D = 9
+box 3x3: none up to D = 9
+box 2x4: none up to D = 9
+box 4x3: none up to D = 7
+box 4x4: none up to D = 7

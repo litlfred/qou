@@ -1,4 +1,4 @@
-*The categorical mass of the vortex $\varrho$ is exactly:*
+*The categorical mass of the vortex $\varrho$ is:*
 
 $$
   \boxed{
@@ -19,3 +19,5 @@ $$
 The descended piece evaluates the basic topological trace. The :refterm[brane]{#meqou-annexes:brane} tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the :refterm[aether]{#meqou-annexes:aether}'s universal algebra representation overhead.
 
 The terms $-\mathrm{Li}_2^q(-|\hat V_i|)$ contain an absolute value, so they are archimedean. The tower is [not invariant under conjugation or the Markov moves](#ident:mass-endomorphism-tower).
+
+**Comparison with measurement.** For the proton the formula falls far short of the measured mass. Evaluated on the full-channel volumes, its three terms give $\mathfrak{m}(\varrho_{\mathfrak{p}})/m_e \approx 4.64$, against $m_{\mathfrak{p}}/m_e \approx 1836.15$ \cite{codata2022}: too small by a factor of about $396$. The mass used in the paper is the closed braid trace, with no geometric factor ([the braid trace is never zero](#meqou-geometry-and-mass:prop:braid-trace-never-zero)); the formula above is a separate conjecture and is not that mass.

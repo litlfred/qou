@@ -74,15 +74,15 @@ Here, $M_i$ provides the per-generator $2 \times 2$ standard-representation tran
 
 See [Table 1](#tbl:rho-k-graded-expansion-table1-data).
 
-Both pair extensions degrade accuracy under the simple $\alpha z^2$ log-formula, even with the correct Wedderburn coupling. The gap lies in the functional form: $T_3$ in the six-term theorem requires $-z^2 \sum \mathrm{Li}_2^q(-|V_i V_j|)$, not $\alpha z^2 \sum \ln |V_i V_j|$. The single-generator Kashaev-limit derivation that yields $\alpha \sum \ln|V_i|$ (matching $T_2$) requires a parallel derivation for the pair piece to produce the correct functional form and prefactor. This remains open work.
+Both pair extensions degrade accuracy under the simple $\alpha z^2$ log-formula, even with the correct Wedderburn coupling. The gap lies in the functional form: $T_3$ in the conjectured unified mass formula requires $-z^2 \sum \mathrm{Li}_2^q(-|V_i V_j|)$, not $\alpha z^2 \sum \ln |V_i V_j|$. The single-generator Kashaev-limit derivation that yields $\alpha \sum \ln|V_i|$ (matching $T_2$) requires a parallel derivation for the pair piece to produce the correct functional form and prefactor. This remains open work.
 
-**Identification with the six-term theorem**
+**Identification with the unified mass formula**
 
-Each piece of the graded expansion corresponds to a term in the Kashaev limit of the [unified knot mass formula](#conj:knot-mass-formula-unified) (six-term theorem):
+Each piece of the graded expansion corresponds to a term in the Kashaev limit of the [unified knot mass formula](#conj:knot-mass-formula-unified), a conjecture:
 
 See [Table 2](#tbl:rho-k-graded-expansion-table2-data).
 
-The graded $\rho_K$ expansion supplies the Kashaev specialisation of the six-term theorem expressed at the GB-NF level. The constituent-mass piece is explicitly factored out via the Markov-multiplicativity rewriting.
+The graded $\rho_K$ expansion supplies the Kashaev specialisation of the conjectured unified mass formula expressed at the GB-NF level. The constituent-mass piece is explicitly factored out via the Markov-multiplicativity rewriting.
 
 **References**
 
