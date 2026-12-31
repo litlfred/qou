@@ -39,6 +39,22 @@
         "reviewed_at": "2026-12-31T12:01:00.000Z",
         "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
         "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "344e78217756",
+          "ts": "aee74d652b48",
+          "lean": "2811d642fb15"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-phase2-vol012-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:22:00.000Z",
+        "reviewed_tree": "f6bac69c97a1e35f44e7e7caec1e22b3aa262c65",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired N-table reference cleanup: Replaced retired N34 anchor reference with 'axiom S0 ([the Standard Model](#def:standard-model))'; mathematical statement, .ts, and .lean are unchanged from origin/main."
       }
     ]
   }

@@ -2,7 +2,7 @@ This work tests whether elementary particles, gauge forces, masses, and nuclei c
 
 **Volume 0 — Foundations.**
 
-- **Spin-$1/2$, charge, and discrete Maxwell (proved modulo finiteness axiom).** Requiring a braided monoidal category's vacuum ideal to stabilize finitely ([quantum observable universe](#def:quantum-observable-universe); :refterm[finiteness axiom]{#meqou-annexes:named-choice-n46}) forces a rank-$2$ fibre ([rank two](#prop:transcription-fibre-rank-two)). This generator yields spin-$1/2$, $\mathrm{SU}_q(2)$, integer charge from braid writhe (net signed crossing count), Kirchhoff's laws, and discrete Maxwell equations.
+- **Spin-$1/2$, charge, and discrete Maxwell (proved modulo finiteness axiom).** Requiring a braided monoidal category's vacuum ideal to stabilize finitely ([quantum observable universe](#def:quantum-observable-universe), axiom N0) forces a rank-$2$ fibre ([rank two](#prop:transcription-fibre-rank-two)). This generator yields spin-$1/2$, $\mathrm{SU}_q(2)$, integer charge from braid writhe (net signed crossing count), Kirchhoff's laws, and discrete Maxwell equations.
 
 - **Braid algebra and network calculus (proved).** Braid words in the Iwahori–:refterm[Hecke algebra]{#meqou-annexes:hecke-algebra} $H_n(q)$ replace continuum path integrals, paired with the [Markov trace](#thm:jones-markov-trace) and exact Kron-reduction network calculus over any commutative ring.
 
