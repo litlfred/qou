@@ -112,6 +112,8 @@ export default chapter({
         "hadron-unique-proof",
         "localized-hadron",
         "hadron-fibre-embedding",
+        "su3-goldstone-cloud-and-unit-tetrahedron-weight",
+        "su3-goldstone-cloud-and-unit-tetrahedron-weight-proof",
       ],
     }),
 

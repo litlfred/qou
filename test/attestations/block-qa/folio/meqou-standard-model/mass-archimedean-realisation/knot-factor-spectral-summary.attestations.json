@@ -671,6 +671,22 @@
         "severity": "minor",
         "evidence": "'It is bounded by Wedderburn completeness without truncation.' does not parse aloud: a sum is FINITE by completeness, not 'bounded ... without truncation', and the noun-chain hides the agent. Reads as substitution damage over an original of the form 'the sum is finite by Wedderburn completeness, so no truncation is needed'.",
         "notes": "proposed: 'It is bounded by Wedderburn completeness without truncation.' -> 'The sum is finite by Wedderburn completeness, so no truncation is required.' Left unfixed because it asserts a mathematical property (finiteness vs boundedness) whose intended reading I cannot settle from this block alone."
+      },
+      {
+        "field_hash": {
+          "md": "98f885838369",
+          "ts": "4b6706aa2eec"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-factor-spectral-summary.md:12 still closes 'It is bounded by Wedderburn completeness without truncation.'",
+        "notes": "Cold re-review (qou-vstf Batch 14): garbled 'bounded by Wedderburn completeness without truncation' sentence remains in live .md."
       }
     ]
   }

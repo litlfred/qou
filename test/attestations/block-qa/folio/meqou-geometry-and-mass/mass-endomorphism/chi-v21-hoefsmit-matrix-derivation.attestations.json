@@ -655,6 +655,23 @@
         "severity": "minor",
         "evidence": "'The proof is the only remaining sorry here — discharged by the substantive sympy verification': 'substantive' is intensifier residue and 'discharged' overclaims (a sympy check does not discharge a Lean sorry; sorry-free != derived family). Header contradiction: '## Not yet formalised' followed by 'Now formalised explicitly'.",
         "notes": "proposed: 'the proof remains `sorry`; a sympy verification is recorded in per-wedderburn-block-ck.witness.json' and reconcile the two headers ('statement formalised; proof not yet'). Also fixed mechanically: unclosed ```lean fence closed after the code block (trailing prose was rendering as code)."
+      },
+      {
+        "field_hash": {
+          "md": "7ec874ebdbda",
+          "ts": "07ab47c817f6",
+          "lean": "a0775bb96219",
+          "lean_statement": "4d2df7287b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of chi-v21-hoefsmit-matrix-derivation.md: contradicted scaffolding prose ('discharged by the substantive sympy verification') relocated to authorNotes; live .md states the formally proved matrix-product trace identity soberly.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-nonspeakable": [
