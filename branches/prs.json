@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T02:14:37Z",
- "generatedBy": "preview-index.yml run 52884535224",
+ "generatedAt": "2026-12-31T02:17:38Z",
+ "generatedBy": "preview-index.yml run 52884908054",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1627,62 +1627,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
    }
-  },
-  {
-   "number": 22026,
-   "title": "Black-hole superradiance Regge plane (Cygnus X-1, M33 X-7, GRS 1915+105, GW150914, Sgr A*, M87*) and axion-free Strong-CP falsification audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eaa9774573e819b539afeb38ffcb375091a84998",
-   "branch": "antigravity/w12-bh-superradiance-regge-axion-free-2026-12-30",
-   "updatedAt": "2026-12-30T20:18:48Z",
-   "createdAt": "2026-12-30T20:18:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22025,
-   "title": "docs(folio): Wave-11 strictly disjoint Vol 1/2/3/4 integration (#22007-#22011 + cross-volume syntheses)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b5da5fe607cdb01cc4cfc57c81bb8c0edb09c7b2",
-   "branch": "antigravity/w7-vol14-wave11-bell-espresso-redshift-schmidt-planck-2026-12-30",
-   "updatedAt": "2026-12-30T20:16:57Z",
-   "createdAt": "2026-12-30T20:16:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22024,
-   "title": "gravity: Strong Equivalence Principle (LLR Nordtvedt), Mercury/J_2 separation, and secular Gdot/G",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "80df0501757a45f6b597f27aeb6d88c15f2bb132",
-   "branch": "antigravity/w11-sep-nordtvedt-gdot-mercury-2026-12-30",
-   "updatedAt": "2026-12-30T20:16:06Z",
-   "createdAt": "2026-12-30T20:16:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22023,
-   "title": "StandardModel: Neutral charm mixing (exact GIM), direct charm CP violation (\u0394A_CP), & unitarity-triangle angle \u03b3 closure",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c4b2b1dcbd43c3d3bf9e7b5d905d46df36db2375",
-   "branch": "antigravity/w5-charm-mixing-directcp-gamma-2026-12-30",
-   "updatedAt": "2026-12-30T20:15:36Z",
-   "createdAt": "2026-12-30T20:15:35Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21811,
