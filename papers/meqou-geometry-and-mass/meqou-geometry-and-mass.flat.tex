@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/67b645ffd9b595401cc5a2b2a2bfd8bbd27bf47a}{\texttt{67b645ffd}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/24145c25bda16b7d41d2cc6aa6f7e27e9a059a50}{\texttt{24145c25b}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/67b645ffd9b595401cc5a2b2a2bfd8bbd27bf47a}{\texttt{67b645ffd}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/24145c25bda16b7d41d2cc6aa6f7e27e9a059a50}{\texttt{24145c25b}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4474,6 +4474,8 @@ Abstracting the number $-6$ gives the Descartes condition, so that later results
 The Descartes theorem closes the main argument: the base curve is forced to be Bring's, while terminality of the Bring QOU is conditional. The remaining sections apply the icosahedral symmetry and prove that a colour-weighted crossing collapses to one scalar weight, followed by exercises and three sets of notes.
 
 \textbf{Unified Koszul–Hecke reading.} From the foundational monic Gröbner–Shirshov and Anick–Koszul spine, Bring's curve $B =\allowbreak{} \{e_1 =\allowbreak{} e_2 =\allowbreak{} e_3 =\allowbreak{} 0\} \subset \mathbb{P}^4$ on $N = 5$ strands is the unique minimal-positive-genus complete intersection where the two homological regimes meet: over any commutative ring, $(1 -\allowbreak{} t)^3 (1 +\allowbreak{} 2t +\allowbreak{} 2t^2 +\allowbreak{} t^3) =\allowbreak{} (1 -\allowbreak{} t)(1 -\allowbreak{} t^2)(1 -\allowbreak{} t^3)$, so its Hilbert–Poincaré series factors identically as $H_{\mathrm{Bring}}(t) =\allowbreak{} H_{H_3}(t)/(1 -\allowbreak{} t)^2$, pairing the cubic-braid three-strand Hecke Poincaré polynomial in the numerator with the quadratic two-letter chiral Koszul Euler factor in the denominator ($h^0(\mathcal{O}_B(k)) = 6k - 3$ for $k \ge 2$). Its closed-form cubic local chart over $\mathbb{Q}(t, \sqrt{-2})$ and one-dimensional chart Jacobian $J_V = \sqrt{(1 - q^{-1})/\ln q}$ then feed directly into the rank-one-to-rank-three $(V \to W)$ sector chart transition used in Volume II.
+
+\textbf{Conceptual $15$-orbit Clifford proof and obstruction ledger.} Across the $S_5$-symmetric four-dimensional lattice $A_4^*$ dual to Bring's icosahedral configuration, the exact $16$-dimensional cleared Clifford algebra $\mathrm{Cl}(W_4, 4G)$ over any commutative ring replaces the $12{,}560$-walk length $L \le 7$ enumeration by a conceptual $15$-orbit $S_5 \times \mathbb{Z}_2 \times C_L$ positivity proof whose trace dominates the first sign flip at length $L = 8$ ($+75/256$) by $57.5\times$, anchoring the ring-level transfer identities and explicit algebraic obstructions across the open structural ledger.
 
 \phantomsection\label{sec:physical-regimes-preamble}
 The unit-circle bundle $S^1 \hookrightarrow M \to \Sigma_4$ over \refterm{meqou-foundations:brings-surface}{Bring's surface} interpolates between three physical regimes as the \refterm{meqou-foundations:aether-parameter}{aether deformation parameter} $q$ varies: the unitary circle $\vert q\vert  = 1$, the primordial vortex limit, and the real hyperbolic regime $q > 1$ in which non-commutativity induces geometric drag along the Reeb fibres.
@@ -8809,6 +8811,8 @@ The Hecke reading follows by multiplying $\sigma_i^2 = h\sigma_i + 1$ by $\sigma
 
 \phantomsection\label{prose:outro-brings-surface}
 This completes Step 3's geometric arena: Bring's genus-four surface $\Sigma_4$ ($\chi = -6$, $b_1 = 8$, $\mathrm{Area} = 12\pi$, $\mathrm{Aut}(\Sigma_4) \cong S_5$), its three colour tubes and elliptic fibration, its tetraplectic homology and Seiberg–Witten differentials, and the genus-four saturation of two-strand torus knots.
+
+On the associated four-dimensional $A_4^*$ root-wall lattice of Bring's surface, exact decimation analysis separates one-dimensional wall-normal flow from four-dimensional bulk renormalization: along any wall normal, Chebyshev decimation closes exactly at every step $n$ into a renormalization-group semigroup, and across every $A_4^*$ root wall $e_p - e_q$ exactly $2$ of $5$ nearest-neighbour pairs cross the wall (reducing the transverse layer Laplacian identically to twice the one-dimensional step). In full four dimensions, by contrast, two-step $A_4^*$ walks populate distinct second-shell multiplicities whose exact non-closure obstructs finite-step self-similar decimation without coarse-grained higher-shell couplings.
 
 With both the Iwahori–Hecke algebra $H_n(q)$ (\emph{Braids and Knots}) and the surface $\Sigma_4$ in place, Volume II reads the braid configurations on $\Sigma_4$ physically: its particle definitions are in Particles and the confinement chapter, and the chapter on flavour structure classifies these configurations and derives the octonionic colour stabilizer $G_2 \supset \mathrm{SU}(3)_{\mathrm{c}}$.
 
@@ -17540,6 +17544,8 @@ The earlier chapters of Volume I build the vacuum, its braids and its models. Th
 Pressure comes first because the rest of the mechanics rests on it: the \hyperref[def:quantum-pressure]{quantum pressure} and its \hyperref[prop:discrete-quantum-pressure]{discrete form} supply the pressure term of the \hyperref[def:q-navier-stokes]{$q$-Navier--Stokes system}, which together with the $q$-Laplacian gives the aether a dissipative flow whose vortices are braids. Asking whether that flow stays regular as $q \to 1$ leads to the Navier--Stokes obstruction, an Euler class on the spectral surface. Its proved results are the \hyperref[thm:ns-singularity-descartes]{Kummer levels of the Descartes universe} and an \hyperref[prop:reeb-beltrami-regular-flow]{explicit regular flow}; global regularity of the $q$-deformed system is \hyperref[conj:q-ns-wellposedness]{conjectural}. The Reeb flow that drives the fluid also counts time: its \hyperref[prop:reeb-operations-per-planck]{circuit step count} is the Planck time and its coefficient in the Dirac operator is \hyperref[prop:reeb-coefficient-is-hbar-q]{$\hbar_q$}, which yields a light cone and an information bandwidth. The quantum temperature is the same $\hbar_q$, so heat, entropy and the $q$-heat kernel rest on the clock. Counting operations per tick raises the question of what the aether computes, answered by cited universality results and the \hyperref[def:one-dim-qou-channel]{one-dimensional channel}. The classical limit records what survives $q \to 1$ and what, under the conjectural \hyperref[conj:wigner-axiom]{Wigner–Euler conjecture}, obstructs it. Gravity and horizons close the chapter by combining the speed of light, $\hbar_q$ and the operational entropy into a \hyperref[def:gravitational-constant]{gravitational constant}. Volume II reads these results for particles and matter, and Volume III compares them with measurement.
 
 \textbf{Algebraic and lattice spine.} Underlying this medium are two complementary monic Gröbner–Shirshov regimes over an arbitrary commutative ring: quadratic braided coordinate algebras whose Anick resolution collapses to the Koszul complex with $q$-invariant Euler polynomials $(1 - t)^r$, and cubic-braid Hecke algebras where off-diagonal Anick chains activate while the cubic braid relation rigidly locks the mixed-sector overlap angle to $\cos^2\theta = 1/[2]_q^2$. On the lattice side, the loop-Koszul super-product reproduces the Jacobi triple product, while on the four-dimensional root lattice $A_4^*$ the unique positive Voronoi combination $3 S_1(A_4^*) + S_2(A_4^*)$ cancels the fourth-rank anisotropy defect identically with exact sound speed $c_s^2 = 1/6$, supplying the isotropic discrete kinetic stencil used in the fluid chapter that follows.
+
+\textbf{Counted structural-obstruction closure.} Completing the twelve counted algebraic and lattice obstructions in the ring-level spine establishes one-dimensional wall-normal decimation alongside four-dimensional $A_4^*$ decimation non-closure and unimodular Reeb weighting, exact vacuum-normalized slot cocycle defects, quartic stability dichotomy with scale freedom, global Barlow centrosymmetry forcing face-centred cubic stacking over hexagonal close packing (with exactly $2^N - 2$ non-centrosymmetric stackings at length $N$), and a constructive continuous free-parameter obstruction.
 
 \phantomsection\label{prose:aether-pressure-intro}
 This section uses \emph{Quantum Networks and Entanglement}.

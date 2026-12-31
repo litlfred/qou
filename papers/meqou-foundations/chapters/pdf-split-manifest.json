@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 649,
+  "total_pages": 650,
   "outputs": [
     {
       "slug": "introduction",
@@ -34,7 +34,7 @@
       "title": "Dynamics of the Vacuum",
       "pages": [
         179,
-        219
+        220
       ],
       "path": "dynamics-of-the-vacuum.pdf"
     },
@@ -42,8 +42,8 @@
       "slug": "quantum-observable-universes",
       "title": "Quantum Observable Universes",
       "pages": [
-        220,
-        424
+        221,
+        425
       ],
       "path": "quantum-observable-universes.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "models-of-qous",
       "title": "Models of QOUs",
       "pages": [
-        425,
-        437
+        426,
+        438
       ],
       "path": "models-of-qous.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "lifting-and-descent",
       "title": "Lifting and Descent",
       "pages": [
-        438,
-        506
+        439,
+        507
       ],
       "path": "lifting-and-descent.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "braids-and-knots",
       "title": "Braids and Knots",
       "pages": [
-        507,
-        607
+        508,
+        608
       ],
       "path": "braids-and-knots.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "quantum-networks-and-entanglement",
       "title": "Quantum Networks and Entanglement",
       "pages": [
-        608,
-        632
+        609,
+        633
       ],
       "path": "quantum-networks-and-entanglement.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        633,
-        649
+        634,
+        650
       ],
       "path": "glossary.pdf"
     },
