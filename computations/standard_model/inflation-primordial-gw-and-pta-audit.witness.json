@@ -1,0 +1,319 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:23:56.167369+00:00",
+  "commitSha": "5fe59caef269443e9f7a62b47acbef4ce304026e",
+  "assertions": [
+    {
+      "name": "all_sympy_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 8 algebraic identity families in InflationPrimordialGWAndPTABridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_112",
+      "computed": "6.30679254704e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-112",
+      "source": "Cross-engine agreement between 128-dps python-flint arb and 120-dps mpmath across all certified quantities"
+    },
+    {
+      "name": "flint_arb_relative_ball_radius_below_1e_minus_115",
+      "computed": "3.55153279361e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "Rigorous interval enclosure radius in 128-dps python-flint arb"
+    },
+    {
+      "name": "starobinsky_higgs_N_independent_r_eq_3_one_minus_ns_sq_below_1e_minus_120",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "InflationPrimordialGWAndPTABridge.starobinsky_higgs_attractor_N_independent_r_tilt_lock"
+    },
+    {
+      "name": "starobinsky_r_bracketed_between_litebird_cmbs4_and_bk18_for_N_50_55_60",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "InflationPrimordialGWAndPTABridge.bk18_survival_and_litebird_cmbs4_falsifiability"
+    },
+    {
+      "name": "all_4_rge_arms_21830_strictly_sandwiched_Lambda_inst_lt_H_inf_lt_M_GUT",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "InflationPrimordialGWAndPTABridge.inflationary_hubble_tensor_sandwich (#21830 Lambda_inst < H_inf < #21778 M_GUT)"
+    },
+    {
+      "name": "nanograv_fiducial_omega_gw_and_supercooled_su7_dark_in_pta_nHz_band",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "InflationPrimordialGWAndPTABridge.pta_omega_gw_strain_monotonicity_and_quadrupling & fopt_peak_frequency_temperature_scaling"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 273,
+  "computation": "inflation-primordial-gw-and-pta-audit",
+  "scriptFile": "inflation_primordial_gw_and_pta_probe.py",
+  "scriptHash": "8fb9afdb5ff7",
+  "scriptCommitSha": "5fe59caef269443e9f7a62b47acbef4ce304026e",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/inflation_primordial_gw_and_pta_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/inflation_primordial_gw_and_pta_probe.py"
+  },
+  "description": "Zero-fit dual 128-dps python-flint + 120-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.InflationPrimordialGWAndPTABridge: (1) single-field slow-roll consistency r = -8 n_t and N-independent Starobinsky/Higgs attractor r = 3(1-n_s)^2 at N = 50, 55, 60 vs Planck 2018 / BK18 / LiteBIRD / CMB-S4; (2) exact Lyth bound and trans-Planckian excursion threshold; (3) inflationary Hubble scale H_inf ~ 1.4-1.7e13 GeV sandwiched between #21830 Higgs instability scale Lambda_inst (10^10.55-10^10.80 GeV, flagging 2.35-2.68 decade minimal-coupling tension) and #21778 M_GUT (8.25e15 GeV); and (4) NANOGrav 15-yr / EPTA stochastic GW spectral dictionary gamma + n_T = 5, SMBHB gamma = 13/3, and #21810 SU(7)_dark / QCD first-order phase-transition peak-frequency audit (selected = 'none', fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 120,
+    "flint_arb_precision_dps": 128,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.InflationPrimordialGWAndPTABridge",
+    "sympy_stage_t2_certification": {
+      "defects": {
+        "thm1_single_field_consistency_and_tilt": 0,
+        "thm2_starobinsky_higgs_N_independent_lock": 0,
+        "thm3_curvature_stabilization_sign_identity": 0,
+        "thm4_6_lyth_and_hubble_tensor_identities": 0,
+        "thm7_pta_spectral_dictionary_and_smbhb_13_over_3": 0,
+        "thm8_pta_omega_gw_strain_quadrupling": 0,
+        "thm9_fopt_peak_frequency_proportionality": 0,
+        "thm11_premise_nonvacuity_rational_check": 0
+      },
+      "total_symbolic_defects": 0,
+      "exact_smbhb_gamma": "13/3",
+      "exact_smbhb_nT": "2/3",
+      "exact_smbhb_alpha": "-2/3"
+    },
+    "upstream_qou_and_cosmology_scales_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "M_Pl_red_GeV": "2435323460084288117.275817584584089359587953956787412904753049296216085798401718239044",
+      "M_GUT_21778_GeV": "8249269726871747.266738190078897515770732999680369371276108841975089700159228705681600",
+      "lambda_Plancherel_21830": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+      "M_GUT_over_Hinf_N60": "576.334949843534260204672921400",
+      "r_ceiling_if_UV_cutoff_at_MGUT": "1107.20658137049717127058614524",
+      "f_yr_Hz": "3.1688087814028950237026896848936548e-8",
+      "NANOGrav_15yr_Omega_GW_h2_at_fyr": "3.623465461549352866588803764404285551653040658770749971539282115284881245019374370175e-9"
+    },
+    "starobinsky_higgs_attractor_N_50_55_60": [
+      {
+        "N_efolds": "50",
+        "n_s": "0.9600000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r": "0.004800000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "n_t": "-0.0006000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "H_inf_GeV": "17175990584873.51980591431424829072248649053803772294962908500949519426486252196709377",
+        "V_inf_quarter_GeV": "8511763272166549.992640690040420115225682",
+        "lyth_dPhi_over_MPlred_Ncmb4": "0.0979795897113271239278913629882",
+        "lyth_dPhi_over_MPlred_fullN_sqrt3half": "1.2247448713915890490986420373529457",
+        "starobinsky_exact_dPhi_over_MPlred": "5.1435672554906546479707260235807797",
+        "xi_H_tree_at_QOU_lambda_Plancherel": "14681.8478131273756256196086314",
+        "n_s_pull_vs_Planck2018_sigma": "-1.1666666666666666667",
+        "BK18_margin_rBK18_over_r": "7.5000000000000000000",
+        "LiteBIRD_CMBS4_SNR_at_sigma_r_1e_minus_3": "4.8000000000000000000"
+      },
+      {
+        "N_efolds": "55",
+        "n_s": "0.9636363636363636363636363636363636363636363636363636363636363636363636363636363636364",
+        "r": "0.003966942148760330578512396694214876033057851239669421487603305785123966942148760330579",
+        "n_t": "-0.0004958677685950413223140495867768595041322314049586776859504132231404958677685950413223",
+        "H_inf_GeV": "15614536895339.56345992210386208247498771867094338449966280455408654024078411087917616",
+        "V_inf_quarter_GeV": "8115647848525454.045727332230685059552836",
+        "lyth_dPhi_over_MPlred_Ncmb4": "0.0890723542830246581162648754439",
+        "lyth_dPhi_over_MPlred_fullN_sqrt3half": "1.2247448713915890490986420373529457",
+        "starobinsky_exact_dPhi_over_MPlred": "5.2602979093974117266063453894864999",
+        "xi_H_tree_at_QOU_lambda_Plancherel": "16150.0325944401131881815694945",
+        "n_s_pull_vs_Planck2018_sigma": "-0.30086580086580086580",
+        "BK18_margin_rBK18_over_r": "9.0750000000000000000",
+        "LiteBIRD_CMBS4_SNR_at_sigma_r_1e_minus_3": "3.9669421487603305785"
+      },
+      {
+        "N_efolds": "60",
+        "n_s": "0.9666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "r": "0.003333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "n_t": "-0.0004166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "H_inf_GeV": "14313325487394.59983826192854024226873874211503143579135757084124599522071876830591148",
+        "V_inf_quarter_GeV": "7770141247182673.437839409488866013448138",
+        "lyth_dPhi_over_MPlred_Ncmb4": "0.0816496580927726032732428024902",
+        "lyth_dPhi_over_MPlred_fullN_sqrt3half": "1.2247448713915890490986420373529457",
+        "starobinsky_exact_dPhi_over_MPlred": "5.3668646471181809052853785858299341",
+        "xi_H_tree_at_QOU_lambda_Plancherel": "17618.2173757528507507435303576",
+        "n_s_pull_vs_Planck2018_sigma": "0.42063492063492063492",
+        "BK18_margin_rBK18_over_r": "10.800000000000000000",
+        "LiteBIRD_CMBS4_SNR_at_sigma_r_1e_minus_3": "3.3333333333333333333"
+      }
+    ],
+    "higgs_instability_21830_vs_Hinf_scale_sandwich": [
+      {
+        "rge_arm_21830": "stale_QOU_MW_80p240",
+        "Lambda_inst_2L_GeV": "34882235693.741748980144336403674510",
+        "Lambda_inst_3L_est_GeV": "62030361510.305732394984974556790138",
+        "H_inf_N60_over_Lambda_inst_2L": "410.332801287807521763910",
+        "H_inf_N60_over_Lambda_inst_3L": "230.747091245253859514702",
+        "dex_tension_Hinf60_above_Lambda_2L": "2.6131362350973099651",
+        "dex_tension_Hinf60_above_Lambda_3L": "2.3631362350973099651",
+        "r_ceiling_for_Hinf_below_Lambda_3L": "6.26046043295756873747059906925e-8",
+        "minimal_coupling_xi0_unstable_during_inflation": "1"
+      },
+      {
+        "rge_arm_21830": "closed_QOU_LR_doublet_MW_80p366",
+        "Lambda_inst_2L_GeV": "35508325007.638338401465425091470009",
+        "Lambda_inst_3L_est_GeV": "63143723246.053433382058238855141515",
+        "H_inf_N60_over_Lambda_inst_2L": "403.097737905564481210364",
+        "H_inf_N60_over_Lambda_inst_3L": "226.678516115047138956383",
+        "dex_tension_Hinf60_above_Lambda_2L": "2.6054103609962974297",
+        "dex_tension_Hinf60_above_Lambda_3L": "2.3554103609962974297",
+        "r_ceiling_for_Hinf_below_Lambda_3L": "6.48721099205305548208948153895e-8",
+        "minimal_coupling_xi0_unstable_during_inflation": "1"
+      },
+      {
+        "rge_arm_21830": "closed_QOU_F5_DGG_MW_80p371",
+        "Lambda_inst_2L_GeV": "35534411118.962656287618648805433005",
+        "Lambda_inst_3L_est_GeV": "63190111640.709451055825061324741781",
+        "H_inf_N60_over_Lambda_inst_2L": "402.801820451624351388525",
+        "H_inf_N60_over_Lambda_inst_3L": "226.512109501851492266468",
+        "dex_tension_Hinf60_above_Lambda_2L": "2.6050914246678476524",
+        "dex_tension_Hinf60_above_Lambda_3L": "2.3550914246678476524",
+        "r_ceiling_for_Hinf_below_Lambda_3L": "6.49674612325831531221380402079e-8",
+        "minimal_coupling_xi0_unstable_during_inflation": "1"
+      },
+      {
+        "rge_arm_21830": "closed_QOU_Plancherel_tree_mH_124p90",
+        "Lambda_inst_2L_GeV": "20889094718.445189978234746821923316",
+        "Lambda_inst_3L_est_GeV": "37146647032.163890633338236276844309",
+        "H_inf_N60_over_Lambda_inst_2L": "685.205638651054210558276",
+        "H_inf_N60_over_Lambda_inst_3L": "385.319446866933300610833",
+        "dex_tension_Hinf60_above_Lambda_2L": "2.8358209281769555025",
+        "dex_tension_Hinf60_above_Lambda_3L": "2.5858209281769555025",
+        "r_ceiling_for_Hinf_below_Lambda_3L": "2.24510619854906681128196857846e-8",
+        "minimal_coupling_xi0_unstable_during_inflation": "1"
+      }
+    ],
+    "pta_spectral_slope_taxonomy": [
+      {
+        "source_class": "FOPT_causal_IR_tail",
+        "alpha_strain": "1/2",
+        "n_T_OmegaGW": "3",
+        "gamma_timing_PSD": "2"
+      },
+      {
+        "source_class": "Circular_GW_driven_SMBHBs",
+        "alpha_strain": "-2/3",
+        "n_T_OmegaGW": "2/3",
+        "gamma_timing_PSD": "13/3"
+      },
+      {
+        "source_class": "Scale_invariant_cosmic_strings_or_inflation",
+        "alpha_strain": "-1",
+        "n_T_OmegaGW": "0",
+        "gamma_timing_PSD": "5"
+      },
+      {
+        "source_class": "FOPT_sound_wave_UV_tail",
+        "alpha_strain": "-3",
+        "n_T_OmegaGW": "-4",
+        "gamma_timing_PSD": "9"
+      }
+    ],
+    "fopt_su7_dark_and_qcd_peak_frequency_census": [
+      {
+        "scenario": "QCD_crossover_reference_beta10",
+        "T_star_GeV": "0.150000000000000000000000",
+        "beta_over_H_star": "10",
+        "g_star": "17",
+        "f_peak_Hz": "2.1212230950677520744692645665786449e-7",
+        "f_peak_nHz": "212.122309506775207446926456658",
+        "physical_interpretation": "SM QCD is a smooth crossover (reference scale only)"
+      },
+      {
+        "scenario": "SU7_dark_supercooled_T100MeV_beta1",
+        "T_star_GeV": "0.100000000000000000000000",
+        "beta_over_H_star": "1",
+        "g_star": "100",
+        "f_peak_Hz": "1.9000000000000000000000000000000000e-8",
+        "f_peak_nHz": "19.0000000000000000000000000000",
+        "physical_interpretation": "Supercooled SU(7)_dark (T_nuc ~ 0.1 GeV, beta/H_* = 1) sits directly inside NANOGrav 2-30 nHz band"
+      },
+      {
+        "scenario": "SU7_dark_21810_mB_over_5_beta1",
+        "T_star_GeV": "0.940254427455275707415153",
+        "beta_over_H_star": "1",
+        "g_star": "100",
+        "f_peak_Hz": "1.7864834121650238440887911882631074e-7",
+        "f_peak_nHz": "178.648341216502384408879118826",
+        "physical_interpretation": "Un-supercooled #21810 SU(7)_dark (T_* ~ 0.94 GeV, beta/H_* = 1): ~179 nHz (high-frequency PTA / uHz)"
+      },
+      {
+        "scenario": "SU7_dark_21810_mB_over_5_beta10",
+        "T_star_GeV": "0.940254427455275707415153",
+        "beta_over_H_star": "10",
+        "g_star": "100",
+        "f_peak_Hz": "1.7864834121650238440887911882631074e-6",
+        "f_peak_nHz": "1786.48341216502384408879118826",
+        "physical_interpretation": "Un-supercooled #21810 SU(7)_dark (T_* ~ 0.94 GeV, beta/H_* = 10): ~1.79 uHz (uAres / LISA-low target)"
+      },
+      {
+        "scenario": "SU7_dark_21810_mB_over_5_beta100",
+        "T_star_GeV": "0.940254427455275707415153",
+        "beta_over_H_star": "100",
+        "g_star": "100",
+        "f_peak_Hz": "1.7864834121650238440887911882631074e-5",
+        "f_peak_nHz": "17864.8341216502384408879118826",
+        "physical_interpretation": "Fast #21810 SU(7)_dark transition (T_* ~ 0.94 GeV, beta/H_* = 100): ~17.9 uHz (uHz GW target)"
+      }
+    ],
+    "dual_engine_certification": {
+      "num_certified_quantities": 68,
+      "max_rel_diff_flint_vs_mpmath": "6.30679254704e-120",
+      "max_flint_arb_rel_radius": "3.55153279361e-127"
+    },
+    "comparison_boundary_literature": {
+      "Starobinsky_1980": "Starobinsky, Phys. Lett. B 91, 99-102 (1980): R + R^2 inflationary attractor predicting n_s = 1 - 2/N and r = 12/N^2 (r = 3(1-n_s)^2).",
+      "Bezrukov_Shaposhnikov_2008": "Bezrukov & Shaposhnikov, Phys. Lett. B 659, 703-706 (2008): non-minimal Higgs inflation xi_H H^dagger H R sharing the exact Starobinsky plateau attractor.",
+      "Lyth_1997": "Lyth, Phys. Rev. Lett. 78, 1861-1863 (1997): bound relating tensor-to-scalar ratio r to inflaton field excursion (Delta phi / M_Pl_red)^2 >= (r / 8) N_CMB^2.",
+      "Planck_2018_Inflation": "Planck Collaboration (Akrami et al.), A&A 641, A10 (2020): n_s = 0.9649 +/- 0.0042, A_s = (2.100 +/- 0.030)e-9.",
+      "BICEP_Keck_BK18_2021": "BICEP/Keck Collaboration (Ade et al.), Phys. Rev. Lett. 127, 151301 (2021): r_0.05 < 0.036 at 95% CL; LiteBIRD & CMB-S4 target sigma(r) ~ 0.001.",
+      "NANOGrav_15yr_2023": "Agazie et al. (NANOGrav Collaboration), ApJ Lett. 951, L8 (2023); Antoniadis et al. (EPTA), A&A 678, A50 (2023): stochastic GW background A_yr ~ 2.4e-15 at f_yr = 1/yr, gamma ~ 3.2 +/- 0.6 vs circular SMBHB gamma = 13/3 = 4.333.",
+      "Caprini_2020_FOPT": "Caprini et al., JCAP 03 (2020) 024: sound-wave first-order phase-transition peak frequency f_peak ~ 1.9e-5 Hz (beta/H_*)(T_*/100 GeV)(g_*/100)^(1/6).",
+      "Honest_Scope_Note": "Starobinsky/Higgs H_inf ~ 1.4-1.7e13 GeV exceeds #21830's 2L/3L Higgs instability scale Lambda_inst ~ 10^(10.55-10.80) GeV by 2.35-2.68 decades, explicitly requiring non-minimal curvature stabilization xi_H > 0 or new BSM threshold physics during inflation (fake_retirements = 0)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants), which is the proton pin"
+}

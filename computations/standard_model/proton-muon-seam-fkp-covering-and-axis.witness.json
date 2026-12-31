@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T12:05:51.847514+00:00",
-  "commitSha": "1416b836a58edb38e00fac849ad1028ba4913e71",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:05:04.419765+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "assertions": [
     {
       "name": "sympy_and_24dim_h4_algebra_zero_defects",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 180,
+  "durationMs": 19,
   "computation": "proton-muon-seam-fkp-covering-and-axis",
   "scriptFile": "proton_muon_seam_fkp_covering_and_axis_probe.py",
-  "scriptHash": "9dfe2a7b50ce",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9a960dc73f94",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -272,5 +274,11 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "muon": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins for the F31/F33 proton-muon seam triangulation audit"
 }

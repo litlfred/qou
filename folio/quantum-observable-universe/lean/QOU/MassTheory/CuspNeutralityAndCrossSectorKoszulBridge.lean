@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import QOU.MassTheory.ProtonTwelveKoszulAugmentationBridge
 
 set_option autoImplicit false
 
@@ -264,5 +265,133 @@ theorem concrete_cusp_neutral_proton_witness :
     norm_num
   · change (1836 : ℤ) - 0 + (12 - 12) < 1836 + 12
     norm_num
+
+/-! ## §5. Unconditional Bundled Monograph Package (`thm:proton-twelve-koszul-augmentation-and-cusp-neutrality`) -/
+
+section BundledMonographPackage
+
+open QOU.MassTheory.ProtonTwelveKoszulAugmentationBridge
+
+/-- **Cusp-Neutral Split Exact Sequence Instantiates `ProtonKoszulAugmentationPremise`:**
+Whenever `B` carries an additive shift `s : B →+ B` (`m (s x) = p * m x`), a 2-letter Koszul cut
+`b_bulk = K + r_bulk`, `2 • s b_bulk = s (s b_bulk) + K` with `m r_bulk = 2 * vol41 * fBor * mE`,
+and a split cusp-boundary augmentation `ε₀ : B →+ Z`, `σ : Z →+ B` (`∀ z, ε₀ (σ z) = z`) such that
+`σ (ε₀ b_bulk) = 12 • r_e` (`m r_e = mE`), the cusp-neutral state
+`p_phys = cuspNeutralProj ε₀ σ b_bulk ∈ ε₀.ker` satisfies `ProtonKoszulAugmentationPremise`. -/
+theorem cusp_neutrality_instantiates_proton_koszul_premise
+    {B Z E : Type*} [AddCommGroup B] [AddCommGroup Z] [CommRing E]
+    (s : B →+ B) (m : B →+ E) (eps0 : B →+ Z) (sig : Z →+ B)
+    (hsec : ∀ z, eps0 (sig z) = z)
+    {p mE vol41 fBor : E} {bBulk K rBulk rE : B}
+    (hs : ∀ x, m (s x) = p * m x)
+    (hB : bBulk = K + rBulk)
+    (hK : (2 : ℤ) • s bBulk = s (s bBulk) + K)
+    (hZ0 : sig (eps0 bBulk) = (12 : ℤ) • rE)
+    (hRe : m rE = mE)
+    (hBulk : m rBulk = 2 * vol41 * fBor * mE) :
+    ProtonKoszulAugmentationPremise s m p mE vol41 fBor (cuspNeutralProj eps0 sig bBulk) := by
+  refine ⟨⟨bBulk, K, rBulk, sig (eps0 bBulk), rE, hs, hB, hK, ?_, hZ0, hRe, hBulk⟩⟩
+  exact (cusp_neutral_canonical_decomposition eps0 sig hsec bBulk).2
+
+/-- **Unconditional Bundled Stage-`T2` Package for `thm:proton-twelve-koszul-augmentation-and-cusp-neutrality`:**
+Combines all six commutative-ring, additive-group, and strict-ordered-ring pillars:
+1. Split cusp-neutrality `0 → ker ε₀ → B → Z → 0` canonical decomposition, uniqueness, forced mass
+   subtraction, and zero subtraction on trivial boundary `Z = 0`;
+2. Strict positive cusp-leakage energy excess (`m p < m (p + σ z)`);
+3. Coupled `(V, W)` Koszul mapping-cone automatic `(1 - p)²` divisibility;
+4. Cross-sector remainder-pole obstruction and four-way conserved-sum / 12-tetrahedron equivalence;
+5. Degree-0 concentration equivalence for `q`-independence (`∑ c_i p^i = c_0 ↔ ∀ i ≠ 0, c_i = 0`)
+   and `(r_V, r_W)` cross-syzygy uniqueness selecting `r_W ∈ {0, 3}` (`(0, 12)` cusp-excess counts);
+6. Heavy-hadron diquark `2/3(Δ - N)` sum rule, heavy-quark flavor-splitting universality, and
+   sextet second-difference curvature `A_B (1 - x)²`. -/
+theorem proton_twelve_koszul_augmentation_and_cusp_neutrality_package :
+    (∀ {B Z E : Type*} [AddCommGroup B] [AddCommGroup Z] [CommRing E]
+      (eps0 : B →+ Z) (sig : Z →+ B) (m : B →+ E),
+      (∀ z, eps0 (sig z) = z) →
+      ∀ (b : B),
+        (cuspNeutralProj eps0 sig b ∈ eps0.ker ∧
+          b = cuspNeutralProj eps0 sig b + sig (eps0 b)) ∧
+        (∀ (p : B) (z : Z), p ∈ eps0.ker → b = p + sig z →
+          z = eps0 b ∧ p = cuspNeutralProj eps0 sig b) ∧
+        (m (cuspNeutralProj eps0 sig b) + m (sig (eps0 b)) = m b ∧
+          m (cuspNeutralProj eps0 sig b) = m b - m (sig (eps0 b))) ∧
+        ((∀ z : Z, z = 0) →
+          cuspNeutralProj eps0 sig b = b ∧ m (cuspNeutralProj eps0 sig b) = m b)) ∧
+    (∀ {B Z E : Type*} [AddCommGroup B] [AddCommGroup Z]
+      [CommRing E] [LinearOrder E] [IsStrictOrderedRing E]
+      (sig : Z →+ B) (m : B →+ E) (p : B) (z : Z),
+      0 < m (sig z) → m p < m (p + sig z)) ∧
+    (∀ {M E : Type*} [AddCommGroup M] [CommRing E]
+      (s : M →+ M) (m : M →+ E) (p mE : E)
+      (B P Zvw Re Rbar : M) (Nvw : ℤ),
+      (∀ y, m (s y) = p * m y) →
+      koszulEulerV s B = koszulEulerV s P + koszulEulerV s Zvw →
+      m (koszulEulerV s B) = m Rbar →
+      Zvw = Nvw • Re →
+      m Re = mE →
+      (m (koszulEulerV s Zvw) = (Nvw : E) * (1 - p) ^ 2 * mE ∧
+        (1 - p) ^ 2 * m P + (Nvw : E) * (1 - p) ^ 2 * mE = m Rbar ∧
+        (1 - p) ^ 2 * (m P + (Nvw : E) * mE) = m Rbar)) ∧
+    (∀ {R : Type*} [CommRing R]
+      (PV mB CVW mE mRB N0 Rrem hbar mP mMu vol41 v3 fBor : R),
+      PV * mB + CVW * mE = mRB →
+      CVW = N0 * PV + Rrem →
+      hbar ^ 2 * mMu = vol41 * mE →
+      vol41 = 2 * v3 →
+      hbar ^ 2 * mP = 2 * vol41 * fBor * mE - 12 * hbar ^ 2 * mE →
+      (PV * (mB + N0 * mE) = mRB - Rrem * mE ∧
+        (PV * (mB + N0 * mE) = mRB ↔ Rrem * mE = 0)) ∧
+      (hbar ^ 2 * (mP + 12 * mE) = hbar ^ 2 * (2 * fBor * mMu) ∧
+        hbar ^ 2 * (mP + 12 * mE) = 2 * (vol41 * fBor * mE) ∧
+        3 * hbar ^ 2 * (mP + 12 * mE) = 12 * v3 * fBor * mE)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (d : ℕ) (c : Fin (d + 1) → R) (p rV rW : R),
+      (∀ i, 0 ≤ c i) → 0 < p → 0 < rV →
+      (((∑ i : Fin (d + 1), c i * p ^ (i : ℕ)) = c 0 ↔
+          ∀ i : Fin (d + 1), i ≠ 0 → c i = 0) ∧
+        (rV * rW * (rW + 1) - 4 * rV * rW = rV * rW * (rW - 3)) ∧
+        (rV * rW * (rW + 1) = 4 * rV * rW ↔ rW = 0 ∨ rW = 3) ∧
+        (((1 : R) - 1) * 2 = 3 * 0 ∧ ((4 : R) - 1) * 12 = 3 * 12))) ∧
+    (∀ {R : Type*} [CommRing R] (mb mc mu ms AB x : R),
+      (3 * (mDiquarkUU1 mu ms AB x - mDiquarkUD0 mu ms AB x) =
+          2 * (mLightDelta mu AB - mLightN mu AB) ∧
+        mDiquarkUU1 mu ms AB x - mDiquarkUD0 mu ms AB x = 4 * AB) ∧
+      (((mb + mDiquarkUU1 mu ms AB x) - (mb + mDiquarkUD0 mu ms AB x) =
+          (mc + mDiquarkUU1 mu ms AB x) - (mc + mDiquarkUD0 mu ms AB x)) ∧
+        ((mb + mDiquarkUS0 mu ms AB x) - (mb + mDiquarkUD0 mu ms AB x) =
+          (mc + mDiquarkUS0 mu ms AB x) - (mc + mDiquarkUD0 mu ms AB x)) ∧
+        ((mb + mDiquarkSS1 mu ms AB x) - (mb + mDiquarkUD0 mu ms AB x) =
+          (mc + mDiquarkSS1 mu ms AB x) - (mc + mDiquarkUD0 mu ms AB x)) ∧
+        ((mb + mDiquarkUD0 mu ms AB x) - (mc + mDiquarkUD0 mu ms AB x) = mb - mc) ∧
+        ((mb + mu) - (mc + mu) = mb - mc)) ∧
+      ((mDiquarkSS1 mu ms AB x - mDiquarkUS1 mu ms AB x) -
+          (mDiquarkUS1 mu ms AB x - mDiquarkUU1 mu ms AB x) =
+        AB * (1 - x) ^ 2)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro B Z E _ _ _ eps0 sig m hsec b
+    refine ⟨cusp_neutral_canonical_decomposition eps0 sig hsec b, ?_,
+      cusp_neutral_mass_subtraction_forced eps0 sig m b,
+      fun htriv => cusp_neutral_trivial_boundary_zero_subtraction eps0 sig m htriv b⟩
+    intro p z hp hdecomp
+    exact cusp_neutral_decomposition_unique eps0 sig hsec hp hdecomp
+  · intro B Z E _ _ _ _ _ sig m p z hpos
+    exact cusp_leakage_strict_energy_excess sig m hpos
+  · intro M E _ _ s m p mE B P Zvw Re Rbar Nvw hs hCone hBulk hZvw hRe
+    exact coupled_vw_mapping_cone_automatic_divisibility s m hs hCone hBulk hZvw hRe
+  · intro R _ PV mB CVW mE mRB N0 Rrem hbar mP mMu vol41 v3 fBor hBar hRem hMu hVol hProt
+    exact ⟨coupled_koszul_remainder_pole_obstruction hBar hRem,
+      conserved_sum_and_per_tetrahedron_equivalence hMu hVol hProt⟩
+  · intro R _ _ _ d c p rV rW hc hp hrV
+    have hcusp := cusp_excess_tetrahedron_rule (0 : R)
+    exact ⟨degree_zero_iff_q_independent_hilbert_sum c hc hp,
+      (coupled_vw_rank_factorization_and_sm_instantiation rV rW).1,
+      coupled_vw_rank_uniqueness_zero_or_three hrV,
+      ⟨hcusp.1, hcusp.2.2.1⟩⟩
+  · intro R _ mb mc mu ms AB x
+    exact ⟨heavy_baryon_diquark_two_thirds_delta_n mu ms AB x,
+      heavy_baryon_flavor_splitting_universality mb mc mu ms AB x,
+      heavy_baryon_sextet_savage_curvature mu ms AB x⟩
+
+end BundledMonographPackage
 
 end QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge

@@ -483,6 +483,21 @@
         "severity": "minor",
         "evidence": "The block hedges then de-hedges within three sentences: sentence 2 claims only 'The logarithm of $\\mathcal{R}$ matches the $q$-dilogarithm at leading order', and sentence 3 concludes '$\\mathrm{Li}_2^q$ constitutes the categorical braiding potential' - an unqualified identity asserted from a leading-order match. 'Constitutes' also reads as a substituted verb for 'is' (the corpus verb-substitution class).",
         "notes": "NOT FIXED (math-adjacent: the fix changes the strength of a mathematical claim). PROPOSED: '$\\mathrm{Li}_2^q$ is therefore the leading-order categorical braiding potential', or state the higher-order terms that make the identification exact. Note also the notation slip in sentence 1-2: the same object is written $R$ (italic, 'universal $R$-matrix') and then $\\mathcal{R}$ one sentence later, while the sibling prop:q-dilogarithm-unique uses italic $R$ for the base ring."
+      },
+      {
+        "field_hash": {
+          "md": "7b356ddddbc2",
+          "ts": "a7436a88a179"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of q-dilogarithm-properties.md: 'constitutes the categorical braiding potential' replaced by sober prose ('acts as the categorical braiding potential') and R/mathcal{R} notation unified.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

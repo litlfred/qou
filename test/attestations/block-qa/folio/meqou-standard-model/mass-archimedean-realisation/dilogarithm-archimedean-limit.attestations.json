@@ -924,6 +924,22 @@
         "severity": "minor",
         "evidence": "Four empty intensifiers, two of them attached to a mathematical claim where the word has no content: 'converges strictly to the classical dilogarithm' and 'holds strictly on the sub-unity limit' (convergence is not 'strict'; nothing in the display supports the adverb), plus 'the overarching Kashaev volume conjecture' and 'the complete continuous volume'. The .ts authorNotes describe the same results without any of the four, which is evidence the intensifiers are not the author's register.",
         "notes": "Proposed (structural — the two 'strictly' occurrences modify a convergence claim and are therefore math-adjacent, so not deleted inline): 'converges strictly to' -> 'converges to'; 'holds strictly on the sub-unity limit' -> 'holds for the q -> 1^- limit'; drop 'overarching' and 'complete'. Confirm with the author that 'strictly' was not meant as 'in the strict sense' before deleting."
+      },
+      {
+        "field_hash": {
+          "md": "473044b694d4",
+          "ts": "41cb6a06023f",
+          "lean": "6c10488295da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of dilogarithm-archimedean-limit.md: rewritten as thm:dilogarithm-archimedean-limit in three precise parts with explicit eta-distance conditions; all four flagged intensifiers ('converges strictly', 'holds strictly', 'overarching', 'complete') removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [
@@ -943,6 +959,22 @@
         "severity": "minor",
         "evidence": "'The substantive open content concerns the substrate continuation extending past the branch cut, demanding exact cancellation among algebraic poles before evaluating the principal branch.' — a 24-word chain of three nominalisations ('substantive open content', 'substrate continuation', 'exact cancellation') joined by two stacked participles ('extending', 'demanding'), with no finite verb after 'concerns'. It parses on the page and stalls aloud. The block's own .ts authorNote (2026-07-25) states the same fact speakably: 'there the factors 1 - x q^k change sign, so the poles of Phi_n approach the Li_2 branch cut and the Frobenius-pairing pole cancellation must do real work.'",
         "notes": "Proposed (structural — replaces a sentence about the open mathematical content, so not edited inline): adopt the authorNote's phrasing, e.g. 'The open content is the substrate continuation past the branch cut: there the factors 1 - x q^k change sign, so the poles of Phi_n approach the Li_2 branch cut and the pole cancellation must be exact before the principal branch can be evaluated.'"
+      },
+      {
+        "field_hash": {
+          "md": "473044b694d4",
+          "ts": "41cb6a06023f",
+          "lean": "6c10488295da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of dilogarithm-archimedean-limit.md: 24-word stacked-participle nominalisation chain eliminated.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ]
   }
