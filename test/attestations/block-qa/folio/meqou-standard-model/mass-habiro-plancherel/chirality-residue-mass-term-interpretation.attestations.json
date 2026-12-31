@@ -458,6 +458,21 @@
         "severity": "minor",
         "evidence": "'contributes a positive, attractive confining force across all isotopes' -- an unqualified universal. The chapter's own sweep shows the method degrading past the light nuclei, and this block's own witness covers only 2H, 3H, 3He, 4He.",
         "notes": "proposed: 'across the light isotopes 2H-4He, where the channel has been evaluated'. Also 'actively counterbalances' -> 'counterbalances'."
+      },
+      {
+        "field_hash": {
+          "md": "0d171763c0dc",
+          "ts": "47e2573aaaaf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: chirality-residue-mass-term-interpretation.md:1 still asserts the unqualified universal 'contributes a positive, attractive confining force across all isotopes.'"
       }
     ],
     "trap-nonspeakable": [
@@ -477,6 +492,21 @@
         "severity": "minor",
         "evidence": "'It actively counterbalances the net-negative repulsive base structure, framing the gauge-invariant background holding mass conglomerates together.' -- a four-deep participial noun chain ('framing ... background holding ... conglomerates together') that parses on the page and stalls aloud; 'mass conglomerates' is not a term used elsewhere in the chapter.",
         "notes": "proposed: 'It counterbalances the net-negative repulsive base term; the chirality channel is the gauge-invariant background that binds the constituents.'"
+      },
+      {
+        "field_hash": {
+          "md": "0d171763c0dc",
+          "ts": "47e2573aaaaf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: chirality-residue-mass-term-interpretation.md:1 still retains the participial noun chain 'framing the gauge-invariant background holding mass conglomerates together.'"
       }
     ]
   }

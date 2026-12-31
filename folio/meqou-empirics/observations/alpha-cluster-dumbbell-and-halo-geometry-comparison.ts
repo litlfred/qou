@@ -37,5 +37,10 @@ export default remark({
       date: "2026-12-08",
       body: "85-dps proton-pinned zero-parameter benchmark comparison for `prop:alpha-cluster-dumbbell-and-halo-geometry`, certified in `computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json` (`0` float64, `0` fitted parameters) for bean `qou-ac9f`.",
     },
+    {
+      kind: "status",
+      date: "2026-12-30",
+      body: "Integrated PR #21926 (QOU.Nuclear.HoyleStateTripleAlphaAndQSensitivityBridge; witness computations/nuclear/hoyle-state-triple-alpha-and-q-sensitivity.witness.json): 5/6 equilateral-vs-linear Coulomb relief, 3.500 MeV Hoyle cluster threshold, Boltzmann sensitivity -116.045 MeV^-1, and constructive anthropic window |delta q/q_0| <= 0.173% internal K_4 / 0.091%-0.132% lattice-EFT coupled.",
+    },
   ],
 });

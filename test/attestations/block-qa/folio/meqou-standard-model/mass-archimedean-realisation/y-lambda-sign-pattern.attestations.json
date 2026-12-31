@@ -670,6 +670,20 @@
         "severity": "minor",
         "evidence": "L4 and L5 are each a single sentence carrying three or four clauses joined by em-dashes and semicolons; L5 in particular (\"there is no ... since nothing cancels; whether an LP over the full Wedderburn span is infeasible is now a statement about the radical rather than about signs; and the SDP moment-matrix recovery ..., while still true, no longer needs a cancellation argument\") stalls aloud.",
         "notes": "proposed: give each of the three withdrawn consequences its own sentence or a bullet."
+      },
+      {
+        "field_hash": {
+          "md": "134ff95304a7",
+          "ts": "67fa09f6ad83"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten into three clear paragraphs separating trace weights from LP dual variables; the four-clause semicolon/em-dash run-on was eliminated."
       }
     ]
   }

@@ -20,3 +20,7 @@ By Item 4 of [the Specht exclusion and two-loop monotonicity proposition](#meqou
 | Form A (one-loop quadratic truncation) | $137.0359993132$ | $+0.994$ | $+6.48\sigma$ | Omits two-vertex $-h^2\alpha$ skein dressing |
 
 All four evaluations are retained without empirical arm selection; deriving the per-loop normalization $\mu_1 = 1/(8\pi)$ and determining from first principles whether the connected two-loop surface measure vanishes ($\delta = 0$, Form B) or carries $\Delta_{B_3}(q_0)$ (Form C) distinguish the two sub-ppb candidates structurally rather than by residual.
+
+**Quantum metrology triangle, Form C vacuum impedance $Z_0$, and atomic-recoil audit**
+
+Combining the Josephson constant $K_J = 2e/h$ and the von Klitzing resistance $R_K = h/e^2$ satisfies the exact metrological identity $K_J^2 R_K h = 4$ (verified algebraically to $0 \times 10^{-159}$) across an eight-plateau integer, Laughlin, and Jain quantum Hall conductance ladder. Through the exact vacuum-impedance relation $Z_0 = 2 \alpha_{\mathrm{EM}} R_K$, Form C fixes $Z_0 = 376.730313421\;\Omega$, agreeing with CODATA 2022 at $+0.145\sigma$ ($+0.023\;\mathrm{ppb}$) and with the Fan et al. 2023 electron magnetic-moment determination at $+0.513\sigma$, while keeping the $5.49\sigma$ rubidium-versus-caesium atom-interferometry recoil discrepancy explicitly recorded as an unresolved experimental split.
