@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T15:18:16Z",
- "generatedBy": "preview-index.yml run 52988992794",
+ "generatedAt": "2026-12-31T15:47:35Z",
+ "generatedBy": "preview-index.yml run 52993379588",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,143 @@
  },
  "prs": [
   {
-   "number": 22214,
-   "title": "CI: regenerate 2 stale block .jsonld files (#22213) and include Lake subDir packages (MathlibContrib) in lean-direct-env.sh",
+   "number": 22220,
+   "title": "docs(vol0): consolidate Vol 0 Chapter Overview into 5-volume + 47-chapter guide",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "66934bcd4674ddb13e5a2cb4758c8b97943eba83",
-   "branch": "antigravity/w10-ci-jsonld-and-axiom-guard",
-   "updatedAt": "2026-12-31T14:56:04Z",
-   "createdAt": "2026-12-31T14:56:03Z",
+   "head": "faf731a26b5988d55d68fa1cc8ded019063d18c8",
+   "branch": "antigravity/w13-vol0-volume-chapter-overview",
+   "updatedAt": "2026-12-31T15:46:56Z",
+   "createdAt": "2026-12-31T15:46:55Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21758,
+   "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "49bc6ae556b89417f9b432aefdadf9035933ef95",
+   "branch": "claude/imported-formula-ledger-2026-12-30",
+   "updatedAt": "2026-12-31T15:44:02Z",
+   "createdAt": "2026-12-30T13:04:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22219,
+   "title": "owner-rulings: km42 measure-only; qou-8p6w G2+G3 first (2026-12-31)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "362f8f83151f25675996c2ba8a9f6b1f0d803002",
+   "branch": "claude/rulings-km42-8p6w-2026-12-31",
+   "updatedAt": "2026-12-31T15:43:24Z",
+   "createdAt": "2026-12-31T15:43:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
+  {
+   "number": 22218,
+   "title": "SM qou-huev & qou-x09d: q-deformed custodial Schur lemma, 4-strand TL_4 chiral-probe bypass & Cluster C audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "94b4e62b5aa8a9e061f9c127fe20cf6aae45fa6f",
+   "branch": "antigravity/w14-0uga-sm-gaps-and-promotions",
+   "updatedAt": "2026-12-31T15:42:27Z",
+   "createdAt": "2026-12-31T15:42:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21765,
+   "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8cad7607f82de2a21c51c60efe0905a0a24e99c2",
+   "branch": "claude/vacuum-ring-carrier-bridges-recent-2026-12-30",
+   "updatedAt": "2026-12-31T15:42:15Z",
+   "createdAt": "2026-12-30T13:13:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
+   }
+  },
+  {
+   "number": 22217,
+   "title": "chore(beans): qou-5vkl verified landed-bean hygiene sweep (-31), 0 advisories & Swarm-1 claims",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c5c157ae81dfdb3d834acc790539058653f41829",
+   "branch": "antigravity/w7-stab-bean-hygiene-sweep-beans",
+   "updatedAt": "2026-12-31T15:41:45Z",
+   "createdAt": "2026-12-31T15:41:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21745,
+   "title": "Paper prose: four remaining 'substrate' uses become 'aether'",
+   "stage": "draft",
+   "labels": [],
+   "head": "bd9e55ea8a3882bbe17902648b8e424af74ee9cd",
+   "branch": "claude/aether-sweep-five-folios-2026-12-30",
+   "updatedAt": "2026-12-31T15:41:29Z",
+   "createdAt": "2026-12-30T12:28:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqm6G9mfzrAwgFGDgH"
+   }
+  },
+  {
+   "number": 22216,
+   "title": "docs(foundations): excise five irreducible open roots table from intro-named-choices",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2e6a52b0a76b4678f6fc3a4c2e348e32a350fbcf",
+   "branch": "antigravity/w11-excise-five-roots-table",
+   "updatedAt": "2026-12-31T15:39:47Z",
+   "createdAt": "2026-12-31T15:39:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22215,
+   "title": "owner-rulings: second swarm manager (qou-sw31), imported formulas, carrier and audit cards",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "86c1a2223f6b24f86f2479ab08fb236477e4ddb7",
+   "branch": "claude/owner-rulings-swarm2-2026-12-31",
+   "updatedAt": "2026-12-31T15:37:37Z",
+   "createdAt": "2026-12-31T15:37:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ"
+   }
   },
   {
    "number": 22172,
@@ -136,23 +261,6 @@
    "thread": {}
   },
   {
-   "number": 22030,
-   "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cb20ef4db760669942a69b988efe1dc2b4fc5829",
-   "branch": "claude/option-p2-meqou-complete-composite-pdf-2026-12-30",
-   "updatedAt": "2026-12-31T02:19:09Z",
-   "createdAt": "2026-12-30T21:01:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 21811,
    "title": "Lean split batch 7: 1,000 modules now live in MathlibContrib",
    "stage": "draft",
@@ -165,38 +273,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
-   }
-  },
-  {
-   "number": 21758,
-   "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
-   "stage": "draft",
-   "labels": [],
-   "head": "376ed9541cfc967834824ff3267dce2b23f6427e",
-   "branch": "claude/imported-formula-ledger-2026-12-30",
-   "updatedAt": "2026-12-30T13:51:25Z",
-   "createdAt": "2026-12-30T13:04:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 21765,
-   "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3909536e856d0f98b5a566b4663f1287d0fa20fa",
-   "branch": "claude/vacuum-ring-carrier-bridges-recent-2026-12-30",
-   "updatedAt": "2026-12-30T13:26:44Z",
-   "createdAt": "2026-12-30T13:13:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
    }
   },
   {
@@ -374,18 +450,6 @@
    "branch": "claude/project-thread-7376v6",
    "updatedAt": "2026-12-30T12:31:46Z",
    "createdAt": "2026-12-30T02:57:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21745,
-   "title": "Paper prose: six remaining 'substrate' uses become 'aether'",
-   "stage": "draft",
-   "labels": [],
-   "head": "16bed5002762843d196d6ff8c169473067dfc83e",
-   "branch": "claude/aether-sweep-five-folios-2026-12-30",
-   "updatedAt": "2026-12-30T12:28:03Z",
-   "createdAt": "2026-12-30T12:28:03Z",
    "author": "litlfred",
    "thread": {}
   },
