@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-gs-confinement-character-and-koszul-determinant-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gs-confinement-character-and-koszul-determinant-comparison",
+  "kind": "remark",
+  "title": "Borromean $(2, 1)$ character threshold $[3]_{q_N} = 2 + \\sqrt{3}$, multi-level $q$-regime ordering $q_0 < q_D < q_N$, and four-level Koszul invariants at 85 dps",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification",
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/jones1987",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "koszul-duality",
+    "grobner-shirshov",
+    "confinement-threshold",
+    "borromean-character",
+    "gamow-teller-quenching",
+    "empirical-comparison"
+  ],
+  "text": "gs-confinement-character-and-koszul-determinant-comparison.md",
+  "provenance": "authored"
+}

@@ -4,5 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-fc-intro",
   title: "Reading guide",
-  cites: [],
+  cites: ["klute2020-mit-8701", "tong-sm-lectures"],
 });

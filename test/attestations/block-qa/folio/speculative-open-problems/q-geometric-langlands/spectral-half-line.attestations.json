@@ -1119,6 +1119,21 @@
         "severity": "minor",
         "evidence": "Three unqualified intensifiers in a six-sentence block: 'lie **exactly** on the critical line', 'balance **perfectly**', 'ensuring **exact** square-root cancellation'.",
         "notes": "fix applied: 'The spectral oscillations in the explicit formula balance perfectly. Each mode contributes ..., ensuring exact square-root cancellation.' -> 'The spectral oscillations in the explicit formula balance: each mode contributes ..., giving square-root cancellation.' 'exactly on the critical line' left in place - there it states the actual equality Re(rho_i) = 1/2."
+      },
+      {
+        "field_hash": {
+          "md": "1ed09fa3c6f3",
+          "ts": "4ae4e57648da",
+          "lean": "faa0e62429aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated with the explicit Reeb identification hypothesis and Gelfond-Schneider periodic exclusion; 'lie exactly', 'balance perfectly', and 'ensuring exact square-root cancellation' were all removed."
       }
     ],
     "trap-nonspeakable": [

@@ -89,6 +89,22 @@
         },
         "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
         "evidence": "Reread. The statement is unchanged; the remark after it now links Habiro's theorem to the block that proves it."
+      },
+      {
+        "field_hash": {
+          "md": "fb45a6ec6a91",
+          "ts": "1dda2d24f409",
+          "lean": "7ea5838ff203",
+          "lean_statement": "48557793d481"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-wave32-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "781e097dcb65260680cd9137de5176c80040a785",
+        "evidence": "Cold independent verification after replacing cross-paper raw \\ref{thm:coloured-jones-twist-knots} in closing commentary with #meqou-geometry-and-mass:thm:coloured-jones-twist-knots: Parts 1-2 of prop:habiro-trefoil-cyclotomic-expansion / prf:habiro-trefoil-cyclotomic-expansion match QCalculus.HabiroTrefoilUniversal.cleared, rjNumer_eq, and rossoJones_eq_habiroSum over arbitrary [CommRing A] with unit u : A^x (0 sorry, 0 custom axioms)."
       }
     ]
   }

@@ -1,0 +1,558 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:56:02.308345+00:00",
+  "commitSha": "d38c7c5517eb0ff13d9d6bdc562e11713ae2f900",
+  "assertions": [
+    {
+      "name": "sympy_all_algebraic_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Exact SymPy symbolic expansion & finite-box search across all Stage-T2 General-Tower identities"
+    },
+    {
+      "name": "master_funnel_selects_unique_sm_qou_slice_3_5_4_3_2_3_1_7",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Unique survivor of PassesGeneralTowerFunnel matching Lean general_tower_unique_sm_qou_slice"
+    },
+    {
+      "name": "all_8_exotic_nonsm_universes_strictly_excluded_by_funnel",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Strict exclusion of U_1D, U_2D, U_4D, U_Hyp2, U_SU5, U_2Gen, U_4Gen, U_2HDM"
+    },
+    {
+      "name": "generalized_harvey_turner_sphaleron_exact_28_79_and_10_43_and_52_301",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Exact SymPy verification of harvey_turner_general_rV_sphaleron_cleared_identity specializations"
+    },
+    {
+      "name": "dual_engine_130_120_dps_parity_below_1e_minus_115",
+      "computed": "5.41019825593e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "unit": "rel",
+      "source": "130-dps flint.arb vs 120-dps mpmath across all 16 General-Tower quantitative metrics"
+    },
+    {
+      "name": "su7_dark_cogenesis_ladder_strictly_brackets_planck_omega_ratio",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Algebraic inequality 14/3 < 2[7]_{q_0}/[3]_{q_0} < 5.364 < 6 at 120-dps"
+    },
+    {
+      "name": "u4gen_oblique_delta_s_exceeds_0p20_and_hgg_is_9x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Exact mathematical check 2/(3 pi) > 1/5 and (2*4 - 5)^2 = 9 for U_4Gen"
+    },
+    {
+      "name": "u2hdm_fcnc_hierarchy_exceeds_1000x_vew_and_adds_72_params",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Exact mathematical check 16000 / 0.24621965 > 1000 and 8*(2-1)*3^2 = 72 for U_2HDM"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 197,
+  "computation": "general-tower-master-selection-funnel-and-nonsm-atlas",
+  "scriptFile": "general_tower_master_selection_funnel_and_nonsm_atlas_probe.py",
+  "scriptHash": "1e10d791920c",
+  "scriptCommitSha": "d38c7c5517eb0ff13d9d6bdc562e11713ae2f900",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/general_tower_master_selection_funnel_and_nonsm_atlas_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/general_tower_master_selection_funnel_and_nonsm_atlas_probe.py"
+  },
+  "description": "130-dps flint.arb + 120-dps mpmath + exact SymPy (85-dps output, 0 raw JSON floats, 0 fitted parameters, selected=none, q0Anchor=proton, fake_retirements=0, 0 SM assumptions up front) certifying General Tower Pillar T4: Master 10-filter selection-funnel uniqueness for (d, N, g, r_V, r_W, N_g, N_H, r_D) = (3, 5, 4, 3, 2, 3, 1, 7), exact atlas of 8 relaxed/exotic non-SM QOU universes, generalized Harvey-Turner sphaleron identity over [CommRing R], Caswell-Jones b_1, Peskin-Takeuchi Delta S, SU(7)_dark cogenesis bracketing of Planck Omega_DM/Omega_b, and U_2HDM FCNC hierarchy.",
+  "parameters": {
+    "flint_work_dps": 130,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "protocol": {
+      "lean_bridge": "folio/quantum-observable-universe/lean/QOU/Foundations/GeneralTowerMasterSelectionFunnelAndNonSMUniverseAtlasBridge.lean",
+      "audit_doc": "docs/audits/2026-12-30-general-tower-master-selection-funnel-and-nonsm-atlas-audit.md",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "selected": "none",
+      "sm_assumptions_up_front": 0
+    },
+    "tier_classification": {
+      "tier1_unconditional_lean_theorems": [
+        "general_tower_unique_sm_qou_slice (PassesGeneralTowerFunnel P <-> P = <3,5,4,3,2,3,1,7>)",
+        "sm_qou_slice_exact_invariants (all 13 exact integer/rational invariants of the SM-QOU slice)",
+        "non_sm_qou_atlas_exact_signatures_and_obstructions (exact signatures & strict exclusion for all 8 exotic universes)",
+        "harvey_turner_general_rV_sphaleron_cleared_identity (general [CommRing R] sphaleron equilibrium law -> 28/79, 10/43, 52/301)"
+      ],
+      "tier2_empirical_quarantine_premises": [
+        "GeneralTowerEmpiricalSelectionPremise (zero global instances): quarantines Planck Omega_DM/Omega_b = 5.364, LEP Gamma_Z N_nu = 2.984, Peskin-Takeuchi Delta S = +0.212, LHC H->gg, and 2HDM K^0-Kbar^0 M_{H^0} >= 1.60e4 TeV"
+      ],
+      "fake_retirements": 0
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "harvey_turner_general_rV_sphaleron_cleared_identity": 0,
+        "sphaleron_rV3_28_over_79": 0,
+        "sphaleron_rV5_10_over_43": 0,
+        "sphaleron_rV7_52_over_301": 0,
+        "master_funnel_unique_sm_qou_slice": 0,
+        "atlas_all_8_exotic_universes_excluded": 0,
+        "bring_tower_genera_N3_to_N9": 0,
+        "exotic_signatures_U4D_U4Gen_U2HDM": 0
+      },
+      "totalDefects": 0,
+      "passingPointsCount": 1,
+      "uniquePassingPoint": [
+        3,
+        5,
+        4,
+        3,
+        2,
+        3,
+        1,
+        7
+      ],
+      "atlasExcludedCount": 8,
+      "sphaleronExactRationals": {
+        "rV3_SM": "28/79",
+        "rV5_U_SU5": "10/43",
+        "rV7_DarkRank": "52/301"
+      }
+    },
+    "sm_qou_slice_unique_survivor": {
+      "name": "SM_QOU_Slice",
+      "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+        3,
+        5,
+        4,
+        3,
+        2,
+        3,
+        1,
+        7
+      ],
+      "passesGeneralTowerFunnel": true,
+      "relaxedFilter": "NONE (unique survivor of all 10 General-Tower filters)",
+      "physicalObstruction": "NONE — 2 photons, 2 gravitons, marginal YM, unique minimal hyperbolic Bring g=4 (1 Schottky eq, 10/21 Hurwitz max), SU(3)xSU(2) spectral lock, N_CP=1, confining b_1=26, 0 tree FCNCs, r_D=7 d_{Delta B_D=1}=12 cogenesis",
+      "invariants": {
+        "photonDOF": 2,
+        "gravitonDOF": 2,
+        "ymCouplingDim": 0,
+        "canonicalBringGenusBN": 4,
+        "calibrations_2g": 8,
+        "schottkyCodim": 1,
+        "deltaBOperatorDim_rV": 6,
+        "deltaBOperatorDim_rD": 12,
+        "sphaleronExactRational": "28/79",
+        "caswellB1ExactRational": "26",
+        "diracCpPhases": 1,
+        "higgsGGRateMultiplier": 1,
+        "extraFlavorParamsMultiHiggs": 0
+      }
+    },
+    "exotic_nonsm_universe_atlas": [
+      {
+        "name": "U_1D",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          1,
+          3,
+          0,
+          3,
+          2,
+          3,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop graviton propagation & marginal YM ([g_YM^2] = 0), setting d = 1",
+        "physicalObstruction": "Schwinger 1+1D confining wire: 0 photons, 0 gravitons, g(B_3) = 0 sphere (0 calibrations), super-renormalizable [g_YM^2] = +2",
+        "invariants": {
+          "photonDOF": 0,
+          "gravitonDOF": 0,
+          "ymCouplingDim": 2,
+          "canonicalBringGenusBN": 0,
+          "calibrations_2g": 0,
+          "schottkyCodim": 0,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "28/79",
+          "caswellB1ExactRational": "26",
+          "diracCpPhases": 1,
+          "higgsGGRateMultiplier": 1,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_2D",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          2,
+          4,
+          0,
+          3,
+          2,
+          3,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop graviton propagation & marginal YM, setting d = 2",
+        "physicalObstruction": "2+1D anyonic Chern-Simons flatland: 1 photon, 0 gravitons (topological GR, no Newtonian attraction), g(B_4) = 0 conic (0 calibrations), [g_YM^2] = +1",
+        "invariants": {
+          "photonDOF": 1,
+          "gravitonDOF": 0,
+          "ymCouplingDim": 1,
+          "canonicalBringGenusBN": 0,
+          "calibrations_2g": 0,
+          "schottkyCodim": 0,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "28/79",
+          "caswellB1ExactRational": "26",
+          "diracCpPhases": 1,
+          "higgsGGRateMultiplier": 1,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_4D",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          4,
+          6,
+          49,
+          3,
+          2,
+          3,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop Kepler stability (d <= 3), marginal YM, and minimal-hyperbolic window (g <= 48), setting d = 4",
+        "physicalObstruction": "4+1D hyper-weak universe: unstable 1/r^3 Kepler orbits, non-renormalizable [g_YM^2] = -1, genus jumps 12.25x to g(B_6) = 49 (98 calibrations, 1,081 Schottky equations, Hurwitz density drops 2.67x to 5/28)",
+        "invariants": {
+          "photonDOF": 3,
+          "gravitonDOF": 5,
+          "ymCouplingDim": -1,
+          "canonicalBringGenusBN": 49,
+          "calibrations_2g": 98,
+          "schottkyCodim": 1081,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "28/79",
+          "caswellB1ExactRational": "26",
+          "diracCpPhases": 1,
+          "higgsGGRateMultiplier": 1,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_Hyp2",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          3,
+          5,
+          2,
+          3,
+          2,
+          3,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop S_5 symmetric power-sum curve tower (Branch B hyperelliptic g = 2)",
+        "physicalObstruction": "Breaks S_5 permutation symmetry: g = 2 != g(B_5) = 4, only 4 calibrations (alpha_em off-target), 2g - 1 = 3 unfixed continuous moduli",
+        "invariants": {
+          "photonDOF": 2,
+          "gravitonDOF": 2,
+          "ymCouplingDim": 0,
+          "canonicalBringGenusBN": 4,
+          "calibrations_2g": 4,
+          "schottkyCodim": 0,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "28/79",
+          "caswellB1ExactRational": "26",
+          "diracCpPhases": 1,
+          "higgsGGRateMultiplier": 1,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_SU5",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          3,
+          5,
+          4,
+          5,
+          2,
+          3,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop spectral unification lock r_V = 3, setting r_V = 5",
+        "physicalObstruction": "SU(5)_c x SU(2)_L color-extended universe: d_{Delta B = 1} = 9, sphaleron shifts from 28/79 to 10/43, breaks g_col^2 = g_2^2 spectral unification (3/5 miss)",
+        "invariants": {
+          "photonDOF": 2,
+          "gravitonDOF": 2,
+          "ymCouplingDim": 0,
+          "canonicalBringGenusBN": 4,
+          "calibrations_2g": 8,
+          "schottkyCodim": 1,
+          "deltaBOperatorDim_rV": 9,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "10/43",
+          "caswellB1ExactRational": "26",
+          "diracCpPhases": 1,
+          "higgsGGRateMultiplier": 1,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_2Gen",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          3,
+          5,
+          4,
+          3,
+          2,
+          2,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop minimal CKM CP-violation filter (N_CP >= 1), setting N_g = 2",
+        "physicalObstruction": "Two-generation CP-conserving universe: N_CP = 0 identically (zero Kobayashi-Maskawa CP phase, fails Sakharov CP condition)",
+        "invariants": {
+          "photonDOF": 2,
+          "gravitonDOF": 2,
+          "ymCouplingDim": 0,
+          "canonicalBringGenusBN": 4,
+          "calibrations_2g": 8,
+          "schottkyCodim": 1,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "20/57",
+          "caswellB1ExactRational": "154/3",
+          "diracCpPhases": 0,
+          "higgsGGRateMultiplier": 0,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_4Gen",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          3,
+          5,
+          4,
+          3,
+          2,
+          4,
+          1,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop Z-width / oblique-S / H->gg generation ceiling (N_g <= 3), setting N_g = 4",
+        "physicalObstruction": "Four-generation universe: Caswell-Jones b_1 drops 39x to 2/3 (conformal edge), Peskin-Takeuchi Delta S = 2/(3 pi) = +0.212, 9x H -> gg blow-up, LEP Gamma_Z excluded",
+        "invariants": {
+          "photonDOF": 2,
+          "gravitonDOF": 2,
+          "ymCouplingDim": 0,
+          "canonicalBringGenusBN": 4,
+          "calibrations_2g": 8,
+          "schottkyCodim": 1,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "36/101",
+          "caswellB1ExactRational": "2/3",
+          "diracCpPhases": 3,
+          "higgsGGRateMultiplier": 9,
+          "extraFlavorParamsMultiHiggs": 0
+        }
+      },
+      {
+        "name": "U_2HDM",
+        "tuple_d_N_g_rV_rW_Ng_NH_rD": [
+          3,
+          5,
+          4,
+          3,
+          2,
+          3,
+          2,
+          7
+        ],
+        "passesGeneralTowerFunnel": false,
+        "relaxedFilter": "Drop Glashow-Weinberg-Paschos tree-level zero-FCNC lock (extraFlavorParams = 0), setting N_H = 2",
+        "physicalObstruction": "Generic 2HDM universe: injects +72 unwanted flavor parameters (20 -> 92 Dirac / 22 -> 94 Majorana) and [Y_1, Y_2] != 0 tree-level FCNCs requiring M_{H^0} >= 1.60e4 TeV (64,983 v_EW) without ad-hoc Z_2",
+        "invariants": {
+          "photonDOF": 2,
+          "gravitonDOF": 2,
+          "ymCouplingDim": 0,
+          "canonicalBringGenusBN": 4,
+          "calibrations_2g": 8,
+          "schottkyCodim": 1,
+          "deltaBOperatorDim_rV": 6,
+          "deltaBOperatorDim_rD": 12,
+          "sphaleronExactRational": "8/23",
+          "caswellB1ExactRational": "26",
+          "diracCpPhases": 1,
+          "higgsGGRateMultiplier": 1,
+          "extraFlavorParamsMultiHiggs": 72
+        }
+      }
+    ],
+    "dual_engine_130_120_dps_certification": {
+      "metrics": {
+        "q0_proton_anchor": {
+          "flint130": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "mpmath120": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "relDiff": "4.01222219174e-120"
+        },
+        "C_sph_SM_rV3_28_over_79": {
+          "flint130": "0.3544303797468354430379746835443037974683544303797468354430379746835443037974683544304",
+          "mpmath120": "0.3544303797468354430379746835443037974683544303797468354430379746835443037974683544304",
+          "relDiff": "3.87259191485e-121"
+        },
+        "C_sph_U_SU5_rV5_10_over_43": {
+          "flint130": "0.2325581395348837209302325581395348837209302325581395348837209302325581395348837209302",
+          "mpmath120": "0.2325581395348837209302325581395348837209302325581395348837209302325581395348837209302",
+          "relDiff": "2.66240694146e-121"
+        },
+        "C_sph_DarkRank_rV7_52_over_301": {
+          "flint130": "0.1727574750830564784053156146179401993355481727574750830564784053156146179401993355482",
+          "mpmath120": "0.1727574750830564784053156146179401993355481727574750830564784053156146179401993355482",
+          "relDiff": "3.38851792549e-121"
+        },
+        "hurwitz_density_Bring_N5": {
+          "flint130": "0.4761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "mpmath120": "0.4761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "relDiff": "4.84073989356e-121"
+        },
+        "hurwitz_density_U4D_N6": {
+          "flint130": "0.1785714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "mpmath120": "0.1785714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "relDiff": "4.35666590421e-121"
+        },
+        "hurwitz_ratio_N5_over_N6": {
+          "flint130": "2.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "mpmath120": "2.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "1.30699977126e-120"
+        },
+        "U_SU5_spectral_ratio_3_over_5": {
+          "flint130": "0.6000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath120": "0.6000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "relDiff": "0.0"
+        },
+        "U_4Gen_caswell_b1_2_over_3": {
+          "flint130": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "mpmath120": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "2.90444393614e-121"
+        },
+        "b1_ratio_SM_over_U4Gen_39": {
+          "flint130": "39.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath120": "39.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "relDiff": "0.0"
+        },
+        "U_4Gen_peskin_takeuchi_DeltaS": {
+          "flint130": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+          "mpmath120": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+          "relDiff": "1.45222196807e-121"
+        },
+        "SU7_dark_D2_ratio_14_over_3": {
+          "flint130": "4.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "mpmath120": "4.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "relDiff": "8.29841124611e-121"
+        },
+        "SU7_dark_D3_ratio_2q7_over_q3": {
+          "flint130": "5.010563776330398877711155428156709010410543948886147617929028775559517539474394023000",
+          "mpmath120": "5.010563776330398877711155428156709010410543948886147617929028775559517539474394023000",
+          "relDiff": "5.41019825593e-120"
+        },
+        "SU7_dark_D4_ratio_6": {
+          "flint130": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath120": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "relDiff": "0.0"
+        },
+        "Planck_2018_OmegaDM_over_Omegab": {
+          "flint130": "5.364000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath120": "5.364000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "relDiff": "0.0"
+        },
+        "U_2HDM_FCNC_MH0_over_vEW": {
+          "flint130": "64982.62831581476133200579238903150093828823166631907729541488666725015651675242004446",
+          "mpmath120": "64982.62831581476133200579238903150093828823166631907729541488666725015651675242004446",
+          "relDiff": "1.95278484658e-121"
+        }
+      },
+      "maxDualRelDiff": "5.41019825593e-120",
+      "maxDualArbBound": "1.50795032017e-116",
+      "dualParityCleared1e115": true,
+      "su7DarkBracketsPlanckOmegaRatio": true,
+      "u4GenDeltaSExceeds0p20": true,
+      "u2HDMFcncExceeds1000vEW": true
+    },
+    "comparison_boundary_literature": {
+      "Ehrenfest_1917_Tangherlini_1963": "Ehrenfest, Proc. K. Ned. Akad. Wet. 20, 200 (1917); Tangherlini, Nuovo Cimento 27, 636 (1963): stability of Keplerian planetary & atomic orbits requires d <= 3 spatial dimensions",
+      "Tegmark_1997": "Tegmark, Class. Quantum Grav. 14, L69 (1997): on the dimensionality of spacetime (3+1 uniqueness from hyperbolicity & stability)",
+      "Bring_1786_Hartshorne_1977": "Bring (1786); Klein (1884); Hartshorne, Algebraic Geometry (Springer, 1977): complete-intersection adjunction genus g(B_N) of S_N power-sum curve tower",
+      "Hurwitz_1893_Edge_1978": "Hurwitz, Math. Ann. 41, 403 (1893); Edge, Proc. R. Soc. Edinburgh 79A, 297 (1978): 84(g-1) automorphism ceiling and Bring curve S_5 symmetry",
+      "Witten_1982_SU2_Anomaly": "Witten, Phys. Lett. B 117, 324 (1982): global SU(2) anomaly requiring even number of left-handed fermion doublets (odd r_V for SU(r_V) x SU(2)_L)",
+      "Kobayashi_Maskawa_1973": "Kobayashi & Maskawa, Prog. Theor. Phys. 49, 652 (1973): N_CP = (N_g-1)(N_g-2)/2 requires N_g >= 3 for CKM CP violation",
+      "Caswell_1974_Jones_1974": "Caswell, Phys. Rev. Lett. 33, 244 (1974); Jones, Nucl. Phys. B 75, 531 (1974): two-loop QCD beta-function b_1 = 102 - (76/3) N_g",
+      "Glashow_Weinberg_1977": "Glashow & Weinberg, Phys. Rev. D 15, 1958 (1977); Paschos, Phys. Rev. D 15, 1966 (1977): tree-level natural flavor conservation uniquely automatic at N_H = 1",
+      "Harvey_Turner_1990": "Harvey & Turner, Phys. Rev. D 42, 3344 (1990): electroweak sphaleron chemical-potential equilibrium B = C_sph (B - L)",
+      "Peskin_Takeuchi_1990": "Peskin & Takeuchi, Phys. Rev. Lett. 65, 964 (1990): oblique electroweak parameter Delta S = 2/(3 pi) per degenerate fourth chiral generation",
+      "Planck_2018_PDG_2024": "Planck Collaboration VI, A&A 641, A6 (2020): Omega_DM / Omega_b = 5.364; Navas et al. (PDG 2024), Phys. Rev. D 110, 030001 (2024): LEP N_nu, oblique S, and Higgs/FCNC bounds"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

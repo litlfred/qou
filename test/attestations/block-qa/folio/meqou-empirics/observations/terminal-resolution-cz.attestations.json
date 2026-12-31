@@ -74,6 +74,21 @@
         "severity": "major",
         "evidence": "Pre-existing on main (same fail in the committed sidecar): uses prop:local-aether-q, which sits later in the chapter. Not introduced here; reordering the chapter is out of scope.",
         "notes": "Full read of the rewritten example (issue #8893)."
+      },
+      {
+        "field_hash": {
+          "md": "ab52627db4f5",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: uses[] now holds only meqou-standard-model:def:three-calibration-discipline (prop:local-aether-q removed), and all prose links point strictly upstream to meqou-foundations and meqou-standard-model."
       }
     ],
     "fit-section-chapter": [

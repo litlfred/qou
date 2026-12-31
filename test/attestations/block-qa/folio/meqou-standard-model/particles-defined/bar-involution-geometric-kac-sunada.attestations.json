@@ -497,6 +497,20 @@
         "reviewed_sha": "1686ffa45b5ba267fb68c261c7d3ca7a45bb4a51",
         "severity": "minor",
         "evidence": "Introduced by PR #8832: the new paragraph talks about the document and its process rather than the mathematics: 'The name is attached in this corpus to two unrelated things', 'invoked in the mass-theory blocks', and 'proposed as a candidate partner of the bar-involution in the tau-dictionary audits, where every natural candidate tested so far fails the gate set there'. The last clause points at internal audit work from paper prose. PROPOSED (not applied): name the blocks by title or link, and drop the audit clause or move it to authorNotes."
+      },
+      {
+        "field_hash": {
+          "md": "c3ae88b2cd6b",
+          "ts": "754323eb4d2d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: restated into two proved vacuum-ring / photon-audibility facts; the meta-commentary paragraph pointing at corpus naming and internal tau-dictionary audits was completely removed."
       }
     ],
     "trap-thesis-restatement": [
