@@ -83,3 +83,7 @@ Order: Q10 compute fix, then 2, then 1.
 - Job 1 (draft PR, claude/mass-identity-c-kz-loop-draft-2026-12-31): reword def:mass-identity-C to the traced KZ loop integral, built on prop:mass-identity-kz-every-coupling.
 - Job 2 (draft PR, claude/dilogarithm-kz-coefficient-test-2026-12-31): preregistered test of the clue that −Li₂(−z) is the depth-two KZ (P¹∖{0,−1,∞}) iterated-integral coefficient, and whether it survives the closed trace.
 - Order: overclaims PR, job 1, job 2, Bring geometry.
+
+## 2026-12-31 ~22:30Z: paused restatement recorded, Bring geometry drafted
+- #22228 §9 (commit 6e82014fc5): drafted statement, choices table (free: cover, loop class, χ, connection A, z, how z enters A, the power of Δ²; forced or removed: the split up to symmetry, the base point, the sheet, the crossed module, G_q), and the qou-t6pk tension. The Lean appears as a listing only. The block is unchanged.
+- #22253 (draft, geometry): ColourCubicPairCoordinates.lean (lean-direct exit 0); (i) e = −6 via pull-back of the Hopf bundle (a restatement of the known factor); (ii) the S_p step needs the ℍ reading plus a free complex structure and does not keep A₅; (iii) structural only, no loop class forced.
