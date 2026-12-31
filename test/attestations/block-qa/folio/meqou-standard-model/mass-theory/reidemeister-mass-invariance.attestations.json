@@ -957,6 +957,21 @@
         "severity": "minor",
         "evidence": "The table footnote does not parse aloud or on the page: 'R-III preserves writhe but is not the only invariance of writhe; writhe is a regular isotopy invariant (R-II + R-III), not a knot invariant (R-I + R-II + R-III).' The 'but is not the only invariance of writhe' clause has no readable referent.",
         "notes": "PROPOSED (structural, math-adjacent - not fixed inline): replace the footnote with 'Writhe is a regular isotopy invariant (invariant under R-II and R-III) but not a knot invariant, since R-I changes it by $\\pm1$.' THIS IS COUPLED TO A TABLE ERROR: the cell the footnote annotates, 'Writhe $w$ | x | ok | x*', marks writhe NOT invariant under R-III, which is false and is contradicted (a) by this very footnote's first clause and (b) by the block's own 'Shell number $n$' row, which gives the same quantity 'x | ok | ok'. Correct row is x / ok / ok; cell should read $\\checkmark^*$. Further non-trap findings on this block: absolute-mass excision violation ('proton mass ~938 MeV (from Vol(B_3))', and the m_e Vol rho/hbar_q^2 form read at K=B_3 is the guardrailed WRONG absolute-mass form); the R-II binding-energy argument concludes 'invariant' from '(q-q^-1) L_0 ... cancel to leading order' although q-1/q = 0.2090602988 = 18.8% of q at proton q0; and two display formulas lose the space before \\text{ so they render 'm_bareis invariant'."
+      },
+      {
+        "field_hash": {
+          "md": "3b4bfaa51739",
+          "ts": "413850a2ca4e",
+          "lean": "44c7014052f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: reidemeister-mass-invariance.md:105,107-108 fixed both the Writhe R-I table cell (\\times) and the footnote ('Writhe is a regular isotopy invariant (R-II + R-III), not a knot invariant (R-I + R-II + R-III).')."
       }
     ]
   }
