@@ -203,6 +203,21 @@
         "severity": "minor",
         "evidence": "'NS status | **Singular** (blowup) | **Unknown**' states the Navier-Stokes Millennium outcome as a bolded table cell with no scope marker and no cited invariant",
         "notes": "proposed: mark it as the conjectural consequence it is ('Singular (conjectured)'), or cite the block that proves the obstruction; see AGENTS.md (a)/(b) refutation-scope rule"
+      },
+      {
+        "field_hash": {
+          "md": "99357f09d48c",
+          "ts": "9765bcca67b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of observability-independent-motivation-table-data.md: unqualified 'NS status | Singular (blowup)' row replaced by 'Internal Euler class NS(A) = e(xi) | chi(A) != 0 (internally NS-singular label; 3D PDE blowup open)'.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

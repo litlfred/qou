@@ -517,6 +517,21 @@
         "severity": "major",
         "evidence": "Second sentence of the block: 'It is not an external mathematical coincidence, but the canonical action of R_top on the brane substrate.' Textbook not-X-but-Y, and NOT the substantive-contrast class - 'external mathematical coincidence' is not a technical alternative being ruled out, it is a rhetorical foil.",
         "notes": "fix applied: 'It is not an external mathematical coincidence, but the canonical action of $\\mathcal{R}_{\\mathrm{top}}$ on the brane substrate.' -> 'It is the canonical action of $\\mathcal{R}_{\\mathrm{top}}$ on the brane substrate.' $$ delimiters balance (2)."
+      },
+      {
+        "field_hash": {
+          "md": "1e5f5b732cae",
+          "ts": "abd7e6ec6680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of kashaev-as-archimedean-realization.md: 'It is not an external mathematical coincidence, but the canonical action...' simplified to 'It is the canonical action...'.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -621,6 +636,21 @@
         "severity": "major",
         "evidence": "The block closed on 'The Kashaev limit is the realization functor of the QOU.' - a verbatim restatement of both the block title ('Kashaev limit as the archimedean realization functor') and its opening sentence, placed as a capstone.",
         "notes": "fix applied: deleted the final sentence 'The Kashaev limit is the realization functor of the QOU.' The block now ends on the preceding (distinct) claim. $$ delimiters balance (2)."
+      },
+      {
+        "field_hash": {
+          "md": "1e5f5b732cae",
+          "ts": "abd7e6ec6680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of kashaev-as-archimedean-realization.md: trailing title restatement ('The Kashaev limit is the realization functor of the QOU.') removed.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -657,6 +687,22 @@
         "severity": "minor",
         "evidence": "'The fibre functor tau is the EXCLUSIVE archimedean route.' An unqualified uniqueness claim with nothing in the block establishing exclusivity.",
         "notes": "proposed (structural - uniqueness is a claim, not a construction): 'The fibre functor tau is the archimedean route used here,' or supply the argument for exclusivity."
+      },
+      {
+        "field_hash": {
+          "md": "1e5f5b732cae",
+          "ts": "abd7e6ec6680"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/kashaev-as-archimedean-realization.md:17 still closes 'The fibre functor tau is the exclusive archimedean route.' (and :7 calls the Volume Conjecture 'The Kashaev-Murakami-Murakami theorem confirms...').",
+        "notes": "Cold re-review (qou-vstf Batch 14): unsupported 'exclusive archimedean route' claim remains in live .md."
       }
     ],
     "trap-nonspeakable": [

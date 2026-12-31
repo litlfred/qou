@@ -192,7 +192,10 @@ def main() -> int:
         source="enumeration: {(3),(1,1,1)} pair + (2,1) sc = 1 + 1/2",
     )
 
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact partition conjugate-pair half-symmetric count hsc(n) enumeration; never reads q0",
+    })
     print(f"Witness emitted: {out.name}")
     print()
     print("Half-symmetric partition count hsc(n) at H_n(q):")

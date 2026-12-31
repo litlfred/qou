@@ -1,14 +1,6 @@
 {
   "$schema": "folio-reference/v1",
   "id": "squier1984",
-  "library": {
-    "docId": "squier-burau-unitary-1984",
-    "dir": "library/squier-burau-unitary-1984",
-    "pdf": "library/squier-burau-unitary-1984/squier-burau-unitary-1984.pdf",
-    "stage": "candidates",
-    "pages": 4,
-    "sections": 2
-  },
   "type": "article-journal",
   "title": "The Burau representation is unitary",
   "author": [
@@ -29,5 +21,15 @@
   "issue": "2",
   "note": "PDF library/squier-burau-unitary-1984/ — Cited from alpha-em-f-t2-burau-at-i.witness.json.",
   "page": "199-202",
-  "DOI": "10.1090/S0002-9939-1984-0727232-8"
+  "DOI": "10.1090/S0002-9939-1984-0727232-8",
+  "publisher": "American Mathematical Society",
+  "URL": "https://doi.org/10.1090/S0002-9939-1984-0727232-8",
+  "library": {
+    "docId": "squier-burau-unitary-1984",
+    "dir": "library/squier-burau-unitary-1984",
+    "pdf": "library/squier-burau-unitary-1984/squier-burau-unitary-1984.pdf",
+    "stage": "candidates",
+    "pages": 4,
+    "sections": 2
+  }
 }

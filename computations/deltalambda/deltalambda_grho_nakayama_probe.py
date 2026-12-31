@@ -313,7 +313,10 @@ def main():
                              "the correct home; the Nakayama route is closed")
     w.add_data("auditDoc", "docs/audits/2026-07-18-deltalambda-grho-nakayama-morphism.md")
     w.add_data("allPassed", all_passed)
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "imports proton-anchored q0 = qou_substrate.q_at(40) via t25_cinquefoil_deltalambda_sign_probe",
+    })
     print("witness ->", out)
     return 0 if (all_passed and reps_valid) else 1
 
