@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:42:16Z",
- "generatedBy": "preview-index.yml run 52895628793",
+ "generatedAt": "2026-12-31T03:45:24Z",
+ "generatedBy": "preview-index.yml run 52895936456",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -350,48 +350,6 @@
    "branch": "antigravity/w10-general-tower-t14-sp2g-siegel-2026-12-30",
    "updatedAt": "2026-12-31T00:12:20Z",
    "createdAt": "2026-12-31T00:12:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22150,
-   "title": "docs(vol1-4): Wave-19 strictly disjoint integration \u2014 General Tower T1/T2/T3/T5, Pillars 11\u201312, Higgs, 1S\u20132S QED & Nuclear Audits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "faf57f78efe1e130aaae6c0cf662258805a6bfbb",
-   "branch": "antigravity/w7-vol1234-wave19-general-tower-t1t2t3t5-2026-12-30",
-   "updatedAt": "2026-12-31T00:11:45Z",
-   "createdAt": "2026-12-31T00:11:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22149,
-   "title": "feat(foundations): general-tower Hurwitz division algebras, sedenion obstruction, and SL(2,K) ladder (Pillar T19)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "260a57a42d606ef04acad175808664410cd6ded9",
-   "branch": "antigravity/w14p-general-tower-hurwitz-sl2k-2026-12-30",
-   "updatedAt": "2026-12-31T00:10:51Z",
-   "createdAt": "2026-12-31T00:10:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22148,
-   "title": "feat(foundations): General Tower Pillar T17 \u2014 Molecular Simplex Hybridization (cos \u03b8_d = -1/d), Euler/Fullerene 12-Pentagon Lock, & d=3 Bond-Angle Exhaustion",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fa69ce2a4edd2af6b2c02a7998c9ccfb1213ed41",
-   "branch": "antigravity/w6-general-tower-t17-molecular-simplex-euler-cage-2026-12-30",
-   "updatedAt": "2026-12-31T00:10:33Z",
-   "createdAt": "2026-12-31T00:10:32Z",
    "author": "litlfred",
    "thread": {}
   },
