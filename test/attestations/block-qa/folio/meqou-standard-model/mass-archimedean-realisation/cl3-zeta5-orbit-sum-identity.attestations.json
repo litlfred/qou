@@ -672,6 +672,24 @@
         "severity": "minor",
         "evidence": "'The Tate-rational imaginary parts reduce the unproved depth-3 elements.' -- the verb has no object of the right type; imaginary parts do not reduce elements, they reduce the count of unproved generators.",
         "notes": "proposed: 'The Tate-rational imaginary parts remove two of the unproved depth-3 generators.'"
+      },
+      {
+        "field_hash": {
+          "md": "fea04a1bd236",
+          "ts": "2918a259a791",
+          "lean": "ff92bc270755",
+          "lean_statement": "5f82b06600fc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/cl3-zeta5-orbit-sum-identity.md:11 still reads 'The Tate-rational imaginary parts reduce the unproved depth-3 elements.' (wrong object type for 'reduce').",
+        "notes": "Cold re-review (qou-vstf Batch 13): 'reduce the unproved depth-3 elements' phrasing remains in live .md."
       }
     ]
   }
