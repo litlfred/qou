@@ -79,3 +79,32 @@ Milnor 1954; Polyak 1997; Kohno 1985; Bar-Natan 1995; Magnus–Karrass–Solitar
 `ThreeStrandPureBraidMilnor` (`mag2`); `HeckeWordFirstOrderLinking` (#17107). A grep of
 `lean/QOU`, `docs/audits` and `computations/probes` for a degree-2 symbol of a pure word with
 non-zero linking found none.
+
+## 6. Addendum 2026-12-31: the formula of §2 is proved for every word length (bean `qou-fst8`)
+
+[`HeckeSecondOrderThreeStrands.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeSecondOrderThreeStrands.lean)
+(sorry-free, lean-direct, v4.35):
+
+- `two_mul_secondOrder`: for **every** three-strand word `w` and basis element `g`,
+  `2·secondOrder w g` is the value at four integer counters `(a, b, c, m)` of a quadratic
+  polynomial that depends only on the arrangement of `w` and on `g`. The counters are updated one
+  letter at a time: `a, b, c` count, with sign, the crossings where strand `0` passes over `1`,
+  `0` over `2`, `1` over `2`; `m` is the three-term Gauss count.
+- `two_mul_secondOrder_pure`: for a pure word,
+  `2·secondOrder w = (a²−a+b²−b+c²−c)·1 + 2(m−b)·T₀T₁ + 2(ab+ac+bc−m)·T₁T₀`, which is §2 doubled.
+- `firstOrder_pure`: `firstOrder w = a·t₀₁ + b·t₀₂ + c·t₁₂` on pure words, so `a, b, c` are the
+  linking numbers there (compare #15429, #17107).
+- `eval_pure_mod_cube`: the image of every pure three-strand word modulo `h³`.
+
+How the induction closes: the polynomial is stored as its eleven coefficients; one letter changes
+the counters by an affine map, whose pull-back on coefficient vectors is explicit; the one-letter
+identities `step_one`, `step_two` are then equalities of coefficient vectors over the 6
+arrangements, 4 letters and 6 basis elements, checked by `decide`. The proof does not use the fit.
+
+Probe additions (preregistered before running): D5, on all 5,461 words of length ≤ 6 the
+per-arrangement quadratic fit exists (this is where the tables came from); D6, the Lean counters,
+mirrored in Python, equal the oriented counts and `gaussTriple` on every one of those words, and
+on pure words `a, b, c` are the linking numbers. Both hold.
+
+Still open: the same statement for more than three strands; and the trace of a pure word with
+non-zero linking through degree 4 (the mixing of two- and three-body terms noted in §3).

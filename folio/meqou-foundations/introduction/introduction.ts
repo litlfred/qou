@@ -60,7 +60,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Chapter overview",
+      title: "Volume and chapter overview",
       label: "sec:chapter-overview",
       blocks: [
         "chapter-overview",
