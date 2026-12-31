@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T03:27:32Z",
- "generatedBy": "preview-index.yml run 52893795921",
+ "generatedAt": "2026-12-31T03:30:26Z",
+ "generatedBy": "preview-index.yml run 52894149669",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -667,93 +667,6 @@
    "branch": "antigravity/w11-general-tower-t3-adstar-fluid-gravity-cosmo-2026-12-30",
    "updatedAt": "2026-12-30T23:53:20Z",
    "createdAt": "2026-12-30T23:53:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22126,
-   "title": "feat(nuclear): Track-1 differential nuclear precision audit (S2n, S2p, delta_2n, Delta5, Qbeta, Garvey-Kelson)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cc3f888a30f7de95991f3292b7117b0ee9ff71a9",
-   "branch": "antigravity/w9-differential-sep-shellgap-stagger-2026-12-30",
-   "updatedAt": "2026-12-30T23:53:19Z",
-   "createdAt": "2026-12-30T23:53:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22125,
-   "title": "qa(attestations): drain 30 stale trap-* stores in qou-vstf batch 21 (71 -> 41)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1b2bf2e302272f6a7bfc7546229b7a81c29094c2",
-   "branch": "claude/vstf-batch21-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T23:53:09Z",
-   "createdAt": "2026-12-30T23:53:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
-  },
-  {
-   "number": 22124,
-   "title": "feat(foundations): general-tower Cl(1,d) Bott mod-8 spinor and anomaly parity exhaustion (Pillar T5)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6e689c7f465f0f62b1cbdbf3e64dfa089f6cfccb",
-   "branch": "antigravity/w14n-general-tower-clifford-bott-spinor-2026-12-30",
-   "updatedAt": "2026-12-30T23:52:41Z",
-   "createdAt": "2026-12-30T23:52:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22123,
-   "title": "Generic-(r_V, N_g) Higgs Quartic Stability-Triviality Window, 2-Loop RG Metastability & QOU Near-Criticality Audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cd3d39a0080a94762f3ee7e371e164d181c36a13",
-   "branch": "antigravity/w12-generic-higgs-stability-metastability-2026-12-30",
-   "updatedAt": "2026-12-30T23:52:24Z",
-   "createdAt": "2026-12-30T23:52:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22121,
-   "title": "feat(foundations): General Tower Pillar T2 coupling, curvature & Yang-Mills dimension ladder across B_N and H_g",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "14a0b0296c997aa2cf2a02e4b71b01c35615ebe3",
-   "branch": "antigravity/w13-general-tower-pillar-t2-2026-12-30",
-   "updatedAt": "2026-12-30T23:51:35Z",
-   "createdAt": "2026-12-30T23:51:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22120,
-   "title": "StandardModel: Hydrogen 1S-2S (15-Digit Benchmark), Rydberg R_inf, Exact Dirac-Sommerfeld, and Exotic 1S-2S Ladder at QOU Form-C alpha(0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2e0cacf6eb331bb0fb7e3c072d2323873f879c32",
-   "branch": "antigravity/w4-m29-hydrogen-1s2s-exotic-qed-2026-12-30",
-   "updatedAt": "2026-12-30T23:50:03Z",
-   "createdAt": "2026-12-30T23:50:02Z",
    "author": "litlfred",
    "thread": {}
   },
