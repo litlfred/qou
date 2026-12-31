@@ -1,0 +1,438 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:06:45.350259+00:00",
+  "commitSha": "88e9f70c7846b7eb1e849a8244e9459cef0d85ca",
+  "assertions": [
+    {
+      "name": "sympy_all_lean_theorems_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "dual_engine_rel_diff_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=2.44061376981e-115"
+    },
+    {
+      "name": "arb_radius_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rad=1.62537795991e-124"
+    },
+    {
+      "name": "qou_coupled_ratio_R_gt_3_same_sign",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "R_QOU=3.072703961"
+    },
+    {
+      "name": "mm_3line_wronskian_cancels_stretch_to_1e-110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "rel_err=0e-126"
+    },
+    {
+      "name": "mm_opposite_sign_shifter_amplifies_lever",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "gain=1.92807x"
+    },
+    {
+      "name": "espresso_combined_tightens_jwst_by_ge_20x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "factor=21.4153x"
+    },
+    {
+      "name": "pks1830_methanol_locks_dq_lt_2e-8_robust",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "u95=1.8669004e-8"
+    },
+    {
+      "name": "webb_dipole_coupled_dmu_exceeds_pks1830_by_ge_50x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "ratio=55.3107x"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 54,
+  "computation": "quasar-many-multiplet-h2-coupled-q-variation",
+  "scriptFile": "quasar_many_multiplet_h2_coupled_q_variation_probe.py",
+  "scriptHash": "62c0de871d74",
+  "scriptCommitSha": "88e9f70c7846b7eb1e849a8244e9459cef0d85ca",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quasar_many_multiplet_h2_coupled_q_variation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quasar_many_multiplet_h2_coupled_q_variation_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified Quasar Many-Multiplet (VLT/ESPRESSO 2022 HE 0515-4414, UVES LP, VLT/X-SHOOTER J1120+0641) and Molecular H2 / CH3OH / NH3 Coupled QOU R_QOU = kappa_mu / kappa_alpha = +3.0727 Cross-Check (z = 0.685 - 7.085).",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "upstream_witness_provenance": {
+      "quantum_pressure_21857_path": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "quantum_pressure_21857_sha256": "582171f33555253f9bc74c8feec5d154df8fbb652d1ab6628b694177db9c1590",
+      "quantum_pressure_21857_commitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+      "th229_coupled_drift_path": "computations/nuclear/th229-optical-clock-coupled-drift.witness.json",
+      "th229_coupled_drift_sha256": "868812da1f7319ab6e85fc7228cc6ba1743414f884d53e35500c86db1df391b8",
+      "th229_coupled_drift_commitSha": "9798d20453b79452a5333b9a48d982d837f74d03"
+    },
+    "sympy_stage_t2_certification": {
+      "mm_two_line_inversion_defect": "0",
+      "mm_three_line_linear_stretch_cancel_defect": "0",
+      "qou_coupled_mu_alpha_lock_defect": "0",
+      "qou_mu_magnitude_dominance_defect": "0",
+      "total_defects": "0"
+    },
+    "part1_qou_coupled_elasticity_lock_85dps": {
+      "arms": {
+        "Form_A": {
+          "kappa_alpha_85dps": "-6.833390291399182995702767753425356380590121712796245923986561366024712078868574556590",
+          "kappa_mu_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+          "R_QOU_kappa_mu_over_kappa_alpha_85dps": "3.072703959310896393111993493477305195539852405169965199741999907036291933313684824359",
+          "inv_R_QOU_kappa_alpha_over_kappa_mu_85dps": "0.3254462562102032728862852646491377844847699482974896438108876734684991229507769144583"
+        },
+        "Form_B": {
+          "kappa_alpha_85dps": "-6.833390292973695059778497766946446769496995495283176147802373829103791484774844906255",
+          "kappa_mu_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+          "R_QOU_kappa_mu_over_kappa_alpha_85dps": "3.072703958602900911243665328188725145875705419620766888574069646169724078592450885189",
+          "inv_R_QOU_kappa_alpha_over_kappa_mu_85dps": "0.3254462562851908024667630608553551167624024275043405497526038237980228276905637325645"
+        },
+        "Form_C": {
+          "kappa_alpha_85dps": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+          "kappa_mu_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+          "R_QOU_kappa_mu_over_kappa_alpha_85dps": "3.072703960509236288459821860364920940492453190099171301172756521252954394178381465540",
+          "inv_R_QOU_kappa_alpha_over_kappa_mu_85dps": "0.3254462560832807845435931196887188007681105386569481336003411241849757831488520149499"
+        },
+        "Smooth_Full_th229": {
+          "kappa_alpha_85dps": "-6.861933022781511065371888643224525932147238647718808213465250276063579718417305140117",
+          "kappa_mu_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+          "R_QOU_kappa_mu_over_kappa_alpha_85dps": "3.059922813905242763288088096131585571867468487966368010052591366137294358471315727128",
+          "inv_R_QOU_kappa_alpha_over_kappa_mu_85dps": "0.3268056290360294030440704796840475389125055282296051142021773359216328028288447602213"
+        }
+      },
+      "R_QOU_FormC_85dps": "3.072703960509236288459821860364920940492453190099171301172756521252954394178381465540",
+      "R_QOU_exceeds_3": "1",
+      "comparison_alpha_only_R": "0",
+      "comparison_GUT_dilaton_typical_R_range": "-38 to -50 (opposite sign, ~12x larger magnitude)"
+    },
+    "part2_many_multiplet_atomic_lever_and_stretch_cancellation": {
+      "transitions": [
+        {
+          "label": "FeII_1608",
+          "ion": "Fe II",
+          "role": "negative_shifter",
+          "omega0_cm_inv": "62171.625",
+          "q_cm_inv": "-1300",
+          "gamma_v_kms_per_unit_dalpha_24dps": "12537.2368954486874036186",
+          "dv_m_s_per_1ppm_dalpha_12dps": "12.5372368954"
+        },
+        {
+          "label": "FeII_2382",
+          "ion": "Fe II",
+          "role": "positive_shifter",
+          "omega0_cm_inv": "41968.064",
+          "q_cm_inv": "1460",
+          "gamma_v_kms_per_unit_dalpha_24dps": "-20858.5742091891586898076",
+          "dv_m_s_per_1ppm_dalpha_12dps": "-20.8585742092"
+        },
+        {
+          "label": "FeII_2600",
+          "ion": "Fe II",
+          "role": "positive_shifter",
+          "omega0_cm_inv": "38458.991",
+          "q_cm_inv": "1330",
+          "gamma_v_kms_per_unit_dalpha_24dps": "-20735.0197585786897009337",
+          "dv_m_s_per_1ppm_dalpha_12dps": "-20.7350197586"
+        },
+        {
+          "label": "MgII_2796",
+          "ion": "Mg II",
+          "role": "anchor",
+          "omega0_cm_inv": "35760.851",
+          "q_cm_inv": "211",
+          "gamma_v_kms_per_unit_dalpha_24dps": "-3537.73508566672532485315",
+          "dv_m_s_per_1ppm_dalpha_12dps": "-3.53773508567"
+        },
+        {
+          "label": "MgII_2803",
+          "ion": "Mg II",
+          "role": "anchor",
+          "omega0_cm_inv": "35669.314",
+          "q_cm_inv": "120",
+          "gamma_v_kms_per_unit_dalpha_24dps": "-2017.14532328824714711362",
+          "dv_m_s_per_1ppm_dalpha_12dps": "-2.01714532329"
+        }
+      ],
+      "opposite_sign_lever_Fe2382_minus_Fe1608_kms_24dps": "33395.8111046378460934262",
+      "anchor_lever_Fe2382_minus_Mg2796_kms_24dps": "17320.8391235224333649544",
+      "opposite_sign_amplification_factor_24dps": "1.92807120177479852732948",
+      "three_line_wronskian_stretch_cancellation_rel_err": "0e-126"
+    },
+    "part3_unified_cosmic_dq_over_q0_stability_ladder": {
+      "reference_JWST_DJA_v45_Balmer_dq_over_q0": "5.5e-6",
+      "reference_Planck2018_CMB_dq_over_q0": "2.9268e-4",
+      "reference_Sr_Cs_clock_yr_inv": "1.33e-17",
+      "quasar_benchmarks": [
+        {
+          "id": "B0218+357_NH3_Kanekar2011",
+          "channel": "mu",
+          "z": "0.68466",
+          "lookback_Gyr": "6.2",
+          "tracer": "NH3 (1,1) vs CS/H2CO (GBT)",
+          "obs_val_plusminus_tot": "-3.5000000e-7 +/- 1.2000000e-7",
+          "pub_bound_label": "3sigma_upper",
+          "pub_bound_obs": "3.6e-7",
+          "dq_over_q0_central_85dps": "1.666905954675802380344049261266919954485506490317254465274568719063620280308436298686e-8",
+          "dq_over_q0_1sigma_85dps": "5.715106130317036732608168895772296986807450823944872452369949893932412389628924452638e-9",
+          "abs_dq_over_q0_95CL_85dps": "2.787046173000349222705977898816392354878680373786893050813926857402055213701020507936e-8",
+          "abs_dq_over_q0_from_pub_bound_85dps": "1.714531839095111019782450668731689096042235247183461735710984968179723716888677335792e-8",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "197.341545801",
+          "ref": "Kanekar (2011), ApJL 728, L12 (arXiv:1101.4029)",
+          "notes": "Cross-species (NH3 vs CS/H2CO) systematic caveats noted by author"
+        },
+        {
+          "id": "PKS1830-211_CH3OH_Bagdonaite2013",
+          "channel": "mu",
+          "z": "0.88582",
+          "lookback_Gyr": "7.5",
+          "tracer": "CH3OH 4 lines (Effelsberg/IRAM)",
+          "obs_val_plusminus_tot": "0 +/- 1.0000000e-7",
+          "pub_bound_label": "1sigma",
+          "pub_bound_obs": "1.0e-7",
+          "dq_over_q0_central_85dps": "0",
+          "dq_over_q0_1sigma_85dps": "4.762588441930863943840140746476914155672875686620727043641624911610343658024103710532e-9",
+          "abs_dq_over_q0_95CL_85dps": "9.334501819371223686349405312912270003276449028913654879494651152820291111604868410414e-9",
+          "abs_dq_over_q0_from_pub_bound_85dps": "4.762588441930863943840140746476914155672875686620727043641624911610343658024103710532e-9",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "589.211947936",
+          "ref": "Bagdonaite et al. (2013), Science 339, 46",
+          "notes": "Single-species methanol torsion-rotation transitions"
+        },
+        {
+          "id": "PKS1830-211_CH3OH_Kanekar2015_stat2line",
+          "channel": "mu",
+          "z": "0.88582",
+          "lookback_Gyr": "7.5",
+          "tracer": "CH3OH 12.179 vs 60.531 GHz (VLA)",
+          "obs_val_plusminus_tot": "0 +/- 5.5000000e-8",
+          "pub_bound_label": "2sigma_upper",
+          "pub_bound_obs": "1.1e-7",
+          "dq_over_q0_central_85dps": "0",
+          "dq_over_q0_1sigma_85dps": "2.619423643061975169112077410562302785620081627641399874002893701385689011913257040793e-9",
+          "abs_dq_over_q0_95CL_85dps": "5.133976000654173027492172922101748501802046965902510183722058134051160111382677625728e-9",
+          "abs_dq_over_q0_from_pub_bound_85dps": "5.238847286123950338224154821124605571240163255282799748005787402771378023826514081585e-9",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "1071.29445079",
+          "ref": "Kanekar et al. (2015), MNRASL 448, L104 (arXiv:1412.7757)",
+          "notes": "Deep VLA statistical 2-sigma bound; 12.179 GHz profile differs at >4 sigma due to frequency-dependent blazar structure"
+        },
+        {
+          "id": "PKS1830-211_CH3OH_Kanekar2015_robust3line",
+          "channel": "mu",
+          "z": "0.88582",
+          "lookback_Gyr": "7.5",
+          "tracer": "CH3OH 48.372/48.377/60.531 GHz (VLA)",
+          "obs_val_plusminus_tot": "0 +/- 2.0000000e-7",
+          "pub_bound_label": "2sigma_upper",
+          "pub_bound_obs": "4.0e-7",
+          "dq_over_q0_central_85dps": "0",
+          "dq_over_q0_1sigma_85dps": "9.525176883861727887680281492953828311345751373241454087283249823220687316048207421064e-9",
+          "abs_dq_over_q0_95CL_85dps": "1.866900363874244737269881062582454000655289805782730975898930230564058222320973682083e-8",
+          "abs_dq_over_q0_from_pub_bound_85dps": "1.905035376772345577536056298590765662269150274648290817456649964644137463209641484213e-8",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "294.605973968",
+          "ref": "Kanekar et al. (2015), MNRASL 448, L104 (arXiv:1412.7757)",
+          "notes": "Systematics-robust matched-frequency 3-line methanol 2-sigma bound immune to core-shift"
+        },
+        {
+          "id": "HE0515-4414_ESPRESSO_Murphy2022",
+          "channel": "alpha",
+          "z": "1.1508",
+          "lookback_Gyr": "8.4",
+          "tracer": "Fe II / Mg II / Zn II / Cr II (VLT/ESPRESSO LFC, R=145000)",
+          "obs_val_plusminus_tot": "1.3000000e-6 +/- 1.3601471e-6",
+          "pub_bound_label": "1sigma_stat_sys",
+          "pub_bound_obs": "1.360147e-6",
+          "dq_over_q0_central_85dps": "-1.902423167813542211251613818264396922251725014065811264293568520650691740427882132678e-7",
+          "dq_over_q0_1sigma_85dps": "1.990442508626996437503936345142729152245745194250438768657615288958218212251065415577e-7",
+          "abs_dq_over_q0_95CL_85dps": "5.803618798020010957409679847032490239059949761624678802195528973105172084515879491235e-7",
+          "abs_dq_over_q0_from_pub_bound_85dps": "1.990442434178527690774806753900665138930705402081977687457772571274981860513663537781e-7",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "9.47684572577",
+          "ref": "Murphy et al. (2022), A&A 658, A123 (arXiv:2112.05819)",
+          "notes": "Blinded laser-frequency-comb calibrated analysis eliminating long-range wavelength distortions"
+        },
+        {
+          "id": "ESPRESSO_plus_28_Murphy2022",
+          "channel": "alpha",
+          "z": "1.5",
+          "lookback_Gyr": "9.4",
+          "tracer": "ESPRESSO + 28 distortion-mitigated absorbers",
+          "obs_val_plusminus_tot": "-5.0000000e-7 +/- 6.4031242e-7",
+          "pub_bound_label": "1sigma_stat_sys",
+          "pub_bound_obs": "0.640312e-6",
+          "dq_over_q0_central_85dps": "7.317012183898239274044668531786142008660480823330043324206032771733429770876469741068e-8",
+          "dq_over_q0_1sigma_85dps": "9.370347612062055230015867999519430667868391793213333810370949094348498318810214039343e-8",
+          "abs_dq_over_q0_95CL_85dps": "2.568255602616076520717916673453334500248006139993434968259461245417997696242832290058e-7",
+          "abs_dq_over_q0_from_pub_bound_85dps": "9.370341410992498772084179593850096323698819593896213402018026512268351766898908185685e-8",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "21.4153139368",
+          "ref": "Murphy et al. (2022), A&A 658, A123 (arXiv:2112.05819)",
+          "notes": "Weighted mean across z = 0.6 - 2.4 after wavelength-distortion mitigation"
+        },
+        {
+          "id": "UVES_LargeProgramme_Evans2014",
+          "channel": "alpha",
+          "z": "1.5",
+          "lookback_Gyr": "9.4",
+          "tracer": "VLT/UVES + Keck/HIRES + Subaru/HDS supercalibrated",
+          "obs_val_plusminus_tot": "-6.0000000e-7 +/- 2.1023796e-6",
+          "pub_bound_label": "1sigma_stat_sys",
+          "pub_bound_obs": "2.102380e-6",
+          "dq_over_q0_central_85dps": "8.780414620677887128853602238143370410392576987996051989047239326080115725051763689282e-8",
+          "dq_over_q0_1sigma_85dps": "3.076627435767766416243280916887301370715060306437476085197034757336201979082463172468e-7",
+          "abs_dq_over_q0_95CL_85dps": "6.908120430020429230043068727065793946883262880265212852485012310298146639694770776583e-7",
+          "abs_dq_over_q0_from_pub_bound_85dps": "3.076628015036796056993206045571309847233524334670523296788855835727385616339054490845e-7",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "7.96164464085",
+          "ref": "Evans et al. (2014), MNRAS 445, 128 (arXiv:1409.1923); Molaro et al. (2013), A&A 555, A68",
+          "notes": "Average of all UVES Large Programme results (includes HE 2217-2818 z=1.69: +1.3 +/- 2.6 ppm)"
+        },
+        {
+          "id": "H2_10Quasars_Ubachs2016",
+          "channel": "mu",
+          "z": "3.1",
+          "lookback_Gyr": "11.5",
+          "tracer": "H2 Lyman & Werner bands (10 quasar absorbers, VLT/Keck)",
+          "obs_val_plusminus_tot": "0 +/- 1.6666670e-6",
+          "pub_bound_label": "3sigma_upper",
+          "pub_bound_obs": "5.0e-6",
+          "dq_over_q0_central_85dps": "0",
+          "dq_over_q0_1sigma_85dps": "7.937648990747587216688215857508439085092844701993107279645056066558876633488058858921e-8",
+          "abs_dq_over_q0_95CL_85dps": "1.555750614378597926765690430465555430955074947367243443704271175291753612610515121898e-7",
+          "abs_dq_over_q0_from_pub_bound_85dps": "2.381294220965431971920070373238457077836437843310363521820812455805171829012051855266e-7",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "35.3527098056",
+          "ref": "Ubachs et al. (2016), Rev. Mod. Phys. 88, 021003 (arXiv:1511.04476)",
+          "notes": "Null result |Delta mu/mu| < 5e-6 (3-sigma) across z = 2.0 - 4.2 (10 - 12.4 Gyr lookback)"
+        },
+        {
+          "id": "J1120+0641_XSHOOTER_Wilczynska2020",
+          "channel": "alpha",
+          "z": "6.5",
+          "lookback_Gyr": "12.9",
+          "tracer": "4 absorbers z=5.5-7.1 (VLT/X-SHOOTER near-IR)",
+          "obs_val_plusminus_tot": "-2.1800000e-5 +/- 7.2700000e-5",
+          "pub_bound_label": "1sigma",
+          "pub_bound_obs": "7.27e-5",
+          "dq_over_q0_central_85dps": "3.190217312179632323483475479858757915775969638971898889353830288475775380102140807106e-6",
+          "dq_over_q0_1sigma_85dps": "1.063893571538803990446094804521705048059233911712188299339557165010040688685438700351e-5",
+          "abs_dq_over_q0_95CL_85dps": "2.404214814817706490941990708554313315605849427509096240422940198587927491400562752726e-5",
+          "abs_dq_over_q0_from_pub_bound_85dps": "1.063893571538803990446094804521705048059233911712188299339557165010040688685438700351e-5",
+          "tightening_factor_over_JWST_5p5e_6_12dps": "0.228764915934",
+          "ref": "Wilczynska et al. (2020), Sci. Adv. 6, eaay9672 (arXiv:2003.07627)",
+          "notes": "Highest-redshift direct Many-Multiplet measurement along z=7.085 quasar J1120+0641"
+        }
+      ]
+    },
+    "part4_webb_king_archival_dipole_coupled_qou_audit": {
+      "archival_dipole_amp_dalpha": "9.7e-6",
+      "archival_dipole_pole_ra_dec_deg": "(259.5, -61.0)",
+      "qou_coupled_mandatory_dmu_pole_85dps": "2.980522841693959199806027204553973312277679594396196162137573825615365762353030021573e-5",
+      "qou_coupled_mandatory_dmu_pole_err_24dps": "6.45267831706939620576563e-6",
+      "pks1830_angle_to_dipole_pole_deg_12dps": "42.0726717486",
+      "pks1830_cos_theta_12dps": "0.742295528585",
+      "pks1830_webb_pred_dalpha_24dps": "7.20026662727414820993974e-6",
+      "pks1830_qou_pred_dmu_85dps": "2.212428778234775626350295228259668245682485266151905434265211500981931229243041657500e-5",
+      "pks1830_pred_dmu_over_Kanekar2015_robust3line_2sigma_12dps": "55.3107194559",
+      "pks1830_pred_dmu_over_Kanekar2015_stat2line_2sigma_12dps": "201.129888930",
+      "pole_pred_dmu_over_Ubachs2016_H2_3sigma_12dps": "5.96104568339",
+      "he0515_angle_to_dipole_pole_deg_12dps": "74.8187501846",
+      "he0515_cos_theta_12dps": "0.261873360588",
+      "he0515_webb_pred_dalpha_24dps": "2.54017159770220052454675e-6",
+      "he0515_espresso_minus_webb_sigma_12dps": "-0.845312942009",
+      "audit_verdict": "Under QOU's parameter-free coupled lock R_QOU = +3.0727, the archival Webb/King 9.7 ppm alpha-dipole mandates dmu/mu = +29.81 ppm at the pole and +22.12 ppm toward PKS 1830-211 (42.07 deg from pole), exceeding Kanekar et al. (2015) systematics-robust 3-line methanol 2-sigma bound by 55.31x (and stat 2-line by 201.13x) and Ubachs et al. (2016) H2 3-sigma bound by 5.96x, independently corroborating ESPRESSO LFC wavelength-distortion audits."
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "50",
+      "max_rel_diff": "2.44061376981e-115",
+      "worst_key": "mm_gamma_FeII_1608",
+      "max_arb_radius": "1.62537795991e-124"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Dzuba, V. A., Flambaum, V. V., & Webb, J. K. (1999), PRL 82, 888",
+        "role": "Many-Multiplet relativistic q_i sensitivity formalism"
+      },
+      {
+        "ref": "Webb, J. K., King, J. A., Murphy, M. T., et al. (2011), PRL 107, 191101",
+        "role": "Archival Keck/VLT spatial dipole claim (4.1 sigma)"
+      },
+      {
+        "ref": "King, J. A., Webb, J. K., Murphy, M. T., et al. (2012), MNRAS 422, 3370",
+        "role": "Full 293-absorber VLT/Keck dipole analysis (A = 0.97 +0.22/-0.20 x 10^-5)"
+      },
+      {
+        "ref": "Molaro, P., Centurion, M., Whitmore, J. B., et al. (2013), A&A 555, A68",
+        "role": "UVES Large Programme HE 2217-2818 null constraint (+1.3 +/- 2.6 ppm)"
+      },
+      {
+        "ref": "Evans, T. M., Murphy, M. T., Whitmore, J. B., et al. (2014), MNRAS 445, 128",
+        "role": "3-telescope supercalibrated UVES Large Programme mean (-0.6 +/- 1.9_stat +/- 0.9_sys ppm)"
+      },
+      {
+        "ref": "Bagdonaite, J., Jansen, P., Henkel, C., et al. (2013), Science 339, 46",
+        "role": "PKS 1830-211 methanol Delta(mu)/mu = (0.0 +/- 1.0) x 10^-7 at z = 0.88582"
+      },
+      {
+        "ref": "Kanekar, N. (2011), ApJL 728, L12",
+        "role": "B0218+357 ammonia inversion vs rotational constraint (-3.5 +/- 1.2) x 10^-7 at z = 0.685"
+      },
+      {
+        "ref": "Kanekar, N., Ubachs, W., Menten, K. M., et al. (2015), MNRASL 448, L104",
+        "role": "VLA PKS 1830-211 methanol |Delta(mu)/mu| <= 1.1e-7 (stat 2-line) and <= 4e-7 (robust 3-line)"
+      },
+      {
+        "ref": "Ubachs, W., Bagdonaite, J., Salumbides, E. J., et al. (2016), Rev. Mod. Phys. 88, 021003",
+        "role": "10-quasar H2 Lyman/Werner null bound |Delta(mu)/mu| < 5e-6 (3-sigma, z = 2.0 - 4.2)"
+      },
+      {
+        "ref": "Wilczynska, M. R., Webb, J. K., Bainbridge, M., et al. (2020), Sci. Adv. 6, eaay9672",
+        "role": "VLT/X-SHOOTER J1120+0641 z = 5.5 - 7.1 bound (-2.18 +/- 7.27) x 10^-5"
+      },
+      {
+        "ref": "Murphy, M. T., Molaro, P., Leite, A. C. O., et al. (2022), A&A 658, A123",
+        "role": "VLT/ESPRESSO LFC HE 0515-4414 (+1.3 +/- 1.3_stat +/- 0.4_sys ppm) and 29-absorber weighted mean (-0.5 +/- 0.5_stat +/- 0.4_sys ppm)"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(WORK_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

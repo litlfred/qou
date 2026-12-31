@@ -77,7 +77,20 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
-from math import comb, factorial
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    return factorial(n) // (factorial(k) * factorial(n - k))
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -258,7 +271,10 @@ def main() -> int:
         "Nothing here computes a binding contribution or bears on whether the "
         "framework can reach AME. It establishes WHERE the program lives, not "
         "what it yields.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact Catalan Temperley-Lieb TL_n subalgebra dimension and q0-independent deuteron-real-sdp Gram support; never reads q0",
+    })
     print("\nwitness written")
     return 0
 

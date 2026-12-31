@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "neshveyev-tuset2010-autoequivalences",
-  "type": "article",
+  "type": "article-journal",
   "title": "Autoequivalences of the tensor category of $U_q\\mathfrak{g}$-modules",
   "author": [
     {
@@ -13,15 +13,20 @@
       "given": "Lars"
     }
   ],
-  "container-title": "arXiv",
+  "container-title": "International Mathematics Research Notices",
   "issued": {
     "date-parts": [
       [
-        2010
+        2012
       ]
     ]
   },
   "number": "arXiv:1012.4700",
   "URL": "https://arxiv.org/abs/1012.4700",
-  "note": "Theorem 5 (v3): the group of monoidal autoequivalences of the category of $U_q\\mathfrak{g}$-modules, for $q$ not a nontrivial root of unity. Cited in prf:descartes."
+  "note": "Theorem 5 (v3): the group of monoidal autoequivalences of the category of $U_q\\mathfrak{g}$-modules, for $q$ not a nontrivial root of unity. Cited in prf:descartes.",
+  "volume": "2012",
+  "issue": "15",
+  "page": "3498-3508",
+  "publisher": "Oxford University Press",
+  "DOI": "10.1093/imrn/rnr151"
 }

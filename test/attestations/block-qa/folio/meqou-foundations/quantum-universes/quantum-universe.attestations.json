@@ -632,6 +632,23 @@
         "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/quantum-universe.md (28 lines, kind=definition, title=\"Quantum Universe\"). L26 read 'The two clauses coincide only over a field, which is what allowed the weaker reading to pass unnoticed.' - the trailing clause narrates the manuscript's own drafting history inside scholarly prose (an authorNotes-class status remark per AGENTS.md 4d / one-voice Category H).",
         "notes": "FIX APPLIED: 'The two clauses coincide only over a field, which is what allowed the weaker reading to pass unnoticed.' -> 'The two clauses coincide only over a field.' Follow-up (not applied, touches the .ts): the deleted clause could be migrated to authorNotes with kind 'note' if the drafting history is worth keeping."
+      },
+      {
+        "field_hash": {
+          "md": "e24393b92249",
+          "ts": "ee365982a3e0",
+          "lean": "1fe3f6eba099",
+          "lean_statement": "079419ec62e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of quantum-universe.md: rewritten around the Time and Frame axioms; drafting-history clause ('which is what allowed the weaker reading to pass unnoticed') removed.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-thesis-restatement": [
