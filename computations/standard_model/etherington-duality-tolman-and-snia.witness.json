@@ -1,0 +1,278 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T19:31:03.213029+00:00",
+  "commitSha": "e0b36614e390a9952b45ad084465f2e99f05a12a",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification across all 10 Stage-T2 Etherington, Tolman & SN Ia identities"
+    },
+    {
+      "name": "flint_128dps_vs_mpmath_120dps_max_rel_discrepancy",
+      "computed": "5.26425935048e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Dual-engine certification across 60 quantities (0 quadrature)"
+    },
+    {
+      "name": "etherington_reciprocity_eta_dd_equals_1_across_8_redshifts",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |eta_DD(z) - 1| < 1e-118 across z in [0.01, 2.330]"
+    },
+    {
+      "name": "tolman_vs_tired_light_exact_cube_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "I_TL / I_FRW = (1+z)^3 gives exact 8x (z=1), 27x (z=2), 216x (z=5)"
+    },
+    {
+      "name": "snia_mb_h0_calibration_offset_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Delta M_B = +5 log10(73.04 / 67.36) = +0.1757 mag & L_SH0ES / L_Planck = 0.8505 < 1"
+    },
+    {
+      "name": "axion_free_cosmic_transparency_clears_pantheon_desi_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU #21866 tau_ALP = 0, eta_DD = 1 clears Pantheon+ + DESI DR1 opacity limits"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 462,
+  "computation": "etherington-duality-tolman-and-snia",
+  "scriptFile": "etherington_duality_tolman_and_snia_probe.py",
+  "scriptHash": "b14a36e736c8",
+  "scriptCommitSha": "e0b36614e390a9952b45ad084465f2e99f05a12a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/etherington_duality_tolman_and_snia_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/etherington_duality_tolman_and_snia_probe.py"
+  },
+  "description": "128/120/85-dps dual-engine (python-flint + mpmath + exact SymPy, 0 quadrature) zero-fit audit of Etherington distance-duality d_L = (1+z)^2 d_A, QOU #21866 axion-free cosmic transparency, Tolman (1+z)^(-4) dimming vs static tired light, and the Pantheon+/SH0ES/DES-SN5YR M_B <-> H_0 calibration bridge.",
+  "parameters": {
+    "work_dps": 120,
+    "flint_dps": 128,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps_mpmath": 120,
+      "flint_dps": 128,
+      "output_dps": 85,
+      "quadrature_calls": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "epistemic_verdict": "Exact zero-quadrature Pfaff 2F1 distances verify Etherington reciprocity eta_DD(z) = 1 to < 1e-118 across z = 0.01 .. 2.33, matching QOU's #21866 axion-free cosmic transparency prediction (tau_ALP = 0) and clearing combined Pantheon+ + DESI DR1 BAO opacity bounds (|eta_0| < 0.02, Delta tau(z=1) < 0.04). Tolman FRW (1+z)^(-4) dimming separates from static tired light by exact (1+z)^3 (8x = 2.258 mag at z=1; 27x = 3.578 mag at z=2; 216x = 5.836 mag at z=5). The exact SN Ia M_B <-> H_0 degeneracy maps SH0ES M_B = -19.253 mag to Planck+DESI M_B = -19.4287 mag (Delta M_B = +0.1757 mag, L_SH0ES/L_Planck = 0.8505), transparently linked to #21919's honest open Hubble tension."
+    },
+    "anchors_loaded_from_merged_witnesses": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "bbn_Neff_QOU": "3.04400000000",
+      "strong_cp_witness_allPassed": "True",
+      "axion_free_strong_cp_pr21866": "theta_bar_tree = 0 (real-q orientation lock, no PQ axion -> tau_ALP = 0)"
+    },
+    "symbolic_stage_t2_verification": {
+      "total_identities_checked": 10,
+      "defect_count": 0,
+      "defects": {}
+    },
+    "pillar1_etherington_duality_and_transparency_85dps": {
+      "max_abs_eta_DD_minus_1": "1.93629595742e-121",
+      "QOU_21866_axion_free_tau_ALP": "0",
+      "QOU_21866_axion_free_eta_DD": "1",
+      "Pantheon_DESI_z1_E_tau_upper_85dps": "1.020201340026755810160143920483151435303508991193925577274241055989764698001799473651",
+      "Pantheon_DESI_z1_delta_mu_mag_upper_85dps": "0.04342944819032518276511289189166050822943970058036665661144537831658646492088707747292",
+      "Pantheon_DESI_z1_max_flux_loss_pct_85dps": "3.92105608476767905607893086767541139720279062820834283765603661889578455791802757639",
+      "distance_duality_table": [
+        {
+          "z": "0.01",
+          "D_M_Mpc_85dps": "44.4005185005235899055654037430707261238193113828433864625014636400333883203149700306",
+          "d_L_Mpc_85dps": "44.84452368552882580462105778050143338505750449667182032712647827643372220351811973091",
+          "d_A_Mpc_85dps": "43.96090940645899990650039974561458032061317958697364996287273627726078051516333666396",
+          "mu_mag_85dps": "33.25854707766214970315025137938089942368385533974558220101023977831092259828051616774",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "9.68147978712e-122"
+        },
+        {
+          "z": "0.295",
+          "D_M_Mpc_85dps": "1218.075106111939274257913683852925500859689667101795461265137542553581854007188480323",
+          "d_L_Mpc_85dps": "1577.407262414961360163998220589538523613298118896825122338353117606888500939309082019",
+          "d_A_Mpc_85dps": "940.5985375381770457590067056779347496986020595380659932549324652923412000055509500567",
+          "mu_mag_85dps": "40.98971917997596813501667927546078610107739485297001560425760171951765661414618305763",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "0.0"
+        },
+        {
+          "z": "0.510",
+          "D_M_Mpc_85dps": "1985.798245264367505731801480449981822623815493260162957250615404381037175703502792667",
+          "d_L_Mpc_85dps": "2998.555350349194933655020235479472552161961394822846065448429260615366135312289216927",
+          "d_A_Mpc_85dps": "1315.098175671766560087285748642372067962791717390836395530208877073534553446028339515",
+          "mu_mag_85dps": "42.38456034945972525121798140257563992238220767259261011808729124036398984062556413837",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "0.0"
+        },
+        {
+          "z": "0.706",
+          "D_M_Mpc_85dps": "2603.572023819466913746791097307442377035606735740897381614480651188303507995309609719",
+          "d_L_Mpc_85dps": "4441.693872636010554852025612006496695222745091173970933034303990927245784639998194181",
+          "d_A_Mpc_85dps": "1526.126625919968882618283175443987325343263033845778066596999209371807449000767649308",
+          "mu_mag_85dps": "43.23774311549455933251136281776610842633624343041070849613474289085133275961692183266",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "0.0"
+        },
+        {
+          "z": "0.930",
+          "D_M_Mpc_85dps": "3224.780859254843799423606914974668494883741528842447526986419256498730239755938690004",
+          "d_L_Mpc_85dps": "6223.827058361848532887561345901110195125621150665923727083789165042549362728961671708",
+          "d_A_Mpc_85dps": "1670.870911531007149960418090660449997349088875047900273049958163988979398837273932645",
+          "mu_mag_85dps": "43.97028758198830462126446400488006871506198728358553671943396714414156881546199610045",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "0.0"
+        },
+        {
+          "z": "1.317",
+          "D_M_Mpc_85dps": "4122.05203121370309640974057797130026566396328889232295172335930847884187050422756717",
+          "d_L_Mpc_85dps": "9550.794556322150074381368919159502715543402940363512279143023517745476613958295273132",
+          "d_A_Mpc_85dps": "1779.047057062452782222589804907768781037532709923315904930237077461735809453702014316",
+          "mu_mag_85dps": "44.90019751607169631860346100488000529405334980075288367575364808863069217669594020485",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "0.0"
+        },
+        {
+          "z": "1.491",
+          "D_M_Mpc_85dps": "4466.221803198416109175239903104666828120349533444881691141661657568755802441354647806",
+          "d_L_Mpc_85dps": "11125.35851176725452795552259863372506884779068781120029263387918900377070388141442768",
+          "d_A_Mpc_85dps": "1792.943317221363351736346809756991902095684276774340301542216642942093858868468345165",
+          "mu_mag_85dps": "45.23157007452259804721049807914221692027704636212384026601678699846227164737559191233",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "0.0"
+        },
+        {
+          "z": "2.330",
+          "D_M_Mpc_85dps": "5762.833962956805987637316052829350831869193000599377004318051252327601873353155296259",
+          "d_L_Mpc_85dps": "19190.23709664616393883226245592173827012441269199592542437911067025091423826600713654",
+          "d_A_Mpc_85dps": "1730.58076965669849478598079664545070026101891909891201330872409979807864064659318206",
+          "mu_mag_85dps": "46.41540170252806247948445091371712292490895095364260100371756373782861053856947769291",
+          "eta_DD_85dps": "1.0",
+          "abs_eta_minus_1": "1.93629595742e-121"
+        }
+      ]
+    },
+    "pillar2_tolman_dimming_vs_tired_light_85dps": [
+      {
+        "z": "0.5",
+        "I_TL_over_I_FRW_85dps": "3.375",
+        "delta_mag_Tolman_minus_TL_85dps": "1.32068444291760931560966756397966711823954237046440492639578634383590722631927460167"
+      },
+      {
+        "z": "1.0",
+        "I_TL_over_I_FRW_85dps": "8.0",
+        "delta_mag_Tolman_minus_TL_85dps": "2.257724967479858964103041710433697700761424110965814059828205958453311419558183821152"
+      },
+      {
+        "z": "2.0",
+        "I_TL_over_I_FRW_85dps": "27.0",
+        "delta_mag_Tolman_minus_TL_85dps": "3.578409410397468279712709274413364819000966481430218986223992302289218645877458422822"
+      },
+      {
+        "z": "5.0",
+        "I_TL_over_I_FRW_85dps": "216.0",
+        "delta_mag_Tolman_minus_TL_85dps": "5.836134377877327243815750984847062519762390592396033046052198260742530065435642243974"
+      },
+      {
+        "z": "10.0",
+        "I_TL_over_I_FRW_85dps": "1331.0",
+        "delta_mag_Tolman_minus_TL_85dps": "7.810445138686687805626499784322681812800266428498398209474042640098147741749370106785"
+      }
+    ],
+    "pillar3_snia_mb_h0_calibration_bridge_85dps": {
+      "H0_SH0ES_over_Planck_lambda_85dps": "1.084323040380047505938242280285035629453681710213776722090261282660332541567695961995",
+      "Delta_MB_SH0ES_minus_Planck_mag_85dps": "0.1757934301732472096257725256217437549818073953407965350482630583075729489350031899669",
+      "MB_SH0ES_2022_mag": "-19.253",
+      "MB_Planck_DESI_inverse_ladder_mag_85dps": "-19.42879343017324720962577252562174375498180739534079653504826305830757294893500318997",
+      "L_SH0ES_over_L_Planck_85dps": "0.8505162739977134466372909741125209790671198185153238664105790882338474679360676800601",
+      "PantheonPlus_Om_pull_vs_Planck_sigma_85dps": "0.9627287897846238451871405842095444091884043095427610420842705670667603531870798401977",
+      "DESSN5YR_Om_pull_vs_Planck_sigma_85dps": "1.983667867937957143428108884083244785272011259348167037345986553150777500731859293589",
+      "DESSN5YR_minus_Planck_dmu_z0p510_mag_85dps": "-0.02713261677748146106690482019382486036806649667417983371909519728592681230775616746444"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "pantheon_desi_eta0_bound": "0.02",
+      "pantheon_desi_delta_tau_z1_bound": "0.04",
+      "planck_2018_H0_km_s_Mpc": "67.36",
+      "shoes_2022_H0_km_s_Mpc": "73.04",
+      "shoes_2022_MB_mag": "-19.253",
+      "shoes_2022_MB_err_mag": "0.027",
+      "pantheon_plus_2022_Om": "0.334",
+      "pantheon_plus_2022_Om_err": "0.018",
+      "des_sn5yr_2024_Om": "0.352",
+      "des_sn5yr_2024_Om_err": "0.017",
+      "lubin_sandage_2001_tolman_exponent_range": [
+        "3.5",
+        "4.4"
+      ],
+      "citations": [
+        "I. M. H. Etherington, Phil. Mag. 15 (1933) 761",
+        "R. C. Tolman, Proc. Natl. Acad. Sci. 16 (1930) 511; Relativity, Thermodynamics, and Cosmology (1934)",
+        "B. A. Bassett and M. Kunz, Phys. Rev. D 69 (2004) 101305 [astro-ph/0312443]",
+        "L. M. Lubin and A. Sandage, Astron. J. 122 (2001) 1084 [astro-ph/0106566]",
+        "D. Brout et al. (Pantheon+), Astrophys. J. 938 (2022) 110 [arXiv:2202.04077]",
+        "DES Collaboration (T. M. C. Abbott et al., DES-SN5YR), Astrophys. J. Lett. 973 (2024) L14 [arXiv:2401.02929]",
+        "A. G. Riess et al. (SH0ES), Astrophys. J. Lett. 934 (2022) L7 [arXiv:2112.04510]",
+        "DESI Collaboration (A. G. Adame et al.), JCAP 02 (2025) 021 [arXiv:2404.03002]"
+      ]
+    },
+    "dual_engine_crosscheck": {
+      "certified_quantities_count": 60,
+      "worst_quantity": "dL_z0.01_Mpc",
+      "max_abs_discrepancy": "5.3931264043e-116",
+      "max_rel_discrepancy": "5.26425935048e-119",
+      "max_flint_arb_rel_radius": "6.14938033771e-123"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873"
+}
