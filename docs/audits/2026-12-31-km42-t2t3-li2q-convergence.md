@@ -265,3 +265,13 @@ to 70 digits partway through the first runs. The probe now puts it back to 80
 after each call. The volumes themselves are computed at the producers' own
 70-digit default; the kernels and sums are at 80. The printed values did not
 change.
+
+## 7. Checks
+
+`scripts/precision-gates.sh --changed` (2 relevant files) exits 1. It reports
+12 red gates, and none of them names this probe or its witness. The reds are on
+other files, for example the tautological-assertion ratchet (8 sites in other
+probes) and the `c_3` superseded-literal guard (two `standard_model/` probes).
+The probe's witness holds no JSON float, and the source has no `float(`. The
+gate run rewrites ten audit witnesses; those rewrites were reverted and are not
+committed.
