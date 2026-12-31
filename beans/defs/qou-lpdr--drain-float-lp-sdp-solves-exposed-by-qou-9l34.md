@@ -2,7 +2,7 @@
 # qou-lpdr
 $schema: bean/1.0.0
 title: 'Drain the float LP/SDP solves the widened nonexact-compute ratchet exposed'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - nonexact-compute
     - exact-solutions
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-31T16:25:00Z
 parent: qou-sdx0
 ---
 
@@ -27,3 +27,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-31 — Verified Closed
+
+`scripts/nonexact-compute-audit.py` on `origin/main` (`3e204429f3da`) still audits `linprog`/`milp`/`cp.Problem`/`clarabel.DefaultSolver` under the `fit` category, and `scripts/nonexact-compute-baseline.json` records `0` `fit` entries across all `lean`, `python` (`509` files), and `rust` (`39` files) buckets (`51 -> 0`).

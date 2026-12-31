@@ -2,14 +2,14 @@
 # qou-n371
 $schema: bean/1.0.0
 title: 'Issue #18371 status check 2026-12-25: top-level named choices, what is left'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - n-table
     - result-completeness
 created_at: 2026-12-25T18:10:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2026-12-31T16:25:00Z
 parent: qou-nt00
 ---
 
@@ -32,3 +32,7 @@ Findings for GitHub issue #18371 ("Top-level named choices: prove what follows, 
 
 ## Done when
 #18371's four boxes are done or its scope is re-stated after the 2026-12-25 reopen; every content change goes through an owner card.
+
+## 2026-12-31 — Verified Closed
+
+GitHub issue `#18371` closed (`COMPLETED`, 2026-12-27T11:38:10Z) via merged PRs `#20033` (`ba75f81cf27c`) and `#20613` (`8820347baca7`, "N63 into N64, N70 a definition"). Verified on `origin/main` (`3e204429f3da`): `folio/meqou-foundations/introduction/intro-named-choices.md` has no `N70` row and no stale `"retired N20"` text following merged PRs `#22201`, `#22209`, `#22210`, `#22211`, `#22216`.

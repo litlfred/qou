@@ -2,14 +2,14 @@
 # qou-dr17
 $schema: bean/1.0.0
 title: Drain the 130 units of per-theorem strangler debt admitted with PR 17877
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - transcendental
     - strangler
 created_at: 2026-12-23T04:00:00Z
-updated_at: 2026-12-24T08:11:39Z
+updated_at: 2026-12-31T16:25:00Z
 parent: qou-tnz0
 ---
 
@@ -41,3 +41,7 @@ Lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-24. Measured on main 
 
 ## 2026-12-24 08:11Z lane 3
 Most units were already at 0 on main at a48d465dbc (Knot/MilnorSmooth, FluidDynamics/HyperbolicSpace3). litlfred/qou#18828 is with the merge steward and drains 2 of the 5 that remained. Sphere3/Metric/IsEmbeddingV: the audit counts IsEmbedding and Homeomorph as topology, and no module grows. SU2Irreducibles/EqBotOrTop: proved algebraically with a cyclotomic root of unity, |ω|² = 1, and no exp or π. The last 3 (SU2Group, SpinRepIrreducible, Sym2Adjoint) need SU(2) restated over Module.End, which is in qou-wh4o.
+
+## 2026-12-31 — Verified Closed
+
+All 130 per-theorem strangler debt units across all four families (`Knot/MilnorSmooth`, `FluidDynamics/HyperbolicSpace3`, `FluidDynamics/Sphere3`, `Representations/SU2Irreducibles`, and `Representations/SU2Group` including `SpinRepIrreducible` and `Sym2Adjoint`) are drained to `0` nonzero entries in `docs/audits/transcendental-per-theorem-baseline.json` on `origin/main` (`3e204429f3da`), via merged PR `#18828` (`b272938cc8f3`, 2026-12-24) and completed follow-up bean `qou-wh4o`.
