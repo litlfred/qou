@@ -112,3 +112,8 @@ Order: Q10 compute fix, then 2, then 1.
 - A rename + C sum rule: draft #22271 (head 0c2ceea33c). No number moves (verified at the producer). The stretch-principle restatement needs the owner's OK.
 - B log-of-coloured-traces: draft #22276 (head 0a583a6ecc). Aczél in Lean (eq_mul_log). Links normalised by [j+1]^c. Trefoil zeros at even N (exact, N ≤ 14). Converges at q₀: 3₁ ≈ −0.1749362, 4₁ ≈ +0.7985659; proved for 4₁. Free choices sent.
 - #22260 (stage B) merged.
+
+## 2026-12-31 ~23:55Z: owner "try to find correct" (topological-mass-dilogarithm); draft #22277 (head 4d93aa9cd4)
+- Correct form: in INN(Heisenberg), with α = e₀dt/t + e₁ds/(1+s) and β forced by fake curvature, MI over the simplex {0<s<t<z} = exp(Li₂(−z)e₀₁) (Hain 1994). Lean core HeisenbergIteratedIntegral. The q-version (one integration made Jackson, either order) holds as exact series identities. Not over E_i, not a mass.
+- Proposed card: retire the conjecture and add prop:dilogarithm-heisenberg-simplex-integral. The conjecture stays open in its current label until the owner decides, so the bean stays in-progress.
+- Taps: #22264 approved, and "Remark"; conj:knot-mass-formula-unified → Recycle Bin (the vacuum session retires it).
