@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T01:41:32Z",
- "generatedBy": "preview-index.yml run 52880277376",
+ "generatedAt": "2026-12-31T01:44:36Z",
+ "generatedBy": "preview-index.yml run 52880642876",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,20 +109,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21976,
-   "title": "feat(casimir): Stage-T2 Casimir vacuum energy (\u03c0\u00b2/240), PFA sphere-plate (\u03c0\u00b3/360), 300 K thermal crossover & 4D A_4* UV clearance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a7c49ec11cbe998c2ce90daa1742eb50b48d996a",
-   "branch": "antigravity/w14d-casimir-vacuum-pfa-uv-2026-12-30",
-   "updatedAt": "2026-12-31T01:41:10Z",
-   "createdAt": "2026-12-30T19:41:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
   {
    "number": 21927,
    "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
@@ -2101,76 +2087,6 @@
    "branch": "antigravity/w9-gqr-effmass-pdr-2026-12-30",
    "updatedAt": "2026-12-30T19:48:52Z",
    "createdAt": "2026-12-30T19:48:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21982,
-   "title": "feat(ftable-wave2): pure Stage-T2 [CommRing R] closures & obstructions for F43, F46, F47, F31, F36, F26",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "923e8a3c06456cd66aac2ea44085104cd582e05d",
-   "branch": "antigravity/w10-open-ftable-wave2-remaining-2026-12-30",
-   "updatedAt": "2026-12-30T19:47:38Z",
-   "createdAt": "2026-12-30T19:47:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21981,
-   "title": "feat(qcd): Stage-T2 4-loop Adler R(s) threshold staircase, Drell-Yan 1/N_c law & Z-pole R_l^0 color scaling",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fe9d6d471622158118ecf4e88c17f1e26f6f559a",
-   "branch": "antigravity/w6-adler-r-staircase-drell-yan-2026-12-30",
-   "updatedAt": "2026-12-30T19:47:34Z",
-   "createdAt": "2026-12-30T19:47:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21980,
-   "title": "feat(standard_model): Quantum Metrology Triangle, Integer/Laughlin QHE Plateaus, Z_0 = 2\u03b1R_K Lock & \u03b1-Recoil Precision Cross-Check",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b7506ac2bdce488cd78ef76108b62ac7f13e65ab",
-   "branch": "antigravity/w4-m19-qmt-qhe-josephson-2026-12-30",
-   "updatedAt": "2026-12-30T19:46:27Z",
-   "createdAt": "2026-12-30T19:46:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21979,
-   "title": "gravity: Christodoulou nonlinear GW memory, BMS flux-balance, and LIGO/LISA/PTA horizon",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4c054d4a70912641f2c1609d3de421c4346932b7",
-   "branch": "antigravity/w11-christodoulou-gw-memory-bms-2026-12-30",
-   "updatedAt": "2026-12-30T19:46:12Z",
-   "createdAt": "2026-12-30T19:45:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21978,
-   "title": "feat(nuclear): Precision BBN light elements, honest 7Li problem & z=4e8 QOU q_0-sensitivity bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4c8696d5613612032d01c32e2861f5278855eade",
-   "branch": "antigravity/w8-precision-bbn-lithium-q-sensitivity-2026-12-30",
-   "updatedAt": "2026-12-30T19:44:10Z",
-   "createdAt": "2026-12-30T19:44:09Z",
    "author": "litlfred",
    "thread": {}
   },
