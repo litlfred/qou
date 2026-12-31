@@ -1,6 +1,6 @@
 The classical Bethe–Weizsäcker (BW) empirical mass formula decomposes nuclear binding into volume, surface, Coulomb, asymmetry, and pairing terms. In the categorical framework, this phenomenological liquid-drop model is **targeted for categorical replacement**: the program is to *derive* the decomposition from $q_0$ and $m_e$ rather than fit it. This is a program, **not a completed closure**: the per-isotope binding magnitude ($\Delta_\lambda$) is open, six ansätze have failed, and the BW coefficients remain least-squares fits to AME2020 masses \cite{ame2020,ame2020tables}.
 
-Instead of mapping empirical BW coefficients to specific algebraic strata (a numerological exercise), the exact macroscopic mass is governed by the $q$-Central Limit Theorem ($q$-CLT) and the Jaco-Shalen-Johannson (JSJ) volume addition. 
+Mapping the fitted BW coefficients to specific algebraic strata would be numerology and is not attempted. The scaling exponents are a different matter: the powers of $A$ may be compared with the model term by term. The exact macroscopic mass is governed by the $q$-Central Limit Theorem ($q$-CLT) and the Jaco-Shalen-Johannson (JSJ) volume addition. 
 
 **The Canonical Replacement**
 
