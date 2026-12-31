@@ -229,7 +229,13 @@ def main() -> int:
     wb.add_assertion("base2_jackson_preserves_absolute_law", bool(base2_preserves), True)
     wb.add_assertion("classical_borel_destroys_absolute_law", bool(classical_destroys), True)
     wb.add_assertion("v2_qfact_lte_closed_form_verified", bool(v2f_match_lte), True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies exact 2-adic valuation and q-Borel transport laws over Q "
+            "for the D-ladder series; never evaluates q0"
+        ),
+    })
     print(f"  Witness: {out}")
     ok = (abs_law and mirror and gap_alternates and gap_invariant_all
           and base2_preserves and classical_destroys and v2f_match_lte)

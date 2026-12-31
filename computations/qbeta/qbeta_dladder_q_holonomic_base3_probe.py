@@ -233,7 +233,13 @@ def main() -> int:
                "{3, 1/3} (and classical k) through (r≤3,E≤3) ⇒ D(ũ) is not "
                "q-holonomic at accessible order in the structurally-indicated base")
     print(f"\n  VERDICT: {verdict}")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "searches exact rational q-holonomic recurrences in base 3 for the "
+            "formal D-ladder series over Q; never evaluates q0"
+        ),
+    })
     return 0
 
 

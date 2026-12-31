@@ -247,7 +247,13 @@ def main() -> int:
         print("    non-holonomic does not imply divergent, and D(ũ) is convergent")
         print("    (ρ=0.142799996644689…); φ(w)log(1−w/ρ)+ψ(w) is convergent AND")
         print("    not low-order P-finite. (Gloss re-scoped 2026-08-14.)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "searches exact coupled recurrences over Q(sqrt(3)) for the formal "
+            "D-ladder series; never evaluates q0"
+        ),
+    })
     return 0
 
 

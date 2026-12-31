@@ -300,7 +300,13 @@ def main() -> int:
         "sum, which is not tested here."
     )
 
-    path = wb.save()
+    path = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Hecke algebra conjugation-duality sign verification "
+            "over Z[q, q^-1]; never evaluates numerical q0"
+        ),
+    })
 
     print("=" * 70)
     print("Hecke conjugation duality -- what swaps V_lambda and V_{lambda'}?")
