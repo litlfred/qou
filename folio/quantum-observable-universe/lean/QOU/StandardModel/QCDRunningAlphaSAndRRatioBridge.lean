@@ -209,4 +209,53 @@ theorem wave26_qcd_running_and_r_ratio_package {R : Type*}
   have hAn := r_ratio_minkowskian_adler_continuation_shift d3 piSq nf hpi hB0
   exact ⟨hRun, hCKS.1, hCol.2, hAn.1⟩
 
+/-- Bundled Stage-`T2` monograph package uniting all nine QCD running, CKS heavy-flavour matching,
+and `e⁺e⁻ → hadrons` `R(s)` theorems over `ℤ` and any strict linearly ordered `[CommRing R]`. -/
+theorem qcd_running_alpha_s_cks_and_r_ratio_package {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (nfZ n1 n2 : ℤ)
+    (b0 L a_lo a_hi c2 c3 d3 piSq nf N1 N2 Q_sum K_qcd : R)
+    (hb0 : 0 < b0) (hL : 0 < L) (hlo : 0 < a_lo) (hhi : 0 < a_hi)
+    (hrg : a_lo - a_hi = b0 * L * a_lo * a_hi)
+    (hQ : 0 < Q_sum) (hK : 0 < K_qcd)
+    (hpi : 0 < piSq) (hB0 : 33 - 2 * nf ≠ 0) :
+    ((0 < 33 - 2 * nfZ ↔ nfZ ≤ 16) ∧
+      (33 - 2 * (3 : ℤ) = 27 ∧ 33 - 2 * (4 : ℤ) = 25 ∧
+       33 - 2 * (5 : ℤ) = 23 ∧ 33 - 2 * (6 : ℤ) = 21) ∧
+      (n1 < n2 → 33 - 2 * n2 < 33 - 2 * n1)) ∧
+    ((0 < 153 - 19 * nfZ ↔ nfZ ≤ 8) ∧
+      ((0 < 33 - 2 * nfZ ∧ 153 - 19 * nfZ < 0) ↔ (9 ≤ nfZ ∧ nfZ ≤ 16)) ∧
+      (153 - 19 * (3 : ℤ) = 96 ∧ 153 - 19 * (4 : ℤ) = 77 ∧
+       153 - 19 * (5 : ℤ) = 58 ∧ 153 - 19 * (6 : ℤ) = 39)) ∧
+    ((77139 - 15099 * (3 : R) + 325 * (3 : R) ^ 2 = 34767) ∧
+      (77139 - 15099 * (4 : R) + 325 * (4 : R) ^ 2 = 21943) ∧
+      (77139 - 15099 * (5 : R) + 325 * (5 : R) ^ 2 = 9769) ∧
+      (77139 - 15099 * (6 : R) + 325 * (6 : R) ^ 2 = -1755)) ∧
+    a_hi < a_lo ∧
+    ((1 + c2 * a_hi ^ 2 + c3 * a_hi ^ 3) * (1 - c2 * a_hi ^ 2 - c3 * a_hi ^ 3) =
+        1 - a_hi ^ 4 * (c2 + c3 * a_hi) ^ 2 ∧
+      (72 : R) < 72 + 11 * a_hi ^ 2 ∧
+      ((11 : R) - 32 = -21 ∧ 3 * (-7 : R) = -21 ∧ 3 * (24 : R) = 72)) ∧
+    (((2 : R) ^ 2 + (-1 : R) ^ 2 + (-1 : R) ^ 2 = 6) ∧
+      ((2 : R) ^ 2 + (-1 : R) ^ 2 + (-1 : R) ^ 2 + (2 : R) ^ 2 = 10) ∧
+      ((2 : R) ^ 2 + (-1 : R) ^ 2 + (-1 : R) ^ 2 + (2 : R) ^ 2 + (-1 : R) ^ 2 = 11) ∧
+      ((10 : R) - 6 = 4 * (11 - 10)) ∧
+      ((2 : R) + (-1 : R) + (-1 : R) = 0)) ∧
+    ((N1 < N2 → N1 * Q_sum * K_qcd < N2 * Q_sum * K_qcd) ∧
+      3 * Q_sum * K_qcd = 3 * (1 * Q_sum * K_qcd)) ∧
+    (432 * d3 - piSq * (33 - 2 * nf) ^ 2 < 432 * d3 ∧
+      432 * d3 - (432 * d3 - piSq * (33 - 2 * nf) ^ 2) = piSq * (33 - 2 * nf) ^ 2) := by
+  have h0 := qcd_beta0_asymptotic_freedom_iff nfZ n1 n2
+  have h1 := qcd_beta1_banks_zaks_window_iff nfZ
+  have h2 := qcd_beta2_cleared_exact_values (R := R)
+  have hRun := qcd_asymptotic_freedom_running_monotonicity b0 L a_lo a_hi hb0 hL hlo hhi hrg
+  have hCKS := cks_threshold_matching_invertibility_o_a4 c2 c3 a_hi hhi
+  have hShift := cks_msbar_to_pole_c2_shift_exact (R := R)
+  have hPart := r_ratio_parton_thresholds_and_step_jumps (R := R)
+  have hCol := r_ratio_color_factor_nc3_discrimination N1 N2 Q_sum K_qcd hQ hK
+  have hAn := r_ratio_minkowskian_adler_continuation_shift d3 piSq nf hpi hB0
+  exact ⟨h0, h1, h2, hRun, ⟨hCKS.1, hCKS.2, hShift⟩,
+    ⟨hPart.1, hPart.2.1, hPart.2.2.1, by norm_num, hPart.2.2.2.2.2.2⟩,
+    hCol, hAn⟩
+
 end QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge

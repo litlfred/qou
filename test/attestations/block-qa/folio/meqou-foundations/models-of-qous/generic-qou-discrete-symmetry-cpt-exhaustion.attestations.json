@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/generic-qou-discrete-symmetry-cpt-exhaustion",
+    "path": "folio/meqou-foundations/models-of-qous/generic-qou-discrete-symmetry-cpt-exhaustion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2ce66e7da215",
+          "ts": "7d0bab1080f6",
+          "lean": "d99ecb2cf6b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k14-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
+        "evidence": "Cold line-by-line review against QOU.Foundations.GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge.generic_qou_discrete_symmetry_cpt_exhaustion_package: all 7 grouped conjuncts (Z2^3 involutive closure, three canonical parity pairs, universal A_d* simplex power-sum central inversion p_k(-x)=(-1)^k p_k(x) with even/odd sign powers, noncommutative q-plane involutive CPT anti-automorphism vs bare T-reversal (q-qi)(xy)=0, six cleared chiral-projector identities, four unitary U(N_g) rephasing identities plus N_g=1..5 ladder, and conditional odd-invariant IR lock) match verbatim over [Ring A] and [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

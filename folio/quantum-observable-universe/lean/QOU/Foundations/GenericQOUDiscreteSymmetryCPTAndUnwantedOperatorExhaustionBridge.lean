@@ -376,6 +376,58 @@ theorem int_nonvacuity_sanity :
   unfold ckmCPPhasesCleared2 majoranaCPPhasesCleared2
   decide
 
+/-- Bundled Stage-`T2` monograph package uniting `ℤ₂³` involutive closure and operator parity
+table, universal `A_d^*` simplex power-sum central inversion `p_k(-x) = (-1)^k p_k(x)`,
+exact noncommutative `q`-plane `CPT` anti-automorphism invariance and involutivity vs bare
+`T`-reversal annihilation, cleared chiral projector maximal parity flip, generic-`N_g` unitary
+rephasing phase identities and `N_g = 1..5` ladder, and the conditional IR discrete-symmetry lock. -/
+theorem generic_qou_discrete_symmetry_cpt_exhaustion_package
+    {A : Type*} [Ring A]
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [P : DiscreteSymmetryIRQuarantinePremise R]
+    (g : DiscreteParityTriple R) (d k mDeg : ℕ) (x : Fin (d + 1) → R)
+    (q qi xA yA xB yB : A)
+    (hq_inv : q * qi = 1) (hqi_inv : qi * q = 1)
+    (hrel_A : yA * xA = q * (xA * yA))
+    (hrel_orig : yB * xB = q * (xB * yB))
+    (hrel_trev : yB * xB = qi * (xB * yB))
+    (chi Ng : R) (hchi : chi ^ 2 = 1) :
+    (g.sCP ^ 2 = 1 ∧ g.sCPT ^ 2 = 1) ∧
+    ((((1 : R) * (-1) = -1 ∧ (1 : R) * (-1) * (-1) = 1)) ∧
+     (((1 : R) * (-1) = -1 ∧ (1 : R) * (-1) * (1 : R) = -1)) ∧
+     (((1 : R) * (1 : R) = 1 ∧ (1 : R) * (1 : R) * (1 : R) = 1))) ∧
+    (simplexPowerSum d k (fun i => -x i) = (-1 : R) ^ k * simplexPowerSum d k x ∧
+      (-1 : R) ^ (2 * mDeg) = 1 ∧ (-1 : R) ^ (2 * mDeg + 1) = -1) ∧
+    ((xA * yA = qi * (yA * xA) ∧ yA * xA = q * (xA * yA)) ∧
+      (q - qi) * (xB * yB) = 0) ∧
+    ((chiralLeft2 chi) ^ 2 = 2 * chiralLeft2 chi ∧
+      (chiralRight2 chi) ^ 2 = 2 * chiralRight2 chi ∧
+      chiralLeft2 chi * chiralRight2 chi = 0 ∧
+      chiralLeft2 chi + chiralRight2 chi = 2 ∧
+      chiralLeft2 (-chi) = chiralRight2 chi ∧
+      chiralRight2 chi - chiralLeft2 chi = 2 * chi) ∧
+    ((Ng * (Ng + 1) - 2 * (2 * Ng - 1) = ckmCPPhasesCleared2 Ng ∧
+      ckmMixingAnglesCleared2 Ng + ckmCPPhasesCleared2 Ng + 2 * (2 * Ng - 1) = 2 * Ng ^ 2 ∧
+      Ng * (Ng + 1) - 2 * Ng = majoranaCPPhasesCleared2 Ng ∧
+      majoranaCPPhasesCleared2 Ng - ckmCPPhasesCleared2 Ng = 2 * (Ng - 1)) ∧
+      (ckmCPPhasesCleared2 (1 : R) = 2 * 0 ∧ ckmCPPhasesCleared2 (2 : R) = 2 * 0 ∧
+       ckmCPPhasesCleared2 (3 : R) = 2 * 1 ∧ ckmCPPhasesCleared2 (4 : R) = 2 * 3 ∧
+       ckmCPPhasesCleared2 (5 : R) = 2 * 6 ∧
+       majoranaCPPhasesCleared2 (1 : R) = 2 * 0 ∧ majoranaCPPhasesCleared2 (2 : R) = 2 * 1 ∧
+       majoranaCPPhasesCleared2 (3 : R) = 2 * 3)) ∧
+    (P.c_cubic_e3 = 0 ∧ P.theta_bar_strong = 0 ∧
+      P.E_ir ^ 2 < P.E_ir * P.M_planck ∧ 0 < ckmCPPhasesCleared2 P.Ng) := by
+  exact ⟨z2_cubed_cp_and_cpt_involutive g,
+    operator_class_discrete_parity_table,
+    ⟨generic_aDStar_power_sum_central_inversion d k x,
+      (neg_one_pow_even_and_odd mDeg).1,
+      (neg_one_pow_even_and_odd mDeg).2⟩,
+    ⟨noncommutative_qplane_cpt_involutive hq_inv hqi_inv hrel_A,
+      bare_t_reversal_forces_q_minus_qi_annihilator hrel_orig hrel_trev⟩,
+    chiral_projection_maximal_parity_flip hchi,
+    ⟨generic_ng_ckm_and_majorana_phase_identities Ng, ckm_cp_phase_ladder_ng1_to_ng5⟩,
+    combined_generic_qou_discrete_symmetry_lock R⟩
+
 end QuarantinePremise
 
 end QOU.Foundations.GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge
