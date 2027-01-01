@@ -34,7 +34,7 @@ $$
   \sum_{A \in V} a_A\,Q_A(a) = 0.
 $$
 
-*(f)* (*Reduced Burau chiral transfer matrix and quantum-pressure traces.*) Here $\hbar_q = 1 - q^{-1}$ (the aether convention). For $t, t^{-1} \in K$ with $t \cdot t^{-1} = 1$, define on $K^2$ the reduced Burau matrices
+*(f)* (*Reduced Burau chiral transfer operator and quantum-pressure traces.*) Here $\hbar_q = 1 - q^{-1}$ (the aether convention). For $t, t^{-1} \in K$ with $t \cdot t^{-1} = 1$, define on $K^2$ the reduced Burau operators
 $$
   \beta_1(t) = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
   \beta_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}, \qquad
@@ -43,7 +43,7 @@ $$
 and the chiral transfer step $M(t, t^{-1}) := \beta_1(t)\,\beta_2^{-1}(t^{-1})$ representing $\sigma_1 \sigma_2^{-1} \in B_3$. Then $(\beta_i(t) + t\,I_2)(\beta_i(t) - I_2) = 0$ for $i \in \{1, 2\}$, $\beta_2(t)\,\beta_2^{-1}(t^{-1}) = I_2$, $\beta_1(t) \beta_2(t) \beta_1(t) = \beta_2(t) \beta_1(t) \beta_2(t)$,
 $$
   M(t, t^{-1}) = \begin{pmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{pmatrix}, \qquad
-  \det M(t, t^{-1}) = 1, \qquad
+  \Lambda^2 M(t, t^{-1}) = 1, \qquad
   M(t, t^{-1})^2 - \bigl(\operatorname{tr} M(t, t^{-1})\bigr)\,M(t, t^{-1}) + I_2 = 0,
 $$
 $M(1, 1)^3 = I_2$, $\operatorname{tr} M(t, t^{-1}) = 1 - (t + t^{-1})$, and the trace shift from the classical period-$3$ cycle satisfies
