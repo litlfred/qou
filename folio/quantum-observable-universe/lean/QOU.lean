@@ -3354,6 +3354,7 @@ import MathlibExt.KoszulPair.QuantumStrand
 import MathlibExt.KoszulPair.NoSelfPairing
 import MathlibExt.KoszulPair.NoPairingStrand
 import MathlibExt.KoszulPair.QuantumCrossing
+import MathlibExt.KoszulPair.ProductTop
 import MathlibExt.KoszulPair.StrandAntisymmetry
 import MathlibExt.KoszulPair.OneState
 import MathlibExt.KoszulPair.LoopValue
