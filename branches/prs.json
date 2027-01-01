@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:43:27Z",
- "generatedBy": "preview-index.yml run 53153444668",
+ "generatedAt": "2027-01-01T14:52:15Z",
+ "generatedBy": "preview-index.yml run 53154455701",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-brv-quark-coframe-drafts-2027-01-01": {
+   "commit": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
+   "builtAt": "2027-01-01T14:48:01Z",
+   "newPages": 9
+  },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
    "builtAt": "2026-12-29T02:12:58Z",
@@ -110,6 +115,62 @@
  },
  "prs": [
   {
+   "number": 22349,
+   "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "61a27cfe9b4d6869e873354b5c2bae69c0c0dfe5",
+   "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
+   "updatedAt": "2027-01-01T14:51:52Z",
+   "createdAt": "2027-01-01T01:11:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22483,
+   "title": "Restore standard mathematical words after the qou-x2v3 waves",
+   "stage": "draft",
+   "labels": [],
+   "head": "c470ad92ee54eb17b43db42900b173a44bf2f85c",
+   "branch": "claude/restore-standard-words-2027-01-01",
+   "updatedAt": "2027-01-01T14:51:10Z",
+   "createdAt": "2027-01-01T14:50:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22482,
+   "title": "Draft remark: the lepton layers read on a handle of Bring's surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "5e4be89084565c783ade3bce9cfc3db6d10f48d0",
+   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
+   "updatedAt": "2027-01-01T14:44:52Z",
+   "createdAt": "2027-01-01T14:43:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "a4c6894c2eaf69ec6e971734e91f6804252ba364",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T14:43:39Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
    "number": 22481,
    "title": "The strand of degree k from O_q(SL_k): N0 and N2 for every k and every unit q (Lean)",
    "stage": "draft",
@@ -120,21 +181,6 @@
    "createdAt": "2027-01-01T14:37:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "dda80ed54823f1dcfd28f5166e22bcafa1dd5a42",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T14:25:23Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 22464,
@@ -657,7 +703,8 @@
    "updatedAt": "2027-01-01T13:32:06Z",
    "createdAt": "2027-01-01T13:31:50Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "preview": "claude-brv-quark-coframe-drafts-2027-01-01"
   },
   {
    "number": 22374,
@@ -925,23 +972,6 @@
    "thread": {}
   },
   {
-   "number": 22349,
-   "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "79a9d270cfa71d5ccf96a39a0262ce5b05c03df3",
-   "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:11:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22346,
    "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
    "stage": "merge",
@@ -1152,23 +1182,6 @@
    "branch": "claude/qdwi-hypothesis-alignment-w3-2027-01-01",
    "updatedAt": "2027-01-01T03:10:39Z",
    "createdAt": "2027-01-01T03:10:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22371,
-   "title": "docs(meqou-foundations,meqou-standard-model): align 25 unbundled-Lean statement hypotheses (qou-qdwi Wave 2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7b3a4c056aa0e4e84ca056884f1438932a2d1dec",
-   "branch": "claude/qdwi-hypothesis-alignment-w2-2027-01-01",
-   "updatedAt": "2027-01-01T02:50:42Z",
-   "createdAt": "2027-01-01T02:50:40Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",

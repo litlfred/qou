@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T14:43:27Z",
+  "prov:generatedAtTime": "2027-01-01T14:52:15Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-brv-quark-coframe-drafts-2027-01-01/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-brv-quark-coframe-drafts-2027-01-01/_build-record.json"
+      },
+      "slug": "claude-brv-quark-coframe-drafts-2027-01-01",
+      "branch": "claude/brv-quark-coframe-drafts-2027-01-01",
+      "commit": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
+      "builtAt": "2027-01-01T14:48:01Z",
+      "newPages": 9,
+      "pr": 22452,
+      "title": "Proposed wording: quark as a W\u22a0F strand, F at the W vertex, coframe (qou-brv4, qou-brv7)"
+    },
     {
       "@id": "./claude-project-thread-4gtp9r/",
       "@type": [
