@@ -3328,6 +3328,8 @@ import CompactQuantumMetrics.UniversesOverHopfAlgebras
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import CompactQuantumMetrics.OqSLStrand
+import CompactQuantumMetrics.OqSLCrossingForm
+import CompactQuantumMetrics.OqSLCrossingStrand
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
 import MathlibExt.StrandAntisymmetriser

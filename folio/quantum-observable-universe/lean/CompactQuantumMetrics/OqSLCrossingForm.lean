@@ -3,6 +3,20 @@ import MathlibExt.KoszulPair.NoSelfPairing
 
 /-!
 # The crossing form of `O_q(SL_n)`
+
+`R` is a commutative ring, `q` and `r` are units with `r ^ n * q = 1`, for example `q = (t ^ n)⁻¹` and `r = t` for a
+unit `t`. Then `O_q(SL_n)` is dual quasitriangular (`slQuasitriangular`), for every `n`: there is an invertible
+functional `R` on `O_q(SL_n) ⊗ O_q(SL_n)`, multiplicative in the first slot and anti-multiplicative in the second, with
+`y₁ x₁ R(x₂, y₂) = R(x₁, y₁) x₂ y₂`. On generators it is the crossing of `KoszulPair`:
+`R(x_ki, x_lj) = crossing q r i j l k`. So its comodules form a braided category.
+
+* `slotHom`: `x ↦ R(x, x_lj)` is an algebra map to matrices. The crossing matrices satisfy the FRT relations, and
+  `r ^ n * q = 1` says that their quantum determinant is one.
+* `isFRT_slot`, `slot_det`: these functionals satisfy the FRT relations in the opposite convolution algebra, with
+  quantum determinant one. Both sides are matrices of algebra maps, so generators are enough (`MulFam.intertwine`).
+* `formHom`: so `y ↦ R(·, y)` is an algebra map to the opposite convolution algebra.
+* `comm_right`: the commutation rule, from the generators (`comm_gen`).
+* `crossForm_mul_inv`, `crossForm_inv_mul`: the inverse is `R(S x, y)`.
 -/
 
 set_option autoImplicit false
