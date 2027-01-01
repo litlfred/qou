@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T23:15:09.163009+00:00",
-  "commitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
+  "computedAt": "2027-01-01T00:11:29.252073+00:00",
+  "commitSha": "6982bbe9f7d71c43786baecc8070448dbe587584",
   "assertions": [
     {
       "name": "convention_bridge_q2_X0",
@@ -27,18 +27,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "fake-degree-via-telescope",
   "scriptFile": "fake_degree_via_telescope_probe.py",
-  "scriptHash": "d6c710b3ec8c",
-  "scriptCommitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
+  "scriptHash": "8e26ce7cc042",
+  "scriptCommitSha": "6982bbe9f7d71c43786baecc8070448dbe587584",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
