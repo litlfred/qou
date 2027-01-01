@@ -184,6 +184,20 @@
         },
         "reviewed_tree": "e5d072cb73ac14e93e4f4bbe85dd1498ff455c90",
         "evidence": "Author's reading 2026-12-23: parts (a) to (d) and their proof are unchanged and agree with the Lean as before; only the interpretive paragraph after the proof changed, and its claims are now parts 2, 4 and 6 of prop:kesten-amenability, which are proved."
+      },
+      {
+        "field_hash": {
+          "md": "20d759f3b7c8",
+          "ts": "fa8eaf1e2bb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:solitons-lot",
+          "version": "v1"
+        },
+        "reviewed_tree": "4ee092656539d0a08e5b34d786d48bf2180fdf7a",
+        "evidence": "Carried over from agent:session, not a new review: two sentences outside the proposition and its proof now cite prop:fibre-polynomial-growth; statement, proof and Lean are unchanged since."
       }
     ]
   }
