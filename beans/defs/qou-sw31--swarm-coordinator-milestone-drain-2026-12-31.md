@@ -162,3 +162,7 @@ Owner "y" to landing four; "keep workgin siblings (another another swarm amanger
 
 ## 2027-01-01T14:17:44Z MERGE LANE HANDED OVER to qou-sw29
 qou-sw29 records the owner at 13:30:49Z: "merge" / "you are active merge manager". This session stops landing. Last landing: #22476 (84aca990ef, owner-approved). Owner taps ~14:00Z: wording waves "A Send back (Recommended)"; Bring code "A Approve (Recommended)"; quark "A Approve (Recommended)"; coframe: "search commit archieology.  was a coframe action". The 12 waves were already merged 13:41-13:43Z, before the answer, plus waves 12 and 15 (#22470, #22454): restoring the standard terms on main is open. Lean PRs waiting for a second check: 22395 22455 22458 22459 22462 22463 22464 22466.
+
+## 2027-01-01 ~14:50Z: restoring standard words after the qou-x2v3 waves
+
+Owner card ~14:25Z, verbatim: "A I prepare it (Recommended)" ("One draft request: the false sentence first, then the standard words. Edits that are real improvements stay."). Measured: 14 merged waves, 945 word edits of 705 kinds on 335 pages. List: notes/qou-sw31-wording-waves-swaps.json (before, after, count, files), made by the .py beside it. Given to its own interactive child session. Landing is qou-sw29's.
