@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.HeckeGroebnerShirshovNormalWords
+import QOU.Observations.HeckeNormalForm
 
 /-!
 # The term count of the quotient atom (`conj:shell-closure-nf-term-count`)
@@ -28,7 +28,7 @@ set_option autoImplicit false
 
 namespace QOU.Molecular.QuotientAtom
 
-open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.HeckeGS
+open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.HeckeGS QOU.Molecular.HeckeNormalForm
 
 /-! ## Words in a family of braid generators -/
 
@@ -288,10 +288,6 @@ theorem incl_wordElt {m M : ℕ} (h : m ≤ M) (w : List (Fin m)) :
   funext i
   exact incl_σ q qi h i
 
-/-- The number of terms of the normal form. -/
-noncomputable def termCount {M : ℕ} (x : Hecke K q qi M) : ℕ :=
-  ((gsBasis q qi M).repr x).support.card
-
 theorem isNormal_append_runs : ∀ (k h : ℕ) {u : List ℕ}, k ≤ h + 1 → IsNormal u →
     (∀ y ∈ u, y < h) → IsNormal (u ++ runs h k)
   | 0, _, _, _, hu, _ => by simpa [runs] using hu
@@ -322,30 +318,39 @@ theorem termCount_incl_mul_runs {m M h k : ℕ} (hm : m ≤ M) (hmh : m ≤ h) (
     (hM : h + k ≤ M) (y : Hecke K q qi m) :
     termCount q qi (incl q qi hm y * ev (gen q qi M) (runs h k)) = termCount q qi y := by
   have hr : ∀ i ∈ runs h k, i < M := fun i hi => by have := mem_runs hi; omega
-  let f : NormalWord m ↪ NormalWord M :=
-    { toFun := fun u => ⟨u.1.map (Fin.castLE hm) ++ toFin (runs h k) hr, by
-        have hv : (u.1.map (Fin.castLE hm) ++ toFin (runs h k) hr).map Fin.val
-            = u.1.map Fin.val ++ runs h k := by
-          rw [List.map_append, toFin_val, List.map_map]; rfl
-        rw [IsNormalWord, hv]
-        refine isNormal_append_runs k h hk u.2 fun z hz => ?_
-        obtain ⟨i, -, rfl⟩ := List.mem_map.1 hz
-        exact lt_of_lt_of_le i.2 hmh⟩
-      inj' := fun u v huv => by
-        have := congrArg Subtype.val huv
-        exact Subtype.ext ((Fin.castLE_injective hm).list_map (List.append_cancel_right this)) }
-  have key : (gsBasis q qi M).repr (incl q qi hm y * ev (gen q qi M) (runs h k))
-      = ((gsBasis q qi m).repr y).embDomain f := by
-    rw [← LinearEquiv.eq_symm_apply, Module.Basis.repr_symm_apply,
-      Finsupp.linearCombination_embDomain]
-    conv_lhs => rw [← (gsBasis q qi m).linearCombination_repr y]
-    rw [Finsupp.linearCombination_apply, Finsupp.linearCombination_apply, Finsupp.sum,
-      Finsupp.sum, map_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun u _ => ?_
-    rw [map_smul, smul_mul_assoc, gsBasis_apply, incl_wordElt, Function.comp, gsBasis_apply]
-    change _ = _ • wordElt q qi (u.1.map (Fin.castLE hm) ++ toFin (runs h k) hr)
-    rw [wordElt_append, wordElt_toFin]
-  rw [termCount, termCount, key, Finsupp.support_embDomain, Finset.card_map]
+  let f : NormalWord m → NormalWord M := fun u =>
+    ⟨u.1.map (Fin.castLE hm) ++ toFin (runs h k) hr, by
+      have hv : (u.1.map (Fin.castLE hm) ++ toFin (runs h k) hr).map Fin.val
+          = u.1.map Fin.val ++ runs h k := by
+        rw [List.map_append, toFin_val, List.map_map]; rfl
+      rw [IsNormalWord, hv]
+      refine isNormal_append_runs k h hk u.2 fun z hz => ?_
+      obtain ⟨i, -, rfl⟩ := List.mem_map.1 hz
+      exact lt_of_lt_of_le i.2 hmh⟩
+  have hf : Function.Injective f := fun u v huv => by
+    have := congrArg Subtype.val huv
+    exact Subtype.ext ((Fin.castLE_injective hm).list_map (List.append_cancel_right this))
+  have key : normalForm q qi (incl q qi hm y * ev (gen q qi M) (runs h k))
+      = Function.extend f (normalForm q qi y) 0 := by
+    refine normalForm_eq q qi ?_
+    conv_rhs => rw [← value_normalForm q qi y]
+    rw [value, value, map_sum, Finset.sum_mul]
+    refine (Fintype.sum_of_injective f hf _ _ (fun v hv => ?_) fun u => ?_).symm
+    · rw [Function.extend_apply' _ _ _ (by simpa using hv), Pi.zero_apply, zero_smul]
+    · rw [hf.extend_apply, map_smul, smul_mul_assoc, incl_wordElt]
+      change _ = _ • wordElt q qi (u.1.map (Fin.castLE hm) ++ toFin (runs h k) hr)
+      rw [wordElt_append, wordElt_toFin]
+  rw [termCount, termCount, key, ← Set.ncard_image_of_injective _ hf]
+  congr 1
+  ext v
+  constructor
+  · intro hv
+    by_cases hr : ∃ u, f u = v
+    · obtain ⟨u, rfl⟩ := hr
+      exact ⟨u, by simpa [hf.extend_apply] using hv, rfl⟩
+    · exact absurd (Function.extend_apply' _ _ _ hr) hv
+  · rintro ⟨u, hu, rfl⟩
+    simpa [hf.extend_apply] using hu
 
 /-- The nucleus–electron crossing `c σ₀ + d`. Every polynomial in `σ₀` and `σ₀⁻¹` has this form. -/
 noncomputable def crossing (M : ℕ) (c d : K) : Hecke K q qi M := c • gen q qi M 0 + d • 1
@@ -395,7 +400,7 @@ theorem termCount_atom_le (m : ℕ) (c d : K) :
       termCount q qi (atom (gen q qi (2 * m + 2)) (crossing q qi _ c d) (2 * m + 2))
         ≤ (m + 2).factorial := by
   rw [termCount_atom_even, termCount_atom_odd]
-  exact ⟨(normalWords_basis_card q qi (m + 1)).2.2.2 _, (normalWords_basis_card q qi (m + 1)).2.2.2 _⟩
+  exact ⟨termCount_le q qi _, termCount_le q qi _⟩
 
 end Hecke
 
@@ -404,24 +409,12 @@ end Hecke
 section Exact
 
 open Equiv QOU.SchurWeyl.HeckeCoset
-open Finsupp (single)
 
 variable {K : Type*} [CommRing K] (q qi : K)
 
-/-- The term count is the number of non-zero coordinates of `ρ(x) e_1` in the regular
-representation. -/
-theorem termCount_eq_regRep {M : ℕ} (x : Hecke K q qi M) :
-    termCount q qi x = (regRep q qi M x (single 1 1)).support.card := by
-  have h : (stdBasisAny q qi M).repr x = regRep q qi M x (single 1 1) := by
-    have : ((stdBasisAny q qi M).repr : Hecke K q qi M →ₗ[K] RegMod K M)
-        = LinearMap.applyₗ (single 1 1) ∘ₗ (regRep q qi M).toLinearMap := by
-      refine (stdBasisAny q qi M).ext fun w => ?_
-      simp only [LinearEquiv.coe_coe, Module.Basis.repr_self, LinearMap.coe_comp,
-        Function.comp_apply, AlgHom.toLinearMap_apply, LinearMap.applyₗ_apply_apply]
-      rw [stdBasisAny_apply, regRep_stdElt_one]
-    exact LinearMap.congr_fun this x
-  rw [termCount, gsBasis, Module.Basis.repr_reindex, h]
-  exact Finset.card_map _
+/-- The element with coefficients `v` on the standard elements `T_w`. -/
+noncomputable def stdVal {M : ℕ} (v : Perm (Fin (M + 1)) → K) : Hecke K q qi M :=
+  ∑ w, v w • stdElt (K := K) (q := q) (qi := qi) M w
 
 /-- Coordinates of `σ_i · v`, on functions. -/
 def act (h t : K) {M : ℕ} (i : Fin M) (v : Perm (Fin (M + 1)) → K) (w : Perm (Fin (M + 1))) : K :=
@@ -437,41 +430,31 @@ theorem ascent_adjT_mul {M : ℕ} (i : Fin M) (u : Perm (Fin (M + 1))) :
   rw [h1, h2]
   exact ⟨fun h => h.asymm, fun h => lt_of_le_of_ne (not_lt.1 h) hne.symm⟩
 
-theorem Lop_apply {M : ℕ} (i : Fin M) (v : RegMod K M) (w : Perm (Fin (M + 1))) :
-    Lop q qi M i v w = act (q - qi) (q * qi) i v w := by
+/-- **Left multiplication by `σ_i`** on coefficients, from the multiplication rule of the `T_w`. -/
+theorem σ_mul_stdVal {M : ℕ} (i : Fin M) (v : Perm (Fin (M + 1)) → K) :
+    σ K q qi M i * stdVal q qi v = stdVal q qi (act (q - qi) (q * qi) i v) := by
   have hinv : ∀ u, adjT i * (adjT i * u) = u := fun u => by
     rw [← mul_assoc, show adjT i * adjT i = 1 by rw [adjT, swap_mul_self], one_mul]
-  have hsu : ∀ u, adjT i * u ≠ u := fun u h => by
-    have h' : adjT i = 1 := mul_eq_right.1 h
-    have := congrArg (fun p : Perm (Fin (M + 1)) => p i.castSucc) h'
-    simp [adjT, Fin.ext_iff] at this
-  induction v using Finsupp.induction_linear with
-  | zero => simp [act]
-  | add f g hf hg =>
-      rw [map_add, Finsupp.add_apply, hf, hg]
-      simp only [act, Finsupp.add_apply]; split_ifs <;> ring
-  | single u b =>
-      rw [← Finsupp.smul_single_one, map_smul, Lop_single, Finsupp.smul_apply]
-      have hA := ascent_adjT_mul i u
-      by_cases h1 : w = u
-      · subst h1
-        by_cases h5 : w⁻¹ i.castSucc < w⁻¹ i.succ
-        · rw [act, ite_eq_left h5, ite_eq_left h5]
-          simp [hsu, (hsu w).symm]
-        · rw [act, ite_eq_right h5, ite_eq_right h5]
-          simp [hsu, (hsu w).symm, mul_comm]
-      · by_cases h3 : w = adjT i * u
-        · subst h3
-          by_cases h5 : u⁻¹ i.castSucc < u⁻¹ i.succ
-          · rw [act, ite_eq_left h5, ite_eq_right (fun h => hA.1 h h5), hinv]
-            simp [(hsu u).symm]
-          · rw [act, ite_eq_right h5, ite_eq_left (hA.2 h5), hinv]
-            simp [(hsu u).symm, mul_comm]
-        · have h6 : u ≠ adjT i * w := fun h => h3 (by rw [h, hinv])
-          have h7 : adjT i * u ≠ w := fun h => h3 h.symm
-          have h8 : u ≠ w := fun h => h1 h.symm
-          rw [act]
-          split_ifs <;> simp [h6, h7, h8]
+  have hL : σ K q qi M i * stdVal q qi v
+      = (∑ w, (if w⁻¹ i.castSucc < w⁻¹ i.succ then 0 else (q - qi) * v w) •
+          stdElt (K := K) (q := q) (qi := qi) M w)
+        + ∑ w, (if w⁻¹ i.castSucc < w⁻¹ i.succ then v w else q * qi * v w) •
+          stdElt (K := K) (q := q) (qi := qi) M (adjT i * w) := by
+    rw [stdVal, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun w _ => ?_
+    rw [mul_smul_comm, σ_mul_stdElt]
+    split_ifs
+    · rw [zero_smul, zero_add]
+    · rw [smul_add, smul_smul, smul_smul, mul_comm (v w), mul_comm (v w)]
+  rw [hL, ← Equiv.sum_comp (Equiv.mulLeft (adjT i)) fun w =>
+    (if w⁻¹ i.castSucc < w⁻¹ i.succ then v w else q * qi * v w) •
+      stdElt (K := K) (q := q) (qi := qi) M (adjT i * w), ← Finset.sum_add_distrib, stdVal]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  have hA := ascent_adjT_mul i w
+  rw [Equiv.coe_mulLeft, hinv, ← add_smul, act]
+  by_cases h : w⁻¹ i.castSucc < w⁻¹ i.succ
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_right fun h' => hA.1 h' h, zero_add]
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_left (hA.2 h)]
 
 /-- A word in the crossing (`none`) and the generators (`some i`), acting on coordinates. -/
 def actWord (h t c d : K) {M : ℕ} [NeZero M] :
@@ -484,26 +467,19 @@ def actWord (h t c d : K) {M : ℕ} [NeZero M] :
 noncomputable def wordVal (c d : K) {M : ℕ} (l : List (Option (Fin M))) : Hecke K q qi M :=
   (l.map fun o => o.elim (crossing q qi M c d) (σ K q qi M)).prod
 
-theorem regRep_wordVal (c d : K) {M : ℕ} [NeZero M] : ∀ l : List (Option (Fin M)),
-    ⇑(regRep q qi M (wordVal q qi c d l) (single 1 1)) = actWord (q - qi) (q * qi) c d l
-  | [] => by
-      funext w
-      simp [wordVal, actWord, Finsupp.single_apply, eq_comm]
+theorem wordVal_eq_stdVal (c d : K) {M : ℕ} [NeZero M] : ∀ l : List (Option (Fin M)),
+    wordVal q qi c d l = stdVal q qi (actWord (q - qi) (q * qi) c d l)
+  | [] => by simp [wordVal, actWord, stdVal, stdElt_one]
   | o :: l => by
-      have ih := regRep_wordVal c d l
-      have hσ : ∀ i, regRep q qi M (σ K q qi M i) = Lop q qi M i := fun i => by simp [regRep]
-      funext w
       rw [show wordVal q qi c d (o :: l) = o.elim (crossing q qi M c d) (σ K q qi M) *
-        wordVal q qi c d l by simp [wordVal], map_mul, Module.End.mul_apply]
+        wordVal q qi c d l by simp [wordVal], wordVal_eq_stdVal c d l]
       rcases o with _ | i
       · have h0 : gen q qi M 0 = σ K q qi M 0 := gen_of_lt q qi (Nat.pos_of_ne_zero (NeZero.ne M))
-        rw [Option.elim_none, crossing, h0, map_add, map_smul, map_smul, map_one, hσ]
-        simp only [LinearMap.add_apply, LinearMap.smul_apply, Finsupp.add_apply,
-          Finsupp.smul_apply, smul_eq_mul, Lop_apply, Module.End.one_apply]
-        rw [ih]
-        rfl
-      · rw [Option.elim_some, hσ, Lop_apply]
-        rw [ih]
+        rw [Option.elim_none, crossing, h0, add_mul, smul_mul_assoc, σ_mul_stdVal, smul_mul_assoc,
+          one_mul, stdVal, stdVal, stdVal, Finset.smul_sum, Finset.smul_sum,
+          ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun w _ => by rw [smul_smul, smul_smul, ← add_smul]; rfl
+      · rw [Option.elim_some, σ_mul_stdVal]
         rfl
 
 theorem map_actWord {k : Type*} [CommRing k] (φ : K →+* k) (h t c d : K) {M : ℕ} [NeZero M] :
@@ -543,10 +519,8 @@ theorem termCount_wordVal_eq {k : Type*} [CommRing k] (φ : K →+* k) (c d : K)
     (l : List (Option (Fin M)))
     (hl : ∀ w, actWord (φ (q - qi)) (φ (q * qi)) (φ c) (φ d) l w ≠ 0) :
     termCount q qi (wordVal q qi c d l) = (M + 1).factorial := by
-  rw [termCount_eq_regRep, show (regRep q qi M (wordVal q qi c d l) (single 1 1)).support
-    = Finset.univ from ?_, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
-  refine Finset.eq_univ_iff_forall.2 fun w => Finsupp.mem_support_iff.2 fun h => hl w ?_
-  rw [regRep_wordVal] at h
+  refine termCount_eq_of_forall_ne_zero q qi fun w h => hl (normalPermEquiv M w) ?_
+  rw [wordVal_eq_stdVal, stdVal, normalForm_of_std] at h
   rw [← map_actWord, h, map_zero]
 
 /-- The coefficients of `(σ₀⁻¹)^Z = c σ₀ + d`, with `σ₀⁻¹ = σ₀ - h`. -/

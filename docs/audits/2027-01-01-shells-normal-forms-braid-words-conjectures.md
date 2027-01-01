@@ -6,8 +6,8 @@
 
 | Block | Verdict | Evidence |
 |---|---|---|
-| `conj:shell-closure-nf-term-count` | False. Restated, still a conjecture | `HeckeTemperleyLieb/QuotientAtomTermCount.lean` |
-| `conj:optimal-normal-form-valley-coefficients` | Part 1 false at (1,2). Part 2 has no defined coefficient. Restated | `QOU/Observations/NucleusTritonMissingGenerator.lean`, `HeckeTemperleyLieb/NucleusGeneratorSupport.lean` |
+| `conj:shell-closure-nf-term-count` | False. Restated, still a conjecture | `QOU/Observations/QuotientAtomTermCount.lean` |
+| `conj:optimal-normal-form-valley-coefficients` | Part 1 false at (1,2). Part 2 has no defined coefficient. Restated | `QOU/Observations/NucleusTritonMissingGenerator.lean`, `QOU/Observations/NucleusGeneratorSupport.lean` |
 | `conj:categorical-neutrality-saturated-shells` | Not well posed: $\Phi_n$ is not defined | `QOU/Observations/BraidingFixesUnitFactor.lean` |
 | `conj:shell-filling-cost-separation`, `conj:shell-filling-pairing-gap` | Open, blocked: the site cost is not defined. Each is now proved equivalent to its filling rule | `QOU/Observations/ShellFillingNecessity.lean` |
 | `conj:shell-transition-knot` | Proved arithmetic plus a physical reading | `QOU/Core/ShellTransitionKnot.lean` (already on main) |
@@ -56,7 +56,7 @@
 
 **What is wrong.** For one proton and two neutrons, proton first, the build is $(\sigma_0 - h/2)^2(\sigma_1 - h) = (1 + h^2/4)(\sigma_1 - h)$, because $(\sigma - h/2)^2$ is a scalar. There is no $\sigma_0$ term. At $(2,3)$ the support is computed not to be prefix-closed. All other cases with $N \ge Z - 1$ and $2 \le A \le 8$ pass. This is computed modulo a prime at one random $q$: a nonzero coefficient is certain, a zero one only very likely. The missing step for a proof is control of which coefficients cancel, because the mixed factor $\sigma - h/2$ does not satisfy the braid relation with the others. In part 2, $\hat V_i(q)$ "at that generator" is not defined.
 
-**What is proved.** Over $\mathbb{Q}[q, q^{-1}]$ the normal form contains the empty word and every generator for $Z = 0$ and every $N \ge 1$, and for $Z = 1$ and every odd $N$ (`HeckeTemperleyLieb/NucleusGeneratorSupport.lean`, `neutrons_support` and `one_proton_support`). Put $\sigma = qS$ and $u = q^{-2}$, so that $S^2 = (1 - u)S + u$, and set $u = 0$. Then sending one generator to $1$ and the others to $0$ is a character, and it reads off the coefficient of that generator.
+**What is proved.** Over $\mathbb{Q}[q, q^{-1}]$ the normal form contains the empty word and every generator for $Z = 0$ and every $N \ge 1$, and for $Z = 1$ and every odd $N$ (`QOU/Observations/NucleusGeneratorSupport.lean`, `neutrons_support` and `one_proton_support`). Put $\sigma = qS$ and $u = q^{-2}$, so that $S^2 = (1 - u)S + u$, and set $u = 0$. Then sending one generator to $1$ and the others to $0$ is a character, and it reads off the coefficient of that generator.
 
 **Where this method stops.** For $Z = 1$ and $N$ even the coefficient of $\sigma_0$ vanishes at $u = 0$, and for $Z \ge 2$ the constant term does. Those cases need the next order in $u$. The prefix-closed part is not proved in any case.
 

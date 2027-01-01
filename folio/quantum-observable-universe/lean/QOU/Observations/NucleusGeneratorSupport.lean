@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.HeckeGroebnerShirshovNormalWords
+import QOU.Observations.HeckeNormalForm
 import Mathlib.Algebra.Polynomial.Laurent
 
 /-!
@@ -26,18 +26,7 @@ set_option autoImplicit false
 
 namespace QOU.Molecular.NucleusSupport
 
-open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.HeckeGS
-
-/-- Induction along the normal-word basis. -/
-theorem normal_induction {K : Type*} [CommRing K] {a b : K} {m : ℕ} {P : Hecke K a b m → Prop}
-    (zero : P 0) (add : ∀ x y, P x → P y → P (x + y)) (smul : ∀ (c : K) x, P x → P (c • x))
-    (basis : ∀ w, P (gsBasis a b m w)) (x : Hecke K a b m) : P x := by
-  have hx := (gsBasis a b m).mem_span x
-  induction hx using Submodule.span_induction with
-  | mem x h => obtain ⟨w, rfl⟩ := h; exact basis w
-  | zero => exact zero
-  | add x y _ _ hx hy => exact add x y hx hy
-  | smul c x _ hx => exact smul c x hx
+open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.HeckeGS QOU.Molecular.HeckeNormalForm
 
 /-! ## Change of scalars with a rescaling of the generators -/
 
@@ -64,29 +53,22 @@ theorem exists_transfer (h1 : φ (a - b) = r * (a' - b')) (h2 : φ (a * b) = r ^
   · intro c x
     exact (map_smul (Hecke.lift K a b m _ _ _ _) c x).trans (hsm _ _)
 
-theorem repr_transfer {m : ℕ} (T : Hecke K a b m →+* Hecke K' a' b' m)
+theorem normalForm_transfer {m : ℕ} (T : Hecke K a b m →+* Hecke K' a' b' m)
     (hT : ∀ i, T (σ K a b m i) = r • σ K' a' b' m i) (hs : ∀ (c : K) x, T (c • x) = φ c • T x)
     (x : Hecke K a b m) (w : NormalWord m) :
-    (gsBasis a' b' m).repr (T x) w = r ^ w.1.length * φ ((gsBasis a b m).repr x w) := by
+    normalForm a' b' (T x) w = r ^ w.1.length * φ (normalForm a b x w) := by
   have hw : ∀ l : List (Fin m), T (wordElt a b l) = r ^ l.length • wordElt a' b' l := by
     intro l
     induction l with
     | nil => simp [wordElt]
     | cons i l ih =>
-        have e : ∀ (k k1 : K'), wordElt a' b' (i :: l) = σ K' a' b' m i * wordElt a' b' l :=
-          fun _ _ => by simp [wordElt]
-        rw [show wordElt a b (i :: l) = σ K a b m i * wordElt a b l by simp [wordElt], map_mul, hT,
-          ih, smul_mul_smul_comm, e 0 0, List.length_cons, pow_succ']
-  induction x using normal_induction with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, mul_add]
-  | smul c x hx => simp only [hs, map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul, hx]; ring
-  | basis v =>
-      rw [gsBasis_apply, hw, ← gsBasis_apply, map_smul, ← gsBasis_apply, Module.Basis.repr_self,
-        Module.Basis.repr_self, Finsupp.smul_apply]
-      by_cases h : v = w
-      · subst h; simp
-      · simp [Finsupp.single_eq_of_ne (Ne.symm h)]
+        rw [show wordElt a b (i :: l) = σ K a b m i * wordElt a b l by simp [wordElt],
+          show wordElt a' b' (i :: l) = σ K' a' b' m i * wordElt a' b' l by simp [wordElt],
+          map_mul, hT, ih, smul_mul_smul_comm, List.length_cons, pow_succ']
+  refine congrFun (normalForm_eq a' b' (c := fun w => r ^ w.1.length * φ (normalForm a b x w)) ?_) w
+  conv_rhs => rw [← value_normalForm a b x]
+  rw [value, value, map_sum]
+  exact Finset.sum_congr rfl fun w _ => by rw [hs, hw, smul_smul, mul_comm]
 
 end Transfer
 
@@ -145,43 +127,35 @@ theorem exists_char (s : Fin m → ℚ) (h01 : ∀ i, s i = 0 ∨ s i = 1)
 /-- A character reads the coefficients of the empty word and of its one generator. -/
 theorem char_eq (χ : Hecke ℚ (1 : ℚ) 0 m →ₐ[ℚ] ℚ) (s : Fin m → ℚ) (hχ : ∀ i, χ (σ ℚ 1 0 m i) = s i)
     (i : Fin m) (hs : ∀ j, j ≠ i → s j = 0) (x : Hecke ℚ (1 : ℚ) 0 m) :
-    χ x = (gsBasis 1 0 m).repr x (emptyWord m) + s i * (gsBasis 1 0 m).repr x (letter i) := by
-  induction x using normal_induction with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]; ring
-  | smul c x hx => simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, hx]; ring
-  | basis v =>
-      rw [Module.Basis.repr_self, gsBasis_apply, wordElt, map_list_prod, List.map_map]
-      have key : ∀ w : NormalWord m, w.1 ≠ v.1 → (Finsupp.single v (1 : ℚ)) w = 0 :=
-        fun w h => Finsupp.single_eq_of_ne fun e => h (congrArg Subtype.val e)
-      by_cases h0 : v = emptyWord m
-      · subst h0
-        rw [key (letter i) (by simp [letter, emptyWord]), Finsupp.single_eq_same]
-        simp [emptyWord]
-      by_cases h1 : v = letter i
-      · subst h1
-        rw [key (emptyWord m) (by simp [letter, emptyWord]), Finsupp.single_eq_same]
-        simp [letter, hχ]
-      have h0' : v.1 ≠ [] := fun h => h0 (Subtype.ext h)
-      have h1' : v.1 ≠ [i] := fun h => h1 (Subtype.ext h)
-      rw [key (emptyWord m) h0'.symm, key (letter i) h1'.symm]
-      -- some letter is not `i`, since `σ_i σ_i` is not normal
-      have : ∃ j ∈ v.1, j ≠ i := by
-        by_contra hc
-        push Not at hc
-        have hl : IsNormalWord v.1 := v.2
-        revert hl hc h0' h1'
-        rcases v.1 with _ | ⟨x, _ | ⟨y, l⟩⟩
-        · intro h; exact absurd rfl h
-        · intro _ h hc; exact absurd (by rw [hc x (by simp)]) h
-        · intro _ _ hc hl
-          have hx := hc x (by simp)
-          have hy := hc y (by simp)
-          subst hx; subst hy
-          exact hl [y.val, y.val] ⟨[], l.map Fin.val, by simp⟩ (.inl ⟨y.val, rfl⟩)
-      obtain ⟨j, hj, hne⟩ := this
-      rw [List.prod_eq_zero (List.mem_map.2 ⟨j, hj, by simp [hχ, hs j hne]⟩)]
-      simp
+    χ x = normalForm 1 0 x (emptyWord m) + s i * normalForm 1 0 x (letter i) := by
+  have hne : emptyWord m ≠ letter i := fun h => by
+    simpa [emptyWord, letter] using congrArg Subtype.val h
+  have hv : ∀ w : NormalWord m, χ (wordElt 1 0 w.1) = (w.1.map s).prod := fun w => by
+    rw [wordElt, map_list_prod, List.map_map]
+    exact congrArg List.prod (List.map_congr_left fun j _ => hχ j)
+  conv_lhs => rw [← value_normalForm 1 0 x]
+  rw [value, map_sum, Fintype.sum_eq_add (emptyWord m) (letter i) hne]
+  · rw [map_smul, map_smul, hv, hv]
+    simp [emptyWord, letter, mul_comm]
+  · rintro v ⟨h0, h1⟩
+    have h0' : v.1 ≠ [] := fun h => h0 (Subtype.ext h)
+    have h1' : v.1 ≠ [i] := fun h => h1 (Subtype.ext h)
+    -- some letter is not `i`, since `σ_i σ_i` is not normal
+    have : ∃ j ∈ v.1, j ≠ i := by
+      by_contra hc
+      push Not at hc
+      have hl : IsNormalWord v.1 := v.2
+      revert hl hc h0' h1'
+      rcases v.1 with _ | ⟨x, _ | ⟨y, l⟩⟩
+      · intro h; exact absurd rfl h
+      · intro _ h hc; exact absurd (by rw [hc x (by simp)]) h
+      · intro _ _ hc hl
+        have hx := hc x (by simp)
+        have hy := hc y (by simp)
+        subst hx; subst hy
+        exact hl [y.val, y.val] ⟨[], l.map Fin.val, by simp⟩ (.inl ⟨y.val, rfl⟩)
+    obtain ⟨j, hj, hne⟩ := this
+    rw [map_smul, hv, List.prod_eq_zero (List.mem_map.2 ⟨j, hj, hs j hne⟩), smul_zero]
 
 end Zero
 
@@ -197,9 +171,9 @@ theorem mem_pairs {Z m : ℕ} {p : Fin m × ℚ} :
   · rintro ⟨j, hj, rfl⟩; exact ⟨j, i, hj, rfl, rfl⟩
 
 /-- Coefficients at `σ² = σ` that are not zero stay so over `ℚ[q, q⁻¹]`. -/
-theorem repr_ne_zero_of_degenerate {m : ℕ} (l : List (Fin m × ℚ)) (w : NormalWord m)
-    (h : (gsBasis (1 : ℚ) 0 m).repr (build 1 0 l) w ≠ 0) :
-    (gsBasis (LaurentPolynomial.T 1 : LaurentPolynomial ℚ) (LaurentPolynomial.T (-1)) m).repr
+theorem normalForm_ne_zero_of_degenerate {m : ℕ} (l : List (Fin m × ℚ)) (w : NormalWord m)
+    (h : normalForm (1 : ℚ) 0 (build 1 0 l) w ≠ 0) :
+    normalForm (LaurentPolynomial.T 1 : LaurentPolynomial ℚ) (LaurentPolynomial.T (-1))
       (build (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) l) w ≠ 0 := by
   open LaurentPolynomial in
   let ev : Polynomial ℚ →+* ℚ := Polynomial.evalRingHom 0
@@ -243,19 +217,26 @@ theorem repr_ne_zero_of_degenerate {m : ℕ} (l : List (Fin m × ℚ)) (w : Norm
         have hu : (T (-1) : LaurentPolynomial ℚ) * (T 1 - T (-1)) = 1 - T (-2) := by
           rw [mul_sub, ← T_add, ← T_add]; simp
         rw [mul_left_comm, hu]
-  have r0 := repr_transfer ev 1 T0 hT0 hs0 (build 1 Polynomial.X l) w
-  have r1 := repr_transfer ψ (T (-1)) T1 hT1 hs1 (build 1 Polynomial.X l) w
+  have r0 := normalForm_transfer ev 1 T0 hT0 hs0 (build 1 Polynomial.X l) w
+  have r1 := normalForm_transfer ψ (T (-1)) T1 hT1 hs1 (build 1 Polynomial.X l) w
   rw [e0, one_pow, one_mul] at r0
   rw [e1] at r1
   intro hz
-  rw [map_smul, Finsupp.smul_apply, hz, smul_zero, T_pow] at r1
+  have hsm : ∀ (c : LaurentPolynomial ℚ) (x : Hecke (LaurentPolynomial ℚ) (T 1) (T (-1)) m),
+      normalForm (T 1) (T (-1)) (c • x) w = c * normalForm (T 1) (T (-1)) x w := fun c x =>
+    congrFun (normalForm_eq (T 1) (T (-1))
+      (c := fun w => c * normalForm (T 1) (T (-1)) x w) (by
+        conv_rhs => rw [← value_normalForm (T 1) (T (-1)) x]
+        rw [value, value, Finset.smul_sum]
+        exact Finset.sum_congr rfl fun w _ => by rw [smul_smul])) w
+  rw [hsm, hz, mul_zero, T_pow] at r1
   have hu : IsUnit (T (w.1.length * (-1) : ℤ) : LaurentPolynomial ℚ) := isUnit_T _
   exact hψ _ (r0 ▸ h) ((hu.mul_right_eq_zero).1 r1.symm)
 
 /-- The two coefficients at `σ² = σ`, as products over the crossings. -/
 theorem degenerate_coeffs {m : ℕ} (l : List (Fin m × ℚ)) (i : Fin m) :
-    (gsBasis (1 : ℚ) 0 m).repr (build 1 0 l) (emptyWord m) = (l.map fun p => -p.2).prod ∧
-    (gsBasis (1 : ℚ) 0 m).repr (build 1 0 l) (letter i)
+    normalForm (1 : ℚ) 0 (build 1 0 l) (emptyWord m) = (l.map fun p => -p.2).prod ∧
+    normalForm (1 : ℚ) 0 (build 1 0 l) (letter i)
       = (l.map fun p => (if p.1 = i then 1 else 0) - p.2).prod - (l.map fun p => -p.2).prod := by
   obtain ⟨χ0, h0⟩ := exists_char (m := m) (fun _ => 0) (fun _ => .inl rfl) (by simp)
   obtain ⟨χ1, h1⟩ := exists_char (m := m) (fun j => if j = i then 1 else 0)
@@ -288,7 +269,7 @@ theorem prod_neg_ne_zero {Z m : ℕ} (hZ : Z ≤ 1) :
 /-- At `σ² = σ` a generator `σ_i` with `Z ≤ i` stands in a factor `σ_i - 1`, which its character
 kills. So its coefficient is minus the constant term. -/
 theorem letter_coeff_ne_zero {Z m : ℕ} (hZ : Z ≤ 1) (i : Fin m) (hi : Z ≤ i.val) :
-    (gsBasis (1 : ℚ) 0 m).repr (nucleus 1 0 Z m) (letter i) ≠ 0 := by
+    normalForm (1 : ℚ) 0 (nucleus 1 0 Z m) (letter i) ≠ 0 := by
   rw [nucleus, (degenerate_coeffs _ i).2, List.prod_eq_zero, zero_sub, neg_ne_zero]
   · exact prod_neg_ne_zero hZ
   · refine List.mem_map.2 ⟨(i, 1), mem_pairs.2 ⟨i.succ, by simp, ?_⟩, by simp⟩
@@ -299,18 +280,22 @@ abbrev L := LaurentPolynomial ℚ
 /-- **No proton.** The normal form of `m + 1` neutrons contains the empty word and every
 generator. -/
 theorem neutrons_support (m : ℕ) :
-    (gsBasis (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1)) m).repr
+    normalForm (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1))
         (nucleus (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) 0 m) (emptyWord m) ≠ 0 ∧
-      ∀ i, (gsBasis (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1)) m).repr
+      ∀ i, normalForm (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1))
         (nucleus (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) 0 m) (letter i) ≠ 0 := by
-  refine ⟨repr_ne_zero_of_degenerate _ _ ?_, fun i => repr_ne_zero_of_degenerate _ _ ?_⟩
+  refine ⟨normalForm_ne_zero_of_degenerate _ _ ?_, fun i => normalForm_ne_zero_of_degenerate _ _ ?_⟩
   · by_cases hm : 0 < m
     · rw [(degenerate_coeffs _ ⟨0, hm⟩).1]; exact prod_neg_ne_zero (Nat.zero_le 1)
     · obtain rfl : m = 0 := by omega
       have : pairs 0 0 = [] := by simp [pairs, List.finRange_zero]
-      rw [this]
-      simp [build, show (1 : Hecke ℚ (1 : ℚ) 0 0) = gsBasis 1 0 0 (emptyWord 0) by
-        rw [gsBasis_apply]; simp [emptyWord, wordElt]]
+      have e : normalForm (1 : ℚ) 0 (build 1 0 []) = fun _ : NormalWord 0 => (1 : ℚ) := by
+        refine normalForm_eq 1 0 ?_
+        have hu : ∀ w : NormalWord 0, wordElt (1 : ℚ) 0 w.1 = 1 := fun w => by
+          rw [show w.1 = [] from List.eq_nil_iff_forall_not_mem.2 fun a => a.elim0]; simp [wordElt]
+        simp [value, hu, build, card_normalWord_eq]
+      rw [this, e]
+      exact one_ne_zero
   · exact letter_coeff_ne_zero (Nat.zero_le 1) i (Nat.zero_le _)
 
 /-- The mixed crossings of one proton: one for each neutron, all on the first generator. -/
@@ -364,11 +349,11 @@ theorem prod_first {m : ℕ} (i : Fin m) (hi : i.val = 0) :
 /-- **One proton and an odd number of neutrons.** The normal form contains the empty word and every
 generator. -/
 theorem one_proton_support {m : ℕ} (hm : Odd m) :
-    (gsBasis (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1)) m).repr
+    normalForm (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1))
         (nucleus (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) 1 m) (emptyWord m) ≠ 0 ∧
-      ∀ i, (gsBasis (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1)) m).repr
+      ∀ i, normalForm (LaurentPolynomial.T 1 : L) (LaurentPolynomial.T (-1))
         (nucleus (LaurentPolynomial.T 1) (LaurentPolynomial.T (-1)) 1 m) (letter i) ≠ 0 := by
-  refine ⟨repr_ne_zero_of_degenerate _ _ ?_, fun i => repr_ne_zero_of_degenerate _ _ ?_⟩
+  refine ⟨normalForm_ne_zero_of_degenerate _ _ ?_, fun i => normalForm_ne_zero_of_degenerate _ _ ?_⟩
   · rw [(degenerate_coeffs _ ⟨0, hm.pos⟩).1]; exact prod_neg_ne_zero le_rfl
   · by_cases hi : 1 ≤ i.val
     · exact letter_coeff_ne_zero le_rfl i hi
