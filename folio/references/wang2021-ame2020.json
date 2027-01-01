@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wang2021-ame2020",
+  "type": "article-journal",
+  "title": "The AME 2020 atomic mass evaluation (II). Tables, graphs and references",
+  "author": [
+    {
+      "family": "Wang",
+      "given": "Meng"
+    },
+    {
+      "family": "Huang",
+      "given": "W.J."
+    },
+    {
+      "family": "Kondev",
+      "given": "F.G."
+    },
+    {
+      "family": "Audi",
+      "given": "G."
+    },
+    {
+      "family": "Naimi",
+      "given": "S."
+    }
+  ],
+  "container-title": "Chinese Physics C",
+  "volume": "45",
+  "issue": "3",
+  "page": "030003",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1088/1674-1137/abddaf",
+  "note": "Checked against Crossref (doi:10.1088/1674-1137/abddaf) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berline-getzler-vergne1992",
+  "type": "book",
+  "title": "Heat Kernels and Dirac Operators",
+  "author": [
+    {
+      "family": "Berline",
+      "given": "Nicole"
+    },
+    {
+      "family": "Getzler",
+      "given": "Ezra"
+    },
+    {
+      "family": "Vergne",
+      "given": "Michèle"
+    }
+  ],
+  "publisher": "Springer Berlin Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-642-58088-8",
+  "note": "Checked against Crossref (doi:10.1007/978-3-642-58088-8) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}
