@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:qcd-running-alpha-s-cks-and-r-ratio-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-qcd-running-alpha-s-cks-and-r-ratio-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qcd-running-alpha-s-cks-and-r-ratio-comparison",
+  "kind": "remark",
+  "title": "85-dps numerical integration of 4-loop QCD running and $R(s)$ compared against world data",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-qcd-running-alpha-s-cks-and-r-ratio",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-qcd-running-alpha-s-cks-and-r-ratio",
+  "cites": [
+    "references/gross-wilczek1973",
+    "references/politzer1973",
+    "references/chetyrkin-kniehl-steinhauser1997",
+    "references/broadhurst-kataev-tarasov1993",
+    "references/pdg2024",
+    "references/codata2022"
+  ],
+  "tags": [
+    "qcd-running",
+    "r-ratio",
+    "witness",
+    "comparison"
+  ],
+  "text": "qcd-running-alpha-s-cks-and-r-ratio-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-qcd-running-alpha-s-cks-and-r-ratio-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:qcd-running-alpha-s-cks-and-r-ratio-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-qcd-running-alpha-s-cks-and-r-ratio-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:qcd-running-alpha-s-cks-and-r-ratio-comparison">en/meqou-standard-model/#rem:qcd-running-alpha-s-cks-and-r-ratio-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 11.116</span> <strong>85-dps numerical integration of 4-loop QCD running and <code class="language-math math-inline">R(s)</code> compared against world data.</strong> Dual <code class="language-math math-inline">384</code>-bit interval-arithmetic <code class="language-math math-inline">60</code>th-order Taylor ODE integration and <code class="language-math math-inline">100</code>-digit closed-form partial-fraction antiderivative evaluation (at <code class="language-math math-inline">85</code>-digit output precision, with no candidate selection) integrate the entered four-loop <code class="language-math math-inline">\overline{\mathrm{MS}}</code> perturbative QCD <code class="language-math math-inline">\beta</code>-function and three-loop CKS decoupling equations accompanying <a href="../../../../../en/meqou-standard-model/#thm:qcd-running-alpha-s-cks-and-r-ratio">Theorem</a> across eight energy scales from <code class="language-math math-inline">m_\tau = 1.7770\,\mathrm{GeV}</code> to <code class="language-math math-inline">2\,\mathrm{TeV}</code> and three heavy-flavour thresholds (<code class="language-math math-inline">n_f = 3 \leftrightarrow 4 \leftrightarrow 5 \leftrightarrow 6</code>), agreeing between engines to <code class="language-math math-inline">3.98 \times 10^{-89}</code> with <code class="language-math math-inline">7.14 \times 10^{-102}</code> CKS <code class="language-math math-inline">\mathcal{O}(a^4)</code> matching residual <span class="cite" data-keys="gross-wilczek1973 politzer1973 chetyrkin-kniehl-steinhauser1997 broadhurst-kataev-tarasov1993 pdg2024 codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gross-wilczek1973/">Gross and Wilczek 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/politzer1973/">Politzer 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chetyrkin-kniehl-steinhauser1997/">Chetyrkin et al. 1997</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/broadhurst-kataev-tarasov1993/">Broadhurst et al. 1993</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>.</p>
+<p><em>Measured and upstream inputs entering <code class="language-math math-inline">\alpha_s(M_Z)</code> and the running scales.</em> No PDG world-average value of <code class="language-math math-inline">\alpha_s(M_Z)</code> is fitted or inserted directly into the running curves; however, two measured calibration constants enter via the upstream witnesses: (i) the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-proton">proton</a>-to-electron mass ratio <code class="language-math math-inline">m_p/m_e</code> (fixing the proton-pinned parameter <code class="language-math math-inline">q_0</code>), and (ii) the CODATA 2022 electron mass <code class="language-math math-inline">m_e = 0.00051099895069\,\mathrm{GeV}</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> (converting the dimensionless model mass ratios <code class="language-math math-inline">m_\tau/m_e</code>, <code class="language-math math-inline">m_c/m_e</code>, <code class="language-math math-inline">m_b/m_e</code>, <code class="language-math math-inline">m_t/m_e</code>, <code class="language-math math-inline">M_W/m_e</code>, <code class="language-math math-inline">M_Z/m_e</code> to GeV). In addition, the four-loop <code class="language-math math-inline">\overline{\mathrm{MS}}</code> <code class="language-math math-inline">\beta</code>-coefficients <code class="language-math math-inline">\beta_0, \dots, \beta_3</code> and three-loop CKS matching coefficients are entered from standard perturbative QCD <span class="cite" data-keys="gross-wilczek1973 politzer1973 chetyrkin-kniehl-steinhauser1997 broadhurst-kataev-tarasov1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gross-wilczek1973/">Gross and Wilczek 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/politzer1973/">Politzer 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chetyrkin-kniehl-steinhauser1997/">Chetyrkin et al. 1997</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/broadhurst-kataev-tarasov1993/">Broadhurst et al. 1993</a>]</span>, and the probe evaluates all three upstream <code class="language-math math-inline">\alpha_s(M_Z)</code> arms (<code>0.11795</code> upward five-digit anchor, <code>0.117702</code> Type-B midpoint, and <code>0.117070</code> CKS comparison arm) without selecting a winner.</p>
+<p>Along the upward four-loop anchor <code class="language-math math-inline">\alpha_s(M_Z) = 0.11795</code> (<code class="language-math math-inline">-0.06\,\sigma</code> against the PDG 2024 world average <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>), the running coupling decreases strictly from <code class="language-math math-inline">\alpha_s(m_\tau, n_f = 3) = 0.31290</code> (<code class="language-math math-inline">+0.06\,\sigma</code>) and <code class="language-math math-inline">\alpha_s(m_b, n_f = 5) = 0.22570</code> (<code class="language-math math-inline">-0.06\,\sigma</code>) through <code class="language-math math-inline">\alpha_s(m_t^{\mathrm{pole}}, n_f = 5) = 0.10759</code> (<code class="language-math math-inline">-0.16\,\sigma</code>) to <code class="language-math math-inline">\alpha_s(500\,\mathrm{GeV}, n_f = 5) = 0.09391</code> (<code class="language-math math-inline">-0.13\,\sigma</code>), <code class="language-math math-inline">\alpha_s(1\,\mathrm{TeV}, n_f = 5) = 0.08676</code> (<code class="language-math math-inline">-0.70\,\sigma</code>), and <code class="language-math math-inline">\alpha_s(2\,\mathrm{TeV}, n_f = 5) = 0.08064</code> (<code class="language-math math-inline">-0.79\,\sigma</code>). The three-loop <code class="language-math math-inline">e^+e^- \to</code> <a class="refterm" href="../../../../../en/meqou-standard-model/#term-hadron">hadrons</a> ratio evaluates to <code class="language-math math-inline">R(3.0\,\mathrm{GeV}) = 2.1654</code> (<code class="language-math math-inline">-0.76\,\sigma</code> vs. BES, <code class="language-math math-inline">r_3^{\mathrm{singlet}} = 0</code>), <code class="language-math math-inline">R(7.0\,\mathrm{GeV}) = 3.5463</code> (<code class="language-math math-inline">-0.34\,\sigma</code> vs. CLEO), <code class="language-math math-inline">R(10.52\,\mathrm{GeV}) = 3.5244</code> (<code class="language-math math-inline">-0.51\,\sigma</code> vs. CLEO), and <code class="language-math math-inline">R(31.6\,\mathrm{GeV}) = 3.8368</code> (<code class="language-math math-inline">-0.72\,\sigma</code> vs. PETRA), all within <code class="language-math math-inline">0.8\,\sigma</code> of experiment while a colourless <code class="language-math math-inline">N_c = 1</code> model sits a factor of <code class="language-math math-inline">3</code> lower (<code class="language-math math-inline">0.72\text{--}1.28</code>).</p>
+<p><em>Scope boundary and open dynamical gaps.</em> The machine-checked theorems certify only the algebraic identities and inequalities for the entered <code class="language-math math-inline">\beta</code>-coefficients, assumed one-loop running relation, CKS matching factors, parton <code class="language-math math-inline">R(s)</code> sums, and Minkowskian continuation shift. Deriving the perturbative QCD <code class="language-math math-inline">\beta</code>-function coefficients <code class="language-math math-inline">\beta_0, \dots, \beta_3</code>, the continuum running law, and non-perturbative hadronic resonance threshold corrections directly from the discrete <code class="language-math math-inline">A_4^*</code> substrate remains open.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/qcd-running-alpha-s-cks-and-r-ratio-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/qcd-running-alpha-s-cks-and-r-ratio-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:qcd-running-alpha-s-cks-and-r-ratio-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>85-dps numerical integration of 4-loop QCD running and $R(s)$ compared against world data</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-qcd-running-alpha-s-cks-and-r-ratio</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/thm-qcd-running-alpha-s-cks-and-r-ratio</dd>
+<dt>cites</dt><dd><ul><li>references/gross-wilczek1973</li><li>references/politzer1973</li><li>references/chetyrkin-kniehl-steinhauser1997</li><li>references/broadhurst-kataev-tarasov1993</li><li>references/pdg2024</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>qcd-running</li><li>r-ratio</li><li>witness</li><li>comparison</li></ul></dd>
+<dt>text</dt><dd>qcd-running-alpha-s-cks-and-r-ratio-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

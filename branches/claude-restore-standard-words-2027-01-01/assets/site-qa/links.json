@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 7731,
+ "pages": 7911,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -1461,6 +1461,30 @@
   {
    "page": "en/beans/index.html",
    "href": "index.json"
+  },
+  {
+   "page": "en/beans/qou-flv1/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-flv1/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-flv1/index.html",
+   "href": "../qou-x2v3/"
+  },
+  {
+   "page": "en/beans/qou-flv1/index.html",
+   "href": "../qou-x2v3/"
+  },
+  {
+   "page": "en/beans/qou-flv1/index.html",
+   "href": "../qou-x2v3/"
+  },
+  {
+   "page": "en/beans/qou-flv1/index.html",
+   "href": "../qou-x2v3/"
   },
   {
    "page": "en/beans/qou-slcf/index.html",
@@ -7404,10 +7428,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.attestations/"
   },
   {
@@ -7421,10 +7441,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -7448,19 +7464,11 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -7792,10 +7800,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/exchange-from-trace-action.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/fermi-pair-wedge.attestations/"
   },
   {
@@ -7865,10 +7869,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/joint-volume-form-charges.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/kaplan-manohar-ellipse-chain.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -7968,15 +7968,7 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/scalar-does-not-remove-full-twist.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/separate-volume-forms-nucleon-charges.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/skew-cayley-ckm-cleared-unitarity.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -8125,10 +8117,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/swap-pair-flat-direction.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -19312,10 +19300,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/closed-braid-alexander.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/closure-winding-weight-proof.attestations/"
   },
   {
@@ -19888,14 +19872,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/ontological-agnosticism.attestations/"
   },
   {
@@ -20073,10 +20049,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22416,10 +22388,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/macdonald-hook-telescope.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula-context.attestations/"
   },
   {
@@ -22429,10 +22397,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/markov-lambda-knot-operations.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22457,10 +22421,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/motivic-substrate-canonicity.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/nilpotent-fixed-flag-count.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22524,15 +22484,7 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-table-data.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22697,10 +22649,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/spectral-sequence-h3-explicit.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/springer-from-point-counts.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -23348,10 +23296,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/three-parameters-wedderburn.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/tmli-constituent-composite-agreement-proof.attestations/"
   },
   {
@@ -23441,14 +23385,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-factorisation-intro.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -28260,10 +28196,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.attestations/"
   },
   {
@@ -28277,10 +28209,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -28304,19 +28232,11 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -28648,10 +28568,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/exchange-from-trace-action.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/fermi-pair-wedge.attestations/"
   },
   {
@@ -28721,10 +28637,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/joint-volume-form-charges.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/kaplan-manohar-ellipse-chain.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -28824,15 +28736,7 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/scalar-does-not-remove-full-twist.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/separate-volume-forms-nucleon-charges.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/skew-cayley-ckm-cleared-unitarity.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -28981,10 +28885,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/swap-pair-flat-direction.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -40168,10 +40068,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/closed-braid-alexander.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/closure-winding-weight-proof.attestations/"
   },
   {
@@ -40744,14 +40640,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/ontological-agnosticism.attestations/"
   },
   {
@@ -40929,10 +40817,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -43272,10 +43156,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/macdonald-hook-telescope.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula-context.attestations/"
   },
   {
@@ -43285,10 +43165,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/markov-lambda-knot-operations.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -43313,10 +43189,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/motivic-substrate-canonicity.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/nilpotent-fixed-flag-count.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -43380,15 +43252,7 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-table-data.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -43553,10 +43417,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/spectral-sequence-h3-explicit.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/springer-from-point-counts.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -44204,10 +44064,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/three-parameters-wedderburn.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/tmli-constituent-composite-agreement-proof.attestations/"
   },
   {
@@ -44297,14 +44153,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-factorisation-intro.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -49116,10 +48964,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table1-data.attestations/"
   },
   {
@@ -49133,10 +48977,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -49160,19 +49000,11 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/mass-tower-deeper-fillers.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -49504,10 +49336,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/exchange-from-trace-action.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/fermi-pair-wedge.attestations/"
   },
   {
@@ -49581,10 +49409,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/joint-volume-form-charges.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/kaplan-manohar-ellipse-chain.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -49684,15 +49508,7 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/scalar-does-not-remove-full-twist.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/separate-volume-forms-nucleon-charges.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/skew-cayley-ckm-cleared-unitarity.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -49841,10 +49657,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/swap-pair-flat-direction.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -61092,10 +60904,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/closed-braid-alexander.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/closure-winding-weight-proof.attestations/"
   },
   {
@@ -61668,14 +61476,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/one-variable-alexander-torus-links.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/ontological-agnosticism.attestations/"
   },
   {
@@ -61853,10 +61653,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -64196,10 +63992,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/macdonald-hook-telescope.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula-context.attestations/"
   },
   {
@@ -64209,10 +64001,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/markov-lambda-knot-operations.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/markov-loop-product-inverse-square.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -64237,10 +64025,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/motivic-substrate-canonicity.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/nilpotent-fixed-flag-count.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -64304,15 +64088,7 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-table-data.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -64477,10 +64253,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/spectral-sequence-h3-explicit.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-habiro-plancherel/springer-from-point-counts.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -65132,10 +64904,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/three-parameters-wedderburn.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/tmli-constituent-composite-agreement-proof.attestations/"
   },
   {
@@ -65225,14 +64993,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-factorisation-intro.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -73616,6 +73376,10 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
+   "href": "../../meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.md"
+  },
+  {
+   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/alg-aether-period-mass-resolvent/"
   },
   {
@@ -73860,10 +73624,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-bloch-group-quotient-construction/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-borel-partial-resolution/"
   },
   {
@@ -73909,10 +73669,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-ckm-coupling-line-positivity-bit/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-cl2-pentagon-unit-circle/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -73969,10 +73725,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-exact-two-loop-qcd-upward-compression/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-exchange-from-trace-action/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -74140,10 +73892,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-kaplan-manohar-ellipse-chain/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-kashaev-standard-part/"
   },
   {
@@ -74165,10 +73913,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-left-right-one-coupling/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-li11-depth-reduction/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -74240,10 +73984,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-q-step-identities/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-q-syracuse-lift/"
   },
   {
@@ -74268,10 +74008,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-scalar-does-not-remove-full-twist/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-sdp-weak-duality/"
   },
   {
@@ -74281,10 +74017,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prf-single-valued-polylog-sign/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prf-skew-cayley-ckm-cleared-unitarity/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -74460,10 +74192,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-bloch-group-quotient-construction/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-borel-partial-resolution/"
   },
   {
@@ -74516,10 +74244,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-cl2-pentagon-unit-circle/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-colour-free-projector/"
   },
   {
@@ -74541,10 +74265,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-even-strand-generation/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-exchange-from-trace-action/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -74692,10 +74412,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-kaplan-manohar-ellipse-chain/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-kashaev-standard-part/"
   },
   {
@@ -74717,10 +74433,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-left-right-one-coupling/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-li11-depth-reduction/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -74792,10 +74504,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-q-step-identities/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-q-syracuse-lift/"
   },
   {
@@ -74824,10 +74532,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-scalar-does-not-remove-full-twist/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-sdp-weak-duality/"
   },
   {
@@ -74837,10 +74541,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-single-valued-polylog-sign/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-skew-cayley-ckm-cleared-unitarity/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -74952,10 +74652,6 @@
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/prop-tetrahedron-index-block-product/"
   },
   {
@@ -75033,10 +74729,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/rem-b1-figure-8-row-depth-reading/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/rem-base-ring-normalisation-constraint/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -75825,10 +75517,6 @@
   {
    "page": "en/meqou-annexes/index.hydrated.html",
    "href": "../../v0/papers/meqou-annexes/blocks/rem-perpetual-obstruction-depth-omega/"
-  },
-  {
-   "page": "en/meqou-annexes/index.hydrated.html",
-   "href": "../../v0/papers/meqou-annexes/blocks/rem-quantum-pressure-gradient-braided-origin/"
   },
   {
    "page": "en/meqou-annexes/index.hydrated.html",
@@ -88936,10 +88624,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-closed-braid-alexander/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-closed-layer-edge-classes/"
   },
   {
@@ -90028,15 +89712,7 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-macdonald-hook-telescope/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-magnetic-term-opposes-coulomb/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-markov-loop-product-inverse-square/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -90208,10 +89884,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-nilpotent-fixed-flag-count/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-nilpotent-jordan-form-over-a-ring/"
   },
   {
@@ -90317,10 +89989,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-one-loop-prefactor-provenance/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-one-variable-alexander-torus-links/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -90437,10 +90105,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-plancherel-term-7-rescaling/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-plancherel-weight-boundedness/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -90820,10 +90484,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-springer-from-point-counts/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-stable-atom-decidable/"
   },
   {
@@ -90940,10 +90600,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-three-parameters-wedderburn/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-three-scalings-of-the-singlet/"
   },
   {
@@ -91005,10 +90661,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-torus-knot-seifert-alexander/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-torus-link-t2n-genus/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -91121,10 +90773,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prf-vdw-pskew-isolation/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prf-vertex-sum-is-weighted-character-sum/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -92476,19 +92124,11 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-macdonald-hook-telescope/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-magnetic-axial-joint-closure/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-magnetic-term-opposes-coulomb/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-markov-loop-product-inverse-square/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -92640,10 +92280,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-nilpotent-fixed-flag-count/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-nine-strand-conditional-discharge/"
   },
   {
@@ -92721,10 +92357,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-one-loop-prefactor-provenance/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-one-variable-alexander-torus-links/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -92829,10 +92461,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-plancherel-term-7-rescaling/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -93212,10 +92840,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet/"
   },
   {
@@ -93249,10 +92873,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-torus-knot-inflections/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-torus-link-t2n-genus/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -93337,10 +92957,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/prop-vdw-pskew-isolation/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/prop-vertex-sum-is-weighted-character-sum/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
@@ -96088,10 +95704,6 @@
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/thm-closed-braid-alexander/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/thm-color-tube-extensive-channel-and-spectral-pair-weight/"
   },
   {
@@ -96297,10 +95909,6 @@
   {
    "page": "en/meqou-standard-model/index.hydrated.html",
    "href": "../../v0/papers/meqou-standard-model/blocks/thm-specht-module-recognition/"
-  },
-  {
-   "page": "en/meqou-standard-model/index.hydrated.html",
-   "href": "../../v0/papers/meqou-standard-model/blocks/thm-springer-from-point-counts/"
   },
   {
    "page": "en/meqou-standard-model/index.hydrated.html",

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison",
+  "kind": "remark",
+  "title": "128-dps chiral anomaly exhaustion certification and collider comparison for $N_g = 3$ versus $N_g = 4$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+  "cites": [
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990",
+    "references/witten1982",
+    "references/lep-ewg2006",
+    "references/janot-jadach2020",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "anomaly-exhaustion",
+    "three-generations",
+    "witness",
+    "comparison"
+  ],
+  "text": "chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison">en/meqou-standard-model/#rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 6.5</span> <strong>128-dps chiral anomaly exhaustion certification and collider comparison for <code class="language-math math-inline">N_g = 3</code> versus <code class="language-math math-inline">N_g = 4</code>.</strong> The accompanying high-precision witness evaluates all <code class="language-math math-inline">36</code> algebraic and empirical-comparison quantities associated with <a href="../../../../../en/meqou-standard-model/#thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness">the chiral anomaly theorem</a> with no anchor dependence, cross-checking <code class="language-math math-inline">128</code>-digit ball arithmetic against <code class="language-math math-inline">120</code>-digit arbitrary-precision evaluation (maximum dual-engine gap <code class="language-math math-inline">3.22 \times 10^{-118}</code>, well inside the <code class="language-math math-inline">10^{-85}</code> parity tolerance) alongside exact symbolic verification of all nine <a class="refterm" href="../../../../../en/meqou-standard-model/#term-polynomial">polynomial</a> residuals (<code class="language-math math-inline">0</code> identically for the five- and six-field cubics, <code class="language-math math-inline">\mathrm{U}(1)_{(B-L)_{r_V}}</code> pure and mixed traces, <code class="language-math math-inline">C_1</code>, and <code class="language-math math-inline">C_3</code>, together with <code class="language-math math-inline">C_5(r_V) = 20 r_V^3(r_V - 1)(r_V + 1)</code>).</p>
+<table>
+<thead>
+<tr>
+<th align="right">Colour rank <code class="language-math math-inline">r_V</code></th>
+<th align="right"><code class="language-math math-inline">\mathrm{SU}(2)_L</code> doublets (<code class="language-math math-inline">r_V + 1</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_u = \frac{r_V + 1}{2 r_V}</code></th>
+<th align="right"><code class="language-math math-inline">Q_d = -\frac{r_V - 1}{2 r_V}</code></th>
+<th align="right"><code class="language-math math-inline">y_Q = \frac{1}{2 r_V}</code></th>
+<th align="right"><a class="refterm" href="../../../../../en/meqou-standard-model/#term-quark">Quark</a> baryon number <code class="language-math math-inline">1/r_V</code></th>
+<th align="right"><code class="language-math math-inline">C_5(r_V)</code> (6D obstruction)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code class="language-math math-inline">3</code> (visible)</td>
+<td align="right"><code class="language-math math-inline">4</code> (even <span class="cite" data-keys="witten1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/witten1982/">Witten 1982</a>]</span>)</td>
+<td align="right"><code class="language-math math-inline">+2/3</code></td>
+<td align="right"><code class="language-math math-inline">-1/3</code></td>
+<td align="right"><code class="language-math math-inline">+1/6</code></td>
+<td align="right"><code class="language-math math-inline">1/3</code></td>
+<td align="right"><code class="language-math math-inline">4320</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="right"><code class="language-math math-inline">6</code> (even)</td>
+<td align="right"><code class="language-math math-inline">+3/5</code></td>
+<td align="right"><code class="language-math math-inline">-2/5</code></td>
+<td align="right"><code class="language-math math-inline">+1/10</code></td>
+<td align="right"><code class="language-math math-inline">1/5</code></td>
+<td align="right"><code class="language-math math-inline">60000</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">7</code> (dark QOU)</td>
+<td align="right"><code class="language-math math-inline">8</code> (even)</td>
+<td align="right"><code class="language-math math-inline">+4/7</code></td>
+<td align="right"><code class="language-math math-inline">-3/7</code></td>
+<td align="right"><code class="language-math math-inline">+1/14</code></td>
+<td align="right"><code class="language-math math-inline">1/7</code></td>
+<td align="right"><code class="language-math math-inline">329280</code></td>
+</tr>
+</tbody>
+</table>
+<p>Setting the algebraic three-generation prediction (<code class="language-math math-inline">N_g = 3</code>, <code class="language-math math-inline">\mu_{\mathrm{ggH}} = 1</code>) and sequential fourth-generation alternative (<code class="language-math math-inline">N_g = 4</code>, <code class="language-math math-inline">\mu_{\mathrm{ggH}} = 9</code>) against quarantined experimental collider measurements yields:</p>
+<table>
+<thead>
+<tr>
+<th>Collider benchmark</th>
+<th>Measured value</th>
+<th>Pull vs <code class="language-math math-inline">N_g = 3</code></th>
+<th>Pull vs <code class="language-math math-inline">N_g = 4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LEP EWWG <code class="language-math math-inline">Z</code>-width <code class="language-math math-inline">N_\nu</code> <span class="cite" data-keys="lep-ewg2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lep-ewg2006/">ALEPH, DELPHI, L3, OPAL and SLD Collaborations; LEP Electroweak Working Group; SLD Electroweak and Heavy Flavour Groups 2006</a>]</span></td>
+<td><code class="language-math math-inline">2.9840 \pm 0.0082</code></td>
+<td><code class="language-math math-inline">-1.95\sigma</code></td>
+<td><code class="language-math math-inline">-123.90\sigma</code></td>
+</tr>
+<tr>
+<td>Janot–Jadach re-evaluated <code class="language-math math-inline">N_\nu</code> <span class="cite" data-keys="janot-jadach2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/janot-jadach2020/">Janot and Jadach 2020</a>]</span></td>
+<td><code class="language-math math-inline">2.9963 \pm 0.0074</code></td>
+<td><code class="language-math math-inline">-0.50\sigma</code></td>
+<td><code class="language-math math-inline">-135.64\sigma</code></td>
+</tr>
+<tr>
+<td>PDG 2024 LHC Higgs <code class="language-math math-inline">\mu_{\mathrm{ggF}}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">1.01 \pm 0.06</code></td>
+<td><code class="language-math math-inline">+0.17\sigma</code></td>
+<td><code class="language-math math-inline">-133.17\sigma</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Scope and open physical gaps.</em> The anomaly cancellation theorem <span class="cite" data-keys="geng-marshak1989 minahan-ramond-warner1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geng-marshak1989/">Geng and Marshak 1989</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minahan-ramond-warner1990/">Minahan et al. 1990</a>]</span> fixes the hypercharge branches, sterile <code class="language-math math-inline">\nu^c</code> neutrality under Dirac Yukawa invariance, the Higgs-neutral <code class="language-math math-inline">\mathrm{U}(1)_{(B-L)_{r_V}}</code> charges, and the <code class="language-math math-inline">C_5 > 0</code> obstruction in six dimensions algebraically from the chosen multiplet content. Reading the Bring genus-<code class="language-math math-inline">4</code> Euler-characteristic integer inequality <code class="language-math math-inline">1 + 2 + 3 = 6 &#x3C; 10 = 1 + 2 + 3 + 4</code> as a three-generation (<code class="language-math math-inline">N_g = 3</code>) budget is an interpretive reading outside the theorem, not an algebraic proof of <code class="language-math math-inline">N_g = 3</code>. Three open dynamical questions also remain outside this algebraic closure: (i) the one-loop heavy-quark gluon-fusion factor <code class="language-math math-inline">(1 + 2 k)^2</code> assumes perturbative chiral Yukawa couplings in the infinite-mass limit and does not by itself exclude non-chiral vector-like heavy <a class="refterm" href="../../../../../en/meqou-standard-model/#term-fermion">fermions</a> or sterile neutrinos heavier than <code class="language-math math-inline">M_Z / 2</code>; (ii) the dynamical mechanism breaking <code class="language-math math-inline">\mathrm{U}(1)_{B-L}</code> (or fixing the Majorana scale of <code class="language-math math-inline">\nu^c</code>) is not derived from anomaly cancellation alone; and (iii) deriving the full charged-fermion mass spectrum and Yukawa hierarchy from the genus-<code class="language-math math-inline">4</code> rung geometry remains an active open derivation.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>128-dps chiral anomaly exhaustion certification and collider comparison for $N_g = 3$ versus $N_g = 4$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness</li><li>papers/meqou-standard-model/blocks/prop-sm-constituents-complete</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness</dd>
+<dt>cites</dt><dd><ul><li>references/geng-marshak1989</li><li>references/minahan-ramond-warner1990</li><li>references/witten1982</li><li>references/lep-ewg2006</li><li>references/janot-jadach2020</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>anomaly-exhaustion</li><li>three-generations</li><li>witness</li><li>comparison</li></ul></dd>
+<dt>text</dt><dd>chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

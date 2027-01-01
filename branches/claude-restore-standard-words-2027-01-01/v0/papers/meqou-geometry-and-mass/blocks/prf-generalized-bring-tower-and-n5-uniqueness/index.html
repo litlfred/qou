@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:generalized-bring-tower-and-n5-uniqueness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-generalized-bring-tower-and-n5-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generalized-bring-tower-and-n5-uniqueness",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-generalized-bring-tower-and-n5-uniqueness"
+  ],
+  "text": "generalized-bring-tower-and-n5-uniqueness-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-generalized-bring-tower-and-n5-uniqueness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:generalized-bring-tower-and-n5-uniqueness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-generalized-bring-tower-and-n5-uniqueness</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:generalized-bring-tower-and-n5-uniqueness">en/meqou-geometry-and-mass/#prf:generalized-bring-tower-and-n5-uniqueness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> The entire <code class="language-math math-inline">S_N</code> adjunction-genus sequence is controlled by a single cleared integer identity <code class="language-math math-inline">4\,\mathrm{bringGenus}(N) = (N - 2)!(N^2 - 5N + 2) + 4</code> for <code class="language-math math-inline">N \ge 5</code>, derived from parity of the canonical-bundle shift <code class="language-math math-inline">N^2 - 5N + 2</code>. Once that identity is established, super-factorial growth forces every <code class="language-math math-inline">N \ge 6</code> above <code class="language-math math-inline">49</code>, isolating <code class="language-math math-inline">N = 5</code> (<code class="language-math math-inline">\mathrm{bringGenus}(5) = 4</code>) as the sole index with <code class="language-math math-inline">1 \le \mathrm{bringGenus}(N) \le 48</code>, while eliminating <code class="language-math math-inline">r_i^{N-1}</code> between a Bring--Jerrard trinomial and its derivative over <code class="language-math math-inline">R</code> yields the algebraic double-root elimination identity <code class="language-math math-inline">(N - 1)a(r_1 - r_2) = 0</code> without denominators.</p>
+<p>For Item 1, writing <code class="language-math math-inline">N = 2k</code> gives <code class="language-math math-inline">N^2 - 5N + 2 = 2(2k^2 - 5k + 1)</code> and writing <code class="language-math math-inline">N = 2k + 1</code> gives <code class="language-math math-inline">N^2 - 5N + 2 = 2(2k^2 - 3k - 1)</code>, so <code class="language-math math-inline">\mathrm{bringAdjunctionShiftTwice}(N) = 2m</code> is even for every <code class="language-math math-inline">N \in \mathbb{N}</code>. Integer division by <code class="language-math math-inline">2</code> then recovers <code class="language-math math-inline">m</code> without remainder, giving <code class="language-math math-inline">2\,\mathrm{bringTwoGMinusTwo}(N) = (N - 2)!\cdot 2m = \mathrm{bringDegree}(N)\cdot \mathrm{bringAdjunctionShiftTwice}(N)</code>. Expanding <code class="language-math math-inline">(N - 2)(N - 1) - 2N = N^2 - 5N + 2</code> in the <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-commutative-ring">commutative ring</a> <code class="language-math math-inline">R</code> completes Item 1.</p>
+<p>For Item 2, direct finite arithmetic evaluation of <code class="language-math math-inline">(N - 2)!</code>, <code class="language-math math-inline">N^2 - 5N + 2</code>, and the integer quotients at <code class="language-math math-inline">N = 3, 4, 5, 6, 7, 8, 9</code> yields the seven triples <code class="language-math math-inline">(1, -2, 0)</code>, <code class="language-math math-inline">(2, -2, 0)</code>, <code class="language-math math-inline">(6, 6, 4)</code>, <code class="language-math math-inline">(24, 96, 49)</code>, <code class="language-math math-inline">(120, 960, 481)</code>, <code class="language-math math-inline">(720, 9360, 4681)</code>, and <code class="language-math math-inline">(5040, 95760, 47881)</code>.</p>
+<p>For Item 3, whenever <code class="language-math math-inline">N \ge 5</code>, both <code class="language-math math-inline">N^2 - 5N + 2 = 2m</code> (with <code class="language-math math-inline">m \ge 1</code>) and <code class="language-math math-inline">(N - 2)! = 2q</code> (since <code class="language-math math-inline">2 \le N - 2</code>) are even and positive, so <code class="language-math math-inline">\mathrm{bringTwoGMinusTwo}(N) = 2qm</code>, <code class="language-math math-inline">\mathrm{bringGenus}(N) = qm + 1</code>, and multiplying by <code class="language-math math-inline">4</code> gives <code class="language-math math-inline">4\,\mathrm{bringGenus}(N) = (N - 2)!(N^2 - 5N + 2) + 4</code>. Applying this identity at <code class="language-math math-inline">N</code> and <code class="language-math math-inline">N + 1</code> using <code class="language-math math-inline">(N - 1)! = (N - 1)(N - 2)!</code> yields</p>
+<pre><code class="language-math math-display">4\bigl(\mathrm{bringGenus}(N + 1) - N\,\mathrm{bringGenus}(N)\bigr) = (N - 2)!(N^2 - N + 2) - 4(N - 1).</code></pre>
+<p>For <code class="language-math math-inline">N \ge 5</code>, <code class="language-math math-inline">(N - 2)! \ge 6</code> and <code class="language-math math-inline">N^2 - N + 2 \ge 2N</code>, so the right-hand side is at least <code class="language-math math-inline">12N - 4(N - 1) = 8N + 4 > 0</code>, proving <code class="language-math math-inline">N\,\mathrm{bringGenus}(N) &#x3C; \mathrm{bringGenus}(N + 1)</code>. By induction starting from <code class="language-math math-inline">\mathrm{bringGenus}(6) = 49</code>, every <code class="language-math math-inline">N \ge 6</code> satisfies <code class="language-math math-inline">\mathrm{bringGenus}(N) \ge 49</code>, while <code class="language-math math-inline">\mathrm{bringGenus}(5) = 4</code> and <code class="language-math math-inline">\mathrm{bringGenus}(3) = \mathrm{bringGenus}(4) = 0</code>. Checking <code class="language-math math-inline">N \in \{3, 4\}</code> against <code class="language-math math-inline">N = 5</code> and <code class="language-math math-inline">N \ge 6</code> establishes all three equivalences <code class="language-math math-inline">0 &#x3C; \mathrm{bringGenus}(N) \iff 5 \le N</code>, <code class="language-math math-inline">2 \le \mathrm{bringGenus}(N) \iff 5 \le N</code>, and <code class="language-math math-inline">1 \le \mathrm{bringGenus}(N) \le 48 \iff N = 5</code>.</p>
+<p>For Item 4, since <code class="language-math math-inline">N \ge 1</code>, writing <code class="language-math math-inline">r_i^N = r_i \cdot r_i^{N-1}</code> in <code class="language-math math-inline">R</code> and taking the linear combination <code class="language-math math-inline">N(r_i^N + a r_i + b) - r_i(N r_i^{N-1} + a) = 0</code> cancels <code class="language-math math-inline">N r_i^N</code> and leaves <code class="language-math math-inline">(N - 1) a r_i + N b = 0</code> for both <code class="language-math math-inline">i = 1, 2</code>. Subtracting the equation for <code class="language-math math-inline">r_2</code> from that for <code class="language-math math-inline">r_1</code> eliminates <code class="language-math math-inline">N b</code> and yields <code class="language-math math-inline">(N - 1) a (r_1 - r_2) = 0</code>.</p>
+<p>For Item 5, expanding <code class="language-math math-inline">2(-2) + (2g + 2) = 2g - 2</code> holds identically in <code class="language-math math-inline">R</code>. For <code class="language-math math-inline">N \ge 5</code>, multiplying <code class="language-math math-inline">4(\mathrm{bringGenus}(N) - 1) = (N - 2)!(N^2 - 5N + 2)</code> by <code class="language-math math-inline">21</code> gives <code class="language-math math-inline">84(\mathrm{bringGenus}(N) - 1) = 21(N - 2)!(N^2 - 5N + 2)</code>, whereas <code class="language-math math-inline">N! = N(N - 1)(N - 2)!</code>. Their difference equals <code class="language-math math-inline">(N - 2)!\bigl(21(N^2 - 5N + 2) - N(N - 1)\bigr) = (N - 2)!(20N^2 - 104N + 42)</code>, which is strictly positive for all <code class="language-math math-inline">N \ge 5</code> (at <code class="language-math math-inline">N = 5</code>, <code class="language-math math-inline">20 \cdot 25 - 520 + 42 = 22 > 0</code>, with positive derivative for <code class="language-math math-inline">N \ge 5</code>). Hence <code class="language-math math-inline">N! &#x3C; 84(\mathrm{bringGenus}(N) - 1)</code>.</p>
+<p>For Item 6, direct evaluation at <code class="language-math math-inline">N = 5</code> gives <code class="language-math math-inline">2 \cdot 4 = 8</code>, <code class="language-math math-inline">3 \cdot 4 - 3 = 9</code>, and <code class="language-math math-inline">5! = 120</code>. For <code class="language-math math-inline">N \ge 6</code>, the bound <code class="language-math math-inline">\mathrm{bringGenus}(N) \ge 49</code> from Item 3 implies <code class="language-math math-inline">2\,\mathrm{bringGenus}(N) \ge 98</code> and <code class="language-math math-inline">3\,\mathrm{bringGenus}(N) - 3 \ge 144</code>. Finally, adding <code class="language-math math-inline">c_{\mathrm{base}}</code> to <code class="language-math math-inline">c_{F,1} &#x3C; c_{F,2}</code> preserves strict inequality in <code class="language-math math-inline">\mathbb{N}</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:generalized-bring-tower-and-n5-uniqueness</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-generalized-bring-tower-and-n5-uniqueness</dd>
+<dt>text</dt><dd>generalized-bring-tower-and-n5-uniqueness-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

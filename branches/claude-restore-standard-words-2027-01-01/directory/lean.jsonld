@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/restore-standard-words-2027-01-01",
-    "sha": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
+    "sha": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
     "pr": "claude/restore-standard-words-2027-01-01",
-    "run": "53156482263"
+    "run": "53163859153"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32522,
+      "fileCount": 32528,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     }
   ]

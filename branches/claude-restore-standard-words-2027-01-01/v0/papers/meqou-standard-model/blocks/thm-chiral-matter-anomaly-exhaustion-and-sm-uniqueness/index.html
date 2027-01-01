@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+  "kind": "theorem",
+  "title": "Generic-$r_V$ chiral anomaly cancellation branches, sterile $\\nu^c$ neutrality, $\\mathrm{U}(1)_{(B-L)_{r_V}}$ extension, and 4D power-sum obstruction",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-chiral-matter-anomaly-exhaustion-and-sm-uniqueness"
+  ],
+  "cites": [
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990",
+    "references/witten1982"
+  ],
+  "tags": [
+    "anomaly-exhaustion",
+    "hypercharge",
+    "b-minus-l",
+    "witten-anomaly",
+    "three-generations"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ChiralMatterAnomalyExhaustion.chiral_matter_anomaly_exhaustion_package",
+  "text": "chiral-matter-anomaly-exhaustion-and-sm-uniqueness.md",
+  "leanSource": "chiral-matter-anomaly-exhaustion-and-sm-uniqueness.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness">en/meqou-standard-model/#thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 6.4</span> <strong>Generic-<code class="language-math math-inline">r_V</code> chiral anomaly cancellation branches, sterile <code class="language-math math-inline">\nu^c</code> neutrality, <code class="language-math math-inline">\mathrm{U}(1)_{(B-L)_{r_V}}</code> extension, and 4D power-sum obstruction.</strong> <em>Let <code class="language-math math-inline">R</code> be a strictly ordered <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a>, let <code class="language-math math-inline">r_V, y_Q, y_u, y_d, y_L, y_e, y_\nu, k_{\mathrm{gen}} \in R</code> satisfy <code class="language-math math-inline">1 &#x3C; r_V</code> and <code class="language-math math-inline">1 \le k_{\mathrm{gen}}</code>, and let <code class="language-math math-inline">r_{\mathrm{nat}} \in \mathbb{N}</code>. For the five-field chiral multiplet <code class="language-math math-inline">(Q, u^c, d^c, L, e^c)</code> under <code class="language-math math-inline">\mathrm{SU}(r_V) \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y</code> (and its six-field extension adding a gauge singlet <code class="language-math math-inline">\nu^c</code> of hypercharge <code class="language-math math-inline">y_\nu</code>), define the anomaly traces</em></p>
+<pre><code class="language-math math-display">  A_{\mathrm{col}}^{(3)} = 2 - 1 - 1, \qquad
+  A_{\mathrm{col},Y} = 2 y_Q + y_u + y_d, \qquad
+  A_{\mathrm{weak},Y}(r_V, y_Q, y_L) = r_V y_Q + y_L,</code></pre>
+<pre><code class="language-math math-display">  A_{\mathrm{grav},Y}^{(5)} = 2 r_V y_Q + r_V y_u + r_V y_d + 2 y_L + y_e, \qquad
+  A_{Y^3}^{(5)} = 2 r_V y_Q^3 + r_V y_u^3 + r_V y_d^3 + 2 y_L^3 + y_e^3,</code></pre>
+<p><em>with six-field extensions <code class="language-math math-inline">A_{\mathrm{grav},Y}^{(6)} = A_{\mathrm{grav},Y}^{(5)} + y_\nu</code> and <code class="language-math math-inline">A_{Y^3}^{(6)} = A_{Y^3}^{(5)} + y_\nu^3</code>, mixed six-field traces <code class="language-math math-inline">A_{Y^2 X}^{(6)} = 2 r_V y_Q^2 x_Q + r_V y_u^2 x_u + r_V y_d^2 x_d + 2 y_L^2 x_L + y_e^2 x_e + y_\nu^2 x_\nu</code> and <code class="language-math math-inline">A_{Y X^2}^{(6)} = 2 r_V y_Q x_Q^2 + r_V y_u x_u^2 + r_V y_d x_d^2 + 2 y_L x_L^2 + y_e x_e^2 + y_\nu x_\nu^2</code>, canonical odd hypercharge power sums</em></p>
+<pre><code class="language-math math-display">  C_n(r_V) = 2 r_V \cdot 1^n + r_V(-(r_V + 1))^n + r_V(r_V - 1)^n + 2(-r_V)^n + (2 r_V)^n,</code></pre>
+<p><em>and coherent sequential heavy-quark gluon-fusion enhancement <code class="language-math math-inline">\mu_{\mathrm{ggH}}(k) = (1 + 2 k)^2</code>. Then the following seven algebraic identities hold over <code class="language-math math-inline">R</code>, <code class="language-math math-inline">\mathbb{N}</code>, and <code class="language-math math-inline">\mathbb{Z}</code>:</em></p>
+<ol>
+<li>
+<p><em>Five-field chiral anomaly factorization and complete three-branch exhaustion.</em> The cubic colour trace vanishes identically (<code class="language-math math-inline">A_{\mathrm{col}}^{(3)} = 0</code>), substituting the linear locks yields the exact factorization</p>
+<pre><code class="language-math math-display">  A_{Y^3}^{(5)}(r_V, y_Q, y_u, -2 y_Q - y_u, -r_V y_Q, 2 r_V y_Q)
+    = -6\, r_V\, y_Q \bigl(y_u + (r_V + 1) y_Q\bigr)\bigl(y_u - (r_V - 1) y_Q\bigr),</code></pre>
+<p>and all four five-field hypercharge anomalies vanish (<code class="language-math math-inline">A_{\mathrm{col},Y} = A_{\mathrm{weak},Y} = A_{\mathrm{grav},Y}^{(5)} = A_{Y^3}^{(5)} = 0</code>) if and only if <code class="language-math math-inline">(y_Q, y_u, y_d, y_L, y_e)</code> lies on one of three branches: the vector-like branch (<code class="language-math math-inline">y_Q = y_L = y_e = 0</code>, <code class="language-math math-inline">y_d = -y_u</code>), the canonical chiral branch (<code class="language-math math-inline">y_u = -(r_V + 1) y_Q</code>, <code class="language-math math-inline">y_d = (r_V - 1) y_Q</code>, <code class="language-math math-inline">y_L = -r_V y_Q</code>, <code class="language-math math-inline">y_e = 2 r_V y_Q</code>), or its <code class="language-math math-inline">u^c \leftrightarrow d^c</code> relabelling (<code class="language-math math-inline">y_u = (r_V - 1) y_Q</code>, <code class="language-math math-inline">y_d = -(r_V + 1) y_Q</code>, <code class="language-math math-inline">y_L = -r_V y_Q</code>, <code class="language-math math-inline">y_e = 2 r_V y_Q</code>) <span class="cite" data-keys="geng-marshak1989 minahan-ramond-warner1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/geng-marshak1989/">Geng and Marshak 1989</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minahan-ramond-warner1990/">Minahan et al. 1990</a>]</span>.</p>
+</li>
+<li>
+<p><em>Cleared electric-charge quantization, odd-<code class="language-math math-inline">r_V</code> baryon neutrality, rank specializations, and Witten doublet parity.</em> On the canonical chiral branch normalized by <code class="language-math math-inline">2 r_V y_Q = 1</code>, the cleared electric charges satisfy <code class="language-math math-inline">2 r_V(-y_u) = r_V + 1</code>, <code class="language-math math-inline">2 r_V(-y_d) = -(r_V - 1)</code>, <code class="language-math math-inline">2 r_V((-y_u) - (-y_d)) = 2 r_V</code>, <code class="language-math math-inline">2 y_L = -1</code>, and <code class="language-math math-inline">y_e = 1</code>. For every <code class="language-math math-inline">k \in R</code> with odd colour rank <code class="language-math math-inline">r_V = 2 k + 1</code>, normalization <code class="language-math math-inline">2(2k+1) y_Q = 1</code>, <code class="language-math math-inline">y_u = -(2k+2) y_Q</code>, and <code class="language-math math-inline">y_d = 2k y_Q</code>, the <code class="language-math math-inline">(k+1)</code>-up/<code class="language-math math-inline">k</code>-down colour-singlet state carries cleared charge <code class="language-math math-inline">2(2k+1)</code> (<code class="language-math math-inline">Q = +1</code>) and the <code class="language-math math-inline">k</code>-up/<code class="language-math math-inline">(k+1)</code>-down state carries cleared charge <code class="language-math math-inline">0</code> (<code class="language-math math-inline">Q = 0</code>). Specializing the cubic <a class="refterm" href="../../../../../en/meqou-standard-model/#term-polynomial">polynomial</a> to <code class="language-math math-inline">r_V = 3, 5, 7</code> gives <code class="language-math math-inline">-18 y_Q (y_u + 4 y_Q)(y_u - 2 y_Q)</code>, <code class="language-math math-inline">-30 y_Q (y_u + 6 y_Q)(y_u - 4 y_Q)</code>, and <code class="language-math math-inline">-42 y_Q (y_u + 8 y_Q)(y_u - 6 y_Q)</code> respectively. Finally, the Witten <code class="language-math math-inline">\mathrm{SU}(2)_L</code> global anomaly doublet count <code class="language-math math-inline">r_{\mathrm{nat}} + 1</code> is even if and only if <code class="language-math math-inline">r_{\mathrm{nat}}</code> is odd <span class="cite" data-keys="witten1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/witten1982/">Witten 1982</a>]</span>.</p>
+</li>
+<li>
+<p><em>Six-field cubic factorization and sterile right-handed neutrino neutrality.</em> For the six-field multiplet with <code class="language-math math-inline">y_e = 2 r_V y_Q - y_\nu</code>,</p>
+<pre><code class="language-math math-display">  A_{Y^3}^{(6)}(r_V, y_Q, y_u, -2 y_Q - y_u, -r_V y_Q, 2 r_V y_Q - y_\nu, y_\nu)
+    = -6\, r_V\, y_Q \bigl(y_u + (1 - r_V) y_Q + y_\nu\bigr)\bigl(y_u + (1 + r_V) y_Q - y_\nu\bigr).</code></pre>
+<p>Whenever <code class="language-math math-inline">A_{\mathrm{weak},Y}(r_V, y_Q, y_L) = 0</code>, <code class="language-math math-inline">y_H = r_V y_Q</code>, and Dirac Yukawa invariance <code class="language-math math-inline">y_L + y_H + y_\nu = 0</code> hold for some <code class="language-math math-inline">y_H \in R</code>, necessarily <code class="language-math math-inline">y_\nu = 0</code>.</p>
+</li>
+<li>
+<p><em>Unique anomaly-free <code class="language-math math-inline">\mathrm{U}(1)_{(B-L)_{r_V}}</code> extension and necessity of <code class="language-math math-inline">\nu^c</code>.</em> For every Higgs-neutral flavour-universal extra <code class="language-math math-inline">\mathrm{U}(1)_X</code> assignment (<code class="language-math math-inline">x_u = x_d = -x_Q</code>, <code class="language-math math-inline">x_e = x_\nu = -x_L</code>) satisfying <code class="language-math math-inline">A_{\mathrm{weak},X}(r_V, x_Q, x_L) = 0</code>, the charges are uniquely locked to <code class="language-math math-inline">x_L = -r_V x_Q</code> and <code class="language-math math-inline">x_e = x_\nu = r_V x_Q</code>, and alongside the assumed <code class="language-math math-inline">A_{\mathrm{weak},X} = 0</code> the remaining five pure and mixed anomalies (<code class="language-math math-inline">A_{\mathrm{col},X}</code>, <code class="language-math math-inline">A_{\mathrm{grav},X}^{(6)}</code>, <code class="language-math math-inline">A_{X^3}^{(6)}</code>, <code class="language-math math-inline">A_{Y^2 X}^{(6)}</code>, and <code class="language-math math-inline">A_{Y X^2}^{(6)}</code> evaluated on the canonical chiral hypercharges with <code class="language-math math-inline">y_\nu = 0</code>) vanish identically. Conversely, in the five-field theory without <code class="language-math math-inline">\nu^c</code>, any Higgs-neutral flavour-universal assignment (<code class="language-math math-inline">x_u = x_d = -x_Q</code>, <code class="language-math math-inline">x_e = -x_L</code>) satisfying <code class="language-math math-inline">A_{\mathrm{weak},X} = 0</code> and <code class="language-math math-inline">A_{\mathrm{grav},X}^{(5)} = 0</code> forces <code class="language-math math-inline">x_Q = 0</code>.</p>
+</li>
+<li>
+<p><em>Four-dimensional hypercharge power-sum selection.</em> For <code class="language-math math-inline">r_V > 1</code>, the linear and four-dimensional cubic traces vanish (<code class="language-math math-inline">C_1(r_V) = 0</code>, <code class="language-math math-inline">C_3(r_V) = 0</code>), whereas the six-dimensional fifth-power trace satisfies <code class="language-math math-inline">C_5(r_V) = 20\, r_V^3 (r_V - 1)(r_V + 1) > 0</code> strictly.</p>
+</li>
+<li>
+<p><em>Sequential heavy-quark gluon-fusion enhancement.</em> The coherent cross-section factor satisfies <code class="language-math math-inline">\mu_{\mathrm{ggH}}(0) = 1</code>, <code class="language-math math-inline">\mu_{\mathrm{ggH}}(1) = 9</code>, <code class="language-math math-inline">\mu_{\mathrm{ggH}}(2) = 25</code>, and <code class="language-math math-inline">\mu_{\mathrm{ggH}}(k_{\mathrm{gen}}) \ge 9</code> for <code class="language-math math-inline">k_{\mathrm{gen}} \ge 1</code>.</p>
+</li>
+<li>
+<p><em>Constructive integer non-vacuity at <code class="language-math math-inline">r_V = 3, 5, 7</code>.</em> Over <code class="language-math math-inline">\mathbb{Z}</code>, the cleared assignments <code class="language-math math-inline">(1, -4, 2, -3, 6)</code> at <code class="language-math math-inline">r_V = 3</code>, <code class="language-math math-inline">(1, -6, 4, -5, 10)</code> at <code class="language-math math-inline">r_V = 5</code>, and <code class="language-math math-inline">(1, -8, 6, -7, 14)</code> at <code class="language-math math-inline">r_V = 7</code> satisfy <code class="language-math math-inline">A_{Y^3}^{(5)} = 0</code> with <code class="language-math math-inline">C_5(3) = 4320</code>, <code class="language-math math-inline">C_5(5) = 60000</code>, and <code class="language-math math-inline">C_5(7) = 329280</code>.</p>
+</li>
+</ol>
+<p><em>Reading.</em> Together with <a href="../../../../../en/meqou-standard-model/#prop:sm-constituents-complete">the constituent completeness proposition</a> and <a href="../../../../../en/meqou-standard-model/#cor:sm-completeness-from-generic-qou">the specialization corollary</a>, this theorem solves the generic-<code class="language-math math-inline">r_V</code> five- and six-field anomaly polynomial equations over a strictly ordered commutative ring <code class="language-math math-inline">R</code> before specializing to <code class="language-math math-inline">r_V = 3</code>: hypercharge branches, odd-<code class="language-math math-inline">r_V</code> baryon charge quantization, Witten doublet parity, sterile right-handed neutrino neutrality under Dirac Yukawa invariance, and the Higgs-neutral <code class="language-math math-inline">\mathrm{U}(1)_{(B-L)_{r_V}}</code> extension all follow algebraically from the chosen five- and six-field representation content and anomaly equations. Combinatorial generation readings and empirical collider exclusions of <code class="language-math math-inline">N_g \ge 4</code> lie outside the theorem and are tracked in the comparison remark below.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/chiral-matter-anomaly-exhaustion-and-sm-uniqueness.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/sm-one-generation/chiral-matter-anomaly-exhaustion-and-sm-uniqueness.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Generic-$r_V$ chiral anomaly cancellation branches, sterile $\nu^c$ neutrality, $\mathrm{U}(1)_{(B-L)_{r_V}}$ extension, and 4D power-sum obstruction</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/prop-sm-constituents-complete</li><li>papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou</li><li>papers/meqou-foundations/blocks/thm-generic-qou-completeness</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-chiral-matter-anomaly-exhaustion-and-sm-uniqueness</dd>
+<dt>cites</dt><dd><ul><li>references/geng-marshak1989</li><li>references/minahan-ramond-warner1990</li><li>references/witten1982</li></ul></dd>
+<dt>tags</dt><dd><ul><li>anomaly-exhaustion</li><li>hypercharge</li><li>b-minus-l</li><li>witten-anomaly</li><li>three-generations</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.ChiralMatterAnomalyExhaustion.chiral_matter_anomaly_exhaustion_package</dd>
+<dt>text</dt><dd>chiral-matter-anomaly-exhaustion-and-sm-uniqueness.md</dd>
+<dt>leanSource</dt><dd>chiral-matter-anomaly-exhaustion-and-sm-uniqueness.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

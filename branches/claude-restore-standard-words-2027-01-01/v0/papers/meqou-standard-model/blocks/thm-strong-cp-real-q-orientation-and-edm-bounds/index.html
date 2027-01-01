@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:strong-cp-real-q-orientation-and-edm-bounds</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-strong-cp-real-q-orientation-and-edm-bounds",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:strong-cp-real-q-orientation-and-edm-bounds",
+  "kind": "theorem",
+  "title": "Hermitian $3 \\times 3$ determinant reality, real- and complex-$q$ balanced quantum-integer imaginary parts, reduced-mass inequalities, and Jarlskog discriminant positivity",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-hadron",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-strong-cp-real-q-orientation-and-edm-bounds"
+  ],
+  "cites": [
+    "references/jarlskog1985",
+    "references/ellis-gaillard1979",
+    "references/khriplovich-vainshtein1994-theta-jarlskog",
+    "references/abel2020-nedm"
+  ],
+  "tags": [
+    "strong-cp",
+    "real-q-orientation",
+    "jarlskog",
+    "electric-dipole-moment",
+    "hadron",
+    "yukawa"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package",
+  "text": "strong-cp-real-q-orientation-and-edm-bounds.md",
+  "leanSource": "strong-cp-real-q-orientation-and-edm-bounds.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/thm-strong-cp-real-q-orientation-and-edm-bounds/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:strong-cp-real-q-orientation-and-edm-bounds</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/thm-strong-cp-real-q-orientation-and-edm-bounds</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#thm:strong-cp-real-q-orientation-and-edm-bounds">en/meqou-standard-model/#thm:strong-cp-real-q-orientation-and-edm-bounds</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem 7.28</span> <strong>Hermitian <code class="language-math math-inline">3 \times 3</code> determinant reality, real- and complex-<code class="language-math math-inline">q</code> balanced quantum-integer imaginary parts, reduced-mass inequalities, and Jarlskog discriminant positivity.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a> (hereafter the base <a class="refterm" href="../../../../../en/meqou-standard-model/#term-ring">ring</a> <code class="language-math math-inline">R</code>), and equip <code class="language-math math-inline">R \times R</code> with the ring-generic complex operations <code class="language-math math-inline">(x_1, y_1) \cdot (x_2, y_2) := (x_1 x_2 - y_1 y_2,\, x_1 y_2 + y_1 x_2)</code>, <code class="language-math math-inline">\overline{(x, y)} := (x, -y)</code>, and <code class="language-math math-inline">\lvert(x, y)\rvert^2 := x^2 + y^2</code>. For real diagonal entries <code class="language-math math-inline">a, b, c \in R</code> and off-diagonal pairs <code class="language-math math-inline">z_1, z_2, z_3 \in R \times R</code>, <strong>define</strong> <code class="language-math math-inline">\det_H(a, b, c; z_1, z_2, z_3) \in R \times R</code> to be the explicit <code class="language-math math-inline">3 \times 3</code> Hermitian <a class="refterm" href="../../../../../en/meqou-standard-model/#term-determinant">determinant</a>, and <strong>define</strong> the balanced quantum-integer recurrence <code class="language-math math-inline">[0]_q := (0, 0)</code>, <code class="language-math math-inline">[1]_q := (1, 0)</code>, and <code class="language-math math-inline">[n+2]_q := (q + q^{-1}) [n+1]_q - [n]_q</code> for <code class="language-math math-inline">q, q^{-1} \in R \times R</code> (<a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a>). Assume a premise tuple <code class="language-math math-inline">P</code> over <code class="language-math math-inline">R</code> consisting of hyperbolic parameters <code class="language-math math-inline">q_0, q_0^{-1} \in R</code> satisfying <code class="language-math math-inline">1 &#x3C; q_0</code>, <code class="language-math math-inline">q_0 q_0^{-1} = 1</code>, and <code class="language-math math-inline">17 q_0^2 &#x3C; 21</code> (with <code class="language-math math-inline">h_0 := q_0 - q_0^{-1}</code> and <code class="language-math math-inline">d_0 := q_0 + q_0^{-1}</code>), and strictly ordered three-generation <a class="refterm" href="../../../../../en/meqou-standard-model/#term-quark">quark</a> mass parameters <code class="language-math math-inline">0 &#x3C; m_u &#x3C; m_c &#x3C; m_t</code> and <code class="language-math math-inline">0 &#x3C; m_d &#x3C; m_s &#x3C; m_b</code> together with cleared three-flavour and two-flavour reduced masses <code class="language-math math-inline">m_*, m_*^{(2f)} \in R</code> satisfying <code class="language-math math-inline">m_*(m_d m_s + m_u m_s + m_u m_d) = m_u m_d m_s</code> and <code class="language-math math-inline">m_*^{(2f)}(m_u + m_d) = m_u m_d</code> (alongside auxiliary ordered comparison ceilings <code class="language-math math-inline">0 &#x3C; d_{\mathrm{CKM}} &#x3C; d_{\mathrm{bound}}</code> and <code class="language-math math-inline">0 &#x3C; \varepsilon_{\mathrm{rad}} &#x3C; \theta_{\mathrm{bound}}</code> used in the Volume IV <a href="../../../../../en/meqou-standard-model/#def:hadron">hadron</a> comparison remark; the strong-CP problem itself remains open, as documented in the annex) <span class="cite" data-keys="jarlskog1985 ellis-gaillard1979 khriplovich-vainshtein1994-theta-jarlskog abel2020-nedm">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jarlskog1985/">Jarlskog 1985</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ellis-gaillard1979/">Ellis and Gaillard 1979</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/khriplovich-vainshtein1994-theta-jarlskog/">Khriplovich and Vainshtein 1994</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/abel2020-nedm/">Abel and nEDM Collaboration 2020</a>]</span>. Let <code class="language-math math-inline">c_\varphi, s_\varphi \in R</code> satisfy <code class="language-math math-inline">c_\varphi^2 + s_\varphi^2 = 1</code>, set <code class="language-math math-inline">q := (q_0 c_\varphi, q_0 s_\varphi)</code> and <code class="language-math math-inline">q^{-1} := (q_0^{-1} c_\varphi, -q_0^{-1} s_\varphi)</code>, and let <code class="language-math math-inline">\kappa_S, a_0, a_1, a_2, c_0, c_1, \theta_{\mathrm{QCD}}, \arg\det M, \alpha_u, \alpha_d \in R</code>. Then:</p>
+<ol>
+<li>
+<p><em>Hermitian <code class="language-math math-inline">3 \times 3</code> determinant reality and real-<code class="language-math math-inline">q</code> quantum-integer imaginary vanishing.</em> The imaginary part of every <code class="language-math math-inline">3 \times 3</code> Hermitian determinant vanishes identically, <code class="language-math math-inline">\operatorname{Im}\det_H(a, b, c; z_1, z_2, z_3) = 0</code>, and at real-oriented <code class="language-math math-inline">q_0</code> every balanced quantum integer has zero imaginary part, <code class="language-math math-inline">\operatorname{Im}([n]_{(q_0,0)}) = 0</code> for all <code class="language-math math-inline">n \in \mathbb{N}</code>.</p>
+</li>
+<li>
+<p><em>Three-flavour reduced mass inequalities, Jarlskog commutant positivity, and hyperbolic ratio bound.</em> One has <code class="language-math math-inline">0 &#x3C; m_* &#x3C; m_u</code> and <code class="language-math math-inline">m_* &#x3C; m_*^{(2f)}</code>, the six-quark Jarlskog commutant discriminant</p>
+<pre><code class="language-math math-display">\Delta_u \Delta_d := (m_t^2 - m_c^2)(m_t^2 - m_u^2)(m_c^2 - m_u^2)(m_b^2 - m_s^2)(m_b^2 - m_d^2)(m_s^2 - m_d^2)</code></pre>
+<p>satisfies <code class="language-math math-inline">\Delta_u \Delta_d > 0</code>, and on the window <code class="language-math math-inline">1 &#x3C; q_0</code>, <code class="language-math math-inline">17 q_0^2 &#x3C; 21</code> one has <code class="language-math math-inline">361 h_0^2 &#x3C; 4 d_0^2</code>.</p>
+</li>
+<li>
+<p><em>Complex-<code class="language-math math-inline">q</code> perturbation formulas and separation of conjugation fixed loci.</em> For the perturbed pair <code class="language-math math-inline">(q, q^{-1})</code> one has <code class="language-math math-inline">[2]_q = (d_0 c_\varphi, h_0 s_\varphi)</code>, <code class="language-math math-inline">q - q^{-1} = (h_0 c_\varphi, d_0 s_\varphi)</code>, <code class="language-math math-inline">\operatorname{Im}([3]_q) = 2 d_0 h_0 c_\varphi s_\varphi</code>, <code class="language-math math-inline">\operatorname{Im}([4]_q) = h_0 s_\varphi (3 d_0^2 c_\varphi^2 - h_0^2 s_\varphi^2 - 2)</code>, <code class="language-math math-inline">\operatorname{Im}(q^3) = q_0^3 s_\varphi (3 c_\varphi^2 - s_\varphi^2)</code>, every <code class="language-math math-inline">\operatorname{Im}([n]_q)</code> is divisible by <code class="language-math math-inline">s_\varphi</code> in <code class="language-math math-inline">R</code>, and <code class="language-math math-inline">\operatorname{Im}([2]_q) = 0 \iff s_\varphi = 0</code>. Moreover <code class="language-math math-inline">q \cdot q^{-1} = (1, 0)</code>, <code class="language-math math-inline">\lvert q \rvert^2 = q_0^2</code>, the unit-circle locus <code class="language-math math-inline">\overline{q} = q^{-1}</code> never holds on <code class="language-math math-inline">q_0 > 1</code>, and <code class="language-math math-inline">\overline{q} = q \iff s_\varphi = 0</code>.</p>
+</li>
+<li>
+<p><em>Additive shift cancellation and linear coupling factorization.</em> Shifting the two summands of <code class="language-math math-inline">\bar{\theta} := \theta_{\mathrm{QCD}} + \arg\det M</code> by <code class="language-math math-inline">\mp(\alpha_u + \alpha_d)</code> leaves their sum unchanged, <code class="language-math math-inline">(\theta_{\mathrm{QCD}} - (\alpha_u + \alpha_d)) + (\arg\det M + (\alpha_u + \alpha_d)) = \bar{\theta}</code>, and the linear combination of isoscalar--isovector <a class="refterm" href="../../../../../en/meqou-standard-model/#term-pion">pion</a>--nucleon terms factors as <code class="language-math math-inline">\kappa_S\bigl(a_0(c_0 m_* \bar{\theta}) + a_1(c_1(m_d - m_u)\bar{\theta}) + a_2 \cdot 0\bigr) = \kappa_S(a_0 c_0 m_* + a_1 c_1(m_d - m_u))\bar{\theta}</code>. (No dynamical resolution of strong CP or derivation of <a class="refterm" href="../../../../../en/meqou-standard-model/#term-categorical-neutron">neutron</a> electric dipole bounds is proved by these ring identities.)</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/strong-cp-real-q-orientation-and-edm-bounds.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/strong-cp-real-q-orientation-and-edm-bounds.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:strong-cp-real-q-orientation-and-edm-bounds</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Hermitian $3 \times 3$ determinant reality, real- and complex-$q$ balanced quantum-integer imaginary parts, reduced-mass inequalities, and Jarlskog discriminant positivity</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-hadron</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>proofs</dt><dd>papers/meqou-standard-model/blocks/prf-strong-cp-real-q-orientation-and-edm-bounds</dd>
+<dt>cites</dt><dd><ul><li>references/jarlskog1985</li><li>references/ellis-gaillard1979</li><li>references/khriplovich-vainshtein1994-theta-jarlskog</li><li>references/abel2020-nedm</li></ul></dd>
+<dt>tags</dt><dd><ul><li>strong-cp</li><li>real-q-orientation</li><li>jarlskog</li><li>electric-dipole-moment</li><li>hadron</li><li>yukawa</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package</dd>
+<dt>text</dt><dd>strong-cp-real-q-orientation-and-edm-bounds.md</dd>
+<dt>leanSource</dt><dd>strong-cp-real-q-orientation-and-edm-bounds.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

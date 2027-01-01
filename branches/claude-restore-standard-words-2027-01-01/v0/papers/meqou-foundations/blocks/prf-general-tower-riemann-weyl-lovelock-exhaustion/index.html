@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:general-tower-riemann-weyl-lovelock-exhaustion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-general-tower-riemann-weyl-lovelock-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:general-tower-riemann-weyl-lovelock-exhaustion",
+  "kind": "proof",
+  "title": "General-tower Riemann--Weyl--Ricci decomposition and Lovelock uniqueness",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-general-tower-riemann-weyl-lovelock-exhaustion"
+  ],
+  "tags": [
+    "curvature",
+    "weyl-tensor",
+    "lovelock",
+    "dimension-selection"
+  ],
+  "text": "general-tower-riemann-weyl-lovelock-exhaustion-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prf-general-tower-riemann-weyl-lovelock-exhaustion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:general-tower-riemann-weyl-lovelock-exhaustion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prf-general-tower-riemann-weyl-lovelock-exhaustion</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prf:general-tower-riemann-weyl-lovelock-exhaustion">en/meqou-foundations/#prf:general-tower-riemann-weyl-lovelock-exhaustion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>General-tower Riemann--Weyl--Ricci decomposition and Lovelock uniqueness.</strong> Each of the seven claims follows directly over the strictly ordered <a class="refterm" href="../../../../../en/meqou-foundations/#term-commutative-ring">commutative ring</a> <code class="language-math math-inline">R</code> and the natural numbers <code class="language-math math-inline">\mathbb{N}</code> with truncated natural subtraction <code class="language-math math-inline">(a - b)_+ = \max(a - b, 0)</code>.</p>
+<ol>
+<li>
+<p><em>Cleared curvature algebra and trace invertibility.</em> Expanding the definitions over <code class="language-math math-inline">R</code> yields</p>
+<pre><code class="language-math math-display">  P_{\mathrm{Ric}}(D_{\mathrm{ring}}) + P_{\mathrm{Weyl}}(D_{\mathrm{ring}})
+    = 6 D_{\mathrm{ring}}(D_{\mathrm{ring}} + 1) + D_{\mathrm{ring}}(D_{\mathrm{ring}} + 1)(D_{\mathrm{ring}} + 2)(D_{\mathrm{ring}} - 3)
+    = D_{\mathrm{ring}}^2(D_{\mathrm{ring}}^2 - 1) = P_{\mathrm{Riem}}(D_{\mathrm{ring}})</code></pre>
+<p>and <code class="language-math math-inline">P_{\mathrm{Weyl}}(D_{\mathrm{ring}}) = (D_{\mathrm{ring}} + 1)(D_{\mathrm{ring}} + 2)\bigl(D_{\mathrm{ring}}(D_{\mathrm{ring}} - 3)\bigr)</code> by commutative algebra in <code class="language-math math-inline">R</code>. Substituting <code class="language-math math-inline">D_{\mathrm{ring}} = 2</code> gives <code class="language-math math-inline">T_E(2, R_{\mathrm{scal}}) = (2 - 2) R_{\mathrm{scal}} = 0</code>, and substituting <code class="language-math math-inline">D_{\mathrm{ring}} = 3</code> gives <code class="language-math math-inline">P_{\mathrm{Weyl}}(3) = 3 \cdot 4 \cdot 5 \cdot 0 = 0</code>. When <code class="language-math math-inline">2 &#x3C; D_{\mathrm{ring}}</code> and <code class="language-math math-inline">R_{\mathrm{scal}} \neq 0</code>, the strict order on <code class="language-math math-inline">R</code> implies <code class="language-math math-inline">2 - D_{\mathrm{ring}} &#x3C; 0</code>, hence <code class="language-math math-inline">2 - D_{\mathrm{ring}} \neq 0</code>, so <code class="language-math math-inline">T_E(D_{\mathrm{ring}}, R_{\mathrm{scal}}) = (2 - D_{\mathrm{ring}}) R_{\mathrm{scal}} \neq 0</code>.</p>
+</li>
+<li>
+<p><em>Exact natural divisibility and additive split.</em> For every <code class="language-math math-inline">D_{\mathrm{nat}} \in \mathbb{N}</code>, one of <code class="language-math math-inline">D_{\mathrm{nat}}</code> and <code class="language-math math-inline">D_{\mathrm{nat}} + 1</code> is even, so <code class="language-math math-inline">2 \mid D_{\mathrm{nat}}(D_{\mathrm{nat}} + 1)</code> and <code class="language-math math-inline">2 N_{\mathrm{Ric}}(D_{\mathrm{nat}}) = D_{\mathrm{nat}}(D_{\mathrm{nat}} + 1)</code>. Writing <code class="language-math math-inline">D_{\mathrm{nat}} = 3 + m</code> (<code class="language-math math-inline">m \in \mathbb{N}</code>), among the three consecutive integers <code class="language-math math-inline">3 + m, 4 + m, 5 + m</code> one is divisible by <code class="language-math math-inline">3</code>, and testing parity of <code class="language-math math-inline">m</code> shows that <code class="language-math math-inline">4 \mid (3 + m)(4 + m)(5 + m) m</code>; since <code class="language-math math-inline">\gcd(3, 4) = 1</code>, <code class="language-math math-inline">12 \mid D_{\mathrm{nat}}(D_{\mathrm{nat}} + 1)(D_{\mathrm{nat}} + 2)(D_{\mathrm{nat}} - 3)_+</code> and <code class="language-math math-inline">12 N_{\mathrm{Weyl}}(D_{\mathrm{nat}}) = D_{\mathrm{nat}}(D_{\mathrm{nat}} + 1)(D_{\mathrm{nat}} + 2)(D_{\mathrm{nat}} - 3)_+</code>. Writing <code class="language-math math-inline">(D_{\mathrm{nat}}^2 - 1)_+ = (m + 2)(m + 4)</code> verifies the natural cleared identity <code class="language-math math-inline">D_{\mathrm{nat}}^2(D_{\mathrm{nat}}^2 - 1)_+ = 6 D_{\mathrm{nat}}(D_{\mathrm{nat}} + 1) + D_{\mathrm{nat}}(D_{\mathrm{nat}} + 1)(D_{\mathrm{nat}} + 2)(D_{\mathrm{nat}} - 3)_+</code>, which implies <code class="language-math math-inline">12 \mid D_{\mathrm{nat}}^2(D_{\mathrm{nat}}^2 - 1)_+</code>, <code class="language-math math-inline">12 N_{\mathrm{Riem}}(D_{\mathrm{nat}}) = D_{\mathrm{nat}}^2(D_{\mathrm{nat}}^2 - 1)_+</code>, and <code class="language-math math-inline">12 N_{\mathrm{Riem}}(D_{\mathrm{nat}}) = 12(N_{\mathrm{Ric}}(D_{\mathrm{nat}}) + N_{\mathrm{Weyl}}(D_{\mathrm{nat}}))</code>, hence <code class="language-math math-inline">N_{\mathrm{Riem}}(D_{\mathrm{nat}}) = N_{\mathrm{Ric}}(D_{\mathrm{nat}}) + N_{\mathrm{Weyl}}(D_{\mathrm{nat}})</code>.</p>
+</li>
+<li>
+<p><em>Weyl-to-helicity proportionality lock.</em> For <code class="language-math math-inline">d \ge 2</code>, writing <code class="language-math math-inline">d = 2 + m</code> shows <code class="language-math math-inline">2 \mid (d + 1)(d - 2)_+</code>, so <code class="language-math math-inline">2 n_{\mathrm{TT}}(d) = (d + 1)(d - 2)_+</code>. Combining this with item 2 at <code class="language-math math-inline">D_{\mathrm{nat}} = d + 1 \ge 3</code> gives</p>
+<pre><code class="language-math math-display">  12 N_{\mathrm{Weyl}}(d + 1) = (d + 1)(d + 2)(d + 3)(d - 2)_+ = (d + 2)(d + 3)\bigl(2 n_{\mathrm{TT}}(d)\bigr) = 2(d + 2)(d + 3) n_{\mathrm{TT}}(d),</code></pre>
+<p>and cancelling the factor <code class="language-math math-inline">2</code> yields <code class="language-math math-inline">6 N_{\mathrm{Weyl}}(d + 1) = (d + 2)(d + 3) n_{\mathrm{TT}}(d)</code>.</p>
+</li>
+<li>
+<p><em>Propagation threshold.</em> For <code class="language-math math-inline">d \in \{1, 2\}</code>, truncated subtraction gives <code class="language-math math-inline">(d + 1 - 3)_+ = 0</code> and <code class="language-math math-inline">(d - 2)_+ = 0</code>, so <code class="language-math math-inline">N_{\mathrm{Weyl}}(d + 1) = 0</code> and <code class="language-math math-inline">n_{\mathrm{TT}}(d) = 0</code>; contrapositively, either <code class="language-math math-inline">0 &#x3C; N_{\mathrm{Weyl}}(d + 1)</code> or <code class="language-math math-inline">0 &#x3C; n_{\mathrm{TT}}(d)</code> forces <code class="language-math math-inline">d \ge 3</code>. Conversely, for <code class="language-math math-inline">d \ge 3</code>, every factor in <code class="language-math math-inline">(d + 1)(d + 2)(d + 3)(d - 2)_+</code> and in <code class="language-math math-inline">(d + 1)(d - 2)_+</code> is strictly positive, so <code class="language-math math-inline">12 N_{\mathrm{Weyl}}(d + 1) > 0</code> and <code class="language-math math-inline">2 n_{\mathrm{TT}}(d) > 0</code>, giving both <code class="language-math math-inline">N_{\mathrm{Weyl}}(d + 1) > 0</code> and <code class="language-math math-inline">n_{\mathrm{TT}}(d) > 0</code>.</p>
+</li>
+<li>
+<p><em>Lovelock invariant split and zero-extra threshold.</em> By Euclidean division by <code class="language-math math-inline">2</code> with truncated natural subtraction, for <code class="language-math math-inline">d \ge 2</code> the identity <code class="language-math math-inline">\lfloor d / 2 \rfloor = 1 + \lfloor (d - 2)_+ / 2 \rfloor</code> yields <code class="language-math math-inline">N_{\mathrm{Lov}}^{\mathrm{dyn}}(d + 1) = 1 + N_{\mathrm{Lov}}^{\mathrm{extra}}(d + 1)</code>. Likewise, for <code class="language-math math-inline">d \ge 1</code> the equality <code class="language-math math-inline">\lfloor (d - 2)_+ / 2 \rfloor = 0</code> holds if and only if <code class="language-math math-inline">(d - 2)_+ &#x3C; 2</code>, i.e. <code class="language-math math-inline">d \le 3</code> (with <code class="language-math math-inline">(1 - 2)_+ = 0</code> at <code class="language-math math-inline">d = 1</code>), and <code class="language-math math-inline">2 \cdot 2 = 4</code> holds by arithmetic.</p>
+</li>
+<li>
+<p><em>Joint satisfaction of the two selection criteria.</em> Combining item 4 (<code class="language-math math-inline">0 &#x3C; N_{\mathrm{Weyl}}(d + 1) \iff 3 \le d</code> and <code class="language-math math-inline">0 &#x3C; n_{\mathrm{TT}}(d) \iff 3 \le d</code>) with item 5 (<code class="language-math math-inline">N_{\mathrm{Lov}}^{\mathrm{extra}}(d + 1) = 0 \iff d \le 3</code>) yields both equivalences with <code class="language-math math-inline">3 \le d \wedge d \le 3</code>, i.e. <code class="language-math math-inline">d = 3</code>.</p>
+</li>
+<li>
+<p><em>Finite census (<code class="language-math math-inline">d = 1 \dots 9</code>).</em> Evaluating the closed-form natural quotients with truncated subtraction for <code class="language-math math-inline">D = 2, \dots, 10</code> (<code class="language-math math-inline">d = 1, \dots, 9</code>) confirms every entry of the census tuple together with <code class="language-math math-inline">N_{\mathrm{Ric}}(4) = 4 \cdot 5 / 2 = 10</code>.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/general-tower-riemann-weyl-lovelock-exhaustion-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/general-tower-riemann-weyl-lovelock-exhaustion-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:general-tower-riemann-weyl-lovelock-exhaustion</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>General-tower Riemann--Weyl--Ricci decomposition and Lovelock uniqueness</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/thm-general-tower-riemann-weyl-lovelock-exhaustion</dd>
+<dt>tags</dt><dd><ul><li>curvature</li><li>weyl-tensor</li><li>lovelock</li><li>dimension-selection</li></ul></dd>
+<dt>text</dt><dd>general-tower-riemann-weyl-lovelock-exhaustion-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

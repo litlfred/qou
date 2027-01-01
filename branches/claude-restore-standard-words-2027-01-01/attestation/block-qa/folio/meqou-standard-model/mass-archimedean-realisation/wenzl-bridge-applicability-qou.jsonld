@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/restore-standard-words-2027-01-01",
-    "sha": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
+    "sha": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
     "pr": "claude/restore-standard-words-2027-01-01",
-    "run": "53156482263"
+    "run": "53163859153"
   },
   "@graph": [
     {

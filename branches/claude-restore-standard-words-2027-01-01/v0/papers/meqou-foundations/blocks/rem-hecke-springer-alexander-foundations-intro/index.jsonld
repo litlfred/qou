@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-hecke-springer-alexander-foundations-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-springer-alexander-foundations-intro",
+  "kind": "remark",
+  "title": "Scope: ring-first Hecke Wedderburn, Plancherel, Springer, and closed-braid Alexander foundations",
+  "tags": [
+    "hecke-algebra",
+    "plancherel",
+    "springer-correspondence",
+    "alexander-polynomial",
+    "ring-first"
+  ],
+  "text": "hecke-springer-alexander-foundations-intro.md",
+  "provenance": "authored"
+}

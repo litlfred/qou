@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
+  "kind": "remark",
+  "title": "135-dps audit and discrete-symmetry ledger (CPT theorem open)",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion",
+  "cites": [
+    "references/wick-wightman-wigner1952",
+    "references/kobayashi-maskawa1973",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "discrete-symmetry",
+    "cpt",
+    "witness",
+    "comparison"
+  ],
+  "text": "generic-qou-discrete-symmetry-cpt-exhaustion-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/rem-generic-qou-discrete-symmetry-cpt-exhaustion-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/rem-generic-qou-discrete-symmetry-cpt-exhaustion-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison">en/meqou-standard-model/#rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 11.61</span> <strong>135-dps audit and discrete-symmetry ledger (CPT theorem open).</strong> Dual <code class="language-math math-inline">135</code>-digit interval-arithmetic and <code class="language-math math-inline">125</code>-digit arbitrary-precision evaluation (anchored at the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-proton">proton</a>-pinned parameter <code class="language-math math-inline">q_0</code>, with no candidate selection) audits the algebraic identities of <a href="../../../../../en/meqou-foundations/index.html#thm:generic-qou-discrete-symmetry-cpt-exhaustion">Theorem</a> across <code class="language-math math-inline">32</code> derived quantities with maximum inter-engine relative difference <code class="language-math math-inline">8.20 \times 10^{-124}</code>, maximum interval ball radius <code class="language-math math-inline">2.61 \times 10^{-135}</code>, and <code class="language-math math-inline">0</code> symbolic defects across the five checked discrete-symmetry families <span class="cite" data-keys="wick-wightman-wigner1952 kobayashi-maskawa1973 pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wick-wightman-wigner1952/">Wick et al. 1952</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kobayashi-maskawa1973/">Kobayashi and Maskawa 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>.</p>
+<p>At <code class="language-math math-inline">q_0 = 1.1099785827513808\dots</code> (<code class="language-math math-inline">q_0^{-1} = 0.9009182839557415\dots</code>), bare Reeb-clock reversal <code class="language-math math-inline">q \mapsto q^{-1}</code> without order reversal yields a non-zero breaking coefficient <code class="language-math math-inline">q_0 - q_0^{-1} = 0.2090602987956393\dots</code> (<code class="language-math math-inline">18.83\%</code> relative to <code class="language-math math-inline">q_0</code>), whereas combining clock reversal with anti-automorphic order reversal preserves the <code class="language-math math-inline">q</code>-plane relation <code class="language-math math-inline">y x = q x y</code> with <code class="language-math math-inline">0</code> algebraic defect. Across dimensions <code class="language-math math-inline">d = 2, \dots, 6</code>, central inversion <code class="language-math math-inline">P_{\mathrm{lat}}</code> (<code class="language-math math-inline">S_{d+1} \times \mathbb{Z}_2</code>) negates odd-degree <code class="language-math math-inline">A_d^*</code> power sums (<code class="language-math math-inline">e_3, e_5, \dots</code>, representing a <code class="language-math math-inline">0.097\text{--}0.098\%</code> odd-weight fraction on the test spectrum) while preserving even power sums (<code class="language-math math-inline">e_2, e_4, \dots</code>). In the flavour sector, the unitary rephasing count yields <code class="language-math math-inline">N_{\mathrm{CP}} = 0</code> for <code class="language-math math-inline">N_g \in \{1, 2\}</code>, <code class="language-math math-inline">N_{\mathrm{CP}} = 1</code> at <code class="language-math math-inline">N_g = 3</code> (<code class="language-math math-inline">25\%</code> of the <code class="language-math math-inline">4</code> physical CKM parameters <span class="cite" data-keys="kobayashi-maskawa1973 pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kobayashi-maskawa1973/">Kobayashi and Maskawa 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>), and <code class="language-math math-inline">N_{\mathrm{CP}} = 3, 6, 10</code> for <code class="language-math math-inline">N_g = 4, 5, 6</code>, contrasted with <code class="language-math math-inline">0, 1, 3, 6, 10, 15</code> total Majorana CP phases.</p>
+<p><em>Scope boundary and open dynamical gaps.</em> The physical CPT theorem remains open. The machine-checked theorems certify only the algebraic <code class="language-math math-inline">\mathbb{Z}_2^3</code> sign-triple products, simplex power-sum parity, <code class="language-math math-inline">q</code>-plane anti-automorphism relation, chiral-projector identities, and <code class="language-math math-inline">U(N_g)</code> rephasing counts; dynamical CPT invariance, dynamical infrared realization of <code class="language-math math-inline">P_{\mathrm{lat}}</code> (establishing <code class="language-math math-inline">-c_3 = c_3</code>), and continuum Strong-CP locking of <code class="language-math math-inline">\bar{\theta}_a = 0</code> across all <code class="language-math math-inline">n_{\mathrm{simple}} - 1</code> simple gauge factors remain open and unproved.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/generic-qou-discrete-symmetry-cpt-exhaustion-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/generic-qou-discrete-symmetry-cpt-exhaustion-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>135-dps audit and discrete-symmetry ledger (CPT theorem open)</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion</dd>
+<dt>cites</dt><dd><ul><li>references/wick-wightman-wigner1952</li><li>references/kobayashi-maskawa1973</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>discrete-symmetry</li><li>cpt</li><li>witness</li><li>comparison</li></ul></dd>
+<dt>text</dt><dd>generic-qou-discrete-symmetry-cpt-exhaustion-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
