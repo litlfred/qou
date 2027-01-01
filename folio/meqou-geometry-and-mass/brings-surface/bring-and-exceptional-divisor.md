@@ -10,4 +10,6 @@ Several blow-ups appear in this chapter, and each has its own :refterm[exception
 
 These three points are not the three colours over $z = x_0/x_1$. The coordinates $x_0$ and $x_1$ have no common zero on $\mathcal{B}$, so $z$ has degree $6$ there, and the colour cubic is a quotient of $\mathcal{B}$ of genus one.
 
-That the sphere $\mathcal{S}_p$ of [the state bundle](#meqou-foundations:ex:c-quantum-universe) is one of these lines is not claimed.
+**Segre ruling versus pair projections over a commutative ring $R$.** Over any commutative ring $R$, two distinct projective-line maps act on Bring's curve $\mathcal{B}_R$: the $A_5$-equivariant degree-$3$ Segre ruling $\pi_3 \colon \mathcal{B}_R \to \mathbb{P}^1_R$ (which preserves the full $A_5$ symmetry but does not pull back the cone link $L(\mathcal{B})$ with Euler number $e = -6$), and the $A_5$-orbit of $\binom{5}{2} = 10$ degree-$6$ pair projections $z_\sigma \colon \mathcal{B}_R \to \mathbb{P}(R^2_\sigma)$ determined by choosing a pair of coordinates $(x_{i}, x_{j})$, whose remaining three colour coordinates are the roots of the Newton cubic $6\prod_{k}(X - x_k)$ in the pair coordinates. Each $z_\sigma$ is a regular $S_3$-cover pulling back the Hopf link ($e = -1$) to the cone link with Euler number $e = 6(-1) = -6$, while breaking $A_5$ to the pair stabilizer.
+
+That the sphere $\mathcal{S}_p$ of [the state bundle](#meqou-foundations:ex:c-quantum-universe) is one of these lines, or is locally identified with $\mathbb{P}(R^2_\sigma)$, is not adopted here and remains at most an interpretive reading.

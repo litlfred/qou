@@ -12,15 +12,17 @@
   ],
   "label": "def:exceptional-divisor",
   "kind": "definition",
-  "title": "Exceptional divisor at $p$",
+  "title": "Exceptional divisor $\\mathcal{S}_V \\cong \\mathbb{P}^1_R$",
   "tags": [
     "exceptional-divisor",
-    "blow-up"
+    "blow-up",
+    "quantum-projective-line",
+    "killing-conic"
   ],
   "defines": [
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.ExceptionalDivisor",
+  "leanRef": "qou:QOU.Foundations.AlgebraicExceptionalDivisor.algebraic_exceptional_divisor_invariants",
   "text": "exceptional-divisor.md",
   "leanSource": "exceptional-divisor.lean",
   "provenance": "authored"
