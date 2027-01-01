@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-brings-curve-modulo-primes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:brings-curve-modulo-primes",
+  "kind": "proof",
+  "title": "Proof: Bring's curve degenerates completely at the prime 2 and at no other prime",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-brings-curve-modulo-primes"
+  ],
+  "cites": [
+    "references/silverman2009",
+    "references/silverman1994",
+    "references/sga7-ix",
+    "references/serre-tate1968",
+    "references/raynaud1970"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BringTwoAdicReduction.bring_two_adic_totallyDegenerate",
+  "text": "brings-curve-modulo-primes-proof.md",
+  "provenance": "authored"
+}

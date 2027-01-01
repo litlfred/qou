@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.0",
-  "computedAt": "2026-12-16T02:01:21.880256+00:00",
-  "commitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
+  "computedAt": "2027-01-01T22:02:35.090302+00:00",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "assertions": [
     {
       "name": "rho_3 dimension",
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 254,
+  "durationMs": 572,
   "computation": "staircase-ew-disjoint-spectrum",
   "scriptFile": "staircase_ew_disjoint_spectrum.py",
-  "scriptHash": "593e9659f10b",
-  "scriptCommitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
+  "scriptHash": "ff3cff760a96",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

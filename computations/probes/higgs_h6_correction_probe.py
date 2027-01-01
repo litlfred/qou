@@ -24,6 +24,12 @@ the formula closes within numerical precision at h^6.
 
 Status: EXPLORATORY.
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -48,7 +54,14 @@ del _sys, _Path, _bridge
 
 import json
 import subprocess
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 
 import mpmath as mp
@@ -84,10 +97,10 @@ def main():
     h4_correction = 1 - H_0 ** 4 * VOL_B3 / 4
     base = six_fifths * h4_correction
 
-    print(f"h_0 = {float(H_0):.10f}")
-    print(f"h_0^4 = {float(H_0 ** 4):.10f}")
-    print(f"h_0^6 = {float(H_0 ** 6):.10f}")
-    print(f"(6/5)·(1-h^4·2G) = {float(base):.10f}")
+    print(f"h_0 = {_df(H_0):.10f}")
+    print(f"h_0^4 = {_df(H_0 ** 4):.10f}")
+    print(f"h_0^6 = {_df(H_0 ** 6):.10f}")
+    print(f"(6/5)·(1-h^4·2G) = {_df(base):.10f}")
     print()
 
     # Predictions without h^6 correction
@@ -103,16 +116,16 @@ def main():
     C_6_from_Z = (factor_Z - 1) / H_0 ** 6
 
     print(f"Predictions WITHOUT h^6 correction:")
-    print(f"  from m_W: {float(m_H_no_h6_from_W):.6f} GeV (dev {float((m_H_no_h6_from_W - M_H_GEV)/M_H_GEV*100):+.4f}%)")
-    print(f"  from m_Z: {float(m_H_no_h6_from_Z):.6f} GeV (dev {float((m_H_no_h6_from_Z - M_H_GEV)/M_H_GEV*100):+.4f}%)")
+    print(f"  from m_W: {_df(m_H_no_h6_from_W):.6f} GeV (dev {_df((m_H_no_h6_from_W - M_H_GEV)/M_H_GEV*100):+.4f}%)")
+    print(f"  from m_Z: {_df(m_H_no_h6_from_Z):.6f} GeV (dev {_df((m_H_no_h6_from_Z - M_H_GEV)/M_H_GEV*100):+.4f}%)")
     print()
     print(f"Required h^6 correction coefficients (assuming form 1 + h^6 · C_6):")
-    print(f"  from m_W: C_6 = {float(C_6_from_W):.4f}")
-    print(f"  from m_Z: C_6 = {float(C_6_from_Z):.4f}")
-    print(f"  difference: {float(C_6_from_W - C_6_from_Z):.4f}")
+    print(f"  from m_W: C_6 = {_df(C_6_from_W):.4f}")
+    print(f"  from m_Z: C_6 = {_df(C_6_from_Z):.4f}")
+    print(f"  difference: {_df(C_6_from_W - C_6_from_Z):.4f}")
     print()
 
-    if abs(float(C_6_from_W - C_6_from_Z)) > 50:
+    if abs(C_6_from_W - C_6_from_Z) > 50:
         print("  → Required C_6 values DIFFER significantly between W and Z anchors")
         print("  → The residual is NOT consistent with a simple h^6 correction")
         print("    (would need a more complex form, or h^6 isn't the right order)")
@@ -121,12 +134,12 @@ def main():
 
     # Average C_6 to get a target
     C_6_target = (C_6_from_W + C_6_from_Z) / 2
-    print(f"  Average C_6 (target): {float(C_6_target):.4f}")
+    print(f"  Average C_6 (target): {_df(C_6_target):.4f}")
     print()
 
     # Test substrate-natural candidates for C_6
     print("=" * 80)
-    print(f"Searching for substrate-natural C_6 ≈ {float(C_6_target):.4f}")
+    print(f"Searching for substrate-natural C_6 ≈ {_df(C_6_target):.4f}")
     print("=" * 80)
 
     C_6_candidates = [
@@ -154,7 +167,7 @@ def main():
     for label, val in C_6_candidates:
         dev = (val - C_6_target) / C_6_target * 100
         marker = "  ★★★ <5%" if abs(dev) < 5 else "  ★★ <20%" if abs(dev) < 20 else ""
-        print(f"{label:<45} {float(val):>14.4f} {float(dev):>+13.2f}%{marker}")
+        print(f"{label:<45} {_df(val):>14.4f} {_df(dev):>+13.2f}%{marker}")
         entry = {"label": label, "value": mp.nstr(val, 30), "dev_pct": mp.nstr(dev, 30)}
         results.append(entry)
         results_mp.append((entry, val, dev))
@@ -164,23 +177,23 @@ def main():
     print("BEST 5 matches:")
     print("=" * 80)
     for i, (r, _v, d) in enumerate(sorted_pairs[:5]):
-        print(f"  {i+1}. {r['label']:<45} dev = {float(d):+.2f}%")
+        print(f"  {i+1}. {r['label']:<45} dev = {_df(d):+.2f}%")
 
     # Verify cross-anchor consistency with best match
     best, best_val, best_dev = sorted_pairs[0]
     if abs(best_dev) < 5:
-        print(f"\n✓ Best candidate {best['label']} = {float(best_val):.4f}")
+        print(f"\n✓ Best candidate {best['label']} = {_df(best_val):.4f}")
         print(f"  Refined formula: m_H = m_W · (P_4/P_2) · (6/5) · (1-h^4·2G) · (1+h^6·C_6)")
         C_6_best = best_val
         h6_factor = 1 + H_0 ** 6 * C_6_best
         m_H_with_h6_W = m_H_no_h6_from_W * h6_factor
         m_H_with_h6_Z = m_H_no_h6_from_Z * h6_factor
-        print(f"\n  Verification with C_6 = {float(best_val)}:")
-        print(f"    From m_W: {float(m_H_with_h6_W):.6f} GeV (dev {float((m_H_with_h6_W - M_H_GEV)/M_H_GEV*100):+.4f}%)")
-        print(f"    From m_Z: {float(m_H_with_h6_Z):.6f} GeV (dev {float((m_H_with_h6_Z - M_H_GEV)/M_H_GEV*100):+.4f}%)")
+        print(f"\n  Verification with C_6 = {_df(best_val)}:")
+        print(f"    From m_W: {_df(m_H_with_h6_W):.6f} GeV (dev {_df((m_H_with_h6_W - M_H_GEV)/M_H_GEV*100):+.4f}%)")
+        print(f"    From m_Z: {_df(m_H_with_h6_Z):.6f} GeV (dev {_df((m_H_with_h6_Z - M_H_GEV)/M_H_GEV*100):+.4f}%)")
     else:
-        print(f"\n✗ No close structural match for C_6 ≈ {float(C_6_target):.2f}")
-        print(f"  The W/Z anchor inconsistency (Δ = {float(C_6_from_W - C_6_from_Z):.2f}) likely indicates")
+        print(f"\n✗ No close structural match for C_6 ≈ {_df(C_6_target):.2f}")
+        print(f"  The W/Z anchor inconsistency (Δ = {_df(C_6_from_W - C_6_from_Z):.2f}) likely indicates")
         print(f"  the residual has multiple terms, not a single h^6 coefficient")
 
     dev_W_pct = (m_H_no_h6_from_W - M_H_GEV) / M_H_GEV * 100
@@ -220,8 +233,8 @@ def main():
         "candidates": results,
         "best_match": best,
         "verdict": (
-            f"Best candidate: {best['label']} = {float(best_val):.4f}, "
-            f"dev {float(best_dev):+.2f}% from required"
+            f"Best candidate: {best['label']} = {_df(best_val):.4f}, "
+            f"dev {_df(best_dev):+.2f}% from required"
         ),
         "interpretation": (
             "If a clean substrate-natural C_6 matches AND W/Z anchors give "

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rayleigh1879",
+  "type": "article-journal",
+  "title": "VI. On the capillary phenomena of jets",
+  "author": [
+    {
+      "family": "Strutt",
+      "given": "John William"
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London",
+  "volume": "29",
+  "issue": "196-199",
+  "page": "71-97",
+  "issued": {
+    "date-parts": [
+      [
+        1879
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspl.1879.0015",
+  "note": "Checked against Crossref (doi:10.1098/rspl.1879.0015) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

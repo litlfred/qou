@@ -14,7 +14,7 @@ export default proposition({
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:kron-reduction",
     "thm:two-stage-weinberg-chiral-threshold-rg",
-    "thm:nearest-neighbor-complex-cayley-su3",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
     "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
   ],
   cites: [

@@ -14,8 +14,7 @@
   "kind": "prose",
   "title": "Worked example",
   "cites": [
-    "references/klute2020-mit-8701",
-    "references/codata2022"
+    "references/klute2020-mit-8701"
   ],
   "text": "sm-qed-example.md",
   "provenance": "authored"

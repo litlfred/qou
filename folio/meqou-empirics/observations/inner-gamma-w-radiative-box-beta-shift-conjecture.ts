@@ -16,10 +16,10 @@ export default conjecture({
   uses: [
     "meqou-standard-model:prop:inner-gamma-w-radiative-box-beta-shift",
     "ident:electroweak-vev-fixed-point",
-    "conj:weak-axial-cabibbo-cayley",
-    "conj:neutron-lifetime-weak-bridge",
+    "def:weak-axial-cabibbo-cayley",
+    "rem:neutron-lifetime-weak-bridge",
     "rem:neutron-outer-radiative-dressing",
-    "conj:fcc-gamow-teller-halflife-selection",
+    "rem:fcc-gamow-teller-halflife-selection",
   ],
   cites: [
     "sirlin1967",
