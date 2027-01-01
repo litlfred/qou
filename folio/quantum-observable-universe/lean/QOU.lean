@@ -1385,6 +1385,7 @@ import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
 import MathlibExt.DualQuasiBialgebra.ProductAntipode
 import MathlibExt.DualQuasiBialgebra.ProductFunctor
+import MathlibExt.DualQuasiBialgebra.ProductTrace
 import MathlibExt.DualQuasiBialgebra.Quasitriangular
 import MathlibExt.DualQuasiBialgebra.Split
 import MathlibExt.DualQuasiBialgebra.Twist
@@ -1573,6 +1574,8 @@ import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LabelledCrossings
 import MathlibExt.LabelledDiagram
+import MathlibExt.ChannelClosure
+import MathlibExt.TrivialLabels
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
 import MathlibExt.LiftContractible
@@ -4785,6 +4788,7 @@ import QOU.MassTheory.AffineCumulantSecondDifference
 import QOU.MassTheory.AggregatorFamilyExclusions
 import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
+import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean
 import QOU.MassTheory.ArchimedeanMassFormula
 import QOU.MassTheory.ArchimedeanUniverse

@@ -7,7 +7,8 @@ import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 * `lineCrossing`, `lineBalancing`: the group algebra of a commutative monoid `G` of charges, with a bicharacter `χ` as
   crossing and a function `t` with `t(1) = 1` and `t(g h) = t(g) t(h) χ(h, g) χ(g, h)` as turn.
 * `chargeCrossing`, `chargeBalancing`: integer charges with crossing `l^(m n)` and turn `l^(n n)`, for a unit `l`.
-* `Comod.line g`: the comodule of rank one with charge `g`. Its crossing is the scalar `χ(g, h)` and its turn is `t(g)`.
+* `lineCoaction g`: the comodule of rank one with charge `g`. Two of them cross by the scalar `χ(g, h)`
+  (`braidEquiv_line`), and one turns by the scalar `t(g)` (`act_line`).
 * `Crossed R`: a bialgebra over `R` with crossing and turn. `Crossed.prod` is the product of two of them, `Crossed.unit`
   is `R` itself, and `Crossed.total` is the product of a finite family.
 * `Crossed.boxAll`: a comodule of each factor gives a comodule of the product of the family.
@@ -134,6 +135,13 @@ theorem lineCoaction_act (g : G) (u : Functional R (MonoidAlgebra R G)) (v : R) 
     (lineCoaction g).act u v = u (δ R g) * v := by
   rw [Coaction.act_apply]
   rfl
+
+/-- **A line of charge `g` turns by the scalar `t(g)`.** -/
+theorem act_line {χ : G → G → Rˣ} (hl : ∀ x y z, χ (x * y) z = χ x z * χ y z)
+    (hr : ∀ x y z, χ x (y * z) = χ x y * χ x z) (t : G → Rˣ) (h1 : t 1 = 1)
+    (ht : ∀ g h, t (g * h) = t g * t h * (χ h g * χ g h)) (g : G) (v : R) :
+    (lineCoaction g).act (lineBalancing hl hr t h1 ht).θ.1 v = t g * v :=
+  (lineCoaction_act g _ v).trans (congrArg (· * v) (units₁_δ t g))
 
 /-- **Two lines cross by the scalar `χ(g, h)`.** -/
 theorem braidEquiv_line {χ : G → G → Rˣ} (hl : ∀ x y z, χ (x * y) z = χ x z * χ y z)
