@@ -7,7 +7,7 @@ import QOU.Core.WhiteheadShapes
 `ftGluing` glues three tetrahedra to the complement of the knot `5₂`. Give each pair of opposite edges of a tetrahedron a unit of a commutative ring `R`, so that the three
 units of one tetrahedron are `z`, `1 / (1 - z)` and `1 - 1 / z`. The theorem `complete_iff` says when these units are the shapes of a complete structure: no closed normal
 curve in the links of the vertices has holonomy exactly when all three tetrahedra have the same shape `y`, and `y ^ 3 - 2 y ^ 2 + 3 y - 1 = 0`. The equations around the
-edges are among these equations (`edgeProd_of_curves`).
+edges are among these equations (`edgeProd_of_curves`). The cubic has at most one root with positive imaginary part (`root_unique`).
 
 **Why.** Two short curves say that the three shapes are equal. A curve through three corners then says `(1 - 1 / y) ^ 2 = 1 / (1 - y)`, which is `(1 - y) ^ 3 = y ^ 2`, the
 cubic. For the other direction, let `ε = y ^ 2 - y + 1`. Then `y = ε ^ 3` and `1 - y = ε ^ 2`, so the three parameters are `ε ^ 3`, `ε ^ (-2)` and `-ε ^ (-1)`. The
@@ -121,5 +121,28 @@ theorem complete_iff {x : Fin 3 × Fin 3 → Rˣ} (hx : ∀ i c, (1 - (x (i, c) 
       rw [e i] at this
       push_cast
       linear_combination (-1 : R) * this + (x (i, 2) : R) * e3 + e2
+
+/-- **The cubic has at most one root in the upper half.** The ring has a conjugation `σ`, and `im` is an additive function with values in an ordered group that changes sign
+under `σ` and is `0` at `1`. The three roots are `y`, `σ y` and `2 - y - σ y`. -/
+theorem root_unique {K S : Type*} [CommRing K] [NoZeroDivisors K] [AddCommGroup S] [LinearOrder S] [IsOrderedAddMonoid S] (σ : K →+* K) (im : K →+ S)
+    (hσ : ∀ x, im (σ x) = -im x) (h1 : im 1 = 0) {y z : K} (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) (hz : z ^ 3 - 2 * z ^ 2 + 3 * z - 1 = 0)
+    (iy : 0 < im y) (iz : 0 < im z) : z = y := by
+  have hw : (σ y) ^ 3 - 2 * (σ y) ^ 2 + 3 * σ y - 1 = 0 := by
+    have := congrArg σ hy
+    simpa only [map_sub, map_add, map_mul, map_pow, map_one, map_zero, map_ofNat] using this
+  by_contra hne
+  have q : ∀ {w : K}, w ≠ y → w ^ 3 - 2 * w ^ 2 + 3 * w - 1 = 0 → w ^ 2 + (y - 2) * w + (y ^ 2 - 2 * y + 3) = 0 := fun hwy h =>
+    (mul_eq_zero.1 (show (_ - y) * _ = 0 by linear_combination h - hy)).resolve_left (sub_ne_zero.2 hwy)
+  have hcy : σ y ≠ y := fun e => by
+    have := hσ y
+    rw [e] at this
+    exact absurd iy (this.trans_lt (neg_neg_of_pos iy)).not_gt
+  have e : (z - σ y) * (z + σ y + y - 2) = 0 := by linear_combination q hne hz - q hcy hw
+  rcases mul_eq_zero.1 e with e | e
+  · rw [sub_eq_zero.1 e, hσ] at iz
+    exact absurd iz (neg_neg_of_pos iy).not_gt
+  · have e' : z = (1 - y) + (1 - σ y) := by linear_combination e
+    rw [e', map_add, map_sub, map_sub, hσ, h1] at iz
+    exact iz.ne' (by abel)
 
 end QOU.Core.FiveTwoComplement

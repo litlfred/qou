@@ -14,7 +14,7 @@ shape of each is `fiveTwoShape`, the root of `y ^ 3 - 2 y ^ 2 + 3 y - 1` with po
 
 **Why.** In a complete structure the product of the parameters along every closed curve around the cusp is `1` (`completenessEquations_of_completeAtlas`). By `complete_iff`
 the three shapes are then one root of the cubic. The cubic has real coefficients, so its roots are `fiveTwoShape`, the conjugate, and a real number. Only the first has a
-positive imaginary part (`eq_fiveTwoShape`).
+positive imaginary part (`root_unique`).
 
 Archimedean step: T3 shape_of_complete
 
@@ -27,30 +27,6 @@ namespace QOU.Core.FiveTwoComplement
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Core.SimplexGluing QOU.Core.RileyIdealTriangulations
 open QOU.HyperbolicVolume.Angled QOU.Archimedean.IdealPoincareGlobalStep QOU.FluidDynamics QOU.Knot.FiveTwoVolume Topology
-
-/-- The root of the cubic with positive imaginary part is unique. -/
-theorem eq_fiveTwoShape {z : ℂ} (hz : z ^ 3 - 2 * z ^ 2 + 3 * z - 1 = 0) (him : 0 < z.im) : z = fiveTwoShape := by
-  have hy := fiveTwoShape_cubic
-  have hyi := fiveTwoShape_im_pos
-  generalize fiveTwoShape = y at *
-  have hw : (starRingEnd ℂ y) ^ 3 - 2 * (starRingEnd ℂ y) ^ 2 + 3 * starRingEnd ℂ y - 1 = 0 := by
-    have := congrArg (starRingEnd ℂ) hy
-    simpa only [map_sub, map_add, map_mul, map_pow, map_one, map_zero, map_ofNat] using this
-  by_contra hne
-  have q : ∀ {w : ℂ}, w ≠ y → w ^ 3 - 2 * w ^ 2 + 3 * w - 1 = 0 → w ^ 2 + (y - 2) * w + (y ^ 2 - 2 * y + 3) = 0 := fun hwy h =>
-    mul_left_cancel₀ (sub_ne_zero.2 hwy) (by linear_combination h - hy)
-  have hcy : starRingEnd ℂ y ≠ y := fun e => by
-    have := congrArg Complex.im e
-    rw [Complex.conj_im] at this
-    linarith
-  have e : (z - starRingEnd ℂ y) * (z + starRingEnd ℂ y + y - 2) = 0 := by linear_combination q hne hz - q hcy hw
-  rcases mul_eq_zero.1 e with e | e
-  · have := congrArg Complex.im (sub_eq_zero.1 e)
-    rw [Complex.conj_im] at this
-    linarith
-  · have := congrArg Complex.im e
-    simp at this
-    linarith
 
 /-- **In every complete hyperbolic structure all three tetrahedra have the shape `fiveTwoShape`**, and the angles of an ideal tetrahedron of this shape. -/
 theorem shape_of_complete {A : Set (OpenPartialHomeomorph Tetrahedra H3)} (hA : IsHyperbolicAtlas A) (hc : IsCompleteAtlas A)
@@ -77,7 +53,7 @@ theorem shape_of_complete {A : Set (OpenPartialHomeomorph Tetrahedra H3)} (hA : 
   have hI : ∀ t, shape p (t, 0) = fiveTwoShape := fun t => by
     have e : shape p (t, 0) = shape p (0, 0) := congrArg Units.val (h1 t)
     rw [e]
-    exact eq_fiveTwoShape h2 (im 0 0)
+    exact root_unique (starRingEnd ℂ) Complex.imAddGroupHom Complex.conj_im Complex.one_im fiveTwoShape_cubic h2 fiveTwoShape_im_pos (im 0 0)
   refine ⟨hI, fun e => ?_⟩
   obtain ⟨t, c⟩ := e
   have e1 := hx t 0

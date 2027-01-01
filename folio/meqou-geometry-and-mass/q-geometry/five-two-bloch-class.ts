@@ -11,7 +11,7 @@ export default corollary({
     {
       kind: "status",
       date: "2027-01-01",
-      body: "All items: `fiveTwo_blochClass`. Item 1: `complete_iff` (`QOU.Core.FiveTwoShapes`) and `shapeClass_ftGluing` (`QOU.MassTheory.FiveTwoShapeClass`). Item 2: `fiveTwo_complement`, `shape_of_complete` and `eq_fiveTwoShape`. Item 3: `regulator_fiveTwoClass`, with `VOL_5_2` defined as three times the value of the Bloch–Wigner function at y. `exists_solution_iff` (`QOU.MassTheory.FiveTwoGluingSolutions`) shows that the equations in `FiveTwoUniversalClass` have the same solutions as this gluing.",
+      body: "All items: `fiveTwo_blochClass`. Item 1: `complete_iff` (`QOU.Core.FiveTwoShapes`) and `shapeClass_ftGluing` (`QOU.MassTheory.FiveTwoShapeClass`). Item 2: `fiveTwo_complement`, `shape_of_complete` and `root_unique`. Item 3: `regulator_fiveTwoClass`, with `VOL_5_2` defined as three times the value of the Bloch–Wigner function at y. `exists_solution_iff` (`QOU.MassTheory.FiveTwoGluingSolutions`) shows that the equations in `FiveTwoUniversalClass` have the same solutions as this gluing.",
     },
   ],
 });
