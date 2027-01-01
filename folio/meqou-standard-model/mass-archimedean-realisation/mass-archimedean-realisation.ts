@@ -77,6 +77,8 @@ export default chapter({
         "verma-cube-lambda-minus-one",
         "verma-cube-lambda-minus-one-proof",
         "verma-cube-fixed-q-exceptions",
+        "verma-cube-bad-q-algebraic-units",
+        "verma-cube-bad-q-algebraic-units-proof",
       ],
     }),
     section({
