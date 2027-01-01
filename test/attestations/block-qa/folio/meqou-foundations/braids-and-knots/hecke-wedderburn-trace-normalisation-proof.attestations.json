@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-theory/wedderburn-trace-identity-proof",
-    "path": "folio/meqou-standard-model/mass-theory/wedderburn-trace-identity-proof"
+    "id": "folio/meqou-foundations/braids-and-knots/hecke-wedderburn-trace-normalisation-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/hecke-wedderburn-trace-normalisation-proof"
   },
   "criteria": {
     "fit-section-chapter": [

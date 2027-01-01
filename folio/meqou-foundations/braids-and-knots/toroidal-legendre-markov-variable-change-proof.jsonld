@@ -13,11 +13,15 @@
   "label": "prf:toroidal-legendre-markov-variable-change",
   "kind": "proof",
   "title": "Proof of prop:toroidal-legendre-markov-variable-change",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-toroidal-legendre-markov-variable-change"
+  ],
   "tags": [
     "toroidal-harmonics",
     "legendre-equation",
     "differential-algebra"
   ],
+  "leanRef": "qou:QOU.QBeta.toroidal_ode_to_markov_w",
   "text": "toroidal-legendre-markov-variable-change-proof.md",
   "provenance": "authored"
 }

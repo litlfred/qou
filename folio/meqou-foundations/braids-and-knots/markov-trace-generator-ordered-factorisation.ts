@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:markov-trace-generator-ordered-factorisation",
+  renamedFrom: ["thm:markov-trace-factorization"],
   title: "Exact Markov-trace factorisation for generator-ordered chain words in $H_n(R, q)$",
   lean: {
     ref: "qou:QOU.MathlibExt.OcneanuTrace.MarkovTrace.tr_chainWord",

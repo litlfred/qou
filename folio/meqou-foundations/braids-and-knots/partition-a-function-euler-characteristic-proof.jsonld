@@ -13,6 +13,12 @@
   "label": "prf:partition-a-function-euler-characteristic",
   "kind": "proof",
   "title": "Proof of prop:partition-a-function-euler-characteristic",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic"
+  ],
+  "cites": [
+    "references/macdonald1995"
+  ],
   "tags": [
     "partition",
     "a-function",

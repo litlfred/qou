@@ -13,6 +13,9 @@
   "label": "prf:markov-trace-generator-ordered-factorisation",
   "kind": "proof",
   "title": "Proof of thm:markov-trace-generator-ordered-factorisation",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
+  ],
   "tags": [
     "markov-trace",
     "factorisation",

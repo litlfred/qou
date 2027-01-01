@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-habiro-plancherel/delta-lambda-dt-index-unification-proof",
-    "path": "folio/meqou-standard-model/mass-habiro-plancherel/delta-lambda-dt-index-unification-proof"
+    "id": "folio/meqou-foundations/braids-and-knots/partition-a-function-euler-characteristic-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/partition-a-function-euler-characteristic-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "f1bdc6b5b944469771bdb0730f211d73f3c383c4",
         "evidence": "One word removed: the degree is the polynomial degree of the graded ring, as in GP.degBasis and gpTop_dual."
+      },
+      {
+        "field_hash": {
+          "md": "032b696e7da1",
+          "ts": "38f5a56ca337"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22385): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
       }
     ]
   }

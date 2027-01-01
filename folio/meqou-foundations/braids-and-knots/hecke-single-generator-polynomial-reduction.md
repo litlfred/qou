@@ -13,3 +13,5 @@ $$
 $$
 
 *with $(\alpha', \beta')$ the pair for the tail $\mathrm{ds}$.*
+
+The recursion is purely ring-theoretic and holds over any commutative ring $R$ with no invertibility hypothesis. In a seminormal representation, whenever a braid word has a monotone generator sequence (never revisiting a generator), each per-generator factor reduces to $\alpha_g \sigma_g + \beta_g 1$, so the character factorises as a sum over Bratteli chains of local diagonal factors $\alpha_g D(\delta'_g) + \beta_g$.

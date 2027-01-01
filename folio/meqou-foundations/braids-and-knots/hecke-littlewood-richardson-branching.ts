@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:hecke-littlewood-richardson-branching",
+  renamedFrom: ["prop:lr-coefficient-hecke"],
   title: "Littlewood--Richardson branching multiplicities $c^\\lambda_{\\mu\\nu}$ for semisimple Iwahori--Hecke algebras",
   lean: {
     ref: "qou:QOU.SchurWeyl.HeckeLR.lr_coefficient_hecke",

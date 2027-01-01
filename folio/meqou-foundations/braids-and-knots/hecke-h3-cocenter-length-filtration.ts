@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:hecke-h3-cocenter-length-filtration",
+  renamedFrom: ["prop:spectral-sequence-h3-explicit"],
   title: "Explicit length-filtration pages and cocenter basis of $H_3(R, q)$",
   lean: {
     ref: "qou:QOU.BraidKnot.h3_trace_standard_basis",

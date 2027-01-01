@@ -20,6 +20,10 @@
   "proofs": [
     "papers/meqou-foundations/blocks/prf-hecke-wedderburn-trace-normalisation"
   ],
+  "cites": [
+    "references/wenzl1988",
+    "references/jones1987"
+  ],
   "tags": [
     "wedderburn",
     "markov-trace",

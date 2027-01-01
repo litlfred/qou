@@ -28,5 +28,6 @@
   ],
   "leanRef": "qou:QOU.MathlibExt.OcneanuTrace.MarkovTrace.tr_chainWord",
   "text": "markov-trace-generator-ordered-factorisation.md",
+  "leanSource": "markov-trace-generator-ordered-factorisation.lean",
   "provenance": "authored"
 }

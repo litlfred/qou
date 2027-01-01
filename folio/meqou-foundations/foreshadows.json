@@ -1360,7 +1360,7 @@
         "rem:wedderburn-as-noncomm-fourier-context"
       ]
     },
-    "prop:wedderburn-trace-identity": {
+    "prop:hecke-wedderburn-trace-normalisation": {
       "derived": [
         "rem:wedderburn-trace-identity-context"
       ],

@@ -13,6 +13,10 @@
   "label": "prf:hecke-h3-cocenter-length-filtration",
   "kind": "proof",
   "title": "Proof of prop:hecke-h3-cocenter-length-filtration",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-h3-cocenter-length-filtration",
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"
+  ],
   "tags": [
     "spectral-sequence",
     "cocenter",

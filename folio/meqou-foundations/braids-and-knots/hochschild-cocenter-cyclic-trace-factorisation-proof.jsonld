@@ -13,6 +13,14 @@
   "label": "prf:hochschild-cocenter-cyclic-trace-factorisation",
   "kind": "proof",
   "title": "Proof of prop:hochschild-cocenter-cyclic-trace-factorisation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hochschild-cocenter-cyclic-trace-factorisation",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/weibel1994",
+    "references/jones1987"
+  ],
   "tags": [
     "hochschild-homology",
     "cocenter",

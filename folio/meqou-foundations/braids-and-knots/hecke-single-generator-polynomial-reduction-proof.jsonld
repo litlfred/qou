@@ -13,6 +13,9 @@
   "label": "prf:hecke-single-generator-polynomial-reduction",
   "kind": "proof",
   "title": "Proof of prop:hecke-single-generator-polynomial-reduction",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-single-generator-polynomial-reduction"
+  ],
   "tags": [
     "hecke-algebra",
     "cayley-hamilton",

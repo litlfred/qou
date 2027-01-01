@@ -6,3 +6,5 @@
    + \sum_{k=0}^{n-1} \alpha_k \sum_{\substack{\mu \in S \\ d(\mu) = k,\ c(\mu) \neq 0}} m(\mu).$$
 2. *(Transpose closure.) Since $c(\mu') = -c(\mu)$ for the transposed diagram $\mu'$, one has $c(\mu') = 0 \iff c(\mu) = 0$; in particular every self-conjugate diagram ($\mu' = \mu$) has $c(\mu) = 0$.*
 3. *(Strict inclusion.) The partition $(6, 3, 2, 2, 2)$ of $15$ satisfies $c(\mu) = 0$ yet is not self-conjugate, having transpose $(5, 5, 2, 1, 1, 1)$.*
+
+For $q > 1$, one has $q^{c(\mu)} - q^{-c(\mu)} = 0$ exactly when $c(\mu) = 0$, so the zero-content part is precisely the stratum on which $(q^{c(\mu)} - q^{-c(\mu)})^2/(q - q^{-1})^2$ vanishes.

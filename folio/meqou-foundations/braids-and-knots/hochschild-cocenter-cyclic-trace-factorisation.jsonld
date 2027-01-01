@@ -33,5 +33,6 @@
   ],
   "leanRef": "qou:QOU.Information.cocenter_trace_and_outer_derivation_wall",
   "text": "hochschild-cocenter-cyclic-trace-factorisation.md",
+  "leanSource": "hochschild-cocenter-cyclic-trace-factorisation.lean",
   "provenance": "authored"
 }

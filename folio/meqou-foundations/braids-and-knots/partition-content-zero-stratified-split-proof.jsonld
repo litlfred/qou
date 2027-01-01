@@ -13,6 +13,9 @@
   "label": "prf:partition-content-zero-stratified-split",
   "kind": "proof",
   "title": "Proof of prop:partition-content-zero-stratified-split",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split"
+  ],
   "tags": [
     "partition",
     "cell-content",

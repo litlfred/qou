@@ -31,7 +31,7 @@ export default remark({
     "rem:pnp-hochschild-two-axis-split",
     "rem:pnp-toda-valiant-counting-barriers",
     "rem:pnp-transseries-grade-vs-cancelled-surreal",
-    "meqou-standard-model:prop:cocenter-trace-and-outer-derivation-wall",
+    "meqou-foundations:prop:hochschild-cocenter-cyclic-trace-factorisation",
     "meqou-geometry-and-mass:prop:skein-transseries-counting-barrier",
     "rem:rh-kummer-padic-lim1",
     "rem:rh-fibre-functor-polarisation",

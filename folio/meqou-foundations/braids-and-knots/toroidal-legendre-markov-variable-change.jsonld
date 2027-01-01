@@ -13,6 +13,9 @@
   "label": "prop:toroidal-legendre-markov-variable-change",
   "kind": "proposition",
   "title": "Algebraic change of variables carrying the half-integer toroidal Legendre equation to the Markov-parameter ODE",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-loop-bar-product"
+  ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-toroidal-legendre-markov-variable-change"
   ],
@@ -23,5 +26,8 @@
   ],
   "leanRef": "qou:QOU.QBeta.toroidal_ode_to_markov_w",
   "text": "toroidal-legendre-markov-variable-change.md",
+  "meta": {
+    "is_mathematics": true
+  },
   "provenance": "authored"
 }

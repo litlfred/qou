@@ -13,6 +13,11 @@
   "label": "prf:hecke-wedderburn-trace-normalisation",
   "kind": "proof",
   "title": "Proof of prop:hecke-wedderburn-trace-normalisation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
+  ],
   "tags": [
     "wedderburn",
     "markov-trace",

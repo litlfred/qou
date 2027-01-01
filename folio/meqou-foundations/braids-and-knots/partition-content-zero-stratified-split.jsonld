@@ -27,5 +27,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.ContentSplit.content_split",
   "text": "partition-content-zero-stratified-split.md",
+  "leanSource": "partition-content-zero-stratified-split.lean",
   "provenance": "authored"
 }

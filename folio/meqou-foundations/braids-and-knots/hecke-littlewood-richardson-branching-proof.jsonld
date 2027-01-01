@@ -13,6 +13,14 @@
   "label": "prf:hecke-littlewood-richardson-branching",
   "kind": "proof",
   "title": "Proof of prop:hecke-littlewood-richardson-branching",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-littlewood-richardson-branching",
+    "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
+  ],
+  "cites": [
+    "references/ram1991",
+    "references/macdonald1995"
+  ],
   "tags": [
     "littlewood-richardson",
     "branching",

@@ -6,3 +6,5 @@ $$
 $$
 
 *This is a purely algebraic derivation identity valid over any characteristic-zero differential field, independent of any identification of $w$.*
+
+With $w$ taken as the [product of the two Markov loop values](#prop:markov-loop-bar-product), the toroidal coordinate evaluates to $x = (q^2 + q^{-2})/2$.

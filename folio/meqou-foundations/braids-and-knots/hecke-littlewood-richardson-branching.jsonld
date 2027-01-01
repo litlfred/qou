@@ -35,5 +35,6 @@
   ],
   "leanRef": "qou:QOU.SchurWeyl.HeckeLR.lr_coefficient_hecke",
   "text": "hecke-littlewood-richardson-branching.md",
+  "leanSource": "hecke-littlewood-richardson-branching.lean",
   "provenance": "authored"
 }

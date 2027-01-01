@@ -13,6 +13,9 @@
   "label": "prf:formal-q-exponential-ladder-mode-obstructions",
   "kind": "proof",
   "title": "Proof of prop:formal-q-exponential-ladder-mode-obstructions",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-formal-q-exponential-ladder-mode-obstructions"
+  ],
   "tags": [
     "q-exponential",
     "precision-ladder",

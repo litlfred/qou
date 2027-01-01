@@ -13,6 +13,9 @@
   "label": "prop:formal-q-exponential-ladder-mode-obstructions",
   "kind": "proposition",
   "title": "Mode-number and $q$-Bessel obstructions for formal ladders with $(c_0, c_1, c_2) = (1, 0, -1)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions"
+  ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-formal-q-exponential-ladder-mode-obstructions"
   ],

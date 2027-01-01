@@ -23,5 +23,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.StratifiedMass.stratified_mass",
   "text": "orthogonal-idempotent-stratified-functional.md",
+  "leanSource": "orthogonal-idempotent-stratified-functional.lean",
   "provenance": "authored"
 }

@@ -26,5 +26,6 @@
   ],
   "leanRef": "qou:QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg",
   "text": "shifted-ladder-leading-bias-cancellation.md",
+  "leanSource": "shifted-ladder-leading-bias-cancellation.lean",
   "provenance": "authored"
 }

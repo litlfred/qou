@@ -5,4 +5,6 @@ $$
   = \bigoplus_{\substack{\mu \vdash n_1 \\ \nu \vdash n_2}} c^\lambda_{\mu\nu} \cdot (V_\mu \boxtimes V_\nu),
 $$
 
-*where the Littlewood--Richardson coefficient $c^\lambda_{\mu\nu} = |\mathrm{LR}(\lambda/\mu, \nu)| \in \mathbb{Z}_{\ge 0}$ counts the semistandard skew tableaux of shape $\lambda/\mu$ and content $\nu$ whose reverse-reading word is Yamanouchi (every prefix has $\#i \ge \#(i+1)$). In particular, $c^\lambda_{\mu\nu} = 0$ whenever $\mu \not\subseteq \lambda$ or $|\lambda| - |\mu| \neq |\nu|$.*
+*where the Littlewood--Richardson coefficient $c^\lambda_{\mu\nu} = |\mathrm{LR}(\lambda/\mu, \nu)| \in \mathbb{Z}_{\ge 0}$ counts the semistandard skew tableaux of shape $\lambda/\mu$ and content $\nu$ whose reverse-reading word is Yamanouchi (every prefix has $\#i \ge \#(i+1)$). In particular, $c^\lambda_{\mu\nu} = 0$ whenever $\mu \not\subseteq \lambda$ or $|\lambda| - |\mu| \neq |\nu|$, and $c^\mu_{\mu\varnothing} = 1$.*
+
+At roots of unity of small order where $H_n(q)$ is not semisimple, the restriction is no longer a direct sum of irreducibles and the multiplicities must be read in the Grothendieck group.

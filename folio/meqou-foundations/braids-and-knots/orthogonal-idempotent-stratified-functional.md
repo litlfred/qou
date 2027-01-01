@@ -6,3 +6,5 @@ $$
 
 1. *(Separation from the linear trace.) There exists $t \in A$ with $\sum_{\lambda \in \Lambda} P_\lambda(t) = |\Lambda|$ and $\mathfrak{F}_{\alpha, w, d}(t) = 0$ simultaneously for every choice of $n$, $d$, $w$, and $\alpha$.*
 2. *(Coefficient uniqueness.) If two sequences $\alpha$ and $\alpha'$ yield $\mathfrak{F}_{\alpha, w, d}(t) = \mathfrak{F}_{\alpha', w, d}(t)$ for all $t \in A$ with the same $d$ and $w$, then $\alpha_{d(\lambda)} = \alpha'_{d(\lambda)}$ for every $\lambda \in \Lambda$ such that $w_\lambda\,L(c)$ is a non-zero-divisor in $R$ for some $c \in R$.*
+
+If the orthogonal idempotents $e_\lambda$ sum to $1$, then $\sum_\lambda P_\lambda(t) = \tau(bt)$. Over $\mathbb{R}$ with at least two blocks and $L(P) = \log|P|$, item 1 yields an element $x = bt$ with $\tau(x) = |\Lambda| \ge 2$ while $\mathfrak{F}_{\alpha, w, d}(t) = 0$; hence neither $|\tau(x)|$ nor $\log|\tau(x)|$ is a stratified functional of this form for any grading $d$ and any coefficients $\alpha$, and both $d$ and $\alpha$ are independent choices not derived from $\tau$.

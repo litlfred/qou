@@ -16,3 +16,5 @@ $$
 $$
 
 *Consequently, every cyclic $R$-linear functional $\tau \colon H_3 \to R$ satisfies $\tau(\sigma_2) = \tau(\sigma_1)$, $\tau(\sigma_2\sigma_1) = \tau(\sigma_1\sigma_2)$, and $\tau(\sigma_1\sigma_2\sigma_1) = a\,\tau(\sigma_1\sigma_2) + \tau(\sigma_1)$ (for $b = 1$). The three surviving classes are separated by the trivial, sign, and reflection characters with determinant $(Q + 1)(Q^2 + Q + 1)$ ($Q = q^2$), so $HH_0(H_3)$ has rank $3$ whenever $[2]_Q[3]_Q$ is not a zero divisor.*
+
+Every identity holds over a generic commutative ring $R$ subject to the Hecke and braid relations. Thus a cyclic trace $\tau$ is determined by $t_0 = \tau(\mathbf{1})$, $t_1 = \tau(\sigma_1)$, and $t_2 = \tau(\sigma_1\sigma_2)$, taking the values $t_0, t_1, t_1, t_2, t_2, a t_2 + t_1$ on the six standard basis words (with $b = 1$).

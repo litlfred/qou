@@ -13,6 +13,9 @@
   "label": "prf:orthogonal-idempotent-stratified-functional",
   "kind": "proof",
   "title": "Proof of prop:orthogonal-idempotent-stratified-functional",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional"
+  ],
   "tags": [
     "orthogonal-idempotents",
     "stratified-functional",
