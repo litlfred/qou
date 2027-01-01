@@ -20,3 +20,12 @@ Assume the [algebraic independence conjecture](#meqou-standard-model:conj:hyperb
 
 **Requirement.**
 Establishing independence requires an arithmetic theorem for the quantum dilogarithm $\mathrm{Li}_2^q$ at algebraic arguments.
+
+**Reading: the coefficient ring.** If the conjecture holds, the model reads the physical coefficient ring of the Descartes
+universe forms $\mathbb{Q}[q, q^{-1}][\mathrm{Vol}(4_1),\allowbreak \mathrm{Vol}(5_2),\allowbreak
+\mathrm{Vol}(\mathcal{B}_3)]$. This defines a polynomial ring in three
+transcendentals over the ground ring. The specialisation map
+$\iota \colon \mathbb{Z}[q, q^{-1}] \to \mathbb{R}$ sending
+$q \mapsto q_0$ extends to an embedding of this ring into $\mathbb{R}$.
+The three volumes remain algebraically independent over
+$\mathbb{Q}(q_0)$.

@@ -10,7 +10,7 @@ export default proposition({
     ref: "qou:QOU.BraidsAndKnots.equivariant_zero_of_central_sign",
   },
   uses: [
-    "conj:inter-nucleon-channel-color-tube",
+    "def:inter-nucleon-channel-color-tube",
     "meqou-foundations:thm:jones-markov-trace",
   ],
   cites: [

@@ -1,4 +1,4 @@
-This note expands [$\Phi_q$ / $\mathrm{Li}_2^q$ machinery is the AJ-conjecture machinery](#conj:phi-q-aj-machinery-identification): the full AJ-conjecture statement, the significance of the unified context-sorting, and the logical structure of the conditional proposition.
+This note expands [the reading of $\Phi_q$ and $\mathrm{Li}_2^q$ as two saddles of the AJ recursion](#rem:phi-q-aj-machinery-identification): the full AJ-conjecture statement, the significance of the unified context-sorting, and the logical structure of the reading.
 
 **Statement**
 
