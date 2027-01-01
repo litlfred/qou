@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2069,6 +2069,45 @@ The exponent $-\kappa_\lambda$ is thus forced by the hook sum. Multiplying by $[
 \]
 
 The weights that leave a diagram sum to one \cite{feray-meliot2012}; this is the branching rule of the weights of the Markov trace at one value of its parameter. A standard tableau of shape $\Lambda$ is one of shape $\lambda$ with $n + 1$ in the added box, so $f^\Lambda$ is the sum of $f^\lambda$ over the diagrams $\lambda$ below $\Lambda$. By induction on $n$, the chain that starts at the empty diagram has at time $n$ the law $\mathbb{M}_{n,q}$, and its total mass stays equal to one.
+\end{proof}
+
+\begin{proposition}[{The $q$-dimension of a partition is a polynomial with integer coefficients}]
+  \label{prop:q-hook-product-divides-q-factorial}
+  \blockannot[drafted]{prop:q-hook-product-divides-q-factorial}{QOU.Mass.StaircaseMinimisers.hookProd_dvd_qfact}{meqou-geometry-and-mass/q-geometry/q-hook-product-divides-q-factorial.md}
+  \uses{prop:q-plancherel-measure-conjugation-identities}
+Write $\{k\}_X = 1 + X + \dots + X^{k-1}$. Let $\lambda$ be a partition of $n$ and $h(\square)$ its hook lengths.
+
+\emph{(a) In $\mathbb{Z}[X]$ the product $\prod_{\square\in\lambda}\{h(\square)\}_X$ divides $\{1\}_X\{2\}_X\cdots\{n\}_X$.}
+
+\emph{(b) For every $d \ge 1$ at most $n/d$ of the $n$ hook lengths are divisible by $d$.}
+
+With $X = q^2$ the quotient in (a) is, up to a power of $q$, the number
+\[
+  \dim_q(\lambda) = \frac{[n]_q!}{\prod_{\square\in\lambda}[h(\square)]_q}
+\]
+of \hyperref[prop:q-plancherel-measure-conjugation-identities]{the $q$-Plancherel measure}. There the $\{k\}$ had to be units. By (a) no such condition is needed for $\dim_q(\lambda)$: it is a polynomial in $q$ and $q^{-1}$ with integer coefficients, and so it has a value for every unit $q$ of every commutative ring, also when $q$ is a root of unity. Its value at $q = 1$ is the number of standard tableaux of shape $\lambda$.
+
+This value is the hook length formula. Part (a) is classical \cite{stanley1999}, and (b) is the standard bound in the theory of $d$-cores.
+\end{proposition}
+
+\begin{proof}[{Proof: The $q$-dimension of a partition is a polynomial with integer coefficients}]
+  \label{prf:q-hook-product-divides-q-factorial}
+  \blockannot[drafted]{prf:q-hook-product-divides-q-factorial}{QOU.Mass.StaircaseMinimisers.hookProd_dvd_qfact}{meqou-geometry-and-mass/q-geometry/q-hook-product-divides-q-factorial-proof.md}
+  \uses{prop:q-hook-product-divides-q-factorial}
+\emph{From (b) to (a).} Let $\Phi_d$ be the cyclotomic polynomial. Then $\{k\}_X = \prod\Phi_d(X)$, with one factor for each divisor $d \ge 2$ of $k$. So the exponent of $\Phi_d$ in $\{1\}_X\cdots\{n\}_X$ is the number of multiples of $d$ among $1, \dots, n$, which is $\lfloor n/d\rfloor$. Its exponent in the product over the boxes is the number of hook lengths divisible by $d$. By (b) the second number is not larger than the first, for every $d \ge 2$.
+
+\emph{Proof of (b).} Use the beads of an abacus. Let $\lambda$ have at most $L$ rows and put $\beta_i = \lambda_i + L - i$ for $i = 1, \dots, L$. These are $L$ different numbers. Let $B$ be their set. Then
+\[
+  \sum_{\beta\in B}\beta = n + \binom L2 .
+\]
+The hook lengths in row $i$ are the numbers $\beta_i - g$ with $0 \le g < \beta_i$ and $g \notin B$. So the number of hook lengths divisible by $d$ is the number $w(B)$ of pairs $(\beta, g)$ with
+\[
+  \beta \in B, \quad g \notin B, \quad 0 \le g < \beta, \quad d \mid \beta - g .
+\]
+
+We show that $d\,w(B) +\allowbreak{} \binom L2 \le\allowbreak{} \sum_{\beta\in B}\beta$ for every set $B$ of $L$ natural numbers, by induction on the sum. If there is a $\beta \in B$ with $\beta \ge d$ and $\beta - d \notin B$, replace $\beta$ by $\beta - d$. The sum becomes smaller by $d$, and $w$ becomes smaller by $1$: the moved bead loses the gap at $\beta - d$, and a bead above $\beta$ in the same class modulo $d$ loses this gap and gains the gap at $\beta$. So the inequality for the new set gives it for $B$. If there is no such $\beta$, every class modulo $d$ is filled from below without gaps, so $w(B) = 0$. The sum of $L$ different natural numbers is at least $0 + 1 + \dots + (L - 1) = \binom L2$.
+
+With the sum for $\lambda$ we get $d\,w(B) \le n$.
 \end{proof}
 
 \begin{theorem}[{Mean-square concentration and law of large numbers for $q$-Plancherel rows and columns}]
@@ -3821,6 +3860,112 @@ This also gives the edge equation. An edge ends at the cusp, and a small curve a
 \textbf{Remark (not part of the proved statement).} Item 2 is the geometric reading of $2[\zeta]$, due to Thurston \cite{thurston1978}. A 2--3 move changes the shapes by the five-term pattern \cite{neumann-zagier1985}, so it does not change the class. Hence every triangulation that comes from this one by such moves, with shapes different from $0$, $1$ and $\infty$, has the class $2[\zeta]$ as well.
 \end{corollary}
 
+\begin{theorem}[{A 2–3 move changes the shapes by the five-term relation and does not change the space}]
+  \label{thm:two-three-move}
+  \blockannot[drafted]{thm:two-three-move}{QOU.ShapedPachnerMove.two_three_move}{meqou-geometry-and-mass/q-geometry/two-three-move.md}
+  \uses{meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class}
+\emph{Let $P_0, \dots, P_4$ be five points of the projective line over a nontrivial commutative ring $R$, given by pairs $P_i = (a_i, b_i)$. Write $[ij] = a_i b_j - a_j b_i$. The points are in general position when all $[ij]$ with $i \neq j$ are units. They span a bipyramid with the axis $\{0,3\}$ and the equator $\{1,2,4\}$. It can be cut into the two tetrahedra $0124$ and $1243$ with the common face $124$, or into the three tetrahedra $0123$, $0134$ and $0243$ around the axis. A \textbf{2--3 move} replaces one cut by the other.}
+
+\emph{The parameter of the edge $ij$ in the tetrahedron $ijkl$ is the cross-ratio}
+\[
+  z_{ij|kl} = \frac{[ik]\,[jl]}{[il]\,[jk]} ,
+\]
+\emph{the coordinate of $P_l$ when $P_i, P_j, P_k$ are put at $\infty, 0, 1$. The shape of a tetrahedron $ijkl$, with the vertices in this order, is $z_{ij\vert kl}$. Exchanging $k$ and $l$ inverts the parameter. So at the other edges the vertices are taken in an order that is an even permutation of the order in which the tetrahedron is listed above. A pair $(x, y)$ is admissible when $x$, $y$, $1-x$, $1-y$ and $x-y$ are units. Classes $[z]$ are taken in the pre-Bloch group; over a ring it has the same symbols and relations, for elements $z$ such that $z$ and $1-z$ are units, with one five-term relation for each admissible pair, and $[z] = 0$ for all other $z$.}
+
+\begin{enumerate}
+  \item \emph{(the five shapes) Let the points be in general position, and let $x$ and $y$ be the shapes of $0123$ and $0124$. Then $(x, y)$ is admissible, and the shapes of $0134$, $0243$ and $1243$ are}
+\end{enumerate}
+\[
+  \frac{y}{x}, \qquad \frac{1-x}{1-y}, \qquad \frac{1-x^{-1}}{1-y^{-1}} .
+\]
+\emph{Every admissible pair comes from five points in this way.}
+
+\begin{enumerate}
+  \item \emph{(the gluing equations) The product of the three parameters at the axis is $1$. At each of the nine other edges of the bipyramid, the product of the parameters is the same for both cuts.}
+  \item \emph{(the class) In a triangulation in which the other tetrahedra have any shapes, the sum of the classes of all shapes is the same before and after the move.}
+  \item \emph{(the space) Let two gluings of tetrahedra along their faces differ by a 2--3 move: three different tetrahedra around an edge are replaced by two with a common face, and all outer faces stay glued in the same way. Then the glued spaces, without the vertices, are homeomorphic.}
+\end{enumerate}
+
+\emph{Proof.} The idea is that a cross-ratio is a quotient of brackets, and brackets that two neighbouring tetrahedra share cancel.
+
+\emph{Items 1 and 2.} Let two tetrahedra $ijkl$ and $ijlm$ lie side by side at the edge $ij$. In the product of their parameters the brackets with $P_l$ cancel, so
+\[
+  z_{ij|kl}\; z_{ij|lm} = z_{ij|km} .
+\]
+This is the whole of item 2. At an edge of the boundary, one cut has one tetrahedron and the other cut has two that lie side by side, and the rule says that their products agree. At the axis the three tetrahedra go once around, and the rule gives $z_{ij\vert kl}\, z_{ij\vert lk} = 1$. The same rule gives the shape of $0134$: the tetrahedra $0123$ and $0134$ lie side by side at the edge $01$, and together they have the parameter $y$. So the shape of $0134$ is $y/x$. For the next two shapes one needs the parameters at other edges. The identity $[ij][kl] - [ik][jl] + [il][jk] = 0$ says that $z_{ij\vert kl} + z_{ik\vert jl} = 1$, and exchanging $i$ and $j$ inverts the parameter. So $z_{02\vert 13} = 1-x$ and $z_{02\vert 14} = 1-y$, and the rule at the edge $02$ gives $z_{02\vert 43} = (1-x)/(1-y)$, the shape of $0243$. In the same way $z_{12\vert 03} = 1-x^{-1}$ and $z_{12\vert 04} = 1-y^{-1}$, and the rule at the edge $12$ gives $z_{12\vert 43}$, the shape of $1243$. All brackets are units, so $x$, $y$, $1-x$ and $1-y$ are units. Also $x - y = x\,(1 - y/x)$, and $1 - y/x = z_{03\vert 14}$ is a unit, so $x - y$ is a unit. Conversely, for an admissible pair take the points $\infty, 0, 1, x, y$. Their brackets are, up to sign, $1$, $x$, $y$, $1-x$, $1-y$ and $x-y$.
+
+\emph{Item 3.} The three shapes around the axis are $x$, $y/x$, $(1-x)/(1-y)$, and the two others are $y$ and $(1-x^{-1})/(1-y^{-1})$. The five-term relation for $(x, y)$ is
+\[
+  [x] - [y] + \Big[\frac{y}{x}\Big] - \Big[\frac{1-x^{-1}}{1-y^{-1}}\Big] + \Big[\frac{1-x}{1-y}\Big] = 0 ,
+\]
+which says that the two sums are equal. The other tetrahedra do not change.
+
+\emph{Item 4.} Both cuts are cuts of one solid bipyramid. Let the axis meet the common face in its centre. Then a point of the bipyramid has coordinates in a tetrahedron of the first cut and in a tetrahedron of the second, and one is a piecewise linear function of the other. On a face between two tetrahedra of a cut, the two descriptions agree. On the boundary of the bipyramid, the change of coordinates respects the gluing, because the move does not change how the outer faces are glued. So the two changes of coordinates define maps between the glued spaces. They are continuous, and each is the inverse of the other. $\square$
+
+\textbf{Remark (not part of the proved statement).} For ideal tetrahedra in $\mathbb{H}^3$ the five points lie on the boundary $\mathbb{P}^1(\mathbb{C})$. The products in item 2 are then the factors that the bipyramid contributes to the gluing equations of \cite{neumann-zagier1985}. At the axis this is the whole equation. The five-term relation is used in the form of Suslin \cite{suslin1991}.
+\end{theorem}
+
+\begin{theorem}[{The complement of the Whitehead link is four ideal tetrahedra of the shape $i$, with the Bloch class $4[i]$}]
+  \label{thm:whitehead-link-bloch-class}
+  \blockannot[drafted]{thm:whitehead-link-bloch-class}{QOU.Core.WhiteheadComplement.whitehead_blochClass}{meqou-geometry-and-mass/q-geometry/whitehead-link-bloch-class.md}
+  \uses{thm:two-three-move, thm:figure-eight-complement, prop:gluing-criterion, thm:ideal-tetrahedron-volume, meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class}
+\emph{The link.} Let $L \subset S^3$ be the Whitehead link, drawn from its standard diagram with five crossings and the planar-diagram code
+\[
+  X[6,1,7,2]\;\, X[10,7,5,8]\;\, X[4,5,1,6]\;\, X[2,10,3,9]\;\, X[8,4,9,3] .
+\]
+"Drawn" means that $L$ runs along the diagram and that two strands make a half twist at each crossing.
+
+\emph{The four tetrahedra.} Let $T_0, \dots, T_3$ be tetrahedra with the vertices $0, 1, 2, 3$. Glue their faces in pairs by the affine maps that take the vertices in the given order:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l}
+\toprule
+face & is glued to the face \\
+\midrule
+$(1,2,3)$ of $T_0$ & $(0,2,3)$ of $T_2$ \\
+$(0,2,3)$ of $T_0$ & $(1,2,3)$ of $T_1$ \\
+$(0,1,3)$ of $T_0$ & $(2,0,1)$ of $T_2$ \\
+$(0,1,2)$ of $T_0$ & $(3,0,1)$ of $T_3$ \\
+$(0,2,3)$ of $T_1$ & $(0,3,2)$ of $T_3$ \\
+$(0,1,3)$ of $T_1$ & $(0,3,1)$ of $T_2$ \\
+$(0,1,2)$ of $T_1$ & $(0,2,1)$ of $T_3$ \\
+$(1,2,3)$ of $T_2$ & $(1,3,2)$ of $T_3$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\emph{Let $X$ be the glued space without the vertices. A tetrahedron of the shape $z$ has the parameters $z$ at the edges $01$ and $23$, $z' = 1/(1-z)$ at $02$ and $13$, and $z'' = 1 - 1/z$ at $03$ and $12$. Classes $[z]$ are taken in the pre-Bloch group; over a ring it has the same symbols and relations, for elements $z$ such that $z$ and $1-z$ are units, with one five-term relation for each admissible pair, and $[z] = 0$ for all other $z$.}
+
+\begin{enumerate}
+  \item \emph{(four tetrahedra) $S^3 \setminus L$ is homeomorphic to $X$.}
+  \item \emph{(over a ring) Let $R$ be a nontrivial commutative ring, and let the shapes $z_0, \dots, z_3$ and all $1 - z_t$ be units of $R$. The tetrahedra cut a surface around each cusp into triangles. A closed normal curve on such a surface cuts off corners of the triangles, and each corner lies at an edge of a tetrahedron. The small curves around the end of an edge are included. Take the product of the parameters of the corners that the curve cuts off, with the exponent $1$ for a corner on one side of the curve and $-1$ for a corner on the other side. This product is $1$ for every closed curve if and only if $z_0 = z_1 = z_2 = z_3 = z$ with $z^2 + 1 = 0$. In this case the sum of the classes is $4[z]$, and it is in the Bloch group $\mathcal{B}(R)$.}
+  \item \emph{(the geometric tetrahedra) $X$ has a complete hyperbolic structure of finite volume in which the four tetrahedra are ideal. In every complete hyperbolic structure in which they are ideal, all four have the shape $i$, with the dihedral angle $\pi/2$ at the edges $01$, $23$ and $\pi/4$ at the other edges. The sum of their classes is $4[i] \in \mathcal{B}(\mathbb{C})$.}
+  \item \emph{(the volume) In the structure of item 3, the volumes of the four tetrahedra add up to the value of the Bloch--Wigner function on $4[i]$, which is $4\,D(i) = 4\,\mathrm{Cl}_2(\pi/2)$.}
+\end{enumerate}
+
+\emph{Here "complete" means that the space is a quotient of $\mathbb{H}^3$ by isometries, as in \hyperref[prop:gluing-criterion]{the gluing criterion}. The shape of an ideal tetrahedron with the dihedral angles $\alpha, \beta, \gamma$ at the edges $01$, $02$, $03$ is $\frac{\sin\beta}{\sin\gamma}\,e^{i\alpha}$.}
+
+\emph{Proof.} The idea is that the diagram gives the tetrahedra, and that the closed curves around the cusps leave only one choice of shapes.
+
+\emph{Item 1.} Put an ideal octahedron at each of the five crossings, between the two strands, and cut it into four tetrahedra. Then collapse the edges at one segment of the diagram. This flattens most of the twenty tetrahedra. Five are left. That they fill the complement of the link is shown as for \hyperref[thm:figure-eight-complement]{the figure-eight knot}. The link is the four lines over the corners of a sphere $P$ with four corners, in the layer $P \times [0,1]$ whose two ends are collapsed along curves. Without the link, this is the layer over $P$ without its corners, with both ends folded. The five tetrahedra fill it, one after the other: each lies on two adjacent triangles of a triangulation of $P$ and replaces their common edge by the other diagonal of the quadrilateral. Three of the five lie around one edge. A \hyperref[thm:two-three-move]{2--3 move} replaces these three by two, and it does not change the space. The result is the gluing of the table.
+
+\emph{Item 2.} Suppose that the product is $1$ for every closed curve. Two short curves pass through two corners each. They say $z_1' = z_3'$ and $z_0' = z_2'$, so $z_2 = z_0$ and $z_3 = z_1$. Write $a = z_0$, $b = z_1$ and $s = ab$. Two curves with three corners say $a''\,b' = a$ and $a'\,b'' = b$. After clearing the denominators these are
+\[
+  a s = a^2 - a + 1, \qquad b s = b^2 - b + 1 .
+\]
+A curve around an edge with four corners says $z_0 z_1 z_2 z_3 = s^2 = 1$. From the first equation, $(s-1)\,a = (a-1)^2$ is a unit, so $s - 1$ is a unit. Since $(s-1)(s+1) = 0$, we get $s = -1$. The first equation is now $a^2 = -1$, and $b = s/a = -a^{-1} = a$.
+
+Conversely, let all shapes be $z$ with $z^2 = -1$, and put $w = 1 + z$. Then $z' = z/w$ and $z'' = w$, so every parameter is a product of powers of $z$ and $w$. A curve crosses the sides of the triangles that the tetrahedra cut out around the cusps. One can give each side a product of powers of $z$ and $w$ so that the parameter of a corner is always the quotient of the values at the two sides of the corner, and glued sides have the same value. This is a finite table. It uses only $z^4 = 1$. Along a closed curve the quotients cancel, so the product is $1$.
+
+The sum of the classes is then $4[z]$. Its boundary is $4\,(z \wedge (1-\allowbreak{}z)) =\allowbreak{} z^4 \wedge (1-\allowbreak{}z) =\allowbreak{} 1 \wedge (1 -\allowbreak{} z) =\allowbreak{} 0$, so it is in the Bloch group.
+
+\emph{Item 3.} For the shape $i$ the product along every closed curve is $1$ by item 2. In particular this holds for the small curves around the edges. The space $X$ is connected, all pairings reverse the orientation, and there are four edges, as many as tetrahedra, where $4$, $6$, $6$ and $8$ corners meet. The \hyperref[prop:gluing-criterion]{gluing criterion} then gives the complete structure of finite volume. Now take any complete structure in which the four tetrahedra are ideal. Its covering by $\mathbb{H}^3$ lets us lift the tetrahedra, and a closed curve around a cusp gives an isometry that fixes the ideal point at $\infty$. On the boundary plane it acts as $w \mapsto aw + b$, where $a$ is the product along the curve, up to inversion. This isometry belongs to the covering. If $\vert a\vert  = 1$ and $a \neq 1$, it would fix a line of $\mathbb{H}^3$, and a map of a covering to itself that is not the identity has no fixed point. If $\vert a\vert  \neq 1$, its powers would carry points far up in a tetrahedron into one compact set, but such points leave every compact set of $X$. So $a = 1$ for every closed curve. By item 2 all four shapes are the same root of $z^2 + 1$. A shape has the argument $\alpha$ with $0 < \alpha < \pi$, so it is $i$ and not $-i$. Then $\alpha = \pi/2$ and $\sin\beta = \sin\gamma$ with $\beta + \gamma = \pi/2$, so $\beta = \gamma = \pi/4$.
+
+\emph{Item 4.} \hyperref[thm:ideal-tetrahedron-volume]{The volume of an ideal tetrahedron} of the shape $z$ is $D(z)$, and $D(i) = \mathrm{Cl}_2(\pi/2)$. The function $D$ is additive on classes. $\square$
+
+\textbf{Remark (not part of the proved statement).} The four tetrahedra together form the regular ideal octahedron, since they meet around one edge with the angle $\pi/2$ each. This is the octahedron from which Thurston builds this manifold \cite{thurston1978}. The Bloch class of a hyperbolic manifold is studied in general in \cite{neumann-yang1999}.
+\end{theorem}
+
 \begin{proposition}[{The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it}]
   \label{prop:m004-angle-structure-symmetric-optimum}
   \blockannot[drafted]{prop:m004-angle-structure-symmetric-optimum}{QOU.Knot.M004AngleStructure.fixed_iff_line}{meqou-geometry-and-mass/q-geometry/m004-angle-structure-symmetric-optimum.md}
@@ -3991,7 +4136,7 @@ proved here for ideal tetrahedra, the tetrahedra tile $\mathbb{H}^3$ under $\Gam
 $\mathbb{H}^3/\Gamma$ is $\mathrm{V}_{5_2}$. This is proved too. The group $\Gamma$ is isomorphic to the knot group, since
 \hyperref[prop:ideal-gluing-presentation]{the representation is injective}. The quotient $\mathbb{H}^3/\Gamma$ is
 \hyperref[thm:five-two-complement]{the complement $S^3 \setminus 5_2$} with its complete hyperbolic structure, so $\mathrm{V}_{5_2}$ is its hyperbolic
-volume. \hyperref[thm:volume-conjecture-five-two]{The volume conjecture for $5_2$} is a separate theorem.
+volume. The volume conjecture for $5_2$ is a separate theorem.
 \end{proposition}
 
 \begin{theorem}[{The complement of the knot $5_2$ is three ideal tetrahedra of one shape, with volume $3\,D(y)$}]
@@ -4393,7 +4538,7 @@ $\operatorname{Li}_2(1/(xy))$. Hence $2\pi\operatorname{Re}\zeta = 3D(y)$. The s
 $D(\bar z) = -D(z)$ and $D(1/z) = -D(z)$, and $V = 3D(\bar{y}^{-1})$ by (2). $\square$
 
 Hypothesis (1) is the leading term of Ohtsuki's asymptotic expansion of the Kashaev invariant of
-the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. The limit itself, for the Kashaev invariant of $5_2$, is proved without it \hyperref[thm:volume-conjecture-five-two]{by another route}. Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
+the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. The limit itself, for the Kashaev invariant of $5_2$, is proved without it by another route. Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
 $5_2$: that volume is $3\,D(\bar{y}^{-1})$ by \hyperref[thm:five-two-complement]{the triangulation by three ideal tetrahedra}. So this theorem alone is not a
 proof of the volume conjecture for $5_2$. It shows that, given (1), the conjectured limit follows with no further input. The sequence $K_N$ is arbitrary in the statement; it is the Kashaev invariant of $5_2$ \cite{kashaev1997} only when (1) is read for that knot.
 \end{theorem}
@@ -4617,6 +4762,143 @@ $a_6 = i\sqrt3/90$; the numerically computed sixth coefficient (about $0.01844\,
 series. The Neumann–Zagier expansion itself is \cite{neumann-zagier1985}.
 \end{lemma}
 
+\begin{proposition}[{The $A$-polynomial of the figure-eight knot from two gluing equations}]
+  \label{prop:a-polynomial-of-figure-eight-from-gluing}
+  \blockannot[drafted]{prop:a-polynomial-of-figure-eight-from-gluing}{QOU.Mass.FourOneAPolynomialFromGluing.A41_vanishes_of_nz_gluing_lift}{meqou-geometry-and-mass/q-geometry/a-polynomial-of-figure-eight-from-gluing.md}
+  \uses{thm:figure-eight-complement, cor:figure-eight-bloch-class, prop:figure-eight-leading-complex-volume, meqou-standard-model:rem:vol41-from-connector}
+\emph{For $L$ and $M$ in a commutative ring put}
+\[
+  A(L, M) = M^4L^2 - (M^8 - M^6 - 2M^4 - M^2 + 1)\,L + M^4 .
+\]
+
+\emph{(a) Let $z_0, z_1, L, M$ be elements of an integral domain with $L \ne 0$ and}
+\[
+  z_0z_1(1 - z_0)(1 - z_1) = 1, \qquad M^2z_0(1 - z_1) = 1, \qquad z_0(1 - z_0) = -L .
+\]
+\emph{Then $A(L, M) = 0$.}
+
+\emph{(b) If the last equation is replaced by $L^2z_1(1 - z_1) = z_0(1 - z_0)$, then $A(L, M)\,A(-L, M) = 0$.}
+
+\emph{(c) $A(L, \pm1) = (L + 1)^2$. If $L$ and $M$ are units, then $L^2A(L^{-1}, M) = A(L, M)$ and $M^8A(L, M^{-1}) = A(L, M)$.}
+
+If $L$ and $M$ are units, $A(L, M) = 0$ can be written as
+\[
+  L + L^{-1} = M^4 - M^2 - 2 - M^{-2} + M^{-4} .
+\]
+
+The first equation in (a) is the equation of an edge in a triangulation of the complement by two ideal tetrahedra with the shapes $z_0$ and $z_1$. The other two are the equations of the meridian and the longitude. They were written down by a program, which builds the triangulation from a braid. At $M^2 = L^2 = 1$ they are the equations in the connector of the figure-eight knot. \hyperref[cor:figure-eight-bloch-class]{The two tetrahedra of the complement} have the same equations with other names for the parameters. That the equations belong to the figure-eight knot is not proved here. $M$ and $L$ stand for eigenvalues of the meridian and the longitude, and the equations of a triangulation see only $M^2$ and $L^2$. In (a) no division is needed, and the proof works in every commutative ring. Part (b) gives the curve only up to the sign of $L$. The sign in (a) is the one for which the complete structure, with $z_0 = z_1$ and $z_0^2 - z_0 + 1 = 0$, has $M^2 = 1$ and $L = -1$.
+
+\emph{Near the complete structure.} Put $M^2 = e^u$ and $L = -e^v$ with small $u$ and $v$. Then the relation is
+\[
+  -\cosh v = \cosh 2u - \cosh u - 1 ,
+\]
+and to second order $v^2 = -3u^2$. So $v = \pm i\sqrt3\,u + \dots$, which is the constant $\tau = -i\sqrt3$ used for \hyperref[prop:figure-eight-leading-complex-volume]{the complex volume near the complete structure}, up to orientation.
+
+The symmetry $L \mapsto L^{-1}$ in (c) reflects the fact that this knot is equal to its mirror image.
+\end{proposition}
+
+\begin{proof}[{Proof: The $A$-polynomial of the figure-eight knot from two gluing equations}]
+  \label{prf:a-polynomial-of-figure-eight-from-gluing}
+  \blockannot[drafted]{prf:a-polynomial-of-figure-eight-from-gluing}{QOU.Mass.FourOneAPolynomialFromGluing.A41_vanishes_of_nz_gluing_lift}{meqou-geometry-and-mass/q-geometry/a-polynomial-of-figure-eight-from-gluing-proof.md}
+  \uses{prop:a-polynomial-of-figure-eight-from-gluing}
+The idea is to compute $z_0(1 - z_0) + z_1(1 - z_1)$ in two ways, once from the longitude and once from the meridian.
+
+\emph{(a)} By the first equation all four elements $z_0, z_1, 1 - z_0, 1 - z_1$ are units. So $M$ and $L$ are units. Put $m = M^2$. The second equation is $z_0(1 - z_1) = m^{-1}$, and with the first one $z_1(1 - z_0) = m$. The difference and the sum of these two are
+\[
+  z_1 - z_0 = m - m^{-1}, \qquad z_0 + z_1 - 2z_0z_1 = m + m^{-1} .
+\]
+Hence
+\[
+  z_0(1 - z_0) + z_1(1 - z_1) = (z_0 + z_1 - 2z_0z_1) - (z_1 - z_0)^2 = m + m^{-1} - (m - m^{-1})^2 .
+\]
+On the other side, $z_0(1 - z_0) = -L$, and then the first equation gives $z_1(1 - z_1) = -L^{-1}$. So
+\[
+  L + L^{-1} = (m - m^{-1})^2 - m - m^{-1} = m^2 - m - 2 - m^{-1} + m^{-2} .
+\]
+Multiplying by $Lm^2$ gives $A(L, M) = 0$.
+
+\emph{(b)} Let $x = z_0(1 - z_0)$. The first equation says $z_1(1 - z_1) = x^{-1}$. So the new equation is $L^2 = x^2$, that is $(x + L)(x - L) = 0$. In an integral domain $x = -L$ or $x = L$. In the first case (a) gives $A(L, M) = 0$. In the second case (a), used with $-L$ in place of $L$, gives $A(-L, M) = 0$.
+
+\emph{(c)} At $M^2 = 1$ the coefficient of $L$ is $-(1 - 1 - 2 - 1 + 1) = 2$, so $A = L^2 + 2L + 1$. The polynomial $A$ has the same coefficient $M^4$ at $L^2$ and at $L^0$, which gives the first symmetry. Its coefficients, as polynomials in $M$ of degree at most $8$, do not change when $M^k$ and $M^{8-k}$ are exchanged, which gives the second one.
+\end{proof}
+
+\begin{proposition}[{Six exact torsions of the figure-eight knot}]
+  \label{prop:torsions-of-figure-eight-exterior}
+  \blockannot[drafted]{prop:torsions-of-figure-eight-exterior}{QOU.MassTheory.MuonConditional.Fig8ExactTorsion.torsion_plus_two}{meqou-geometry-and-mass/q-geometry/torsions-of-figure-eight-exterior.md}
+  \uses{thm:figure-eight-complement, cor:figure-eight-bloch-class}
+\emph{Let $G$ be the group with the generators $x, z$ and the one relation $r = 1$, where}
+\[
+  r = x^{-2}\,z\,x\,z^{-1}x\,z\,x^{-1}z^{-1}x^2z^{-1}x .
+\]
+\emph{Let $R$ be a commutative ring with an element $\omega$ such that $\omega^2 + \omega + 1 = 0$. Put}
+\[
+  X = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}, \qquad
+  Z = \begin{pmatrix}1 - \omega & 1\\ -\omega & 1\end{pmatrix} .
+\]
+\emph{For even $N$ let $\rho_N^{\pm}$ send $x$ to $\pm\operatorname{Sym}^{N-1}(X)$ and $z$ to $\operatorname{Sym}^{N-1}(Z)$. For $N = 2, 4, 6$ this is a representation of $G$, that is $\rho_N^\pm(r) = 1$, and with the Fox derivative $\partial r/\partial x$}
+\[
+  \det\rho_N^{\pm}\Bigl(\frac{\partial r}{\partial x}\Bigr) = T_N^{\pm}\cdot\det\bigl(\rho_N^{\pm}(z) - 1\bigr),
+\]
+\emph{where the integers $T_N^\pm$ are}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+$N$ & $T_N^+$ & $T_N^-$ \\
+\midrule
+$2$ & $-2$ & $6$ \\
+$4$ & $4$ & $36$ \\
+$6$ & $-98$ & $726$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+$G$ is the group of the figure-eight knot, in a standard presentation that we quote. For $R = \mathbb C$ and $\omega = e^{2\pi i/3}$ the matrices $X$ and $Z$ give the hyperbolic structure of the complement. The two signs are the two ways to lift it from $\mathrm{PSL}_2(\mathbb C)$ to $\mathrm{SL}_2(\mathbb C)$. The second factor on the right is not $0$ in $\mathbb C$, and the quotient $T_N^\pm$ is the twisted Reidemeister torsion of the exterior of the knot, in the form that Wada gave it and up to sign. This is the convention of \cite{porti2015}. In the other common convention the torsion is the inverse.
+
+The shapes of the tetrahedra lie in $\mathbb Q(\omega)$, and the two determinants do too. Their quotients are ordinary integers, the same for both roots $\omega$. The equations hold in every characteristic, also where the second determinant is $0$ and there is no quotient.
+
+For $N = 2$ the values are those of Kitano's formula $2 - 2\operatorname{tr}\rho(x)$, which \cite{porti2015} quotes together with formulas for larger $N$. For $N = 4$ the formula there agrees with the table up to a sign that is the same for both lifts. For $N = 6$ the printed formula gives $44$ and $-564$. Its factor of degree $8$ is the square of $\theta^4 +\allowbreak{} \theta^3 -\allowbreak{} 7\theta^2 -\allowbreak{} 3\theta +\allowbreak{} 3$, where $\theta = \operatorname{tr}\rho(x)$, except for the constant term, which is printed as $-18$ instead of $9$. With $9$ it gives $98$ and $-726$, which is the table up to a common sign. We read this as a misprint.
+
+Only these six values are proved. No formula for all $N$ is given here.
+\end{proposition}
+
+\begin{proof}[{Proof: Six exact torsions of the figure-eight knot}]
+  \label{prf:torsions-of-figure-eight-exterior}
+  \blockannot[drafted]{prf:torsions-of-figure-eight-exterior}{QOU.MassTheory.MuonConditional.Fig8ExactTorsion.torsion_plus_two}{meqou-geometry-and-mass/q-geometry/torsions-of-figure-eight-exterior-proof.md}
+  \uses{prop:torsions-of-figure-eight-exterior}
+The idea is to compute both determinants in the ring $\mathbb Z[\omega]$ of Eisenstein integers, where the calculation is exact, and then to map this ring to $R$.
+
+\emph{Reduction.} All entries of the matrices are polynomials in $\omega$ with integer coefficients. The map $\mathbb Z[\omega] \to R$ that takes $\omega$ to the given element is a ring homomorphism. Symmetric powers, products, Fox derivatives and determinants commute with it. So it is enough to take $R = \mathbb Z[\omega]$.
+
+\emph{The case $N = 2$.} Multiplying out the word $r$ gives $\rho_2^+(r) = 1$. The sum of the exponents of $x$ in $r$ is $2$, so the signs cancel and $\rho_2^-(r) = 1$. Since $\operatorname{Sym}^{N-1}$ is multiplicative, $\rho_N^\pm(r) = 1$ follows for every even $N$. The Fox rules $\partial(ab)/\partial x =\allowbreak{} \partial a/\partial x +\allowbreak{} a\,\partial b/\partial x$ and $\partial x^{-1}/\partial x =\allowbreak{} -x^{-1}$ give
+\[
+  \rho_2^+\Bigl(\frac{\partial r}{\partial x}\Bigr) = \begin{pmatrix}1 & \omega - 1\\ -\omega & 1\end{pmatrix}, \qquad
+  \rho_2^-\Bigl(\frac{\partial r}{\partial x}\Bigr) = \begin{pmatrix}1 + 2\omega & 1 - \omega\\ -3\omega & 1 + 2\omega\end{pmatrix} .
+\]
+Their determinants are $1 + \omega(\omega - 1) = -2\omega$ and $(1 +\allowbreak{} 2\omega)^2 +\allowbreak{} 3\omega(1 -\allowbreak{} \omega) =\allowbreak{} 6\omega$. Since $\operatorname{tr}Z = 2 - \omega$ and $\det Z = 1$, we have $\det(Z -\allowbreak{} 1) =\allowbreak{} 2 -\allowbreak{} \operatorname{tr}Z =\allowbreak{} \omega$. This gives $-2$ and $6$.
+
+\emph{The second determinant for $N = 4, 6$.} Let $\lambda^{\pm1}$ be the eigenvalues of $Z$. Those of $\operatorname{Sym}^{N-1}(Z)$ are $\lambda^{\pm1}, \lambda^{\pm3}, \dots, \lambda^{\pm(N-1)}$. So
+\[
+  \det\bigl(\operatorname{Sym}^{N-1}(Z) - 1\bigr) = \prod_{k = 1, 3, \dots, N-1}\bigl(2 - \operatorname{tr}Z^k\bigr) .
+\]
+With $t = \operatorname{tr}Z = 2 - \omega$ the factors are $2 - t = \omega$, then $(2 - t)(t + 1)^2 = 7 + 15\omega$ and $(2 -\allowbreak{} t)(t^2 +\allowbreak{} t -\allowbreak{} 1)^2 =\allowbreak{} 84 +\allowbreak{} 64\omega$. The products are $-15 - 8\omega$ for $N = 4$ and $-748 - 1120\omega$ for $N = 6$. They are not $0$.
+
+\emph{The first determinant for $N = 4, 6$.} This is a finite calculation with $4\times4$ and $6\times6$ matrices over $\mathbb Z[\omega]$. It is done in the Lean file, which builds the matrices from $X$, $Z$ and the word $r$, and it also checks $\rho_N^\pm(r) = 1$. The results are
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+$N$ & sign $+$ & sign $-$ \\
+\midrule
+$4$ & $-60 - 32\omega$ & $-540 - 288\omega$ \\
+$6$ & $73304 + 109760\omega$ & $-543048 - 813120\omega$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+and these are $4$, $36$, $-98$ and $726$ times the products above.
+\end{proof}
+
 \begin{proposition}[{The coloured Jones function of a knot is $q$-holonomic}]
   \label{prop:coloured-jones-q-holonomic}
   \blockannot[compiled]{prop:coloured-jones-q-holonomic}{QOU.Mass.QuantumSl2.StateSumHolonomic.cj_qDifference}{meqou-geometry-and-mass/q-geometry/coloured-jones-q-holonomic.md}
@@ -4649,6 +4931,33 @@ The actual $f$ has zeros, from the conditions and from $1/[m]! = 0$ for $m < 0$.
 
 \emph{Integral coefficients.} In each entry above the $q$-factorials combine to a $q$-binomial coefficient $[n-b]!/([n-x]!\,[m]!)$ and a product $[a]!/[y]!$ of $q$-integers. So each entry is $s^{-n}$ times an element of $\mathbb{Z}[q^{\pm 1}]$. The turn weights are powers of $q$. The writhe has the parity of the number of crossings, so the framing factor makes the total power of $s$ even, and $J_K(n) \in \mathbb{Z}[q^{\pm 1}]$. Now apply to the equation a $\mathbb{Q}(q)$-linear map $\mathbb{Q}(s) \to \mathbb{Q}(q)$ that does not kill one chosen non-zero coefficient. The values $J_K(n + j)$ and the powers of $q^n$ come out of the map, so the equation keeps its form, now with coefficients in $\mathbb{Q}(q)$. Multiplication by a common denominator puts them in $\mathbb{Z}[q^{\pm 1}]$. $\square$
 \end{proposition}
+
+\begin{proposition}[{At $q = 1$ the coloured Jones polynomial does not see the knot}]
+  \label{prop:coloured-jones-of-knots-at-one}
+  \blockannot[drafted]{prop:coloured-jones-of-knots-at-one}{QOU.Mass.QuantumSl2.ColouredJones.hasRes_colouredJones_of_isKnotClosure}{meqou-geometry-and-mass/q-geometry/coloured-jones-of-knots-at-one.md}
+  \uses{prop:coloured-jones-q-holonomic}
+\emph{Let $K$ be a knot and $n \ge 0$. Let $J_K(n)$ be its Jones polynomial coloured by the irreducible representation of dimension $n + 1$, as in \hyperref[prop:coloured-jones-q-holonomic]{the recurrence for coloured Jones polynomials}. Then}
+\[
+  \frac{J_K(n)}{[n+1]} = 1 \quad\text{at } q = 1, \qquad [n+1] = \frac{q^{n+1} - q^{-n-1}}{q - q^{-1}} .
+\]
+
+So all knots and all colours have the same value at $q = 1$, the value of the unknot. If these polynomials distinguish two knots, they do so in the higher terms of the expansion in $\hbar$ with $q = e^{\hbar}$.
+
+For a link with $c$ components, all with the same colour $n$, the same argument gives $(n+1)^c$ for the value of the state sum at $q = 1$. So the value counts the components and sees nothing else.
+
+The Lean statement is for knots that are given as closures of braids. By a theorem of Alexander every knot is such a closure. That theorem is not proved in the Lean files.
+\end{proposition}
+
+\begin{proof}[{Proof: At $q = 1$ the coloured Jones polynomial does not see the knot}]
+  \label{prf:coloured-jones-of-knots-at-one}
+  \blockannot[drafted]{prf:coloured-jones-of-knots-at-one}{QOU.Mass.QuantumSl2.ColouredJones.hasRes_colouredJones_of_isKnotClosure}{meqou-geometry-and-mass/q-geometry/coloured-jones-of-knots-at-one-proof.md}
+  \uses{prop:coloured-jones-of-knots-at-one}
+The idea is that at $q = 1$ over- and undercrossings become the same map, the exchange of two strands. What is left of the diagram is how its strands are connected.
+
+Use the state sum of \hyperref[prop:coloured-jones-q-holonomic]{the recurrence for coloured Jones polynomials}, with $q = s^2$ and $s = 1$. The entry of $\check R$ from $v_x\otimes v_y$ to $v_a\otimes v_b$ contains the factor $(q - q^{-1})^m/[m]!$ with $m = a - y \ge 0$. At $s = 1$ we have $[m]! = m! \ne 0$, so this factor is $0$ for $m \ge 1$. For $m = 0$ we have $a = y$ and $b = x$, both quotients of factorials are $1$, and the powers of $s$ are $1$. So the entry is $1$. Hence $\check R$ is the exchange $v_x\otimes v_y \mapsto\allowbreak{} v_y\otimes v_x$, and $\check R^{-1}$ is the same map.
+
+The turn weights $s^{\pm2(n - 2a)}$ and the framing factor $s^{-n(n+2)w}$ are $1$ too. So the value of the state sum at $s = 1$ is the number of labellings of the edges by $0, \dots, n$ for which each strand keeps its label at every crossing and every turn. Going along the knot, we meet every edge. So the label is the same everywhere, and there are $n + 1$ such labellings. Since $[n+1] = n + 1$ at $q = 1$, the quotient is $1$.
+\end{proof}
 
 \begin{theorem}[{The coloured Jones polynomial of every twist knot}]
   \label{thm:coloured-jones-twist-knots}
@@ -4721,10 +5030,10 @@ This is Masbaum's coefficient; his $a$ is $q$ here. For $p = 0$ the sum over $n$
 \begin{proposition}[{The figure-eight Kashaev invariant is the value at $\zeta_N$ of one Habiro element, and $\langle 4_1 \rangle_N \ge 1$}]
   \label{prop:figure-eight-kashaev-habiro-reading}
   \blockannot[compiled]{prop:figure-eight-kashaev-habiro-reading}{QOU.Knot.FigureEightVolume.kashaev_eq_sum}{meqou-geometry-and-mass/q-geometry/figure-eight-kashaev-habiro-reading.md}
-  \uses{def:habiro-ring, thm:coloured-jones-twist-knots}
+  \uses{def:habiro-ring, thm:coloured-jones-twist-knots, thm:borromean-n-dim-jones}
 \emph{Let $N \ge 1$ and $\zeta_N = e^{2\pi i/N}$. Let
 $F_{4_1} =\allowbreak{} \sum_{k \ge 0} (q;q)_k\,(q^{-1};q^{-1})_k$ be the figure-eight element of the
-\hyperref[def:habiro-ring]{Habiro ring}, and define $\langle 4_1 \rangle_N$ as the real part of its
+\hyperref[def:habiro-ring]{Habiro ring}, whose variable $q = v^2$ is the square of the strand parameter $v$ (the $q$ of \hyperref[thm:borromean-n-dim-jones]{the Borromean coloured Jones formula}, with $[2] = v + v^{-1}$), and define $\langle 4_1 \rangle_N$ as the real part of its
 value at $\zeta_N$. Then}
 \[
 \langle 4_1 \rangle_N \;=\; \sum_{k=0}^{N-1} \;\prod_{j=1}^{k} \bigl(2 - 2\cos(2\pi j/N)\bigr),
@@ -4749,11 +5058,275 @@ $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3)$ used as the limit in
 \hyperref[thm:figure-eight-borromean-volume-conjecture]{the volume conjecture for $4_1$}.
 
 The normalised coloured Jones polynomial of $4_1$ at $\zeta_N$ is $\langle 4_1 \rangle_N$: this is the case $p = -1$ of
-\hyperref[thm:coloured-jones-twist-knots]{the formula for twist knots} at $q = e^{\pi i/N}$, where
-$\{N+\allowbreak{}j\}\{N-\allowbreak{}j\} =\allowbreak{} -\{j\}^2 =\allowbreak{} 2 -\allowbreak{} 2\cos(2\pi j/N)$. That Kashaev's invariant has the same value is
+\hyperref[thm:coloured-jones-twist-knots]{the formula for twist knots}, written in the strand parameter, at $v = e^{\pi i/N}$ (so $q = v^2 = \zeta_N$), where
+$\{k\} = v^k - v^{-k}$ and $\{N+\allowbreak{}j\}\{N-\allowbreak{}j\} =\allowbreak{} -\{j\}^2 =\allowbreak{} 2 -\allowbreak{} 2\cos(2\pi j/N)$. That Kashaev's invariant has the same value is
 Kashaev's formula \cite{kashaev1997} and the theorem of Murakami and Murakami
 \cite{murakami-murakami2001}.
 \end{proposition}
+
+\begin{proposition}[{The figure-eight quadratic is the quadratic of the aether ring, reached by $q \mapsto q^n$}]
+  \label{prop:figure-eight-quadratic}
+  \blockannot[compiled]{prop:figure-eight-quadratic}{QOU.BraidsAndKnots.StationaryRing.figure_eight_quadratic_every_item}{meqou-geometry-and-mass/q-geometry/figure-eight-quadratic.md}
+  \uses{meqou-foundations:def:aether-parameter, prop:figure-eight-kashaev-habiro-reading, cor:figure-eight-bloch-class, thm:coloured-jones-twist-knots}
+Let $k$ be a commutative ring with $\delta \in k$, for instance the vacuum ring with its loop value. Write $A(\delta) =\allowbreak{} k[x]/(x^2 -\allowbreak{} \delta x +\allowbreak{} 1)$ for the aether ring, with root $q$ and bar involution $q \leftrightarrow q^{-1}$. Define $s_n \in k$ by $s_0 = 2$, $s_1 = \delta$, $s_{n+2} = \delta s_{n+1} - s_n$, and write $\{m\} = v^m - v^{-m}$ for a unit $v$.
+
+\begin{enumerate}
+  \item \emph{The power map.} $q^n + q^{-n} = s_n$ in $A(\delta)$. So $q^n$ is a root of $x^2 - s_n x + 1$, and there is a homomorphism of $k$-algebras $A(s_n) \to A(\delta)$ that sends the root to $q^n$.
+  \item \emph{The factors lie in $k$.} If $\delta = v^2 + v^{-2}$ with $v \in k^\times$, then $\{N - j\}\{N + j\} = s_N - s_j$. Moreover $2 - s_n = (1 - q^n)(1 - q^{-n})$, the norm of $1 - q^n$.
+  \item \emph{The peak.} These are equivalent: $s_n = 1$; the element $1 - q^n$ has norm $1$; $q^n$ is a root of $x^2 - x + 1$. More generally, for $T \in k$, $T - s_n = 1$ if and only if $q^n$ is a root of $x^2 - (T - 1)x + 1$.
+  \item \emph{The gluing ring.} The ring generated over $\mathbb{Z}$ by the shapes of the two tetrahedra of \hyperref[cor:figure-eight-bloch-class]{the figure-eight complement} and the inverses of $z_i$ and $1 - z_i$, subject to the gluing equations, is the aether ring $\mathbb{Z}[x]/(x^2 - x + 1)$ of loop value $1$. For general $\delta$, $1 - q$ is a unit of $A(\delta)$ if and only if $2 - \delta$ is a unit of $k$.
+  \item \emph{The knot $5_2$.} Let $q \in k^\times$, let $J_m \in k$ satisfy $J_{m+1}(1 - q^{-(m+1)}) = J_m$, and put $t_{n,m} =\allowbreak{} (q;q)_n^2\, J_m\, q^{-m(n+1)}$. Then
+\end{enumerate}
+\[
+  t_{n+1,m} = t_{n,m}\,(1 - q^{n+1})^2\, q^{-m}, \qquad t_{n,m+1}\; q^{n+1}\,(1 - q^{-(m+1)}) = t_{n,m}.
+\]
+For $x, y \in k$, the equations $(1 - x)^2 = y$ and $x(y - 1) = y$ hold if and only if there is a root $z \in k$ of $z^3 + z^2 - 1$ with $x = z^{-3}$ and $y = z^{-2}$. This root is unique.
+
+\textbf{What the items say about the sums.} The \hyperref[thm:coloured-jones-twist-knots]{value of the figure-eight knot with $N$ colours} is $\sum_n \prod_{j \le n} \{N -\allowbreak{} j\}\{N +\allowbreak{} j\}$. By item 2 every factor is an element of the vacuum ring, and no choice of $q$ is made. At an $N$-th root of unity $q$ the factor is $2 - s_j$, as in \hyperref[prop:figure-eight-kashaev-habiro-reading]{Kashaev's sum}, and two neighbouring terms are equal exactly when $s_j = 1$. By item 3, $q^j$ is then a root of the polynomial of item 4. So the quadratic of the knot is the quadratic that defines $q$, read at a power of $q$. The variable $q^j$ is the phase of $j$ parallel copies of a line that has phase $q$ around the strand.
+
+The value $1$ comes from the sum and not from the strand. The loop value of the strand is $\delta = q + q^{-1}$, and for $q = e^{2\pi i/N}$ it tends to $2$ as $N$ grows; it is $s_j$ that equals $1$. Item 4 also says which loop values can carry shapes: a shape $z$ needs $1 - z$ to be a unit. At loop value $1$ this needs no denominator. At loop value $0$ it needs $2^{-1}$, and at the classical value $2$ it never holds over a nonzero ring.
+
+For $5_2$, Kashaev's sum is $\sum_{m \le n} t_{n,m}$ at $q = e^{2\pi i/N}$, with $J_m$ the inverse of $(q^{-1}; q^{-1})_m$ \cite{kashaev1997}. Two neighbouring terms agree to leading order in both directions when the ratios of item 5 are $1$ at common phases $x$ of $q^n$ and $y$ of $q^m$, which gives the two equations. The first one contains the strand, since $(1 - x)^2$ is the alternating row $1 - 2x + x^2$ of its exterior states at phase $x$. The second belongs to a second line, with phase $y$. Together they give a cubic. Its ring is free of rank three over $\mathbb{Z}$, so it is not an aether ring.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): norms in the aether ring}]
+  \label{prf:figure-eight-quadratic}
+  \blockannot[compiled]{prf:figure-eight-quadratic}{QOU.BraidsAndKnots.StationaryRing.figure_eight_quadratic_every_item}{meqou-geometry-and-mass/q-geometry/figure-eight-quadratic-proof.md}
+  \uses{prop:figure-eight-quadratic, meqou-foundations:def:aether-parameter}
+Everything rests on $q + q^{-1} = \delta$ and $q q^{-1} = 1$ in $A(\delta)$.
+
+\textbf{Item 1.} The sequence $q^n + q^{-n}$ starts with $2$ and $\delta$. Multiplying $q^{n+1} + q^{-(n+1)}$ by $q + q^{-1}$ gives $q^{n+2} + q^{-(n+2)} + q^n + q^{-n}$, which is the recursion of $s_n$. So $q^n$ and $q^{-n}$ have sum $s_n$ and product $1$, and $q^n$ is a root of $x^2 - s_n x + 1$. A homomorphism out of $A(s_n)$ is the choice of such a root, which gives the power map.
+
+\textbf{Item 2.} Expanding, $\{N -\allowbreak{} j\}\{N +\allowbreak{} j\} =\allowbreak{} v^{2N} +\allowbreak{} v^{-2N} -\allowbreak{} v^{2j} -\allowbreak{} v^{-2j}$. By item 1 for the unit $v^2$ this is $s_N - s_j$. In the same way $(1 -\allowbreak{} q^n)(1 -\allowbreak{} q^{-n}) =\allowbreak{} 2 -\allowbreak{} (q^n +\allowbreak{} q^{-n}) =\allowbreak{} 2 -\allowbreak{} s_n$, and the left side is the product of $1 - q^n$ and its image under the bar involution.
+
+\textbf{Item 3.} The map $k \to A(\delta)$ is injective, because $1, q$ is a basis. So $2 - s_n = 1$ in $k$ exactly when the norm in item 2 is $1$. For the roots, use $q^{2n} + 1 = s_n q^n$ to get
+\[
+  q^{2n} - (T - 1)\,q^n + 1 = \bigl(s_n - (T - 1)\bigr)\,q^n .
+\]
+Since $q^n$ is a unit, the left side vanishes exactly when $s_n = T - 1$. The first statement is the case $T = 2$.
+
+\textbf{Item 4.} \hyperref[cor:figure-eight-bloch-class]{The gluing equations} hold exactly when both shapes are equal to one element $z$ with $z^2 - z + 1 = 0$. Conversely, such a $z$ is a unit with inverse $1 - z$, so $1 - z$ is a unit too, and $z$ gives a solution. Hence homomorphisms from the gluing ring to a ring $R$ are the roots of $x^2 - x + 1$ in $R$, and these are also the homomorphisms from $\mathbb{Z}[x]/(x^2 - x + 1)$. So the two rings are the same. For the last sentence, the norm of $1 - q$ is $2 - \delta$. If $1 - q$ is a unit, so is its norm in $A(\delta)$, and comparing the coefficients of the basis element $1$ gives an inverse in $k$. If $2 - \delta$ is a unit, then $1 - q$ divides a unit.
+
+\textbf{Item 5.} The step $n \mapsto n + 1$ multiplies $(q;q)_n^2$ by $(1 - q^{n+1})^2$ and $q^{-m(n+1)}$ by $q^{-m}$. The step $m \mapsto m + 1$ multiplies $q^{-m(n+1)}$ by $q^{-(n+1)}$, and $J_{m+1}(1 - q^{-(m+1)}) = J_m$ by assumption.
+
+For the two equations, put $t = x - 1$. The first gives $y = t^2$, and the second becomes $(t + 1)(t^2 - 1) = t^2$, which is $t^3 = t + 1$. Let $z = t^2 - 1$. Then $tz = t^3 - t = 1$, so $z = t^{-1}$, and dividing $t^3 = t + 1$ by $t^3$ gives $1 = z^2 + z^3$. Moreover $x = 1 + t = t^3 = z^{-3}$ and $y = t^2 = z^{-2}$. Conversely, let $z^3 + z^2 = 1$. Then $z$ is a unit with inverse $t = z^2 + z$, and $t^3 = t + 1$. So $x = t^3 = 1 + t$ and $y = t^2$ satisfy both equations. The root is unique because $z = (x - 1)^2 - 1$ is determined by $x$.
+\end{proof}
+
+\section{Gluing equations and the Bloch group}
+\label{sec:gluing-equations-bloch-group}
+\sectionannot{sec:gluing-equations-bloch-group}
+\phantomsection\label{prose:intro-gluing-equations-bloch-group}
+The \hyperref[cor:figure-eight-bloch-class]{figure-eight complement} gives an element of the Bloch group because its two shapes satisfy $1 - z = z^{-1}$. This section shows that no such special relation is needed. \hyperref[prop:gluing-equations-give-a-bloch-class]{A symmetry of the matrices of the gluing equations} is enough, up to an integer factor, over every nontrivial commutative ring. \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{The second result} checks this symmetry for one infinite family of matrices, the gluing equations of punctured-torus bundles, and finds the factor.
+
+\begin{proposition}[{Gluing equations with symmetric $AB^{\mathsf T}$ give an element of the Bloch group}]
+  \label{prop:gluing-equations-give-a-bloch-class}
+  \blockannot[drafted]{prop:gluing-equations-give-a-bloch-class}{QOU.Archimedean.NeumannZagierBloch.det_smul_nzClass_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/gluing-equations-give-a-bloch-class.md}
+  \uses{meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class, cor:figure-eight-bloch-class}
+\emph{Let $F$ be a nontrivial commutative ring, with the pre-Bloch group $\mathcal P(F)$ and the Bloch group $\mathcal B(F)$ as in \hyperref[cor:figure-eight-bloch-class]{the corollary on the figure-eight complement}. Let $A$ and $B$ be $n\times n$ matrices of integers. Let $z_1, \dots, z_n \in F$ be such that all $z_j$ and $1 - z_j$ are units and}
+\[
+  \prod_{j=1}^n z_j^{A_{kj}}\,(1 - z_j)^{B_{kj}} = 1 \qquad (k = 1, \dots, n).
+\]
+\emph{If $AB^{\mathsf T}$ is symmetric, then}
+\[
+  \det(B)\,\sum_{j=1}^n\,[z_j] \in \mathcal B(F) .
+\]
+
+The gluing equations of an ideal triangulation by $n$ tetrahedra have this form, with right sides $\pm1$, after one equation at each cusp is added and the redundant edge equations are left out. If some right sides are $-1$, the same proof gives the result with the factor $2\det(B)$. Neumann and Zagier proved the symmetry of $AB^{\mathsf T}$ for such equations \cite{neumann-zagier1985}. Here the symmetry is an assumption, and it can be checked for given matrices.
+
+The class does not need the shapes as complex numbers, and it does not need $B$ to be invertible. If $\det B = 0$ the statement is empty. The factor $\det B$ depends on which of the three parameters $z$, $1/(1-z)$, $1 - 1/z$ is used for each tetrahedron. It can be larger than necessary. If $1 - z_i = \prod_jz_j^{N_{ij}}$ with a symmetric matrix $N$ of integers, then $\sum_j[z_j]$ itself is in $\mathcal B(F)$, because $\sum_{i,j}N_{ij}\,z_i\wedge z_j = 0$.
+\end{proposition}
+
+\begin{proof}[{Proof: Gluing equations with symmetric $AB^{\mathsf T}$ give an element of the Bloch group}]
+  \label{prf:gluing-equations-give-a-bloch-class}
+  \blockannot[drafted]{prf:gluing-equations-give-a-bloch-class}{QOU.Archimedean.NeumannZagierBloch.det_smul_nzClass_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/gluing-equations-give-a-bloch-class-proof.md}
+  \uses{prop:gluing-equations-give-a-bloch-class}
+The equations say how the units $1 - z_j$ depend on the units $z_j$. If this dependence is symmetric, all terms in $\sum_j z_j\wedge(1 - z_j)$ cancel in pairs.
+
+Write the group $F^\times$ additively, and let $u_j$ and $v_j$ be the elements $z_j$ and $1 - z_j$ in it. The equations are
+\[
+  Au + Bv = 0
+\]
+for the columns $u = (u_j)$ and $v = (v_j)$. Let $d = \det B$, and let $C$ be the adjugate matrix of $B$, so that $CB = BC = d$. Multiplying by $C$ gives $d\,v = -CA\,u$.
+
+\emph{The matrix $CA$ is symmetric if $d \ne 0$.} From $B^{\mathsf T}C^{\mathsf T} = d$ we get
+\[
+  d\,CA = CA\,B^{\mathsf T}C^{\mathsf T} = C\,(AB^{\mathsf T})\,C^{\mathsf T},
+\]
+and the right side is symmetric because $AB^{\mathsf T}$ is. The entries are integers, so $d$ can be cancelled.
+
+\emph{The class.} If $d = 0$ there is nothing to prove. Otherwise the map $\delta[z] = z\wedge(1 - z)$ gives
+\[
+  \delta\Bigl(d\sum_j[z_j]\Bigr) = \sum_j u_j\wedge d\,v_j = -\sum_{j,l}(CA)_{jl}\;u_j\wedge u_l .
+\]
+The terms with $j = l$ are zero. The terms $(j, l)$ and $(l, j)$ cancel, because $CA$ is symmetric and $u_l\wedge u_j = -u_j\wedge u_l$. So the sum is $0$, and $d\sum_j[z_j]$ is in the kernel of $\delta$, which is $\mathcal B(F)$.
+\end{proof}
+
+\begin{proposition}[{The gluing matrices of the punctured-torus bundles of $R^aL$}]
+  \label{prop:gluing-matrices-of-punctured-torus-bundles}
+  \blockannot[drafted]{prop:gluing-matrices-of-punctured-torus-bundles}{QOU.Archimedean.RaLSymplectic.raClass_mem_blochGroup_all}{meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles.md}
+  \uses{prop:gluing-equations-give-a-bloch-class}
+\emph{Let $a \ge 3$. Let $e_0, \dots, e_a$ be the standard basis of $\mathbb Z^{a+1}$, and let $A$ and $B$ be the matrices with the following rows, $0 \le k \le a$.}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+$k$ & row of $A$ & row of $B$ \\
+\midrule
+$0$ & $-2e_0 + 2e_{a-1} - 2e_a$ & $2e_0 - 2e_{a-1} - 2e_a$ \\
+$1$ & $-e_0 - e_{a-2}$ & $e_0 + e_{a-2} - 2e_{a-1} - 2e_a$ \\
+$2$ & $-e_1 - e_a$ & $-2e_0 + e_1 + e_a$ \\
+$3, \dots, a$ & $-e_{k-3} - e_{k-1}$ & $e_{k-3} - 2e_{k-2} + e_{k-1}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\emph{(a) $AB^{\mathsf T}$ is symmetric and $\vert \det B\vert  = 2(a - 2)$. So every solution $z_0, \dots, z_a$ of the equations $\prod_jz_j^{A_{kj}}(1 -\allowbreak{} z_j)^{B_{kj}} =\allowbreak{} 1$ in units $z_j$, $1 - z_j$ of a nontrivial commutative ring $F$ satisfies}
+\[
+  2(a - 2)\,\sum_{j=0}^a\,[z_j] \in \mathcal B(F) .
+\]
+
+\emph{(b) There is an integer matrix $N$ with $A + BN = 0$ if and only if $a = 3$ or $a = 4$.}
+
+\emph{(c) There are real numbers $\alpha_j, \beta_j > 0$ with $\alpha_j + \beta_j < \pi$ and $\sum_j(A_{kj}\alpha_j -\allowbreak{} B_{kj}\beta_j) =\allowbreak{} 0$ for all $k$.}
+
+The matrices come from the layered triangulation, by $a + 1$ tetrahedra, of the bundle over the circle whose fibre is a torus with one puncture and whose monodromy is $R^aL$, with $R =\allowbreak{} \begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $L =\allowbreak{} \begin{pmatrix}1&0\\1&1\end{pmatrix}$ \cite{gueritaud2006}. A program compared the table with the gluing equations of this triangulation for $a \le 12$. For larger $a$ this was not checked, and it is not proved here. The statements are about the matrices in the table.
+
+If $N$ exists and the units $z_j$ solve $1 - z_i = \prod_jz_j^{N_{ij}}$, they also solve the equations above. By (b) this simpler form, with integer exponents, these parameters and the row $0$ above, stops at $a = 4$. With another curve around the cusp in place of the row $0$ it also exists for \hyperref[prop:shapes-of-two-punctured-torus-bundles]{$a = 6$}. Part (a) does not use it and has no upper limit on $a$.
+
+If all $z_j$ have a positive imaginary part, then $\alpha_j = \arg z_j$ and $\beta_j = -\arg(1 - z_j)$ are two angles of a Euclidean triangle, and the sum in (c) is the argument of the left side of the equation. So (c) says that the arguments of the equations, with the sum $0$, can be satisfied with positive angles. Such an angle structure is the starting point for finding the hyperbolic structure by maximising the volume, if the maximum is at positive angles \cite{futer-gueritaud-angled}. This last step is not done here.
+\end{proposition}
+
+\begin{proof}[{Proof: The gluing matrices of the punctured-torus bundles of $R^aL$}]
+  \label{prf:gluing-matrices-of-punctured-torus-bundles}
+  \blockannot[drafted]{prf:gluing-matrices-of-punctured-torus-bundles}{QOU.Archimedean.RaLSymplectic.raClass_mem_blochGroup_all}{meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles-proof.md}
+  \uses{prop:gluing-matrices-of-punctured-torus-bundles, prop:gluing-equations-give-a-bloch-class}
+All three parts become short after one change: add $B$ to $A$. Put $A' = A + B$. Its rows are
+\[
+  A'_0 = -4e_a, \qquad A'_1 = -2e_{a-1} - 2e_a, \qquad A'_2 = -2e_0, \qquad A'_{m+2} = -2e_m \quad (1 \le m \le a - 2),
+\]
+and row $m + 2$ of $B$ is the second difference $e_{m-1} - 2e_m + e_{m+1}$.
+
+\emph{(a), symmetry.} $A'B^{\mathsf T} =\allowbreak{} AB^{\mathsf T} +\allowbreak{} BB^{\mathsf T}$, so it is enough that $A'B^{\mathsf T}$ is symmetric. Write $(k\vert l)$ for the product of row $k$ of $A'$ with row $l$ of $B$, and $m, n$ for numbers from $1$ to $a - 2$.
+
+\begin{itemize}
+  \item $(m{+}2\vert n{+}2)$ is $-2$ times the entry $m$ of the second difference at $n$: it is $4$ for $m = n$, $-2$ for $\vert m - n\vert  = 1$ and $0$ otherwise. This is symmetric.
+  \item $(2\vert m{+}2) =\allowbreak{} (m{+}2\vert 2) =\allowbreak{} -2$ for $m = 1$, and both are $0$ for $m > 1$.
+  \item $(1\vert m{+}2) =\allowbreak{} (m{+}2\vert 1) =\allowbreak{} -2$ for $m = a - 2$, and both are $0$ for $m < a - 2$.
+  \item $(0\vert m{+}2) = (m{+}2\vert 0) = 0$.
+  \item $(1\vert 2) = (2\vert 1) = -2$, $\;(0\vert 2) = (2\vert 0) = -4$, $\;(0\vert 1) = (1\vert 0) = 8$.
+\end{itemize}
+
+\emph{(a), determinant.} Let $B$ act on columns $x = (x_0, \dots, x_a)$. Take $x_0$, $x_1$, the second differences $x_{m-1} - 2x_m + x_{m+1}$ for $1 \le m \le a - 2$, and $x_a$ as new coordinates. The change is unitriangular. In the new coordinates $a - 2$ rows of $B$ are coordinates, so $\vert \det B\vert $ is the determinant of the other three rows on the columns with all second differences zero, up to sign. These are $x_j = r + js$ for $j \le a - 1$ and $x_a = t$, and the rows $2, 1, 0$ give
+\[
+  -r + s + t, \qquad -as - 2t, \qquad -2(a - 1)s - 2t .
+\]
+The determinant is $-\bigl(2a -\allowbreak{} 4(a -\allowbreak{} 1)\bigr) =\allowbreak{} 2(a -\allowbreak{} 2)$. The statement on the class is \hyperref[prop:gluing-equations-give-a-bloch-class]{the previous result}.
+
+\emph{(b)} $A + BN = 0$ is the same as $B\,(1 - N) = A'$. So $N$ exists if and only if for each column $c$ of $A'$ the system $Bx = c$ has an integer solution.
+
+Let $a \ge 5$, and take the column $a - 1$ of $A'$. It is $-2$ in row $1$ and $0$ elsewhere. The second differences of $x$ are zero, so $x$ is given by $r, s, t$ as above with $-as - 2t = -2$ and $-2(a - 1)s - 2t = 0$. Hence $(a - 2)s = -2$. This has no integer solution for $a \ge 5$.
+
+Let $a = 3$ or $a = 4$. All entries of $A'$ are even. Solve first for the second differences, starting with $x_0 = x_1 = 0$ and $x_a = 0$. This gives even numbers, and what is left is a system
+\[
+  -r + s + t = c_2, \qquad -as - 2t = c_1, \qquad -2(a - 1)s - 2t = c_0
+\]
+with even $c_0, c_1, c_2$. Then $(a - 2)s = c_1 - c_0$ is even, so $s$ is an integer, and it is even for $a = 3$. So $as$ is even in both cases, $t = -(c_1 + as)/2$ is an integer, and $r = s + t - c_2$ too.
+
+\emph{(c)} We give the angles in the unit $\pi/M$ with $M = 128(a^2 + 1)$. Put
+\[
+  \alpha_j = 8, \quad \beta_j = 32(a^2 + 1) - 2(2j - a + 2)^2 \qquad (0 \le j \le a - 2),
+\]
+\[
+  \alpha_{a-1} = \alpha_a = 15a^2 - 4a + 24, \qquad \beta_{a-1} = \beta_a = 15a^2 + 4a + 16 .
+\]
+For $0 \le j \le a - 2$ we have $\vert 2j - a + 2\vert  \le a - 2$, so $\beta_j > 0$, and the other numbers are positive too. Let $\gamma_j = \alpha_j + \beta_j$. Then
+\[
+  \gamma_j = 32a^2 + 40 - 2(2j - a + 2)^2 \quad (0 \le j \le a - 1), \qquad \gamma_a = \gamma_{a-1} = 30a^2 + 40 ,
+\]
+and $\gamma_j < M$. Since $A = A' - B$, the equations in (c) are $A'\alpha = B\gamma$. In the rows $m + 2$ both sides are $-16$, because the second difference of $-2(2j - a + 2)^2$ is $-16$. In row $2$ they are
+\[
+  -2\gamma_0 + \gamma_1 + \gamma_a = 4(a - 2)^2 - 2(a - 4)^2 - 2a^2 = -16 = -2\alpha_0 .
+\]
+In rows $1$ and $0$ the right sides are $\gamma_0 + \gamma_{a-2} - 4\gamma_a$ and $2\gamma_0 - 4\gamma_a$. These are equal, because $\gamma_{a-2} = \gamma_0$. Their value is $64a^2 +\allowbreak{} 80 -\allowbreak{} 4(a -\allowbreak{} 2)^2 -\allowbreak{} 120a^2 -\allowbreak{} 160 =\allowbreak{} -4(15a^2 -\allowbreak{} 4a +\allowbreak{} 24)$, which is $-4\alpha_a$, the left side in both rows.
+\end{proof}
+
+\begin{proposition}[{Exact shapes of the punctured-torus bundles $R^4L$ and $R^6L$}]
+  \label{prop:shapes-of-two-punctured-torus-bundles}
+  \blockannot[drafted]{prop:shapes-of-two-punctured-torus-bundles}{QOU.Archimedean.LeptonBundleNahm.tauClass_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/shapes-of-two-punctured-torus-bundles.md}
+  \uses{prop:gluing-equations-give-a-bloch-class, prop:gluing-matrices-of-punctured-torus-bundles, cor:figure-eight-bloch-class, meqou-standard-model:def:muon, meqou-standard-model:def:tau-lepton, meqou-standard-model:prop:lepton-connector-monodromy}
+\emph{Let $F$ be a nontrivial commutative ring in which $2$ is a unit, and let $\mathcal B(F)$ be its \hyperref[cor:figure-eight-bloch-class]{Bloch group}.}
+
+\emph{(a) Let $u \in F$ with $u^3 + 3u^2 - u + 1 = 0$, and put}
+\[
+  \alpha = \frac1{1 + u^2}, \qquad \beta = 1 - u^2, \qquad (z_1, \dots, z_5) = (\alpha,\ \beta,\ \alpha,\ 1 - u,\ 1 - u) .
+\]
+
+\emph{(b) Let $u \in F$ with $3u^4 + u^3 + 4u^2 - u + 1 = 0$, and put}
+\[
+  \alpha = \frac1{1 + u^2}, \qquad \beta = \frac{1 + u + u^2 + u^3}{2u(1 - u)}, \qquad \gamma = 2 - \frac1\beta, \qquad
+  (z_1, \dots, z_7) = (\alpha,\ \beta,\ \gamma,\ \beta,\ \alpha,\ 1 - u,\ 1 - u) .
+\]
+
+\emph{In both cases all denominators are units, all $z_i$ and $1 - z_i$ are units, and}
+\[
+  1 - z_i = \prod_jz_j^{N_{ij}}
+\]
+\emph{with the symmetric matrix $N = N_\mu$ in case (a) and $N = N_\tau$ in case (b), where}
+\[
+  N_\mu = \begin{pmatrix}-1&-2&-2&-2&0\\-2&-2&-2&-1&-1\\-2&-2&-1&0&-2\\-2&-1&0&2&-3\\0&-1&-2&-3&2\end{pmatrix}, \qquad
+  N_\tau = \begin{pmatrix}1&-1&-2&-3&-4&-5&3\\-1&-2&-3&-3&-3&-3&1\\-2&-3&-3&-3&-2&-1&-1\\-3&-3&-3&-2&-1&1&-3\\-4&-3&-2&-1&1&3&-5\\-5&-3&-1&1&3&6&-7\\3&1&-1&-3&-5&-7&6\end{pmatrix} .
+\]
+\emph{So $\sum_i[z_i] \in \mathcal B(F)$ in both cases.}
+
+Let $R$ and $L$ be \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{as before}. The braid words $\sigma_0^4\sigma_1^{-1}$ and $\sigma_0^6\sigma_1^{-1}$, which represent the muon and the tau, act on a torus with one puncture as $R^4L$ and $R^6L$. The bundles over the circle with these monodromies are triangulated by five and seven ideal tetrahedra. They are the bundles of the words themselves. They are not the bundles of the connectors from the electron, which are $RL$ (the figure-eight complement) and $R^3L$. For the tau the word matters: another word of the same link class can give another bundle.
+
+The equations above come from the gluing equations of \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{these triangulations}. For $R^6L$ the curve around the cusp differs from the one used there, since with that one no such $N$ exists. A program found the equations from the triangulation, and this step is not proved here. The result improves the factor $2(a - 2)$ of that proposition, which is $4$ for $a = 4$ and $8$ for $a = 6$, to $1$.
+
+Over $\mathbb C$ one root of each polynomial, $u \approx 0.191 - 0.509i$ in (a) and $u \approx 0.188 - 0.459i$ in (b), gives shapes that all have a positive imaginary part. These are the shapes of the hyperbolic structure.
+
+Both polynomials are irreducible over $\mathbb Q$: the first has no rational root, and the second is irreducible modulo $5$. The shape $1 - u$ generates the field of all shapes. So these fields have the degrees $3$ and $4$, and they differ from each other and from the field $\mathbb Q(\sqrt{-3})$ of the figure-eight complement. The discriminants of the two polynomials are $-176$ and $11668 = 4\cdot2917$.
+
+This is a statement about the two bundles. It does not say anything about the masses of the leptons.
+\end{proposition}
+
+\begin{proof}[{Proof: Exact shapes of the punctured-torus bundles $R^4L$ and $R^6L$}]
+  \label{prf:shapes-of-two-punctured-torus-bundles}
+  \blockannot[drafted]{prf:shapes-of-two-punctured-torus-bundles}{QOU.Archimedean.LeptonBundleNahm.tauClass_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/shapes-of-two-punctured-torus-bundles-proof.md}
+  \uses{prop:shapes-of-two-punctured-torus-bundles}
+The matrices $N$ look complicated, but the shapes repeat from both ends. With the repetition most of the equations agree, and the others are short equations for $\alpha$, $\beta$ and $\gamma$. Put $s = 1 - u$.
+
+\emph{(a) The units.} The equation for $u$ gives $u(1 - 3u - u^2) = 1$, so $u$ is a unit. The polynomial $u^3 + 3u^2 - u + 1$ is $4$ at $u = 1$ and at $u = -1$. So $4$ is a multiple of $1 - u$ and of $1 + u$, and both are units. Modulo $1 + u^2$ this polynomial is $-2(1 + u)$, so $1 + u^2$ divides a unit and is a unit. Hence $\alpha$, $\beta = (1 - u)(1 + u)$ and $s$ are units. So are $1 - \alpha = u^2\alpha$, $1 - \beta = u^2$ and $1 - s = u$.
+
+\emph{(a) The equations.} Since $z_1 = z_3$ and $z_4 = z_5$, we add the columns $1, 3$ and the columns $4, 5$ of $N_\mu$. The rows $1$ and $3$ then agree, and so do the rows $4$ and $5$. What is left is
+\[
+  1 - \alpha = \alpha^{-3}\beta^{-2}s^{-2}, \qquad 1 - \beta = \alpha^{-4}\beta^{-2}s^{-2}, \qquad 1 - s = \alpha^{-2}\beta^{-1}s^{-1} .
+\]
+The third equation is $u\,\alpha^2\beta s = 1$, that is $u(1 - u^2)(1 - u) = (1 + u^2)^2$. The right side minus the left side is $u^3 + 3u^2 - u + 1 = 0$, so it holds. Therefore $(\alpha^2\beta s)^{-2} = u^2$, and the first two equations are $1 - \alpha = \alpha u^2$ and $1 - \beta = u^2$. Both are true.
+
+\emph{(b) The units.} The equation for $u$ gives $u(1 - 4u - u^2 - 3u^3) = 1$. The polynomial $3u^4 + u^3 + 4u^2 - u + 1$ is $8$ at $u = 1$ and at $u = -1$, and it is $-2u$ modulo $1 + u^2$. So $u$, $1 - u$, $1 + u$ and $1 + u^2$ are units, as before. Put
+\[
+  c = \frac{1 + 2u^2 + u^3}{u(1 - u)} .
+\]
+Then $1 +\allowbreak{} c =\allowbreak{} \dfrac{1 + u + u^2 + u^3}{u(1 - u)} =\allowbreak{} \dfrac{(1 + u)(1 + u^2)}{u(1 - u)}$, so $\beta = (1 + c)/2$ and $\beta$ is a unit. Moreover
+\[
+  2u^2\cdot u^2(1 - u)^2 - (1 + 2u^2 + u^3)\bigl(u(1 - u) - (1 + 2u^2 + u^3)\bigr) = (1 + u^2)(3u^4 + u^3 + 4u^2 - u + 1) = 0,
+\]
+and division by $u^2(1 - u)^2$ gives $c(1 - c) = 2u^2$. So $c$ and $1 - c$ are units. Now $1 - \beta = (1 - c)/2$, $\gamma = 2 - \beta^{-1} = c/\beta$ and $1 - \gamma = (1 - \beta)/\beta$ are units as well.
+
+\emph{(b) The equations.} Adding the columns with equal shapes, the rows $1, 5$ of $N_\tau$ agree, and so do the rows $2, 4$ and the rows $6, 7$. With $p = \alpha^2\beta^2\gamma s$ the remaining equations are
+\[
+  1 - \alpha = \alpha\,p^{-2}, \qquad 1 - \beta = \frac{p^{-2}}{\beta\gamma}, \qquad 1 - \gamma = \frac{p^{-2}}{\beta^2\gamma}, \qquad 1 - s = p^{-1} .
+\]
+The last one is $u\,p = 1$. Since $\beta\gamma = c$, it reads $u(1 - u)\,c\,\beta = (1 + u^2)^2$, and with the formulas for $c$ and $\beta$ it becomes $(1 +\allowbreak{} 2u^2 +\allowbreak{} u^3)(1 +\allowbreak{} u) =\allowbreak{} 2u(1 -\allowbreak{} u)(1 +\allowbreak{} u^2)$. The left side minus the right side is $3u^4 + u^3 + 4u^2 - u + 1 = 0$. So $p^{-2} = u^2$. The first equation is then $1 - \alpha = \alpha u^2$, which is true. The second is $\beta\gamma(1 -\allowbreak{} \beta) =\allowbreak{} c(1 -\allowbreak{} c)/2 =\allowbreak{} u^2$. The third is $\beta^2\gamma(1 -\allowbreak{} \gamma) =\allowbreak{} \beta\gamma(1 -\allowbreak{} \beta) =\allowbreak{} u^2$.
+
+\emph{The Bloch group.} Since $N$ is symmetric,
+\[
+  \sum_iz_i\wedge(1 - z_i) = \sum_{i,j}N_{ij}\,z_i\wedge z_j = 0,
+\]
+because the terms $(i, j)$ and $(j, i)$ cancel and the terms $z_i\wedge z_i$ are $0$.
+\end{proof}
+
+\textbf{Remark (not in the Lean files).} The calculation also works backwards. If units $z_i$, $1 - z_i$ solve the equations and repeat as above, then $u = 1 - s$ is a root of the polynomial in question, and the other shapes are the given functions of $u$.
 
 \section{$q$-difference modules over $K((z))$}
 \label{sec:q-difference-modules}
@@ -8340,6 +8913,72 @@ Over $\mathbb{C}$ the symmetry has four fixed points. They lie over $z = 1$ and 
 \emph{Item 4.} Since $D$ is palindromic, $z^{-3}D(z) =\allowbreak{} 16(z^3 +\allowbreak{} z^{-3}) +\allowbreak{} 24(z^2 +\allowbreak{} z^{-2}) +\allowbreak{} 35(z +\allowbreak{} z^{-1}) +\allowbreak{} 50$. Substituting $z^2 + z^{-2} = w^2 - 2$ and $z^3 + z^{-3} = w^3 - 3w$ gives $16w^3 +\allowbreak{} 24w^2 +\allowbreak{} (35 -\allowbreak{} 48)w +\allowbreak{} (50 -\allowbreak{} 48)$.
 \end{proof}
 
+\begin{proposition}[{The branch points of the colour curve have one Möbius symmetry besides the identity}]
+  \label{prop:branch-points-have-one-symmetry}
+  \blockannot[drafted]{prop:branch-points-have-one-symmetry}{QOU.Mass.BranchLocusStabiliser.sextic_stabiliser}{meqou-geometry-and-mass/brings-surface/branch-points-have-one-symmetry.md}
+  \uses{prop:color-elliptic, prop:colour-cubic-inversion-symmetry}
+\emph{Let $K$ be a field of characteristic zero, and let}
+\[
+  D(z, w) = 16z^6 + 24z^5w + 35z^4w^2 + 50z^3w^3 + 35z^2w^4 + 24zw^5 + 16w^6
+\]
+\emph{be \hyperref[prop:color-elliptic]{the form whose zeros are the branch points of the colour projection}.}
+
+\emph{(a) Let $a, b, c, d, k \in K$ with $ad - bc \ne 0$ and}
+\[
+  D(az + bw,\; cz + dw) = k\,D(z, w)
+\]
+\emph{for all $z, w \in K$. Then $(a, b, c, d) = (a, 0, 0, a)$ or $(a, b, c, d) = (0, b, b, 0)$.}
+
+\emph{(b) $D(z, 1) > 0$ for every real number $z$. So no branch point is real.}
+
+The two cases in (a) are the identity and $z \mapsto 1/z$ as maps of the pair ratio. The six zeros of $D$ in $\mathbb C$ are different from each other, because the discriminant of $D(z, 1)$ is $-5\,120\,000\,000\,000$. So a Möbius map that permutes the branch points multiplies $D$ by a constant, and by (a) it is the identity or $z \mapsto 1/z$.
+
+\hyperref[prop:colour-cubic-inversion-symmetry]{The inversion $(X, z) \mapsto (X/z, 1/z)$} does come from a symmetry of the colour curve. The result says that there is no other holomorphic one on the base. If a holomorphic symmetry of the colour curve maps fibres of the projection to fibres, it acts on the pair ratio by a Möbius map. This map carries branch points to branch points, so it is the identity or the inversion. In particular $z \mapsto q^2z$ is not such a symmetry for $q^2 \ne 1$.
+\end{proposition}
+
+\begin{proof}[{Proof: The branch points of the colour curve have one Möbius symmetry besides the identity}]
+  \label{prf:branch-points-have-one-symmetry}
+  \blockannot[drafted]{prf:branch-points-have-one-symmetry}{QOU.Mass.BranchLocusStabiliser.sextic_stabiliser}{meqou-geometry-and-mass/brings-surface/branch-points-have-one-symmetry-proof.md}
+  \uses{prop:branch-points-have-one-symmetry}
+\emph{(a)} The idea is to attach to $D$ two quadratic forms in a way that is compatible with linear maps. A linear map that keeps $D$ up to a factor must keep both, and this leaves almost no freedom.
+
+\emph{Coordinates.} Put $s = z + w$ and $t = z - w$. Then
+\[
+  16\,D = f(s, t) := 50s^6 + 125s^4t^2 + 80s^2t^4 + t^6 ,
+\]
+and the exchange of $z$ and $w$ is $t \mapsto -t$. Let $M$ be the linear map in the statement, written in the coordinates $s, t$, so that $f\circ M = kf$. Here $k \ne 0$, because $M$ is invertible and $f \ne 0$.
+
+\emph{Two quadratic forms.} For a form $g(s, t)$ let $g(\partial_t, -\partial_s)$ be the differential operator obtained by putting in the derivatives. Also let
+\[
+  (f, f)_4 = \sum_{j=0}^4(-1)^j\tbinom4j\,(\partial_s^{4-j}\partial_t^jf)(\partial_s^j\partial_t^{4-j}f) .
+\]
+This is $(\partial_s\partial_{t'} -\allowbreak{} \partial_t\partial_{s'})^4$ applied to $f(s, t)f(s', t')$, with $(s', t') = (s, t)$ afterwards. Under a linear change of variables with the matrix $M$, the chain rule multiplies the operator in the bracket by $\det M$, and it changes the pair $(\partial_t, -\partial_s)$ by $M$ and a factor $\det M$. So for forms $f, g$
+\[
+  (f\circ M, f\circ M)_4 = (\det M)^4\,(f, f)_4\circ M,
+\]
+and $(g\circ M)(\partial_t, -\partial_s)\,(f\circ M)$ is a power of $\det M$ times $\bigl(g(\partial_t, -\partial_s)f\bigr)\circ M$. For our $f$ these constructions give, up to non-zero constant factors,
+\[
+  i = (f, f)_4 \sim 1425s^4 - 1050s^2t^2 + 281t^4,
+\]
+\[
+  l = i(\partial_t, -\partial_s)f \sim 387s^2 - 55t^2, \qquad m = l(\partial_t, -\partial_s)i \sim 36525s^2 - 29593t^2 .
+\]
+Since $f\circ M = kf$, the forms $l\circ M$ and $m\circ M$ are multiples of $l$ and $m$. The forms $l$ and $m$ are linearly independent, since $387\cdot29593 - 55\cdot36525 \ne 0$ and $K$ has characteristic zero. So they span the same space as $s^2$ and $t^2$. Hence $M$ maps the span of $s^2$ and $t^2$ to itself.
+
+\emph{The end.} Let $M$ be $s \mapsto \alpha s + \beta t$, $t \mapsto \gamma s + \epsilon t$. Then $(\alpha s + \beta t)^2$ has no term $st$, so $\alpha\beta = 0$, and in the same way $\gamma\epsilon = 0$. Since $M$ is invertible, there are two cases.
+
+\begin{itemize}
+  \item $\beta = \gamma = 0$. The coefficients of $s^6$ and $s^4t^2$ give $\alpha^6 = k = \alpha^4\epsilon^2$, so $\epsilon = \pm\alpha$. This is $\alpha$ times the identity or $\alpha$ times the exchange of $z$ and $w$.
+  \item $\alpha = \epsilon = 0$. The coefficients give $\gamma^6 = 50k$, $50\beta^6 = k$, $80\beta^2\gamma^4 = 125k$ and $125\beta^4\gamma^2 = 80k$. Let $r = \beta^2/\gamma^2$. The first two give $r^3 = 1/2500$, and the last two give $r = (80/125)^2 = 256/625$. But $(256/625)^3 \ne 1/2500$, so this case is impossible.
+\end{itemize}
+
+\emph{(b)} We have
+\[
+  D(z, 1) = (4z^3 + 3z^2 + 3z + 4)^2 + 2z^2(z^2 + 1) .
+\]
+For real $z \ne 0$ the second term is positive, and $D(0, 1) = 16$.
+\end{proof}
+
 \begin{conjecture}[{Monodromy of the fibrewise colour elliptic curves}]
   \label{conj:color-elliptic-monodromy}
   \blockannot[spec]{conj:color-elliptic-monodromy}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.ColorEllipticMonodromyClass}{meqou-geometry-and-mass/brings-surface/color-elliptic-monodromy.md}
@@ -9790,7 +10429,7 @@ m_{[3,1^2]} &= d_{S_3} - d_{S_3\times S_2} - d_{S_4} + d_{S_5}. &&&&
   \label{prf:bring-harmonic-types}
   \blockannot[drafted]{prf:bring-harmonic-types}{}{meqou-geometry-and-mass/brings-surface/bring-harmonic-types-proof.md}
   \uses{prop:bring-harmonic-types}
-Item 1: the seven characters satisfy both the row and the column orthogonality relations, so they form a basis of the class functions on the seven classes of $S_5$, and $\sum_\rho (\dim\rho)^2 = 120$. A class function $f$ is therefore $\sum_\rho \langle f, \chi_\rho\rangle \chi_\rho$, uniquely; by Maschke the character of $E$ determines $E$. Item 2 is $\dim \rho^H =\allowbreak{} \vert H\vert ^{-1}\sum_{h\in H}\chi_\rho(h)$, evaluated on the class distribution of each of the 19 subgroup classes, and Frobenius reciprocity for $\mathrm{Ind}_H^{S_5} 1$. The $[2,1^3]$ column agrees with the genus table of the quotients because $H^0(\mathcal{B}, K) \cong [2,1^3]$ (\hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials}) and $g(\mathcal{B}/H) = \dim H^0(K)^H$ (\hyperref[prop:bring-quotient-genus]{the genus of the quotients}). Item 3: the block times the displayed integer matrix is the identity, so its determinant is $\pm 1$. Item 4 reads off two rows with no zero entry. Item 5: the cells of the map are the cosets of $\langle S\rangle \cong C_4$, $\langle A\rangle \cong C_2$ and $\langle SA\rangle \cong C_5$, and the edge stabiliser reverses its edge, so the cochain characters are $\mathrm{Ind}\,1$, $\mathrm{Ind}\,\mathrm{sgn}$ and $\mathrm{Ind}\,1$. The harmonic cochains represent $H^1$, and eight explicit cycles and cocycles give an isomorphism of $S_5$-modules from $H^1$ to two copies of $[2,1^3]$ (\href{../../meqou-annexes/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md}{the first cohomology of the Bring map}). The characters confirm it: with $H^0 = H^2 = [5]$, $\chi_{H^1} =\allowbreak{} 2[5] -\allowbreak{} (\chi_{C^0} -\allowbreak{} \chi_{C^1} +\allowbreak{} \chi_{C^2}) =\allowbreak{} 2\,\chi_{[2,1^3]}$, because the alternating sum of the characters of a finite complex over a field of characteristic $0$ is that of its cohomology. Every step is finite integer arithmetic.
+Item 1: the seven characters satisfy both the row and the column orthogonality relations, so they form a basis of the class functions on the seven classes of $S_5$, and $\sum_\rho (\dim\rho)^2 = 120$. A class function $f$ is therefore $\sum_\rho \langle f, \chi_\rho\rangle \chi_\rho$, uniquely; by Maschke the character of $E$ determines $E$. Item 2 is $\dim \rho^H =\allowbreak{} \vert H\vert ^{-1}\sum_{h\in H}\chi_\rho(h)$, evaluated on the class distribution of each of the 19 subgroup classes, and Frobenius reciprocity for $\mathrm{Ind}_H^{S_5} 1$. The $[2,1^3]$ column agrees with the genus table of the quotients because $H^0(\mathcal{B}, K) \cong [2,1^3]$ (\hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials}) and $g(\mathcal{B}/H) = \dim H^0(K)^H$ (\hyperref[prop:bring-quotient-genus]{the genus of the quotients}). Item 3: the block times the displayed integer matrix is the identity, so its determinant is $\pm 1$. Item 4 reads off two rows with no zero entry. Item 5: the cells of the map are the cosets of $\langle S\rangle \cong C_4$, $\langle A\rangle \cong C_2$ and $\langle SA\rangle \cong C_5$, and the edge stabiliser reverses its edge, so the cochain characters are $\mathrm{Ind}\,1$, $\mathrm{Ind}\,\mathrm{sgn}$ and $\mathrm{Ind}\,1$. The harmonic cochains represent $H^1$, and eight explicit cycles and cocycles give an isomorphism of $S_5$-modules from $H^1$ to two copies of $[2,1^3]$ (\hyperref[prop:bring-h1-multiplicity-plane]{the first cohomology of the Bring map}). The characters confirm it: with $H^0 = H^2 = [5]$, $\chi_{H^1} =\allowbreak{} 2[5] -\allowbreak{} (\chi_{C^0} -\allowbreak{} \chi_{C^1} +\allowbreak{} \chi_{C^2}) =\allowbreak{} 2\,\chi_{[2,1^3]}$, because the alternating sum of the characters of a finite complex over a field of characteristic $0$ is that of its cohomology. Every step is finite integer arithmetic.
 \end{proof}
 
 \begin{proposition}[{Hopf trace formula for a two-step complex}]
@@ -12859,6 +13498,114 @@ Let $R$ be a commutative ring. Recall that for any Weierstrass elliptic model $W
 Expanding Tate's polynomial formulas for $b_2, b_4, b_6, b_8, c_4, c_6, \Delta$ over arbitrary $R$ verifies $c_4^3 - c_6^2 = 1728\Delta$ identically. Evaluating on $(1, -1, 0, -2, -1)$, $(1, 0, 1, -1, -2)$, $(0, 2, 0, 1, 2)$, and $(1, 1, 1, -3, 1)$ gives the four stated $(c_4, \Delta)$ pairs in $R$, whose cleared cross-products confirm $j =\allowbreak{} -3375, -\tfrac{25}{2}, -\tfrac{64}{25}, -\tfrac{121945}{32}$.
 \end{proof}
 
+\begin{proposition}[{A family of curves through Bring's curve, from quartic polynomials}]
+  \label{prop:quartic-family-through-brings-curve}
+  \blockannot[drafted]{prop:quartic-family-through-brings-curve}{QOU.MassTheory.BringS4LegendreFamily.bring_jE}{meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve.md}
+  \uses{meqou-foundations:def:brings-surface, thm:klein-and-bring-elliptic-quotient-j-invariants, prop:bring-quotient-genus}
+Let $k$ be an algebraically closed field of characteristic $0$. For $p, q \in k$ with $q \ne 0$ and $27q^2 + 8p^3 \ne 0$ let
+\[
+  f(t) = t^4 + pt^2 + qt ,
+\]
+and let $C_{p,q}$ be the curve whose function field is generated over $k(x)$ by the four roots $a, b, c, d$ of $f(t) = x$. In this block $q$ is a coefficient and not the deformation parameter.
+
+\emph{(a) The symmetric group $S_4$ acts on $C_{p,q}$, and $C_{p,q}$ has genus $4$.} Bring's curve \emph{is the member $(p, q) = (\tfrac58, \tfrac58)$. For $s \ne 0$ the pairs $(p, q)$ and $(s^2p, s^3q)$ give the same curve, so this is a family with one parameter.}
+
+\emph{(b) The quotients of $C_{p,q}$ by $A_4$ and by a cyclic subgroup $C_4$ are the elliptic curves}
+\[
+  E\colon\ y^2 = \operatorname{disc}_t\bigl(f(t) - x\bigr), \qquad F\colon\ \psi^2 = (\theta + p)^2(\theta - p) - 4q^2 ,
+\]
+\emph{and their $j$-invariants are}
+\[
+  j(E) = \frac{4096\,p^3(27q^2 - p^3)^3}{q^2(27q^2 + 8p^3)^3}, \qquad j(F) = \frac{-1024\,p^6}{q^2(27q^2 + 8p^3)} .
+\]
+
+\emph{(c) For Bring's curve $j(E) = \dfrac{5\cdot211^3}{2^{15}}$ and $j(F) = -\dfrac{25}{2}$.}
+
+\emph{(d) The Jacobian of $C_{p,q}$ is isogenous to $E \times F^3$. Fix $p \ne 0$ and let $q$ vary. Then $E$ and $F$ are not isogenous over an algebraic closure of $k(q)$.}
+
+\emph{(e) No such family keeps more of the symmetry of Bring's curve: a curve of genus $4$ with a faithful action of $A_5$ or $S_5$ does not vary in a family with that action.}
+
+\hyperref[prop:bring-quotient-genus]{The genera of the two quotients of Bring's curve} are in the paper. The values in (c) are those found by Harry W. Braden and Linden Disney-Hogg \cite{braden-disney-hogg-2022}. At Bring's curve the two elliptic curves are isogenous, and the Jacobian is isogenous to the fourth power of one curve \cite{riera-rodriguez-1992}, whose \hyperref[thm:klein-and-bring-elliptic-quotient-j-invariants]{model over the integers} is in the paper. Part (d) says that this does not hold along the whole family: for general $q$ only three of the four factors are isogenous to each other. It also holds at some other members, for example at $p = 0$, where $j(E) = j(F) = 0$.
+
+\emph{The ends of the family.} Fix $p \ne 0$. At $q = 0$ and at $27q^2 + 8p^3 = 0$ both $j(E)$ and $j(F)$ have a pole, so all four elliptic factors degenerate there. The number of factors that degenerate is the number of independent loops in the stable limit curve, by the facts used for \hyperref[prop:brings-curve-modulo-primes]{Bring's curve at a prime}. So the limit curve is made of rational curves that meet in points, with four independent loops.
+\end{proposition}
+
+\begin{proof}[{Proof: A family of curves through Bring's curve, from quartic polynomials}]
+  \label{prf:quartic-family-through-brings-curve}
+  \blockannot[drafted]{prf:quartic-family-through-brings-curve}{QOU.MassTheory.BringS4LegendreFamily.bring_jE}{meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve-proof.md}
+  \uses{prop:quartic-family-through-brings-curve}
+\emph{(a)} The derivative $f' = 4t^3 + 2pt + q$ has the discriminant $-16(27q^2 + 8p^3) \ne 0$, so $f$ has three different critical points. The discriminant of $f(t) - x$ in $t$ is the cubic
+\[
+  D(x) = -256x^3 - 128p^2x^2 - (16p^4 + 144pq^2)x - (4p^3q^2 + 27q^4),
+\]
+and the discriminant of $D$ is a non-zero constant times $q^2(27q^2 + 8p^3)^3$. So the three critical values are different. Hence $t \mapsto f(t)$ is branched over three finite points, each time with one transposition, and over $\infty$ with a $4$-cycle. The group of the cover is transitive, since $f(t) - x$ is irreducible over $k(x)$, and it is generated by the three transpositions, since the $4$-cycle is the inverse of their product. So it is $S_4$. The Riemann–Hurwitz formula gives
+\[
+  2g - 2 = 24\Bigl(-2 + 3\cdot\tfrac12 + \tfrac34\Bigr) = 6, \qquad g = 4 .
+\]
+Substituting $t \to st$ and $x \to s^4x$ changes $(p, q)$ into $(s^2p, s^3q)$ or back.
+
+On Bring's curve five coordinates satisfy $\sum x_i =\allowbreak{} \sum x_i^2 =\allowbreak{} \sum x_i^3 =\allowbreak{} 0$. So their elementary symmetric functions of degrees $1, 2, 3$ are $0$, and they are the roots of some $z^5 + e z - e'$. Scale the last coordinate to $1$. Division by $z - 1$ shows that the other four are the roots of $z^4 + z^3 + z^2 + z + (1 + e)$. So Bring's curve belongs to the quartic $Z^4 + Z^3 + Z^2 + Z$. With $Z = t - \frac14$ it is $t^4 +\allowbreak{} \frac58t^2 + \frac58t - \frac{51}{256}$, and the constant only shifts $x$.
+
+\emph{(b)} The product of the differences of the roots is $y$ with $y^2 = D(x)$, and it is fixed by $A_4$. This gives $E$. For $F$ put
+\[
+  \theta = ab + cd, \qquad \psi = (a^2 - b^2)(c - d) .
+\]
+The $4$-cycle $a \to c \to b \to d \to a$ fixes both. The sum of the roots is $0$, so $\theta -\allowbreak{} p =\allowbreak{} -(a +\allowbreak{} b)(c +\allowbreak{} d) =\allowbreak{} (a +\allowbreak{} b)^2$. Hence $\psi^2 =\allowbreak{} (\theta -\allowbreak{} p)(\theta' -\allowbreak{} \theta'')^2$, where $\theta' = ac + bd$ and $\theta'' = ad + bc$. The three numbers $\theta, \theta', \theta''$ are the roots of $T^3 - pT^2 + 4xT - 4px - q^2$. Elimination of $x$ gives the equation of $F$. Conversely $x$ is a rational function of $\theta$, since $4x(\theta -\allowbreak{} p) =\allowbreak{} q^2 +\allowbreak{} p\theta^2 -\allowbreak{} \theta^3$. So $\theta$ and $\psi$ generate a field of degree $6$ over $k(x)$, the fixed field of $C_4$.
+
+For a cubic $y^2 =\allowbreak{} \alpha x^3 +\allowbreak{} \beta x^2 +\allowbreak{} \gamma x +\allowbreak{} \delta$ we have
+\[
+  j = \frac{6912\,(3\alpha\gamma - \beta^2)^3}{4(3\alpha\gamma - \beta^2)^3 + (2\beta^3 - 9\alpha\beta\gamma + 27\alpha^2\delta)^2} .
+\]
+Inserting the two cubics gives the formulas.
+
+\emph{(c)} Put $p = q = \frac58$, or $p = 10$, $q = 40$ after scaling with $s = 4$.
+
+\emph{(d)} The group $S_4$ acts on the $4$-dimensional space of holomorphic differentials. The differentials fixed by a subgroup are those of the quotient curve. The quotients by $S_4$ and by $S_3$ have genus $0$, and the quotients by $A_4$ and by $C_4$ have genus $1$. So the sign character occurs once. The rest has dimension $3$ and contains neither the trivial character, nor the sign, nor the standard representation, so it is the standard representation times the sign. In it $C_4$ fixes one line. Hence the Jacobian is isogenous to $E \times F^3$ \cite{kani-rosen1989}.
+
+Now let $p \ne 0$ be fixed. At $q = 0$ the pole orders of $j(E)$ and $j(F)$ are $2$ and $2$. At a zero of $27q^2 + 8p^3$ they are $3$ and $1$. Suppose that there is an isogeny. Then there is one whose kernel is cyclic, of some order $N$. By the theory of the Tate curve \cite{silverman1994} the quotient of the two pole orders at each such point is $N$ times the square of a rational number. So $N$ and $N/3$ would both be squares of rational numbers. This is impossible, since $3$ is not such a square.
+
+\emph{(e)} A family with one parameter or more has at least four branch points over a quotient of genus $0$, or at least one over a quotient of genus $1$, or a quotient of genus at least $2$. For a group of order $60$ and genus $4$ the formula $6 =\allowbreak{} 60\bigl(2h -\allowbreak{} 2 +\allowbreak{} \sum(1 -\allowbreak{} \frac1{m_i})\bigr)$ excludes $h \ge 2$. For $h = 1$ and one point it gives $\frac1m = \frac9{10}$, and for $h = 0$ and four points $\sum\frac1{m_i} = \frac{19}{10}$. The largest values of this sum with $m_i \ge 2$ are $2$ and $\frac{11}6$, so this is impossible. More points make the right side larger than $6$. For order $120$ the values are $\frac{19}{20}$ and $\frac{39}{20}$, and the same argument applies.
+\end{proof}
+
+\begin{proposition}[{Bring's curve degenerates completely at the prime 2 and at no other prime}]
+  \label{prop:brings-curve-modulo-primes}
+  \blockannot[drafted]{prop:brings-curve-modulo-primes}{QOU.MassTheory.BringTwoAdicReduction.bring_two_adic_totallyDegenerate}{meqou-geometry-and-mass/brings-surface/brings-curve-modulo-primes.md}
+  \uses{meqou-foundations:def:brings-surface, thm:klein-and-bring-elliptic-quotient-j-invariants, prop:quartic-family-through-brings-curve}
+Let $B$ be Bring's curve and $\ell$ a prime. Over a large enough finite extension of $\mathbb{Q}_\ell$ the curve has a stable reduction \cite{deligne-mumford1969}: a connected curve over a finite field whose only singular points are nodes. Its \emph{graph} has one vertex for each component and one edge for each node, over the algebraic closure of the finite field. The genus of a component is the genus after the nodes on it are separated.
+
+\emph{(a) For $\ell = 2$ every component of the stable reduction is a rational curve, and the graph has four independent loops.}
+
+\emph{(b) For every prime $\ell \ne 2$ the graph is a tree, and the genera of the components add up to $4$.}
+
+The reason is one number. The Jacobian of $B$ is isogenous to the fourth power of an elliptic curve with $j = -\frac{25}{2}$ \cite{riera-rodriguez-1992}, and the only prime in the denominator is $2$.
+
+The prime $5$ divides the conductor $50$ of the \hyperref[thm:klein-and-bring-elliptic-quotient-j-invariants]{model over the integers}, so there the model is singular modulo $5$. But $5$ divides the numerator of $j$, and after a finite extension of $\mathbb{Q}_5$ the elliptic curve has good reduction. In this sense $2$ and $5$ behave in opposite ways.
+
+The result does not say which graph occurs at $2$, and it does not say whether the tree at another prime is a single vertex. The same kind of degeneration appears at the ends of \hyperref[prop:quartic-family-through-brings-curve]{the family of quartic polynomials}, there for a complex parameter instead of a prime.
+\end{proposition}
+
+\begin{proof}[{Proof: Bring's curve degenerates completely at the prime 2 and at no other prime}]
+  \label{prf:brings-curve-modulo-primes}
+  \blockannot[drafted]{prf:brings-curve-modulo-primes}{QOU.MassTheory.BringTwoAdicReduction.bring_two_adic_totallyDegenerate}{meqou-geometry-and-mass/brings-surface/brings-curve-modulo-primes-proof.md}
+  \uses{prop:brings-curve-modulo-primes}
+The isogeny from the Jacobian to $\mathcal E^4$, where $\mathcal E$ has $j = -\frac{25}{2}$, exists over $\mathbb{C}$. All curves here are defined over number fields, so the isogeny is defined over a number field too. Take a finite extension $K$ of $\mathbb{Q}_\ell$ over which the isogeny from the Jacobian $J$ to $\mathcal E^4$ is defined and $B$, $J$ and $\mathcal E$ have semistable reduction. The identity component of the reduction of an abelian variety is then an extension of an abelian variety by a torus. Call the dimension of the torus the toric rank. We use four known facts.
+
+\begin{enumerate}
+  \item The toric rank of an elliptic curve is $1$ if $v_\ell(j) < 0$, and $0$ if $v_\ell(j) \ge 0$ \cite{silverman2009, silverman1994}.
+  \item The toric rank of a product is the sum of the toric ranks.
+  \item Isogenous abelian varieties have the same toric rank \cite{sga7-ix, serre-tate1968}.
+  \item The toric rank of the Jacobian of a curve is the number of independent loops in the graph of the stable reduction \cite{raynaud1970}.
+\end{enumerate}
+
+Since $-\frac{25}{2} = -5^2\cdot2^{-1}$, we have $v_2(j) = -1$, $v_5(j) = 2$ and $v_\ell(j) = 0$ for the other primes. So the toric rank of $J$ is $4$ for $\ell = 2$ and $0$ for every other prime. By fact 4 this is the number $b$ of loops in the graph.
+
+The genus of $B$ is $4$, and for a stable curve it is the sum of $b$ and the genera of the components:
+\[
+  4 = b + \sum_vg_v .
+\]
+For $\ell = 2$ we get $\sum_vg_v = 0$, so all components are rational. For $\ell \ne 2$ we get $b = 0$, so the graph is a tree, and $\sum_vg_v = 4$.
+\end{proof}
+
 \begin{proposition}[{Explicit Markov-trace prefactors $\alpha_0, \alpha_1, \alpha_2, \alpha_3$ on $H_3(R, q)$}]
   \label{prop:hecke-h3-explicit-stratum-prefactors}
   \blockannot[compiled]{prop:hecke-h3-explicit-stratum-prefactors}{QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3}{meqou-geometry-and-mass/brings-surface/hecke-h3-explicit-stratum-prefactors.md}
@@ -12974,6 +13721,53 @@ The trace through a cable factorises when the cable carries a rank-one cut. In t
 \emph{Item 6.} The weights of $\sigma_i = q - e_i$ are $q - \delta = -q^{-1}$ and $q$. Put $a_0 = b_0 = -q^{-1}$ and $a_1 = b_1 = q$ in item 3. The trace is $q^2 + q^{-2} - 2[3] = -[2]^2$, and $a_0 - a_1 = -[2]$ on both sides.
 
 \emph{Item 7.} The piece $\alpha + \beta\sigma_1$ has weights $\alpha - \beta q^{-1}$ and $\alpha + \beta q$, whose difference is $-\beta[2]$; the scalar part $\alpha$ cancels. Substituting in item 3 gives the defect. The two forms of the coefficient follow from $[2] = Q + 2$ and $[2]^2 - h^2 = 4$. At $q = 1$ the coefficient $[2]^2 - 2$ is $2$.
+\end{proof}
+
+\begin{proposition}[{The Markov trace cut through a cable of strands}]
+  \label{prop:cut-of-markov-trace-through-cable}
+  \blockannot[drafted]{prop:cut-of-markov-trace-through-cable}{QOU.MassTheory.MTower.CableTransferCut.transfer_cut}{meqou-geometry-and-mass/brings-surface/cut-of-markov-trace-through-cable.md}
+  \uses{meqou-foundations:thm:jones-markov-trace, meqou-foundations:thm:markov-trace-ring-level, prop:three-strand-mixed-cable-recoupling-defect}
+Let $R$ be a commutative ring and $q \in R$ a unit. Let $\operatorname{tr}$ be a Markov trace on the Hecke algebras over $R$: linear maps on $H_{1..m}$ for all $m$, compatible with the inclusions, with $\operatorname{tr}(1) = 1$, $\operatorname{tr}(xy) =\allowbreak{} \operatorname{tr}(yx)$, and $\operatorname{tr}(x\,\sigma_m) =\allowbreak{} z\operatorname{tr}(x)$ for $x \in H_{1..m}$, with a fixed $z \in R$. The trace of the Jones polynomial is the case $z = q^3/(1 + q^2)$. Take strands $1, \dots, M$, and let the strands $n, \dots, N$ with $n \le N \le M$ be a \emph{cable}. Write $H_{i..j}$ for the algebra generated by the crossings of the strands $i, \dots, j$ among themselves. A \emph{left piece} is an element $a \in H_{1..N}$ and a \emph{right piece} is an element $b \in H_{n..M}$. So both may act on the cable, and otherwise they act on different strands.
+
+\emph{Let $e_{ij}$ with $0 \le i, j < d$ be elements of the algebra $H_{n..N}$ of the cable such that $e_{ij}e_{kl} = \delta_{jk}\,e_{il}$, and such that for every $y \in H_{n..N}$}
+\[
+  e_{00}\,y = \sum_ke_{00}\,y\,e_{kk}, \qquad e_{00}\,y\,e_{00} \in R\,e_{00} .
+\]
+\emph{Then}
+\[
+  \operatorname{tr}(a\,e_{00}\,b)\,\operatorname{tr}(e_{00}) = \sum_{k=0}^{d-1}\operatorname{tr}(a\,e_{0k})\,\operatorname{tr}(e_{k0}\,b) .
+\]
+
+If the algebra of the cable is a product of matrix algebras, the two conditions say that the $e_{ij}$ are the matrix units of one of them. If $q^{2m} - 1$ is a unit for every $m \ge 1$, each partition $\lambda$ of the number of strands of the cable (two or more) gives such a block, and $d$ is the number of standard tableaux of shape $\lambda$.
+
+\emph{One number or a matrix.} For a partition with one row or one column $d = 1$. If also $\operatorname{tr}(e_{00})$ is a unit, the trace of a diagram that is glued through the cable is a product of two numbers, divided by $\operatorname{tr}(e_{00})$. For the trace of the Jones polynomial $\operatorname{tr}(e_{00}) = 0$ when the partition has three or more rows, and then the formula only says that the right side is $0$. For every other partition $d > 1$, and $d$ channels contribute. One number per piece is then not enough when $\operatorname{tr}(e_{00})^2 \ne 0$: for $a = e_{10}$ and $b = e_{01}$ the left side is $\operatorname{tr}(e_{00})^2$, but $\operatorname{tr}(a\,e_{00})\operatorname{tr}(e_{00}\,b) =\allowbreak{} 0$. The smallest example is the partition $(2, 1)$ with $d = 2$, for which the paper has \hyperref[prop:three-strand-mixed-cable-recoupling-defect]{a matrix between two bases}.
+
+\emph{Chains.} Cutting a chain of pieces at each cable gives a product of matrices. For a piece $b$ between two cables with units $e_{ij}$ and $e'_{ij}$ the matrix has the entries $\operatorname{tr}(e_{k0}\,b\,e'_{0l})$.
+\end{proposition}
+
+\begin{proof}[{Proof: The Markov trace cut through a cable of strands}]
+  \label{prf:cut-of-markov-trace-through-cable}
+  \blockannot[drafted]{prf:cut-of-markov-trace-through-cable}{QOU.MassTheory.MTower.CableTransferCut.transfer_cut}{meqou-geometry-and-mass/brings-surface/cut-of-markov-trace-through-cable-proof.md}
+  \uses{prop:cut-of-markov-trace-through-cable}
+\emph{Step 1: remove the strands on the right.} For each $m$ there is a linear map $\mathsf{E}\colon H_{1..m+1} \to\allowbreak{} H_{1..m}$, Ocneanu's conditional expectation, with $\mathsf{E}(x) = x$ and $\mathsf{E}(x\,\sigma_m\,y) = z\,xy$ for $x, y \in H_{1..m}$. It satisfies $\operatorname{tr}\circ\mathsf{E} =\allowbreak{} \operatorname{tr}$ and $\mathsf{E}(xy) = x\,\mathsf{E}(y)$ for $x \in H_{1..m}$, and it maps $H_{n..m+1}$ into $H_{n..m}$ for $n \le m$. Apply it to $b$ for $m = M - 1, \dots, N$. We get an element $b' \in H_{n..N}$ of the cable with
+\[
+  \operatorname{tr}(c\,b) = \operatorname{tr}(c\,b') \qquad\text{for all } c \in H_{1..N} .
+\]
+
+\emph{Step 2: expand on the cable.} By the two conditions there are $\mu_k \in R$ with $e_{00}\,b'e_{k0}\,e_{00} =\allowbreak{} \mu_k\,e_{00}$. Since $e_{kk} = e_{k0}\,e_{00}\,e_{0k}$,
+\[
+  e_{00}\,b' = \sum_ke_{00}\,b'e_{kk} = \sum_k\mu_k\,e_{0k} .
+\]
+
+\emph{Step 3: take traces.} Since $\operatorname{tr}(xy) =\allowbreak{} \operatorname{tr}(yx)$, we have $\operatorname{tr}(e_{ki}) =\allowbreak{} \operatorname{tr}(e_{k0}\,e_{0i}) =\allowbreak{} \operatorname{tr}(e_{0i}\,e_{k0}) =\allowbreak{} \delta_{ik}\operatorname{tr}(e_{00})$. So
+\[
+  \operatorname{tr}(e_{k0}\,b) = \operatorname{tr}(e_{k0}\,e_{00}\,b') = \sum_i\mu_i\operatorname{tr}(e_{ki}) = \mu_k\operatorname{tr}(e_{00}),
+  \qquad
+  \operatorname{tr}(a\,e_{00}\,b) = \operatorname{tr}(a\,e_{00}\,b') = \sum_k\mu_k\operatorname{tr}(a\,e_{0k}) .
+\]
+Multiply the second equation by $\operatorname{tr}(e_{00})$ and insert the first.
+
+\emph{The matrix units.} Let $q^{2m} - 1$ be a unit for every $m \ge 1$. The Jucys–Murphy elements of the cable commute, and their joint eigenvalues $q^{2c}$ are given by the contents $c$ of the boxes, in the order in which a standard tableau is filled. Different tableaux give different lists of contents, and the differences of the eigenvalues are units. So there is an idempotent $p_t$ for each standard tableau $t$. Two tableaux of the same shape are connected by exchanges of consecutive entries $i$, $i + 1$ that lead from one standard tableau to another, and each such exchange gives elements between the two idempotents that are inverse to each other after scaling. Products of these elements are the $e_{ij}$. Each $p_t$ is primitive, in the sense that $p_t\,y\,p_t \in R\,p_t$. This is the second condition. The sum of the $p_t$ over all tableaux of shape $\lambda$ is central, and this gives the first. These facts are classical \cite{jones1987, ram2003}.
 \end{proof}
 
 \begin{corollary}[{Uniqueness of linear functionals vanishing on the symmetric channel of a two-idempotent split algebra}]
@@ -23389,6 +24183,352 @@ This chapter gave the geometric counterpart to \hyperref[chap:mass-endomorphism]
 
 Two later chapters combine the algebraic trace of \hyperref[chap:mass-endomorphism]{\emph{The Mass Endomorphism}} with the hyperbolic geometry of this chapter. Both are in Volume II, which gives the physical readings: the mass chapter derives mass formulas across the geometric and archimedean faces and the binding chapter applies confluent Gröbner–Shirshov reduction and semidefinite operator selection to binding energies and $Q$-values.
 
+\section{Bring cohomology, quotient genera, and cleared skew-Cayley unitaries}
+\label{sec:bring-cohomology-and-skew-cayley-algebra}
+\sectionannot{sec:bring-cohomology-and-skew-cayley-algebra}
+\phantomsection\label{rem:bring-cohomology-skew-cayley-intro}\begin{proposition}[{The rank-two multiplicity plane of Bring's first cohomology}]
+  \label{prop:bring-h1-multiplicity-plane}
+  \blockannot[drafted]{prop:bring-h1-multiplicity-plane}{MathlibExt.BringMirrorCohomology.multiplicity_plane}{meqou-geometry-and-mass/climax-volume-mass/bring-h1-multiplicity-plane.md}
+  \uses{lem:bring-map-euler-characteristic, meqou-foundations:prop:transcription-fibre-rank-two}
+\emph{Let $R$ be a commutative ring in which $30$ is a unit (for instance $\mathbb{R}$). Let $H^1(B; R)$ be the first cohomology of Bring's surface, computed from the cellular decomposition of \hyperref[lem:bring-map-euler-characteristic]{the Bring map}, and let $c^*$ be the action on $H^1(B; R)$ of the orientation-reversing involution $c$ given by right multiplication of the darts by $(2\,4)$. Let $W =\allowbreak{} \{y \in R^5 : \sum_{i=0}^4 y_i =\allowbreak{} 0\}$ denote the standard $S_5$-module $[4, 1]$, so that $W \otimes \operatorname{sgn}$ is $[2, 1, 1, 1]$. Then:}
+
+\begin{enumerate}
+  \item \emph{$H^1(B; R) \cong\allowbreak{} M \otimes (W \otimes \operatorname{sgn})$ as an $S_5$-module, where $M$ is free of rank $2$. Every $S_5$-equivariant endomorphism of $H^1(B; R)$ has the form $X \otimes 1$ for an endomorphism $X$ of $M$. The involution $c^*$ commutes with $S_5$, so $c^* = \sigma \otimes 1$ with $\sigma^2 = 1$.}
+  \item \emph{There exists an $S_5$-equivariant endomorphism $J$ of $H^1(B; R)$ satisfying $J^2 = -1$ and $c^* J = -J c^*$. For every such $J$, the multiplicity module $M$ admits an $R$-basis in which}
+\[
+  J \;=\; \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma \;=\; \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+\emph{For $R = \mathbb{R}$, the Hodge star of the complex structure of Bring's surface is such a $J$. The $S_5$-equivariant endomorphisms of $H^1(B; R)$ that commute with $J$ are precisely $p + rJ$ ($p, r \in R$).}
+  \item \emph{Let $P$ be a free $R$-module of rank $2$ equipped with an endomorphism $J_P$ taking the rotation matrix $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ in some basis. There is an isomorphism $P \to M$ intertwining $J_P$ with $J$, unique up to composition with an invertible element $p + rJ$. In particular, the rank-two transcription fibre $\tau(V)$ of the transcription-fibre proposition with its rotation $J$ is identified with $M$, transporting $\sigma$ to a reflection of $\tau(V)$ anticommuting with $J$.}
+  \item \emph{On the centraliser $\{p + rJ\}$, conjugation by $\sigma$ agrees with the transpose: $\sigma(p +\allowbreak{} rJ)\sigma =\allowbreak{} p -\allowbreak{} rJ =\allowbreak{} (p +\allowbreak{} rJ)^{\mathsf T}$. Choosing the identification so that $\sigma = \operatorname{diag}(1, -1)$ in the basis where the vacuum bilinear matrix is $E_s =\allowbreak{} \begin{pmatrix} 0 & 1 \\ -s & 0 \end{pmatrix}$ yields $2E_s = E_1 P_s$ with $P_s = (1 + s) + (s - 1)\sigma$.}
+\end{enumerate}
+
+\emph{Proof.} \textbf{Item 1.} The darts of the Bring map are the elements of $S_5$; vertices, edges, and faces are the cosets of $\langle S \rangle$, $\langle A \rangle$, and $\langle AS \rangle$ with $S = (1\,2\,3\,4)$ and $A = (0\,1)$, with $S_5$ acting by left multiplication. Eight explicit integral cycles (two copies of the basis $e_j - e_4$ of $W$, carrying the twisted action $W \otimes \operatorname{sgn}$) and eight explicit integral cocycles have period matrix $30\,I_8$, and $30$ times any period-free cocycle is a coboundary. Since $30$ is invertible in $R$, periods give an $S_5$-module isomorphism $H^1(B; R) \cong\allowbreak{} R^2 \otimes (W \otimes \operatorname{sgn})$. Any $S_5$-equivariant endomorphism splits into four $S_5$-equivariant blocks on $W$, each forced to be scalar by testing against the transpositions $(p\,4)$ and $(p\,r)$. Right multiplication by $T = (2\,4)$ satisfies $TST^{-1} = S^{-1}$, $TA = AT$, and $T^2 = 1$, so it induces an orientation-reversing involution $c^*$ commuting with $S_5$.
+
+\textbf{Item 2.} In the period basis of item 1, $\sigma(x, y) = (x, -x - y)$. Writing $J(x, y) = (px + qy, rx + sy)$, the condition $\sigma J = -J\sigma$ gives $q = 2p$, and $J^2 = -1$ gives $p(p + 2r) = -1$; hence $p$ and $q = 2p$ are units (as $2 \mid 30$). Passing to the coordinates $(x, y')$ with $y' = -(px + qy)$ puts $J$ and $\sigma$ simultaneously into the displayed normal form; one explicit witness is $(x, y) \mapsto (x + 2y, -x - y)$. For $R = \mathbb{R}$, the Hodge star satisfies $J^2 = -1$, commutes with holomorphic automorphisms ($S_5$ \cite{riera-rodriguez-1992}), and anticommutes with antiholomorphic conjugation $c$ \cite{farkas-kra1992}. Equating $XJ = JX$ in normal form forces $X = p + rJ$.
+
+\textbf{Item 3.} Mapping the given basis of $P$ to the normal-form basis of $M$ intertwines $J_P$ with $J$, and any two such isomorphisms differ by an invertible element of the centraliser $\{p + rJ\}$.
+
+\textbf{Item 4.} From $\sigma J = -J\sigma$ and $\sigma^2 = 1$ follows $\sigma(p +\allowbreak{} rJ)\sigma =\allowbreak{} p -\allowbreak{} rJ =\allowbreak{} (p +\allowbreak{} rJ)^{\mathsf T}$. With $\sigma = \operatorname{diag}(1, -1)$ in the basis of $E_s$, $P_s = \operatorname{diag}(2s, 2)$ satisfies $E_1 P_s = 2E_s$. $\square$
+
+\begin{quote}
+\textbf{Scope.} This identifies the two-dimensional fibre, rotation, and mirror concretely as the multiplicity plane $M$, the Hodge star $J$, and the reflection $c^*$; it does not determine which endomorphism of the fibre acts as the sector swap.
+\end{quote}
+\end{proposition}
+
+\begin{proposition}[{$S_5$-equivariant Hodge splitting of Bring's first cohomology over a commutative ring}]
+  \label{prop:bring-hodge-splitting-s5}
+  \blockannot[drafted]{prop:bring-hodge-splitting-s5}{MathlibExt.BringHodgeSplitting.hodge_splitting}{meqou-geometry-and-mass/climax-volume-mass/bring-hodge-splitting-s5.md}
+  \uses{prop:bring-h1-multiplicity-plane, prop:bring-harmonic-types, prop:bring-holomorphic-differentials, prop:genus-four-large-actions, lem:bring-map-euler-characteristic, prop:bring-five-strand-count}
+\emph{Let $R$ be a commutative ring in which $30$ is a unit and let $\iota \in R$ satisfy $\iota^2 = -1$ (for instance $R = \mathbb{C}$). Let $S_5$ act on the zero-sum module $W =\allowbreak{} \{y \in R^5 : \sum_{i=0}^4 y_i =\allowbreak{} 0\}$ by permuting coordinates (the standard representation $[4, 1]$), and write $[2, 1, 1, 1] =\allowbreak{} W \otimes \operatorname{sgn}$ for the sign-twisted action $g \cdot y =\allowbreak{} \operatorname{sgn}(g)\,(y \circ g^{-1})$. Let $H^1(B; R)$ be the cellular first cohomology of \hyperref[lem:bring-map-euler-characteristic]{the Bring map}, let $c^*$ be the orientation-reversing involution of right multiplication by $(2\,4)$, and let $J$ be an $S_5$-equivariant endomorphism of $H^1(B; R)$ with $J^2 = -1$ and $c^* J = -J c^*$. Then:}
+
+\begin{enumerate}
+  \item \emph{$H^1(B; R)$ decomposes as the direct sum $\ker(J -\allowbreak{} \iota) \oplus\allowbreak{} \ker(J +\allowbreak{} \iota)$, and $c^*$ exchanges the two eigenspaces.}
+  \item \emph{Each eigenspace $\ker(J \mp \iota)$ is $S_5$-stable and isomorphic as an $S_5$-module to the sign-twisted zero-sum module $[2, 1, 1, 1]$.}
+  \item \emph{Over $R = \mathbb{C}$ with $J$ the Hodge star of Bring's surface, the two eigenspaces are the space $H^0(B, K)$ of holomorphic differentials and its complex conjugate, so $H^0(B, K) \cong\allowbreak{} [4, 1] \otimes \operatorname{sgn}$.}
+  \item \emph{Over $\mathbb{C}$, the only $4$-dimensional irreducible representations of $S_5$ are $[4, 1]$ and $[2, 1, 1, 1]$; consequently, any zero-sum module of rank $n - 1$ matching $\dim H^0(B, K) = 4$ satisfies $n = 5$.}
+\end{enumerate}
+
+\emph{Proof.} \textbf{Item 1.} Since $30$ is invertible, $2$ is invertible, and every $x \in H^1(B; R)$ splits as $x =\allowbreak{} \tfrac12(x -\allowbreak{} \iota Jx) +\allowbreak{} \tfrac12(x +\allowbreak{} \iota Jx)$ into $\ker(J - \iota)$ and $\ker(J + \iota)$ using $J^2 = -1$ and $\iota^2 = -1$. Any element in the intersection satisfies $2\iota x = 0$, hence $x = 0$ because $2\iota$ is a unit. From $c^* J = -J c^*$ it follows that $c^*$ sends $\ker(J - \iota)$ into $\ker(J + \iota)$ and vice versa.
+
+\textbf{Item 2.} By \hyperref[prop:bring-h1-multiplicity-plane]{the Bring $H^1$ multiplicity plane proposition}, $H^1(B; R)$ is $S_5$-equivariantly isomorphic to pairs $(u, v)$ in $[2, 1, 1, 1]^2$ with $J(u, v) = (-v, u)$. For $c \in \{\iota, -\iota\}$, $J(u, v) = c(u, v)$ is equivalent to $v = -cu$ (as $c^2 = -1$), so projection $(u, v) \mapsto u$ defines an $S_5$-module isomorphism $\ker(J -\allowbreak{} c) \xrightarrow{\sim} [2, 1, 1, 1]$.
+
+\textbf{Item 3.} The Hodge star on harmonic $1$-forms of a compact Riemann surface satisfies $J^2 = -1$, commutes with holomorphic automorphisms, anticommutes with antiholomorphic ones, and has $\pm i$-eigenspaces $H^0(B, K)$ and $\overline{H^0(B, K)}$ \cite{farkas-kra1992}. Independently, \hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials of Bring's surface} and \hyperref[prop:genus-four-large-actions]{the large actions in genus four} identify $H^0(B, K)$ directly with $[4, 1] \otimes \operatorname{sgn}$.
+
+\textbf{Item 4.} The irreducible dimensions of $S_5$ over $\mathbb{C}$ are $1, 1, 4, 4, 5, 5, 6$, and $\dim [2, 1, 1, 1] = 4$ gives $n - 1 = 4$, i.e. $n = 5$. $\square$
+
+\begin{quote}
+\textbf{Scope.} This shows that the two $S_5$-modules agree up to the sign character; it does not show that relabelling strands is an automorphism of Bring's surface, nor does it identify the permutation sign twist with the open sign of the split-bundle Levi sign involution.
+\end{quote}
+\end{proposition}
+
+\begin{proposition}[{Order-two Bring quotient genera, index $N(g) = 2g + 1$, and genus-$g$ Habiro norms}]
+  \label{prop:bring-quotient-involution-genus}
+  \blockannot[drafted]{prop:bring-quotient-involution-genus}{QOU.EightfoldWay.MesonQuotientGenusReading.mesonIndex_three_iff_transposition}{meqou-geometry-and-mass/climax-volume-mass/bring-quotient-involution-genus.md}
+  \uses{prop:bring-quotient-genus}
+\emph{Let $k$ range over conjugacy-class distributions of subgroups $H \le S_5 = \operatorname{Aut}(B)$, and let $\mathrm{fixedSum}(k) =\allowbreak{} \sum_i k_i\,\chi_{[2,1,1,1]}(i)$, which equals $\vert H\vert  \cdot g(B/H)$ by \hyperref[prop:bring-quotient-genus]{the Bring quotient genus proposition} \cite{braden-disney-hogg-2022}. Put $N(g) = 2g + 1$. Then:}
+
+\begin{enumerate}
+  \item \emph{$\mathrm{fixedSum}(k)$ equals $1 \cdot 4$ for the trivial subgroup, $2 \cdot 1$ for the transposition subgroup $\langle (0\,1) \rangle$, and $2 \cdot 2$ for the double-transposition subgroup $\langle (0\,1)(2\,3) \rangle$, all three appearing in the $19$-class subgroup table. Under $N(g) = 2g + 1$, these yield $N = 9, 3, 5$.}
+  \item \emph{If $k$ is either the transposition distribution or the double-transposition distribution and $\mathrm{fixedSum}(k) = 2g$, then $N(g) = 3$ if and only if $k$ is the transposition distribution.}
+  \item \emph{Let $R$ be a commutative ring, $q \in R^\times$ a unit, and $p \in R$. Put $[2]_q = q + q^{-1}$ and define the genus-$g$ Habiro norm as $[2]_q \cdot (p\,b_1)^{-1}$ with $b_1 = 2g$ (using \texttt{Ring.\allowbreak{}inverse}). At $g = 4$ this equals $[2]_q\,(8p)^{-1}$, and at $g = 1$ it equals $[2]_q\,(2p)^{-1}$.}
+  \item \emph{If $p$ and $2$ are units in $R$, then the genus-$1$ norm factors as $([2]_q \cdot 2^{-1})\,p^{-1}$, evaluates to $p^{-1}$ at $q = 1$, and satisfies $p^{-1} = 2\,(p \cdot b_1(T^2))^{-1}$.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} This is a reading, not a derivation. Both associated hypothesis classes are named premise classes with no instance. That $\mathrm{fixedSum}$ equals $\vert H\vert  \cdot g(\text{Bring}/H)$ is proved for the Riemann surface of Bring's curve and every subgroup $H \le S_5$ (\hyperref[prop:bring-quotient-genus]{the genus of the quotients}).
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of the Bring order-two quotient genus and Habiro-norm identities}]
+  \label{prf:bring-quotient-involution-genus}
+  \blockannot[drafted]{prf:bring-quotient-involution-genus}{QOU.EightfoldWay.MesonQuotientGenusReading.quotientHabiroNorm_one_factor}{meqou-geometry-and-mass/climax-volume-mass/bring-quotient-involution-genus-proof.md}
+  \uses{prop:bring-quotient-involution-genus}
+\emph{Item 1.} Evaluating $\sum_i k_i \chi_{[2,1,1,1]}(i)$ on the three subgroup distributions gives $4$, $2$, and $4$, yielding $g = 4, 1, 2$ and $N(g) = 2g + 1 = 9, 3, 5$.
+
+\emph{Item 2.} $N(g) = 2g + 1 = 3$ is equivalent to $g = 1$. On the transposition distribution $\mathrm{fixedSum}(k) = 2$ forces $g = 1$; on the double-transposition distribution $\mathrm{fixedSum}(k) = 4$ forces $g = 2$, so $N(g) = 5 \ne 3$.
+
+\emph{Items 3 and 4.} Unfolding $b_1 = 2g$ gives $b_1 = 8$ at $g = 4$ and $b_1 = 2$ at $g = 1$. When $2$ and $p$ are units, $(2p)^{-1} = 2^{-1} p^{-1}$, yielding $([2]_q \cdot 2^{-1})\,p^{-1}$; at $q = 1$, $[2]_1 = 2$ cancels $2^{-1}$, leaving $p^{-1} = 2\,(2p)^{-1}$.
+\end{proof}
+
+\begin{proposition}[{Sign separation of $S_5$ involutions and torus-scale rigidity at $[2]_q = 2$}]
+  \label{prop:s5-swap-sign-and-torus-scale-rigidity}
+  \blockannot[drafted]{prop:s5-swap-sign-and-torus-scale-rigidity}{QOU.EightfoldWay.MesonSwapAndScaleUniformity.uniform_scale_eq_inv_p_iff}{meqou-geometry-and-mass/climax-volume-mass/s5-swap-sign-and-torus-scale-rigidity.md}
+  \uses{prop:bring-quotient-involution-genus}
+\emph{Work first in the symmetric group $S_5 =\allowbreak{} \mathrm{Perm}(\mathrm{Fin}\,5)$.}
+
+\begin{enumerate}
+  \item \emph{For $i \neq j$, the transposition $(i\,j)$ is a swap, has support of cardinality $2$, and has sign $-1$. Conversely, any permutation whose support has cardinality $2$ is a swap.}
+  \item \emph{The double transposition $(0\,1)(2\,3)$ has support of cardinality $4$ and sign $+1$.}
+  \item \emph{On the $S_5$ conjugacy-class table, the sign character takes value $-1$ on the transposition class and $+1$ on the double-transposition class, separating the two order-$2$ distributions of \hyperref[prop:bring-quotient-involution-genus]{the Bring involution-quotient proposition}.}
+\end{enumerate}
+
+\emph{Now let $R$ be a commutative ring, $q \in R^\times$ a unit, and $[2]_q = q + q^{-1}$.}
+
+\begin{enumerate}
+  \item \emph{$q\,([2]_q - 2) = (q - 1)^2$, so $[2]_q = 2$ if and only if $(q - 1)^2 = 0$. When $R$ is an integral domain, $[2]_q = 2$ if and only if $q = 1$.}
+  \item \emph{If $p$ and $2$ are units in $R$, then the genus-$1$ Habiro norm $[2]_q\,(2p)^{-1}$ equals $p^{-1}$ if and only if $[2]_q = 2$.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} Items 1 to 3 are facts about permutations and do not construct an instance of the transposition premise class; that requires two further hypotheses (that strand relabellings act as Bring's symmetries and that the exchange moves exactly one pair of strands). The scale-reading premise class likewise has no instance, and the torus-restriction identity compares the two candidate scales without choosing between them.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of $S_5$ involution sign separation and torus-scale rigidity}]
+  \label{prf:s5-swap-sign-and-torus-scale-rigidity}
+  \blockannot[drafted]{prf:s5-swap-sign-and-torus-scale-rigidity}{QOU.EightfoldWay.MesonSwapAndScaleUniformity.twoQ_eq_two_iff}{meqou-geometry-and-mass/climax-volume-mass/s5-swap-sign-and-torus-scale-rigidity-proof.md}
+  \uses{prop:s5-swap-sign-and-torus-scale-rigidity}
+\emph{Items 1–3.} The support of $(i\,j)$ ($i \neq j$) is $\{i, j\}$ of size $2$, and any permutation with support of size $2$ swaps its two moved elements and has sign $-1$. The disjoint product $(0\,1)(2\,3)$ moves $\{0, 1, 2, 3\}$ (size $4$) and has sign $(-1)(-1) = +1$, separating the two order-$2$ classes on the $S_5$ table.
+
+\emph{Item 4.} Multiplying $[2]_q - 2 = q + q^{-1} - 2$ by the unit $q$ yields $q^2 - 2q + 1 = (q - 1)^2$; conversely multiplying $(q - 1)^2 = 0$ by $q^{-1}$ yields $[2]_q = 2$. In an integral domain $(q - 1)^2 = 0$ forces $q = 1$.
+
+\emph{Item 5.} By \hyperref[prop:bring-quotient-involution-genus]{the Bring involution-quotient proposition}, $[2]_q(2p)^{-1} =\allowbreak{} ([2]_q \cdot 2^{-1})\,p^{-1}$. Multiplying $[2]_q \cdot 2^{-1} p^{-1} = p^{-1}$ by the units $p$ and $2$ gives $[2]_q = 2$, and conversely $[2]_q = 2$ cancels $2^{-1}$.
+\end{proof}
+
+\begin{proposition}[{Cleared rank-one projectors fixing the first tribimaximal column over $R[\sigma, i]$}]
+  \label{prop:tm1-cleared-rank-one-projectors}
+  \blockannot[drafted]{prop:tm1-cleared-rank-one-projectors}{QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws}{meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors.md}
+\emph{Let $R$ be a commutative ring, and form the quadratic-Gaussian extension $R[\sigma, i]/(\sigma^2 -\allowbreak{} 6, i^2 +\allowbreak{} 1)$ equipped with the involution fixing $\sigma$ and sending $i \mapsto -i$. For $t_1, t_2 \in R$, set $z = t_1 + i t_2$, $\vert z\vert ^2 = t_1^2 + t_2^2$, $D = 1 + \vert z\vert ^2$, $N = 1 - \vert z\vert ^2$, and $S = 6 D^2$. Let $\Pi_1, \Pi_2, \Pi_3 \in M_3(R[\sigma, i])$ be the denominator-cleared matrices corresponding to $S\,\vert c_1\rangle\langle c_1\vert $, $S\,\vert u_2\rangle\langle u_2\vert $, $S\,\vert u_3\rangle\langle u_3\vert $ with}
+\[
+  c_1 = \tfrac{1}{\sqrt 6}(2, -1, -1), \qquad
+  c_2 = \tfrac{1}{\sqrt 3}(1, 1, 1), \qquad
+  c_3 = \tfrac{1}{\sqrt 2}(0, -1, 1),
+\]
+\[
+  u_2 = \tfrac{1}{D}\bigl(N c_2 - 2\bar z\,c_3\bigr), \qquad
+  u_3 = \tfrac{1}{D}\bigl(2z\,c_2 + N c_3\bigr),
+\]
+
+\emph{with rows and columns indexed by $0, 1, 2$. Then:}
+
+\begin{enumerate}
+  \item \emph{$\Pi_1 + \Pi_2 + \Pi_3 = S \cdot I_3$; each $\Pi_k$ is Hermitian with $\operatorname{tr}(\Pi_k) = S$ and $\Pi_k^2 = S\,\Pi_k$; and $\Pi_j \Pi_k = 0$ for all $j \neq k$.}
+  \item \emph{$(\Pi_3)_{00} = 8\vert z\vert ^2$, $3(\Pi_2)_{00} = S - 3(\Pi_3)_{00}$, and $3(S -\allowbreak{} (\Pi_3)_{00})(\Pi_2)_{00} =\allowbreak{} (S -\allowbreak{} 3(\Pi_3)_{00})(S -\allowbreak{} (\Pi_3)_{00})$.}
+  \item \emph{$(\Pi_3)_{22} -\allowbreak{} (\Pi_3)_{11} =\allowbreak{} 8\sigma\,t_1 N$.}
+  \item \emph{The off-diagonal product $(\Pi_2)_{01}(\Pi_3)_{10}$ has zero $i$-component and $\sigma i$-component equal to $4 t_2 N D^2$. At $t_1 = 0$, this component $J_{\sigma i}(0, t_2)$ satisfies the cleared identity}
+\[
+  36 \cdot 6\,J_{\sigma i}(0, t_2)^2 \;=\; 2\,(8 t_2^2)\,\bigl(S_0 - 3(8 t_2^2)\bigr)\,S_0^2,
+  \qquad S_0 = 6(1 + t_2^2)^2.
+\]
+  \item \emph{If $R$ is strictly linearly ordered and $h \in R$ satisfies $0 < h^2$ and $3h^2 < 2$, then with cleared denominator $\Delta = 3(2 - h^2) > 0$, the $\mathrm{TM}_1$ numerator $\nu_1 = 2 - 3h^2$ and the $\mathrm{TM}_2$ numerator $\nu_2 = 2$ satisfy $\nu_2 - \nu_1 = 3h^2$, $0 < \nu_1$, $3\nu_1 < \Delta$ (below $\tfrac13$), and $\Delta < 3\nu_2$ (above $\tfrac13$).}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} $z$ is a free parameter, so nothing here predicts an angle. Any relation fixing $2 s_{13}^2 = h^2$ (with $h = q - q^{-1}$ as the intended reading) is assumed and not derived.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of the cleared rank-one $\mathrm{TM}_1$ projector identities}]
+  \label{prf:tm1-cleared-rank-one-projectors}
+  \blockannot[drafted]{prf:tm1-cleared-rank-one-projectors}{QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_projectors_complete_hermitian_idempotent_orthogonal}{meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors-proof.md}
+  \uses{prop:tm1-cleared-rank-one-projectors}
+The vectors $c_1, c_2, c_3$ form an orthonormal basis, and $(u_2, u_3)$ is obtained from $(c_2, c_3)$ by a unitary rotation in $\operatorname{span}(c_2, c_3)$ because $N^2 +\allowbreak{} 4\vert z\vert ^2 =\allowbreak{} (1 -\allowbreak{} \vert z\vert ^2)^2 +\allowbreak{} 4\vert z\vert ^2 =\allowbreak{} D^2$ and the cross-terms $2zN$ and $-2zN$ cancel.
+
+\emph{Item 1.} Multiplying the complementary orthogonal rank-one projectors $\vert c_1\rangle\langle c_1\vert $, $\vert u_2\rangle\langle u_2\vert $, $\vert u_3\rangle\langle u_3\vert $ by $S = 6D^2$ clears all denominators and replaces $6 / \sqrt{6}$ by $\sigma$, yielding polynomial entries in $R[\sigma, i]$ that satisfy $\sum_k \Pi_k = S I_3$, $\Pi_k^\dagger = \Pi_k$, $\operatorname{tr}(\Pi_k) = S$, $\Pi_k^2 = S \Pi_k$, and $\Pi_j \Pi_k = 0$ ($j \neq k$) by entrywise ring arithmetic.
+
+\emph{Items 2–4.} Since $(c_3)_0 = 0$ and $(c_2)_0 = 1/\sqrt{3}$, one reads $(\Pi_3)_{00} =\allowbreak{} 6 \cdot 4\vert z\vert ^2 / 3 =\allowbreak{} 8\vert z\vert ^2$ and $(\Pi_2)_{00} =\allowbreak{} 2 N^2 =\allowbreak{} 2(D^2 -\allowbreak{} 4\vert z\vert ^2)$, whence $3(\Pi_2)_{00} = S - 3(\Pi_3)_{00}$. Expanding $(\Pi_3)_{22} - (\Pi_3)_{11}$ cancels the diagonal terms and leaves $2(2t_1 N) \cdot 2\sigma =\allowbreak{} 8\sigma t_1 N$. Expanding $(\Pi_2)_{01}(\Pi_3)_{10}$ kills the $i$-component and leaves $4 t_2 N D^2$ along $\sigma i$; setting $t_1 = 0$ gives $N = 1 - t_2^2$ and $S_0 - 24 t_2^2 = 6(1 - t_2^2)^2$, verifying the cleared quadratic relation directly.
+
+\emph{Item 5.} Under $0 < h^2$ and $3h^2 < 2$, we have $2 - h^2 > 0$, $\Delta = 3(2 - h^2) > 0$, $\nu_1 = 2 - 3h^2 > 0$, $\Delta - 3\nu_1 = 6h^2 > 0$, and $3\nu_2 - \Delta = 3h^2 > 0$.
+\end{proof}
+
+\begin{theorem}[{Nearest-neighbor cleared skew-Cayley $\mathrm{SU}(3)$ unitarity and strictly positive bi-unitary determinant}]
+  \label{thm:nearest-neighbor-skew-cayley-su3}
+  \blockannot[compiled]{thm:nearest-neighbor-skew-cayley-su3}{QOU.StandardModel.StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_package}{meqou-geometry-and-mass/climax-volume-mass/nearest-neighbor-skew-cayley-su3.md}
+  \uses{meqou-foundations:def:gauge-action-groupoid}
+\emph{Let $R$ be a strictly linearly ordered commutative ring, and let $R[i] = R \times R$ be the formal Gaussian ring with multiplication $(x_1, y_1)(x_2, y_2) =\allowbreak{} (x_1 x_2 -\allowbreak{} y_1 y_2, x_1 y_2 +\allowbreak{} y_1 x_2)$, conjugation $\overline{(x, y)} = (x, -y)$, and squared modulus $\vert z\vert ^2 = x^2 + y^2 \in R$. For $z_{12}, z_{23}, z_{13} \in R[i]$, define the trace-free $3 \times 3$ skew-Hermitian generator}
+\[
+  K(z_{12}, z_{23}, z_{13})
+  \;=\; \begin{pmatrix}
+      0 & -z_{12} & -z_{13} \\
+      \bar z_{12} & 0 & -z_{23} \\
+      \bar z_{13} & \bar z_{23} & 0
+    \end{pmatrix}
+  \qquad (K^\dagger = -K).
+\]
+
+\begin{enumerate}
+  \item \textbf{Triangle-loop imaginary determinant versus nearest-neighbor real determinant.} \emph{For arbitrary $z_{12}, z_{23}, z_{13} \in R[i]$,}
+\[
+  \operatorname{Im}\det\bigl(I_3 + K(z_{12}, z_{23}, z_{13})\bigr)
+  \;=\; 2\operatorname{Im}(z_{12} z_{23} \bar z_{13}).
+\]
+\emph{When $z_{13} = 0$, $\operatorname{Im}\det\bigl(I_3 +\allowbreak{} K(z_{12}, z_{23}, 0)\bigr) =\allowbreak{} 0$, $\operatorname{Re}\det\bigl(I_3 +\allowbreak{} K(z_{12}, z_{23}, 0)\bigr) =\allowbreak{} 1 +\allowbreak{} \vert z_{12}\vert ^2 +\allowbreak{} \vert z_{23}\vert ^2$, and $\det\bigl(I_3 -\allowbreak{} K(z_{12}, z_{23}, 0)\bigr) =\allowbreak{} \det\bigl(I_3 +\allowbreak{} K(z_{12}, z_{23}, 0)\bigr)$ identically.}
+  \item \textbf{Adjugate-cleared skew-Cayley $\mathrm{SU}(3)$ unitary.} \emph{Put $D(z_{12}, z_{23}) =\allowbreak{} 1 +\allowbreak{} \vert z_{12}\vert ^2 +\allowbreak{} \vert z_{23}\vert ^2 \in R$ and define}
+\[
+  N(z_{12}, z_{23})
+  \;=\; \begin{pmatrix}
+      1 - |z_{12}|^2 + |z_{23}|^2 & 2 z_{12} & 2 z_{12} z_{23} \\
+      -2\bar z_{12} & 1 - |z_{12}|^2 - |z_{23}|^2 & 2 z_{23} \\
+      2\bar z_{12}\bar z_{23} & -2\bar z_{23} & 1 + |z_{12}|^2 - |z_{23}|^2
+    \end{pmatrix}.
+\]
+\emph{Then $N(z_{12}, z_{23})^\dagger N(z_{12}, z_{23}) =\allowbreak{} D(z_{12}, z_{23})^2 I_3 =\allowbreak{} N(z_{12}, z_{23}) N(z_{12}, z_{23})^\dagger$, and $\det N(z_{12}, z_{23}) =\allowbreak{} \bigl(D(z_{12}, z_{23})^3, 0\bigr)$.}
+  \item \textbf{Strictly real positive bi-unitary product determinant.} \emph{For arbitrary nearest-neighbor parameter pairs $(w_{12}^L, w_{23}^L, w_{12}^R, w_{23}^R, z_{12}^L, z_{23}^L, z_{12}^R, z_{23}^R) \in R[i]^8$ and strictly positive diagonal entries $x_1, x_2, x_3, y_1, y_2, y_3 > 0$ in $R$, the cleared bi-unitary matrices $M_A^{\mathrm{cl}} =\allowbreak{} N(w_{12}^L, w_{23}^L)\operatorname{diag}(x_1, x_2, x_3) N(w_{12}^R, w_{23}^R)^\dagger$ and $M_B^{\mathrm{cl}} =\allowbreak{} N(z_{12}^L, z_{23}^L)\operatorname{diag}(y_1, y_2, y_3) N(z_{12}^R, z_{23}^R)^\dagger$ satisfy}
+\[
+  \operatorname{Im}\det(M_A^{\mathrm{cl}} M_B^{\mathrm{cl}}) = 0
+  \qquad\text{and}\qquad
+  \operatorname{Re}\det(M_A^{\mathrm{cl}} M_B^{\mathrm{cl}}) > 0.
+\]
+  \item \textbf{Coexistence of real cube determinant and nonzero off-diagonal imaginary product.} \emph{For $V^{\mathrm{cl}} =\allowbreak{} N(w_{12}, w_{23})^\dagger N(z_{12}, z_{23})$ evaluated at $w_{12} = (0, a_1)$, $w_{23} = (c_1, 0)$, $z_{12} = (a_2, 0)$, $z_{23} = (c_2, 0)$ with $a_1, a_2, c_1, c_2 \in R$, one has $\det V^{\mathrm{cl}} =\allowbreak{} \bigl(D(w_{12}, w_{23})^3 D(z_{12}, z_{23})^3, 0\bigr)$ and}
+\[
+  \operatorname{Im}\bigl(V_{12}^{\mathrm{cl}}\,\overline{V_{13}^{\mathrm{cl}}}\bigr)
+  \;=\; 4 a_1 a_2 (1 - a_1^2 + c_1^2)(c_2 - c_1)(1 + a_2^2 + c_2^2).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of nearest-neighbor cleared skew-Cayley $\mathrm{SU}(3)$ unitarity and determinant positivity}]
+  \label{prf:nearest-neighbor-skew-cayley-su3}
+  \blockannot[drafted]{prf:nearest-neighbor-skew-cayley-su3}{QOU.StandardModel.StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_package}{meqou-geometry-and-mass/climax-volume-mass/nearest-neighbor-skew-cayley-su3-proof.md}
+  \uses{thm:nearest-neighbor-skew-cayley-su3}
+\emph{Item 1.} Expanding the $3 \times 3$ determinant of $I_3 + K(z_{12}, z_{23}, z_{13})$ over $R[i]$ yields $(1 +\allowbreak{} \vert z_{12}\vert ^2 +\allowbreak{} \vert z_{23}\vert ^2 +\allowbreak{} \vert z_{13}\vert ^2, 0) +\allowbreak{} (z_{12} z_{23} \bar z_{13} -\allowbreak{} \overline{z_{12} z_{23} \bar z_{13}})$, whose imaginary part is $2\operatorname{Im}(z_{12} z_{23} \bar z_{13})$. At $z_{13} = 0$ the imaginary part vanishes and the real part $1 +\allowbreak{} \vert z_{12}\vert ^2 +\allowbreak{} \vert z_{23}\vert ^2$ is even in $(z_{12}, z_{23})$, giving equality with $\det(I_3 - K)$.
+
+\emph{Item 2.} Direct $3 \times 3$ multiplication in $R[i]$ verifies $N^\dagger N = D^2 I_3 = N N^\dagger$, and expanding the $3 \times 3$ determinant gives $(D^3, 0)$.
+
+\emph{Item 3.} By multiplicativity of $\det_3$ and $\det(M^\dagger) = \overline{\det M}$, each factor $N(\cdot)$ and $N(\cdot)^\dagger$ contributes the strictly positive real scalar $D(\cdot)^3 \ge 1$, while the diagonal factors contribute $x_1 x_2 x_3 > 0$ and $y_1 y_2 y_3 > 0$. Thus $\det(M_A^{\mathrm{cl}} M_B^{\mathrm{cl}})$ has imaginary part $0$ and strictly positive real part.
+
+\emph{Item 4.} Multiplicativity of $\det_3$ gives $\det V^{\mathrm{cl}} =\allowbreak{} (D(w)^3 D(z)^3, 0)$, and direct polynomial expansion of $V_{12}^{\mathrm{cl}}\overline{V_{13}^{\mathrm{cl}}}$ in $R[i]$ produces the factored imaginary part $4 a_1 a_2 (1 -\allowbreak{} a_1^2 +\allowbreak{} c_1^2)(c_2 -\allowbreak{} c_1)(1 +\allowbreak{} a_2^2 +\allowbreak{} c_2^2)$.
+\end{proof}
+
+\begin{theorem}[{Two-sector cleared skew-Cayley product, phase quadrature, and strict quartet maximization}]
+  \label{thm:two-sector-skew-cayley-quartet-max}
+  \blockannot[compiled]{thm:two-sector-skew-cayley-quartet-max}{QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package}{meqou-geometry-and-mass/climax-volume-mass/two-sector-skew-cayley-quartet-max.md}
+  \uses{thm:nearest-neighbor-skew-cayley-su3}
+\emph{Let $R$ be a strictly linearly ordered commutative ring with formal Gaussian ring $R[i] = R \times R$, and let $D(z_{12}, z_{23})$ and $N(z_{12}, z_{23})$ be the denominator and adjugate-cleared skew-Cayley unitary of \hyperref[thm:nearest-neighbor-skew-cayley-su3]{the nearest-neighbor skew-Cayley theorem}. For $w_{12}, w_{23}, z_{12}, z_{23} \in R[i]$, set $D_A = D(w_{12}, w_{23})$, $D_B = D(z_{12}, z_{23})$, and $V =\allowbreak{} N(w_{12}, w_{23})^\dagger N(z_{12}, z_{23})$. For scalar amplitudes $a_1, a_2, b_1, b_2 \in R$ and a point $(c_1, s_1) \in R^2$ on the algebraic unit circle $c_1^2 + s_1^2 = 1$, define}
+\[
+  V_{\mathrm{gen}} \;=\; N\bigl((a_1 c_1, a_1 s_1), (b_1, 0)\bigr)^\dagger N\bigl((a_2, 0), (b_2, 0)\bigr), \qquad
+  V_{\mathrm{orth}} \;=\; N\bigl((0, a_1), (b_1, 0)\bigr)^\dagger N\bigl((a_2, 0), (b_2, 0)\bigr),
+\]
+\emph{let $V_{0,\mathrm{gen}}, V_{0,\mathrm{orth}}$ be their $b_1 = 0$ specialisations, and put}
+\[
+  \begin{aligned}
+    A_{12} &= 2 a_2 (1 - a_1^2 + b_1^2), &
+    B_{12} &= -2 a_1 (1 - a_2^2 - b_2^2 + 2 b_1 b_2), \\
+    C_{13} &= 2 a_2 b_2 (1 - a_1^2 + b_1^2), &
+    D_{13} &= 2 a_1 \bigl(-2 b_2 + b_1(1 + a_2^2 - b_2^2)\bigr).
+  \end{aligned}
+\]
+\emph{Assume $0 < a_1$, $a_1^2 < 1$, $0 < a_2$, $0 < b_2$, and $b_2^2 < 1 + a_2^2$. Then:}
+
+\begin{enumerate}
+  \item \textbf{Exact two-sector $\mathrm{SU}(3)$ unitarity and real cube determinant.} \emph{For all $w_{12}, w_{23}, z_{12}, z_{23} \in R[i]$,}
+\[
+  V^\dagger V = (D_A^2 D_B^2)\,I_3 = V V^\dagger, \qquad
+  \det V = (D_A^3 D_B^3, 0).
+\]
+  \item \textbf{Circle phase interference and orthogonal quadrature.} \emph{Along $c_1^2 + s_1^2 = 1$,}
+\[
+  |(V_{\mathrm{gen}})_{12}|^2 = A_{12}^2 + B_{12}^2 + 2 A_{12} B_{12} c_1, \qquad
+  |(V_{\mathrm{gen}})_{13}|^2 = C_{13}^2 + D_{13}^2 + 2 C_{13} D_{13} c_1,
+\]
+\emph{collapsing at the orthogonal point $(c_1, s_1) = (0, 1)$ to $\vert (V_{\mathrm{orth}})_{12}\vert ^2 =\allowbreak{} A_{12}^2 +\allowbreak{} B_{12}^2$ and $\vert (V_{\mathrm{orth}})_{13}\vert ^2 =\allowbreak{} C_{13}^2 +\allowbreak{} D_{13}^2$.}
+  \item \textbf{Subblock quartet equality, $s_1$-linearity, and strict maximization.} \emph{With cleared four-entry rephasing quartets $J_{12}^{\mathrm{cl}}(M) =\allowbreak{} \operatorname{Im}(M_{11} M_{22} \bar M_{12} \bar M_{21})$ and $J_{23}^{\mathrm{cl}}(M) =\allowbreak{} \operatorname{Im}(M_{12} M_{23} \bar M_{13} \bar M_{22})$, one has $J_{12}^{\mathrm{cl}}(V) =\allowbreak{} J_{23}^{\mathrm{cl}}(V)$ identically, together with}
+\[
+  \begin{aligned}
+    \operatorname{Im}\bigl((V_{\mathrm{gen}})_{12}\,\overline{(V_{\mathrm{gen}})_{13}}\bigr)
+      &= 4 s_1 a_1 a_2 (1 - a_1^2 + b_1^2)(b_2 - b_1)(1 + a_2^2 + b_2^2), \\
+    J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}})
+      &= 8 s_1 a_1 a_2 b_2^2 (1 - a_1^2)(1 + a_1^2)^2 (1 + a_2^2 - b_2^2)(1 + a_2^2 + b_2^2),
+  \end{aligned}
+\]
+\emph{and the strict global maximum over $c_1^2 + s_1^2 = 1$ at $(c_1, s_1) = (0, 1)$:}
+\[
+  0 < J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}), \qquad
+  J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}}) \le J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}), \qquad
+  s_1 \ne 1 \implies J_{12}^{\mathrm{cl}}(V_{0,\mathrm{gen}}) < J_{12}^{\mathrm{cl}}(V_{0,\mathrm{orth}}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of two-sector skew-Cayley unitarity, quadrature, and quartet maximization}]
+  \label{prf:two-sector-skew-cayley-quartet-max}
+  \blockannot[drafted]{prf:two-sector-skew-cayley-quartet-max}{QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package}{meqou-geometry-and-mass/climax-volume-mass/two-sector-skew-cayley-quartet-max-proof.md}
+  \uses{thm:two-sector-skew-cayley-quartet-max}
+\emph{Item 1.} Applying \hyperref[thm:nearest-neighbor-skew-cayley-su3]{the nearest-neighbor skew-Cayley theorem} to $N_A = N(w_{12}, w_{23})$ and $N_B = N(z_{12}, z_{23})$ gives $V^\dagger V =\allowbreak{} N_B^\dagger (N_A N_A^\dagger) N_B =\allowbreak{} D_A^2 D_B^2 I_3$, similarly $V V^\dagger = D_A^2 D_B^2 I_3$, and $\det V =\allowbreak{} \overline{\det N_A}\det N_B =\allowbreak{} (D_A^3 D_B^3, 0)$.
+
+\emph{Item 2.} Expanding the $(1, 2)$ and $(1, 3)$ entries of $V_{\mathrm{gen}}$ in $R[i]$ expresses them as $A_{12} + B_{12}(c_1, -s_1)$ and $C_{13} + D_{13}(c_1, -s_1)$ (up to conjugation sign on $s_1$). Taking squared moduli and applying $c_1^2 + s_1^2 = 1$ yields the interference laws; setting $(c_1, s_1) = (0, 1)$ kills the $c_1$ cross-term.
+
+\emph{Item 3.} Row orthogonality of $V$ (since $V V^\dagger = D_A^2 D_B^2 I_3$) implies $V_{11}\bar V_{21} +\allowbreak{} V_{12}\bar V_{22} +\allowbreak{} V_{13}\bar V_{23} =\allowbreak{} 0$; multiplying by $V_{22}\bar V_{12}$ and taking imaginary parts forces $J_{12}^{\mathrm{cl}}(V) =\allowbreak{} J_{23}^{\mathrm{cl}}(V)$. Evaluating on $V_{\mathrm{gen}}$ and $V_{0,\mathrm{gen}}$ factors out $s_1$ linearly with strictly positive prefactor $P =\allowbreak{} 8 a_1 a_2 b_2^2 (1 -\allowbreak{} a_1^2)(1 +\allowbreak{} a_1^2)^2 (1 +\allowbreak{} a_2^2 -\allowbreak{} b_2^2)(1 +\allowbreak{} a_2^2 +\allowbreak{} b_2^2) >\allowbreak{} 0$. Along $c_1^2 + s_1^2 = 1$ in a strictly ordered ring, $s_1^2 \le 1$, hence $s_1 \le 1$ with strict inequality whenever $s_1 \ne 1$, giving the unique strict maximum at $(c_1, s_1) = (0, 1)$.
+\end{proof}
+
+\begin{proposition}[{Strict monotonicity and scale-invariant intercept of affine laws over ordered rings}]
+  \label{prop:affine-scale-invariance-no-go}
+  \blockannot[drafted]{prop:affine-scale-invariance-no-go}{QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s}{meqou-geometry-and-mass/climax-volume-mass/affine-scale-invariance-no-go.md}
+\emph{Let $R$ be a strictly linearly ordered commutative ring, and let $b, L_1, L_2, a_1, a_2 \in R$ satisfy $b > 0$, $L_1 < L_2$, and $a_2 - a_1 = b\,(L_2 - L_1)$. Then:}
+
+\begin{enumerate}
+  \item \emph{For every integer $0 \le n \le 6$, $33 - 2n > 0$ in $\mathbb{Z}$.}
+  \item \emph{$a_1 < a_2$; consequently, no constant $c \in R$ satisfies both $a_1 = c$ and $a_2 = c$.}
+  \item \emph{The affine intercept combination is scale-invariant: $b L_2 - a_2 = b L_1 - a_1$.}
+\end{enumerate}
+
+Furthermore, for any positive element $y > 0$ and invertible $q > 1$ in $R$, $q^{-1} y < y < q y$, so multiplying a fixed quantity by an unrestricted integer power $q^p$ can shift it strictly upward or downward (\texttt{three\_\allowbreak{}strand\_\allowbreak{}wedderburn\_\allowbreak{}unity\_\allowbreak{}and\_\allowbreak{}free\_\allowbreak{}exponent\_\allowbreak{}antifit}).
+
+\begin{quote}
+\textbf{Scope.} The affine running law is a hypothesis. The proposition does not compute a scale $\Lambda$ or a running coupling; no value of $\Lambda$ is derived. The corresponding premise class in the Lean development holds one unspecified number and a flag, and has no instance.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of affine strict monotonicity and scale-invariant intercept}]
+  \label{prf:affine-scale-invariance-no-go}
+  \blockannot[drafted]{prf:affine-scale-invariance-no-go}{QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s}{meqou-geometry-and-mass/climax-volume-mass/affine-scale-invariance-no-go-proof.md}
+  \uses{prop:affine-scale-invariance-no-go}
+\emph{Item 1.} For $n \le 6$, $2n \le 12 < 33$.
+
+\emph{Item 2.} Since $b > 0$ and $L_2 - L_1 > 0$ in a strictly ordered ring, $a_2 - a_1 = b(L_2 - L_1) > 0$, so $a_1 < a_2$. If $a_1 = c = a_2$, then $c < c$, impossible.
+
+\emph{Item 3.} Rearranging $a_2 - a_1 = b(L_2 - L_1)$ directly gives $b L_2 - a_2 = b L_1 - a_1$.
+\end{proof}
+
+\begin{proposition}[{Parameter-blind functions cannot match $11N - 2n$, and discrete Hecke step identities}]
+  \label{prop:parameter-blind-linear-slope-no-go}
+  \blockannot[drafted]{prop:parameter-blind-linear-slope-no-go}{QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind}{meqou-geometry-and-mass/climax-volume-mass/parameter-blind-linear-slope-no-go.md}
+\emph{Let $R$ be a commutative ring in which $6 \neq 0$. If $s \colon R \times R \to R$ satisfies $s(3, n) = s(3, 0)$ for every $n \in R$, then $s$ cannot coincide with the linear function $(N, n) \mapsto 11N - 2n$.}
+
+Three standard discrete rational families depending only on a level $k$, a deformation parameter $q$, or a separation parameter $\ell$ are independent of $n$ and satisfy the following exact polynomial identities:
+
+\begin{itemize}
+  \item \emph{Rational weight step:} For $F(k) = (N^2 - 1)k/(k + N)$, the cleared forward difference $(k + 1)(k + N) - k(k + 1 + N)$ equals $N$, so $F(k + 1) - F(k)$ has cleared numerator $(N^2 - 1)N$ (\texttt{ocneanu\_\allowbreak{}power\_\allowbreak{}law\_\allowbreak{}and\_\allowbreak{}discrete\_\allowbreak{}step}).
+  \item \emph{Level-$3$ branching step:} For $J(k, q) =\allowbreak{} \bigl((k +\allowbreak{} 3)q^8 +\allowbreak{} (2k +\allowbreak{} 2)q^4 +\allowbreak{} 5k -\allowbreak{} 5\bigr)/(8k q^2)$, the cleared forward difference $J(k + 1, q) - J(k, q)$ has numerator $-8 q^2 (q^2 - 1)(q^2 + 1)(3q^4 + 5)$. Over a strictly ordered ring with $q > 1$ invertible, this numerator is strictly negative at $q$ and strictly positive at $q^{-1}$ (\texttt{jm\allowbreak{}Su3\_\allowbreak{}discrete\_\allowbreak{}step\_\allowbreak{}sign\_\allowbreak{}flips\_\allowbreak{}ordered}).
+  \item \emph{Channel Casimir gap:} For quadratic Casimirs $c_1, c_2$, the doubled exponent difference $(c_R - c_1 - c_2)$ between $c_R = N$ and $c_R = 0$ equals $N$ independently of $c_1, c_2$; the linear form $N(\kappa_1 \log \ell -\allowbreak{} \kappa_2 \theta)$ is independent of $\ell$ whenever $\kappa_1 = 0$ (\texttt{kz\_\allowbreak{}real\_\allowbreak{}patch\_\allowbreak{}q\_\allowbreak{}zero\_\allowbreak{}running\_\allowbreak{}and\_\allowbreak{}no\_\allowbreak{}resonance}).
+\end{itemize}
+
+\begin{quote}
+\textbf{Scope.} The statement excludes these three quantities as sources of the one-loop slope, as long as $k$, $q$ and $\ell$ do not themselves depend on $n$. It does not show that no quantity of the model can produce it. In the Lean development, the condition that a given slope function equals $11N - 2n$ is a named premise, with no instance; no scale variable is constructed.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of the parameter-blind linear-slope obstruction and discrete step identities}]
+  \label{prf:parameter-blind-linear-slope-no-go}
+  \blockannot[drafted]{prf:parameter-blind-linear-slope-no-go}{QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.jmSu3_discrete_step_factorised}{meqou-geometry-and-mass/climax-volume-mass/parameter-blind-linear-slope-no-go-proof.md}
+  \uses{prop:parameter-blind-linear-slope-no-go}
+If $s(N, n) = 11N - 2n$ for all $N, n \in R$, then $s(3, 0) = 33$ and $s(3, 3) = 27$. Parameter-blindness $s(3, 3) = s(3, 0)$ yields $27 = 33$, hence $6 = 0$, contradicting the hypothesis $6 \neq 0$.
+
+For the three companion identities: $(k + 1)(k + N) - k(k + 1 + N) = N$ by expansion; writing the numerator of $J(k, q)$ as $kA + B$ with $A = q^8 + 2q^4 + 5$ and $B =\allowbreak{} 3q^8 +\allowbreak{} 2q^4 -\allowbreak{} 5 =\allowbreak{} (q^4 -\allowbreak{} 1)(3q^4 +\allowbreak{} 5) =\allowbreak{} (q^2 -\allowbreak{} 1)(q^2 +\allowbreak{} 1)(3q^4 +\allowbreak{} 5)$, the cleared step $8q^2\bigl(k((k +\allowbreak{} 1)A +\allowbreak{} B) -\allowbreak{} (k +\allowbreak{} 1)(kA +\allowbreak{} B)\bigr)$ equals $-8q^2 B$, whose sign reverses under $q \mapsto q^{-1}$ when $q > 1$; and $(N -\allowbreak{} c_1 -\allowbreak{} c_2) -\allowbreak{} (0 -\allowbreak{} c_1 -\allowbreak{} c_2) =\allowbreak{} N$, while $\kappa_1 = 0$ kills the $\log \ell$ term.
+\end{proof}
+
 \section{Задачи: trefoil crossing energy and building-block $q$-momenta}
 \label{sec:climax-zadachi}
 \sectionannot{sec:climax-zadachi}
@@ -30781,6 +31921,12 @@ Francesco D'Andrea and Pierre Martinetti.
 \newblock {\em Symmetry, Integrability and Geometry: Methods and Applications},
   6:057, 2010.
 
+\bibitem{deligne-mumford1969}
+Pierre Deligne and David Mumford.
+\newblock {The irreducibility of the space of curves of given genus}.
+\newblock {\em Publications Math{\'{e}}matiques de l'IH{\'{E}}S}, 36:75--109,
+  1969.
+
 \bibitem{dgkmsv2009}
 Dennis DeTurck, Herman Gluck, Rafal Komendarczyk, Paul Melvin, Clayton
   Shonkwiler, and David~Shea Vela-Vick.
@@ -31179,6 +32325,19 @@ Jonathan~L. Gross and Thomas~W. Tucker.
 \newblock {\em {Topological Graph Theory}}.
 \newblock Wiley-Interscience, 1987.
 
+\bibitem{sga7-ix}
+Alexander Grothendieck.
+\newblock {Mod{\`{e}}les de N{\'{e}}ron et monodromie}.
+\newblock In {\em Groupes de monodromie en g{\'{e}}om{\'{e}}trie
+  alg{\'{e}}brique. I (SGA 7 I)}, number 288 in Lecture Notes in Mathematics.
+  Springer-Verlag, 1972.
+
+\bibitem{gueritaud2006}
+François Gu{\'{e}}ritaud.
+\newblock {On canonical triangulations of once-punctured torus bundles and
+  two-bridge link complements}.
+\newblock {\em Geometry \& Topology}, 10(3):1239--1284, 2006.
+
 \bibitem{haag-kastler1964}
 Rudolf Haag and Daniel Kastler.
 \newblock {An algebraic approach to quantum field theory}.
@@ -31368,6 +32527,11 @@ V.~F.~R. Jones.
 Vaughan F.~R. Jones.
 \newblock {Index for subfactors}.
 \newblock {\em Inventiones Mathematicae}, 72(1):1--25, 1983.
+
+\bibitem{kani-rosen1989}
+E.~Kani and M.~Rosen.
+\newblock {Idempotent relations and factors of Jacobians}.
+\newblock {\em Mathematische Annalen}, 284(4):307--328, 1989.
 
 \bibitem{kantorovich1942}
 Leonid~V. Kantorovich.
@@ -31835,6 +32999,11 @@ Walter~D. Neumann and Alan~W. Reid.
   University Mathematical Research Institute Publications, pages 273--310. de
   Gruyter, 1992.
 
+\bibitem{neumann-yang1999}
+Walter~D. Neumann and Jun Yang.
+\newblock {Bloch invariants of hyperbolic 3-manifolds}.
+\newblock {\em Duke Mathematical Journal}, 96(1):29--59, 1999.
+
 \bibitem{neumann-zagier1985}
 Walter~D. Neumann and Don Zagier.
 \newblock {Volumes of hyperbolic three-manifolds}.
@@ -31913,10 +33082,21 @@ Sorin Popa.
 \newblock {Classification of amenable subfactors of type II}.
 \newblock {\em Acta Mathematica}, 172(2):163--255, 1994.
 
+\bibitem{porti2015}
+Joan Porti.
+\newblock {Reidemeister torsion, hyperbolic three-manifolds, and character
+  varieties}.
+\newblock 2015.
+
 \bibitem{prasad1973}
 Gopal Prasad.
 \newblock {Strong rigidity of $\mathbb{Q}$-rank 1 lattices}.
 \newblock {\em Inventiones Mathematicae}, 21(4):255--286, 1973.
+
+\bibitem{ram2003}
+Arun Ram.
+\newblock {Affine Hecke algebras and generalized standard Young tableaux}.
+\newblock {\em Journal of Algebra}, pages 367--415, 2003.
 
 \bibitem{ram2006}
 Arun Ram.
@@ -31933,6 +33113,12 @@ Roshdi Rashed.
 John~G. Ratcliffe.
 \newblock {\em {Foundations of Hyperbolic Manifolds}}.
 \newblock Graduate Texts in Mathematics 149. Springer, 3rd edition, 2019.
+
+\bibitem{raynaud1970}
+Michel Raynaud.
+\newblock {Sp{\'{e}}cialisation du foncteur de Picard}.
+\newblock {\em Publications Math{\'{e}}matiques de l'IH{\'{E}}S}, 38:27--76,
+  1970.
 
 \bibitem{regge1961}
 Tullio Regge.
@@ -32081,6 +33267,11 @@ Jean-Pierre Serre.
 \newblock {\em {Linear Representations of Finite Groups}}.
 \newblock Number~42 in Graduate Texts in Mathematics. Springer, 1977.
 
+\bibitem{serre-tate1968}
+Jean-Pierre Serre and John Tate.
+\newblock {Good reduction of abelian varieties}.
+\newblock {\em Annals of Mathematics}, 88:492--517, 1968.
+
 \bibitem{shi2002}
 Y.~Shi.
 \newblock {Both Toffoli and Controlled-NOT need little help to do universal
@@ -32091,6 +33282,17 @@ Y.~Shi.
 A.~I. Shirshov.
 \newblock {Some algorithmic problems for Lie algebras}.
 \newblock {\em Sibirskii Matematicheskii Zhurnal}, 3:292--296, 1962.
+
+\bibitem{silverman1994}
+Joseph~H. Silverman.
+\newblock {\em {Advanced Topics in the Arithmetic of Elliptic Curves}}.
+\newblock Number 151 in Graduate Texts in Mathematics. Springer-Verlag, 1994.
+
+\bibitem{silverman2009}
+Joseph~H. Silverman.
+\newblock {\em {The Arithmetic of Elliptic Curves}}.
+\newblock Number 106 in Graduate Texts in Mathematics. Springer, 2nd edition,
+  2009.
 
 \bibitem{stanley1999}
 Richard~P. Stanley.

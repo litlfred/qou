@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2071,7 +2071,7 @@ A strand absorbs or emits a $W$ through the vertex of the triplet, which is uniq
 \[
   \sigma_0^4 \in B_2 ,
 \]
-whose closure is the two-component torus link $T(2,4)$ with linking number $2$. It enters the conjectured ratio of the $W$ and $Z$ masses. It commutes with charge and is a scalar on the triplet, so it neither changes a letter nor tells $W^+$ from $W^-$. Its use for the mass is \textbf{conditional on the \hyperref[ident:electroweak-higgs-torus-link-triplet]{electroweak torus-link identification}}.
+whose closure is the two-component torus link $T(2,4)$ with linking number $2$. It enters the rules that give the ratio of the $W$ and $Z$ masses. It commutes with charge and is a scalar on the triplet, so it neither changes a letter nor tells $W^+$ from $W^-$. Its use for the mass is \textbf{conditional on the \hyperref[ident:electroweak-higgs-torus-link-triplet]{electroweak torus-link identification}}.
 \end{definition}
 
 \begin{definition}[{Z boson}]
@@ -2814,7 +2814,7 @@ All five guides use one idea from Volume 0 (\emph{Foundations}). A particle is m
   Y^* \otimes Y \;=\; \emptystrand \oplus G .
 \]
 
-The part $\emptystrand$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, $G$, is the \emph{carrier}: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. For the strands of \hyperref[def:standard-model]{the Standard Model}, the number of states equals the degree.
+The part $\emptystrand$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, $G$, is the \emph{carrier}: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. This is the same for every strand, and \hyperref[prop:meson-octet-decomposition]{the carrier does not split further}. For the strands of \hyperref[def:standard-model]{the Standard Model}, the number of states equals the degree.
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l}
@@ -2835,11 +2835,11 @@ The three weak states and the hypercharge phase are not yet the observed particl
 \begin{definition}[{The Standard Model}]
   \label{def:standard-model}
   \blockannot[compiled]{def:standard-model}{QOU.StandardModel.Axioms}{meqou-standard-model/sm-forces-and-charges/standard-model.md}
-  \uses{meqou-foundations:def:quantum-universe, meqou-foundations:def:quantum-universe-model, meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:rigid-monoidal-category, meqou-foundations:def:fundamental-object, meqou-foundations:def:strand-force, meqou-foundations:def:strand-degree, meqou-foundations:def:hecke-strand, meqou-foundations:def:strand-sector, meqou-foundations:def:independent-strands, meqou-foundations:def:elementary-strand, meqou-foundations:def:exterior-states-of-a-sum, meqou-foundations:prop:exterior-states-of-a-sum}
+  \uses{meqou-foundations:def:quantum-universe, meqou-foundations:def:quantum-universe-model, meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:rigid-monoidal-category, meqou-foundations:def:fundamental-object, meqou-foundations:def:strand-force, meqou-foundations:def:strand-degree, meqou-foundations:def:hecke-strand, meqou-foundations:def:coherent-strands, meqou-foundations:def:aether-parameter, meqou-foundations:def:strand-sector, meqou-foundations:def:independent-strands, meqou-foundations:def:elementary-strand, meqou-foundations:def:exterior-states-of-a-sum, meqou-foundations:prop:exterior-states-of-a-sum}
 Let $\mathbf{C}$ be an $R$-linear quantum observable universe over a commutative ring $R$ whose tensor product is $R$-bilinear and whose transcription preserves crossings. Then $\mathbf{C}$ is a \textbf{\defterm{standard-model}{Standard Model}} if it carries three independent elementary strands $(V, W, L)$ and a distinguished object $\mathcal{M}$ (the \textbf{\defterm{sm-matter-object}{matter object}}) satisfying:
 
 \begin{itemize}
-  \item \textbf{S0} \emph{(Strands)} $V$ is a fundamental Hecke strand of degree $2$, $W$ is a fundamental Hecke strand of degree $3$, and $L$ is a line. Both $V$ and $W$ have carriers, their exterior powers exist and have duals, and every dualisable object of $\mathbf{C}$ lies in the sector $\langle V, W, L \rangle$.
+  \item \textbf{S0} \emph{(Strands)} $V$ is a fundamental Hecke strand of degree $2$, $W$ is a fundamental Hecke strand of degree $3$, and $L$ is a line. $V$ and $W$ are coherent: one $q$, the aether deformation parameter, serves for both crossings. Both $V$ and $W$ have carriers, their exterior powers exist and have duals, and every dualisable object of $\mathbf{C}$ lies in the sector $\langle V, W, L \rangle$.
   \item \textbf{S1} \emph{(One generation, after Furey)} There exist integers $(x, y) \neq (0, 0)$ such that, for the charged strands $W_x := W \otimes L^{\otimes x}$ and $V_y := V \otimes L^{\otimes y}$ (with $L^{\otimes(-m)} :=\allowbreak{} (L^*)^{\otimes m}$ for $m > 0$), the even exterior object $\mathcal{G} :=\allowbreak{} \Lambda^{\mathrm{even}}(W_x \oplus\allowbreak{} V_y)$ (the \textbf{\defterm{sm-generation}{generation object}}) has the odd exterior object as its dual:
 \[
   \mathcal{G}^* \;\cong\; \Lambda^{\mathrm{odd}}(W_x \oplus V_y).
@@ -3244,8 +3244,6 @@ A line has no carrier inside its own pair, because $L^* \otimes L$ is only the v
 
 Charged particles interact by emitting and absorbing photons. The photon has no charge itself, so a photon does not turn the phase of another photon: photons do not interact with each other directly. The photon also has no mass, so the force reaches arbitrarily far and falls off as the inverse square of distance.
 
-When low-energy photons scatter off a composite nucleon (Compton scattering), the angular intensity $I(\cos\theta) =\allowbreak{} 2\alpha_{E1}(1 +\allowbreak{} \cos^2\theta) +\allowbreak{} 4\beta_{M1}\cos\theta$ separates the forward Baldin sum $S_{\mathrm{fwd}} =\allowbreak{} \alpha_{E1} +\allowbreak{} \beta_{M1}$ from the backward combination $S_{\mathrm{bwd}} =\allowbreak{} \alpha_{E1} -\allowbreak{} \beta_{M1}$. Evaluated from the calibrated pion-cloud and axial couplings without fitted parameters, the Bernard--Kaiser--Meißner chiral pion cloud obeys the exact $10 : 1$ ratio $\alpha_{E1}^{(\pi)} =\allowbreak{} 10\beta_{M1}^{(\pi)}$ and yields the Baldin sum rule $\alpha_{E1}^p +\allowbreak{} \beta_{M1}^p =\allowbreak{} 13.794 \times 10^{-4}\;\mathrm{fm}^3$ ($-0.015\sigma$ against the PDG \cite{pdg2024}/MAMI value $13.8 \pm 0.4$). In the magnetic channel, the $3 : 2$ Langevin diamagnetic split ($+0.47\sigma$) cancels against $\Delta(1232)$ paramagnetism to keep $\beta_{M1} < \alpha_{E1}$ while flipping the sign of the forward spin polarizability $\gamma_0^p$ negative whenever $\Delta_M \gamma_0^{(\pi)} <\allowbreak{} \beta_\Delta$.
-
 \emph{Further reading:} \cite[Ch.~4]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-4--qed/}{Chapter 4: QED}); \cite[Ch.~1]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{chapter PDF}).
 
 \section{One vertex}
@@ -3254,14 +3252,10 @@ When low-energy photons scatter off a composite nucleon (Compton scattering), th
 \phantomsection\label{prose:sm-qed-vertex}
 \textbf{One vertex.} Every process in QED is built from a single vertex: a charged line comes in, a charged line goes out, and a photon line is attached. Its strength is the electric charge, and the fine-structure constant, proportional to the square of that charge, is a small number, so diagrams with more vertices contribute less. Electron scattering is two vertices joined by a photon; a photon turning into an electron and a positron is the same vertex turned on its side. Turning a diagram on its side exchanges a particle going forward for its antiparticle going backward, which is why every charged particle has an antiparticle of opposite charge.
 
-At one-loop and light-by-light order, the same electromagnetic vertex links neutral pseudoscalar decays directly to the anomalous magnetic moment of the muon without fitted parameters. Because the Adler--Bell--Jackiw $\pi^0 \to \gamma\gamma$ decay rate scales as $N_c^2$, the calibrated pion decay constant uniquely selects $N_c = 3$ ($7.6354\;\mathrm{eV}$, $-1.42\sigma$ at leading order and $7.9792\;\mathrm{eV}$, $+1.51\sigma$ at next-to-leading order against PrimEx-II, excluding $N_c = 1, 2, 4$ by $37\sigma$ to $59\sigma$) and fixes a mixing-angle-free Feldmann--Kroll--Stech $\eta/\eta' \to \gamma\gamma$ sum rule. Inserting the Koszul vector scale $m_\rho = 775.311\;\mathrm{MeV}$ into the Knecht--Nyffeler double-vector-meson-dominance hadronic light-by-light integral yields $a_\mu^{\mathrm{HLbL};\pi^0+\eta+\eta'} =\allowbreak{} 83.683 \times 10^{-11}$ ($-0.46\sigma$ against White Paper 2020), completing the zero-parameter muon $(g - 2)_\mu$ budget at $-0.94\sigma$ relative to Fermilab 2023 while keeping a first-principles dynamical derivation of the $\rho\text{--}\gamma$ coupling explicitly open.
-
 \emph{Further reading:} \cite[Ch.~3]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-3--feynman-calculus/}{Chapter 3: Feynman Calculus}); \cite[Ch.~4]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-4--qed/}{Chapter 4: QED}).
 
 \phantomsection\label{prose:sm-qed-example}
 \textbf{Worked example: the hydrogen atom.} A proton and an electron bound by exchanging photons form a hydrogen atom. To a first approximation the exchanges add up to the Coulomb attraction, an inverse-square force, and the allowed energies are the Bohr levels, proportional to $-1/n^2$ for $n = 1, 2, 3, \ldots$. Light emitted when the electron drops from level $n$ to level $m$ carries the difference. Diagrams with more vertices shift these levels very slightly; measuring the shifts was the first precision test of QED.
-
-Within the $q$-deformed calibration discipline without fitted parameters, these precision radiative shifts extend cleanly from the hydrogen spectrum to muonic atoms and hadronic vacuum polarization. Combining the full QED radiative series with the calibrated proton radius and muon mass yields a hydrogen $2S_{1/2}\text{--}2P_{1/2}$ Lamb shift of $1057.83262\;\mathrm{MHz}$ ($+0.88\sigma$ against the Bezginov measurement, and $+0.53\sigma$ with vector-meson-dominance hadronic input) and tightens the hydrogen $1S\text{--}2S$ Rydberg determination by a factor of $72.2$ to $+0.453\;\mathrm{ppt}$ ($+0.41\sigma$ against CODATA-22 \cite{codata2022}). The same framework predicts the muonic deuterium $2S\text{--}2P$ transition energies ($202.461\;\mathrm{meV}$ and $202.762\;\mathrm{meV}$) and evaluates the discrete Regge hadronic vacuum polarization benchmark at $a_\mu^{\mathrm{HVP}} =\allowbreak{} 705.76 \times 10^{-10}$ ($-0.32\sigma$ against lattice QCD), while keeping a first-principles dynamical derivation of the $\rho\text{--}\gamma$ coupling $g_{\rho\gamma}$ explicitly open.
 
 \section{In this paper}
 \label{sec:sm-qed-this-paper}
@@ -3296,22 +3290,13 @@ This section uses \hyperref[chap:particles-defined]{\emph{Particles}}.
 \label{sec:sm-qcd-reading-guide}
 \sectionannot{sec:sm-qcd-reading-guide}
 \phantomsection\label{prose:sm-qcd-intro}
-Quantum chromodynamics (QCD) is the theory of the strong force, which holds quarks together inside protons, neutrons and the other hadrons. Its strand has degree three where that of QED is a line. Everything that is new follows from this: three colours, eight carriers, and carriers that carry colour themselves. This guide gives the ideas; the MIT lectures on QCD and Tong's chapter on the strong force \cite{klute2020-mit-8701,tong-sm-lectures} give the details. The colour section counts the eight gluons and says why they carry colour. That self-interaction is what confines quarks, so confinement comes next, with a worked example showing which combinations of quarks are colourless. The last two sections say where quarks, gluons and hadrons sit in this paper and where to read further.
-
-Directly measuring the colour multiplicity $N_c = 3$, the four-loop perturbative Adler $R(s)$ threshold staircase ($2 \to 10/3 \to 11/3 \to 5$ across the light, charm, bottom, and top quark-flavour thresholds) matches BESIII ($-0.85\sigma$), CLEO ($-0.56\sigma$), PETRA ($-0.94\sigma$), and the LEP $Z$-pole hadronic-to-leptonic ratio $R_\ell^0$ ($-1.11\sigma$) with zero fitted parameters. Combining the $N_c$-proportional $e^+e^-$ cross-section with the opposite-power $1/N_c$ Drell--Yan quark--antiquark annihilation rate forms an $N_c^2 = 9$ discriminator that rules out $N_c = 1$, $2$, and $4$ at more than $20\sigma$.
+Quantum chromodynamics (QCD) is the theory of the strong force, which holds quarks together inside protons, neutrons and the other hadrons. Its strand has degree three where that of QED is a line. Everything that is new follows from this: three colours, eight carriers, and carriers that carry colour themselves. This guide gives the ideas; the MIT lectures on QCD and Tong's chapter on the strong force \cite{klute2020-mit-8701,tong-sm-lectures} give the details. The colour section says what the eight gluons do and why they carry colour. That self-interaction is what confines quarks, so confinement comes next, with a worked example showing which combinations of quarks are colourless. The last two sections say where quarks, gluons and hadrons sit in this paper and where to read further.
 
 \section{Colour}
 \label{sec:sm-qcd-colour}
 \sectionannot{sec:sm-qcd-colour}
 \phantomsection\label{prose:sm-qcd-colour}
-\textbf{Colour and gluons.} Each quark contains the strand $W$ of degree three. In this universe $W$ also has three states, the three colours. The pair $W \otimes W^*$ has $3 \times 3 = 9$ states. One of them is the vacuum, the colourless combination, and the other eight are the carrier: the gluons,
-\[
-  9 = 1 + 8 .
-\]
-
-A gluon absorbed by a quark can change its colour. The gluons are themselves built from $W$ and $W^*$, so $W$ goes around them with an effect as well. That is the difference from light: gluons carry colour and act on each other, and three or four gluons can meet at a vertex.
-
-At finite temperature, this non-Abelian gluon self-interaction governs chiral symmetry breaking, the deconfinement crossover, and dark-sector phase transitions without fitted parameters. Evaluated from the calibrated pion decay constant ($F_0 = 87.70\;\mathrm{MeV}$) and light quark masses, the Gell-Mann--Oakes--Renner chiral condensate at $\mu = 2\;\mathrm{GeV}$ reaches $\vert \langle\bar q q\rangle\vert ^{1/3} =\allowbreak{} 271.965\;\mathrm{MeV}$ ($-0.007\sigma$ against FLAG 2024, and $273.670\;\mathrm{MeV}$ at $+0.33\sigma$ on the Reeb mass arm). Driving thermal melting through the Koszul hadron-resonance-gas spectrum places the $2+1$-flavour QCD crossover at $T_c = 160.23\;\mathrm{MeV}$ ($+1.41\%$ against Wuppertal--Budapest, alongside pure-Yang--Mills $T_d^{\mathrm{YM}} =\allowbreak{} 277.87\text{--}297.32\;\mathrm{MeV}$). In the pure-Yang--Mills $\mathrm{SU}(7)_{\mathrm{dark}}$ sector ($g_{\mathrm{YM}} = 96$ gluon degrees of freedom, six times $\mathrm{SU}(3)$, with latent heat $L/T_c^4 = 16.32$ and strength $\alpha_{\mathrm{PT}} \approx 0.289$), confinement proceeds via a strongly first-order phase transition whose stochastic gravitational-wave spectrum peaks near $46.9\;\mathrm{nHz}$ in the pulsar-timing NANOGrav band and $0.22\text{--}2.82\;\mathrm{mHz}$ in the space-interferometer LISA band.
+\textbf{Colour and gluons.} Each quark contains the strand $W$ of degree three. In this universe $W$ also has three states, the three colours. Its \hyperref[prose:sm-fc-forces]{eight carriers} are the gluons. A gluon absorbed by a quark can change its colour. The gluons are themselves built from $W$ and $W^*$, so $W$ goes around them with an effect as well. That is the difference from light: gluons carry colour and act on each other, and three or four gluons can meet at a vertex.
 
 \emph{Further reading:} \cite[Ch.~5]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/}{Chapter 5: QCD}); \cite[Ch.~3]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf}{chapter PDF}).
 
@@ -3328,16 +3313,10 @@ At finite temperature, this non-Abelian gluon self-interaction governs chiral sy
 
 At very short distances the opposite happens: the force weakens, and quarks inside a proton behave almost as free particles. This is \emph{asymptotic freedom}.
 
-Two further consequences of colour confinement arise directly in the $q$-deformed algebraic structure without introducing an axion or fitted parameters. First, because the real deformation parameter $q > 1$ fixes a real orientation on the Hermitian Yukawa matrices (every $3 \times 3$ Hermitian matrix with real diagonal satisfies $\operatorname{Im}\det M = 0$ identically), the strong-CP angle is locked at $\bar\theta_{\mathrm{QCD}} = 0$ at tree level without an axion, while current electric dipole moment limits constrain any residual complex-$q$ CP phase to $\vert \varphi_q\vert  <\allowbreak{} 9.30 \times 10^{-12}\;\mathrm{rad}$. Second, confinement extends beyond $q\bar q$ mesons and $qqq$ baryons to pure-glue bound states and multi-quark thresholds: adjoint Casimir scaling governs the pure-Yang--Mills QCD glueball spectrum and the $3 \times 3$ scalar mixing of $f_0(1370)$, $f_0(1500)$, and $f_0(1710)$, fixes a strictly ordered dark-glueball ladder $m_{B,\mathrm{dark}} <\allowbreak{} M(0^{++}_{\mathrm{dark}})$ in a pure-Yang--Mills $\mathrm{SU}(7)_{\mathrm{dark}}$ sector, and locates the heavy exotic thresholds for $X(3872)$, $T_{cc}^+(3875)$, $T_{bb}^-$, and the $P_c(4312/4440/4457)$ pentaquark triplet directly from the colour-hyperfine Koszul couplings.
-
 \emph{Further reading:} \cite[Ch.~5]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/}{Chapter 5: QCD}); \cite[Ch.~3]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf}{chapter PDF}).
-
-\textbf{General-tower $\mathrm{SU}(N)$ confinement, $k$-string tensions, and 't Hooft $1/N$ planar scaling.} Lifting color confinement across arbitrary rank $N = 2, \dots, 9$ separates visible $\mathrm{SU}(3)$ cleanly from QOU's dark $\mathrm{SU}(7)_{\mathrm{dark}}$ sector. For $k$-index antisymmetric flux tubes, quadratic Casimir scaling satisfies the exact cleared law $(N - 1)\sigma_k = k(N - k)\sigma_1$, obeying exact $\mathbb{Z}_N$ charge-conjugation symmetry $\sigma_{N-k} = \sigma_k$, strict subadditivity $(N -\allowbreak{} 1)(k\sigma_1 -\allowbreak{} \sigma_k) =\allowbreak{} k(k -\allowbreak{} 1)\sigma_1 >\allowbreak{} 0 \implies \sigma_k <\allowbreak{} k\sigma_1$ (guaranteeing bound multi-quark flux tubes), and strict ascent up to the midpoint $\lfloor N/2 \rfloor$. Because $\lfloor N/2 \rfloor =\allowbreak{} 1 \iff N \in \{2, 3\}$, $\mathrm{SU}(3)$ is the largest color rank supporting only a single independent confining string tension, whereas QOU's $\mathrm{SU}(7)_{\mathrm{dark}}$ necessarily supports three distinct stable dark $k$-strings ($k = 1, 2, 3$, with Casimir tension ratios $1 : 5/3 : 2$). Over every ordered ring, Casimir scaling lies strictly below the Chebyshev sine law ($4/3 < \sqrt{2} < 2$ at $N = 4$, $8/5 < \sqrt{3} < 2$ at $N = 6$). On the topological diagram expansion, Euler characteristic $\chi = 2 - 2g - b$ suppresses each non-planar handle by $1/N^2$ and each dynamical quark loop by $1/N$, making $\mathrm{SU}(7)_{\mathrm{dark}}$ sharper than $\mathrm{SU}(3)$ by factors of $7/3 = 2.333\times$ (quark-loop suppression), $49/9 = 5.444\times$ (non-planar handle suppression), and $2{,}401/81 = 29.64\times$ (two-handle OZI suppression). Both the four-dimensional Yang--Mills mass gap and continuum lattice Monte Carlo $k$-string comparisons remain open.
 
 \phantomsection\label{prose:sm-qcd-example}
 \textbf{Worked example: colourless combinations.} Label the colours $r, g, b$ and the anticolours $\bar r, \bar g, \bar b$. A meson $q\bar q$ is colourless in the combination $r\bar r + g\bar g + b\bar b$, the one combination left unchanged by every colour rotation. A baryon $qqq$ is colourless in the fully antisymmetric combination $rgb - rbg + gbr - grb + brg - bgr$, which an $\mathrm{SU}(3)$ rotation multiplies by its determinant, $1$. This is the trivial determinant $\Lambda^3 W \cong \emptystrand$, written out. Two quarks have no colourless combination at all, because the count of $W$ is $2$ and only counts divisible by three contain the vacuum. So there are no two-quark particles.
-
-\textbf{Low-energy pion--nucleon scattering and the scalar sigma term.} Between colour-singlet pions and nucleons, broken chiral symmetry fixes the $S$-wave scattering lengths through the Weinberg--Tomozawa current-algebra collapse: the isoscalar combination vanishes at leading order, $a^+ = 0$ ($+0.64\sigma$), while the isovector amplitude is strictly positive, $a^- = a_{\mathrm{WT}} > 0$. Combining the Goldberger--Treiman relation with the Goldberger--Miyazawa--Oehme dispersion relation yields the pion--nucleon coupling $g_{\pi NN}^2/(4\pi) = 13.661$ ($-0.194\sigma$), and the Adler--Weisberger sum rule ($1 < g_A \iff 0 < I_{\mathrm{AW}}$) evaluates to $I_{\mathrm{AW}} =\allowbreak{} 44.392\,\mathrm{mb}$ ($-0.054\sigma$, collapsing the discrepancy by a factor of $28$). Through the Feynman--Hellmann theorem, the scalar nucleon coupling $f_N$ is strictly monotone in the pion--nucleon sigma term $\sigma_{\pi N}$; consequently, the $3.98\sigma$ tension between Roy--Steiner phenomenological extractions and lattice-QCD determinations of $\sigma_{\pi N}$ maps directly onto a $+9.74\%$ systematic shift in the spin-independent direct-detection cross-section of $\mathrm{SU}(7)_{\mathrm{dark}}$ composite dark matter.
 
 \section{In this paper}
 \label{sec:sm-qcd-this-paper}
@@ -3347,11 +3326,9 @@ This section uses \hyperref[chap:particles-defined]{\emph{Particles}}.
 
 \textbf{In this paper.} A \hyperref[def:quark]{quark} is a strand of the Borromean braid $(\sigma_0\sigma_1^{-1})^3$, carrying a weight and a generation, and a \hyperref[def:gluon]{gluon} is a state of a quark strand and an antiquark strand in the colour octet, eight in all. The traceless operators on the $(3,1)$ block of the four-strand Hecke algebra are \hyperref[def:four-strand-octet-operators]{another set of eight}. Hadrons are closed braids: a \hyperref[def:categorical-meson]{meson} is a quark and an antiquark in the colour singlet, with the Hopf link as the closure of its mass word, and a \hyperref[def:borromean-baryon]{Borromean baryon} joins three strands so that no two are linked but the three cannot be separated, the braid picture of confinement. Building larger objects from smaller ones (quarks into nucleons, nucleons into nuclei) is organised by levels in the \hyperref[def:confinement-category]{confinement category}, with each object a \hyperref[def:confined-particle]{confined particle}.
 
-\textbf{Derived or conditional.} The colour module, the gluon count and the hadron words are definitions and results of Volume I and Chapter \emph{Particles}; the strength of the strong coupling at a given energy is conditional.
+\textbf{Derived or conditional.} The colour module, the gluon count and the hadron words are definitions and results of Volume I and Chapter \emph{Particles}; the strength of the strong coupling at a given energy is conditional. Comparisons with measurement are in Volume III.
 
 \textbf{Koszul-corollary reading.} Both quark confinement and hadron splittings follow directly from the single Koszul pair $(K_{W,W^*}, [3]_q)$ with $K_{W,W^*} = [2]_q - 2$ and $[3]_q = 3 + K_{W,W^*}([2]_q + 2)$: three-strand Borromean baryon confinement $\chi_{(2,1)}(V_0^3; q) \ge 0$ is algebraically equivalent to $\det_{(2,1)}(I -\allowbreak{} V_\gamma) =\allowbreak{} [3]_q \le\allowbreak{} 2 +\allowbreak{} \sqrt{3}$ (while a single Borromean step has $\chi_{(2,1)}(V_0) =\allowbreak{} -([3]_q -\allowbreak{} 2) <\allowbreak{} 0$ and never confines alone), and self-dual meson splittings read directly off $[3]_q(m_\rho^2 -\allowbreak{} m_\pi^2) =\allowbreak{} [2]_q m_p^2$.
-
-\textbf{Pion--pion scattering, exact Adler zero, and pionium.} In the Goldstone pion sector, current algebra enforces the exact Weinberg $7 : -2$ $S$-wave scattering-length ratio $2 a_0^0 + 7 a_0^2 = 0$ with strict sign opposition $a_0^2 < 0 < a_0^0$, alongside exact Adler-zero decoupling at $s = m_\pi^2/2$. Evaluated with zero fitted parameters, the chiral-log-enhanced $S$-wave amplitudes match NA48/2 cusp measurements at $-0.21\sigma$ to $-0.34\sigma$, predict a ground-state pionium ($A_{2\pi}$) lifetime of $2.89\text{--}2.91\;\mathrm{fs}$ matching DIRAC at $-0.91\sigma$ to $-1.00\sigma$ (confirming chiral-logarithm enhancement above tree level at $> 6.5\sigma$), and bracket the Roy-equation $f_0(500)$ resonance pole.
 
 \section{Further reading}
 \label{sec:sm-qcd-further-reading}
@@ -3375,22 +3352,13 @@ This section uses \hyperref[chap:particles-defined]{\emph{Particles}}.
 \phantomsection\label{prose:sm-wk-intro}
 The weak force is the one that changes what a particle is: it turns a down quark into an up quark, and so a neutron into a proton. It is the force behind beta decay and the burning of the Sun. This guide gives the ideas; the MIT lectures on weak interactions and the Higgs \cite{klute2020-mit-8701} give the details. Its strand has degree two. The guide first introduces the three carriers, the $W^\pm$ and the $Z$, and what each does to a particle. The $W$ acts only on left-handed particles, which is the subject of the second section. A local symmetry on its own would make all three carriers massless, so the third section explains how the Higgs field gives them mass, with the same splitting of a pair of strands that defines the carriers. The last two sections say where these objects sit in this paper and where to read further.
 
-When single beta decay is energetically forbidden in even--even nuclei, the same degree-two weak interaction acts at second order in two-neutrino double-beta decay ($2\nu\beta\beta$) and, if neutrinos are Majorana fermions, in neutrinoless double-beta decay ($0\nu\beta\beta$). Because the nuclear axial coupling enters to the fourth power, the $q$-deformed Gamow--Teller quenching factor $Q_1 = [3]_q / [2]_q^2$ amplifies into an exact fourth-power half-life ladder ($q_{\mathrm{surf}}^{-4} = 1.695$, $Q_1^{-4} = 3.115$, $Q_1^{-8} = 9.705$) and yields parameter-free normal-ordering $0\nu\beta\beta$ discovery windows for LEGEND-1000, nEXO, CUPID, and CUORE that lie cleanly above current $90\%$ confidence-level bounds.
-
 \section{W and Z}
 \label{sec:sm-wk-carriers}
 \sectionannot{sec:sm-wk-carriers}
 \phantomsection\label{prose:sm-wk-carriers}
-\textbf{W and Z.} The strand $V$ of the weak force has degree two and two states. Its pair has $2 \times 2 = 4$ states, one vacuum and three carriers:
-\[
-  4 = 1 + 3 .
-\]
-
-Two of the three change the isospin, up or down; they are the charged $W^+$ and $W^-$. The third, $W^3$, is neutral. It mixes with the phase of the hypercharge line, and the two mixtures are the photon and the $Z$. The mixing angle is an input here.
+\textbf{W and Z.} The strand $V$ of the weak force has two states, so it has \hyperref[prose:sm-fc-forces]{three carriers}. Two of them change the isospin, up or down; they are the charged $W^+$ and $W^-$. The third, $W^3$, is neutral. It mixes with the phase of the hypercharge line, and the two mixtures are the photon and the $Z$. The mixing angle is an input here.
 
 So the weak force has three heavy carriers, $W^+$, $W^-$ and $Z$. A $W$ changes a particle into its partner in a weak doublet, an electron into its neutrino or a down quark into an up quark, and carries off the difference in charge. The $Z$ leaves particles as they are, like a heavy photon. Because they are heavy, the force reaches only one or two thousandths of the width of a proton, and is weak at everyday distances for that reason, not because its coupling is small. The theory that joins the weak force to electromagnetism is due to Sheldon Glashow \cite{glashow1961}, Steven Weinberg \cite{weinberg1967} and Abdus Salam \cite{salam1968}.
-
-Because the $W$ and $Z$ couple identically across all three lepton generations ($g_e = g_\mu = g_\tau$), gauge universality enforces $R_K^0 = R_{K^*}^0 = 1$ in rare $b \to s \ell^+\ell^-$ decays (consistent with LHCb) and locks charged-current semileptonic $R(D)$ and $R(D^*)$ ratios (HFLAV) against any flavour-universal vector shift, while exact pseudoscalar helicity suppression forces $R_{e/\mu}(P) < 1$ strictly in $\pi^\pm$ and $K^\pm$ leptonic decays whenever $m_e < m_\mu$. In the charged-lepton flavour-violating sector, three-generation PMNS unitarity ($U_1 + U_2 + U_3 = 0$) enforces an exact leptonic Glashow--Iliopoulos--Maiani dipole cancellation that drives $\mathrm{BR}(\mu \to\allowbreak{} e\gamma) \sim\allowbreak{} 10^{-55}$---some $42$ orders of magnitude below the MEG II 2024 bound---making any near-term observation at MEG II, Mu3e, Mu2e, or COMET a clean falsifier of minimal light-neutrino exchange.
 
 \emph{Further reading:} \cite[Ch.~6]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Chapter 6: Weak Interactions}); \cite[Ch.~5]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{chapter PDF}).
 
@@ -3400,8 +3368,6 @@ Because the $W$ and $Z$ couple identically across all three lepton generations (
 \phantomsection\label{prose:sm-wk-handedness}
 \textbf{Only the left.} The $W$ couples only to left-handed particles and right-handed antiparticles. A mirror image of a weak decay is therefore not a possible weak decay: the weak force distinguishes left from right. Tsung-Dao Lee and Chen-Ning Yang proposed in 1956 that this should be tested \cite{lee-yang-1956}. Chien-Shiung Wu, with Ambler, Hayward, Hoppes and Hudson, then saw it in the beta decay of cobalt nuclei, whose electrons come out preferentially opposite to the nuclear spin \cite{wu1957parity}. That the force is purely left-handed in form was proposed in 1957 by George Sudarshan and Robert Marshak \cite{sudarshan-marshak1958} and, independently, by Feynman and Gell-Mann \cite{feynman-gellmann1958}.
 
-\textbf{Exclusive $\tau$ decays and conserved-vector-current isospin breaking.} Purely left-handed $W$ exchange couples universally to $\tau$, $\mu$, and $e$, so single-meson decay ratios cancel hadronic decay constants identically and yield lepton-flavour universality ratios $(g_\tau/g_\mu)_\pi = 0.99645$ and $(g_\tau/g_\mu)_K = 0.98593$ alongside exclusive $\mathrm{BR}(\tau^-\allowbreak{} \to K^-\allowbreak{}\nu_\tau) =\allowbreak{} 0.6870\%\text{--}0.6921\%$ ($-0.39\sigma$ to $-0.90\sigma$). In the two-pion vector channel, the Koszul vector-meson mass $m_\rho = 775.311\,\mathrm{MeV}$ gives $\mathrm{BR}(\tau^-\allowbreak{} \to \pi^-\allowbreak{}\pi^0\nu_\tau) =\allowbreak{} 25.532\%$ ($+0.47\sigma$ relative to PDG \cite{pdg2024}). Relating the $\tau$ spectral function to $e^+e^-$ hadronic vacuum polarisation through a seven-stage telescoping conserved-vector-current isospin-breaking budget produces a net shift of $-12.77 \times 10^{-10}$ ($+0.97\sigma$) and a leading-order muon hadronic vacuum polarisation $a_\mu^{\mathrm{HVP,LO}} =\allowbreak{} (711.4\text{--}715.7) \times 10^{-10}$ ($-0.30\sigma$ to $+0.40\sigma$ relative to the 2025 White Paper consensus); a first-principles derivation of the dynamical $\rho\text{--}\gamma$ coupling $g_{\rho\gamma}$ remains an explicit open problem.
-
 \emph{Further reading:} \cite[Ch.~6]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Chapter 6: Weak Interactions}).
 
 \section{Mass}
@@ -3410,7 +3376,7 @@ Because the $W$ and $Z$ couple identically across all three lepton generations (
 \phantomsection\label{prose:sm-wk-higgs}
 \textbf{Where the mass comes from.} A gauge symmetry on its own demands massless carriers, like the photon. The $W$ and $Z$ are massive because the vacuum itself is not symmetric: a field, the Higgs field, takes a nonzero value everywhere, and the carriers that feel it acquire mass. The photon is the one combination that does not feel it, and stays massless. The same field gives mass to the quarks and charged leptons. Its quantum, the Higgs boson, was found in 2012. The mechanism was published in 1964 by three groups: Englert and Brout \cite{englert-brout1964}, Higgs \cite{higgs1964}, and Guralnik, Hagen and Kibble \cite{guralnik-hagen-kibble1964}. Anderson had described it for a superconductor the year before \cite{anderson1963}.
 
-\textbf{The Higgs splits like a force.} The Higgs field can be written as a pair of strands of degree two, and the pair splits in the same way as before, $4 = 1 + 3$.
+\textbf{The Higgs splits like a force.} The Higgs field can be written as a pair of strands of degree two, and the pair splits \hyperref[prose:sm-fc-forces]{as every pair does}, here as $4 = 1 + 3$.
 
 \begin{itemize}
   \item \emph{The vacuum part, $1$.} The field points in this direction and has the form $v + h$. The constant $v$ is its value in empty space, and the ripple $h$ is the Higgs boson.
@@ -3419,11 +3385,7 @@ Because the $W$ and $Z$ couple identically across all three lepton generations (
 
 So the Higgs boson sits in the vacuum part of a pair and the weak carriers in the rest. This is why the Higgs boson is not a carrier of the weak force: it does not turn one member of a doublet into the other. The weak force acts on one strand of the Higgs pair only, so it does not leave the vacuum part fixed. In physics one says that the symmetry is broken. The one phase that does leave it fixed is the electric charge $Q = T_3 + Y$.
 
-Because this breaking preserves custodial symmetry ($T = 0$), the calibrated electroweak stack predicts $M_W =\allowbreak{} 80.3653\text{--}80.3659\;\mathrm{GeV}$ without fitted parameters, agreeing with ATLAS 2024 ($-0.04\sigma$ to $-0.08\sigma$), CMS 2024 ($+0.51\sigma$ to $+0.58\sigma$), LHCb 2022 ($+0.35\sigma$), LEP-2 ($-0.33\sigma$), and the PDG 2024 \cite{pdg2024} ex-CDF average ($-0.30\sigma$), while isolating the CDF-II measurement as a $+7.26\sigma$ custodial-breaking shift ($T_{\mathrm{eff}} =\allowbreak{} +0.1598 \pm\allowbreak{} 0.0220$). On the same electroweak parameters, the top-quark decay $t \to b W^+$ obeys longitudinal dominance ($F_0 = 0.6864$, $-0.47\sigma$; $F_L = 0.3121$, $-0.27\sigma$; $F_R = 0.00158$ against LHC Run-2), and the hadronic $\tau$ decay ratio $R_\tau$ ($-0.126\sigma$) scales identically with $N_c = 3$ and runs independently at four loops to $\alpha_s(M_Z) = 0.11787$ ($-0.15\sigma$).
-
 \emph{Further reading:} \cite[Ch.~7]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-7--higgs-physics/}{Chapter 7: Higgs Physics}); \cite[Ch.~2]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel2.pdf}{chapter PDF}).
-
-\textbf{Generic-rank vacuum supertrace $\operatorname{Str}(1)$ Diophantine uniqueness and two-loop Veltman $\operatorname{Str}(M^2)$ analysis.} Probing the two open ultraviolet hierarchy boundaries ($a_0$ vacuum energy and $a_2$ Higgs-mass quadratic sensitivity) from generic rank counts $(r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}})$ yields exact integer laws. On-shell visible degrees of freedom satisfy $N_B^{\mathrm{vis}} =\allowbreak{} 2 r_V^2 +\allowbreak{} 4 N_H +\allowbreak{} 6$ and $N_F^{\mathrm{vis}}(\nu_R) -\allowbreak{} N_F^{\mathrm{vis}}(\text{no } \nu_R) =\allowbreak{} 2 N_g$, so the visible Standard Model alone always has strictly negative supertrace ($\operatorname{Str}(1)_{\mathrm{SM}} \in \{-\allowbreak{}68, -66, -62, -60\} <\allowbreak{} 0$). Coupling a dark $\mathrm{SU}(r_D)$ sector with $n_f^{\mathrm{dark}}$ Dirac flavors alongside right-handed neutrinos ($\nu_R = 1$, $N_{\mathrm{grav}} = 0$) factors the total supertrace exactly as $\operatorname{Str}(1) =\allowbreak{} 2\bigl(r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) -\allowbreak{} 35\bigr)$. Over all integers $r_D \ge 2$ and $n_f^{\mathrm{dark}} \ge 0$, exact one-loop cancellation $\operatorname{Str}(1) = 0$ holds if and only if $(r_D, n_f^{\mathrm{dark}}) = (7, 1)$ or $(35, 17)$: QOU's $\mathrm{SU}(7)_{\mathrm{dark}}$ sector at $n_f^{\mathrm{dark}} = 1$ realizes an exact cross-sector swap duality ($96$ dark $\mathrm{SU}(7)$ gluon helicities balancing $96$ visible Standard Model plus $\nu_R$ fermion states, and $28$ dark Dirac fermion states balancing $28$ visible bosons, $124 - 124 = 0$). Including two on-shell graviton helicities alongside $\nu_R = 1$, however, hits a global modulo-$4$ Diophantine obstruction ($r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) \neq\allowbreak{} 34 \equiv\allowbreak{} 2 \pmod 4$), proving zero exact integer solutions exist and leaving $\operatorname{Str}(1) = +2$ for $\mathrm{SU}(7)_{\mathrm{dark}}$. For the quadratic Higgs sum rule, the cleared Veltman identity $4\Delta_{\mathrm{Veltman}}(r_V) =\allowbreak{} (24\lambda +\allowbreak{} 9g_2^2 +\allowbreak{} 3g_1^2 -\allowbreak{} 8 r_V y_t^2)v^2$ is strongly top-dominated at the electroweak scale ($\Delta_{\mathrm{Veltman}} =\allowbreak{} -246{,}496\;\mathrm{GeV}^2$, critical $M_H = 312.79\;\mathrm{GeV}$, $2.50\times$ above observed $125.2\;\mathrm{GeV}$); two-loop Standard Model renormalization-group running keeps $f_V(\mu)$ strictly negative through the reduced Planck scale ($f_V(M_{\mathrm{Pl}}^{\mathrm{red}}) =\allowbreak{} -0.2245$) and past $M_{\mathrm{Pl}}$, crossing zero only at $\mu_V =\allowbreak{} 8.95 \times 10^{22}\;\mathrm{GeV}$ (PDG $1.16 \times 10^{23}\;\mathrm{GeV}$). Both $\operatorname{Str}(1) = 0$ and $\operatorname{Str}(M^2) = 0$ are strictly one-loop necessary conditions and do not retire the all-orders cosmological-constant or Higgs-hierarchy problems, which remain explicitly open.
 
 \section{In this paper}
 \label{sec:sm-wk-this-paper}
@@ -3433,11 +3395,9 @@ This section uses \hyperref[chap:particles-defined]{\emph{Particles}}.
 
 \textbf{In this paper.} The weak doublet is the strand $V$ of \hyperref[def:standard-model]{the Standard Model}, with the two-dimensional fibre of Volume I. The \hyperref[def:w-boson]{W boson} is the charged part of a triplet that turns one member of the doublet into the other. The \hyperref[def:z-boson]{Z boson}, the \hyperref[def:higgs-field]{Higgs mass mechanism} and the \hyperref[def:higgs-boson]{Higgs boson} are words of Chapter \emph{Particles}. The splitting of the Higgs pair is \hyperref[def:higgs-bidoublet-vacuum]{the bidoublet vacuum}, and reading its two parts as the boson and the absorbed directions is \hyperref[rem:higgs-field-boson-frobenius-reading]{an interpretation}. Handedness comes from the even half of the exterior states: \hyperref[prop:sm-handedness]{the weak force acts on exactly one of the two halves of each massive particle}.
 
-\textbf{Derived or conditional.} The degree two of $V$ is part of \hyperref[def:standard-model]{axiom S0}, and its two states follow from its degree when its fibre is free of finite rank; the identification of the $W$ triplet and of the $W$ and $Z$ mass words with the weak bosons, and the masses they carry, are conditional, as recorded in the Standard Model parameter register of the introduction.
+\textbf{Derived or conditional.} The degree two of $V$ is part of \hyperref[def:standard-model]{axiom S0}, and its two states follow from its degree when its fibre is free of finite rank; the identification of the $W$ triplet and of the $W$ and $Z$ mass words with the weak bosons, and the masses they carry, are conditional, as recorded in the Standard Model parameter register of the introduction. Comparisons with measurement are in Volume III.
 
 \textbf{Koszul-corollary reading.} The custodial Higgs residual trace $[2]_q^2 - 1 = [3]_q$ yields the Plancherel–Koszul quartic lift $[3]_q^2 -\allowbreak{} 9 =\allowbreak{} K_{W,W^*}([2]_q +\allowbreak{} 2)([3]_q +\allowbreak{} 3)$ directly from $K_{W,W^*} = [2]_q - 2$, while charged-current flavour mixing lifts Bring's cubic local charts from the rank-one lepton fibre $V$ to the rank-three quark sector $W$ via the chart-transition Jacobian $J_V = \sqrt{(1 - q^{-1})/\ln q}$ and unimodular quantum cup $\widehat{E}_{q^{-1}}$.
-
-\textbf{Neutral $B_{d,s}$ oscillations and time-dependent CP violation.} Propagating this Bring $(V \to W)$ mixing matrix into $\Delta B = 2$ top-quark box amplitudes with zero fitted parameters reproduces the neutral-meson oscillation frequencies $\Delta m_{B_d}$ ($-0.51\sigma$), $\Delta m_{B_s}$ ($-0.86\sigma$, saturating the integrated mixing probability $\chi_s \to 1/2$), and their hadronic golden ratio ($-0.44\sigma$). The pure-flavour CP-violating phases evaluate directly to $\sin(2\beta) = 0.7193$ ($-0.01\sigma$ against Belle II) and $\phi_s = -0.0376\;\mathrm{rad}$ ($+0.60\sigma$ against LHCb).
 
 \section{Further reading}
 \label{sec:sm-wk-further-reading}
@@ -3706,7 +3666,7 @@ This chapter takes each piece of the general chapter and says what it becomes fo
 
 \hyperref[def:standard-model]{The Standard Model} has three independent elementary strands. $V$ has degree two, $W$ has degree three, and $L$ is a line. So every section of \emph{One strand of any degree} applies to $V$ with $k = 2$ and to $W$ with $k = 3$. The sections that ask for a crossing with two eigenvalues or for a volume form do not apply to $L$.
 
-The axioms fix the degrees, and with them the numbers of states, two and three. They leave three numbers open: the parameter $q_V$ of the weak crossing, the parameter $q_W$ of the colour crossing, and the number $\lambda$ by which $L$ passes around itself. Two Hecke strands may have different parameters, and nothing in S0, S1 or S2 makes $q_V$ and $q_W$ equal.
+The axioms fix the degrees, and with them the numbers of states, two and three. They leave two numbers open: the parameter $q$, which serves for the weak and for the colour crossing because $V$ and $W$ are coherent, and the number $\lambda$ by which $L$ passes around itself.
 
 \section{Time}
 \label{sec:pieces-time}
@@ -3720,7 +3680,7 @@ The axioms fix the degrees, and with them the numbers of states, two and three. 
 \]
 and $\varepsilon = 1$ if $k$ is odd. To see this, put $\varepsilon = T_Y\,(r/q)^{k-1}$. Every crossing on $\Lambda^i Y$ is $-rq^{-1}$, so $\Lambda^i Y$ turns by $T_Y^i\,(r/q)^{i(i-1)}$, which is the formula. The turn of $\Lambda^k Y \cong \emptystrand$ gives $\varepsilon^k = 1$. The turn of $\Lambda^{k-1} Y \cong Y^*$ is that of $Y$, which gives $\varepsilon^{k-2} = 1$. Together these say $\varepsilon^2 = 1$, and $\varepsilon = 1$ if $k$ is odd. This uses only that the endomorphisms of $Y$ are scalars and that scalars act faithfully.
 
-For $W$ the turns are $1, a, a, 1$ with $a = (q_W/r_W)^2$. For $V$ they are $1, b, 1$ with $b = \pm\, q_V/r_V$. The case of $W$ is \hyperref[prop:uqsl3-colour-ribbon-twist]{the twist of the colour triple}. Let $\theta$ be the turn of the line. Since $L \otimes L^*$ is the vacuum, $\lambda = \theta^2$, and $n$ copies turn by $\theta^{n^2}$.
+For $W$ the turns are $1, a, a, 1$ with $a = (q/r_W)^2$. For $V$ they are $1, b, 1$ with $b = \pm\, q/r_V$. The case of $W$ is \hyperref[prop:uqsl3-colour-ribbon-twist]{the twist of the colour triple}. Let $\theta$ be the turn of the line. Since $L \otimes L^*$ is the vacuum, $\lambda = \theta^2$, and $n$ copies turn by $\theta^{n^2}$.
 
 So each matter state has a clock. Write the charge in the units of \hyperref[prop:sm-charge]{the charges}, $n = m\,(3j - 2i)$ at level $(i, j)$, where $m$ is the free unit. Up to a sign and a cube root of one, which come from passing $L$ around $V$ and $W$, the clocks are
 
@@ -3763,7 +3723,7 @@ The factor $a$ is there exactly when the state feels the strong force, and $b$ e
 \phantomsection\label{prose:pieces-dirac}
 \textbf{In general.} $D = d + \partial$ exchanges symmetric and exterior states, and $D^2$ counts strands.
 
-\textbf{Here.} On $N$ strands, $D^2$ is $r_V^{N-1}[N]$ for $V$ and $r_W^{N-1}[N]$ for $W$, each with its own $q$. Where this number is a unit, the row of states is exact. With two strands of $V$ the three terms have $1$, $4$ and $3$ states. With three strands of $W$ the four terms have $1$, $9$, $18$ and $10$ states. Every such row has alternating sum zero. This operator acts inside one sector. It is not the Dirac operator on space, and it gives no mass.
+\textbf{Here.} On $N$ strands, $D^2$ is $r_V^{N-1}[N]$ for $V$ and $r_W^{N-1}[N]$ for $W$, with the same $q$. Where this number is a unit, the row of states is exact. With two strands of $V$ the three terms have $1$, $4$ and $3$ states. With three strands of $W$ the four terms have $1$, $9$, $18$ and $10$ states. Every such row has alternating sum zero. This operator acts inside one sector. It is not the Dirac operator on space, and it gives no mass.
 
 \section{Volume form, neutral composites and laws}
 \label{sec:pieces-volume-form}
@@ -3771,7 +3731,7 @@ The factor $a$ is there exactly when the state feels the strong force, and $b$ e
 \phantomsection\label{prose:pieces-volume-form}
 \textbf{In general.} $k$ strands close to the vacuum, and the laws are the derivatives of the volume form.
 
-\textbf{Here.} For $V$ the volume form is a pair, and the law is that one $q$-commutator vanishes. For $W$ it is a triple, and the laws are that three $q$-commutators vanish. This is why three quarks are neutral for colour and two quarks are not. A quark and an antiquark are neutral for a different reason, the cap of the antistrand. The volume form also ties the scale to $q$: $r_V^2\, q_V = 1$ and $r_W^3\, q_W = 1$ for the standard crossing.
+\textbf{Here.} For $V$ the volume form is a pair, and the law is that one $q$-commutator vanishes. For $W$ it is a triple, and the laws are that three $q$-commutators vanish. This is why three quarks are neutral for colour and two quarks are not. A quark and an antiquark are neutral for a different reason, the cap of the antistrand. The volume form also ties the scale to $q$: $r_V^2\, q = 1$ and $r_W^3\, q = 1$ for the standard crossing. So $r_V^{-1}$ is a square root and $r_W^{-1}$ a cube root of the same $q$.
 
 \section{Phase and force}
 \label{sec:pieces-phase-force}
@@ -9024,7 +8984,7 @@ This section uses \emph{Braids and Knots} and \hyperref[chap:particles-defined]{
 
 The weight lattice of the previous section places single quark states. The first composite multiplet is the meson, a quark–antiquark pair. It splits as every pair of a strand and its dual does, into the vacuum and the rest, and the section asks what part of the meson nonet is forced by representation theory and what part is genuine content.
 
-\hyperref[prop:meson-octet-decomposition]{The octet proposition} finds every invariant submodule of $V \otimes V^{*}$ for $U_q(\mathfrak{sl}_N)$ when the quantum dimension $[N]_q$ is invertible: $V \otimes V^{*}$ is the sum of the image of coevaluation and the kernel of evaluation, of ranks $1$ and $N^2 - 1$, whose stable submodules correspond to the ideals of the base ring $R$ (making both summands irreducible whenever $(0)$ is maximal in $R$); at $N = 3$ this is $\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$. Its use for flavour is conditional on $N = 3$. \hyperref[rem:meson-octet-naming]{The naming remark} reads the two summands as the meson octet and the flavour singlet. \hyperref[rem:meson-mass-splitting]{The mass-splitting remark} shows that the Gell-Mann–Okubo combination vanishes identically for every first-order octet breaking, so reproducing it is evidence for nothing; \hyperref[rem:vector-meson-nonet]{the vector-nonet remark} identifies singlet–octet mixing as the first content-bearing target. \hyperref[thm:strange-fusion-pair-selection-and-dashen-shift]{The strange-fusion theorem} proves the fusion identities that single out the pair $(3, 4)$ in the two-row ladder and the algebraic form of the Dashen electromagnetic shift, and its comparison separates what is forced in the kaon-to-pion ratio from the structural choices; the comparison with measured masses belongs to Volume III. \hyperref[rem:meson-fusion-reading-not-selected]{The fusion-reading remark} shows that reading the kaon core as an $\mathfrak{sl}_2$ fusion is a choice, since two fusion rules agree on the kaon and differ at the next half-sum.
+\hyperref[prop:meson-octet-decomposition]{The octet proposition} shows, for a strand with any number $n$ of states, that the rest is a single piece of rank $n^2 - 1$; at $n = 3$ this is $\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$. Its use for flavour is conditional on $n = 3$. \hyperref[rem:meson-octet-naming]{The naming remark} reads the two summands as the meson octet and the flavour singlet. \hyperref[rem:meson-mass-splitting]{The mass-splitting remark} shows that the Gell-Mann–Okubo combination vanishes identically for every first-order octet breaking, so reproducing it is evidence for nothing; \hyperref[rem:vector-meson-nonet]{the vector-nonet remark} identifies singlet–octet mixing as the first content-bearing target. \hyperref[thm:strange-fusion-pair-selection-and-dashen-shift]{The strange-fusion theorem} proves the fusion identities that single out the pair $(3, 4)$ in the two-row ladder and the algebraic form of the Dashen electromagnetic shift, and its comparison separates what is forced in the kaon-to-pion ratio from the structural choices; the comparison with measured masses belongs to Volume III. \hyperref[rem:meson-fusion-reading-not-selected]{The fusion-reading remark} shows that reading the kaon core as an $\mathfrak{sl}_2$ fusion is a choice, since two fusion rules agree on the kaon and differ at the next half-sum.
 
 Two results mark what the leading-order chiral relations do not determine. \hyperref[prop:chiral-sum-rules-leave-rho-mass-free]{The sum-rule proposition} shows that they leave the $\rho$ mass free when the pion decay constant is given, and \hyperref[prop:chiral-relations-leave-pion-decay-constant-free]{the decay-constant proposition} shows that they leave the pion decay constant free when the hadron masses in them are given.
 
@@ -9038,39 +8998,32 @@ In loop-induced radiative meson transitions, the zero-parameter flavour spectrum
   \label{prop:meson-octet-decomposition}
   \blockannot[compiled]{prop:meson-octet-decomposition}{QOU.Eightfold.MesonOctet.meson_octet_decomposition}{meqou-standard-model/eightfold-way/meson-octet-decomposition.md}
   \uses{meqou-foundations:prop:a2-from-three-strands}
-\emph{Let $V$ be free of rank $3$ over a commutative ring $R$. The tensor product of the fundamental triplet and its conjugate
+\emph{Let $V$ be free of rank $n \ge 1$ over a nonzero commutative ring $R$. The tensor product of $V$ and its dual
 splits canonically as $V \otimes V^* =\allowbreak{} \operatorname{im} c \oplus\allowbreak{} \ker e$,
 the image of coevaluation and the kernel of evaluation, of ranks $1$
-and $8 = (\operatorname{rk} V)^2 - 1$, whenever the scalar $e \circ c$ is a unit: the flavor singlet and the octet.
-The octet is irreducible, so the splitting is
-$\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$
-into irreducibles, in each of these settings:}
+and $n^2 - 1$, whenever the scalar $e \circ c$ is a unit. The second part does not split further, in each of these settings:}
 
 \begin{enumerate}
-  \item \emph{$\mathrm{SL}(V)$ over $R$, when $3$ is a unit of $R$: the stable submodules of $\ker e$ are exactly the $I(V \otimes V^*) \cap \ker e$, for $I$ an ideal of $R$ (reducing to $0$ and $\ker e$ whenever $0$ and $R$ are the only ideals of $R$).}
-  \item \emph{$\mathrm{SU}(3)$ over $\mathbb{C}$: the only stable complex subspaces of $\ker e$ are $0$ and $\ker e$.}
-  \item \emph{$U_q(\mathfrak{sl}_3)$ over $R$, when $q$ and $[3]_q = q^2 + 1 + q^{-2}$ are units of $R$: the submodules of $V \otimes V^*$ are exactly the $I \cdot \ker e \oplus\allowbreak{} J \cdot \operatorname{im} c$, for $I$ and $J$ ideals of $R$. So for every real $q \neq 0$ the only submodules of $\ker e$ are $0$ and $\ker e$.}
+  \item \emph{$\mathrm{SL}(V)$ over $R$, when $n$ is a unit of $R$: the stable submodules of $\ker e$ are exactly the $I(V \otimes V^*) \cap \ker e$, for $I$ an ideal of $R$ (reducing to $0$ and $\ker e$ whenever $0$ and $R$ are the only ideals of $R$).}
+  \item \emph{$\mathrm{SU}(n)$ over $\mathbb{C}$: the only stable complex subspaces of $\ker e$ are $0$ and $\ker e$.}
+  \item \emph{$U_q(\mathfrak{sl}_n)$ over $R$, when $q$ and $[n]_q =\allowbreak{} q^{n-1} +\allowbreak{} q^{n-3} +\allowbreak{} \cdots +\allowbreak{} q^{1-n}$ are units of $R$: the submodules of $V \otimes V^*$ are exactly the $I \cdot \ker e \oplus\allowbreak{} J \cdot \operatorname{im} c$, for $I$ and $J$ ideals of $R$. So for every real $q \neq 0$ the only submodules of $\ker e$ are $0$ and $\ker e$.}
 \end{enumerate}
+
+\emph{For $n = 3$ this is $\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$, the octet and the singlet.}
 
 \begin{quote}
 \textbf{Scope.} The idempotent algebra of the splitting is valid in any linear
-category over a commutative ring. Items 1 to 3 hold for $V$ of any rank
-$n \ge 1$, with $3$ replaced by $n$, $8$ by $n^2 - 1$ and $[3]_q$ by
-$[n]_q =\allowbreak{} q^{n-1} +\allowbreak{} q^{n-3} +\allowbreak{} \cdots +\allowbreak{} q^{1-n}$. No condition is put on the order of $q$.
+category over a commutative ring. No condition is put on the order of $q$.
 The weight table below follows from the narrative argument of the proof.
 The decomposition under $\mathrm{SU}(3)$ is classical \cite{fulton-harris1991}.
 \end{quote}
 
-A meson is a quark--antiquark bound state.  In the flavor
+This is the split of a strand's pair into the vacuum and the carrier, with the added fact that the carrier is a single piece. For colour the carrier is \hyperref[def:gluon]{the gluon octet}. For $n = 2$ it is the triplet of \hyperref[prose:sm-fc-forces]{weak carriers}.
+
+A meson is a quark--antiquark bound state. In the flavor
 $\mathrm{SU}(3)_{\mathrm{f}}$ classification, a quark transforms in the fundamental
 $\mathbf{3}$ and an antiquark in the conjugate $\bar{\mathbf{3}}$.
-The tensor product decomposes into the adjoint (octet) and the trivial
-(singlet) representations:
-\[
-  \mathbf{3} \otimes \bar{\mathbf{3}}
-  = \mathbf{8} \oplus \mathbf{1}.
-  \qquad (9 = 8 + 1)
-\]
+So a meson state lies in the octet or the singlet.
 
 The $\mathbf{8}$ (adjoint representation) has weights forming a
 regular hexagon with double multiplicity at the origin, sitting in the
@@ -9104,32 +9057,12 @@ The $\mathbf{1}$ (singlet) is the $\eta'$:
   \eta' = \frac{1}{\sqrt{3}}(u\bar{u} + d\bar{d} + s\bar{s}).
 \]
 
-\textbf{QOU realization.}
-In the knot-particle dictionary, each meson is a quark--antiquark pair
-joined by the $\bowtie_K$ product.  The splitting
-$\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$
-is the trace splitting of a rigid category.  Let $V$ be the fundamental
-of $U_q(\mathfrak{sl}_3)$ at generic $q$ and $V^*$ its dual, with
-coevaluation $c\colon \mathbf{1} \to\allowbreak{} V \otimes V^*$ and evaluation
-$e\colon V \otimes V^* \to\allowbreak{} \mathbf{1}$ (using the pivotal structure).
-The composite $e \circ c$ is multiplication by the quantum dimension
-$d = [3]_q = q^2 + 1 + q^{-2}$, which is nonzero for real $q \neq 0$.
-Then $p = d^{-1}\, c \circ e$ is an idempotent on $V \otimes V^*$.  Its
-image is the singlet, the image of $c$, and the complementary idempotent
-$1 - p$ projects onto the kernel of $e$, the octet.  At $q = 1$ this is the
+\textbf{In the strand picture.}
+Each meson is a quark--antiquark pair joined by the $\bowtie_K$ product, and the split is the trace splitting of a rigid category, with $V$ the vector module of $U_q(\mathfrak{sl}_3)$. At $q = 1$ it is the
 splitting of a $3 \times 3$ matrix into its trace part and its traceless
 part.  The Hecke algebra $H_3(q)$ does not enter here: it has no
 three-dimensional irreducible and no tensor product of modules, and it
 acts on $V^{\otimes 3}$ by Schur--Weyl duality, which is the baryon side.
-
-The idempotent algebra holds in any $k$-linear category: given
-$c\colon U \to W$ and $e\colon W \to U$ with $e \circ c = d \cdot 1_U$ and
-$d \neq 0$, the maps $p$ and $1 - p$ are complementary idempotents,
-$p \circ c = c$, $e \circ p = e$, and $e \circ (1 - p) = 0$.  The octet carries the
-action of $U_q(\mathfrak{sl}_3)$ on $V \otimes V^* =\allowbreak{} \operatorname{End}(V)$ given by the
-coproduct $\Delta(E_i) =\allowbreak{} E_i \otimes K_i +\allowbreak{} 1 \otimes E_i$,
-$\Delta(F_i) =\allowbreak{} F_i \otimes 1 +\allowbreak{} K_i^{-1} \otimes F_i$ and the antipode, with the generators in the
-vector representation. By item 3 it is irreducible.
 
 \textbf{Where the number three comes from.}
 For colour, $W$ has degree three by \hyperref[def:standard-model]{axiom S0}, and
@@ -9150,27 +9083,24 @@ invariant direction, and the trace is the only invariant functional. The octet
 is the traceless part and the singlet is the identity. The quantum version
 replaces "identity" by coevaluation and "trace" by the pivotal evaluation, and
 the only thing that can go wrong is that the quantum trace of the identity,
-$[3]_q$, might vanish. The proof checks that it does not and reads off the
-weights. The proposition is conditional on a three-dimensional fundamental $V$;
-the proof assumes it.
+$[n]_q$, might not be invertible. The proof splits the pair, reads off the
+weights for $n = 3$, and shows that the larger part is a single piece.
 
 \emph{Splitting.} Let $c \colon \mathbf{1} \to\allowbreak{} V \otimes V^*$ be coevaluation and
 $e \colon V \otimes V^* \to\allowbreak{} \mathbf{1}$ the evaluation twisted by the pivotal
 structure, so that $e \circ c = d \cdot 1_{\mathbf{1}}$ with
-$d = [3]_q = q^2 + 1 + q^{-2}$. For real $q \neq 0$, $d \geq 1$, so $d$ is
-invertible. Put $p = d^{-1} c \circ e$. Then
+$d$ a unit; for $U_q(\mathfrak{sl}_n)$ it is $[n]_q$. Put $p = d^{-1} c \circ e$. Then
 $p^2 =\allowbreak{} d^{-2} c (e c) e =\allowbreak{} d^{-1} c e =\allowbreak{} p$, so $p$ and $1 - p$ are
 complementary idempotents. Moreover $p c = c$ and $e p = e$, so
-$\operatorname{im} p =\allowbreak{} \operatorname{im} c$, which is one-dimensional, and
-$e(1-p) = 0$, so $\operatorname{im}(1-\allowbreak{}p) \subseteq \ker e$; since $e$ is
-onto $\mathbf{1}$, $\dim \ker e = 9 - 1 = 8$ and the inclusion is an
-equality. Hence $V \otimes V^* =\allowbreak{} \operatorname{im} c \oplus\allowbreak{} \ker e$, of
-dimensions $1 + 8 = 9$. The idempotent decomposition holds in any $k$-linear
-category, while the rank--nullity count $\dim \ker e = 8$ uses the vector-space dimension just given. At $q = 1$, $V \otimes V^* =\allowbreak{} \operatorname{End}(V)$,
+$\operatorname{im} p =\allowbreak{} \operatorname{im} c$, which is free of rank $1$, and
+$e(1-p) = 0$, so $\operatorname{im}(1-\allowbreak{}p) \subseteq \ker e$. If $e(x) = 0$ then
+$p(x) = 0$ and $x = (1-p)(x)$, so the inclusion is an
+equality. Hence $V \otimes V^* =\allowbreak{} \operatorname{im} c \oplus\allowbreak{} \ker e$. This holds in any $k$-linear
+category; the rank $n^2 - 1$ of $\ker e$ is computed at the end. At $q = 1$, $V \otimes V^* =\allowbreak{} \operatorname{End}(V)$,
 $c(1) = \mathrm{id}$ and $e = \operatorname{tr}$, so the splitting reduces to
-$X =\allowbreak{} \tfrac13 \operatorname{tr}(X)\,\mathrm{id} +\allowbreak{} (X -\allowbreak{} \tfrac13\operatorname{tr}(X)\,\mathrm{id})$.
+$X =\allowbreak{} \tfrac1n \operatorname{tr}(X)\,\mathrm{id} +\allowbreak{} (X -\allowbreak{} \tfrac1n\operatorname{tr}(X)\,\mathrm{id})$.
 
-\emph{Weights.} The weights of $V$ in the coordinates of
+\emph{Weights, for $n = 3$.} The weights of $V$ in the coordinates of
 the $A_2$ proposition are $w_u = (1,0)$,
 $w_d = (0,1)$, $w_s = (-1,-1)$, and those of $V^*$ are their negatives. The
 weight of $x\bar y$ is $w_x - w_y$. The six ordered pairs with $x \neq y$ give
@@ -9244,26 +9174,28 @@ $e_{a_0 b_0}$, so it contains $\ker e$; that is, $x_{b_0 a_0} \in I$. The functi
 $I$ form a set $S$ as above, so all coordinates of $p'(x)$ lie in $I$. As $p'$ is the identity on
 $\ker e$, $p'(x) =\allowbreak{} \sum_{a,b} p'(x)_{ab}\; p'(e_{ab}) \in I \cdot \ker e \subseteq M$. Then
 $x - p'(x) = [n]_q^{-1} e(x)\, c$ is in $M$ too, so it is in $J c$. This proves
-$M = I \cdot \ker e \oplus J c$. Over a field the only ideals are $0$ and $R$, so the submodules of $\ker e$ are $0$ and $\ker e$, and $[3]_q \ge 1$ for real $q \neq 0$.
+$M = I \cdot \ker e \oplus J c$. Over a field the only ideals are $0$ and $R$, so the submodules of $\ker e$ are $0$ and $\ker e$. Over the real numbers $[n]_q$ is a unit for every $q \neq 0$: for $q > 0$ it is a sum of positive terms, and replacing $q$ by $-q$ multiplies it by $(-1)^{n-1}$.
 
 \emph{The rank.} An element of $\ker e$ is determined by its $n^2 - 1$ entries other than one chosen diagonal entry, and these can be chosen freely, so $\ker e$ is free of rank $n^2 - 1$ over any commutative ring, for the quantum trace as well as the ordinary one.
 
 The particle names in the table are a dictionary, not part of the proof.
 \end{proof}
 
-\phantomsection\label{rem:meson-octet-traceless-split-scope}\phantomsection\label{rem:meson-octet-naming}\phantomsection\label{rem:meson-mass-splitting}\begin{conjecture}[{The nonet singlet amplitude is fixed by the pure-glue topological susceptibility}]
-  \label{conj:gmo-size-witten-veneziano-premise}
-  \blockannot[drafted]{conj:gmo-size-witten-veneziano-premise}{QOU.StandardModel.GmoNonet.WittenVenezianoSingletPremise}{meqou-standard-model/eightfold-way/gmo-size-witten-veneziano-premise.md}
+\phantomsection\label{rem:meson-octet-traceless-split-scope}\phantomsection\label{rem:meson-octet-naming}\phantomsection\label{rem:meson-mass-splitting}\begin{definition}[{The nonet singlet amplitude, set by the pure-glue topological susceptibility}]
+  \label{def:gmo-size-witten-veneziano-premise}
+  \blockannot[drafted]{def:gmo-size-witten-veneziano-premise}{QOU.StandardModel.GmoNonet.WittenVenezianoSingletPremise}{meqou-standard-model/eightfold-way/gmo-size-witten-veneziano-premise.md}
   \uses{rem:meson-mass-splitting}
-Write the pseudoscalar nonet mass² operator in the basis $n = (u\bar u + d\bar d)/\sqrt2$, $s = s\bar s$ as $\operatorname{diag}(a, a +\allowbreak{} 2\delta) +\allowbreak{} A\,w w^{\mathsf T}$, with $w = (\sqrt2, x)$. Let $\chi$ be the pure-glue topological susceptibility and $f^2$ the squared pion decay constant. Then
+\emph{This definition records a choice of the model, not a derived statement.}
+
+Write the pseudoscalar nonet mass² operator in the basis $n = (u\bar u + d\bar d)/\sqrt2$, $s = s\bar s$ as $\operatorname{diag}(a, a +\allowbreak{} 2\delta) +\allowbreak{} A\,w w^{\mathsf T}$, with $w = (\sqrt2, x)$. Let $\chi$ be the pure-glue topological susceptibility and $f^2$ the squared pion decay constant. The amplitude $A$ is chosen to satisfy
 \[
   f^2\,A\,(2 + x^2) \;=\; 2N_f\,\chi, \qquad N_f = 3 .
 \]
 
-The Gell-Mann–Okubo values $G = 4m_K^2 - 3\lambda - m_\pi^2$ of the two singlet-sector eigenvalues have sum $2\delta - 3A(2 + x^2)$ and product $-4\delta\,(2\delta - 3A(1 - x^2))$; this is Schwinger's nonet relation at $x = 1$. The pivotal cup–cap gives $x^2 = 2q^{-2}/(q^2 + 1)$. So, apart from the quantum-Casimir curvature term of \hyperref[rem:meson-mass-splitting]{the splitting remark}, this premise is the one missing input for the size of the deviation: under it, $f^2\,(G_\eta +\allowbreak{} G_{\eta'}) =\allowbreak{} 2\delta f^2 -\allowbreak{} 18\chi$, and $u = A/\delta$ satisfies $f^2 (2 + x^2)\,\delta\,u = 6\chi$.
+The Gell-Mann–Okubo values $G = 4m_K^2 - 3\lambda - m_\pi^2$ of the two singlet-sector eigenvalues have sum $2\delta - 3A(2 + x^2)$ and product $-4\delta\,(2\delta - 3A(1 - x^2))$; this is Schwinger's nonet relation at $x = 1$. The pivotal cup–cap gives $x^2 = 2q^{-2}/(q^2 + 1)$. So, apart from the quantum-Casimir curvature term of \hyperref[rem:meson-mass-splitting]{the splitting remark}, this choice is the one missing input for the size of the deviation: with it, $f^2\,(G_\eta +\allowbreak{} G_{\eta'}) =\allowbreak{} 2\delta f^2 -\allowbreak{} 18\chi$, and $u = A/\delta$ satisfies $f^2 (2 + x^2)\,\delta\,u = 6\chi$.
 
-This is the Witten–Veneziano relation (Witten, Nucl. Phys. B 156 (1979) 269; Veneziano, Nucl. Phys. B 159 (1979) 213), stated as a premise with no instance. The framework does not yet supply $\chi$. A purely topological colour weight gives $\chi = 0$ and so $A = 0$, which is Weinberg's $U(1)_A$ problem. The plaquette charge of the lattice colour weight gives $\chi > 0$ already at $\beta = 0$, so its positivity is a contact term and fixes no scale. A derivation needs a charge with the contact term fixed and control at weak coupling. No measured mass enters.
-\end{conjecture}
+This is the Witten–Veneziano relation (Witten, Nucl. Phys. B 156 (1979) 269; Veneziano, Nucl. Phys. B 159 (1979) 213), taken over here and not derived. The framework does not yet supply $\chi$. A purely topological colour weight gives $\chi = 0$ and so $A = 0$, which is Weinberg's $U(1)_A$ problem. The plaquette charge of the lattice colour weight gives $\chi > 0$ already at $\beta = 0$, so its positivity is a contact term and fixes no scale. A derivation needs a charge with the contact term fixed and control at weak coupling. No measured mass enters.
+\end{definition}
 
 \begin{proposition}[{At second order the octet mass formulas constrain nothing}]
   \label{prop:octet-mass-formula-second-order}
@@ -11784,7 +11716,7 @@ Conversely, let $P$ be any invertible matrix with these two properties. The lowe
 \phantomsection\label{prose:baryon-magnetic-moments-annular-nonet-intro}
 The baryon multiplets fix which states exist; the next question is which dynamical quantities of those states the three-strand algebra can tie together. This section treats two: the magnetic moments and axial coupling of the nucleon, which may share one spin–isospin element, and the singlet–octet mixing of the neutral meson nonets, which \hyperref[rem:vector-meson-nonet]{the vector-nonet remark} singled out as the first content-bearing target.
 
-The \hyperref[def:constituent-magnetic-moment]{constituent magnetic moment} of a three-strand spin–flavour state is defined first. \hyperref[prop:nucleon-q-tensor-element]{The $q$-tensor proposition} proves that on the nucleon block every adjoint operator of zero weight is a multiple of one element, so a single number $G$ governs both nucleons. Whether the magnetic and axial channels read the same $G$ is \hyperref[conj:shared-spin-isospin-element]{the shared-element conjecture}, with \hyperref[conj:shared-g-within-large-nc-band]{a weaker form} asking only for agreement within the large-$N_c$ band. \hyperref[prop:magnetic-axial-joint-closure]{The joint-closure proposition} proves the exact condition under which one $G$ fits both the magnetic ratio and the axial coupling, and \hyperref[rem:magnetic-axial-g-tension]{the tension remark} tests it against measurement.
+The \hyperref[def:constituent-magnetic-moment]{constituent magnetic moment} of a three-strand spin–flavour state is defined first. \hyperref[prop:nucleon-q-tensor-element]{The $q$-tensor proposition} proves that on the nucleon block every adjoint operator of zero weight is a multiple of one element, so a single number $G$ governs both nucleons. That the magnetic and axial channels read the same $G$ is \hyperref[def:shared-spin-isospin-element]{a choice}. \hyperref[prop:shared-g-within-large-nc-band]{The two elements in use} agree only at $q^2 = 1$, and the proposition says for which $q$ they agree within the large-$N_c$ band. \hyperref[prop:magnetic-axial-joint-closure]{The joint-closure proposition} proves the exact condition under which one $G$ fits both the magnetic ratio and the axial coupling, and \hyperref[rem:magnetic-axial-g-tension]{the tension remark} tests it against measurement.
 
 \hyperref[prop:nonet-annular-singlet-and-borromean-discharge]{The annular-nonet proposition} builds the singlet and octet cup–cap idempotents on the neutral quark–antiquark basis and shows how a two-gluon annular term, present only for the pseudoscalar nonet, separates its mixing from that of the vector nonet. \hyperref[thm:cottingham-charge-sq-and-jucys-murphy-hyperfine]{The Cottingham theorem} proves the sign of the electromagnetic self-energy of three-quark states and the centrality and Young-content eigenvalues of the Jucys–Murphy elements in $H_3(R, q)$. Each result has a comparison remark whose numerical evaluation belongs to Volume III.
 
@@ -11860,31 +11792,53 @@ These give $a_{01} = a_{10} = -q^2 a_{00}$ and $a_{11} = q^4 a_{00}$, which is $
 
 The invariance in Step 1 holds in any ring equipped with a cyclic trace, and the diagonal algebra of Steps 2 and 3 holds over any commutative ring in which $q$ is invertible.
 
-\begin{conjecture}[{One spin-isospin element for the magnetic and axial channels}]
-  \label{conj:shared-spin-isospin-element}
-  \blockannot[drafted]{conj:shared-spin-isospin-element}{QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement}{meqou-standard-model/eightfold-way/shared-spin-isospin-element.md}
+\begin{definition}[{One spin-isospin element for the magnetic and axial channels}]
+  \label{def:shared-spin-isospin-element}
+  \blockannot[drafted]{def:shared-spin-isospin-element}{QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement}{meqou-standard-model/eightfold-way/shared-spin-isospin-element.md}
   \uses{def:constituent-magnetic-moment, prop:nucleon-q-tensor-element}
-The magnetic and axial channels read one spin-isospin element. The isovector parts of the \hyperref[def:constituent-magnetic-moment]{constituent magnetic moment} and of the axial current are the (adjoint, adjoint) components of $q$-tensor operators on $V_{\mathrm{spin}}^{\otimes 3} \otimes V_{\mathrm{iso}}^{\otimes 3}$ with one reduced element $G$, the spin-up proton element. By \hyperref[prop:nucleon-q-tensor-element]{the nucleon $q$-tensor element}, the spin-up neutron then reads $-q^2 G$. So
+\emph{This definition records a choice of the model, not a derived statement.}
+
+In the \emph{one-element reading} the magnetic and axial channels read one spin-isospin element. The isovector parts of the \hyperref[def:constituent-magnetic-moment]{constituent magnetic moment} and of the axial current are the (adjoint, adjoint) components of $q$-tensor operators on $V_{\mathrm{spin}}^{\otimes 3} \otimes V_{\mathrm{iso}}^{\otimes 3}$ with one reduced element $G$, the spin-up proton element. By \hyperref[prop:nucleon-q-tensor-element]{the nucleon $q$-tensor element}, the spin-up neutron then reads $-q^2 G$. So
 $\mu_{\mathfrak{p}} =\allowbreak{} \tfrac16 +\allowbreak{} \tfrac12 G, \qquad \mu_{\mathfrak{n}} =\allowbreak{} \tfrac16 -\allowbreak{} \tfrac12 q^2 G, \qquad g_A =\allowbreak{} G \cdot d,$
 with depletion factor $d$ (on the axial row, $d = [3]_q/[2]_q^2$). At $q^2 = 1$ these are the classical $\mu_{\mathfrak{n}} =\allowbreak{} \tfrac16 -\allowbreak{} \tfrac12 G$ and the SU(6) relation.
 
-What is proved is the braid side: on the nucleon, every such component is a multiple of one fixed operator, so the two channels' elements are always proportional. What the conjecture adds is the dictionary: that the proportionality constant is $1$, so the two channels read the same $G$.
+What is proved is the braid side: on the nucleon, every such component is a multiple of one fixed operator, so the two channels' elements are always proportional. What the choice adds is the dictionary: the proportionality constant is set to $1$, so the two channels read the same $G$.
 
-Exact equality is stronger than large-$N_c$ QCD supports; the weaker hypothesis bounds the deviation within the large-$N_c$ band.
-\end{conjecture}
+Exact equality is stronger than large-$N_c$ QCD supports. The values $3 - 4/[3]_q$ and $5/3$ that the magnetic row and the $5/3$ axial row of the accuracy tables use are \hyperref[prop:shared-g-within-large-nc-band]{equal only at $q^2 = 1$}, so those two rows do not follow this choice together. A second axial row, the shared-$G$ form, reads the element of the magnetic row.
+\end{definition}
 
-\begin{conjecture}[{The axial and magnetic spin-isospin elements agree within the large-$N_c$ band}]
-  \label{conj:shared-g-within-large-nc-band}
-  \blockannot[drafted]{conj:shared-g-within-large-nc-band}{QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand}{meqou-standard-model/eightfold-way/shared-g-within-large-nc-band.md}
-  \uses{conj:shared-spin-isospin-element, def:constituent-magnetic-moment}
-Let $G_{\mathrm{mag}}$ be the spin-isospin element read by the magnetic operator and $G_{\mathrm{ax}}$ the one read by the axial operator, and let $\varepsilon = 1/N_c^2$ with $N_c = 3$. Then
+\begin{proposition}[{When the magnetic and axial spin-isospin elements in use agree, exactly and within the large-$N_c$ band}]
+  \label{prop:shared-g-within-large-nc-band}
+  \blockannot[compiled]{prop:shared-g-within-large-nc-band}{QOU.StandardModel.SpinIsospinTwoElements.two_elements_compared}{meqou-standard-model/eightfold-way/shared-g-within-large-nc-band.md}
+  \uses{def:shared-spin-isospin-element, def:constituent-magnetic-moment, def:standard-model}
+Work over an ordered field, let $q \neq 0$ and $[3]_q = q^2 + 1 + q^{-2}$. Let $G_{\mathrm{mag}} = 3 - 4/[3]_q$ be the $q$-deformed spin-isospin element of the spin-up proton, which the magnetic row of the accuracy tables uses, and let $G_{\mathrm{ax}} = 5/3$ be its value at $q = 1$, which the $5/3$ axial row uses. Then:
+
+\begin{enumerate}
+  \item $G_{\mathrm{mag}} = G_{\mathrm{ax}}$ if and only if $q^2 = 1$.
+  \item $\vert G_{\mathrm{mag}} -\allowbreak{} G_{\mathrm{ax}}\vert  \le\allowbreak{} \tfrac19\,\vert G_{\mathrm{ax}}\vert $ if and only if $31\,[3]_q \le 108$.
+\end{enumerate}
+
+The bound $\tfrac19$ is $1/N_c^2$ with $N_c = 3$, the degree of the strand $W$ in axiom \textbf{S0} of \hyperref[def:standard-model]{the Standard Model}.
+
+\emph{Reading.} Large-$N_c$ QCD (Dashen, Jenkins, Manohar) fixes the ratio of isovector moments to axial couplings up to a relative correction of order $1/N_c^2$. It does not fix the coefficient of that correction, so the band $1/N_c^2$ is a convention and not a bound that the theory proves. Item 1 says that for $q > 1$ these two rows never read one element, as \hyperref[def:shared-spin-isospin-element]{the one-element reading} would require. Which element a row reads is a choice.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the comparison of the two elements}]
+  \label{prf:shared-g-within-large-nc-band}
+  \blockannot[drafted]{prf:shared-g-within-large-nc-band}{QOU.StandardModel.SpinIsospinTwoElements.two_elements_compared}{meqou-standard-model/eightfold-way/shared-g-within-large-nc-band-proof.md}
+  \uses{prop:shared-g-within-large-nc-band}
+Both comparisons reduce to how far $T = [3]_q$ is from its value $3$ at $q = 1$.
+
+\emph{The gap.} From $T\,G_{\mathrm{mag}} = 3T - 4$ and $3\,G_{\mathrm{ax}} = 5$,
 \[
-|G_{\mathrm{mag}} - G_{\mathrm{ax}}| \le \varepsilon\,|G_{\mathrm{ax}}|.
+  3T\,(G_{\mathrm{mag}} - G_{\mathrm{ax}}) = 3(3T - 4) - 5T = 4\,(T - 3).
 \]
-Under this hypothesis the two forms of the axial coupling, $g_A = G_{\mathrm{mag}}\,d$ and $g_A = G_{\mathrm{ax}}\,d$ with depletion factor $d$, agree within the same relative correction.
+Also $q^2\,(T -\allowbreak{} 3) =\allowbreak{} q^4 -\allowbreak{} 2q^2 +\allowbreak{} 1 =\allowbreak{} (q^2 -\allowbreak{} 1)^2$. Since $q^2 > 0$, this gives $T \ge 3$, with equality exactly when $q^2 = 1$.
 
-The classical value of the element on the proton is $G = 5/3$. The $q$-deformed value used by the magnetic row is $G(q) = 3 - 4/[3]_q$, which tends to $5/3$ as $q \to 1$. The axial row keeps the classical $5/3$ and deforms only $d = [3]_q/[2]_q^2$. At $q_0$ the two elements differ by $5.2\,\%$ in the value each row needs, inside $1/N_c^2 \approx 11\,\%$. Large-$N_c$ QCD (Dashen, Jenkins, Manohar) fixes the ratio of isovector moments to axial couplings only up to a relative correction of order $1/N_c^2$, so exact equality, as in \hyperref[conj:shared-spin-isospin-element]{the shared-element conjecture}, is stronger than that relation supports.
-\end{conjecture}
+\emph{Item 1.} Since $3T > 0$, the gap is zero exactly when $T = 3$, that is, when $q^2 = 1$.
+
+\emph{Item 2.} Since $T \ge 3$, the gap is not negative and the absolute values can be dropped. Multiply $9\,(G_{\mathrm{mag}} -\allowbreak{} G_{\mathrm{ax}}) \le\allowbreak{} G_{\mathrm{ax}}$ by $3T > 0$. The left side becomes $36\,(T - 3)$ and the right side $5T$, so the condition is $31\,T \le 108$.
+\end{proof}
 
 \begin{proposition}[{Joint closure of the magnetic ratio and the axial coupling}]
   \label{prop:magnetic-axial-joint-closure}
@@ -22480,6 +22434,47 @@ and the rescaled pair satisfies the same relation $(ca)(cb) = p\,(cb)(ca)$.
 In summary, the rescaling respects the normal-ordered product, so it carries through powers and through $e_p$; applied to Kirillov's pentagon identity (his Theorem I) it gives the rescaled pentagon, and the form used here is the instance $c = p$. Everything holds over a commutative ring, with Kirillov's invertibility hypothesis and no other input.
 \end{proof}
 
+\begin{proposition}[{The quantum pentagon holds for two quantum exponentials only if they have the same parameter}]
+  \label{prop:quantum-pentagon-one-parameter}
+  \blockannot[drafted]{prop:quantum-pentagon-one-parameter}{QOU.Core.MixedPentagon.mixed_pentagon}{meqou-standard-model/mass-habiro-plancherel/quantum-pentagon-one-parameter.md}
+  \uses{prop:faddeev-kashaev-pentagon-quantum-plane}
+\emph{Let $K$ be a commutative ring and $l \in K$. In the completed quantum plane over $K$ with the generators $a, b$ and the relation $ab = l\,ba$, consider the equation}
+\[
+  f(a)\,g(b) = g(b)\,H\,f(a), \qquad H = \sum_{j \geq 0} h_j\, b^j a^j, \tag{P}
+\]
+\emph{for power series $f = \sum f_n x^n$ and $g = \sum g_n x^n$ and for coefficients $h_j$, with $f_0 = g_0 = h_0 = 1$. Every power series in $ba$ has the form $H$, because $(ba)^j = l^{\,j(j-1)/2}\, b^j a^j$. For $p \in K$ such that all $1 - p^i$ with $i \geq 1$ are units, let $e_p(x) =\allowbreak{} \sum_{n \geq 0} x^n / \big((1-\allowbreak{}p)(1-\allowbreak{}p^2)\cdots(1-\allowbreak{}p^n)\big)$ be the quantum exponential with the parameter $p$.}
+
+\begin{enumerate}
+  \item \emph{If (P) holds, and the coefficients $f_1$ and $g_1$ are units, then for all $n \geq 0$}
+\end{enumerate}
+\[
+  (1 - l^{\,n+1})\,f_{n+1} = (1 - l)\,f_1 f_n, \qquad (1 - l^{\,n+1})\,g_{n+1} = (1 - l)\,g_1 g_n .
+\]
+
+\begin{enumerate}
+  \item \emph{Let all $1 - l^i$, $1 - p^i$ and $1 - r^i$ with $i \geq 1$ be units. There are coefficients $h_j$ such that (P) holds for $f = e_p$ and $g = e_r$ if and only if $p = l$ and $r = l$.}
+  \item \emph{If $l = 1$, so that $a$ and $b$ commute, then (P) holds for all $f$ and $g$, with $H = 1$.}
+\end{enumerate}
+
+\emph{Proof.} The idea is that (P) links each coefficient of $f$ to the next one by a rule that contains $l$ and $f_1$, but not $p$ or $r$. For a quantum exponential, the coefficients of $x$ and $x^2$ together then determine the parameter.
+
+\emph{Item 1.} Write every product with the powers of $b$ on the left. Compare the coefficients of $b\,a^{n+1}$ in (P). On the left, moving $b$ past $a^{n+1}$ gives $l^{\,n+1} f_{n+1} g_1$. On the right, the one factor $b$ comes either from $g$ or from $H$, and this gives $g_1 f_{n+1} + h_1 f_n$. So
+\[
+  (1 - l^{\,n+1})\,f_{n+1}\,g_1 = -h_1 f_n .
+\]
+For $n = 0$ this is $-h_1 = (1-l)\,f_1 g_1$. Insert this, and cancel the unit $g_1$. The coefficients of $b^{n+1} a$ give the rule for $g$ in the same way.
+
+\emph{Item 2.} Let (P) hold for $e_p$ and $e_r$. Their first coefficients $1/(1-p)$ and $1/(1-r)$ are units, so item 1 applies. The rule for $f = e_p$ and $n = 1$ is
+\[
+  \frac{1 - l^2}{(1-p)(1-p^2)} = \frac{1-l}{(1-p)^2} ,
+\]
+and after clearing the denominators it is $(1-l)(1-p)(l-p) = 0$. Since $1-l$ and $1-p$ are units, $p = l$. In the same way $r = l$. Conversely, for $p = r = l$ the equation is \hyperref[prop:faddeev-kashaev-pentagon-quantum-plane]{the quantum pentagon} with $H = e_l(-ba)$ \cite[§2.5, Thm. I]{kirillov1995}.
+
+\emph{Item 3.} All factors commute, so $f(a)\,g(b) = g(b)\,f(a)$. $\square$
+
+\textbf{Remark (not part of the proved statement).} The classical limit of the pentagon is Rogers' five-term identity for the dilogarithm \cite{faddeev_kashaev1994}. Its five-term pattern is that of the shapes in a 2--3 move. By item 2, if all $1 - l^i$ are units, the pentagon (P) holds for two quantum exponentials only if they have the same parameter. By item 3, if $a$ and $b$ commute, it gives no condition.
+\end{proposition}
+
 \begin{proposition}[{Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction}]
   \label{prop:q-rogers-pentagon-archimedean}
   \blockannot[drafted]{prop:q-rogers-pentagon-archimedean}{QOU.Transcendental.MassTheory.QRogersPentagonExplicit.qRogers_pentagon_explicit}{meqou-standard-model/mass-habiro-plancherel/q-rogers-pentagon-archimedean.md}
@@ -24237,11 +24232,11 @@ The proposition establishes convergence and non-vanishing, not a uniform bound o
 
 \phantomsection\label{rem:quantum-dilog-convergence-scope}\begin{conjecture}[{Kashaev–Murakami–Murakami volume conjecture}]
   \label{conj:kashaev-volume-conjecture}
-  \blockannot[drafted]{conj:kashaev-volume-conjecture}{QOU.Kashaev.VolumeConjecture}{meqou-standard-model/mass-archimedean-realisation/kashaev-volume-conjecture.md}
+  \blockannot[drafted]{conj:kashaev-volume-conjecture}{QOU.VolumeConjecture}{meqou-standard-model/mass-archimedean-realisation/kashaev-volume-conjecture.md}
   \uses{def:archimedean-realization-functor, rem:kashaev-as-archimedean-realization, meqou-geometry-and-mass:prop:torus-link-simplicial-volume-zero}
 The \textbf{Kashaev–Murakami–Murakami volume conjecture (KVC)} asserts that, for every
-hyperbolic knot $K \subseteq S^3$, the Kashaev limit of the colored
-Jones polynomial computes the hyperbolic volume of the complement,
+hyperbolic knot $K \subseteq S^3$, that is, for every knot whose complement has a complete hyperbolic structure of finite volume, the Kashaev limit of the colored
+Jones polynomial exists and is the hyperbolic volume of the complement,
 \[
   \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K)
   \;=\;
@@ -24251,11 +24246,11 @@ Jones polynomial computes the hyperbolic volume of the complement,
   J_N(K)\big\vert_{q = \exp(2\pi i / N)}.
 \]
 
-For every knot, the left-hand side is taken to be
-$\mathrm{Vol}(K) =\allowbreak{} v_3 \lVert S^3 \setminus K \rVert$ \cite{murakami-murakami2001},
-which equals $\mathrm{Vol}_{\mathrm{hyp}}$ on hyperbolic knots and is $0$ on
-torus knots (simplicial volume zero). For a
-\hyperref[thm:coloured-jones-connected-sum-volume]{connected sum of $d$ figure-eight knots} the limit is $d\,\mathrm{Vol}(4_1)$, which is again $v_3 \lVert S^3 \setminus K \rVert$. KVC was conjectured by Kashaev [\texttt{kashaev1997}] and reformulated
+Here $J_N$ is the $N$-dimensional colored Jones polynomial with the value $1$ on the unknot. The volume is a number that \hyperref[thm:volume-conjecture-well-posed]{depends only on the knot}.
+The same statement makes sense for a hyperbolic link; it is then an assertion about that link, and not part of the conjecture.
+
+The conjecture says nothing about knots that are not hyperbolic. Their hyperbolic volume is $0$ by convention, but the limit need not be $0$: for a
+\hyperref[thm:coloured-jones-connected-sum-volume]{connected sum of $d$ figure-eight knots} it is $d\,\mathrm{Vol}(4_1)$. That value is $v_3 \lVert S^3 \setminus K \rVert$, the simplicial volume \cite{murakami-murakami2001}, which equals $\mathrm{Vol}_{\mathrm{hyp}}$ on hyperbolic knots and is $0$ on torus knots (simplicial volume zero). KVC was conjectured by Kashaev [\texttt{kashaev1997}] and reformulated
 in terms of the colored Jones polynomial by Murakami–Murakami
 [\texttt{murakami-\allowbreak{}murakami2001}]. It is \textbf{open in general}. For the Kashaev invariant it is proved for
 the figure-eight knot $4_1$ \cite{andersen-hansen2006} and the Borromean
@@ -24316,9 +24311,9 @@ Baseilhac and Ben Aribi prove a volume-conjecture statement for the quantum hype
 \begin{theorem}[{The volume conjecture for the knot 5\_2}]
   \label{thm:volume-conjecture-five-two}
   \blockannot[compiled]{thm:volume-conjecture-five-two}{QOU.Mass.FiveTwoVolume.volume_conjecture_fiveTwo_diagram}{meqou-standard-model/mass-archimedean-realisation/volume-conjecture-five-two.md}
-  \uses{conj:kashaev-volume-conjecture, thm:coloured-jones-twist-knots, thm:volume-conjecture-figure-eight-borromean, thm:torus-knot-kashaev-invariants, thm:five-two-complement, prop:five-two-volume-constant, prop:figure-eight-volume-below-five-two}
+  \uses{conj:kashaev-volume-conjecture, thm:coloured-jones-twist-knots, meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture, meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero, thm:five-two-complement, prop:five-two-volume-constant, prop:figure-eight-volume-below-five-two}
 \emph{Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of the standard diagram of the knot $5_2$ in the $N$-dimensional representation, with
-value $1$ at the unknot. Let $\mathrm{Vol}(5_2)$ be the volume of \hyperref[thm:five-two-complement]{the hyperbolic structure on its complement}.}
+value $1$ at the unknot. Let $\mathrm{Vol}(5_2)$ be the volume of the hyperbolic structure on its complement.}
 
 \begin{enumerate}
   \item \emph{There is a number $C > 0$ with}
@@ -24340,7 +24335,7 @@ figure-eight knot.
 
 \textbf{Proof.} Put $q = e^{2\pi i/N}$ and $(q)_l = (1-q)(1-q^2)\cdots(1-q^l)$. Write $(\bar q)_l$ for the complex conjugate of $(q)_l$.
 
-\emph{Step 1: the starting point.} By \hyperref[thm:coloured-jones-twist-knots]{the formula for twist knots}, and because $q^N = 1$,
+\emph{Step 1: the starting point.} By the formula for twist knots, and because $q^N = 1$,
 \[
 J_N = \sum_{n<N} q^n (q)_n^2 \sum_{j \le n} q^{j^2+j} \binom{n}{j}_{\!q}.
 \]
@@ -24357,10 +24352,10 @@ Together with $\vert (q)_l\vert \,\vert (q)_{N-1-l}\vert  =\allowbreak{} N$ this
 |\varphi| \le N, \qquad |E| \le 2 N^5 \sum_{l<N} |(q)_l|^2 = 2N^5\, \langle 4_1 \rangle_N .
 \]
 
-The last sum is \hyperref[thm:volume-conjecture-figure-eight-borromean]{the Kashaev invariant of the figure-eight knot}. It grows like $e^{N\,\mathrm{Vol}(4_1)/2\pi}$ up to a power of $N$.
-Since \hyperref[prop:figure-eight-volume-below-five-two]{$\mathrm{Vol}(4_1) <\allowbreak{} \mathrm{Vol}(5_2)$}, the term $E$ will be negligible.
+The last sum is the Kashaev invariant of the figure-eight knot. It grows like $e^{N\,\mathrm{Vol}(4_1)/2\pi}$ up to a power of $N$.
+Since $\mathrm{Vol}(4_1) <\allowbreak{} \mathrm{Vol}(5_2)$, the term $E$ will be negligible.
 
-\emph{Step 3: the trefoil factor.} The sum $T$ is, up to a root of unity, \hyperref[thm:torus-knot-kashaev-invariants]{the Kashaev invariant of the trefoil knot}. For this knot the finite sum in
+\emph{Step 3: the trefoil factor.} The sum $T$ is, up to a root of unity, the Kashaev invariant of the trefoil knot. For this knot the finite sum in
 the expansion has four terms, with equal phases, and the constant is $1$: $\vert T\vert  \sim N^{3/2}$. Hence also $\vert T -\allowbreak{} \varphi\vert  \sim\allowbreak{} N^{3/2}$.
 
 \emph{Step 4: $S$ as a contour integral.} The quotient of two successive terms of $S$ is $-q^{-l}(1-q^l)^3$. This recursion has an analytic solution $f(z)$ on the strip $\vert \operatorname{Re} z\vert  < 1$, built
@@ -24388,11 +24383,36 @@ $2\pi \operatorname{Re}\Psi(\tau_0) =\allowbreak{} 3D(1/(1-\allowbreak{}\bar X))
 $N^2$ gives part 1, and the logarithm gives part 2. $\square$
 \end{theorem}
 
+\begin{theorem}[{The volume conjecture compares two invariants of a link, and it holds for the Borromean rings}]
+  \label{thm:volume-conjecture-well-posed}
+  \blockannot[compiled]{thm:volume-conjecture-well-posed}{QOU.VolumeConjecture.volume_conjecture_wellPosed}{meqou-standard-model/mass-archimedean-realisation/volume-conjecture-well-posed.md}
+  \uses{thm:hyperbolic-volume-topological-invariant, thm:borromean-complement, meqou-geometry-and-mass:thm:borromean-n-dim-jones, meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture}
+Links are polygonal links in $\mathbb{R}^3 \subset S^3$, up to ambient isotopy. A link complement \emph{has the hyperbolic volume $v$} if it is the quotient of $\mathbb{H}^3$ by a subgroup of $\mathrm{SL}_2(\mathbb{C})$ that acts freely, by a covering whose fibres are the orbits, and $v < \infty$ is the volume of a measurable set that meets every orbit once. Say that \emph{the volume conjecture holds for the link $L$} if, whenever $S^3 \setminus L$ has the hyperbolic volume $v$,
+\[
+  \lim_{N \to \infty} \frac{2\pi}{N} \log \bigl| J_N(L; e^{2\pi i/N}) \bigr| = v ,
+\]
+where $J_N$ is the $N$-dimensional coloured Jones polynomial with the value $1$ on the unknot. The \hyperref[conj:kashaev-volume-conjecture]{volume conjecture} says that it holds for every knot.
+
+\begin{enumerate}
+  \item \emph{A link complement has at most one hyperbolic volume.}
+  \item \emph{Let $L$ and $L'$ be isotopic links. Then $S^3 \setminus L$ has the hyperbolic volume $v$ if and only if $S^3 \setminus L'$ has, and the volume conjecture holds for $L$ if and only if it holds for $L'$.}
+  \item \emph{Let $L$ be a link isotopic to the closure of the braid $(\sigma_1\sigma_2^{-1})^3$, the Borromean rings. Then $S^3 \setminus L$ has the hyperbolic volume $8G$, where $G$ is Catalan's constant, and the volume conjecture holds for $L$.}
+\end{enumerate}
+
+The group is taken in $\mathrm{SL}_2(\mathbb{C})$, not in $\mathrm{PSL}_2(\mathbb{C})$. This is no restriction, because the group of a complete orientable hyperbolic 3-manifold lifts \cite{culler1986}. The limit in item 3 is known \cite{garoufalidis-le-2011, vanderveen2008}. If $S^3 \setminus L$ is not hyperbolic, the conjecture holds for $L$ for the trivial reason that it asserts nothing.
+
+\textbf{Proof.} \emph{Item 1.} Two hyperbolic structures of finite volume on one space have the same volume, because \hyperref[thm:hyperbolic-volume-topological-invariant]{the volume is a topological invariant}. Apply this to the identity of $S^3 \setminus L$.
+
+\emph{Item 2.} An ambient isotopy ends in a homeomorphism of $\mathbb{R}^3$ that carries $L$ to $L'$. It extends to $S^3 = \mathbb{R}^3 \cup \{\infty\}$, so the two complements are homeomorphic, and a covering $\mathbb{H}^3 \to S^3 \setminus L$ composed with this homeomorphism is a covering of $S^3 \setminus L'$ with the same group. So the two links have the same volume, if they have one. They also have the same coloured Jones polynomials, which are isotopy invariants. Hence the two sides of the conjecture agree for $L$ and for $L'$.
+
+\emph{Item 3.} By item 2 let $L$ be the closed braid itself. \hyperref[thm:borromean-complement]{Its complement} is the quotient of $\mathbb{H}^3$ by the Borromean group $\Gamma \subset \mathrm{SL}(2, \mathbb{Z}[i])$. Eight ideal tetrahedra, which form two regular ideal octahedra, are a fundamental domain of $\Gamma$, and their volume is $8G$. The group acts freely and it moves each compact set off itself with finitely many exceptions, because its translates of the tetrahedra tile $\mathbb{H}^3$; so the quotient map is a covering. This is a hyperbolic structure of the volume $8G$, and by item 1 there is no other volume to consider. On the other side, the coloured Jones polynomials of this braid at $e^{2\pi i/N}$ are Habiro's sums, up to sign, and their growth rate is $8\,\mathrm{Cl}_2(\pi/2) = 8G$. The two numbers agree. $\square$
+\end{theorem}
+
 \begin{theorem}[{The coloured Jones polynomials of a closed braid for the knot 5\_2}]
   \label{thm:coloured-jones-five-two-braid}
   \blockannot[compiled]{thm:coloured-jones-five-two-braid}{QOU.Mass.QuantumSl2.FigureEightClosure.fiveTwo_braid_diagram}{meqou-standard-model/mass-archimedean-realisation/coloured-jones-five-two-braid.md}
   \uses{thm:coloured-jones-twist-knots}
-\emph{Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of \hyperref[thm:coloured-jones-twist-knots]{the diagram of the twist knot $5_2$} in the $N$-dimensional
+\emph{Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of the diagram of the twist knot $5_2$ in the $N$-dimensional
 representation, with value $1$ at the unknot. The coloured Jones polynomial of the closed braid}
 \[
 \widehat{\beta}, \qquad \beta = \sigma_1^3\, \sigma_2\, \sigma_1^{-1}\, \sigma_2,
@@ -24431,7 +24451,7 @@ $\check R^{-2}$. This leaves the trace of $\check R^{-1} X \check R^{-2}$. The t
 (-1)^m\, \theta^{-2} \operatorname{tr}\bigl((K \otimes K)\, \bar X\, \check R^{-4}\bigr).
 \]
 
-\emph{Step 4: compare.} The state sum of the diagram of $5_2$ is the same expression with $X \check R^4$ in place of $\bar X \check R^{-4}$, by the proof of \hyperref[thm:coloured-jones-twist-knots]{the formula for twist knots}.
+\emph{Step 4: compare.} The state sum of the diagram of $5_2$ is the same expression with $X \check R^4$ in place of $\bar X \check R^{-4}$, by the proof of the formula for twist knots.
 On each irreducible summand of $V \otimes V$ these operators are numbers, and $\bar X \check R^{-4}$ at $q$ is the number of $X \check R^4$ at $q^{-1}$. The writhe of the braid is $4$ and the writhe of the diagram is
 $-6$, and together with $\theta^{-2}$ the framing factors agree. So the two normalised polynomials agree for generic $q$, up to $q \mapsto q^{-1}$. Both have integer coefficients, so they agree at every unit of every
 commutative ring. $\square$
@@ -24440,7 +24460,7 @@ commutative ring. $\square$
 \begin{theorem}[{Coloured Jones polynomials and the volume conjecture for connected sums}]
   \label{thm:coloured-jones-connected-sum-volume}
   \blockannot[compiled]{thm:coloured-jones-connected-sum-volume}{QOU.LinkCarrier.KashaevJones.volume_conjecture_connectedSums}{meqou-standard-model/mass-archimedean-realisation/coloured-jones-connected-sum-volume.md}
-  \uses{conj:kashaev-volume-conjecture, thm:volume-conjecture-figure-eight-borromean, thm:torus-knot-kashaev-invariants, thm:volume-conjecture-five-two, thm:coloured-jones-five-two-braid, prop:connected-sum-multiplicativity, prop:closed-braid-connected-sum}
+  \uses{conj:kashaev-volume-conjecture, meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture, meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero, thm:volume-conjecture-five-two, thm:coloured-jones-five-two-braid, prop:connected-sum-multiplicativity, prop:closed-braid-connected-sum}
 \emph{Let $J_N$ be the normalised coloured Jones polynomial in the $N$-dimensional representation, with $J_N(\text{unknot}) = 1$.}
 
 \begin{enumerate}
@@ -24457,7 +24477,7 @@ The knots $5_2$ are given as closures of the braid $\sigma_1^3\sigma_2\sigma_1^{
 \hyperref[conj:kashaev-volume-conjecture]{volume conjecture} is stated for hyperbolic knots only. The product formula is well known; Murakami and Murakami use it, and note
 that Kashaev's conjecture for hyperbolic knots gives the limit for their connected sums \cite{murakami-murakami2001}.
 
-\textbf{Proof.} The idea is the one for \hyperref[prop:connected-sum-multiplicativity]{the HOMFLY-PT polynomial}: draw the connected sum as one closed braid in which the two summands
+\textbf{Proof.} The idea is the one for the HOMFLY-PT polynomial: draw the connected sum as one closed braid in which the two summands
 share a single strand, and close the strands of one summand first.
 
 \emph{Step 1: a braid with one open strand acts as a number.} Colour every strand by the $N$-dimensional representation $V$ of quantum $\mathfrak{sl}_2$. A braid $\beta$ then acts on a tensor power of $V$. Close all
@@ -24465,7 +24485,7 @@ strands except the first, with the weight that makes the closure invariant. The 
 action of the quantum group. Since $V$ is irreducible for generic $q$, the map is a number, and this number is $J_N$ of the closure of $\beta$. It is a Laurent polynomial in
 $q^{1/4}$ with integer coefficients, so the identity carries over to every commutative ring.
 
-\emph{Step 2: the product formula.} Every connected sum $L$ is the closure of a \hyperref[prop:closed-braid-connected-sum]{braid split along one shared strand}: a braid
+\emph{Step 2: the product formula.} Every connected sum $L$ is the closure of a braid split along one shared strand: a braid
 $\beta_1$ on the strands $1, \dots, k$ and a braid $\beta_2$ on the strands from $k$ on, whose closures are $L_1$ and $L_2$. Close the strands after $k$. They meet only
 $\beta_2$, so by step 1 what is left of $\beta_2$ on the strand $k$ is the number $J_N(L_2)$. Take it out, and close the other strands of
 $\beta_1$. This gives $J_N(L_1)$. The framing factors agree because the writhe is additive.
@@ -24474,7 +24494,7 @@ $\beta_1$. This gives $J_N(L_1)$. The framing factors agree because the writhe i
 sum of the two links.
 
 \emph{Step 4: the limit.} For the summands the limit is known: it is the volume for
-\hyperref[thm:volume-conjecture-figure-eight-borromean]{the figure-eight knot and the Borromean rings} and for \hyperref[thm:volume-conjecture-five-two]{the knot $5_2$}, and $0$ for \hyperref[thm:torus-knot-kashaev-invariants]{torus knots}.
+the figure-eight knot and the Borromean rings and for \hyperref[thm:volume-conjecture-five-two]{the knot $5_2$}, and $0$ for torus knots.
 For $5_2$ the theorem is about a diagram. The closed braid has \hyperref[thm:coloured-jones-five-two-braid]{the same polynomials at $q^{-1}$}, and at a root of unity this is the complex conjugate, with the same absolute value.
 In each case $J_N \ne 0$ for large $N$, because the absolute value grows, or stays above $1/2$ for torus knots. By step 2 the value at $L$ is the product of the values at
 the summands, so it is not $0$ for large $N$, and the logarithm of its absolute value is the sum of their logarithms. So the limits add. $\square$
@@ -24493,9 +24513,9 @@ Higher depth is conjectural. The \hyperref[conj:gb-depth-period-correspondence]{
 \begin{proposition}[{$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$}]
   \label{prop:vol-through-tau}
   \blockannot[compiled]{prop:vol-through-tau}{QOU.BraidsKnots.vol_through_tau_of_volumeConjecture}{meqou-standard-model/mass-archimedean-realisation/vol-through-tau.md}
-  \uses{def:archimedean-realization-functor, conj:kashaev-volume-conjecture, rem:kashaev-as-archimedean-realization}
-\textbf{Conditional on the \hyperref[conj:kashaev-volume-conjecture]{Kashaev–Murakami–Murakami volume conjecture} and on the computation rule (C) below.}
-\emph{Let $(\mathbf{C}, A, \tau)$ be a QOU with fibre functor $\tau$. For every \textbf{braid} $\beta \in B_n$, with image $\rho(\beta) \in H_n(R, q)$ and closure $K_\beta$, the real-valued knot volume $\mathrm{Vol}(K_\beta)$ factors strictly through $\tau$:}
+  \uses{thm:volume-conjecture-well-posed, def:archimedean-realization-functor, conj:kashaev-volume-conjecture, rem:kashaev-as-archimedean-realization}
+\textbf{Conditional on the volume conjecture for the closure of the braid (\hyperref[conj:kashaev-volume-conjecture]{Kashaev–Murakami–Murakami volume conjecture}) and on the computation rule (C) below.}
+\emph{Let $(\mathbf{C}, A, \tau)$ be a QOU with fibre functor $\tau$. Let $\beta \in B_n$ be a \textbf{braid} with image $\rho(\beta) \in H_n(R, q)$, whose closure $K_\beta$ has a hyperbolic complement of finite volume $\mathrm{Vol}(K_\beta)$. Then this volume factors strictly through $\tau$:}
 \[
   \mathrm{Vol}(K_\beta)
   \;=\;
@@ -24504,7 +24524,9 @@ Higher depth is conjectural. The \hyperref[conj:gb-depth-period-correspondence]{
   (\pi_\infty \circ \tau)\bigl(\mathrm{Vol}_q(\beta)\bigr).
 \]
 
-\emph{Here (C) is the computation rule of the archimedean realization: $\tau_{\mathrm{arch}}$ evaluates the algebraic quantum volume $\mathrm{Vol}_q(\beta)$ as the Kashaev limit of $K_\beta$ (\hyperref[rem:kashaev-as-archimedean-realization]{Kashaev as archimedean realization}). The statement assumes (C); it does not prove it.}
+\emph{Here (C) is the computation rule of the archimedean realization: $\tau_{\mathrm{arch}}$ evaluates the algebraic quantum volume $\mathrm{Vol}_q(\beta)$ as the Kashaev limit of $K_\beta$, that is, the limit exists and is this value (\hyperref[rem:kashaev-as-archimedean-realization]{Kashaev as archimedean realization}). The statement assumes (C); it does not prove it.}
+
+\emph{For the Borromean rings, the closure of $\beta = (\sigma_1\sigma_2^{-1})^3$, \hyperref[thm:volume-conjecture-well-posed]{the volume conjecture is a theorem}. So (C) alone gives $\tau_{\mathrm{arch}}(\mathrm{Vol}_q(\beta)) =\allowbreak{} 8G$, where $G$ is Catalan's constant.}
 
 The quantifier is over braids $\beta \in B_n$, not general elements of $H_n(R,q)$. The homomorphism $\rho : B_n \to H_n(R,q)$ is not surjective. For $q$ not a root of unity it is injective for $n = 2$ ($\sigma$ has eigenvalues $q$ and $-q^{-1}$) and for $n = 3$ (it contains the faithful reduced Burau representation of $B_3$), and for $n \ge 4$ its faithfulness is open. A Hecke element outside $\rho(B_n)$ has no closure as a link, so the statement assigns no volume to such an element. In particular, the linear combinations $c\,\sigma_g + d\,\mathbf{1}$ are general Hecke elements rather than braids, and the statement does not apply to them.
 
@@ -24514,8 +24536,8 @@ Why $\tau$ is expected to be the only archimedean route is discussed in \hyperre
 \begin{proof}[{Proof of the factorisation of the knot volume through the fibre functor}]
   \label{prf:vol-through-tau}
   \blockannot[drafted]{prf:vol-through-tau}{}{meqou-standard-model/mass-archimedean-realisation/vol-through-tau-proof.md}
-  \uses{prop:vol-through-tau, conj:kashaev-volume-conjecture, def:archimedean-realization-functor, meqou-geometry-and-mass:def:algebraic-quantum-volume, rem:kashaev-as-archimedean-realization}
-\textbf{Scope.} This proof establishes the displayed identity $\mathrm{Vol}(K_\beta) =\allowbreak{} \tau_{\mathrm{arch}}(\mathrm{Vol}_q(\beta)) =\allowbreak{} (\pi_\infty\circ\tau)(\mathrm{Vol}_q(\beta))$ for braids $\beta \in B_n$, under the two hypotheses of the statement: the \hyperref[conj:kashaev-volume-conjecture]{Kashaev–Murakami–Murakami volume conjecture} for the closure $K_\beta$, and the computation rule (C). The volume conjecture is not proved and enters as a hypothesis, as does (C); the proof is their composition.
+  \uses{thm:volume-conjecture-well-posed, prop:vol-through-tau, conj:kashaev-volume-conjecture, def:archimedean-realization-functor, meqou-geometry-and-mass:def:algebraic-quantum-volume, rem:kashaev-as-archimedean-realization}
+\textbf{Scope.} This proof establishes the displayed identity $\mathrm{Vol}(K_\beta) =\allowbreak{} \tau_{\mathrm{arch}}(\mathrm{Vol}_q(\beta)) =\allowbreak{} (\pi_\infty\circ\tau)(\mathrm{Vol}_q(\beta))$ for braids $\beta \in B_n$ whose closure has a hyperbolic complement, under the two hypotheses of the statement: the \hyperref[conj:kashaev-volume-conjecture]{Kashaev–Murakami–Murakami volume conjecture} for the closure $K_\beta$, and the computation rule (C). The volume conjecture is not proved and enters as a hypothesis, as does (C); the proof is their composition.
 
 The idea is that two independent descriptions of one real number are being glued together. Geometry gives the hyperbolic volume of the knot complement; the quantum side gives a limit of coloured Jones invariants at roots of unity. The volume conjecture says these agree, and the archimedean realization says the quantum-side limit is what the fibre functor produces when it is pushed to the real place. Chaining the two equalities puts $\mathrm{Vol}(K_\beta)$ on the far side of $\tau$.
 
@@ -24527,11 +24549,11 @@ The idea is that two independent descriptions of one real number are being glued
 \]
 the Kashaev limit of $K_\beta$. This is where the restriction to braids enters: a Hecke element outside $\rho(B_n)$ has no closure, so the right-hand side is undefined for it and the proposition says nothing about it.
 
-\textbf{Step 3: the volume conjecture.} The \hyperref[conj:kashaev-volume-conjecture]{volume conjecture} for $K_\beta$ \cite{kashaev1997} \cite{murakami-murakami2001} states that the same Kashaev limit equals the simplicial volume $v_3\,\lVert S^3 \setminus K_\beta \rVert$, which is $\mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_\beta)$ when the complement is hyperbolic; it can be non-zero for a non-hyperbolic complement, for example a satellite with a hyperbolic piece. The closure $K_\beta$ is in general a link.
+\textbf{Step 3: the volume conjecture.} The \hyperref[conj:kashaev-volume-conjecture]{volume conjecture} for $K_\beta$ \cite{kashaev1997} \cite{murakami-murakami2001} states that the same Kashaev limit is $\mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_\beta)$. This is where the hyperbolic complement enters: for the sum of two figure-eight knots, which is not hyperbolic, the limit is $2\,\mathrm{Vol}(4_1)$ and not $0$. The closure $K_\beta$ is in general a link, and then the hypothesis is the same statement for this link.
 
-\textbf{Step 4: compose.} Steps 2 and 3 express $\mathrm{Vol}(K_\beta)$ and $\tau_{\mathrm{arch}}(\mathrm{Vol}_q(\beta))$ as the same Kashaev limit, so they are equal, and Step 1 rewrites the right-hand side as $(\pi_\infty\circ\tau)(\mathrm{Vol}_q(\beta))$.
+\textbf{Step 4: compose.} Steps 2 and 3 express $\mathrm{Vol}(K_\beta)$ and $\tau_{\mathrm{arch}}(\mathrm{Vol}_q(\beta))$ as the limit of the same sequence. A sequence has at most one limit, so they are equal, and Step 1 rewrites the right-hand side as $(\pi_\infty\circ\tau)(\mathrm{Vol}_q(\beta))$.
 
-The argument uses the volume conjecture only for the knot $K_\beta$ in question. For knots where the conjecture is a theorem, such as the figure-eight knot, the conclusion holds with only the computation rule assumed.
+The argument uses the volume conjecture only for the knot $K_\beta$ in question. For the Borromean rings it \hyperref[thm:volume-conjecture-well-posed]{is a theorem}, and the volume is $8G$, so there the conclusion holds with only the computation rule assumed.
 \end{proof}
 
 \phantomsection\label{rem:vol-through-tau-exclusivity}\phantomsection\label{rem:dilog-saddle-regime}\phantomsection\label{rem:figure-8-archimedean-illustration}\begin{conjecture}[{GS-depth $\leftrightarrow$ Goncharov period-depth correspondence}]
@@ -38931,7 +38953,7 @@ leaving the normal form $uv$.
 \begin{theorem}[{Equatorial polar kinetic splitting, glued simplicial Hodge-$2$ trace, one-cell edge share excess, and Garland--Oppenheim link localization}]
   \label{thm:equatorial-polar-kinetic-and-simplicial-hodge}
   \blockannot[compiled]{thm:equatorial-polar-kinetic-and-simplicial-hodge}{QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge.equatorial_polar_kinetic_and_simplicial_hodge_package}{meqou-standard-model/nuclear-interactions/equatorial-polar-kinetic-and-simplicial-hodge.md}
-  \uses{meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-geometry-and-mass:prop:relational-quantum-pressure-gradient, prop:level-3a-two-row-isobaric-parabola, conj:one-cell-edge-share-rule}
+  \uses{meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-geometry-and-mass:prop:relational-quantum-pressure-gradient, prop:level-3a-two-row-isobaric-parabola, def:one-cell-edge-share-rule}
 Let $R$ be a commutative ring, and let $(A_0, \Omega_1, *, \operatorname{tr}_A, \sigma_q, d_q, d_q^\dagger, \langle\cdot, \cdot\rangle_G)$ be an equatorial polar first-order differential calculus over $R$ [@podles1987; @woronowicz1987-twisted-su2; @woronowicz1989], where $A_0$ is an associative involutive ring with antimultiplicative involution $a \mapsto a^*$ and cyclic trace $\operatorname{tr}_A(a b) =\allowbreak{} \operatorname{tr}_A(b a)$, $\Omega_1$ is an $A_0$-bimodule carrying the $\sigma_q$-twisted differential $d_q(a b) =\allowbreak{} (d_q a)\cdot b +\allowbreak{} \sigma_q(a)\cdot (d_q b)$ and formal adjoint $\operatorname{tr}_A\langle d_q a, \eta\rangle_G =\allowbreak{} \operatorname{tr}_A(a^*\,d_q^\dagger \eta)$, and $\langle \xi \cdot c, \eta \cdot d\rangle_G =\allowbreak{} c^* \langle \xi, \eta\rangle_G d$. Write $E_{\mathrm{kin}}(\psi) =\allowbreak{} \operatorname{tr}_A\langle d_q \psi, d_q \psi\rangle_G$ and $\Delta_q a = d_q^\dagger(d_q a)$.
 
 \begin{enumerate}
@@ -38953,7 +38975,7 @@ Let $R$ be a commutative ring, and let $(A_0, \Omega_1, *, \operatorname{tr}_A, 
   3 F + 4 N_\alpha = 4 F_{\mathrm{ext}} + 5 F_{\mathrm{int}} = 16 N_\alpha - 3 F_{\mathrm{int}},
 \]
 \emph{and whenever $4 N_\alpha \varphi_{\mathrm{surf}} =\allowbreak{} F_{\mathrm{ext}}$, $2\bigl(2 N_\alpha(1 -\allowbreak{} \varphi_{\mathrm{surf}}) -\allowbreak{} F_{\mathrm{int}}\bigr) =\allowbreak{} 0$ and $4 N_\alpha(1 +\allowbreak{} \kappa_{\mathrm{SV}}\varphi_{\mathrm{surf}}) =\allowbreak{} 4 N_\alpha +\allowbreak{} \kappa_{\mathrm{SV}} F_{\mathrm{ext}}$ [@danielewicz-lee2009]. Over any commutative ring in which $2$, $3$, $m_p$ and $m_\pi$ are not zero divisors, with $\pi_{\mathrm{val}}^2 =\allowbreak{} \pi_{\mathrm{sq}}$, $8 u_s^3 = 9\pi_{\mathrm{val}}$, $2 m_p \varepsilon_s = (u_s m_\pi)^2$, $3 a_{\mathrm{sphere}} =\allowbreak{} \varepsilon_s$, and $384(a_{\mathrm{fcc}} m_p)^3 =\allowbreak{} \pi_{\mathrm{sq}}^2 m_\pi^6$, the bare pion-sphere and $\Lambda_{\mathrm{FCC}}$ kinetic symmetry slopes satisfy $512(a_{\mathrm{sphere}} m_p)^3 =\allowbreak{} 3 \pi_{\mathrm{sq}} m_\pi^6$ and $9 a_{\mathrm{fcc}}^3 =\allowbreak{} 4 \pi_{\mathrm{sq}} a_{\mathrm{sphere}}^3$.}
-  \item (One-cell edge share boundary excess and interior port-cap bound.) \emph{For any disjoint finite partition $E = E_{\le 1} \sqcup E_{\ge 2}$ of $1$-edges into single-cell edges ($\mathrm{cells}(e) \le 1$, total weight $W_{\le 1}$) and multi-cell bulk edges ($\mathrm{cells}(e) \ge 2$, total weight $W_{\ge 2}$, $W_{\mathrm{unc}} =\allowbreak{} W_{\le 1} +\allowbreak{} W_{\ge 2}$), any share rule satisfying \hyperref[conj:one-cell-edge-share-rule]{the one-cell edge share conjecture} with $z(q^2 + 1) = q^3$ and $2\,\mathrm{half} = 1$ gives $E_{\mathrm{oneCell}} =\allowbreak{} z W_{\le 1} +\allowbreak{} \mathrm{half}\,W_{\ge 2} =\allowbreak{} \mathrm{half}\,W_{\mathrm{unc}} +\allowbreak{} (z -\allowbreak{} \mathrm{half}) W_{\le 1}$ and}
+  \item (One-cell edge share boundary excess and interior port-cap bound.) \emph{For any disjoint finite partition $E = E_{\le 1} \sqcup E_{\ge 2}$ of $1$-edges into single-cell edges ($\mathrm{cells}(e) \le 1$, total weight $W_{\le 1}$) and multi-cell bulk edges ($\mathrm{cells}(e) \ge 2$, total weight $W_{\ge 2}$, $W_{\mathrm{unc}} =\allowbreak{} W_{\le 1} +\allowbreak{} W_{\ge 2}$), any share rule satisfying \hyperref[def:one-cell-edge-share-rule]{the one-cell edge-share rule} with $z(q^2 + 1) = q^3$ and $2\,\mathrm{half} = 1$ gives $E_{\mathrm{oneCell}} =\allowbreak{} z W_{\le 1} +\allowbreak{} \mathrm{half}\,W_{\ge 2} =\allowbreak{} \mathrm{half}\,W_{\mathrm{unc}} +\allowbreak{} (z -\allowbreak{} \mathrm{half}) W_{\le 1}$ and}
 \[
   2(q^2 + 1)\bigl(E_{\mathrm{oneCell}} - \mathrm{half}\,W_{\mathrm{unc}}\bigr)
   = (q - 1)(2 q^2 + q + 1)\,W_{\le 1},
@@ -38971,7 +38993,7 @@ Let $R$ be a commutative ring, and let $(A_0, \Omega_1, *, \operatorname{tr}_A, 
 \begin{proof}[{Proof (Lean verified): Twisted-Leibniz unitary cancellation, incidence double-counting, boundary edge-share splitting, and Garland triangle-link sums of squares}]
   \label{prf:equatorial-polar-kinetic-and-simplicial-hodge}
   \blockannot[drafted]{prf:equatorial-polar-kinetic-and-simplicial-hodge}{QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge.equatorial_polar_kinetic_and_simplicial_hodge_package}{meqou-standard-model/nuclear-interactions/equatorial-polar-kinetic-and-simplicial-hodge-proof.md}
-  \uses{thm:equatorial-polar-kinetic-and-simplicial-hodge, conj:one-cell-edge-share-rule}
+  \uses{thm:equatorial-polar-kinetic-and-simplicial-hodge, def:one-cell-edge-share-rule}
 For Item 1, expanding $d_q(r u) =\allowbreak{} (d_q r)\cdot u +\allowbreak{} \sigma_q(r)\cdot (d_q u)$ and rewriting $d_q u =\allowbreak{} (d_q u)\cdot 1 =\allowbreak{} (d_q u)\cdot (u^* u) =\allowbreak{} \omega_U \cdot u$ by right-action associativity gives $d_q(r u) = \xi \cdot u$ with $\xi =\allowbreak{} d_q r +\allowbreak{} \sigma_q(r)\cdot \omega_U$. Applying right-$A_0$ sesquilinearity $\langle \xi \cdot u, \xi \cdot u\rangle_G =\allowbreak{} u^* \langle \xi, \xi\rangle_G u$ and trace cyclicity $\operatorname{tr}_A(u^* \langle \xi, \xi\rangle_G u) =\allowbreak{} \operatorname{tr}_A\bigl((u u^*)\langle \xi, \xi\rangle_G\bigr) =\allowbreak{} \operatorname{tr}_A\langle \xi, \xi\rangle_G$ eliminates $u$. When $\omega_U = 0$ and $r^* = r$, the current and cross terms vanish and $\operatorname{tr}_A\langle d_q r, d_q r\rangle_G =\allowbreak{} \operatorname{tr}_A(r^*\,d_q^\dagger(d_q r)) =\allowbreak{} \operatorname{tr}_A(r\,\Delta_q r)$. Using $q q^{-1} = 1$, $2 q(1 -\allowbreak{} q^{-1})^2 -\allowbreak{} 2(q -\allowbreak{} 1)^2 q^{-1} =\allowbreak{} (2 q^{-1} -\allowbreak{} 2 q)(q q^{-1} -\allowbreak{} 1) =\allowbreak{} 0$, so subtracting $2 q \hbar_q^2$ from $2 q \hbar_q^2 \nu_{\mathrm{ratio}} =\allowbreak{} [2]_q u_{\mathrm{sq}}$ yields $[2]_q u_{\mathrm{sq}} -\allowbreak{} 2(q -\allowbreak{} 1)^2 q^{-1}$, and expanding $12((2 +\allowbreak{} u_{\mathrm{sq}}) u_{\mathrm{sq}}) -\allowbreak{} 2 u_{\mathrm{sq}}(12 +\allowbreak{} u_{\mathrm{sq}}) =\allowbreak{} 24 u_{\mathrm{sq}} +\allowbreak{} 12 u_{\mathrm{sq}}^2 -\allowbreak{} 24 u_{\mathrm{sq}} -\allowbreak{} 2 u_{\mathrm{sq}}^2 =\allowbreak{} 10 u_{\mathrm{sq}}^2$.
 
 For Item 2, both identities are linear consequences of the two incidence relations: multiplying $F = F_0 + F_1 + F_2$ by $3$ gives the first, and adding $4 N_\alpha = F_1 + 2 F_2$ to it gives $3 F +\allowbreak{} 4 N_\alpha =\allowbreak{} 3 F_0 +\allowbreak{} 4 F_1 +\allowbreak{} 5 F_2$. The weights $3, 4, 5$ are $3 + c$ for a face with $c$ filled cofaces, which is why the sum is the count used in the trace reading. When $F_0 = 0$ ($F =\allowbreak{} F_{\mathrm{ext}} +\allowbreak{} F_{\mathrm{int}}$, $4 N_\alpha =\allowbreak{} F_{\mathrm{ext}} +\allowbreak{} 2 F_{\mathrm{int}}$), subtracting $4 N_\alpha$ from $F$ eliminates $F_{\mathrm{ext}}$ to give $F = 4 N_\alpha - F_{\mathrm{int}}$, $F_{\mathrm{ext}} =\allowbreak{} 4 N_\alpha -\allowbreak{} 2 F_{\mathrm{int}}$, and $3 F +\allowbreak{} 4 N_\alpha =\allowbreak{} 3(4 N_\alpha -\allowbreak{} F_{\mathrm{int}}) +\allowbreak{} 4 N_\alpha =\allowbreak{} 16 N_\alpha -\allowbreak{} 3 F_{\mathrm{int}}$; subtracting $4 N_\alpha \varphi_{\mathrm{surf}} =\allowbreak{} F_{\mathrm{ext}}$ from $4 N_\alpha =\allowbreak{} F_{\mathrm{ext}} +\allowbreak{} 2 F_{\mathrm{int}}$ gives $4 N_\alpha(1 -\allowbreak{} \varphi_{\mathrm{surf}}) =\allowbreak{} 2 F_{\mathrm{int}}$. From $6 a_{\mathrm{sphere}} m_p =\allowbreak{} 2 m_p(3 a_{\mathrm{sphere}}) =\allowbreak{} 2 m_p \varepsilon_s =\allowbreak{} u_s^2 m_\pi^2$ and $8 u_s^3 = 9\pi_{\mathrm{val}}$, $64(6 a_{\mathrm{sphere}} m_p)^3 =\allowbreak{} (8 u_s^3)^2 m_\pi^6 =\allowbreak{} 81 \pi_{\mathrm{sq}} m_\pi^6$; cancelling $27 = 3^3$ leaves $512(a_{\mathrm{sphere}} m_p)^3 =\allowbreak{} 3 \pi_{\mathrm{sq}} m_\pi^6$, and combining $3 \cdot 384(a_{\mathrm{fcc}} m_p)^3 =\allowbreak{} 3 \pi_{\mathrm{sq}}^2 m_\pi^6 =\allowbreak{} \pi_{\mathrm{sq}} \cdot 512(a_{\mathrm{sphere}} m_p)^3$ before cancelling $2^7 m_p^3 m_\pi^6$ yields $9 a_{\mathrm{fcc}}^3 =\allowbreak{} 4 \pi_{\mathrm{sq}} a_{\mathrm{sphere}}^3$.
@@ -39033,8 +39055,8 @@ Nor does the placement give a simplex weight. A bond is used when both of its en
 \begin{conjecture}[{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}]
   \label{conj:star-homogenized-one-cell-kinetic-binding}
   \blockannot[drafted]{conj:star-homogenized-one-cell-kinetic-binding}{}{meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md}
-  \uses{thm:equatorial-polar-kinetic-and-simplicial-hodge, conj:one-cell-edge-share-rule, conj:three-strand-port-cap, def:linear-spectral-measure}
-On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial complex $K_{3\mathrm{D}}(A)$ of mass number $A = Z + N_n$ [@wigner1937], partition the proton-preferred and neutron-preferred parity sublattices into Euclidean radial stars $S_1, S_2, \dots, S_m$ ordered by squared distance $\|\mathbf{x} - \mathbf{c}\|^2$ about a cluster symmetry centre $\mathbf{c} \in \{(0, 0, 0),\,(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})\}$ (either the $O_h$-symmetric lattice-vertex origin $r^2 = x^2 + y^2 + z^2$ or the $T_d$-symmetric barycentre $4\|\mathbf{x} -\allowbreak{} \mathbf{c}\|^2 =\allowbreak{} (2x -\allowbreak{} 1)^2 +\allowbreak{} (2y -\allowbreak{} 1)^2 +\allowbreak{} (2z -\allowbreak{} 1)^2$ of the central $K_4$ cell), and assign to the minority species $z_{\mathrm{lab}} = \min(Z, N_n)$ unit occupancy on every filled inner star and uniform fractional occupancy $f_s =\allowbreak{} (z_{\mathrm{lab}} -\allowbreak{} Z_{\mathrm{core}}) / \lvert S_s \rvert \in [0, 1]$ across the single partially filled valence star $S_s$. Combining the resulting valence-homogenized \hyperref[conj:one-cell-edge-share-rule]{one-cell edge share} strong energy $E_{\mathrm{strong}}^{\star}(Z, N_n)$ ($z_0 = q_0^3 / (q_0^2 + 1)$ on edges in at most one tetrahedron, $\tfrac{1}{2}$ on interior multi-cell edges, and \hyperref[conj:three-strand-port-cap]{three-strand port-capped} $2$-faces, $q$-tetrahedra, and $2$-vertex hinges under \hyperref[def:linear-spectral-measure]{the linear spectral measure}) with the bare pion-sphere Fermi kinetic symmetry energy $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)\,(N_n -\allowbreak{} Z)^2 / A$ of \hyperref[thm:equatorial-polar-kinetic-and-simplicial-hodge]{the equatorial polar kinetic and simplicial Hodge theorem} [@danielewicz-lee2009], the $2p + 2n$ tetrahedral Kramers singlet pairing step $(1 -\allowbreak{} u_{Z, N_n})\,\tfrac{3}{2} w_{\mathrm{tet}} / \sqrt{A}$ ($u_{Z, N_n} =\allowbreak{} (Z \bmod 2) +\allowbreak{} (N_n \bmod 2) \in \{0, 1, 2\}$), and the electrostatic Coulomb energy $E_C(Z, A)$ defines a single parameter-free total nuclear binding functional
+  \uses{thm:equatorial-polar-kinetic-and-simplicial-hodge, def:one-cell-edge-share-rule, conj:three-strand-port-cap, def:linear-spectral-measure}
+On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial complex $K_{3\mathrm{D}}(A)$ of mass number $A = Z + N_n$ [@wigner1937], partition the proton-preferred and neutron-preferred parity sublattices into Euclidean radial stars $S_1, S_2, \dots, S_m$ ordered by squared distance $\|\mathbf{x} - \mathbf{c}\|^2$ about a cluster symmetry centre $\mathbf{c} \in \{(0, 0, 0),\,(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})\}$ (either the $O_h$-symmetric lattice-vertex origin $r^2 = x^2 + y^2 + z^2$ or the $T_d$-symmetric barycentre $4\|\mathbf{x} -\allowbreak{} \mathbf{c}\|^2 =\allowbreak{} (2x -\allowbreak{} 1)^2 +\allowbreak{} (2y -\allowbreak{} 1)^2 +\allowbreak{} (2z -\allowbreak{} 1)^2$ of the central $K_4$ cell), and assign to the minority species $z_{\mathrm{lab}} = \min(Z, N_n)$ unit occupancy on every filled inner star and uniform fractional occupancy $f_s =\allowbreak{} (z_{\mathrm{lab}} -\allowbreak{} Z_{\mathrm{core}}) / \lvert S_s \rvert \in [0, 1]$ across the single partially filled valence star $S_s$. Combining the resulting valence-homogenized \hyperref[def:one-cell-edge-share-rule]{one-cell edge share} strong energy $E_{\mathrm{strong}}^{\star}(Z, N_n)$ ($z_0 = q_0^3 / (q_0^2 + 1)$ on edges in at most one tetrahedron, $\tfrac{1}{2}$ on interior multi-cell edges, and \hyperref[conj:three-strand-port-cap]{three-strand port-capped} $2$-faces, $q$-tetrahedra, and $2$-vertex hinges under \hyperref[def:linear-spectral-measure]{the linear spectral measure}) with the bare pion-sphere Fermi kinetic symmetry energy $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)\,(N_n -\allowbreak{} Z)^2 / A$ of \hyperref[thm:equatorial-polar-kinetic-and-simplicial-hodge]{the equatorial polar kinetic and simplicial Hodge theorem} [@danielewicz-lee2009], the $2p + 2n$ tetrahedral Kramers singlet pairing step $(1 -\allowbreak{} u_{Z, N_n})\,\tfrac{3}{2} w_{\mathrm{tet}} / \sqrt{A}$ ($u_{Z, N_n} =\allowbreak{} (Z \bmod 2) +\allowbreak{} (N_n \bmod 2) \in \{0, 1, 2\}$), and the electrostatic Coulomb energy $E_C(Z, A)$ defines a single parameter-free total nuclear binding functional
 \[
   B^{\star}(Z, N_n)
   = E_{\mathrm{strong}}^{\star}(Z, N_n)
@@ -39045,15 +39067,51 @@ On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial c
 whose self-consistent isobaric difference $Q_{\beta^-}(Z, N_n) =\allowbreak{} Q_{\beta^-}(n) +\allowbreak{} B^{\star}(Z +\allowbreak{} 1, N_n -\allowbreak{} 1) -\allowbreak{} B^{\star}(Z, N_n)$ governs composite $\beta^-$ decay without single-site placement step discontinuities or fitted parameters.
 \end{conjecture}
 
-\begin{conjecture}[{One-cell-edge share rule}]
-  \label{conj:one-cell-edge-share-rule}
-  \blockannot[drafted]{conj:one-cell-edge-share-rule}{QOU.Core.OneCellEdgeShareRule}{meqou-standard-model/nuclear-interactions/one-cell-edge-share-rule.md}
-Let an edge of the tetrahedral complex lie in $t_e$ completed tetrahedra, and let $z = q^3/(q^2+1)$ be the two-row Markov weight. The edge carries the share
+\begin{definition}[{One-cell-edge share rule}]
+  \label{def:one-cell-edge-share-rule}
+  \blockannot[drafted]{def:one-cell-edge-share-rule}{QOU.Core.OneCellEdgeShareRule}{meqou-standard-model/nuclear-interactions/one-cell-edge-share-rule.md}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+Let an edge of the tetrahedral complex lie in $t_e$ completed tetrahedra, and let $z = q^3/(q^2+1)$ be the two-row Markov weight. In the \emph{one-cell edge-share rule} the edge carries the share
 $s \;=\allowbreak{}\; \begin{cases} z, & t_e \le 1,\\[2pt] \tfrac12, & t_e \ge 2,\end{cases}$
 of its pair weight.
 
-The two values agree at $q = 1$, where $z = \tfrac12$, so the rule is constant in the classical limit and the jump $z -\allowbreak{} \tfrac12 =\allowbreak{} (q-\allowbreak{}1)(2q^2+\allowbreak{}q+\allowbreak{}1)/\bigl(2(q^2+\allowbreak{}1)\bigr)$ is a pure $q$-effect. The jump from the bulk value to $z$ at one cell is not derived from a trace rule; it is a count-based reading. On the 2548 AME2020 \cite{ame2020} nuclei with positive binding it lowers the weighted binding error of the production complex from $4.56\%$ to $2.14\%$ (mean $6.11\%$ to $3.25\%$) and the ${}^4\mathrm{He}$ error from $-28.7\%$ to $-23.7\%$.
-\end{conjecture}
+The two values agree at $q = 1$, where $z = \tfrac12$, so the rule is constant in the classical limit and the jump $z -\allowbreak{} \tfrac12 =\allowbreak{} (q-\allowbreak{}1)(2q^2+\allowbreak{}q+\allowbreak{}1)/\bigl(2(q^2+\allowbreak{}1)\bigr)$ is a pure $q$-effect. The jump from the bulk value to $z$ at one cell is a count-based choice. On a single tetrahedron it is \hyperref[prop:edge-share-closed-tetrahedron]{not compatible with the trace of the closed quartet} unless $q = 1$. On the 2548 AME2020 \cite{ame2020} nuclei with positive binding it lowers the weighted binding error of the production complex from $4.56\%$ to $2.14\%$ (mean $6.11\%$ to $3.25\%$) and the ${}^4\mathrm{He}$ error from $-28.7\%$ to $-23.7\%$.
+\end{definition}
+
+\begin{proposition}[{The trace of the closed tetrahedron forces the edge share one half}]
+  \label{prop:edge-share-closed-tetrahedron}
+  \blockannot[drafted]{prop:edge-share-closed-tetrahedron}{QOU.Nuclear.EdgeShareRulesClosedQuartet.closed_tetrahedron_share}{meqou-standard-model/nuclear-interactions/edge-share-closed-tetrahedron.md}
+  \uses{def:one-cell-edge-share-rule, meqou-empirics:conj:edge-share-markov-power-uncapped}
+Work over an ordered commutative ring with an invertible element $q > 0$, and put $d = q + q^{-1}$. Let four strands close to the vacuum in the two-dimensional Temperley–Lieb module, whose basis is the two planar pairings of the strands. Put one bond on each pair of strands; the bond of two strands that are not neighbours is a neighbouring bond carried across by the braiding. Let $T$ be the trace of the sum of the six bonds on this module. Then:
+
+\begin{enumerate}
+  \item $T = 6d$, which is half the trace $12d$ of six full bonds, each acting as $d$. So giving every edge of the tetrahedron the same share $s$ of a full bond reproduces $T$ if and only if $2s = 1$.
+  \item Let $z\,(q^2+1) = q^3$. The share $s = z$, which the \hyperref[def:one-cell-edge-share-rule]{one-cell rule} gives to all six edges, reproduces $T$ if and only if $q = 1$.
+  \item With $z$ as in item 2, let $s^3 = z^2$, the share $z^{4/6}$ that the uncapped Markov power gives to six edges with four triangles. It does not reproduce $T$ for any $q \ge 1$.
+\end{enumerate}
+
+No measured number enters.
+
+\textbf{Reading.} Two things are not derived: that the pair weight of a bond is a full bond, and that the edge shares of a nucleus reproduce this trace on a free tetrahedron. With both requirements the two rules are excluded for every $q > 1$.
+\end{proposition}
+
+\begin{proof}[{Proof that the trace of the closed tetrahedron forces the edge share one half}]
+  \label{prf:edge-share-closed-tetrahedron}
+  \blockannot[drafted]{prf:edge-share-closed-tetrahedron}{QOU.Nuclear.EdgeShareRulesClosedQuartet.closed_tetrahedron_share}{meqou-standard-model/nuclear-interactions/edge-share-closed-tetrahedron-proof.md}
+  \uses{prop:edge-share-closed-tetrahedron}
+In a single tetrahedron every edge lies in exactly one cell, so a rule that only counts cells gives all six edges the same share, and one trace is enough to fix it.
+
+(1) Each neighbouring bond has trace $d$: in the basis of the two planar pairings it multiplies one of them by $d$ and sends the other to a multiple of that one. A carried bond is conjugate to a neighbouring bond, so its trace is also $d$, and the six bonds together have trace $6d$. In full, in the basis of the two planar pairings the sum of the six bonds sends $(x, y)$ to
+$\bigl(3d\,x -\allowbreak{} (q-\allowbreak{}q^{-1})^2\,y,\;\; -\allowbreak{}(q-\allowbreak{}q^{-1})^2\,x +\allowbreak{} 3d\,y\bigr).$
+The braiding changes the entries of this map, but not its trace $3d + 3d = 6d$. Six full bonds act as the scalar $6d$ on a module of rank two, with trace $12d$. The condition on the share is therefore $6d = 12d\,s$. Since $q$ and $q^{-1}$ are positive, so is $d$, and the condition is $2s = 1$.
+
+(2) Every edge lies in one tetrahedron, so the one-cell rule gives $s = z$. From $z(q^2+1) = q^3$,
+$(2z -\allowbreak{} 1)(q^2+\allowbreak{}1) =\allowbreak{} 2q^3 -\allowbreak{} q^2 -\allowbreak{} 1 =\allowbreak{} (q-\allowbreak{}1)(2q^2+\allowbreak{}q+\allowbreak{}1).$
+Both $q^2+1$ and $2q^2+q+1$ are positive, so $2z = 1$ exactly when $q = 1$.
+
+(3) For $q \ge 1$ the same identity gives $2z \ge 1$. Suppose $2s = 1$. Then $1 =\allowbreak{} (2s)^3 =\allowbreak{} 8s^3 =\allowbreak{} 8z^2 =\allowbreak{} 2\,(2z)^2 \ge\allowbreak{} 2$, a contradiction. The power $z^{4/6}$ misses one half already at $q = 1$, where $z = \tfrac12$.
+\end{proof}
 
 \begin{theorem}[{Closed-dihedral spin-$\tfrac{1}{2}$ half-twist skein framing, five-class honeycomb boundary excess, and three-scale pion-sphere Pauli-ladder unification}]
   \label{thm:half-twist-dihedral-framing-and-pion-sphere-ladder}
@@ -41137,7 +41195,7 @@ The proposition relies on the color-sheet flavor structure posited in the conjec
 \begin{enumerate}
   \item \textbf{C is well-defined.} The flavor-content map $(F_1, F_2) \mapsto\allowbreak{} (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) =\allowbreak{} W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
   \item \textbf{C is an involution.} Each color sheet flips back to its original flavor under two applications.
-  \item \textbf{CPT factors on traces.} For the Markov trace, $\mathrm{tr} \circ \overline{(\cdot)} =\allowbreak{} \mathrm{tr} \circ (C \circ P \circ T)$: $C$ acts on colour-sheet labels only, so it fixes $H_n(q)$, and word reversal $T$ preserves the Markov trace, so on traces the composite is the mirror $P$, which is the bar-involution of \href{../../meqou-foundations/braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}. This item holds without any conjecture; items 1 and 2 are the conjectural content.
+  \item \textbf{CPT factors on traces.} For the Markov trace, $\mathrm{tr} \circ \overline{(\cdot)} =\allowbreak{} \mathrm{tr} \circ (C \circ P \circ T)$: $C$ acts on colour-sheet labels only, so it fixes $H_n(q)$, and word reversal $T$ preserves the Markov trace, so on traces the composite is the mirror $P$, which is the bar-involution of \href{../../meqou-foundations/quantum-observable-universes/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}. This item holds without any conjecture; items 1 and 2 are the conjectural content.
 \end{enumerate}
 
 When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. On Markov traces the CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order.
@@ -41168,7 +41226,7 @@ The statement is conjectural only for as long as \hyperref[def:inter-nucleon-cha
 
 \begin{itemize}
   \item Upstream class: \hyperref[def:inter-nucleon-channel-color-tube]{Inter-nucleon Hecke channel assignment from Bring color-tube weighting}
-  \item \href{../../meqou-foundations/braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}—the bar-involution = CPT composite identification on Markov traces
+  \item \href{../../meqou-foundations/quantum-observable-universes/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}—the bar-involution = CPT composite identification on Markov traces
 \end{itemize}
 \end{conjecture}
 
@@ -42400,7 +42458,7 @@ The type $(2,1)$ is the one that quantum Schur–Weyl duality pairs with spin $\
 \emph{Reading.} In the quark model without relativistic corrections, with the symmetry $\mathrm{SU}(6)$ of spin and flavour, the axial charge of the nucleon is $\tfrac53$ \cite{brodsky-schlumpf1994}. There the proton with spin up is the state $\psi =\allowbreak{} \tfrac1{\sqrt2}\sum_j e_j \otimes e_j$, with an orthonormal basis $e_j$ of the block $(2,1)$, once for spin and once for isospin. The spin and the isospin of a strand act by the same operator $M_k = Ps_kP$ at $q = 1$, so the axial charge is $\langle\psi, \sum_k (M_k \otimes M_k)\psi\rangle =\allowbreak{} \tfrac12\sum_k\operatorname{tr}(M_k^2)$. So the number $\tfrac53$ is a property of the block $(2,1)$ alone: each strand has the eigenvalues $1$ and $-\tfrac13$ there.
 
 \begin{quote}
-\textbf{Scope.} The right side of (c) is one deformation of $\tfrac53$. It is not shown to be the axial charge for $q \ne 1$. The same expression is used for the magnetic moments in \hyperref[conj:shared-g-within-large-nc-band]{the conjecture on a shared element}, and this proposition does not derive that use. The measured axial charge is smaller than $\tfrac53$.
+\textbf{Scope.} The right side of (c) is one deformation of $\tfrac53$. It is not shown to be the axial charge for $q \ne 1$. The same expression is used for the magnetic moments in \hyperref[prop:shared-g-within-large-nc-band]{the comparison of the magnetic and axial elements}, and this proposition does not derive that use. The measured axial charge is smaller than $\tfrac53$.
 \end{quote}
 \end{proposition}
 
@@ -45093,17 +45151,6 @@ Let $R$ be a commutative ring with invertible half-step unit $q_{1/2} \in R^\tim
 
 \emph{Item 2.} Expanding $[2]_q \sum_{k=0}^4 s_k W_k -\allowbreak{} \sum_{k=0}^4 W_k =\allowbreak{} \sum_{k=0}^4 ([2]_q s_k -\allowbreak{} 1)W_k$ and substituting $[2]_q s_k = q_{1/2}^{4 - k}$ cancels the $k = 4$ coefficient $(1 - 1)W_4 = 0$, leaving $\sum_{k=0}^3 (q_{1/2}^{4 - k} -\allowbreak{} 1)W_k$.
 \end{proof}
-
-\begin{identification}[{The colour-fidelity bond premise}]
-  \label{ident:colour-fidelity-bond-premise}
-  \blockannot[drafted]{ident:colour-fidelity-bond-premise}{QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise}{meqou-standard-model/nuclear-interactions/colour-fidelity-bond-premise.md}
-Under the bond premise $P$, the binding of a word $W$ is $M(W) =\allowbreak{} \sum_{k \ge 1} \tau(P_k)\,\bigl(f(1/\hat R_k(W)) -\allowbreak{} f(1)\bigr)$, with weights $\tau(P_k) = [k+1]_q/[2]_q^k$, the normalised Markov state and vacuum $0$ (form S).
-
-$\hat R_k$ is not conjugation-invariant at real $q$, so the identification is stated on the fixed words recorded in the witness. Under it a word whose ratios are all $1$ has zero binding.
-\textbf{Identification (bond premise P).} The binding given by the colour-fidelity binding cost is $B =\allowbreak{} \sum_{i\ge2}\bigl[M(Y_i) -\allowbreak{} M(\mathrm{bond}.Y_i)\bigr]$, one bond term per added nucleon, with the γγ bond $V(s)^{\otimes 3}$ and the provisional measure $\tau(P_k) = [k+1]/[2]^k$, vacuum $0$ and normalised Markov state.
-
-Under the premise the binding is piece-local: in cell G every bond is the same piece, so $B(A) = (A-1)\,b$ and the chart-free ratios are forced to $B_3/B_2 = 2$ and $B_4/B_2 = 3$ at every truncation (proved). The measured ratios are about $3.8$ and $12.7$, and a separate no-go shows that no pairwise sum reaches light-nuclear binding. The premise is therefore refuted as a model of light-nuclear binding; it stays stated because the row that uses it is still shown.
-\end{identification}
 
 \section{Varying Euler Characteristic, Mirror Bundle, and Geometric Universality}
 \label{sec:varying-euler-mirror}
@@ -53018,7 +53065,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (189 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (192 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.AeonInheritance.Aeon}{$\forall$}\par
@@ -53141,6 +53188,8 @@ Every definition in the text, alphabetically (189 entries). Each term links to i
 \par\medskip{\bfseries O}\par\nopagebreak
 \hangindent=1em\hyperref[def:observable-subcategory]{Observable subcategory $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$}\dotfill\ref{def:observable-subcategory}, p.\,\pageref{def:observable-subcategory}\,\folioleanhref{QOU.Observable}{$\forall$}\par
 \hangindent=1em\hyperref[def:one-nuclear-density]{One nuclear density for the Coulomb term, the shell term and the Pauli ladder}\dotfill\ref{def:one-nuclear-density}, p.\,\pageref{def:one-nuclear-density}\,\folioleanhref{QOU.Nuclear.OneDensityThreeReadings.OneDensity}{$\forall$}\par
+\hangindent=1em\hyperref[def:shared-spin-isospin-element]{One spin-isospin element for the magnetic and axial channels}\dotfill\ref{def:shared-spin-isospin-element}, p.\,\pageref{def:shared-spin-isospin-element}\,\folioleanhref{QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement}{$\forall$}\par
+\hangindent=1em\hyperref[def:one-cell-edge-share-rule]{One-cell-edge share rule}\dotfill\ref{def:one-cell-edge-share-rule}, p.\,\pageref{def:one-cell-edge-share-rule}\,\folioleanhref{QOU.Core.OneCellEdgeShareRule}{$\forall$}\par
 \hangindent=1em\hyperref[def:wave-step]{Ordered wave step}\dotfill\ref{def:wave-step}, p.\,\pageref{def:wave-step}\,\folioleanhref{QOU.StandardModel.PhotonWaveTangent.step}{$\forall$}\par
 \par\medskip{\bfseries P}\par\nopagebreak
 \hangindent=1em\hyperref[def:parabolic-hecke-subalgebra]{Parabolic Hecke subalgebra $H_\lambda(q) \hookrightarrow H_N(q)$}\dotfill\ref{def:parabolic-hecke-subalgebra}, p.\,\pageref{def:parabolic-hecke-subalgebra}\,\folioleanhref{QOU.Molecular.ParabolicHecke}{$\forall$}\par
@@ -53201,6 +53250,7 @@ Every definition in the text, alphabetically (189 entries). Each term links to i
 \hangindent=1em\hyperref[def:jet-degree-operator]{The jet-degree operator and the jet-grading lifts of the traced volumes}\dotfill\ref{def:jet-degree-operator}, p.\,\pageref{def:jet-degree-operator}\,\folioleanhref{MathlibExt.GradedQuantumTorus.qScale}{$\forall$}\par
 \hangindent=1em\hyperref[def:mtower-slot-ratio]{The Markov-tower slot ratios $R_k$ and the pairing fidelity $Z$}\dotfill\ref{def:mtower-slot-ratio}, p.\,\pageref{def:mtower-slot-ratio}\,\folioleanhref{QOU.MTowerF3e.MarkovTower.ratio}{$\forall$}\par
 \hangindent=1em\hyperref[def:cluster-n-body-term]{The $n$-body term of a nucleus, by cluster (Möbius) expansion}\dotfill\ref{def:cluster-n-body-term}, p.\,\pageref{def:cluster-n-body-term}\,\folioleanhref{QOU.Core.CellExpansion.cellTerm}{$\forall$}\par
+\hangindent=1em\hyperref[def:gmo-size-witten-veneziano-premise]{The nonet singlet amplitude, set by the pure-glue topological susceptibility}\dotfill\ref{def:gmo-size-witten-veneziano-premise}, p.\,\pageref{def:gmo-size-witten-veneziano-premise}\,\folioleanhref{QOU.StandardModel.GmoNonet.WittenVenezianoSingletPremise}{$\forall$}\par
 \hangindent=1em\hyperref[def:octonion-algebra]{The octonion algebra $\mathbb{O}$}\dotfill\ref{def:octonion-algebra}, p.\,\pageref{def:octonion-algebra}\,\folioleanhref{QOU.MathlibExt.OctonionDerivations.octMul}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-normal]{The q-normal of the photon vertex}\dotfill\ref{def:q-normal}, p.\,\pageref{def:q-normal}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.qNormal}{$\forall$}\par
 \hangindent=1em\hyperref[def:standard-model]{The Standard Model}\dotfill\ref{def:standard-model}, p.\,\pageref{def:standard-model}\,\folioleanhref{QOU.StandardModel.Axioms}{$\forall$}\par

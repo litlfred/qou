@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3920,7 +3920,7 @@ This section uses \emph{Braids and Knots}, \emph{Nuclear Interactions and Bindin
 
 Some rows of the accuracy dashboard are conditional: the value has no fitted parameter, but its derivation passes through a hypothesis that is not proved. This section and the next three state each such hypothesis as a conjecture, so that every conditional row points to the exact statement it rests on. A proof of the conjecture discharges the row, and a refutation removes it.
 
-This first group concerns the geometry of the nucleus. The symmetry term of the binding rests on the tetrahedral fold ladder. \hyperref[conj:layer-spacing-law]{The layer-spacing law} is a conjecture, while the ladder scaling identities are proved. \hyperref[rem:fold-level-ladder-how-it-fits]{A remark} separates what is proved from what is only a reading. Three conjectures give rival accounts of a bond's share of its pair weight: \hyperref[conj:edge-share-markov-power-uncapped]{the uncapped Markov power}, \hyperref[conj:closed-edge-carries-turnback]{the turnback}, and \hyperref[conj:edge-share-unknown-mechanism]{an unknown mechanism}. \hyperref[conj:folded-yukawa-shell-term]{The folded Yukawa shell term} and \hyperref[conj:coulomb-cell-fibre-steps]{the Coulomb cell} follow; the \hyperref[prop:folded-yukawa-well-volume-and-matching]{folded profile of the shell term} is proved to keep the volume of the ball.
+This first group concerns the geometry of the nucleus. The symmetry term of the binding rests on the tetrahedral fold ladder. \hyperref[conj:layer-spacing-law]{The layer-spacing law} is a conjecture, while the ladder scaling identities are proved. \hyperref[rem:fold-level-ladder-how-it-fits]{A remark} separates what is proved from what is only a reading. Two conjectures give rival accounts of a bond's share of its pair weight: \hyperref[conj:edge-share-markov-power-uncapped]{the uncapped Markov power} and \hyperref[conj:closed-edge-carries-turnback]{the turnback}. \hyperref[conj:folded-yukawa-shell-term]{The folded Yukawa shell term} and \hyperref[conj:coulomb-cell-fibre-steps]{the Coulomb cell} follow; the \hyperref[prop:folded-yukawa-well-volume-and-matching]{folded profile of the shell term} is proved to keep the volume of the ball.
 
 The Coulomb part rests on one proved result, the FCC site sum and its ball limit. For two charges the lattice energy is known exactly, and \hyperref[prop:fcc-charge-pair-energy]{on the whole lattice it has no minimum}. Two readings apply it to light mirror nuclei with different lengths: \hyperref[rem:watson-fcc-thomson-blob-coulomb]{one pair with the annular blob} and \hyperref[rem:fcc-discrete-poisson-coulomb]{one rigid pair}. A closing proposition shows how \hyperref[prop:mirror-coulomb-error-cancellation]{two errors can cancel} in such a comparison.
 
@@ -3951,7 +3951,7 @@ The exponent is a count, not a derived value (the Markov step per cell reduces t
 \begin{conjecture}[{A closed edge carries the turnback}]
   \label{conj:closed-edge-carries-turnback}
   \blockannot[drafted]{conj:closed-edge-carries-turnback}{QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback}{meqou-empirics/observations/closed-edge-carries-turnback.md}
-  \uses{meqou-standard-model:conj:one-cell-edge-share-rule}
+  \uses{meqou-standard-model:def:one-cell-edge-share-rule}
 Let $\sigma$ be a Hecke generator, $E = q - \sigma$ the turnback, and $\mathrm{tr}$ the Markov trace with $\mathrm{tr}(\sigma) =\allowbreak{} z =\allowbreak{} q^3/(q^2+\allowbreak{}1)$. An edge of the tetrahedral complex that lies in at most one completed tetrahedron carries $\sigma$, and an edge that lies in two or more carries $E$. Its share of the pair weight is the trace of the element it carries:
 $s \;=\allowbreak{}\; \begin{cases} \mathrm{tr}(\sigma) = z, & t_e \le 1,\\[2pt] \mathrm{tr}(E) = \dfrac{q}{q^2+1} = \dfrac{1}{[2]_q}, & t_e \ge 2.\end{cases}$
 
@@ -4223,14 +4223,6 @@ It equals $q_0^2$ at $A = 1$ and tends to $c_{\mathrm{fcc}}$ for heavy nuclei. T
 It is a different law from \hyperref[def:coulomb-radius-law-h]{law H}, where the square of the radius grows by a fixed amount. The two agree at \hyperref[prop:folded-density-radius-law]{no more than one mass number}, so at most one of them can describe all nuclei.
 \end{definition}
 
-\begin{conjecture}[{Bulk edge share as a Markov power (unknown mechanism)}]
-  \label{conj:edge-share-unknown-mechanism}
-  \blockannot[drafted]{conj:edge-share-unknown-mechanism}{QOU.Core.BulkShareIsMarkovPowerSqrtTwo}{meqou-empirics/observations/edge-share-unknown-mechanism.md}
-Let $z = q^3/(q^2+1)$ be the two-row Markov weight. An edge of the tetrahedral complex that lies in at least two completed tetrahedra carries the share $z^{\sqrt 2}$ of its pair weight.
-
-At the aether deformation parameter $z^{\sqrt 2}$ differs from the classical bulk share $\tfrac12$ by $0.032\%$, so the statement leaves every binding error unchanged to $0.004$ percentage points. No mechanism for the exponent is known. The binding data place the bulk exponent in the range $1.44$ to $1.47$, which contains neither $\sqrt 2 \approx 1.414$ nor excludes it. At $q = 1$ the rule gives $(1/2)^{\sqrt 2} < \tfrac12$, so it has no classical limit equal to the classical share; the $q$-dependent exponent $\log_{z}\tfrac12$ reproduces $\tfrac12$ identically and carries no content.
-\end{conjecture}
-
 \begin{conjecture}[{Shell term of the folded-Yukawa well at the strand-pair bond range}]
   \label{conj:folded-yukawa-shell-term}
   \blockannot[drafted]{conj:folded-yukawa-shell-term}{QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm}{meqou-empirics/observations/folded-yukawa-shell-term.md}
@@ -4461,7 +4453,7 @@ The second group of conditional hypotheses moves from nuclear geometry to the el
 
 Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[conj:weak-axial-cabibbo-cayley]{The axial Cabibbo conjecture} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[conj:neutron-lifetime-weak-bridge]{the neutron-lifetime bridge} gives the free-neutron rate. \hyperref[conj:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
 
-The remaining statements concern the nine-strand core of neutron decay. \hyperref[conj:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[conj:nine-strand-hopf-quantum]{The Hopf quantum} equates that release with the $Q$-value. \hyperref[conj:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[conj:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
+The remaining statements concern the nine-strand core of neutron decay. \hyperref[conj:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[rem:nine-strand-hopf-quantum]{The Hopf quantum} reads that release as the $Q$-value. \hyperref[conj:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[conj:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
 
 \begin{conjecture}[{Two-loop Bloch–Schwinger fixed point for the fine-structure constant}]
   \label{conj:alpha-em-two-loop-bloch-schwinger}
@@ -4609,15 +4601,7 @@ The release $\Delta F$ of the neutron decay $n \to p\,e^-\bar\nu_e$ is the KMS f
 Quantified over all saddle weights, the statement would be equivalent to $\Delta F = 2\Lambda L(q)$ alone; pinning makes the hypothesis visible. It is the grading: under uniform $K$-weighting of every sector the same saddle releases the lepton trace ratio instead.
 \end{conjecture}
 
-\begin{conjecture}[{C9-H: the electron's Hopf quantum is carried through}]
-  \label{conj:nine-strand-hopf-quantum}
-  \blockannot[drafted]{conj:nine-strand-hopf-quantum}{QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum}{meqou-empirics/observations/nine-strand-hopf-quantum.md}
-The β-decay $Q$-value is the nine-strand core release: $Q_\beta = \Delta F$, equivalently $m_n - m_p = m_e + \Delta F$.
-
-Reading: the electron's Hopf-link quantum is present before the transition (in the down strand) and after it (as the asymptotic electron). Without it, the logarithmic law reads the nucleon-only release as $m_n - m_p$. Every known route to this statement assumes the energy balance class with the neutral-state energy $E_\Omega = 0$ written in, so it is not discharged. With C9-F, C9-H gives $Q_\beta = 2\Lambda L(q)$ and nothing more.
-\end{conjecture}
-
-\begin{conjecture}[{C9-Λ (Weyl-balanced): the nine-strand release scale}]
+\phantomsection\label{rem:nine-strand-hopf-quantum}\begin{conjecture}[{C9-Λ (Weyl-balanced): the nine-strand release scale}]
   \label{conj:weyl-balanced-finite-qdilog-scale}
   \blockannot[drafted]{conj:weyl-balanced-finite-qdilog-scale}{QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale}{meqou-empirics/observations/weyl-balanced-finite-qdilog-scale.md}
 The energy scale of the nine-strand release is $\Lambda = 8\,G_q^{\sinh}\,m_e$, where $G_q^{\sinh}$ is the finite-$q$ quantum dilogarithm normalised by $2\sinh(\tau/2)$, which is even under $q \leftrightarrow q^{-1}$ (Weyl-balanced).
@@ -5272,7 +5256,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Nuclear Int
 
 The last group of conditional hypotheses concerns small effects: the neutron–proton mass split, the binding of the deuteron, and radiative corrections to decay rates.
 
-Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[conj:cottingham-np-split]{The Cottingham split} is a conjecture on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Three rival statements give the deuteron binding: \hyperref[conj:ruled-trace-deuteron-bond]{the ruled-trace bond}, \hyperref[conj:deuteron-counit-skein-binding]{the counit skein}, and the colour-fidelity premise. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
+Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[conj:cottingham-np-split]{The Cottingham split} is a conjecture on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Two rival statements give the deuteron binding: \hyperref[conj:ruled-trace-deuteron-bond]{the ruled-trace bond} and \hyperref[conj:deuteron-counit-skein-binding]{the counit skein}. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
 
 The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[rem:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[conj:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[conj:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[conj:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
 
@@ -5851,10 +5835,10 @@ Two theorems follow the pattern used throughout this volume: a ring identity, a 
 \phantomsection\label{rem:dressed-quark-numerology-at-q0}\phantomsection\label{rem:m-tau-knot-prediction}\begin{definition}[{Two-body pion-exchange shift of the isovector magnetic element}]
   \label{def:pion-exchange-magnetic-shift}
   \blockannot[drafted]{def:pion-exchange-magnetic-shift}{QOU.PionExchangeMagneticShift}{meqou-empirics/observations/pion-exchange-magnetic-shift.md}
-  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-foundations:def:aether-parameter, meqou-standard-model:conj:shared-spin-isospin-element}
+  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-foundations:def:aether-parameter, meqou-standard-model:def:shared-spin-isospin-element}
 Let $G_0 = 3 - 4/[3]_{q_0}$ be the spin–isospin element of one quark in the nucleon and $d = [3]_{q_0}/[2]_{q_0}^2$ the axial depletion, at the deformation parameter $q_0$. The model reads the axial coupling and the ratio of the magnetic moments as
 $g_A =\allowbreak{} d\,G_0, \qquad \frac{\mu_p}{\mu_n} =\allowbreak{} \frac{1 + 3\,(G_0 + \delta G)}{1 - 3\,(G_0 + \delta G)}.$
-The shift $\delta G$ stands for the pion exchanged between two quarks \cite{miyazawa1951,ericson-weise1988}. It enters the magnetic element only. This differs in two ways from the conjecture of one shared element: there the neutron element carries a factor $q^2$, which this ratio does not have, and the magnetic and axial channels read the same element, which a nonzero $\delta G$ prevents.
+The shift $\delta G$ stands for the pion exchanged between two quarks \cite{miyazawa1951,ericson-weise1988}. It enters the magnetic element only. This differs in two ways from the choice of one shared element: there the neutron element carries a factor $q^2$, which this ratio does not have, and the magnetic and axial channels read the same element, which a nonzero $\delta G$ prevents.
 
 The model does not fix $\delta G$. With $\hbar_{q_0} = 1 - q_0^{-1}$, $h = q_0 - q_0^{-1}$ and $\varepsilon = m_{\pi^\pm}/m_p(q_0)$, four values are computed side by side and none is selected:
 
@@ -7768,6 +7752,100 @@ This section uses \emph{Nuclear Interactions and Binding} and \emph{Fluid Dynami
 This section holds the nuclear benchmarks of two fluid-dynamics theorems. They are the equatorial–polar kinetic split with its tetrahedral–octahedral Hodge grading, and the dihedral half-twist framing with its pion-sphere ladder. Each benchmark takes the proton-calibrated diffusivity or Fermi kinetic scale and evaluates nuclear binding and composite $\beta^-$ data against it, with no further fitted parameter.
 
 \phantomsection\label{rem:equatorial-polar-kinetic-and-simplicial-hodge-benchmark}\phantomsection\label{rem:half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark}%
+ \clearpage
+\chapter{Standard Model Comparisons}
+\label{chap:standard-model-comparisons}
+
+\chapterannot{meqou-empirics/standard-model-comparisons}{chap:standard-model-comparisons}
+\section{Reading guide}
+\label{sec:smc-reading-guide}
+\sectionannot{sec:smc-reading-guide}
+\phantomsection\label{prose:smc-intro}
+The guides of Volume II explain light and charge, the strong force and the weak force without measured values. This chapter sets the model beside experiment for the same three subjects, in the same order. Each comparison names the page of the guide it goes with. A number followed by $\sigma$ says how many standard deviations the model lies from the measurement, and on which side. Two of the comparisons, \hyperref[prose:smc-string-tensions]{the string tensions} and \hyperref[prose:smc-supertrace-and-veltman]{the vacuum supertrace}, are mostly about what would change with other numbers of colours.
+
+\section{Light and charge}
+\label{sec:smc-light}
+\sectionannot{sec:smc-light}
+\phantomsection\label{prose:smc-nucleon-compton}
+This comparison goes with The photon in Volume II.
+
+When low-energy photons scatter off a composite nucleon (Compton scattering), the angular intensity $I(\cos\theta) =\allowbreak{} 2\alpha_{E1}(1 +\allowbreak{} \cos^2\theta) +\allowbreak{} 4\beta_{M1}\cos\theta$ separates the forward Baldin sum $S_{\mathrm{fwd}} =\allowbreak{} \alpha_{E1} +\allowbreak{} \beta_{M1}$ from the backward combination $S_{\mathrm{bwd}} =\allowbreak{} \alpha_{E1} -\allowbreak{} \beta_{M1}$. Evaluated from the calibrated pion-cloud and axial couplings without fitted parameters, the Bernard--Kaiser--Meißner chiral pion cloud obeys the exact $10 : 1$ ratio $\alpha_{E1}^{(\pi)} =\allowbreak{} 10\beta_{M1}^{(\pi)}$ and yields the Baldin sum rule $\alpha_{E1}^p +\allowbreak{} \beta_{M1}^p =\allowbreak{} 13.794 \times 10^{-4}\;\mathrm{fm}^3$ ($-0.015\sigma$ against the PDG \cite{pdg2024}/MAMI value $13.8 \pm 0.4$). In the magnetic channel, the $3 : 2$ Langevin diamagnetic split ($+0.47\sigma$) cancels against $\Delta(1232)$ paramagnetism to keep $\beta_{M1} < \alpha_{E1}$ while flipping the sign of the forward spin polarizability $\gamma_0^p$ negative whenever $\Delta_M \gamma_0^{(\pi)} <\allowbreak{} \beta_\Delta$.
+
+\phantomsection\label{prose:smc-two-photon-decays-and-muon}
+This comparison goes with One vertex in Volume II.
+
+At one-loop and light-by-light order, the electromagnetic vertex links neutral pseudoscalar decays directly to the anomalous magnetic moment of the muon without fitted parameters. Because the Adler--Bell--Jackiw $\pi^0 \to \gamma\gamma$ decay rate scales as $N_c^2$, the calibrated pion decay constant uniquely selects $N_c = 3$ ($7.6354\;\mathrm{eV}$, $-1.42\sigma$ at leading order and $7.9792\;\mathrm{eV}$, $+1.51\sigma$ at next-to-leading order against PrimEx-II, excluding $N_c = 1, 2, 4$ by $37\sigma$ to $59\sigma$) and fixes a mixing-angle-free Feldmann--Kroll--Stech $\eta/\eta' \to \gamma\gamma$ sum rule. Inserting the Koszul vector scale $m_\rho = 775.311\;\mathrm{MeV}$ into the Knecht--Nyffeler double-vector-meson-dominance hadronic light-by-light integral yields $a_\mu^{\mathrm{HLbL};\pi^0+\eta+\eta'} =\allowbreak{} 83.683 \times 10^{-11}$ ($-0.46\sigma$ against White Paper 2020), completing the zero-parameter muon $(g - 2)_\mu$ budget at $-0.94\sigma$ relative to Fermilab 2023 while keeping a first-principles dynamical derivation of the $\rho\text{--}\gamma$ coupling explicitly open.
+
+\phantomsection\label{prose:smc-lamb-shift-and-rydberg}
+This comparison goes with Worked example: the hydrogen atom in Volume II.
+
+Within the $q$-deformed calibration discipline without fitted parameters, the radiative shifts of the hydrogen levels extend from the hydrogen spectrum to muonic atoms and hadronic vacuum polarization. Combining the full QED radiative series with the calibrated proton radius and muon mass yields a hydrogen $2S_{1/2}\text{--}2P_{1/2}$ Lamb shift of $1057.83262\;\mathrm{MHz}$ ($+0.88\sigma$ against the Bezginov measurement, and $+0.53\sigma$ with vector-meson-dominance hadronic input) and tightens the hydrogen $1S\text{--}2S$ Rydberg determination by a factor of $72.2$ to $+0.453\;\mathrm{ppt}$ ($+0.41\sigma$ against CODATA-22 \cite{codata2022}). The same framework predicts the muonic deuterium $2S\text{--}2P$ transition energies ($202.461\;\mathrm{meV}$ and $202.762\;\mathrm{meV}$) and evaluates the discrete Regge hadronic vacuum polarization benchmark at $a_\mu^{\mathrm{HVP}} =\allowbreak{} 705.76 \times 10^{-10}$ ($-0.32\sigma$ against lattice QCD), while keeping a first-principles dynamical derivation of the $\rho\text{--}\gamma$ coupling $g_{\rho\gamma}$ explicitly open.
+
+\section{The strong force}
+\label{sec:smc-strong}
+\sectionannot{sec:smc-strong}
+\phantomsection\label{prose:smc-colour-count}
+This comparison goes with QCD: reading guide in Volume II.
+
+Directly measuring the colour multiplicity $N_c = 3$, the four-loop perturbative Adler $R(s)$ threshold staircase ($2 \to 10/3 \to 11/3 \to 5$ across the light, charm, bottom, and top quark-flavour thresholds) matches BESIII ($-0.85\sigma$), CLEO ($-0.56\sigma$), PETRA ($-0.94\sigma$), and the LEP $Z$-pole hadronic-to-leptonic ratio $R_\ell^0$ ($-1.11\sigma$) with zero fitted parameters. Combining the $N_c$-proportional $e^+e^-$ cross-section with the opposite-power $1/N_c$ Drell--Yan quark--antiquark annihilation rate forms an $N_c^2 = 9$ discriminator that rules out $N_c = 1$, $2$, and $4$ at more than $20\sigma$.
+
+\phantomsection\label{prose:smc-condensate-and-crossover}
+This comparison goes with Colour in Volume II.
+
+At finite temperature, the non-Abelian self-interaction of gluons governs chiral symmetry breaking, the deconfinement crossover, and dark-sector phase transitions without fitted parameters. Evaluated from the calibrated pion decay constant ($F_0 = 87.70\;\mathrm{MeV}$) and light quark masses, the Gell-Mann--Oakes--Renner chiral condensate at $\mu = 2\;\mathrm{GeV}$ reaches $\vert \langle\bar q q\rangle\vert ^{1/3} =\allowbreak{} 271.965\;\mathrm{MeV}$ ($-0.007\sigma$ against FLAG 2024, and $273.670\;\mathrm{MeV}$ at $+0.33\sigma$ on the Reeb mass arm). Driving thermal melting through the Koszul hadron-resonance-gas spectrum places the $2+1$-flavour QCD crossover at $T_c = 160.23\;\mathrm{MeV}$ ($+1.41\%$ against Wuppertal--Budapest, alongside pure-Yang--Mills $T_d^{\mathrm{YM}} =\allowbreak{} 277.87\text{--}297.32\;\mathrm{MeV}$). In the pure-Yang--Mills $\mathrm{SU}(7)_{\mathrm{dark}}$ sector ($g_{\mathrm{YM}} = 96$ gluon degrees of freedom, six times $\mathrm{SU}(3)$, with latent heat $L/T_c^4 = 16.32$ and strength $\alpha_{\mathrm{PT}} \approx 0.289$), confinement proceeds via a strongly first-order phase transition whose stochastic gravitational-wave spectrum peaks near $46.9\;\mathrm{nHz}$ in the pulsar-timing NANOGrav band and $0.22\text{--}2.82\;\mathrm{mHz}$ in the space-interferometer LISA band.
+
+\phantomsection\label{prose:smc-strong-cp-and-exotic-hadrons}
+This comparison goes with Confinement in Volume II.
+
+Two consequences of colour confinement arise directly in the $q$-deformed algebraic structure without introducing an axion or fitted parameters. First, because the real deformation parameter $q > 1$ fixes a real orientation on the Hermitian Yukawa matrices (every $3 \times 3$ Hermitian matrix with real diagonal satisfies $\operatorname{Im}\det M = 0$ identically), the strong-CP angle is locked at $\bar\theta_{\mathrm{QCD}} = 0$ at tree level without an axion, while current electric dipole moment limits constrain any residual complex-$q$ CP phase to $\vert \varphi_q\vert  <\allowbreak{} 9.30 \times 10^{-12}\;\mathrm{rad}$. Second, confinement extends beyond $q\bar q$ mesons and $qqq$ baryons to pure-glue bound states and multi-quark thresholds: adjoint Casimir scaling governs the pure-Yang--Mills QCD glueball spectrum and the $3 \times 3$ scalar mixing of $f_0(1370)$, $f_0(1500)$, and $f_0(1710)$, fixes a strictly ordered dark-glueball ladder $m_{B,\mathrm{dark}} <\allowbreak{} M(0^{++}_{\mathrm{dark}})$ in a pure-Yang--Mills $\mathrm{SU}(7)_{\mathrm{dark}}$ sector, and locates the heavy exotic thresholds for $X(3872)$, $T_{cc}^+(3875)$, $T_{bb}^-$, and the $P_c(4312/4440/4457)$ pentaquark triplet directly from the colour-hyperfine Koszul couplings.
+
+\phantomsection\label{prose:smc-string-tensions}
+This comparison goes with Confinement in Volume II.
+
+\textbf{General-tower $\mathrm{SU}(N)$ confinement, $k$-string tensions, and 't Hooft $1/N$ planar scaling.} Lifting color confinement across arbitrary rank $N = 2, \dots, 9$ separates visible $\mathrm{SU}(3)$ cleanly from QOU's dark $\mathrm{SU}(7)_{\mathrm{dark}}$ sector. For $k$-index antisymmetric flux tubes, quadratic Casimir scaling satisfies the exact cleared law $(N - 1)\sigma_k = k(N - k)\sigma_1$, obeying exact $\mathbb{Z}_N$ charge-conjugation symmetry $\sigma_{N-k} = \sigma_k$, strict subadditivity $(N -\allowbreak{} 1)(k\sigma_1 -\allowbreak{} \sigma_k) =\allowbreak{} k(k -\allowbreak{} 1)\sigma_1 >\allowbreak{} 0 \implies \sigma_k <\allowbreak{} k\sigma_1$ (guaranteeing bound multi-quark flux tubes), and strict ascent up to the midpoint $\lfloor N/2 \rfloor$. Because $\lfloor N/2 \rfloor =\allowbreak{} 1 \iff N \in \{2, 3\}$, $\mathrm{SU}(3)$ is the largest color rank supporting only a single independent confining string tension, whereas QOU's $\mathrm{SU}(7)_{\mathrm{dark}}$ necessarily supports three distinct stable dark $k$-strings ($k = 1, 2, 3$, with Casimir tension ratios $1 : 5/3 : 2$). Over every ordered ring, Casimir scaling lies strictly below the Chebyshev sine law ($4/3 < \sqrt{2} < 2$ at $N = 4$, $8/5 < \sqrt{3} < 2$ at $N = 6$). On the topological diagram expansion, Euler characteristic $\chi = 2 - 2g - b$ suppresses each non-planar handle by $1/N^2$ and each dynamical quark loop by $1/N$, making $\mathrm{SU}(7)_{\mathrm{dark}}$ sharper than $\mathrm{SU}(3)$ by factors of $7/3 = 2.333\times$ (quark-loop suppression), $49/9 = 5.444\times$ (non-planar handle suppression), and $2{,}401/81 = 29.64\times$ (two-handle OZI suppression). Both the four-dimensional Yang--Mills mass gap and continuum lattice Monte Carlo $k$-string comparisons remain open.
+
+\phantomsection\label{prose:smc-pion-nucleon-scattering}
+This comparison goes with Worked example: colourless combinations in Volume II.
+
+\textbf{Low-energy pion--nucleon scattering and the scalar sigma term.} Between colour-singlet pions and nucleons, broken chiral symmetry fixes the $S$-wave scattering lengths through the Weinberg--Tomozawa current-algebra collapse: the isoscalar combination vanishes at leading order, $a^+ = 0$ ($+0.64\sigma$), while the isovector amplitude is strictly positive, $a^- = a_{\mathrm{WT}} > 0$. Combining the Goldberger--Treiman relation with the Goldberger--Miyazawa--Oehme dispersion relation yields the pion--nucleon coupling $g_{\pi NN}^2/(4\pi) = 13.661$ ($-0.194\sigma$), and the Adler--Weisberger sum rule ($1 < g_A \iff 0 < I_{\mathrm{AW}}$) evaluates to $I_{\mathrm{AW}} =\allowbreak{} 44.392\,\mathrm{mb}$ ($-0.054\sigma$, collapsing the discrepancy by a factor of $28$). Through the Feynman--Hellmann theorem, the scalar nucleon coupling $f_N$ is strictly monotone in the pion--nucleon sigma term $\sigma_{\pi N}$; consequently, the $3.98\sigma$ tension between Roy--Steiner phenomenological extractions and lattice-QCD determinations of $\sigma_{\pi N}$ maps directly onto a $+9.74\%$ systematic shift in the spin-independent direct-detection cross-section of $\mathrm{SU}(7)_{\mathrm{dark}}$ composite dark matter.
+
+\phantomsection\label{prose:smc-pion-pion-scattering}
+This comparison goes with QCD: in this paper in Volume II.
+
+\textbf{Pion--pion scattering, exact Adler zero, and pionium.} In the Goldstone pion sector, current algebra enforces the exact Weinberg $7 : -2$ $S$-wave scattering-length ratio $2 a_0^0 + 7 a_0^2 = 0$ with strict sign opposition $a_0^2 < 0 < a_0^0$, alongside exact Adler-zero decoupling at $s = m_\pi^2/2$. Evaluated with zero fitted parameters, the chiral-log-enhanced $S$-wave amplitudes match NA48/2 cusp measurements at $-0.21\sigma$ to $-0.34\sigma$, predict a ground-state pionium ($A_{2\pi}$) lifetime of $2.89\text{--}2.91\;\mathrm{fs}$ matching DIRAC at $-0.91\sigma$ to $-1.00\sigma$ (confirming chiral-logarithm enhancement above tree level at $> 6.5\sigma$), and bracket the Roy-equation $f_0(500)$ resonance pole.
+
+\section{The weak force}
+\label{sec:smc-weak}
+\sectionannot{sec:smc-weak}
+\phantomsection\label{prose:smc-double-beta-decay}
+This comparison goes with The weak force: reading guide in Volume II.
+
+When single beta decay is energetically forbidden in even--even nuclei, the weak interaction acts at second order in two-neutrino double-beta decay ($2\nu\beta\beta$) and, if neutrinos are Majorana fermions, in neutrinoless double-beta decay ($0\nu\beta\beta$). Because the nuclear axial coupling enters to the fourth power, the $q$-deformed Gamow--Teller quenching factor $Q_1 = [3]_q / [2]_q^2$ amplifies into an exact fourth-power half-life ladder ($q_{\mathrm{surf}}^{-4} = 1.695$, $Q_1^{-4} = 3.115$, $Q_1^{-8} = 9.705$) and yields parameter-free normal-ordering $0\nu\beta\beta$ discovery windows for LEGEND-1000, nEXO, CUPID, and CUORE that lie cleanly above current $90\%$ confidence-level bounds.
+
+\phantomsection\label{prose:smc-lepton-universality}
+This comparison goes with W and Z in Volume II.
+
+Because the $W$ and $Z$ couple identically across all three lepton generations ($g_e = g_\mu = g_\tau$), gauge universality enforces $R_K^0 = R_{K^*}^0 = 1$ in rare $b \to s \ell^+\ell^-$ decays (consistent with LHCb) and locks charged-current semileptonic $R(D)$ and $R(D^*)$ ratios (HFLAV) against any flavour-universal vector shift, while exact pseudoscalar helicity suppression forces $R_{e/\mu}(P) < 1$ strictly in $\pi^\pm$ and $K^\pm$ leptonic decays whenever $m_e < m_\mu$. In the charged-lepton flavour-violating sector, three-generation PMNS unitarity ($U_1 + U_2 + U_3 = 0$) enforces an exact leptonic Glashow--Iliopoulos--Maiani dipole cancellation that drives $\mathrm{BR}(\mu \to\allowbreak{} e\gamma) \sim\allowbreak{} 10^{-55}$---some $42$ orders of magnitude below the MEG II 2024 bound---making any near-term observation at MEG II, Mu3e, Mu2e, or COMET a clean falsifier of minimal light-neutrino exchange.
+
+\phantomsection\label{prose:smc-tau-decays}
+This comparison goes with Handedness in Volume II.
+
+\textbf{Exclusive $\tau$ decays and conserved-vector-current isospin breaking.} Purely left-handed $W$ exchange couples universally to $\tau$, $\mu$, and $e$, so single-meson decay ratios cancel hadronic decay constants identically and yield lepton-flavour universality ratios $(g_\tau/g_\mu)_\pi = 0.99645$ and $(g_\tau/g_\mu)_K = 0.98593$ alongside exclusive $\mathrm{BR}(\tau^-\allowbreak{} \to K^-\allowbreak{}\nu_\tau) =\allowbreak{} 0.6870\%\text{--}0.6921\%$ ($-0.39\sigma$ to $-0.90\sigma$). In the two-pion vector channel, the Koszul vector-meson mass $m_\rho = 775.311\,\mathrm{MeV}$ gives $\mathrm{BR}(\tau^-\allowbreak{} \to \pi^-\allowbreak{}\pi^0\nu_\tau) =\allowbreak{} 25.532\%$ ($+0.47\sigma$ relative to PDG \cite{pdg2024}). Relating the $\tau$ spectral function to $e^+e^-$ hadronic vacuum polarisation through a seven-stage telescoping conserved-vector-current isospin-breaking budget produces a net shift of $-12.77 \times 10^{-10}$ ($+0.97\sigma$) and a leading-order muon hadronic vacuum polarisation $a_\mu^{\mathrm{HVP,LO}} =\allowbreak{} (711.4\text{--}715.7) \times 10^{-10}$ ($-0.30\sigma$ to $+0.40\sigma$ relative to the 2025 White Paper consensus); a first-principles derivation of the dynamical $\rho\text{--}\gamma$ coupling $g_{\rho\gamma}$ remains an explicit open problem.
+
+\phantomsection\label{prose:smc-w-mass-and-top-decay}
+This comparison goes with Mass in Volume II.
+
+Because the breaking of the weak symmetry by the Higgs vacuum preserves custodial symmetry ($T = 0$), the calibrated electroweak stack predicts $M_W =\allowbreak{} 80.3653\text{--}80.3659\;\mathrm{GeV}$ without fitted parameters, agreeing with ATLAS 2024 ($-0.04\sigma$ to $-0.08\sigma$), CMS 2024 ($+0.51\sigma$ to $+0.58\sigma$), LHCb 2022 ($+0.35\sigma$), LEP-2 ($-0.33\sigma$), and the PDG 2024 \cite{pdg2024} ex-CDF average ($-0.30\sigma$), while isolating the CDF-II measurement as a $+7.26\sigma$ custodial-breaking shift ($T_{\mathrm{eff}} =\allowbreak{} +0.1598 \pm\allowbreak{} 0.0220$). On the same electroweak parameters, the top-quark decay $t \to b W^+$ obeys longitudinal dominance ($F_0 = 0.6864$, $-0.47\sigma$; $F_L = 0.3121$, $-0.27\sigma$; $F_R = 0.00158$ against LHC Run-2), and the hadronic $\tau$ decay ratio $R_\tau$ ($-0.126\sigma$) scales identically with $N_c = 3$ and runs independently at four loops to $\alpha_s(M_Z) = 0.11787$ ($-0.15\sigma$).
+
+\phantomsection\label{prose:smc-supertrace-and-veltman}
+This comparison goes with Mass in Volume II.
+
+\textbf{Generic-rank vacuum supertrace $\operatorname{Str}(1)$ Diophantine uniqueness and two-loop Veltman $\operatorname{Str}(M^2)$ analysis.} Probing the two open ultraviolet hierarchy boundaries ($a_0$ vacuum energy and $a_2$ Higgs-mass quadratic sensitivity) from generic rank counts $(r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}})$ yields exact integer laws. On-shell visible degrees of freedom satisfy $N_B^{\mathrm{vis}} =\allowbreak{} 2 r_V^2 +\allowbreak{} 4 N_H +\allowbreak{} 6$ and $N_F^{\mathrm{vis}}(\nu_R) -\allowbreak{} N_F^{\mathrm{vis}}(\text{no } \nu_R) =\allowbreak{} 2 N_g$, so the visible Standard Model alone always has strictly negative supertrace ($\operatorname{Str}(1)_{\mathrm{SM}} \in \{-\allowbreak{}68, -66, -62, -60\} <\allowbreak{} 0$). Coupling a dark $\mathrm{SU}(r_D)$ sector with $n_f^{\mathrm{dark}}$ Dirac flavors alongside right-handed neutrinos ($\nu_R = 1$, $N_{\mathrm{grav}} = 0$) factors the total supertrace exactly as $\operatorname{Str}(1) =\allowbreak{} 2\bigl(r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) -\allowbreak{} 35\bigr)$. Over all integers $r_D \ge 2$ and $n_f^{\mathrm{dark}} \ge 0$, exact one-loop cancellation $\operatorname{Str}(1) = 0$ holds if and only if $(r_D, n_f^{\mathrm{dark}}) = (7, 1)$ or $(35, 17)$: QOU's $\mathrm{SU}(7)_{\mathrm{dark}}$ sector at $n_f^{\mathrm{dark}} = 1$ realizes an exact cross-sector swap duality ($96$ dark $\mathrm{SU}(7)$ gluon helicities balancing $96$ visible Standard Model plus $\nu_R$ fermion states, and $28$ dark Dirac fermion states balancing $28$ visible bosons, $124 - 124 = 0$). Including two on-shell graviton helicities alongside $\nu_R = 1$, however, hits a global modulo-$4$ Diophantine obstruction ($r_D(r_D -\allowbreak{} 2 n_f^{\mathrm{dark}}) \neq\allowbreak{} 34 \equiv\allowbreak{} 2 \pmod 4$), proving zero exact integer solutions exist and leaving $\operatorname{Str}(1) = +2$ for $\mathrm{SU}(7)_{\mathrm{dark}}$. For the quadratic Higgs sum rule, the cleared Veltman identity $4\Delta_{\mathrm{Veltman}}(r_V) =\allowbreak{} (24\lambda +\allowbreak{} 9g_2^2 +\allowbreak{} 3g_1^2 -\allowbreak{} 8 r_V y_t^2)v^2$ is strongly top-dominated at the electroweak scale ($\Delta_{\mathrm{Veltman}} =\allowbreak{} -246{,}496\;\mathrm{GeV}^2$, critical $M_H = 312.79\;\mathrm{GeV}$, $2.50\times$ above observed $125.2\;\mathrm{GeV}$); two-loop Standard Model renormalization-group running keeps $f_V(\mu)$ strictly negative through the reduced Planck scale ($f_V(M_{\mathrm{Pl}}^{\mathrm{red}}) =\allowbreak{} -0.2245$) and past $M_{\mathrm{Pl}}$, crossing zero only at $\mu_V =\allowbreak{} 8.95 \times 10^{22}\;\mathrm{GeV}$ (PDG $1.16 \times 10^{23}\;\mathrm{GeV}$). Both $\operatorname{Str}(1) = 0$ and $\operatorname{Str}(M^2) = 0$ are strictly one-loop necessary conditions and do not retire the all-orders cosmological-constant or Higgs-hierarchy problems, which remain explicitly open.
+
+\phantomsection\label{prose:smc-neutral-b-oscillations}
+This comparison goes with The weak force: in this paper in Volume II.
+
+\textbf{Neutral $B_{d,s}$ oscillations and time-dependent CP violation.} Propagating the Bring $(V \to W)$ mixing matrix into $\Delta B = 2$ top-quark box amplitudes with zero fitted parameters reproduces the neutral-meson oscillation frequencies $\Delta m_{B_d}$ ($-0.51\sigma$), $\Delta m_{B_s}$ ($-0.86\sigma$, saturating the integrated mixing probability $\chi_s \to 1/2$), and their hadronic golden ratio ($-0.44\sigma$). The pure-flavour CP-violating phases evaluate directly to $\sin(2\beta) = 0.7193$ ($-0.01\sigma$ against Belle II) and $\phi_s = -0.0376\;\mathrm{rad}$ ($+0.60\sigma$ against LHCb).
  \clearpage
 \chapter{Pre-Registered Predictions and Falsifiers}
 \label{chap:predictions-and-falsifiers}
