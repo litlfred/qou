@@ -20,6 +20,7 @@ map `power n : A(sₙ) → A(δ)`, `q ↦ qⁿ`, over `K`. The variable of Kasha
 figure-eight's ring is the aether ring at the loop value `s_j = 1`, mapped to `A(δ)` by the power map. It is not the
 aether ring at `δ = 1`: in the sum `q` is a root of unity of large order.
 
+* `figure_eight_quadratic_every_item`: the items of `prop:figure-eight-quadratic`, in one statement.
 * `gluingEquiv`: the gluing ring of the figure-eight is `A(1)` over `ℤ`.
 * `isUnit_one_sub_root_iff`: `1 − q` is a unit of `A(δ)` if and only if `2 − δ` is a unit of `K`. A shape needs this.
 * `fiveTwoEquiv`: for `5₂` the stationary points of Kashaev's sum over `R` are the roots of `z³ + z² − 1` in `R`.
@@ -260,5 +261,53 @@ theorem fiveTwo_colour_iff (T x y : R) (hx : ∀ r, x * r = 0 → r = 0) (hy : �
     linear_combination hyu h _ (hyu h _ h3)
 
 end FiveTwo
+
+/-! ### One statement -/
+
+/-- **Where the quadratic of the figure-eight knot comes from.** Every item of `prop:figure-eight-quadratic`. -/
+theorem figure_eight_quadratic_every_item :
+    -- 1. the power map
+    (∀ n : ℕ, qRoot δ ^ n + qiRoot δ ^ n = ofBase K δ (chebS δ n) ∧
+      ∃ f : AetherExt K (chebS δ n) →+* AetherExt K δ,
+        f (qRoot _) = qRoot δ ^ n ∧ ∀ c, f (ofBase K _ c) = ofBase K δ c) ∧
+    -- 2. the factors of the figure-eight sum are in the vacuum ring
+    ((∀ (v : Kˣ) (N j : ℕ), br v ((N : ℤ) - j) * br v ((N : ℤ) + j) =
+        chebS (((v ^ 2 : Kˣ) : K) + ((v⁻¹ ^ 2 : Kˣ) : K)) N -
+          chebS (((v ^ 2 : Kˣ) : K) + ((v⁻¹ ^ 2 : Kˣ) : K)) j) ∧
+      ∀ n : ℕ, (1 - qRoot δ ^ n) * deck K δ (1 - qRoot δ ^ n) = ofBase K δ (2 - chebS δ n)) ∧
+    -- 3. the peak
+    ((∀ n : ℕ, (chebS δ n = 1 ↔ (1 - qRoot δ ^ n) * deck K δ (1 - qRoot δ ^ n) = 1) ∧
+        (chebS δ n = 1 ↔ (qRoot δ ^ n) ^ 2 - qRoot δ ^ n + 1 = 0)) ∧
+      ∀ (T : K) (n : ℕ), T - chebS δ n = 1 ↔
+        (qRoot δ ^ n) ^ 2 - ofBase K δ (T - 1) * qRoot δ ^ n + 1 = 0) ∧
+    -- 4. the gluing ring
+    (Nonempty (GluingRing fig8 ≃+* AetherExt ℤ 1) ∧ (IsUnit (1 - qRoot δ) ↔ IsUnit (2 - δ))) ∧
+    -- 5. the knot 5₂
+    ((∀ (q qi : K) (J : ℕ → K), q * qi = 1 → (∀ m, J (m + 1) * (1 - qi ^ (m + 1)) = J m) → ∀ n m : ℕ,
+        term q qi J (n + 1) m = term q qi J n m * ((1 - q ^ (n + 1)) ^ 2 * qi ^ m) ∧
+          term q qi J n (m + 1) * (q ^ (n + 1) * (1 - qi ^ (m + 1))) = term q qi J n m) ∧
+      ∀ x y : K, ((1 - x) ^ 2 = y ∧ x * (y - 1) = y) ↔
+        ∃! z : K, z ^ 3 + z ^ 2 - 1 = 0 ∧ x * z ^ 3 = 1 ∧ y * z ^ 2 = 1) := by
+  refine ⟨fun n => ⟨pow_add δ n, power δ n, power_root δ n, power_base δ n⟩, ⟨factor_eq, norm_one_sub δ⟩,
+    ⟨stationary_iff δ, stationary_colour_iff δ⟩, ⟨⟨gluingEquiv⟩, isUnit_one_sub_root_iff δ⟩,
+    fun q qi J hq hJ n m => term_ratio hq hJ n m, fun x y => ⟨?_, ?_⟩⟩
+  · rintro ⟨h1, h2⟩
+    have h : (x - 1) ^ 3 = (x - 1) + 1 := by rw [← h1] at h2; linear_combination h2
+    refine ⟨(x - 1) ^ 2 - 1, ⟨?_, ?_, ?_⟩, ?_⟩
+    · linear_combination ((x - 1) ^ 3 - (x - 1) + 1) * h
+    · linear_combination ((x - 1) ^ 4 + (x - 1) ^ 3 - 2 * (x - 1) ^ 2 - (x - 1) + 2) * h
+    · rw [← h1]; linear_combination ((x - 1) ^ 3 - (x - 1) + 1) * h
+    · rintro z ⟨hz, hx, -⟩
+      have hx' : x = 1 + (z ^ 2 + z) := by
+        linear_combination (z ^ 2 + z) ^ 3 * hx - x * (z ^ 2 * (z ^ 2 + z) ^ 2 + z * (z ^ 2 + z) + 1) * hz +
+          (z ^ 3 + 2 * z ^ 2 + z + 1) * hz
+      rw [hx']; linear_combination -(z + 1) * hz
+  · rintro ⟨z, ⟨hz, hx, hy⟩, -⟩
+    have hx' : x = 1 + (z ^ 2 + z) := by
+      linear_combination (z ^ 2 + z) ^ 3 * hx - x * (z ^ 2 * (z ^ 2 + z) ^ 2 + z * (z ^ 2 + z) + 1) * hz +
+        (z ^ 3 + 2 * z ^ 2 + z + 1) * hz
+    have hy' : y = (z ^ 2 + z) ^ 2 := by
+      linear_combination (z ^ 2 + z) ^ 2 * hy - y * (z * (z ^ 2 + z) + 1) * hz
+    exact ⟨by rw [hx', hy']; ring, by rw [hx', hy']; linear_combination (z ^ 3 + 2 * z ^ 2 + z + 1) * hz⟩
 
 end QOU.BraidsAndKnots.StationaryRing
