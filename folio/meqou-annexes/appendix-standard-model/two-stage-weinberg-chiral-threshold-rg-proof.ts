@@ -10,7 +10,7 @@ export default proof({
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:def:aether-parameter",
     "meqou-standard-model:prop:magnetic-axial-joint-closure",
-    "meqou-standard-model:conj:weinberg-angle-categorical",
+    "meqou-standard-model:rem:weinberg-angle-categorical",
   ],
   lean: {
     ref: "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package",

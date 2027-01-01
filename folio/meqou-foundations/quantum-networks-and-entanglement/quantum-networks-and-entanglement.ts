@@ -150,18 +150,14 @@ export default chapter({
       ],
     }),
 
-    // ── Ring-first Hecke Wedderburn, Plancherel, Springer, and closed-braid Alexander foundations (Vol 2 -> Vol 0 Tranche V2-1) ──
+    // ── Ring-first Hecke Plancherel, Springer, and closed-braid Alexander foundations (Vol 2 -> Vol 0 Tranche V2-1) ──
     section({
-      title: "Hecke Wedderburn, Plancherel, Springer, and closed-braid Alexander foundations",
+      title: "Hecke Plancherel, Springer, and closed-braid Alexander foundations",
       label: "sec:hecke-springer-alexander-foundations",
       blocks: [
         "hecke-springer-alexander-foundations-intro",
-        "hecke-three-strand-wedderburn",
-        "hecke-three-strand-wedderburn-proof",
         "three-strand-vertex-character-markov",
         "three-strand-vertex-character-markov-proof",
-        "markov-loop-bar-product",
-        "markov-loop-bar-product-proof",
         "split-hecke-plancherel-weights",
         "split-hecke-plancherel-weights-proof",
         "macdonald-hook-content-telescope",

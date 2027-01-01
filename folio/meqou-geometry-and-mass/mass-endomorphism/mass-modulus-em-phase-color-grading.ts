@@ -7,7 +7,7 @@ export default remark({
   interprets: "prop:color-pair-s5-factorization",
   uses: [
     "prop:color-pair-s5-factorization",
-    "conj:binding-qbeta-complex-volume",
+    "rem:binding-qbeta-complex-volume",
   ],
   tags: [
     "color",

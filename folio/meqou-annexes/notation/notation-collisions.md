@@ -252,7 +252,7 @@ the atlas registry
 
 The words **bar-even** and **bar-odd** label four different gradings in this
 paper. They are not four involutions. All four descend from the single
-[Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/braids-and-knots/bar-involution.md) on $H_n(q)$,
+[Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/quantum-observable-universes/bar-involution.md) on $H_n(q)$,
 
 $$
   \overline{\sigma_i} = \sigma_i^{-1}, \qquad \overline{q} = q^{-1},
