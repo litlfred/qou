@@ -11,7 +11,7 @@ export default conjecture({
     "thm:complex-skew-cayley-full-ckm-jarlskog",
     "prop:strand-charges-are-holomorphic-differentials",
     "meqou-geometry-and-mass:prop:bring-harmonic-types",
-    "prop:hypercharge-sign-is-bring-orientation",
+    "meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation",
     "meqou-foundations:prop:transcription-fibre-rank-two",
     "prop:ckm-fibre-is-h1-multiplicity-plane",
   ],
@@ -51,7 +51,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-18",
-      body: "Restated on owner card 2026-12-18 19:52Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6), verbatim option \"Orientation-odd flip premise\": the single remaining premise is that the up/down flip (the map from the down coupling to the up coupling) carries the orientation character on H^1, tied to prop:hypercharge-sign-is-bring-orientation; holomorphy and non-vanishing are kept as explicit fields because orientation-oddness alone allows the antiholomorphic map sigma J (`orientation_odd_not_holomorphic_example`). Lean: zero-instance class `OrientationOddFlipPremise`; `orientationOddFlip_iff_cpOddCouplingMap` (equivalent to the CP-odd form, hence to `HodgeDualSpurionBridge`), `orientation_odd_flip_gives_phase_shape`, `orientation_odd_exchanges_copies`, `plaquette_odd_under_orientation_flip`; sibling `weak_swap_is_orientation_paired`. Axioms within propext, Classical.choice, Quot.sound. Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-cp-odd-2026-12-18. Bean qou-jyhx; PR #15461.",
+      body: "Restated on owner card 2026-12-18 19:52Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6), verbatim option \"Orientation-odd flip premise\": the single remaining premise is that the up/down flip (the map from the down coupling to the up coupling) carries the orientation character on H^1, tied to meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation; holomorphy and non-vanishing are kept as explicit fields because orientation-oddness alone allows the antiholomorphic map sigma J (`orientation_odd_not_holomorphic_example`). Lean: zero-instance class `OrientationOddFlipPremise`; `orientationOddFlip_iff_cpOddCouplingMap` (equivalent to the CP-odd form, hence to `HodgeDualSpurionBridge`), `orientation_odd_flip_gives_phase_shape`, `orientation_odd_exchanges_copies`, `plaquette_odd_under_orientation_flip`; sibling `weak_swap_is_orientation_paired`. Axioms within propext, Classical.choice, Quot.sound. Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-cp-odd-2026-12-18. Bean qou-jyhx; PR #15461.",
     },
     {
       kind: "status",

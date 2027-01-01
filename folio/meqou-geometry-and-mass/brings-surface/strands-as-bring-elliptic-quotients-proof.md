@@ -1,0 +1,5 @@
+For item 1, $(g h g^{-1})(g(i)) = g(h(i))$, which equals $g(i)$ if and only if $h(i) = i$ by injectivity of $g$; since $\operatorname{sgn}(g h g^{-1}) = \operatorname{sgn}(h)$, the same equivalence restricts to $\mathrm{Alt}(i)$.
+
+For item 2, every $g \in \mathrm{Stab}(i)$ fixes $i$ and permutes $\{0, \dots, 4\} \setminus \{i\}$, so symmetric relabelling $u_i \circ g^{-1}$ leaves the integer vector $u_i = 5 e_i - (1, 1, 1, 1, 1)$ invariant; multiplying by $\operatorname{sgn}(g)$ gives $+u_i$ on $\mathrm{Alt}(i)$ and $-u_i$ on odd elements of $\mathrm{Stab}(i)$, first over $\mathbb{Z}$ and hence over $R$.
+
+For item 3, let $y \in R^5$ satisfy $\sum_{j=0}^4 y_j = 0$ and $g \cdot y = y$ for all $g \in \mathrm{Alt}(0)$. Applying invariance to the two even $3$-cycles $g_1 = (1\,2)(2\,3) = (1\,2\,3) \in \mathrm{Alt}(0)$ and $g_2 = (2\,3)(3\,4) = (2\,3\,4) \in \mathrm{Alt}(0)$ (whose inverses satisfy $g_1^{-1}(1) = 3$, $g_1^{-1}(2) = 1$, $g_2^{-1}(2) = 4$) gives $y_3 = y_1$, $y_1 = y_2$, and $y_4 = y_2$, so $y_1 = y_2 = y_3 = y_4$. Substituting into $y_0 + y_1 + y_2 + y_3 + y_4 = 0$ yields $y_0 = -4 y_1$, so $y = (-y_1)\,(4, -1, -1, -1, -1) = (-y_1)\,u_0$. $\square$
