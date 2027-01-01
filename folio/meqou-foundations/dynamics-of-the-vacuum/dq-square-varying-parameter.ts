@@ -11,7 +11,6 @@ export default proposition({
   uses: [
     "def:aether-parameter",
     "prop:categorical-dq-squared",
-    "prop:categorical-dq-squared-curvature",
     "prop:dirac-square-varying-parameter",
   ],
   proofs: ["prf:dq-square-varying-parameter"],

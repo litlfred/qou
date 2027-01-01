@@ -118,16 +118,13 @@ theorem exists_standardModel_objects {K : Type u} [CommRing K] (hK : IsField K) 
     .of_mul_eq_one b hb
   have : Nontrivial K := hK.nontrivial
   let _ := hK.toField
-  let D := unitDatum s ![2, 3] (by decide)
-  have hg : ∀ m : ℕ, 0 < m → ((D.χ ⟨.ofAdd 1⟩ ⟨.ofAdd 1⟩ : K) ^ 2) ^ m ≠ 1 := fun m hm => by
-    change (((s ^ ((1 : ℤ) * 1) : Kˣ) : K) ^ 2) ^ m ≠ 1
-    rw [_root_.mul_one, zpow_one, ← pow_mul]
-    exact hs _ (Nat.mul_pos two_pos hm)
-  have g : ∀ j, (D.strand j).Generic := fun j => unitStrand_generic s hu _
-  exact ⟨D, D.observability_of_isField hK fun l => qIntNeZero_unitStrand s hs _,
+  let D := oneQDatum s
+  have g : ∀ j, (D.strand j).Generic := oneQDatum_generic s hu
+  exact ⟨D, D.observability_of_isField hK (oneQDatum_qIntNeZero s hs),
     fun j => D.exists_fundamentalStrand_model j (g j).regular, (0 : Fin 2), (1 : Fin 2), ⟨.ofAdd 1⟩,
     generation D (g (0 : Fin 2)) (g (1 : Fin 2)) ⟨.ofAdd 1⟩ (-2 * k) (3 * k), rfl, rfl,
-    axioms_of_datum D (D.flat_of_isField hK) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) _ hg hk,
+    axioms_of_datum D (D.flat_of_isField hK) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) (oneQDatum_q s) _
+      (oneQDatum_charge s hs) hk,
     generation_dual D rfl rfl (g _) (g _) _ (by ring), ⟨threeCopies _⟩⟩
 
 end QOU.StandardModel

@@ -6,12 +6,13 @@ export default conjecture({
   lean: { ref: "qou:QOU.LeastAction.AdelicLeastAction.LeastActionAtEveryPlace" },
   tracking: ["qou-0fgy"],
   uses: [
-    "conj:least-action-principle",
+    "prop:least-action-principle",
     "def:dequantised-action",
     "lem:degree-max-plus-homomorphism",
   ],
   cites: ["einsiedlerkapranovlind2006", "litvinov2007"],
   authorNotes: [
+    { kind: "refined-framing", date: "2027-01-01", body: "Known cases updated (bean qou-0fgy). Lean: PositiveWordTraceDegree.phi8_cancelling (the place Phi_8 is cancelling) and QOU/LeastAction/AdelicCyclotomicObstruction.lean (the full twists). The factorisation of the 52 traces is exact computer algebra, not Lean, so the block stays a conjecture." },
     {
       kind: "refined-framing",
       date: "2026-12-29",

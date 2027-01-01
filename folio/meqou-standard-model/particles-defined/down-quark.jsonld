@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
     "papers/meqou-standard-model/blocks/def-up-quark",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-beta-decay-skein"
   ],
   "tags": [

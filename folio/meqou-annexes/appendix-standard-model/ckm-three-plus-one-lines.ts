@@ -8,8 +8,8 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.ThreePlusOneLinesPremise",
   },
   uses: [
-    "thm:complex-skew-cayley-full-ckm-jarlskog",
-    "prop:strand-charges-are-holomorphic-differentials",
+    "meqou-geometry-and-mass:thm:two-sector-skew-cayley-quartet-max",
+    "meqou-geometry-and-mass:prop:bring-hodge-splitting-s5",
     "meqou-geometry-and-mass:prop:bring-harmonic-types",
   ],
   cites: [

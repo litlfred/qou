@@ -30,4 +30,4 @@ $$
   0 \;<\; D(w_{12}^L, w_{23}^L)^3 D(w_{12}^R, w_{23}^R)^3 D(z_{12}^L, z_{23}^L)^3 D(z_{12}^R, z_{23}^R)^3 (m_u m_c m_t m_d m_s m_b),
 $$
 
-excluding non-zero tree-level $\bar\theta_{\mathrm{QCD}}$ (including $\bar\theta_{\mathrm{QCD}} = \pi$) ([nearest-neighbour complex skew-Cayley $\mathrm{SU}(3)$](#thm:nearest-neighbor-complex-cayley-su3)).
+excluding non-zero tree-level $\bar\theta_{\mathrm{QCD}}$ (including $\bar\theta_{\mathrm{QCD}} = \pi$) ([nearest-neighbour complex skew-Cayley $\mathrm{SU}(3)$](#meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3)).

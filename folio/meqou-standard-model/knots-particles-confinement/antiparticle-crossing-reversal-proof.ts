@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:antiparticle-crossing-reversal",
     "def:crossing-energy",
-    "def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
     "def:antiparticle",
     "def:categorical-proton",
     "meqou-geometry-and-mass:prop:t-from-trace-cyclicity",

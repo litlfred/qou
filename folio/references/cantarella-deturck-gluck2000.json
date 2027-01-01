@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cantarella-deturck-gluck2000",
+  "type": "chapter",
+  "title": "Upper bounds for the writhing of knots and the helicity of vector fields",
+  "author": [
+    {
+      "family": "Cantarella",
+      "given": "Jason"
+    },
+    {
+      "family": "DeTurck",
+      "given": "Dennis"
+    },
+    {
+      "family": "Gluck",
+      "given": "Herman"
+    }
+  ],
+  "container-title": "Knots, Braids, and Mapping Class Groups—Papers Dedicated to Joan S. Birman",
+  "collection-title": "AMS/IP Studies in Advanced Mathematics",
+  "collection-number": "24",
+  "publisher": "American Mathematical Society",
+  "page": "1-21",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1090/amsip/024/01",
+  "note": "Checked against Crossref (doi:10.1090/amsip/024/01) on 2026-12-27: title, book, series, publisher, pages and year. Not ingested into library/. Crossref lists no authors, so the authors are taken from the Lean line. Crossref dates the book 2001; the key says 2000."
+}

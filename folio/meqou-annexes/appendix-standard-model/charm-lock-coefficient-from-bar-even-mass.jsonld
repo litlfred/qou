@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Under premise B the charm-lock coefficient is $c_{10} = [3]_q^2$, and the charm lock is the lepton-square lock",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-bar-even-vertex-conjugate-mass",
+    "papers/meqou-annexes/blocks/def-bar-even-vertex-conjugate-mass",
     "papers/meqou-foundations/blocks/def-bar-involution",
     "papers/meqou-annexes/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog"
   ],
