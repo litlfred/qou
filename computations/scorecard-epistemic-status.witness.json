@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T23:46:59.468954+00:00",
-  "commitSha": "87b6edba432ddc4431185fe978bd4fa19f0a1207",
+  "computedAt": "2027-01-01T23:54:03.579945+00:00",
+  "commitSha": "090eb05ff2e83f55940ee91ca8793de529f696c8",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 10,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0f8933ae0cff",
-  "scriptCommitSha": "87b6edba432ddc4431185fe978bd4fa19f0a1207",
+  "scriptHash": "3969e34986c4",
+  "scriptCommitSha": "090eb05ff2e83f55940ee91ca8793de529f696c8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1256,20 +1256,12 @@
         "gloss": "rests on the chosen crossing energy def:beta-transfer-matrix-per-quark-scale (owner card 2027-01-01); before that: bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)"
       },
       "beta_3d_sylvester_rows": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean",
-        "basis_excerpt": "class CompositeBetaShapeAndBenchmarkClass",
-        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta",
-        "conjectures": [
-          {
-            "label": "def:composite-beta-fns-and-3d-benchmark-qbeta",
-            "md": "folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
-            "lean_ref": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
-            "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:composite-beta-fns-and-3d-benchmark-qbeta (owner cards 2027-01-01); before that: 3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta"
       },
       "q_beta_free_neutron": {
         "status": "Selected",
@@ -1798,8 +1790,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 64,
-      "Conditional": 30,
+      "Selected": 65,
+      "Conditional": 29,
       "Identification": 1,
       "SM axioms": 1,
       "Unclassified": 0
