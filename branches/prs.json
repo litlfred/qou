@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:43:07Z",
- "generatedBy": "preview-index.yml run 53146587934",
+ "generatedAt": "2027-01-01T13:46:28Z",
+ "generatedBy": "preview-index.yml run 53146832965",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,159 @@
  },
  "prs": [
   {
+   "number": 22379,
+   "title": "Strangle base-ring exceptions Wave 2: 16 mechanical + 1 bonus modules to [CommRing]",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "94b54d69b36b9b8fde6b5589bfd777b50f4ae560",
+   "branch": "claude/strangle-base-ring-exceptions-w2-2027-01-01",
+   "updatedAt": "2027-01-01T13:46:06Z",
+   "createdAt": "2027-01-01T03:07:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22411,
+   "title": "qou-x78p Wave 1: repair 121 broken relative links, cross-paper refs, and unqualified/dangling :refterm anchors",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3c4a0bc29e240f61488d493a36244139383c71b3",
+   "branch": "claude/x78p-dangling-refs-cleanup-w1-2027-01-01",
+   "updatedAt": "2027-01-01T13:46:01Z",
+   "createdAt": "2027-01-01T04:26:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22278,
+   "title": "Translations: Vol 0 Introduction \u2014 refresh introduction.pot and translate 100% across 5 UN locales (817/817)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6d8111e06f797e6af8bb0779d57164f8b16d9818",
+   "branch": "claude/refresh-vol0-intro-translations-2026-12-31",
+   "updatedAt": "2027-01-01T13:45:43Z",
+   "createdAt": "2026-12-31T22:39:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "4c51b40f01a12fe522035cff11d0d255dc280502",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T13:45:37Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22455,
+   "title": "Gauge-algebra conjecture lot: eight Lean files on what the statements amount to",
+   "stage": "draft",
+   "labels": [],
+   "head": "b4c72f7ac8126f60d3e5e49bca0eb81910f79971",
+   "branch": "claude/conj-gauge-algebra-2027-01-01",
+   "updatedAt": "2027-01-01T13:45:20Z",
+   "createdAt": "2027-01-01T13:36:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
+   }
+  },
+  {
+   "number": 22469,
+   "title": "Habiro S3: augmentation-ideal filtration and the lower central series (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b82d9ccd771c7b1f59b781a20aa1b46ca5c35bed",
+   "branch": "claude/habiro-augmentation-filtration-2027-01-01",
+   "updatedAt": "2027-01-01T13:45:04Z",
+   "createdAt": "2027-01-01T13:45:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a042b3765561fd87f16f86a3a323677146e5cbb9",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T13:44:59Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22463,
+   "title": "Lean: simplex iterated integral equals \u2212Li\u2082(\u2212z) (analytic core, qou-8p6w)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c9bbcaf405460be6fd939de70d4d948fcb1ef553",
+   "branch": "claude/dilog-double-integral-lean-2027-01-01",
+   "updatedAt": "2027-01-01T13:44:45Z",
+   "createdAt": "2027-01-01T13:41:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
+  {
+   "number": 22468,
+   "title": "Seven choice blocks become definitions; thirteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "41d20c2dd159e9ac116fa2e902132ebe424a0e43",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T13:44:26Z",
+   "createdAt": "2027-01-01T13:44:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "a65895140e5a21f19cdbaddf1534615eae21ffbc",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T13:44:08Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22466,
+   "title": "Lean for twelve conjectures: Reeb form, least action, commuting probes, instanton",
+   "stage": "draft",
+   "labels": [],
+   "head": "489b2836aff239b40cf450cc4465843c72066603",
+   "branch": "claude/conjecture-backlog-solitons-lot-2027-01-01",
+   "updatedAt": "2027-01-01T13:44:07Z",
+   "createdAt": "2027-01-01T13:44:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22394,
    "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
    "stage": "merge",
@@ -127,18 +280,6 @@
    }
   },
   {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "4c51b40f01a12fe522035cff11d0d255dc280502",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T13:41:50Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22464,
    "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
    "stage": "draft",
@@ -147,18 +288,6 @@
    "branch": "claude/conj-shells-words-lean-2027-01-01",
    "updatedAt": "2027-01-01T13:41:49Z",
    "createdAt": "2027-01-01T13:41:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22463,
-   "title": "Lean: simplex iterated integral equals \u2212Li\u2082(\u2212z) (analytic core, qou-8p6w)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d6a7b130f889f5d19a6bfed94a902add1215d4ba",
-   "branch": "claude/dilog-double-integral-lean-2027-01-01",
-   "updatedAt": "2027-01-01T13:41:34Z",
-   "createdAt": "2027-01-01T13:41:34Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -228,18 +357,6 @@
    "thread": {}
   },
   {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "cbe02cd98cbd1bdca1d0fa8759080efcf788225b",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T13:38:04Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22392,
    "title": "conjecture lot (Bring worker): seven blocks restated on the owner's cards; colour-elliptic branch points simple in Lean",
    "stage": "ready",
@@ -278,32 +395,6 @@
    "branch": "claude/hain-locator-dilog-heisenberg-2027-01-01",
    "updatedAt": "2027-01-01T13:36:19Z",
    "createdAt": "2027-01-01T13:36:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22455,
-   "title": "Gauge-algebra conjecture lot: seven Lean files on what the statements amount to",
-   "stage": "draft",
-   "labels": [],
-   "head": "6b5ee22e3abf5ce927cd25ebbe432b9fef94abcd",
-   "branch": "claude/conj-gauge-algebra-2027-01-01",
-   "updatedAt": "2027-01-01T13:36:12Z",
-   "createdAt": "2027-01-01T13:36:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22454,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 15, Z->N Batch 7): 24 statements restated coordinate-freely (88 -> 0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "716ef219341b794b1d6e4bdf7349a9d4e54b1ff6",
-   "branch": "claude/x2v3-chart-in-definition-statements-w15-2027-01-01",
-   "updatedAt": "2027-01-01T13:34:50Z",
-   "createdAt": "2027-01-01T13:34:39Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -455,37 +546,6 @@
    "thread": {}
   },
   {
-   "number": 22448,
-   "title": "qou-x2v3 Wave 10: restate 25 disjoint A..M statement blocks in coordinate-free form (Batch 4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "47fb2aff729ab9f0be2edf2d8ed336d555b810ff",
-   "branch": "claude/x2v3-chart-in-definition-statements-w10-2027-01-01",
-   "updatedAt": "2027-01-01T13:17:33Z",
-   "createdAt": "2027-01-01T13:17:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22447,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 13, Z->N Batch 6): 25 statements restated coordinate-freely (59 -> 0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "61ef8fb193727bf5248f356e5b125f45bc775b28",
-   "branch": "claude/x2v3-chart-in-definition-statements-w13-2027-01-01",
-   "updatedAt": "2027-01-01T13:15:13Z",
-   "createdAt": "2027-01-01T13:14:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22445,
    "title": "refactor(lean): strangle base-ring exceptions wave 10 (18 A->M core modules to CommRing)",
    "stage": "merge",
@@ -603,20 +663,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22411,
-   "title": "qou-x78p Wave 1: repair 121 broken relative links, cross-paper refs, and unqualified/dangling :refterm anchors",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3c4a0bc29e240f61488d493a36244139383c71b3",
-   "branch": "claude/x78p-dangling-refs-cleanup-w1-2027-01-01",
-   "updatedAt": "2027-01-01T04:26:22Z",
-   "createdAt": "2027-01-01T04:26:20Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22406,
@@ -1186,23 +1232,6 @@
    }
   },
   {
-   "number": 22379,
-   "title": "Strangle base-ring exceptions Wave 2: 16 mechanical + 1 bonus modules to [CommRing]",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "94b54d69b36b9b8fde6b5589bfd777b50f4ae560",
-   "branch": "claude/strangle-base-ring-exceptions-w2-2027-01-01",
-   "updatedAt": "2027-01-01T03:07:34Z",
-   "createdAt": "2027-01-01T03:07:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22371,
    "title": "docs(meqou-foundations,meqou-standard-model): align 25 unbundled-Lean statement hypotheses (qou-qdwi Wave 2)",
    "stage": "merge",
@@ -1217,40 +1246,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22343,
-   "title": "audit(vacuum-aether): scan folio/meqou-*, fix CommRing/Field false positives, prune 301 exceptions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e4a627633d80afe019239dc232d08a34fb69f1cc",
-   "branch": "claude/strangle-vacuum-aether-exceptions-w1-2027-01-01",
-   "updatedAt": "2027-01-01T00:51:43Z",
-   "createdAt": "2027-01-01T00:51:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22341,
-   "title": "vstf(phase2): restore final 3 destroyed stubs from git history + live witnesses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "51708d3a2e5470199f3f1e2e583a385d1d0c867d",
-   "branch": "claude/vstf-restore-3-stubs-2027-01-01",
-   "updatedAt": "2027-01-01T00:43:09Z",
-   "createdAt": "2027-01-01T00:43:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -1286,20 +1281,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22268,
-   "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ea0429ce0bbe2011c8169f63261604db9c377574",
-   "branch": "claude/sync-intro-key-results-accuracy-2026-12-31",
-   "updatedAt": "2027-01-01T00:21:34Z",
-   "createdAt": "2026-12-31T22:20:17Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21602,
@@ -1639,23 +1620,6 @@
    "thread": {}
   },
   {
-   "number": 22282,
-   "title": "docs,site(how-to-build): update meqou-complete PDF instructions and wire visualizer links",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d8f3efa08c6e24c7367f93dd5b04e2856d8dc930",
-   "branch": "claude/how-to-build-links-and-verify-2026-12-31",
-   "updatedAt": "2026-12-31T22:42:52Z",
-   "createdAt": "2026-12-31T22:42:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 22280,
    "title": "docs(vstf): Phase-2 Batch R4 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
    "stage": "merge",
@@ -1671,20 +1635,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22278,
-   "title": "Translations: Vol 0 Introduction \u2014 refresh introduction.pot and translate 100% across 5 UN locales (817/817)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6d8111e06f797e6af8bb0779d57164f8b16d9818",
-   "branch": "claude/refresh-vol0-intro-translations-2026-12-31",
-   "updatedAt": "2026-12-31T22:39:59Z",
-   "createdAt": "2026-12-31T22:39:57Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22275,
