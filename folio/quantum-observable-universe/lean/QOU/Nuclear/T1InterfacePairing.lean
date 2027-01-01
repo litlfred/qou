@@ -111,7 +111,9 @@ theorem qbeta_shift_package [h : PairBonus R P correction] (a b : ℕ) :
     correction (2 * a + 1) (2 * b + 1) - correction (2 * a + 1 + 1) (2 * b) = -P ∧
     correction (2 * a) (2 * b + 1) - correction (2 * a + 1) (2 * b) = 0 ∧
     correction (2 * a + 1) (2 * b + 1 + 1) - correction (2 * a + 1 + 1) (2 * b + 1) = 0 :=
-  ⟨qbeta_shift_oddOdd a b, qbeta_shift_evenEven a b, qbeta_shift_oddA_n a b,
-    qbeta_shift_oddA_z a b⟩
+  ⟨qbeta_shift_oddOdd (P := P) (correction := correction) a b,
+    qbeta_shift_evenEven (P := P) (correction := correction) a b,
+    qbeta_shift_oddA_n (P := P) (correction := correction) a b,
+    qbeta_shift_oddA_z (P := P) (correction := correction) a b⟩
 
 end QOU.Nuclear.T1InterfacePairing
