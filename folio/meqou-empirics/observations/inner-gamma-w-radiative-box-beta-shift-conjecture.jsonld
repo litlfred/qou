@@ -18,7 +18,7 @@
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
     "papers/meqou-empirics/blocks/conj-weak-axial-cabibbo-cayley",
     "papers/meqou-empirics/blocks/conj-neutron-lifetime-weak-bridge",
-    "papers/meqou-empirics/blocks/conj-neutron-outer-radiative-dressing",
+    "papers/meqou-empirics/blocks/rem-neutron-outer-radiative-dressing",
     "papers/meqou-empirics/blocks/conj-fcc-gamow-teller-halflife-selection"
   ],
   "cites": [

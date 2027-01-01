@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges",
     "papers/meqou-annexes/blocks/prop-chirality-sign-is-hypercharge-sign",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
     "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/def-antiparticle-mass-readout"
