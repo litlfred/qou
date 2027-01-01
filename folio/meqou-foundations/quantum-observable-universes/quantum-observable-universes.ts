@@ -400,6 +400,8 @@ export default chapter({
         "generic-qou-completeness-theorem",
         "generic-qou-completeness-theorem-proof",
         "generic-qou-completeness-reader-guide",
+        "general-tower-riemann-weyl-lovelock-exhaustion",
+        "general-tower-riemann-weyl-lovelock-exhaustion-proof",
       ],
     }),
 

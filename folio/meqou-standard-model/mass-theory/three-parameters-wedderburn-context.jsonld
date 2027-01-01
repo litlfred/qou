@@ -14,9 +14,10 @@
   "kind": "remark",
   "title": "Physical identification, sufficiency for all A, and leptonic cross-check for the three Wedderburn parameters",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn"
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
+    "papers/meqou-foundations/blocks/prop-three-strand-vertex-character-markov"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn",
+  "interprets": "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
   "tags": [
     "wedderburn",
     "calibration",

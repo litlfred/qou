@@ -1,0 +1,8 @@
+10007 5 positive 14 reducibility-type 14 intrinsic 0 intrinsic not closed: []
+10007 7 positive 22 reducibility-type 22 intrinsic 0 intrinsic not closed: []
+10007 9 positive 38 reducibility-type 26 intrinsic 12 intrinsic not closed: []
+10007 11 positive 30 reducibility-type 30 intrinsic 0 intrinsic not closed: []
+10009 5 positive 32 reducibility-type 32 intrinsic 0 intrinsic not closed: []
+10009 7 positive 44 reducibility-type 44 intrinsic 0 intrinsic not closed: []
+10009 9 positive 64 reducibility-type 60 intrinsic 4 intrinsic not closed: []
+10009 11 positive 72 reducibility-type 72 intrinsic 0 intrinsic not closed: []
