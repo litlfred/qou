@@ -198,6 +198,8 @@ export default chapter({
         "bring-discrete-sunset-proof",
         "bring-orbifold-signatures",
         "bring-orbifold-signatures-proof",
+        "bring-code-logical-dimension",
+        "bring-code-logical-dimension-proof",
         "s5-no-euclidean-generating-vector",
         "s5-no-euclidean-generating-vector-proof",
         "unbranched-genus-one-voltage-abelian-holonomy",
