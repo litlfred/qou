@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 /**
  * The S5 x C2 action on the quaternion cone, built through the binary icosahedral group 2I:
- * odd permutations reverse the cone's orientation, and Bring's reflection acts as -1, which is
+ * odd permutations reverse the orientation of the real 4-dimensional space std, and Bring's reflection acts as -1, which is
  * neither conjugation nor L_w composed with conjugation.
  */
 export default proposition({

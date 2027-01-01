@@ -6,12 +6,12 @@ In the Descartes universe, this geometric constraint transplants to the Skein al
 See [Table](#tbl:color-confinement-observation-table-data).
 
 **Three-color canonicity.**
-The automorphism group $S_5$ of :refterm[Bring's surface]{#meqou-foundations:brings-surface} contains exactly three conjugate $S_3$ subgroups. Each subgroup is the quotient of the trefoil knot group restricted to one color fiber. The number three arises from geometric structure:
-1. The degree of the Bring curve is $5$ (quintic in $\mathbb{P}^4$).
+The automorphism group $S_5$ of :refterm[Bring's surface]{#meqou-foundations:brings-surface} contains the subgroup $S_3$ that permutes $x_2, x_3, x_4$ and fixes $x_0, x_1$. It is a quotient of the trefoil knot group, and it permutes the three color fibers. The number three is read from the geometric structure:
+1. The Bring curve has degree $6$ in $\mathbb{P}^4$, with five homogeneous coordinates.
 2. The resolvent structure factors as $5 = 1 + 1 + 3$ (one base for the pair coordinates, one longitudinal backbone, three chiral fibers).
-3. The $S_5$ subgroup structure contains three $S_3$ subgroups permuted by the remaining generators.
+3. The elements of $S_5$ that fix the two pair coordinates form the group $S_3$ of permutations of the other three.
 
-In the CIE diagram, three primaries model human color vision. In this paper, the algebraic geometry of Bring's surface forces three color tubes.
+In the CIE diagram, three primaries model human color vision. In this paper, the three color coordinates of Bring's surface give three color tubes.
 
 **Confinement strength.**
 The Skein asymmetry $q - q^{-1}$ controls the necessity of negative coefficients:
