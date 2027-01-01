@@ -19,7 +19,7 @@
     "papers/meqou-standard-model/blocks/rem-descended-level-zero-commutative-model",
     "papers/meqou-geometry-and-mass/blocks/prop-topological-mass-archimedean-bound",
     "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-descended-level-zero"
