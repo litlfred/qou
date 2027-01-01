@@ -1,4 +1,4 @@
-*Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of [the diagram of the twist knot $5_2$](#thm:coloured-jones-twist-knots) in the $N$-dimensional
+*Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of [the diagram of the twist knot $5_2$](#meqou-geometry-and-mass:thm:coloured-jones-twist-knots) in the $N$-dimensional
 representation, with value $1$ at the unknot. The coloured Jones polynomial of the closed braid*
 
 $$
@@ -42,7 +42,7 @@ $$
 (-1)^m\, \theta^{-2} \operatorname{tr}\bigl((K \otimes K)\, \bar X\, \check R^{-4}\bigr).
 $$
 
-*Step 4: compare.* The state sum of the diagram of $5_2$ is the same expression with $X \check R^4$ in place of $\bar X \check R^{-4}$, by the proof of [the formula for twist knots](#thm:coloured-jones-twist-knots).
+*Step 4: compare.* The state sum of the diagram of $5_2$ is the same expression with $X \check R^4$ in place of $\bar X \check R^{-4}$, by the proof of [the formula for twist knots](#meqou-geometry-and-mass:thm:coloured-jones-twist-knots).
 On each irreducible summand of $V \otimes V$ these operators are numbers, and $\bar X \check R^{-4}$ at $q$ is the number of $X \check R^4$ at $q^{-1}$. The writhe of the braid is $4$ and the writhe of the diagram is
 $-6$, and together with $\theta^{-2}$ the framing factors agree. So the two normalised polynomials agree for generic $q$, up to $q \mapsto q^{-1}$. Both have integer coefficients, so they agree at every unit of every
 commutative ring. $\square$
