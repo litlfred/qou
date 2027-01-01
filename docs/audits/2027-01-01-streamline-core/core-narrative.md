@@ -1,6 +1,6 @@
 # The core narrative, as a list of claims
 
-Status: draft for the owner. Nothing in the paper is moved, changed or retired by this document.
+Status: the 35 claims were accepted by the owner on 2027-01-01 (*"A Yes, as listed"*, relayed by the swarm manager). Nothing in the paper is moved, changed or retired by this document.
 
 Owner's direction, 2027-01-01: *"is it a core point of the narrative? does it have broad reuse? assess existing content to streamline and move to eiteher ltilfred/mathlibcontrib or speculations."*
 
@@ -33,7 +33,7 @@ It follows the introduction, its list of key results, the named choices, and the
 | No. | Claim | Carried by |
 |---|---|---|
 | 8 | A fundamental strand of degree k: k copies close to the vacuum by a volume form (axioms N0, N1, N2, W2, W3). | [`def:fundamental-object`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-universes/fundamental-object.md) |
-| 9 | A strand crosses itself with two eigenvalues; from the crossing alone come the exterior powers, the exclusion principle with q in it. | [`def:hecke-strand`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/hecke-strand.md), [`prop:two-eigenvalue-strand`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/two-eigenvalue-strand.md) |
+| 9 | A strand crosses itself with two eigenvalues; from the crossing alone come the exterior powers, the exclusion principle with q in it. Strands are coherent if one q serves for all of them. | [`def:hecke-strand`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/hecke-strand.md), [`prop:two-eigenvalue-strand`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/two-eigenvalue-strand.md), [`def:coherent-strands`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/coherent-strands.md), [`prop:coherent-strands`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/coherent-strands-pullback.md) |
 | 10 | A closed strand has size [k] up to scale, and the antistrand is k-1 strands. | [`prop:strand-dimension-duality`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/strand-dimension-duality.md) |
 | 11 | The laws are the derivatives of the volume form, and their solutions are its stationary points. | [`thm:volume-form-stationary`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/volume-form-stationary.md) |
 | 12 | One operator exchanges symmetric and exterior states, and its square counts strands. | [`prop:koszul-dirac`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/koszul-dirac.md) |
@@ -96,45 +96,41 @@ It follows the introduction, its list of key results, the named choices, and the
 | 34 | Three calibrations connect the ring to measured numbers. | [`def:three-calibration-discipline`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.md) |
 | 35 | The predictions are compared with experiment and the misses are shown; some were fixed in advance. | [`def:muon-lepton-relation`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-lepton-relation.md), [`conj:alpha-em-two-loop-bloch-schwinger`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md), [`def:derived-mass-formula-light-isotopes`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/derived-mass-formula-light-isotopes.md) |
 
-## Five themes that are not on the list: the owner decides
+## Five themes that stay with their main results
 
-The paper has chapters on these, but no claim above is about them. If a theme is added, its main results stay, with what they need. If it is not added, its chapters are judged by reuse, like everything else.
+The owner decided on 2027-01-01, on a card relayed by the swarm manager: *"C All five"*: *"All five themes stay with their main results."* The blocks below are my choice of main results; the owner has not seen them by name. They count as further starting points. The rest of these chapters is judged by reuse, like everything else.
 
-| | Theme | Carried by | Main chapters | Results there | Already needed by the claims |
-|---|---|---|---|---|---|
-| A | The vacuum is a fluid: quantum pressure and a q-Navier-Stokes equation. | [`def:quantum-pressure`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/quantum-pressure.md), [`def:q-navier-stokes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes.md) | mechanics-of-the-aether, fluid-dynamics | 110 | 3 |
-| B | The curvature term of the action is read as gravity. | [`conj:gravitational-coupling-fefferman`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/gravity-spacetime/gravitational-coupling-conjecture.md), [`prop:einstein-equation-frame-variation`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/einstein-equation-frame-variation.md) | gravity-spacetime | 4 | 0 |
-| C | Atoms, molecules and organic chemistry are built from the same braids. | [`def:atomic-braid`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/atomic-braid.md), [`prop:h2-lp-dual-binding`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/h2-lp-dual-binding.md), [`prop:hydrogen-shell-writhe`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/hydrogen-shell-writhe.md) | molecular-construction, organic-chemistry | 26 | 1 |
-| D | Information: a speed of light from the spread of braids, and rest energy from it. | [`def:information-speed-of-light`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/information-speed-of-light.md), [`prop:mass-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/mass-energy-equivalence.md) | information-theory | 23 | 2 |
-| E | Measurement: the observer is part of the bundle. | [`def:observation`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/observation.md), [`def:bundle-initial-conditions`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.md) | measurement-observation | 9 | 0 |
+| | Theme | Main results |
+|---|---|---|
+| A | The vacuum is a fluid: quantum pressure and a q-Navier-Stokes equation. | [`def:quantum-pressure`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/quantum-pressure.md), [`prop:discrete-quantum-pressure`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/discrete-quantum-pressure.md), [`def:q-navier-stokes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes.md), [`prop:reeb-coefficient-is-hbar-q`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-coefficient-is-hbar-q.md), [`thm:ns-singularity-descartes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/ns-singularity-descartes.md), [`conj:q-ns-wellposedness`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/q-ns-wellposedness.md), [`conj:regularity-breakdown`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/fluid-dynamics/regularity-breakdown.md) |
+| B | The curvature term of the action is read as gravity. | [`prop:einstein-equation-frame-variation`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/einstein-equation-frame-variation.md), [`def:gravitational-constant`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/gravitational-constant.md), [`prop:scalar-curvature-coupling-no-source`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/gravity-spacetime/scalar-curvature-coupling-no-source.md), [`prop:gravitational-coupling-scale`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/gravity-spacetime/gravitational-coupling-scale.md), [`conj:gravitational-coupling-fefferman`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/gravity-spacetime/gravitational-coupling-conjecture.md) |
+| C | Atoms, molecules and organic chemistry are built from the same braids. | [`def:atomic-braid`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/atomic-braid.md), [`def:electron-shell-braid-capacity`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/electron-shell-braid-capacity.md), [`prop:shell-capacity-self-square`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/shell-capacity-self-square.md), [`prop:shell-filling-rule`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/shell-filling-rule.md), [`def:molecular-braid`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/molecular-braid.md), [`prop:h2-lp-dual-binding`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/h2-lp-dual-binding.md), [`def:covalent-bond-types`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/organic-chemistry/covalent-bond-types.md), [`thm:organic-gb-confinement-toolbox`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/organic-chemistry/organic-gb-confinement-toolbox.md) |
+| D | Information: a speed of light from the spread of braids, and rest energy from it. | [`def:information-speed-of-light`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/information-speed-of-light.md), [`prop:mass-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/mass-energy-equivalence.md), [`cor:braid-rest-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/braid-rest-energy.md), [`def:computational-horizon`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/computational-horizon.md) |
+| E | Measurement: the observer is part of the bundle. | [`def:observation`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/observation.md), [`def:bundle-initial-conditions`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.md), [`thm:cell-expansion-exhaustive`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/cell-expansion-exhaustive.md), [`prop:sorting-color-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/sorting-color-energy.md), [`thm:adiabatic-boundary-observational-uncertainty`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/adiabatic-boundary-observational-uncertainty.md) |
+
+Together they add 39 results to the 272 that the claims need.
 
 Electrical networks are not a question: claim 32 needs [`def:electrical-network`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/electrical-network.md) and [`prop:kron-reduction`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/kron-reduction.md), so these stay. The rest of that chapter is judged by reuse.
 
 ## Places where the paper tells a point twice or in two ways
 
-These matter for the later steps, because only one version can be the spine.
+See [`two-ways-told.md`](two-ways-told.md): each point with one proposed wording.
 
-1. **Three generations.** Claim 28 takes them as an axiom. [`prop:three-generations-even-ladder`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/three-generations-even-ladder.md) obtains them from the genus of Bring's surface, under a condition.
-2. **Three plus two strands.** Claim 25 takes them as an axiom. [`prop:split-bundle-five-unique`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/split-bundle-five-unique.md), used in the introduction, derives the split from two rules.
-3. **The baryon braid.** [`def:borromean-baryon`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/borromean-baryon.md) and [`def:hadron-braids`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/hadron-braids.md) define it in different ways.
-4. **Muon mass.** Claim 23 says a hyperbolic volume is not a mass. [`def:muon-lepton-relation`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-lepton-relation.md) uses a volume for the muon mass, and says that this is a choice.
-5. **Bring's surface.** It is claim 24, but the general chapter on strands does not mention it.
-6. **Calibrations.** The ruling allows three calibrations and no other fit. The introduction's key results call the integer 12 in the proton relation fitted, and also one kaon channel. Claim 34 therefore does not say "no other fit".
+Two pages say less than their titles suggest. [`def:confined-particle`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confined-particle.md) defines a format for recording particles and a test for being confined; it proves no confinement. [`def:beta-decay-skein`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/beta-decay-skein.md) inserts a torus knot at a quark, and is part of the open decision on torus knots (#22610).
 
-Two pages say less than their titles suggest. [`def:confined-particle`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confined-particle.md) is a format for recording particles and states no confinement. [`def:beta-decay-skein`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/beta-decay-skein.md) inserts a torus knot at a quark, and is part of the open decision on torus knots (#22610).
+## Count
 
-## First count
-
-Counted on main, commit `c04c5252a6`, over 1888 propositions, theorems, lemmas and corollaries in the five volumes.
+Counted on main, commit `0542cb4ec9`, over 1906 propositions, theorems, lemmas and corollaries in the five volumes.
 
 | Group | Results |
 |---|---|
-| Needed by the 35 claims, by declared dependencies (`uses[]`, including those of the proofs) | 271 |
-| Outside that, but used by definitions or results in at least three chapters | 42 |
-| The rest, to be read | 1575 |
+| Needed by the 35 claims, by declared dependencies (`uses[]`, including those of the proofs) | 272 |
+| Needed in addition by the main results of the five themes | 39 |
+| Outside that, but used by definitions or results in at least three chapters | 36 |
+| The rest, to be read | 1559 |
 | of these, used by no definition, result or conjecture | 713 |
 
-`uses[]` is incomplete. If every link in the text also counted as a dependency, the claims would need 629 results instead of 271. Dependencies in Lean, traced from declaration to declaration, raise 271 only to 275; 47 of 3420 Lean references could not be resolved. **Being in "the rest" is a reason to read a page, and not a verdict.**
+`uses[]` is incomplete. If every link in the text also counted as a dependency, the claims and themes would need 663 results instead of 311. Dependencies in Lean, traced from declaration to declaration, raised the first count, 271 for the claims alone, only to 275; 47 of 3420 Lean references could not be resolved. **Being in "the rest" is a reason to read a page, and not a verdict.**
 
 Outside the needs of the claims, 277 results already have their Lean in `MathlibContrib`. They are listed in [`lean-already-general.md`](lean-already-general.md).
 
@@ -142,10 +138,10 @@ The four chapters to be read first:
 
 | Chapter | Results | Needed | Reused | To be read |
 |---|---|---|---|---|
-| nuclear-interactions | 177 | 6 | 1 | 170 |
-| mass-habiro-plancherel | 80 | 8 | 2 | 70 |
-| mass-archimedean-realisation | 128 | 4 | 1 | 123 |
-| knots-particles-confinement | 76 | 13 | 1 | 62 |
+| nuclear-interactions | 178 | 6 | 1 | 171 |
+| mass-habiro-plancherel | 81 | 8 | 2 | 71 |
+| mass-archimedean-realisation | 129 | 4 | 1 | 124 |
+| knots-particles-confinement | 76 | 14 | 0 | 62 |
 
 ## Literature checked
 
