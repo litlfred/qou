@@ -21,7 +21,7 @@
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
     "papers/meqou-annexes/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package",

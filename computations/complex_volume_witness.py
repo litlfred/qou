@@ -127,7 +127,7 @@ def complex_volume(Z: int, N: int):
     re = _E0 * mp.log(tf / ta)                           # binding (Re) — log-trace
     re_lin = mp.mpf(str(binding_canonical(
         Z, N, use_transfer=True, use_closed_form=False)["B_MeV"]))
-    im = mp.mpf(str(q_beta_substrate(float(Q0), float(_ME))))   # Q_β (Im)
+    im = mp.mpf(str(q_beta_substrate(float(Q0), float(_ME))))  # float64-ok: frozen witness im_qbeta_MeV float64-padded string (zero-drift)
     mod = mp.hypot(re, im)                               # |𝔙| (usual)
     arg = mp.atan2(im, re)                               # arg 𝔙 (EM phase)
     return {
@@ -160,26 +160,26 @@ def main() -> int:
     im_err = abs(im_pred - qbeta_codata) / qbeta_codata
 
     print("\n  COMPLEX-VOLUME WITNESS  𝔙 = 𝔈_bind + i·𝔔_β   (Re = log-trace binding)")
-    print(f"  q₀ = {float(Q0):.10f}   E₀ = {float(_E0):.4f} MeV   "
+    print(f"  q₀ = {mp.nstr(Q0, 12)}   E₀ = {mp.nstr(_E0, 6)} MeV   "
           f"Im(q₀)=0 ⇒ Re,Im both real (fibre caveat)\n")
     print("| iso | Re 𝔙 = binding (MeV) | B_AME | Re err | Im 𝔙 = Q_β (MeV) | |𝔙| | arg 𝔙 (rad) | (re_linear) |")
     print("|---|--:|--:|--:|--:|--:|--:|--:|")
     for name, Z, N, cv, b_ame, re_err in rows:
-        print(f"| {name} | {float(cv['re_binding_MeV']):.4f} | {float(b_ame):.4f} "
-              f"| {float(re_err)*100:.2f}% | {float(cv['im_qbeta_MeV']):.6f} "
-              f"| {float(cv['modulus_MeV']):.4f} | {float(cv['arg_rad']):.5f} "
-              f"| {float(cv['re_linear_MeV']):.4f} |")
+        print(f"| {name} | {mp.nstr(cv['re_binding_MeV'], 6)} | {mp.nstr(b_ame, 6)} "
+              f"| {mp.nstr(re_err * 100, 4)}% | {mp.nstr(cv['im_qbeta_MeV'], 7)} "
+              f"| {mp.nstr(cv['modulus_MeV'], 6)} | {mp.nstr(cv['arg_rad'], 6)} "
+              f"| {mp.nstr(cv['re_linear_MeV'], 6)} |")
     print("\n  Mass-modulus: usual |tr_M(q₀)| vs bar-norm √(tr_M(q₀)·tr_M(q₀⁻¹))")
     print("  (bar-even; the principled |·|. Coincide on |q|=1; differ at real q₀.)")
     print("| iso | tr_M(q₀) | tr_M(q₀⁻¹) | |tr_M| usual | bar-norm | bar/usual |")
     print("|---|--:|--:|--:|--:|--:|")
     for name, Z, N, cv, b_ame, re_err in rows:
         ti, bn, rt = cv["tr_M_atom_qinv"], cv["mass_mod_bar"], cv["bar_vs_usual_ratio"]
-        ti_s = f"{float(ti):.6f}" if ti is not None else "n/a*"
-        bn_s = f"{float(bn):.6f}" if bn is not None else "n/a*"
-        rt_s = f"{float(rt):.4f}" if rt is not None else "—"
-        print(f"| {name} | {float(cv['tr_M_atom']):.6f} | {ti_s} "
-              f"| {float(cv['mass_mod_usual']):.6f} | {bn_s} | {rt_s} |")
+        ti_s = mp.nstr(ti, 8) if ti is not None else "n/a*"
+        bn_s = mp.nstr(bn, 8) if bn is not None else "n/a*"
+        rt_s = mp.nstr(rt, 6) if rt is not None else "—"
+        print(f"| {name} | {mp.nstr(cv['tr_M_atom'], 8)} | {ti_s} "
+              f"| {mp.nstr(cv['mass_mod_usual'], 8)} | {bn_s} | {rt_s} |")
     print("  *bar-norm n/a here because tr_M(q₀)·tr_M(q₀⁻¹) is NEGATIVE, so it "
           "has no real square root — NOT because the re-lift fails. The q₀⁻¹ "
           "column above is computed for every row. Corrected 2026-08-19 (bean "
@@ -188,8 +188,8 @@ def main() -> int:
           "does not EXIST for those words, which is stronger than 'not yet "
           "computable' and means the claim should be retired, not repaired.")
 
-    print(f"\n  Im channel: Q_β,pred = {float(im_pred):.6f} MeV vs CODATA "
-          f"{float(qbeta_codata):.6f} MeV  (err {float(im_err)*100:.3f}%)")
+    print(f"\n  Im channel: Q_β,pred = {mp.nstr(im_pred, 7)} MeV vs CODATA "
+          f"{mp.nstr(qbeta_codata, 7)} MeV  (err {mp.nstr(im_err * 100, 4)}%)")
     print("  Re channel: log-trace binding E₀·ln(tr_free/tr_atom) (magnitude-"
           "correct); re_linear = E₀·(tr_free−tr_atom) shown for comparison "
           "(under-predicts 5–40×). arg 𝔙 now Re-dominated (physical).")

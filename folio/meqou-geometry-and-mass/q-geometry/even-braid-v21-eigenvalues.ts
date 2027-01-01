@@ -5,7 +5,6 @@ export default proposition({
   renamedFrom: ["prop:unit-modulus-eigenvalue"],
   title: "Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace",
   uses: [
-    "prop:borromean-markov-trace-closed-form",
     "meqou-foundations:prop:hoefsmit-binding-amplitude",
   ],
   proofs: ["prf:even-braid-v21-eigenvalues"],

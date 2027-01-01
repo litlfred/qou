@@ -5,7 +5,7 @@ export default remark({
   renamedFrom: ["conj:q-zero-stokes-region-identification"],
   title:
     "A proposed route to identifying the aether $q_0$ through the Stokes region of the generating function (over $\\mathbb{Z}[q, q^{-1}]$)",
-  uses: ["conj:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],
+  uses: ["rem:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],
   cites: [
     "mostow1968",
     "prasad1973",

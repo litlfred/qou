@@ -17,7 +17,8 @@
     "papers/meqou-foundations/blocks/thm-universe-with-given-loop-value",
     "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
-    "papers/meqou-foundations/blocks/prop-weight-model"
+    "papers/meqou-foundations/blocks/prop-weight-model",
+    "papers/meqou-foundations/blocks/prop-component-vacuum-sheaf"
   ],
   "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_full",
   "text": "universe-with-given-loop-value-proof.md",

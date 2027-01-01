@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-t1-interface-pairing",
     "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more",
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
     "papers/meqou-standard-model/blocks/prop-t1-pairing-qbeta-shifts"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-t1-interface-pairing",

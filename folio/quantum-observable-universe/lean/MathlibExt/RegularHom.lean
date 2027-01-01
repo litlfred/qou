@@ -32,7 +32,7 @@ namespace RegularHom
 open RepresentationCharacter
 open Representation Module
 
-variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
+variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
 /-- The regular representation of `G` on `G →₀ k`: `G` acting on itself by left
 multiplication, pushed forward along `Finsupp.lmapDomain`. (This is what

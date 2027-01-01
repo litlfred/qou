@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-quantum-universe-exists",
     "papers/meqou-foundations/blocks/def-quantum-universe",
-    "papers/meqou-foundations/blocks/def-universal-frame"
+    "papers/meqou-foundations/blocks/def-universal-frame",
+    "papers/meqou-foundations/blocks/prop-component-vacuum-sheaf"
   ],
   "text": "quantum-universe-exists-proof.md",
   "provenance": "authored"
