@@ -23,11 +23,9 @@
   ],
   "tags": [
     "brane-boundary",
-    "codimension",
-    "blow-up",
-    "chirality"
+    "descent"
   ],
-  "leanRef": "qou:QOU.Torsion.BraneBoundary.brane_boundary_structure_of_splitting",
+  "leanRef": "qou:QOU.Torsion.BraneBoundaryTangent.brane_boundary_properties",
   "text": "brane-boundary-structure.md",
   "leanSource": "brane-boundary-structure.lean",
   "provenance": "authored"

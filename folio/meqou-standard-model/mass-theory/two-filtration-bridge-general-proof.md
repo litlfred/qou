@@ -1,3 +1,5 @@
+*Reading, not a proof.* The [depth by bar class](#def:two-filtration-bridge-general) is a definition. What would connect it to periods is a realisation $\Phi$ under which the transposing involution $\#$ matches orientation reversal, and for which the defined depth is the iterated-integral depth of the matching periods, non-degenerate on both cell classes. No such $\Phi$ is specified, so the argument below is a reading.
+
 **Heuristic bar-eigenspace argument**
 
 **Step 1 (which involution transposes $\lambda$).** The bar involution does
