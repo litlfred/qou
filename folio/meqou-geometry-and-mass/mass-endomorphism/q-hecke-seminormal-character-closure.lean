@@ -129,7 +129,9 @@ theorem q_hecke_seminormal_character_closure (hq2 : GenericParameter.NotRootOfUn
   refine ⟨fun n x => ?_, key, fun ν hν => ?_⟩
   · rw [← reducerFamily_tr q hq0]
     exact key _ n x
-  · rw [← ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21 ν]
+  · rw [div_eq_mul_inv, ← Ring.inverse_eq_inv',
+      ← ocneanuWeight_conventionD_eq_schurPrincipal q hq0.isUnit hq21.isUnit ν]
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     exact ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 ν hν
 
 end QOU.BraidKnot.ReducerCharacterClosure
