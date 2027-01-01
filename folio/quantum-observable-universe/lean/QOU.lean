@@ -5079,6 +5079,7 @@ import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
+import QOU.MassTheory.EquipartitionScaling
 import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
@@ -5269,10 +5270,12 @@ import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonFigureEightInstantonResurgenceBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
 import QOU.MassTheory.MuonDressingDichotomy
+import QOU.MassTheory.MuonDressingRows
 import QOU.MassTheory.MuonElectronUnit
 import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLawFromThreeChoices
 import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.MuonLetterList
 import QOU.MassTheory.MuonPoleFromVacuumRing
 import QOU.MassTheory.MuonUnitRule
 import QOU.MassTheory.MuonVersusTau
@@ -5287,6 +5290,7 @@ import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.MuonReadoutSchwarzian
 import QOU.MassTheory.MuonScreeningReadoutAndTauKoideSeamBridge
 import QOU.MassTheory.MuonSeriesCollapse
+import QOU.MassTheory.MuonShapeCubic
 import QOU.MassTheory.MuonTransseriesNoRescue
 import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
@@ -5316,6 +5320,7 @@ import QOU.MassTheory.PnBalancePointSpectralGap
 import QOU.MassTheory.PnBetweennessBlocksSignMixed
 import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
+import QOU.MassTheory.PreBlochHomMap
 import QOU.MassTheory.PreBlochPlace
 import QOU.MassTheory.PreBlochPrincipalPlace
 import QOU.MassTheory.PreBlochRingHom
@@ -11660,6 +11665,7 @@ import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.EnergyReadingNe
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.QvolumeTermLogDeriv
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.RationalChartLeadingCoeffHbar
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.TauElectronLogDerivAtOne
+import QOU.Transcendental.MassTheory.MuonClassIndependence
 import QOU.Transcendental.MassTheory.MuonConditional.ParkTorsionFig8
 import QOU.Transcendental.MassTheory.MuonEnergyReadout
 import QOU.Transcendental.MassTheory.NZBarEvenVolumeFace
