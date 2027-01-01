@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "d40227d933ad498896a3b84737d07c74fd2900e3",
         "evidence": "Statement and proof unchanged since the verdict of group 1 (2027-01-01). One commentary sentence now says that the limit a = 4 is for the cusp curve in row 0; the reviewer of 2027-01-01 checked that the matrix for a = 6 satisfies the edge rows and not row 0."
+      },
+      {
+        "field_hash": {
+          "md": "1fcbaee00f0f",
+          "ts": "281914dac39b",
+          "lean": "a9ce3e4493a4",
+          "lean_statement": "9066b1d71799"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "485cf3555e55746b44e1177129e3343cf2862d7c",
+        "evidence": "The authoring agent on 2027-01-01 compared the new part d with two_smul_mem_blochGroup (a = n + 2) after it compiled (standard axioms only): same rows, same torsion element t, same parity argument. Parts a, b, c kept their text apart from two sentences and keep the earlier independent review against raClass_mem_blochGroup_all, ra_nahm_integral_iff and ra_angleStructure. Part d had no independent review."
       }
     ]
   }

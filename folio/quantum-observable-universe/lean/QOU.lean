@@ -4928,6 +4928,7 @@ import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.MassTheory.FigureEightUniversalClass
 import QOU.MassTheory.FiveTwoUniversalClass
+import QOU.MassTheory.ChargeFormBloch
 import QOU.MassTheory.ChargeFormKnots
 import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean

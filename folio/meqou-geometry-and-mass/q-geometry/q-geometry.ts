@@ -298,6 +298,10 @@ export default chapter({
       label: "sec:gluing-equations-bloch-group",
       blocks: [
         "intro-gluing-equations-bloch-group",
+        "charge-form-gives-a-bloch-class",
+        "charge-form-gives-a-bloch-class-proof",
+        "rogers-value-of-a-charge-form",
+        "rogers-value-of-a-charge-form-proof",
         "gluing-equations-give-a-bloch-class",
         "gluing-equations-give-a-bloch-class-proof",
         "gluing-matrices-of-punctured-torus-bundles",

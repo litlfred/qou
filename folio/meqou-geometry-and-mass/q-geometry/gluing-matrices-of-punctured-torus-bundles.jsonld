@@ -29,7 +29,7 @@
     "punctured-torus-bundle",
     "angle-structure"
   ],
-  "leanRef": "qou:QOU.Archimedean.RaLSymplectic.raClass_mem_blochGroup_all",
+  "leanRef": "qou:QOU.Archimedean.PuncturedTorusBundleClass.two_smul_mem_blochGroup",
   "text": "gluing-matrices-of-punctured-torus-bundles.md",
   "provenance": "authored"
 }

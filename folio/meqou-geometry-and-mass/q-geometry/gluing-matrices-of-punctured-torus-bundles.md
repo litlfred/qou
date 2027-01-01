@@ -16,8 +16,12 @@ $$
 
 *(c) There are real numbers $\alpha_j, \beta_j > 0$ with $\alpha_j + \beta_j < \pi$ and $\sum_j(A_{kj}\alpha_j - B_{kj}\beta_j) = 0$ for all $k$.*
 
+*(d) The factor $a - 2$ in (a) is not needed: $2\sum_{j=0}^a[z_j] \in \mathcal B(F)$ for every solution as in (a). This also holds for $a = 2$, with the rows $0, 1, 2$ of the table.*
+
 The matrices come from the layered triangulation, by $a + 1$ tetrahedra, of the bundle over the circle whose fibre is a torus with one puncture and whose monodromy is $R^aL$, with $R = \begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $L = \begin{pmatrix}1&0\\1&1\end{pmatrix}$ \cite{gueritaud2006}. A program compared the table with the gluing equations of this triangulation for $a \le 12$. For larger $a$ this was not checked, and it is not proved here. The statements are about the matrices in the table.
 
-If $N$ exists and the units $z_j$ solve $1 - z_i = \prod_jz_j^{N_{ij}}$, they also solve the equations above. By (b) this simpler form, with integer exponents, these parameters and the row $0$ above, stops at $a = 4$. With another curve around the cusp in place of the row $0$ it also exists for [$a = 6$](#prop:shapes-of-two-punctured-torus-bundles). Part (a) does not use it and has no upper limit on $a$.
+If $N$ exists and the units $z_j$ solve $1 - z_i = \prod_jz_j^{N_{ij}}$, they also solve the equations above. By (b) this simpler form, with integer exponents, these parameters and the row $0$ above, stops at $a = 4$. With another curve around the cusp in place of the row $0$ it also exists for [$a = 6$](#prop:shapes-of-two-punctured-torus-bundles). Parts (a) and (d) do not use it and have no upper limit on $a$.
+
+The determinant enters in (a) because the equations are solved there for $1 - z_j$. The proof of (d) solves them for $z_j/(1 - z_j)$ instead. Whether the factor $2$ can be removed for every $a$ is not decided here. For [$a = 4$ and $a = 6$](#prop:shapes-of-two-punctured-torus-bundles) it can.
 
 If all $z_j$ have a positive imaginary part, then $\alpha_j = \arg z_j$ and $\beta_j = -\arg(1 - z_j)$ are two angles of a Euclidean triangle, and the sum in (c) is the argument of the left side of the equation. So (c) says that the arguments of the equations, with the sum $0$, can be satisfied with positive angles. Such an angle structure is the starting point for finding the hyperbolic structure by maximising the volume, if the maximum is at positive angles \cite{futer-gueritaud-angled}. This last step is not done here.
