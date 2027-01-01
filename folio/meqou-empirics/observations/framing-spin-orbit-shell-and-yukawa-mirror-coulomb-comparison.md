@@ -11,9 +11,9 @@
 | $2{,}542$-nuclide binding variant ($0$ fitted parameters) | Mean / median $|B - B_{\mathrm{AME}}| / B_{\mathrm{AME}}$ | Magic-distance slope ($\mathrm{MeV/step}$) | ${}^{16}\mathrm{O}$ / ${}^{40}\mathrm{Ca}$ error | ${}^{56}\mathrm{Fe}$ / ${}^{120}\mathrm{Sn}$ / ${}^{208}\mathrm{Pb}$ error |
 |---|---:|---:|---:|---:|
 | Unmirrored three-strand port-capped placement (with its own shell term) | $34.23\%$ / $35.86\%$ | $-0.3319$ | $-16.84\%$ / $-24.00\%$ | $-30.84\%$ / $-33.44\%$ / $-38.98\%$ |
-| `A10` $\min(Z, N_n)$ contact budget, pre-shell ($B_{\mathrm{pre}}$) | $15.70\%$ / $16.06\%$ | $-0.7990$ | $-17.28\%$ / $-15.16\%$ | $-16.54\%$ / $-15.19\%$ / $-17.33\%$ |
-| Production: site-sum Coulomb + binary64 grid folded-Yukawa shell | $16.35\%$ / $16.71\%$ | $-0.5050$ | $-16.05\%$ / $-13.99\%$ | $-18.44\%$ / $-15.21\%$ / $-16.76\%$ |
-| `A10` $B_{\mathrm{pre}}$ + exact 85-dps Thomas--Dirac spin--orbit $\delta B_{\mathrm{TD}}$ | **$14.08\%$ / $14.40\%$** | **$-0.5411$** | $-17.28\%$ / $-15.16\%$ | **$-14.51\%$ / $-14.30\%$ / $-15.33\%$** |
+| `A10` better-bound contact budget, pre-shell ($B_{\mathrm{pre}}$) | $15.66\%$ / $16.00\%$ | $-0.7992$ | $-17.28\%$ / $-15.16\%$ | $-16.54\%$ / $-15.19\%$ / $-17.33\%$ |
+| Production: site-sum Coulomb + binary64 grid folded-Yukawa shell | $16.30\%$ / $16.65\%$ | $-0.5053$ | $-16.05\%$ / $-13.99\%$ | $-18.44\%$ / $-15.21\%$ / $-16.76\%$ |
+| `A10` $B_{\mathrm{pre}}$ + exact 85-dps Thomas--Dirac spin--orbit $\delta B_{\mathrm{TD}}$ | **$14.04\%$ / $14.37\%$** | **$-0.5414$** | $-17.28\%$ / $-15.16\%$ | **$-14.51\%$ / $-14.30\%$ / $-15.33\%$** |
 
    On the production mass table the Thomas--Dirac term lowers the mean binding error below both the pre-shell budget and the production shell term and flattens the magic-distance slope relative to $B_{\mathrm{pre}}$; the absolute error level is set by the production table, whose site-sum Coulomb raised every row by about $10$ percentage points.
 

@@ -1,0 +1,163 @@
+"""The choices of the model behind the Selected rows of ACCURACY.md, each counted once.
+
+Owner rule (2027-01-01 19:56Z): a Selected result that depends on another Selected result is not a selection of its
+own; only the top-level choices count. So a row names every top-level choice it rests on, and the count is the number of
+distinct choices, not of rows.
+
+`CHOICES` is the one list. `RULES` says which choices a row rests on, by a pattern on its first cells; the first rule that
+matches wins. The assignment of rows to choices is made by hand, from each row's own page; the counting is not. A Selected
+row that no rule matches is an error, so a new row cannot enter the page uncounted.
+"""
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+
+CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
+    "CONTACT": ("Bonds", "bond share 1/2 at every contact"),
+    "EDGE": ("Bonds", "one-cell edge share"),
+    "TURN": ("Bonds", "turnback bulk share"),
+    "SQRT": ("Bonds", "edge share with the power √2"),
+    "HOM": ("Bonds", "star-homogenised binding"),
+    "TUBE": ("Bonds", "colour-tube weight, four hinges"),
+    "EUNIT": ("Bonds", "electron unit of the generator mode"),
+    "SKEW": ("Shells and pairing", "shell skewness 4"),
+    "STRORD": ("Shells and pairing", "smoothing order 4"),
+    "STRWID": ("Shells and pairing", "smoothing width 6/5"),
+    "PAIR": ("Shells and pairing", "pairing strength $3w/\\sqrt A$"),
+    "WIN": ("Shells and pairing", "pairing window of 10 levels"),
+    "LADDER": ("Shells and pairing", "Pauli ladder spacing"),
+    "BONUS": ("Shells and pairing", "like-pair bonus"),
+    "LEN": ("Shape and charge", "nuclear length 3/2 (N47)"),
+    "FIBRE": ("Shape and charge", "Coulomb cell of two fibre steps, $c = q_0^2$"),
+    "BALL": ("Shape and charge", "uniform sphere for the charge"),
+    "PROL": ("Shape and charge", "placement rule for the prolate deformation"),
+    "LI6": ("Shape and charge", "lithium-6 geometry"),
+    "CELL": ("Light nuclei", "two-nucleon start value"),
+    "SINH": ("Light nuclei", "sinh scale of the free neutron"),
+    "MUON": ("Leptons", "undressed muon mass $m_e\\,\\mathrm{Vol}(4_1)$"),
+    "EQUI": ("Leptons", "lepton equipartition (tau mass)"),
+    "PAIR34": ("Quarks, mesons and the strong force", "the pair (3, 4) in the kaon-to-pion ratio"),
+    "EM34": ("Quarks, mesons and the strong force", "electromagnetic term in the kaon-to-pion ratio"),
+    "A1": ("Quarks, mesons and the strong force", "Pathway A1 for the neutron–proton split"),
+    "F19": ("Quarks, mesons and the strong force", "charm and bottom window (F19)"),
+    "EPSEM": ("Quarks, mesons and the strong force", "light-quark electromagnetic parameter"),
+    "ALPHAS": ("Quarks, mesons and the strong force", "strong scale $\\Lambda$ over the proton mass"),
+    "CKMFRAME": ("Quarks, mesons and the strong force", "frame of the quark-mixing matrix"),
+    "F2": ("Neutrinos and electroweak", "right-handed scale exponent 14 (F2)"),
+    "F3": ("Neutrinos and electroweak", "neutrino mass ratio rule (F3)"),
+    "F10": ("Neutrinos and electroweak", "neutrino mixing version (F10)"),
+    "KH": ("Neutrinos and electroweak", "second-doublet threshold $k_H = 2$"),
+}
+
+# (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
+RULES: list[tuple[str, str]] = [
+    (r"^Start value grid", "-"),
+    (r"^Muon |assumed .*eta", "MUON"),
+    (r"^Tau", "MUON EQUI"),
+    (r"^Neutron − proton|^Neutron β-decay|^Free-neutron lifetime|^Two-sector Pathway A1|^Unified free-neutron", "-"),
+    (r"^Meson ratio|^Charged kaon|^Strange |\\mathcal\{F\}t\^\\star|V_\{us\}\^\\star|\\tau_n\^\\star", "PAIR34 EM34"),
+    (r"^Higgs boson", "-"),
+    (r"^Top-quark", "F2"),
+    (r"^Charm & bottom", "F19 F2"),
+    (r"^Neutrino solar MSW|double-beta", "F2 F3 F10"),
+    (r"^Long-baseline|^Bring-curve", "F3 F10"),
+    (r"Type-I seesaw|Gamow–Teller Giant", "F2 F10"),
+    (r"^Chiral light-quark", "EPSEM"),
+    (r"^Strong coupling", "ALPHAS F19 F2 MUON EQUI"),
+    (r"^Coupled 3-stage", "KH F19 F2"),
+    (r"skew-Cayley CKM", "CKMFRAME"),
+    (r"magnetic-moment ratio", "-"),
+    (r"G_q\^\{\\sinh\}", "SINH"),
+    (r"K_3\$ mirror doublet", "SINH LEN"),
+    (r"He-4 pairing term dropped|Number-Projected Pairing|Pauli \$4N\$-[Cc]ore|^Production arm", "PAIR WIN SKEW"),
+    (r"^Deformed-level pairing arm", "PAIR WIN"),
+    (r"Hellmann–Feynman|Hartree–Thomas|Second-Harmonic", "PAIR WIN SKEW"),
+    (r"^Level-crossing-saturated|Cubic Strutinsky|^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "SKEW"),
+    (r"Davies–Nix", "-"),
+    (r"^(Old version: )?(Heavy cohort|Extended 24)", "PROL"),
+    (r"^Colour-tube arm|topological regime splice|^Otsuka", "TUBE EDGE HOM"),
+    (r"Half-Twist Dihedral", "HOM LADDER BONUS"),
+    (r"half-twist edge share", "EUNIT"),
+    (r"Radial-[Ss]tar", "EDGE HOM"),
+    (r"Equatorial Belt", "EUNIT CONTACT LEN FIBRE"),
+    (r"^Turnback", "EDGE TURN"),
+    (r"^One-cell edge", "EDGE"),
+    (r"^Unknown-mechanism", "EDGE SQRT"),
+    (r"^Ladder plus edge share", "EUNIT LADDER LEN"),
+    (r"^Full bond share on|^Projector bond|^Two-ended", "EUNIT"),
+    (r"^Quartet cell|^Closed-loop quartet", "LEN FIBRE"),
+    (r"Production binding \+ Pauli ladder \+ T = 1", "BONUS LADDER LEN CONTACT EUNIT"),
+    (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT EUNIT"),
+    (r"TF edges, plus the Pauli", "LADDER LEN"),
+    (r"^One density", "LEN"),
+    (r"min of its vertex caps|^Contact budget", "EUNIT CONTACT"),
+    (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
+    (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
+    (r"Pion-Compton|1D Ruled", "LEN"),
+    (r"K_4 \\vee K_3", "LI6"),
+    (r"Gamow WKB resonance", "BALL"),
+    (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
+    (r"Coulomb|Sylvester|branch split", "LEN"),
+    (r"[Ss]implicial|All AME2020|[Tt]etrahedral", "EUNIT CONTACT LEN FIBRE"),
+]
+
+_MARK = "[Selected]("
+_SMOOTHING = "imported Strutinsky smoothing"
+
+
+def codes_of(line: str) -> list[str] | None:
+    """Choices a Selected table row rests on, in the order of `CHOICES`; None when no rule matches."""
+    cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+    head = " | ".join(cells[:2]).replace("*", "")
+    if _SMOOTHING in line:
+        found = {"STRORD", "STRWID"}
+    else:
+        found = next((set(c.split()) - {"-"} for rx, c in RULES if re.search(rx, head)), None)
+        if found is None:
+            return None
+    if "Selected input" in line and "Pathway A1" in line:
+        found.add("A1")
+    return [c for c in CHOICES if c in found]
+
+
+def annotate(text: str) -> tuple[str, str, list[str]]:
+    """Name the choices inside every Selected row. Returns (text, the counted list as Markdown, errors)."""
+    rows: dict[str, int] = defaultdict(int)
+    alone: dict[str, int] = defaultdict(int)
+    errors: list[str] = []
+    total = without = 0
+    out = []
+    for line in text.split("\n"):
+        if line.startswith("|") and _MARK in line:
+            codes = codes_of(line)
+            if codes is None:
+                errors.append(f"Selected row with no rule in scripts/selected_choices.py: {line[:120]}")
+            else:
+                total += 1
+                without += not codes
+                for c in codes:
+                    rows[c] += 1
+                if len(codes) == 1:
+                    alone[codes[0]] += 1
+                note = "; ".join(CHOICES[c][1] for c in codes) or "none of its own, every version is shown"
+                line = re.sub(
+                    r"(\[Selected\]\([^)]*\)(?:\*\*)?)", lambda m: f"{m[1]} (choices: {note})", line, count=1
+                )
+        out.append(line)
+    used = [c for c in CHOICES if rows[c]]
+    block = [
+        f"**{len(used)} choices, counted once each, lie under {total} rows marked Selected.** A row that is Selected only "
+        "because it uses another selected result adds nothing to the count; it names the choices it inherits. A choice "
+        "that an axiom of the Standard Model fixes is not a selection."
+        + (f" {without} of the rows show every computed version and make no choice of their own." if without else "")
+        + " The three rows headed *Old version* also use two old pairing constants whose new version is derived; those are not "
+        "counted."
+        + " The rows are assigned to choices by the rules in [`scripts/selected_choices.py`](scripts/selected_choices.py); "
+        "the same script counts them.",
+        "",
+        "| Group | Choice | Rows that rest on it | Rows that rest on it alone |",
+        "|---|---|---|---|",
+    ]
+    block += [f"| {CHOICES[c][0]} | {CHOICES[c][1]} | {rows[c]} | {alone[c]} |" for c in used]
+    return "\n".join(out), "\n".join(block), errors
