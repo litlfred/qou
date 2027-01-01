@@ -1,4 +1,4 @@
-import MathlibExt.KoszulPair.NoSelfPairing
+import MathlibExt.KoszulPair.QuantumCrossing
 import MathlibExt.KoszulPair.QuantumStrand
 
 /-!
@@ -10,6 +10,7 @@ letters. The functor need not be braided.
 
 * `carry`: a strand is carried across every state of `Y ⊗ Y`, by naturality of the braiding.
 * `sq_eq_one_of_snakes`: a pairing of `Y` with itself needs `q² = 1`.
+* `chirality_of_crossing`: if `q² ≠ 1`, one strand carried once around another is not the identity (W3).
 * `noetherAxioms_of_crossing`: if moreover `q² ≠ 1` and the volume form is the quantum form, then N0 and N2 hold.
 -/
 
@@ -73,8 +74,7 @@ theorem carry_fibre (c : 𝟙_ C ⟶ Y ⊗ Y) :
   simp only [F.map_comp, Functor.Monoidal.map_whiskerLeft, Functor.Monoidal.map_whiskerRight,
     Functor.Monoidal.map_associator, Functor.Monoidal.map_associator_inv, Functor.Monoidal.map_rightUnitor,
     Functor.Monoidal.map_leftUnitor_inv, Category.assoc, Functor.Monoidal.μ_δ_assoc,
-    Functor.Monoidal.whiskerLeft_μ_δ, Functor.Monoidal.whiskerLeft_ε_η_assoc, Category.comp_id,
-    Functor.Monoidal.whiskerRight_δ_μ_assoc] at h
+    Functor.Monoidal.whiskerLeft_μ_δ, Functor.Monoidal.whiskerLeft_ε_η_assoc, Category.comp_id] at h
   simp only [fibreCrossing, MonoidalCategory.whiskerLeft_comp, comp_whiskerRight, Category.assoc]
   exact h
 
@@ -92,6 +92,25 @@ theorem sq_eq_one_of_snakes (hk : 3 ≤ k)
       change TensorProduct.assoc R _ _ _ (_ ⊗ₜ[R] TensorProduct.rid R _ (m ⊗ₜ[R] (1 : R))) = _
       rw [TensorProduct.rid_tmul, one_smul]
   exact hp.sq_eq_one_of_nondegenerate hk ((hE ⟨0, by omega⟩ ⟨0, by omega⟩).trans (ite_eq_left rfl))
+
+/-- **Chirality (W3)**: for two letters or more and `q² ≠ 1`, carrying one strand once around another is not the
+identity. -/
+theorem chirality_of_crossing (hk : 2 ≤ k) (hq : (q : R) ^ 2 ≠ 1)
+    (hB : ∀ i j, (fibreCrossing F Y).hom (x i ⊗ₜ x j) = ∑ a, ∑ b, (crossing q r i j a b : R) • (x a ⊗ₜ[R] x b)) :
+    F.map ((β_ Y Y).hom ≫ (β_ Y Y).hom) ≠ 𝟙 (F.obj (Y ⊗ Y)) := by
+  intro h
+  have h1 : fibreCrossing F Y ≫ fibreCrossing F Y = 𝟙 _ := by
+    rw [F.map_comp] at h
+    simp only [fibreCrossing, Category.assoc, Functor.Monoidal.δ_μ_assoc, reassoc_of% h, Functor.Monoidal.μ_δ]
+  refine hq ((crossing_sq_iff q r hk).1 fun i j a b => ?_).1
+  have h2 := congrArg (fun z => (x.tensorProduct x).repr z (a, b))
+    (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom h1) (x i ⊗ₜ[R] x j))
+  have h3 : (fibreCrossing F Y ≫ fibreCrossing F Y).hom (x i ⊗ₜ[R] x j) =
+      (fibreCrossing F Y).hom ((fibreCrossing F Y).hom (x i ⊗ₜ[R] x j)) := rfl
+  have h4 : (𝟙 (F.obj Y ⊗ F.obj Y) : F.obj Y ⊗ F.obj Y ⟶ _).hom (x i ⊗ₜ[R] x j) = x i ⊗ₜ[R] x j := rfl
+  simp only [h3, h4, hB, map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
+    Basis.tensorProduct_repr_tmul_apply, Basis.repr_self, Finsupp.single_apply, smul_eq_mul] at h2
+  simpa [Finset.mul_sum, mul_ite, ite_and, eq_comm] using h2
 
 /-- **N0 and N2 for a quantum strand of degree `k ≥ 3`** with `q² ≠ 1`, whose volume form is the quantum form. -/
 theorem noetherAxioms_of_crossing (S : VolumeForm Y) (hk : S.degree = k) (h3 : 3 ≤ k) (hq : (q : R) ^ 2 ≠ 1)
