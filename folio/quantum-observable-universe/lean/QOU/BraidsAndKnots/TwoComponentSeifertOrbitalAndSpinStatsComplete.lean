@@ -132,6 +132,23 @@ theorem iteratedClebschGordan_matter_boson_ribbon2PiSign {R : Type*} [CommRing R
   rw [hk, pow_add, pow_mul]
   simp
 
+/-- The same sign for a list of `1`s and even entries in any order: it is `(-1)` to the number of
+`1`s. The coupling starts from the last entry; since the order is free, this covers coupling from
+the first entry as well. -/
+theorem iteratedClebschGordan_ones_evens_ribbon2PiSign {R : Type*} [CommRing R]
+    (factors : List ℕ) {twoJ : ℕ} (hf : ∀ s ∈ factors, s = 1 ∨ Even s)
+    (h : IteratedClebschGordanSpin factors twoJ) :
+    ribbon2PiSign R twoJ = (-1 : R) ^ factors.count 1 := by
+  rw [ribbon2PiSign_of_iteratedClebschGordan h]
+  clear h
+  induction factors with
+  | nil => simp
+  | cons s l ih =>
+      rw [List.sum_cons, pow_add, ih fun x hx => hf x (List.mem_cons_of_mem _ hx)]
+      rcases hf s List.mem_cons_self with rfl | hs
+      · rw [List.count_cons_self, pow_succ', pow_zero, mul_one, pow_succ']
+      · rw [hs.neg_one_pow, one_mul, List.count_cons_of_ne (by rintro rfl; exact absurd hs (by decide))]
+
 /-- Both Schur–Weyl channels `V_{1/2}` (`twoJ = 1`, hook) and `V_{3/2}` (`twoJ = 3`, quartet) of
 `V_{1/2}^{⊗ 3}` arise constructively via `IteratedClebschGordanSpin [1, 1, 1]` with `2π`-ribbon
 sign `-1` in `ℤ`. -/
@@ -160,7 +177,7 @@ Conjoins:
 3. `[CommRing R]` algebraic laws of `T_{γe}(q)` (`det = -1`, `tr = q - q⁻¹`, square discriminant,
    Cayley–Hamilton, factored Hecke annihilator, and Chebyshev shell-amplitude recurrence);
 4. Pairwise Clebsch–Gordan multiplicativity and inductive `IteratedClebschGordanSpin` derivation of
-   `ε_{2π}(2j) = (-1)^{mMatter}` across matter–boson composites, explicit `V_{1/2}` & `V_{3/2}`
+   `ε_{2π}(2j) = (-1)^{mMatter}` across matter–boson composites, the same for `1`s and even entries in any order, explicit `V_{1/2}` & `V_{3/2}`
    realisation on `V_{1/2}^{⊗ 3}`, excited-shell fermionic invariance, and the integer species catalog. -/
 theorem two_component_seifert_orbital_and_spin_stats_complete
     {R : Type*} [CommRing R] (q : Rˣ) (v₀ : Fin 2 → R) (k : ℕ)
@@ -198,6 +215,9 @@ theorem two_component_seifert_orbital_and_spin_stats_complete
         IteratedClebschGordanSpin
           (List.replicate mMatter 1 ++ bosonSpins.map (2 * ·)) twoJ →
           ribbon2PiSign R twoJ = (-1 : R) ^ mMatter) ∧
+      (∀ (factors : List ℕ) {twoJ : ℕ}, (∀ s ∈ factors, s = 1 ∨ Even s) →
+        IteratedClebschGordanSpin factors twoJ →
+          ribbon2PiSign R twoJ = (-1 : R) ^ factors.count 1) ∧
       type_of% three_spin_half_iterated_hook_and_quartet ∧
       type_of% electron_hopf_and_excited_shells_fermionic ∧
       ((-1 : ℤ) ^ (3 : ℕ) = -1 ∧ (-1 : ℤ) ^ (9 : ℕ) = -1 ∧ (-1 : ℤ) ^ (27 : ℕ) = -1) ∧
@@ -215,6 +235,7 @@ theorem two_component_seifert_orbital_and_spin_stats_complete
     photonElectronTransferMatrix_algebraic_laws q v₀ k,
     ⟨fun hcg => ribbon2PiSign_clebschGordan_mul hcg,
       fun mM bs _ hit => iteratedClebschGordan_matter_boson_ribbon2PiSign mM bs hit,
+      fun factors _ hf hit => iteratedClebschGordan_ones_evens_ribbon2PiSign factors hf hit,
       three_spin_half_iterated_hook_and_quartet,
       electron_hopf_and_excited_shells_fermionic,
       hcat.1, hcat.2⟩⟩
