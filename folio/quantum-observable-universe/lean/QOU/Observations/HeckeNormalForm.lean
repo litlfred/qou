@@ -6,7 +6,8 @@ import HeckeTemperleyLieb.HeckeMultiplicationRule
 
 Every element of the Hecke algebra is a sum `∑ c_w w` over the normal words in exactly one way
 (`existsUnique_normalForm`). `normalForm x` is that family of coefficients and `termCount x` is the
-number of its non-zero members. Everything here is an identity between elements of the algebra.
+number of its non-zero members. Apart from one quotation of that library theorem
+(`existsUnique_value`), everything here is an identity between elements of the algebra.
 -/
 
 set_option autoImplicit false
@@ -21,6 +22,8 @@ variable {K : Type*} [CommRing K] (q qi : K) {m : ℕ}
 noncomputable def value (c : NormalWord m → K) : Hecke K q qi m :=
   ∑ w, c w • wordElt q qi w.1
 
+/-- **Unique normal form**, for families of coefficients. The library states it with
+`Finsupp.linearCombination`, which is a linear map; this is the only place where that form is used. -/
 theorem existsUnique_value (x : Hecke K q qi m) : ∃! c : NormalWord m → K, value q qi c = x := by
   have h : ∀ c : NormalWord m →₀ K, Finsupp.linearCombination K
       (fun w : NormalWord m => wordElt q qi w.1) c = value q qi ⇑c := fun c => by
@@ -42,6 +45,39 @@ theorem value_normalForm (x : Hecke K q qi m) : value q qi (normalForm q qi x) =
 theorem normalForm_eq {x : Hecke K q qi m} {c : NormalWord m → K} (h : value q qi c = x) :
     normalForm q qi x = c :=
   ((existsUnique_value q qi x).choose_spec.2 c h).symm
+
+theorem normalForm_smul (c : K) (x : Hecke K q qi m) (w : NormalWord m) :
+    normalForm q qi (c • x) w = c * normalForm q qi x w := by
+  refine congrFun (normalForm_eq q qi (c := fun w => c * normalForm q qi x w) ?_) w
+  conv_rhs => rw [← value_normalForm q qi x]
+  rw [value, value, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun w _ => by rw [smul_smul]
+
+theorem normalForm_sub (x y : Hecke K q qi m) (w : NormalWord m) :
+    normalForm q qi (x - y) w = normalForm q qi x w - normalForm q qi y w := by
+  refine congrFun (normalForm_eq q qi
+    (c := fun w => normalForm q qi x w - normalForm q qi y w) ?_) w
+  conv_rhs => rw [← value_normalForm q qi x, ← value_normalForm q qi y]
+  rw [value, value, value, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun w _ => by rw [sub_smul]
+
+/-- A normal word has no other normal word in its normal form. -/
+theorem normalForm_wordElt_of_ne {v w : NormalWord m} (h : w ≠ v) :
+    normalForm q qi (wordElt q qi v.1) w = 0 := by
+  have e : normalForm q qi (wordElt q qi v.1) = Function.extend (fun _ : Unit => v) (fun _ => 1) 0 := by
+    have hv : Function.Injective fun _ : Unit => v := fun _ _ _ => rfl
+    refine normalForm_eq q qi ?_
+    rw [value, Fintype.sum_eq_single v fun u hu => by
+      rw [Function.extend_apply' _ _ _ (by rintro ⟨_, h⟩; exact hu h.symm), Pi.zero_apply, zero_smul]]
+    rw [show Function.extend (fun _ : Unit => v) (fun _ => (1 : K)) 0 v = 1 from
+      hv.extend_apply _ _ (), one_smul]
+  rw [e, Function.extend_apply' _ _ _ (by rintro ⟨_, h'⟩; exact h h'.symm), Pi.zero_apply]
+
+/-- The one-letter normal word. -/
+def letter (i : Fin m) : NormalWord m := ⟨[i], isNormal_of_isChain (by simp)⟩
+
+/-- The empty normal word. -/
+def emptyWord (m : ℕ) : NormalWord m := ⟨[], isNormal_of_isChain (by simp)⟩
 
 /-- The number of terms of the normal form. -/
 noncomputable def termCount (x : Hecke K q qi m) : ℕ := {w | normalForm q qi x w ≠ 0}.ncard

@@ -11,7 +11,7 @@ factor per pair of nucleons `i < j`, on the generator `σ_i`: `σ - κ h` with `
 Over `ℚ[q, q⁻¹]` the normal form contains the empty word and every generator when there is no proton
 (`neutrons_support`), and when there is one proton and an odd number of neutrons
 (`one_proton_support`). At one proton and two neutrons the first generator is missing
-(`NucleusTriton.triton_repr_first`), so the parity hypothesis cannot be dropped.
+(`NucleusTriton.triton_coeff_first`), so the parity hypothesis cannot be dropped.
 
 Method: rescale `σ = q S`, so that `S² = (1 - u) S + u` with `u = q⁻²`, and set `u = 0`. There
 `S² = S`, and sending one generator to `1` and the others to `0` is a character. Two such characters
@@ -95,12 +95,6 @@ def pairs (Z m : ℕ) : List (Fin m × ℚ) :=
 noncomputable def nucleus (Z m : ℕ) : Hecke K q qi m := build q qi (pairs Z m)
 
 end Build
-
-/-- The one-letter normal word. -/
-def letter {m : ℕ} (i : Fin m) : NormalWord m := ⟨[i], isNormal_of_isChain (by simp)⟩
-
-/-- The empty normal word. -/
-def emptyWord (m : ℕ) : NormalWord m := ⟨[], isNormal_of_isChain (by simp)⟩
 
 /-! ## Characters at `σ² = σ` -/
 
@@ -222,14 +216,7 @@ theorem normalForm_ne_zero_of_degenerate {m : ℕ} (l : List (Fin m × ℚ)) (w 
   rw [e0, one_pow, one_mul] at r0
   rw [e1] at r1
   intro hz
-  have hsm : ∀ (c : LaurentPolynomial ℚ) (x : Hecke (LaurentPolynomial ℚ) (T 1) (T (-1)) m),
-      normalForm (T 1) (T (-1)) (c • x) w = c * normalForm (T 1) (T (-1)) x w := fun c x =>
-    congrFun (normalForm_eq (T 1) (T (-1))
-      (c := fun w => c * normalForm (T 1) (T (-1)) x w) (by
-        conv_rhs => rw [← value_normalForm (T 1) (T (-1)) x]
-        rw [value, value, Finset.smul_sum]
-        exact Finset.sum_congr rfl fun w _ => by rw [smul_smul])) w
-  rw [hsm, hz, mul_zero, T_pow] at r1
+  rw [normalForm_smul, hz, mul_zero, T_pow] at r1
   have hu : IsUnit (T (w.1.length * (-1) : ℤ) : LaurentPolynomial ℚ) := isUnit_T _
   exact hψ _ (r0 ▸ h) ((hu.mul_right_eq_zero).1 r1.symm)
 
