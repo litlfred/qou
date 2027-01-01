@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/alpha-width-below-wkb",
+    "path": "folio/meqou-empirics/observations/alpha-width-below-wkb"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ef56debedd52",
+          "ts": "3b309a163a8b",
+          "lean": "2231712977ad",
+          "lean_statement": "86ccdfeb90d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb3a1c5ace21a44e528691e3ca13bacb08c0134c",
+        "evidence": "Independent agent review 2027-01-01, text against the Lean statements: constants and theorems right; it asked for missing hypotheses (existence of the cube roots, a chosen sign of the coefficient, a total order), which were added afterwards."
+      }
+    ]
+  }
+}

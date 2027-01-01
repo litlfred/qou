@@ -5696,6 +5696,7 @@ import QOU.Nuclear.FccLayerOscillatorCount
 import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
 import QOU.Nuclear.FccPairGroundState
+import QOU.Nuclear.FoldedSecondMoment
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
 import QOU.Nuclear.FiniteFiltrationBetaDecay
@@ -15135,6 +15136,7 @@ import QOU.Transcendental.Nuclear.FccContinuumPressureRadius.RadialModeSwave
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
 import QOU.Transcendental.Nuclear.FccLatticeGreen
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
+import QOU.Transcendental.Nuclear.YukawaSecondMoment
 import QOU.Transcendental.Nuclear.FccPairEnergy
 import QOU.Transcendental.Nuclear.FccPairEnergy.Decay
 import QOU.Transcendental.Nuclear.FccPairEnergy.Origin

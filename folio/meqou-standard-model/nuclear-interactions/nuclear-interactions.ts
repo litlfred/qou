@@ -376,6 +376,7 @@ export default chapter({
         "pauli-ladder-fermi-spacing",
         "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",
         "one-nuclear-density",
+        "one-nuclear-density-reading",
         "decay-energy-scale",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
