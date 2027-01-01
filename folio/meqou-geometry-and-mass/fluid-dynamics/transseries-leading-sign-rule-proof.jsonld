@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-transseries-leading-sign-rule",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:transseries-leading-sign-rule",
+  "kind": "proof",
+  "title": "Proof of the depth-one transseries leading-coefficient sign law",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-transseries-leading-sign-rule"
+  ],
+  "cites": [
+    "references/edgar2010",
+    "references/costin2020"
+  ],
+  "text": "transseries-leading-sign-rule-proof.md",
+  "provenance": "authored"
+}

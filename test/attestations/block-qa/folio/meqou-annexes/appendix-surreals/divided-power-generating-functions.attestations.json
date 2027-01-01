@@ -24,6 +24,20 @@
         "reviewed_at": "2026-12-07T23:53:29.869Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "DividedPowers.divided_power_generating_functions (MathlibExt/RingTheory/DividedPowers/ExpLog.lean) states items 1-4 over any CommRing with DividedPowers I, a in I: dpSeries product = binomial convolution, derivative shift, moment-cumulant ODE under the stated recursion, involution ODE, and the integer Todd recursion giving F_b(1-exp(-aX)) = aX; Q-algebra readings are in the companion _rat theorem. Narrative proof follows the same route (mul_dpow, (n+1)gamma_{n+1}=a gamma_n). Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "e809ca068cc0",
+          "ts": "d51d9f4dbccb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:dp-generating-functions-and-cumulants; statement and DividedPowers.divided_power_generating_functions agreement unchanged."
       }
     ]
   }

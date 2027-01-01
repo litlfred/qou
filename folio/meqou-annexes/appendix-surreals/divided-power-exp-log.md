@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the divided-power exponential and logarithm theorem](#meqou-geometry-and-mass:thm:dp-exponential-and-logarithm); this annex entry preserves the original cross-reference target and annex context.
+
 Let $A$ be a commutative ring, $I \subseteq A$ an ideal with a divided-power structure $\gamma = (\gamma_n)_{n \ge 0}$, and $a, h \in I$. Write
 $$
   q \;=\; \exp_\gamma(aX) \;=\; \sum_{n \ge 0} \gamma_n(a)\, X^n \;\in\; A[[X]],

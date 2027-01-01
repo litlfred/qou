@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "The formal Borel transform as a divided-power change of basis over a commutative ring",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-formal-borel-transform",
     "papers/meqou-annexes/blocks/thm-divided-power-exp-log",
     "papers/meqou-annexes/blocks/thm-divided-power-generating-functions"
   ],

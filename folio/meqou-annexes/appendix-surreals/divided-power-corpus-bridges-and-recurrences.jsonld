@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Divided-power bridges for binding involutions, Mayer--Ursell cluster cumulants, torsion series, and Habiro heat-kernel jets over a commutative ring",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-cluster-and-recurrence-bridges",
     "papers/meqou-annexes/blocks/thm-divided-power-generating-functions",
     "papers/meqou-annexes/blocks/thm-divided-power-exp-log"
   ],

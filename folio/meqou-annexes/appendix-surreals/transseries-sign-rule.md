@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the depth-one transseries leading-sign proposition](#meqou-geometry-and-mass:prop:transseries-leading-sign-rule); this annex entry preserves the original cross-reference target and annex context.
+
 *Order [depth-one transseries](#def:depth-one-transseries) as in
 [the instanton comparison](#prop:transseries-instanton-beyond-all-orders). Then:*
 

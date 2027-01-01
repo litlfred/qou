@@ -58,6 +58,21 @@
         },
         "reviewed_tree": "1a40a3a395ccada341c37ad6cf07b4bdd9ed5ab4",
         "evidence": "Item 4 second bullet now writes the geometric q-integer {n}_q = sum_{j<n} q^j and {n}_q!; Lean MathlibExt/FormalBorelDividedPower qIntPoly q n = sum_{j in range n} q^j, qFactPoly = prod qIntPoly (k+1), toQHurwitz q f n = qFactPoly q n * coeff n f, with toQHurwitz_geomSeries_one and toQHurwitz_at_one_eq_toHurwitz giving the two stated facts. Glyph change only; claim unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "561b2a88fee5",
+          "ts": "594dbbcd3079",
+          "lean": "8237d9c4d06a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:dp-formal-borel-transform; statement and QOU.AppendixSurreals.formal_borel_divided_power_basis agreement unchanged."
       }
     ]
   }

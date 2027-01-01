@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Exponential generating functions in divided powers: products, cumulants, involutions and the Todd series over a commutative ring",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants",
     "papers/meqou-annexes/blocks/thm-divided-power-exp-log"
   ],
   "cites": [

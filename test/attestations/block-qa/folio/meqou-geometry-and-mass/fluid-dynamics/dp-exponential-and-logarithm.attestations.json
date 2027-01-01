@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-exponential-and-logarithm",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-exponential-and-logarithm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "84b0861a978f",
+          "ts": "96330c469f85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:dp-exponential-and-logarithm against QOU.AppendixSurreals.DividedPowerExpLog.divided_power_exp_log: items 1-4 match all six conjuncts over [CommRing A] with DividedPowers I (exp*exp(-a)=1, coeff of 1-q^{-1}, q(1-q^{-1})=q-1, cleared square iff, d/dX q = aq, and (1-hX)d/dX L_gamma(h)=h)."
+      }
+    ]
+  }
+}

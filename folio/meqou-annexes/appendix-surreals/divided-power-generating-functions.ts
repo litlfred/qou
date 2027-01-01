@@ -16,7 +16,7 @@ export default theorem({
     ref: "qou:DividedPowers.divided_power_generating_functions",
     validation: "leanok",
   },
-  uses: ["thm:divided-power-exp-log"],
+  uses: ["meqou-geometry-and-mass:thm:dp-generating-functions-and-cumulants", "thm:divided-power-exp-log"],
   cites: ["berthelot1974"],
   authorNotes: [
     {

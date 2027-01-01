@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/stern-brocot-located-cuts",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/stern-brocot-located-cuts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "07c14bf50276",
+          "ts": "49ded65fa486"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:stern-brocot-located-cuts against QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts: items 1-3 match R L^{-1} R = L^{-1} R L^{-1}, RL != LR, J^2=1, JLJ=R, q-braid R_q L_q^nat R_q = L_q^nat R_q L_q^nat, Farey width <= 1/(N+1), locatedness, and genetic sum counterexample."
+      }
+    ]
+  }
+}

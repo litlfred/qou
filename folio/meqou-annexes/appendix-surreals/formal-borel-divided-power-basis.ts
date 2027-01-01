@@ -16,7 +16,7 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.formal_borel_divided_power_basis",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:dp-formal-borel-transform", 
     "thm:divided-power-exp-log",
     "thm:divided-power-generating-functions",
   ],

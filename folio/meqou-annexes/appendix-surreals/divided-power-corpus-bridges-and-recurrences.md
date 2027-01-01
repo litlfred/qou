@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the divided-power recurrence and cluster-cumulant bridge theorem](#meqou-geometry-and-mass:thm:dp-cluster-and-recurrence-bridges); this annex entry preserves the original cross-reference target and annex context.
+
 Let $A$ be a commutative ring with a divided-power structure $\gamma$ on an ideal $I$, let $a \in I$, and write $F_b = \sum_{n \ge 0} b_n\, \gamma_n(a)\, X^n \in A[[X]]$.
 
 1. *(Involution carrier, factorial strip, and $q$-Gaussian skeleton.) Let $I(0) = I(1) = 1$ and $I(n+2) = I(n+1) + (n+1)\, I(n)$ be the involution count of $S_n$. For any sequence $(f_n)_{n \ge 0}$ in $A$ satisfying $f_{n+2} = f_{n+1} + (n+1)\, f_n$, the divided-power carrier $b_n(a) = f_n\, \gamma_n(a)$ satisfies the depth-$2$ recurrence and period--carrier strip*

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:surreal-power-series",
   title: "Every real power series has a value at an infinitesimal",
   lean: { ref: "qou:QOU.AppendixSurreals.surreal_power_series" },
-  uses: ["rem:conway-normal-form"],
+  uses: ["meqou-geometry-and-mass:prop:surreal-infinitesimal-power-series", "rem:conway-normal-form"],
   tags: ["surreal-numbers", "asymptotic-expansion", "conway-normal-form", "infinitesimal"],
   cites: ["conway1976", "gonshor1986", "ehrlich2012"],
   authorNotes: [

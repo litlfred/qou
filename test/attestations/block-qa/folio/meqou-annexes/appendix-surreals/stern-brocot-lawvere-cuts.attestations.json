@@ -75,6 +75,20 @@
         },
         "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "68d465d9f9df",
+          "ts": "e2dbc4b25c65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:stern-brocot-located-cuts; statement and QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts agreement unchanged."
       }
     ]
   }

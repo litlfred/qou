@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Continued fractions as Stern–Brocot words and their located Lawvere cuts",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts",
     "papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts"
   ],
   "proofs": [

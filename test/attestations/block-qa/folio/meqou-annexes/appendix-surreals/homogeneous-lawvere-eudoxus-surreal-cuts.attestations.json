@@ -44,6 +44,20 @@
           "reviewed_at": "2026-12-08T00:01:38.646Z",
           "md": "09c8082073c8"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0c1cd0e7e28b",
+          "ts": "3c3a64f2d111"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:homogeneous-eudoxus-lawvere-cuts; statement and QOU.Core.HomogeneousLawvereEudoxusSurreal.homogeneous_lawvere_eudoxus_surreal_cuts agreement unchanged."
       }
     ]
   }

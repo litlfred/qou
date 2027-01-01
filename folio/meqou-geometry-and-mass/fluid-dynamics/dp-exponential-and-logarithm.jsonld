@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:dp-exponential-and-logarithm",
+  "kind": "theorem",
+  "title": "Divided-power exponential and logarithm over a commutative ring without inverting factorials",
+  "cites": [
+    "references/berthelot1974"
+  ],
+  "tags": [
+    "commutative-ring",
+    "divided-powers",
+    "constructivist",
+    "jackson-chart"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.DividedPowerExpLog.divided_power_exp_log",
+  "text": "dp-exponential-and-logarithm.md",
+  "provenance": "authored"
+}

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The sign of a transseries is the sign of its leading coefficient, and smaller sectors cannot change it",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-transseries-leading-sign-rule",
     "papers/meqou-annexes/blocks/def-depth-one-transseries",
     "papers/meqou-annexes/blocks/prop-transseries-instanton-beyond-all-orders"
   ],

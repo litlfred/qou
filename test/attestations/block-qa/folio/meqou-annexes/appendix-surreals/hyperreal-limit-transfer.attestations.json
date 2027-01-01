@@ -272,6 +272,21 @@
           "reviewed_at": "2026-12-08T01:25:20.711Z",
           "md": "052bf94961a3"
         }
+      },
+      {
+        "field_hash": {
+          "md": "791d6476352a",
+          "ts": "61b608ac508b",
+          "lean": "e32eefb81788"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:hyperreal-standard-part-transfer; statement and QOU.AppendixSurreals.HyperrealTransfer.hyperreal_limit_transfer agreement unchanged."
       }
     ]
   }

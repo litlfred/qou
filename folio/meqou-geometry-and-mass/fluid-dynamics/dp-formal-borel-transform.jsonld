@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-dp-formal-borel-transform",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:dp-formal-borel-transform",
+  "kind": "theorem",
+  "title": "Formal Borel transform as a divided-power change of basis over a commutative ring",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm",
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
+  ],
+  "cites": [
+    "references/berthelot1974",
+    "references/keigher1997",
+    "references/ecalle1981",
+    "references/sauzin2014"
+  ],
+  "tags": [
+    "commutative-ring",
+    "divided-powers",
+    "borel-transform",
+    "resurgence"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.formal_borel_divided_power_basis",
+  "text": "dp-formal-borel-transform.md",
+  "provenance": "authored"
+}

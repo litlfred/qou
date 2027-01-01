@@ -13,6 +13,9 @@
   "label": "thm:hyperreal-limit-transfer",
   "kind": "theorem",
   "title": "Limit transfer at $\\mathbb{R}^*$: $\\mathrm{st}$ computes limits, and the surreal carrier is not needed",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperreal-standard-part-transfer"
+  ],
   "cites": [
     "references/robinson1966",
     "references/conway1976"

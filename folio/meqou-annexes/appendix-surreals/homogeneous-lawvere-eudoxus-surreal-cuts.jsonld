@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Division-free Lawvere cuts, Eudoxus almost-linear slopes, and Conway-graded surreal separation",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-homogeneous-eudoxus-lawvere-cuts",
     "papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts",
     "papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts"
   ],

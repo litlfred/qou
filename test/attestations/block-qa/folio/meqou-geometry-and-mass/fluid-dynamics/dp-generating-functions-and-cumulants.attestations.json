@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-generating-functions-and-cumulants",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-generating-functions-and-cumulants"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "612c924e1e23",
+          "ts": "d34fa9ef1459"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:dp-generating-functions-and-cumulants against DividedPowers.divided_power_generating_functions (and divided_power_generating_functions_rat): items 1-4 match all conjuncts over [CommRing A] with DividedPowers I (binomial Cauchy product, derivative shift, moment-cumulant ODE, involution ODE, and Todd recursion)."
+      }
+    ]
+  }
+}

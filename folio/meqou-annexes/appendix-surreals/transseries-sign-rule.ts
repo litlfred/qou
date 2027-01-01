@@ -9,7 +9,7 @@ export default proposition({
   title:
     "The sign of a transseries is the sign of its leading coefficient, and smaller sectors cannot change it",
   tags: ["resurgence", "transseries", "sign", "leading-coefficient"],
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:transseries-leading-sign-rule", 
     "def:depth-one-transseries",
     "prop:transseries-instanton-beyond-all-orders",
   ],

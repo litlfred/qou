@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the surreal formal power-series proposition](#meqou-geometry-and-mass:prop:surreal-infinitesimal-power-series); this annex entry preserves the original cross-reference target and annex context.
+
 Let $\varepsilon = 1/\omega \in \mathbf{No}$ and let $a_0, a_1, a_2, \dots$ be any sequence of real numbers. Say that a surreal number $x$ *has the expansion* $\sum_k a_k \varepsilon^k$ if for every $N \in \mathbb{N}$ the number
 $$
 \frac{x - \sum_{k \le N} a_k \varepsilon^k}{\varepsilon^N}

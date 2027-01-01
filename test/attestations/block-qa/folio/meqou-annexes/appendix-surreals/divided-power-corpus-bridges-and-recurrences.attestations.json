@@ -43,6 +43,20 @@
         "reviewed_at": "2026-12-08T01:25:21.352Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "Item 3 now states (scaledCumulant k).den | 1925 and (garoufalidisExpCoeff n).den | 1925, i.e. reduced denominators of 24^k z_k and of M_n computed by the moment recurrence (linked to garoufalidisMomentSeq), not literal tables; items 1, 2, 4 unchanged and faithful over any CommRing with DividedPowers. Narrative proof describes the same computation. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "b517ff94d9ea",
+          "ts": "26e491d8fd46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:dp-cluster-and-recurrence-bridges; statement and QOU.Core.DividedPowerCorpusBridgesAndRecurrences.divided_power_corpus_bridges_and_recurrences agreement unchanged."
       }
     ]
   }

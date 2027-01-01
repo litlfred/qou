@@ -16,7 +16,7 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.DividedPowerExpLog.divided_power_exp_log",
     validation: "leanok",
   },
-  uses: ["thm:denominator-free-commring-formulations"],
+  uses: ["meqou-geometry-and-mass:thm:dp-exponential-and-logarithm", "thm:denominator-free-commring-formulations"],
   cites: ["berthelot1974"],
   authorNotes: [
     {

@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the hyperreal standard-part limit-transfer theorem](#meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer); this annex entry preserves the original cross-reference target and annex context.
+
 **Limit transfer, at the hyperreals, without the surreal apparatus**
 
 The appendix carries a conjecture class packaging "limits become surreal equalities": an $\omega$-evaluation sending each real sequence to a surreal number, compatible with the algebra and the order, and computing limits through the standard part. It is stated over the appendix's axiomatic surreal field and is **not established**: no model of it is exhibited.

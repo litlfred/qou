@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the formal Borel divided-power basis theorem](#meqou-geometry-and-mass:thm:dp-formal-borel-transform); this annex entry preserves the original cross-reference target and annex context.
+
 Let $R$ be a commutative ring, let $R[[z]]$ be the formal power-series ring, and let $R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}$ be the Grothendieck--Berthelot divided-power (Hurwitz) series ring with basis $\gamma_n(\zeta) = \zeta^{[n]}$ ($n \ge 0$) and binomial Cauchy product $(g \star h)_n = \sum_{i=0}^n \binom{n}{i}\,g_i\,h_{n-i}$ \cite{berthelot1974,keigher1997}. Let $\iota_R : R[[\zeta]] \to R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}$ denote the factorial ring homomorphism $\sum_{n \ge 0} c_n \zeta^n \mapsto \sum_{n \ge 0} n!\,c_n\,\gamma_n(\zeta)$ induced by $\zeta^n = n!\,\gamma_n(\zeta)$.
 
 1. *Formal Borel module and convolution isomorphism.* The coefficient-preserving map

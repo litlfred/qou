@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the divided-power generating-function theorem](#meqou-geometry-and-mass:thm:dp-generating-functions-and-cumulants); this annex entry preserves the original cross-reference target and annex context.
+
 Let $A$ be a commutative ring with a divided-power structure $\gamma$ on an ideal $I$, and let $a \in I$. For a sequence $b = (b_n)_{n \ge 0}$ in $A$ write
 $$
   F_b \;=\; \sum_{n \ge 0} b_n\, \gamma_n(a)\, X^n \;\in\; A[[X]],

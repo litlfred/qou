@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-formal-borel-transform",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-formal-borel-transform"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "64218cfef3ea",
+          "ts": "3d72ac45a81f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:dp-formal-borel-transform against QOU.AppendixSurreals.formal_borel_divided_power_basis: items 1-4 match all conjuncts over [CommRing R] (formalBorel isomorphism & borelConv->Hurwitz product, geomSeries->expDPScaled, factorial series under iota_R, dpDeriv/shift, Q-algebra compatibility, double-factorial/q-Hurwitz maps, and cleared Gevrey-1 equivalence)."
+      }
+    ]
+  }
+}

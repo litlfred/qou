@@ -16,7 +16,7 @@ export default theorem({
     ref: "qou:QOU.Core.HomogeneousLawvereEudoxusSurreal.homogeneous_lawvere_eudoxus_surreal_cuts",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:homogeneous-eudoxus-lawvere-cuts", 
     "thm:staged-surreal-lawvere-cuts",
     "prop:stern-brocot-lawvere-cuts",
   ],

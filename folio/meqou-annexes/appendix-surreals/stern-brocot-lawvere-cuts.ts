@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts",
     validation: "leanok",
   },
-  uses: ["thm:staged-surreal-lawvere-cuts"],
+  uses: ["meqou-geometry-and-mass:prop:stern-brocot-located-cuts", "thm:staged-surreal-lawvere-cuts"],
   proofs: ["prf:stern-brocot-lawvere-cuts"],
   cites: ["conway1976", "lawvere1973"],
   authorNotes: [

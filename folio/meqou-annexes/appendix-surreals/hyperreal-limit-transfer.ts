@@ -15,7 +15,7 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.HyperrealTransfer.hyperreal_limit_transfer",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer", 
     // conj:surreal-limit-transfer removed (qou-tm3c): the theorem is st(*a) = L for a convergent sequence; the .md says the surreal carrier plays no role.
   ],
   cites: ["robinson1966", "conway1976"],

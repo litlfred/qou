@@ -16,7 +16,7 @@ export default theorem({
     ref: "qou:QOU.Core.DividedPowerCorpusBridgesAndRecurrences.divided_power_corpus_bridges_and_recurrences",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:dp-cluster-and-recurrence-bridges", 
     "thm:divided-power-generating-functions",
     "thm:divided-power-exp-log",
   ],

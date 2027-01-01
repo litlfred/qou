@@ -8,7 +8,7 @@ export default proposition({
   },
   title: "An instanton term is smaller than every perturbative term",
   tags: ["resurgence", "transseries", "instanton", "beyond-all-orders"],
-  uses: ["def:depth-one-transseries"],
+  uses: ["meqou-geometry-and-mass:prop:transseries-instanton-dominance", "def:depth-one-transseries"],
   cites: ["ecalle1981", "costin2020"],
   authorNotes: [
     {

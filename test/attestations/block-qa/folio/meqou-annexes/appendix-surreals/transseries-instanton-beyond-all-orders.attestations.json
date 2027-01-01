@@ -44,6 +44,20 @@
           "reviewed_at": "2026-12-07T23:55:42.768Z",
           "md": "1b13a8bdeb40"
         }
+      },
+      {
+        "field_hash": {
+          "md": "69fa8d1c468b",
+          "ts": "e9ac67224917"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:transseries-instanton-dominance; statement and QOU.Observations.TransseriesDepthOne.abs_instanton_lt agreement unchanged."
       }
     ]
   }

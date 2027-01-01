@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/homogeneous-eudoxus-lawvere-cuts",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/homogeneous-eudoxus-lawvere-cuts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c94a77cbbb55",
+          "ts": "d9d28fe39cb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:homogeneous-eudoxus-lawvere-cuts against QOU.Core.HomogeneousLawvereEudoxusSurreal.homogeneous_lawvere_eudoxus_surreal_cuts: items 1-3 match all conjuncts over strictly ordered [CommRing R] (division-free homogeneous cuts & Farey mediants, Eudoxus slopes & Fekete soundness & 1/3+1/3=2/3 & Beatty slopes, and Conway-graded R[omega, omega^{-1}] separation vs O(1) collapse)."
+      }
+    ]
+  }
+}

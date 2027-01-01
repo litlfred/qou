@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Stern--Brocot $q$-braid and located Lawvere-cut proposition](#meqou-geometry-and-mass:prop:stern-brocot-located-cuts); this annex entry preserves the original cross-reference target and annex context.
+
 Let $R$ be a commutative ring and write a projective pair $(a, b)$ for the quotient $a/b$, so that no field of fractions is assumed. Set
 
 $$

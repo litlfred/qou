@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "An instanton term is smaller than every perturbative term",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-transseries-instanton-dominance",
     "papers/meqou-annexes/blocks/def-depth-one-transseries"
   ],
   "cites": [
