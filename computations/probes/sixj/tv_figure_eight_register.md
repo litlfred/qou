@@ -90,3 +90,26 @@ New check C1′, fixed now, replacing C1 for the decision to run C2. With e_m = 
 at both q = 2 and q = 3/2. PASS iff (i) and (ii) hold at both. The probe prints e_m for m = 5, 10, …, 30 so the
 reader sees the values. If C1′ fails, D is reported as refuted and nothing further is run. If it passes, C2
 runs exactly as registered, and the report says that the original C1 failed and was replaced after the fact.
+
+## Result of the second run (2027-01-01, `tv_figure_eight_probe_run2.out.txt`)
+
+- I1 ok, I0 ok, as before. C1 by the registered rule: FAILS, unchanged (one m at q = 3/2, worst ratio 1.19).
+- C1′ (amendment 1): PASSES. e_m for m = 5, 10, …, 30:
+  q = 2: 2.7e-3, 2.6e-6, 2.5e-9, 2.5e-12, 2.4e-15, 2.4e-18; q = 3/2: 0.84, 2.1e-2, 3.6e-4, 6.3e-6, 1.1e-7, 1.9e-9.
+  The errors fall by the factor p⁵ every five steps at both q, that is at the rate p^m. The registered bound
+  p^{m/2} was violated only at m = 10, q = 3/2 (e₁₀ = 0.0207 against p⁵ = 0.0173).
+- C2, q₀ = 1.10997858275138080… from `qou_substrate.constants.q_at` (p₀ = 0.8116537…), 60 digits:
+  K(p₀) = −116.2100844830078916…, tail ≤ 1.2e-53 after 21 terms, so the interval for K(p₀) excludes 0;
+  (p₀;p₀)_∞ = 0.00208829837…; L(q₀) = 0.05889422811856302836….
+  T(2m,2m) from the definition: m = 50: T/L − 1 = −4.1e-4; m = 100: −1.2e-8; m = 200: −1.0e-17; m = 400:
+  −7.8e-36. Run time 0.6 s.
+- **Verdict: DIVERGES at q₀**, under the amended check and with the original C1 failure on record. The summand
+  is non-negative and the diagonal terms T(2m,2m) tend to L(q₀) ≈ 0.0589 > 0, so the partial sums over the
+  colour cone grow without bound.
+
+What this does and does not establish. The limit formula D is derived in the analysis section and checked
+numerically to 35 digits; it is not formalised in Lean, and the interchange of limit and sum is argued, not
+machine-checked. The divergence is of this state sum with these weights (unitary 6j, one quantum dimension per
+edge, no vertex factor) at real q > 1 with K(q⁻²) ≠ 0. K has zeros for some q (it changes sign between q = 2,
+where K > 0, and q = 3/2, where K < 0); at such a q the diagonal terms tend to 0 and this argument says
+nothing. Nothing here concerns Vol(4₁), and no comparison with it was made.

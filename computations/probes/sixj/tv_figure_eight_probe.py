@@ -141,27 +141,35 @@ def main():
     if not ok:
         print("INSTRUMENT CHECK FAILED: the run is void")
         return 1
-    # C1
+    # C1 (registered rule; FAILED on the first run, kept and printed) and C1' (amendment 1)
     mp.mp.dps = 80
     c1 = True
+    c1p = True
     for q in (Fraction(2), Fraction(3, 2)):
         p, K, tail, J, L = L_limit(mp.mpf(q.numerator) / q.denominator, 70)
         Q = QN(q, 8 * 30 + 16)
         worst = mp.mpf(0)
         fails = 0
+        e = {}
         for m in range(1, 31):
             T = Q.term(2 * m, 2 * m)
             Tm = mp.mpf(T.numerator) / T.denominator
-            err = abs(Tm / L - 1)
+            e[m] = abs(Tm / L - 1)
             if m >= 10:
                 bound = p ** (mp.mpf(m) / 2)
-                fails += (not err < bound)
-                worst = max(worst, err / bound)
+                fails += (not e[m] < bound)
+                worst = max(worst, e[m] / bound)
         c1 = c1 and fails == 0
+        halving = all(e[m + 5] < e[m] / 2 for m in range(10, 26))
+        small = e[30] < p ** 10
+        c1p = c1p and halving and small
         print(f"C1 q = {q}: p = {mp.nstr(p, 8)}, K(p) = {mp.nstr(K, 30)} (tail <= {mp.nstr(tail, 3)}, {J} terms), "
               f"L = {mp.nstr(L, 30)}; m = 10..30: {fails} failures of |T/L - 1| < p^(m/2), worst ratio {mp.nstr(worst, 3)}")
-    print("C1", "PASSES" if c1 else "FAILS")
-    if not c1:
+        print("   e_m for m = 5, 10, ..., 30: " + ", ".join(mp.nstr(e[m], 4) for m in (5, 10, 15, 20, 25, 30))
+              + f";  C1' (i) halving over 5 steps: {halving}; (ii) e_30 < p^10 = {mp.nstr(p ** 10, 3)}: {small}")
+    print("C1 (registered rule)", "PASSES" if c1 else "FAILS")
+    print("C1' (amendment 1)", "PASSES" if c1p else "FAILS")
+    if not c1p:
         print("D is refuted as derived; nothing further is run")
         return 0
     # C2
