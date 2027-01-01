@@ -108,8 +108,9 @@ _KERNEL_DIM = gram_pseudo_inverse_solve(_G_MP_STR, _T_MP_STR)[2]
 # float64-free twin `atom.build_atom_nf_mp`, every residual and objective is
 # computed in mpf from the 50-dps strings above, and the LP goes through the
 # exact rational simplex inside `solve_frobenius_dual_lp` (bean qou-lpdr).
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 _DPS = 60
-mp.mp.dps = _DPS
+set_compute_dps(_DPS)
 _G_MP = [[mp.mpf(v) for v in row] for row in _G_MP_STR]
 _T_MP = [mp.mpf(v) for v in _T_MP_STR]
 

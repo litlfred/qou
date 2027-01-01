@@ -34,12 +34,13 @@ from fractions import Fraction
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lorenz_modular_knots_probe import necklaces, psl2z_trace  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps(30)
 HERE = Path(__file__).resolve().parent
 H_BUMP = 0.3   # height of returning K arcs
 ZT = 1.0       # height of T above / below the template

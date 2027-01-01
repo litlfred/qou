@@ -9,8 +9,11 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 40
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / 'tools/qou-substrate/python'))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(40)
 NMIN = int(sys.argv[1]) if len(sys.argv) > 1 else 10
 # optional upper end; the preregistration fixes N_max by a 20-minute budget per knot
 NMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 10**9

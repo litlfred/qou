@@ -3,10 +3,14 @@
 import json
 from pathlib import Path
 
+import sys
 import mpmath as mp
 
-mp.mp.dps = 30
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / 'tools/qou-substrate/python'))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(30)
 V_TET = mp.mpf("1.01494160640965362502120255427")
 V_OCT = mp.mpf("3.66386237670887606021841405679")
 CORPUS = {"4_1": mp.mpf("2.02988321281930725004240510855"),

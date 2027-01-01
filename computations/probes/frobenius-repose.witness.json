@@ -25,7 +25,7 @@
   "durationMs": 2235970,
   "computation": "frobenius-repose",
   "scriptFile": "frobenius_repose_probe.py",
-  "scriptHash": "10123e016e1e",
+  "scriptHash": "fdb3e7eb5976",
   "scriptCommitSha": "4e2f9c57256f970e0207f207c1b283b7d38cc9f8",
   "precisionMetadata": {
     "compute_dps": 60,

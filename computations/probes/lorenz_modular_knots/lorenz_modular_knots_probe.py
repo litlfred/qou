@@ -26,9 +26,10 @@ import time
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 
-mp.mp.dps = 30
+set_compute_dps(30)
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 9
 NMIN = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 HERE = Path(__file__).resolve().parent
