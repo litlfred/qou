@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/hook-weight-two-two",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/hook-weight-two-two"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ce63804ed08",
+          "ts": "f73b48f70010",
+          "lean": "e81945f4b4ab",
+          "lean_statement": "1d588a89d3ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-cj90",
+          "version": "v1"
+        },
+        "reviewed_tree": "caa959f776a0f668f5c2d1b2bf55b6afe47b52ea",
+        "evidence": "Cold review, .md read against HookWeightTwoTwo.lean. Hypotheses agree: q a unit of a commutative ring = (q qi : R) [CommRing R] (hq : q * qi = 1). b2,b3,b4 are the expanded balanced q-integers of the .md; fact4 = [4][3][2]. Hook lengths of [2,2] checked by hand: 3,2 / 2,1, so the product is [3][2]^2. dimTwoTwo_mul_two: (q^2+q^-2)[2] = [4] (residual (q+qi)(q*qi-1), checked). hook_formula_two_two = the .md's cleared identity d*[3][2]^2 = [4]!. weight_two_two = the .md's cleared identity d^2*[3]^2[2]^4 = ([4]!)^2, which is w*[3]^2[2]^4 = [4]! for w = d^2/[4]!. weight_two_two_at_one: 6*d^2 = [4]! at q=1 (6*4 = 24), i.e. w = 1/6; d = 2 at q=1 by unfolding. Non-vacuous: hq is satisfiable (q=qi=1), conclusions are non-trivial ring identities, no sorry, no True. The narrative proof follows the Lean chain step for step (factor [4], multiply by [3][2], square, evaluate at 1) and says why each step follows.",
+        "notes": "Not drift, for the author: (1) the fraction form (q^n-q^-n)/(q-q^-1) of [n]_q is undefined where q-q^-1 is not invertible, including at q=1 which the statement uses; the expanded sum is the form the Lean uses and should be the definition. (2) The Lean has no partition or hook function: the hook lengths 3,2,2,1 and d_q = q^2+q^-2 are entered by hand, and the hook count lives only in the narrative proof. (3) lean.ref names weight_two_two only; the statement also rests on dimTwoTwo_mul_two, hook_formula_two_two and weight_two_two_at_one in the same file."
+      },
+      {
+        "field_hash": {
+          "md": "79e8cc50e661",
+          "ts": "f73b48f70010",
+          "lean": "e81945f4b4ab",
+          "lean_statement": "1d588a89d3ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-cj90",
+          "version": "v1"
+        },
+        "reviewed_tree": "caa959f776a0f668f5c2d1b2bf55b6afe47b52ea",
+        "evidence": "Cold re-review after the definition of [n]_q was changed to the sum q^(n-1)+q^(n-3)+...+q^(1-n) only (fraction form removed); .md re-read against HookWeightTwoTwo.lean. The sum gives [2]=q+q^-1, [3]=q^2+1+q^-2, [4]=q^3+q+q^-1+q^-3, which are b2, b3, b4 term for term, and is defined for every unit q, including q=1. Hypotheses agree: q a unit of a commutative ring = (q qi : R) [CommRing R] (hq : q * qi = 1). Hook lengths of [2,2] checked by hand: 3,2 / 2,1, so the product is [3][2]^2. dimTwoTwo_mul_two: (q^2+q^-2)[2] = [4] (residual (q+qi)(q*qi-1), checked). hook_formula_two_two = the .md's cleared identity d*[3][2]^2 = [4]!. weight_two_two = the .md's cleared identity d^2*[3]^2[2]^4 = ([4]!)^2, which is w*[3]^2[2]^4 = [4]! for w = d^2/[4]!. weight_two_two_at_one: 6*d^2 = [4]! at q=1 (6*4 = 24), i.e. w = 1/6; d = 2 at q=1 by unfolding. Non-vacuous: hq is satisfiable (q=qi=1), conclusions are non-trivial ring identities, no sorry, no True. The narrative proof follows the Lean chain step for step (factor [4], multiply by [3][2], square, evaluate at 1) and says why each step follows.",
+        "notes": "Not drift, for the author: (1) The Lean has no partition or hook function: the hook lengths 3,2,2,1 and d_q = q^2+q^-2 are entered by hand, and the hook count lives only in the narrative proof. (2) lean.ref names weight_two_two only; the statement also rests on dimTwoTwo_mul_two, hook_formula_two_two and weight_two_two_at_one in the same file. The earlier note on the fraction form of [n]_q is resolved by this revision."
+      }
+    ]
+  }
+}

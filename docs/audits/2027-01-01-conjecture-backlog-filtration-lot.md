@@ -94,7 +94,7 @@ The corpus check before enacting found more than `JimboActionKernel`:
 So no new Lean was needed for conjecture 9: faithfulness as written is disproved (verdict D for
 that clause), and the restatement asks for the kernel.
 
-## 4. Before and after, as enacted in this pull request (all wait on the owner's card)
+## 4. Before and after (enacted in this pull request unless marked; all wait on the owner's card)
 
 **Conjecture 9, `conj:vertex-algebra-presentation`.** Before: "…satisfy the 25 relations, so
 `P` acts on `⊕_n V_0^{⊗n}`; and this action is faithful: an element of `P` that acts as zero on
@@ -135,7 +135,7 @@ argument is the whole proof (the Habiro ring is the inverse limit of the `ℤ[q]
 the ring are the series `Σ a_n(q) (q;q)_n`. It is not in Lean (the module that would hold it
 imports the paper library, which has no olean cache for the current toolchain, bean qou-cr35).
 
-**Conjecture 3, `conj:e-infinity-page-identifications`.** Before: "The six-term categorical
+**Conjecture 3, `conj:e-infinity-page-identifications`: proposed, not enacted.** The open pull request #22272 edits the same two sentences of this block (it replaces "correlate strictly to" by "correspond to" and rewords the list of terms), so this pull request leaves the block alone; the restatement below is for the card and can go in after #22272. Before: "The six-term categorical
 mass formula components correlate strictly to `E_∞^{p,*}` pages: [formula]. Term 1 descends
 directly to the identity base mapping directly to `E_∞^{0,*}`. Terms 2 and 3 isolate
 single-generator and pair-tower functional limits mapping explicitly to `E_∞^{1,*}` and
