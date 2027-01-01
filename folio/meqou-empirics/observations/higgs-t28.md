@@ -1,19 +1,19 @@
-*The torus link $T(2,8)$ is the mass word of the [Higgs boson](#meqou-standard-model:def:higgs-boson) $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the :refterm[Bring's surface]{#meqou-foundations:brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
+*The torus link $T(2,8)$ is the mass word of the [Higgs boson](#meqou-standard-model:def:higgs-boson) $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the :refterm[Bring's surface]{#meqou-foundations:brings-surface} whose Seifert surface spans all three colour-tube sheets simultaneously.*
 
-**The three exceptional divisors.**
+**The three colour-tube sheets.**
 
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)). The :refterm[brane]{#meqou-annexes:brane} tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#meqou-standard-model:def:borromean-quark)) lies at the intersection of these three divisors.
+The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)), forming three colour-tube sheets $(c_r, c_g, c_b)$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#meqou-standard-model:def:borromean-quark)) lies at the intersection of these three colour-tube sheets.
 
-The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link proposition](#meqou-foundations:prop:two-strand-torus-conway-genus)), and on the Bring's surface they interact with the exceptional divisors by genus:
+The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link proposition](#meqou-foundations:prop:two-strand-torus-conway-genus)), and on the Bring's surface they interact with the colour-tube sheets by genus:
 
-| Link | Genus | Divisors spanned | Role |
+| Link | Genus | Sheets spanned | Role |
 |------|------:|:----------------:|------|
 | $T(2,2)$ | 0 | 0 (trivial Seifert) | Hopf word (mesons) |
-| $T(2,4)$ | 1 | 1 ($D_r$ or $D_g$ or $D_b$) | $W$ boson |
-| $T(2,6)$ | 2 | 2 ($D_r \cup D_g$ etc.) | $Z$ boson |
-| $T(2,8)$ | 3 | **all 3** ($D_r \cup D_g \cup D_b$) | mass word of the **Higgs boson** $h$ |
+| $T(2,4)$ | 1 | 1 ($c_r$ or $c_g$ or $c_b$) | $W$ boson |
+| $T(2,6)$ | 2 | 2 ($c_r \cup c_g$ etc.) | $Z$ boson |
+| $T(2,8)$ | 3 | **all 3** ($c_r \cup c_g \cup c_b$) | mass word of the **Higgs boson** $h$ |
 
-The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three exceptional divisors. Its genus ($3$) exactly matches the number of color tubes.
+The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three colour-tube sheets. Its genus ($3$) exactly matches the number of color tubes.
 
 **Scalar (spin $0$) character of $T(2,8)$.**
 
@@ -39,11 +39,11 @@ $$
 
 where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and the link $L$.
 
-Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The :refterm[photon]{#meqou-standard-model:photon} ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see [confined-particle](#meqou-standard-model:def:confined-particle)) has zero crossings with $T(2, 8)$ and remains massless.
+Particles that cross all three colour-tube sheets (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer sheets interact less. The :refterm[photon]{#meqou-standard-model:photon} ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see [confined-particle](#meqou-standard-model:def:confined-particle)) has zero crossings with $T(2, 8)$ and remains massless.
 
 **Mass of the word, assigned to $h$.**
 
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
+The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} sheet volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
 
 $$
   m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
