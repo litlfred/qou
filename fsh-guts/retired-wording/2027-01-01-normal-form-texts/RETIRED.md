@@ -1,0 +1,16 @@
+# Retired to the Recycle Bin: retired-wording/2027-01-01-normal-form-texts
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `folio/meqou-empirics/predicted-spectra/gs-ideals-palindromic-closure-intro.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.ts` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/mass-theory/mass-complements-transfer-intro.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/mass-theory/transfer-matrix-mass-intro.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/molecular-construction/quotient-atom-nf-palindromicity-intro.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/molecular-construction/shell-closure-nf-term-count-table2-data.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/molecular-construction/shell-closure-nf-term-count.md` | a4c6894c2e | false as stated, replaced by corrected statements (owner card 2027-01-01) | (a) Shell closure (Recommended),(b) Nuclear form (Recommended),(c) Seifert title (Recommended) | kept |
