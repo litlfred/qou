@@ -39,22 +39,6 @@
         },
         "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
         "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all commutative-ring factorisations and strict-ordered-ring inequalities of kaplan-manohar-ellipse-chain.md match QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement (WeinbergOperatorRgAndChiralQuarkRatio.lean:774-793): quadratic identity, linear (m_u + m_d) factorisation under 2 m_s = S(m_u + m_d), exclusion m_u != 0 and 0 < m_u < m_d, and strict chain 0 < m_u < m_d < m_s under 1 < S^2 < 4 Q_KM^2 + 1 and 2 <= S (0 sorry)."
-      },
-      {
-        "field_hash": {
-          "md": "bb10a2cc6060",
-          "ts": "c757ab3a6425",
-          "lean": "4ae7f4d066af",
-          "lean_statement": "2539435f868a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a5a-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:cleared-algebraic-ellipse-chain` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean hash `4ae7f4d066af`)."
       }
     ]
   }

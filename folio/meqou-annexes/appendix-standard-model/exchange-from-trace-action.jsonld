@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Exchange in a trace action: one factor for like pairs means equal weights",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-weighted-trace-action-exchange",
     "papers/meqou-annexes/blocks/prop-strand-order-coupling-ratio"
   ],
   "cites": [

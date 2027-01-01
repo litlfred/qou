@@ -8,7 +8,7 @@ export default proposition({
   },
   title:
     "Tetrahedral drift cancellation with isotropic second moment, uniqueness of the Sweedler geometric mean, and the Euler derivation $q\\,\\partial_q$ on $R[q, q^{-1}]$",
-  uses: ["meqou-foundations:prop:tetrahedral-drift-sweedler-euler", 
+  uses: [
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
   ],
   cites: ["reshetikhin-turaev1990"],

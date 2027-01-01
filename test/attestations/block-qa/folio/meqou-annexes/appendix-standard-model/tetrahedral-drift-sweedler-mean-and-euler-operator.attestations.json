@@ -55,21 +55,6 @@
         "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
         "evidence": "Over [CommRing R] (with a fresh [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] for item 2), QOU.StandardModel.TransferChannelCalculus.tetrahedral_sweedler_euler_package proves every clause of tetrahedral-drift-sweedler-mean-and-euler-operator.md sorry-free: (1) tetrahedral_drift_cancels_and_isotropic and unimodular_uniaxial_cometric (tInv^2 * tInv^2 * t^4 = 1 and -2 - 2 + 4 = 0); (2) (MZ * s^7)^2 = MZ * MR and uniqueness of the positive square root x = MZ * s^7 (sweedler_geometric_mean_unique); and (3) monomial action euler_T, R-linearity euler_C_mul, Leibniz rule euler_leibniz, and all six Laurent identities on qPressureBulkL, hL, dL, hbarL, hbarBarL (euler_quantum_pressure_identities).",
         "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
-      },
-      {
-        "field_hash": {
-          "md": "a71889b5391a",
-          "ts": "0024a1884722",
-          "lean": "5eb7e9b579d0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a5a-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:tetrahedral-drift-sweedler-euler` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean hash `5eb7e9b579d0`)."
       }
     ]
   }

@@ -38,23 +38,7 @@
           "version": "v1"
         },
         "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
-        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all cleared unitarity, real cubic determinant, (0,2)-entry, orthogonal (0,1), and Bring pentagon (4 c_\u03c6^2 + 2 c_\u03c6 - 1 = 0, c_\u03c6^2 + s_\u03c6^2 = 1) identities of skew-cayley-ckm-cleared-unitarity.md match QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement (WeinbergOperatorRgAndChiralQuarkRatio.lean:799-828) over R \u00d7 R; -proof.md matches single-sector cleared unitarity, determinant multiplicativity, and (0,2) polynomial reduction (0 sorry)."
-      },
-      {
-        "field_hash": {
-          "md": "5ecdba6063d9",
-          "ts": "7ea8633db0b7",
-          "lean": "4ae7f4d066af",
-          "lean_statement": "2539435f868a"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a5a-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:cleared-skew-cayley-unitarity` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean hash `4ae7f4d066af`)."
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all cleared unitarity, real cubic determinant, (0,2)-entry, orthogonal (0,1), and Bring pentagon (4 c_φ^2 + 2 c_φ - 1 = 0, c_φ^2 + s_φ^2 = 1) identities of skew-cayley-ckm-cleared-unitarity.md match QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement (WeinbergOperatorRgAndChiralQuarkRatio.lean:799-828) over R × R; -proof.md matches single-sector cleared unitarity, determinant multiplicativity, and (0,2) polynomial reduction (0 sorry)."
       }
     ]
   }

@@ -9,5 +9,3 @@ $$
 
 
 The vanishing $\operatorname{Im}\det V_c = 0$ is the statement read as $\bar{\theta}_{\mathrm{tree}} = 0$, and the pentagon relation $4 c_\varphi^2 + 2 c_\varphi - 1 = 0$ is the cosine relation read as a Bring $\mathbb{Z}_5$ holonomy [@edge1978]; both readings are interpretations of the polynomial identities, not part of what is proved.
-
-*Volume 0 core:* Standard Model specialization of Volume 0 [cleared two-sector skew-Cayley unitary](#meqou-foundations:prop:cleared-skew-cayley-unitarity) (reading sectors $1, 2$ as up- and down-type quark sectors and $v_{02}$ as $V_{ub,c}$).

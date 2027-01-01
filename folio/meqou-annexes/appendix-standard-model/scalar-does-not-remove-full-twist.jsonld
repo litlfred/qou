@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "A framing scalar does not remove the full twist",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-framing-scalar-full-twist-obstruction",
     "papers/meqou-annexes/blocks/conj-majorana-condensate-scale"
   ],
   "proofs": [

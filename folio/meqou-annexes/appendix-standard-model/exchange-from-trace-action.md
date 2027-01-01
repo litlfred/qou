@@ -19,5 +19,3 @@ Now let the norms come from one trace over the five strands, with weight $\mu$ o
 4. **Averaged quantum weights are not equal.** Let $d > 2$ in a linearly ordered ring. Then $2(d^2 - 1) \ne 3d$. With $d = [2]_q$ these are six times the averages $[3]_q/3$ and $[2]_q/2$ of the quantum trace over a colour strand and over an isospin strand.
 
 That a trace over the fermions relates the couplings as in $SU(5)$ is due to Chamseddine and Connes \cite{chamseddine-connes-1997}.
-
-*Volume 0 core:* Standard Model specialization of Volume 0 [quadratic exchange in a weighted trace action](#meqou-foundations:prop:weighted-trace-action-exchange) (reading $T_2, C_2, Y_6$ as weak isospin, colour, and hypercharge).
