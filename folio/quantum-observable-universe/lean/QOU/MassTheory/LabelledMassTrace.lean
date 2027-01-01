@@ -67,7 +67,9 @@ def colourless (labels : List StrandLabel) : Bool :=
   labels.all (fun l => l.colour == .trivial)
 
 /-- The labelled mass: colour factor times weak mass. `QOU.MassTheory.LabelledMassClosure` derives this product: it is
-the closure of the labelled word with the projector of the colour channel inserted. -/
+the closure of the labelled word with `p ≫ s` inserted on the colour strands. That theorem holds for any `p` and `s`, and
+`p ≫ s` is a projector only if `s ≫ p = 𝟙`. Its two factors are `channelScalar` and `Comod.scalar`. It does not identify
+them with the colour factor `F` of `ColourSingletChannelRule`, or with the mass of `def:mass-identity`. -/
 def labelledMass {K : Type*} [CommRing K] (colourFactor weakMass : K) : K :=
   colourFactor * weakMass
 

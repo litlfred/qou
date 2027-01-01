@@ -7,8 +7,9 @@ import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 `C` is a braided monoidal category with a turn. A channel of an object `X` is a pair of morphisms `s : 𝟙 ⟶ X` and
 `p : X ⟶ 𝟙`. If `s ≫ p = 𝟙`, then `p ≫ s` is the projector of `X` onto a copy of the unit.
 
-* `closure_channel`: the closure of `f ≫ p ≫ s` is the scalar `s ≫ f ≫ p`. So a closure with the projector of a channel
-  inserted is the scalar by which the word acts on that channel. Only a dual pair for `X` is used.
+* `closure_channel`: the closure of `f ≫ p ≫ s` is the scalar `s ≫ f ≫ p`. If `s ≫ p = 𝟙` and the word preserves the
+  channel, this is the scalar by which it acts. In general it is one diagonal matrix entry of the word: `X` may contain
+  several copies of the unit, as for six quarks. Only a dual pair for `X` is used.
 * `LabelledDiagram.Colouring.pairing`: if the cup and the cap of each label straighten, so do the nested cups and caps of
   a list of labels.
 * `LabelledDiagram.closure_coupon`: the same rule for the closure of a word on labelled strands.
