@@ -71,6 +71,21 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b07682d3537a",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QCalculus.PolynomialKernel.periods_monomial over [CommRing K] [IsDomain K] with q != 0 not a root of unity: finite-rank operator periods B_n = m phi(M^n v_0) satisfying G(qx) = R(x) G(x) for R in K[x] have at most one non-zero term; q-Pochhammer counterexample stated over Frac(K).",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ],
     "proof-substantive": [
@@ -137,6 +152,21 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b07682d3537a",
+          "ts": "942566428e6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of QCalculus/PolynomialKernelMonomial.lean :: periods_monomial over any integral domain K: substantive proof combining rational generating-function recurrence const_rel_monomial and degree-comparison rational_solution_monomial.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ]
   }

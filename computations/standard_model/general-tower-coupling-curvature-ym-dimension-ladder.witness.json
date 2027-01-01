@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T23:49:12.967274+00:00",
-  "commitSha": "bb86b7695bea65521bbe30f0ed8f112c82ef4a7e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:36:37.840307+00:00",
+  "commitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "assertions": [
     {
       "name": "sympy_all_8_dimension_and_adjunction_identities_zero_defects",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 225,
+  "durationMs": 13,
   "computation": "general-tower-coupling-curvature-ym-dimension-ladder",
   "scriptFile": "general_tower_coupling_curvature_ym_dimension_ladder_probe.py",
-  "scriptHash": "7c38e014e7fe",
-  "scriptCommitSha": "bb86b7695bea65521bbe30f0ed8f112c82ef4a7e",
+  "scriptHash": "444b2d71fffe",
+  "scriptCommitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 85,
@@ -67,13 +67,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
