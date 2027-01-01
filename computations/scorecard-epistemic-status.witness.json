@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T21:16:35.478192+00:00",
-  "commitSha": "8d8fe26356bcc39c322c765b59c2c30ce099aa58",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-01T21:26:46.929159+00:00",
+  "commitSha": "7d52763c177db9a33bc804515f1de7367d58e287",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "064d8d3927ec",
-  "scriptCommitSha": "ce9918a9132dc788d4f3fc8a94afca6ec8ec40ed",
+  "scriptHash": "89b4dcd3b4e2",
+  "scriptCommitSha": "7d52763c177db9a33bc804515f1de7367d58e287",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -1894,7 +1894,7 @@
             "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1934,7 +1934,7 @@
             "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1984,7 +1984,7 @@
             "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
