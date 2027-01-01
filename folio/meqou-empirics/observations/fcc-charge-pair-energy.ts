@@ -8,6 +8,6 @@ export default proposition({
   cites: ["watson1939-triple", "inoue1974", "mano1974", "joyce1998"],
   tags: ["coulomb", "fcc-lattice", "lattice-green-function"],
   authorNotes: [
-    { kind: "status", date: "2027-01-01", body: "Beans qou-jzsq and qou-nkm8: the proved part of two former conjectures, `conj:watson-fcc-thomson-blob-coulomb` and `conj:fcc-discrete-poisson-coulomb`. Lean, sorry-free: `FccPairEnergy.fcc_pair_energy` bundles (a) `fccG_zero` and `fccG_nearest`, (b) `tendsto_fccG`, (c) `exists_lt`. The ring form of (c) at the nearest neighbour, over any ordered commutative ring, is `QOU.Nuclear.FccPairGroundState.exists_lt_nearest`. Watson's integral is proved in `MathlibExt.WatsonFCC.watsonFCC`; the decay is `LatticeWalk.Decay.tendsto_green_fcc`." },
+    { kind: "status", date: "2027-01-01", body: "Beans qou-jzsq and qou-nkm8: the proved part of two former conjectures, `conj:watson-fcc-thomson-blob-coulomb` and `conj:fcc-discrete-poisson-coulomb`. Lean, sorry-free: `FccPairEnergy.fcc_pair_energy` bundles (a) `fccG_zero` and `fccG_nearest`, (b) `tendsto_fccG`, (c) `exists_lt`. That `fccG` solves the equation is `poisson`, that it tends to zero is `tendsto_zero`, and that it is the only such function is `Walk.eq_green_iff` through `fccG_fccPos`. The ring form of (c) at the nearest neighbour, over any ordered commutative ring, is `QOU.Nuclear.FccPairGroundState.exists_lt_nearest`. Watson's integral is proved in `MathlibExt.WatsonFCC.watsonFCC`; the decay is `LatticeWalk.Decay.tendsto_green_fcc`." },
   ],
 });

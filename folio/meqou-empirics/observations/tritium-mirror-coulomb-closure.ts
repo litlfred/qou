@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:tritium-mirror-coulomb-closure",
   renamedFrom: ["conj:tritium-mirror-coulomb-closure"],
-  title: "A strong bond that commutes with isospin lowering closes the tritium mirror balance",
+  title: "A strong bond that commutes with double isospin lowering closes the tritium mirror balance",
   lean: { ref: "qou:QOU.Nuclear.TritiumMirrorClosure.tritium_closure_of_lowering" },
   proofs: ["prf:tritium-mirror-coulomb-closure"],
   tags: ["beta-decay", "tritium", "mirror-nuclei"],
