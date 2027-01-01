@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:55:44Z",
- "generatedBy": "preview-index.yml run 53161890374",
+ "generatedAt": "2027-01-01T15:59:29Z",
+ "generatedBy": "preview-index.yml run 53162319165",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,6 +115,81 @@
  },
  "prs": [
   {
+   "number": 19745,
+   "title": "Lean: proton constant as the classical colour theta web (named hypothesis, no instance)",
+   "stage": "ready",
+   "labels": [],
+   "head": "76881ec405cc1781a59f561b176ef73021425ea8",
+   "branch": "claude/proton-twelve-colour-theta-lean-20261226",
+   "updatedAt": "2027-01-01T15:59:05Z",
+   "createdAt": "2026-12-26T10:50:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22462,
+   "title": "b9cj: finite-mode diagonal extraction (truncated q-Aubin-Lions step; Lean, no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "586222ba27a7e9ffd0f4a2f44b34d44481cdf67d",
+   "branch": "claude/b9cj-finite-mode-extraction-2027-01-01",
+   "updatedAt": "2027-01-01T15:56:29Z",
+   "createdAt": "2027-01-01T13:39:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22459,
+   "title": "Bond and port conjectures: five Lean results and the lot audit (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f422df2a2b51bf2642c8c69cf73ed9dc2d6b9fc1",
+   "branch": "claude/conj-bond-networks-2027-01-01",
+   "updatedAt": "2027-01-01T15:56:28Z",
+   "createdAt": "2027-01-01T13:38:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22455,
+   "title": "Gauge-algebra conjecture lot: eight Lean files on what the statements amount to",
+   "stage": "ready",
+   "labels": [],
+   "head": "b4c72f7ac8126f60d3e5e49bca0eb81910f79971",
+   "branch": "claude/conj-gauge-algebra-2027-01-01",
+   "updatedAt": "2027-01-01T15:56:27Z",
+   "createdAt": "2027-01-01T13:36:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
+   }
+  },
+  {
+   "number": 22395,
+   "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6d916824195ce23b670bc800f3716c277392b697",
+   "branch": "claude/b9cj-kummer-level-2027-01-01",
+   "updatedAt": "2027-01-01T15:56:26Z",
+   "createdAt": "2027-01-01T03:40:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22495,
+   "title": "Time for the quantum SU(k) strand, every k",
+   "stage": "draft",
+   "labels": [],
+   "head": "3eeb1061aa34e49144f1c38588e16257e388da47",
+   "branch": "claude/time-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T15:55:57Z",
+   "createdAt": "2027-01-01T15:55:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22490,
    "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
    "stage": "draft",
@@ -152,21 +227,6 @@
    "createdAt": "2027-01-01T15:53:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20426,
-   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0, and the Koszul identity",
-   "stage": "ready",
-   "labels": [],
-   "head": "74dcb73177cfbd6fbe9bb91985d762e327663af3",
-   "branch": "claude/braided-exterior-self-dual-2026-12-27",
-   "updatedAt": "2027-01-01T15:52:15Z",
-   "createdAt": "2026-12-27T04:10:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPfpTwPmXyX9prRgaWw"
-   }
   },
   {
    "number": 22458,
@@ -278,21 +338,6 @@
    }
   },
   {
-   "number": 21406,
-   "title": "Quartet cell share exactly \u00bd: score and wire into the closed-loop rows",
-   "stage": "ready",
-   "labels": [],
-   "head": "20d542a159a3bc406c060f08f90287a9234c0c9e",
-   "branch": "claude/h1e0-quartet-half-score",
-   "updatedAt": "2027-01-01T15:45:50Z",
-   "createdAt": "2026-12-28T20:57:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
-   }
-  },
-  {
    "number": 22464,
    "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
    "stage": "ready",
@@ -331,18 +376,6 @@
    "branch": "claude/h1e0-layer-spacing-cojh",
    "updatedAt": "2027-01-01T15:39:25Z",
    "createdAt": "2026-12-27T02:47:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22491,
-   "title": "N64: name the interacting actions again",
-   "stage": "ready",
-   "labels": [],
-   "head": "4b5a6bb35800faa041a63fc9d7e986e4b43eb148",
-   "branch": "claude/n64-interactions-clause-2027-01-01",
-   "updatedAt": "2027-01-01T15:38:39Z",
-   "createdAt": "2027-01-01T15:38:39Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -604,21 +637,6 @@
    }
   },
   {
-   "number": 22455,
-   "title": "Gauge-algebra conjecture lot: eight Lean files on what the statements amount to",
-   "stage": "draft",
-   "labels": [],
-   "head": "b4c72f7ac8126f60d3e5e49bca0eb81910f79971",
-   "branch": "claude/conj-gauge-algebra-2027-01-01",
-   "updatedAt": "2027-01-01T13:45:20Z",
-   "createdAt": "2027-01-01T13:36:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
    "number": 22469,
    "title": "Habiro S3: augmentation-ideal filtration and the lower central series (Lean)",
    "stage": "draft",
@@ -704,18 +722,6 @@
    }
   },
   {
-   "number": 22462,
-   "title": "b9cj: finite-mode diagonal extraction (truncated q-Aubin-Lions step; Lean, no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "586222ba27a7e9ffd0f4a2f44b34d44481cdf67d",
-   "branch": "claude/b9cj-finite-mode-extraction-2027-01-01",
-   "updatedAt": "2027-01-01T13:39:57Z",
-   "createdAt": "2027-01-01T13:39:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22460,
    "title": "Draft wording: two bond conjectures split into proposition and open part; port reduction becomes a reading",
    "stage": "draft",
@@ -724,18 +730,6 @@
    "branch": "claude/conj-bond-pages-2027-01-01",
    "updatedAt": "2027-01-01T13:39:00Z",
    "createdAt": "2027-01-01T13:39:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22459,
-   "title": "Bond and port conjectures: five Lean results and the lot audit (no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f422df2a2b51bf2642c8c69cf73ed9dc2d6b9fc1",
-   "branch": "claude/conj-bond-networks-2027-01-01",
-   "updatedAt": "2027-01-01T13:38:59Z",
-   "createdAt": "2027-01-01T13:38:59Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -836,18 +830,6 @@
    "branch": "claude/backlog-r-card-restatements-2027-01-01",
    "updatedAt": "2027-01-01T13:30:54Z",
    "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22395,
-   "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6d916824195ce23b670bc800f3716c277392b697",
-   "branch": "claude/b9cj-kummer-level-2027-01-01",
-   "updatedAt": "2027-01-01T13:22:45Z",
-   "createdAt": "2027-01-01T03:40:25Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2547,18 +2529,6 @@
    }
   },
   {
-   "number": 20525,
-   "title": "Lean: the closed quartet's bond share is exactly 1/2 at every q (braid-invariant criterion)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2b59c673c6ee586d89cf7b07398489f356046855",
-   "branch": "claude/h1e0-quartet-share-criterion",
-   "updatedAt": "2026-12-29T08:36:51Z",
-   "createdAt": "2026-12-27T10:44:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20170,
    "title": "Retire duplicate Kohno Lean file; block for Kohno Thm 1.2.8 type A (qou-whlc)",
    "stage": "ready",
@@ -3605,24 +3575,6 @@
     "qa": "",
     "build": "",
     "anyFail": true
-   }
-  },
-  {
-   "number": 19745,
-   "title": "Lean: proton constant as the classical colour theta web (named hypothesis, no instance)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f7c1d3bdd0b8b2ee0ac784a45cbc5da0adabd783",
-   "branch": "claude/proton-twelve-colour-theta-lean-20261226",
-   "updatedAt": "2026-12-27T04:20:48Z",
-   "createdAt": "2026-12-26T10:50:17Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
