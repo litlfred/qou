@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-01T20:00:00Z
+updated_at: 2027-01-01T19:25:00Z
 parent: qou-x2v3
 ---
 
@@ -180,8 +180,8 @@ Papers not reachable: arXiv:math/0609002 (Vallette); Backelin-Froberg, Koszul al
 
 **Every dualisable object is built from strands and lines**: proved by the session of #22509 in `DatumSector.lean`, by its own report, not yet pushed and not checked here.
 
-**One request for the whole assembly, 20:00Z.** #22551 (head 9e6cfc61e8, base main, main 99960955c7 merged in) contains #22519, #22525, #22528, #22533, #22544 and #22548, which need no merge of their own. #22539, #22498 and #22509 are on main. The modules that main changed were compiled again on the merged tree; no full QOU build. Independent check of the new head: to do.
+**One request for the whole assembly, 2027-01-01, 19:25Z.** #22551 (head 9e6cfc61e8, base main, main 99960955c7 merged in) contains #22519, #22525, #22528, #22533, #22544 and #22548, which need no merge of their own. #22539, #22498 and #22509 are on main. The modules that main changed were compiled again on the merged tree; no full QOU build. Independent check of the new head: to do.
 
 **G as the even exterior object, and the converse** (draft #22565, head b264122a97, on #22551; this replaces the two "not proved" items under S1 and S2 above). For strands W, V of any degrees k, l and a line L: the exterior states of (W L^x) + (V L^y), by the universal property of `def:exterior-states-of-a-sum`, exist and are the sum of the products of exterior powers with the charges (`levelStates`). For k + l odd, the odd exterior object is a dual of the even one exactly if k x + l y = 0 (`exterior_dual_iff`). The converse needs u^m - 1 to be a unit for every m other than 0, u the square of the crossing of L with itself; this is stronger than that the powers of L are distinct objects, and whether distinct powers are enough is open. `exists_standardModel_exterior` is the explicit example with these objects. Three is put in.
 
-**Causal options against the owner ruling of 2026-12-13** (draft #22564, head c30ed79381, on #22551). Both forms, one unit object for all prefixes and one for each component, satisfy (R) and (G) in every model, so that ruling does not decide between them. They differ at an empty overlap: with one unit object the two roots must be equal in R; with one for each component there is no condition and they glue. Only the second is a sheaf for all finite covers. Torsor question: where delta^2 - 4 is a unit, the roots at a prefix, if any, are a torsor under the idempotents of its ring, and (G) is the sheaf condition for covers by two prefixes. The choice is the owner's.
+**Causal options against the owner ruling of 2026-12-13** (draft #22564, head c30ed79381, on #22551). Both forms, one unit object for all prefixes and one for each component, satisfy (R) and (G) in every model, so that ruling does not decide between them. They differ at an empty overlap: with one unit object the two roots must be equal in R; with one for each component there is no condition and they glue. The second is always a sheaf for all finite covers; the first is not, once a root exists that differs from its inverse. Torsor question: where delta^2 - 4 is a unit, the roots at a prefix, if any, are a torsor under the idempotents of its ring, and (G) is the sheaf condition for covers by two prefixes. The choice is the owner's.
