@@ -22,3 +22,6 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 ## 2027-01-01 claim
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.
 Correction: the block is still on main, as `ident:colour-fidelity-bond-premise` (an identification, no longer a conjecture). Its own text says it is refuted as a model of light-nuclear binding, so what is left is whether to retire it (owner's decision).
+
+## 2027-01-01 verdict
+Refuted by its own text. Page goes to the Recycle Bin in https://github.com/litlfred/qou/pull/22523 (owner card tap 17:26Z, "Yes, all three"; fsh-guts 5f4cb47eae). Close when that PR lands.

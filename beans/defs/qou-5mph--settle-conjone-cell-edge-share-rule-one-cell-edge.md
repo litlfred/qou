@@ -23,3 +23,6 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 
 ## 2027-01-01 claim
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.
+
+## 2027-01-01 verdict
+The rule is a choice: it becomes `def:one-cell-edge-share-rule`, with the proved `prop:edge-share-closed-tetrahedron`. In https://github.com/litlfred/qou/pull/22523 (owner card tap 17:26Z, "Yes, all three"). Close when that PR lands.

@@ -33,3 +33,6 @@ Also tracks GitHub issue https://github.com/litlfred/qou/issues/13140 (#13140: D
 
 ## 2027-01-01 claim
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.
+
+## 2027-01-01 verdict
+The exponent was picked for closeness to 1/2. Page and accuracy row go to the Recycle Bin in https://github.com/litlfred/qou/pull/22523 (owner card tap 17:26Z, "Yes, all three"; fsh-guts 4f96a157c9). Close when that PR lands. The linked issues #14141 and #13140 ask for a derivation of the bulk share 1/2; the retirement does not answer them, so they stay open.

@@ -27,3 +27,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2027-01-01 claim
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.
+
+## 2027-01-01 verdict
+A choice of unit: exactly one I_0^2 works for every q and m_e (`GeneratorModeUnitChoice`, Lean in https://github.com/litlfred/qou/pull/22523). Owner card tap 17:26Z, "Yes, a definition": relabel in a separate PR once #22468 has landed; four rows go from Conditional to Selected.
