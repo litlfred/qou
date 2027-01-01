@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7ccb953a7f70",
+          "ts": "5942b921e443"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cmsg_01H9cBvdoT3vcjHkS7QAyTqgGoqX36yNTbkoentHtd9LPQ",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:42:32.000Z",
+        "reviewed_sha": "2ac6529452",
+        "evidence": "Independent review by the lane 2 backlog thread (/mnt/project-files/haploid-block-review/review.md): statement and proof of prop:haploid-aether-q-system match haploid_exists_isStandardQSystem_uqRep, haploid_exists_isQSystem (convolution, Perron-Frobenius, square root, rescaled unit, Frobenius from speciality) and IsQSystem.isStandard (J, v, equal traces, g <= |r||rbar|), step by step. Verdict pass on the text with its F1 (operator-order standardness paragraph) and F2 (K positive) applied; this hash is that text, which also adds the g != 0 clause and the .ts module name."
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T09:42:32.000Z"
+}

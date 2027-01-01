@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-single-valued-polylog-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:single-valued-polylog-sign",
+  "kind": "proposition",
+  "title": "Where the single-valued polylogarithm vanishes",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-single-valued-polylog-zeros"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-single-valued-polylog-sign"
+  ],
+  "cites": [
+    "references/zagier1990"
+  ],
+  "tags": [
+    "polylogarithm",
+    "bloch-wigner",
+    "regulator",
+    "soft-sharpness",
+    "roots-of-unity"
+  ],
+  "leanRef": "qou:Polylog.polylog_sign",
+  "text": "single-valued-polylog-sign.md",
+  "provenance": "authored"
+}
