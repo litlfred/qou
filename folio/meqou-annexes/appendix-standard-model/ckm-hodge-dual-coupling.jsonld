@@ -14,12 +14,12 @@
   "kind": "conjecture",
   "title": "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
-    "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-harmonic-types",
     "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
-    "papers/meqou-annexes/blocks/prop-ckm-fibre-is-h1-multiplicity-plane"
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane"
   ],
   "cites": [
     "references/farkas-kra1992",
