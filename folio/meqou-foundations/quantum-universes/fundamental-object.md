@@ -2,7 +2,7 @@ Let $Y$ be an object of an :refterm[$R$-linear]{#meqou-annexes:r-linear-category
 - an epimorphism $\pi \colon Y^{\otimes k} \twoheadrightarrow \Lambda^k Y$ onto the $k$-th :refterm[exterior power]{#meqou-annexes:exterior-algebra} together with an isomorphism $\Lambda^k Y \cong \emptystrand$;
 - a coform $\eta \colon \emptystrand \to Y^{\otimes k}$.
 
-In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong \emptystrand$ are required to satisfy the two [snake identities](#def:snake-identity). For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed. An object carrying a volume form of degree two is called a **:defterm[fundamental object]{#fundamental-object}**.
+In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong \emptystrand$ are required to satisfy the two [snake identities](#def:snake-identity) (under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality). For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed. An object carrying a volume form of degree two is called a **:defterm[fundamental object]{#fundamental-object}**.
 
 **Vacuum rings.** Let $\tau$ be a strong :refterm[monoidal functor]{#meqou-annexes:monoidal-functor} to $R$-modules, and write $\mathsf{T}(Y)$ for the tensor algebra of $\tau(Y)$. The **:defterm[vacuum rings]{#vacuum-ring-of-a-strand}** of $Y$ with its volume form are
 - $\mathsf{T}(Y)/(\tau(c))$, for every pairing $e \colon Y \otimes Y \to \emptystrand$ and coform $c \colon \emptystrand \to Y \otimes Y$ satisfying the [snake identities](#def:snake-identity);
