@@ -40,7 +40,7 @@ $$
   \nabla_A \cdot \tau(v) = 0,
 $$
 
-satisfying the component equation
+satisfying the coordinate equation
 
 $$
   \partial_t v + (v \cdot \nabla_A) v
