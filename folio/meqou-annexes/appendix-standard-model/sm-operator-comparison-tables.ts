@@ -4,7 +4,7 @@ export default prose({
   label: "prose:sm-operator-comparison-tables",
   title: "Operator catalogue tables: the four comparison regimes, Rows 28--36, and the structural correspondence",
   uses: [
-    "prop:gauge-hecke-braid-three-faithful",
+    "meqou-foundations:prop:hecke-braid-three-faithful",
     "prose:sm-operator-ledger-tables",
     "meqou-foundations:tbl:intro-sm-26-parameters",
     "prop:qou-flat-d4-operator-exhaustion",

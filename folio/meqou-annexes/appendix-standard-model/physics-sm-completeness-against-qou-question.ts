@@ -10,9 +10,9 @@ export default conjecture({
   },
   uses: [
     "meqou-standard-model:def:standard-model",
-    "prop:gauge-hecke-braid-three-faithful",
+    "meqou-foundations:prop:hecke-braid-three-faithful",
     "thm:qou-operator-exhaustion-vs-physics-sm",
-    "conj:gauge-hecke-realization",
+    "meqou-foundations:conj:groupoid-hecke-realization",
     "prop:balanced-writhe-neutral-state-low-strands",
   ],
   cites: [

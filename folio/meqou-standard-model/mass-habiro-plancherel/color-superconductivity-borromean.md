@@ -1,9 +1,11 @@
-*Consider the [Descartes universe](#meqou-foundations:ex:c-quantum-universe) at :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q = q_0$. At baryon densities $\rho > \rho_c$, the ground state of strange quark matter undergoes a topological phase transition:*
+*This is a reading, not a theorem.* The critical density $\rho_c$, the overlap of colour tubes and the breaking of colour-flavour symmetry below are not defined objects of the paper, so what follows is a physical picture, not a mathematical statement. The link invariants it quotes are known facts and are kept as context.
 
-*1. The Borromean linking $\mathcal{B}_3$ of each baryon is disrupted.*
-*2. Quarks recombine into [Hopf diquark](#def:hopf-diquark) Cooper pairs $D_{[ij]}^{[ab]}$ in the color-antitriplet channel.*
-*3. The condensate of all nine flavor-color diquark species spontaneously breaks $\mathrm{SU}(3)_c \times \mathrm{SU}(3)_L \times \mathrm{SU}(3)_R$ to the diagonal $\mathrm{SU}(3)_{c+L+R}$, realizing color-flavor locking.*
-*4. The Milnor invariant $\bar{\mu}(123)$ of the Borromean link transitions from $1$ in the confined phase to $0$ in the CFL phase. This serves as the topological order parameter of the transition.*
+Consider the [Descartes universe](#meqou-foundations:ex:c-quantum-universe) at :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q = q_0$. One reads the ground state of strange quark matter at baryon densities $\rho > \rho_c$ as having undergone a topological phase transition:
+
+1. The Borromean linking $\mathcal{B}_3$ of each baryon is disrupted.
+2. Quarks recombine into [Hopf diquark](#def:hopf-diquark) Cooper pairs $D_{[ij]}^{[ab]}$ in the color-antitriplet channel.
+3. The condensate of all nine flavor-color diquark species spontaneously breaks $\mathrm{SU}(3)_c \times \mathrm{SU}(3)_L \times \mathrm{SU}(3)_R$ to the diagonal $\mathrm{SU}(3)_{c+L+R}$, realizing color-flavor locking.
+4. The Milnor invariant $\bar{\mu}(123)$ goes from $1$ (Borromean link, confined phase) to $0$ (pairwise Hopf-linked, CFL phase); the reading takes it as the topological order parameter of the transition.
 
 **Milnor order parameter.**
 The Borromean link exhibits pairwise linking numbers $\mathrm{lk}(i,j) = 0$ but Milnor triple linking $\bar{\mu}(123) = 1$ ([Borromean baryon](#def:borromean-baryon)). This triple invariant defines confinement via inseparability without pairwise linking.
@@ -19,7 +21,7 @@ The transition features:
 | Vol(complement) | $7.32772$ | $0$ (torus link) |
 | Stable diquarks | No | Yes (condensate) |
 
-Continuous interpolation between $\bar{\mu} = 1$ and $\bar{\mu} = 0$ is impossible. The Milnor invariant is a concordance invariant and jumps discontinuously. This forces a first-order topological phase transition.
+The Milnor invariant is an integer-valued concordance invariant, so it takes no values between $\bar{\mu} = 1$ and $\bar{\mu} = 0$. The reading takes this jump as the mark of a first-order transition. No free energy or order parameter is defined here from which the order of a transition would follow, so this is part of the reading, not a consequence of the topology.
 
 **Color-tube overlap.**
 The three color tubes of :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)) possess a transverse scale set by the resolvent separation $|w_k - w_l| \sim |c_r|$. At low density, color tubes of adjacent baryons remain isolated. At density $\rho$, inter-baryon spacing scales as $\rho^{-1/3}$.
@@ -45,7 +47,7 @@ $$
 where the "spectator" color $c$ denotes the tube excluded from the diquark. This generates the CFL pairing pattern.
 
 **CFL gap.**
-The superconducting pairing gap $\Delta_{\mathrm{CFL}}$ is the energy threshold required to dissociate a diquark pair. It equals the crossing energy of the binding Hopf link:
+The superconducting pairing gap $\Delta_{\mathrm{CFL}}$ is the energy threshold required to dissociate a diquark pair. The reading identifies it with the crossing energy of the binding Hopf link:
 
 $$
   \Delta_{\mathrm{CFL}}
@@ -59,7 +61,7 @@ $$
 This is the strong-channel energy of a single Hopf-link pair, in Skein units. The size of a Skein unit in MeV is not fixed here, so there is no comparison yet with the perturbative QCD value of $\Delta_{\mathrm{CFL}}$.
 
 **Phase sequence in :refterm[neutron]{#categorical-neutron} stars.**
-Together with the [strangelet crossing energy](#prop:strangelet-crossing-energy), the conjecture suggests a layered structure in neutron stars. The critical density $\rho_c$ is not computed.
+Together with the [strangelet crossing energy](#prop:strangelet-crossing-energy), the reading suggests a layered structure in neutron stars. The critical density $\rho_c$ is not computed.
 
 
 | Layer | Density | Topology | Phase |
@@ -69,9 +71,9 @@ Together with the [strangelet crossing energy](#prop:strangelet-crossing-energy)
 | Inner core | $2\rho_0 < \rho < \rho_c$ | Borromean dissolution | Quark matter |
 | Deep core | $\rho > \rho_c$ | $D_{[ij]}^{[ab]}$ Hopf condensate | CFL superconductor |
 
-The topological invariants $\bar{\mu}(123)$ and $\mathrm{lk}(i,j)$ cannot simultaneously take non-zero values. The transition between layers is first-order. It is indicated by the discontinuous jump in $\bar{\mu}$.
+The triple invariant $\bar{\mu}(123)$ is defined only modulo the greatest common divisor of the pairwise linking numbers, so when these are $\pm 1$ it is $0$. In the reading the transition between layers is first order, marked by the jump in $\bar{\mu}$.
 
 **Falsifiability.**
-The conjecture provides two qualitative predictions.
+The reading suggests two qualitative signatures.
 1. **Cooling rate.** The CFL gap suppresses :refterm[neutrino]{#neutrino-knot} emission below $T \sim \Delta_{\mathrm{CFL}} / k_B$. Stars with CFL cores cool more slowly at intermediate ages.
 2. **Gravitational wave signature.** The first-order transition at $\rho_c$ introduces a density discontinuity. This shifts the $f$-mode oscillation spectrum of neutron stars. This signature is accessible to LIGO/Virgo.

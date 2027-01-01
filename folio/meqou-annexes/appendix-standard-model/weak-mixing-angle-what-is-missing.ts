@@ -14,7 +14,7 @@ export default remark({
     "meqou-standard-model:prop:kz-flat-every-n",
     "meqou-geometry-and-mass:prop:drinfeld-kohno-theorem",
     "meqou-foundations:prop:dirac-power-expansion",
-    "prop:hecke-sign-channel-is-fermi",
+    "meqou-foundations:prop:two-strand-hecke-exclusion-and-symmetric-channels",
     "meqou-foundations:prop:exclusion-channel-exterior-square",
     "meqou-foundations:prop:jimbo-braiding-commutes-with-coproducts",
     "prop:weak-charge-lengths",

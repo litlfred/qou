@@ -5226,6 +5226,14 @@ import QOU.MassTheory.MTower.SlotOrigin
 import QOU.MassTheory.MTower.SlotStatisticTAdic
 import QOU.MassTheory.MTower.SpectralLoopCurrentBridge
 import QOU.MassTheory.MTower.SplayDefect
+import QOU.MassTheory.MTower.StrandBindingCost
+import QOU.MassTheory.MTower.StrandBindingCostDegreeThree
+import QOU.MassTheory.MTower.StrandBindingCostGeneral
+import QOU.MassTheory.MTower.StrandColourCharacters
+import QOU.MassTheory.MTower.StrandColourFamily
+import QOU.MassTheory.MTower.StrandGeneralCost
+import QOU.MassTheory.MTower.StrandWeightBound
+import QOU.MassTheory.MTower.StrandColourNarrowing
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
@@ -6353,7 +6361,6 @@ import QOU.Observations.MolecularSelectionStatements
 import QOU.Observations.NeutralPairResponse
 import QOU.Observations.RingOfElectrons
 import QOU.Observations.NVTowerDepthNinetyBridge
-import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.PhotonPolarisationCount
 import QOU.Observations.PhotonPolarisationSum
 import QOU.Observations.QBirchSwinnertonDyer
@@ -6377,6 +6384,8 @@ import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
 import QOU.Observations.NucleusGeneratorSupport
+import QOU.Observations.NormalFormConjectures
+import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
@@ -6436,6 +6445,7 @@ import QOU.PreTranscription.T2BorromeanLowerCentralRank
 import QOU.PreTranscription.T2BraidedPreFibre
 import QOU.PreTranscription.T2BraidingEigenvalue
 import QOU.PreTranscription.T2CausalChiralitySheaf
+import QOU.PreTranscription.T2ChiralityTorsor
 import QOU.PreTranscription.T2CentralMetricRealForm
 import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2CoactionDefect
@@ -11593,6 +11603,11 @@ import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
 import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound.TailLe
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.CostRemainder
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.CostSummable
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.GeometricSummable
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.WeightSummable
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity.LogRatioIndependentOfGrowth
 import QOU.Transcendental.MassTheory.MassComparison

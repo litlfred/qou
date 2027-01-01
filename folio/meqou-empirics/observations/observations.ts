@@ -206,6 +206,8 @@ export default chapter({
         "weak-amplitude-weight-trace",
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
+        "form-b-two-loop-exclusive",
+        "form-b-two-loop-exclusive-proof",
         "muon-lepton-relation",
         "muon-lepton-relation-comparison",
         "muon-law-and-its-unit",

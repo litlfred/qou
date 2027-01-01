@@ -15,9 +15,9 @@
   "title": "No balanced-writhe neutral state on four or more strands",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
-    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful",
     "papers/meqou-annexes/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
-    "papers/meqou-annexes/blocks/conj-gauge-hecke-realization",
+    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization",
     "papers/meqou-annexes/blocks/prop-balanced-writhe-neutral-state-low-strands"
   ],
   "cites": [
