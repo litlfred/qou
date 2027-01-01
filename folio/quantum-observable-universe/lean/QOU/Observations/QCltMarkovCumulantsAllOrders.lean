@@ -511,7 +511,7 @@ open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
 open QOU.Observations.QCltMarkovShift QOU.Observations.QCltMarkovGapFactor
 open QOU.Observations.QCltMarkovCumulants QOU.Observations.QCltMarkovCumulantsGeneral
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- The joint-moment functional of level `N`: `M(i₁ ⋯ i_k) = τ_N(X_{i₁} ⋯ X_{i_k})`. -/
 noncomputable def M (N : ℕ) (l : List (Fin N)) : K := T.τ N ((l.map (X (δ := δ) ε)).prod)
@@ -767,9 +767,19 @@ theorem mom_rec (n r : ℕ) : mom T n (r + 1)
   push_cast
   ring
 
+end Tower
+
 section Clt
 
-variable [LinearOrder K] [IsStrictOrderedRing K]
+open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
+open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
+open QOU.Observations.QCltMarkovShift QOU.Observations.QCltMarkovGapFactor
+open QOU.Observations.QCltMarkovCumulants QOU.Observations.QCltMarkovCumulantsGeneral
+open AlgebraTowerColimit QOU.Core.CutLimit QOU.Core.QGaussianMoments
+open QOU.Core.CumulantGaussianLimit QOU.Observations.QCltCut
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+  {δ ε : K} (T : MarkovTower δ ε)
 
 /-- **Central limit theorem for the Markov trace.** The normalised even moments of
 the centred generator sum converge to the moments of a Gaussian of variance
@@ -807,8 +817,6 @@ noncomputable def markovClassicalClt [Archimedean K] (hv : δ * ε - ε ^ 2 ≠ 
     exact mom_convergesTo_gaussian T k
 
 end Clt
-
-end Tower
 
 
 end QOU.Observations.QCltMarkovCumulantsAllOrders

@@ -234,75 +234,143 @@ theorem r3lNahm_isSymm : r3lNahm.IsSymm := by decide
 integer Nahm datum `muNahm` solves `raA 4 + raB 4 * muNahm = 0`. -/
 theorem ra4_rect_identity : raA 4 + raB 4 * muNahm = 0 := by decide
 
-section R3LQuarticField
+section R3LQuarticRing
 
-variable {F : Type*} [Field F] [DecidableEq F] [CharZero F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F] [Invertible (2 : F)]
 
-/-- The companion shape `x(s) = 1/2 + 3/2 s - s² + 1/2 s³` of the `R³L` bundle in the
-quartic field `s⁴ - 4s³ + 9s² - 9s + 4 = 0` (discriminant `+697 = 17 · 41`). -/
+omit [Nontrivial F] [DecidableEq F] in
+private theorem r3l_two_mul_invOf2 : (2 : F) * ⅟(2 : F) = 1 := mul_invOf_self 2
+omit [Nontrivial F] [DecidableEq F] in
+private theorem r3l_four_mul_invOf2_sq : (4 : F) * (⅟(2 : F)) ^ 2 = 1 := by
+  rw [show (4 : F) * (⅟(2 : F)) ^ 2 = ((2 : F) * ⅟(2 : F)) ^ 2 by ring,
+    r3l_two_mul_invOf2, one_pow]
+
+/-- The companion shape `x(s) = 1/2 + 3/2 s - s² + 1/2 s³` of the `R³L` bundle over any
+commutative ring with `2` invertible containing a root of `s⁴ - 4s³ + 9s² - 9s + 4 = 0`. -/
 noncomputable def r3lX (s : F) : F :=
-  1 / 2 + 3 / 2 * s - s ^ 2 + 1 / 2 * s ^ 3
+  ⅟(2 : F) + 3 * ⅟(2 : F) * s - s ^ 2 + ⅟(2 : F) * s ^ 3
 
 omit [DecidableEq F] in
-theorem r3lX_inv {s : F} (hs : s ^ 4 - 4 * s ^ 3 + 9 * s ^ 2 - 9 * s + 4 = 0) :
-    (r3lX s)⁻¹ = 2 - 2 * s + s ^ 2 :=
-  inv_eq_of_mul_eq_one_right (by unfold r3lX; linear_combination (1 / 2 * s : F) * hs)
+theorem r3lX_mul_inv {s : F} (hs : s ^ 4 - 4 * s ^ 3 + 9 * s ^ 2 - 9 * s + 4 = 0) :
+    r3lX s * (2 - 2 * s + s ^ 2) = 1 := by
+  apply (isUnit_of_invertible (2 : F)).mul_left_cancel
+  have e2 := r3l_two_mul_invOf2 (F := F)
+  have hX : (2 : F) * r3lX s = 1 + 3 * s - 2 * s ^ 2 + s ^ 3 := by
+    unfold r3lX; linear_combination (1 + 3 * s + s ^ 3) * e2
+  calc (2 : F) * (r3lX s * (2 - 2 * s + s ^ 2)) = (2 * r3lX s) * (2 - 2 * s + s ^ 2) := by ring
+    _ = (1 + 3 * s - 2 * s ^ 2 + s ^ 3) * (2 - 2 * s + s ^ 2) := by rw [hX]
+    _ = 2 := by linear_combination s * hs
+    _ = (2 : F) * 1 := by ring
 
 omit [DecidableEq F] in
-theorem r3lS_inv {s : F} (hs : s ^ 4 - 4 * s ^ 3 + 9 * s ^ 2 - 9 * s + 4 = 0) :
-    s⁻¹ = 9 / 4 - 9 / 4 * s + s ^ 2 - 1 / 4 * s ^ 3 :=
-  inv_eq_of_mul_eq_one_right (by linear_combination (-1 / 4 : F) * hs)
+theorem r3lS_mul_inv {s : F} (hs : s ^ 4 - 4 * s ^ 3 + 9 * s ^ 2 - 9 * s + 4 = 0) :
+    s * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) = 1 := by
+  apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+  have e4 := r3l_four_mul_invOf2_sq (F := F)
+  have hSi : (4 : F) * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)
+      = 9 - 9 * s + 4 * s ^ 2 - s ^ 3 := by
+    linear_combination (9 - 9 * s - s ^ 3) * e4
+  calc (2 : F) ^ 2 * (s * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3))
+      = s * (4 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) := by ring
+    _ = s * (9 - 9 * s + 4 * s ^ 2 - s ^ 3) := by rw [hSi]
+    _ = 4 := by linear_combination -hs
+    _ = (2 : F) ^ 2 * 1 := by ring
 
-/-- Exact solution `(r3lX s, r3lX s, s, s)` of the `R³L` Nahm equations over any
-characteristic-zero field containing a root `s` of `s⁴ - 4s³ + 9s² - 9s + 4 = 0`. -/
+/-- Exact solution `(r3lX s, r3lX s, s, s)` of the `R³L` Nahm equations over any commutative ring
+with `2` invertible containing a root `s` of `s⁴ - 4s³ + 9s² - 9s + 4 = 0`. -/
 noncomputable def r3lSolution {s : F}
     (hs : s ^ 4 - 4 * s ^ 3 + 9 * s ^ 2 - 9 * s + 4 = 0) :
     NahmSolution F (Fin 4) r3lNahm where
-  w := ![mkU (r3lX s) (2 - 2 * s + s ^ 2)
-           (by unfold r3lX; linear_combination (1 / 2 * s : F) * hs),
-         mkU (r3lX s) (2 - 2 * s + s ^ 2)
-           (by unfold r3lX; linear_combination (1 / 2 * s : F) * hs),
-         mkU s (9 / 4 - 9 / 4 * s + s ^ 2 - 1 / 4 * s ^ 3)
-           (by linear_combination (-1 / 4 : F) * hs),
-         mkU s (9 / 4 - 9 / 4 * s + s ^ 2 - 1 / 4 * s ^ 3)
-           (by linear_combination (-1 / 4 : F) * hs)]
+  w := ![mkU (r3lX s) (2 - 2 * s + s ^ 2) (r3lX_mul_inv hs),
+         mkU (r3lX s) (2 - 2 * s + s ^ 2) (r3lX_mul_inv hs),
+         mkU s (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)
+           (r3lS_mul_inv hs),
+         mkU s (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)
+           (r3lS_mul_inv hs)]
   nahm i := by
+    have e2 := r3l_two_mul_invOf2 (F := F)
+    have e4 := r3l_four_mul_invOf2_sq (F := F)
+    have hX : (2 : F) * r3lX s = 1 + 3 * s - 2 * s ^ 2 + s ^ 3 := by
+      unfold r3lX; linear_combination (1 + 3 * s + s ^ 3) * e2
+    have hSi : (4 : F) * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)
+        = 9 - 9 * s + 4 * s ^ 2 - s ^ 3 := by
+      linear_combination (9 - 9 * s - s ^ 3) * e4
+    have hXi_neg : ∀ n : ℕ, (((mkU (r3lX s) (2 - 2 * s + s ^ 2) (r3lX_mul_inv hs)) ^ (-(n : ℤ)) : Fˣ) : F) =
+        (2 - 2 * s + s ^ 2) ^ n := fun n => mkU_zpow_neg _ _ _ n
+    have hSi_neg : ∀ n : ℕ, (((mkU s (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)
+        (r3lS_mul_inv hs)) ^ (-(n : ℤ)) : Fˣ) : F) =
+        (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) ^ n :=
+      fun n => mkU_zpow_neg _ _ _ n
     fin_cases i
-    · simp [Fin.prod_univ_four, r3lNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (r3lX_inv hs), pow_inv_of (r3lS_inv hs)]
-      unfold r3lX
-      linear_combination (-10 + 111 / 4 * s - 161 / 4 * s ^ 2 + 297 / 8 * s ^ 3
-        - 47 / 2 * s ^ 4 + 167 / 16 * s ^ 5 - 51 / 16 * s ^ 6 + 5 / 8 * s ^ 7
-        - 1 / 16 * s ^ 8 : F) * hs
-    · simp [Fin.prod_univ_four, r3lNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (r3lX_inv hs), pow_inv_of (r3lS_inv hs)]
-      unfold r3lX
-      linear_combination (-10 + 111 / 4 * s - 161 / 4 * s ^ 2 + 297 / 8 * s ^ 3
-        - 47 / 2 * s ^ 4 + 167 / 16 * s ^ 5 - 51 / 16 * s ^ 6 + 5 / 8 * s ^ 7
-        - 1 / 16 * s ^ 8 : F) * hs
-    · simp [Fin.prod_univ_four, r3lNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (r3lX_inv hs), pow_inv_of (r3lS_inv hs)]
-      linear_combination (1 / 4 + 5 / 16 * s + 9 / 64 * s ^ 2 - 1649 / 64 * s ^ 3
-        + 6127 / 64 * s ^ 4 - 2915 / 16 * s ^ 5 + 58573 / 256 * s ^ 6
-        - 53439 / 256 * s ^ 7 + 37107 / 256 * s ^ 8 - 627 / 8 * s ^ 9
-        + 4255 / 128 * s ^ 10 - 2815 / 256 * s ^ 11 + 711 / 256 * s ^ 12
-        - 131 / 256 * s ^ 13 + 1 / 16 * s ^ 14 - 1 / 256 * s ^ 15 : F) * hs
-    · simp [Fin.prod_univ_four, r3lNahm, mkU]
-      simp only [zpow_ofNat, pow_inv_of (r3lX_inv hs), pow_inv_of (r3lS_inv hs)]
-      linear_combination (1 / 4 + 5 / 16 * s + 9 / 64 * s ^ 2 - 1649 / 64 * s ^ 3
-        + 6127 / 64 * s ^ 4 - 2915 / 16 * s ^ 5 + 58573 / 256 * s ^ 6
-        - 53439 / 256 * s ^ 7 + 37107 / 256 * s ^ 8 - 627 / 8 * s ^ 9
-        + 4255 / 128 * s ^ 10 - 2815 / 256 * s ^ 11 + 711 / 256 * s ^ 12
-        - 131 / 256 * s ^ 13 + 1 / 16 * s ^ 14 - 1 / 256 * s ^ 15 : F) * hs
+    · simp [Fin.prod_univ_four, r3lNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, hXi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 4).mul_left_cancel
+      calc (2 : F) ^ 4 * (1 - r3lX s) = 8 * (2 - 2 * r3lX s) := by ring
+        _ = 8 * (2 - (1 + 3 * s - 2 * s ^ 2 + s ^ 3)) := by rw [hX]
+        _ = (2 - 2 * s + s ^ 2) * (2 - 2 * s + s ^ 2) ^ 2 * (9 - 9 * s + 4 * s ^ 2 - s ^ 3) ^ 2 := by
+            linear_combination ((-1 : F) * s ^ 8 + 10 * s ^ 7 - 51 * s ^ 6 + 167 * s ^ 5
+              - 376 * s ^ 4 + 594 * s ^ 3 - 644 * s ^ 2 + 444 * s - 160) * hs
+        _ = (2 - 2 * s + s ^ 2) * (2 - 2 * s + s ^ 2) ^ 2 *
+              (4 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) ^ 2 := by
+            rw [hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_four, r3lNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, hXi_neg, hSi_neg]
+      apply ((isUnit_of_invertible (2 : F)).pow 4).mul_left_cancel
+      calc (2 : F) ^ 4 * (1 - r3lX s) = 8 * (2 - 2 * r3lX s) := by ring
+        _ = 8 * (2 - (1 + 3 * s - 2 * s ^ 2 + s ^ 3)) := by rw [hX]
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (2 - 2 * s + s ^ 2) * (9 - 9 * s + 4 * s ^ 2 - s ^ 3) ^ 2 := by
+            linear_combination ((-1 : F) * s ^ 8 + 10 * s ^ 7 - 51 * s ^ 6 + 167 * s ^ 5
+              - 376 * s ^ 4 + 594 * s ^ 3 - 644 * s ^ 2 + 444 * s - 160) * hs
+        _ = (2 - 2 * s + s ^ 2) ^ 2 * (2 - 2 * s + s ^ 2) *
+              (4 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) ^ 2 := by
+            rw [hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_four, r3lNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, show (-4 : ℤ) = -(4 : ℕ) from rfl, hXi_neg, hSi_neg]
+      have hss : s * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) = 1 :=
+        r3lS_mul_inv hs
+      have hcancel : s ^ 3 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) ^ 4 =
+          9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3 := by
+        calc s ^ 3 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) ^ 4
+            = (s * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) ^ 3 *
+                (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) := by ring
+          _ = _ := by rw [hss, one_pow, one_mul]
+      rw [mul_assoc, hcancel]
+      apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+      calc (2 : F) ^ 2 * (1 - s) = (2 - 2 * s + s ^ 2) ^ 2 * (9 - 9 * s + 4 * s ^ 2 - s ^ 3) := by
+            linear_combination (s ^ 3 - 4 * s ^ 2 + 8 * s - 8) * hs
+        _ = (2 - 2 * s + s ^ 2) ^ 2 *
+              (4 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) := by
+            rw [hSi]
+        _ = _ := by ring
+    · simp [Fin.prod_univ_four, r3lNahm, mkU_val, mkU_inv_val,
+        show (-2 : ℤ) = -(2 : ℕ) from rfl, show (-4 : ℤ) = -(4 : ℕ) from rfl, hXi_neg, hSi_neg]
+      have hss : s * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) = 1 :=
+        r3lS_mul_inv hs
+      have hcancel : (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) ^ 4 * s ^ 3 =
+          9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3 := by
+        calc (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) ^ 4 * s ^ 3
+            = (s * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) ^ 3 *
+                (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3) := by ring
+          _ = _ := by rw [hss, one_pow, one_mul]
+      rw [mul_assoc, hcancel]
+      apply ((isUnit_of_invertible (2 : F)).pow 2).mul_left_cancel
+      calc (2 : F) ^ 2 * (1 - s) = (2 - 2 * s + s ^ 2) ^ 2 * (9 - 9 * s + 4 * s ^ 2 - s ^ 3) := by
+            linear_combination (s ^ 3 - 4 * s ^ 2 + 8 * s - 8) * hs
+        _ = (2 - 2 * s + s ^ 2) ^ 2 *
+              (4 * (9 * (⅟(2 : F)) ^ 2 - 9 * (⅟(2 : F)) ^ 2 * s + s ^ 2 - (⅟(2 : F)) ^ 2 * s ^ 3)) := by
+            rw [hSi]
+        _ = _ := by ring
 
-/-- **The `R³L` Nahm class lies in the Bloch group `B(F)`** over every characteristic-zero
-field containing a root of `s⁴ - 4s³ + 9s² - 9s + 4 = 0`. -/
+/-- **The `R³L` Nahm class lies in the Bloch group `B(F)`** over every commutative ring with `2`
+invertible containing a root of `s⁴ - 4s³ + 9s² - 9s + 4 = 0`. -/
 theorem r3lClass_mem_blochGroup {s : F}
     (hs : s ^ 4 - 4 * s ^ 3 + 9 * s ^ 2 - 9 * s + 4 = 0) :
     nahmClass (r3lSolution hs) ∈ BlochGroup F :=
   nahmClass_mem_blochGroup r3lNahm_isSymm _
 
-end R3LQuarticField
+end R3LQuarticRing
 
 /-! ## 4. Exact Integrality Classification Across `RᵃL` (`a ≥ 3`) -/
 
