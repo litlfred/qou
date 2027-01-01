@@ -1,6 +1,6 @@
 # Conjectures on shells, normal forms and braid words: verdicts and proposed texts
 
-**Date:** 2027-01-01. **Beans:** qou-cj90, qou-vs2i, qou-5q6x, qou-mpjo. **Status of the texts:** proposals. No page is changed on this branch.
+**Date:** 2027-01-01. **Beans:** qou-cj90, qou-vs2i, qou-5q6x, qou-mpjo. **Status of the texts:** §3, §4 and §5 are applied on this branch under the relabelling rule. §1, §2, §6 and §7 are proposals: those pages are unchanged, except that the duplicate `authorNotes` key of §7 is merged.
 
 ## Verdicts
 
@@ -33,8 +33,12 @@
 |---|---|
 | $n(Z) \le (\lceil Z/2\rceil + 1)!$ for every $Z \ge 1$, every commutative ring | Lean, `termCount_atom_le` |
 | $n(5) = n(6) = 24$ over $\mathbb{Z}[q, q^{-1}]$ | Lean, `termCount_five_six_laurent` |
-| $n(Z) = (\lceil Z/2\rceil + 1)!$ for the other $Z \le 9$ | Computed modulo $2^{61} - 1$ at two random $q$. The nonzero coefficients are proofs; the upper bound is the Lean bound |
+| $n(Z) = (\lceil Z/2\rceil + 1)!$ for the other $Z \le 12$ | Computed in exact integers at $q = i$, where no coefficient of the reduced factor vanishes. With the Lean upper bound this settles each of these $Z$ over $\mathbb{Z}[q, q^{-1}]$, by computation and not in Lean |
 | The same for every $Z$ | Open |
+
+**Why $q = i$ works.** There $h = 2i$. Put $\sigma = i\tau$: then $\tau^2 = 2\tau - 1$, and $(\sigma_0 - h)^Z$ is a unit times $(Z + 1) - Z\tau_0$, so every coefficient is a unit times an integer.
+
+**What blocks the general case.** Two routes were tried. (a) *Leading terms in $q$.* The leading coefficients are $\pm 1$ for $Z \le 5$ and include $\pm 2$ at $Z = 6$, and the leading degrees are not a function of the length, so there is no induction on leading terms. (b) *Positivity.* The electron crossings are positive and the nuclear crossing is a power of an inverse, so no sign change of the generators makes every coefficient positive; at $q = i$ the signs do not follow the length either. What is missing is a closed form for the coefficients of the reduced factor, or an invariant that keeps them from vanishing when a strand is added.
 
 **Before** (statement): "*In the quotient atom model $H_{Z+1}(q)$ [...] the growth ratio $\gamma(Z) = n(Z)/n(Z-1)$ of the Gröbner–Shirshov normal form term count separates three regimes* [...] *No $Z$ falls in the gap $(1.4, 3.0)$. This gap is the algebraic shell gap of the Hecke chain.*"
 
@@ -42,7 +46,7 @@
 
 > *Let $P_Z = \prod_{k=1}^{Z} (\sigma_0^{-1})^Z\,\sigma_1\sigma_2\cdots\sigma_{k-1}$ in $H_{Z+1}(q)$ over $\mathbb{Z}[q, q^{-1}]$, the quotient atom with $Z$ electrons added one at a time. For every $Z \ge 1$ its Gröbner–Shirshov normal form has exactly $(\lceil Z/2\rceil + 1)!$ terms.*
 >
-> The count is at most $(\lceil Z/2\rceil + 1)!$ over every commutative ring, and it equals $24$ for $Z = 5$ and $Z = 6$. Both are proved. Equality is computed for $Z \le 9$ and open beyond.
+> The count is at most $(\lceil Z/2\rceil + 1)!$ over every commutative ring, and it equals $24$ for $Z = 5$ and $Z = 6$. Both are proved. Equality is computed for $Z \le 12$ and open beyond.
 >
 > If the statement holds, an even electron never adds a term, and the odd electron $Z$ multiplies the count by $(Z+3)/2$, which grows without bound. So the count pairs the electrons and does not see the difference between $s$ and $p$ sub-shells.
 
@@ -50,7 +54,7 @@
 
 ## 2. `conj:optimal-normal-form-valley-coefficients`
 
-**What is wrong.** For one proton and two neutrons, proton first, the build is $(\sigma_0 - h/2)^2(\sigma_1 - h) = (1 + h^2/4)(\sigma_1 - h)$, because $(\sigma - h/2)^2$ is a scalar. There is no $\sigma_0$ term. At $(2,3)$ the support is computed not to be prefix-closed. All other cases with $N \ge Z - 1$ and $2 \le A \le 7$ pass (computed). In part 2, $\hat V_i(q)$ "at that generator" is not defined.
+**What is wrong.** For one proton and two neutrons, proton first, the build is $(\sigma_0 - h/2)^2(\sigma_1 - h) = (1 + h^2/4)(\sigma_1 - h)$, because $(\sigma - h/2)^2$ is a scalar. There is no $\sigma_0$ term. At $(2,3)$ the support is computed not to be prefix-closed. All other cases with $N \ge Z - 1$ and $2 \le A \le 8$ pass. This is computed modulo a prime at one random $q$: a nonzero coefficient is certain, a zero one only very likely. The missing step for a proof is control of which coefficients cancel, because the mixed factor $\sigma - h/2$ does not satisfy the braid relation with the others. In part 2, $\hat V_i(q)$ "at that generator" is not defined.
 
 **Before** (statement): "*For every nucleus $\mathcal{N}(Z, N)$ in the valley of stability, $N \geq Z - 1$, with $A = Z + N \geq 2$: 1.* [prefix-closed support with every generator] *2. the surviving coefficient of $\sigma_i$ is the Markov-traced volume $c_i = \hat{V}_i(q)$ of the transfer matrix chain at that generator.*"
 
@@ -58,7 +62,7 @@
 
 > *Let $(Z, N)$ satisfy $N \ge Z - 1$ and $A = Z + N \ge 2$, and be neither $(1, 2)$ nor $(2, 3)$. Order the nucleons with the protons first and add them one at a time, nucleon $j$ contributing one crossing factor for each earlier nucleon $i = 0, \dots, j - 1$ in increasing order, on the generator $\sigma_i$: $\sigma_i$ for two protons, $\sigma_i - h$ for two neutrons and $\sigma_i - h/2$ for a mixed pair, with $h = q - q^{-1}$. For generic $q$ the Gröbner–Shirshov normal form of the product has a prefix-closed support that contains the empty word and every generator $\sigma_0, \dots, \sigma_{A-2}$. So [the optimal normal form theorem](#thm:optimal-normal-form-valley) applies and leaves exactly $A$ terms.*
 >
-> **Status.** Computed for $A \le 7$, open beyond. The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
+> **Status.** Computed for $A \le 8$, open beyond. The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
 
 ## 3. `conj:categorical-neutrality-saturated-shells`
 
@@ -82,17 +86,17 @@
 
 **After** (proposition):
 
-> *For $t \ge 1$ let the closure at level $N$ be $C_N = (N+1)(N+2)(N+3)/3$ when $N < t$ and $C_{N-1} + 2(N+1)$ when $N \ge t$. The closures at $N = 0, \dots, 6$ are $2, 8, 20, 28, 50, 82, 126$ if and only if $t = 3$.*
+> *For a natural number $t \ge 1$ let the closure at level $N$ be $C_N = (N+1)(N+2)(N+3)/3$ when $N < t$ and $C_{N-1} + 2(N+1)$ when $N \ge t$. The closures at $N = 0, \dots, 6$ are $2, 8, 20, 28, 50, 82, 126$ if and only if $t = 3$.*
 
-**After** (added to the existing interpretation remark, as its first paragraph):
+**After** (the existing interpretation remark now opens with this; the oscillator and spin-orbit sections follow it):
 
 > **Reading.** The closures are read as the nuclear shell closures of the harmonic oscillator with one spin-orbit-lowered sub-level, and the threshold $t = 3$ as the number of strands of the [Borromean baryon](#borromean-baryon). The second reading is an identification. Nothing here derives it.
 
-Sections 1, 2 and 4 of the page stay as the setting and the proof. Section 3 moves to the remark. The proposition is `shellClosure_eq_stabilityPairs_iff`, which holds for every natural number $t$.
+Sections 2 and 3 of the page moved to the remark and section 4 became the proof block. `conj:hook-weight-derivation` is now conditional on the remark. The proposition is `shellClosure_eq_stabilityPairs_iff`, which holds for every natural number $t$.
 
 ## 5. `conj:hydrogen-shell-writhe`
 
-**Label:** `conj:` to `prop:hydrogen-shell-writhe`. Part 1 is stated as in the page. The writhe is in Lean; the closure uses Markov's theorem, cited and not formalised.
+**Label:** `conj:` to `prop:hydrogen-shell-writhe`. The proposition states the writhe count only, which is what the Lean proves. The Hopf closure follows it as a sentence citing Markov's theorem, and so do the orbital count and the energies.
 
 **Before** (part 2): "***Orbital counting (open on the two-component closure).*** [...] *a corresponding two-component normal-bundle construction remains open.*"
 
@@ -102,7 +106,7 @@ Sections 1, 2 and 4 of the page stay as the setting and the proof. Section 3 mov
 
 **Before** (part 3): "***Energy scaling (open on the two-component closure).*** [...]"
 
-**After** (moved out of the proposition, into a remark):
+**After** (below the proposition):
 
 > **Not derived.** The energies $E_n = -E_{\mathrm{ion}}/n^2$ are not derived from the closure of $e_n$. The area argument of the trefoil model does not apply, since this closure has two components.
 

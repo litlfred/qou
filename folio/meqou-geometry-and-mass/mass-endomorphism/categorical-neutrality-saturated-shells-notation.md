@@ -1,8 +1,8 @@
 A nuclear shell at block count $n \in \mathfrak{M} = \{2, 8, 20,
 28, 50, 82, 126\}$ is **saturated** in the QOU framework: the
 algebraic structure of the shell admits no further crossing-energy
-absorption. The conjecture states the categorical content of
-saturation directly, as a statement about a global section rather
+absorption. The reading gives the categorical content of
+saturation directly, in terms of a global section rather
 than about matrix evaluations.
 
 **Notation**

@@ -14,7 +14,7 @@
 | $m$ | Magnetic | $-\ell, \ldots, +\ell$ | Projection onto Reeb axis |
 | $s$ | Spin | $\pm \tfrac{1}{2}$ | Crossing orientation in Hopf link |
 
-- **$n$**: The level. The level-$n$ word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ carries $n - 1$ strand-adding curls beyond the :refterm[electron]{#meqou-standard-model:electron-knot} $\sigma_0\sigma_1\sigma_0$, so $w = n + 2$ ([shell--writhe correspondence](#conj:hydrogen-shell-writhe)). In the backup trefoil reading $w = 2n + 1$.
+- **$n$**: The level. The level-$n$ word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ carries $n - 1$ strand-adding curls beyond the :refterm[electron]{#meqou-standard-model:electron-knot} $\sigma_0\sigma_1\sigma_0$, so $w = n + 2$ ([shell--writhe correspondence](#prop:hydrogen-shell-writhe)). In the backup trefoil reading $w = 2n + 1$.
 - **$\ell$**: Not derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$. In the backup trefoil reading it is the Fourier mode of the curl distribution on the trefoil's torus, oscillating around the $(2,3)$ winding.
 - **$m$**: The projection of that oscillation onto the Reeb flow direction. This determines the spatial orientation.
 - **$s$**: The two crossing orientations within the Hopf link (exchanged by the fiber adjoint involution), corresponding to spin up and spin down.

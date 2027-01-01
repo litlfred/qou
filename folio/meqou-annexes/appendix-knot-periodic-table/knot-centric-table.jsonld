@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/rem-knot-exhaustiveness",
     "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-shell-transition-knot",
+  "interprets": "papers/meqou-standard-model/blocks/prop-shell-transition-knot",
   "tags": [
     "periodic-table",
     "knot-centric",

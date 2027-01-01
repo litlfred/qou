@@ -1,14 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-neutrality-saturated-shells",
-  title:
-    "Categorical neutrality of saturated shells: full-twist identity action on $\\Phi_n$ at magic $n \\geq 8$",
+export default remark({
+  label: "rem:categorical-neutrality-saturated-shells",
+  renamedFrom: ["conj:categorical-neutrality-saturated-shells"],
+  interprets: "prop:full-twist-block-support",
+  title: "Reading the saturated shells as neutral under the full twist",
   lean: {
     ref: "qou:QOU.ShellNeutrality.SaturatedShellConjecture",
     validation: "not_checked",
   },
-  uses: ["def:mass-identity"],
+  uses: ["def:mass-identity", "prop:full-twist-block-support"],
   cites: [
     "kassel1995",
     "geckpfeiffer2000",
@@ -25,7 +26,6 @@ export default conjecture({
     "categorical-neutrality",
     "ribbon-element",
     "framing-anomaly",
-    "open-problem",
   ],
   computation: {
     engine: "mpmath",
@@ -37,6 +37,11 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Conjecture to remark under the owner's relabelling rule of 2027-01-01 (an undefined statement becomes a remark marked as a reading): $\\Phi_n$ is not defined as an element of $\\mathrm{End}(A^{\\otimes n})$. Fact 2 is QOU.BraidKnot.UnitFactor.padded_comp_braiding and braiding_comp_padded. Bean qou-cj90.",
+    },
     {
       kind: "status",
       date: "2026-12-31",

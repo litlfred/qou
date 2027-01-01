@@ -12,12 +12,12 @@
   ],
   "label": "rem:shell-transition-knot-interpretation",
   "kind": "remark",
-  "title": "Shell-transition threshold at $N = 3$",
+  "title": "Nuclear shells and the strand count behind the threshold $N = 3$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-shell-transition-knot",
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot",
     "papers/meqou-standard-model/blocks/def-borromean-baryon"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-shell-transition-knot",
+  "interprets": "papers/meqou-standard-model/blocks/prop-shell-transition-knot",
   "tags": [
     "nuclear-shell",
     "borromean",

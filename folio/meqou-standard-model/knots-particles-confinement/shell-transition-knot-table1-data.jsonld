@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Harmonic-oscillator shell sizes $s_N$ and cumulative closures $C_N$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-shell-transition-knot"
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot"
   ],
   "tags": [
     "extracted-table"

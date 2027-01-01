@@ -5,16 +5,22 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-hydrogen-shell-writhe",
+  "@id": "papers/meqou-empirics/blocks/prop-hydrogen-shell-writhe",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:hydrogen-shell-writhe",
-  "kind": "conjecture",
+  "label": "prop:hydrogen-shell-writhe",
+  "kind": "proposition",
   "title": "Electron shell number from the writhe of the level word",
   "uses": [
     "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-hydrogen-shell-writhe"
+  ],
+  "cites": [
+    "references/kassel2008"
   ],
   "tags": [
     "hydrogen",

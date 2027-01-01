@@ -5,13 +5,13 @@ knot topology: nuclear Borromean shell structure and the electron
 level words $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$.  Under this reorganization shell
 structure and magic numbers follow from one threshold, the level
 $N = 3$ from which the highest-$j$ sub-level is lowered.
-[The shell-transition conjecture](#meqou-standard-model:conj:shell-transition-knot) reads that threshold as the number of strands of
+[The shell-transition reading](#meqou-standard-model:rem:shell-transition-knot-interpretation) reads that threshold as the number of strands of
 the Borromean baryon.
 
 **Organizing principles.**
 
 1. **Rows**: nuclear HO level $N$ with magic splits
-   ([shell-transition knot](#meqou-standard-model:conj:shell-transition-knot)).
+   ([shell-transition knot](#meqou-standard-model:prop:shell-transition-knot)).
    Each row boundary is a magic number (stability pair).
 
 2. **Columns**: :refterm[proton]{#meqou-standard-model:categorical-proton} sub-shell filling order
@@ -23,7 +23,7 @@ the Borromean baryon.
 
    The sub-shell capacities follow the spin-orbit
    splitting of the harmonic oscillator levels
-   ([shell-transition knot](#meqou-standard-model:conj:shell-transition-knot)):
+   ([shell-transition knot](#meqou-standard-model:prop:shell-transition-knot)):
    each sub-level $nl_j$ accommodates $2j + 1$ protons.
    The electron shell structure is determined by the
    eigenvalues of the photon-electron transfer matrix

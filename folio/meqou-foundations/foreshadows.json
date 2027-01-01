@@ -212,7 +212,7 @@
         "tbl:shell-closure-nf-term-count-table2-data"
       ]
     },
-    "conj:shell-transition-knot": {
+    "prop:shell-transition-knot": {
       "derived": [
         "tbl:shell-transition-knot-table1-data",
         "tbl:shell-transition-knot-table2-data",
@@ -2062,10 +2062,10 @@
     "rem:homological-shell-condensation-interpretation": {
       "derived": [],
       "declared": [
-        "conj:categorical-neutrality-saturated-shells"
+        "rem:categorical-neutrality-saturated-shells"
       ],
       "effective": [
-        "conj:categorical-neutrality-saturated-shells"
+        "rem:categorical-neutrality-saturated-shells"
       ]
     },
     "rem:jet-planck-steps": {

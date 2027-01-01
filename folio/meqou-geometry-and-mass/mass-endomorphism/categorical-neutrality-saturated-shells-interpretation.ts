@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:categorical-neutrality-saturated-shells",
+  interprets: "rem:categorical-neutrality-saturated-shells",
   label: "rem:categorical-neutrality-saturated-shells-interpretation",
   title:
     "Self-conjugate support, the dropped locality assumption, and operator-level vs character-sum reading",
@@ -13,7 +13,7 @@ export default remark({
     "categorical-neutrality",
   ],
   uses: [
-    "conj:categorical-neutrality-saturated-shells",
+    "rem:categorical-neutrality-saturated-shells",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
     "rem:phi-n-global-section",
   ],

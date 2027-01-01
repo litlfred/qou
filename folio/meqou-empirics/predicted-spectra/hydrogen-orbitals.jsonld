@@ -15,9 +15,9 @@
   "title": "Hydrogen orbitals: the electron word around the Borromean anchor",
   "uses": [
     "papers/meqou-empirics/blocks/ex-hydrogen-knot-structure",
-    "papers/meqou-empirics/blocks/conj-hydrogen-shell-writhe"
+    "papers/meqou-empirics/blocks/prop-hydrogen-shell-writhe"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-hydrogen-shell-writhe",
+  "interprets": "papers/meqou-empirics/blocks/prop-hydrogen-shell-writhe",
   "tags": [
     "hydrogen",
     "orbital",

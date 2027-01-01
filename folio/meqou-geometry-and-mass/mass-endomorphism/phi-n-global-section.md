@@ -23,8 +23,8 @@ That picture carries two flaws:
 
 Within this model, reconciling finite observable mass with the brane-tower propagation motivates global topological
 neutrality at saturation: at $n \in \mathfrak{M}$ with $n \geq 8$, the ribbon
-action on $\Phi_n$ is conjectured to vanish globally in the centre of the braid group
-([categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)).
+action on $\Phi_n$ is read as vanishing globally in the centre of the braid group
+([categorical neutrality of saturated shells](#rem:categorical-neutrality-saturated-shells)).
 
 **The categorical-functor view**
 
@@ -55,9 +55,9 @@ section that satisfies the saturated-shell global-neutrality
 constraint.
 
 This remark interprets the
-[categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
-only. It makes no new logical claim. The mathematical content resides in the
-saturated-shell
-and [shell-condensation](../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md)
-conjectures, which are themselves conditional on this global-section
+[categorical neutrality of saturated shells](#rem:categorical-neutrality-saturated-shells)
+only. It makes no new logical claim. The open content is in the
+saturated-shell reading
+and the [shell-condensation](../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md)
+conjecture, which both depend on this global-section
 formulation.

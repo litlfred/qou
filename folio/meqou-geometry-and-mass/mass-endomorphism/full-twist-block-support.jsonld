@@ -13,9 +13,6 @@
   "label": "prop:full-twist-block-support",
   "kind": "proposition",
   "title": "Elements fixed by the full twist live on the blocks of content sum zero",
-  "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells"
-  ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-full-twist-block-support"
   ],

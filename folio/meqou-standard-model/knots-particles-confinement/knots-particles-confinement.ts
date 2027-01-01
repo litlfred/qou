@@ -215,6 +215,7 @@ export default chapter({
         "nuclear-spin-parity-proof",
         "fermion-boson-knot-link-table-data",
         "shell-transition-knot",
+        "shell-transition-knot-proof",
         "shell-transition-knot-table1-data",
         "shell-transition-knot-table2-data",
         "shell-transition-knot-table3-data",

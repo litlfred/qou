@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Term 6 binding density: $B(Z,N)/A \\approx \\alpha \\cdot T_6(Z,N)/A^3 + \\beta + \\delta_M(Z,N)$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells"
+    "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence",
   "cites": [

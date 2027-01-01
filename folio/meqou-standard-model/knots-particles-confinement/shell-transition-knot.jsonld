@@ -5,16 +5,16 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-shell-transition-knot",
+  "@id": "papers/meqou-standard-model/blocks/prop-shell-transition-knot",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:shell-transition-knot",
-  "kind": "conjecture",
-  "title": "Stability pairs from Borromean spin-orbit shell-transition knots",
-  "uses": [
-    "papers/meqou-standard-model/blocks/conj-orbital-fourier-decomposition"
+  "label": "prop:shell-transition-knot",
+  "kind": "proposition",
+  "title": "The seven shell closures occur for the threshold three only",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-shell-transition-knot"
   ],
   "tags": [
     "stability-pairs",
@@ -25,7 +25,7 @@
     "shell-transition",
     "strand-count"
   ],
-  "leanRef": "qou:QOU.Core.ShellTransitionKnot",
+  "leanRef": "qou:QOU.Conjectures.shellClosure_eq_stabilityPairs_iff",
   "text": "shell-transition-knot.md",
   "provenance": "authored"
 }

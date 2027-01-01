@@ -16,7 +16,7 @@ export default remark({
     "magic-shell-correction",
   ],
   uses: [
-    "meqou-geometry-and-mass:conj:categorical-neutrality-saturated-shells",
+    "meqou-geometry-and-mass:rem:categorical-neutrality-saturated-shells",
   ],
   cites: ["bethe1936", "weizsacker1935", "geckpfeiffer2000", "ame2020", "ame2020tables"],
   authorNotes: [

@@ -4,7 +4,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 /-!
 # Endomorphisms built from a map through the unit are fixed by the braiding
 
-`conj:categorical-neutrality-saturated-shells` asks that the full twist fix a mass endomorphism
+The reading `rem:categorical-neutrality-saturated-shells` asks that the full twist fix a mass endomorphism
 `Φ_n` of `A^{⊗ n}` at the saturated levels only. The block does not define `Φ_n`. This file records
 what the natural reading gives when `Φ_n` is a tensor power of one endomorphism `f` that factors
 through the monoidal unit, as an integral followed by a unit map does: the braiding fixes `f ⊗ f`
