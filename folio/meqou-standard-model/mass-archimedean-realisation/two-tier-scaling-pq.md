@@ -46,7 +46,7 @@ a derivation. Three natural anchors appear in the literature:
 | Planck mass | $M_{\mathrm{Pl}} \approx 1.22 \times 10^{19}\;\mathrm{GeV}$ | spacetime-fabric models |
 
 QOU selects $m_0 = m_e$ because the electron mass is measured to high
-relative precision in CODATA and the leptonic brane tower is computable
+relative precision in CODATA \cite{codata2022} and the leptonic brane tower is computable
 from $q_0$ alone via
 $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2})/\hbar_q^2$
 ([three calibration inputs](#conj:three-calibration-inputs)). The

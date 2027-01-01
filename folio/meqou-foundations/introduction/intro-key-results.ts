@@ -8,6 +8,7 @@ export default introduction({
   renamedFrom: ["sec:introduction-overview-key-results"],
   // Plain, intuition-first voice (owner 2026-12-04); checked by skills/local/plain-voice.md.
   tags: ["introduction", "plain-voice"],
+  cites: ["codata2022"],
   uses: [
     "prose:accuracy-dashboard",
     "meqou-standard-model:prop:koide-fibre-generation-weight",
