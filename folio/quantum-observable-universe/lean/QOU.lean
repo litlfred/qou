@@ -6361,7 +6361,6 @@ import QOU.Observations.MolecularSelectionStatements
 import QOU.Observations.NeutralPairResponse
 import QOU.Observations.RingOfElectrons
 import QOU.Observations.NVTowerDepthNinetyBridge
-import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.PhotonPolarisationCount
 import QOU.Observations.PhotonPolarisationSum
 import QOU.Observations.QBirchSwinnertonDyer
@@ -6386,6 +6385,7 @@ import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
 import QOU.Observations.NucleusGeneratorSupport
 import QOU.Observations.NormalFormConjectures
+import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
