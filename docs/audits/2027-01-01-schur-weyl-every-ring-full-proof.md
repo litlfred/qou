@@ -9,7 +9,8 @@ statement is in
 
 An independent checker read the steps at `0e8c1d3f21` and found both items
 true. Its two missing reasons are included. Its third remark is met by
-defining $E_a^{(r)}$ exactly; that passage has not been read again.
+defining $E_a^{(r)}$ exactly; that passage was
+read again at `adc854ae96` and is right.
 
 ## Literature
 
