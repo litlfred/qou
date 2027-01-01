@@ -154,3 +154,7 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
 
 ## 2027-01-01T12:28:27Z heartbeat
 Re-read after a stop of about 8 h. The owner interrupted landing at 04:04Z and the merge grant ended 05:00Z. Nothing landed since 04:04Z. Approved and waiting for a new go: #22380, #22290, #22317, #22389. Illustration work is now epic qou-brv0. All worker sessions ended a turn with an error and have not been restarted.
+
+
+## 2027-01-01T13:18:01Z heartbeat
+Owner "y" to landing four; "keep workgin siblings (another another swarm amanger acive)". Landed: #22389 (3f8019ca65), #22380 (377ffae897), #22317 (e0b39097cc; text approved on the 2026-12-31 6j card). #22290 held: the coordinator had described it to the owner wrongly, so it goes back on a card. 14 sessions restarted with instructions: Koszul, binding cost, shells, audit, bond networks, gauge algebra, mass tower, N-table, filtration, 6j, nu_q, editor, solitons, Bring. Peer swarm qou-sw29 is live (heartbeat 13:04Z; PRs #22422-#22446). No standing merge grant.
