@@ -306,7 +306,7 @@ Since chosen ingredients enter, a number computed with this formula at degree th
 
 ## 7. Page text
 
-The first two texts are on the pages since 1 January 2027, on the owner's typed words *"Add it to the pages:"*. They were then reworded around the two choices of section 2c (owner card tap, *"Yes, use it (Recommended)"*), so the pages differ from the first drafts below. On the page the degree is written $r$, because $k$ is the colour there. The two rows for the table of named choices are not added, by the owner's card answer *"No, leave as is (Recommended)"*; the count stays 12.
+The first two texts are on the pages since 1 January 2027, on the owner's typed words *"Add it to the pages:"*. They were then reworded around the two choices of section 2c (owner card tap, *"Yes, use it (Recommended)"*), and then corrected to three choices (end of this section), so the pages differ from the first drafts below. On the page the degree is written $r$, because $k$ is the colour there. The two rows for the table of named choices are not added, by the owner's card answer *"No, leave as is (Recommended)"*; the count stays 12.
 
 **In `def:mass-tower-colour-fidelity`,** one paragraph after the definition:
 
@@ -323,9 +323,9 @@ The first two texts are on the pages since 1 January 2027, on the owner's typed 
 | Colours of a strand of degree `k`: one number for each of its `k − 1` bound states | — |
 | A strand acting by a scalar leaves the binding cost unchanged; averages are taken on the coloured part | — |
 
-### Correction proposed, not yet on the pages
+### Correction, now on the pages
 
-The wording now on the pages has two errors, found by the independent check: that a word acts on quark colour "by a number only" in any colour singlet, and that averages on flavour follow from the second choice. Proposed replacement, for the owner's decision.
+The first wording around two choices had two errors, found by the independent check: that a word acts on quark colour "by a number only" in any colour singlet, and that averages on flavour follow from the second choice. The text below replaced it, on the owner's card answer *"A Correct both (Recommended)"* (2027-01-01, 20:22:14Z).
 
 **In `def:mass-tower-colour-fidelity`:**
 
