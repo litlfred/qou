@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:34:05Z",
- "generatedBy": "preview-index.yml run 53145540200",
+ "generatedAt": "2027-01-01T13:37:06Z",
+ "generatedBy": "preview-index.yml run 53145713305",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,61 @@
   }
  },
  "prs": [
+  {
+   "number": 22456,
+   "title": "Hain 1994 locator for prop:dilogarithm-heisenberg-simplex-integral",
+   "stage": "draft",
+   "labels": [],
+   "head": "8425b32544078e6936be60fea5aab3887eea4e27",
+   "branch": "claude/hain-locator-dilog-heisenberg-2027-01-01",
+   "updatedAt": "2027-01-01T13:36:19Z",
+   "createdAt": "2027-01-01T13:36:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22455,
+   "title": "Gauge-algebra conjecture lot: seven Lean files on what the statements amount to",
+   "stage": "draft",
+   "labels": [],
+   "head": "6b5ee22e3abf5ce927cd25ebbe432b9fef94abcd",
+   "branch": "claude/conj-gauge-algebra-2027-01-01",
+   "updatedAt": "2027-01-01T13:36:12Z",
+   "createdAt": "2027-01-01T13:36:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22454,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 15, Z->N Batch 7): 24 statements restated coordinate-freely (88 -> 0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "716ef219341b794b1d6e4bdf7349a9d4e54b1ff6",
+   "branch": "claude/x2v3-chart-in-definition-statements-w15-2027-01-01",
+   "updatedAt": "2027-01-01T13:34:50Z",
+   "createdAt": "2027-01-01T13:34:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22408,
+   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a4fecb0aa01da316484445be1eb86cd3c692a05a",
+   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
+   "updatedAt": "2027-01-01T13:34:07Z",
+   "createdAt": "2027-01-01T04:06:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   }
+  },
   {
    "number": 22453,
    "title": "Probe: quotient-atom word-length histograms are palindromes for Z = 1..6 (counterexample at Z = 5)",
@@ -719,20 +774,6 @@
    "thread": {}
   },
   {
-   "number": 22408,
-   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "93af4d80841f7b688f172d1f3b56fc0a965ca9a1",
-   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
-   "updatedAt": "2027-01-01T04:06:58Z",
-   "createdAt": "2027-01-01T04:06:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22405,
    "title": "Base-Ring Strangle Wave 5: Refactor 19 core Lean modules to CommRing (-23 markers)",
    "stage": "merge",
@@ -1279,23 +1320,6 @@
    "branch": "claude/strangle-base-ring-exceptions-w2-2027-01-01",
    "updatedAt": "2027-01-01T03:07:34Z",
    "createdAt": "2027-01-01T03:07:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22377,
-   "title": "chore(witness): Wave 40 \u2014 drain 287 float64 hits & stamp 3 q0Anchors across 20 producers (20/20 bit-exact)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9873997f18559a0494861852b7c3216084366494",
-   "branch": "claude/stabilize-witness-q0-wave40-2027-01-01",
-   "updatedAt": "2027-01-01T03:05:56Z",
-   "createdAt": "2027-01-01T03:05:54Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
