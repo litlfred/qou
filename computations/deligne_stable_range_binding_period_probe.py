@@ -161,7 +161,7 @@ def _main() -> int:
                         S += dim_q_numeric(lam, q0)
             frac = S / T
             row[M] = mp.nstr(frac, 8)
-            fr_str.append(f"{float(frac):.4f}")
+            fr_str.append(f"{mp.nstr(frac, 5):>6}")
             if M == M_MAX_CAPTURE:
                 frac_last[n] = frac
         capture[n] = row

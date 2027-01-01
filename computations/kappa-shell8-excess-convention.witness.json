@@ -1,7 +1,7 @@
 {
   "engine": "python-stdlib",
   "engineVersion": "3",
-  "computedAt": "2026-12-16T03:39:21.967440+00:00",
+  "computedAt": "2027-01-01T04:38:18.142491+00:00",
   "computation": "kappa-shell8-excess-convention",
   "scriptFile": "probe_kappa_shell8_excess_convention.py",
   "contentBlock": "conj:magic-shell-coupling-kappa",
@@ -155,9 +155,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "8071c247d093",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "f0165cd479fd",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
