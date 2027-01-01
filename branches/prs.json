@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:24:01Z",
- "generatedBy": "preview-index.yml run 53208592447",
+ "generatedAt": "2027-01-01T22:27:23Z",
+ "generatedBy": "preview-index.yml run 53209093200",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,114 @@
  },
  "prs": [
   {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "497a54f3965bb7aa042f6ba690ec2aa86628ef7d",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T22:27:01Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22668,
+   "title": "KG backfill: when the trace radical is the Temperley-Lieb ideal, gluing along a sum of channels (MassTheory group 6)",
+   "stage": "ready",
+   "labels": [],
+   "head": "caec7cef53fba31d7f66805043bf13281f3b9bde",
+   "branch": "claude/mass-kg-backfill-6-2027-01-01",
+   "updatedAt": "2027-01-01T22:26:45Z",
+   "createdAt": "2027-01-01T22:26:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0a1bd27b5eb53becb29fd1431025113f78147a42",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:26:40Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22619,
+   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "stage": "ready",
+   "labels": [],
+   "head": "6b2d16671e795f293d6b1dd4af8a98bd6779d12b",
+   "branch": "claude/selected-choices-lean-2027-01-01",
+   "updatedAt": "2027-01-01T22:26:12Z",
+   "createdAt": "2027-01-01T20:47:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22667,
+   "title": "feat(lean): column rule and list of the simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a1a1875ed9542bc4f966df4b7b57fd6157dbe0fa",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T22:25:49Z",
+   "createdAt": "2027-01-01T22:25:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22666,
+   "title": "KG backfill: self-crossings and odd cycles, q-dimension with a long first row (MassTheory group 5)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4b1a446d6acd14b4a2c447d4ebf4cd37fb14d9e4",
+   "branch": "claude/mass-kg-backfill-5-2027-01-01",
+   "updatedAt": "2027-01-01T22:24:48Z",
+   "createdAt": "2027-01-01T22:24:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22665,
+   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
+   "stage": "ready",
+   "labels": [],
+   "head": "a16b1902d327ab86912fc935e54d4c53dc7ed52f",
+   "branch": "claude/mass-table-better-side-2027-01-01",
+   "updatedAt": "2027-01-01T22:24:36Z",
+   "createdAt": "2027-01-01T22:24:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22652,
+   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5a913d0be4488c93d798dda5584d0812e4a4f795",
+   "branch": "claude/growth-and-vertex-2027-01-01",
+   "updatedAt": "2027-01-01T22:23:55Z",
+   "createdAt": "2027-01-01T22:03:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22602,
    "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
    "stage": "ready",
@@ -107,33 +215,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 22543,
-   "title": "One-rule: Gamow-Teller half-life selection becomes a reading (qou-bb46)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ac50a4875c076924583ce605351275866dbd96ec",
-   "branch": "claude/dtg4-gamow-teller-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:22:40Z",
-   "createdAt": "2027-01-01T18:31:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22663,
-   "title": "fix(latex): replace Unicode Fraktur \ud835\udd30\ud835\udd29\u2083/\ud835\udd30\ud835\udd32(3) in block titles breaking Paper PDF",
-   "stage": "ready",
-   "labels": [],
-   "head": "a73a6045dff20bfc68aef66302cb407089ce10ea",
-   "branch": "claude/fix-latex-unicode-fraktur-2027-01-01",
-   "updatedAt": "2027-01-01T22:22:27Z",
-   "createdAt": "2027-01-01T22:22:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22538,
@@ -252,21 +333,6 @@
    }
   },
   {
-   "number": 22619,
-   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
-   "stage": "ready",
-   "labels": [],
-   "head": "b68b4a2061fdce788a4c34d2f56e819825c44df4",
-   "branch": "claude/selected-choices-lean-2027-01-01",
-   "updatedAt": "2027-01-01T22:13:29Z",
-   "createdAt": "2027-01-01T20:47:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
    "number": 22658,
    "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
    "stage": "draft",
@@ -324,21 +390,6 @@
    }
   },
   {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "b3f7543dfb7370b7f614dfb63a824d650869dd0d",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:11:28Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22654,
    "title": "State two small lemmas early: normal Hecke words, finite triple product",
    "stage": "draft",
@@ -347,18 +398,6 @@
    "branch": "claude/two-early-lemmas-2027-01-01",
    "updatedAt": "2027-01-01T22:06:07Z",
    "createdAt": "2027-01-01T22:06:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22652,
-   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bfc8ec70324a4ce968928e054da8220c1dedf34d",
-   "branch": "claude/growth-and-vertex-2027-01-01",
-   "updatedAt": "2027-01-01T22:03:23Z",
-   "createdAt": "2027-01-01T22:03:23Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -401,36 +440,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22553,
-   "title": "One-rule: axial and Cabibbo values become a definition plus a proved consequences proposition (qou-wk5c)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3754dcbfe114a86328ed3cb4bfa4e40c550c40bf",
-   "branch": "claude/dtg4-axial-cabibbo-def-2027-01-01",
-   "updatedAt": "2027-01-01T21:33:33Z",
-   "createdAt": "2027-01-01T18:46:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9db14b428047d69a63033f689b0cbd51442d7f7a",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T21:33:12Z",
-   "createdAt": "2027-01-01T17:27:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
