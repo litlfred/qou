@@ -54,3 +54,7 @@ The paper's tetrahedra belong to the connector x e^-1 (`lepton-connector-monodro
    There e swaps the two loops; the muon and tau connectors have traces 3 and 5, hyperbolic, so they fix no loop of the handle.
 
 Not decided: that the lepton tetrahedra sit on this handle. The corpus builds the layering on an abstract torus and finds the handle separately; joining them is a choice. No claim about masses.
+
+## 2027-01-01: consistency check, and the handle remark approved
+
+Findings, owner answers and the edit list: `beans/notes/qou-brv0-bring-consistency-2027-01-01.md`. Handle remark: draft PR #22482, approved "A Approve (Recommended)", lands after the Lean proof of the embedded handle (session_01EucfRpATPmS5f9QqjhyG6t). Lines in the Bring pictures are now smoothed in the hyperbolic plane; the kinks were a drawing fault.
