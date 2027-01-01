@@ -158,7 +158,7 @@ def letters(ax):
     ax.text(4.2, -.75, "each letter: the dashed edge goes, the thick edge comes", fontsize=12.5, **T)
 
 def round_edge(ax):
-    for o, z, title in ((np.array([1.8, 2.3]), complex(.5, 3 ** .5 / 2), r"$z^{6}=1$: closes"), (np.array([6.0, 2.3]), complex(.8, .6), r"$z^{6}\neq 1$: a gap")):
+    for o, z, title in ((np.array([1.8, 2.3]), complex(.5, 3 ** .5 / 2), r"six equal corners, $z^{6}=1$: closes"), (np.array([6.0, 2.3]), complex(.8, .6), r"$z^{6}\neq 1$: a gap")):
         r = 1.5; w = 1 + 0j
         for k in range(6):
             a, b = o + r * np.array([w.real, w.imag]), o + r * np.array([(w * z).real, (w * z).imag])
@@ -178,7 +178,7 @@ def growth(ax):
     ax.tick_params(labelsize=11, colors=INK)
 
 STEPS = [(step1, "1. A crossing is a step past a charge", (-.5, 8), (-.9, 5.1)), (step2, "2. Stokes round one tetrahedron", (-.4, 7.6), (-2, 5.6)),
-         (step3, "3. Two tetrahedra: the shared face cancels", (-.3, 8.2), (-2.5, 7)), (corners, "4. The picture changes: the knot at the corners", (-.5, 8.5), (-1.3, 5.3)), (letters, "5. Each letter of the word is one tetrahedron", (-.6, 8.6), (-1.1, 5.8)),
+         (step3, "3. Two tetrahedra: the shared face cancels", (-.3, 8.2), (-2.5, 7)), (corners, "4. The picture changes: the knot at the corners", (-.5, 8.5), (-1.3, 5.3)), (letters, "5. Each letter of the monodromy word is one tetrahedron", (-.6, 8.6), (-1.1, 5.8)),
          (round_edge, "6. Round an edge the shapes must close up", (-.1, 8), (-.9, 4.3)), (growth, "7. Figure-eight knot: growth of the colours and volume", None, None)]
 
 def put(ax, k):
