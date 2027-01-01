@@ -125,7 +125,7 @@ $m_e \approx 0.51100$ MeV.
 |--------|---------|:-----:|
 | $\hbar_q$ | $1 - q_0^{-1}$ | $\approx 0.09908$ |
 | $\mathfrak{E}_{\times}$ | $\tfrac{1}{2}(q_0 - q_0^{-1})$ | $\approx 0.10453$ |
-| $s$ | $q_0^{1/2} - q_0^{-1/2}$ | $\approx 0.10439$ |
+| $s$ | $\check{q}_0 - \check{q}_0^{-1}$ ($\check{q}_0^2 = q_0$) | $\approx 0.10439$ |
 | $[2]_{q_0}$ | $q_0 + q_0^{-1}$ | $\approx 2.01090$ |
 
 **Knot-particle identification.** The torus-family constituents are

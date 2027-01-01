@@ -24,6 +24,22 @@
         "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
         "evidence": "Statement matches exists_tpowSum_summand: IsCorep (Delta, epsilon), IsCoMap = (TC = DT) entrywise, h K-linear with h 1 = 1 and leftInvOp = (id (x) h)Delta = h(.)1, I,P comodule maps into tpowSum with P o I = id; idempotence = idem_of_retract. Proof follows Lean: antipodeOp/antipodeQuad, sL_coprod/sR_coprod, IsCorep.antipode_mul/mul_antipode/coprod_antipode (uniqueness of inverses), coprod_avgArr, avg_isCoMap, avg_comp, avg_id, mem_span_words, proj0_avgArr. Context: Haar instance correctly attributed to haarState_biinvariant / exists_tpowSum_summand_haar with hypothesis p^n-1 units; rem:haar-integral-hypotheses resolves (quantum-universes/haar-integral-hypotheses.ts).",
         "notes": "Non-blocking: Sweedler 1969 §14 (integrals; cosemisimple iff integral with T(1)!=0) supports the dual Maschke claim; Larson-Sweedler 1969 covers the finite-dimensional case only, which is fine as a joint citation."
+      },
+      {
+        "field_hash": {
+          "md": "7a2f20125a40",
+          "ts": "6485a378d923",
+          "lean": "eac1b6cf3ca1",
+          "lean_statement": "c43cd151d250"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-substantive": [

@@ -8,6 +8,6 @@ $$
 $$
   \mathfrak{m}(\varrho_\beta) \;=\; \mathrm{tr}_M\bigl(\Phi^{\mathrm{desc}}(\beta)\bigr) + \sum_{i=1}^{N} \mathrm{tr}_M\bigl(\Phi^{\mathrm{trans}}_i(\beta)\bigr) .
 $$
-3. *If $\int_A$ is the counit of $\Delta$, then $\mathfrak{m}(\varrho_\beta) = \mathrm{tr}_M(\beta)$. Such a $\Delta$ exists when $A$ has finite families $(b_i)$, $(b_i')$ with $\sum_i \int_A(b_i)\, b_i' = 1$, for instance dual bases of a nondegenerate form.*
+3. *If $\int_A$ is the counit of $\Delta$, then $\mathfrak{m}(\varrho_\beta) = \mathrm{tr}_M(\beta)$. Such a $\Delta$ exists when $A$ has finite families $(b_i)$, $(b_i')$ with $\sum_i \int_A(b_i)\, b_i' = 1$, for instance from a coevaluation tensor $\sum_i b_i \otimes b_i'$ of a nondegenerate Frobenius form.*
 
 The equalities hold in $R$. No absolute value and no norm is taken, and none is needed: a comparison with a measured value applies them [after the mass is computed](#meqou-geometry-and-mass:def:mass-identity). In particular item 2 is a splitting of the value. It does not split an absolute value. On a level of the brane tower where some transient cycle has nonzero mass, [the traces of left multiplication do not determine the mass](#meqou-geometry-and-mass:prop:topological-mass).

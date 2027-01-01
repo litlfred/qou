@@ -52,7 +52,7 @@ $\sigma_i \mapsto \sigma_i^{-1}$ on braid words, records that it
 
 In its two-strand diagram $\nu_e$ is the closure of $\sigma_1$. The braid words are $\nu_e = \sigma_1$ and, under the three-strand electron assignment
 ([electron](#meqou-standard-model:def:electron-knot)), $e^- = \sigma_0\sigma_1\sigma_0$, with
-mirrors $\sigma_1^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ --- distinct braid words
+mirrors $\sigma_1^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, which are distinct braid words
 (the neutrino words close to the unknot, the electron words to the positive and
 negative Hopf links), which is exactly how the mirror acts freely. Both electron
 words have writhe $\pm 3$.
@@ -69,7 +69,7 @@ $u_R$) is not yet represented.
 **And it is refuted, under both readings of the gauge freedom.**
 
 *Markov II.* Stabilisation raises the writhe by $1$ without changing the link,
-so $L$ jumps from $0$ to $1$ on the baryon --- violating conservation clause 3
+so $L$ jumps from $0$ to $1$ on the baryon, violating conservation clause 3
 above, which requires $\Delta L = 0$ under Markov moves.
 
 *Minimal-level normal forms.* The escape from the first refutation was that
@@ -79,7 +79,7 @@ it. The neutrino words $\sigma_1^{\pm 1}$ close to $\unknot = T_{2,1}$, the **un
 braid index is $1$: its minimal-level normal form is the *empty* word, and so is
 its mirror's. At the level where the framework says observables live, $\nu_e$
 and $\nu_e^{\sigma}$ are the **same state**, and no function of the state can
-give them $+1$ and $-1$ --- quite apart from $\mathrm{sign}(0) = 0 \neq +1$.
+give them $+1$ and $-1$, quite apart from $\mathrm{sign}(0) = 0 \neq +1$.
 This is proved, and it is the same obstruction
 established above for the unframed knot type,
 reappearing once the canonical representative is pinned.
@@ -87,7 +87,7 @@ reappearing once the canonical representative is pinned.
 So the "carrier is the braid word, not the knot type" escape is unavailable at
 minimal level, where the braid word is determined by the knot type. Thus $L = \mathrm{sign}(w)$ is refuted; lepton number itself and the $Y = B - L$
 route are untouched, and what the refutation locates is that $L$ must come from
-data the writhe does not carry --- the framing or the smoothing history, not the
+data the writhe does not carry: the framing or the smoothing history, not the
 crossing sum.
 
 **The antiparticle is told by the strand, not by the word.** The [antiparticle](#meqou-standard-model:def:antiparticle) keeps the sign of every crossing and has the dual strand weights, so a lepton and its antilepton have the same writhe. The mirror pairs in the paragraphs above are a lepton's word and the mirror picture of its antilepton, and only in that picture does the orientation of the word separate them. The refutation of $L = \mathrm{sign}(w)$ above does not depend on this and still stands. The weights are data the writhe does not carry, of the kind the refutation calls for.

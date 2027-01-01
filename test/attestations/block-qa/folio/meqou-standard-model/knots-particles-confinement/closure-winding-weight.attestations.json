@@ -23,6 +23,23 @@
         },
         "reviewed_tree": "38a6bdfa822493f5a9a0ed087feebb73eb86f994",
         "notes": "Clauses 1-4 are the four conjuncts of closure_winding_weight. Components are the orbits of the strand permutation; the graded ring is any Z-graded ring, not assumed commutative."
+      },
+      {
+        "field_hash": {
+          "md": "3aa9f33410b9",
+          "ts": "1bfefea085e5",
+          "lean": "d5575b53c15d",
+          "lean_statement": "df24ab479471"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/BraidsAndKnots/ClosureReebWeight.lean :: closure_winding_weight: winding parity mod 2, nonzero winding for odd strand count, T(2,n) zero-winding iff n even, and zero total weight of strand-permuted products of weight-(w_i - w_j) representative functions.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

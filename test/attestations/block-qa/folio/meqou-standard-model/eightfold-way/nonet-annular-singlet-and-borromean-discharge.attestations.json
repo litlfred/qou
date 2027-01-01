@@ -39,6 +39,21 @@
         "reviewed_at": "2026-12-22T20:13:30.523Z",
         "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
         "notes": "Statement names E_8 the complementary quasi-idempotent and drops the cleared-sigma_2 wording; the Lean uses op21Sigma1 = (q,0;-1,-q^-1) uncleared, so the statement now matches it. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      },
+      {
+        "field_hash": {
+          "md": "45c87b0d93c3",
+          "ts": "992062d208a0",
+          "lean": "c57c781e63b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }
