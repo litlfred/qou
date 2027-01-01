@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-link-complement-first-homology",
+  "branch": "claude/link-complement-first-homology",
+  "pr": 21425,
+  "prClosedAt": "2027-01-01T23:41:35Z",
+  "prMerged": false,
+  "buildRecord": {
+    "builtAt": "2026-12-28T23:17:00Z",
+    "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

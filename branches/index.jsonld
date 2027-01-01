@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T23:41:06Z",
+  "prov:generatedAtTime": "2027-01-01T23:44:24Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -86,23 +86,6 @@
       "newPages": 15,
       "pr": 21448,
       "title": "Prove that the Jones polynomial is not zero at odd prime power levels"
-    },
-    {
-      "@id": "./claude-link-complement-first-homology/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-link-complement-first-homology/_build-record.json"
-      },
-      "slug": "claude-link-complement-first-homology",
-      "branch": "claude/link-complement-first-homology",
-      "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
-      "builtAt": "2026-12-28T23:17:00Z",
-      "newPages": 4,
-      "pr": 21425,
-      "title": "Replace the Borromean duality conjecture by the first homology of link complements"
     },
     {
       "@id": "./claude-borromean-least-action-2026-12-28/",

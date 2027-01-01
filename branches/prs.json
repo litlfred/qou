@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:41:06Z",
- "generatedBy": "preview-index.yml run 53217611490",
+ "generatedAt": "2027-01-01T23:44:24Z",
+ "generatedBy": "preview-index.yml run 53217815112",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -26,11 +26,6 @@
    "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
    "builtAt": "2026-12-29T00:03:41Z",
    "newPages": 15
-  },
-  "claude-link-complement-first-homology": {
-   "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
-   "builtAt": "2026-12-28T23:17:00Z",
-   "newPages": 4
   },
   "claude-borromean-least-action-2026-12-28": {
    "commit": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
@@ -75,20 +70,65 @@
  },
  "prs": [
   {
-   "number": 22700,
-   "title": "Stale Lean Cleanup Train 7: Salvage #21376 (SO(10) 54/45), #21384 (q-Kostant Casimir), #21507 (conductor-7 survey)",
+   "number": 22408,
+   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "f3553fe60bf9d96ece457ec839fed6ad84d2006d",
-   "branch": "claude/stale-lean-rescue-train-7-2027-01-01",
-   "updatedAt": "2027-01-01T23:40:41Z",
-   "createdAt": "2027-01-01T23:40:38Z",
+   "head": "cf2fca64cb156d8076b8ec0dbea35c14717e313a",
+   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
+   "updatedAt": "2027-01-01T23:43:11Z",
+   "createdAt": "2027-01-01T04:06:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   }
+  },
+  {
+   "number": 22468,
+   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "617323c103387367086b9623038bda5b5fc3bf0c",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T23:43:09Z",
+   "createdAt": "2027-01-01T13:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
+   "stage": "ready",
+   "labels": [],
+   "head": "83aced8398e2b584b79ade70f7ea65bdba7e033f",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T23:42:41Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22701,
+   "title": "The Standard Model axioms allow a Majorana neutrino mass",
+   "stage": "ready",
+   "labels": [],
+   "head": "8f37d51ff9fa564a086bef1c237badbc200ea23d",
+   "branch": "claude/majorana-from-axioms-2027-01-01",
+   "updatedAt": "2027-01-01T23:42:03Z",
+   "createdAt": "2027-01-01T23:42:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
    }
   },
   {
@@ -102,21 +142,6 @@
    "createdAt": "2027-01-01T22:03:23Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22468,
-   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d035ad5e4211b2785a400af5fefd03bc1f399096",
-   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
-   "updatedAt": "2027-01-01T23:40:06Z",
-   "createdAt": "2027-01-01T13:44:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
   },
   {
    "number": 22699,
@@ -193,21 +218,6 @@
    }
   },
   {
-   "number": 22610,
-   "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
-   "stage": "draft",
-   "labels": [],
-   "head": "8bfcd1feaf100bf767f03f09df44841bc93a900a",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T23:30:26Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
    "number": 22658,
    "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
    "stage": "draft",
@@ -271,23 +281,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22408,
-   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c73cef92c44947fe42b6ea569ce54b06f3706c02",
-   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
-   "updatedAt": "2027-01-01T23:17:08Z",
-   "createdAt": "2027-01-01T04:06:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
    }
   },
   {
@@ -597,32 +590,6 @@
    "createdAt": "2027-01-01T17:28:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21425,
-   "title": "Replace the Borromean duality conjecture by the first homology of link complements",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "a932cadadeff656ef6dcfa5530b5c6415da989c3",
-   "branch": "claude/link-complement-first-homology",
-   "updatedAt": "2027-01-01T16:52:22Z",
-   "createdAt": "2026-12-28T21:48:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-link-complement-first-homology",
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22472,
@@ -1430,18 +1397,6 @@
    }
   },
   {
-   "number": 21507,
-   "title": "Conductor seven survey: no built braided object carries the forced spectrum",
-   "stage": "ready",
-   "labels": [],
-   "head": "3408baedfde4677b756763e2a8baf56c06321cd6",
-   "branch": "claude/conductor-seven-survey-2026-12-29",
-   "updatedAt": "2026-12-29T08:57:25Z",
-   "createdAt": "2026-12-29T08:57:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21506,
    "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
    "stage": "ready",
@@ -1765,50 +1720,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21376,
-   "title": "Which heavy partner of the top quark the strands allow",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fe8dbd34033fead0ea736e7ac18c526cfd749b0f",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T19:56:26Z",
-   "createdAt": "2026-12-28T18:55:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21384,
-   "title": "Super time: the square of the q-deformed Dirac operator under a third relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "933f975fe5f133a503073bf76c07c81b0c51f034",
-   "branch": "claude/project-thread-xf5u5g",
-   "updatedAt": "2026-12-28T19:53:22Z",
-   "createdAt": "2026-12-28T19:30:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
    },
    "checks": {
     "preflight": "ok",
