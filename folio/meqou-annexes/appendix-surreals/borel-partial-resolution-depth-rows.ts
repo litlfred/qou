@@ -3,11 +3,11 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:borel-partial-resolution-depth-rows",
   title: "Borel's dimensions at the depth-2 and depth-3 rows",
-  interprets: "prop:borel-partial-resolution",
+  interprets: "meqou-geometry-and-mass:prop:bring-natural-field-k-ranks",
   uses: [
-    "prop:borel-partial-resolution",
-    "prop:depth-2-identification-bloch-suslin",
-    "thm:borel-regulator-bloch-wigner",
+    "meqou-geometry-and-mass:prop:bring-natural-field-k-ranks",
+    "meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models",
+    "meqou-geometry-and-mass:thm:borel-regulator-equals-bloch-wigner",
     "thm:suslin-bloch-group",
     "def:weight-two-dilogarithm-model",
     "meqou-geometry-and-mass:thm:ideal-tetrahedron-volume",

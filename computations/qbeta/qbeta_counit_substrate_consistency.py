@@ -59,8 +59,13 @@ docs/audits/2026-06-18-qbeta-counit-substrate-consistency.md.
 
 import pathlib
 import sys
+from decimal import Decimal
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 _REPO = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
@@ -155,15 +160,15 @@ def main():
     print(f"gap = ε − tr_M = h(z−1)   = {mp.nstr(gap, 20)}")
     print("-" * 64)
     print(f"COUNIT  Q_β = |ε·𝔈₀|      = {mp.nstr(counit_qbeta, 20)} MeV  "
-          f"({float(counit_res):+.3f} %)   [right tool]")
+          f"({_d(counit_res):+.3f} %)   [right tool]")
     print(f"  closed form cross-check  = {mp.nstr(counit_closed, 20)} MeV")
     print(f"TRACE   Q_β = |tr_M·𝔈₀|   = {mp.nstr(trace_qbeta, 20)} MeV  "
-          f"({float(trace_res):+.3f} %)   [wrong tool]")
+          f"({_d(trace_res):+.3f} %)   [wrong tool]")
     print("-" * 64)
-    print(f"N=0 truncation bound  ℏ_q²/(1−ℏ_q²) = {float(n0_bound_pct):.4f} %")
-    print(f"  observed counit residual           = {float(abs(counit_res)):.4f} %"
+    print(f"N=0 truncation bound  ℏ_q²/(1−ℏ_q²) = {_d(n0_bound_pct):.4f} %")
+    print(f"  observed counit residual           = {_d(abs(counit_res)):.4f} %"
           f"   ({'WITHIN' if abs(counit_res) <= n0_bound_pct else 'EXCEEDS'} bound)")
-    print(f"  𝔈₀ derived-vs-cal gap              = {float(abs(E0_gap_pct)):.4f} %"
+    print(f"  𝔈₀ derived-vs-cal gap              = {_d(abs(E0_gap_pct)):.4f} %"
           f"   ({'WITHIN' if abs(E0_gap_pct) <= n0_bound_pct else 'EXCEEDS'} bound)")
 
     # ── witness ───────────────────────────────────────────────────────

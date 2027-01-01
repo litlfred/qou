@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and let $\tau$ be a monoidal functor from a braided category to the $R$-modules. Let $Y$ be an object, let $\tau(Y)$ have a basis $(e_i)$, and let $q, r \in R$. Let $k \ge 2$ and let $i_1, \dots, i_k$ be indices with
+Let $R$ be a commutative ring and let $\tau$ be a monoidal functor from a braided category to the $R$-modules. Let $Y$ be an object, let $\tau(Y)$ be free with generators $(e_i)$, and let $q, r \in R$. Let $k \ge 2$ and let $i_1, \dots, i_k$ be indices with
 $$
   \tau(\beta_{Y,Y})(e_{i_a} \otimes e_{i_k}) = r\, e_{i_k} \otimes e_{i_a} \quad (a < k), \qquad \tau(\beta_{Y,Y})(e_{i_k} \otimes e_{i_k}) = r q\, e_{i_k} \otimes e_{i_k} .
 $$

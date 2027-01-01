@@ -53,11 +53,22 @@ del _sys, _Path, _bridge
 
 import argparse
 import json
-import math
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -116,7 +127,7 @@ def syt_count(lam: tuple[int, ...]) -> int:
         return 1
     rows = list(lam)
     cols = [sum(1 for r in rows if r > i) for i in range(rows[0])]
-    fac = math.factorial(n)
+    fac = _factorial(n)
     prod = 1
     for i, ri in enumerate(rows):
         for j in range(ri):
@@ -146,7 +157,7 @@ def evaluate_at_q0(expr) -> mp.mpf:
 # ── Check C1: Σ_λ w_λ = 1 (classical Plancherel) ─────────────────
 
 def check_C1(n: int) -> dict:
-    fac = math.factorial(n)
+    fac = _factorial(n)
     parts = partitions_of(n)
     s = sum(syt_count(lam) ** 2 for lam in parts)
     ratio = Fraction(s, fac)
@@ -275,14 +286,14 @@ def main(argv: list[str] | None = None) -> int:
     for n in range(2, args.n_max + 1):
         r = check_C1(n)
         rows.append(r)
-        print(f"  n={n:>2}: Σ = {float(r['computed']):.15f}  {'PASS' if r['passed'] else 'FAIL'}")
+        print(f"  n={n:>2}: Σ = {_d(r['computed']):.15f}  {'PASS' if r['passed'] else 'FAIL'}")
 
     # C4: tilde-Wedderburn at q_0
     print("\n[C4] tilde-Wedderburn Σ_λ w̃_λ at q_0")
     for n in range(2, args.n_max + 1):
         r = check_C4(n)
         rows.append(r)
-        print(f"  n={n:>2}: Σ = {float(r['computed']):.10f}", end="")
+        print(f"  n={n:>2}: Σ = {_d(r['computed']):.10f}", end="")
         if n == 12:
             print(f"  (expected ≈ 1.51)  {'PASS' if r['passed_at_n12'] else 'FAIL'}")
         else:
@@ -293,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     for n in range(2, args.n_max + 1):
         r = check_C5(n)
         rows.append(r)
-        print(f"  n={n:>2}: Σ = {float(r['computed']):.15f}  {'PASS' if r['passed'] else 'FAIL'}")
+        print(f"  n={n:>2}: Σ = {_d(r['computed']):.15f}  {'PASS' if r['passed'] else 'FAIL'}")
 
     # C8: z at q_0
     print("\n[C8] Markov parameter z at q_0")

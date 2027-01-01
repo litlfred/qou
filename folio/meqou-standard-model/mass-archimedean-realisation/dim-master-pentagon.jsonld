@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Ding–Iohara–Miki master Pentagon as unified ancestor of Macdonald + $q$-dilog Pentagons",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-macdonald-hook-telescope",
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope",
     "papers/meqou-standard-model/blocks/conj-pachner-pentagon-borromean",
     "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element"
   ],

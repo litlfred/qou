@@ -387,7 +387,7 @@ def _fit_dipole_dual(
 
 
 def _median_arb(vals: list[flint.arb]) -> flint.arb:
-    sv = sorted(vals, key=lambda x: float(x.mid().str(15, radius=False)))
+    sv = sorted(vals, key=lambda x: mp.mpf(x.mid().str(20, radius=False)))
     m = len(sv)
     if m % 2 == 1:
         return sv[m // 2]

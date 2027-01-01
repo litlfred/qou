@@ -11,8 +11,7 @@ Part (iii) of [`prop:rj-canonical-inner-product`](../../../knots-particles-confi
 at `r = 4`. Same conventions as `QOU.Archimedean.rj_canonical_inner_product`: Hecke relation
 `σ² = (q − q⁻¹)σ + 1`, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` (`qIntBal`), `z = z_D = q³/(q²+1)`.
 Everything is over a generic commutative ring `R` (§7c), with `q⁻¹ = Ring.inverse q` and `q`,
-`q² − 1`, `q² + 1` units (over a field: `q ≠ 0`, `q² ≠ 1`, `q² + 1 ≠ 0`; the field form of the
-main result is `h4_markov_rossoJones_field`).
+`q² − 1`, `q² + 1` units.
 
 ## What this file proves (sorry-free)
 
@@ -653,26 +652,5 @@ theorem h4_markov_rossoJones {A : Type*} [Ring A] [Algebra R A] (q : R)
   rw [← eval_gammaPow q s1 s2 s3 hs1 hs2 hs3 hbr hbr' hc,
     markov4_unique q s1 s2 s3 hs1 hs2 hbr (markovZD q) t ht1 hts1 hcyc hmark2 hmark3]
   exact h4Trace_rossoJones q hq hq2 hq1 s
-
-/-- **Part (iii) at `r = 4` for every Markov trace, field form** (`q ≠ 0`, `q² ≠ 1`,
-`q² + 1 ≠ 0`, Hecke relation with `q⁻¹`, `z_D = q³/(q²+1)`). -/
-theorem h4_markov_rossoJones_field {F A : Type*} [Field F] [Ring A] [Algebra F A] (q : F)
-    (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) (s1 s2 s3 : A)
-    (hs1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (hs2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
-    (hs3 : s3 * s3 = (q - q⁻¹) • s3 + 1) (hbr : s1 * s2 * s1 = s2 * s1 * s2)
-    (hbr' : s2 * s3 * s2 = s3 * s2 * s3) (hc : s1 * s3 = s3 * s1)
-    (t : A →ₗ[F] F) (ht1 : t 1 = 1) (hts1 : t s1 = q ^ 3 / (q ^ 2 + 1))
-    (hcyc : ∀ x y : A, t (x * y) = t (y * x))
-    (hmark2 : ∀ c d : F,
-      t ((c • (1 : A) + d • s1) * s2) = q ^ 3 / (q ^ 2 + 1) * t (c • (1 : A) + d • s1))
-    (hmark3 : ∀ x ∈ Algebra.adjoin F ({s1, s2} : Set A), t (x * s3) = q ^ 3 / (q ^ 2 + 1) * t x)
-    (s : ℕ) :
-    qIntBal q 2 ^ 4 * t ((s1 * s2 * s3) ^ s)
-      = qIntBal q 5 * q ^ (3 * s) + qIntBal q 3 * (q ^ s * (if s % 4 = 0 then 3 else -1))
-        + (if s % 2 = 0 then 2 else 0) := by
-  rw [← Ring.inverse_eq_inv] at hs1 hs2 hs3
-  rw [← markovZD_eq_div] at hts1 hmark2 hmark3
-  exact h4_markov_rossoJones q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit s1 s2 s3 hs1 hs2
-    hs3 hbr hbr' hc t ht1 hts1 hcyc hmark2 hmark3 s
 
 end QOU.Archimedean

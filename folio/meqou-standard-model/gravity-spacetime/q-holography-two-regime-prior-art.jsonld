@@ -15,7 +15,9 @@
   "title": "Prior art: $q$-Ward identities with separate unit-circle and real-$q$ solutions",
   "interprets": "papers/meqou-standard-model/blocks/rem-lqg-adm-ashtekar-comparison",
   "cites": [
-    "references/belaey2025"
+    "references/belaey2025",
+    "references/pdg2024",
+    "references/codata2022"
   ],
   "tags": [
     "holography",

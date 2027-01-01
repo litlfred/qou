@@ -2,7 +2,7 @@
  "computation": "mixed-multibond-interface-derive-or-refute",
  "description": "R8 derive-or-refute of the mixed multi-bond interface (11B/14N/19F \u2014 the isotopes Model G does not close): exact ledgers + residual correlates from committed witnesses; formalize-first cone prune excluding every additive non-negative graph-counting extension; pre-registered candidates (a) bridge copies, (b) 3-cluster gate (11B discriminating case), (c) sub-cluster promotion with Model-G cross interface; mandatory closed-six regression. All inputs from committed witnesses + vendored AME2020; nothing recomputed, nothing tuned.",
  "audit_only": true,
- "computedAt": "2026-12-23T03:02:04.263709+00:00",
+ "computedAt": "2027-01-01T02:17:04.810517+00:00",
  "engine": "mpmath (witness-fed; no new tr_M compute)",
  "inputs": {
   "deficit_source": "alpha-cluster-volume-additivity.witness.json (committed; consistency-checked to 1e-9 MeV)",
@@ -313,9 +313,9 @@
  ],
  "allPassed": true,
  "scriptFile": "mixed_multibond_interface_probe.py",
- "scriptHash": "1d9fee8587b4",
- "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
- "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
+ "scriptHash": "82e30a23030e",
+ "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
+ "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

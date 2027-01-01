@@ -2,7 +2,7 @@
 
 A functional invariant under an involution contributes exactly zero to the split across it, and a sum of such sectors splits exactly like its remainder. The rule consumes an enumeration: that the sectors listed are all of them, and that each is invariant. Omitting one non-invariant sector makes the conclusion false rather than weaker.
 
-Sector by sector, one entry of that enumeration fails. The unified mass formula ([Unified mass formula: tower + Frobenius co-Casimir correction](knot-mass-formula-unified.md)) carries three terms — descended trace, :refterm[brane]{#meqou-annexes:brane} tower, Frobenius co-Casimir — and the four sectors named above overlap them only partly; the brane tower is missing from the list, though invariance holds for it anyway.
+Sector by sector, one entry of that enumeration fails. The [six-term mass expression](#def:six-term-mass-expression) carries a descended trace, a :refterm[brane]{#meqou-annexes:brane} tower and a Frobenius co-Casimir term, and the four sectors named above overlap them only partly; the brane tower is missing from the list, though invariance holds for it anyway.
 
 | sector | status under generator sign-flip |
 |---|---|

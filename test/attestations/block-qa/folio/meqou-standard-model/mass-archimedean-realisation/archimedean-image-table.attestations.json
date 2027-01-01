@@ -730,6 +730,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/archimedean-image-table.md still retains 'The physically deepest entries are:' (:34) and 'Row 5 (HOMFLYPT) is the highest-value open infrastructure target: it gives the **entire** N-indexed family in a single computation' (:59-60).",
         "notes": "Cold re-review (qou-vstf Batch 13): unqualified prioritisation superlatives remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "ef300eecab10",
+          "ts": "8c3dd7c6ba96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced unqualified prioritisation superlatives ('The physically deepest entries are', 'highest-value open infrastructure target: it gives the **entire**') with neutral descriptions."
       }
     ],
     "trap-nonspeakable": [

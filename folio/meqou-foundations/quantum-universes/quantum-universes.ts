@@ -207,6 +207,31 @@ export default chapter({
       ],
     }),
 
+    // ── Cleared skew-Cayley unitaries, tetrahedral drift, and trace-action cores ──
+    // Promoted from Annex C (`appendix-standard-model`) under bean qou-axp1
+    // Tranche A5a: pure [CommRing R] / strictly ordered ring algebraic cores
+    // (cleared skew-Cayley unitarity, tetrahedral drift & Euler derivation,
+    // braided monodromy pressure, cleared algebraic ellipse chain, weighted
+    // trace-action exchange, and full-twist framing obstruction).
+    section({
+      title: "Cleared skew-Cayley unitaries, tetrahedral drift, and trace-action cores",
+      label: "sec:ring-first-cayley-drift-trace-cores",
+      blocks: [
+        "ring-first-cayley-drift-trace-cores-intro",
+        "cleared-skew-cayley-unitarity",
+        "cleared-skew-cayley-unitarity-proof",
+        "tetrahedral-drift-sweedler-euler",
+        "tetrahedral-drift-sweedler-euler-proof",
+        "braided-monodromy-pressure",
+        "cleared-algebraic-ellipse-chain",
+        "cleared-algebraic-ellipse-chain-proof",
+        "weighted-trace-action-exchange",
+        "weighted-trace-action-exchange-proof",
+        "framing-scalar-full-twist-obstruction",
+        "framing-scalar-full-twist-obstruction-proof",
+      ],
+    }),
+
     section({
       title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",

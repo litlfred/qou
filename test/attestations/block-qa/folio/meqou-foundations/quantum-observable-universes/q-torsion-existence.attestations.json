@@ -517,6 +517,20 @@
         "severity": "minor",
         "evidence": "'The failure of the Frobenius structure on $H$ forces the dimension bound and provides $q$-torsion leaves their rigidity.'",
         "notes": "PARTIALLY FIXED (verb only): 'provides $q$-torsion leaves their rigidity' -> 'gives $q$-torsion leaves their rigidity'. The sentence stays noun-heavy; a full recast is an author call."
+      },
+      {
+        "field_hash": {
+          "md": "ee141ea96498",
+          "ts": "17ace0501c92"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Recast the final noun-heavy sentence into clear causal prose ('Because the horizontal distribution H is non-integrable...')."
       }
     ]
   }

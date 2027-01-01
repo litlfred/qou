@@ -5,7 +5,7 @@ export default remark({
   title:
     "Chirality structure on Goncharov period classes via the bar involution",
   interprets: "prop:hecke-baer-star-generic",
-  uses: ["meqou-annexes:thm:complex-volume-finite-volume", "meqou-annexes:prop:chern-simons-orientation"],
+  uses: ["thm:finite-volume-rogers-complex-volume", "prop:hyperbolic-cs-orientation-sign"],
   cites: ["bloch2000"],
   tags: [
     "chirality",

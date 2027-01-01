@@ -18,39 +18,8 @@ tower data commute at every level:
    rank 4 obtained by pushing rank-3 witnesses forward along
    $\iota_{34}$.
 
-Moreover the square itself is not special to these two rungs. For any
-Coxeter system and any generator subset $J$, extension by zero along
-the parabolic coset decomposition intertwines both the generator
-actions and the $q = i$ nilpotents, with no hypothesis beyond subgroup
-membership; and for any marked pair $s_i, s_j$ with $m_{ij} = 3$ and
-$s_i \neq s_j$, an assignment with all four laws exists on the full
-group at every rank and on every parabolic containing the pair,
-factoring through the base-rung assignment by restriction to the
-six-element cell, with the corresponding restriction square commuting.
-Kernel exactness — the identification of the semisimple quotient with
-the isotypic slot — holds at the base rung $n = 3$; at higher rungs the
-assignment factors through a larger semisimple quotient without being
-injective on it. Strict pair-independence fails: at the $A_3$ rung the
-assignments for the two braid pairs are provably different functions,
-the indicator state of the longest cell element of one pair being read
-into the isotypic slot by that pair's assignment and annihilated by the
-other's. Coherence between distinct pairs holds along two proved edge
-classes: any symmetry of the Coxeter matrix, and any conjugation
-carrying one marked pair onto another, each inducing a group
-endomorphism along which the target pair's assignment is the pullback
-of the source pair's. The pair swap $(s_i, s_j) \mapsto (s_j, s_i)$ is
-the proved exception: it transports the six-element cell by an index
-involution, but no map on the isotypic target — linear or otherwise —
-completes its square. The coherent edges assemble: on the category of
-marked pairs, with morphisms the group homomorphisms carrying one
-marking to the other, the assignment family is a natural
-transformation from the contravariant state functor to the constant
-isotypic functor, and both proved edge classes are isomorphisms, so
-the transformation restricts to the core groupoid of marked pairs.
-This is the correct sense in which the pair-dependent family is
-canonical: not a single pair-independent map — that is refuted — but
-a coherently indexed one. The two coherence directions compose — a
-groupoid edge between pairs inside a common parabolic pastes with the
-restriction square — and the Markov trace of the cell restriction is
-intertwined by every edge, so trace values are well-defined on
-marked-pair orbits and may be quoted without naming the pair.
+The commuting square extends to arbitrary Coxeter systems. For any generator subset $J$, extension by zero along the parabolic coset decomposition intertwines both the generator actions and the $q = i$ nilpotents. Whenever a marked pair $(s_i, s_j)$ satisfies $m_{ij} = 3$ and $s_i \neq s_j$, an assignment obeying all four laws exists on the full group and on every parabolic subgroup containing the pair; it factors through the base-rung assignment via restriction to the six-element cell, and the resulting restriction square commutes. Kernel exactness (the isomorphism between the semisimple quotient and the isotypic slot) holds at the base rung $n = 3$, whereas at higher rungs the assignment factors through a larger semisimple quotient without being injective on it.
+
+Pair-independence fails already at the $A_3$ rung: the two braid pairs define distinct assignments, because the indicator state of the longest cell element of one pair maps into the isotypic slot under that pair's assignment and maps to zero under the other's. Instead, distinct pairs are linked by two proved classes of coherence morphisms: symmetries of the Coxeter matrix and conjugations carrying one marked pair onto another. Each induces a group endomorphism along which the target pair's assignment equals the pullback of the source pair's. By contrast, the orientation-reversing swap $(s_i, s_j) \mapsto (s_j, s_i)$ permutes the six-element cell by an index involution, and no map on the isotypic target (linear or otherwise) completes its square.
+
+On the category of marked pairs and marking-preserving group homomorphisms, the assignments therefore form a natural transformation from the contravariant state functor to the constant isotypic functor. Because both proved edge classes are invertible, this natural transformation restricts to the core groupoid of marked pairs, replacing a single pair-independent map by a groupoid-equivariant family. Groupoid edges inside a common parabolic subgroup paste compatibly with parabolic restriction squares, and every edge intertwines the Markov trace of the cell restriction, making trace values invariant across marked-pair orbits.

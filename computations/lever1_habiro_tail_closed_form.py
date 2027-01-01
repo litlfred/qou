@@ -150,7 +150,13 @@ def main() -> int:
                     "the post-(q−1)² cofactor is cyclotomic for n≤5 and non-cyclotomic bar-even for "
                     "n≥6 (degrees 8,10,14,28…) ⇒ no finite general closed form (non-q-holonomic), "
                     "the fork's structural cause."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure symbolic polynomial degree analysis of Habiro tail "
+                "denominators over Q(q); never evaluates numerical q0"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

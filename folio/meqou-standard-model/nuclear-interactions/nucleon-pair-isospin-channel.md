@@ -13,9 +13,9 @@ $$
 $$
 
 carrying total isospin $T(pp) = T(nn) = T(pn_{\mathrm{sym}}) = 1$ and
-$T(pn_{\mathrm{alt}}) = 0$, the decomposition
-$I = \tfrac12 \otimes I = \tfrac12 \;=\; (I{=}1) \oplus (I{=}0)$ of dimensions
-$3 + 1 = 2 \times 2$. The *colour system* of a pair is the summand of
+$T(pn_{\mathrm{alt}}) = 0$, from the tensor product
+$(I = \tfrac12) \otimes (I = \tfrac12) = (I = 1) \oplus (I = 0)$ of dimensions
+$2 \times 2 = 3 + 1$. The *colour system* of a pair is the summand of
 $T_1 \otimes T_1$ its interface draws on, one of
 $\mathrm{altT_1} = T_1$ or $\mathrm{symAH} = A \oplus H$. The **:defterm[selection map]{#nucleon-pair-isospin-channel}** is
 
@@ -32,10 +32,10 @@ $$
 Two couplings and no others carry overall antisymmetry under simultaneous exchange of
 the colour-sheet and flavour labels: exchange-symmetric flavour with the
 antisymmetric colour summand, and exchange-antisymmetric flavour with the symmetric
-one. The map above is that pairing written out. The hypothesis that the physical
-interface realises it is a named physical assumption, not a theorem --- nucleon-level
-Fermi statistics constrains the full wavefunction, space $\otimes$ spin $\otimes$
-isospin $\otimes$ colour, and not this sub-sector in isolation --- and it is carried
+one. The map above writes out that pairing. Treating it as a property of the physical
+interface is a named physical assumption rather than a theorem: nucleon-level
+Fermi statistics constrains the full wavefunction (space $\otimes$ spin $\otimes$
+isospin $\otimes$ colour), not this sub-sector in isolation. The assumption is carried
 as a conjecture class with no registered instance, so every consequence drawn from it
 stays conditional.
 
