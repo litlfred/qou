@@ -2,6 +2,6 @@ The :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $\xi_q$ 
 
 Cardona–Miranda–Peralta-Salas–Presas prove that on any closed 3-manifold equipped with a contact form, a Reeb vector field whose first-return map encodes a universal Turing machine exists. The trajectory-reachability problem for such fields is undecidable. The Reeb flow is computationally universal in the classical sense of Church and Turing.
 
-Because $\xi_q$ is the Reeb derivation of a contact form $\varTheta$ on the state bundle, every fibre $\mathcal{S}_p$ can host a Turing-complete Reeb flow. Universal computation is therefore a property the :refterm[quantum observable universe]{#quantum-observable-universe} inherits from the contact geometry that the Frobenius--Hopf :refterm[aether]{#meqou-annexes:aether} defines on $\mathcal{S}$.
+Because the Frobenius--Hopf :refterm[aether]{#meqou-annexes:aether} endows the state bundle $\mathcal{S}$ with the contact form $\varTheta$ and Reeb derivation $\xi_q$, any closed $3$-dimensional contact fibre $\mathcal{S}_p$ admits a Reeb flow capable of encoding a universal Turing machine (though establishing that the specific categorical flow of $\xi_q$ itself realises universal computation remains separate from this existence result).
 
 The discrete roots-of-unity specialisations form the finite-level quantum-mechanical counterparts of this Reeb flow.

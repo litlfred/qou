@@ -678,6 +678,20 @@
         },
         "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
         "evidence": "Removed thesis-restatement sentence in paragraph 4 while retaining the roots-of-unity observation."
+      },
+      {
+        "field_hash": {
+          "md": "f78633bbde99",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "15157ae0ce3587e9f8089d5b9d908080ce93f581",
+        "notes": "R7 review follow-up: replaced loose 'can host ... is therefore a property' leap with honest statement that a closed 3D contact fibre admits a universal Reeb flow, distinguishing existence from the specific categorical flow xi_q."
       }
     ],
     "trap-performed-warmth": [
@@ -763,6 +777,20 @@
         },
         "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
         "evidence": "Replaced abstract padding 'inherits the structural capacity to embed' with direct 'can host a Turing-complete Reeb flow'."
+      },
+      {
+        "field_hash": {
+          "md": "f78633bbde99",
+          "ts": "0d0a15eb0792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "15157ae0ce3587e9f8089d5b9d908080ce93f581",
+        "notes": "R7 review follow-up: paragraph 3 remains clear and speakable while accurately separating existence of a universal Reeb flow from properties of xi_q itself."
       }
     ]
   }

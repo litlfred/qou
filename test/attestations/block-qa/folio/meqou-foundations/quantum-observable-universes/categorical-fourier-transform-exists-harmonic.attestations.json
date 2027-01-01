@@ -133,6 +133,20 @@
         },
         "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
         "evidence": "Replaced content-free closing clause 'would underpin the harmonic analysis on the categorical Frobenius-Hopf algebra A' with concrete decomposition into irreducible components."
+      },
+      {
+        "field_hash": {
+          "md": "2334e38ca0cd",
+          "ts": "3589d45ae2de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "15157ae0ce3587e9f8089d5b9d908080ce93f581",
+        "notes": "R7 review follow-up: kept projection existence explicitly conjectured and dropped 'uniquely' so the claim is not strengthened beyond the original text."
       }
     ],
     "trap-meta-commentary": [
