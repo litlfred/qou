@@ -6,6 +6,6 @@ The atom is a full element of a smaller algebra times one fixed word, and the le
 
 *All words occur.* There are $(m+1)!$ normal words on $m + 1$ strands. If $P_Z$ has that many terms, so has $E$, and every normal word occurs in $E$.
 
-*Symmetry.* A normal word on $m + 1$ strands is a product of descending runs of lengths $j_1, \dots, j_m$ with $0 \le j_k \le k$, chosen freely. Replacing each $j_k$ by $k - j_k$ is a bijection that sends length $\ell$ to $m(m+1)/2 - \ell$. So the lengths are distributed symmetrically, and after the shift by $r$ they still are, with $s = m(m+1)/2 + 2r$.
+*Symmetry.* A normal word on $m + 1$ strands is a product of descending runs of lengths $j_1, \dots, j_m$ with $0 \le j_i \le i$, chosen freely. Replacing each $j_i$ by $i - j_i$ is a bijection that sends length $\ell$ to $m(m+1)/2 - \ell$. So the lengths are distributed symmetrically, and after the shift by $r$ they still are, with $s = m(m+1)/2 + 2r$.
 
 *Five and six electrons.* Here the [term count is $24 = 4!$](#conj:shell-closure-nf-term-count) and $m = 3$. The four-strand lengths are distributed as $1, 3, 5, 6, 5, 3, 1$, and $r = 3$ for $Z = 5$, where $k = 2$, and $r = 6$ for $Z = 6$, where $k = 3$. $\square$
