@@ -2,7 +2,7 @@
 # qou-x3iv
 $schema: bean/1.0.0
 title: 'M3 Part 8: the (-2,3,7) holomorphic blocks from its 2-dim state integral (GK q-series route) — the tranche that answers item 1'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -134,3 +134,5 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+## 2027-01-01T21:50Z — claimed (thread "5₂ Kashaev: algebraic route and horn split", b9cj lane)
