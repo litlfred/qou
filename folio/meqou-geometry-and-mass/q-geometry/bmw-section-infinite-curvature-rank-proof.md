@@ -1,0 +1,1 @@
+For any $x \in \mathrm{BMW}_n(R)$, its curvature is $C(x) = x - s(\pi(x))$. Applying this to $x = s(h)$ and using $\pi(s(h)) = h$ gives $C(s(h)) = s(h) - s(h) = 0$. Consequently every trace term on every cup--cap block vanishes, so the infimum of cup--cap depth over the empty set of nonzero blocks is $\infty$, differing from every finite $r \in \mathbb{N}$. $\square$

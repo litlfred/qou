@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d5ea519ba5f",
+          "ts": "0cf06d74883f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package: matches [CommRing R] H_2 folded-history collapse, H_3 two-row sector trace identity, and Gelfand-Tsetlin J_2, J_3 vs non-commuting braid obstruction."
+      }
+    ]
+  }
+}

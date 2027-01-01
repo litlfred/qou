@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/borromean-n-dim-jones",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/borromean-n-dim-jones"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8119f167abab",
+          "ts": "e00a218c11b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean: matches Habiro Laurent formula for J_{B_3}(N) over any commutative ring with unit q."
+      }
+    ]
+  }
+}

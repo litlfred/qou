@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The ring-first folded-walk history collapse, two-row Schur--Weyl sector identity on $H_3(R, q)$, and Gelfand--Tsetlin eigenbasis dichotomy are proved in Volume 1 ([folded-walk spectral collapse](#meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse)).
+
 *Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q q^{-1} = 1$, and set $h_A = q - q^{-1}$ and $[2]_q = q + q^{-1}$.*
 
 1. **($H_2(R, q)$ folded-history recursion vs two-eigenvalue collapse.)**

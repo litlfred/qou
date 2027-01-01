@@ -141,6 +141,21 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (642ff1cf816a) is unchanged since prior pass (agent:claude-opus-5-6, md=7301ab190719), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "3ce21ab5524d",
+          "ts": "bfa7a24d2a97",
+          "lean": "60cfcc864e1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Information.skein_transseries_grade_and_counting_decision_barrier and Vol 1 prop:skein-transseries-counting-barrier."
       }
     ],
     "proof-substantive": [

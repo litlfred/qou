@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.CrystalReduction.crystal_reduction_readings",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:gs-normal-form-crystal-readings", 
     "meqou-foundations:def:hecke-normal-form",
     "meqou-foundations:prop:hecke-simple-modules-restricted",
     "meqou-foundations:prop:restricted-partitions-crystal",

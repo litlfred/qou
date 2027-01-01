@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Habiro's cyclotomic expansion of the coloured Jones polynomials of a knot",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
     "papers/meqou-standard-model/blocks/prop-cyclotomic-expansion-criterion",
     "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots"
   ],

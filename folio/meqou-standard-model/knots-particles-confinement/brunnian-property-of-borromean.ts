@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.KnotTheory.Brunnian.borromean_brunnian",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:borromean-brunnian-unlinking", 
     "def:borromean-baryon",
     "rem:borromean-topological-confinement",
   ],

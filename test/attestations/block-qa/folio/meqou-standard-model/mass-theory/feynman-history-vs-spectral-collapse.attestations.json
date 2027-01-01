@@ -23,6 +23,20 @@
         },
         "reviewed_at": "2026-12-09T13:53:13.359Z",
         "notes": "Verified 1-to-1 equivalence between all 3 items of thm:feynman-history-vs-spectral-collapse / prf:feynman-history-vs-spectral-collapse and Stage-T2 package feynman_history_vs_spectral_collapse_package in QOU/MassTheory/FeynmanHistoryVsSpectralCollapse.lean (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical)."
+      },
+      {
+        "field_hash": {
+          "md": "db756a28c290",
+          "ts": "2d9891220733"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package and Vol 1 thm:hecke-folded-walk-spectral-collapse."
       }
     ]
   }

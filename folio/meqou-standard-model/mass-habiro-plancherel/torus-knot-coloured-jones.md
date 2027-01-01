@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The Rosso--Jones and Morton formulas for torus knots $T(p, t)$ and Habiro's trefoil expansion are proved in Volume 1 ([torus-knot $N$-dimensional Jones polynomials](#meqou-geometry-and-mass:thm:torus-knot-n-dim-jones)).
+
 For a braid $\beta$ and $N \ge 1$ let $J_N(\beta) \in \mathbb{Z}[u^{\pm 1}]$ be the coloured Jones polynomial of the closure of $\beta$, in the variable $q = u^4$: close all strands of $\beta$ but the first, each coloured by the $N$-dimensional irreducible representation; the result acts on the first strand by the number $J_N(\beta)$ \cite{murakami-murakami2001}. So $J_1 = 1$, and the unknot has value $1$. For $p \ge 2$ and $t \ge 1$ put $\beta_{p,t} = (\sigma_1 \sigma_2 \cdots \sigma_{p-1})^t \in B_p$. If $p$ and $t$ are coprime, the closure of $\beta_{p,t}$ is the torus knot $T(p,t)$.
 
 1. **Rosso–Jones formula.** For coprime $p \ge 2$, $t \ge 1$ and every $N \ge 1$, the sum being over the $N$ weights $y = N-1, N-3, \dots, 1-N$ of the colour,

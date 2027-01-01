@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "The singlet summand $V_-$ and the unit object",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-two-strand-singlet-unit-trace",
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],

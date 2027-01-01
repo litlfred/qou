@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The general categorical trace identity $\mathrm{tr}_q(e_-) = 1$ identifying the exclusion-channel singlet idempotent with the monoidal unit is stated in Volume 1 ([exclusion singlet unit trace](#meqou-geometry-and-mass:rem:two-strand-singlet-unit-trace)).
+
 In [two-strand spectral completeness](#thm:em-spectral-completeness) the summand
 $V_-$, the image of $e_-$, has endomorphism ring $R$. It is a copy of the unit object,
 $V_- \cong \emptystrand$, and so $\mathrm{tr}_q(e_-) = 1$, once the self-duality pairing of

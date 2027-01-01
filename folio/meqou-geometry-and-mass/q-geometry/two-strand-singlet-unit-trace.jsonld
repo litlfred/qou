@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-two-strand-singlet-unit-trace",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:two-strand-singlet-unit-trace",
+  "kind": "remark",
+  "title": "Categorical unit trace of the exclusion-channel singlet idempotent",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+  ],
+  "tags": [
+    "spectral-completeness",
+    "singlet",
+    "two-strand",
+    "unit-object",
+    "exclusion-channel"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one",
+  "text": "two-strand-singlet-unit-trace.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ae77dfcc9330",
+          "ts": "2f599075ada9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidsAndKnots.unit_modulus_eigenvalue_package: matches det rho_{(2,1)}(beta)=1 for even words, |chi| <= 2 unit-modulus criterion, sigma_1^2 counterexample, and exact Borromean trace = 2 at q=1."
+      }
+    ]
+  }
+}

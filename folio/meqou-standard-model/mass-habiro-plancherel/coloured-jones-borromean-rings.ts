@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:thm:coloured-jones-twist-knots"],
+  uses: ["meqou-geometry-and-mass:thm:borromean-n-dim-jones", "meqou-geometry-and-mass:thm:coloured-jones-twist-knots"],
   cites: ["habiro2000", "rolfsen"],
   tags: ["coloured-jones", "borromean-rings", "cyclotomic", "habiro", "classical", "knot-invariant"],
 });

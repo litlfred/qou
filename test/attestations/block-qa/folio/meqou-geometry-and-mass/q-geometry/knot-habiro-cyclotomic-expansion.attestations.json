@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/knot-habiro-cyclotomic-expansion",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/knot-habiro-cyclotomic-expansion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ae9a021dd4a",
+          "ts": "87ecbe0ce532"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidKnot.HabiroEveryKnot.habiro_theorem: matches universal cyclotomic expansion a_i in Z[q^{+-1}], Habiro-ring element Phi_K, and Kashaev agreement at roots of Phi_{4N}."
+      }
+    ]
+  }
+}

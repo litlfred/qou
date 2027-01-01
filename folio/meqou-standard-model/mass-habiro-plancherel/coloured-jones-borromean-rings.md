@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* Habiro's integer-coefficient Laurent expansion for the $N$-dimensional Jones polynomial of the Borromean rings is proved in Volume 1 ([Borromean $N$-dimensional Jones polynomial](#meqou-geometry-and-mass:thm:borromean-n-dim-jones)).
+
 *Write $\{k\} = q^k - q^{-k}$, $[k] = \{k\}/\{1\}$ and $[k]! = [1][2] \cdots [k]$, and let $J_{B_3}(N) \in \mathbb{Z}[q^{\pm 1}]$ be the Jones polynomial of the closed braid $(\sigma_1\sigma_2^{-1})^3$ with every component coloured by the $N$-dimensional irreducible representation, normalised to be $1$ at the unknot. For all $N \ge 1$,*
 
 $$

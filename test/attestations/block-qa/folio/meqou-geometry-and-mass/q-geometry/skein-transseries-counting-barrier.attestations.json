@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/skein-transseries-counting-barrier",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/skein-transseries-counting-barrier"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "053f5dd7e4ad",
+          "ts": "ebf007ef82bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Information.skein_transseries_grade_and_counting_decision_barrier: matches finite birthday vs level>=1 tree cost, propositional Toda independence, JVW vs Kummer divisor mismatch, and uncoupled specialization verdicts."
+      }
+    ]
+  }
+}

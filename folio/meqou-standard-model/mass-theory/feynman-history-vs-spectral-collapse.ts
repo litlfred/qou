@@ -9,7 +9,7 @@ export default theorem({
     validation: "leanok",
   },
   proofs: ["prf:feynman-history-vs-spectral-collapse"],
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse", 
     "meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner",
     "meqou-geometry-and-mass:prop:h3-markov-wenzl-weights",
     "meqou-foundations:lem:feynman-eigenbasis-decomposition",

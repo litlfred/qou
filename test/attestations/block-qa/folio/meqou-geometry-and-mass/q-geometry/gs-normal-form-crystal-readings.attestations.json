@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/gs-normal-form-crystal-readings",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/gs-normal-form-crystal-readings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5e8ea8f03f76",
+          "ts": "cb11c19458d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidKnot.CrystalReduction.crystal_reduction_readings: matches failure of strict step-only residue rule r(k,a) at n=3 and existence of loose tower-compatible map for e != 1."
+      }
+    ]
+  }
+}

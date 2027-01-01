@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:def:curvature-rank", "meqou-foundations:def:hecke-curvature-2-cocycle"],
+  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", "meqou-foundations:def:curvature-rank", "meqou-foundations:def:hecke-curvature-2-cocycle"],
   cites: ["wenzl1990"],
   proofs: ["prf:curvature-rank-no-gb-stratification"],
   tags: ["curvature-rank", "bmw-algebra", "hecke-algebra", "gb-filtration"],

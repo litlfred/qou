@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-hecke-folded-walk-spectral-collapse",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:hecke-folded-walk-spectral-collapse",
+  "kind": "theorem",
+  "title": "Ring-first folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
+    "papers/meqou-geometry-and-mass/blocks/prop-h3-markov-wenzl-weights",
+    "papers/meqou-foundations/blocks/lem-feynman-eigenbasis-decomposition",
+    "papers/meqou-foundations/blocks/def-feynman-trace-collapse",
+    "papers/meqou-geometry-and-mass/blocks/lem-feynman-markov-identification",
+    "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hecke-folded-walk-spectral-collapse"
+  ],
+  "cites": [
+    "references/feynman1948",
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/okounkov-vershik1996",
+    "references/ram2006"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "schur-weyl",
+    "jucys-murphy",
+    "gelfand-tsetlin",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package",
+  "text": "hecke-folded-walk-spectral-collapse.md",
+  "provenance": "authored"
+}

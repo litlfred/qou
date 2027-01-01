@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-skein-transseries-counting-barrier",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:skein-transseries-counting-barrier",
+  "kind": "proof",
+  "text": "skein-transseries-counting-barrier-proof.md",
+  "provenance": "authored"
+}

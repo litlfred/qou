@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   proofs: ["prf:skein-transseries-grade-and-counting-decision-barrier"],
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:skein-transseries-counting-barrier", 
     "prop:bounded-width-trace-cost",
     "meqou-geometry-and-mass:prop:jvw-tractable-orders",
     "def:computational-horizon",

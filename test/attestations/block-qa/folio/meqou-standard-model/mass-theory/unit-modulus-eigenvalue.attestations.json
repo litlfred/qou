@@ -93,6 +93,20 @@
         },
         "reviewed_tree": "21782905082711ac0b35d0316e139ce3c6e54214",
         "evidence": "1-to-1 statement and proof equivalence verified: unit-modulus-eigenvalue.md and unit-modulus-eigenvalue-proof.md match QOU.BraidsAndKnots.unit_modulus_eigenvalue_package (BraidKnotOctonion/UnitModulusEigenvalue.lean:288-303, compiled exit 0 via lean-overlay-env.sh, 0 sorry): det rho_{(2,1)}(w) = 1 for all even-length 3-strand braid words w, ordered-ring unit-circle discriminant criterion chi^2 - 4 <= 0 <-> |chi| <= 2 with non-automatic witness chi_{(2,1)}(sigma_1^2) = q^2 + q^{-2}, and Borromean trace -(q^4 - q^2 + 1)(q^8 - 2q^6 - 2q^2 + 1)/q^6 evaluating to 2 at q = 1."
+      },
+      {
+        "field_hash": {
+          "md": "dee2b38b3bb5",
+          "ts": "be05bdacaea4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.BraidsAndKnots.unit_modulus_eigenvalue_package and Vol 1 prop:even-braid-v21-eigenvalues."
       }
     ],
     "proof-statement-integrity": [

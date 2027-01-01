@@ -24,6 +24,20 @@
         "reviewed_tree": "dd3935511c9324b8597f531baf67424052b07ca1",
         "evidence": "HeckeTemperleyLieb/CupCapDepth.lean: curvatureRank_section_ne rewrites by curvatureRank_section (curvature_section gives C(s h)=0, depth_eq_top_iff, term of 0 is 0) then WithTop.coe_ne_top; curvatureRank_one_ne covers h=1 with s 1 = 1",
         "notes": "Narrative proof follows the Lean step by step: pi o s = id gives C(s h)=0; every block term vanishes; depth of an empty set is top; top differs from every finite r. Statement matches the Lean over any commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "012921caa042",
+          "ts": "a2c3b01864ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne and Vol 1 prop:bmw-section-infinite-curvature-rank."
       }
     ]
   }

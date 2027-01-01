@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Gröbner–Shirshov reduction steps and the crystal of simple Hecke modules",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-gs-normal-form-crystal-readings",
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-foundations/blocks/prop-hecke-simple-modules-restricted",
     "papers/meqou-foundations/blocks/prop-restricted-partitions-crystal",
