@@ -204,3 +204,8 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
   - `#22386` (`S2`, `qou-qdwi` Wave 4: `25` disjoint `no_lean` expository blocks aligned, `32` genuinely QOU-specific preserved -> **100% of unambiguous `qou-qdwi` drained: `96` blocks across `#22367`/`#22371`/`#22381`/`#22386`**)
   - `#22387` (`W-C`, Base-Ring Strangle Wave 3: `18` core Lean files cleared `-23` markers, `0` `IsField` dodges, `0` JSON conflicts -> `48` active core Lean modules refactored across Waves 1-3)
 - **Active slots (5/6, 2/2 single-threaded Lean):** `W-B` (Precision Wave 42 -> 621), `W-D` (Base-Ring W4 `A->M`), `W-C` (Base-Ring W5 `Z->N`), `W-F` (Vol 2 Tranche V2-7 `mass-archimedean-realisation`), `S2` (Vol 2 Tranche V2-8 `nuclear-interactions`). `W-E` standby.
+### 2027-01-01T03:49:07Z — Iteration 34 Heartbeat (`qou-sw29`, NON-MERGING)
+- **Shipped since 03:34Z (2 more strict-PASS PRs):**
+  - `#22396` (`W-F`, Vol 2 -> Vol 1 Tranche V2-7: `13` algebraic Markov/Abel-Catalan/Jonquiere/Wenzl/holomorphic-block theorems promoted into Vol 1 `mass-endomorphism` -> **`79/103`** promoted, `mass-archimedean-realisation` core drained)
+  - `#22397` (`W-B`, Precision Wave 42: `-84 -> 0` float64 hits + `4` `q0Anchor` stamps, `20/20` bit-exact, `0` precision drops -> **`621`** cumulative zero-drift drains)
+- **Active slots (5/6, 2/2 single-threaded Lean):** `W-B` (Precision Wave 43 -> 641), `W-D` (Base-Ring W4 `A->M`), `W-C` (Base-Ring W5 `Z->N`), `S2` (Vol 2 Tranche V2-8 `nuclear-interactions`), `W-F` (Vol 2 Tranche V2-9 final sweep outside `nuclear-interactions` -> targeting `100%` of `103`!). `W-E` standby.
