@@ -1,4 +1,4 @@
-*This remark is a reading, not a result.* It records a search target: a closed form for the pair-generator term of the [graded expansion of $\rho_K$](#rem:rho-k-graded-expansion). The target is stated by agreement with measured masses to a tolerance, so it is not a mathematical statement with a truth value, and a functional found this way would be selected, not derived. Two candidates have been tried and fail; the third has not been evaluated. The text below is the record of that search.
+*This remark is a reading, not a result.* It records a search target: a closed form for the pair-generator term of the graded expansion of $\rho_K$. The target is stated by agreement with measured masses to a tolerance, so it is not a mathematical statement with a truth value, and a functional found this way would be selected, not derived. Two candidates have been tried and fail; the third has not been evaluated. The text below is the record of that search.
 
 *There exists a closed-form Wedderburn-coupled functional $f_2 : \mathbb{Q}(q) \times \mathbb{Q}(q) \times \mathbb{Q}(q) \to \mathbb{R}$ such that for every atomic Hecke word $\mathcal{B}_K \in H_{3A}(q)$:*
 
