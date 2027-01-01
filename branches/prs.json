@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:46:49Z",
- "generatedBy": "preview-index.yml run 53197210514",
+ "generatedAt": "2027-01-01T20:51:42Z",
+ "generatedBy": "preview-index.yml run 53197770885",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,18 +95,72 @@
  },
  "prs": [
   {
+   "number": 22621,
+   "title": "One vacuum for each connected component of a causal prefix",
+   "stage": "draft",
+   "labels": [],
+   "head": "e49a0f2c8dde1ad819d666c403800f7946f378d7",
+   "branch": "claude/one-vacuum-per-component-2027-01-01",
+   "updatedAt": "2027-01-01T20:50:53Z",
+   "createdAt": "2027-01-01T20:50:53Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22561,
+   "title": "Habiro-Plancherel relabels: colour superconductivity, magic-A binding and the c_k recursion become readings (Jan 1 rule)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e799fcabe84d958fed9244c968268662a9f60228",
+   "branch": "claude/habiro-plancherel-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T20:50:14Z",
+   "createdAt": "2027-01-01T19:01:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
    "number": 22560,
    "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
    "stage": "draft",
    "labels": [],
-   "head": "3764e172ffc2adafca772917333db5bbc6d2ced3",
+   "head": "0800b9750c3c0a3d20c97c08c0073f80c6705617",
    "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T20:46:20Z",
+   "updatedAt": "2027-01-01T20:49:01Z",
    "createdAt": "2027-01-01T18:59:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22605,
+   "title": "Four proofs cite the Jones\u2013Markov theorem for the trace weights",
+   "stage": "draft",
+   "labels": [],
+   "head": "029217ceeacb29a8eebb22477aaa523bc8f165aa",
+   "branch": "claude/trace-weights-cite-jones-markov-2027-01-01",
+   "updatedAt": "2027-01-01T20:48:36Z",
+   "createdAt": "2027-01-01T20:26:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22619,
+   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "stage": "ready",
+   "labels": [],
+   "head": "0d5d1dc53a655be24967dc4199a9acc7ffe38aef",
+   "branch": "claude/selected-choices-lean-2027-01-01",
+   "updatedAt": "2027-01-01T20:47:28Z",
+   "createdAt": "2027-01-01T20:47:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
   },
   {
@@ -235,21 +289,6 @@
    }
   },
   {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "2fbdfa39b64f708185a56210ef5f593ada1028b9",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T20:41:23Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22601,
    "title": "One strand of any degree: a short general chapter in the Foundations volume",
    "stage": "ready",
@@ -279,23 +318,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "e1ed6f94475dae0b936337a9ad14396e21e00bcf",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T20:37:42Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
    }
   },
   {
@@ -506,18 +528,6 @@
    }
   },
   {
-   "number": 22605,
-   "title": "Four proofs cite the Jones\u2013Markov theorem for the trace weights",
-   "stage": "draft",
-   "labels": [],
-   "head": "75f55414850c80c4460a22e99643b389c8e8194c",
-   "branch": "claude/trace-weights-cite-jones-markov-2027-01-01",
-   "updatedAt": "2027-01-01T20:26:37Z",
-   "createdAt": "2027-01-01T20:26:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22604,
    "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
    "stage": "ready",
@@ -656,21 +666,6 @@
    "createdAt": "2027-01-01T17:15:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22561,
-   "title": "Habiro-Plancherel relabels: colour superconductivity, magic-A binding and the c_k recursion become readings (Jan 1 rule)",
-   "stage": "ready",
-   "labels": [],
-   "head": "99e187909c607afad7e6fc4f5c6042d78d43937f",
-   "branch": "claude/habiro-plancherel-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:45:54Z",
-   "createdAt": "2027-01-01T19:01:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
   },
   {
    "number": 22535,
@@ -1590,29 +1585,6 @@
    "createdAt": "2027-01-01T00:34:42Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22323,
-   "title": "vol0(braids-and-knots): pull up 13 Annex C Hecke, flag, Schur\u2013Weyl & exclusion-channel blocks (qou-axp1 A2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e95eb2c4af868d1cdde02beaeb0c1e67007485b2",
-   "branch": "claude/axp1-tranche-a2-hecke-flags-vol0-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2026-12-31T23:43:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
