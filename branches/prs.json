@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:12:26Z",
- "generatedBy": "preview-index.yml run 53199924821",
+ "generatedAt": "2027-01-01T21:20:18Z",
+ "generatedBy": "preview-index.yml run 53201208687",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -89,6 +89,77 @@
   }
  },
  "prs": [
+  {
+   "number": 22635,
+   "title": "chore(lean): stale Lean rescue train 2 (#20886, #21374, #21439 CupCapClosure, #21044)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3ef992bb59b032714143b28ee0d00c52bfcd3cb",
+   "branch": "claude/stale-lean-rescue-train-2-2027-01-01",
+   "updatedAt": "2027-01-01T21:19:59Z",
+   "createdAt": "2027-01-01T21:19:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22634,
+   "title": "Axiom S0: V and W have the same q",
+   "stage": "ready",
+   "labels": [],
+   "head": "5ef041dae03b89ad70c421d7728f34d61e96d438",
+   "branch": "claude/one-q-in-s0-2027-01-01",
+   "updatedAt": "2027-01-01T21:18:58Z",
+   "createdAt": "2027-01-01T21:18:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22517,
+   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b6105586dec7917b7309695f68ac981869e11f00",
+   "branch": "claude/dtg4-outer-dressing-2027-01-01",
+   "updatedAt": "2027-01-01T21:17:16Z",
+   "createdAt": "2027-01-01T17:24:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
+   "stage": "draft",
+   "labels": [],
+   "head": "109c30a8fb94d9adc09048c21c3b75f53b54261d",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T21:13:04Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "70f470dde4b6c0de4733f4af39fd9f79867baa50",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T21:12:39Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22632,
    "title": "Plan A, step A4: Volume 0, nine results move to where they are first used",
@@ -312,18 +383,6 @@
    }
   },
   {
-   "number": 22610,
-   "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
-   "stage": "draft",
-   "labels": [],
-   "head": "ce5a48c72fb9fbc242f7f3e3e3f71f2fb69244e0",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T20:56:41Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22523,
    "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
    "stage": "ready",
@@ -419,18 +478,6 @@
    "branch": "claude/oqsl-integral-reducibility-2027-01-01",
    "updatedAt": "2027-01-01T20:44:35Z",
    "createdAt": "2027-01-01T20:44:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "c8bf2705f664f59319d0227ded262ab3c5dde44a",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T20:43:13Z",
-   "createdAt": "2027-01-01T13:44:08Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -577,23 +624,6 @@
    "createdAt": "2026-12-27T04:15:33Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22591,
-   "title": "List the six assumptions behind the muon's mass and prove that none is forced",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "1244fe467bc7c5f246ef2b930734381672b6e2b2",
-   "branch": "claude/muon-choice-assumptions-2027-01-01",
-   "updatedAt": "2027-01-01T20:20:28Z",
-   "createdAt": "2027-01-01T20:12:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJaUpbc3CELWjd8izDQyp3M"
-   }
   },
   {
    "number": 22592,
@@ -764,27 +794,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22517,
-   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8d8fe26356bcc39c322c765b59c2c30ce099aa58",
-   "branch": "claude/dtg4-outer-dressing-2027-01-01",
-   "updatedAt": "2027-01-01T19:07:51Z",
-   "createdAt": "2027-01-01T17:24:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -1759,24 +1768,6 @@
    }
   },
   {
-   "number": 21705,
-   "title": "Target 5 step 11: cell over-counting at heavy A (scope a, nothing wired)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c5fdeca7efbae7bf1d45f3a37089451612a9824c",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-30T12:31:46Z",
-   "createdAt": "2026-12-30T02:57:10Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21448,
    "title": "Prove that the Jones polynomial is not zero at odd prime power levels",
    "stage": "merge",
@@ -2398,26 +2389,6 @@
    }
   },
   {
-   "number": 21493,
-   "title": "Record owner confirmation of the bondL writhe-sign flip (qou-fi1p)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "96cc77731275b1e13e318d6fe28b2b7b36a52d87",
-   "branch": "claude/fi1p-ruling-row-17985326111846",
-   "updatedAt": "2026-12-29T08:24:30Z",
-   "createdAt": "2026-12-29T08:23:53Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21166,
    "title": "Wick-step quantum pressure between linked components in the q-ILP",
    "stage": "ready",
@@ -3003,24 +2974,6 @@
    }
   },
   {
-   "number": 20718,
-   "title": "def:hadron: constituents are quarks (excludes the electron)",
-   "stage": "ready",
-   "labels": [],
-   "head": "27a6cfb81cd5a2d4c304a08e4ade8b7295f29d37",
-   "branch": "claude/hadron-quark-constituents-2026-12-27",
-   "updatedAt": "2026-12-27T15:09:55Z",
-   "createdAt": "2026-12-27T12:49:50Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19906,
    "title": "qou-fxym: excess e_n has lower limits above kappa at every offset r = 4..51 (scope a)",
    "stage": "ready",
@@ -3111,27 +3064,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6dpvByZmfxNxuzADw"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20483,
-   "title": "Fix 5 lean.refs in the speculative chapter (real namespaces)",
-   "stage": "ready",
-   "labels": [],
-   "head": "25ea8a4d56a7b618d34ceba3eb1b65cda7eba0f1",
-   "branch": "claude/fix-broken-lean-refs-2026-12-27",
-   "updatedAt": "2026-12-27T06:42:04Z",
-   "createdAt": "2026-12-27T06:42:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    },
    "checks": {
     "preflight": "ok",
@@ -3326,24 +3258,6 @@
    "branch": "claude/mpf-json-atomic-writes-2026-12-26",
    "updatedAt": "2026-12-26T16:10:01Z",
    "createdAt": "2026-12-26T15:57:07Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20010,
-   "title": "y_\u03bb-conflation gate: case-sensitive on y (owner card)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1a403f1887adbd6d1c08e04c9886adbf5939ea16",
-   "branch": "claude/ylambda-case-sensitive-2026-12-26",
-   "updatedAt": "2026-12-26T16:10:00Z",
-   "createdAt": "2026-12-26T15:50:19Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
