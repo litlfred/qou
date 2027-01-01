@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/06c6940a03ad32c61cccc53cc25b4943e9a423f0}{\texttt{06c6940a0}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/06c6940a03ad32c61cccc53cc25b4943e9a423f0}{\texttt{06c6940a0}})}
 \end{center}
 
 \vspace{0.8em}
@@ -456,7 +456,7 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
 \phantomsection\label{rem:collatz-substrate-and-kummer-clearance}\begin{conjecture}[{The $q$-Collatz conjecture on domain-stable Laurent polynomials}]
   \label{conj:q-collatz}
   \blockannot[drafted]{conj:q-collatz}{QOU.Observations.collatz_syracuse_lift}{speculative-open-problems/collatz-framing/q-collatz-conjecture.md}
-  \uses{sec:collatz-intro, rem:collatz-substrate-and-kummer-clearance, meqou-geometry-and-mass:rem:aether-gm-torsion, meqou-foundations:def:reeb-bundle, meqou-annexes:prop:q-syracuse-lift, meqou-annexes:prop:balanced-holonomy-exclusion, meqou-geometry-and-mass:conj:qou-obstruction-reduction}
+  \uses{sec:collatz-intro, rem:collatz-substrate-and-kummer-clearance, meqou-geometry-and-mass:rem:aether-gm-torsion, meqou-foundations:def:reeb-bundle, meqou-foundations:prop:q-affine-syracuse-lift, meqou-foundations:prop:q-affine-balanced-holonomy, meqou-geometry-and-mass:conj:qou-obstruction-reduction}
 \emph{Every domain-stable nonzero element $P \in \mathbb{Z}[q^{\pm 1}]$ under the partial map $\mathcal{C}_q$ eventually reaches one of the periodic orbits $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ (a $q$-analogue of the classical $3x+1$ conjecture \cite{collatz1937,lagarias2010}).}
 
 \textbf{Direction of implication with classical Collatz.} By the Syracuse-lift theorem of the main monograph, evaluating a domain-stable orbit at $q = 1$ produces the exact classical Syracuse trajectory of $n_0 = P(1)$, and eventual periodicity of that integer trajectory forces $P$ onto one of the three Laurent cycles above. Accordingly, classical Collatz convergence implies this conjecture on all domain-stable lifts with $P(1) > 0$, whereas proving this conjecture would yield classical convergence only for the sparse subset of integers $n_0$ that admit a domain-stable Laurent lift (\hyperref[sec:collatz-intro]{chapter introduction}).
@@ -467,7 +467,7 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
 \begin{definition}[{Orbit $[2]_q$-contact average and heuristic contact locus}]
   \label{def:collatz-contact-boundary}
   \blockannot[compiled]{def:collatz-contact-boundary}{QOU.Core.collatz_contact_boundary}{speculative-open-problems/collatz-framing/collatz-contact-boundary-defn.md}
-  \uses{conj:q-collatz, meqou-annexes:def:two-q-adic-valuation}
+  \uses{conj:q-collatz, meqou-foundations:def:skein-two-q-adic-valuation}
 For a domain-stable element $P \in \mathbb{Z}[q^{\pm 1}]$ whose forward $\mathcal{C}_q$-orbit takes odd steps at indices $i_1 < i_2 < \cdots$, define the \textbf{orbit $[2]_q$-contact average} (when the limit exists) by
 \[
 \langle v_{[2]} \rangle(P) := \lim_{M \to \infty} \frac{1}{M} \sum_{m=1}^{M} v_{[2]}\!\bigl(\mathcal{C}_q(P_{i_m})\bigr),
@@ -774,7 +774,7 @@ In contrast to this categorical rank $r_q = 0$, the geometric function-field set
 \phantomsection\label{rem:bsd-bring-h1-and-kummer-torsion-wall}\begin{identification}[{Representation-fibre invariant rank versus arithmetic Mordell--Weil and Selmer rank}]
   \label{ident:bsd-fibre-rank-identification}
   \blockannot[drafted]{ident:bsd-fibre-rank-identification}{}{speculative-open-problems/birch-swinnerton-dyer-framing/bsd-fibre-rank-identification.md}
-  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, meqou-annexes:def:categorical-mordell-weil, meqou-geometry-and-mass:prop:descartes-elliptic-curve}
+  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, meqou-foundations:def:categorical-invariant-hom-group, meqou-geometry-and-mass:prop:descartes-elliptic-curve}
 The speculative $q$-BSD dictionary compares three representation-theoretic constructions on categorical Mordell--Weil data against classical arithmetic invariants \cite{tate1974}:
 
 \begin{itemize}
@@ -787,7 +787,7 @@ The speculative $q$-BSD dictionary compares three representation-theoretic const
 \begin{conjecture}[{Speculative $q$-deformed Birch and Swinnerton-Dyer conjecture}]
   \label{conj:q-birch-swinnerton-dyer}
   \blockannot[spec]{conj:q-birch-swinnerton-dyer}{QOU.Observations.QBirchSwinnertonDyer}{speculative-open-problems/birch-swinnerton-dyer-framing/q-birch-swinnerton-dyer.md}
-  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, ident:bsd-fibre-rank-identification, meqou-annexes:def:categorical-mordell-weil}
+  \uses{rem:bsd-bring-h1-and-kummer-torsion-wall, ident:bsd-fibre-rank-identification, meqou-foundations:def:categorical-invariant-hom-group}
 \emph{Let $\mathbf{C}$ be the category of a quantum observable universe with aether deformation parameter $q$ and Descartes elliptic curve $\mathcal{E}_q$. Let $\mathcal{E}_q(\mathbf{1}) =\allowbreak{} \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, E_q)$ be the invariant Hom-group of categorical rank $r_q =\allowbreak{} \mathrm{rank}\,\mathcal{E}_q(\mathbf{1})$, let $L(\mathcal{E}_q, s)$ be the formal Euler product over places of Bring's coordinate ring, and let $\mathrm{Sha}_q(\mathcal{E}_q)$ be the monoidal localisation kernel. By analogy with classical BSD \cite{tate1974}, the speculative $q$-BSD conjecture posits:}
 
 \begin{enumerate}

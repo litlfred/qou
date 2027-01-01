@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/06c6940a03ad32c61cccc53cc25b4943e9a423f0}{\texttt{06c6940a0}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/06c6940a03ad32c61cccc53cc25b4943e9a423f0}{\texttt{06c6940a0}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3372,7 +3372,7 @@ argument; there are two tetrahedra. $\square$
 So the volume constant $2\,\mathrm{Cl}_2(\pi/3)$ fixed in the
 \hyperref[prop:figure-eight-kashaev-habiro-reading]{Habiro reading of $\langle 4_1 \rangle_N$}, the value
 of this triangulation, and the limit in
-the volume conjecture for $4_1$ are one object.
+\hyperref[thm:figure-eight-borromean-volume-conjecture]{the volume conjecture for $4_1$} are one object.
 The shapes and edge equations are those of Thurston's triangulation of the figure-eight complement
 \cite{thurston1978}; the volume of the regular ideal tetrahedron is \hyperref[thm:ideal-tetrahedron-volume]{$\mathrm{Cl}_2(\pi/3)$}.
 
@@ -4393,7 +4393,7 @@ The only analytic input is $\zeta_N^{\,j} +\allowbreak{} \zeta_N^{-j} =\allowbre
 $\zeta_N$, bar invariance and the expansion at $q = 1 + h$ are statements about the Habiro
 element and need no embedding into $\mathbb{C}$. The same file fixes the exact volume constant
 $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3)$ used as the limit in
-the volume conjecture for $4_1$.
+\hyperref[thm:figure-eight-borromean-volume-conjecture]{the volume conjecture for $4_1$}.
 
 The normalised coloured Jones polynomial of $4_1$ at $\zeta_N$ is $\langle 4_1 \rangle_N$: this is the case $p = -1$ of
 \hyperref[thm:coloured-jones-twist-knots]{the formula for twist knots} at $q = e^{\pi i/N}$, where
@@ -4480,7 +4480,487 @@ The family comes from a cyclic relation and a Newton slope. Take $v \ne 0$ in $M
 with $\kappa_j = p_n^{\,-t j(j+1)/2}$, and $\rho \in K^{\times}$ still to be chosen. Because $t/n$ is the smallest slope, every $B_j$ is a power series in $w$. Its leading polynomial $\mathcal{N}(X) =\allowbreak{} \sum_j B_j(0) X^{j}$ has $\mathcal{N}(0) = 1$, since $\ell_r = 1$, and a nonzero coefficient at an index where the slope is attained. So $\mathcal{N}$ is not constant, and since $K$ is algebraically closed it has roots, all nonzero. The hypothesis of part 2, applied to the set of roots, gives a root $\rho$ such that no $\rho\, p_n^{\,m}$, $m \ge 1$, is a root. With this $\rho$ the scalar equation has a power series solution $y$ with $y(0) = 1$. In the coefficient of $w^m$ the unknown $y_m$ appears with the factor $\sum_j B_j(0)\rho^j p_n^{\,jm} =\allowbreak{} \mathcal{N}(\rho\, p_n^{\,m})$, which is nonzero for $m \ge 1$. The lower coefficients are already known, so $y_m$ is determined; for $m = 0$ the equation is $\mathcal{N}(\rho) = 0$. The resulting $x$ is nonzero. The last step of the recursion reads $X_{r-1}(p_n w) = s_r - \ell_r\, y$, where $s_r$ is the left side of the scalar equation, which is $0$. With $\ell_r = 1$, $X_{r-1} = 0$ would force $y = 0$, against $y(0) = 1$. Finally, $M$ itself contains no $w$. Splitting each $X_i$ according to the residue mod $n$ of its exponents of $w$ produces vectors $V_N =\allowbreak{} \sum_{i<r} (\text{slice of } X_i)\,\Phi^{i} v \in M$. They satisfy the two displayed laws, with $c$ determined by $\rho$, and they are not all zero: $X_{r-1} \ne 0$, so some slice of $X_{r-1}$ is nonzero, and since $v, \Phi v, \ldots, \Phi^{r-1} v$ are independent over $K(\!(z)\!)$, the corresponding $V_N$ is nonzero.
 \end{proof}
 
-\phantomsection\label{sec:q-geometry-notes}\phantomsection\label{rem:facet-stellar-area-split-reading}\phantomsection\label{rem:huygens-q-geodesic-caustic-and-belt-folding}\phantomsection\label{rem:pachner-2-3-regge-cocycle-and-aw3-remark}\phantomsection\label{rem:shaped-tetrahedra-qsc-and-nonabelian-stokes-complements}\phantomsection\label{rem:lichnerowicz-q-correction}\phantomsection\label{rem:lichnerowicz-wkb-corollary}\phantomsection\label{rem:x5-z5-automorphism-interpretation}\phantomsection\label{rem:x5-bring-weight-geometric-content}\phantomsection\label{rem:brings-surface-def-remark}\phantomsection\label{rem:brings-realisations}\phantomsection\label{rem:brings-is-qou-verification}\phantomsection\label{rem:brings-qou-4tuple}\phantomsection\label{rem:brings-qou-axiom-map}\phantomsection\label{rem:four-colourability}\phantomsection\label{rem:four-colour-theorem}\phantomsection\label{rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art} \clearpage
+\phantomsection\label{sec:q-geometry-notes}\phantomsection\label{rem:facet-stellar-area-split-reading}\phantomsection\label{rem:huygens-q-geodesic-caustic-and-belt-folding}\phantomsection\label{rem:pachner-2-3-regge-cocycle-and-aw3-remark}\phantomsection\label{rem:shaped-tetrahedra-qsc-and-nonabelian-stokes-complements}\phantomsection\label{rem:lichnerowicz-q-correction}\phantomsection\label{rem:lichnerowicz-wkb-corollary}\phantomsection\label{rem:x5-z5-automorphism-interpretation}\phantomsection\label{rem:x5-bring-weight-geometric-content}\phantomsection\label{rem:brings-surface-def-remark}\phantomsection\label{rem:brings-realisations}\phantomsection\label{rem:brings-is-qou-verification}\phantomsection\label{rem:brings-qou-4tuple}\phantomsection\label{rem:brings-qou-axiom-map}\phantomsection\label{rem:four-colourability}\phantomsection\label{rem:four-colour-theorem}\phantomsection\label{rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art}\section{Habiro cyclotomic expansions, spectral collapse, Brunnian links, and skein transseries barriers}
+\label{sec:habiro-braid-spectral-foundations}
+\sectionannot{sec:habiro-braid-spectral-foundations}
+\phantomsection\label{rem:habiro-braid-spectral-foundations-intro}\begin{theorem}[{Habiro's cyclotomic expansion of the $N$-dimensional Jones polynomials of a knot}]
+  \label{thm:knot-habiro-cyclotomic-expansion}
+  \blockannot[compiled]{thm:knot-habiro-cyclotomic-expansion}{QOU.BraidKnot.HabiroEveryKnot.habiro_theorem}{meqou-geometry-and-mass/q-geometry/knot-habiro-cyclotomic-expansion.md}
+  \uses{thm:coloured-jones-twist-knots}
+Let $K$ be the closure of a braid $\beta$ on $n + 1$ strands, and suppose that $K$ is a knot, that is, the strands of $\beta$ close up to one cycle. Every knot arises in this way. Let $J_N \in \mathbb{Z}[u^{\pm 1}]$ be its $N$-dimensional Jones polynomial, with $J_N = 1$ for the unknot, and put $q = u^4$.
+
+\begin{enumerate}
+  \item \emph{There are unique $a_0, a_1, a_2, \ldots \in \mathbb{Z}[q^{\pm 1}]$, which do not depend on $N$, such that for all $N \ge 1$}
+\end{enumerate}
+\[
+  J_N \;=\; \sum_{i=0}^{N-1} a_i \prod_{j=1}^{i} \bigl(q^{N} + q^{-N} - q^{j} - q^{-j}\bigr) .
+\]
+\emph{In particular $J_N \in \mathbb{Z}[q^{\pm 1}]$.}
+
+\begin{enumerate}
+  \item \emph{There is an element $\Phi_K$ of the \refterm{habiro-ring}{Habiro ring} $\widehat{\mathbb{Z}[q]} =\allowbreak{} \varprojlim_N \mathbb{Z}[q]/((q;q)_N)$ that contains all values of the $J_N$ at roots of unity: if $r$ is a unit of a commutative ring and $r^{4N} = 1$, then the value of $\Phi_K$ at $q = r^4$ is the value of $J_N$ at $u = r$.}
+  \item \emph{Suppose in addition that $N$ is invertible and that $r$ is a root of the cyclotomic polynomial $\Phi_{4N}$. Then this value is Kashaev's invariant of $K$ at $r$: closing all strands of $\beta$ but the first with Kashaev's $R$-matrix of dimension $N$ gives this number times the identity.}
+\end{enumerate}
+
+\textbf{Scope.} Item 1 is the theorem of Habiro \cite{habiro2008} on the cyclotomic expansion. Writing $s = u^2$ (so $s^2 = q$), the factor $q^N +\allowbreak{} q^{-N} -\allowbreak{} q^j -\allowbreak{} q^{-j} =\allowbreak{} (s^{N+j} -\allowbreak{} s^{-(N+j)})(s^{N-j} -\allowbreak{} s^{-(N-j)})$ agrees with the expansions of \hyperref[thm:coloured-jones-twist-knots]{the twist knots} up to the choice of variable. Item 2 follows because at $q^N = 1$ the product no longer depends on $N$; it equals $\prod_{j \le i}(2 - q^j - q^{-j})$. No hypothesis is made on the commutative ring, and in item 2 the root of unity $r^4$ need not be primitive.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of Habiro's cyclotomic expansion for every knot}]
+  \label{prf:knot-habiro-cyclotomic-expansion}
+  \blockannot[drafted]{prf:knot-habiro-cyclotomic-expansion}{QOU.BraidKnot.HabiroEveryKnot.habiro_theorem}{meqou-geometry-and-mass/q-geometry/knot-habiro-cyclotomic-expansion-proof.md}
+  \uses{thm:knot-habiro-cyclotomic-expansion}
+By the cyclotomic expansion criterion, a sequence $J_N$ has an expansion as in item 1 exactly when (I) on every range $N \le K$ it is, up to a power of $q^N$, a polynomial in $q^N$ with coefficients in $\mathbb{Z}[q^{\pm 1}]$, and (S) $J_{r-N} - J_N$ is divisible by the cyclotomic polynomial $\Phi_r$ for $0 < N < r$. Both properties come from one idea: write $J_N$ as a sum over states, and let the parameter $N$ in the weights of the states vary independently of the range of the summation indices.
+
+\emph{The state sum.} Put $\{m\} = u^{2m} - u^{-2m}$. Let $V$ have the basis $e_0, e_1, \ldots$. For an integer $\nu$ a positive crossing acts by
+\[
+  e_k \otimes e_l \;\longmapsto\; \sum_{m \ge 0} c_\nu(k,l,m)\; e_{l-m} \otimes e_{k+m}, \qquad
+  c_\nu(k,l,m) = u^{xy + m(y-x) - m^2 - m} \begin{bmatrix} l \\ m \end{bmatrix} \prod_{t=0}^{m-1} \{\nu - 1 - k - t\},
+\]
+with $x = 2k - \nu + 1$, $y = 2l - \nu + 1$, and the Gaussian binomial $\begin{bmatrix} l \\ m \end{bmatrix}$ symmetric under $u \mapsto u^{-1}$. A negative crossing acts by the same formula with $u^{-1}$ for $u$ and with the two strands exchanged. For $\nu = N$ and indices $0 \le k < N$ these are the matrices that define $J_N$. In a crossing the index $k$ goes up by $m$ along its strand and the index $l$ goes down by $m$. So the operator of a braid is a sum over the ways to choose $m$ at each crossing, and $J_N$ is the sum over the closed states whose index at the open strand is $0$. Each closed strand with index $k$ has the weight $u^{2x}$, and the framing is corrected by $u^{-(\nu^2-1)w}$, where $w$ is the sum of the signs of the crossings.
+
+\emph{Closed states of a knot do not cross $N$.} Let $\nu = N$. If an index goes up from $k < N$ to $k + m \ge N$, then the product in $c_N(k,l,m)$ contains $\{0\} = 0$. So an index below $N$ stays below $N$ along its strand. In a closed state of a knot all strands form one cycle, so either all indices are below $N$ or all are at least $N$. This is the place where it matters that $K$ is a knot.
+
+\emph{Property (I).} Fix $K$ and let the indices run over $0 \le k < K$, with the index $0$ at the open strand. For $\nu = N \le K$ only states with all indices below $N$ contribute, and the sum is $J_N$. So one finite sum $F_K(\nu)$ gives $J_N$ for all $N \le K$. It remains to see how it depends on $\nu$. Up to factors that are Laurent polynomials in $q$ and $q^\nu$, the coefficient $c_\nu(k,l,m)$ is
+\[
+  u^{(\nu-1)^2 - 2(\nu-1)(k+l-m)} .
+\]
+
+If $\theta$ is the sum of all indices, each multiplied by the number of its strand position, then a positive crossing changes $\theta$ by $k + m - l$, which differs from $-(k+l-m)$ by the even number $2k$. A negative crossing gives the same with the opposite signs. Along a closed state the changes of $\theta$ add up to $0$, so of these powers only $u^{(\nu-1)^2 w}$ is left. Together with the framing factor and the weights $u^{-2(\nu-1)}$ of the $n$ closed strands the total is $u^{-2(\nu-1)(w+n)}$. The permutation of the braid is a cycle of length $n+1$, so its sign is $(-1)^n$; it is also $(-1)^w$. Hence $w + n$ is even, the total is a power of $q^{\nu-1}$, and $F_K(\nu)$ is a Laurent polynomial in $q$ and $q^\nu$ with integer coefficients. This is (I), and with $K = N$ it shows $J_N \in \mathbb{Z}[q^{\pm 1}]$.
+
+\emph{Property (S): the open index does not matter at a root of unity.} Let $u$ be such that $q = u^4$ is a primitive $r$-th root of unity in a field of characteristic $0$, and take $K = r$, so that the indices run over $0 \le k < r$, with any integer $\nu$. The operator $E e_k = \{k\} e_{k-1}$ acts on $V \otimes V$ by $E \otimes u^{x} + u^{-x} \otimes E$, where $u^x$ multiplies $e_k$ by $u^{2k-\nu+1}$. The crossings commute with this action. Comparing the coefficients of $e_{l-m-1} \otimes e_{k+m}$ and using $\{m+\allowbreak{}1\}\begin{bmatrix} l \\ m+1 \end{bmatrix} = \{l-\allowbreak{}m\}\begin{bmatrix} l \\ m \end{bmatrix}$, this is an identity between products of two factors $\{\cdot\}$. Leaving out the indices $\ge r$ does no harm, because $E e_r = \{r\} e_{r-1} = 0$. Closing all strands but one preserves the commutation, so the partly closed braid commutes with $E$. Its diagonal entries at $a$ and $a+1$ are then equal for $a + 1 < r$, since $\{a+1\} \ne 0$. So the state sum has the same value for the open index $0$ and for the open index $N$.
+
+\emph{Property (S): the shift by $N$.} Let $\nu = N$ with $0 < N < r$. For the open index $0$ the sum is $J_N$. For the open index $N$ all indices are at least $N$; write them as $k = k' + N$ with $0 \le k' < r - N$. Then $2k - N + 1 = 2k' + N + 1$, which is $x$ for the index $k'$ and $\nu = -N$, and
+\[
+  c_N(k'+N,\, l'+N,\, m) = c_{-N}(k', l', m)\, \frac{g(k')\, g(l')}{g(l'-m)\, g(k'+m)}, \qquad g(k) = \prod_{t=1}^{N} \{k + t\} .
+\]
+
+The factors $g$ do not vanish here and cancel along a closed state, and $\nu^2$ is unchanged. So the sum is $F_{r-N}(-N)$. This is a Laurent polynomial in $q$ and $q^\nu$ at $\nu = -N$, and $q^{-N} = q^{r-N}$, so it equals $F_{r-N}(r-N) = J_{r-N}$. Hence $J_N$ and $J_{r-N}$ have the same value at every primitive $r$-th root of unity $q$, and $\Phi_r$ divides their difference in $\mathbb{Z}[q^{\pm 1}]$.
+
+\emph{Item 1.} The criterion gives the $a_i$. They are unique, because the product for $i = N - 1$ is not zero at dimension $N$, so $J_1, J_2, \ldots$ determine $a_0, a_1, \ldots$ one after the other.
+
+\emph{Item 2.} The product $\prod_{j \le i}(2 - q^j - q^{-j})$ is a unit times $(q;q)_i^2$. It vanishes modulo $(q;q)_N$ for $i \ge N$, so the series $\Phi_K =\allowbreak{} \sum_i a_i \prod_{j \le i} (2 -\allowbreak{} q^j -\allowbreak{} q^{-j})$ converges in the Habiro ring, in which $q$ is a unit. At $q = r^4$ with $q^N = 1$ the terms with $i \ge N$ vanish, and in the others $2 = q^N + q^{-N}$. What is left is the expansion of $J_N$.
+
+\emph{Item 3.} By the theorem of Murakami and Murakami \cite[§§3--4]{murakami-murakami2001} Kashaev's $R$-matrix is, at such an $r$, conjugate by a change of basis to the one that defines $J_N$, up to a scalar factor. Conjugation does not change the number by which the partly closed braid acts, and Murakami and Murakami compensate the scalar factor by the framing normalisation, so the framing-normalised number, after the framing correction $u^{-(\nu^2-1)w}$ above, is unchanged.
+\end{proof}
+
+\begin{theorem}[{The $N$-dimensional Jones polynomials of the torus knots}]
+  \label{thm:torus-knot-n-dim-jones}
+  \blockannot[compiled]{thm:torus-knot-n-dim-jones}{QOU.Mass.QuantumSl2.Alg.coloured_jones_torus_knots}{meqou-geometry-and-mass/q-geometry/torus-knot-n-dim-jones.md}
+  \uses{thm:knot-habiro-cyclotomic-expansion}
+For a braid $\beta$ and $N \ge 1$ let $J_N(\beta) \in \mathbb{Z}[u^{\pm 1}]$ be the $N$-dimensional Jones polynomial of the closure of $\beta$, in the variable $q = u^4$: close all strands of $\beta$ but the first, each labelled by the $N$-dimensional irreducible representation; the result acts on the first strand by the scalar $J_N(\beta)$ \cite{murakami-murakami2001}. So $J_1 = 1$, and the unknot has value $1$. For $p \ge 2$ and $t \ge 1$ put $\beta_{p,t} =\allowbreak{} (\sigma_1 \sigma_2 \cdots \sigma_{p-1})^t \in B_p$. If $p$ and $t$ are coprime, the closure of $\beta_{p,t}$ is the torus knot $T(p,t)$.
+
+\begin{enumerate}
+  \item \textbf{Rosso--Jones formula.} \emph{For coprime $p \ge 2$, $t \ge 1$, and every $N \ge 1$, the sum being over the $N$ weights $y = N-1, N-3, \dots, 1-N$,}
+\end{enumerate}
+\[
+  \bigl(u^{2N} - u^{-2N}\bigr)\, J_N(\beta_{p,t})
+  \;=\; u^{-pt(N^2-1)} \sum_{y} u^{\,t y (p y - 2)} \bigl(u^{2 - 2py} - u^{2py - 2}\bigr).
+\]
+
+\begin{enumerate}
+  \item \textbf{Morton's formula.} \emph{Let $1 < s < t$ be coprime and $g = \tfrac12 (s-1)(t-1)$. Then $\beta_{s,t}$ and $\beta_{t,s}$ have the same $N$-dimensional Jones polynomials $J_N$, and}
+\end{enumerate}
+\[
+  (q^N - 1)\, J_N \;=\; \sum_{j=0}^{N-1} \bigl(q^{e_1(j)} - q^{e_2(j)}\bigr),
+\]
+\[
+  e_1(j) = st(j^2 - Nj) + (st - s - t)j - (g-1)N + g, \qquad
+  e_2(j) = st(j^2 - Nj) + (st + s - t)j - (g - 1 + s)N + g + s - 1 .
+\]
+
+\begin{enumerate}
+  \item \textbf{The trefoil.} \emph{Let $u$ be a unit of a commutative ring. The value of $J_N(\sigma_1^3)$ at $u$ is Habiro's sum}
+\end{enumerate}
+\[
+  \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m ,
+\]
+\emph{and $[N]_{u^2}$ times this value equals the numerator of the Rosso--Jones sum at $(p, t) = (2, 3)$.}
+
+\textbf{Scope.} Formula 1 is due to Rosso and Jones \cite{rosso-jones1993}, formula 2 to Morton \cite{morton1995}. Both are identities with integer coefficients, so they hold at every unit $u$ of every commutative ring. For $t = 3$ and $p = 2$ the coefficients $q^{-m(m+2)}$ of item 3 are the trefoil's cyclotomic coefficients, whose existence \hyperref[thm:knot-habiro-cyclotomic-expansion]{Habiro's theorem} \cite{habiro2008} guarantees.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the formulas for the $N$-dimensional Jones polynomials of the torus knots}]
+  \label{prf:torus-knot-n-dim-jones}
+  \blockannot[drafted]{prf:torus-knot-n-dim-jones}{QOU.Mass.QuantumSl2.Alg.coloured_jones_torus_knots}{meqou-geometry-and-mass/q-geometry/torus-knot-n-dim-jones-proof.md}
+  \uses{thm:torus-knot-n-dim-jones}
+The braid $\beta_{p,t}$ is a root of a central braid: $\beta_{p,t}^{\,p} = (\Delta^2)^t$, where the full twist $\Delta^2 =\allowbreak{} (\sigma_1 \cdots \sigma_{p-1})^p$ turns all strands once around. The representation is decomposed over the field $\mathbb{Q}(u)$. A central element acts by a scalar on each irreducible summand, so $\beta_{p,t}$ acts there as an operator with a scalar $p$-th power, and the trace of such an operator is almost determined. What is left is a constant that can be read off at $u = 1$, where the braiding is the exchange of factors and the closed braid only counts vectors.
+
+Let $V$ be the irreducible representation of dimension $N$, $d = N - 1$ its highest weight, and $C(c) = c(c+2)$.
+
+\emph{The full twist is a scalar on each summand.} Two strands turned once around each other act on a highest weight vector of weight $c$ in a product of representations with highest weights $a$ and $b$ by $u^{C(c) - C(a) - C(b)}$. The full twist of $p$ strands is made of such turns, by induction on $p$: turn the first $p - 1$ strands around each other, then turn them, as one cable, around the last strand. The scalars multiply and the intermediate weights cancel. So $\Delta^2$ acts on the highest weight vectors of weight $c$ in $V^{\otimes p}$ by $u^{C(c) - p\,C(d)}$.
+
+\emph{The trace on the highest weight vectors.} Let $M_c$ be the space of highest weight vectors of weight $c$ in $V^{\otimes p}$, and $B$ the action of $\beta_{p,t}$ on it. Then $B^p = u^{t(C(c) - pC(d))}$. Adjoin a $p$-th root $w$ of $u$. Every eigenvalue of $B$ is $w^{t(C(c) - pC(d))}$ times a $p$-th root of unity, so
+\[
+  \operatorname{tr}(B \mid M_c) \;=\; a_c\, w^{\,t(C(c) - p\,C(d))},
+\]
+where $a_c$ is a sum of $p$-th roots of unity, hence a constant. The left side is also the trace on the vectors of weight $c$ minus the trace on those of weight $c + 2$, because each irreducible summand contributes one vector to each of its weights. These two traces are Laurent polynomials in $u$, so $a_c$ is their difference at $u = 1$.
+
+\emph{Counting at $u = 1$.} There $\beta_{p,t}$ permutes the factors of $V^{\otimes p}$ by a power of a $p$-cycle, which is again a $p$-cycle because $t$ is prime to $p$. A basis vector $v_{i_1} \otimes \cdots \otimes v_{i_p}$ contributes to the trace only if it is fixed, that is, if all $i_k$ are equal. So the trace on the vectors of weight $c$ is the number $n_c$ of weights $y$ of $V$ with $py = c$. Hence $a_c = n_c - n_{c+2}$.
+
+\emph{Collecting.} The trace over the closed braid gives the summand of highest weight $c$ its quantum dimension $[c+\allowbreak{}1] =\allowbreak{} (u^{2(c+1)} -\allowbreak{} u^{-2(c+1)})/(u^2 -\allowbreak{} u^{-2})$. The closed diagram has $t(p-1)$ positive crossings, and the correction for its framing is $u^{-t(p-1)C(d)}$. Together with the factor $w^{-tpC(d)} = u^{-tC(d)}$ this is $u^{-ptC(d)} = u^{-pt(N^2-1)}$. So $(u^{2N} - u^{-2N})J_N$ is $u^{-pt(N^2-1)}$ times
+\[
+  \sum_{c \ge 0} (n_c - n_{c+2})\, w^{tC(c)} \bigl(u^{2(c+1)} - u^{-2(c+1)}\bigr).
+\]
+
+In the terms with $n_{c+2}$ put $c + 2 = py$: here $C(c) = py(py-2)$ and $c + 1 = py - 1$, which gives the term of $y > 0$ in the theorem. In the terms with $n_c$ put $c = -py$ with $y \le 0$: now $C(c) = py(py - 2)$ again and $c + 1 = -(py - 1)$, which gives the terms of $y \le 0$ with the same sign. The powers of $w$ are powers of $u$, because $py(py-2)/p = y(py-2)$. This proves formula 1.
+
+\emph{Morton's formula.} Take $p = s$ in formula 1 and complete the square: with $\kappa = -(s^2 + t^2)/(st)$,
+\[
+  t y(sy - 2) + 2 - 2sy = \frac{(sty - s - t)^2}{st} + \kappa, \qquad
+  t y(sy - 2) + 2sy - 2 = \frac{(sty + s - t)^2}{st} + \kappa .
+\]
+
+Exchanging $s$ and $t$ does not change the first square, and it changes the second into its value at $-y$. The sum over all weights is therefore symmetric in $s$ and $t$, so the braids $\beta_{s,t}$ and $\beta_{t,s}$ have the same polynomials. Substituting $y = N - 1 - 2j$ and multiplying by $u^{2N}$ turns the exponents into $4e_1(j)$ and $4e_2(j)$, which is formula 2.
+
+\emph{The trefoil.} For $p = 2$ the exponent $t y(2y - 2)$ is the same at $y$ and at $1 - y$, while the bracket changes sign. The weights $N-1, N-3, \dots, 1-N$ pair up in this way with those of dimension $N - 1$, and an induction on $N$ leaves one term for each $0 \le j \le N-1$, with alternating signs:
+\[
+  \bigl(u^{2N} - u^{-2N}\bigr) J_N(\sigma_1^t) = u^{-2t(N^2-1)} \sum_{j=0}^{N-1} (-1)^{N-1-j}\, u^{2tj(j+1)} \bigl(u^{2(2j+1)} - u^{-2(2j+1)}\bigr).
+\]
+
+For $t = 3$ the right side matches $[N]_{u^2}$ times Habiro's sum $\sum_{m=0}^{N-1} q^{-m(m+2)} (q^{1+N}; q)_m (q^{1-N}; q)_m$. In $\mathbb{Z}[u^{\pm 1}]$ the factor $u^{2N} - u^{-2N}$ can be cancelled, which gives Habiro's sum, and evaluation at a unit gives item 3.
+\end{proof}
+
+\begin{theorem}[{The $N$-dimensional Jones polynomial of the Borromean rings}]
+  \label{thm:borromean-n-dim-jones}
+  \blockannot[compiled]{thm:borromean-n-dim-jones}{QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean}{meqou-geometry-and-mass/q-geometry/borromean-n-dim-jones.md}
+  \uses{thm:coloured-jones-twist-knots}
+\emph{Write $\{k\} = q^k - q^{-k}$, $[k] = \{k\}/\{1\}$, and $[k]! = [1][2] \cdots [k]$, and let $J_{B_3}(N) \in \mathbb{Z}[q^{\pm 1}]$ be the $N$-dimensional Jones polynomial of the closed braid $(\sigma_1\sigma_2^{-1})^3$ with every component labelled by the $N$-dimensional irreducible representation of $\mathcal{U}_q(\mathfrak{sl}_2)$, normalised to be $1$ at the unknot. For all $N \ge 1$,}
+\[
+  J_{B_3}(N) \;=\; \sum_{i=0}^{N-1} (-1)^i \begin{bmatrix} N + i \\ 2i + 1 \end{bmatrix}^2 \{1\}^{4i}\, [i]!^2 \prod_{j=1}^{i} [N+j][N-j] .
+\]
+
+\emph{The terms are Laurent polynomials with integer coefficients, so the formula holds for every invertible $q$ in every commutative ring.}
+
+\textbf{Scope and root-of-unity specialisation.} The closure of $(\sigma_1\sigma_2^{-1})^3$ is the Borromean rings \cite{rolfsen}. The formula is due to Habiro \cite{habiro2000}, who computed it from the Kauffman bracket of cables. At the root of unity $q = e^{\pi i/N}$ ($q^2 = \zeta_N$), one has $\{N+j\} = -\{j\}$ and $\{N-j\} = \{j\}$, so the $i$-th term becomes $\begin{bmatrix} N + i \\ 2i + 1 \end{bmatrix}^2 (\{1\}\{2\}\cdots\{i\})^4$, which vanishes for $2i + 1 < N$ and is strictly positive for $2i + 1 \ge N$, yielding the Kashaev invariant $\langle B_3 \rangle_N$.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the $N$-dimensional Jones polynomial of the Borromean rings}]
+  \label{prf:borromean-n-dim-jones}
+  \blockannot[drafted]{prf:borromean-n-dim-jones}{QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean}{meqou-geometry-and-mass/q-geometry/borromean-n-dim-jones-proof.md}
+  \uses{thm:borromean-n-dim-jones}
+There are two definitions of the $N$-dimensional Jones polynomial. In one, every strand carries the representation $V_{N-1}$ of dimension $N$ and every crossing is an $R$-matrix. In the other, every component is replaced by a combination of parallel strands of the ordinary Jones polynomial. The sum is easy to find from the second definition, so the proof has two halves: the cables give the sum, and the two definitions agree.
+
+Work over the field $\mathbb{Q}(A)$ with $q = A^2$, and let $\langle p, r, s \rangle$ be the Kauffman bracket of the closed braid whose components are weighted by polynomials $p, r, s$ in $z$, where $z^n$ stands for $n$ parallel strands.
+
+\emph{The sum from cables.} Let $R_n =\allowbreak{} \prod_{i<n} (z +\allowbreak{} q^{2i+1} +\allowbreak{} q^{-2i-1})$. Consider a ring labelled by $z$ around $2k$ strands. As an operator on the $2k$ strands it is annihilated by the product of the factors $z + q^{2i+1} + q^{-2i-1}$ with $0 \le i \le k$, one for each irreducible summand occurring in $V_1^{\otimes 2k}$. So a ring labelled by $R_n$ around $2k$ strands is $0$ when $k < n$. In the Borromean rings each component is a ring around a second component, which passes through it once in each direction, so $\langle R_l, R_m, R_n \rangle = 0$ unless $l = m = n$. In the remaining case two of the three $R_n$ can be replaced by $z^n$, by the same vanishing. So two components are plain cables $X$ and $Y$ of $n$ strands. They clasp each other twice, once by the double braiding $\beta^2$ of $V_1^{\otimes n} \otimes V_1^{\otimes n}$ and once by its mirror image $\beta^{-2}$. Between the two clasps the cable $Y$ passes through the ring $R_n$ in both directions, which makes $2n$ strands.
+
+\emph{The value for equal labels.} The ring $R_n$ around the $2n$ strands is $0$ on every summand of $V_1^{\otimes 2n}$ except $V_{2n}$. There $z$ acts by $-q^{2n+1} - q^{-2n-1}$, so the ring acts by
+\[
+  \prod_{i<n} \bigl(q^{2i+1} + q^{-2i-1} - q^{2n+1} - q^{-2n-1}\bigr) = \prod_{i<n} \bigl(-\{n+i+1\}\{n-i\}\bigr) = (-1)^n \{1\}^{2n}\, [2n]! .
+\]
+
+Turn the strands of $X$ and $Y$ so that each clasp becomes an operator on $2n$ strands, with the ring between the two. Such an operator is a scalar plus a combination of diagrams with a cup and a cap, which the ring kills. The scalar is a matrix entry. Let $V_1$ have the highest weight vector $v_+$ and the lowest weight vector $v_-$. A cup or a cap joins a $v_+$ with a $v_-$, so on $v_+^{\otimes 2n}$ only the scalar contributes to the diagonal entry. Turning a strand exchanges $v_+$ and $v_-$, so this is the entry of $\beta^2$ from $v_-\allowbreak{}^{\otimes n} \otimes v_+\allowbreak{}^{\otimes n}$ to $v_+\allowbreak{}^{\otimes n} \otimes v_-\allowbreak{}^{\otimes n}$. In the $R$-matrix
+\[
+  R = q^{H \otimes H/2} \sum_{k \ge 0} q^{k(k-1)/2}\, \frac{\{1\}^k}{[k]!}\, E^k \otimes F^k
+\]
+only the term $k = n$ of the first crossing and the term $k = 0$ of the second contribute. With $E^n v_-\allowbreak{}^{\otimes n} =\allowbreak{} [n]!\, v_+\allowbreak{}^{\otimes n}$ and $F^n v_+\allowbreak{}^{\otimes n} =\allowbreak{} [n]!\, v_-\allowbreak{}^{\otimes n}$, and the factor $q^{-n^2/2}$ from $q^{H \otimes H/2}$ at each crossing, the entry is
+\[
+  q^{-n^2 + n(n-1)/2}\, \{1\}^n\, [n]! = \prod_{k=1}^{n} \bigl(1 - q^{-2k}\bigr) .
+\]
+
+For $n = 1$ this is $1 - q^{-2}$, as one also reads off from the bracket of two crossings. The mirror image has $q^{-1}$ in place of $q$ and gives $\prod_{k \le n} (1 - q^{2k})$. The product of the two scalars is $\prod_{k \le n} (-\{k\}^2) =\allowbreak{} (-1)^n \{1\}^{2n}\, [n]!^2$. The closure of the projection to $V_{2n}$ is $[2n+1]$. Together,
+\[
+  \langle R_n, R_n, R_n \rangle = (-1)^n \{1\}^{2n}\, [n]!^2 \cdot (-1)^n \{1\}^{2n}\, [2n]! \cdot [2n+1] = \{1\}^{4n}\, [n]!^2\, [2n+1]! .
+\]
+
+\emph{The sum.} The label of dimension $N$ is the Chebyshev polynomial $S_{N-1}(z)$, given by $S_0 = 1$, $S_1 = z$, and $S_{d+1} = z S_d - S_{d-1}$, and
+\[
+  S_{N-1} = \sum_{i=0}^{N-1} (-1)^{N-1+i} \begin{bmatrix} N + i \\ 2i + 1 \end{bmatrix} R_i .
+\]
+
+Only the diagonal terms survive in $\langle S_{N-1}, S_{N-1}, S_{N-1} \rangle$. One of the three binomial coefficients combines with $[2i+1]!$ to $[N] \prod_{j \le i} [N+j][N-j]$. The bracket of the unknot of the same label is $(-1)^{N-1}[N]$, and the quotient is the sum of the theorem.
+
+\emph{Cables are tensor powers.} The crossing of two single strands in the Kauffman bracket is the braiding of $V_1 \otimes V_1$. Both the crossing of a cable of $n$ strands with one of $m$ strands and the braiding of $V_1^{\otimes n}$ with $V_1^{\otimes m}$ are built from it by the same two rules, the hexagon identities. So they are equal. Closing a strand joins its two ends by a cup and a cap, and the product of the two is $-K$, where $K$ is the action of the Cartan element on $V_1$. So the bracket of the closed braid on cables of $l$, $m$, $n$ strands is
+\[
+  (-1)^{l+m+n}\; T\bigl(V_1^{\otimes l}, V_1^{\otimes m}, V_1^{\otimes n}\bigr), \qquad
+  T(U, V, W) = \operatorname{tr}\bigl((K \otimes K \otimes K)\, \beta_{U,V,W}\bigr),
+\]
+with $\beta_{U,V,W}$ the operator of the braid on $U \otimes V \otimes W$.
+
+\emph{Chebyshev polynomials pick out the irreducible summands.} The braiding is natural, so $T$ is additive on direct sums in each of its three places. By $V_d \otimes V_1 =\allowbreak{} V_{d+1} \oplus\allowbreak{} V_{d-1}$, the class of $V_d$ satisfies the recursion of $S_d$ with $V_1$ in place of $z$. With the signs included,
+\[
+  \langle S_d, S_d, S_d \rangle = (-1)^{3d}\; T(V_d, V_d, V_d) .
+\]
+
+The trace $T(V_d, V_d, V_d)$ is the first definition of the $N$-dimensional Jones polynomial, before dividing by $[d+1]$. No framing correction is needed, because the braid has as many positive crossings as negative ones. The unknot has the bracket $(-1)^d [d+1]$, so the signs cancel, and the two normalised polynomials are equal over $\mathbb{Q}(A)$.
+
+\emph{Every commutative ring.} Both sides are elements of $\mathbb{Z}[A^{\pm 1}]$, which embeds in $\mathbb{Q}(A)$, so they are equal there. A ring homomorphism sends $A$ to any chosen invertible element, which gives the statement in general, roots of unity included \cite{habiro2000}.
+\end{proof}
+
+\begin{theorem}[{Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy}]
+  \label{thm:hecke-folded-walk-spectral-collapse}
+  \blockannot[compiled]{thm:hecke-folded-walk-spectral-collapse}{QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package}{meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse.md}
+  \uses{meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner, prop:h3-markov-wenzl-weights, meqou-foundations:lem:feynman-eigenbasis-decomposition, meqou-foundations:def:feynman-trace-collapse, lem:feynman-markov-identification, prop:feynman-categorical-trace}
+\emph{Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q q^{-1} = 1$, and set $h_A = q - q^{-1}$ and $[2]_q = q + q^{-1}$.}
+
+\begin{enumerate}
+  \item \textbf{($H_2(R, q)$ folded-history recursion vs two-eigenvalue collapse.)}
+\emph{Define $(f_L, g_L) \in R \times R$ recursively by $(f_0, g_0) = (0, 1)$ and $(f_{L+1}, g_{L+1}) =\allowbreak{} (h_A f_L +\allowbreak{} g_L, f_L)$, encoding the permutation-basis expansion $\sigma_1^L =\allowbreak{} f_L\,\sigma_1 +\allowbreak{} g_L\,T_e$ under $\sigma_1^2 = h_A \sigma_1 + 1$. For every $L \in \mathbb{N}$, the $[2]_q^2$-cleared Markov trace at $z\,[2]_q = q^2$ satisfies}
+\[
+  f_L\,q^2 [2]_q + g_L\,[2]_q^2
+  \;=\;
+  (q^2 + 1 + q^{-2})\,q^L + (-q^{-1})^L.
+\]
+  \item \textbf{($H_3(R, q)$ all-word folded-history sum vs two-row sector trace.)}
+\emph{On the $6$-element permutation basis $\{T_e, T_{s_1}, T_{s_2}, T_{s_1 s_2}, T_{s_2 s_1}, T_{w_0}\}$ of $H_3(R, q)$ equipped with the folded-walk transitions for $\{\sigma_1^{\pm 1}, \sigma_2^{\pm 1}\}$ \cite{ram2006}, let $\mathrm{tr}_{M,\mathrm{cl}}$ denote the $[2]_q^2$-cleared Markov trace determined by $\mathrm{tr}_M(T_e) = 1$, $\mathrm{tr}_M(T_{s_i}) = z$, $\mathrm{tr}_M(T_{s_i s_j}) = z^2$, and $\mathrm{tr}_M(T_{w_0}) =\allowbreak{} h_A z^2 +\allowbreak{} z$ at $z\,[2]_q = q^2$. Let $\rho_{(3)}(\sigma_i^{\pm 1}) =\allowbreak{} q^{\pm 1}$ on $S_{(3)} = R$ and let $\rho_{(2,1)}$ be the division-free $2 \times 2$ representation on $S_{(2,1)} = R \times R$ defined by}
+\[
+  \rho_{(2,1)}(\sigma_1) = \begin{pmatrix} q & 1 \\ 0 & -q^{-1} \end{pmatrix},
+  \qquad
+  \rho_{(2,1)}(\sigma_2) = \begin{pmatrix} -q^{-1} & 0 \\ 1 & q \end{pmatrix},
+  \qquad
+  \rho_{(2,1)}(\sigma_i^{-1}) = \rho_{(2,1)}(\sigma_i) - h_A I_2.
+\]
+\emph{Then the three-row exclusion sector $S_{(1,1,1)}$ carries weight $0$, and for every signed $3$-strand braid word $W \in \{\sigma_1^{\pm 1}, \sigma_2^{\pm 1}\}^*$ of arbitrary crossing length $L$,}
+\[
+  \mathrm{tr}_{M,\mathrm{cl}}\bigl(\rho_{\mathrm{perm}}(W)\bigr)
+  \;=\;
+  (q^2 + q^{-2})\,\rho_{(3)}(W) + \mathrm{tr}_{S_{(2,1)}}\bigl(\rho_{(2,1)}(W)\bigr).
+\]
+\emph{In particular, $\mathrm{tr}_{M,\mathrm{cl}}(\sigma_1 \sigma_2) =\allowbreak{} q^4$, $\mathrm{tr}_{M,\mathrm{cl}}\bigl((\sigma_1 \sigma_2)^3\bigr) =\allowbreak{} q^8 +\allowbreak{} q^4 +\allowbreak{} 2$, and for the figure-eight braid $4_1 = (\sigma_1 \sigma_2^{-1})^2$, $\mathrm{tr}_{S_{(2,1)}}(4_1) =\allowbreak{} q^4 -\allowbreak{} 2q^2 +\allowbreak{} 1 -\allowbreak{} 2q^{-2} +\allowbreak{} q^{-4}$ and $\mathrm{tr}_{M,\mathrm{cl}}(4_1) =\allowbreak{} q^4 -\allowbreak{} q^2 +\allowbreak{} 1 -\allowbreak{} q^{-2} +\allowbreak{} q^{-4}$ \cite{jones1987,wenzl1988,feynman1948}.}
+  \item \textbf{(Gelfand--Tsetlin $1 \times 1$ simultaneous eigenbasis vs non-commutative $B_3$ obstruction.)}
+\emph{Let $J_2 = \rho_{(2,1)}(\sigma_1)^2$ and $J_3 =\allowbreak{} \rho_{(2,1)}(\sigma_2)\,\rho_{(2,1)}(\sigma_1)^2\,\rho_{(2,1)}(\sigma_2)$, and define the division-free Young seminormal vectors $v_{T_1} = (1, 0)$ and $v_{T_2} = (-1, q + q^{-1})$ in $S_{(2,1)} = R \times R$ \cite{hoefsmit1974,okounkov-vershik1996}. Then $J_2 J_3 =\allowbreak{} J_3 J_2 =\allowbreak{} \rho_{(2,1)}\bigl((\sigma_1 \sigma_2)^3\bigr) =\allowbreak{} I_2$, and}
+\[
+  J_2 v_{T_1} = q^2 v_{T_1}, \quad
+  J_2 v_{T_2} = q^{-2} v_{T_2}, \quad
+  J_3 v_{T_1} = q^{-2} v_{T_1}, \quad
+  J_3 v_{T_2} = q^2 v_{T_2}.
+\]
+\emph{Conversely, the commutator $C =\allowbreak{} \rho_{(2,1)}(\sigma_1)\rho_{(2,1)}(\sigma_2) -\allowbreak{} \rho_{(2,1)}(\sigma_2)\rho_{(2,1)}(\sigma_1)$ equals $\begin{psmallmatrix} 1 & q + q^{-1} \\ -(q + q^{-1}) & -1 \end{psmallmatrix}$ with $\det C = q^2 + 1 + q^{-2}$: every common eigenvector $u \in R \times R$ of $\rho_{(2,1)}(\sigma_1)$ and $\rho_{(2,1)}(\sigma_2)$ satisfies $(q^2 + 1 + q^{-2})\,u = (0, 0)$, no pair of common eigenvectors spans $R \times R$ when $R$ is nontrivial, and on $4_1 = (\sigma_1 \sigma_2^{-1})^2$ the second coordinate of $\rho_{(2,1)}(4_1)\,v_{T_1}$ equals $q - q^{-1} + q^{-3}$.}
+\end{enumerate}
+
+\textbf{Scope.} All three clauses hold unconditionally over an arbitrary commutative ring $R$ with a unit $q$, without field denominators, matrix inverses, or classical choice.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy}]
+  \label{prf:hecke-folded-walk-spectral-collapse}
+  \blockannot[compiled]{prf:hecke-folded-walk-spectral-collapse}{QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package}{meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse-proof.md}
+  \uses{thm:hecke-folded-walk-spectral-collapse, meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner, prop:h3-markov-wenzl-weights, lem:feynman-markov-identification}
+\textbf{Part 1 ($H_2(R, q)$ folded-history collapse).}
+Induction on $L \in \mathbb{N}$ establishes simultaneously that $f_L q + g_L = q^L$ and $f_L(-q^{-1}) + g_L = (-q^{-1})^L$. For $L = 0$, $(f_0, g_0) = (0, 1)$ gives $1 = q^0 = (-q^{-1})^0$. Assuming both equalities at $L$, the recursion $(f_{L+1}, g_{L+1}) =\allowbreak{} ((q -\allowbreak{} q^{-1}) f_L +\allowbreak{} g_L, f_L)$ and $q q^{-1} = 1$ give
+\[
+  f_{L+1} q + g_{L+1}
+  = (f_L q + g_L) q + (1 - q q^{-1}) f_L
+  = q^{L+1},
+\]
+and likewise $f_{L+1}(-q^{-1}) +\allowbreak{} g_{L+1} =\allowbreak{} (f_L(-q^{-1}) +\allowbreak{} g_L)(-q^{-1}) +\allowbreak{} (1 -\allowbreak{} q q^{-1}) f_L =\allowbreak{} (-q^{-1})^{L+1}$. Taking the linear combination $(q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})(f_L q +\allowbreak{} g_L) +\allowbreak{} (f_L(-q^{-1}) +\allowbreak{} g_L)$ and reducing modulo $q q^{-1} = 1$ yields $f_L q^2 (q +\allowbreak{} q^{-1}) +\allowbreak{} g_L (q +\allowbreak{} q^{-1})^2 =\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2}) q^L +\allowbreak{} (-q^{-1})^L$.
+
+\textbf{Part 2 ($H_3(R, q)$ all-word folded-history collapse to two-row sector traces).}
+On the $6$-basis module $R^6$ spanned by $\{T_e, T_{s_1}, T_{s_2}, T_{s_1 s_2}, T_{s_2 s_1}, T_{w_0}\}$, left multiplication by $\sigma_1$ acts on the three disjoint transposition pairs $(T_e, T_{s_1})$, $(T_{s_2}, T_{s_1 s_2})$, $(T_{s_2 s_1}, T_{w_0})$ by advancing ascents with $0$ folds and sending descents $T_w \mapsto T_{s_1 w} + h_A T_w$; left multiplication by $\sigma_2$ acts identically on $(T_e, T_{s_2})$, $(T_{s_1}, T_{s_2 s_1})$, $(T_{s_1 s_2}, T_{w_0})$, and $\sigma_i^{-1} = \sigma_i - h_A$ acts by subtraction. Direct multiplication using $q q^{-1} = 1$ verifies that $\rho_{(2,1)}(\sigma_i)\,\rho_{(2,1)}(\sigma_i^{-1}) =\allowbreak{} I_2$ and $\rho_{(2,1)}(\sigma_1)\rho_{(2,1)}(\sigma_2)\rho_{(2,1)}(\sigma_1) =\allowbreak{} \rho_{(2,1)}(\sigma_2)\rho_{(2,1)}(\sigma_1)\rho_{(2,1)}(\sigma_2) =\allowbreak{} \begin{psmallmatrix} 0 & -1 \\ -1 & 0 \end{psmallmatrix}$. Extending $\rho_{(3)}$ and $\rho_{(2,1)}$ $R$-linearly across the $6$ Coxeter basis elements, each single-letter folded-walk step commutes with both linear maps modulo $q q^{-1} - 1 = 0$, so induction on the word $W \in \{\sigma_1^{\pm 1}, \sigma_2^{\pm 1}\}^*$ identifies the images of the permutation-basis folded-history sum $\rho_{\mathrm{perm}}(W)$ with the direct word products $\rho_{(3)}(W)$ and $\rho_{(2,1)}(W)$. On every $x =\allowbreak{} (c_e, c_1, c_2, c_{12}, c_{21}, c_{121}) \in R^6$, expanding $(q^2 +\allowbreak{} q^{-2})\,\rho_{(3)}(x) +\allowbreak{} \mathrm{tr}_{S_{(2,1)}}(\rho_{(2,1)}(x)) +\allowbreak{} 0 \cdot \rho_{(1,1,1)}(x)$ matches
+\[
+  \mathrm{tr}_{M,\mathrm{cl}}(x)
+  = (q + q^{-1})^2 c_e + q^2 (q + q^{-1})(c_1 + c_2) + q^4 (c_{12} + c_{21}) + \bigl(h_A q^4 + q^2 (q + q^{-1})\bigr) c_{121}
+\]
+identically once $q q^{-1} = 1$ is substituted. Evaluating the right-hand side on $W = \sigma_1 \sigma_2$, $(\sigma_1 \sigma_2)^3$, and $4_1 = (\sigma_1 \sigma_2^{-1})^2$ gives $(q^2 + q^{-2}) q^2 - 1 = q^4$, $(q^2 +\allowbreak{} q^{-2}) q^6 +\allowbreak{} 2 =\allowbreak{} q^8 +\allowbreak{} q^4 +\allowbreak{} 2$, and $(q^2 +\allowbreak{} q^{-2}) \cdot 1 +\allowbreak{} (q^4 -\allowbreak{} 2q^2 +\allowbreak{} 1 -\allowbreak{} 2q^{-2} +\allowbreak{} q^{-4}) =\allowbreak{} q^4 -\allowbreak{} q^2 +\allowbreak{} 1 -\allowbreak{} q^{-2} +\allowbreak{} q^{-4}$.
+
+\textbf{Part 3 (Gelfand--Tsetlin diagonalisation vs non-commutative $B_3$ obstruction).}
+Computing $J_2 = \rho_{(2,1)}(\sigma_1)^2$ and $J_3 =\allowbreak{} \rho_{(2,1)}(\sigma_2) J_2 \rho_{(2,1)}(\sigma_2)$ modulo $q q^{-1} = 1$ yields the upper-triangular matrices
+\[
+  J_2 = \begin{pmatrix} q^2 & q - q^{-1} \\ 0 & q^{-2} \end{pmatrix},
+  \qquad
+  J_3 = \begin{pmatrix} q^{-2} & -(q - q^{-1}) \\ 0 & q^2 \end{pmatrix},
+\]
+whose product in either order equals $I_2 =\allowbreak{} \rho_{(2,1)}\bigl((\sigma_1 \sigma_2)^3\bigr)$. Applying $J_2$ and $J_3$ to $v_{T_1} = (1, 0)$ and $v_{T_2} = (-1, q + q^{-1})$ uses $(q -\allowbreak{} q^{-1})(q +\allowbreak{} q^{-1}) =\allowbreak{} q^2 -\allowbreak{} q^{-2}$ to produce exact scalar multiples $(q^2, q^{-2})$ and $(q^{-2}, q^2)$, while $[2]_q\,\rho_{(2,1)}(\sigma_2)$ acts by $[2]_q\,\rho_{(2,1)}(\sigma_2)\,v_{T_1} =\allowbreak{} -q^{-2} v_{T_1} +\allowbreak{} v_{T_2}$ and $[2]_q\,\rho_{(2,1)}(\sigma_2)\,v_{T_2} =\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})\,v_{T_1} +\allowbreak{} q^2 v_{T_2}$.
+
+For the non-commutative obstruction, direct subtraction gives
+\[
+  C
+  = \rho_{(2,1)}(\sigma_1)\rho_{(2,1)}(\sigma_2) - \rho_{(2,1)}(\sigma_2)\rho_{(2,1)}(\sigma_1)
+  = \begin{pmatrix} 0 & q \\ -q^{-1} & -1 \end{pmatrix}
+    - \begin{pmatrix} -1 & -q^{-1} \\ q & 0 \end{pmatrix}
+  = \begin{pmatrix} 1 & q + q^{-1} \\ -(q + q^{-1}) & -1 \end{pmatrix},
+\]
+with $\det C =\allowbreak{} -1 +\allowbreak{} (q +\allowbreak{} q^{-1})^2 =\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2}$ modulo $q q^{-1} = 1$. If $\rho_{(2,1)}(\sigma_1)\,u = a u$ and $\rho_{(2,1)}(\sigma_2)\,u = b u$, then $C u = (a b - b a)\,u = (0, 0)$, so $u_1 + (q + q^{-1}) u_2 = 0$ and $-(q + q^{-1}) u_1 - u_2 = 0$; eliminating $u_2$ and $u_1$ in turn yields $(q^2 + 1 + q^{-2})\,u = (0, 0)$. If two such common eigenvectors $u^{(1)}, u^{(2)}$ spanned $R \times R$, writing $(1, 0) = c_1 u^{(1)} + c_2 u^{(2)}$ and applying $C$ would give $(1, -(q +\allowbreak{} q^{-1})) =\allowbreak{} C(1, 0) =\allowbreak{} (0, 0)$, forcing $1 = 0$ in $R$, impossible when $R$ is nontrivial. Finally, $\rho_{(2,1)}(\sigma_1 \sigma_2^{-1}) =\allowbreak{} \begin{psmallmatrix} 1 - q^2 & q^{-1} \\ -q^{-1} & -q^{-2} \end{psmallmatrix}$, whose square applied to $v_{T_1} = (1, 0)$ has second coordinate $(-q^{-1})(1 -\allowbreak{} q^2 -\allowbreak{} q^{-2}) =\allowbreak{} q -\allowbreak{} q^{-1} +\allowbreak{} q^{-3}$.
+\end{proof}
+
+\begin{proposition}[{Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace}]
+  \label{prop:even-braid-v21-eigenvalues}
+  \blockannot[compiled]{prop:even-braid-v21-eigenvalues}{QOU.BraidsAndKnots.unit_modulus_eigenvalue_package}{meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues.md}
+  \uses{prop:borromean-markov-trace-closed-form, meqou-foundations:prop:hoefsmit-binding-amplitude}
+\emph{Let $R$ be a field and $q \in R$ with $q \neq 0$ and $q^2 + 1 \neq 0$, and let $\beta$ be a signed $3$-strand braid word of even length. On the standard two-dimensional representation $\rho_{(2,1)}$ of $H_3(q)$, $\det \rho_{(2,1)}(\beta) = 1$, so the characteristic polynomial is $X^2 - \chi_{(2,1)}(\beta) X + 1$ ($\lambda_1 \lambda_2 = 1$). Over a real or strictly linearly ordered base, its discriminant $\chi_{(2,1)}(\beta)^2 - 4$ is non-positive (complex-conjugate roots of unit modulus) if and only if $\vert \chi_{(2,1)}(\beta)\vert  \le\allowbreak{} 2$; this is not automatic, as witnessed by $\chi_{(2,1)}(\sigma_1^2) =\allowbreak{} q^2 +\allowbreak{} q^{-2}$. For the Borromean braid $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1\sigma_2^{-1})^3$,}
+\[
+  \chi_{(2,1)}(\beta_{\mathrm{Bor}})
+  \;=\;
+  -\frac{(q^4 - q^2 + 1)(q^8 - 2q^6 - 2q^2 + 1)}{q^6}
+  \;=\;
+  2 - 3(q - q^{-1})^4 - (q - q^{-1})^6,
+\]
+
+\emph{which evaluates to $2$ at $q = 1$.}
+
+\textbf{Scope.} Unit modulus on $V_{(2,1)}$ is not automatic for even words: whether the eigenvalues lie on the unit circle (rotation) or form a real reciprocal pair $\lambda, \lambda^{-1}$ (growth) depends on both the word $\beta$ and the parameter $q$ (for instance $\beta_{\mathrm{Bor}}$ has unit-modulus eigenvalues near $q = 1$ with $\vert \chi_{(2,1)}(\beta_{\mathrm{Bor}})\vert  \le\allowbreak{} 2$, whereas at $q = 2$ the trace is $-1573/64$ and the eigenvalues are real off the unit circle).
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace}]
+  \label{prf:even-braid-v21-eigenvalues}
+  \blockannot[drafted]{prf:even-braid-v21-eigenvalues}{QOU.BraidsAndKnots.unit_modulus_eigenvalue_package}{meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues-proof.md}
+  \uses{prop:even-braid-v21-eigenvalues}
+The Hecke relation $\sigma_i^2 = h\sigma_i + 1$ (where $h = q - q^{-1}$) gives each generator eigenvalues $q$ and $-q^{-1}$ on $V_{(2,1)}$, with product $-1$; $\sigma_i^{-1}$ has eigenvalues $q^{-1}$ and $-q$, also with product $-1$. For a word of $n$ letters, $\det \rho_{(2,1)}(\beta) = (-1)^n$, which is $1$ for even $n$. So $\lambda_1 \lambda_2 = 1$, and the characteristic polynomial is $\lambda^2 - \chi\,\lambda + 1$. Its roots have modulus $1$ if and only if $\chi$ is real with $\vert \chi\vert  \le 2$. That condition can fail: $\sigma_1^2$ has eigenvalues $q^2$ and $q^{-2}$.
+
+For the Borromean value, take the explicit model $\rho_{(2,1)}(\sigma_1) =\allowbreak{} \mathrm{diag}(q, -q^{-1})$ and
+\[
+  \rho_{(2,1)}(\sigma_2) =
+  \begin{pmatrix}
+    -\dfrac{1}{q(q^2+1)} & 1 \\[1ex]
+    \dfrac{q^4 + q^2 + 1}{(q^2+1)^2} & \dfrac{q^3}{q^2+1}
+  \end{pmatrix},
+\]
+which satisfies the braid relation, with $\sigma_2^{-1} = \sigma_2 - h$. Multiplying out $(\sigma_1\sigma_2^{-1})^3$ and taking the trace gives the displayed formula.
+
+\textbf{Values}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l l l}
+\toprule
+Operator & $(3)$ & $\chi_{(2,1)}$ & $V_{(2,1)}$ eigenvalues & $(1^3)$ \\
+\midrule
+$\sigma_i$ & $q$ & $h$ & $q,\; -q^{-1}$ (real) & $-q^{-1}$ \\
+$\sigma_i^2$ & $q^2$ & $q^2 + q^{-2}$ & $q^2,\; q^{-2}$ (real) & $q^{-2}$ \\
+$\sigma_1\sigma_2$ & $q^2$ & $-1$ & $e^{\pm 2\pi i/3}$ for every $q$ & $q^{-2}$ \\
+$\beta_{\mathrm{Bor}}$ & $1$ & $2 - 3h^4 - h^6$ & $e^{\pm i\theta}$ when $\vert \chi\vert  \le 2$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+At $q = q_0$ ($\chi_{(2,1)}(\beta_{\mathrm{Bor}}) \approx\allowbreak{} 1.994$), the Borromean eigenvalues lie on the unit circle close to $+1$, at angle $\theta \approx 4.37^\circ$ ($\approx e^{\pm 0.0763 i}$). At $q = 2$ the trace is $-1573/64$ and they are real, off the unit circle.
+
+Unit modulus is not automatic for even words. It holds for $\sigma_1\sigma_2$ at every $q$, and for $\beta_{\mathrm{Bor}}$ exactly when $\vert \chi_{(2,1)}(\beta_{\mathrm{Bor}})\vert  \le\allowbreak{} 2$, where the displayed formula equals $\chi_{(2,1)}(\beta_{\mathrm{Bor}}) =\allowbreak{} 2 -\allowbreak{} 3h^4 -\allowbreak{} h^6$.
+
+\textbf{Rotation versus growth.} On $V_{(2,1)}$ an even word has $\lambda_1\lambda_2 = 1$, so its eigenvalues are either a conjugate pair on the unit circle (a rotation by $\theta$ with $2\cos\theta = \chi_{(2,1)}$) or a real pair $\lambda, \lambda^{-1}$ (growth). Which case occurs depends on the word and on $q$. The outer symmetric channel $(3)$ and exclusion channel $(1^3)$ are one-dimensional and carry $q^{w}$ and $(-q)^{-w}$-type growth.
+\end{proof}
+
+\begin{proposition}[{Standard basis words have infinite curvature rank}]
+  \label{prop:bmw-section-infinite-curvature-rank}
+  \blockannot[compiled]{prop:bmw-section-infinite-curvature-rank}{QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne}{meqou-geometry-and-mass/q-geometry/bmw-section-infinite-curvature-rank.md}
+  \uses{meqou-foundations:def:curvature-rank, meqou-foundations:def:hecke-curvature-2-cocycle}
+\emph{Let $s \colon H_n(R, q) \to\allowbreak{} \mathrm{BMW}_n(R)$ be a linear section of the quotient by the cup--cap ideal \cite{wenzl1990}, and give each $h \in H_n(R, q)$ the curvature-rank of its lift $s(h)$. Then every $h$ has curvature rank $\infty$:}
+\[
+  r\bigl(s(h)\bigr) \;\neq\; r \qquad \text{for every } h \in H_n(R, q) \text{ and every finite } r \in \mathbb{N}.
+\]
+
+\emph{In particular no standard basis element $T_w$ has finite curvature rank, so the strata $\{T_w : r(T_w) = r\}$, $r$ finite, are all empty. When $s(1) = 1$ the trivial braid has curvature rank $\infty$.}
+
+\textbf{Scope.} The result holds over any commutative ring $R$ and any linear section $s$ of the quotient $\pi \colon \mathrm{BMW}_n(R) \to\allowbreak{} H_n(R, q)$. A stratification of $H_n(R, q)$ by finite curvature rank cannot therefore be induced by lifting elements through $s$.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) that standard basis words have infinite curvature rank}]
+  \label{prf:bmw-section-infinite-curvature-rank}
+  \blockannot[drafted]{prf:bmw-section-infinite-curvature-rank}{QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne}{meqou-geometry-and-mass/q-geometry/bmw-section-infinite-curvature-rank-proof.md}
+  \uses{prop:bmw-section-infinite-curvature-rank, meqou-foundations:def:curvature-rank}
+The curvature of an element measures how far it is from the lift of its own Hecke image, $C(x) = x - s(\pi x)$. A lifted element is already its own lift: since $\pi \circ s$ is the identity, $\pi(s(h)) = h$, so $s(\pi(s(h))) = s(h)$ and the curvature $C(s(h))$ is zero. The trace of zero is zero on every block, so no block $\mu = (k, \lambda)$ has a nonzero term $y_\mu \chi^\mu(C(s(h)))$, and the least cup--cap count over an empty set of blocks is $\infty$. Hence $r(s(h)) = \infty$, which differs from every finite $r$.
+
+The strata statement is the case $h = T_w$, and the trivial braid is the case $h = 1$ when the section sends $1$ to $1$. A filtration of $H_n(R, q)$ by curvature rank would need some basis element in some finite stratum, and there is none.
+\end{proof}
+
+\phantomsection\label{rem:two-strand-singlet-unit-trace}\begin{proposition}[{Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink}]
+  \label{prop:borromean-brunnian-unlinking}
+  \blockannot[compiled]{prop:borromean-brunnian-unlinking}{QOU.KnotTheory.Brunnian.borromean_brunnian}{meqou-geometry-and-mass/q-geometry/borromean-brunnian-unlinking.md}
+  \uses{meqou-foundations:prop:milnor-triple-number}
+\emph{Let $\mathcal{B}_3 \subset \mathbb{R}^3$ be the standard Borromean link, presented as the closed braid $\overline{(\sigma_0\sigma_1^{-1})^3}$ in $B_3$. For each $i \in \{0, 1, 2\}$, let $\mathcal{B}_3 \setminus K_i$ denote the two-component sub-link obtained by removing the $i$-th component. Then $\mathcal{B}_3 \setminus K_i$ is topologically equivalent to the trivial two-component unlink $U_2$, while $\mathcal{B}_3$ itself is non-trivial.}
+
+\textbf{Scope.} Removing any single component dissolves the linking between the remaining two, which is the defining property of Brunnian links \cite{kawauchi1996}. The three-component binding is invisible pairwise: all three pairwise linking numbers of $\mathcal{B}_3$ vanish, while Milnor's triple linking number is $\mu_{123} = \pm 1$ (Milnor triple linking number), since one delta move turns the three-component unlink into $\mathcal{B}_3$ and raises $\mu$ by $1$. For such links $2\mu$ equals Pontryagin's $\nu$-invariant of the characteristic map $T^3 \to S^2$, an honest integer when the pairwise linking numbers vanish \cite[Thm.~A, §4]{dgkmsv2009}. Naive strand-deletion at the braid word level does not immediately yield the empty braid: deleting any one strand from $(\sigma_0\sigma_1^{-1})^3 \in B_3$ removes the four crossings that strand participates in and leaves two crossings of opposite sign, $\sigma^{+}\sigma^{-}$, with exponent sum $0$, which cancels under a single Reidemeister II move to give $U_2$. The three deletions are related by the cyclic symmetry of the word, so the same count holds for each.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the Brunnian property of the Borromean link}]
+  \label{prf:borromean-brunnian-unlinking}
+  \blockannot[drafted]{prf:borromean-brunnian-unlinking}{QOU.KnotTheory.Brunnian.borromean_brunnian}{meqou-geometry-and-mass/q-geometry/borromean-brunnian-unlinking-proof.md}
+  \uses{prop:borromean-brunnian-unlinking, meqou-foundations:prop:milnor-triple-number}
+The braid word makes the property visible. Each strand of $(\sigma_0\sigma_1^{-1})^3$ is its own component, so deleting a component is deleting a strand. Every strand takes part in four of the six crossings, and the two crossings that remain between the other two strands have opposite signs, so they undo each other.
+
+\emph{Components.} The permutation of $\sigma_0\sigma_1^{-1}$ is a $3$-cycle, so the permutation of its cube is the identity. The components of the closure are the cycles of this permutation, so there are three components, each made of one strand. Removing component $K_i$ from the closure therefore leaves the closure of the two-strand braid obtained by deleting strand $i$ and every crossing it takes part in.
+
+\emph{Counting crossings.} The word has six crossings, each between two strands, so there are twelve strand--crossing incidences, and by the cyclic symmetry of the word each strand has four of them. Deleting one strand leaves $6 - 4 = 2$ crossings between the other two. One comes from a $\sigma_0$ and one from a $\sigma_1^{-1}$, so they have opposite signs, and the result is $\sigma^{+}\sigma^{-}$ or $\sigma^{-}\sigma^{+}$ in $B_2$, with exponent sum $0$. This word is trivial in $B_2 \cong \mathbb{Z}$, so its closure is the closure of the identity braid, the two-component unlink $U_2$. Geometrically this is one Reidemeister II move. The same count holds for each $i$ by the cyclic symmetry. So every two-component sub-link is $U_2$, which is the Brunnian property \cite{kawauchi1996}.
+
+The remarks in the statement on linking numbers are consistent with this: all pairwise linking numbers vanish because each pair has crossings of total sign $0$. The value $\mu_{123} = \pm 1$ is proved separately; its relation to Pontryagin's $\nu$-invariant is cited \cite{dgkmsv2009} and is not used here.
+
+The count can be checked by following each strand through the word with Artin's strand-forgetting map. The two remaining crossings are $\sigma_0\sigma_0^{-1}$ (strands $0$ and $2$) or $\sigma_0^{-1}\sigma_0$ (strand $1$), and one Reidemeister II move closes them to $U_2$ in the closed-braid equivalence, the Reidemeister and Markov moves, which by Markov's theorem give equivalence of the closed links. Following the strand matters: a strand changes column as it passes through the word, and deleting a fixed column instead leaves $(\sigma_0^{-1})^3$, which is not the sub-link.
+
+The link itself is non-trivial. Up to sign, the triple linking number does not depend on the order of the components, and braids whose closures have the same link type have the same value up to sign. It is $\pm 1$ here, while for the three-component unlink, the closure of the identity braid, every longitude is $1$ and the number is $0$. So $\mathcal{B}_3$ is Brunnian.
+\end{proof}
+
+\begin{proposition}[{Gröbner--Shirshov reduction steps and the crystal of simple Hecke modules}]
+  \label{prop:gs-normal-form-crystal-readings}
+  \blockannot[compiled]{prop:gs-normal-form-crystal-readings}{QOU.BraidKnot.CrystalReduction.crystal_reduction_readings}{meqou-geometry-and-mass/q-geometry/gs-normal-form-crystal-readings.md}
+  \uses{meqou-foundations:def:hecke-normal-form, meqou-foundations:prop:hecke-simple-modules-restricted, meqou-foundations:prop:restricted-partitions-crystal, meqou-foundations:prop:basic-module-crystal-base}
+\emph{Let $e \in \{0, 3, 5, 6, 7, \ldots\}$ be the quantum characteristic of $q$, with $e = 0$ when $q$ is not a root of unity. Write a Hecke normal form of $H_n(q)$, in the completed Gröbner--Shirshov system \cite{bokut2001}, as a product of descending runs $c_0 c_1 \cdots c_{n-1}$, the run $c_k = \sigma_k \sigma_{k-1} \cdots$ of length $a_k \le k$, so that removing the last run is a reduction step from $H_n$ to $H_{n-1}$. The simple $H_n(q)$-modules are labelled by the $e$-restricted partitions of $n$ (simple modules), and these labels are the vertices at depth $n$ of the crystal $B(\Lambda_0)$ (the crystal of restricted partitions, its identification with $B(\Lambda_0)$; \cite{kashiwara1991,ariki2007finite}), whose operators $\tilde f_i$ add good nodes of residue $i$.}
+
+\begin{enumerate}
+  \item \emph{(Strict reading.) There is no rule $r$ giving each step, which adds the run of length $a$ at position $k$, a residue $r(k, a)$, such that every normal form spells a path $\varnothing \xrightarrow{\tilde f_{r(0, a_0)}} \cdots \xrightarrow{\tilde f_{r(n-1, a_{n-1})}}$ of defined operators and every restricted partition is the end of such a path. This fails already on three strands.}
+  \item \emph{(Loose reading.) There is a map from normal forms onto the restricted partitions, sending the empty word to $\varnothing$, under which adding a run is an operator $\tilde f_i$ for some $i$. This holds for every $e \ne 1$.}
+\end{enumerate}
+
+\textbf{Scope.} The first item is the statement that a reduction step can be read as a crystal operator: it fails, so the reduction engine cannot in general be replaced by a traversal of the crystal graph. The second item shows what survives: every normal form can be sent to a simple module compatibly with the tower, but the residue of a step then depends on more than the step itself, and the map is not unique.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the two readings of reduction steps on the crystal}]
+  \label{prf:gs-normal-form-crystal-readings}
+  \blockannot[drafted]{prf:gs-normal-form-crystal-readings}{QOU.BraidKnot.CrystalReduction.crystal_reduction_readings}{meqou-geometry-and-mass/q-geometry/gs-normal-form-crystal-readings-proof.md}
+  \uses{prop:gs-normal-form-crystal-readings, meqou-foundations:prop:hecke-simple-modules-restricted}
+A node in row $j$ and column $c$ has content $c - j$, and $\tilde f_i$ adds the good addable node of residue $i$, the content taken modulo $e$. So the residue of a step is the content of the node it adds.
+
+\emph{Item 1.} Suppose a rule $r$ works. The normal forms of $H_2$ are $c_0$ and $c_0 c_1$, and they must reach both partitions of $2$, namely $(2)$ and $(1,1)$, which are restricted because $e \ne 2$. Each normal form of $H_2$ extends to one of $H_3$ by a run of length $0$, and the step that adds it has the same residue $i = r(2, 0)$ in both cases, because both words have length $2$ (a path to a partition of $2$ has two steps). So $\tilde f_i$ must be defined on $(2)$ and on $(1,1)$. The nodes that can be added to $(2)$ have contents $2$ and $-1$; those that can be added to $(1,1)$ have contents $1$ and $-2$. A common residue needs $e$ to divide one of the differences $1$, $4$, $2$, or $1$, which happens only for $e \in \{1, 2, 4\}$. This contradiction proves item 1.
+
+\emph{Item 2.} Two facts about partitions are needed. First, every partition has a good node to add: the node at the end of the first row is the rightmost addable node of its residue, and no removable node of that residue lies to its right to cancel it in the signature. Second, a node can be added only in a row whose number is at most the number of nodes, since every earlier row must be non-empty. Now build the map along the tower. Send the empty word to $\varnothing$. Given the image $\mu$ of a normal form with $N$ runs, send the extension by a run of length $a$ to the partition obtained by adding a node in row $a$, if that node is good, and otherwise to any partition obtained by adding a good node. Each step is then some $\tilde f_i$. The map is onto: a restricted partition $\lambda$ with $N + 1$ nodes has a good removable node, in some row $j$, and removing it leaves a restricted $\mu$ with $N$ nodes, which by induction is the image of a normal form with $N$ runs. Since $j \le N$, the run of length $j$ is allowed, and it is sent to $\lambda$.
+\end{proof}
+
+\begin{proposition}[{The exclusion-to-symmetric character ratio of a braid depends only on its length and writhe}]
+  \label{prop:braid-exclusion-symmetric-character-ratio}
+  \blockannot[compiled]{prop:braid-exclusion-symmetric-character-ratio}{QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle}{meqou-geometry-and-mass/q-geometry/braid-exclusion-symmetric-character-ratio.md}
+\emph{Let $R$ be a commutative ring and $q \in R$ a unit, and let $\chi_{(n)}$ and $\chi_{(1^n)}$ be the two one-dimensional characters (symmetric channel and exclusion channel) of the Hecke algebra $H_n(R, q)$, normalised by $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$, so that $\chi_{(n)}(\sigma_i) = q$ and $\chi_{(1^n)}(\sigma_i) = -q^{-1}$. Let $\beta$ be a braid word with $P$ positive and $N$ negative letters, of length $\ell = P + N$ and writhe $w = P - N$. Then}
+\[
+  \chi_{(1^n)}(\beta)\, q^{2P} \;=\; (-1)^{\ell}\, \chi_{(n)}(\beta)\, q^{2N},
+  \qquad\text{equivalently}\qquad
+  \frac{\chi_{(1^n)}(\beta)}{\chi_{(n)}(\beta)} \;=\; (-1)^{\ell}\, q^{-2w}.
+\]
+
+\emph{In particular the ratio is a function of the word's length and writhe alone. It is not an invariant of the closure: a Markov stabilisation $\beta \mapsto \beta\,\sigma_n$ multiplies it by $-q^{-2}$.}
+
+\textbf{Scope.} Crossing reversal exchanges positive and negative letters, sending $w$ to $-w$ and the ratio to $(-1)^{\ell} q^{2w}$. Any phase or sign read off this ratio is therefore carried by the writhe of the chosen braid word, and not by the knot type of its closure; amphicheiral closures need not give ratio $1$.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) that the exclusion-to-symmetric character ratio depends only on length and writhe}]
+  \label{prf:braid-exclusion-symmetric-character-ratio}
+  \blockannot[drafted]{prf:braid-exclusion-symmetric-character-ratio}{QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle}{meqou-geometry-and-mass/q-geometry/braid-exclusion-symmetric-character-ratio-proof.md}
+  \uses{prop:braid-exclusion-symmetric-character-ratio}
+Both characters are algebra maps, so on a word they are the product of their values on the letters. The whole proof is a comparison of those letter values.
+
+A positive letter $\sigma_i$ has values $q$ and $-q^{-1}$. For a negative letter, the quadratic relation gives $\sigma_i^{-1} =\allowbreak{} \sigma_i -\allowbreak{} (q -\allowbreak{} q^{-1})$, so its values are $q - (q - q^{-1}) = q^{-1}$ and $-q^{-1} - (q - q^{-1}) = -q$. In both cases the exclusion-channel value is $-q^{\mp 2}$ times the symmetric-channel one: $-q^{-1} = -q^{-2}\cdot q$ and $-q = -q^{2}\cdot q^{-1}$. So each positive letter contributes a factor $-q^{-2}$ to the ratio and each negative letter a factor $-q^{2}$, and the ratio of the products is $(-1)^{P+N} q^{-2P+2N} =\allowbreak{} (-1)^{\ell} q^{-2w}$.
+
+To avoid dividing, multiply through by $q^{2P}$. The identity $\chi_{(1^n)}(\beta)\, q^{2P} =\allowbreak{} (-1)^{\ell}\chi_{(n)}(\beta)\, q^{2N}$ is then proved by induction on the word. The empty word gives $1 = 1$. Adding a positive letter multiplies the left side by $-q^{-1}\cdot q^{2} = -q$ and the right side by $-1\cdot q$. Adding a negative letter multiplies the left side by $-q$ and the right side by $-1\cdot q^{-1}\cdot q^{2} = -q$. Each step uses only $q\,q^{-1} = 1$, so the identity holds over any commutative ring in which $q$ is a unit.
+
+For the last claim, appending $\sigma_n$ on a new strand is one more positive letter. It multiplies $\chi_{(1^n)}$ by $-q^{-1}$ and $\chi_{(n)}$ by $q$, so the ratio changes by $-q^{-2}$. Two braids with the same closure can therefore have different ratios.
+\end{proof}
+
+\begin{proposition}[{Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations}]
+  \label{prop:skein-transseries-counting-barrier}
+  \blockannot[compiled]{prop:skein-transseries-counting-barrier}{QOU.Information.skein_transseries_grade_and_counting_decision_barrier}{meqou-geometry-and-mass/q-geometry/skein-transseries-counting-barrier.md}
+  \uses{prop:jvw-tractable-orders}
+\emph{Let $\mathcal{O} =\allowbreak{} (S, \mathrm{step}, \mathrm{obs}, s_\star, \ell)$ be a length-filtered observation system with state space $S$, single-step reduction $\mathrm{step} \colon S \to S$, observable readout $\mathrm{obs} \colon S \to V$, target normal form $s_\star \in S$, and complexity filtration $\ell \colon S \to \mathbb{N}$. Call a cost function $g \colon \mathbb{N} \to \mathbb{N}$ \textbf{level-$0$ (polynomially bounded)} if $g(n) \le C n^k + C$ for constants $C, k \in \mathbb{N}$, and \textbf{level-$\ge 1$ (super-polynomial)} if for every $C, k \in \mathbb{N}$ there exists $n > 0$ with $C n^k < g(n)$. Then:}
+
+\begin{enumerate}
+  \item \emph{\textbf{(Finite per-state birthday versus level-$\ge 1$ horizon-cost family.)}} \emph{Every individual state $P \in S$ has finite archimedean ordinal birthday shadow $\ell(P) < \omega$, whereas for every length family $\ell_n \ge n$ the skein resolution-tree cost $h(n) = 3^{\ell_n}$ lies in transseries level $\ge 1$ and outside level $0$. In particular, for any instance family $(P_n)_{n \in \mathbb{N}}$ of filtration length $\ell(P_n) = n$ whose readout $\mathrm{obs}(\mathrm{step}^{[k]}(P_n)) =\allowbreak{} \mathrm{obs}(s_\star)$ requires $k \ge 3^{3n}$ steps, no level-$0$ polynomial budget $p(n)$ observes the family uniformly across all $n$.}
+  \item \emph{\textbf{(Logical independence of the counting-to-decision transfer.)}} \emph{In any complexity world $W =\allowbreak{} (\mathrm{PEqNP}, \mathrm{FPEqSharpP}, \mathrm{toda})$ carrying the implication $\mathrm{FPEqSharpP} \Rightarrow \mathrm{PEqNP}$ \cite[Ch.~17]{arora2009}, a decision separation forces a counting separation ($\neg \mathrm{PEqNP} \Rightarrow \neg \mathrm{FPEqSharpP}$), whereas the converse counting-to-decision transfer $\neg \mathrm{FPEqSharpP} \Rightarrow \neg \mathrm{PEqNP}$ is logically independent of $\mathrm{toda}$: there exists a world satisfying $\mathrm{toda}$ in which $\neg \mathrm{FPEqSharpP}$ and $\mathrm{PEqNP}$ hold simultaneously, alongside a separated world satisfying $\mathrm{toda}$ in which both $\neg \mathrm{PEqNP}$ and $\neg \mathrm{FPEqSharpP}$ hold. Moreover, any problem pairing $\#\mathrm{P}$-hard witness counting with polynomial-time existence decision refutes generic per-problem counting-to-decision transfer.}
+  \item \emph{\textbf{(Tractable-order mismatch with Kummer divisibility and Zariski genericity.)}} \emph{The Bring--Euler residue $\chi = -6$ is non-zero in every characteristic-zero commutative ring; neither the $t = q$ \hyperref[prop:jvw-tractable-orders]{Jaeger--Vertigan--Welsh tractable order set} $\{1, 2, 3, 4, 6\}$ nor the $t = q^{\pm 2}$ order set $\{1, 2, 3, 4, 6, 8, 12\}$ equals the positive Kummer divisor set $\{1, 2, 3, 6\}$ of $-6$; and over every infinite integral domain $R$, the non-vanishing locus $\{q \in R \mid f(q) \neq 0\}$ of any non-zero polynomial $f \in R[X]$ is infinite (cofinite).}
+  \item \emph{\textbf{(Independence of Kummer and non-torsion specializations of a shared generator.)}} \emph{For any three restriction verdicts $(V_C, V_{\mathrm{NS}}, V_R)$ of a single cohomology class, whenever one specialization vanishes ($V_C$, realized at $\chi = -6$ by level-$2$ Kummer divisibility $2 \mid -6$) while another is non-vanishing ($\neg V_R$, realized at any non-torsion real parameter $q > 1$, locally $q_0$ in the ambient patch, by $\chi \neq 0$), the single-verdict coupling hypothesis $(V_C \leftrightarrow V_{\mathrm{NS}}) \wedge (V_C \leftrightarrow V_R)$ is refuted, so sharing a one-dimensional source class transfers no verdict across distinct target problems.}
+\end{enumerate}
+
+\textbf{Scope.} Item 2 is a statement about the propositional model $W =\allowbreak{} (\mathrm{PEqNP}, \mathrm{FPEqSharpP}, \mathrm{toda})$, not about the complexity classes themselves. Item 3 concerns rings, finite sets and polynomials, and item 4 concerns any three propositions with $V_C$ true and $V_R$ false; neither uses $W$ or says anything about $\mathrm{P}$ versus $\mathrm{NP}$.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of transseries grade separation, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations}]
+  \label{prf:skein-transseries-counting-barrier}
+  \blockannot[drafted]{prf:skein-transseries-counting-barrier}{QOU.Information.skein_transseries_grade_and_counting_decision_barrier}{meqou-geometry-and-mass/q-geometry/skein-transseries-counting-barrier-proof.md}
+  \uses{prop:skein-transseries-counting-barrier, prop:jvw-tractable-orders}
+The proposition demarcates what the skein filtration proves unconditionally (super-polynomial horizon growth across unbounded-width families) from the three structural walls (the counting-to-decision gap in a propositional model, Zariski genericity of polynomial residues, and uncoupled Kummer evaluations) that separate trace complexity from classical open problems.
+
+\textbf{Clause 1 (Finite per-state birthday versus level-$\ge 1$ horizon-cost family).} For any single state $P \in S$, its filtration grade $\ell(P) \in \mathbb{N}$ embeds into the ordinals strictly below the first infinite ordinal $\omega$ \cite{conway1976}, confirming that asymptotic blow-up resides in a size-indexed family rather than in one word. When $\ell_n \ge n$, monotonicity of exponentiation gives $2^n \le 3^n \le 3^{\ell_n}$. Because $2^n$ dominates $C n^k$ for every fixed $C, k \in \mathbb{N}$ at sufficiently large $n$, the family $h(n) = 3^{\ell_n}$ satisfies the super-polynomial level-$\ge 1$ growth condition, which contradicts any uniform level-$0$ polynomial upper bound. Specialising to $\ell_n = 3n$, if $\mathrm{obs}(\mathrm{step}^{[k]}(P_n)) =\allowbreak{} \mathrm{obs}(s_\star)$ requires $k \ge 3^{3n}$ steps while $\ell(P_n) = n$, any polynomial budget $p(n)$ falls strictly below $3^{3n}$ at some $n_0$, refuting $p(\ell(P_{n_0}))$-step observability.
+
+\textbf{Clause 2 (Logical independence of the Toda transfer and matching counterexample).} Given the implication $\mathrm{FPEqSharpP} \Rightarrow \mathrm{PEqNP}$ (counting solutions decides their existence; \cite[Ch.~17]{arora2009}), contraposition yields $\neg \mathrm{PEqNP} \Rightarrow \neg \mathrm{FPEqSharpP}$ immediately. For independence of the converse transfer $\neg \mathrm{FPEqSharpP} \Rightarrow \neg \mathrm{PEqNP}$, instantiate $W_0$ with $\mathrm{PEqNP} = \top$ and $\mathrm{FPEqSharpP} = \bot$: then $\bot \Rightarrow \top$ holds vacuously, yet $\neg\bot \Rightarrow \neg\top$ fails. Conversely, instantiate $W_1$ with $\mathrm{PEqNP} = \bot$ and $\mathrm{FPEqSharpP} = \bot$: both $\mathrm{toda}$ and the transfer hold. When a problem simultaneously satisfies \texttt{\#P}-hard witness counting and polynomial-time decision (as bipartite perfect matching pairs \texttt{\#P}-complete permanent counting with polynomial-time existence decision), feeding both premises into the generic implication $\text{count-hard} \Rightarrow \neg\text{decision-easy}$ produces a contradiction, echoing the algebrization barrier \cite{aaronsonwigderson2009} and geometric complexity barriers \cite{mulmuleysohoni2001}.
+
+\textbf{Clause 3 (JVW-versus-Kummer mismatch and Zariski genericity).} In any characteristic-zero commutative ring $R$, the integer image $-6 \neq 0$. Comparing finite sets directly against the positive divisors $\{1, 2, 3, 6\}$ of $6$, order $4$ belongs to the $t = q$ \hyperref[prop:jvw-tractable-orders]{Jaeger--Vertigan--Welsh tractable set} $\{1, 2, 3, 4, 6\}$ \cite{jaeger1990} while $4 \notin \{1, 2, 3, 6\}$, and under $t = q^{\pm 2}$ order $8 \in \{1, 2, 3, 4, 6, 8, 12\} \setminus \{1, 2, 3, 6\}$. Furthermore, over any infinite integral domain $D$, a non-zero polynomial $f \in D[X]$ of degree $d$ has at most $d$ roots, so its complement $\{q \in D \mid f(q) \neq 0\}$ is cofinite and therefore infinite.
+
+\textbf{Clause 4 (Refutation of single-verdict coupling).} Suppose $(V_C \leftrightarrow V_{\mathrm{NS}}) \wedge (V_C \leftrightarrow V_R)$ held while $V_C$ is true (as $2 \mid -6$ kills the level-$2$ Kummer reduction) and $\neg V_R$ holds (as $-6 \neq 0$ at any non-torsion real $q > 1$, locally $q_0$ in the ambient patch). Applying the second equivalence transports $V_C$ to $V_R$, contradicting $\neg V_R$. Hence sharing a one-dimensional Hochschild source class transfers no truth value across distinct evaluation maps (nor across the all-rank Temperley--Lieb Schur multiplicity drop separating generic Hecke blocks from the quotient locus).
+\end{proof}
+ \clearpage
 \chapter{Bring's Surface}
 \label{chap:brings-surface}
 
@@ -18158,7 +18638,552 @@ Crossing weight & $q - q^{-1}$ & $2i \sin\varTheta$ for $q = e^{i\varTheta}$ \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:lagrange-resolvents}\phantomsection\label{rem:q-momentum-remark}\phantomsection\label{rem:q-angular-momentum-interpretation}\phantomsection\label{rem:q-energy-terms-and-limits}\phantomsection\label{rem:noether-theorem-callout}\phantomsection\label{rem:knot-operator-energy-vanishing}\phantomsection\label{rem:skein-archimedean-shadow}\phantomsection\label{rem:t211-ideal-annihilation}%
+\phantomsection\label{rem:lagrange-resolvents}\phantomsection\label{rem:q-momentum-remark}\phantomsection\label{rem:q-angular-momentum-interpretation}\phantomsection\label{rem:q-energy-terms-and-limits}\phantomsection\label{rem:noether-theorem-callout}\phantomsection\label{rem:knot-operator-energy-vanishing}\phantomsection\label{rem:skein-archimedean-shadow}\phantomsection\label{rem:t211-ideal-annihilation}\section{Hyperbolic tilings, dilogarithm limits, volume-conjecture asymptotics, and total curvature}
+\label{sec:volume-conjecture-dilogarithm-geometry}
+\sectionannot{sec:volume-conjecture-dilogarithm-geometry}
+\phantomsection\label{rem:volume-conjecture-dilogarithm-geometry-intro}\begin{proposition}[{The Borromean rings: two ideal octahedra over $\mathbb{Z}[i]$ and volume $8G$}]
+  \label{prop:borromean-ideal-octahedra-volume}
+  \blockannot[compiled]{prop:borromean-ideal-octahedra-volume}{QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling}{meqou-geometry-and-mass/climax-volume-mass/borromean-ideal-octahedra-volume.md}
+  \uses{meqou-foundations:prop:artin-faithful-action, prop:ideal-gluing-presentation, prop:thurston-volume-additivity, thm:kummer-bloch-wigner-identity}
+The Borromean rings are the closure of the braid $\beta = (\sigma_0\sigma_1^{-1})^3$. By Artin's theorem, the group of their complement has one generator $x_j$ for each strand and the relations $\beta(x_j) = x_j$, where $\beta$ acts on the free group on $x_0, x_1, x_2$ by Artin's automorphisms.
+
+\emph{Let}
+\[
+A = \begin{pmatrix} 2 & -i \\ -i & 0 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 1-i & i \\ -i & 1+i \end{pmatrix}, \qquad
+C = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}
+\]
+
+\emph{in $\mathrm{SL}(2, \mathbb{Z}[i])$. Then:}
+
+\begin{enumerate}
+  \item \emph{the braid $\beta$ fixes the triple $(A, B, C)$, so $x_0 \mapsto A$, $x_1 \mapsto B$, $x_2 \mapsto C$ is a representation of the Borromean group in $\mathrm{SL}(2, \mathbb{C})$, and it is injective; let $\Gamma$ be its image;}
+  \item \emph{the ideal octahedron with vertices $\infty, 0, 1, 1+\allowbreak{}i, i, \tfrac{1+i}{2}$ and its translate by $-1$ together form a fundamental domain of $\Gamma$ in $\mathbb{H}^3$, up to a set of volume zero. Cut along the axis from $\infty$, each is four ideal tetrahedra of shape $i$;}
+  \item \emph{the hyperbolic volume of $\mathbb{H}^3/\Gamma$ is}
+\end{enumerate}
+\[
+\mathrm{Vol}(\mathbb{H}^3/\Gamma) \;=\; 8\,D(i) \;=\; 8\,\mathrm{Cl}_2(\pi/2) \;=\; 8G ,
+\]
+
+\emph{where $D$ is the Bloch--Wigner function and $G$ is Catalan's constant.}
+
+\textbf{Scope.} The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[§3.4]{thurston1978}. Since the representation is injective, $\Gamma$ is the Borromean group itself and not a proper quotient of it. Identifying the quotient $\mathbb{H}^3/\Gamma$ topologically as homeomorphic to the complement of the rings is a separate topological theorem; items 1 to 3 do not use it.
+\end{proposition}
+
+\begin{proof}[{Proof (cited; Lean verified) of the octahedral tiling of the Borromean rings}]
+  \label{prf:borromean-ideal-octahedra-volume}
+  \blockannot[drafted]{prf:borromean-ideal-octahedra-volume}{QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling}{meqou-geometry-and-mass/climax-volume-mass/borromean-ideal-octahedra-volume-proof.md}
+  \uses{prop:borromean-ideal-octahedra-volume, prop:ideal-gluing-presentation, prop:thurston-volume-additivity, thm:kummer-bloch-wigner-identity}
+The volume is read off from a tiling, so the work is to show that the two octahedra tile. Poincaré's polyhedron theorem reduces this to finitely many checks on faces, edges, and cusps. All the vertices and all the matrices have entries in $\mathbb{Z}[i]$, so every check except the one on angles is exact arithmetic with Gaussian integers.
+
+\textbf{Step 1: the representation.} The generator $\sigma_j$ replaces the pair $(x_j, x_{j+1})$ by $(x_j x_{j+1} x_j^{-1}, x_j)$, and $\sigma_j^{-1}$ undoes this. These formulas make sense for a triple of elements of any group and commute with homomorphisms. So a triple in a group $H$ satisfies the relations $\beta(x_j) = x_j$ exactly when the braid, acting on triples in $H$, returns it to itself. Applying the six crossings of $\beta$ to $(A, B, C)$ gives $(A, B, C)$ again. So the representation exists; that it is injective is Step 6.
+
+\textbf{Step 2: the tetrahedra.} Over the unit square with corners $0, 1, 1+i, i$ stands the ideal octahedron whose other two vertices are $\infty$ and the centre $\tfrac{1+i}{2}$. The axis from $\infty$ to the centre cuts it into four tetrahedra, one over each side of the square. With $P_1$ the centre and $P_2, P_3$ consecutive corners, $P_3 - P_1 = i\,(P_2 - P_1)$, since a quarter turn about the centre moves each corner to the next. So each tetrahedron has shape $i$: its dihedral angle along the axis is $\pi/2$, and the angles at the other edges are $\pi/2, \pi/4, \pi/4$ in the pattern in which opposite edges agree. The translate by $-1$ is cut in the same way, which gives eight tetrahedra.
+
+\textbf{Step 3: the face pairings.} Within an octahedron the four tetrahedra are glued to their neighbours by the identity. The two octahedra share the face over the side from $0$ to $i$, again by the identity. The remaining faces are paired by $A$, $B$, $C$ and the conjugates and commutators
+\[
+A^{-1}CA, \qquad CBC^{-1}, \qquad CBC^{-1}B^{-1},
+\]
+and their inverses. After the shared face, $14$ of the $16$ triangular faces remain, so they need $7$ pairings, and these six transformations give all seven. $A$ gives two: it carries the triangles $\bigl(0, \tfrac{1+i}{2}, i\bigr)$ and $\bigl(\tfrac{-1+i}{2}, 0, i\bigr)$, which lie on the hemisphere over the circle $\vert z -\allowbreak{} \tfrac i2\vert  =\allowbreak{} \tfrac12$ and together form one quadrilateral face, to the triangles $(1+i, i, \infty)$ and $(-1+i, i, \infty)$ of the vertical plane $\operatorname{Im} z = 1$. Each of the other five carries one triangle to one triangle: $B$ takes $(\infty, 0, 1)$ to $\bigl(1, 1+i, \tfrac{1+i}{2}\bigr)$, $C$ takes $(\infty, 1, 1+i)$ to $(\infty, -1, -1+i)$, $A^{-1}CA$ takes $\bigl(0, 1, \tfrac{1+i}{2}\bigr)$ to $\bigl(-1, 0, \tfrac{-1+i}{2}\bigr)$, $CBC^{-1}$ takes $(\infty, -1, 0)$ to $\bigl(-1, -1+\allowbreak{}i, \tfrac{-1+i}{2}\bigr)$, and $CBC^{-1}B^{-1}$ takes $\bigl(1+i, i, \tfrac{1+i}{2}\bigr)$ to $\bigl(-1+\allowbreak{}i, i, \tfrac{-1+i}{2}\bigr)$. Each of these carries the three vertices of its face to the three vertices of the partner face, and puts the two tetrahedra on opposite sides of it. Since $A$, $B$, and $C$ occur among the pairings and every pairing is a word in them, the pairings generate exactly $\Gamma$.
+
+\textbf{Step 4: edges and cusps.} Going around an edge, one crosses faces until one returns to the starting tetrahedron. The product of the pairings met on the way is the identity matrix, not only up to sign, for each of the eight edges. The angles met are multiples of $\pi/4$: an axis collects four angles $\pi/2$, and every other edge collects either eight angles $\pi/4$, or two angles $\pi/2$ and four angles $\pi/4$. The sum is $2\pi$ every time. At the cusps, choose for each ideal vertex its vector in $\mathbb{Z}[i]^2$. A pairing carries one such vector to a unit multiple $c\,v$ of another, with $c \in \{\pm 1, \pm i\}$, and there are signs $\psi = \pm 1$ on the vertices with $c^2\,\psi(\text{target}) =\allowbreak{} \psi(\text{source})$. So along every closed path of face crossings around a cusp the product of the $c$'s squares to $1$. The holonomy there is therefore parabolic or trivial, and the structure is complete.
+
+\textbf{Step 5: the volume.} These are the hypotheses of Poincaré's polyhedron theorem \cite{ratcliffe}. Its conclusion is item 2: the eight tetrahedra overlap only in sets of volume zero, and their union is a fundamental domain of $\Gamma$. By \hyperref[prop:thurston-volume-additivity]{additivity} the volume of $\mathbb{H}^3/\Gamma$ is the sum of eight equal terms $D(i)$. Because $i = e^{i\pi/2}$ lies on the unit circle, the \hyperref[thm:kummer-bloch-wigner-identity]{Kummer--Bloch--Wigner identity} gives $D(i) =\allowbreak{} \mathrm{Cl}_2(\pi/2) =\allowbreak{} \sum_{k \ge 0} (-1)^k/(2k+\allowbreak{}1)^2 =\allowbreak{} G$, which is item 3.
+
+\textbf{Step 6: injectivity.} By the \hyperref[prop:ideal-gluing-presentation]{presentation of an ideal gluing} it is enough to lift the pairings to the Borromean group so that the side and cycle relations hold there. Write $a, b, c$ for $x_0, x_1, x_2$ and lift each pairing by the same word in $a, b, c$. The side relations are identities between words. Each of the eight edges gives two cycle relations, one for each sense of turning. Twelve of the sixteen are identities between words, and the other four say that
+\[
+b \text{ commutes with } c^{-1}a^{-1}ca, \qquad a \text{ commutes with } bcb^{-1}c^{-1}.
+\]
+
+The first is the relation $\beta(x_1) = x_1$. The relation $\beta(x_0) = x_0$ says that $a$ commutes with $b\,(a^{-1}ca)\,b^{-1}a^{-1}c^{-1}$, and the first statement turns this element into $bcb^{-1}c^{-1}a^{-1}$, so it gives the second. Finally, all eight tetrahedra are joined by faces that carry the identity, and $a$, $b$, $c$ are themselves pairings, so every element of the group is the holonomy of a closed walk.
+\end{proof}
+
+\begin{theorem}[{The rescaled logarithm of the $q$-Pochhammer partial product tends to $\mathrm{Li}_2$}]
+  \label{thm:q-pochhammer-dilogarithm-limit}
+  \blockannot[compiled]{thm:q-pochhammer-dilogarithm-limit}{QOU.Archimedean.dilogarithm_limit}{meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-limit.md}
+Let $\Phi_n(x;q) =\allowbreak{} \prod_{k<n}(1 -\allowbreak{} xq^k)^{-1}$ be the $q$-Pochhammer partial product, and let $\eta > 0$.
+
+\emph{Let $q \to 1$ and $n \to \infty$ with $n\,\vert 1-q\vert  \to \infty$.}
+
+\begin{enumerate}
+  \item \emph{Below the branch point. For $q < 1$ and $0 \le x < 1$,}
+\end{enumerate}
+\[
+  (1-q)\,\log\Phi_n(x;q) \;\longrightarrow\; \mathrm{Li}_2(x),
+\]
+
+\emph{uniformly over all $x$ with $1 - x \ge \eta\,(1-q)$.}
+
+\begin{enumerate}
+  \item \emph{Above it. For $q < 1$ and fixed $x > 1$,}
+\end{enumerate}
+\[
+  (1-q)\,\log\lvert\Phi_n(x;q)\rvert \;\longrightarrow\; \operatorname{Re}\mathrm{Li}_2(x) \;=\; \frac{\pi^2}{3} - \frac{\log^2 x}{2} - \mathrm{Li}_2\!\left(\frac{1}{x}\right),
+\]
+
+\emph{along the $q$ with $\lvert 1 -\allowbreak{} xq^k\rvert \ge\allowbreak{} \eta\,(1-\allowbreak{}q)$ for all $k < n$.}
+
+\begin{enumerate}
+  \item \emph{Across it. For $q > 1$ and fixed $0 < x < 1$, remove from $\log\Phi_n =\allowbreak{} -\sum_{k<n}\mathrm{Log}(1-\allowbreak{}xq^k)$ the pole $\log(xq^k)$ and the phase $i\pi$ of each negative factor:}
+\end{enumerate}
+\[
+  R_n(x;q) \;=\; -\sum_{k<n} \mathrm{Log}(1-xq^k) \;+\! \sum_{\substack{k<n \\ xq^k > 1}} \bigl(\log(xq^k) + i\pi\bigr).
+\]
+
+\emph{Then $(1-\allowbreak{}q)\,R_n(x;q) \to\allowbreak{} \mathrm{Li}_2(x) -\allowbreak{} \frac{\pi^2}{3}$ along the $q$ with $\lvert 1 -\allowbreak{} xq^k\rvert \ge\allowbreak{} \eta\,(q-\allowbreak{}1)$ for all $k < n$.}
+
+\textbf{Scope.} The distance condition in parts 2 and 3 cannot be dropped: the zeros $q = x^{-1/k}$ of the factors accumulate at $q = 1$, and near each of them the logarithm is unbounded. The theorem is the analytic half of the quantum-dilogarithm limit behind Kashaev's volume conjecture \cite{faddeev1994,kashaev1997,zagier1986}; the geometric half is the Bloch--Wigner dilogarithm.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the dilogarithm limit}]
+  \label{prf:q-pochhammer-dilogarithm-limit}
+  \blockannot[drafted]{prf:q-pochhammer-dilogarithm-limit}{QOU.Archimedean.dilogarithm_limit}{meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-limit-proof.md}
+  \uses{thm:q-pochhammer-dilogarithm-limit}
+\textbf{Part 1.} Fix $x < 1$. Then $(1-q)\log\Phi_n(x;q)$ is a Riemann sum, on the geometric grid $xq^k$, for
+\[
+  \int_0^x -\log(1-t)\,\frac{dt}{t} \;=\; \mathrm{Li}_2(x).
+\]
+
+The grid stops at $xq^n$, which tends to $0$ because $n(1-q) \to \infty$, so nothing is lost at the lower end. Both sides increase with $x$, and $\mathrm{Li}_2$ is continuous on $[0,1]$. Convergence at finitely many points therefore controls everything between them.
+
+The last interval, next to $x = 1$, has no right end point of its own. There the first factor contributes at most $(1-q)\log\frac{1}{\eta(1-q)} \to 0$, and the remaining product has argument at most $q$, where its limit is $\mathrm{Li}_2(1)$.
+
+\textbf{Parts 2 and 3.} The numbers $xq^k$ cross $1$ once. Read the product outward from the crossing. A factor beyond $1$ is $1-y = -y\,(1-y^{-1})$, so on both sides of the crossing the factors form a product as in part 1, with ratio below $1$ and an argument just below $1$. One side runs on to the far end and is complete in the limit. The other is cut off at the first factor, $k = 0$. Multiplying by the missing factors completes it, and these form a product with argument close to $1/x$ in part 2 and to $x$ in part 3.
+
+So the logarithm is a combination of products that part 1 controls. The two that start at the crossing give $\mathrm{Li}_2(1) = \pi^2/6$ each, and the completing one gives $\mathrm{Li}_2(1/x)$ or $\mathrm{Li}_2(x)$. The factors next to the crossing stand alone, and the distance condition makes $(1-q)\log$ of them vanish.
+
+In part 2 the factors $-y$ are kept, and $(1-\allowbreak{}q)\sum_{y>1}\log y \to\allowbreak{} \tfrac12\log^2 x$. The limit is
+\[
+  \frac{\pi^2}{6} + \Bigl(\frac{\pi^2}{6} - \mathrm{Li}_2\!\left(\tfrac1x\right)\Bigr) - \frac{\log^2 x}{2}.
+\]
+
+In part 3 the factors $-y$ are exactly what $R_n$ removes, and $1-q$ is negative. The limit is $-\frac{\pi^2}{6} -\allowbreak{} \bigl(\frac{\pi^2}{6} -\allowbreak{} \mathrm{Li}_2(x)\bigr) =\allowbreak{} \mathrm{Li}_2(x) -\allowbreak{} \frac{\pi^2}{3}$.
+\end{proof}
+
+\begin{theorem}[{The dilogarithm limit with an explicit two-sided error}]
+  \label{thm:q-pochhammer-dilogarithm-error}
+  \blockannot[compiled]{thm:q-pochhammer-dilogarithm-error}{QOU.Archimedean.dilogarithm_limit_error}{meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-error.md}
+  \uses{thm:q-pochhammer-dilogarithm-limit}
+Let $\Phi_n(x;q) =\allowbreak{} \prod_{k<n}(1 -\allowbreak{} xq^k)^{-1}$ be the $q$-Pochhammer partial product and $\Phi_\infty = \lim_n \Phi_n$. For $0 < q < 1$ write $\ell = \log(1/q)$.
+
+\emph{Let $0 < q < 1$ and $0 \le x < 1$.}
+
+\begin{enumerate}
+  \item \emph{For every $n$, with $y = xq^n$,}
+\end{enumerate}
+\[
+  \ell\,\log\Phi_n(x;q) \;=\; \mathrm{Li}_2(x) - \mathrm{Li}_2(y) + \frac{\ell}{2}\,\log\frac{1-y}{1-x} + E_n,
+  \qquad
+  0 \;\le\; E_n \;\le\; \frac{\ell^2}{12}\left(\frac{x}{1-x} - \frac{y}{1-y}\right).
+\]
+
+\begin{enumerate}
+  \item \emph{For the infinite product,}
+\end{enumerate}
+\[
+  \ell\,\log\Phi_\infty(x;q) \;=\; \mathrm{Li}_2(x) + \frac{\ell}{2}\,\log\frac{1}{1-x} + E,
+  \qquad
+  0 \;\le\; E \;\le\; \frac{\ell^2}{12}\,\frac{x}{1-x}.
+\]
+
+\begin{enumerate}
+  \item \emph{For $0 < x < 1$, Euler's reflection formula holds at finite $q$ in the form}
+\end{enumerate}
+\[
+  \ell\,\log\bigl(\Phi_\infty(x;q)\,\Phi_\infty(1-x;q)\bigr) \;=\; \frac{\pi^2}{6} - \log x\,\log(1-x) + \frac{\ell}{2}\,\log\frac{1}{x(1-x)} + E',
+\]
+
+\emph{with}
+\[
+  0 \;\le\; E' \;\le\; \frac{\ell^2}{12}\left(\frac{x}{1-x} + \frac{1-x}{x}\right).
+\]
+
+\textbf{Scope.} This gives the explicit rate in part 1 of the \hyperref[thm:q-pochhammer-dilogarithm-limit]{dilogarithm limit} \cite{zagier1986}, for each $q \in (0, 1)$ and not only as $q \to 1$. The constant $\tfrac1{12}$ is the best possible.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the explicit dilogarithm limit error}]
+  \label{prf:q-pochhammer-dilogarithm-error}
+  \blockannot[drafted]{prf:q-pochhammer-dilogarithm-error}{QOU.Archimedean.dilogarithm_limit_error}{meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-error-proof.md}
+  \uses{thm:q-pochhammer-dilogarithm-error}
+The idea is to compare $\ell\log\Phi_n$ with the trapezoid rule for $\mathrm{Li}_2(x) =\allowbreak{} \int_0^x -\allowbreak{}\log(1-\allowbreak{}t)\,\frac{dt}{t}$ on the grid $xq^k$, which has equal steps $\ell$ in the variable $\log t$. In a power series in $x$ the error of each coefficient is explicit, and the bounds telescope along the grid.
+
+\textbf{One step.} Write $L(t) =\allowbreak{} -\log(1-\allowbreak{}t) =\allowbreak{} \sum_{m\ge1} t^m/m$, and let $0 \le u < 1$. The trapezoid error on the step from $uq$ to $u$ is
+\[
+  \frac{\ell}{2}\bigl(L(u) + L(uq)\bigr) - \bigl(\mathrm{Li}_2(u) - \mathrm{Li}_2(uq)\bigr)
+  \;=\; \sum_{m\ge1} \frac{u^m}{m^2}\left(\frac{s}{2}\,(1+e^{-s}) - (1-e^{-s})\right),
+  \qquad s = m\ell,
+\]
+because $q^m = e^{-s}$. The bracket is $(1-\allowbreak{}e^{-s})\left(\tfrac{s}{2}\coth\tfrac{s}{2} -\allowbreak{} 1\right)$, and
+\[
+  0 \;\le\; r\coth r - 1 \;\le\; \frac{r^2}{3} \qquad (r > 0).
+\]
+
+The left inequality is $\tanh r \le r$. For the right one, $\bigl(\tfrac{r^2}{3}+\allowbreak{}1\bigr)\sinh r -\allowbreak{} r\cosh r$ vanishes at $0$ and has derivative $\tfrac{r}{3}(r\cosh r -\allowbreak{} \sinh r) \ge\allowbreak{} 0$. So the bracket lies between $0$ and $\tfrac{s^2}{12}(1-e^{-s})$. The factor $s^2 = m^2\ell^2$ cancels the $m^2$ in the denominator, and the step error lies between $0$ and
+\[
+  \frac{\ell^2}{12}\sum_{m\ge1}\bigl(u^m - (uq)^m\bigr) \;=\; \frac{\ell^2}{12}\left(\frac{u}{1-u} - \frac{uq}{1-uq}\right).
+\]
+
+This is the exchange of the limit with the sum over $m$: it is done term by term, with a bound that can be summed.
+
+\textbf{Part 1.} Put $u = xq^k$ and add the steps $k = 0, \dots, n-1$. The dilogarithms and the upper bounds telescope. The trapezoid values add up to $\ell\sum_{k<n} L(xq^k) =\allowbreak{} \ell\log\Phi_n$, less half of the first term and plus half of the last, which is the term $\tfrac{\ell}{2}\log\frac{1-y}{1-x}$.
+
+\textbf{Part 2.} Let $n \to \infty$. Then $y = xq^n \to 0$, and every term in $y$ tends to $0$.
+
+\textbf{Part 3.} Add part 2 at $x$ and at $1-x$, and use Euler's formula $\mathrm{Li}_2(x) +\allowbreak{} \mathrm{Li}_2(1-\allowbreak{}x) =\allowbreak{} \frac{\pi^2}{6} -\allowbreak{} \log x\,\log(1-\allowbreak{}x)$.
+
+\textbf{Sharpness of $\tfrac1{12}$.} As $r \to 0$, $r\coth r - 1 \sim r^2/3$. So $E/\ell^2 \to\allowbreak{} \frac{1}{12}\frac{x}{1-x}$ as $q \to 1$ with $x$ fixed, and no constant below $\tfrac1{12}$ works for all $q$.
+\end{proof}
+
+\begin{lemma}[{Saddle analysis of $\langle 4_1 \rangle_N$: the log-sine form, the two critical points, and the global minimum of $\mathrm{Cl}_2$}]
+  \label{lem:figure-eight-kashaev-saddle-analysis}
+  \blockannot[compiled]{lem:figure-eight-kashaev-saddle-analysis}{QOU.Knot.FigureEightVolume.kashaev_saddle}{meqou-geometry-and-mass/climax-volume-mass/figure-eight-kashaev-saddle-analysis.md}
+  \uses{prop:figure-eight-kashaev-habiro-reading}
+\emph{Let $P_N(k) =\allowbreak{} \prod_{j=1}^{k} (2 -\allowbreak{} 2\cos(2\pi j/N))$ be the $k$-th term of \hyperref[prop:figure-eight-kashaev-habiro-reading]{$\langle 4_1 \rangle_N$}. Then:}
+
+\begin{enumerate}
+  \item \emph{$P_N(k) =\allowbreak{} 4^k \bigl(\prod_{j=1}^{k} \sin(\pi j/N)\bigr)^2$, and for $k < N$, $\;\log P_N(k) =\allowbreak{} 2 \sum_{j=1}^{k} \log\bigl(2\sin(j\pi/N)\bigr)$.}
+  \item \emph{For $N \ge 1$, $\;\log \max_{k<N} P_N(k) \;\le\allowbreak{}\; \log \langle 4_1 \rangle_N \;\le\allowbreak{}\; \log N +\allowbreak{} \log \max_{k<N} P_N(k)$, and $\max_{k<N} P_N(k) \ge 1$.}
+  \item \emph{On $(0, 2\pi)$, $\;2\sin(\theta/2) = 1$ holds exactly at $\theta = \pi/3$ and $\theta = 5\pi/3$.}
+  \item \emph{For $\theta \in [0, 2\pi]$, $\;\mathrm{Cl}_2(\theta) \ge\allowbreak{} -\mathrm{Cl}_2(\pi/3)$, with equality at $\theta = 5\pi/3$. Hence $-2\,\mathrm{Cl}_2(2\pi x) \le\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3)$ for $x \in [0,1]$, with equality at $x = 5/6$.}
+\end{enumerate}
+
+\textbf{Scope.} Item 3 is also the critical-point equation of the potential $\theta \mapsto\allowbreak{} \mathrm{Im}\,\mathrm{Li}_2(e^{i\theta})$ \cite{milnor1982}. Items 1, 2, and 4 are the inputs of the volume-conjecture limit for $4_1$; the rewriting in item 1 is the first step of the published proofs \cite{andersen-hansen2006,murakami-murakami2001}.
+\end{lemma}
+
+\begin{proof}[{Proof (Lean verified) of the saddle analysis of $\langle 4_1 \rangle_N$}]
+  \label{prf:figure-eight-kashaev-saddle-analysis}
+  \blockannot[drafted]{prf:figure-eight-kashaev-saddle-analysis}{QOU.Knot.FigureEightVolume.kashaev_saddle}{meqou-geometry-and-mass/climax-volume-mass/figure-eight-kashaev-saddle-analysis-proof.md}
+  \uses{lem:figure-eight-kashaev-saddle-analysis, prop:figure-eight-kashaev-habiro-reading}
+Item 1 is $2 - 2\cos 2x = 4\sin^2 x$ applied factor by factor; every factor with $1 \le j \le k < N$ is positive, so the logarithm splits.
+
+Item 2: one non-negative term is at most the sum, and a sum of $N$ terms is at most $N$ times the largest; the $k = 0$ term is $1$.
+
+Item 3 uses $\sin(\pi/6) = 1/2$, injectivity of $\sin$ on $[-\pi/2, \pi/2]$, and the reflection $\sin(\pi - x) = \sin x$.
+
+Item 4: $\mathrm{Cl}_2$ is continuous on the compact interval $[0, 2\pi]$, so it has a minimiser. Both endpoint values are $0$, while the interior value $\mathrm{Cl}_2(5\pi/3) =\allowbreak{} -\mathrm{Cl}_2(\pi/3)$ is negative, so the minimiser is interior and therefore critical. Since $\mathrm{Cl}_2'(\theta) =\allowbreak{} -\log\lvert 2\sin(\theta/2)\rvert$, item 3 leaves $\pi/3$ and $5\pi/3$, and positivity of $\mathrm{Cl}_2(\pi/3)$ excludes $\pi/3$.
+\end{proof}
+
+\begin{lemma}[{A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\frac{2\pi}{N}\log\langle 4_1\rangle_N \to 2\,\mathrm{Cl}_2(\pi/3)$}]
+  \label{lem:figure-eight-kashaev-squeeze}
+  \blockannot[compiled]{lem:figure-eight-kashaev-squeeze}{QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package}{meqou-geometry-and-mass/climax-volume-mass/figure-eight-kashaev-squeeze.md}
+  \uses{lem:figure-eight-kashaev-saddle-analysis, prop:figure-eight-kashaev-habiro-reading}
+\emph{For $N \ge 2$ put $h = \pi/N$ and}
+\[
+E(N) \;=\; \Bigl|\tfrac{1}{2}\mathrm{Cl}_2(2h)\Bigr| \;+\; h\,\bigl|\log(2\sin h)\bigr|
+\;+\; 7h\bigl(\bigl|\log(2\sin h)\bigr| + \log 2\bigr).
+\]
+
+\emph{Then $E(N) \ge 0$, $E(N) \to 0$ as $N \to \infty$, and for $N \ge 4$ and every $1 \le k \le N-1$,}
+\[
+\Bigl|\, h \sum_{j=1}^{k} \log\bigl(2\sin(jh)\bigr) \;+\; \tfrac{1}{2}\,\mathrm{Cl}_2(2kh) \Bigr| \;\le\; E(N).
+\]
+
+\emph{Moreover $-\tfrac12 \mathrm{Cl}_2(2kh) \le\allowbreak{} \tfrac12 \mathrm{Cl}_2(\pi/3)$ at every interior grid point, and}
+\[
+\frac{2\pi}{N}\,\log \langle 4_1 \rangle_N \;\longrightarrow\; 2\,\mathrm{Cl}_2(\pi/3) \qquad (N \to \infty).
+\]
+
+\textbf{Scope.} This is the analytic half of \hyperref[thm:figure-eight-borromean-volume-conjecture]{the volume conjecture for the figure-eight knot}, proved by elementary means: a uniform Riemann-sum estimate and the location of the minimum of $\mathrm{Cl}_2$, with no saddle-point theorem for contour integrals. The limit itself was first proved by Ekholm \cite[§3.2]{murakami-h2010}, and Andersen and Hansen obtain it as a corollary of their finer asymptotic formula \cite{andersen-hansen2006}; the conjecture is Kashaev's \cite{kashaev1997} in the form of Murakami--Murakami \cite{murakami-murakami2001}.
+\end{lemma}
+
+\begin{proof}[{Proof (Lean verified) of the uniform Riemann-sum bound and squeeze for $\langle 4_1 \rangle_N$}]
+  \label{prf:figure-eight-kashaev-squeeze}
+  \blockannot[drafted]{prf:figure-eight-kashaev-squeeze}{QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package}{meqou-geometry-and-mass/climax-volume-mass/figure-eight-kashaev-squeeze-proof.md}
+  \uses{lem:figure-eight-kashaev-squeeze, lem:figure-eight-kashaev-saddle-analysis}
+Write $f(t) = \log(2\sin t)$ and $c_N =\allowbreak{} h\bigl(\lvert f(h)\rvert +\allowbreak{} \log 2\bigr)$. Since $h = \pi/N \ge 0$ and $\log 2 \ge 0$, every summand of $E(N)$ is non-negative, giving $E(N) \ge 0$. As $N \to \infty$, $h \to 0^+$ so $\mathrm{Cl}_2(2h) \to\allowbreak{} \mathrm{Cl}_2(0) =\allowbreak{} 0$ by continuity of $\mathrm{Cl}_2$, while $\sin h / h \to 1$ implies $h\log(2\sin h) =\allowbreak{} h\log(2\sin h / h) +\allowbreak{} h\log h \to\allowbreak{} 0$; thus $c_N \to 0$ and $E(N) \to 0$.
+
+For the uniform Riemann-sum bound ($N \ge 4$, $1 \le k \le N - 1$), compare the log-sine sum with $-\tfrac12\mathrm{Cl}_2(2kh) =\allowbreak{} \int_0^{kh} f(t)\,dt$, noting that $\lvert f(t)\rvert \le\allowbreak{} \lvert f(h)\rvert +\allowbreak{} \log 2$ on $[h, \pi - h]$: on the rising half $(0, \pi/2]$ ($k + 1 \le \lfloor N/2\rfloor$), $f$ increases monotonically, so integral comparison leaves only the first cell $[0, h]$ and one endpoint term, bounded by $\bigl\vert \tfrac12\mathrm{Cl}_2(2h)\bigr\vert  +\allowbreak{} h\lvert f(h)\rvert +\allowbreak{} c_N$; each of the two midpoint steps $k = \lfloor N/2\rfloor$ and $k = \lfloor N/2\rfloor + 1$ straddling $\pi/2$ adds at most $2c_N$; and on the falling half $[\pi/2, \pi)$ ($k \ge \lfloor N/2\rfloor + 2$), $f$ decreases monotonically, so comparing the tail from $\lfloor N/2\rfloor + 2$ to $k$ adds at most $2c_N$, giving $1 + 2 + 2 + 2 = 7$ copies of $c_N$ uniformly in $k$.
+
+The grid bound is item 4 of the \hyperref[lem:figure-eight-kashaev-saddle-analysis]{saddle lemma}. For the limit, the upper envelope uses $\log\langle 4_1 \rangle_N \le\allowbreak{} \log N +\allowbreak{} \log \max_k P_N(k)$ and $\log P_N(k) =\allowbreak{} 2\sum_{j \le k} \log(2\sin jh)$, so that
+\[
+\frac{2\pi}{N}\log\langle 4_1 \rangle_N \;\le\; \frac{2\pi}{N}\log N + 2\,\mathrm{Cl}_2(\pi/3) + 4E(N).
+\]
+
+The lower envelope keeps the single term at $k^{*} = \lfloor 5N/6 \rfloor$, the saddle $x = 5/6$: $\frac{2\pi}{N}\log\langle 4_1 \rangle_N \ge\allowbreak{} -2\,\mathrm{Cl}_2(2k^{*}h) -\allowbreak{} 4E(N)$, and continuity of $\mathrm{Cl}_2$ at $5\pi/3$ with $\mathrm{Cl}_2(5\pi/3) =\allowbreak{} -\mathrm{Cl}_2(\pi/3)$ sends the right side to $2\,\mathrm{Cl}_2(\pi/3)$. Both envelopes tend to the same value.
+\end{proof}
+
+\begin{theorem}[{The volume conjecture for the figure-eight knot and the Borromean rings}]
+  \label{thm:figure-eight-borromean-volume-conjecture}
+  \blockannot[compiled]{thm:figure-eight-borromean-volume-conjecture}{QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean}{meqou-geometry-and-mass/climax-volume-mass/figure-eight-borromean-volume-conjecture.md}
+  \uses{def:habiro-ring, thm:coloured-jones-twist-knots, thm:borromean-n-dim-jones, thm:figure-eight-complement, prop:borromean-ideal-octahedra-volume, lem:figure-eight-kashaev-squeeze}
+\emph{Let $\zeta_N = e^{2\pi i/N}$. For the figure-eight knot,}
+\[
+\lim_{N \to \infty} \frac{2\pi}{N} \log \langle 4_1 \rangle_N
+  = 2\,\mathrm{Cl}_2(\pi/3) = \mathrm{Vol}(4_1),
+\qquad
+\langle 4_1 \rangle_N = \sum_{k=0}^{N-1} \prod_{j=1}^{k} \bigl|1 - \zeta_N^{\,j}\bigr|^2 ,
+\]
+
+\emph{and for the Borromean rings $B_3$, with $\langle B_3 \rangle_N$ the root-of-unity evaluation of Habiro's cyclotomic formula,}
+\[
+\lim_{N \to \infty} \frac{2\pi}{N} \log \langle B_3 \rangle_N
+  = 8\,\mathrm{Cl}_2(\pi/2) = \mathrm{Vol}(S^3 \setminus B_3).
+\]
+
+\emph{Both limits come with explicit bounds at every level:}
+\[
+  -3 \;\le\; \log \langle 4_1 \rangle_N - \frac{N\,\mathrm{Vol}(4_1)}{2\pi} - \tfrac32 \log N \;\le\; 4
+  \qquad (N \ge 36),
+\]
+\[
+  \Bigl|\, \log \langle B_3 \rangle_N - \frac{N\,\mathrm{Vol}(S^3 \setminus B_3)}{2\pi} - \tfrac32 \log N \Bigr| \;\le\; 5
+  \qquad (N \ge 400).
+\]
+
+\textbf{Scope.} These are the cases $K = 4_1$ and $K = B_3$ of the Kashaev--Murakami--Murakami volume conjecture \cite{kashaev1997,murakami-murakami2001}. Both limits are known: for $4_1$ by Ekholm, with the finer asymptotics by Andersen and Hansen \cite{andersen-hansen2006}, and for $B_3$ by Garoufalidis and Lê \cite{garoufalidis-le-2011} and by van der Veen \cite{vanderveen2008}. The constants $-3, 4, 5$ are not sharp; for $4_1$ the middle expression tends to $-\tfrac14 \log 3$. The algebraic part of the proof takes place in the \hyperref[def:habiro-ring]{Habiro ring} (for $4_1$); only the limits and the bounds use the real numbers. Two points of scope: the theorem is about the Habiro element and the explicit positive sums, which are the values at $\zeta_N$ of the normalised $N$-dimensional Jones polynomials for $4_1$ by \hyperref[thm:coloured-jones-twist-knots]{the formula for twist knots} and for $B_3$ by \hyperref[thm:borromean-n-dim-jones]{the formula for the Borromean rings}. The limit value for $4_1$ is \hyperref[thm:figure-eight-complement]{the hyperbolic volume of its complement}, and for $B_3$ it is the hyperbolic volume $8G$ of the Borromean octahedral quotient (\hyperref[prop:borromean-ideal-octahedra-volume]{two ideal octahedra over $\mathbb{Z}[i]$ and volume $8G$}). No statement about the transcendence of the volumes is made.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the volume conjecture for the figure-eight knot and Borromean rings}]
+  \label{prf:figure-eight-borromean-volume-conjecture}
+  \blockannot[drafted]{prf:figure-eight-borromean-volume-conjecture}{QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean}{meqou-geometry-and-mass/climax-volume-mass/figure-eight-borromean-volume-conjecture-proof.md}
+  \uses{thm:figure-eight-borromean-volume-conjecture, def:habiro-ring, lem:figure-eight-kashaev-squeeze}
+The argument has an algebraic part and an analytic part, and the analytic part is confined to the last step.
+
+\emph{Algebraic part.} The invariant $\langle 4_1 \rangle_N$ is the value at $\zeta_N$ of the figure-eight element of the \hyperref[def:habiro-ring]{Habiro ring}, $\sum_{k \ge 0} (q;q)_k (q^{-1};q^{-1})_k$. At a root of unity the series terminates, and the factor identity $(1 -\allowbreak{} \zeta_N^{-j})(1 -\allowbreak{} \zeta_N^{\,j}) =\allowbreak{} 2 -\allowbreak{} 2\cos(2\pi j/N)$ turns the value exactly into the positive sum displayed above. For $B_3$ the terms of Habiro's formula with $2l + 1 < N$ vanish at $\zeta_N$, and each surviving term is the cube of a figure-eight product divided by a product of squared sines, so $\langle B_3 \rangle_N$ is again a finite sum of positive terms.
+
+\emph{Analytic part, the limits.} The logarithm of the largest term is a fixed multiple of $N$ times a Riemann sum of $\log(2\sin)$, whose integral is a value of the Clausen function $\mathrm{Cl}_2$. The number of terms contributes at most $\log N$. A uniform bound on the deviation of the Riemann sums from the integral (\hyperref[lem:figure-eight-kashaev-squeeze]{uniform Riemann-sum squeeze}), together with the location of the minimum of $\mathrm{Cl}_2$ (at $5\pi/3$ for $4_1$ and at the saddle $l/N \to 3/4$ for $B_3$), squeezes $(2\pi/N)\log\langle K \rangle_N$ between two envelopes with the same limit.
+
+\emph{Analytic part, the bounds.} The factor $N^{3/2}$ has two sources. The largest term itself is $e^{N\mathrm{Vol}/2\pi}$ times $N$ and a bounded factor, by the corrected trapezoid rule at the saddle. Away from the saddle the terms fall off like a Gaussian of width proportional to $\sqrt N$, because the logarithm of the ratio of consecutive terms changes at a rate proportional to $1/N$. So the sum is the largest term times a number between two fixed multiples of $\sqrt N$. For $4_1$ and $N \ge 36$ these multiples are $\tfrac1{4e}$ and $16$; for $B_3$ and $N \ge 400$, summing the window of $\lfloor N/8 \rfloor$ terms on each side of the saddle, they are $\tfrac18$ and $2$. Taking logarithms and bounding the factor at the peak gives the stated numbers.
+\end{proof}
+
+\begin{theorem}[{The Kashaev invariants of a torus knot and the volume conjecture for torus knots}]
+  \label{thm:torus-knot-kashaev-volume-zero}
+  \blockannot[compiled]{thm:torus-knot-kashaev-volume-zero}{QOU.BraidsAndKnots.torus_knot_kashaev}{meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero.md}
+  \uses{thm:torus-knot-n-dim-jones, prop:torus-link-simplicial-volume-zero}
+Let $1 < s < t$ be coprime, and let $J_N$ be the $N$-dimensional Jones polynomials of \hyperref[thm:torus-knot-n-dim-jones]{the torus knot $T(s,t)$}, given by the closed braid $\beta_{s,t}$ or $\beta_{t,s}$. Let $K_N$ be the value of $J_N$ at $q = e^{2\pi i/N}$, taken at $u = e^{\pi i/(2N)}$.
+
+\begin{enumerate}
+  \item \emph{$K_N$ is Kashaev's invariant: closing all strands of the braid but the first with Kashaev's $R$-matrix of dimension $N$ gives $K_N$ times the identity.}
+  \item \emph{There are numbers $R_N$ with $R_N \to 1$ such that for all $N \ge 1$}
+\end{enumerate}
+\[
+  e^{2\pi i c/N}\, K_N \;=\; R_N + \sqrt{2st}\; N^{3/2}\, e^{-3\pi i/4}\, F_N ,
+  \qquad c = \frac{(st - s - t)^2}{4st} - \frac{(s-1)(t-1)}{2},
+\]
+\emph{where, with $B_2(x) = x^2 - x + \tfrac16$,}
+\[
+  F_N \;=\; \sum_{k=0}^{2st-1} (-1)^k \sin\frac{\pi k}{s}\, \sin\frac{\pi k}{t}\; B_2\!\Bigl(\frac{k}{2st}\Bigr)\, e^{-\pi i N k^2/(2st)} .
+\]
+
+\begin{enumerate}
+  \item \emph{There is a constant $A$ such that $\tfrac12 \le\allowbreak{} \vert K_N\vert  \le\allowbreak{} A\, N^{3/2}$ for all large $N$.}
+  \item \emph{The exponential growth rate is zero:}
+\end{enumerate}
+\[
+  \lim_{N \to \infty} \frac{2\pi}{N} \log |K_N| = 0 .
+\]
+
+\textbf{Scope.} Item 4 verifies the volume conjecture for torus knots, whose complements \hyperref[prop:torus-link-simplicial-volume-zero]{have volume zero}. It is the theorem of Kashaev and Tirkkonen \cite{kashaev-tirkkonen2014}; the expansion was studied further by Dubois and Kashaev \cite{dubois-kashaev2007}. Only the $k$ divisible by neither $s$ nor $t$ contribute to $F_N$, and $F_N$ depends only on $N$ modulo $4st$. The growth is at most of order $N^{3/2}$: it has exactly this order along each residue class of $N$ modulo $4st$ on which $F_N \ne 0$, and $K_N$ stays bounded along the others.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the expansion and growth of the Kashaev invariants of a torus knot}]
+  \label{prf:torus-knot-kashaev-volume-zero}
+  \blockannot[drafted]{prf:torus-knot-kashaev-volume-zero}{QOU.BraidsAndKnots.torus_knot_kashaev}{meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero-proof.md}
+  \uses{thm:torus-knot-kashaev-volume-zero, thm:torus-knot-n-dim-jones}
+At $q = e^{2\pi i/N}$ both sides of Morton's formula vanish, so the value $K_N$ is hidden behind a quotient $0/0$. It becomes visible as the boundary value of a partial theta series: a theta series whose terms carry a weight $n$ but are summed only over $n > 0$, which breaks its modularity. The transformation $\tau \mapsto -1/\tau$ still holds for such a series up to an error given by an integral. The transformed series contributes the finite sum $F_N$, and the integral contributes $R_N$.
+
+\emph{Item 1.} This is the theorem of Murakami and Murakami \cite{murakami-murakami2001}: at $q = e^{2\pi i/N}$ Kashaev's enhanced Yang--Baxter operator is a twist of the one that defines $J_N$, and the twist does not change the scalar by which the partly closed braid acts.
+
+\emph{A series with the value $K_N$ at its boundary.} Let $\chi$ be the even function on the integers with period $2st$ that is $-\tfrac12$ at $n \equiv \pm(st - s - t)$, $\tfrac12$ at $n \equiv \pm(st + s - t)$, and $0$ elsewhere, and put
+\[
+  \Theta_\chi(\tau) = \sum_{n \ge 1} n\,\chi(n)\, e^{2\pi i n^2 \tau}, \qquad \operatorname{Im} \tau > 0 .
+\]
+
+The exponents in Morton's formula are squares of the integers $n$ in these residue classes, divided by $4st$ and shifted by $c$. Dividing the formula by $q^N - 1$ gives a sum over $n < 2stN$ in which each $n$ is weighted linearly. This is also what the boundary value of $\Theta_\chi$ at a rational point is, because $n \mapsto\allowbreak{} \chi(n) e^{2\pi i n^2/(4stN)}$ is periodic with mean zero. The result is
+\[
+  \lim_{\tau \to 1/(4stN)} \Theta_\chi(\tau) = e^{2\pi i c/N}\, K_N ,
+\]
+the limit being taken along the vertical line. The same computation at $0$, with dimension $1$, gives $\lim_{\tau \to 0} \Theta_\chi(\tau) =\allowbreak{} J_1 =\allowbreak{} 1$.
+
+\emph{The transformation.} The theta series $\sum_n \chi(n) e^{2\pi i n^2\tau}$ is modular of weight $\tfrac12$. Write $\theta(z)$ for it. Then $\Theta_\chi(\tau)$ is a constant times the sum of the integrals of $\theta(z)(\tau - z)^{-3/2}$ along two rays from $0$, one on each side of $\tau$. Let $\tau$ tend to a rational $r \neq 0$ and turn both rays into the vertical one. One of them has to cross $r$ on the way, and the modular transformation of $\theta$ evaluates the difference. With $M = 2st$ this gives, for every rational $r \ne 0$ at which $\Theta_\chi$ has a boundary value,
+\[
+  \Theta_\chi(r) \;=\; A(r) \;-\; \frac{1}{2\sqrt2\, M^2}\Bigl(\frac{1}{ir}\Bigr)^{3/2}\, \Theta_{\hat\chi}\Bigl(\frac{-1}{4M^2 r}\Bigr),
+  \qquad \hat\chi(k) = \sum_{m=0}^{M-1} \chi(m) \cos\frac{2\pi m k}{M} .
+\]
+
+Both theta values are boundary values, and $A(r)$ is a constant times the integral of $\theta(z)(r - z)^{-3/2}$ along the vertical ray from $0$. The ray does not move with $r$, so $A$ is continuous at $r = 0$ from the right, with value $\lim_{\tau \to 0} \Theta_\chi(\tau) =\allowbreak{} 1$. Now take $r = 1/(4stN)$, so that $-1/(4M^2r) = -N/(4st)$, and put $R_N = A(1/(4stN))$. Then $R_N \to 1$.
+
+\emph{The dual value is a finite sum.} The addition formulas give $\hat\chi(k) =\allowbreak{} 2(-1)^k \sin(\pi k/s)\sin(\pi k/t)$. The function $G(k) =\allowbreak{} \hat\chi(k)\, e^{-2\pi i N k^2/(4st)}$ is even with period $2st$ and $G(0) = 0$. Its mean is zero, since otherwise $\Theta_{\hat\chi}$ would not have a finite limit at $-N/(4st)$. For such a function the sum $\sum k\,G(k)\,e^{-2\pi k^2 y}$ tends, as $y \to 0$, to the zeta value
+\[
+  -\frac{M}{2} \sum_{k=0}^{M-1} G(k)\, B_2\!\Bigl(\frac kM\Bigr) \;=\; -2st\, F_N .
+\]
+
+Collecting the powers of $N$ and $st$ and the phase $(-i)^{3/2} = e^{-3\pi i/4}$ gives item 2.
+
+\emph{Items 3 and 4.} Replacing $N$ by $N + 4st$ does not change $e^{-\pi i N k^2/(2st)}$, so $F_N$ takes finitely many values. It is therefore bounded, and item 2 gives the upper bound in item 3. For the lower bound there are two cases. If $F_N = 0$, then $\vert K_N\vert  = \vert R_N\vert $, which is near $1$. If $F_N \neq 0$, then $\vert F_N\vert $ is at least the smallest nonzero value, and the second term of item 2 grows like $N^{3/2}$ while $R_N$ stays bounded. In both cases $\vert K_N\vert  \ge \tfrac12$ for large $N$. Taking logarithms, $\log\tfrac12 \le\allowbreak{} \log\vert K_N\vert  \le\allowbreak{} \log A +\allowbreak{} \tfrac32 \log N$, and dividing by $N$ gives item 4.
+\end{proof}
+
+\begin{theorem}[{The conjecture of Costin and Garoufalidis for torus knots}]
+  \label{thm:torus-knot-costin-garoufalidis-resurgence}
+  \blockannot[compiled]{thm:torus-knot-costin-garoufalidis-resurgence}{QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots}{meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence.md}
+  \uses{thm:knot-habiro-cyclotomic-expansion, thm:torus-knot-n-dim-jones}
+Let $1 < s < t$ be coprime. Let $\Phi$ be \hyperref[thm:knot-habiro-cyclotomic-expansion]{the element of the Habiro ring} that belongs to the $N$-dimensional Jones polynomials $J_N$ of \hyperref[thm:torus-knot-n-dim-jones]{the torus knot $T(s,t)$}: its value at a root of unity $q$ with $q^N = 1$ is the value of $J_N$. Expanding at $q = 1$ gives a formal power series in $1/x$,
+\[
+  F(x) \;=\; e^{-c/x}\, \Phi(e^{-1/x}), \qquad c = \frac{(st - s - t)^2}{4st} - \frac{(s-1)(t-1)}{2} .
+\]
+
+\begin{enumerate}
+  \item \emph{The Borel transform of $F$ is resurgent: its germ at $0$ continues analytically along every path from $0$ that avoids the points $\pi^2 l^2/(st)$, where $l > 0$ is divisible neither by $s$ nor by $t$.}
+  \item \emph{For $\operatorname{Re} x > 0$ the median resummation $S(x)$ of $F$ exists. It is analytic there, it has a radial limit at every point of $\frac{1}{2\pi i}\mathbb{Q}$, and it does not continue analytically across any point of the imaginary axis.}
+  \item \emph{The limits give back the invariants at the roots of unity: for every rational $\alpha \ne 0$}
+\end{enumerate}
+\[
+  \lim_{x \to -1/(2\pi i \alpha)} S(x) \;=\; e^{2\pi i \alpha c}\, \Phi(e^{2\pi i\alpha}) .
+\]
+
+\textbf{Scope.} Costin and Garoufalidis conjectured these properties for knots. Crew, Fantini, Goswami, Osburn, and Wheeler proved them for the torus knots $T(2, 2u+1)$ and $T(3, 2^k)$ \cite[Cor.~1.5]{crew2023}; the theorem covers every torus knot $T(s, t)$. The median resummation is the mean of the two Borel sums that pass the singular points on the positive axis on the left and on the right. A radial limit at a point of the imaginary axis is a limit inside every cone in the half-plane with vertex at that point.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of the conjecture of Costin and Garoufalidis for torus knots}]
+  \label{prf:torus-knot-costin-garoufalidis-resurgence}
+  \blockannot[drafted]{prf:torus-knot-costin-garoufalidis-resurgence}{QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots}{meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence-proof.md}
+  \uses{thm:torus-knot-costin-garoufalidis-resurgence, thm:knot-habiro-cyclotomic-expansion, thm:torus-knot-kashaev-volume-zero}
+A series $\sum_n n\,\chi(n)\, e^{-n^2/(4st\,x)}$, summed over $n > 0$ only, is a partial theta series. The proof shows that $S(x)$ is such a series. All statements about $F$ then become statements about one convergent series.
+
+\emph{The series $F$ belongs to a partial theta series.} Let $\chi$ be the even function on the integers with period $M = 2st$ that is $-\tfrac12$ at $n \equiv \pm(st - s - t)$, $\tfrac12$ at $n \equiv \pm(st + s - t)$, and $0$ elsewhere, and put
+\[
+  S(x) = \sum_{n \ge 1} n\,\chi(n)\, e^{-n^2/(4st\,x)}, \qquad \operatorname{Re} x > 0 .
+\]
+
+As $x \to \infty$ this function has an asymptotic expansion in powers of $1/x$, whose coefficients are the sums $\sum_{m < M} \chi(m) B_{2k+2}(m/M)$ up to elementary factors. We claim that the expansion is $F$. By Morton's formula the Taylor coefficients of $J_N$ at $q = 1$ are polynomials in $N$, and their values at $N = 0$, after multiplication by $e^{-c/x}$, are the sums just named. So it is enough that the Taylor coefficients of $\Phi$ at $q = 1$ are the values at $N = 0$. Take $N = p^k$ with $p$ prime. The difference $\Phi - J_N$ is divisible by the cyclotomic polynomial $\Phi_{p^k}(q)$ modulo $(q;q)_N$, and modulo $p$ this polynomial is a power of $q - 1$ whose exponent grows with $k$. So a fixed Taylor coefficient of $\Phi$ is congruent modulo $p$ to that of $J_{p^k}$. The latter is congruent modulo $p$ to the value at $N = 0$, because an integer-valued polynomial of degree below $p^k$ takes congruent values at $0$ and $p^k$. Two integers that are congruent modulo every prime are equal.
+
+\emph{Item 1.} Put $\hat\chi(l) =\allowbreak{} \sum_{m=0}^{M-1} \chi(m) \cos(2\pi m l/M)$. The Fourier series of the Bernoulli polynomials turns the coefficients of $F$ into sums over $l$ of $\hat\chi(l)/l^{2k+2}$, and the Borel transform becomes the convergent sum
+\[
+  G(p) \;=\; -\frac{3M}{4\pi^2} \sum_{l \ge 1} \frac{\hat\chi(l)}{l^2\,p_l} \Bigl(1 - \frac{p}{p_l}\Bigr)^{-5/2},
+  \qquad p_l = \frac{\pi^2 l^2}{st} .
+\]
+
+The addition formulas give $\hat\chi(l) =\allowbreak{} 2(-1)^l \sin(\pi l/s)\sin(\pi l/t)$, which is zero exactly when $s$ or $t$ divides $l$. In a disc only finitely many $p_l$ occur. Along a path that avoids the $p_l$ with $\hat\chi(l) \ne 0$ each of the finitely many singular terms continues, since it is a power of a linear function, and the rest of the sum is analytic in the disc.
+
+\emph{The median resummation is $S$.} The Borel sum of $F$ along a ray slightly above or below the positive axis is the constant term of $F$ plus the integral of $e^{-xp}G(p)$ along the ray. Put $w = i/(8\pi st\,x)$, a point of the upper half-plane. Integrating term by term and applying the transformation formula of the theta function $\theta_\chi(\tau) =\allowbreak{} \sum_{n} \chi(n) e^{2\pi i n^2 \tau}$, one finds that this Borel sum is a constant times the integral of $\theta_\chi(\tau)\,\tau^{-3/2}(1 -\allowbreak{} w/\tau)^{-3/2}\,d\tau$ along a ray from $0$ to infinity. The ray passes $w$ on one side for one Borel sum and on the other side for the other. Between $0$ and $w$ the power $(1 - w/\tau)^{-3/2}$ has opposite values on the two sides, and beyond $w$ it has the same value. So in the mean only the part beyond $w$ remains (at $w$ itself the integral is taken as the limit of the two rays, because the exponent is below $-1$), and for a single term $e^{2\pi i n^2\tau}$ this gives a constant times $n\,e^{2\pi i n^2 w}$; the factor $n$ comes from the exponent $-\tfrac32$. Summing over $n$ shows that the mean of the two Borel sums is $S(x)$. The series $S$ converges locally uniformly for $\operatorname{Re} x > 0$, so it is analytic there.
+
+\emph{The limits at rational points.} In the variable $w = i/(8\pi st\,x)$ the series is $S(x) =\allowbreak{} \sum_{n \ge 1} n\,\chi(n)\, e^{2\pi i n^2 w}$, and the points of $\frac{1}{2\pi i}\mathbb{Q}$ other than $0$ correspond to rational $w \ne 0$. Near a rational point $r$ write $w = r + u$. The function $n \mapsto \chi(n) e^{2\pi i n^2 r}$ is again even and periodic. Its mean value is zero: there is an integer $e$ with $e^2 \equiv 1$ modulo the period that is $-1$ on the part of the period belonging to $s$ and $1$ on the parts belonging to $t$ and prime to $st$ (the period includes the denominator of $r$); multiplication by $e$ preserves $n^2$ and exchanges the two pairs of residue classes on which $\chi$ has opposite signs. For an even periodic function with mean zero the series $\sum n\,g(n)\,e^{2\pi i n^2 u}$ has a limit as $u \to 0$ in every sector, by the transformation formula. At $x = 0$ the exponentials tend to zero, and so does $S$, inside every cone.
+
+\emph{Item 3.} At $x = -1/(2\pi i \alpha)$ one has $e^{-1/x} = e^{2\pi i\alpha}$, a root of unity $\zeta$ of some order $N$. Dividing Morton's formula by $q^N - 1$ and letting $q \to \zeta$ gives $e^{2\pi i\alpha c} J_N(\zeta)$ as a finite sum over $n < MN$ in which each $n$ is weighted linearly. The limit of $S$ at this point is the same sum, because it is the boundary value of a series with periodic coefficients of mean zero. Since $J_N(\zeta) = \Phi(\zeta)$, item 3 follows.
+
+\emph{The natural boundary.} Suppose that $S$ continues analytically across some point of the imaginary axis. Then it does so on an interval, which contains a rational $w = r$. Replacing $\chi(n)$ by $\chi(n) e^{2\pi i n^2 r}$ moves this point to $u = 0$. There the series has an asymptotic expansion whose $k$-th coefficient is, up to elementary factors, $\Gamma$ of an argument that grows with $k$ times a sum over the dual frequencies, in which the first nonzero frequency dominates for large $k$. So the coefficients grow like factorials, and the expansion has radius of convergence zero. The Taylor series of an analytic function has a positive radius, which is a contradiction \cite{crew2023}.
+\end{proof}
+
+\begin{proposition}[{Branch data of the $5_2$ cubic, and the reflection sum over its three roots}]
+  \label{prop:five-two-cubic-branch-reflection}
+  \blockannot[compiled]{prop:five-two-cubic-branch-reflection}{QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum}{meqou-geometry-and-mass/climax-volume-mass/five-two-cubic-branch-reflection.md}
+  \uses{lem:rogers-dilogarithm-reflection}
+\emph{Let $\log$ be the principal branch of the logarithm, and let}
+\[
+\mathrm{Li}(y) = -\int_0^1 \frac{\log(1 - yz)}{z}\,dz
+\]
+\emph{be the dilogarithm continued to $\mathbb{C} \setminus [1, \infty)$. There are a complex number $a$ with $\mathrm{Im}\,a > 0$ and a real number $t$ with $0 < t < 1$ such that:}
+
+\begin{enumerate}
+  \item \emph{the roots of $y^3 - 2y^2 + 3y - 1$ in $\mathbb{C}$ are exactly $a$, $\bar a$, and $t$, and these are also exactly the solutions of $y^2 = (1-y)^3$;}
+  \item \emph{the branch integers of the three roots are $+1$, $-1$, and $0$:}
+\[
+2\log a - 3\log(1-a) = 2\pi i, \qquad
+2\log \bar a - 3\log(1-\bar a) = -2\pi i, \qquad
+2\log t - 3\log(1-t) = 0 ;
+\]
+  \item \emph{summed over the roots $y \in \{a, \bar a, t\}$,}
+\[
+\sum_y \mathrm{Li}(y) + \sum_y \mathrm{Li}(1-y)
+= \frac{\pi^2}{2} - \frac23\sum_y (\log y)^2
++ \frac{2\pi i}{3}\bigl(\log a - \log \bar a\bigr).
+\]
+\end{enumerate}
+
+\textbf{Scope.} The branch integers are the whole effect of the logarithms being multivalued. With all three equal to zero the last term would be absent; it equals $-\tfrac{4\pi}{3}\arg a$, because $\log a - \log\bar a = 2i\arg a$. The identity is one equation in the two unknowns $\sum \mathrm{Li}(y)$ and $\sum \mathrm{Li}(1-y)$, so by itself it does not give the sum rule for the $5_2$ saddle values; that rule needs a second relation, which comes from the five-term identity at complex arguments. The continuation of $\mathrm{Li}$ is needed because $\vert a\vert ^2 = 1/t > 1$, so that $a$ lies outside the disc where the power series converges. The equation $y^2 = (1-y)^3$ is the critical-point equation of the $5_2$ state integral at $x = 1$ \cite{garoufalidis-gu-marino2023peacock}.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the branch data and reflection sum for the $5_2$ cubic}]
+  \label{prf:five-two-cubic-branch-reflection}
+  \blockannot[drafted]{prf:five-two-cubic-branch-reflection}{QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum}{meqou-geometry-and-mass/climax-volume-mass/five-two-cubic-branch-reflection-proof.md}
+  \uses{prop:five-two-cubic-branch-reflection, lem:rogers-dilogarithm-reflection}
+\emph{Item 1.} The cubic is negative at $0$ and positive at $1$, so it has a real root $t$ in $(0,1)$. The other two roots have sum $2 - t$ and product $1/t$, and $(2-t)^2 - 4/t < 4 - 4 = 0$ because $0 < t < 1$. So they are not real, and they form a conjugate pair $a, \bar a$ with $\mathrm{Im}\,a > 0$. Expanding $(1-y)^3 - y^2$ gives $-(y^3 - 2y^2 + 3y - 1)$, so the two equations have the same solutions.
+
+\emph{Item 2.} No root is $0$ or $1$, so exponentiating gives $y^2/(1-y)^3 = 1$ and $2\log y - 3\log(1-y) = 2\pi i\,k$ for an integer $k$. Taking imaginary parts,
+\[
+2\pi k = 2\arg y - 3\arg(1-y) .
+\]
+For $y = t$ both arguments vanish, so $k = 0$. The real part of $a$ is $(2-t)/2 < 1$, so $1 - a$ lies in the right half plane and below the real axis. Hence $0 < \arg a < \pi$ and $-\pi/2 \le \arg(1-a) < 0$, which puts $2\pi k$ strictly between $0$ and $7\pi/2$. The only multiple of $2\pi$ in that range is $2\pi$ itself, so $k = 1$. Conjugation changes the sign of both arguments, so $k = -1$ at $\bar a$.
+
+\emph{Item 3.} The dilogarithm satisfies
+\[
+\mathrm{Li}(y) + \mathrm{Li}(1-y) = \frac{\pi^2}{6} - \log y\,\log(1-y)
+\]
+on the interval $(0,1)$. Both sides are analytic on the connected set $\mathbb{C} \setminus ((-\infty,0] \cup [1,\infty))$, so the identity holds there, and all three roots lie in that set. By item 2, $\log(1-\allowbreak{}y) =\allowbreak{} \tfrac13\bigl(2\log y -\allowbreak{} 2\pi i\,k\bigr)$, and therefore
+\[
+\mathrm{Li}(y) + \mathrm{Li}(1-y)
+= \frac{\pi^2}{6} - \frac23(\log y)^2 + \frac{2\pi i}{3}\,k \log y .
+\]
+Adding the three equations, with $k = 1, -1, 0$, gives the claim.
+\end{proof}
+
+\begin{proposition}[{Milnor's theorem: the least total curvature in an isotopy class is $2\pi$ times the bridge number}]
+  \label{prop:milnor-total-curvature-bridge-number}
+  \blockannot[compiled]{prop:milnor-total-curvature-bridge-number}{QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three}{meqou-geometry-and-mass/climax-volume-mass/milnor-total-curvature-bridge-number.md}
+\emph{Let $L \subset \mathbb{R}^3$ be a tame knot or link, with total curvature $\int \kappa\, ds$ summed over its components. The infimum of the total curvature over smooth representatives of the isotopy class of $L$ equals $2\pi\, b(L)$, where $b(L)$ is the bridge number.}
+
+\textbf{Scope.} The theorem is due to Milnor \cite{milnor1950}. A link is tame here when it is ambient isotopic to a smooth link, the isotopy class is the topological ambient one, and the bridge number $b(L)$ is the least number of maxima of a height function with nondegenerate critical points, over all smooth representatives and unit directions.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of Milnor's total-curvature and bridge-number theorem}]
+  \label{prf:milnor-total-curvature-bridge-number}
+  \blockannot[drafted]{prf:milnor-total-curvature-bridge-number}{QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three}{meqou-geometry-and-mass/climax-volume-mass/milnor-total-curvature-bridge-number-proof.md}
+  \uses{prop:milnor-total-curvature-bridge-number}
+The theorem is due to Milnor \cite{milnor1950}. The idea is that a direction $u$ sees the curve as a height function, that the total curvature is $2\pi$ times the average number of maxima of these heights, and that a curve squeezed onto one line has little curvature apart from its turning points on that line.
+
+Let a smooth representative have components $\gamma_1, \dots, \gamma_m$, each of period $1$ with velocity $v = \gamma_i' \ne 0$, and unit tangent $T = v/\vert v\vert $. Then $\int \kappa\, ds =\allowbreak{} \int_0^1 \vert T'\vert \, dt$, the length of the closed curve $T$ on the unit sphere. A time $t$ is critical for the height $\langle u, \gamma_i\rangle$ when $\langle u, v(t)\rangle = 0$, and nondegenerate when also $\langle u, v'(t)\rangle \ne 0$.
+
+\emph{Almost every direction is nondegenerate.} The velocity $v$ is periodic, continuous, and nowhere zero, so $\vert v\vert  \ge c$ for some $c > 0$. Cut $[0,1]$ into $n$ intervals. If $u$, with $\vert u\vert  \le R$, has a degenerate critical point in the $i$-th interval, then both $\langle u, v\rangle$ and its derivative vanish there. As $v'$ is uniformly continuous, $\vert \langle u, v(i/n)\rangle\vert  \le\allowbreak{} \delta_n$ with $n \delta_n \to 0$. These $u$ fill a slab of width at most $2\delta_n/c$ in the ball of radius $R$, and the $n$ slabs together have volume $O(n\delta_n)$, which tends to $0$.
+
+\emph{Lower bound.} Sample the tangents $T(0), T(1/n), \dots, T(1)$. The vectors $u$ of the unit ball with $\langle u, x\rangle >\allowbreak{} 0 >\allowbreak{} \langle u, y\rangle$ form a lune, which fills the fraction $\angle(x,y)/2\pi$ of the ball. Take $x$ and $y$ to be consecutive samples: at such $u$ the height rises at the first and falls at the second. A direction with nondegenerate critical points that is not orthogonal to any sample sees each of its maxima in this way once $n$ is large, and different maxima in different intervals. So by Fatou's lemma the average over $u$ of the number of maxima is at most
+\[
+  \liminf_{n \to \infty} \frac{1}{2\pi} \sum_{i} \angle\bigl(T(\tfrac{i}{n}), T(\tfrac{i+1}{n})\bigr) \;\le\; \frac{1}{2\pi} \int_0^1 |T'|\, dt .
+\]
+The last step holds because the angle of two unit vectors is their distance up to a cubic error, and the distance is at most the integral of $\vert T'\vert $ between the two times. Sum over the components. For almost every $u$ the total number of maxima is at least $b(L)$, so the total curvature is at least $2\pi\, b(L)$.
+
+\emph{Upper bound.} Choose a representative and a unit vector $u$ with exactly $b(L)$ maxima and nondegenerate critical points. For $0 < \varepsilon \le 1$ let $A_\varepsilon$ be the linear map that fixes $u$ and multiplies the plane orthogonal to $u$ by $\varepsilon$. The maps $A_s$ with $\varepsilon \le s \le 1$ join the identity to $A_\varepsilon$, so the image of the link under $A_\varepsilon$ is again a representative of $L$. Write $v = f u + w$ with $f = \langle u, v\rangle$ and $w \perp u$. The velocity of the image is $f u + \varepsilon w$.
+
+Choose a short interval about each critical point, before $\varepsilon$ is chosen. Outside these intervals $\vert f\vert $ is bounded below, and the unit tangent of the image turns with speed $O(\varepsilon)$. At a critical point $f = 0$, so $w \ne 0$. Near it put $h = f/\vert w\vert $ and $e = w/\vert w\vert $. The unit tangent of the image is that of $(h/\varepsilon)\, u + e$, and since $u$ and $e$ are orthogonal unit vectors, its speed is at most
+\[
+  \frac{|(h/\varepsilon)'|}{1 + (h/\varepsilon)^2} + |e'| .
+\]
+The derivative of $h$ at the critical point is $f'/\vert w\vert  \ne 0$, so $h$ is monotone nearby, and the first term is the absolute value of the derivative of $\arctan(h/\varepsilon)$. Its integral is at most $\pi$ for every $\varepsilon$. The integral of $\vert e'\vert $ is as small as wished on a short interval. So as $\varepsilon \to 0$ the total curvature of the image is at most $\pi$ times the number of critical points, plus an arbitrarily small number.
+
+On a closed curve there are at most as many minima as maxima: after a minimum the height rises up to the next critical point, which is therefore a maximum, and two minima have different next critical points. So there are at most $2\, b(L)$ critical points, and the infimum is at most $2\pi\, b(L)$.
+\end{proof}
+
+\begin{proposition}[{The product form of $-\mathrm{Li}_2^q(-x)$}]
+  \label{prop:q-dilogarithm-product-form}
+  \blockannot[compiled]{prop:q-dilogarithm-product-form}{QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form}{meqou-geometry-and-mass/climax-volume-mass/q-dilogarithm-product-form.md}
+\emph{Let $q$ and $x$ be complex numbers with $\vert q\vert  > 1$ and $\vert x\vert  < \vert q\vert $. Put $h = q - q^{-1}$, $[n]_q = (q^n - q^{-n})/(q - q^{-1})$, and $\mathrm{Li}_2^q(x) =\allowbreak{} \sum_{n \ge 1} x^n/(n\,[n]_q)$. Then}
+\[
+  -\mathrm{Li}_2^q(-x) = \sum_{n \ge 1} \frac{(-1)^{n+1}x^n}{n\,[n]_q} = h \sum_{m \ge 0} \ln\bigl(1 + x\,q^{-(2m+1)}\bigr),
+\]
+
+\emph{where $\ln$ is the principal logarithm. Both series converge absolutely.}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the product form of $-\mathrm{Li}_2^q(-x)$}]
+  \label{prf:q-dilogarithm-product-form}
+  \blockannot[drafted]{prf:q-dilogarithm-product-form}{QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form}{meqou-geometry-and-mass/climax-volume-mass/q-dilogarithm-product-form-proof.md}
+  \uses{prop:q-dilogarithm-product-form}
+Both sides are sums of the same double series, taken in the two possible orders. For $n \ge 1$ and $m \ge 0$ put
+\[
+  a_{n,m} = \frac{(-1)^{n+1}}{n}\bigl(x\,q^{-(2m+1)}\bigr)^n .
+\]
+
+\emph{Absolute convergence.} Put $r = \vert x\vert /\vert q\vert  < 1$ and $s = \vert q\vert ^{-2} < 1$. Then $\vert x\,q^{-(2m+1)}\vert  = r s^m$, so $\vert a_{n,m}\vert  \le\allowbreak{} r^n s^{mn} \le\allowbreak{} r^n s^m$, because $n \ge 1$. The product of the two geometric series $\sum r^n$ and $\sum s^m$ converges, so the double series converges absolutely, and the two orders of summation give the same value.
+
+\emph{Sum over $m$.} For fixed $n$ the terms form a geometric series with ratio $q^{-2n}$, and
+\[
+  \sum_{m \ge 0} q^{-(2m+1)n} = \frac{q^{-n}}{1 - q^{-2n}} = \frac{1}{q^n - q^{-n}} = \frac{1}{h\,[n]_q}.
+\]
+Here $q^n \neq q^{-n}$, since the absolute values differ. So $\sum_m a_{n,m} =\allowbreak{} h^{-1}(-1)^{n+1}x^n/(n\,[n]_q)$.
+
+\emph{Sum over $n$.} For fixed $m$ the number $u = x\,q^{-(2m+1)}$ has $\vert u\vert  \le r < 1$, and $\sum_n a_{n,m}$ is the Taylor series of $\ln(1 + u)$.
+
+Equating the two iterated sums and multiplying by $h$ gives the formula. The rows and the columns of an absolutely convergent double series have absolutely convergent sums, so both series in the statement converge absolutely.
+\end{proof}
  \clearpage
 \chapter{Mechanics of the Aether}
 \label{chap:mechanics-of-the-aether}
@@ -23913,6 +24938,11 @@ The next chapter (\emph{Stochastic Mechanics}) develops the Markov-trace transit
 \bibliographystyle{plain}
 \begin{thebibliography}{100}
 
+\bibitem{aaronsonwigderson2009}
+S.~Aaronson and A.~Wigderson.
+\newblock {Algebrization: A New Barrier in Complexity Theory}.
+\newblock {\em ACM Transactions on Computation Theory}, 1(1):2:1--2:54, 2009.
+
 \bibitem{abel1826}
 Niels~Henrik Abel.
 \newblock {Recherches sur les fonctions elliptiques}.
@@ -23942,6 +24972,20 @@ Henning~Haahr Andersen.
 \newblock {Tensor products of quantized tilting modules}.
 \newblock {\em Communications in Mathematical Physics}, 149(1):149--159, 1992.
 
+\bibitem{andersen-hansen2006}
+Jørgen~Ellegaard Andersen and Søren~Kold Hansen.
+\newblock {Asymptotics of the quantum invariants for surgeries on the figure 8
+  knot}.
+\newblock {\em Journal of Knot Theory and Its Ramifications}, 15(4):479--548,
+  2006.
+
+\bibitem{ariki2007finite}
+Susumu Ariki.
+\newblock {Finite dimensional Hecke algebras}.
+\newblock In {\em Trends in Representation Theory of Algebras and Related
+  Topics}, EMS Series of Congress Reports, pages 1--48. European Mathematical
+  Society, 2008.
+
 \bibitem{arnold-gusein-zade-varchenko1985}
 V.~I. Arnold, S.~M. Gusein-Zade, and A.~N. Varchenko.
 \newblock {\em {Singularities of Differentiable Maps, Volume I: The
@@ -23954,6 +24998,11 @@ V.~I. Arnold, S.~M. Gusein-Zade, and A.~N. Varchenko.
 \newblock {\em {Singularities of Differentiable Maps, Volume II: Monodromy and
   Asymptotics of Integrals}}, volume~83 of {\em Monographs in Mathematics}.
 \newblock Birkh{\"a}user, 1988.
+
+\bibitem{arora2009}
+S.~Arora and B.~Barak.
+\newblock {\em {Computational Complexity: A Modern Approach}}.
+\newblock Cambridge University Press, 2009.
 
 \bibitem{askey1989qhermite}
 Richard Askey.
@@ -24209,6 +25258,11 @@ J.~H. Conway and S.~Torquato.
 \newblock {\em Proceedings of the National Academy of Sciences},
   103(28):10612--10617, 2006.
 
+\bibitem{conway1976}
+John~H. Conway.
+\newblock {\em {On Numbers and Games}}.
+\newblock Academic Press, 1976.
+
 \bibitem{conway-sloane1991}
 John~H. Conway and N.~J.~A. Sloane.
 \newblock {The cell structures of certain lattices}.
@@ -24230,6 +25284,13 @@ Richard Courant and David Hilbert.
 \newblock {\em {Methods of Mathematical Physics, Vol. 1}}.
 \newblock Wiley-Interscience, 1953.
 
+\bibitem{crew2023}
+Samuel Crew, Veronica Fantini, Ankush Goswami, Robert Osburn, and Campbell
+  Wheeler.
+\newblock {Resurgence, Habiro elements and strange identities}.
+\newblock {\em Communications in Number Theory and Physics}, 19(2):289--317,
+  2025.
+
 \bibitem{culler1986}
 Marc Culler.
 \newblock {Lifting representations to covering groups}.
@@ -24250,6 +25311,13 @@ Francesco D'Andrea and Pierre Martinetti.
 \newblock {A view on optimal transport from noncommutative geometry}.
 \newblock {\em Symmetry, Integrability and Geometry: Methods and Applications},
   6:057, 2010.
+
+\bibitem{dgkmsv2009}
+Dennis DeTurck, Herman Gluck, Rafal Komendarczyk, Paul Melvin, Clayton
+  Shonkwiler, and David~Shea Vela-Vick.
+\newblock {Triple linking numbers, ambiguous Hopf invariants and integral
+  formulas for three-component links}.
+\newblock {\em arXiv preprint}, 2009.
 
 \bibitem{dimofte-gaiotto-gukov2013}
 Tudor Dimofte, Davide Gaiotto, and Sergei Gukov.
@@ -24278,6 +25346,12 @@ Peter~G. Doyle and J.~Laurie Snell.
 V.~G. Drinfeld.
 \newblock {Quasi-Hopf algebras}.
 \newblock {\em Leningrad Mathematical Journal}, 1(6):1419--1457, 1990.
+
+\bibitem{dubois-kashaev2007}
+J{\'{e}}r{\^{o}}me Dubois and Rinat Kashaev.
+\newblock {On the asymptotic expansion of the colored Jones polynomial for
+  torus knots}.
+\newblock {\em Mathematische Annalen}, 339(4):757--782, 2007.
 
 \bibitem{dupont-sah1982}
 Johan~L. Dupont and Chih-Han Sah.
@@ -24312,6 +25386,13 @@ L.~D. Faddeev, R.~M. Kashaev, and A.~Yu. Volkov.
   approach and duality}.
 \newblock {\em Communications in Mathematical Physics}, 219(1):199--219, 2001.
 
+\bibitem{faddeev1994}
+Ludwig~D. Faddeev.
+\newblock {Current-like variables in massive and massless integrable models}.
+\newblock In {\em Quantum Groups and Their Applications in Physics (Proceedings
+  of the International School of Physics "Enrico Fermi", Course CXXVII,
+  Varenna, 1994)}, pages 117--135. IOS Press, 1996.
+
 \bibitem{faddeev_kashaev1994}
 Ludwig~D. Faddeev and Rinat~M. Kashaev.
 \newblock {Quantum dilogarithm}.
@@ -24321,6 +25402,11 @@ Ludwig~D. Faddeev and Rinat~M. Kashaev.
 Peng Feng and Boris Tsygan.
 \newblock {Hochschild and cyclic homology of quantum groups}.
 \newblock {\em Communications in Mathematical Physics}, 140(3):481--521, 1991.
+
+\bibitem{feynman1948}
+R.~P. Feynman.
+\newblock {Space-Time Approach to Non-Relativistic Quantum Mechanics}.
+\newblock {\em Reviews of Modern Physics}, 20(2):367--387, 1948.
 
 \bibitem{chekhov-fock1999}
 Vladimir~V. Fock and Leonid~O. Chekhov.
@@ -24415,10 +25501,20 @@ Stavros Garoufalidis.
 \newblock {The 3D index of an ideal triangulation and angle structures}.
 \newblock {\em The Ramanujan Journal}, 40(3):573--604, 2016.
 
+\bibitem{garoufalidis-gu-marino2023peacock}
+Stavros Garoufalidis, Jie Gu, and Marcos Mariño.
+\newblock {Peacock Patterns and Resurgence in Complex Chern–Simons Theory}.
+\newblock {\em Research in the Mathematical Sciences}, 10(3):29, 2023.
+
 \bibitem{garoufalidis-le-2005}
 Stavros Garoufalidis and Thang T.~Q. L{\^{e}}.
 \newblock {The colored Jones function is q-holonomic}.
 \newblock {\em Geometry \& Topology}, 9:1253--1293, 2005.
+
+\bibitem{garoufalidis-le-2011}
+Stavros Garoufalidis and Thang T.~Q. L{\^{e}}.
+\newblock {Asymptotics of the colored Jones function of a knot}.
+\newblock {\em Geometry \& Topology}, 15(4):2135--2180, 2011.
 
 \bibitem{garoufalidis-zagier-2024}
 Stavros Garoufalidis and Don Zagier.
@@ -24516,11 +25612,23 @@ Rudolf Haag and Daniel Kastler.
 \newblock {An algebraic approach to quantum field theory}.
 \newblock {\em Journal of Mathematical Physics}, 5(7):848--861, 1964.
 
+\bibitem{habiro2000}
+Kazuo Habiro.
+\newblock {On the colored Jones polynomials of some simple links}.
+\newblock {\em Recent progress towards the volume conjecture (RIMS Kokyuroku)},
+  1172:34--43, 2000.
+
 \bibitem{habiro2004cyclotomic}
 Kazuo Habiro.
 \newblock {Cyclotomic completions of polynomial rings}.
 \newblock {\em Publications of the Research Institute for Mathematical
   Sciences}, 40(4):1127--1146, 2004.
+
+\bibitem{habiro2008}
+Kazuo Habiro.
+\newblock {A unified Witten-Reshetikhin-Turaev invariant for integral homology
+  spheres}.
+\newblock {\em Inventiones Mathematicae}, 171(1):1--81, 2008.
 
 \bibitem{hadfield-krahmer-2005}
 Tom Hadfield and Ulrich Kr{\"a}hmer.
@@ -24693,6 +25801,11 @@ Leonid~V. Kantorovich and Gennady~Sh. Rubinstein.
 \newblock {On a functional space and certain extremum problems}.
 \newblock {\em Doklady Akademii Nauk SSSR}, 115(6):1058--1061, 1957.
 
+\bibitem{kashaev-tirkkonen2014}
+R.~M. Kashaev and O.~Tirkkonen.
+\newblock {A proof of the volume conjecture on torus knots}.
+\newblock {\em Journal of Mathematical Sciences}, 115(1):2033--2036, 2003.
+
 \bibitem{kashaev-luo-vartanov2016}
 Rinat Kashaev, Feng Luo, and Grigory Vartanov.
 \newblock {A TQFT of Turaev–Viro Type on Shaped Triangulations}.
@@ -24708,6 +25821,12 @@ Rinat~M. Kashaev.
 \newblock {Quantization of Teichm{\"u}ller spaces and the quantum dilogarithm}.
 \newblock {\em Letters in Mathematical Physics}, 43(2):105--115, 1998.
 
+\bibitem{kashiwara1991}
+Masaki Kashiwara.
+\newblock {On crystal bases of the $Q$-analogue of universal enveloping
+  algebras}.
+\newblock {\em Duke Mathematical Journal}, 63(2):465--516, 1991.
+
 \bibitem{kassel1995}
 Christian Kassel.
 \newblock {\em {Quantum Groups}}.
@@ -24719,6 +25838,11 @@ Louis~H. Kauffman and Sóstenes~L. Lins.
   3-Manifolds}}.
 \newblock Number 134 in Annals of Mathematics Studies. Princeton University
   Press, 1994.
+
+\bibitem{kawauchi1996}
+Akio Kawauchi.
+\newblock {\em {A Survey of Knot Theory}}.
+\newblock Birkh{\"a}user Verlag, 1996.
 
 \bibitem{kazhdan-lusztig1979}
 David Kazhdan and George Lusztig.
@@ -24951,6 +26075,11 @@ Alexander~A. Migdal.
 \newblock {Recursion equations in gauge field theories}.
 \newblock {\em Soviet Physics JETP}, 42:413--418, 1975.
 
+\bibitem{milnor1950}
+John~W. Milnor.
+\newblock {On the total curvature of knots}.
+\newblock {\em Annals of Mathematics}, 52(2):248--257, 1950.
+
 \bibitem{milnor1982}
 John~W. Milnor.
 \newblock {Hyperbolic geometry: The first 150 years}.
@@ -24969,6 +26098,13 @@ H.~K. Moffatt and Renzo~L. Ricca.
 \newblock {\em Proceedings of the Royal Society of London. Series A:
   Mathematical and Physical Sciences}, 439(1906):411--429, 1992.
 
+\bibitem{morton1995}
+Hugh~R. Morton.
+\newblock {The coloured Jones function and Alexander polynomial for torus
+  knots}.
+\newblock {\em Mathematical Proceedings of the Cambridge Philosophical
+  Society}, 117(1):129--135, 1995.
+
 \bibitem{mostow1968}
 George~D. Mostow.
 \newblock {Quasi-conformal mappings in n-space and the rigidity of hyperbolic
@@ -24982,10 +26118,23 @@ Michael Mueger.
   and Morita equivalence of tensor categories}.
 \newblock {\em Journal of Pure and Applied Algebra}, 180(1-2):81--157, 2003.
 
+\bibitem{mulmuleysohoni2001}
+K.~D. Mulmuley and M.~Sohoni.
+\newblock {Geometric Complexity Theory I: An Approach to the P vs. NP and
+  Related Problems}.
+\newblock {\em SIAM Journal on Computing}, 31(2):496--526, 2001.
+
 \bibitem{murakami2006}
 Hitoshi Murakami.
 \newblock {A version of the volume conjecture}.
 \newblock {\em Advances in Mathematics}, 211(2):678--683, 2007.
+
+\bibitem{murakami-h2010}
+Hitoshi Murakami.
+\newblock {An introduction to the volume conjecture}.
+\newblock In {\em Interactions Between Hyperbolic Geometry, Quantum Topology
+  and Number Theory}, volume 541 of {\em Contemporary Mathematics}, pages
+  1--40. American Mathematical Society, 2011.
 
 \bibitem{murakami-murakami2001}
 Hitoshi Murakami and Jun Murakami.
@@ -25072,6 +26221,11 @@ Tomotada Ohtsuki.
   knot}.
 \newblock {\em Quantum Topology}, 7(4):669--735, 2016.
 
+\bibitem{okounkov-vershik1996}
+Andrei Okounkov and Anatoly Vershik.
+\newblock {A new approach to representation theory of symmetric groups}.
+\newblock {\em Selecta Mathematica, New Series}, 2(4):581--605, 1996.
+
 \bibitem{orellana1998}
 Rosa~C. Orellana.
 \newblock {Weights of Markov traces on Hecke algebras}.
@@ -25110,6 +26264,12 @@ Sorin Popa.
 Gopal Prasad.
 \newblock {Strong rigidity of $\mathbb{Q}$-rank 1 lattices}.
 \newblock {\em Inventiones Mathematicae}, 21(4):255--286, 1973.
+
+\bibitem{ram2006}
+Arun Ram.
+\newblock {Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and
+  Column Strict Tableaux}.
+\newblock {\em Pure and Applied Mathematics Quarterly}, 2(4):963--1013, 2006.
 
 \bibitem{rashed1990}
 Roshdi Rashed.
@@ -25182,6 +26342,17 @@ L.~J. Rogers.
   n^2$}.
 \newblock {\em Proceedings of the London Mathematical Society}, 4(1):169--189,
   1907.
+
+\bibitem{rolfsen}
+Dale Rolfsen.
+\newblock {\em {Knots and Links}}.
+\newblock Number~7 in Mathematics Lecture Series. Publish or Perish, 1976.
+
+\bibitem{rosso-jones1993}
+Marc Rosso and Vaughan F.~R. Jones.
+\newblock {On the invariants of torus knots derived from quantum groups}.
+\newblock {\em Journal of Knot Theory and Its Ramifications}, 2(1):97--112,
+  1993.
 
 \bibitem{rusakov1990}
 Boris~Ye. Rusakov.
@@ -25337,6 +26508,11 @@ Marius van~der Put and Marc Reversat.
 \newblock {\em Annales de la Facult{\'{e}} des Sciences de Toulouse},
   XVI(3):665--718, 2007.
 
+\bibitem{vanderveen2008}
+Roland van~der Veen.
+\newblock {Proof of the volume conjecture for Whitehead chains}.
+\newblock {\em Acta Mathematica Vietnamica}, 33(3):421--431, 2008.
+
 \bibitem{vertigan2005}
 Dirk Vertigan.
 \newblock {The computational complexity of Tutte invariants for planar graphs}.
@@ -25373,6 +26549,11 @@ Peter Weisz.
 Hans Wenzl.
 \newblock {Hecke algebras of type $A_n$ and subfactors}.
 \newblock {\em Inventiones Mathematicae}, 92(2):349--383, 1988.
+
+\bibitem{wenzl1990}
+Hans Wenzl.
+\newblock {Quantum groups and subfactors of type B, C, and D}.
+\newblock {\em Communications in Mathematical Physics}, 133(2):383--432, 1990.
 
 \bibitem{weyl1923}
 Hermann Weyl.
