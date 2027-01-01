@@ -53,6 +53,7 @@ export default paper({
       partSummary: "Sets the model's results beside experimental data, taking $R = \\mathbb{R}$; each comparison cites the lemma or definition that defines the model and shows the result.",
     }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
+    chapterRef({ dir: "standard-model-comparisons" }), // Measured values moved from the Volume II guides (owner tap 2027-01-01 21:40:14Z)
     chapterRef({ dir: "predictions-and-falsifiers" }), // Ch 15 Pre-Registered Predictions and Falsifiers (Issue #19175)
   ],
 });

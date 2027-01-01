@@ -205,6 +205,20 @@
         },
         "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
         "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "be936bb8f12d",
+          "ts": "c0856844c47f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "23e082d926e910b7ccaf2e4311cf19e7f08c257e",
+        "evidence": "Verified moved Vol 1 blocks (renamedFrom, exact original validation marks, computation metadata, full scope incl. both merge-lane findings) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22342)."
       }
     ]
   }

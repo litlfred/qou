@@ -12,7 +12,7 @@
   ],
   "label": "prf:rank-three-octonion-and-jimbo-three-strand-commutation",
   "kind": "proof",
-  "title": "Proof of three-strand commutation for Jimbo U_q(𝔰𝔩₃) coproducts and the octonionic 𝔰𝔲(3) action",
+  "title": "Proof of three-strand commutation for Jimbo $U_q(\\mathfrak{sl}_3)$ coproducts and the octonionic $\\mathfrak{su}(3)$ action",
   "uses": [
     "papers/meqou-foundations/blocks/prop-rank-three-octonion-and-jimbo-three-strand-commutation"
   ],

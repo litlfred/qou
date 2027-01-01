@@ -1,11 +1,11 @@
 {
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "commitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "compute": "higgs_categorical_mass_formula_attempt",
-  "computedAt": "2026-12-29T18:10:42.632919+00:00",
+  "computedAt": "2027-01-01T22:40:03.990549+00:00",
   "description": "Constructs a categorical mass formula for the Higgs (T(2,8)) using substrate quantities: P_4/P_2 (binomial pattern from PR #1125), 6/5 (cardinality ratio), and 1 - h_0^4 \u00b7 2G (h^4 correction from this branch's probe). Tests whether m_H = m_W \u00b7 (P_4/P_2) \u00b7 (6/5) \u00b7 (1 - h_0^4 \u00b7 2G) matches the measured Higgs mass.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "factors": {
     "P_2_at_h0": "0.56651442913092713308",
     "P_3_at_h0": "0.63593595177187222279",
@@ -37,9 +37,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptCommitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "scriptFile": "higgs_categorical_mass_formula_attempt.py",
-  "scriptHash": "7d0a050e466e",
+  "scriptHash": "c7a9546a50a5",
   "status": "exploratory",
   "tags": [
     "categorical-mass-formula",

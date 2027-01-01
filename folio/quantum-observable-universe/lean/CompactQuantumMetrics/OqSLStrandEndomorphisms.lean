@@ -18,7 +18,7 @@ The last statement follows from the others by elimination: subtracting combinati
 endomorphism at the pairs of lattice words one after another.
 
 Over the integral form of the quantum group this is a theorem of Du, Parshall and Scott, *Quantum Weyl reciprocity and tilting
-modules*, Comm. Math. Phys. (1998), proved there with tilting modules. The proof here is elementary and uses the coordinate
+modules*, Comm. Math. Phys. (1998), proved there with tilting modules (reference not checked against the text). The proof here is elementary and uses the coordinate
 algebra.
 -/
 

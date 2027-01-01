@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/conj-wz-carrier-fibre-surface-mass",
+  "@id": "papers/meqou-annexes/blocks/def-wz-carrier-fibre-surface-mass",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:wz-carrier-fibre-surface-mass",
-  "kind": "conjecture",
+  "label": "def:wz-carrier-fibre-surface-mass",
+  "kind": "definition",
   "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$",
   "uses": [
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",

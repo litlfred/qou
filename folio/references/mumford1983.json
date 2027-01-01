@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mumford1983",
+  "type": "book",
+  "title": "Tata Lectures on Theta I",
+  "author": [
+    {
+      "family": "Mumford",
+      "given": "David"
+    }
+  ],
+  "publisher": "Birkhäuser Boston",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4899-2843-6",
+  "note": "Checked against Crossref (doi:10.1007/978-1-4899-2843-6) on 2026-12-27: title, authors and year. Not ingested into library/. Progress in Mathematics 28, Birkhäuser."
+}

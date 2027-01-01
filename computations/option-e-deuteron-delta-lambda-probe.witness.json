@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13",
-  "computedAt": "2026-12-15T21:09:44.118229+00:00",
+  "computedAt": "2027-01-01T23:07:58.391756+00:00",
   "computation": "option-e-deuteron-delta-lambda-probe",
   "description": "Option E candidate \u0394_\u03bb rules tested against AME deuteron binding energy via Path-D mass prediction. Companion to QOU.OptionE.DeuteronVerification Lean infrastructure.",
   "scriptFile": "option_e_deuteron_delta_lambda_probe.py",
@@ -512,9 +512,9 @@
   },
   "verdict": "FAILS \u2014 all 7 candidate rules miss AME 10% threshold",
   "honest_assessment": "These are 7 simple substrate-derived rules. None is the canonical Option E rule (which requires crystal-graph depth from explicit SYT enumeration + Brundan-Kleshchev lift). The probe verifies the verification harness works and quantifies how far simple rules are from closure.",
-  "scriptHash": "c6f40fb3b31f",
-  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
-  "commitSha": "81deecf7aadf89d43e20b121b4d40780b89f482d",
+  "scriptHash": "9cf3031f4c08",
+  "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+  "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -51,9 +51,10 @@ def main():
             "signed_mean_pct_by_band": {n: mp.nstr(mean([(tab[k] - b_ame[k]) / b_ame[k] for k in keys if lo <= k[0] <= hi]) * 100, 5)
                                         for n, lo, hi in OD.BANDS}}
         print(name, json.dumps(out["variants"][name]), flush=True)
+    v5_ref = json.loads((HERE.parent / "one_density_three_radii" / "one-density-three-radii.witness.json").read_text())["variants"]["V5_one_density_site_sum"]["binding_production_row_mean_abs_pct"]
     wb = WitnessBuilder("one-density-octahedral-row", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("v5_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["V5_one_density"]["mean_abs_pct"]), 4), expected="16.16",
-                     source="one-density-three-radii.witness.json V5 production-row mean (16.16 %)")
+    wb.add_assertion("v5_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["V5_one_density"]["mean_abs_pct"]), 4), expected=mp.nstr(mp.mpf(v5_ref), 4),
+                     source="one-density-three-radii.witness.json V5 production-row mean")
     print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
                    "description": "CONDITIONAL ROWS: one-density (V5) binding + octahedral cell term b rho^4 on every complete octahedron, "
                                   "with production edges (V5_plus_octahedra) and with TF edges (V5_TF_edges_plus_octahedra, "

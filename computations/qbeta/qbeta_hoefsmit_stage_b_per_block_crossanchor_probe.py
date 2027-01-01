@@ -199,16 +199,22 @@ def main() -> int:
     })
     builder.add_data("per_block_results", results)
     builder.add_data("verdict", verdict)
-    _save_silent_witness(builder)
+    _save_silent_witness(builder, {
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "evaluates per-block c_3 candidates at both proton and muon anchors",
+        "q0Values": {"proton": mp.nstr(q_p, 50), "muon": mp.nstr(q_m, 50)},
+    })
 
     return 0
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
