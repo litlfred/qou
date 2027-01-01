@@ -107,6 +107,21 @@ theorem F1_independent (h : R) {c₀ c₁ c₂ c₃ : R}
   refine ⟨e0, ?_, e2, e3⟩
   rw [e3, mul_zero, sub_zero] at e1; exact e1
 
+/-- **The three commutators are linearly independent**, for every `h`. -/
+theorem commutators_independent (h : R) {r s t : R}
+    (hz : r • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) +
+      s • (heckeL0 h * modelV h - modelV h * heckeL0 h) +
+      t • (heckeL1 h * modelV h - modelV h * heckeL1 h) = 0) : r = 0 ∧ s = 0 ∧ t = 0 := by
+  have e : ∀ i, coord (r • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) +
+      s • (heckeL0 h * modelV h - modelV h * heckeL0 h) +
+      t • (heckeL1 h * modelV h - modelV h * heckeL1 h)) i = 0 := fun i => by rw [hz]; rfl
+  have e1 := e 1; have e2 := e 2; have e4 := e 4
+  simp [coord, te, vertex, Module.End.mul_apply] at e1 e2 e4
+  have ht : t = 0 := by linear_combination e1
+  have hs : s = 0 := by linear_combination e2
+  subst ht hs
+  exact ⟨by linear_combination -e4, rfl, rfl⟩
+
 /-- Coordinates of `c₀ + c₁V + c₂V²`. -/
 theorem coord_V_powers (h c₀ c₁ c₂ : R) (i : Fin 6) :
     coord (c₀ • (1 : M6 R) + c₁ • modelV h + c₂ • (modelV h * modelV h)) i

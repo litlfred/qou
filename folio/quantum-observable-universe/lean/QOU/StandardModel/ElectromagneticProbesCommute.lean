@@ -13,15 +13,13 @@ three-strand Hecke algebra, here in its left regular representation (`HeckeH3Mod
   when they are linearly dependent. So independent directions never commute.
 
 The reason: the commutators `[σ₀, σ₁]`, `[σ₀, V]`, `[σ₁, V]` are linearly independent for every
-`h`. Their coordinates at `σ₁σ₀`, `σ₁` and `σ₀` form a triangular matrix with entries `±1` on the
+`h` (`commutators_independent` in `HeckeH3Model`). Their coordinates at `σ₁σ₀`, `σ₁` and `σ₀` form a triangular matrix with entries `±1` on the
 diagonal.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.HeckeH3Model
-
-open QOU.Mass.BorromeanPhotonFactorisation
 
 variable {R : Type*} [CommRing R]
 
@@ -39,21 +37,6 @@ theorem probe_commutator (h c x₀ x₁ x₂ d y₀ y₁ y₂ : R) :
     smul_sub, smul_smul, sub_smul]
   simp only [mul_comm y₀, mul_comm y₁, mul_comm y₂, mul_comm d]
   abel
-
-/-- **The three commutators are linearly independent**, for every `h`. -/
-theorem commutators_independent (h : R) {r s t : R}
-    (hz : r • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) +
-      s • (heckeL0 h * modelV h - modelV h * heckeL0 h) +
-      t • (heckeL1 h * modelV h - modelV h * heckeL1 h) = 0) : r = 0 ∧ s = 0 ∧ t = 0 := by
-  have e : ∀ i, coord (r • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) +
-      s • (heckeL0 h * modelV h - modelV h * heckeL0 h) +
-      t • (heckeL1 h * modelV h - modelV h * heckeL1 h)) i = 0 := fun i => by rw [hz]; rfl
-  have e1 := e 1; have e2 := e 2; have e4 := e 4
-  simp [coord, te, vertex, Module.End.mul_apply] at e1 e2 e4
-  have ht : t = 0 := by linear_combination e1
-  have hs : s = 0 := by linear_combination e2
-  subst ht hs
-  exact ⟨by linear_combination -e4, rfl, rfl⟩
 
 theorem probes_commute_iff_minors (h c x₀ x₁ x₂ d y₀ y₁ y₂ : R) :
     Commute (probe h c x₀ x₁ x₂) (probe h d y₀ y₁ y₂) ↔
