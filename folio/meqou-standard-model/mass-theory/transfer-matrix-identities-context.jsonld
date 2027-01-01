@@ -14,9 +14,10 @@
   "kind": "remark",
   "title": "Corollaries: nuclear binding from mixed crossings and scalar pairing",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-transfer-matrix-identities"
+    "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
+    "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-transfer-matrix-identities",
+  "interprets": "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
   "tags": [
     "transfer-matrix",
     "binding",

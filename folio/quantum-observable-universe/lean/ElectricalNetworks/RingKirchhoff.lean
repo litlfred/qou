@@ -162,9 +162,9 @@ theorem starMesh_lap (c : V → V → R) (u : V) {dinv : R} (hd : degree c u * d
 
 namespace Network
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A network over an ordered field, forgetting the order. -/
+/-- A network over an ordered commutative ring, forgetting the order. -/
 def ofNetwork (N : Network V K) : RNetwork V K := ⟨N.c, N.symm⟩
 
 theorem ofNetwork_lap (N : Network V K) (φ : V → K) : (ofNetwork N).lap φ = N.lap φ := rfl

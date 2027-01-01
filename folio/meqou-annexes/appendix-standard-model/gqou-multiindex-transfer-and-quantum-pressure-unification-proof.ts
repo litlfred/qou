@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
-    "meqou-standard-model:prop:transfer-matrix-identities",
+    "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
   ],
   tags: [

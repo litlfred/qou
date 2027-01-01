@@ -5,7 +5,7 @@ export default proposition({
   title: "The two mass relations give $q > 1$",
   lean: { ref: "qou:QOU.PreTranscription.T2QAboveOne.q_above_one" },
   uses: [
-    "conj:muon-lepton-relation",
+    "def:muon-lepton-relation",
     "meqou-standard-model:conj:proton-borromean-assembly",
     "meqou-foundations:def:f-bor-borromean-observable",
     "prop:sign-of-q-from-lepton-relation",
