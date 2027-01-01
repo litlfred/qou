@@ -320,16 +320,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                       "minimisation, symmetry; ThreeStrandPortCap has an instance only from those premises, whose class SymmetricSaturatedStrandPlacement has none); unpolarised pair weight; the spin-isospin split alone does NOT give share 1 "
                                       "(2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; "
                                       "3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell"),
-    # 2026-12-06 (owner request): bulk edge share as an unknown-mechanism Markov power, this thread.
-    # 2026-12-17 owner card "A: Inherited -> Selected": Conditional -> Selected.
-    "binding_edge_share_unknown_mechanism": ("Selected", RULINGS,
-                                    "Rows built on a selected row become Selected",
-                    "selected by inheritance (the one-cell switch point of the one-cell edge-share row); "
-                                    "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); "
-                                    "numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; "
-                                    "the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 "
-                                    "(proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a "
-                                    "nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row"),
+    # binding_edge_share_unknown_mechanism retired on 2027-01-01 (owner card "Yes, all three"): its exponent sqrt 2 was picked for closeness to 1/2.
     "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                             "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
@@ -690,7 +681,6 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_quartet_loop_law_h": ["conj:quartet-bonds-close-loop", "conj:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "binding_quartet_loop_law_l2": ["conj:quartet-bonds-close-loop", "conj:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "binding_quartet_cell_law_l2": ["conj:quartet-cell-term", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    # binding_edge_share_unknown_mechanism left this map on 2026-12-17 (Selected); it named: ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
@@ -725,7 +715,7 @@ CONJECTURES: dict[str, list[str]] = {
     "tau_n_inner_sym3": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
-    "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
+    "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "prop:shared-g-within-large-nc-band",
                     "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
@@ -753,11 +743,11 @@ CONJECTURES: dict[str, list[str]] = {
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named conj:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
-    "sin2_thetaw_msbar_kappa_hat": ["conj:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
+    "sin2_thetaw_msbar_kappa_hat": ["def:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
-    # mu_p_mu_n left this map on 2026-12-23 (owner): it uses the undeformed operator, not conj:shared-spin-isospin-element; see NOT_YET
-    "g_a_shared_g": ["conj:shared-g-within-large-nc-band"],
+    # mu_p_mu_n left this map on 2026-12-23 (owner): it uses the undeformed operator, not def:shared-spin-isospin-element; see NOT_YET
+    "g_a_shared_g": ["prop:shared-g-within-large-nc-band"],
     "tau_n_bare": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                    "conj:neutron-lifetime-weak-bridge"],
     "tau_n_coulomb": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
@@ -854,9 +844,9 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
             "Open. PR #12799 (merged): the site sum's pair density has mean radius exactly 3a, so 2d = 3λ̄_π under the "
             "reading that the spacing is the mean; both classes restated (they had trivial instances)."),
     "A14": ("Edge-share alternatives: `EdgeShareIsMarkovPowerOfCellsUncapped`, `OneCellEdgeShareRule`, "
-            "`BulkShareIsMarkovPowerSqrtTwo`, `PerNucleonPortBudget`",
+            "`PerNucleonPortBudget`",
             "`QOU/Transcendental/Nuclear/…Uncapped.lean`, `QOU/Core/OneCellEdgeShareRule.lean`, "
-            "`QOU/Core/BulkShareUnknownMechanism.lean`, `QOU/Nuclear/NuclearBindingConjectures.lean`",
+            "`QOU/Nuclear/NuclearBindingConjectures.lean`",
             "Open; settled together with A3 and A5."),
     "A15": ("Odd-odd N = Z sign (T → P label in the ladder)", "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
             "Open; derive the label from the isospin channel."),
@@ -987,6 +977,24 @@ for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
                       + " (owner cards 2027-01-01); before that: " + _old[3])
         NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
 
+# Owner card 2027-01-01 19:55Z ("Yes, all twelve"): the W and Z carrier masses and the one spin-isospin
+# element read by both channels are choices of the model, now definitions. SM axioms fix neither. No
+# number changes.
+_ELECTROWEAK_AXIAL_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "sin2_thetaw_msbar_kappa_hat": ["def:wz-carrier-fibre-surface-mass"],
+    "g_a_shared_g": ["def:shared-spin-isospin-element"],
+    "tau_n_inner_sharedg": ["def:shared-spin-isospin-element"],
+}
+ELECTROWEAK_AXIAL_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _ELECTROWEAK_AXIAL_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        ELECTROWEAK_AXIAL_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Owner card 2027-01-01 17:26:50Z ("Yes, a definition"): the unit of the generator mode is a choice of the
 # model, now def:linear-spectral-measure. Every row that still rested on it is Selected. No number changes.
 GENERATOR_MODE_UNIT_FORMER_CONJECTURES: dict[str, list[str]] = {}
@@ -1030,7 +1038,6 @@ RESTS_ON: dict[str, list[str]] = {
     "binding_quartet_loop_law_l2": ["A2", "A8", "A9", "A15", "A18", "A19", "A21", "A22"],
     "binding_quartet_cell_law_h": _PROD + ["A8", "A9", "A15", "A20", "A21"],
     "binding_quartet_cell_law_l2": _PROD + ["A8", "A9", "A15", "A20", "A21"],
-    "binding_edge_share_unknown_mechanism": ["A1", "A2", "A14"],
     "binding_pauli_ladder": _PROD + ["A11"],
     "binding_pauli_ladder_edge_share": ["A1", "A2", "A4", "A11", "A14"],
     "q_beta_pauli_ladder": _PROD + ["A11"],
@@ -1072,7 +1079,6 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
     "q_beta_pauli_pairing": [("q_beta_pauli_ladder", True, "adds one isospin-one pair bonus to the Pauli-ladder composite")],
     "binding_pauli_ladder": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy")],
-    "binding_edge_share_unknown_mechanism": [("binding_one_cell_edge_share", True, "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2")],
     "binding_one_cell_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others")],
     "binding_turnback_bulk_share": [("binding_one_cell_edge_share", True, "same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]")],
     "binding_projector_bond_share": [("tetrahedral_3d_simplicial", True, "production binding with the bond share 1/2 replaced by tr P0 = 1/[2]^2 on every edge")],
@@ -1131,7 +1137,7 @@ NAMES: dict[str, str] = {
     "q_beta_deformed_level_pairing": "beta-decay Q-values with pairing on deformed levels",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
-    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_light_full_bond_share": "binding with full bond share on A<=4", "binding_turnback_bulk_share": "binding with turnback bulk share", "binding_projector_bond_share": "binding with projector bond share", "binding_two_ended_projector_share": "binding with two-ended projector share", "binding_quartet_cell_law_h": "binding with quartet cell, Coulomb law H", "binding_quartet_loop_law_h": "binding with closed-loop quartet cell, Coulomb law H", "binding_quartet_loop_law_l2": "binding with closed-loop quartet cell, Coulomb law L2", "binding_quartet_cell_law_l2": "binding with quartet cell, Coulomb law L2", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
+    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_light_full_bond_share": "binding with full bond share on A<=4", "binding_turnback_bulk_share": "binding with turnback bulk share", "binding_projector_bond_share": "binding with projector bond share", "binding_two_ended_projector_share": "binding with two-ended projector share", "binding_quartet_cell_law_h": "binding with quartet cell, Coulomb law H", "binding_quartet_loop_law_h": "binding with closed-loop quartet cell, Coulomb law H", "binding_quartet_loop_law_l2": "binding with closed-loop quartet cell, Coulomb law L2", "binding_quartet_cell_law_l2": "binding with quartet cell, Coulomb law L2", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
     "kashaev_hbar_readout": "Kashaev hbar-derivative readout of the muon relation",
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",

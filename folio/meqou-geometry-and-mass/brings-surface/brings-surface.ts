@@ -47,6 +47,8 @@ export default chapter({
         "color-elliptic-proof",
         "colour-cubic-inversion-symmetry",
         "colour-cubic-inversion-symmetry-proof",
+        "branch-points-have-one-symmetry",
+        "branch-points-have-one-symmetry-proof",
         "color-elliptic-monodromy",
         "t-duality-elliptic",
         "color-tube-cubic",

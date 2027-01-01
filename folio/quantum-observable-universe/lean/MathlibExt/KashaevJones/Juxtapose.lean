@@ -51,7 +51,7 @@ theorem sh_up (m k : ℕ) (g : Op R (Strand ι (k + 1))) : sh m (k + 1) (up g) =
   refine Eq.trans ?_ (ampL_single (sh m k g) l x).symm
   rw [sh_single, ← mapDomain_comp]
   refine (congrArg _ (ampL_single g (cut ι m k l).2 x)).trans ?_
-  rw [← mapDomain_comp]
+  erw [← mapDomain_comp]
   rfl
 
 theorem sh_lst (m k : ℕ) (g : Op R ι) : sh m (k + 1) (lst g) = lst g := by
@@ -59,7 +59,7 @@ theorem sh_lst (m k : ℕ) (g : Op R ι) : sh m (k + 1) (lst g) = lst g := by
   refine (sh_single m (k + 1) (lst g) (l, x)).trans ?_
   refine (congrArg _ (ampR_single g (cut ι m k l).2 x)).trans ?_
   refine Eq.trans ?_ (ampR_single g l x).symm
-  rw [← mapDomain_comp]
+  erw [← mapDomain_comp]
   refine congrArg (fun F => mapDomain F (g (single x 1))) (funext fun y => ?_)
   exact Prod.ext ((cut ι m k).symm_apply_apply l) rfl
 
@@ -70,10 +70,10 @@ theorem sh_lst2 (m k : ℕ) (g : Op R (ι × ι)) : sh m (k + 1) (lst2 (n := k) 
   cases k with
   | zero =>
     refine (congrArg _ (last2_single g PUnit.unit x y)).trans ?_
-    rw [← mapDomain_comp]; rfl
+    erw [← mapDomain_comp]; rfl
   | succ k =>
     refine (congrArg _ (last2_single g (cut ι m k l).2 x y)).trans ?_
-    rw [← mapDomain_comp]
+    erw [← mapDomain_comp]
     refine congrArg (fun F => mapDomain F (g (single (x, y) 1))) (funext fun z => ?_)
     exact Prod.ext (Prod.ext ((cut ι m k).symm_apply_apply l) rfl) rfl
 
@@ -122,11 +122,11 @@ theorem sp_sh (m k : ℕ) (f : Op R (Strand ι (k + 2))) : sp (sh m (k + 1) f) =
   · have hb' : b = (cut ι m k).symm ((cut ι m k l).1, (cut ι m k b).2) := by rw [← h]; exact hb
     generalize (cut ι m k b).2 = c at hb'
     subst hb'
-    rw [mapDomain_apply inj]
+    rw [mapDomain_apply_of_injective inj]
     refine Eq.trans ?_ (pTr_single f _ c).symm
-    exact Finset.sum_congr rfl fun x _ => mapDomain_apply inj2 _ (c, x)
-  · rw [mapDomain_notin_range]
-    · refine Finset.sum_eq_zero fun x _ => mapDomain_notin_range _ _ ?_
+    exact Finset.sum_congr rfl fun x _ => mapDomain_apply_of_injective inj2 _ (c, x)
+  · rw [mapDomain_of_notMem_range]
+    · refine Finset.sum_eq_zero fun x _ => mapDomain_of_notMem_range _ _ ?_
       rintro ⟨c, hc⟩
       exact h (by rw [← (Prod.mk.inj hc).1, Equiv.apply_symm_apply])
     · rintro ⟨c, hc⟩

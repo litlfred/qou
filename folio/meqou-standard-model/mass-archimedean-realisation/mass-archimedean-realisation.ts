@@ -28,6 +28,7 @@ export default chapter({
         "quantum-dilog-convergence-scope",
         "kashaev-volume-conjecture",
         "volume-conjecture-five-two",
+        "volume-conjecture-well-posed",
         "coloured-jones-five-two-braid",
         "coloured-jones-connected-sum-volume",
         "kashaev-volume-density",
