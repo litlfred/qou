@@ -980,7 +980,21 @@
       },
       {
         "field_hash": {
-          "md": "0d31869c933d",
+          "md": "710995d8ab35",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b16ec9c78b3b69c8971adca6f14afd5a12147d5",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22406)."
+      },
+      {
+        "field_hash": {
+          "md": "a2437516df2d",
           "ts": "cbecaf7064f6"
         },
         "result": "pass",
@@ -989,8 +1003,8 @@
           "id": "agent:qou-vol2-pullup-t9-move",
           "version": "v1"
         },
-        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
-        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
+        "reviewed_tree": "a396712537f559cd0c6555824e4ab0d4b476d1d0",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22402)."
       }
     ]
   }

@@ -477,6 +477,22 @@
         "reviewed_sha": "d0ffecf6293224ab8a63c0c15fee05819a98aa97",
         "evidence": "full-text agent review: no nonspeakable construction found"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5ebf052e91bb",
+          "ts": "9abe904caa23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "323ab6e92951442258166f6402dc319086c18244",
+        "evidence": "Verified moved Vol 0 statements/proofs (renamedFrom, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22406)."
+      }
     ]
   }
 }

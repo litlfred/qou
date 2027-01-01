@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Phase boundaries of the confinement locus",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-confinement-phase-boundaries-semialgebraic",
+    "papers/meqou-foundations/blocks/prop-rational-wedderburn-sdp-semialgebraic-loci",
     "papers/meqou-standard-model/blocks/prop-confinement-sdp",
     "papers/meqou-standard-model/blocks/prop-confinement-phase-stratification",
     "papers/meqou-standard-model/blocks/prop-level-sufficiency",

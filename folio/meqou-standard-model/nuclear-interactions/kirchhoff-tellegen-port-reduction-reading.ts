@@ -13,7 +13,7 @@ export default remark({
     "Reading the port matrix $\\mathcal{L}_A$ as what remains of the $3A$ quark strands",
   uses: [
     "prop:kirchhoff-tellegen-ckm-light-binding",
-    "prop:ckm-web-port-cap-and-mode-sum",
+    "meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment",
   ],
   tags: ["kirchhoff-networks", "tellegen-gyrator", "sl3-webs", "light-nuclei", "open-problem"],
   authorNotes: [
