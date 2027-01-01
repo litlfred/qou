@@ -220,11 +220,6 @@
     "m_tau_over_m_e_pull": "0.92307137336100000000",
     "m_tau_over_m_e_pull_pdg2024": "0.43744070582000000000",
     "m_tau_over_m_e_rel_ppm": "61.056190091832449936",
-    "mb_msbar_twostage_sweedler_kH2_GeV": "4.1757929983517397933",
-    "mb_msbar_twostage_sweedler_kH2_rel_pct": "-0.17229265236098988131",
-    "mb_msbar_twostage_sweedler_kH2_sigma": "1.0295716640371723907",
-    "mb_twostage_sweedler_4loop_GeV": "4.1757929983517397933",
-    "mb_twostage_sweedler_4loop_sigma": "-1.0295700000000000000",
     "mirror_37_canted_rmf_coulomb_median_err_pct": "4.2326711305230659798",
     "mirror_37_wave2_arm3_coulomb_median_err_pct": "3.7262704364048124670",
     "mission8_binding_2542_median_pct": "0.094059294939335249193",
@@ -523,11 +518,6 @@
         "derivation_status": "selected",
         "agreement": "within-1-sigma",
         "pull_sigma": "0.9231"
-      },
-      "mb_twostage_sweedler": {
-        "derivation_status": "conditional",
-        "agreement": "within-3-sigma",
-        "pull_sigma": "1.0296"
       },
       "mk_over_mpi": {
         "derivation_status": "selected",
