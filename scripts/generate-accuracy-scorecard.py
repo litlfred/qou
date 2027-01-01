@@ -36,6 +36,11 @@ from typing import Any
 
 from mpmath import mp, mpf, nint
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from selected_choices import annotate as _annotate_selected_choices  # noqa: E402
+
+_CHOICES_MARK = "<!-- selected-choices -->"
+
 mp.dps = 80
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -758,7 +763,7 @@ _PROD_PAIRING_NOTE = (
     "strength $G$: a labelled reading, not derived (empirical $1/\\sqrt{A}$ form with the model $w_{\\mathrm{tet}}$ scale)"
 )
 _DLP_LABEL = "| **Deformed-level pairing arm `c1bP`** (shell and Lipkin–Nogami pairing on the $\\Delta N \\le 2$ deformed oscillator levels, $D_{\\mathrm{Thomas}}$, minimised over $(\\beta_2, \\gamma, \\beta_4)$, on the production core and its selected pairing constants; stated as conditional on [`conj:deformed-level-pairing-shell`](folio/meqou-standard-model/nuclear-interactions/deformed-level-pairing-shell-conjecture.md); [witness](computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json)):"
-_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, raw Thomas $D_{\\mathrm{Thomas}}(q_0) = (q_0-1)/(4q_0^2)$ (`N43(b)+(d)`), selected constant N52; N51 and N54 derived from the arm's own spectrum; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
+_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, raw Thomas $D_{\\mathrm{Thomas}}(q_0) = (q_0-1)/(4q_0^2)$ (`N43(b)+(d)`), pairing equations solved at each nucleus's own mass number, and the better-bound of the two proton fillings for $A\\le 16$; N51 and N54 derived from the arm's own spectrum; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
 # Owner card 2027-01-01 16:46:30Z, "Move them to comparisons": the four Mission 8 aggregates rest on the
 # imported Strutinsky smoothing (order 4, width 6/5), so they leave Key results; they are shown in §3.8.
 _KEY_AGG: list[tuple[str, str, str, str, str]] = []  # (table, first-cell prefix, label, error column start, status fallback)
@@ -2563,7 +2568,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ln_a4 = ln_arms["arm_4_combined_ln_shared_hf_pauli_y1"]
     ln_a5 = ln_arms["arm_5_combined_ln_shared_hf_pauli_dn"]
     ln_cond_link = (
-        f"**[Selected]({gl_rel})** (uses constants the paper lists as selected or fitted: the pairing levels, the reference mass number, the $N = 126$ preformation factor, the skewness $k_{{\\mathrm{{skew}}}} = 4$ and the empirical $1/\\sqrt{{A}}$ pairing strength); stated as conditional on "
+        f"**[Selected]({gl_rel})** (uses constants the paper lists as selected or fitted: the pairing window, the skewness $k_{{\\mathrm{{skew}}}} = 4$ and the empirical $1/\\sqrt{{A}}$ pairing strength); stated as conditional on "
         "[`conj:lipkin-nogami-shared-core-qbeta-qalpha`](folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md)"
     )
     ssaq_arms = ssaq["ablation_arms"]
@@ -8200,6 +8205,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     dashboard = _qualify_dashboard_cross_paper_links(dashboard)
     rendered = _name_shell_term_selection(rendered)
+    rendered, choices_block, choice_errors = _annotate_selected_choices(rendered)
+    if _CHOICES_MARK not in rendered:
+        choice_errors.append(f"scorecard template lost its marker {_CHOICES_MARK}")
+    rendered = rendered.replace(_CHOICES_MARK, choices_block)
+    errors.extend(choice_errors)
 
     return rendered, dashboard, errors
 

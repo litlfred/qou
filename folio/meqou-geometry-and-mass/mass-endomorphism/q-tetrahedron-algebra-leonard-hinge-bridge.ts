@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge_full",
   },
   uses: [
-    "conj:binding-qbeta-complex-volume",
+    "rem:binding-qbeta-complex-volume",
   ],
   cites: [
     "hartwig-terwilliger2007",

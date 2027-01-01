@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:whipple-rotation-intertwining",
+export default remark({
+  label: "rem:whipple-rotation-intertwining",
+  renamedFrom: ["conj:whipple-rotation-intertwining"],
   title:
-    "Whipple–rotation intertwining: the channel rotation acts on the toroidal family as the degree–order (winding) exchange",
+    "Reading: Whipple–rotation intertwining: the channel rotation acts on the toroidal family as the degree–order (winding) exchange",
   lean: {
     ref: "qou:QOU.MassEndomorphism.WhippleRotationIntertwining",
   },
@@ -17,7 +18,7 @@ export default conjecture({
       "computations/substrate/whipple-rotation-involution-probe.witness.json",
     status: "verified",
   },
-  tags: [
+  tags: ["reading", 
     "whipple-transformation",
     "channel-rotation",
     "toroidal-harmonics",
@@ -25,6 +26,7 @@ export default conjecture({
     "bar-involution",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled from conjecture to remark by the Jan 1 one-rule sort (owner card tap 2027-01-01 20:19:14Z, \"Yes, all four\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMS9zJpGnE5J4dB2HqDkxk2X): the open part is that the aether bar involution descends as the Whipple exchange on the vortex windings, a reading. The constant C(nu, mu) is Whipple's classical formula (whipple1917; DLMF 14.9.16-17), now cited as such. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-b9cj-cj04-cj06/." },
     {
       kind: "status",
       date: "2026-12-31",
