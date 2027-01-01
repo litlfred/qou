@@ -88,7 +88,6 @@ from __future__ import annotations
 import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
 _REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 
-import math
 import os
 import sys
 import warnings
@@ -157,7 +156,10 @@ C_FRAME_RECORD = {
 def delta_lambda(lam) -> int:
     """Delta_lam = (-1)^{n(lam)} * dim V_lam (PROVED value-only)."""
     conj = tuple(sum(1 for p in lam if p > i) for i in range(lam[0])) if lam else ()
-    sgn = math.prod((-1) ** (p * (p - 1) // 2) for p in conj)
+    sgn = 1
+    for p in conj:
+        if (p * (p - 1) // 2) % 2:
+            sgn = -sgn
     return sgn * _f_lambda(lam)
 
 

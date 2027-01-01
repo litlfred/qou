@@ -128,38 +128,40 @@ theorem ladder_components (k : ℕ) : numCycles (permOf (ladderLetters k)) = 2 :
 
 /-! ### 3. The ring mass of the ladder -/
 
-section Field
+section Ring
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The image of `σ₀` in the two-dimensional Hecke representation (eigenvalues `q`, `−q⁻¹`),
-as in `computations/probes/electron_weight/ring_mass_braid_words_probe.py`. -/
-def rhoA (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -q⁻¹]
+with `q⁻¹` read as `Ring.inverse q`. -/
+noncomputable def rhoA (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -Ring.inverse q]
 
 /-- The image of `σ₁`. -/
-def rhoB (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q⁻¹, 0; 1, q]
+noncomputable def rhoB (q : R) : Matrix (Fin 2) (Fin 2) R := !![-Ring.inverse q, 0; 1, q]
 
 /-- The constant matrix `[[0, −1], [−1, 0]]`. -/
 def swapNeg : Matrix (Fin 2) (Fin 2) R := !![0, -1; -1, 0]
 
-/-- **`ρ(Δ) = [[0, −1], [−1, 0]]` for every `q ≠ 0`.** -/
-theorem rho21_delta (q : R) (hq : q ≠ 0) : rhoA q * rhoB q * rhoA q = swapNeg := by
+/-- **`ρ(Δ) = [[0, −1], [−1, 0]]` for every unit `q`.** -/
+theorem rho21_delta (q : R) (hq : IsUnit q) : rhoA q * rhoB q * rhoA q = swapNeg := by
+  have eq1 := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rhoA, rhoB, swapNeg, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [rhoA, rhoB, swapNeg] <;> grind
 
 /-- The braid relation holds in this representation. -/
-theorem rho21_braid (q : R) (hq : q ≠ 0) :
+theorem rho21_braid (q : R) (hq : IsUnit q) :
     rhoA q * rhoB q * rhoA q = rhoB q * rhoA q * rhoB q := by
   rw [rho21_delta q hq]
+  have eq1 := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rhoA, rhoB, swapNeg, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [rhoA, rhoB, swapNeg] <;> grind
 
 theorem swapNeg_sq : (swapNeg : Matrix (Fin 2) (Fin 2) R) ^ 2 = 1 := by
   rw [sq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [swapNeg, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [swapNeg]
 
 theorem swapNeg_pow_odd (k : ℕ) : (swapNeg : Matrix (Fin 2) (Fin 2) R) ^ (2 * k + 1) = swapNeg := by
   rw [pow_succ, pow_mul, swapNeg_sq, one_pow, one_mul]
@@ -168,75 +170,90 @@ theorem trace_swapNeg : Matrix.trace (swapNeg : Matrix (Fin 2) (Fin 2) R) = 0 :=
   simp [swapNeg, Matrix.trace, Fin.sum_univ_two]
 
 /-- **`tr ρ(Δ^{2k+1}) = 0`.** -/
-theorem trace_rho_ladder (q : R) (hq : q ≠ 0) (k : ℕ) :
+theorem trace_rho_ladder (q : R) (hq : IsUnit q) (k : ℕ) :
     Matrix.trace ((rhoA q * rhoB q * rhoA q) ^ (2 * k + 1)) = 0 := by
   rw [rho21_delta q hq, swapNeg_pow_odd, trace_swapNeg]
 
 /-- The ring mass of `Δ^{2k+1}` (`def:mass-identity`, convention D, `n = 3`, writhe
 `w = 3(2k+1)`): `[2]³ q^{−2w} (y₍₃₎ q^w + y₍₂₁₎ tr ρ(β))`, with `y₍₃₎ = 1 − 2/[2]²` and
-`y₍₂₁₎ = 1/[2]²`, exactly as in the probe. -/
-def ladderMass (q : R) (k : ℕ) : R :=
-  (q + q⁻¹) ^ 3 * q⁻¹ ^ (2 * (3 * (2 * k + 1))) *
-    ((1 - 2 / (q + q⁻¹) ^ 2) * q ^ (3 * (2 * k + 1)) +
-      1 / (q + q⁻¹) ^ 2 * Matrix.trace ((rhoA q * rhoB q * rhoA q) ^ (2 * k + 1)))
+`y₍₂₁₎ = 1/[2]²` (`/` as `Ring.inverse`). -/
+noncomputable def ladderMass (q : R) (k : ℕ) : R :=
+  (q + Ring.inverse q) ^ 3 * Ring.inverse q ^ (2 * (3 * (2 * k + 1))) *
+    ((1 - 2 * Ring.inverse ((q + Ring.inverse q) ^ 2)) * q ^ (3 * (2 * k + 1)) +
+      Ring.inverse ((q + Ring.inverse q) ^ 2) *
+        Matrix.trace ((rhoA q * rhoB q * rhoA q) ^ (2 * k + 1)))
 
 /-- **The ring mass of `Δ^{2k+1}` is `[4]/q³ · q^{−6k}`.** -/
-theorem ladderMass_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : ℕ) :
-    ladderMass q k = qInt4 q / q ^ 3 * q⁻¹ ^ (6 * k) := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
-      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
-    rw [this]; exact div_ne_zero h2 hq
+theorem ladderMass_eq (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (k : ℕ) :
+    ladderMass q k = qInt4 q * Ring.inverse (q ^ 3) * Ring.inverse q ^ (6 * k) := by
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have hs : IsUnit (q + Ring.inverse q) := by
+    rw [show q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q by linear_combination -q * eq1]
+    exact h2.mul hq.ringInverse
+  have es := Ring.mul_inverse_cancel _ hs
   unfold ladderMass
-  rw [trace_rho_ladder q hq, mul_zero, add_zero]
-  have e1 : q⁻¹ ^ (2 * (3 * (2 * k + 1))) = q⁻¹ ^ 6 * (q⁻¹ ^ (6 * k)) ^ 2 := by
+  rw [trace_rho_ladder q hq, mul_zero, add_zero, ← Ring.inverse_pow (q + Ring.inverse q) 2,
+    ← Ring.inverse_pow q 3]
+  have e1 : Ring.inverse q ^ (2 * (3 * (2 * k + 1))) =
+      Ring.inverse q ^ 6 * (Ring.inverse q ^ (6 * k)) ^ 2 := by
     rw [← pow_mul, ← pow_add]; congr 1; ring
   have e2 : q ^ (3 * (2 * k + 1)) = q ^ 3 * q ^ (6 * k) := by
     rw [← pow_add]; congr 1; ring
   rw [e1, e2]
-  have hk : q ^ (6 * k) * q⁻¹ ^ (6 * k) = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
-  have hk' : q⁻¹ ^ (6 * k) ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
+  have hk : q ^ (6 * k) * Ring.inverse q ^ (6 * k) = 1 := by
+    rw [← mul_pow, eq1, one_pow]
   unfold qInt4
-  simp only [Ring.inverse_eq_inv, div_eq_mul_inv, one_mul, ← inv_pow]
-  have es : (q + q⁻¹) * (q + q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hs
-  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  linear_combination (-2*(q ^ (6 * k))*(q)^3*(q⁻¹ ^ (6 * k))^2*(q⁻¹)^6*((q) + (q⁻¹))*((q)*((q + q⁻¹)⁻¹) + ((q + q⁻¹)⁻¹)*(q⁻¹) + 1)) * es + ((q)^3*(q⁻¹ ^ (6 * k))*(q⁻¹)^6*((q) + (q⁻¹))*((q)^2 + 2*(q)*(q⁻¹) + (q⁻¹)^2 - 2)) * hk + ((q⁻¹ ^ (6 * k))*(q⁻¹)^3*((q) + (q⁻¹))*((q)^4*(q⁻¹)^2 + 2*(q)^3*(q⁻¹)^3 + (q)^3*(q⁻¹) + (q)^2*(q⁻¹)^4 + (q)^2 + (q)*(q⁻¹)^3 + (q⁻¹)^2 + 1)) * e
+  set qi := Ring.inverse q
+  set si := Ring.inverse (q + qi)
+  linear_combination (-2 * (q ^ (6 * k)) * q ^ 3 * (qi ^ (6 * k)) ^ 2 * qi ^ 6 * (q + qi) *
+      (q * si + si * qi + 1)) * es +
+    (q ^ 3 * (qi ^ (6 * k)) * qi ^ 6 * (q + qi) * (q ^ 2 + 2 * q * qi + qi ^ 2 - 2)) * hk +
+    ((qi ^ (6 * k)) * qi ^ 3 * (q + qi) *
+      (q ^ 4 * qi ^ 2 + 2 * q ^ 3 * qi ^ 3 + q ^ 3 * qi + q ^ 2 * qi ^ 4 + q ^ 2 + q * qi ^ 3 +
+        qi ^ 2 + 1)) * eq1
 
 /-- The electron row: `m(Δ) = [4]/q³`. -/
-theorem ladderMass_zero (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    ladderMass q 0 = qInt4 q / q ^ 3 := by
+theorem ladderMass_zero (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ladderMass q 0 = qInt4 q * Ring.inverse (q ^ 3) := by
   rw [ladderMass_eq q hq h2]; simp
 
 /-- **Each rung is the previous one times `q⁻⁶`.** -/
-theorem ladderMass_succ (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : ℕ) :
-    ladderMass q (k + 1) = ladderMass q k * q⁻¹ ^ 6 := by
-  rw [ladderMass_eq q hq h2, ladderMass_eq q hq h2, mul_assoc, ← pow_add]
+theorem ladderMass_succ (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (k : ℕ) :
+    ladderMass q (k + 1) = ladderMass q k * Ring.inverse q ^ 6 := by
+  rw [ladderMass_eq q hq h2, ladderMass_eq q hq h2, mul_assoc (qInt4 q * Ring.inverse (q ^ 3)),
+    ← pow_add]
   congr 2
 
-/-- At `q = 1` every rung has the electron's mass `4`. -/
-theorem ladderMass_one [CharZero R] (k : ℕ) : ladderMass (1 : R) k = 4 := by
-  rw [ladderMass_eq (1 : R) one_ne_zero (by norm_num)]
-  unfold qInt4; norm_num
+/-- At `q = 1` every rung has the electron's mass `4` whenever `2` is a unit. -/
+theorem ladderMass_one (h2 : IsUnit (2 : R)) (k : ℕ) : ladderMass (1 : R) k = 4 := by
+  have h12 : IsUnit ((1 : R) ^ 2 + 1) := by simpa [one_add_one_eq_two] using h2
+  rw [ladderMass_eq (1 : R) isUnit_one h12]
+  unfold qInt4; simp [Ring.inverse_one]; norm_num
 
-end Field
+end Ring
 
-/-- **For `q > 1` the ladder gets strictly lighter: `m(Δ^{2k+3}) < m(Δ^{2k+1})`.** -/
-theorem ladderMass_strictAnti {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq1 : 1 < q) (k : ℕ) :
+/-- **For `q > 1` (with `q` and `q² + 1` units) the ladder gets strictly lighter:
+`m(Δ^{2k+3}) < m(Δ^{2k+1})`.** -/
+theorem ladderMass_strictAnti {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (hq1 : 1 < q) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (k : ℕ) :
     ladderMass q (k + 1) < ladderMass q k := by
-  have hq : (0 : R) < q := lt_trans zero_lt_one hq1
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [ladderMass_succ q hq.ne' h2]
+  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq1
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have hqi_pos : 0 < Ring.inverse q := by
+    by_contra h
+    push Not at h
+    have : q * Ring.inverse q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le h
+    linarith
+  have hqi_lt1 : Ring.inverse q < 1 := by nlinarith
+  rw [ladderMass_succ q hq h2]
   have hpos : 0 < ladderMass q k := by
-    rw [ladderMass_eq q hq.ne' h2]
+    rw [ladderMass_eq q hq h2, ← Ring.inverse_pow q 3]
     unfold qInt4
-    simp only [Ring.inverse_eq_inv]
     positivity
-  have hlt : q⁻¹ ^ 6 < 1 := by
-    apply pow_lt_one₀ (by positivity) (inv_lt_one_of_one_lt₀ hq1) (by norm_num)
-  calc ladderMass q k * q⁻¹ ^ 6 < ladderMass q k * 1 := by
-        exact mul_lt_mul_of_pos_left hlt hpos
+  have hlt : Ring.inverse q ^ 6 < 1 :=
+    pow_lt_one₀ hqi_pos.le hqi_lt1 (by norm_num)
+  calc ladderMass q k * Ring.inverse q ^ 6 < ladderMass q k * 1 :=
+        mul_lt_mul_of_pos_left hlt hpos
     _ = ladderMass q k := mul_one _
 
 end QOU.Observations.LeptonUniversalityLadder

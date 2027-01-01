@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T17:44:04.280331+00:00",
-  "commitSha": "d8f43f6dfdbf3b9bdd51d00ced5c1078b1a6d839",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T22:53:22.746899+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "d_ladder_exact_odd_ok",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 102,
+  "durationMs": 16,
   "computation": "qbeta-dladder-fibre-two-action",
   "scriptFile": "qbeta_dladder_fibre_two_action_probe.py",
-  "scriptHash": "fe7e810aaed6",
-  "scriptCommitSha": "d8f43f6dfdbf3b9bdd51d00ced5c1078b1a6d839",
+  "scriptHash": "d6f554f15265",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,9 +30,22 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_dladder_fibre_two_action_probe.py",
+      "63"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_dladder_fibre_two_action_probe.py 63"
   },
   "description": "Accelerator prerequisite: split the D-ladder by k-parity and measure each half's own fibre least-term action to decide two-level (distinct actions, accelerator needed + fed) vs single-level (common action).",
   "auditOnly": "docs/audits/2026-07-18-dladder-fibre-two-action.md",
@@ -1010,5 +1023,8 @@
       }
     ],
     "verdict": "FIBRE PER-PARITY ACTION TEST (accelerator prerequisite; scope-(a)). Splitting the D-ladder by k-parity (M2 split) and measuring each half's own least-term action point-by-point on the fibre (interior N*, no Padé) over the both-interior window: 24/24 points have A_odd~A_even to rel<2% (worst rel=0.0106). => SINGLE-LEVEL: the two k-parity halves share ONE COMMON leading Borel action at every resolved |u~| (A_odd(|u~|)=A_even(|u~|) across the window; both drift together with |u~| as the shared finite-N* running). The non-commutative two-critical-time Écalle accelerator is therefore NOT the required tool -- a single-level Borel/Écalle resummation on the fibre branch suffices. This resolves the M2-vs-#3861 tension toward single-level: M2's distinct divergence CLASSES (C_odd~0.052, C_even~0.115) are sub-leading (k*log k) coefficients, NOT distinct leading actions (which would differ by O(1), not O(0.0001)). KMAX-converged: identical in-band under the ORD 63->83 (k=31->41) extension. Caveat: interior N* is modest (3..~34), so optimal-truncation asymptotics carry a finite-N* correction (which both parities share -- that is WHY they co-drift). No fit; no c_k wired; nothing to production; no tier change."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates D-ladder fibre two-action quantities at canonical proton pin q0 = q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

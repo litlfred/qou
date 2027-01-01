@@ -1,1 +1,1 @@
-The reciprocal node bar-duality ($\varphi^{-2}$ and $\varphi^2$) functions as a two-sided stability margin. This margin provides a boundary condition for bounding spectral gaps.
+The reciprocal nodes $\varphi^{-2}$ and $\varphi^2$ under bar-duality enclose a two-sided stability interval whose endpoints bound the spectral gaps.

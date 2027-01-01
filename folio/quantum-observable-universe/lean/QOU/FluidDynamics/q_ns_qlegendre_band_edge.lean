@@ -63,8 +63,9 @@ theorem Rcz_pow_eq_Rc (q : Kˣ) (h1 : (q : K) * q - 1 ≠ 0) (s : ℕ) :
       (((q : K) * q) ^ (s + 1) - 1) / ((q : K) * q - 1) := by
     rw [eq_div_iff h1, pow_sub_one_eq]
   unfold Rc
-  rw [hkap, ← nf_eq_nfc h1 (s + 1), hj]
+  rw [hkap, ← nf_eq_nfc h1.isUnit (s + 1), hj]
   unfold nf Rcz
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   generalize ((q : K) * q) ^ (s + 1) = Z at hz ⊢
   generalize (q : K) * q = x at h1 ⊢
   rw [div_div, div_pow, mul_pow, div_mul_div_comm,

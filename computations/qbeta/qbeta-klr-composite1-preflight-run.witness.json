@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:46:07.492030+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T13:13:29.069962+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "standard_demazure_qpoch_sign_refuted_at_u2_both_anchors",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 10,
   "computation": "qbeta-klr-composite1-preflight-run",
   "scriptFile": "qbeta_klr_composite1_preflight_run.py",
-  "scriptHash": "1f00f988cad4",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "2323153a8d09",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,12 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

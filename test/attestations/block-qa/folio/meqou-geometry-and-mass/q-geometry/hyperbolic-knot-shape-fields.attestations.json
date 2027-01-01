@@ -185,6 +185,23 @@
         "severity": "major",
         "evidence": "folio/meqou-geometry-and-mass/q-geometry/hyperbolic-knot-shape-fields.md:40 still closes with the template line 'What is contributed is the exact, mechanically checked form.'",
         "notes": "Cold re-review (qou-vstf Batch 12): duplicated chapter template closer remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "f1fe612d9491",
+          "ts": "54baf6055c06",
+          "lean": "fdbed983c470",
+          "lean_statement": "95c159017c79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced the duplicated template closer ('What is contributed is the exact, mechanically checked form.') with a factual summary of the Q[x]/(P) polynomial certificates, and removed em-dashes.",
+        "notes": "Wave 1 block-QA drain: removed closing template aphorism."
       }
     ],
     "trap-meta-commentary": [
@@ -450,6 +467,23 @@
         },
         "reviewed_tree": "0e143b69d77e0360f4fedc6d5e898337cc6627e7",
         "evidence": "Read after taking in main (gluing criterion block landed): the page now links both prop:gluing-criterion (every Im z > 0 gives the complete structure) and prop:shape-field-is-invariant-trace-field; nothing remains cited here except Mostow rigidity on the remark. The edge and cusp equations compared with hyperbolic_knot_shape_fields as before: same four knots, shapes, exponents; the divisibility argument is the Lean one."
+      },
+      {
+        "field_hash": {
+          "md": "f1fe612d9491",
+          "ts": "54baf6055c06",
+          "lean": "fdbed983c470",
+          "lean_statement": "95c159017c79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ]
   }

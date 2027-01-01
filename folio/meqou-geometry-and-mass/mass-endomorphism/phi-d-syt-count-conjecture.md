@@ -49,7 +49,7 @@ The conjecture extrapolates to the five $H_4(q)$ irreps:
 
 **Significance**
 
-If the conjecture holds at all $n$, it provides a structural prediction for the per-irrep contribution to $\mathrm{tr}_M$ as a function of purely combinatorial partition data ($f_\lambda$, $H(\lambda)$, $c(\lambda)$). Combined with the Wenzl-bridge $y_\lambda$ weights and the precision-ladder $c_k$ extraction, this closes the categorical-chain derivation at every order for arbitrary typed braids built from three-strand blocks, for example $B_{3A} \to c_k$ for atom words of $A = 1, 2, 3, 4$ blocks.
+If the conjecture holds at all $n$, it provides a structural prediction for the per-irrep contribution to $\mathrm{tr}_M$ as a function of combinatorial partition data ($f_\lambda$, $H(\lambda)$, $c(\lambda)$). Combined with the Wenzl-bridge $y_\lambda$ weights and the precision-ladder $c_k$ extraction, this would specify the cyclotomic numerator factors for higher-strand typed braids built from three-strand blocks (such as $B_{3A}$ for $A = 1, 2, 3, 4$), though verifying the pattern for $n \ge 4$ remains open.
 
 This cyclotomic structure also provides a literature bridge to Ariki-Koike cyclotomic Hecke algebras, where Specht modules decompose along $\Phi_d(q)$ factors.
 

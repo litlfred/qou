@@ -41,6 +41,7 @@ shadow-price lens.  No production rewire; no fit.  Audit-only witness.
 """
 from __future__ import annotations
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -79,8 +80,8 @@ def main() -> None:
         w = mp.mpf(str(wedderburn_weight(list(lam))))
         sum_C += w * h / 2                        # C_λ = w̃_λ·h/2
     bare_he3 = sum_C * mp.mpf(2) * me             # ³He: Z(Z−1)=2
-    print(f"  Σ_charge C_λ = {float(sum_C):.6f}   (h/2 = sinh(log q₀) Coulomb channel)")
-    print(f"  bare C_λ·Z(Z−1)·m_e = {float(bare_he3):.4f} MeV")
+    print(f"  Σ_charge C_λ = {Decimal(mp.nstr(sum_C, 20)):.6f}   (h/2 = sinh(log q₀) Coulomb channel)")
+    print(f"  bare C_λ·Z(Z−1)·m_e = {Decimal(mp.nstr(bare_he3, 20)):.4f} MeV")
 
     # ---- 2. atomic q-Reeb phase (the right-order magnitude) ----
     # ρ_need = B_AME / Σ_λ y_λ dim_λ |Δθ_λ|  (S3_markov full), from
@@ -93,10 +94,10 @@ def main() -> None:
     dS = S_T - S_He3
     rho_univ = (rho_T + rho_He3) / 2
     reeb_split = rho_univ * dS                              # universal-ρ prediction
-    print(f"  ρ_need: T={float(rho_T):.3f}  ³He={float(rho_He3):.3f} MeV/rad "
-          f"(A=3 mirror agrees to {float(abs(rho_T-rho_He3)/rho_univ*100):.0f}%)")
-    print(f"  phase sums: Σ(T)={float(S_T):.5f}  Σ(³He)={float(S_He3):.5f}  ΔΣ={float(dS):.5f}")
-    print(f"  universal ρ={float(rho_univ):.3f}: split = ρ·ΔΣ = {float(reeb_split):.4f} MeV")
+    print(f"  ρ_need: T={Decimal(mp.nstr(rho_T, 20)):.3f}  ³He={Decimal(mp.nstr(rho_He3, 20)):.3f} MeV/rad "
+          f"(A=3 mirror agrees to {Decimal(mp.nstr(abs(rho_T - rho_He3) / rho_univ * 100, 20)):.0f}%)")
+    print(f"  phase sums: Σ(T)={Decimal(mp.nstr(S_T, 20)):.5f}  Σ(³He)={Decimal(mp.nstr(S_He3, 20)):.5f}  ΔΣ={Decimal(mp.nstr(dS, 20)):.5f}")
+    print(f"  universal ρ={Decimal(mp.nstr(rho_univ, 20)):.3f}: split = ρ·ΔΣ = {Decimal(mp.nstr(reeb_split, 20)):.4f} MeV")
 
     # ---- 2b. ρ-normalisation: cosh(strong) vs sinh(Coulomb) channel split ----
     # strong_channel_rho (binding_rotation_phase_lead.py) zeros the inter-nucleon
@@ -109,27 +110,27 @@ def main() -> None:
     dS_cosh, dS_sinh = Sstr_T - Sstr_He3, Ssinh_T - Ssinh_He3
     cosh_split, sinh_split = rho_univ * dS_cosh, rho_univ * dS_sinh
     cosh_asym = Sstr_T / Sstr_He3 - 1
-    print(f"  Σ_sinh: T={float(Ssinh_T):.5f}  ³He={float(Ssinh_He3):.5f}   "
+    print(f"  Σ_sinh: T={Decimal(mp.nstr(Ssinh_T, 20)):.5f}  ³He={Decimal(mp.nstr(Ssinh_He3, 20)):.5f}   "
           f"(³He carries less — but T>³He: not a clean pp count)")
-    print(f"  cosh-only split = ρ₀·ΔΣ_cosh = {float(cosh_split):.4f} MeV "
-          f"({float(cosh_split/split*100):.1f}%)")
-    print(f"  sinh-only split = ρ₀·ΔΣ_sinh = {float(sinh_split):.4f} MeV "
-          f"({float(sinh_split/split*100):.1f}%)")
-    print(f"  cosh mirror-asymmetry Σ_cosh(T)/Σ_cosh(³He)−1 = {float(cosh_asym)*100:.1f}% "
+    print(f"  cosh-only split = ρ₀·ΔΣ_cosh = {Decimal(mp.nstr(cosh_split, 20)):.4f} MeV "
+          f"({Decimal(mp.nstr(cosh_split / split * 100, 20)):.1f}%)")
+    print(f"  sinh-only split = ρ₀·ΔΣ_sinh = {Decimal(mp.nstr(sinh_split, 20)):.4f} MeV "
+          f"({Decimal(mp.nstr(sinh_split / split * 100, 20)):.1f}%)")
+    print(f"  cosh mirror-asymmetry Σ_cosh(T)/Σ_cosh(³He)−1 = {Decimal(mp.nstr(cosh_asym * 100, 20)):.1f}% "
           f"(ideal mirror = 0)")
-    print(f"  → BRACKET (tighter): sinh-only {float(sinh_split/split*100):.0f}% (under) "
-          f"< AME 100% < full {float(reeb_split/split*100):.0f}% (over).")
+    print(f"  → BRACKET (tighter): sinh-only {Decimal(mp.nstr(sinh_split / split * 100, 20)):.0f}% (under) "
+          f"< AME 100% < full {Decimal(mp.nstr(reeb_split / split * 100, 20)):.0f}% (over).")
     print(f"    No no-fit closure to ~100%; the residual is the cosh/sinh mixing of the")
     print(f"    mirror split — a 5.9% spurious cosh mirror-asymmetry, not a missing scale.")
 
     # ---- 3. contrast + verdict ----
     print("\n=== 3. contrast (³He−³H split, AME = 0.764 MeV) ===")
-    print(f"  partition-only  C_λ·Z(Z−1)·m_e = {float(bare_he3):.4f} MeV  "
-          f"({float(bare_he3/split*100):.1f}%, {float(split/bare_he3):.1f}× SHORT)")
-    print(f"  atomic q-Reeb   ρ·ΔΣ           = {float(reeb_split):.4f} MeV  "
-          f"({float(reeb_split/split*100):.1f}%, RIGHT ORDER)")
+    print(f"  partition-only  C_λ·Z(Z−1)·m_e = {Decimal(mp.nstr(bare_he3, 20)):.4f} MeV  "
+          f"({Decimal(mp.nstr(bare_he3 / split * 100, 20)):.1f}%, {Decimal(mp.nstr(split / bare_he3, 20)):.1f}× SHORT)")
+    print(f"  atomic q-Reeb   ρ·ΔΣ           = {Decimal(mp.nstr(reeb_split, 20)):.4f} MeV  "
+          f"({Decimal(mp.nstr(reeb_split / split * 100, 20)):.1f}%, RIGHT ORDER)")
     closer = abs(reeb_split - split) / abs(bare_he3 - split)
-    print(f"  atomic-phase residual is {float(1/closer):.0f}× smaller than partition-only residual")
+    print(f"  atomic-phase residual is {Decimal(mp.nstr(1 / closer, 20)):.0f}× smaller than partition-only residual")
     print("  → S_λ(charge) is the H_{3A} q-Reeb phase, NOT partition-only Z(Z−1).")
     print("    The 22.6× miss is the GAP-A-4 obstruction (H_3 Markov-equivalence collapse).")
 
