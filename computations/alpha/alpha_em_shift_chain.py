@@ -172,9 +172,9 @@ def main() -> None:
     # is to mpmath precision (1e-45).
     w.add_assertion(
         name="chain_equals_bare_to_mpmath_precision",
-        computed=float(delta),
+        computed=0.0 if delta == 0 else mp.nstr(delta, 10),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
     )
     # Bridge consistency: the indices used in the chain match the
     # q-integer indices in the bare formula.

@@ -72,7 +72,16 @@ del _sys, _Path, _bridge
 
 import sys
 from pathlib import Path
-from math import comb
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
@@ -231,10 +240,10 @@ def main() -> int:
         )
         .add_assertion(
             name="zero_carlitz_candidates_within_one_percent",
-            computed=float(sum(
+            computed=sum(
                 1 for c in candidates
                 if c["rel_residue_vs_pi_sq_720"] < 0.01
-            )),
+            ) + 0.0,
             expected=0.0,
             tolerance=0.5,
             unit=(
@@ -255,17 +264,16 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
-    print(f"Target π²/720 = {float(pi_sq_720):.8e}")
-    print(f"Classical ζ(-3) = {float(target_zeta_neg_3):.8e}")
+    print(f"Substrate q = {mp.nstr(q, 11)}")
+    print(f"Target π²/720 = {mp.nstr(pi_sq_720, 9)}")
+    print(f"Classical ζ(-3) = {mp.nstr(target_zeta_neg_3, 9)}")
     print()
     print("─── Carlitz q-Bernoulli numbers ───")
     print(f"  {'n':<4} {'β_n^q at substrate':<22} {'B_n classical':<18} {'ratio':<10}")
     for n in range(len(beta_q)):
-        cl = float(beta_at_q1[n])
-        ratio = float(beta_q[n] / beta_at_q1[n]) if beta_at_q1[n] != 0 else "n/a"
-        ratio_str = f"{ratio:<10.6f}" if isinstance(ratio, float) else f"{ratio:<10}"
-        print(f"  {n:<4} {float(beta_q[n]):<22.10e} {cl:<18.10e} {ratio_str}")
+        cl_str = mp.nstr(beta_at_q1[n], 11)
+        ratio_str = f"{mp.nstr(beta_q[n] / beta_at_q1[n], 7):<10}" if beta_at_q1[n] != 0 else f"{'n/a':<10}"
+        print(f"  {n:<4} {mp.nstr(beta_q[n], 11):<22} {cl_str:<18} {ratio_str}")
     print()
     print("─── Carlitz Casimir-prefactor candidates ───")
     print(f"  {'form':<35} {'value':<20} {'rel residue':<12}")
