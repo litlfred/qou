@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9fa48f5e693ca45650963d74ff4302a08536ccee}{\texttt{9fa48f5e6}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/632d68ace901d57fa5f188099b2a6cef9180842c}{\texttt{632d68ace}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/9fa48f5e693ca45650963d74ff4302a08536ccee}{\texttt{9fa48f5e6}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/632d68ace901d57fa5f188099b2a6cef9180842c}{\texttt{632d68ace}})}
 \end{center}
 
 \vspace{0.8em}
@@ -9111,7 +9111,7 @@ The previous chapters turn particles into closed braids and braids into elements
   \item The \textbf{categorical mass} $\mathfrak{m}(\varrho)$, a scalar in the ground ring, read in practice through the Jones–Markov trace $\mathrm{tr}_M$.
 \end{enumerate}
 
-This first section fixes the definition. Before defining mass, \hyperref[prop:pairing-gauge-fluctuation-massless]{a proposition} proves that pure-gauge fluctuations of a pairing are zero modes of the contraction action, so mass cannot live in the gauge directions. \hyperref[def:mass-identity]{The mass} is then defined as the Frobenius form applied to the mass integrand, valued in the ground ring with no norm or trace taken. Refinements that label the strands by colour, weak and sector data, and the antiparticle readout at $q^{-1}$, are defined with the particles in Volume II. \hyperref[prop:mass-identity-unique]{Uniqueness} shows that the mass is determined up to the unit rescaling of the Frobenius form, and \hyperref[def:mass-identity-C]{the archimedean realisation} posits, as a definition rather than a derivation, that over $\mathbb{C}$ the mass is the norm of Yekutieli's nonabelian multiplicative integral.
+This first section fixes the definition. Before defining mass, \hyperref[prop:pairing-gauge-fluctuation-massless]{a proposition} proves that pure-gauge fluctuations of a pairing are zero modes of the contraction action, so mass cannot live in the gauge directions. \hyperref[def:mass-identity]{The mass} is then defined as the Frobenius form applied to the mass integrand, valued in the ground ring with no norm or trace taken. Refinements that label the strands by colour, weak and sector data, and the antiparticle readout at $q^{-1}$, are defined with the particles in Volume II. \hyperref[prop:mass-identity-unique]{Uniqueness} shows that the mass is determined up to the unit rescaling of the Frobenius form, and \hyperref[rem:mass-identity-C]{the archimedean realisation} writes the mass of a braid class over $\mathbb{C}$ as the traced multiplicative integral of the Knizhnik--Zamolodchikov connection along the braid, equal to the mass by \hyperref[prop:mass-identity-kz-every-coupling]{the KZ limit}.
 
 \phantomsection\label{prose:mass-endomorphism-chapter-thread}
 The chapter asks how a closed braid determines a single scalar, its mass, and how that scalar is computed. Its answers are a definition, the mass as the Frobenius form applied to the mass integrand, determined up to the normalisation of that form; a computation, the identification of the single-level mass with the Jones–Markov trace at $z = q^3/(q^2+1)$, whose Frobenius quotient is a Temperley–Lieb algebra; and a set of conjectures that extend it to a complex observable and to chirality.
@@ -9252,23 +9252,6 @@ Replace $\int_A$ by $c\int_A$ with $c \in R$ a unit. The comultiplication induce
 By the uniqueness of the Frobenius pairing, any two Frobenius forms on $A$ differ by such a unit $c$, and the comultiplication is determined by the form. So once the normalisation of $\int_A$ is fixed, every input of the formula is fixed and $\mathfrak{m}$ is unique. Finally, the absolute value enters only after a ring homomorphism $\varphi$ evaluates the mass for comparison with measurement; there $\vert \cdot\vert $ is multiplicative, and applying it to $\varphi(\mathfrak{m}_{(1)}) =\allowbreak{} \varphi(c)\,\varphi(\mathfrak{m}_{(2)})$ gives the stated scaling law.
 \end{proof}
 
-\begin{definition}[{Archimedean realisation: nonabelian multiplicative integration}]
-  \label{def:mass-identity-C}
-  \blockannot[compiled]{def:mass-identity-C}{QOU.Torsion.MassIdentityC}{meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.md}
-  \uses{meqou-foundations:ex:c-quantum-observable-universe, def:mass-identity, meqou-foundations:def:quantum-flatness}
-Consider an archimedean quantum observable universe ($\mathbb{C}$-quantum observable universe) with instanton connection $A$, Levi form $L$, and self-dual curvature $F^+$. Let $\varrho$ be a closed cycle encircling a vortex filament and let $\Sigma$ be a surface with $\partial\Sigma = \varrho$. The \emph{archimedean realisation} of the categorical mass (\hyperref[def:mass-identity]{mass identity}) is Yekutieli's nonabelian multiplicative integral \cite{yekutieli2015}:
-\[
-  \mathfrak{m}(\varrho) \;:=\;
-  \left\lVert
-  \mathrm{MI}\!\!\int_\Sigma
-  \bigl(\nabla_A q, L \wedge F^+\bigr)
-  \right\rVert,
-\]
-where $\mathrm{MI}\!\int_\Sigma$ denotes the $2$-dimensional twisted nonabelian multiplicative integral, the integrand is the connection–curvature pair $(\nabla_A q, L \wedge F^+)$ satisfying the quantum flatness equation (quantum-flatness relation), and $\lVert\cdot\rVert$ is the Killing-form norm on $\mathfrak{su}(2)$.
-
-When the crossed module is $(G, G, \mathrm{Ad}, \mathrm{id})$ and $(\nabla_A q, L \wedge F^+)$ is a Kapranov–Yekutieli connection–curvature pair on $\Sigma$ (vanishing fake curvature), the nonabelian Stokes theorem \cite{yekutieli2015} rewrites the integral as a holonomy, $\mathfrak{m}(\varrho) =\allowbreak{} \lVert \mathrm{Hol}_{\nabla_A}(\varrho; \mathfrak{G}) \rVert$, and in particular the value does not depend on the choice of $\Sigma$.
-\end{definition}
-
 \begin{proposition}[{The trace and the mass of a braid are never zero}]
   \label{prop:braid-trace-never-zero}
   \blockannot[drafted]{prop:braid-trace-never-zero}{QOU.Torsion.BraidTraceNeverZero.massClass_ne_zero}{meqou-geometry-and-mass/mass-endomorphism/braid-trace-never-zero.md}
@@ -9372,7 +9355,7 @@ This section uses \emph{Lifting and Descent}.
 
 The mass of the previous section is a single element of the ground ring. This section asks how it splits when the closed cycle is built by $N$ extensions along the brane tower: into a part that descends to the lower level and parts localised at the blow-up centres that the extensions create. The answer is \hyperref[prop:topological-mass]{the splitting of the mass}: the mass splits as a value in the ground ring, with no absolute value. The absolute values of the traces do split exactly along the tower, but these traces do not compute the mass, because they vanish on every transient cycle, while a nondegenerate form with a unit density does not. The localised trace is \hyperref[prop:transient-trace-not-dilogarithm]{not a quantum dilogarithm}, because a transient trace changes sign with the cycle and a dilogarithm does not. For a cycle whose mass is the trace of its integrand there is \hyperref[prop:topological-mass-upper-bound]{an upper bound}, which holds for the transcribed values under a ring homomorphism into a seminormed ring.
 
-The bound runs through four lemmas, each under explicit hypotheses. The descent projection splits the integrand \hyperref[lem:topological-mass-cat-eigenspace]{orthogonally} when it is self-adjoint, both \hyperref[lem:topological-mass-eigenspace-decomp]{in the archimedean form} and categorically; \hyperref[lem:topological-mass-cat-transient]{the transient part localises} to the blow-up centres when its kernel splits there; \hyperref[lem:topological-mass-holonomy]{the descended part is the holonomy} around the unknot core by Stokes' theorem; and \hyperref[lem:topological-mass-transient-localisation]{the transient terms are bounded} by exceptional-divisor contributions. Together the archimedean lemmas give \hyperref[prop:topological-mass-archimedean-bound]{a second bound}, by the holonomy and the divisor integrals, and this one can be strict. The evaluation of each divisor integral as a \hyperref[conj:topological-mass-dilogarithm]{symmetric $q$-dilogarithm} remains conjectural. On braid classes the mass itself \hyperref[prop:mass-not-holonomy-plus-dilogarithm]{is not an unknot-core holonomy plus a sum of quantum dilogarithms}: such a sum only adds mass, and the trefoil has less mass than the unknot.
+The bound runs through four lemmas, each under explicit hypotheses. The descent projection splits the integrand \hyperref[lem:topological-mass-cat-eigenspace]{orthogonally} when it is self-adjoint, both \hyperref[lem:topological-mass-eigenspace-decomp]{in the archimedean form} and categorically; \hyperref[lem:topological-mass-cat-transient]{the transient part localises} to the blow-up centres when its kernel splits there; \hyperref[lem:topological-mass-holonomy]{the descended part is the holonomy} around the unknot core by Stokes' theorem; and \hyperref[lem:topological-mass-transient-localisation]{the transient terms are bounded} by exceptional-divisor contributions. Together the archimedean lemmas give \hyperref[prop:topological-mass-archimedean-bound]{a second bound}, by the holonomy and the divisor integrals, and this one can be strict. The dilogarithm does arise as a multiplicative integral, but over a \hyperref[prop:dilogarithm-heisenberg-simplex-integral]{simplex with boundary for the Heisenberg group}, not over an exceptional divisor, and it is not a mass. On braid classes the mass itself \hyperref[prop:mass-not-holonomy-plus-dilogarithm]{is not an unknot-core holonomy plus a sum of quantum dilogarithms}: such a sum only adds mass, and the trefoil has less mass than the unknot.
 
 The section ends with the objects this conjecture is written in: \hyperref[def:algebraic-quantum-volume]{the algebraic quantum volume} as a full Markov trace, \hyperref[def:habiro-ring]{the Habiro ring}, \hyperref[def:quantum-bloch-group]{the quantum Bloch group} built on the pentagon identity, \hyperref[def:phi-q-piece]{the $\Phi_q$-piece} of a braid closure, and two proved classical identities for the Rogers dilogarithm, \hyperref[lem:rogers-dilogarithm-reflection]{the reflection formula} and \hyperref[thm:rogers-abel-five-term]{Abel's five-term relation}.
 
@@ -10091,26 +10074,50 @@ The integral splits twice: first into a descended and a transient part, then eac
 \textbf{A strict case.} Let the surface consist of two points, a core point and a centre, and let the integral of a real function be the sum of its values. Take $\alpha = 1$ on the core and $-1$ at the centre, and let $\hat{\tau}_n(\alpha)$ be $1$ on the core and $0$ at the centre. The disc $\Sigma_0$ is the core point, and $D_1 = E_1$ is the centre. The integral is additive and local, the descended part vanishes on $D_1$, and the transient part vanishes on the core, so (a) to (g) hold with holonomy $1$ and divisor integral $-1$. The left side is $\lvert 1 - 1 \rvert = 0$ and the right side is $1 + 1 = 2$.
 \end{proof}
 
-\begin{conjecture}[{Symmetric q-dilogarithm evaluation of exceptional-divisor contributions}]
-  \label{conj:topological-mass-dilogarithm}
-  \blockannot[drafted]{conj:topological-mass-dilogarithm}{QOU.LiftingDescent.tm_dilogarithm_evaluation}{meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm.md}
-  \uses{lem:topological-mass-holonomy, lem:topological-mass-transient-localisation, def:quantum-dilogarithm-disambiguation}
-\emph{Each exceptional-divisor summand evaluates to the symmetric $q$-dilogarithm in the spectral coordinates of the Briggs--Klein chart at $E_i$:}
+\begin{proposition}[{The dilogarithm as a Heisenberg multiplicative integral over a simplex}]
+  \label{prop:dilogarithm-heisenberg-simplex-integral}
+  \blockannot[drafted]{prop:dilogarithm-heisenberg-simplex-integral}{QOU.LiftingDescent.HeisenbergIteratedIntegral.prod_steps}{meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral.md}
+  \uses{meqou-foundations:prop:crossed-module-inertia-central, def:mass-identity}
+\emph{Let $\mathfrak h$ be the real Heisenberg Lie algebra with basis $e_0, e_1, e_{01} = [e_0, e_1]$, where $e_{01}$ is central, let $H = \exp \mathfrak h$, and let $(H, H, \mathrm{Ad}, \mathrm{id})$ be its inner crossed module. On the $(s,t)$-plane let}
 \[
-  \bigl\lVert
-  \mathrm{MI}\!\!\int_{E_i}
-  \bigl(\nabla_A q, L \wedge F^+\bigr)
-  \bigr\rVert
-  =
-  \int_0^{z_i} \frac{\ln_q(1+t)}{t}\, dt
-  =
-  -\mathrm{Li}_2^q(-z_i).
+\alpha = e_0\,\frac{dt}{t} + e_1\,\frac{ds}{1+s},
+\]
+\emph{and for $0 < z < 1$ let $\Delta_z = \{0 < s < t < z\}$, oriented by $ds \wedge dt$. Vanishing fake curvature forces $\beta =\allowbreak{} -e_{01}\, ds \wedge dt / ((1+\allowbreak{}s)t)$, and}
+\[
+\mathrm{MI}\!\!\int_{\Delta_z} (\alpha, \beta) = \exp\bigl(\mathrm{Li}_2(-z)\, e_{01}\bigr),
+\]
+\emph{where $\mathrm{Li}_2(x) =\allowbreak{} \sum_{n \ge 1} x^n / n^2$. By the two-dimensional Stokes theorem this is the holonomy of $\alpha$ round $\partial \Delta_z$, with a tangential base point at $t = 0$. Its diagonal edge $s = t$ carries the depth-two connection of Knizhnik and Zamolodchikov $e_0\, dt/t + e_1\, dt/(1+t)$ of $\mathbb P^1 \setminus \{0, -1, \infty\}$.}
+
+This is the classical description of the dilogarithm through the Heisenberg quotient of the unipotent fundamental group of $\mathbb P^1$ minus three points \cite{hain1994}, written as a multiplicative integral over a surface with boundary \cite{yekutieli2015}. The endpoint $z$ is a free variable, and the surface is a simplex with boundary, not an exceptional divisor. The proposition is not a mass and not part of one: the mass is the closed braid trace of \hyperref[def:mass-identity]{the mass identity}. The $q$-version is in \hyperref[rem:dilogarithm-heisenberg-q-version]{the remark that follows}.
+\end{proposition}
+
+\begin{proof}[{Proof (cited) of the Heisenberg simplex integral}]
+  \label{prf:dilogarithm-heisenberg-simplex-integral}
+  \blockannot[drafted]{prf:dilogarithm-heisenberg-simplex-integral}{}{meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral-proof.md}
+  \uses{prop:dilogarithm-heisenberg-simplex-integral, meqou-foundations:prop:crossed-module-inertia-central}
+The proof has three parts of different standing: an algebraic core, which is proved in Lean; the value of the integral, which comes from Fubini's theorem on paper; and the passage to the boundary, which applies Yekutieli's Stokes theorem and is cited.
+
+\textbf{The algebraic core (proved in Lean).} Identify $H$ with triples by $(a, b, c) =\allowbreak{} \exp(c\, e_{01}) \exp(b\, e_1) \exp(a\, e_0)$. Since $e_{01}$ is central, $\exp(a e_0) \exp(b' e_1) =\allowbreak{} \exp(b' e_1) \exp(a e_0) \exp(a b'\, e_{01})$, so the product is $(a,b,c)(a',b',c') =\allowbreak{} (a+\allowbreak{}a', b+\allowbreak{}b', c+\allowbreak{}c'+\allowbreak{}ab')$. Two facts carry the argument. First, the commutator of $(a,0,0)$ and $(0,b,0)$ is the central element $(0,0,ab)$ (\texttt{hmul\_\allowbreak{}comm\_\allowbreak{}central}): the holonomy round a small rectangle is a central area element. Second, the ordered product of steps $(a_i, b_i, 0)$ is $(\sum_i a_i, \sum_i b_i, \sum_{i<j} a_i b_j)$ (\texttt{prod\_\allowbreak{}steps}): the central coordinate of a holonomy is the discrete iterated sum, which is the Riemann sum of an iterated integral. Both hold over any commutative ring. Taking the limit of Riemann sums is ordinary analysis and is not formalised.
+
+\textbf{The forced surface form.} The form $\alpha$ is closed, since each coefficient depends on one variable only. Its bracket term is
+\[
+\tfrac12 [\alpha \wedge \alpha] = [e_0, e_1]\, \frac{dt}{t} \wedge \frac{ds}{1+s} = -e_{01}\, \omega, \qquad \omega = \frac{ds \wedge dt}{(1+s)\,t}.
+\]
+So the curvature of $\alpha$ is $-e_{01}\,\omega$. In the inner crossed module the feedback map is the identity, so vanishing fake curvature leaves no choice: $\beta = -e_{01}\,\omega$. This $\beta$ takes values in the centre of $\mathfrak h$, so the twisting by $\alpha$ in the multiplicative integral acts trivially on it, and the multiplicative integral of a central form is the exponential of its ordinary integral:
+\[
+\mathrm{MI}\!\!\int_{\Delta_z} (\alpha, \beta) = \exp\Bigl(-e_{01} \int_{\Delta_z} \omega\Bigr).
 \]
 
-\emph{Here $\mathrm{Li}_2^q(z) =\allowbreak{} \sum_{n \ge 1} z^n/(n\,[n]_q)$ with the symmetric $q$-integer $[n]_q$. The series converges for $\vert z\vert  < q$; for other $z_i > -1$ both sides are meant by analytic continuation. The algebraic chart relation itself imposes no restriction on the domain of $z_i$. This is not the product $\Phi_q(z) =\allowbreak{} \prod_{k\ge1}(1-\allowbreak{}q^{-k}z)^{-1}$; see the \hyperref[def:quantum-dilogarithm-disambiguation]{disambiguation}.}
-\end{conjecture}
+\textbf{The value (Fubini, on paper).} The integrand $\ln(1+t)/t$ is bounded near $t = 0$, so the integral converges, and integrating first in $s$ gives
+\[
+\int_{\Delta_z} \omega = \int_0^z \frac{dt}{t} \int_0^t \frac{ds}{1+s} = \int_0^z \frac{\ln(1+t)}{t}\, dt = -\mathrm{Li}_2(-z),
+\]
+the last step by termwise integration of $\ln(1+\allowbreak{}t) =\allowbreak{} \sum_{n \ge 1} (-1)^{n+1} t^n / n$, which converges for $0 < z < 1$. Hence the multiplicative integral is $\exp(\mathrm{Li}_2(-z)\, e_{01})$. The opposite orientation of $\Delta_z$ inverts it; that is the only convention involved.
 
-\begin{definition}[{Algebraic quantum volume $\mathrm{Vol}_q(K)$}]
+\textbf{The boundary (Yekutieli's Stokes theorem, cited).} For $\varepsilon > 0$ let $\Delta_z^\varepsilon =\allowbreak{} \Delta_z \cap \{t >\allowbreak{} \varepsilon\}$. On this cut-off simplex both forms are smooth up to the boundary, and Yekutieli's two-dimensional Stokes theorem \cite{yekutieli2015} identifies the multiplicative integral of $(\alpha, \beta)$ over $\Delta_z^\varepsilon$ with the holonomy of $\alpha$ round $\partial \Delta_z^\varepsilon$, up to a central element by the centrality of inertia; here the inertia element is trivial because $\mathrm{id}$ is injective. Let $\varepsilon \to 0$. The surface side converges to the integral computed above. On the boundary side, the edge $s = 0$ carries $e_0\, dt/t$, which is singular at $t = 0$, so the holonomy is taken from a tangential base point at $t = 0$ in Deligne's sense; the regularised holonomies converge to it. The diagonal edge $s = t$ carries $e_0\, dt/t + e_1\, dt/(1+t)$, the depth-two connection of Knizhnik and Zamolodchikov of $\mathbb P^1 \setminus \{0, -1, \infty\}$, and by \texttt{prod\_\allowbreak{}steps} the central coordinate of its holonomy is the iterated integral in the limit. That the regularised boundary holonomy yields the dilogarithm in this way is the classical statement of \cite{hain1994}, which is the source cited for the proposition.
+\end{proof}
+
+\phantomsection\label{rem:dilogarithm-heisenberg-q-version}\begin{definition}[{Algebraic quantum volume $\mathrm{Vol}_q(K)$}]
   \label{def:algebraic-quantum-volume}
   \blockannot[compiled]{def:algebraic-quantum-volume}{AlgebraicQuantumVolume}{meqou-geometry-and-mass/mass-endomorphism/algebraic-quantum-volume.md}
 \emph{Let $W \in H_n(q)$ be a knot operator representing a confined state. The \textbf{\defterm{algebraic-quantum-volume}{algebraic quantum volume}} of $W$ is its full canonical Markov trace, an element of $\mathbb{Z}[q^{\pm 1}][(q^{2}+\allowbreak{}1)^{-1}]$ at $z = q^{3}/(q^{2}+1)$:}
@@ -11197,7 +11204,7 @@ At a fixed coupling the generators generate $H_n(q)$ as an algebra, so the words
 
 The proof transports traces, not representations. At a root of unity the Knizhnik--Zamolodchikov and Jimbo representations may fail to be conjugate, and nothing here claims that they are. The mass identity reads only traces.
 
-\begin{proposition}[{Hecke branching trace decomposition: $\mathrm{tr}_{V_\lambda}(\rho_\lambda(\beta_1 I \beta_2)) = \sum_{\mu,\nu} \mathrm{tr}\,A^\lambda_{\mu,\nu}(I) \cdot (\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2))$}]
+\phantomsection\label{rem:mass-identity-C}\begin{proposition}[{Hecke branching trace decomposition: $\mathrm{tr}_{V_\lambda}(\rho_\lambda(\beta_1 I \beta_2)) = \sum_{\mu,\nu} \mathrm{tr}\,A^\lambda_{\mu,\nu}(I) \cdot (\rho_\mu(\beta_1) \otimes \rho_\nu(\beta_2))$}]
   \label{prop:hecke-branching-trace-decomposition}
   \blockannot[compiled]{prop:hecke-branching-trace-decomposition}{QOU.MassEndomorphism.hecke_branching_trace_decomposition}{meqou-geometry-and-mass/mass-endomorphism/hecke-branching-trace-decomposition.md}
   \uses{meqou-foundations:prop:hoefsmit-seminormal-form}
@@ -14740,13 +14747,13 @@ For all $q > 0$, the per-block characters over $H_3(q)$ take the exact rational 
   \;=\; -\frac{(q^2 - 1)(q^2 + 1)^2}{4q^5}.
 \]
 
-\textbf{Only $\chi_{(2,1)}$ depends on the order in which the two blocks are braided, and it is the only two-dimensional block.} In $V_{(3)}$ and $V_{(1,1,1)}$ the generators act by scalars, so they commute and the intra-block ordering cannot reach those characters: the two orderings give literally the same rational function there. In $V_{(2,1)}$ the generators do not commute, and the character moves. The forms above are those of the canonical borromean word $(\sigma_0\sigma_1^{-1})^3$; the grouped word — all $\sigma_0$ crossings, then all $\sigma_1$ — gives $(q^2-1)(-q^4-1)/(4q^3)$ instead, and the two are related by
+\textbf{Only $\chi_{(2,1)}$ distinguishes the canonical word from the grouped word, and it is the only two-dimensional block.} In $V_{(3)}$ and $V_{(1,1,1)}$ the generators act by scalars, so they commute and the two words have the same character there: literally the same rational function. In $V_{(2,1)}$ the generators do not commute, and the character moves. The forms above are those of the canonical borromean word $(\sigma_0\sigma_1^{-1})^3$; the grouped word — all $\sigma_0$ crossings, then all $\sigma_1$ — gives $(q^2-1)(-q^4-1)/(4q^3)$ instead, and the two are related by
 \[
   q^{6}\,\chi_{(2,1)}^{\mathrm{bor}}(q)
   \;=\; -P(q)\,\chi_{(2,1)}^{\mathrm{grp}}(q).
 \]
 
-Since $P(1) = -1$, the two frames \textbf{agree at the classical point}, so everything resting on the vanishing below is independent of the ordering. $P$ is palindromic, $q^{12}P(1/q) = P(q)$ — a consistency check that appeals to no numerical anchor.
+Since $P(1) = -1$, the two frames \textbf{agree at the classical point}, so everything resting on the vanishing below is the same for both words. $P$ is palindromic, $q^{12}P(1/q) = P(q)$ — a consistency check that appeals to no numerical anchor.
 
 Each block vanishes at the classical point $q = 1$. The antipode pairing relates the sign and trivial representations for all $q > 0$:
 \[
@@ -14769,9 +14776,9 @@ Over any commutative ring containing $q$ and $q^{-1}$ ($q q^{-1} = 1$), the thre
 $4\chi_{(3)}(\Delta_{T_\beta}) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 (q^{-1} -\allowbreak{} q) q^2 =\allowbreak{} -\frac{(q^2 - 1)(q^2 + 1)^2}{q}.$
   \item On the sign module $V_{(1,1,1)}$, $\sigma_i \mapsto -q^{-1}$ and $2\,\mathrm{avg}_i \mapsto\allowbreak{} -(q +\allowbreak{} q^{-1})$. Again the core acts as $((-q^{-1})(-q))^3 = 1$, giving
 $4\chi_{(1,1,1)}(\Delta_{T_\beta}) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 (q^{-1} -\allowbreak{} q) q^{-2} =\allowbreak{} -\frac{(q^2 - 1)(q^2 + 1)^2}{q^5} =\allowbreak{} q^{-4}\cdot 4\chi_{(3)}(\Delta_{T_\beta}).$
-  \item On the two-dimensional module $V_{(2,1)}$, the integral Burau matrices
-$T_0 =\allowbreak{} \begin{pmatrix} q & 0 \\ 1 & -q^{-1} \end{pmatrix}, \qquad T_1 =\allowbreak{} \begin{pmatrix} -q^{-1} & 1 \\ 0 & q \end{pmatrix}$
-satisfy the quadratic relations $T_i^2 = (q - q^{-1})T_i + I$ and the braid relation $T_0 T_1 T_0 = T_1 T_0 T_1$, with $T_i^{-1} = T_i - (q - q^{-1})I$. Multiplying each of the eleven factors by $q$ clears all negative powers to polynomial matrices over $\mathbb{Z}[q]$; taking traces of $q^{11}\cdot 4\mathcal{B}_{\mathfrak{n}}$ and $q^{11}\cdot 4\mathcal{B}_{\mathfrak{p}}$ and cancelling $q^2$ yields
+  \item The module $V_{(2,1)}$ is free of rank two, on generators $e_1, e_2$, and in its integral Burau form the generators of $H_3(q)$ act by the endomorphisms
+$T_0 e_1 =\allowbreak{} q\,e_1 +\allowbreak{} e_2, \quad T_0 e_2 =\allowbreak{} -q^{-1} e_2, \qquad T_1 e_1 =\allowbreak{} -q^{-1} e_1, \quad T_1 e_2 =\allowbreak{} e_1 +\allowbreak{} q\,e_2.$
+They satisfy the quadratic relations $T_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})T_i +\allowbreak{} \mathrm{id}$ and the braid relation $T_0 T_1 T_0 = T_1 T_0 T_1$, with $T_i^{-1} =\allowbreak{} T_i -\allowbreak{} (q -\allowbreak{} q^{-1})\,\mathrm{id}$. Multiplying each of the eleven factors by $q$ clears all negative powers, so every factor is an endomorphism defined over $\mathbb{Z}[q]$; taking traces of $q^{11}\cdot 4\mathcal{B}_{\mathfrak{n}}$ and $q^{11}\cdot 4\mathcal{B}_{\mathfrak{p}}$ and cancelling $q^2$ yields
 $4 q^9\,\chi_{(2,1)}(\Delta_{T_\beta}) =\allowbreak{} (q^2 -\allowbreak{} 1)(q^4 +\allowbreak{} 1)\,P(q),$
 with $P(q) =\allowbreak{} 2q^{12} -\allowbreak{} 5q^{10} +\allowbreak{} 5q^8 -\allowbreak{} 5q^6 +\allowbreak{} 5q^4 -\allowbreak{} 5q^2 +\allowbreak{} 2$.
 \end{enumerate}
@@ -16240,18 +16247,11 @@ This section uses \emph{Lifting and Descent}.
 
 These notes support the chapter's first five sections, from the definition of mass through the Markov-trace engine. They hold interpretations, sketches and checks that the main statements do not depend on, grouped by the result they serve.
 
-The first group surrounds \hyperref[def:mass-identity]{the mass} itself. It reads \hyperref[prop:pairing-gauge-fluctuation-massless]{massless pairing fluctuations} as candidates for the residual of the mass element, checks that the mass is well defined, reads it as geometric drag in the brane tower, and describes what descent to a base of dimension $0$, $1$, $2$ or $3$ would mean physically. The second surrounds the decomposition and the spectral sequence: a sketch of the \hyperref[conj:topological-mass-dilogarithm]{dilogarithm evaluation}, which remains a conjecture, the proposed match of the six mass terms with pages of \hyperref[prop:gb-spectral-sequence]{the length spectral sequence}, and the motivation and evidence for the shell-condensation conjecture of Volume II.
+The first group surrounds \hyperref[def:mass-identity]{the mass} itself. It reads \hyperref[prop:pairing-gauge-fluctuation-massless]{massless pairing fluctuations} as candidates for the residual of the mass element, checks that the mass is well defined, reads it as geometric drag in the brane tower, and describes what descent to a base of dimension $0$, $1$, $2$ or $3$ would mean physically. The second surrounds the decomposition and the spectral sequence: the proposed match of the six mass terms with pages of \hyperref[prop:gb-spectral-sequence]{the length spectral sequence}, and the motivation and evidence for the shell-condensation conjecture of Volume II.
 
 The third and largest group surrounds the Markov trace. It explains the KZ connection and shows, conditionally, that a KZ aether connection forces $z = q^3/(q^2+1)$; it reconciles the conventions for $z$, reads the trace as a free energy, and records a comparison of Markov-trace masses for light atom words with measured values, which is an empirical comparison and not part of the mathematical argument. The last notes concern saturated shells and the global section $\Phi_n$, the \refterm{frobenius-dual-h3}{Frobenius dual} on $H_3$, the unequal weighting of a crossing's two eigenlines, and \hyperref[thm:markov-trace-product]{the product formula} read as a vertex-operator algebra.
 
-\phantomsection\label{rem:pairing-gauge-fluctuation-massless-interpretation}\phantomsection\label{rem:mass-identity-exists}\phantomsection\label{rem:mass-geometric-drag}\phantomsection\label{rem:mass-noncommutative-drag}\phantomsection\label{rem:descent-physical-zero}\phantomsection\label{rem:descent-physical}\phantomsection\label{rem:descent-physical-two}\phantomsection\label{rem:descent-physical-three}\begin{proof}[{Proof (sketch): Symmetric $q$-dilogarithm evaluation}]
-  \label{prf:topological-mass-dilogarithm-sketch}
-  \blockannot[drafted]{prf:topological-mass-dilogarithm-sketch}{}{meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm-proof.md}
-  \uses{conj:topological-mass-dilogarithm}
-\emph{Integrating the $q$-deformed expansion flow over the resolved defect $E_i$ in the spectral coordinates of the Briggs--Klein chart should give $\int_0^{z_i} \ln_q(1+t)/t\, dt$. The missing step is the evaluation of the non-abelian multiplicative integral in that chart. The second equality, $\int_0^{z} \ln_q(1+\allowbreak{}t)/t\, dt =\allowbreak{} -\mathrm{Li}_2^q(-z)$, is termwise integration of the series for $\ln_q$ (see the proof of the mass-endomorphism tower).}
-\end{proof}
-
-\phantomsection\label{rem:gb-spectral-sequence-mass-identification}\phantomsection\label{rem:gb-spectral-sequence-interpretation}\phantomsection\label{rem:kz-connection-sl2-remark}\phantomsection\label{rem:kz-forces-convention-d}\phantomsection\label{rem:markov-trace-gibbs-free-energy}\phantomsection\label{rem:markov-trace-axiomatic-closed-form-interpretation}\phantomsection\label{rem:markov-trace-recursive-reducer-interpretation}\phantomsection\label{rem:markov-z-reconciliation}\phantomsection\label{rem:categorical-neutrality-saturated-shells-notation}\phantomsection\label{rem:phi-n-global-section}\phantomsection\label{rem:categorical-neutrality-saturated-shells-interpretation}\phantomsection\label{rem:frobenius-dual-h3-remark}\phantomsection\label{rem:convention-d-chirality-side}\phantomsection\label{rem:markov-trace-product-interpretation}\section{Compléments sur le volume complexe: Complements on Complex Volume}
+\phantomsection\label{rem:pairing-gauge-fluctuation-massless-interpretation}\phantomsection\label{rem:mass-identity-exists}\phantomsection\label{rem:mass-geometric-drag}\phantomsection\label{rem:mass-noncommutative-drag}\phantomsection\label{rem:descent-physical-zero}\phantomsection\label{rem:descent-physical}\phantomsection\label{rem:descent-physical-two}\phantomsection\label{rem:descent-physical-three}\phantomsection\label{rem:gb-spectral-sequence-mass-identification}\phantomsection\label{rem:gb-spectral-sequence-interpretation}\phantomsection\label{rem:kz-connection-sl2-remark}\phantomsection\label{rem:kz-forces-convention-d}\phantomsection\label{rem:markov-trace-gibbs-free-energy}\phantomsection\label{rem:markov-trace-axiomatic-closed-form-interpretation}\phantomsection\label{rem:markov-trace-recursive-reducer-interpretation}\phantomsection\label{rem:markov-z-reconciliation}\phantomsection\label{rem:categorical-neutrality-saturated-shells-notation}\phantomsection\label{rem:phi-n-global-section}\phantomsection\label{rem:categorical-neutrality-saturated-shells-interpretation}\phantomsection\label{rem:frobenius-dual-h3-remark}\phantomsection\label{rem:convention-d-chirality-side}\phantomsection\label{rem:markov-trace-product-interpretation}\section{Compléments sur le volume complexe: Complements on Complex Volume}
 \label{sec:mass-endomorphism-complements-volume}
 \sectionannot{sec:mass-endomorphism-complements-volume}
 \phantomsection\label{prose:mass-endomorphism-complements-volume-intro}
@@ -18534,8 +18534,7 @@ The \textbf{$q$-Navier--Stokes system} is the pair of morphisms in $\mathbf{C}$:
   = 
   -\rho^{-1}d_qp
   -  d_qQ_q
-  +  \tfrac{1}{2}(1 - q^{-1})\Delta_qv
-  +  \rho^{-1}\delta_q\boldsymbol{\sigma}_q,
+  +  \nu_q\Delta_qv,
 \]
 \[
   \partial_t\rho + \delta_q(\rho \cdot v) = 0,
@@ -18549,8 +18548,7 @@ where:
   \item $\nabla_q$ is the q-connection,
   \item $\mu \colon A \otimes A \to A$ is the multiplication on $A$,
   \item $Q_q =\allowbreak{} -\tfrac{1}{2}(1-\allowbreak{}q^{-1})^2 \Delta_q(\rho^{1/2}) \cdot \rho^{-1/2} \in A$ is the \hyperref[rem:madelung-fluid]{Madelung quantum potential} (not the thermodynamic \refterm{quantum-pressure}{quantum pressure}),
-  \item $\boldsymbol{\sigma}_q =\allowbreak{} (1-\allowbreak{}q^{-1})\rho \bigl(d_q v +\allowbreak{} (d_q v)^\dagger -\allowbreak{} \tfrac{2}{3}(\delta_q v)\mathrm{id}_A\bigr) \in \Omega^2(A)$ supplies the viscous stress,
-  \item and the dagger $(-)^\dagger$ signals the Frobenius pairing.
+  \item and $\nu_q\Delta_qv$ is the viscous term, with $\nu_q$ given below.
 \end{itemize}
 
 The kinematic viscosity $\nu_q =\allowbreak{} \frac{1}{2}(1 -\allowbreak{} q^{-1}) =\allowbreak{} \hbar_q/2$ is measured in units with $c_q = 1$. It is not an independent constant. (\hyperref[rem:q-navier-stokes-viscosity]{Why $\nu_q = \hbar_q/2$}.)
@@ -18956,7 +18954,7 @@ Let $q > 1$ and $k \geq 1$. The $q$-deformed Kelvin-wave model adds two hypothes
   = 
   \frac{\hbar_q}{4}\frac{[k]_q^2}{L_q^2},
 \]
-where $\Gamma_q = [j]_q[j+1]_q$ is the quantised circulation at intensity level $j$, $a_q$ the $q$-deformed core radius and $\nu_q = \hbar_q/2$ the viscosity.
+where $\Gamma_q = [j]_q[j+1]_q$ is the quantised circulation at intensity level $j$, $a_q$ the $q$-deformed core radius and $\nu_q = \hbar_q/2$ the viscosity, read as one through the identification N75.
 
 Under these hypotheses mode $k$ decays on the timescale $\tau_k =\allowbreak{} 1/\gamma_k^{(q)} =\allowbreak{} 4L_q^2 / (\hbar_q[k]_q^2)$. Since $[k]_q \geq q^{k-1}$, this timescale falls at least like $q^{-2k}$, and the factor $e^{-t/\tau_k}$ at a fixed time $t > 0$ is \textbf{doubly exponentially} small in $k$.
 \end{proposition}
@@ -19150,7 +19148,7 @@ The classical limit $q \to 1^+$ of the internal $q$-Navier–Stokes dynamics may
 \[
   \nu_q \;=\; \frac{q-1}{2q},
 \]
-which vanishes as $q \to 1^+$. In this layer the classical limit is a \emph{vanishing-viscosity} (Euler-type) limit.
+which vanishes as $q \to 1^+$. In this layer the classical limit is a \emph{vanishing-viscosity} (Euler-type) limit. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
 
 \textbf{\defterm{qns-unit-layers}{Physical layer.}} Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} =\allowbreak{} (q-\allowbreak{}1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes
 \[
@@ -19632,7 +19630,7 @@ The main statement is the \hyperref[conj:q-ns-wellposedness]{well-posedness conj
   \label{conj:q-ns-wellposedness}
   \blockannot[drafted]{conj:q-ns-wellposedness}{QOU.FluidDynamics.QNsWellposednessContext}{meqou-geometry-and-mass/mechanics-of-the-aether/q-ns-wellposedness.md}
   \uses{prop:kelvin-dispersion-derivation, meqou-foundations:rem:q-laplacian-interpretation}
-Let $(\mathbf{C}, A, \tau)$ describe a QOU governed by aether deformation parameter $q \in \mathrm{End}(\emptystrand)$, with $q > 1$. Let $\Delta_q =\allowbreak{} d_q\delta_q +\allowbreak{} \delta_q d_q$ act as the $q$-Laplacian on $\Omega^k(A)$, and set the kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) > 0$.
+Let $(\mathbf{C}, A, \tau)$ describe a QOU governed by aether deformation parameter $q \in \mathrm{End}(\emptystrand)$, with $q > 1$. Let $\Delta_q =\allowbreak{} d_q\delta_q +\allowbreak{} \delta_q d_q$ act as the $q$-Laplacian on $\Omega^k(A)$, and set the kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) > 0$. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
 
 \textbf{Categorical statement.}
 Let $v_0 \in \ker(\delta_q\vert _{\Omega^1(A)})$ be a divergence-free initial velocity 1-form carrying finite Frobenius norm $\lVert v_0 \rVert_A^2 =\allowbreak{} \int_A v_0^\dagger \wedge v_0 <\allowbreak{} \infty$. The \hyperref[def:q-navier-stokes]{q-deformed Navier--Stokes system} then admits a \textbf{unique global solution}
@@ -19994,7 +19992,7 @@ Now $T(w_m(c)) =\allowbreak{} w_m(\Phi c) =\allowbreak{} \mu\, w_m(c)$ for all $
   \label{conj:q-ns-nonlinear-uniqueness}
   \blockannot[drafted]{conj:q-ns-nonlinear-uniqueness}{QOU.FluidDynamics.p1_nonlinear_uniqueness}{meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.md}
   \uses{prop:q-fourier-model-spectral-sobolev, conj:q-ns-wellposedness}
-Let $(\mathbf{C}, A, \tau)$ define a QOU anchored at aether deformation parameter $q > 1$. Let $v$ represent a divergence-free solution to the \hyperref[def:q-navier-stokes]{q-NS system} spanning initial energy $E_0 = \lVert v_0 \rVert_A^2$, and let $C_q =\allowbreak{} (1 +\allowbreak{} 2\sum_{k \geq 1}(1+\allowbreak{}[k]_q^2)^{-1})^{1/2}$ be the categorical \hyperref[prop:q-fourier-model-spectral-sobolev]{Sobolev constant}.
+Let $(\mathbf{C}, A, \tau)$ define a QOU anchored at aether deformation parameter $q > 1$. Let $v$ represent a divergence-free solution to the \hyperref[def:q-navier-stokes]{q-NS system} spanning initial energy $E_0 = \lVert v_0 \rVert_A^2$, and let $C_q =\allowbreak{} (1 +\allowbreak{} 2\sum_{k \geq 1}(1+\allowbreak{}[k]_q^2)^{-1})^{1/2}$ be the categorical \hyperref[prop:q-fourier-model-spectral-sobolev]{Sobolev constant}. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
 
 \emph{(a) $q$-Ladyzhenskaya inequality.} The advection operator $B(v) =\allowbreak{} \mu \circ (v \otimes \nabla_q v)$ obeys
 \[
@@ -22934,7 +22932,7 @@ The central statement is \hyperref[conj:regularity-breakdown]{the regularity-bre
   \uses{conj:q-ns-wellposedness, conj:q-turbulence-spectrum, rem:hamilton-jacobi-phase, def:leray-profile, meqou-foundations:def:aether-parameter, def:qns-unit-layers}
 \emph{Within a QOU $(\mathbf{C}, A, \tau)$.} Part A below concerns the QOU's internal $q$-Navier--Stokes flow. Part B is a statement about the classical Navier--Stokes equation on $\mathbb{R}^3$. Identifying the internal flow with the classical equation is the separate open categorical-to-classical bridge and is not asserted here.
 
-The \hyperref[conj:q-ns-wellposedness]{$q$-NS well-posedness conjecture} asserts global regularity for every $q > 1$. The present conjecture concerns the endpoint $q = 1$.
+The \hyperref[conj:q-ns-wellposedness]{$q$-NS well-posedness conjecture} asserts global regularity for every $q > 1$. The present conjecture concerns the endpoint $q = 1$. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
 
 \textbf{Conjecture (regularity breakdown).}
 
@@ -22997,7 +22995,7 @@ Critical exponents & $\alpha$, to be computed from $q$-integer asymptotics \\
   \uses{conj:q-ns-nonlinear-uniqueness, conj:regularity-breakdown}
 The regularity breakdown conjecture predicts that maximum enstrophy diverges as $\Omega_{\max}(q) \sim\allowbreak{} (q-\allowbreak{}1)^{-\alpha}$ for some $\alpha > 0$.
 
-From the enstrophy evolution, $\frac{d\Omega}{dt} \leq\allowbreak{} \Lambda_q\Omega$, where $\Lambda_q =\allowbreak{} \frac{(C_q')^2E_0}{\nu_q} -\allowbreak{} \nu_q$.
+From the enstrophy evolution, $\frac{d\Omega}{dt} \leq\allowbreak{} \Lambda_q\Omega$, where $\Lambda_q =\allowbreak{} \frac{(C_q')^2E_0}{\nu_q} -\allowbreak{} \nu_q$. Here $\nu_q$ is read as a viscosity through the identification N75, which this statement uses as a hypothesis.
 
 \textbf{Computation of $\Lambda_q$ asymptotics.}
 Set $\varepsilon = q - 1 \to 0^+$.
@@ -23981,6 +23979,13 @@ Tom Hadfield and Ulrich Kr{\"a}hmer.
 \newblock {Twisted homology of quantum SL(2)}.
 \newblock {\em K-Theory}, 34(4):327--360, 2005.
 
+\bibitem{hain1994}
+Richard~M. Hain.
+\newblock {Classical Polylogarithms}.
+\newblock In {\em Motives (Seattle, WA, 1991), Part 2}, volume~55 of {\em
+  Proceedings of Symposia in Pure Mathematics}, pages 3--42. American
+  Mathematical Society, 1994.
+
 \bibitem{halverson_ram_1998}
 Tom Halverson and Arun Ram.
 \newblock {Murnaghan–Nakayama rules for characters of Iwahori–Hecke
@@ -24837,11 +24842,10 @@ Alexei~S. Zhedanov.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (55 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (54 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:algebraic-quantum-volume]{Algebraic quantum volume $\mathrm{Vol}_q(K)$}\dotfill\ref{def:algebraic-quantum-volume}, p.\,\pageref{def:algebraic-quantum-volume}\,\folioleanhref{AlgebraicQuantumVolume}{$\forall$}\par
-\hangindent=1em\hyperref[def:mass-identity-C]{Archimedean realisation: nonabelian multiplicative integration}\dotfill\ref{def:mass-identity-C}, p.\,\pageref{def:mass-identity-C}\,\folioleanhref{QOU.Torsion.MassIdentityC}{$\forall$}\par
 \par\medskip{\bfseries B}\par\nopagebreak
 \hangindent=1em\hyperref[def:big-bang-state]{Big bang state (degree-$0$ trivial configuration)}\dotfill\ref{def:big-bang-state}, p.\,\pageref{def:big-bang-state}\,\folioleanhref{QOU.BigBangState}{$\forall$}\par
 \hangindent=1em\hyperref[def:boltzmann-constant]{Boltzmann constant in QOU natural units}\dotfill\ref{def:boltzmann-constant}, p.\,\pageref{def:boltzmann-constant}\,\folioleanhref{QOU.Information.thermalEnergy}{$\forall$}\par
