@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2027-01-01T03:30:38Z
+updated_at: 2027-01-01T03:50:10Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -143,3 +143,10 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
   Owner taps: viscosity, typed "a b c"; N26 "A Proof first (Recommended)"; n–p label "A Only figures that use it (Recommended)"; authors' note count "A Land (Recommended)"; residual "A Say it is open (Recommended)"; unified mass formula "A Finish it here (Recommended)". Closed unanswered: N26 page text, confinement text, instanton pages.
   Results: no colour-by-colour bound orders Borromean and the 12-crossing word; in the full sum the longer word costs less, and the opposite chart sign reverses it (#22324). The figure-eight state sum diverges at q₀ (#22374). Closed reversible flow carries no viscous term (#22375). The cone over Bring's surface modulo colour permutations is C², degree 6 (branch claude/solitons-by-sector-2026-12-31).
   Review of 55 PRs of qou-sw29: 23 routine, 14 wait for one owner answer (duplicate statements), 12 need changes, 6 need the owner.
+
+- **2027-01-01T03:50:10Z heartbeat.** LANDED since 03:30Z: #22321 c34ace68ec, #22391 5406124974 (unified mass formula retired), #22325 bc493dd3b0, #22326 ad39fa5c81, #22375 cd94015568. In the queue, approved: #22378 #22380 #22376; six wording PRs #22298 #22265 #22332 #22319 #22351 #22361; sixteen precision refreshes of qou-sw29.
+  OWNER, verbatim: "dispatch agents.  work tractable conjectures.   restate if needed"; "work general bidnign .... work on QOU models geneal strnads of degree k.../ etc.  use kozsul bicomplex"; "what is the general strand indexing? degree, what else?".
+  Owner taps: retire two mass-tower conjectures and restate the Borromean one; universality, obstruction reduction and Kummer reworded; move, do not copy (14 PRs); the relabelling rule; colour elliptic and vertex algebra corrected; calibration block becomes a reading. Rows in owner-rulings.md on claude/owner-rulings-2027-01-01 and in the workers' PRs.
+  NEW SESSIONS: gauge algebra session_01EucfRnCCGWZUbCXotSxFup; bond networks session_01EucfRm6QEdDzqJjxFoTDu5; shells and words session_01EucfRoSYFE3Skf39znbgGW; binding cost of a strand session_01EucfRo6AtNiPESeouxwAUg; Koszul bicomplex session_01EucfRoDDZKZe7AcLxLm1US.
+  HELD: #22266 (new gravity pages with candidate formulas; selection to be checked before the owner decides). Change requests posted on 12 PRs and on the 14 copies.
+  Waiting for the owner from before: N26 page text, confinement text (#22305), instanton pages.
