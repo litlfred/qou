@@ -2,7 +2,7 @@
 # qou-kbr1
 $schema: bean/1.0.0
 title: 'klein-bring rank-3 slopes: r = 1 realisation by a z-graded coloured-Jones A-polynomial companion is unproved (moved to the scope remark)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -29,3 +29,5 @@ _2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: alge
 
 ## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
 **Settled mathematically (negative), waiting on a math-PR card.** The result on branch `claude/kbr1-fig8-companion-valuations-2026-12-19` (73039233ba; Lean sorry-free, probe PASS, audit) still stands. It has no PR, and main does not have it. The Garoufalidis–Lê rank-3 companion for 4₁ has lowest-q-order profile (1, −3, −2, 0), not (0, −1, −1, 0), and no q^{an²+bn} gauge makes it palindromic. The block side is already done (the sentence moved to a remark on 2026-12-18). Remaining: Carl's card to open the math PR, rebased onto main (Lean 4.35).
+
+## 2027-01-01T19:41Z — completed: PR #22541 merged (Lean + probe + audit on main).

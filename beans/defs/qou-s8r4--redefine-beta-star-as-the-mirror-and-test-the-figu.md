@@ -47,3 +47,5 @@ Setting it equal to 1 − h² = 4 − [3]_q gives a quadratic in z with discrimi
 - The mirror value computed above equals main's item 2 exactly (sympy difference 0), so this thread's formula is an independent check.
 - Blocks that use the definition: prop:chirality-self-pairing-values, prop mirror-self-pairing, prop:chirality-dual-space-derivation, prop:chirality-writhe-ribbon-derivation (both say they are not the self-pairing), intro-hecke-baer-star-chirality, ident:frobenius-antipode-unifies-chirality-and-tower, rem:mass-tower-open-problems-classes, rem:gram-matrix-spectral-connection, rem:crystal-basis-resolves-mass-tower-open-problems-context, and ChiralityWritheRibbon.lean (its own chiralityFactor, a different object).
 - The repair changes a core definition, so it waits for Carl's tap. Card posted in the thread.
+
+## 2027-01-01T19:41Z — repair merged: PR #22531 (Carl tap "Redefine as the ribbon factor"): def:frobenius-self-pairing-chirality is now the ribbon-framed writhe factor (blackboard framing; framed-braid quantity), the antipode self-pairing is rem:antipode-self-pairing-is-one.
