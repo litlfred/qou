@@ -35,7 +35,7 @@ export default conjecture({
     ref: "qou:QOU.Archimedean.EHartreeCategoricalDerivation",
     validation: "not_checked",
   },
-  uses: ["meqou-standard-model:prop:curvature-rank-no-gb-stratification", 
+  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", 
     "meqou-standard-model:prop:em-coupling-projection",
     "prop:alpha-em-shift-multiplicative-chain",
     "meqou-standard-model:prop:h2-lp-dual-binding",

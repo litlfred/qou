@@ -1,5 +1,5 @@
 **Archimedean specialisation.** The standard-part map $\mathrm{st}$
-([standard-part functor](#def:standard-part-functor)) and the median
+([standard-part functor](#meqou-foundations:def:surreal-standard-part-functor)) and the median
 resummation $\mathcal{L}^{\mathrm{med}}$ of
 [Écalle–Borel resummation](#def:ecalle-borel-resummation) compute the
 same value wherever both are defined. The identification
