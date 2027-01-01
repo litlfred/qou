@@ -7,5 +7,6 @@ export default proof({
     "prop:quantum-universe-exists",
     "def:quantum-universe",
     "def:universal-frame",
+    "prop:component-vacuum-sheaf",
   ],
 });
