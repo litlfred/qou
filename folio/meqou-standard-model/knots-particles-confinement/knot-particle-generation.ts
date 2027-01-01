@@ -22,6 +22,7 @@ export default definition({
   },
   uses: [
     "prop:skein-generation",
+    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "meqou-geometry-and-mass:rem:color-tube-interpretation",
   ],
 });

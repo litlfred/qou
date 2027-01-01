@@ -15,6 +15,7 @@
   "title": "Knot-particle generation from $T_{m,n}$ torus knot generators",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-skein-generation",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-geometry-and-mass/blocks/rem-color-tube-interpretation"
   ],
   "tags": [

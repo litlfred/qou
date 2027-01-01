@@ -3,4 +3,4 @@
 3. **Saturation.** The seventh generator $T_{2,9}$ at genus $4$ exactly saturates :refterm[Bring's surface]{#meqou-foundations:brings-surface}. New particle types would require composite construction by linking existing knots.
 4. **Hyperbolic knots.** The figure-eight $4_1$ and three-twist $5_2$ are not generators. They arise from Skein crossing changes applied to linked torus-knot configurations, inheriting nonzero hyperbolic volume and bare mass from the linking process.
 
-The bound $N(\chi) = 1 - \chi = 7$ on the number of generators equals the number of handles ($g = 4$) plus the three independent Seifert genus values available within them. The :refterm[recursive brane tower]{#meqou-foundations:recursive-brane-tower} does not increase the genus, making the generator count stable across all levels.
+There are seven generators: the unknot and the six torus knots. The :refterm[recursive brane tower]{#meqou-foundations:recursive-brane-tower} does not increase the genus, so the list is the same at every level.
