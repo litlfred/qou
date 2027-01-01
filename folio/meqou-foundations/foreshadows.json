@@ -21,12 +21,12 @@
     },
     "conj:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
-        "conj:em-coupling-form-b-additive",
+        "def:em-coupling-form-b-additive",
         "conj:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
-        "conj:em-coupling-form-b-additive",
+        "def:em-coupling-form-b-additive",
         "conj:proton-borromean-assembly"
       ]
     },
@@ -2304,15 +2304,6 @@
       "declared": [],
       "effective": [
         "tbl:non-commutative-probability-dictionary-table-data"
-      ]
-    },
-    "rem:nuclear-word-classification-argument": {
-      "derived": [
-        "rem:epistemic-status-of-calibrations"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:epistemic-status-of-calibrations"
       ]
     },
     "rem:observability-independent-motivation": {
