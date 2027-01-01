@@ -1,0 +1,177 @@
+import QOU.Core.ExtendedBlochRing
+import QOU.MassTheory.TriangulationBlochClass
+
+/-!
+# Base change for the Bloch group
+
+`PreBlochRingEquivMap` moves the pre-Bloch group along a ring isomorphism. Here the map is any
+homomorphism `φ : R → S` of commutative rings. It sends units to units, so it sends each admissible
+pair to an admissible pair, and each five-term relation to a five-term relation.
+
+* `preMap φ : P(R) → P(S)`, with `[z] ↦ [φ z]` when `z` and `1 − z` are units (`preMap_cls`).
+* `preMap_mem_blochGroup`: it takes the Bloch group to the Bloch group.
+* `forget : P̂(R, E) → P(R)`, `[z; e, f] ↦ [z]`: from the extended group to the plain one. It takes the
+  extended Bloch group to the Bloch group (`forget_mem_blochGroup`), it is natural in `(R, E)`
+  (`forget_map`), and every class `[z]` is an image when every unit has a logarithm
+  (`exists_forget_eq`).
+
+-- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
+-- Ref: [zickert2015] Zickert, The extended Bloch group and algebraic K-theory, J. Reine Angew. Math. 704 (2015) 21-54, §3.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.Archimedean.PreBlochRingHom
+
+open QOU.Archimedean.SubstantiveFillers QOU.Archimedean.PreArchimedeanBloch
+  QOU.Archimedean.TriangulationBlochClass QOU.Core.ExtendedBlochRing
+
+open QOU.Core.AlternatingSquare (antisymm_of_alternating)
+
+noncomputable section
+
+variable {R S : Type*} [CommRing R] [Nontrivial R] [DecidableEq R]
+  [CommRing S] [Nontrivial S] [DecidableEq S] (φ : R →+* S)
+
+omit [Nontrivial R] [DecidableEq R] in
+/-- `z` and `1 − z` are units, as two equations. -/
+theorem live_iff {z : R} : (z * Ring.inverse z = 1 ∧ (1 - z) * Ring.inverse (1 - z) = 1) ↔
+    IsUnit z ∧ IsUnit (1 - z) :=
+  ⟨fun h => ⟨IsUnit.of_mul_eq_one _ h.1, IsUnit.of_mul_eq_one _ h.2⟩,
+    fun h => ⟨Ring.mul_inverse_cancel _ h.1, Ring.mul_inverse_cancel _ h.2⟩⟩
+
+/-- `[z] ↦ [φ z]` on the free group, for `z` and `1 − z` units. -/
+def preGenMap : PreBlochGroup R →+ PreBlochGroup S :=
+  FreeAbelianGroup.lift fun e => if e.val * Ring.inverse e.val = 1 ∧
+    (1 - e.val) * Ring.inverse (1 - e.val) = 1 then gen (φ e.val) else 0
+
+theorem preGenMap_gen {z : R} (h0 : IsUnit z) (h1 : IsUnit (1 - z)) :
+    preGenMap φ (gen z) = gen (φ z) := by
+  rw [preGenMap, gen, dite_eq_left ⟨h0, h1⟩, FreeAbelianGroup.lift_apply_of,
+    ite_eq_left (live_iff.2 ⟨h0, h1⟩)]
+
+omit [Nontrivial R] [DecidableEq R] [Nontrivial S] [DecidableEq S] in
+theorem admissible_map {x y : R} (h : Admissible x y) : Admissible (φ x) (φ y) := by
+  obtain ⟨a, b, c, d, e⟩ := h
+  refine ⟨a.map φ, ?_, c.map φ, ?_, ?_⟩
+  · simpa using b.map φ
+  · simpa using d.map φ
+  · simpa using e.map φ
+
+theorem preGenMap_fiveRel {x y : R} (h : Admissible x y) :
+    preGenMap φ (fiveRel x y) = fiveRel (φ x) (φ y) := by
+  obtain ⟨⟨a, a'⟩, ⟨b, b'⟩, c, c'⟩ := fiveArgs_admissible h
+  obtain ⟨h0, h1, h2, h3, -⟩ := h
+  have hy : IsUnit (1 - Ring.inverse y) := by
+    rw [show 1 - Ring.inverse y = -(1 - y) * Ring.inverse y by
+      linear_combination -Ring.mul_inverse_cancel y h2]
+    exact h3.neg.mul h2.ringInverse
+  simp only [fiveRel, map_add, map_sub, preGenMap_gen φ h0 h1, preGenMap_gen φ h2 h3,
+    preGenMap_gen φ a a', preGenMap_gen φ b b', preGenMap_gen φ c c', map_mul, map_one,
+    map_ringInverse φ h0, map_ringInverse φ h2, map_ringInverse φ h3, map_ringInverse φ hy]
+
+theorem pentagonSubgroup_le_comap :
+    pentagonSubgroup R ≤ (pentagonSubgroup S).comap (preGenMap φ) := by
+  refine (AddSubgroup.closure_le _).2 ?_
+  rintro r ⟨x, y, h, rfl⟩
+  exact AddSubgroup.subset_closure ⟨φ x, φ y, admissible_map φ h, preGenMap_fiveRel φ h⟩
+
+/-- **Base change of the pre-Bloch group** along a homomorphism of commutative rings. -/
+def preMap : PreBloch R →+ PreBloch S :=
+  QuotientAddGroup.map _ _ (preGenMap φ) (pentagonSubgroup_le_comap φ)
+
+theorem preMap_cls {z : R} (h0 : IsUnit z) (h1 : IsUnit (1 - z)) :
+    preMap φ (cls z) = cls (φ z) := by
+  simp only [cls, preMap, QuotientAddGroup.map_mk, preGenMap_gen φ h0 h1]
+
+theorem preMap_shapeClass {ι : Type*} [Fintype ι] {z : ι → R} (h0 : ∀ i, IsUnit (z i))
+    (h1 : ∀ i, IsUnit (1 - z i)) : preMap φ (shapeClass z) = shapeClass fun i => φ (z i) := by
+  simp only [shapeClass, map_sum, preMap_cls φ (h0 _) (h1 _)]
+
+/-- **Base change takes the Bloch group to the Bloch group.** -/
+theorem preMap_mem_blochGroup {p : PreBloch R} (hp : p ∈ BlochGroup R) :
+    preMap φ p ∈ BlochGroup S := by
+  let m := (Units.map (φ : R →* S)).toAdditive.toIntLinearMap
+  have hu : ∀ {z : R}, IsUnit z → u (φ z) = m (u z) := by
+    rintro _ ⟨z, rfl⟩
+    rw [u_units]
+    exact u_units (Units.map (φ : R →* S) z)
+  have key : ∀ g : PreBlochGroup R, delta (wedge S) (preGenMap φ g) =
+      (ExteriorAlgebra.map m) (delta (wedge R) g) := by
+    intro g
+    have : (delta (wedge S)).comp (preGenMap φ) =
+        (AddMonoidHomClass.toAddMonoidHom (ExteriorAlgebra.map m)).comp (delta (wedge R)) := by
+      ext e
+      change delta (wedge S) (FreeAbelianGroup.lift _ (FreeAbelianGroup.of e)) =
+        ExteriorAlgebra.map m (FreeAbelianGroup.lift _ (FreeAbelianGroup.of e))
+      rw [FreeAbelianGroup.lift_apply_of, FreeAbelianGroup.lift_apply_of]
+      by_cases h : IsUnit e.val ∧ IsUnit (1 - e.val)
+      · have h1 : IsUnit (1 - φ e.val) := by simpa using h.2.map φ
+        have h1' : u (1 - φ e.val) = m (u (1 - e.val)) := by rw [← hu h.2, map_sub, map_one]
+        rw [ite_eq_left (live_iff.2 h), delta_gen _ (h.1.map φ) h1, wedge_apply, wedge_apply, map_mul,
+          ExteriorAlgebra.map_apply_ι, ExteriorAlgebra.map_apply_ι, hu h.1, h1']
+      · rw [ite_eq_right (mt live_iff.1 h), map_zero, wedge_apply]
+        rcases not_and_or.1 h with h | h
+        · simp [u, h]
+        · rw [show u (1 - e.val) = 0 by simp [u, h], map_zero, mul_zero, map_zero]
+    exact DFunLike.congr_fun this g
+  induction p using QuotientAddGroup.induction_on with
+  | H g =>
+    simp only [BlochGroup, AddMonoidHom.mem_ker, deltaP_mk, preMap, QuotientAddGroup.map_mk] at hp ⊢
+    rw [key, hp, map_zero]
+
+/-! ### From the extended group to the plain group -/
+
+section Forget
+
+variable {E E' : Type*} [AddCommGroup E] [AddCommGroup E'] {D : LogData R E} {D' : LogData S E'}
+
+/-- **The map from the extended group to the plain group**, `[z; e, f] ↦ [z]`. -/
+def forget : ExtPre D →+ PreBloch R :=
+  ExtPre.lift (fun t => cls t.z) fun {x y} L => by
+    have h := fiveRel_mk_eq_zero (F := R) (x := x) (y := y)
+      ⟨L.ha.isUnit, L.hb.isUnit, L.hc.isUnit, L.hd.isUnit, L.hg.isUnit⟩
+    exact h
+
+@[simp] theorem forget_of (t : Flat D) : forget (ExtPre.of t) = cls t.z :=
+  FreeAbelianGroup.lift_apply_of _ _
+
+theorem forget_map (φ : Hom D D') (p : ExtPre D) : forget (map φ p) = preMap φ.ring (forget p) := by
+  have : (forget (D := D')).comp (map φ) = (preMap φ.ring).comp forget :=
+    ExtPre.hom_ext fun t => by
+      simp only [AddMonoidHom.comp_apply, map_of, forget_of, preMap_cls _ t.he.isUnit t.hf.isUnit]
+      rfl
+  exact DFunLike.congr_fun this p
+
+/-- Every class `[z]` comes from the extended group when every unit has a logarithm. -/
+theorem exists_forget_eq (h : ∀ v : Rˣ, ∃ e, D.IsLog e (v : R)) {z : R} (h0 : IsUnit z)
+    (h1 : IsUnit (1 - z)) : ∃ p : ExtPre D, forget p = cls z := by
+  obtain ⟨v, rfl⟩ := h0
+  obtain ⟨w, hw⟩ := h1
+  obtain ⟨e, he⟩ := h v
+  obtain ⟨f, hf⟩ := h w
+  exact ⟨ExtPre.of ⟨v, e, f, he, hf.congr hw⟩, forget_of _⟩
+
+/-- **The extended Bloch group maps to the Bloch group**, when a logarithm determines the unit. -/
+theorem forget_mem_blochGroup (hD : D.sgn = ⊥) {p : ExtPre D} (hp : p ∈ ExtBloch D) :
+    forget p ∈ BlochGroup R := by
+  have hu : ∀ {e : E} {z : R}, D.IsLog e z → u z = D.ex e := by
+    rintro e _ ⟨s, hs, rfl⟩
+    rw [hD, Subgroup.mem_bot] at hs
+    rw [hs, one_mul, u_units]; rfl
+  have h : (deltaP (wedge R) (wedge_antisymm (F := R))).comp (forget (D := D)) =
+      dehn (((wedge R).comp D.ex).compl₂ D.ex)
+        (antisymm_of_alternating fun a => wedge_self (D.ex a)) :=
+    ExtPre.hom_ext fun t => by
+      simp only [AddMonoidHom.comp_apply, forget_of, dehn_of, cls, deltaP_mk]
+      rw [delta_gen _ t.he.isUnit t.hf.isUnit, hu t.he, hu t.hf]
+      rfl
+  rw [BlochGroup, AddMonoidHom.mem_ker]
+  exact (DFunLike.congr_fun h p).trans 
+    (dehn_eq_zero _ (fun a => wedge_self (D.ex a)) hp)
+
+end Forget
+
+end
+
+end QOU.Archimedean.PreBlochRingHom

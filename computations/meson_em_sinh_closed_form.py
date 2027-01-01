@@ -229,9 +229,9 @@ def main():
     diff_1 = abs(series_form - closed_form_1)
     diff_2 = abs(closed_form_1 - closed_form_2)
     diff_3 = abs(closed_form_2 - closed_form_3)
-    print(f"  |series_form − closed_form_1|    = {float(diff_1):.2e}")
-    print(f"  |closed_form_1 − closed_form_2|  = {float(diff_2):.2e}")
-    print(f"  |closed_form_2 − closed_form_3|  = {float(diff_3):.2e}")
+    print(f"  |series_form − closed_form_1|    = {mp.nstr(diff_1, 3)}")
+    print(f"  |closed_form_1 − closed_form_2|  = {mp.nstr(diff_2, 3)}")
+    print(f"  |closed_form_2 − closed_form_3|  = {mp.nstr(diff_3, 3)}")
     print(f"  (all should be 0 at machine precision — ring identity)")
     print()
 
@@ -275,15 +275,15 @@ def main():
     em_factor = 1 + mp.log(1 + hbar_q)
     prediction = prod_34 + alpha_em/mp.pi * em_factor
     measured = (m_K / m_pi)**2
-    miss_ppm = float((prediction - measured)/measured) * 1e6
+    miss_ppm = float((prediction - measured)/measured) * 1e6  # float64-ok: frozen witness JSON float full_meson_miss_ppm (zero-drift)
 
     print(f"  m_K²/m_π² = [3]_q · [4]_q  +  (α_em / π) · (1 + log(1+ℏ_q))")
     print()
     print(f"    α_em⁻¹ (DERIVED, exact resummation) = {mp.nstr(alpha_em_inv, 15)}")
-    print(f"    [3]_q · [4]_q         = {float(prod_34):.6f}")
-    print(f"    (α_em / π) · em_factor = {float(alpha_em/mp.pi * em_factor):.6f}")
-    print(f"    prediction             = {float(prediction):.6f}")
-    print(f"    measured  (PDG)        = {float(measured):.6f}")
+    print(f"    [3]_q · [4]_q         = {mp.nstr(prod_34, 8)}")
+    print(f"    (α_em / π) · em_factor = {mp.nstr(alpha_em / mp.pi * em_factor, 8)}")
+    print(f"    prediction             = {mp.nstr(prediction, 8)}")
+    print(f"    measured  (PDG)        = {mp.nstr(measured, 8)}")
     print(f"    full miss              = {miss_ppm:+.3f} ppm  ({miss_ppm*1e3:+.1f} ppb)")
     print()
 
@@ -299,12 +299,12 @@ def main():
     for k in (0, 1, 2, 3, 6, 12, None):
         a_inv_k = _alpha_em_inv_derived(q, order=k)
         pred_k = prod_34 + (1 / a_inv_k) / mp.pi * em_factor
-        ppb_k = float((pred_k - measured) / measured) * 1e9
-        order_rows.append((k, float(a_inv_k), ppb_k))
+        ppb_k = float((pred_k - measured) / measured) * 1e9  # float64-ok: frozen witness JSON float meson_miss_ppb (zero-drift)
+        order_rows.append((k, float(a_inv_k), ppb_k))  # float64-ok: frozen witness JSON float alpha_em_inv (zero-drift)
         tag = ("  <-- EXACT (canonical)" if k is None
                else "  <-- old truncation" if k == 2 else "")
         label = "exact" if k is None else f"{k:5d}"
-        print(f"    order {label:>5s}:  α_em⁻¹ = {float(a_inv_k):.9f}   "
+        print(f"    order {label:>5s}:  α_em⁻¹ = {mp.nstr(a_inv_k, 12)}   "
               f"m_K²/m_π² miss = {ppb_k:+10.1f} ppb{tag}")
     print()
     print("    The tower is geometric with ratio c₁·κ_gram ≈ 2.7e-3, so it")
@@ -382,7 +382,7 @@ def main():
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
     w.add_data("series_form_at_q0", str(mp.nstr(series_form, 20)))
     w.add_data("closed_form_at_q0", str(mp.nstr(closed_form_3, 20)))
-    w.add_data("ring_identity_residual", float(diff_3))
+    w.add_data("ring_identity_residual", float(diff_3))  # float64-ok: frozen witness JSON float ring_identity_residual (zero-drift)
     w.add_data("full_meson_miss_ppm", miss_ppm)
     w.add_data("em_factor_form", "1 + log(1 + hbar_q)  [FULL series, de-fitted 2026-08-22]")
     w.add_data("em_factor_at_q0", str(mp.nstr(em_factor, 20)))
@@ -402,7 +402,7 @@ def main():
                 for k, a, p in order_rows])
     w.add_data("cs_tower_converges_but_not_to_measurement", True)
     w.add_assertion("closed_form_ring_identity",
-                    computed=1 if float(diff_3) < 1e-30 else 0,
+                    computed=1 if diff_3 < mp.mpf("1e-30") else 0,
                     expected=1, tolerance=0,
                     source="(1+ℏ_q−ℏ_q²/2) = (3q²−1)/(2q²) at machine precision")
     w.add_assertion("meson_sub_ppm",

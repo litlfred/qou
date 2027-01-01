@@ -109,7 +109,7 @@ def main() -> int:
     Q_BETA_SUBSTRATE = substrate_q_beta(Q, M_E)
     delta_S_substrate = (Q_BETA_SUBSTRATE + M_E) / M_E
 
-    rel_diff_substrate = float((delta_S_substrate - delta_S_codata) / delta_S_codata)
+    rel_diff_substrate = float((delta_S_substrate - delta_S_codata) / delta_S_codata)  # float64-ok: frozen witness JSON float relative_diff_ppm (zero-drift)
     rel_diff_substrate_ppm = rel_diff_substrate * 1e6
 
     w.add_data("step_5b_delta_S_closure", {
@@ -208,9 +208,9 @@ def main() -> int:
     print(f"Witness emitted: {out.name}")
     print()
     print(f"Step 5b verification at mpmath 80 dps:")
-    print(f"  ΔS from CODATA           = {float(delta_S_codata):.10f}")
-    print(f"  Q_β substrate (Form A)   = {float(Q_BETA_SUBSTRATE):.6f} MeV")
-    print(f"  ΔS substrate prediction  = {float(delta_S_substrate):.10f}")
+    print(f"  ΔS from CODATA           = {mp.nstr(delta_S_codata, 12)}")
+    print(f"  Q_β substrate (Form A)   = {mp.nstr(Q_BETA_SUBSTRATE, 8)} MeV")
+    print(f"  ΔS substrate prediction  = {mp.nstr(delta_S_substrate, 12)}")
     print(f"  Relative diff            = {rel_diff_substrate_ppm:+.2f} ppm")
     print(f"  (Q_β substrate vs CAL-3: residual derives ΔS to the same "
           f"~1015 ppm; see rem:delta-skein-aether-identity.)")
