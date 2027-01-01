@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T22:06:35.049012+00:00",
-  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "computedAt": "2027-01-01T00:03:31.174123+00:00",
+  "commitSha": "3395e0f538839e33e3e3c2d9b12d8cbc992b6728",
   "assertions": [
     {
       "name": "ell_K_q_eq_n_strands_disjoint",
@@ -22,18 +22,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 28,
   "computation": "atomic-braid-gb-filtration-extension",
   "scriptFile": "atomic_braid_gb_filtration_extension.py",
-  "scriptHash": "3c541edb87c2",
-  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "scriptHash": "13703a84219a",
+  "scriptCommitSha": "3395e0f538839e33e3e3c2d9b12d8cbc992b6728",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
