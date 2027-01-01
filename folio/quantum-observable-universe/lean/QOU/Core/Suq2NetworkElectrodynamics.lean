@@ -465,12 +465,29 @@ theorem capMat_two_smul_decomp (qinv : R) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> ring
 
-/-- Cleared `[CommRing R]` decomposition `2 • E_std(q⁻¹) = stepBwd(q⁻¹) • σ_x + G_{1 + q⁻¹}`
-for a unit `q : Rˣ`. -/
-theorem capMat_sym_gyrator_decomp {K : Type*} [CommRing K] (q : Kˣ) :
-    (2 : K) • capMat ((q⁻¹ : Kˣ) : K) =
-      QStep.stepBwd ((q⁻¹ : Kˣ) : K) • symExchMat + gyratorMat (1 + ((q⁻¹ : Kˣ) : K)) :=
-  capMat_two_smul_decomp ((q⁻¹ : Kˣ) : K)
+/-- Exact `[CommRing K]` gyrator modulus `γ(q) = (1 + q⁻¹) / 2` extracted from `E_std(q⁻¹)`
+(defined via `Ring.inverse 2` so the definition agrees identically with `(1 + q⁻¹) / 2` whenever
+`2` is invertible). -/
+noncomputable def gyratorModulus {K : Type*} [CommRing K] (q : Kˣ) : K :=
+  (1 + ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2
+
+/-- Exact `[CommRing K]` emergent inductance `L_eff(q, C) = γ(q)² C` where `γ(q) = (1 + q⁻¹) / 2`. -/
+noncomputable def emergentInductance {K : Type*} [CommRing K] (q : Kˣ) (C : K) : K :=
+  gyratorModulus q ^ 2 * C
+
+/-- Exact `[CommRing K]` decomposition
+`E_std(q⁻¹) = (stepBwd(q⁻¹) / 2) • σ_x + G_{(1 + q⁻¹) / 2}` for any unit `q : Kˣ` with
+`2` invertible (`h2 : IsUnit (2 : K)`). -/
+theorem capMat_sym_gyrator_decomp {K : Type*} [CommRing K] (h2 : IsUnit (2 : K)) (q : Kˣ) :
+    capMat ((q⁻¹ : Kˣ) : K) =
+      (QStep.stepBwd ((q⁻¹ : Kˣ) : K) * Ring.inverse 2) • symExchMat +
+        gyratorMat (gyratorModulus q) := by
+  have h2inv : (2 : K) * Ring.inverse (2 : K) = 1 := Ring.mul_inverse_cancel 2 h2
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [capMat, symExchMat, gyratorMat, gyratorModulus, QStep.stepBwd]
+  · linear_combination (-1 : K) * h2inv
+  · linear_combination (((q⁻¹ : Kˣ) : K)) * h2inv
 
 /-- Gyrator constitutive equations with Faraday–Lenz opposing sign:
 `v₀ = +γ i₁` and `v₁ = -γ i₀`. -/
@@ -510,14 +527,6 @@ section OrderedGyrator
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Twice the gyrator modulus `2 γ(q) = 1 + q⁻¹` extracted from `2 • E_std(q⁻¹)` over `[CommRing K]`. -/
-def gyratorModulus (q : Kˣ) : K :=
-  1 + ((q⁻¹ : Kˣ) : K)
-
-/-- Four times the emergent inductance `4 L_eff(q, C) = (2 γ(q))² C` over `[CommRing K]`. -/
-def emergentInductance (q : Kˣ) (C : K) : K :=
-  gyratorModulus q ^ 2 * C
-
 private theorem unit_inv_pos {q : Kˣ} (hq : (0 : K) < q) : (0 : K) < ((q⁻¹ : Kˣ) : K) := by
   by_contra hle
   push Not at hle
@@ -525,39 +534,52 @@ private theorem unit_inv_pos {q : Kˣ} (hq : (0 : K) < q) : (0 : K) < ((q⁻¹ :
   rw [q.mul_inv] at this
   exact not_le.mpr zero_lt_one this
 
-theorem gyrator_modulus_pos {q : Kˣ} (hq : (0 : K) < q) : 0 < gyratorModulus q := by
-  unfold gyratorModulus
-  exact add_pos zero_lt_one (unit_inv_pos hq)
+private theorem ring_inverse_pos {a : K} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a := by
+  by_contra hle
+  push Not at hle
+  have hmul : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le hle
+  rw [Ring.mul_inverse_cancel a hu] at hmul
+  exact not_le.mpr zero_lt_one hmul
 
-/-- For `q > 0` and capacitance `C > 0`, cleared emergent inductance `4 L_eff = (1 + q⁻¹)² C` is strictly positive. -/
-theorem emergent_inductance_pos {q : Kˣ} {C : K} (hq : (0 : K) < q) (hC : 0 < C) :
+theorem gyrator_modulus_pos (h2 : IsUnit (2 : K)) {q : Kˣ} (hq : (0 : K) < q) :
+    0 < gyratorModulus q := by
+  unfold gyratorModulus
+  exact mul_pos (add_pos zero_lt_one (unit_inv_pos hq)) (ring_inverse_pos zero_lt_two h2)
+
+/-- For `q > 0`, `C > 0`, and `2` invertible, the emergent inductance
+`L_eff(q, C) = ((1 + q⁻¹) / 2)² C` is strictly positive. -/
+theorem emergent_inductance_pos (h2 : IsUnit (2 : K)) {q : Kˣ} {C : K}
+    (hq : (0 : K) < q) (hC : 0 < C) :
     0 < emergentInductance q C := by
   unfold emergentInductance
-  exact mul_pos (sq_pos_of_pos (gyrator_modulus_pos hq)) hC
+  exact mul_pos (sq_pos_of_pos (gyrator_modulus_pos h2 hq)) hC
 
-/-- Two capacitors `C₁, C₂ > 0` coupled through `G_{2 γ(q)}` form a lossless `LC` resonator with
-strictly positive squared inverse eigenfrequency `(1 + q⁻¹)² C₁ C₂ > 0`. -/
-theorem lc_gyrator_eigenfreq_pos {q : Kˣ} {C1 C2 : K} (hq : (0 : K) < q)
-    (hC1 : 0 < C1) (hC2 : 0 < C2) :
-    0 < gyratorModulus q ^ 2 * C1 * C2 := by
-  exact mul_pos (mul_pos (sq_pos_of_pos (gyrator_modulus_pos hq)) hC1) hC2
+/-- Two capacitors `C₁, C₂ > 0` coupled through `G_{γ(q)}` form a lossless `LC` resonator with
+strictly positive squared eigenfrequency `ω₀² = (γ(q)² C₁ C₂)⁻¹ > 0`. -/
+theorem lc_gyrator_eigenfreq_pos (h2 : IsUnit (2 : K)) {q : Kˣ} {C1 C2 : K}
+    (hq : (0 : K) < q) (hC1 : 0 < C1) (hC2 : 0 < C2)
+    (hden : IsUnit (gyratorModulus q ^ 2 * C1 * C2)) :
+    0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2) :=
+  ring_inverse_pos (mul_pos (mul_pos (sq_pos_of_pos (gyrator_modulus_pos h2 hq)) hC1) hC2) hden
 
 /-- **Theorem 3 (`suq2_cap_gyrator_and_emergent_inductance`):**
-Packages the cleared `2 • E_std` symmetric+gyrator decomposition, identical zero power
-`iᵀ G_{2γ} i = 0`, positive cleared emergent inductance `(1 + q⁻¹)² C > 0`, and positive resonator
-denominator `(1 + q⁻¹)² C₁ C₂ > 0`. -/
-theorem suq2_cap_gyrator_and_emergent_inductance {q : Kˣ} {C C1 C2 : K}
-    (hq : (0 : K) < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2) (i : Fin 2 → K) :
-    (2 : K) • capMat ((q⁻¹ : Kˣ) : K) =
-        (1 - ((q⁻¹ : Kˣ) : K)) • symExchMat + gyratorMat (gyratorModulus q) ∧
+Packages the exact `E_std` symmetric+gyrator decomposition, identical zero power `iᵀ G_γ i = 0`,
+positive emergent inductance `L_eff = ((1 + q⁻¹) / 2)² C > 0`, and positive squared resonator
+eigenfrequency `ω₀² = (γ(q)² C₁ C₂)⁻¹ > 0`. -/
+theorem suq2_cap_gyrator_and_emergent_inductance (h2 : IsUnit (2 : K)) {q : Kˣ} {C C1 C2 : K}
+    (hq : (0 : K) < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2)
+    (hden : IsUnit (gyratorModulus q ^ 2 * C1 * C2)) (i : Fin 2 → K) :
+    capMat ((q⁻¹ : Kˣ) : K) =
+        ((1 - ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2) • symExchMat +
+          gyratorMat (gyratorModulus q) ∧
       i 0 * (gyratorMat (gyratorModulus q) *ᵥ i) 0 +
         i 1 * (gyratorMat (gyratorModulus q) *ᵥ i) 1 = 0 ∧
       0 < emergentInductance q C ∧
-      0 < gyratorModulus q ^ 2 * C1 * C2 :=
-  ⟨capMat_sym_gyrator_decomp q,
+      0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2) :=
+  ⟨capMat_sym_gyrator_decomp h2 q,
    gyrator_power_zero (gyratorModulus q) i,
-   emergent_inductance_pos hq hC,
-   lc_gyrator_eigenfreq_pos hq hC1 hC2⟩
+   emergent_inductance_pos h2 hq hC,
+   lc_gyrator_eigenfreq_pos h2 hq hC1 hC2 hden⟩
 
 end OrderedGyrator
 
@@ -763,15 +785,18 @@ theorem suq2_network_electrodynamics_full
     (∀ q : Kˣ, (1 : K) < q → 0 < (q : K) - ((q⁻¹ : Kˣ) : K)) ∧
     -- Item 3: the cap pairing, the lossless gyrator, the capacitive load
     (∀ qinv : R, (2 : R) • capMat qinv = QStep.stepBwd qinv • symExchMat + gyratorMat (1 + qinv)) ∧
-    (∀ q : Kˣ, (2 : K) • capMat ((q⁻¹ : Kˣ) : K) =
-        QStep.stepBwd ((q⁻¹ : Kˣ) : K) • symExchMat + gyratorMat (1 + ((q⁻¹ : Kˣ) : K))) ∧
+    (∀ q : Kˣ, IsUnit (2 : K) →
+        capMat ((q⁻¹ : Kˣ) : K) =
+          (QStep.stepBwd ((q⁻¹ : Kˣ) : K) * Ring.inverse 2) • symExchMat +
+            gyratorMat (gyratorModulus q)) ∧
     (∀ (γ : R) (i : Fin 2 → R), i 0 * (gyratorMat γ *ᵥ i) 0 + i 1 * (gyratorMat γ *ᵥ i) 1 = 0) ∧
     (∀ γ s C i0 i1 v0 v1 : R, v0 = γ * i1 → v1 = -γ * i0 → i1 = -s * C * v1 →
         v0 = (γ ^ 2 * C) * s * i0) ∧
     (∀ α s C i0 i1 v0 v1 : R, v0 = α * i1 → v1 = α * i0 → i1 = -s * C * v1 →
         v0 = -(α ^ 2 * C) * s * i0) ∧
-    (∀ (q : Kˣ) (C C1 C2 : K), (0 : K) < q → 0 < C → 0 < C1 → 0 < C2 →
-        0 < emergentInductance q C ∧ 0 < gyratorModulus q ^ 2 * C1 * C2) ∧
+    (∀ (q : Kˣ) (C C1 C2 : K), IsUnit (2 : K) → (0 : K) < q → 0 < C → 0 < C1 → 0 < C2 →
+        IsUnit (gyratorModulus q ^ 2 * C1 * C2) →
+        0 < emergentInductance q C ∧ 0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2)) ∧
     -- Item 4: cycle rank and Temperley–Lieb loop amplification
     (∀ A : ℕ, completeGraphCycleRank (A + 1) = A * (A - 1) / 2) ∧
     (∀ (δ : R) (β1 : ℕ), tlSignedLoopWeight δ (β1 + 1) = (-δ) * tlSignedLoopWeight δ β1) ∧
@@ -799,11 +824,11 @@ theorem suq2_network_electrodynamics_full
     fun q qinv h => ⟨rCheckFund_mul_inv h, rCheckFund_hecke h, rCheckFund_clasp_diff q qinv,
       hopf_ampere_quantum_trace q qinv, heckeDiff_mirror_neg q qinv⟩,
     fun q hq => right_hand_clasp_pos hq,
-    capMat_two_smul_decomp, fun q => capMat_sym_gyrator_decomp q,
+    capMat_two_smul_decomp, fun q h2 => capMat_sym_gyrator_decomp h2 q,
     gyrator_power_zero, gyrator_capacitive_load_is_inductor,
     symmetric_capacitive_load_is_negative,
-    fun q C C1 C2 hq hC hC1 hC2 => ⟨emergent_inductance_pos hq hC,
-      lc_gyrator_eigenfreq_pos hq hC1 hC2⟩,
+    fun q C C1 C2 h2 hq hC hC1 hC2 hden => ⟨emergent_inductance_pos h2 hq hC,
+      lc_gyrator_eigenfreq_pos h2 hq hC1 hC2 hden⟩,
     cycleRank_complete, tlSignedLoopWeight_succ, fun q qinv h => temperley_lieb_loop_rule h,
     fun q hq0 hq1 => ?_⟩
   obtain ⟨-, -, -, h2, h3, h8⟩ := skein_cycle_weight_super_additive hq0 hq1
@@ -819,26 +844,30 @@ Combines over any strict ordered commutative ring `K` and unit `q : Kˣ`:
    Clebsch–Gordan spin-triangle selection;
 2. Spin-1 spatial rank `3`, `cross3` orthogonality & Lagrange identity, and canonical right-handed
    clasp positivity `0 < q - q⁻¹` for `q > 1`;
-3. Cleared `2 • E_std` decomposition into Planck-step exchange + lossless Tellegen gyrator
-   (`iᵀ G_{2γ} i = 0`) with positive cleared emergent inductance `(1 + q⁻¹)² C > 0` and resonator
-   positivity `(1 + q⁻¹)² C₁ C₂ > 0`;
+3. Exact `E_std` decomposition into Planck-step exchange + lossless Tellegen gyrator
+   (`iᵀ G_γ i = 0`) with positive emergent inductance `L_eff = ((1 + q⁻¹) / 2)² C > 0` and
+   positive squared resonator eigenfrequency `ω₀² = (γ(q)² C₁ C₂)⁻¹ > 0` (for `2` and
+   `γ(q)² C₁ C₂` invertible);
 4. Tetrahedral cycle-rank jump `0, 1, 3` and strict `[2]_q³ > 8` loop amplification. -/
 theorem suq2_network_electrodynamics_package
     {V E K : Type*} [Fintype V] [DecidableEq V] [Fintype E]
     [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (h2 : IsUnit (2 : K))
     {G : DirectedOpenGraph V E} {J : E → K} (hJ : CartanWeightConserving G J)
     {q : Kˣ} {C C1 C2 : K} (hq1 : (1 : K) < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2)
+    (hden : IsUnit (gyratorModulus q ^ 2 * C1 * C2))
     (u v : Fin 3 → K) (i : Fin 2 → K) :
     (∑ w ∈ univ.filter (fun w => G.isInternal w = false), nodalNetCurrent G J w) = 0 ∧
       Fintype.card (Fin 2 × Fin 2) - Fintype.card (Fin 1) = 3 ∧
       dot3 (cross3 u v) (cross3 u v) + (dot3 u v) ^ 2 = dot3 u u * dot3 v v ∧
       0 < (q : K) - ((q⁻¹ : Kˣ) : K) ∧
-      (2 : K) • capMat ((q⁻¹ : Kˣ) : K) =
-        (1 - ((q⁻¹ : Kˣ) : K)) • symExchMat + gyratorMat (gyratorModulus q) ∧
+      capMat ((q⁻¹ : Kˣ) : K) =
+        ((1 - ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2) • symExchMat +
+          gyratorMat (gyratorModulus q) ∧
       i 0 * (gyratorMat (gyratorModulus q) *ᵥ i) 0 +
         i 1 * (gyratorMat (gyratorModulus q) *ᵥ i) 1 = 0 ∧
       0 < emergentInductance q C ∧
-      0 < gyratorModulus q ^ 2 * C1 * C2 ∧
+      0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2) ∧
       8 < ((q : K) + ((q⁻¹ : Kˣ) : K)) ^ completeGraphCycleRank 4 := by
   have hq0 : (0 : K) < q := lt_trans zero_lt_one hq1
   have hqne : (q : K) ≠ 1 := ne_of_gt hq1
@@ -846,10 +875,10 @@ theorem suq2_network_electrodynamics_package
     spin_half_tensor_triplet_rank,
     cross3_lagrange_identity u v,
     right_hand_clasp_pos hq1,
-    capMat_sym_gyrator_decomp q,
+    capMat_sym_gyrator_decomp h2 q,
     gyrator_power_zero (gyratorModulus q) i,
-    emergent_inductance_pos hq0 hC,
-    lc_gyrator_eigenfreq_pos hq0 hC1 hC2,
+    emergent_inductance_pos h2 hq0 hC,
+    lc_gyrator_eigenfreq_pos h2 hq0 hC1 hC2 hden,
     (skein_cycle_weight_super_additive hq0 hqne).2.2.2.2.2⟩
 
 end QOU.Core.Suq2NetworkElectrodynamics

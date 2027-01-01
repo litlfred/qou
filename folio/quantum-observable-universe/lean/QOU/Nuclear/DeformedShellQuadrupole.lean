@@ -8,8 +8,8 @@ Bean `qou-jn4w`, probe D18 (`computations/probes/shell_coulomb_attribution/`). T
 for a deformed (quadrupole) well test, Lean first, with nothing wired until a compiled
 Conditional class exists. This file is that class plus the parts that can be proved.
 
-Everything is over a generic strict linearly ordered commutative ring `R` (denominators cleared by
-`5`); no `ℝ`, no measured value.
+Everything is over a generic strict linearly ordered commutative ring `R` (with `5` invertible
+where division by `5` enters); no `ℝ`, no measured value.
 
 ## §1 Liquid-drop stiffness (cited: `[bohr-wheeler1939]`, proved here)
 
@@ -48,21 +48,31 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-! ### §1 Liquid-drop stiffness -/
 
-/-- Cleared-denominator Bohr–Wheeler quadrupole deformation energy `5 · E_def(α) = 2 E_s α² − E_C α²`
-(formula cited from `[bohr-wheeler1939]`, multiplied by `5` to stay division-free over `[CommRing R]`). -/
-def bwDeformationEnergy (Es Ec α : R) : R := 2 * Es * α ^ 2 - Ec * α ^ 2
+/-- Bohr–Wheeler quadrupole deformation energy `(2/5)·E_s·α² − (1/5)·E_C·α²` (formula cited from
+`[bohr-wheeler1939]`, stated over `[CommRing R]` via `Ring.inverse 5`). -/
+noncomputable def bwDeformationEnergy (Es Ec α : R) : R :=
+  (2 * Ring.inverse 5) * Es * α ^ 2 - Ring.inverse 5 * Ec * α ^ 2
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- The cleared energy is the stiffness `2E_s − E_C` times `α²`. -/
+/-- The energy is the stiffness `(2E_s − E_C)/5` times `α²`. -/
 theorem bwDeformationEnergy_eq (Es Ec α : R) :
-    bwDeformationEnergy Es Ec α = (2 * Es - Ec) * α ^ 2 := by
+    bwDeformationEnergy Es Ec α = (2 * Es - Ec) * Ring.inverse 5 * α ^ 2 := by
   unfold bwDeformationEnergy; ring
 
-/-- For a genuine distortion, the drop resists deformation iff `E_C < 2·E_s`. -/
-theorem bwDeformationEnergy_pos_iff (Es Ec α : R) (hα : α ≠ 0) :
+/-- For a genuine distortion (`α ≠ 0`) with `5` invertible, the drop resists deformation iff
+`E_C < 2·E_s`. -/
+theorem bwDeformationEnergy_pos_iff (h5 : IsUnit (5 : R)) (Es Ec α : R) (hα : α ≠ 0) :
     0 < bwDeformationEnergy Es Ec α ↔ Ec < 2 * Es := by
   rw [bwDeformationEnergy_eq]
-  have h2 : 0 < α ^ 2 := sq_pos_of_ne_zero hα
+  have h5pos : (0 : R) < Ring.inverse 5 := by
+    by_contra hle
+    push Not at hle
+    have h05 : (0 : R) < 5 := by norm_num
+    have hmul : (5 : R) * Ring.inverse 5 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h05.le hle
+    rw [Ring.mul_inverse_cancel (5 : R) h5] at hmul
+    exact not_le.mpr zero_lt_one hmul
+  have h2 : 0 < Ring.inverse 5 * α ^ 2 := mul_pos h5pos (sq_pos_of_ne_zero hα)
+  rw [mul_assoc]
   constructor
   · intro h
     have : 0 < 2 * Es - Ec := pos_of_mul_pos_left h h2.le
@@ -72,20 +82,21 @@ theorem bwDeformationEnergy_pos_iff (Es Ec α : R) (hα : α ≠ 0) :
     exact mul_pos this h2
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- **The cited formula is derived.** `bwDeformationEnergy` (`5 E_def`) at `α = 2b` is exactly the
+/-- **The cited formula is derived.** `5 · bwDeformationEnergy` at `α = 2b` is exactly the
 deformation energy assembled from the shape factors proved in
 `QOU.Nuclear.BohrWheelerSpheroidShapeFactors` (`5 B_s = 5 + 8b²`, `5 B_C = 5 − 4b²`;
 `BohrWheelerSpheroid.deformation_energy_b2`). -/
-theorem bwDeformationEnergy_from_shape_factors (Es Ec b : R) :
-    bwDeformationEnergy Es Ec (2 * b)
+theorem bwDeformationEnergy_from_shape_factors (h5 : IsUnit (5 : R)) (Es Ec b : R) :
+    5 * bwDeformationEnergy Es Ec (2 * b)
       = (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec) := by
-  unfold bwDeformationEnergy; ring
+  unfold bwDeformationEnergy
+  linear_combination (8 * Es * b ^ 2 - 4 * Ec * b ^ 2) * Ring.mul_inverse_cancel (5 : R) h5
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The same energy as the ring-level stiffness law: `5 E(2b) = 4 (2E_s − E_C) b²`. -/
-theorem bwDeformationEnergy_two_mul (Es Ec b : R) :
-    bwDeformationEnergy Es Ec (2 * b) = 4 * (2 * Es - Ec) * b ^ 2 := by
-  rw [bwDeformationEnergy_from_shape_factors,
+theorem bwDeformationEnergy_two_mul (h5 : IsUnit (5 : R)) (Es Ec b : R) :
+    5 * bwDeformationEnergy Es Ec (2 * b) = 4 * (2 * Es - Ec) * b ^ 2 := by
+  rw [bwDeformationEnergy_from_shape_factors h5,
     QOU.Nuclear.BohrWheelerSpheroid.deformation_energy_b2]
 
 /-! ### §2 Axial splitting -/
