@@ -93,6 +93,38 @@
         },
         "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
         "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "8c0f31fce7f2",
+          "ts": "5ed24a2f7e0b",
+          "lean": "619484b298e2",
+          "lean_statement": "aea6995ec6af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8f957ed08c7dbaf49451bac480cb462ed7f9d20",
+        "notes": "Standard words restored after a qou-x2v3 wave. Compared word by word with the version before the wave, whose agreement review passed: only punctuation differs (dashes to parentheses, colon or comma). Statement, hypotheses and proof steps are those of that version, and the Lean is untouched, so the earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "399d4f43924c",
+          "ts": "1ec8017c812c",
+          "lean": "619484b298e2",
+          "lean_statement": "aea6995ec6af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "16db659c3d133470deac60872dcd71809d470e3f",
+        "notes": "Merge of two passed texts, compared word by word: main repointed the torsion-denominator link, and this branch has '(basis gamma_n = u^[n])' restored in item 1. Statement, hypotheses and Lean reference are otherwise those of both passed versions, so the earlier passes carry over; the Lean proof was not read again."
       }
     ]
   }
