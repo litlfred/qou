@@ -651,6 +651,8 @@ export default chapter({
         "radial-star-self-consistent-qalpha-and-prolate-wkb",
         "radial-star-self-consistent-qalpha-and-prolate-wkb-proof",
         "prolate-fcc-quadrupole-wkb",
+        "polar-placement-needs-bound",
+        "polar-placement-needs-bound-proof",
       ],
     }),
 
@@ -661,6 +663,8 @@ export default chapter({
         "alpha-halo-simplicial-droplet-slopes-intro",
         "alpha-cluster-dumbbell-and-halo-geometry",
         "alpha-cluster-dumbbell-and-halo-geometry-proof",
+        "lithium-six-halo-binds-less",
+        "lithium-six-halo-binds-less-proof",
         "tetrahedral-simplicial-network-saturation",
         "tetrahedral-simplicial-network-saturation-proof",
         "fcc-tetrahedron-two-proton-sites",

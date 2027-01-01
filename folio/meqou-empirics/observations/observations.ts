@@ -163,6 +163,8 @@ export default chapter({
         "bond-layer-and-point-response",
         "bond-layer-and-point-response-proof",
         "coulomb-cell-fibre-steps",
+        "coulomb-cell-mirror-fork",
+        "coulomb-cell-mirror-fork-proof",
         "fcc-site-sum-ball-limit-conjectures",
         "fcc-charge-pair-energy",
         "fcc-charge-pair-energy-proof",

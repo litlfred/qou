@@ -5695,6 +5695,7 @@ import QOU.Nuclear.CottinghamDipoleAndThresholdObstruction
 import QOU.Nuclear.CoulombBarrierArc
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.CoulombCellFibreSteps
+import QOU.Nuclear.CoulombCellMirrorInvariance
 import QOU.Nuclear.CoulombCellPionEigenvalue
 import QOU.Nuclear.CoulombHeckePairWeight
 import QOU.Nuclear.CoulombIsospinChannel
@@ -5765,7 +5766,9 @@ import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
 import QOU.Nuclear.FccPairGroundState
 import QOU.Nuclear.FoldedSecondMoment
+import QOU.Nuclear.LithiumSixGeometryEnergy
 import QOU.Nuclear.MirrorSplittingExchangeSkin
+import QOU.Nuclear.PolarPlacementNeedsBound
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
 import QOU.Nuclear.FiniteFiltrationBetaDecay

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
     "papers/meqou-standard-model/blocks/conj-star-homogenized-one-cell-kinetic-binding",
-    "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb"
+    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
   "cites": [

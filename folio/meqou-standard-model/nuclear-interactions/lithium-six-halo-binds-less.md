@@ -1,0 +1,9 @@
+Let $T$ be the four corners of a tetrahedron of nearest neighbours in the face-centred cubic lattice, and add two more sites $u$ and $v$ of the lattice.
+
+(a) Suppose $u$ and $v$ bring three new bonds in all, counting a bond between them, and each of them has at least two. Then $u$ and $v$ are bonded to each other, and both are bonded to the same single corner of $T$. This is the alpha-plus-deuteron shape $K_4 \vee K_3$ of [the cluster theorem](#thm:alpha-cluster-dumbbell-and-halo-geometry).
+
+(b) Give a site with $d$ bonds the factor $\min(1, 3/d)$. Let the binding of a cluster be a sum over its bonds, triangles, tetrahedra and pairs of tetrahedra that share a bond, with weights $b > 0$ and $f, t, h \ge 0$. Each term is multiplied by the geometric mean of the factors of its corners, and a pair of tetrahedra by that of the shared bond. Then the shape in (a) binds strictly less than two tetrahedra glued along a bond.
+
+The binding in (b) leaves out two things that the model has: weights that depend on which nucleons are protons, and the Coulomb energy. With both included, a computation over all $1211$ connected six-site clusters, up to symmetry, gives the same order. The glued tetrahedra bind most. The shape in (a) comes tenth when each cluster is given its best orientation for the model's rule that says which sites hold protons, and its best orientation binds less than the worst one of the glued tetrahedra.
+
+So the lithium-6 shape is a choice of the model. It is not what greatest binding selects, and it is not what the radial placement used for other light nuclei gives: that placement gives the glued tetrahedra. Nor do its nine bonds and single tetrahedron fix it, since ten of the clusters have those counts. What does fix it is (a): a tetrahedron, three further bonds, and no nucleon held by only one bond.

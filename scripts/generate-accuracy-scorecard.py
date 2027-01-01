@@ -5984,12 +5984,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     rs_rn222 = rs_wkb["emitters"]["222Rn"]
     rs_coh = rs_wkb["cohort_summary"]
     prol_sel_link = (
-        f"**[Selected]({gl_rel})** (uses the $N = 126$ preformation factor $1/20$, listed as a fit, and the pairing levels, listed as selected; the two Kramers rows each show the closer of two parameter points); stated as conditional on "
-        "[`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+        f"**[Selected]({gl_rel})** (uses the $N = 126$ preformation factor $1/20$, listed as a fit, and the pairing levels, listed as selected; the two Kramers rows each show the closer of two parameter points); also rests on a choice of the model, "
+        "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     prol_cond_link = (
-        f"**[Conditional]({gl_rel})** on "
-        "[`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+        f"**[Selected]({gl_rel})** (rests on the polar placement and its distance bound $135$, a choice of the model): "
+        "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     dex_u238_prol = _m(rs_u238["dex_prolate_plus_seniority"])
     alpha_gamow_rows.append(
@@ -6219,7 +6219,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`214Po`: **`+{_fmt_fixed(_m(dn_arm3['Q_alpha_214Po_MeV']), 2)}`** vs `+7.83 MeV` (`208Pb` `{_fmt_fixed(_m(dn_arm3['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) | "
         f"**Heavy Med `{_fmt_fixed(dn_hv_med, 1)}%`** (All Med **`{_fmt_fixed(dn_all_med, 1)}%`**; **`{_fmt_fixed(_m(dn_wkb['median_abs_dex_5_open_shell_emitters']), 3)} dex`** open-shell WKB) | "
         f"`{_fmt_ppq(dn_hv_med / HUNDRED)}` | "
-        f"{dn_sel_link}, [`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md): unscreened $1/r$ Coulomb + droplet skin cuts heavy $A\\ge 150$ derived-$Q_\\alpha$ median error **`159.4%` $\\to$ `{_fmt_fixed(dn_hv_med, 2)}%`** (end-to-end derived-$Q_\\alpha$ Fröman WKB `{_fmt_fixed(_m(dn_wkb['median_abs_dex_all_6_emitters']), 3)} dex` med across all 6 heavy emitters) |"
+        f"{dn_sel_link}, [`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md): unscreened $1/r$ Coulomb + droplet skin cuts heavy $A\\ge 150$ derived-$Q_\\alpha$ median error **`159.4%` $\\to$ `{_fmt_fixed(dn_hv_med, 2)}%`** (end-to-end derived-$Q_\\alpha$ Fröman WKB `{_fmt_fixed(_m(dn_wkb['median_abs_dex_all_6_emitters']), 3)} dex` med across all 6 heavy emitters) |"
     )
     nq_b6 = nq_a3["benchmarks_6_heavy"]
     iq_b6 = iq_a7["benchmarks_6_heavy"]
@@ -6465,7 +6465,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` exothermic** ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_halo_K4vK3_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_halo_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `+{_fmt_fixed(_m(ac_li6['Q_p_6Li_after_halo_MeV']), 2)} MeV`) | "
             f"`12 / 12` exothermic (`+4.02 MeV` $p+{{}}^6\\mathrm{{Li}}$ `AME2020`) | "
             f"**`12 / 12` signs (`100%`)**, median $\\lvert\\Delta Q\\rvert/Q = {_fmt_fixed(_m(ac_f12['median_abs_rel_err_after_pct']), 1)}\\%$ (down from `25.8%`, mean `42.1%` $\\to$ `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_after_pct']), 1)}%`) | "
-            f"**[Selected]({gl_rel})** (the ${{}}^6\\mathrm{{Li}}$ geometry alone was changed, which turned the one wrong sign): [`thm:alpha-cluster-dumbbell-and-halo-geometry`](folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md) |"
+            f"**[Selected]({gl_rel})** (the ${{}}^6\\mathrm{{Li}}$ geometry alone was changed, which turned the one wrong sign): [`thm:alpha-cluster-dumbbell-and-halo-geometry`](folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md), and the shape is not the one of greatest binding, [`prop:lithium-six-halo-binds-less`](folio/meqou-standard-model/nuclear-interactions/lithium-six-halo-binds-less.md) |"
         ),
         (
             f"| Fujita–Miyazawa $\\Delta(1232)$ 3N + charge-symmetric cluster hinges (`12` BBN & `12` fuel $Q$-values) | "

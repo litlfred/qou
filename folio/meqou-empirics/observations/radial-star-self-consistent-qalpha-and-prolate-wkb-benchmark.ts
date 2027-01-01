@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "meqou-standard-model:thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
     "meqou-standard-model:conj:star-homogenized-one-cell-kinetic-binding",
-    "meqou-standard-model:conj:prolate-fcc-quadrupole-wkb",
+    "meqou-standard-model:def:prolate-fcc-quadrupole-wkb",
   ],
   computation: {
     engine: "mpmath",

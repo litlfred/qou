@@ -1,3 +1,5 @@
-The cell coefficient $c$ in the nuclear charge radius $R_A = c\,\bar\lambda_\pi A^{1/3}$ is the holonomy of the meridian steps that the nucleon's unknot takes inside the exceptional divisor, and that step count is two. Since each step carries holonomy $q$, this gives $c = q^2$.
+*This definition records a choice of the model, not a derived statement.*
 
-The step holonomy $q$, the composition of steps and the $1/c$ scaling of the Coulomb energy are proved. The step count two is the hypothesis. The value $c = q_0^2$ is a choice, made together with $Z(Z-1)$ and unsigned holonomy, not a derivation; it is not blind, since a comparison had pointed near $c \approx q_0^{2.07}$.
+The **Coulomb cell** is the number $c$ in the nuclear charge radius $R_A = c\,\bar\lambda_\pi A^{1/3}$. The model takes $c = q^2$, and at $q = q_0$ this is $c = q_0^2$. It is read as the size of one pair-production vertex $\sigma_i\sigma_{i+1}^{-1}$: two crossings, each of size $q$.
+
+The step size $q$, the composition of steps and the $1/c$ scaling of the Coulomb energy are proved, and one vertex has two crossings. What is chosen is that the negative crossing has the same size as the positive one. [That one rule gives $q^2$, and the other natural rule gives $1$](#prop:coulomb-cell-mirror-fork). The reading of $c$ as the size of one vertex is chosen too. The value is used together with the pair count $Z(Z-1)$. The choice is not derived, and it is not blind, since a comparison had pointed near $c \approx q_0^{2.07}$.
