@@ -1,8 +1,9 @@
 """Exact checks (arithmetic modulo the prime 1000003) for docs/audits/2027-01-01-closing-forms-of-a-strand.md.
 
-Each check confirms a statement argued in the audit; none of them selects a value. Run: python3 checks.py (about 20 s).
+Each check confirms a statement argued in the audit; none of them selects a value. Run: python3 checks.py (under a minute).
 1. degree 2, dicyclic group of order 12;  2. degree 3, Heisenberg group of order 27 with Sklyanin's form;
-3. SO_q(3) with a charge of order 3;  4. SO_q(4);  5. the twisted two-eigenvalue crossing in degree 3.
+3. SO_q(3) with a charge of order 3;  4. SO_q(4);  5. the twisted two-eigenvalue crossing in degree 3;
+6. the twelve excluded points of Sklyanin's family.
 """
 import itertools, random
 P=1000003
@@ -181,3 +182,13 @@ for i in range(3):
         b[(i,j)]={(j,i):r*pij[i,j]%P}; b[(j,i)]={(i,j):r*inv(pij[i,j])%P,(j,i):r*(q-qi)%P}
 analyse('twisted two-eigenvalue crossing, degree 3',3,3,b,q*inv(r)*q*inv(r)%P,-r*qi%P,6,[r*q%P,-r*qi%P])
 print(' q,p =',q,p)
+# 6. the twelve points of Sklyanin's family at which the vacuum ring grows like 2^t (w is the primitive cube root from check 2)
+print('== twelve points: ring ranks and mixed partials')
+def family(a,b,c,maxdeg):
+    eta={p:(a if sgn(p)==1 else b) for p in itertools.permutations(range(3))}; eta.update({(i,i,i):c for i in range(3)})
+    I=rank([{u[1:]:x for u,x in eta.items() if u[0]==i} for i in range(3)])[1]; rel=I; dims=[1,3,9-len(I)]
+    for t in range(3,maxdeg+1):
+        I=rank([{(a,)+u:x for u,x in r.items()} for a in range(3) for r in I]+[{u+v:x for u,x in r.items()} for r in rel for v in itertools.product(range(3),repeat=t-2)])[1]; dims.append(3**t-len(I))
+    return dims
+twelve=[(1,0,0),(0,1,0),(0,0,1)]+[(1,pow(w3,i,P),pow(w3,j,P)) for w3 in [order_root(3,P)] for i in range(3) for j in range(3)]
+print(' every ring has ranks 1,3,6,12,24,48,96:',all(family(*t,6)==[1]+[3*2**m for m in range(6)] for t in twelve))

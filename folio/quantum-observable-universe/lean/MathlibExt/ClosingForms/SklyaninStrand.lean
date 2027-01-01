@@ -11,10 +11,15 @@ determinant and the coform is Sklyanin's form with any parameters `a`, `b`, `c`.
   and the normalisation of W2 holds with one turn equal to `w`.
 * `crossing_crossing`, `crossing_sq_ne`: two exchanges are multiplication by `w²`, not the identity (W3).
 * `commutant_scalar`: only scalars commute with the clock and the shift (used for N1).
+* `no_hidden_charge` (N1), `no_pairing` and `one_sub_value_isUnit`: over every ring in which `1 + w + w² = 0`
+  and `3` is not a zero divisor. The first condition excludes characteristic three (`three_eq`).
+* `contraction_two`, `contraction_contraction`: joining the coform to the volume form gives only the constants `a - b`.
+* `contraction_crossing`: the contraction is a combination of crossings only for the antisymmetric form.
 * `sklyanin_antisymmetric`: the crossing multiplies the coform by `-w` only if the coform is a multiple of the
   determinant. So a rule that the crossing acts on the coform as on the volume form excludes the other ones.
 
-That Sklyanin's ring satisfies N0 and N2 for general parameters is a cited theorem and is not proved here.
+For `c = 0` the ring satisfies N0 and N2 over every ring, see `MathlibExt.ClosingForms.CyclicWeights`. For `c ≠ 0`
+and general parameters this is a cited theorem and is not proved here.
 
 -- Ref: [artin-tate-vandenbergh1990].
 -/
@@ -87,4 +92,73 @@ theorem sklyanin_antisymmetric {w : R} (hw : IsUnit w) (h2 : (2 : R) ∈ nonZero
   constructor
   · exact hw.mul_left_cancel (by linear_combination e1)
   · exact (mem_nonZeroDivisors_iff_right.1 h2) _ (hw.mul_left_cancel (by linear_combination e2))
+
+/-! ### Conditions on the ring, and N1 -/
+
+/-- For a primitive cube root of unity, `(w - 1)(w² - 1) = 3`. So all conditions on `w` below hold as soon as `3`
+is not a zero divisor, and none can hold in characteristic three. -/
+theorem three_eq {w : R} (hw : 1 + w + w ^ 2 = 0) : (w - 1) * (w ^ 2 - 1) = 3 := by
+  linear_combination (w - 2) * hw
+
+theorem regular_of_three {w : R} (hw : 1 + w + w ^ 2 = 0) (h3 : (3 : R) ∈ nonZeroDivisors R) :
+    w - 1 ∈ nonZeroDivisors R ∧ w ^ 2 - 1 ∈ nonZeroDivisors R :=
+  mul_mem_nonZeroDivisors.1 (three_eq hw ▸ h3)
+
+/-- The value of a crossing on the volume form is `-w`, and `1 - (-w)` is a unit (the last clause of W2). -/
+theorem one_sub_value_isUnit {w : R} (hw : 1 + w + w ^ 2 = 0) : IsUnit (1 - -w) :=
+  IsUnit.of_mul_eq_one (-w) (by linear_combination -hw)
+
+/-- **N1**: a state of the strand and its dual that is invariant and closes to zero is zero. -/
+theorem no_hidden_charge {w : R} (hw : 1 + w + w ^ 2 = 0) (h3 : (3 : R) ∈ nonZeroDivisors R)
+    (M : Fin 3 → Fin 3 → R) (hc : ∀ i j, w ^ i.val * M i j = M i j * w ^ j.val)
+    (hs : ∀ i j, M (i + 1) (j + 1) = M i j) (ht : ∑ i, M i i = 0) (i j : Fin 3) : M i j = 0 := by
+  obtain ⟨h1, h2⟩ := regular_of_three hw h3
+  have key := commutant_scalar h1 h2 M hc hs
+  have h0 : M 0 0 = 0 := (mem_nonZeroDivisors_iff_right.1 h3) _ (by
+    rw [Fin.sum_univ_three, key 1 1, key 2 2] at ht
+    simp at ht; linear_combination ht)
+  rw [key i j, h0, ite_self]
+
+/-- **No pairing with itself**: a form on two letters that the centre `w` leaves invariant is zero. -/
+theorem no_pairing {w : R} (hw : 1 + w + w ^ 2 = 0) (h3 : (3 : R) ∈ nonZeroDivisors R) (e : Fin 3 → Fin 3 → R)
+    (he : ∀ i j, w ^ 2 * e i j = e i j) (i j : Fin 3) : e i j = 0 :=
+  (mem_nonZeroDivisors_iff_right.1 (regular_of_three hw h3).2) _ (by linear_combination he i j)
+
+/-! ### The contractions of the coform with the volume form -/
+
+/-- One letter of the volume form joined to one letter of the coform, a map from two letters to two. -/
+def contraction (a b c : R) (i j k l : Fin 3) : R := ∑ m, det3 i j m * sklyanin a b c m k l
+
+/-- Two letters joined: the scalar `a - b`. -/
+theorem contraction_two (a b c : R) (i l : Fin 3) :
+    ∑ j, ∑ k, det3 i j k * sklyanin a b c j k l = if i = l then a - b else 0 := by
+  fin_cases i <;> fin_cases l <;> simp [Fin.sum_univ_three, det3, sklyanin] <;> ring
+
+/-- Three letters joined. -/
+theorem contraction_three (a b c : R) :
+    ∑ i, ∑ j, ∑ k, det3 i j k * sklyanin a b c i j k = 3 * (a - b) := by
+  simp [Fin.sum_univ_three, det3, sklyanin]; ring
+
+/-- **The constants do not see the form**: the contraction is an idempotent up to the scalar `a - b`, for all
+`a`, `b`, `c`. With `a - b = 2` these are the constants of the antisymmetric form. -/
+theorem contraction_contraction (a b c : R) (i j m n : Fin 3) :
+    ∑ k, ∑ l, contraction a b c i j k l * contraction a b c k l m n = (a - b) * contraction a b c i j m n := by
+  have h : ∀ r s : Fin 3, ∑ k, ∑ l, sklyanin a b c r k l * det3 k l s = if r = s then a - b else 0 := by
+    intro r s
+    fin_cases r <;> fin_cases s <;> simp [Fin.sum_univ_three, det3, sklyanin] <;> ring
+  have e : ∑ k, ∑ l, contraction a b c i j k l * contraction a b c k l m n =
+      ∑ r, ∑ s, det3 i j r * (∑ k, ∑ l, sklyanin a b c r k l * det3 k l s) * sklyanin a b c s m n := by
+    simp only [contraction, Fin.sum_univ_three]; ring
+  rw [e]
+  simp only [h, contraction, mul_ite, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
+    Finset.mul_sum]
+  exact Finset.sum_congr rfl fun r _ => by ring
+
+/-- **The contraction is a combination of the identity and the exchange only for the antisymmetric form.** -/
+theorem contraction_crossing {a b c x y : R}
+    (h : ∀ i j k l, contraction a b c i j k l =
+      x * (if i = k ∧ j = l then 1 else 0) + y * (if i = l ∧ j = k then 1 else 0)) : b = -a ∧ c = 0 := by
+  have e0 := h 0 0 0 0; have e1 := h 0 1 0 1; have e2 := h 0 1 1 0; have e3 := h 0 1 2 2
+  simp [contraction, Fin.sum_univ_three, det3, sklyanin] at e0 e1 e2 e3
+  exact ⟨by linear_combination e2 + e1 - e0, e3⟩
 end MathlibExt.ClosingForms
