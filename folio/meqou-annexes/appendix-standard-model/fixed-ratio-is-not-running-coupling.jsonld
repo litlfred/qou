@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "A number without a scale cannot equal a running coupling; the scale Λ can be a single number",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-affine-scale-invariance-no-go",
     "papers/meqou-annexes/blocks/prose-sm-params-strong-coupling"
   ],
   "proofs": [

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-tm1-cleared-rank-one-projectors",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tm1-cleared-rank-one-projectors",
+  "kind": "proof",
+  "title": "Proof of the cleared rank-one $\\mathrm{TM}_1$ projector identities",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tm1-cleared-rank-one-projectors"
+  ],
+  "text": "tm1-cleared-rank-one-projectors-proof.md",
+  "provenance": "authored"
+}

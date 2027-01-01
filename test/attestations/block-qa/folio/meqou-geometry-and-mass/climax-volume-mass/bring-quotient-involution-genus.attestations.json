@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/bring-quotient-involution-genus",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/bring-quotient-involution-genus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "19c76d3be5f4",
+          "ts": "525b37fc8cd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:bring-quotient-involution-genus against QOU.EightfoldWay.MesonQuotientGenusReading.mesonIndex_three_iff_transposition: items 1-4 match fixedSum values (4, 2, 4), N(g)=3 iff transposition distribution, and genus-4 / genus-1 Habiro norms over [CommRing R] with units q, p, 2."
+      }
+    ]
+  }
+}

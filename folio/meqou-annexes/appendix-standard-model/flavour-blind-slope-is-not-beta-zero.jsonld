@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "A slope that does not see the number of flavours is not the one-loop beta coefficient",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go",
     "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression"
   ],
   "proofs": [

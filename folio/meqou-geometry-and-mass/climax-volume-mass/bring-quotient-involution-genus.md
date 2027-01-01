@@ -1,0 +1,6 @@
+*Let $k$ range over conjugacy-class distributions of subgroups $H \le S_5 = \operatorname{Aut}(B)$, and let $\mathrm{fixedSum}(k) = \sum_i k_i\,\chi_{[2,1,1,1]}(i)$, which equals $|H| \cdot g(B/H)$ by [the Bring quotient genus proposition](#prop:bring-quotient-genus) \cite{braden-disney-hogg-2022}. Put $N(g) = 2g + 1$. Then:*
+
+1. *$\mathrm{fixedSum}(k)$ equals $1 \cdot 4$ for the trivial subgroup, $2 \cdot 1$ for the transposition subgroup $\langle (0\,1) \rangle$, and $2 \cdot 2$ for the double-transposition subgroup $\langle (0\,1)(2\,3) \rangle$, all three appearing in the $19$-class subgroup table. Under $N(g) = 2g + 1$, these yield $N = 9, 3, 5$.*
+2. *If $k$ is either the transposition distribution or the double-transposition distribution and $\mathrm{fixedSum}(k) = 2g$, then $N(g) = 3$ if and only if $k$ is the transposition distribution.*
+3. *Let $R$ be a commutative ring, $q \in R^\times$ a unit, and $p \in R$. Put $[2]_q = q + q^{-1}$ and define the genus-$g$ Habiro norm as $[2]_q \cdot (p\,b_1)^{-1}$ with $b_1 = 2g$ (using `Ring.inverse`). At $g = 4$ this equals $[2]_q\,(8p)^{-1}$, and at $g = 1$ it equals $[2]_q\,(2p)^{-1}$.*
+4. *If $p$ and $2$ are units in $R$, then the genus-$1$ norm factors as $([2]_q \cdot 2^{-1})\,p^{-1}$, evaluates to $p^{-1}$ at $q = 1$, and satisfies $p^{-1} = 2\,(p \cdot b_1(T^2))^{-1}$.*

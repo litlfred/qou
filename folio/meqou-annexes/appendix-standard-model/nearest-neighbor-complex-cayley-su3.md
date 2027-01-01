@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the nearest-neighbor cleared skew-Cayley $\mathrm{SU}(3)$ theorem](#meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3); this block records its Standard Model specialisation.
+
 Let $R$ be a strict linearly ordered commutative ring, and let $R[i] = R \times R$ carry formal Gaussian addition, multiplication $(x_1, y_1)(x_2, y_2) = (x_1 x_2 - y_1 y_2, x_1 y_2 + y_1 x_2)$, conjugation $\overline{(x, y)} = (x, -y)$, and squared norm $|z|^2 = x^2 + y^2 \in R$. For $z_{12}, z_{23}, z_{13} \in R[i]$, define the trace-free $3 \times 3$ skew-Hermitian generator
 $$
   K(z_{12}, z_{23}, z_{13})

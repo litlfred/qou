@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the Bring order-two quotient genus and Habiro-norm proposition](#meqou-geometry-and-mass:prop:bring-quotient-involution-genus); this block records its Standard Model specialisation.
+
 *Let $k$ range over class distributions of subgroups $H \le S_5 = \mathrm{Aut}(\text{Bring})$, and let $\mathrm{fixedSum}(k) = \sum_i k_i\,\chi_{[2,1,1,1]}(i)$, which is $|H| \cdot g(\text{Bring}/H)$ by [the genus of the quotients](#meqou-geometry-and-mass:prop:bring-quotient-genus). Then:*
 
 1. *$\mathrm{fixedSum}$ is $1 \cdot 4$ for the trivial group, $2 \cdot 1$ for $\langle(01)\rangle$ and $2 \cdot 2$ for $\langle(01)(23)\rangle$ (`trivial_quotient_genus_four`, `transposition_quotient_genus_one`, `doubleTransposition_quotient_genus_two`). All three are rows of the 19-class table (`candidates_in_table`). With $N(g) = 2g+1$ these give $N = 9, 3, 5$ (`quotient_index_values`).*

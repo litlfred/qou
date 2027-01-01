@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Strand charges are Bring's holomorphic differentials up to sign",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5",
     "papers/meqou-annexes/blocks/prop-strand-count-from-bring",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-harmonic-types",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials",

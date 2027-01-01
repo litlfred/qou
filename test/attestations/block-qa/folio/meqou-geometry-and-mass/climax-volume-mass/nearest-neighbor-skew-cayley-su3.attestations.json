@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/nearest-neighbor-skew-cayley-su3",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/nearest-neighbor-skew-cayley-su3"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fcca7f0b111a",
+          "ts": "7cfca09b52f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:nearest-neighbor-skew-cayley-su3 against QOU.StandardModel.StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_package: items 1-4 match all four conjuncts over [CommRing R][LinearOrder R][IsStrictOrderedRing R] and R[i] (triangle-loop Im det, nearest-neighbor real det, cleared SU(3) unitarity/det, positive bi-unitary product det, and nonzero Im(V12 conj(V13)))."
+      }
+    ]
+  }
+}

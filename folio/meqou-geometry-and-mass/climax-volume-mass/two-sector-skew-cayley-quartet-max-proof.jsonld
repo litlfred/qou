@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-two-sector-skew-cayley-quartet-max",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-sector-skew-cayley-quartet-max",
+  "kind": "proof",
+  "title": "Proof of two-sector skew-Cayley unitarity, quadrature, and quartet maximization",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max"
+  ],
+  "text": "two-sector-skew-cayley-quartet-max-proof.md",
+  "provenance": "authored"
+}

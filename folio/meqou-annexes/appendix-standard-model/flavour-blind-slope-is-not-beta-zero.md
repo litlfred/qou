@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the parameter-blind linear-slope obstruction proposition](#meqou-geometry-and-mass:prop:parameter-blind-linear-slope-no-go); this block records its Standard Model specialisation.
+
 *Let $R$ be a commutative ring in which $6 \neq 0$.*
 
 *If $s \colon R \times R \to R$ satisfies $s(3, n) = s(3, 0)$ for all $n$, then $s$ is not the function $(N, n) \mapsto 11N - 2n$.*

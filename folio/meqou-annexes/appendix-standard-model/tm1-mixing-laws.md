@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the cleared rank-one $\mathrm{TM}_1$ projector proposition](#meqou-geometry-and-mass:prop:tm1-cleared-rank-one-projectors); this block records its Standard Model specialisation.
+
 *Let $R$ be a commutative ring, and adjoin $\sigma$ and $i$ with $\sigma^2 = 6$ and $i^2 = -1$. Conjugation sends $i$ to $-i$ and fixes $\sigma$. For $t_1, t_2 \in R$ put $z = t_1 + i t_2$, $|z|^2 = t_1^2 + t_2^2$, $D = 1 + |z|^2$ and $N = 1 - |z|^2$. Let $\Pi_1, \Pi_2, \Pi_3$ be the matrices obtained by clearing denominators in $6D^2\,|c_1\rangle\langle c_1|$, $6D^2\,|u_2\rangle\langle u_2|$, $6D^2\,|u_3\rangle\langle u_3|$, where*
 
 $$

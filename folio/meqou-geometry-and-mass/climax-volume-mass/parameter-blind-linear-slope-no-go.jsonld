@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:parameter-blind-linear-slope-no-go",
+  "kind": "proposition",
+  "title": "Parameter-blind functions cannot match $11N - 2n$, and discrete Hecke step identities",
+  "tags": [
+    "algebra",
+    "hecke-algebra",
+    "no-go",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind",
+  "text": "parameter-blind-linear-slope-no-go.md",
+  "provenance": "authored"
+}

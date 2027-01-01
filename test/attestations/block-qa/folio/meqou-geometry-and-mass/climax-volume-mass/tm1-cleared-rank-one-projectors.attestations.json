@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ffad33974a7",
+          "ts": "8faaf60feb96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:tm1-cleared-rank-one-projectors against QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws (and tm1_projectors_complete_hermitian_idempotent_orthogonal, tm1_vs_tm2_q_step_solar_discriminator): items 1-5 match all cleared R[sigma,i] projector, diagonal, off-diagonal quartet, and ordered-ring TM1/TM2 identities."
+      }
+    ]
+  }
+}

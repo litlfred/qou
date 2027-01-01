@@ -5,7 +5,7 @@ export default proposition({
   title: "A number without a scale cannot equal a running coupling; the scale Λ can be a single number",
   lean: { ref: "qou:QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s" },
   proofs: ["prf:fixed-ratio-is-not-running-coupling"],
-  uses: ["prose:sm-params-strong-coupling"],
+  uses: ["meqou-geometry-and-mass:prop:affine-scale-invariance-no-go", "prose:sm-params-strong-coupling"],
   cites: ["gross-wilczek1973", "politzer1973"],
   tags: ["standard-model", "strong-coupling", "renormalisation-group", "lambda-qcd"],
   authorNotes: [

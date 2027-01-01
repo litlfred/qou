@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:two-sector-skew-cayley-quartet-max",
+  "kind": "theorem",
+  "title": "Two-sector cleared skew-Cayley product, phase quadrature, and strict quartet maximization",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3"
+  ],
+  "tags": [
+    "algebra",
+    "skew-cayley",
+    "su3",
+    "rephasing",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package",
+  "text": "two-sector-skew-cayley-quartet-max.md",
+  "provenance": "authored"
+}

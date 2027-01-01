@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-affine-scale-invariance-no-go",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:affine-scale-invariance-no-go",
+  "kind": "proof",
+  "title": "Proof of affine strict monotonicity and scale-invariant intercept",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-affine-scale-invariance-no-go"
+  ],
+  "text": "affine-scale-invariance-no-go-proof.md",
+  "provenance": "authored"
+}

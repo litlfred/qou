@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
         "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Items 1-2 match static_trace_ratio_cannot_equal_running_alpha_s."
+      },
+      {
+        "field_hash": {
+          "md": "1ab13c6d7468",
+          "ts": "adf8c886a9e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:affine-scale-invariance-no-go; mathematical statement and QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s agreement unchanged."
       }
     ]
   }

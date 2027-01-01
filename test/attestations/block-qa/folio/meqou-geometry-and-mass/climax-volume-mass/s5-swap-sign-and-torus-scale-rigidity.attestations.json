@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/s5-swap-sign-and-torus-scale-rigidity",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/s5-swap-sign-and-torus-scale-rigidity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3bf698c3a802",
+          "ts": "d5c2e7923c38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:s5-swap-sign-and-torus-scale-rigidity against QOU.EightfoldWay.MesonSwapAndScaleUniformity.uniform_scale_eq_inv_p_iff: items 1-5 match S_5 transposition/double-transposition support & sign separation, q([2]_q-2)=(q-1)^2, domain q=1 iff, and genus-1 norm = p^{-1} iff [2]_q=2."
+      }
+    ]
+  }
+}

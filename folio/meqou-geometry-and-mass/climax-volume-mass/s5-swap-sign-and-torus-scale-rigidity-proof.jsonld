@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-s5-swap-sign-and-torus-scale-rigidity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:s5-swap-sign-and-torus-scale-rigidity",
+  "kind": "proof",
+  "title": "Proof of $S_5$ involution sign separation and torus-scale rigidity",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-swap-sign-and-torus-scale-rigidity"
+  ],
+  "text": "s5-swap-sign-and-torus-scale-rigidity-proof.md",
+  "provenance": "authored"
+}

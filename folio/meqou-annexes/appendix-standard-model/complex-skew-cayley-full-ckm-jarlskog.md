@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the two-sector cleared skew-Cayley quartet maximization theorem](#meqou-geometry-and-mass:thm:two-sector-skew-cayley-quartet-max); this block records its Standard Model specialisation.
+
 Let $R$ be a strictly linearly ordered commutative ring, and let $R[i] := R \times R$ denote the formal Gaussian ring with multiplication $(a, b)(c, d) = (ac - bd,\, ad + bc)$, conjugation $\overline{(a, b)} = (a, -b)$, and squared modulus $|(a, b)|^2 = a^2 + b^2$. For any two nearest-neighbor skew-Hermitian $3 \times 3$ generation generators ($z_{13}^{(u)} = z_{13}^{(d)} = 0$) with amplitudes $w_{12}, w_{23}, z_{12}, z_{23} \in R[i]$, define the real sector denominators
 $$
 D_u := 1 + |w_{12}|^2 + |w_{23}|^2, \qquad

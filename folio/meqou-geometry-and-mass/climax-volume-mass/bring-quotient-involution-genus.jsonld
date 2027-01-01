@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-involution-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-quotient-involution-genus",
+  "kind": "proposition",
+  "title": "Order-two Bring quotient genera, index $N(g) = 2g + 1$, and genus-$g$ Habiro norms",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus"
+  ],
+  "cites": [
+    "references/braden-disney-hogg-2022"
+  ],
+  "tags": [
+    "brings-surface",
+    "quotient-genus",
+    "habiro-norm",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonQuotientGenusReading.mesonIndex_three_iff_transposition",
+  "text": "bring-quotient-involution-genus.md",
+  "provenance": "authored"
+}

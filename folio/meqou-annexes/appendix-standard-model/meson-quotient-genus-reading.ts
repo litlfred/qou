@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:meson-quotient-genus-reading",
   title: "The meson as a Bring quotient: genus 1 and the 1/p torus scale (a reading)",
   lean: { ref: "qou:QOU.EightfoldWay.MesonQuotientGenusReading.mesonIndex_three_iff_transposition" },
-  uses: ["rem:torus-genus-index-reading", "prop:parabolic-pair-family", "meqou-geometry-and-mass:prop:bring-quotient-genus"],
+  uses: ["meqou-geometry-and-mass:prop:bring-quotient-involution-genus", "rem:torus-genus-index-reading", "prop:parabolic-pair-family", "meqou-geometry-and-mass:prop:bring-quotient-genus"],
   cites: ["braden-disney-hogg-2022"],
   tags: ["standard-model", "meson", "brings-surface", "reading", "scope"],
   authorNotes: [

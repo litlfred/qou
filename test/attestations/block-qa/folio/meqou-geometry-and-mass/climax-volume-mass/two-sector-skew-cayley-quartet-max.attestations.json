@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/two-sector-skew-cayley-quartet-max",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/two-sector-skew-cayley-quartet-max"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0105563b9edb",
+          "ts": "54b8c445298d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:two-sector-skew-cayley-quartet-max against QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package: items 1-3 match all conjuncts over strictly ordered [CommRing R] and R[i] (two-sector unitarity & real cube det, circle interference & orthogonal quadrature, subblock quartet equality, s_1 linearity, and strict max at (0,1))."
+      }
+    ]
+  }
+}

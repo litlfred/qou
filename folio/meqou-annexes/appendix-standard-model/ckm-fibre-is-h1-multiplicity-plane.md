@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the rank-two multiplicity plane of Bring's first cohomology](#meqou-geometry-and-mass:prop:bring-h1-multiplicity-plane); this block records its Standard Model specialisation.
+
 *Let $R$ be a commutative ring in which $30$ is a unit, for instance $\mathbb{R}$. Let $H^1(B;R)$ be the first cohomology of :refterm[Bring's surface]{#meqou-foundations:brings-surface}, computed from the cells of [the Bring map](#meqou-geometry-and-mass:lem:bring-map-euler-characteristic), and let $c^*$ be the action on it of the orientation-reversing symmetry $c$ of the map: right multiplication of the darts by $(2\,4)$. Let $W$ be the representation of $S_5$ on the vectors of $R^5$ with coordinate sum $0$, so that $W \otimes \mathrm{sgn}$ is $[2,1,1,1]$. Then:*
 
 1. *$H^1(B;R) \cong M \otimes (W \otimes \mathrm{sgn})$ as an $S_5$-module, with $M$ free of rank $2$. Every endomorphism of $H^1(B;R)$ that commutes with $S_5$ is $X \otimes 1$ for a map $X$ of $M$. The map $c^*$ commutes with $S_5$, so it is $\sigma \otimes 1$, and $\sigma^2 = 1$.*

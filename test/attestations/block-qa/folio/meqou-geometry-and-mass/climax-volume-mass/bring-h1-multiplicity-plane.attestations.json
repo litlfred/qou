@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/bring-h1-multiplicity-plane",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/bring-h1-multiplicity-plane"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "28f16544d9d9",
+          "ts": "367bce8499a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:bring-h1-multiplicity-plane against MathlibExt.BringMirrorCohomology.multiplicity_plane: items 1-4 match existence of J, S_5-equivariant normal form H^1(B;R) = R^2 x (W x sgn) with J and sigma, centraliser p+rJ, and sigma-conjugation p-rJ over [CommRing R] with 30 a unit."
+      }
+    ]
+  }
+}

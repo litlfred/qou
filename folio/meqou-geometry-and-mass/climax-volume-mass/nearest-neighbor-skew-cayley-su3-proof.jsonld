@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-nearest-neighbor-skew-cayley-su3",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nearest-neighbor-skew-cayley-su3",
+  "kind": "proof",
+  "title": "Proof of nearest-neighbor cleared skew-Cayley $\\mathrm{SU}(3)$ unitarity and determinant positivity",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3"
+  ],
+  "text": "nearest-neighbor-skew-cayley-su3-proof.md",
+  "provenance": "authored"
+}

@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the affine strict monotonicity and scale-invariant intercept proposition](#meqou-geometry-and-mass:prop:affine-scale-invariance-no-go); this block records its Standard Model specialisation.
+
 *Let $R$ be a strictly ordered commutative ring and $b, L_1, L_2, a_1, a_2 \in R$ with $b > 0$, $L_1 < L_2$ and $a_2 - a_1 = b\,(L_2 - L_1)$. Then:*
 
 1. *$a_1 < a_2$, so no $c \in R$ satisfies both $a_1 = c$ and $a_2 = c$.*

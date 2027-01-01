@@ -38,6 +38,20 @@
         },
         "reviewed_tree": "c412fa68843853a75751665d184dd04501e1aa1f",
         "evidence": "The five items are unchanged and match the theorems named in them. New here: the sentence that fixedSum is |H| g(Bring/H) is sum_psi with bring_quotient_genus (genus of the quotient Riemann surface for every subgroup of S5). The two hypothesis classes, the measure and the period symbol stay marked as a reading."
+      },
+      {
+        "field_hash": {
+          "md": "3bbad115d199",
+          "ts": "f1fd5fe63f35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:bring-quotient-involution-genus; mathematical statement and QOU.EightfoldWay.MesonQuotientGenusReading.mesonIndex_three_iff_transposition agreement unchanged."
       }
     ]
   }

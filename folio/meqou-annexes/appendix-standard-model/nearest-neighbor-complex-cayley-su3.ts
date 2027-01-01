@@ -7,7 +7,7 @@ export default theorem({
   },
   title:
     "Nearest-neighbor complex skew-Cayley $\\mathrm{SU}(3)$ unitarity, strictly real positive bi-unitary quark-mass determinant, and coexistence of $\\bar{\\theta}_{\\mathrm{tree}} = 0$ with non-zero Jarlskog CP violation",
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3", 
     "meqou-foundations:def:gauge-action-groupoid",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The meson pair exchange is an odd swap, and the torus scale is 1/p only when [2]_q = 2",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-swap-sign-and-torus-scale-rigidity",
     "papers/meqou-annexes/blocks/prop-meson-quotient-genus-reading"
   ],
   "tags": [

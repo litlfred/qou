@@ -22,6 +22,20 @@
         "reviewed_at": "2026-12-26T13:48:22.648933Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Items 1-5 match lean/QOU/EightfoldWay/MesonSwapAndScaleUniformity.lean by name (exchange_isSwap, exchange_support_two, exchange_sign, involution_support_two_isSwap, two_pair_exchange_*, table_sign_separates, candidate_classes, q_mul_twoQ_sub_two, twoQ_eq_two_iff(_domain), uniform_scale_eq_inv_p_iff = lean.ref, with hyps p, 2 units, q unit). Scope paragraph correctly says no instance of MesonSwapIsTransposition/MesonEmScaleReading is built. Proof .md matches. Compiled against rebuilt MesonQuotientGenusReading cone: exit 0, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "66c4405e3215",
+          "ts": "76dd6095e039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:s5-swap-sign-and-torus-scale-rigidity; mathematical statement and QOU.EightfoldWay.MesonSwapAndScaleUniformity.uniform_scale_eq_inv_p_iff agreement unchanged."
       }
     ]
   }

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The rank-two fibre is the multiplicity plane of Bring's first cohomology",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane",
     "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation"

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Mixing laws when the first tribimaximal column is kept",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tm1-cleared-rank-one-projectors",
     "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
     "papers/meqou-annexes/blocks/ident-bring-a4-seesaw-pmns-weinberg-lock"
   ],

@@ -1,0 +1,3 @@
+If $s(N, n) = 11N - 2n$ for all $N, n \in R$, then $s(3, 0) = 33$ and $s(3, 3) = 27$. Parameter-blindness $s(3, 3) = s(3, 0)$ yields $27 = 33$, hence $6 = 0$, contradicting the hypothesis $6 \neq 0$.
+
+For the three companion identities: $(k + 1)(k + N) - k(k + 1 + N) = N$ by expansion; writing the numerator of $J(k, q)$ as $kA + B$ with $A = q^8 + 2q^4 + 5$ and $B = 3q^8 + 2q^4 - 5 = (q^4 - 1)(3q^4 + 5) = (q^2 - 1)(q^2 + 1)(3q^4 + 5)$, the cleared step $8q^2\bigl(k((k + 1)A + B) - (k + 1)(kA + B)\bigr)$ equals $-8q^2 B$, whose sign reverses under $q \mapsto q^{-1}$ when $q > 1$; and $(N - c_1 - c_2) - (0 - c_1 - c_2) = N$, while $\kappa_1 = 0$ kills the $\log \ell$ term. $\square$

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-s5-swap-sign-and-torus-scale-rigidity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s5-swap-sign-and-torus-scale-rigidity",
+  "kind": "proposition",
+  "title": "Sign separation of $S_5$ involutions and torus-scale rigidity at $[2]_q = 2$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-involution-genus"
+  ],
+  "tags": [
+    "brings-surface",
+    "symmetric-group",
+    "habiro-norm",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonSwapAndScaleUniformity.uniform_scale_eq_inv_p_iff",
+  "text": "s5-swap-sign-and-torus-scale-rigidity.md",
+  "provenance": "authored"
+}

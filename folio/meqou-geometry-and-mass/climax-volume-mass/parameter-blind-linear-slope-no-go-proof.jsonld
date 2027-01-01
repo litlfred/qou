@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-parameter-blind-linear-slope-no-go",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:parameter-blind-linear-slope-no-go",
+  "kind": "proof",
+  "title": "Proof of the parameter-blind linear-slope obstruction and discrete step identities",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go"
+  ],
+  "text": "parameter-blind-linear-slope-no-go-proof.md",
+  "provenance": "authored"
+}

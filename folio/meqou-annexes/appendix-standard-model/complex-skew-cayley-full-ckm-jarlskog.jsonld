@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Two-sector nearest-neighbor complex skew-Cayley $\\mathrm{SU}(3)$ CKM product, $|V_{ub}|$ phase interference, and strict maximization of Jarlskog CP violation at $\\varphi_1 = \\pi / 2$",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prop-strand-slot-separates-gen1",

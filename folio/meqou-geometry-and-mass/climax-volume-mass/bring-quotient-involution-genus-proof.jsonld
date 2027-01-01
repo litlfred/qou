@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-quotient-involution-genus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-quotient-involution-genus",
+  "kind": "proof",
+  "title": "Proof of the Bring order-two quotient genus and Habiro-norm identities",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-involution-genus"
+  ],
+  "text": "bring-quotient-involution-genus-proof.md",
+  "provenance": "authored"
+}

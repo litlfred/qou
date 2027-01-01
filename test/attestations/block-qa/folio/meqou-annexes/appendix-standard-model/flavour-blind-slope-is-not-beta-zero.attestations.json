@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
         "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Main statement is not_renormalisationScaleVariablePremise_of_nf_blind; listed identities rechecked in exact arithmetic."
+      },
+      {
+        "field_hash": {
+          "md": "c55f24754c22",
+          "ts": "29b5eda2f792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:parameter-blind-linear-slope-no-go; mathematical statement and QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind agreement unchanged."
       }
     ]
   }

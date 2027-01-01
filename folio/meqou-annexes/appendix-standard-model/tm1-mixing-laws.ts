@@ -5,7 +5,7 @@ export default proposition({
   title: "Mixing laws when the first tribimaximal column is kept",
   lean: { ref: "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws" },
   proofs: ["prf:tm1-mixing-laws"],
-  uses: ["thm:bring-a4-seesaw-pmns-weinberg-lock", "ident:bring-a4-seesaw-pmns-weinberg-lock"],
+  uses: ["meqou-geometry-and-mass:prop:tm1-cleared-rank-one-projectors", "thm:bring-a4-seesaw-pmns-weinberg-lock", "ident:bring-a4-seesaw-pmns-weinberg-lock"],
   cites: ["albright-rodejohann2009", "jarlskog1985"],
   tags: ["standard-model", "neutrinos", "pmns", "trimaximal", "cp-violation"],
   authorNotes: [

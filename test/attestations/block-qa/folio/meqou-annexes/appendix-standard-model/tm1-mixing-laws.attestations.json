@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "0cb36f5644392397d4f4a5452ae5626cafdaf324",
         "evidence": "Re-reviewed after a one-clause wording change in the Scope note (2026-12-29, reviewer also wrote the change). Items 1-4 compared with tm1_projectors_complete_hermitian_idempotent_orthogonal and tm1_reactor_atmospheric_octant_and_jarlskog_laws, and recomputed symbolically; the TM1/TM2 inequalities compared with tm1_vs_tm2_q_step_solar_discriminator. The changed clause is outside the numbered items and not part of the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "d248a94ecfbb",
+          "ts": "27c74a0a8b4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:tm1-cleared-rank-one-projectors; mathematical statement and QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws agreement unchanged."
       }
     ]
   }

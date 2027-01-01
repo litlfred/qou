@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-affine-scale-invariance-no-go",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:affine-scale-invariance-no-go",
+  "kind": "proposition",
+  "title": "Strict monotonicity and scale-invariant intercept of affine laws over ordered rings",
+  "tags": [
+    "algebra",
+    "ordered-ring",
+    "no-go",
+    "anti-fit"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s",
+  "text": "affine-scale-invariance-no-go.md",
+  "provenance": "authored"
+}

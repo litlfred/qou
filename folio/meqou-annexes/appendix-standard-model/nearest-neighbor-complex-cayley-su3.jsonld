@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Nearest-neighbor complex skew-Cayley $\\mathrm{SU}(3)$ unitarity, strictly real positive bi-unitary quark-mass determinant, and coexistence of $\\bar{\\theta}_{\\mathrm{tree}} = 0$ with non-zero Jarlskog CP violation",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prop-strand-slot-separates-gen1"

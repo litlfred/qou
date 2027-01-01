@@ -1,3 +1,5 @@
+*Volume 1 core:* The ring-theoretic and geometric statement below is proved in full particle-free generality in [the $S_5$ involution sign separation and torus-scale rigidity proposition](#meqou-geometry-and-mass:prop:s5-swap-sign-and-torus-scale-rigidity); this block records its Standard Model specialisation.
+
 *Work with permutations of five strands, $\mathrm{Perm}(\mathrm{Fin}\,5)$.*
 
 1. *For $i \ne j$, the exchange $(i\,j)$ is a swap, moves exactly two strands, and has sign $-1$ (`exchange_isSwap`, `exchange_support_two`, `exchange_sign`). Any permutation that moves exactly two strands is a swap (`involution_support_two_isSwap`).*

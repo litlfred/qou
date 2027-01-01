@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-tm1-cleared-rank-one-projectors",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tm1-cleared-rank-one-projectors",
+  "kind": "proposition",
+  "title": "Cleared rank-one projectors fixing the first tribimaximal column over $R[\\sigma, i]$",
+  "tags": [
+    "algebra",
+    "unitary-matrix",
+    "projectors",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws",
+  "text": "tm1-cleared-rank-one-projectors.md",
+  "provenance": "authored"
+}
