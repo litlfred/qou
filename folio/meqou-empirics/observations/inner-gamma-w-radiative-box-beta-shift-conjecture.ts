@@ -19,7 +19,7 @@ export default conjecture({
     "conj:weak-axial-cabibbo-cayley",
     "conj:neutron-lifetime-weak-bridge",
     "rem:neutron-outer-radiative-dressing",
-    "conj:fcc-gamow-teller-halflife-selection",
+    "rem:fcc-gamow-teller-halflife-selection",
   ],
   cites: [
     "sirlin1967",

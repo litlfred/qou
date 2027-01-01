@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T21:41:28.498552+00:00",
-  "commitSha": "16548ba549d8d1bc708b1fe2f06e661fb9a341ff",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:21:28.190869+00:00",
+  "commitSha": "d04b87ad79290d2c3b11a6896c1ef59eca66c1bc",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "925a35274440",
-  "scriptCommitSha": "9a2269af55d898be958ad3b978bc29ba0ff24c75",
+  "scriptHash": "eb7b481cf532",
+  "scriptCommitSha": "7d52763c177db9a33bc804515f1de7367d58e287",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -758,27 +760,6 @@
         ],
         "name": "binding with full bond share on A<=4"
       },
-      "binding_edge_share_unknown_mechanism": {
-        "status": "Selected",
-        "derivation_status": "selected",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
-        "basis": "docs/coordination/owner-rulings.md",
-        "basis_excerpt": "Rows built on a selected row become Selected",
-        "gloss": "selected by inheritance (the one-cell switch point of the one-cell edge-share row); conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 (proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row",
-        "depends_on": [
-          {
-            "row": "binding_one_cell_edge_share",
-            "verified": true,
-            "note": "same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2"
-          }
-        ],
-        "rests_on": [
-          "A1",
-          "A2",
-          "A14"
-        ],
-        "name": "binding with unknown-mechanism bulk share"
-      },
       "q_beta_pauli_ladder": {
         "status": "Selected",
         "derivation_status": "selected",
@@ -1394,10 +1375,10 @@
             "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
           },
           {
-            "label": "conj:nine-strand-hopf-quantum",
+            "label": "rem:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
-            "title": "C9-H: the electron's Hopf quantum is carried through"
+            "title": "C9-H (reading): the electron's Hopf quantum is carried through"
           },
           {
             "label": "conj:nine-strand-electron-anchor",
@@ -1413,7 +1394,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
         "basis_excerpt": "Selected, not Conditional",
-        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0; the scale Lambda = 8G m_e was chosen among corpus scales (this row = the 8G backup x 1.000206) and the sinh normaliser among four bar-parity-allowed ones (red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"
+        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0; the scale Lambda = 8G m_e was chosen among corpus scales (this row = the 8G backup x 1.000206) (red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); the sinh normaliser s - 1/s rests on one named premise, the Jackson grid weight is the pivotal weight of a letter of V (size from the crossing and W0, sign from W2; QOU.Audit.SelectedChoiceCuts, owner card 2027-01-01 'Named premise on the row'); the Borromean octahedral state sum reads the grid step as q^(+-2), the ratio of V's two pivotal weights, not q^(+-1) (probe 2027-01-01, thm:borromean-n-dim-jones; owner card 2027-01-01 'Both: fix the page and add the note'); also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"
       },
       "q_beta_tritium_15_strand": {
         "status": "Selected",
@@ -1421,7 +1402,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
         "basis_excerpt": "Selected, not Conditional",
-        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on the production derived Coulomb, owner card 2026-12-04",
+        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on every Coulomb energy the model computes, never on the measured mirror split, owner card 2026-12-04",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -1775,10 +1756,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1815,10 +1796,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1865,10 +1846,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -2040,7 +2021,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 50,
+      "Selected": 49,
       "Conditional": 46,
       "Identification": 1,
       "Unclassified": 0
@@ -2132,8 +2113,8 @@
           "status": "Open. PR #12799 (merged): the site sum's pair density has mean radius exactly 3a, so 2d = 3λ̄_π under the reading that the spacing is the mean; both classes restated (they had trivial instances)."
         },
         "A14": {
-          "item": "Edge-share alternatives: `EdgeShareIsMarkovPowerOfCellsUncapped`, `OneCellEdgeShareRule`, `BulkShareIsMarkovPowerSqrtTwo`, `PerNucleonPortBudget`",
-          "where": "`QOU/Transcendental/Nuclear/…Uncapped.lean`, `QOU/Core/OneCellEdgeShareRule.lean`, `QOU/Core/BulkShareUnknownMechanism.lean`, `QOU/Nuclear/NuclearBindingConjectures.lean`",
+          "item": "Edge-share alternatives: `EdgeShareIsMarkovPowerOfCellsUncapped`, `OneCellEdgeShareRule`, `PerNucleonPortBudget`",
+          "where": "`QOU/Transcendental/Nuclear/…Uncapped.lean`, `QOU/Core/OneCellEdgeShareRule.lean`, `QOU/Nuclear/NuclearBindingConjectures.lean`",
           "status": "Open; settled together with A3 and A5."
         },
         "A15": {
@@ -2288,7 +2269,6 @@
         "binding_quartet_loop_law_l2",
         "binding_quartet_cell_law_h",
         "binding_quartet_cell_law_l2",
-        "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",
         "q_beta_pauli_ladder",

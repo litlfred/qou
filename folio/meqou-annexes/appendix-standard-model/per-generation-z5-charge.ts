@@ -11,7 +11,7 @@ export default definition({
     "meqou-standard-model:def:standard-model",
     "conj:ckm-three-plus-one-lines",
     "prop:even-strand-generation",
-    "thm:nearest-neighbor-complex-cayley-su3",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
   ],
   cites: [

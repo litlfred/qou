@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "artin1947",
+  "type": "article-journal",
+  "title": "Theory of Braids",
+  "author": [
+    {
+      "family": "Artin",
+      "given": "E."
+    }
+  ],
+  "container-title": "The Annals of Mathematics",
+  "volume": "48",
+  "issue": "1",
+  "page": "101",
+  "issued": {
+    "date-parts": [
+      [
+        1947
+      ]
+    ]
+  },
+  "DOI": "10.2307/1969218",
+  "note": "Checked against Crossref (doi:10.2307/1969218) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

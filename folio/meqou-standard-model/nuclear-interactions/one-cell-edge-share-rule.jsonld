@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-one-cell-edge-share-rule",
+  "@id": "papers/meqou-standard-model/blocks/def-one-cell-edge-share-rule",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:one-cell-edge-share-rule",
-  "kind": "conjecture",
+  "label": "def:one-cell-edge-share-rule",
+  "kind": "definition",
   "title": "One-cell-edge share rule",
   "tags": [
     "nuclear-binding",

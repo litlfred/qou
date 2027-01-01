@@ -9,7 +9,7 @@ export default theorem({
     "Four-nucleon Wigner--Casimir invariance, Myers--\\'Swi\\k{a}tecki--Danielewicz droplet stiffening, Davies--Nix Yukawa-folded Maxwell $1/r$ sum-of-squares softening, and the actinide deformation sign-trap law",
   uses: [
     "thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "conj:prolate-fcc-quadrupole-wkb",
+    "def:prolate-fcc-quadrupole-wkb",
   ],
   cites: [
     "davies-nix1976",
