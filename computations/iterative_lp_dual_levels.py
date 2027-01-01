@@ -212,7 +212,7 @@ def main() -> int:
             f = sp.lambdify(q, sym, modules=["mpmath"])
             v = mp.mpf(str(f(Q_MP)))
             c_ell_at_q0[p][ell] = v
-            print(f"{float(v):>10.5f}  ", end="")
+            print(f"{mp.nstr(v, 7):>10}  ", end="")
         print()
 
     # u^{(ℓ)*}(proton) at each level
@@ -232,12 +232,12 @@ def main() -> int:
         )
         u_l = m_e_mp * tr_M_Pl_beta / qfact_3_at_q0
         u_levels_proton[ell] = u_l
-        print(f"  {ell:<3} {float(u_l):<22.10f} {float(tr_M_Pl_beta):<22.10f}")
+        print(f"  {ell:<3} {mp.nstr(u_l, 12):<22} {mp.nstr(tr_M_Pl_beta, 12):<22}")
 
     sum_u = sum(u_levels_proton.values())
-    print(f"\n  Σ_{{ℓ=0}}^{{3}} u^{{(ℓ)*}}(proton) = {float(sum_u):.6f} MeV")
+    print(f"\n  Σ_{{ℓ=0}}^{{3}} u^{{(ℓ)*}}(proton) = {mp.nstr(sum_u, 10)} MeV")
     print(f"  CODATA m_p = {M_P_MEV} MeV")
-    err_pct = (float(sum_u) - M_P_MEV) / M_P_MEV * 100
+    err_pct = (float(sum_u) - M_P_MEV) / M_P_MEV * 100  # float64-ok: frozen witness sum_vs_codata_pct float (zero-drift)
     print(f"  Discrepancy: {err_pct:+.4f}% (sum-of-shadow-prices doesn't match CODATA m_p)")
 
     print()
@@ -266,8 +266,8 @@ def main() -> int:
     tr_M_n_at_q0 = mp.mpf("1.2482482717548397202242497985371807788067261625718")
     tr_M_p_at_q0 = mp.mpf(str(_trm_census["data"]["claims"]["TR_M_AT_Q0_p"]["value"]))
     n_over_p_ratio = tr_M_n_at_q0 / tr_M_p_at_q0
-    print(f"\n  Numerical ratio |tr_M(n)|/|tr_M(p)| at q_0 = {float(n_over_p_ratio):.6f}")
-    print(f"  Naive scaling estimate: u^{{(ℓ)*}}(n) ≈ {float(n_over_p_ratio):.4f} · u^{{(ℓ)*}}(p)")
+    print(f"\n  Numerical ratio |tr_M(n)|/|tr_M(p)| at q_0 = {mp.nstr(n_over_p_ratio, 8)}")
+    print(f"  Naive scaling estimate: u^{{(ℓ)*}}(n) ≈ {mp.nstr(n_over_p_ratio, 6)} · u^{{(ℓ)*}}(p)")
     print(f"  This is a crude approximation; the rigorous neutron chain")
     print(f"  requires the σ⁻¹-aware closed-form Markov trace.")
 
@@ -279,9 +279,9 @@ def main() -> int:
         u_n_approx = u_p * n_over_p_ratio
         delta_m_l = u_p - u_n_approx
         delta_m_total = delta_m_total + delta_m_l
-        print(f"  {ell:<3} {float(u_p):<20.6f} {float(u_n_approx):<20.6f} {float(delta_m_l):<18.6f}")
-    print(f"\n  Σ_ℓ Δm^{{(ℓ)}}_naive = {float(delta_m_total):.6f} MeV")
-    print(f"  CODATA m_p − m_n  = {float(mp.mpf(M_P_MEV) - mp.mpf(M_N_MEV)):.6f} MeV")
+        print(f"  {ell:<3} {mp.nstr(u_p, 8):<20} {mp.nstr(u_n_approx, 8):<20} {mp.nstr(delta_m_l, 8):<18}")
+    print(f"\n  Σ_ℓ Δm^{{(ℓ)}}_naive = {mp.nstr(delta_m_total, 8)} MeV")
+    print(f"  CODATA m_p − m_n  = {mp.nstr(mp.mpf(M_P_MEV) - mp.mpf(M_N_MEV), 8)} MeV")
     print(f"  Note: this naive scaling produces m_p > m_n (positive Δm), which is wrong.")
     print(f"  The actual sign of m_n − m_p > 0 requires the proper σ⁻¹-aware chain.")
 
@@ -332,7 +332,7 @@ def main() -> int:
     )
     w.add_assertion(
         "sum_u_proton_finite",
-        computed=bool(0 < float(sum_u) < 10000),
+        computed=bool(0 < sum_u < 10000),
         expected=True,
     )
     w.save()

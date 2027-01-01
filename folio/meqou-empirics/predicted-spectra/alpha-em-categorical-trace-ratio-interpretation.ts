@@ -7,7 +7,7 @@ export default remark({
   interprets: "prop:alpha-em-categorical-trace-ratio",
   uses: [
     "meqou-standard-model:rem:force-carrier-channels-generic-q",
-    "conj:e-hartree-categorical-derivation",
+    "rem:e-hartree-categorical-derivation",
   ],
   tags: [
     "alpha-em",

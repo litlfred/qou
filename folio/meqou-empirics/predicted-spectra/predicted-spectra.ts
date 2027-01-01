@@ -244,6 +244,7 @@ export default chapter({
         "skein-coulomb-enhancement-interpretation",
         "annular-blob-coulomb-and-sylvester-decay",
         "annular-blob-coulomb-and-sylvester-decay-proof",
+        "annular-blob-coulomb-and-sylvester-decay-reading",
         "groebner-nf-computation",
         "groebner-nf-computation-table3-data",
         "groebner-nf-computation-table2-data",
