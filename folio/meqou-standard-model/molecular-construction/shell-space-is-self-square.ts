@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
 /**
  * The residual conjecture of the electron-shell capacity program: the shell
@@ -14,10 +14,11 @@ import { conjecture } from "../../schema/builders";
  * AGENTS.md §3b, plus the exact q-Clebsch-Gordan identity it needs and the
  * sub-shell decomposition derived from it.
  */
-export default conjecture({
-  label: "conj:shell-space-is-self-square",
+export default definition({
+  label: "def:shell-space-is-self-square",
+  renamedFrom: ["conj:shell-space-is-self-square"],
   title:
-    "The shell state space is the self-square of the angular object",
+    "The orbital object of a shell: the self-square of the angular object",
   lean: {
     ref: "qou:QOU.Molecular.ShellSpaceIsSelfSquare",
     validation: "not_checked",
@@ -31,9 +32,9 @@ export default conjecture({
     "q-clebsch-gordan",
     "coproduct",
     "no-second-su2",
-    "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled conj:shell-space-is-self-square -> def:shell-space-is-self-square under the owner's one-rule card of 2027-01-01 (relayed by swarm manager #2, verbatim option: \"A Yes, one rule (Recommended)\"); `renamedFrom` kept; the earlier text is in the Recycle Bin at fsh-guts/retired-readings/conjecture-relabel-2027-01-01/. The block is an identification: the orbital object has no definition independent of the self-square. The Lean class ShellSpaceIsSelfSquare carries that identification as a hypothesis; qCG_self_square is proved for every n. Bean qou-cjl3; evidence docs/audits/2027-01-01-conjecture-lot-ntable-worker.md." },
     { kind: "note", date: "2026-12-15", body: "Relocated from prose when conj:orbital-space-normal-bundle went to the Recycle Bin (audit 2026-11-28 P0: false as stated; issue #14945): **Relation to the normal-bundle model.** [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle) describes the same space $\\mathcal{O}_n$ geometrically, as framing-$k$ sections of the trefoil's normal bundle in :refterm[Bring's surface]{#brings-surface} cut off by a $q$-Laplacian eigenvalue bound. The two are independent descriptions of one object: the present conjecture supplies its categorical structure, the normal-bundle conjecture its geometric realisation. Establishing an isomorphism between them would close both at once." },
     {
       kind: "caveat",

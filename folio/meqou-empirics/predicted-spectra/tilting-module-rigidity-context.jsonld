@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Cemetery-vertex condensation and the JWST hydrogen cocoon",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-tilting-module-rigidity"
+    "papers/meqou-empirics/blocks/rem-tilting-module-rigidity"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-tilting-module-rigidity",
+  "interprets": "papers/meqou-empirics/blocks/rem-tilting-module-rigidity",
   "cites": [
     "references/andersen1992",
     "references/lusztig1993",

@@ -16,7 +16,7 @@ export default remark({
   uses: [
     "def:phase-transition-boundary",
     "rem:phase-transition-split-channels",
-    "conj:composite-crossing-parity",
+    "rem:composite-crossing-parity-reading",
     "rem:composite-crossing-sublimation-criteria",
   ],
   authorNotes: [

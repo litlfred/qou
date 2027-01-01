@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/rem-phase-transition-split-channels",
     "papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+  "interprets": "papers/meqou-standard-model/blocks/rem-composite-crossing-parity-reading",
   "tags": [
     "sublimation",
     "crossing-parity",

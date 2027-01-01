@@ -4,11 +4,11 @@ import Mathlib.Tactic.Abel
 /-!
 # Bar-parity split: the identity-readout case, and why the bare existence claim is empty
 
-`conj:bar-parity-split` asks for one element `F` whose bar-even part gives the
+The reading `rem:bar-parity-split-reading` asks for one element `F` whose bar-even part gives the
 binding trace and whose bar-odd part gives the `Q_β` residue. Two exact facts
 bound what that can mean.
 
-* `parity_split_identity_readout_iff` — with both readouts the identity, such
+* `parity_split_identity_readout_iff` (`prop:bar-parity-split`) — with both readouts the identity, such
   an `F` exists if and only if the first target is fixed by the involution and
   the second is negated by it. Parts are un-normalised (`x + σx`, `x − σx`), so
   the targets appear doubled and no division by two is used; the group is

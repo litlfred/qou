@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Observational test of the $Z$-parity sublimation rule",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+    "papers/meqou-standard-model/blocks/prop-composite-crossing-parity",
     "papers/meqou-standard-model/blocks/def-phase-transition-boundary"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+  "interprets": "papers/meqou-standard-model/blocks/prop-composite-crossing-parity",
   "tags": [
     "crossing-parity",
     "sublimation",

@@ -1,31 +1,22 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  authorNotes: [
-    {
-      kind: "caveat",
-      date: "2026-11-28",
-      body: "Conjecture audit 2026-11-28 (chunk C): **NOT-A-CONJECTURE; INTENT-MISMATCH.** \"Simultaneously determines nuclear shell structure and thermodynamic phase behaviour\" is not a mathematical statement. The displayed decomposition of V^{⊗n} into ℓ(λ) ≤ 2 blocks is quantum Schur–Weyl duality (Jimbo 1986), a theorem. The Lean proves the parity of an ad hoc polynomial A²+7A+5Z, unrelated to the title (sublimation). Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
-    },
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
-    { kind: "refined-framing", date: "2026-11-15", body: "Filed as a conjecture by owner ruling (2026-11-15): the claim that one Hecke decomposition determines both nuclear shell structure and thermodynamic phase behaviour is not proved. The Lean sibling proves only the parity count $n_K(\\mathcal{A}(Z,N)) \\equiv Z \\pmod 2$ (`crossing_parity_eq_Z`), which is used by [rem:crossing-parity-test](#rem:crossing-parity-test)." },
-  ],
-  label: "conj:composite-crossing-parity",
-  title: "Sublimation from shell-filling representation theory",
+export default proposition({
+  label: "prop:composite-crossing-parity",
+  renamedFrom: ["conj:composite-crossing-parity"],
+  title: "The composite crossing number has the parity of the atomic number",
   tracking: ["qou-rfp0", "qou-3nva"],
   tags: [
-    "sublimation",
-    "shell-structure",
-    "young-diagram",
-    "hecke-representation",
-    "phase-transition",
-    "magic-numbers",
+    "crossing-parity",
+    "crossing-number",
+    "composite-atom",
   ],
   lean: { ref: "qou:QOU.Information.crossing_parity_eq_Z",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:borromean-quark",
-    "rem:noble-gas-characterization",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled conj:composite-crossing-parity -> prop:composite-crossing-parity under the owner's one-rule card of 2027-01-01 (relayed by swarm manager #2, verbatim option: \"A Yes, one rule (Recommended)\"); `renamedFrom` kept; the earlier text and notes are in the Recycle Bin at fsh-guts/retired-readings/conjecture-relabel-2027-01-01/. The block now states what its Lean proves, the parity of the crossing count; the former statement (one Hecke decomposition determines nuclear shell structure and phase behaviour) is rem:composite-crossing-parity-reading, marked as a reading, with the decomposition cited as quantum Schur–Weyl duality. Former title: \"Sublimation from shell-filling representation theory\". The 2026-11-28 conjecture audit (chunk C, docs/audits/2026-11-28-conjecture-audit-C.md) had already found the mismatch. Bean qou-cjl3; evidence docs/audits/2027-01-01-conjecture-lot-ntable-worker.md." },
   ],
 });

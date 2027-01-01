@@ -1,4 +1,4 @@
-The single Hecke algebra $H_n(q)$ of [Sublimation from shell-filling representation theory](#conj:composite-crossing-parity) governs the phase behaviour through the following criteria.
+The single Hecke algebra $H_n(q)$ of [Sublimation from shell-filling representation theory](#rem:composite-crossing-parity-reading) governs the phase behaviour through the following criteria.
 
 **Sublimation criterion.**
 There is no split/non-split dichotomy to state this criterion in. At an :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} that is not a root of unity $H_n(q)$ is semisimple, so every short exact sequence of $H_n(q)$-modules splits and $\mathrm{Ext}^1_{H_n(q)}$ vanishes on every pair of modules ([split channels of the phase-transition boundary](#rem:phase-transition-split-channels)); the $S_\lambda$ are irreducible summands of $V^{\otimes n}$ ([Complete decomposition of the tensor tower](#meqou-foundations:prop:knot-eigenbasis-complete)(1)), and an irreducible module is not an extension of anything by anything.

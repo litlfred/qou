@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-bar-parity-split-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bar-parity-split-reading",
+  "kind": "remark",
+  "title": "Reading: the binding trace and the $\\mathfrak{Q}_\\beta$ residue as the two parities of one element",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-bar-parity-split",
+    "papers/meqou-standard-model/blocks/prop-sl2-prolongation-recurrence",
+    "papers/meqou-foundations/blocks/def-bar-involution",
+    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-bar-parity-split",
+  "tags": [
+    "bar-parity",
+    "beta-decay",
+    "binding-energy",
+    "fibre-level",
+    "reading"
+  ],
+  "text": "bar-parity-split-reading.md",
+  "provenance": "authored"
+}

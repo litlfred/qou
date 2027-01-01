@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-phase-transition-boundary",
     "papers/meqou-standard-model/blocks/rem-phase-transition-split-channels",
-    "papers/meqou-standard-model/blocks/conj-composite-crossing-parity",
+    "papers/meqou-standard-model/blocks/rem-composite-crossing-parity-reading",
     "papers/meqou-standard-model/blocks/rem-composite-crossing-sublimation-criteria"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-phase-transition-boundary",

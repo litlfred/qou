@@ -5,26 +5,23 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-bar-parity-split",
+  "@id": "papers/meqou-standard-model/blocks/prop-bar-parity-split",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:bar-parity-split",
-  "kind": "conjecture",
-  "title": "The binding trace and the $\\mathfrak{Q}_\\beta$ residue are the bar-even and bar-odd parts of one fibre element",
+  "label": "prop:bar-parity-split",
+  "kind": "proposition",
+  "title": "A common element with prescribed even and odd parts exists exactly when the two targets are even and odd",
   "uses": [
-    "papers/meqou-foundations/blocks/lem-bar-involution-parity-decomposition",
-    "papers/meqou-standard-model/blocks/prop-sl2-prolongation-recurrence",
-    "papers/meqou-foundations/blocks/def-bar-involution",
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-foundations/blocks/lem-bar-involution-parity-decomposition"
   ],
   "tags": [
     "bar-parity",
-    "beta-decay",
-    "binding-energy",
-    "fibre-level"
+    "involution",
+    "parity-decomposition"
   ],
+  "leanRef": "qou:QOU.Foundations.BarParitySplit.parity_split_identity_readout_iff",
   "text": "bar-parity-split.md",
   "provenance": "authored"
 }

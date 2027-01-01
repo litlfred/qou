@@ -140,6 +140,8 @@ export default chapter({
         "phase-transition-split-channels",
         "noble-gas-characterization",
         "composite-crossing-parity",
+        "composite-crossing-parity-proof",
+        "composite-crossing-parity-reading",
         "composite-crossing-sublimation-criteria",
         "phase-transition-interpretation",
         "crossing-parity-test",
