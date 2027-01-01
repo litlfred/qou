@@ -1,4 +1,5 @@
 import QOU.MassTheory.PreBlochRingHom
+import QOU.MassTheory.NeumannZagierBloch
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
@@ -18,6 +19,8 @@ Let `(A | B)` be integer gluing rows for the shapes `z_j`. A solution over a com
   identity between classes that is proved over `GluingRing A B` holds for each solution, over each ring.
 * `det_smul_univ_mem_blochGroup`: when `A Bᵀ` is symmetric, `det B` times the universal class is in the
   Bloch group of `GluingRing A B`.
+* `NZSolution.map`, `preMap_nzClass`: base change of a solution and of its class.
+
 No field, order, limit or value of a shape enters.
 
 -- Ref: [neumann-zagier1985] Neumann, Zagier, Volumes of hyperbolic three-manifolds, Topology 24 (1985) 307-332.
@@ -25,6 +28,43 @@ No field, order, limit or value of a shape enters.
 -/
 
 set_option autoImplicit false
+
+/-! ### Base change of solutions -/
+
+namespace QOU.Archimedean.PreBlochRingHom
+
+open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TriangulationBlochClass
+  QOU.Archimedean.NeumannZagierBloch
+
+noncomputable section
+
+variable {R S : Type*} [CommRing R] [Nontrivial R] [DecidableEq R]
+  [CommRing S] [Nontrivial S] [DecidableEq S] (φ : R →+* S)
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℤ}
+
+/-- The image of a solution of gluing equations. -/
+@[simps] def _root_.QOU.Archimedean.NeumannZagierBloch.NZSolution.map {R S : Type*} [CommRing R]
+    [CommRing S] (s : NZSolution R ι A B) (φ : R →+* S) : NZSolution S ι A B where
+  w i := Units.map (φ : R →* S) (s.w i)
+  w' i := Units.map (φ : R →* S) (s.w' i)
+  hw' i := by simp [s.hw' i]
+  rows k := by
+    have h := congrArg (Units.map (φ : R →* S)) (s.rows k)
+    simpa only [map_prod, map_mul, map_zpow, map_one] using h
+
+theorem nzClass_eq_sum (s : NZSolution R ι A B) : nzClass s = ∑ i, cls (s.w i : R) := by
+  simp only [nzClass, nzSum, cls]
+  exact map_sum (QuotientAddGroup.mk' (pentagonSubgroup R)) _ _
+
+/-- **The class of a solution is natural.** -/
+theorem preMap_nzClass (s : NZSolution R ι A B) : preMap φ (nzClass s) = nzClass (s.map φ) := by
+  have h : ∀ i, IsUnit (1 - (s.w i : R)) := fun i => s.hw' i ▸ (s.w' i).isUnit
+  rw [nzClass_eq_sum, nzClass_eq_sum, map_sum]
+  exact Finset.sum_congr rfl fun i _ => preMap_cls φ (s.w i).isUnit (h i)
+
+end
+
+end QOU.Archimedean.PreBlochRingHom
 
 namespace QOU.Archimedean.UniversalGluingRing
 

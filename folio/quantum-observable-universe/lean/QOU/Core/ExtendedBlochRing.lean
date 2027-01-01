@@ -203,8 +203,9 @@ theorem ExtPre.hom_ext {A : Type*} [AddCommGroup A] {φ ψ : ExtPre D →+ A}
 def dehn {A : Type*} [AddCommGroup A] (β : E →+ E →+ A) (hβ : ∀ a b, β b a = -β a b) :
     ExtPre D →+ A :=
   ExtPre.lift (fun t => β t.e t.f) fun {x y} L => by
-    simp only [alt, Coherent.flat, Matrix.cons_val, map_add, map_sub, AddMonoidHom.add_apply,
-      AddMonoidHom.sub_apply]
+    change β L.a L.b - β L.c L.d + β (L.c - L.a) (L.g - L.a) -
+      β (L.c + L.b - L.a - L.d) (L.g - L.a - L.d) + β (L.b - L.d) (L.g - L.d) = 0
+    simp only [map_add, map_sub, AddMonoidHom.add_apply, AddMonoidHom.sub_apply]
     simp only [hβ L.a L.b, hβ L.a L.c, hβ L.a L.d]
     abel
 

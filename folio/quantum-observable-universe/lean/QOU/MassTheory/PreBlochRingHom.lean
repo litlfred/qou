@@ -1,5 +1,4 @@
 import QOU.Core.ExtendedBlochRing
-import QOU.MassTheory.NeumannZagierBloch
 import QOU.MassTheory.TriangulationBlochClass
 
 /-!
@@ -11,8 +10,6 @@ pair to an admissible pair, and each five-term relation to a five-term relation.
 
 * `preMap φ : P(R) → P(S)`, with `[z] ↦ [φ z]` when `z` and `1 − z` are units (`preMap_cls`).
 * `preMap_mem_blochGroup`: it takes the Bloch group to the Bloch group.
-* `NZSolution.map`, `preMap_nzClass`: it takes the class of a solution of gluing equations to the class
-  of the image solution.
 * `forget : P̂(R, E) → P(R)`, `[z; e, f] ↦ [z]`: from the extended group to the plain one. It takes the
   extended Bloch group to the Bloch group (`forget_mem_blochGroup`), it is natural in `(R, E)`
   (`forget_map`), and every class `[z]` is an image when every unit has a logarithm
@@ -27,21 +24,29 @@ set_option autoImplicit false
 namespace QOU.Archimedean.PreBlochRingHom
 
 open QOU.Archimedean.SubstantiveFillers QOU.Archimedean.PreArchimedeanBloch
-  QOU.Archimedean.TriangulationBlochClass QOU.Archimedean.NeumannZagierBloch QOU.Core.ExtendedBlochRing
+  QOU.Archimedean.TriangulationBlochClass QOU.Core.ExtendedBlochRing
 
 noncomputable section
 
 variable {R S : Type*} [CommRing R] [Nontrivial R] [DecidableEq R]
   [CommRing S] [Nontrivial S] [DecidableEq S] (φ : R →+* S)
 
-open Classical in
+omit [Nontrivial R] [DecidableEq R] in
+/-- `z` and `1 − z` are units, as two equations. -/
+theorem live_iff {z : R} : (z * Ring.inverse z = 1 ∧ (1 - z) * Ring.inverse (1 - z) = 1) ↔
+    IsUnit z ∧ IsUnit (1 - z) :=
+  ⟨fun h => ⟨IsUnit.of_mul_eq_one _ h.1, IsUnit.of_mul_eq_one _ h.2⟩,
+    fun h => ⟨Ring.mul_inverse_cancel _ h.1, Ring.mul_inverse_cancel _ h.2⟩⟩
+
 /-- `[z] ↦ [φ z]` on the free group, for `z` and `1 − z` units. -/
 def preGenMap : PreBlochGroup R →+ PreBlochGroup S :=
-  FreeAbelianGroup.lift fun e => if IsUnit e.val ∧ IsUnit (1 - e.val) then gen (φ e.val) else 0
+  FreeAbelianGroup.lift fun e => if e.val * Ring.inverse e.val = 1 ∧
+    (1 - e.val) * Ring.inverse (1 - e.val) = 1 then gen (φ e.val) else 0
 
 theorem preGenMap_gen {z : R} (h0 : IsUnit z) (h1 : IsUnit (1 - z)) :
     preGenMap φ (gen z) = gen (φ z) := by
-  simp [preGenMap, gen, h0, h1, FreeAbelianGroup.lift_apply_of]
+  rw [preGenMap, gen, dite_eq_left ⟨h0, h1⟩, FreeAbelianGroup.lift_apply_of,
+    ite_eq_left (live_iff.2 ⟨h0, h1⟩)]
 
 omit [Nontrivial R] [DecidableEq R] [Nontrivial S] [DecidableEq S] in
 theorem admissible_map {x y : R} (h : Admissible x y) : Admissible (φ x) (φ y) := by
@@ -101,9 +106,9 @@ theorem preMap_mem_blochGroup {p : PreBloch R} (hp : p ∈ BlochGroup R) :
       by_cases h : IsUnit e.val ∧ IsUnit (1 - e.val)
       · have h1 : IsUnit (1 - φ e.val) := by simpa using h.2.map φ
         have h1' : u (1 - φ e.val) = m (u (1 - e.val)) := by rw [← hu h.2, map_sub, map_one]
-        rw [ite_eq_left h, delta_gen _ (h.1.map φ) h1, wedge_apply, wedge_apply, map_mul,
+        rw [ite_eq_left (live_iff.2 h), delta_gen _ (h.1.map φ) h1, wedge_apply, wedge_apply, map_mul,
           ExteriorAlgebra.map_apply_ι, ExteriorAlgebra.map_apply_ι, hu h.1, h1']
-      · rw [ite_eq_right h, map_zero, wedge_apply]
+      · rw [ite_eq_right (mt live_iff.1 h), map_zero, wedge_apply]
         rcases not_and_or.1 h with h | h
         · simp [u, h]
         · rw [show u (1 - e.val) = 0 by simp [u, h], map_zero, mul_zero, map_zero]
@@ -112,34 +117,6 @@ theorem preMap_mem_blochGroup {p : PreBloch R} (hp : p ∈ BlochGroup R) :
   | H g =>
     simp only [BlochGroup, AddMonoidHom.mem_ker, deltaP_mk, preMap, QuotientAddGroup.map_mk] at hp ⊢
     rw [key, hp, map_zero]
-
-/-! ### Solutions of gluing equations -/
-
-section Solution
-
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℤ}
-
-/-- The image of a solution of gluing equations. -/
-@[simps] def _root_.QOU.Archimedean.NeumannZagierBloch.NZSolution.map {R S : Type*} [CommRing R]
-    [CommRing S] (s : NZSolution R ι A B) (φ : R →+* S) : NZSolution S ι A B where
-  w i := Units.map (φ : R →* S) (s.w i)
-  w' i := Units.map (φ : R →* S) (s.w' i)
-  hw' i := by simp [s.hw' i]
-  rows k := by
-    have h := congrArg (Units.map (φ : R →* S)) (s.rows k)
-    simpa only [map_prod, map_mul, map_zpow, map_one] using h
-
-theorem nzClass_eq_sum (s : NZSolution R ι A B) : nzClass s = ∑ i, cls (s.w i : R) := by
-  simp only [nzClass, nzSum, cls]
-  exact map_sum (QuotientAddGroup.mk' (pentagonSubgroup R)) _ _
-
-/-- **The class of a solution is natural.** -/
-theorem preMap_nzClass (s : NZSolution R ι A B) : preMap φ (nzClass s) = nzClass (s.map φ) := by
-  have h : ∀ i, IsUnit (1 - (s.w i : R)) := fun i => s.hw' i ▸ (s.w' i).isUnit
-  rw [nzClass_eq_sum, nzClass_eq_sum, map_sum]
-  exact Finset.sum_congr rfl fun i _ => preMap_cls φ (s.w i).isUnit (h i)
-
-end Solution
 
 /-! ### From the extended group to the plain group -/
 
