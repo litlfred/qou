@@ -1,5 +1,4 @@
 import Mathlib.Combinatorics.Enumerative.Catalan.Basic
-import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import QOU.Nuclear.SpectralMeasureUnit
@@ -12,9 +11,10 @@ A bond on two of them is a cap `M → M'` followed by a cup `M' → M`, where `M
 `catalan m`, belongs to the other `2m` strands, and cap after cup is the loop value `d`. The share
 of the bond is the ratio of its trace to the trace of a full bond `d · 1`.
 
-* `trace_bond`: the trace of the bond is `d` times the rank of `M'`.
-* `trace_conj`: carrying the bond to another pair of strands by a braid does not change the trace.
-  So all bonds of the closed group have one share, whatever other bonds their ends have.
+The trace itself is in `BraidKnotOctonion/CupCapTrace.lean`: it is `d` times the rank of `M'`, it
+does not change when a braid carries the bond to another pair of strands, and so the share is the
+ratio of the two ranks. Here:
+
 * `share_closed`: with `2(m + 1)` strands the share satisfies `2(2m + 1) s = m + 2`, at every loop
   value: `1` for two strands, `1/2` for four, `2/5` for six, and always more than `1/4`.
 * `share_half_iff`: it is `1/2` exactly for four strands.
@@ -26,31 +26,12 @@ of the bond is the ratio of its trace to the trace of a full bond `d · 1`.
   electron-unit choice, so that choice does not follow from the ratios.
 
 What is not derived: that a nuclear bond is read on a closed tetrahedron, by this trace. The ranks
-are hypotheses here (the Catalan count of planar pairings). No measured value enters.
+are hypotheses there (the Catalan count of planar pairings). No measured value enters.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Nuclear.BondShareClosedStrands
-
-section Trace
-
-variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-  [AddCommGroup M'] [Module R M']
-
-/-- **The trace of one bond** is the loop value times the rank of the module of the other strands. -/
-theorem trace_bond [Module.Free R M] [Module.Finite R M] [Module.Free R M'] [Module.Finite R M']
-    [StrongRankCondition R] (cup : M' →ₗ[R] M) (cap : M →ₗ[R] M') (d : R)
-    (h : cap ∘ₗ cup = d • LinearMap.id) :
-    LinearMap.trace R M (cup ∘ₗ cap) = d * (Module.finrank R M' : R) := by
-  rw [LinearMap.trace_comp_comm', h, map_smul, LinearMap.trace_id, smul_eq_mul]
-
-/-- **Carrying the bond by a braid** keeps its trace. -/
-theorem trace_conj (b : M ≃ₗ[R] M) (e : M →ₗ[R] M) :
-    LinearMap.trace R M (b.conj e) = LinearMap.trace R M e :=
-  LinearMap.trace_conj' e b
-
-end Trace
 
 section Share
 
@@ -68,17 +49,10 @@ theorem catalan_ratio (m : ℕ) : (m + 2) * catalan (m + 1) = 2 * (2 * m + 1) * 
       _ = (m + 1) * (2 * (2 * m + 1) * catalan m) := by rw [← h2]; ring
   exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos m) h4
 
-/-- **The share of a bond in a closed group of `2(m + 1)` strands**: `2(2m + 1) s = m + 2`. -/
-theorem share_closed {M M' : Type*} [AddCommGroup M] [Module K M] [Module.Free K M]
-    [Module.Finite K M] [AddCommGroup M'] [Module K M'] [Module.Free K M'] [Module.Finite K M']
-    (cup : M' →ₗ[K] M) (cap : M →ₗ[K] M') {d s : K} (hd : d ≠ 0)
-    (h : cap ∘ₗ cup = d • LinearMap.id) {m : ℕ} (hM : Module.finrank K M = catalan (m + 1))
-    (hM' : Module.finrank K M' = catalan m)
-    (hs : LinearMap.trace K M (cup ∘ₗ cap) = s * LinearMap.trace K M (d • LinearMap.id)) :
+/-- **The share of a bond in a closed group of `2(m + 1)` strands**: if `s` is the ratio of the ranks
+`catalan m` and `catalan (m + 1)`, then `2(2m + 1) s = m + 2`. -/
+theorem share_closed {s : K} {m : ℕ} (h1 : (catalan m : K) = s * catalan (m + 1)) :
     2 * (2 * (m : K) + 1) * s = m + 2 := by
-  rw [trace_bond cup cap d h, map_smul, LinearMap.trace_id, smul_eq_mul, hM, hM'] at hs
-  have h1 : (catalan m : K) = s * catalan (m + 1) :=
-    mul_left_cancel₀ hd (by linear_combination hs)
   have h2 : ((m : K) + 2) * catalan (m + 1) = 2 * (2 * m + 1) * catalan m := by
     exact_mod_cast catalan_ratio m
   have hpos : (0 : K) < catalan (m + 1) := by
@@ -114,16 +88,6 @@ theorem share_two_and_six {s t : K} (hs : 2 * (2 * ((0 : ℕ) : K) + 1) * s = (0
     (ht : 2 * (2 * ((2 : ℕ) : K) + 1) * t = (2 : ℕ) + 2) : s = 1 ∧ 5 * t = 2 := by
   push_cast at hs ht
   constructor <;> linarith
-
-/-- Four strands exist: cup `1 ↦ (1, 0)` and cap `(x, y) ↦ d x + y` give a bond with share `1/2`. -/
-theorem quartet_share {d s : K} (hd : d ≠ 0)
-    (hs : LinearMap.trace K (K × K) (LinearMap.inl K K K ∘ₗ
-        (d • LinearMap.fst K K K + LinearMap.snd K K K))
-      = s * LinearMap.trace K (K × K) (d • LinearMap.id)) : 2 * s = 1 := by
-  have h := share_closed (m := 1) (LinearMap.inl K K K)
-    (d • LinearMap.fst K K K + LinearMap.snd K K K) hd (by ext; simp)
-    (by rw [Module.finrank_prod, Module.finrank_self, catalan_two]) (by simp) hs
-  exact (share_half_iff h).2 rfl
 
 /-- **The turnback share is not the four-strand share** for `q ≠ 1`. -/
 theorem turnback_excluded {q s : K} (hq : q ≠ 1) (hs : s * (q ^ 2 + 1) = q) : 2 * s ≠ 1 := by

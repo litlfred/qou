@@ -1,6 +1,7 @@
 # Four selected choices about the nuclear bond: what follows, what is left (2027-01-01)
 
 Lean: [`QOU/Nuclear/BondShareClosedStrands.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/BondShareClosedStrands.lean)
+and [`BraidKnotOctonion/CupCapTrace.lean`](../../folio/quantum-observable-universe/lean/BraidKnotOctonion/CupCapTrace.lean)
 (no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`). No page, table label or number changes here. No
 measured value enters a proof, and no alternative is chosen by its miss.
 
@@ -16,7 +17,7 @@ measured value enters a proof, and no alternative is chosen by its miss.
 Let 2(m + 1) two-state strands close to the vacuum. Their module M has rank Cat(m + 1), the number of planar pairings.
 A bond on two strands is a cup after a cap, e = ∪ ∘ ∩, through the module M′ of the other 2m strands, of rank Cat(m),
 and ∩ ∘ ∪ = d. The trace is cyclic, so tr_M(∪ ∘ ∩) = tr_M′(∩ ∘ ∪) = d · Cat(m). A full bond d · 1 has trace
-d · Cat(m + 1). So the share s satisfies s · Cat(m + 1) = Cat(m), which is
+d · Cat(m + 1). So the share s satisfies s · Cat(m + 1) = Cat(m) (`trace_cup_cap`, `share_eq_rank_ratio`), which is
 
   2(2m + 1) s = m + 2   (`share_closed`).
 
@@ -30,7 +31,7 @@ d · Cat(m + 1). So the share s satisfies s · Cat(m + 1) = Cat(m), which is
 
 Main had the four-strand case, for the sum of the six bonds (`QuartetCellShareInvariant.share_half`). New are the
 general formula, the statement that four is the only size that gives 1/2, and the single-bond version. The ranks
-Cat(m + 1) and Cat(m) are hypotheses in the Lean; for four strands they are checked (`quartet_share`).
+Cat(m + 1) and Cat(m) are hypotheses in the Lean; for four strands they are checked (`four_strands`).
 
 ## 2. Why this is a cut and not a derivation
 
