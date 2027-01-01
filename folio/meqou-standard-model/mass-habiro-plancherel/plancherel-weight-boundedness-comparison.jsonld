@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the Plancherel weights with their values at $q_0$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness"
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness",
+  "interprets": "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights",
   "text": "plancherel-weight-boundedness-comparison.md",
   "provenance": "authored"
 }

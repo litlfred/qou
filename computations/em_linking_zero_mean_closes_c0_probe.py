@@ -384,7 +384,7 @@ def main() -> None:
     print(f"{'fibre':<24}{'vol':>8}{'c0 DERIVED':>12}{'adm':>5}"
           f"{'p predicted':>13}{'s*p':>9}{'rms':>8}{'A_zero':>10}")
     for d in derived:
-        print(f"{d['fibre']:<24}{float(d['volume']):>8.4f}"
+        print(f"{d['fibre']:<24}{mp.nstr(d['volume'], 6):>8}"
               f"{mp.nstr(d['c0_derived'], 6):>12}"
               f"{'yes' if d['admissible_under_O2'] else 'NO':>5}"
               f"{mp.nstr(d['p_predicted'], 5):>13}"

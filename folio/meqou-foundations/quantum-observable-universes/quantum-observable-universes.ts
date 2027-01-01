@@ -296,6 +296,8 @@ export default chapter({
         "first-step-causal-glide-and-spiroid-opening-proof",
         "q-hodge-star",
         "exceptional-divisor",
+        "generic-fundamental-strand-incidence-and-cayley",
+        "generic-fundamental-strand-incidence-and-cayley-proof",
         "commutative-qou",
         "u1-equivariant-reduction",
         "u1-equivariant-reduction-proof",
@@ -398,6 +400,8 @@ export default chapter({
         "generic-qou-completeness-theorem",
         "generic-qou-completeness-theorem-proof",
         "generic-qou-completeness-reader-guide",
+        "general-tower-riemann-weyl-lovelock-exhaustion",
+        "general-tower-riemann-weyl-lovelock-exhaustion-proof",
       ],
     }),
 
