@@ -39,20 +39,6 @@
         },
         "reviewed_tree": "31a79db5c706025a1c8b32c2176e2f01a6133dd9",
         "evidence": "Read against MtowerProductForm.product_form: complex q, x with |q| > 1, |x| < |q|; both series absolutely summable and equal up to h. The Lean series starts at n = 0 with term 0. The proof follows norm_term_le, summable_term, hasSum_nodes, hasSum_log, tsum_coeff. Independent reading: pass."
-      },
-      {
-        "field_hash": {
-          "md": "39a8cdd698c4",
-          "ts": "078f9308b450"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form and Vol 1 prop:q-dilogarithm-product-form."
       }
     ]
   }

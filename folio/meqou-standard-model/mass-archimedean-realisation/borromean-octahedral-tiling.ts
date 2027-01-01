@@ -15,7 +15,7 @@ export default proposition({
     ref: "qou:QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:prop:borromean-ideal-octahedra-volume", "meqou-foundations:prop:artin-faithful-action", "meqou-geometry-and-mass:prop:ideal-gluing-presentation", "meqou-geometry-and-mass:prop:thurston-volume-additivity", "meqou-geometry-and-mass:thm:kummer-bloch-wigner-identity"],
+  uses: ["meqou-foundations:prop:artin-faithful-action", "meqou-geometry-and-mass:prop:ideal-gluing-presentation", "meqou-geometry-and-mass:prop:thurston-volume-additivity", "meqou-geometry-and-mass:thm:kummer-bloch-wigner-identity"],
   proofs: ["prf:borromean-octahedral-tiling"],
   cites: ["thurston1978"],
   authorNotes: [

@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The saddle analysis of $\langle 4_1 \rangle_N$ and global minimum of $\mathrm{Cl}_2$ are proved in Volume 1 ([figure-eight Kashaev saddle analysis](#meqou-geometry-and-mass:lem:figure-eight-kashaev-saddle-analysis)).
-
 *Let $P_N(k) = \prod_{j=1}^{k} (2 - 2\cos(2\pi j/N))$ be the $k$-th term of
 [$\langle 4_1 \rangle_N$](#meqou-geometry-and-mass:prop:figure-eight-kashaev-habiro-reading). Then:*
 

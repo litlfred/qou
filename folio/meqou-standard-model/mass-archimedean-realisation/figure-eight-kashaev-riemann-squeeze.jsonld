@@ -14,7 +14,6 @@
   "kind": "lemma",
   "title": "A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\\frac{2\\pi}{N}\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3)$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/lem-figure-eight-kashaev-squeeze",
     "papers/meqou-standard-model/blocks/lem-figure-eight-kashaev-saddle",
     "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading"
   ],

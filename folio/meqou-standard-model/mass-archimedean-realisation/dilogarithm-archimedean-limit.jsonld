@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "The rescaled logarithm of the $q$-Pochhammer partial product tends to $\\mathrm{Li}_2$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-limit",
     "papers/meqou-standard-model/blocks/def-q-pochhammer-partial-product"
   ],
   "proofs": [

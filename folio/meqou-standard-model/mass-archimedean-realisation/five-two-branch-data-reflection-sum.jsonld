@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Branch data of the $5_2$ cubic, and the reflection sum over its three roots",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-five-two-cubic-branch-reflection",
     "papers/meqou-geometry-and-mass/blocks/lem-rogers-dilogarithm-reflection"
   ],
   "cites": [

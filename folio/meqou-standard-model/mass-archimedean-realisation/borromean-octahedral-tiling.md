@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The $\mathrm{SL}(2, \mathbb{Z}[i])$ two-octahedron tiling of the Borromean complement and volume $8G$ are proved in Volume 1 ([Borromean two-octahedron tiling](#meqou-geometry-and-mass:prop:borromean-ideal-octahedra-volume)).
-
 The Borromean rings are the closure of the braid $\beta = (\sigma_0\sigma_1^{-1})^3$. By Artin's theorem, which is proved in Lean as `nonempty_fundamentalGroup_equiv_borromean`, the group of their complement has one generator $x_j$ for each strand and the relations $\beta(x_j) = x_j$, where $\beta$ acts on the free group on $x_0, x_1, x_2$ by [Artin's automorphisms](#meqou-foundations:prop:artin-faithful-action).
 
 *Let*

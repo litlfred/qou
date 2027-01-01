@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.Archimedean.dilogarithm_limit_error",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-error", "def:q-pochhammer-partial-product", "thm:dilogarithm-archimedean-limit"],
+  uses: ["def:q-pochhammer-partial-product", "thm:dilogarithm-archimedean-limit"],
   proofs: ["prf:dilogarithm-limit-error"],
   cites: ["zagier1986"],
   authorNotes: [

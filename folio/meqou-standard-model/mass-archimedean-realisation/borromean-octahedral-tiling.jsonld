@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The Borromean rings: two ideal octahedra over $\\mathbb{Z}[i]$ and volume $8G$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
     "papers/meqou-foundations/blocks/prop-artin-faithful-action",
     "papers/meqou-geometry-and-mass/blocks/prop-ideal-gluing-presentation",
     "papers/meqou-geometry-and-mass/blocks/prop-thurston-volume-additivity",

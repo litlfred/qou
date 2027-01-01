@@ -14,7 +14,7 @@ export default theorem({
     ref: "qou:QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture", 
+  uses: [
     "conj:kashaev-volume-conjecture",
     "meqou-geometry-and-mass:def:habiro-ring",
     "meqou-geometry-and-mass:thm:coloured-jones-twist-knots",
