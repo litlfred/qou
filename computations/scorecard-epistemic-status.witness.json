@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T22:06:32.078339+00:00",
-  "commitSha": "25d88caf1d587bb608cc1c8f5b4e5d2e6918e0fa",
+  "computedAt": "2027-01-01T22:16:03.055807+00:00",
+  "commitSha": "106ec0a028b0edb65e23ac29083ec55577c7aead",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "772dc47a46fb",
-  "scriptCommitSha": "25d88caf1d587bb608cc1c8f5b4e5d2e6918e0fa",
+  "scriptHash": "13a7d358554c",
+  "scriptCommitSha": "cd74a2f9c3b279c9229f1d7332a9422002b1c7bf",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1375,10 +1375,10 @@
             "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
           },
           {
-            "label": "conj:nine-strand-hopf-quantum",
+            "label": "rem:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
-            "title": "C9-H: the electron's Hopf quantum is carried through"
+            "title": "C9-H (reading): the electron's Hopf quantum is carried through"
           },
           {
             "label": "conj:nine-strand-electron-anchor",
