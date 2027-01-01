@@ -12,4 +12,4 @@ The QOU data of [Bring's surface](#prop:brings-is-qou) are verified as follows.
      \xrightarrow{ \mathrm{branch}} \{6 \text{ points}\}.
    $$
 
-   The degree-$4$ covering $\pi$ has $6$ branch points with total ramification $R_{\mathrm{tot}} = 14$ by the [Riemann–Hurwitz formula](#meqou-foundations:lem:riemann-hurwitz) (applied to quotients of Bring's curve in \cite[§4.1]{braden-disney-hogg-2022}). The ramification profile is determined by the $S_5$-symmetry.
+   Here $\pi$ is the pair ratio $z = x_0/x_1$, which is the quotient by the group $S_3$ that permutes $x_2, x_3, x_4$. It has degree $6$ and $6$ branch points, with three points of index $2$ over each, so its total ramification is $R_{\mathrm{tot}} = 18$, in agreement with the [Riemann–Hurwitz formula](#meqou-foundations:lem:riemann-hurwitz) (applied to quotients of Bring's curve in \cite[§4.1]{braden-disney-hogg-2022}). The degree-$4$ cover with total ramification $14$ in the proposition is a different map.

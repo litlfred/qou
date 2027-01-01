@@ -1,4 +1,4 @@
-The $\mathrm{U}(1)$-equivariant reduction has a short physical reading. The three color tubes come from the $S_5$-symmetric action on the genus-$4$ Bring geometry. This geometry lifts to a normal bundle structure on the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} supporting three distinct $\mathrm{SU}(3)$-triality-compatible fibres.
+The $\mathrm{U}(1)$-equivariant reduction has a short physical reading. The three color tubes come from the $S_5$-symmetric action on the genus-$4$ Bring geometry. **Reading.** This geometry is pictured as lifting to a normal bundle structure on the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}, with three distinct fibres compatible with $\mathrm{SU}(3)$ triality. No proof of this is given.
 
 In the commutative-limit specialisation, the representation theory truncates to the :refterm[maximal torus]{#meqou-foundations:maximal-torus} $\mathrm{U}(1) \subset \mathrm{SU}(2)$. $\mathrm{U}(1)$-equivariant observables reduce to a single phase coordinate $\varphi \in S^1$. All three non-abelian tubes collapse to **one $\mathrm{U}(1)$ phase tube**.
 

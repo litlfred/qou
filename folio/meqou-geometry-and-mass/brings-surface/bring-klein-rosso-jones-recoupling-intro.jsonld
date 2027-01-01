@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/bring-klein-rosso-jones-recoupling-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "bring-klein-rosso-jones-recoupling-intro",
+  "kind": "prose",
+  "title": "Bring and Klein elliptic quotients, Rosso--Jones forms, and recoupling algebra",
+  "tags": [
+    "brings-surface",
+    "klein-quartic",
+    "rosso-jones",
+    "recoupling",
+    "markov-trace",
+    "foundations"
+  ],
+  "text": "bring-klein-rosso-jones-recoupling-intro.md",
+  "provenance": "authored"
+}
