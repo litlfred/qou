@@ -21,12 +21,12 @@
     },
     "conj:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
-        "conj:em-coupling-form-b-additive",
+        "def:em-coupling-form-b-additive",
         "conj:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
-        "conj:em-coupling-form-b-additive",
+        "def:em-coupling-form-b-additive",
         "conj:proton-borromean-assembly"
       ]
     },
@@ -141,7 +141,7 @@
         "tbl:palindromicity-orbital-type-table2-data"
       ]
     },
-    "conj:phi-q-aj-machinery-identification": {
+    "rem:phi-q-aj-machinery-identification": {
       "derived": [
         "rem:phi-q-aj-machinery-identification-details"
       ],
@@ -201,7 +201,7 @@
         "tbl:shell-closure-nf-term-count-table2-data"
       ]
     },
-    "conj:shell-transition-knot": {
+    "prop:shell-transition-knot": {
       "derived": [
         "tbl:shell-transition-knot-table1-data",
         "tbl:shell-transition-knot-table2-data",
@@ -1366,7 +1366,7 @@
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
-        "conj:linear-spectral-measure",
+        "def:linear-spectral-measure",
         "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
         "conj:neutron-outer-radiative-dressing",
@@ -1389,7 +1389,7 @@
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
-        "conj:linear-spectral-measure",
+        "def:linear-spectral-measure",
         "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
         "conj:neutron-outer-radiative-dressing",
@@ -2051,10 +2051,10 @@
     "rem:homological-shell-condensation-interpretation": {
       "derived": [],
       "declared": [
-        "conj:categorical-neutrality-saturated-shells"
+        "rem:categorical-neutrality-saturated-shells"
       ],
       "effective": [
-        "conj:categorical-neutrality-saturated-shells"
+        "rem:categorical-neutrality-saturated-shells"
       ]
     },
     "rem:jet-planck-steps": {
@@ -2304,15 +2304,6 @@
       "declared": [],
       "effective": [
         "tbl:non-commutative-probability-dictionary-table-data"
-      ]
-    },
-    "rem:nuclear-word-classification-argument": {
-      "derived": [
-        "rem:epistemic-status-of-calibrations"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:epistemic-status-of-calibrations"
       ]
     },
     "rem:observability-independent-motivation": {

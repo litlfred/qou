@@ -18,4 +18,4 @@ $$
 
 The bound-state Markov trace contribution is bilinear in the characters $\chi_{(3,1)}$ and $\chi_{(2,1,1)}$. Conjecturally, these characters are proportional to $\delta^{\mathrm{top}}_q(T_{3,5})^{-1}$ and $\delta^{\mathrm{top}}_q(T_{2,9})^{-1}$. This bilinearity provides the categorical analogue of the Coulomb potential. Their product supplies the $\alpha_{EM}^{2}$ factor.
 
-Closing this identity is the next step toward [Conjectured categorical derivation of $E_h = m_e c_q^2 \alpha_{EM}^2$](#conj:e-hartree-categorical-derivation).
+Closing this identity is the next step toward [the categorical reading of $E_h = m_e c_q^2 \alpha_{EM}^2$](#rem:e-hartree-categorical-derivation).

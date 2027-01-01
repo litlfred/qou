@@ -12,7 +12,7 @@
   ],
   "label": "conj:shell-closure-nf-term-count",
   "kind": "conjecture",
-  "title": "Shell closure from NF term count",
+  "title": "Term count of the quotient atom",
   "uses": [
     "papers/meqou-standard-model/blocks/def-electron-shell-braid-capacity"
   ],
@@ -27,7 +27,7 @@
     "hecke-algebra",
     "shell-closure"
   ],
-  "leanRef": "qou:QOU.Molecular.ShellClosureNFTermCount",
+  "leanRef": "qou:QOU.Molecular.NormalFormConjectures.QuotientAtomTermCount",
   "text": "shell-closure-nf-term-count.md",
   "leanSource": "shell-closure-nf-term-count.lean",
   "provenance": "authored"

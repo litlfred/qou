@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Comparison of bare and dressed weighted character contributions across $\\lambda \\vdash 4$",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"
