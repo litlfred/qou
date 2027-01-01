@@ -177,6 +177,10 @@ theorem exterior_transparent (g : D.G) (j : Fin D.n) (hq : IsUnit (1 + ((D.stran
   rw [id_tensorHom] at n
   rw [n, show doubleBraiding _ _ = 𝟙 _ from h i, Category.id_comp, Category.comp_id]
 
+/-- The unit object is not zero. -/
+theorem unit_ne_zero [Nontrivial R] : 𝟙 (𝟙_ D.Cat) ≠ 0 := fun h =>
+  one_ne_zero (LinearMap.congr_fun (congrArg Comod.Hom.lin h) (1 : R))
+
 /-- A product of exterior levels of two strands and a line is not zero. -/
 theorem exterior_ne_zero [Nontrivial R] (i j : Fin D.n) (hi : IsUnit (1 + ((D.strand i).q : R) ^ 2))
     (hj : IsUnit (1 + ((D.strand j).q : R) ^ 2)) {a b : ℕ} (ha : a ≤ (D.strand i).k) (hb : b ≤ (D.strand j).k) (g : D.G) :

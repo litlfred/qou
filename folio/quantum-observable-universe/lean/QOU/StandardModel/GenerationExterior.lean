@@ -226,8 +226,7 @@ theorem power_unit_iff [Nontrivial R] (hu : ∀ m : ℤ, m ≠ 0 → IsUnit ((((
     Nonempty (power D g z ≅ 𝟙_ D.Cat) ↔ z = 0 := by
   refine ⟨fun ⟨i⟩ => by_contra fun hz => ?_, fun h => ⟨eqToIso (by rw [h]; rfl)⟩⟩
   have h0 := eq_zero_of_charge (D.line_isLine g) (turn_linePower (L' := D.line g⁻¹) (line_turn D g) z) (hu z hz) i.inv
-  have h1 : 𝟙 (𝟙_ D.Cat) = 0 := by rw [← i.inv_hom_id, h0, zero_comp]
-  exact one_ne_zero (LinearMap.congr_fun (congrArg DualQuasiBialgebra.Comod.Hom.lin h1) (1 : R))
+  exact D.unit_ne_zero (by rw [← i.inv_hom_id, h0, zero_comp])
 
 include hi hj in
 /-- **The determinant of the charged strands is trivial exactly if the charges add to zero**: the top level `k + l` of the
