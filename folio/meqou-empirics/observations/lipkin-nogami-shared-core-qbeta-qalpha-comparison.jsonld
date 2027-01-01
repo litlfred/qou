@@ -19,7 +19,7 @@
     "papers/meqou-standard-model/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
     "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
     "papers/meqou-standard-model/blocks/prop-cottingham-np-split",
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale"
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
   "cites": [

@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:sm-gauge-truncation",
+  interprets: "rem:sm-gauge-truncation",
   label: "rem:a5-orbital-degeneracy-fracture",
   title: "Orbital degeneracies fracture along $A_5$ irreducibles",
   tags: [
@@ -11,7 +11,7 @@ export default remark({
     "orbitals",
     "brings-surface",
   ],
-  uses: ["conj:sm-gauge-truncation"],
+  uses: ["rem:sm-gauge-truncation"],
   computation: {
     engine: "python+mpmath",
     script:

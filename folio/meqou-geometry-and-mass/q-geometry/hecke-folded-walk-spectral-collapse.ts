@@ -12,11 +12,8 @@ export default theorem({
   proofs: ["prf:hecke-folded-walk-spectral-collapse"],
   uses: [
     "meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner",
-    "prop:h3-markov-wenzl-weights",
     "meqou-foundations:lem:feynman-eigenbasis-decomposition",
     "meqou-foundations:def:feynman-trace-collapse",
-    "lem:feynman-markov-identification",
-    "prop:feynman-categorical-trace",
   ],
   cites: [
     "feynman1948",
