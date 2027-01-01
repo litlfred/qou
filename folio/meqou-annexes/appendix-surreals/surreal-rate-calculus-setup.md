@@ -9,7 +9,7 @@ $n \cdot \varepsilon < \lambda$.
 
 Equivalently, via the surreal appendix
 ([calculus up to $\varepsilon$](#rem:calculus-up-to-epsilon),
-[surreal blow-up calculus](#def:surreal-blowup-calculus)),
+[surreal blow-up calculus](#meqou-foundations:def:surreal-named-blowup-calculus)),
 $\varepsilon = 1 / \omega$ inside Conway's surreal field $\mathbf{No}$.
 The asymptotic symbols $\asymp$, $O(\cdot)$, $o(\cdot)$, $\Theta(\cdot)$
 below are the surreal-valuation forms of
