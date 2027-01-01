@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal",
     "papers/meqou-standard-model/blocks/def-crossing-energy",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-antiparticle",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
     "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",

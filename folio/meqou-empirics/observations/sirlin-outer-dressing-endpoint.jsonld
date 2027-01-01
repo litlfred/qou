@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-sirlin-outer-dressing-endpoint",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sirlin-outer-dressing-endpoint",
+  "kind": "proposition",
+  "title": "Sirlin's first-order outer factor turns negative at the electron endpoint",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-sirlin-outer-dressing-endpoint"
+  ],
+  "cites": [
+    "references/sirlin1967"
+  ],
+  "tags": [
+    "beta-decay",
+    "radiative-corrections"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutronOuterDressingEndpoint.dressed_rate_negative",
+  "text": "sirlin-outer-dressing-endpoint.md",
+  "provenance": "authored"
+}

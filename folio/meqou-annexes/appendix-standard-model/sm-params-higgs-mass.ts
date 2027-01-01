@@ -4,9 +4,9 @@ export default remark({
   label: "rem:sm-params-higgs-mass",
   title:
     "Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality summary",
-  interprets: "thm:higgs-plancherel-and-spectral-quartic",
+  interprets: "meqou-foundations:thm:plancherel-quantum-dimension-and-spectral-quartic",
   uses: [
-    "thm:higgs-plancherel-and-spectral-quartic",
+    "meqou-foundations:thm:plancherel-quantum-dimension-and-spectral-quartic",
     "prose:sm-params-higgs",
     "prop:even-strand-generation",
   ],

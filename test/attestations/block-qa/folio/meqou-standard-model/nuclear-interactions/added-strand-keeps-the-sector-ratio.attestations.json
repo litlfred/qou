@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/added-strand-keeps-the-sector-ratio",
+    "path": "folio/meqou-standard-model/nuclear-interactions/added-strand-keeps-the-sector-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49045f437579",
+          "ts": "91354664a312",
+          "lean": "a76dac40b80e",
+          "lean_statement": "2ab3808546cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b111569caa9e8597e76adb03007dcf04254c473",
+        "evidence": "Independent review agent, 2027-01-01: statement equals HydrogenFlavourSplit.left_ratio after the label translation (Lean u has K = q, d here); ratio recomputed on random words, left-strand defect recomputed. Review found one false commentary sentence (strand held in one state), corrected and recomputed by the author, not re-reviewed."
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@ export default remark({
   title:
     "Photon-twisted Koszul shifts, excluded fourth-generation and Pati--Salam deformations, and open sterile dark-baryon windows at 85 dps",
   interprets:
-    "meqou-annexes:thm:photon-twisted-koszul-and-generic-bsm-pullback",
+    "meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback",
   computation: {
     engine: "python",
     status: "verified",
@@ -16,7 +16,7 @@ export default remark({
     ],
   },
   uses: [
-    "meqou-annexes:thm:photon-twisted-koszul-and-generic-bsm-pullback",
+    "meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

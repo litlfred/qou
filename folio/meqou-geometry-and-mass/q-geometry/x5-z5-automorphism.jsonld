@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "$\\mathbb{Z}_5$ automorphism of the hyperelliptic quintic",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/def-hyperelliptic-quintic",
-    "papers/meqou-geometry-and-mass/blocks/rem-lagrange-resolvents"
+    "papers/meqou-geometry-and-mass/blocks/def-hyperelliptic-quintic"
   ],
   "tags": [
     "automorphism",

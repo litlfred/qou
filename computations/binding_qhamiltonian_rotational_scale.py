@@ -71,16 +71,16 @@ def main():
     def Jq2(j):
         return br(j) * br(j + 1)
 
-    AME = {"D": (6, float(AME_B_DEUTERON_MEV_VALIDATION)),
-           "T": (9, float(AME_B_TRITIUM_MEV_VALIDATION)),
-           "3He": (9, float(AME_B_HE3_MEV_VALIDATION)),
-           "4He": (12, float(AME_B_HE4_MEV_VALIDATION))}
+    AME = {"D": (6, float(AME_B_DEUTERON_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
+           "T": (9, float(AME_B_TRITIUM_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
+           "3He": (9, float(AME_B_HE3_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
+           "4He": (12, float(AME_B_HE4_MEV_VALIDATION))}  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
 
     print("=" * 70)
     print("q-HAMILTONIAN ROTATIONAL ENERGY  E_rot = μ₀·ℏ_q·J_q²(j=n/2)")
     print("=" * 70)
-    print(f"  DERIVED: μ₀ = m_e/(3h/2) = {float(mu0):.4f} MeV ; "
-          f"ℏ_q = {float(hbar_q):.4f} ; μ₀·ℏ_q = {float(mu0 * hbar_q):.4f}")
+    print(f"  DERIVED: μ₀ = m_e/(3h/2) = {mp.nstr(mu0, 6)} MeV ; "
+          f"ℏ_q = {mp.nstr(hbar_q, 6)} ; μ₀·ℏ_q = {mp.nstr(mu0 * hbar_q, 6)}")
     print(f"  {'atom':5s}{'n':>4s}{'j':>5s}{'J_q²':>9s}"
           f"{'E_rot':>9s}{'B_AME':>9s}{'err':>7s}")
     results = {}
@@ -88,12 +88,12 @@ def main():
         j = mpf(n) / 2
         J = Jq2(j)
         Erot = mu0 * hbar_q * J
-        err = float((Erot - B) / B * 100)
-        results[iso] = {"n": n, "j": float(j), "Jq2": mp.nstr(J, 8),
+        err = float((Erot - B) / B * 100)  # float64-ok: frozen witness JSON float err_pct (zero-drift)
+        results[iso] = {"n": n, "j": float(j), "Jq2": mp.nstr(J, 8),  # float64-ok: frozen witness JSON float j (zero-drift)
                         "E_rot_MeV": mp.nstr(Erot, 8), "B_AME_MeV": B,
                         "err_pct": round(err, 1)}
-        print(f"  {iso:5s}{n:>4d}{float(j):>5.1f}{float(J):>9.3f}"
-              f"{float(Erot):>9.3f}{B:>9.3f}{err:>+6.0f}%")
+        print(f"  {iso:5s}{n:>4d}{mp.nstr(j, 3):>5s}{mp.nstr(J, 6):>9s}"
+              f"{mp.nstr(Erot, 6):>9s}{B:>9.3f}{err:>+6.0f}%")
     print()
     print("  μ₀ is DERIVED. Deuteron reproduced to −9% from fully-derived")
     print("  quantities (0 free params); A≥3 undershoots 44–72% — the same")
@@ -151,13 +151,13 @@ def main():
         "lean": "QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
         "alternative_large_colour_MeV": mp.nstr(e_plus_d / nabla3, 15),
     })
-    print(f"  D on counit skein: E+·nabla3(h) = {float(b_skein):.6f} MeV "
-          f"({float(skein_err):+.4f}%)  [Conditional]")
+    print(f"  D on counit skein: E+·nabla3(h) = {mp.nstr(b_skein, 8)} MeV "
+          f"({mp.nstr(skein_err, 6)}%)  [Conditional]")
     wb.add_assertion(
         "deuteron_counit_skein_is_Eplus_times_trefoil_conway",
         computed=mp.nstr(b_skein / e_plus_d, 30),
         expected=mp.nstr(q**2 - 1 + q**-2, 30),
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="nabla_3(q - 1/q) = q^2 - 1 + q^-2 (conway_trefoil_at_h)",
     )
 

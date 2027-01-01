@@ -15,7 +15,7 @@
   "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-borromean-diquark-quadrupole-split",
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
     "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
   ],
   "cites": [

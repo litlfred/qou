@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof of prop:demazure-fiber-principal-specialisation",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
-    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
+    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation"
   ],
   "cites": [
     "references/macdonald1995"
