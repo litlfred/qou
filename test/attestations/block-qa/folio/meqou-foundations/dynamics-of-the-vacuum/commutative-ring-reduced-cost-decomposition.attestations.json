@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/commutative-ring-reduced-cost-decomposition",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/commutative-ring-reduced-cost-decomposition"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ca9a74cb61d3",
+          "ts": "4ca433378dd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MathlibInfra.ConfinementLayerTower.reduced_cost_decomposition: matches configCost (reducedCost A c y) z = configCost c z - dualObj (A.mulVec z) y over arbitrary [CommRing K]."
+      }
+    ]
+  }
+}

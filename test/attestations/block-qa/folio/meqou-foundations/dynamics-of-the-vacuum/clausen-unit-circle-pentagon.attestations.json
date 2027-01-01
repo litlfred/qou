@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/clausen-unit-circle-pentagon",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/clausen-unit-circle-pentagon"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e9b42b4c4b7d",
+          "ts": "655f2e8e227f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq (and closure_iff): matches unit-circle closure y=x^{-1} and reduction of alternating five-term Cl_2 sum to 2 Cl_2(theta) - 2 Cl_2(pi-theta) - Cl_2(2 theta)."
+      }
+    ]
+  }
+}

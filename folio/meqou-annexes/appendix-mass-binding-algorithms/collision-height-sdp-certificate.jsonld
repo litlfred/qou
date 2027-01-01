@@ -14,6 +14,7 @@
   "kind": "algorithm",
   "title": "Rigorous Bounds for the Matrix-Test Collision Height: Factored Word Basis, Chained Relaxation and Exact Rational Cut",
   "uses": [
+    "papers/meqou-foundations/blocks/thm-mixture-sdp-weak-duality",
     "papers/meqou-standard-model/blocks/prop-collision-no-metastability",
     "papers/meqou-standard-model/blocks/def-collision-transition",
     "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"

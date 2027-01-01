@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The analytic, formal power-series, and Dehn--Suslin exterior-square forms of the weight-$2$ $\mathrm{Li}_{1,1}$ depth reduction are proved in Volume 0 ([weight-two $\mathrm{Li}_{1,1}$ depth reduction](#meqou-foundations:prop:weight-two-li11-depth-reduction)).
+
 *Use Goncharov's convention $\mathrm{Li}_{1,1}(x, y) = \sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index, and let $\mathrm{Li}_2$ be the principal branch of the dilogarithm on $\mathbb{C} \setminus [1, \infty)$.*
 
 1. *For complex $x$, $y$ with $|y| < 1$ and $|xy| < 1$, none of the three arguments below lies on the cut, and*

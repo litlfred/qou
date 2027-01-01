@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:cl2-pentagon-unit-circle",
+  uses: ["meqou-foundations:prop:clausen-unit-circle-pentagon"],
   title: "The five-term relation on the unit circle is the duplication formula of the Clausen function",
   lean: { ref: "qou:QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq", validation: "leanok" },
   proofs: ["prf:cl2-pentagon-unit-circle"],

@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The ring-generic step identities, bar-involution laws, and bare step-ratio transformation are proved in Volume 0 ([ground-ring step identities](#meqou-foundations:prop:ground-ring-q-step-identities)).
+
 Let $R$ be a commutative ring and $q \in R^\times$. Write $\Delta_+ = q - 1$, $\Delta_- = 1 - q^{-1}$, $\Delta_2 = \Delta_+\Delta_-$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. Then
 
 1. $\Delta_+ = q\,\Delta_-$ and $h = \Delta_+ + \Delta_-$;

@@ -5,7 +5,7 @@ export default algorithm({
   renamedFrom: ["alg:lp-sdp-dual-emission", "alg:witness-json-pipeline"],
   title:
     "Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\\mathcal{L}_0\\text{--}\\mathcal{L}_4$)",
-  uses: [
+  uses: ["meqou-foundations:thm:ordered-field-strict-dual-slack-uniqueness", 
     "meqou-standard-model:prop:operator-selection-lp",
     "meqou-standard-model:prop:nuclear-chamber-groebner-basis",
   ],

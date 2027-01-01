@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-mixture-sdp-weak-duality",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:mixture-sdp-weak-duality",
+  "kind": "theorem",
+  "title": "Weak duality for finite-state mixture semidefinite programs",
+  "cites": [
+    "references/lasserre2001",
+    "references/laurent2003",
+    "references/simmons-duffin2015"
+  ],
+  "tags": [
+    "sdp-dual",
+    "weak-duality",
+    "exact-certificate",
+    "positivity"
+  ],
+  "leanRef": "qou:QOU.Confinement.CollisionSDP.weak_duality",
+  "text": "mixture-sdp-weak-duality.md",
+  "provenance": "authored"
+}

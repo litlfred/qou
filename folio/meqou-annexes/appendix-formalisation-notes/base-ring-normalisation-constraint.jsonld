@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Which normalisations live in the ground ring",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-ground-ring-char-p-normalisations",
     "papers/meqou-annexes/blocks/rem-commring-constructivist-trust-boundary",
     "papers/meqou-annexes/blocks/prop-q-step-identities"
   ],

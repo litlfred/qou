@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-weight-two-li11-depth-reduction",
     "papers/meqou-annexes/blocks/prop-bloch-group-quotient-construction"
   ],
   "cites": [

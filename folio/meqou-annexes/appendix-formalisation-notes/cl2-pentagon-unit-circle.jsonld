@@ -13,6 +13,9 @@
   "label": "prop:cl2-pentagon-unit-circle",
   "kind": "proposition",
   "title": "The five-term relation on the unit circle is the duplication formula of the Clausen function",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-clausen-unit-circle-pentagon"
+  ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-cl2-pentagon-unit-circle"
   ],

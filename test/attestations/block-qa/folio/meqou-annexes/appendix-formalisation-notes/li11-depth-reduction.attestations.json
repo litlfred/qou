@@ -92,6 +92,21 @@
         },
         "reviewed_tree": "5e6005a6ed0c60e25db7f9ce661ad3168fc39ae2",
         "evidence": "Author review of a change in the closing remark only: its last sentences no longer refer to a conjecture. Statement re-read against li11_depth_reduction_full: conjunct 1 is item 1 (sum and both partial derivatives), conjunct 2 is item 2 over a commutative Q-algebra, conjunct 3 is item 3 with the 2-torsion clause."
+      },
+      {
+        "field_hash": {
+          "md": "481e26780953",
+          "ts": "a0665c613a8e",
+          "lean": "0782f8f7c23e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex signpost against QOU.Li11DepthReduction.li11_depth_reduction_full and Vol 0 prop:weight-two-li11-depth-reduction."
       }
     ],
     "proof-substantive": [

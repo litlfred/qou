@@ -67,6 +67,21 @@
         "reviewed_at": "2026-12-09T23:25:38.047Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction (bloch-group-quotient-construction.lean:439, sorry-free over [Field F]): surjectivity of quot : PreBlochGroup F ->+ BlochGroup F, vanishing quot(rogersGenerator r) = 0, quotient universal property from Rogers generators, RogersPair.shape3/4/5 domain validity, and rogersPairTwoThree non-vacuity witness."
+      },
+      {
+        "field_hash": {
+          "md": "95367f8cb374",
+          "ts": "897e3bab29c2",
+          "lean": "ddbdadb677cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex signpost against QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction and Vol 0 prop:pre-bloch-pentagon-quotient."
       }
     ],
     "milnor-amalgamated-flow": [

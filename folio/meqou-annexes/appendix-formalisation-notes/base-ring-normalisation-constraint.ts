@@ -4,7 +4,7 @@ export default remark({
   label: "rem:base-ring-normalisation-constraint",
   lean: { ref: "qou:QOU.Core.QStepIdentities.zmod13_three_zero" },
   title: "Which normalisations live in the ground ring",
-  uses: ["rem:commring-constructivist-trust-boundary", "prop:q-step-identities"],
+  uses: ["meqou-foundations:prop:ground-ring-char-p-normalisations", "rem:commring-constructivist-trust-boundary", "prop:q-step-identities"],
   tags: ["ground-ring", "characteristic-p", "normalisation", "markov-trace"],
   authorNotes: [
     {

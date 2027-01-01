@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/ground-ring-q-step-identities",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/ground-ring-q-step-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e46d5dbd63de",
+          "ts": "4690a6f6312f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Core.QStepIdentities.q_step_identities: matches [CommRing R] step identities, bar-involution laws, and bare ratio transformation (-q^3) under q -> q^{-1}."
+      }
+    ]
+  }
+}

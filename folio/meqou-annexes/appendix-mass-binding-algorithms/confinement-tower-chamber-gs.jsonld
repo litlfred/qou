@@ -14,6 +14,7 @@
   "kind": "algorithm",
   "title": "Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\\mathcal{L}_0\\to\\mathcal{L}_4$)",
   "uses": [
+    "papers/meqou-foundations/blocks/thm-commutative-ring-reduced-cost-decomposition",
     "papers/meqou-standard-model/blocks/prop-nuclear-chamber-groebner-basis",
     "papers/meqou-standard-model/blocks/prop-tetrahedral-simplicial-network-saturation",
     "papers/meqou-standard-model/blocks/def-iterated-confinement-layer",

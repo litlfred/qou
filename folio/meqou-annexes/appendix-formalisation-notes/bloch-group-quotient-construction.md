@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The concrete presentation of the pre-Bloch group $\mathcal{P}(F)$ by Suslin--Rogers pentagon generators and its universal property are proved in Volume 0 ([pre-Bloch pentagon quotient](#meqou-foundations:prop:pre-bloch-pentagon-quotient)); this annex entry retains the formalisation notes and structure table.
+
 <!-- lean-terms: context -->
 
 The pre-Bloch group $\mathcal{P}(F)$ of a field `F`, in Suslin's sense, admits a concrete Lean construction, named `BlochGroup F` in Lean, as the quotient

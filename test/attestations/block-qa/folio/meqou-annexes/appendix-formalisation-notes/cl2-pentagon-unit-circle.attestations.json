@@ -24,6 +24,20 @@
         "reviewed_tree": "37180f4b3b036cff7b0d41fc5a8070304fb0484c",
         "evidence": "Cl2PentagonUnitCircle.pentagonSum_eq (and closure_iff for item 1 of the Cl2 block); axioms propext, Classical.choice, Quot.sound",
         "notes": "Every item of the statement compared with the Lean statement; the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "2c268ae84e72",
+          "ts": "c28556e5342d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex signpost against QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq and Vol 0 prop:clausen-unit-circle-pentagon."
       }
     ]
   }

@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The reduction of the unit-circle five-term relation to the Clausen duplication formula is proved in Volume 0 ([unit-circle Clausen pentagon](#meqou-foundations:prop:clausen-unit-circle-pentagon)).
+
 Let $\mathrm{Cl}_2(\theta) = \sum_{k \ge 1} \sin(k\theta)/k^2$ be the Clausen function, and consider the five arguments
 $$
 x, \qquad y, \qquad \frac{y}{x}, \qquad \frac{1 - x^{-1}}{1 - y^{-1}}, \qquad \frac{1 - x}{1 - y}

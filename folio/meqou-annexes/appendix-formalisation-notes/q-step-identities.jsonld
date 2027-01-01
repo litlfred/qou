@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Step identities in the ground ring, and the bar image of the bare energy ratio",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-ground-ring-q-step-identities",
     "papers/meqou-annexes/blocks/rem-commring-constructivist-trust-boundary"
   ],
   "proofs": [

@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The characteristic-$p$ countermodels showing that $[3]^{-1}$ and $(2q - 1)^{-1}$ do not lie in $\mathbb{Z}[q^{\pm 1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]$ are proved in Volume 0 ([characteristic-$p$ normalisation obstructions](#meqou-foundations:prop:ground-ring-char-p-normalisations)).
+
 The ground ring of [the trust-boundary remark](#rem:commring-constructivist-trust-boundary) inverts $q$, $q - 1$ and $q^2 + 1$, and nothing else. A normalisation belongs to it only if its denominators are products of these units.
 
 - $[2] = q + q^{-1} = q^{-1}(q^2+1)$ is a unit, so $[k+1]/[2]^{k}$ (the Markov trace of a Jones–Wenzl projector) is an element of the ground ring.

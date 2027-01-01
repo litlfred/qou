@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:q-step-identities",
   lean: { ref: "qou:QOU.Core.QStepIdentities.q_step_identities" },
   title: "Step identities in the ground ring, and the bar image of the bare energy ratio",
-  uses: ["rem:commring-constructivist-trust-boundary"],
+  uses: ["meqou-foundations:prop:ground-ring-q-step-identities", "rem:commring-constructivist-trust-boundary"],
   proofs: ["prf:q-step-identities"],
   tags: ["ground-ring", "q-steps", "bar-involution", "denominator-free"],
   authorNotes: [
