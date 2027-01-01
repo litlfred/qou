@@ -48,18 +48,17 @@ theorem one_sub_mul_powers (a : R) :
 
 theorem theta_exterior (s : Finset ι) (w : ι → R) :
     X * d⁄dX (exterior s w) = -(exterior s w * powerSums s w) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty =>
     have : powerSums (∅ : Finset ι) w = 0 := by ext m; simp [powerSums]
     simp [exterior, this]
-  | insert a s ha ih =>
-    have hp : powerSums (insert a s) w =
+  | cons a s ha ih =>
+    have hp : powerSums (cons a s ha) w =
         (mk fun m => if m = 0 then 0 else w a ^ m) + powerSums s w := by
       ext m
-      by_cases hm : m = 0 <;> simp [powerSums, hm, sum_insert ha]
-    have he : exterior (insert a s) w = (1 - C (w a) * X) * exterior s w := by
-      simp [exterior, prod_insert ha]
+      by_cases hm : m = 0 <;> simp [powerSums, hm, sum_cons]
+    have he : exterior (cons a s ha) w = (1 - C (w a) * X) * exterior s w := by
+      simp [exterior, prod_cons]
     have hd : d⁄dX (1 - C (w a) * X : R⟦X⟧) = -C (w a) := by
       simp [Derivation.leibniz, derivative_C, derivative_X]
     rw [he, hp, Derivation.leibniz, hd]
