@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.MassTheory (621 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2027-01-01T21:01:00Z
+updated_at: 2027-01-01T21:42:00Z
 parent: qou-qm2d
 ---
 
@@ -13,3 +13,6 @@ Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a
 
 ## 2027-01-01T21:01Z — claimed
 - The project thread "Write paper blocks for the physics clusters" takes the 789 uncovered QOU.MassTheory modules, in groups by theme. Branches claude/mass-kg-backfill-*. No earlier claim, branch or open backfill PR was found. If another agent has already started on this topic, please write it here. Each PR waits for the owner card.
+
+## 2027-01-01T21:42Z — groups 1 and 2
+- PR 22638 (4 results, 298 internal labels) and PR 22639 on top of it (4 results, 53 internal labels), both ready. About 430 modules are left. Next: cuts through cables, the family through Bring's curve, the threshold for the three-strand nucleon.
