@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-geom-bridge-status",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:geom-bridge-status",
+  "kind": "remark",
+  "title": "Logical status of the algebraic → geometric → boundary chain",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-crossed-module-euler-characteristic",
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-crossed-module-euler-characteristic",
+  "tags": [
+    "geom",
+    "non-abelian-stokes",
+    "open-problem",
+    "bring-surface"
+  ],
+  "text": "geom-bridge-status.md",
+  "provenance": "authored"
+}

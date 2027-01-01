@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-canonical-action-obstruction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:canonical-action-obstruction",
+  "kind": "remark",
+  "title": "Scalar-ambiguity obstruction of the canonical action",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-qou-canonical-action",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-yekutieli-lifting-condition",
+    "papers/meqou-foundations/blocks/rem-yekutieli-stokes"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-qou-canonical-action",
+  "tags": [
+    "action",
+    "canonical",
+    "observability",
+    "yekutieli",
+    "obstruction"
+  ],
+  "text": "canonical-action-obstruction.md",
+  "provenance": "authored"
+}

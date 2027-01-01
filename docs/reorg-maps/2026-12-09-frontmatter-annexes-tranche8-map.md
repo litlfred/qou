@@ -3,15 +3,15 @@
 - **Epic / Beans:** `qou-aajn` Tranche 8 (`qou-ylm8`, `qou-r8nu`, `qou-6dtd`, `qou-trt3`)
 - **Branch:** `claude/stability-frontmatter-annexes-tranche8-20261209`
 - **Scope (9 chapters completing 31/31 monograph coverage):**
-  1. `folio/quantum-observable-universe/introduction/` (`accuracy-dashboard.*` strictly untouched)
-  2. `folio/quantum-observable-universe/authors-note/`
-  3. `folio/quantum-observable-universe/appendix-knot-periodic-table/` (Annex A)
-  4. `folio/quantum-observable-universe/appendix-mass-binding-algorithms/` (Annex B)
-  5. `folio/quantum-observable-universe/appendix-standard-model/` (Annex C)
-  6. `folio/quantum-observable-universe/appendix-surreals/` (Annex D — `FRANCO_RUSSIAN_MATH_SCOPE`)
-  7. `folio/quantum-observable-universe/appendix-formalisation-notes/` (Annex E)
-  8. `folio/quantum-observable-universe/notation/` (Annex F)
-  9. `folio/quantum-observable-universe/appendix-classical-results/` (Annex G)
+  1. `folio/meqou-foundations/introduction/` (`accuracy-dashboard.*` strictly untouched)
+  2. `folio/meqou-foundations/authors-note/`
+  3. `folio/meqou-annexes/appendix-knot-periodic-table/` (Annex A)
+  4. `folio/meqou-annexes/appendix-mass-binding-algorithms/` (Annex B)
+  5. `folio/meqou-annexes/appendix-standard-model/` (Annex C)
+  6. `folio/meqou-annexes/appendix-surreals/` (Annex D — `FRANCO_RUSSIAN_MATH_SCOPE`)
+  7. `folio/meqou-annexes/appendix-formalisation-notes/` (Annex E)
+  8. `folio/meqou-annexes/notation/` (Annex F)
+  9. `folio/meqou-annexes/appendix-classical-results/` (Annex G)
 
 ---
 
@@ -35,8 +35,8 @@ All 12 retired blocks (47 tracked files) had **0 external references** across `f
 | `appendix-formalisation-notes` | `cl2-pentagon-and-faddeev-partial-table3-data` | `table` | `71710520ae7` (`retired-blocks/2026-12-09-tranche8/appendix-formalisation-notes/`) | Coupled status table referenced exclusively by `cl2-pentagon-and-faddeev-partial-formalization-status`. |
 
 ### Bonus Voice-Leak Cleanup
-- `folio/quantum-observable-universe/appendix-standard-model/complex-skew-cayley-full-ckm-jarlskog-comparison.md`: Replaced raw repository script/witness paths (`computations/standard_model/ckm_full_3gen_jarlskog_probe.py` and `ckm-full-3gen-jarlskog.witness.json`) and snake_case code tokens (`WORK_DPS`, `pure_q0_hierarchical`, etc.) with clean reader-facing mathematical prose while preserving 100% of numerical digits, formulas, and citations (clearing the `[voice-no-internal-discussion:agent-to-coder]` `run-validate.ts` error).
-- `folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md`: Replaced `"machine-checked formalisation"` with `"machine-checked proof"` (`0` `L1` advisory hits).
+- `folio/meqou-annexes/appendix-standard-model/complex-skew-cayley-full-ckm-jarlskog-comparison.md`: Replaced raw repository script/witness paths (`computations/standard_model/ckm_full_3gen_jarlskog_probe.py` and `ckm-full-3gen-jarlskog.witness.json`) and snake_case code tokens (`WORK_DPS`, `pure_q0_hierarchical`, etc.) with clean reader-facing mathematical prose while preserving 100% of numerical digits, formulas, and citations (clearing the `[voice-no-internal-discussion:agent-to-coder]` `run-validate.ts` error).
+- `folio/meqou-annexes/appendix-classical-results/classical-results-background.md`: Replaced `"machine-checked formalisation"` with `"machine-checked proof"` (`0` `L1` advisory hits).
 
 ---
 

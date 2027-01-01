@@ -1,0 +1,3 @@
+Suppose $u_M(x) < l_M(y)$; the other case is symmetric. If $x \sim_{R_M} y$, then the brackets depend only on the stage-$M$ class, so $l_M(x) = l_M(y)$ and $u_M(x) = u_M(y)$, and $l_M(y) \le u_M(y) = u_M(x) < l_M(y)$ is a contradiction. Hence $x \not\sim_{R_M} y$. By permanent separation in the [aether transcription theorem](#thm:ontological-transcription-counting-ring), $x \not\sim_{R_N} y$ for every $N \geq M$, which is the statement $[x]_{R_N} \neq [y]_{R_N}$.
+
+For the two simpler facts: $l_M(x) \le l_N(x) \le u_N(x) \le u_M(x)$ gives $0 \le u_N(x) - l_N(x) \le u_M(x) - l_M(x)$; and $r < l_M(x) \le l_N(x)$ or $u_N(x) \le u_M(x) < r$ keeps $r$ outside the stage-$N$ bracket.

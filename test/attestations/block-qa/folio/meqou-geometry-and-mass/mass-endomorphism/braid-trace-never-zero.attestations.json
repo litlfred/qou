@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/braid-trace-never-zero",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/braid-trace-never-zero"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "40887fa4a95b",
+          "ts": "7f1eb91c02f1"
+        },
+        "result": "pass",
+        "evidence": "Checked against braidTrace_ne_zero and massClass_ne_zero. Same hypotheses: commutative ring R with q*qi = 1 and (1+q^2)*wi = 1, weights w = (1, q^2), ring hom phi to a characteristic-zero commutative ring with phi q = 1. Same conclusions: the normalised Markov trace of any braid on m+1 strands is not zero, and the mass of any braid class is not zero. The narrative follows the Lean: strandBraid_one (crossing at q = 1 is the swap), hol_one (a word is a permutation of the factors), trace_permOp (the trace counts fixed colourings, the constant one is fixed), then 2^n phi(tr) = N. massClass in Lean carries one more factor [2] per component than the mass in def:mass-identity; both are unit multiples of the trace, which is all the last step uses. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T16:57:53.000Z",
+        "reviewed_sha": "60348f569324ae84f50d056991bdd878d7a7b795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "6e750f0975b6",
+          "ts": "7774b1537113"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_eq_one, massClass_ne_zero and braidTrace_ne_zero. Part 1: commutative ring S with q*qi = 1 and q^2 - q + 1 = 0, inverse wi of 1 + q^2, weights (1, q^2); the mass of every braid class is 1. The Lean massClass carries one more factor [2] per component than the mass in def:mass-identity; under the hypothesis [2] = 1, so the two agree. Part 2: ring hom phi to a nontrivial commutative ring with phi(q)^2 - phi(q) + 1 = 0; mass and trace are not zero. The narrative follows the Lean: signRep and signTrace, the comparison of the two parameters in braidTrace_eq_signRep with markovTrace_unique, framedSign_eq_one for the crossing product, map_massClass for part 2. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T17:18:45.000Z",
+        "reviewed_sha": "f2d3911f1fa201deb8e1509784ccdfda29ef27b4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ab0711b9bb2a",
+          "ts": "7774b1537113"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:author-session, md=6e750f0975b6), and the .md diff is purely non-mathematical citation/attribution prose."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "40887fa4a95b",
+          "ts": "7f1eb91c02f1"
+        },
+        "result": "pass",
+        "evidence": "Checked against braidTrace_ne_zero and massClass_ne_zero. Same hypotheses: commutative ring R with q*qi = 1 and (1+q^2)*wi = 1, weights w = (1, q^2), ring hom phi to a characteristic-zero commutative ring with phi q = 1. Same conclusions: the normalised Markov trace of any braid on m+1 strands is not zero, and the mass of any braid class is not zero. The narrative follows the Lean: strandBraid_one (crossing at q = 1 is the swap), hol_one (a word is a permutation of the factors), trace_permOp (the trace counts fixed colourings, the constant one is fixed), then 2^n phi(tr) = N. massClass in Lean carries one more factor [2] per component than the mass in def:mass-identity; both are unit multiples of the trace, which is all the last step uses. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T16:57:53.000Z",
+        "reviewed_sha": "60348f569324ae84f50d056991bdd878d7a7b795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "6e750f0975b6",
+          "ts": "7774b1537113"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_eq_one, massClass_ne_zero and braidTrace_ne_zero. Part 1: commutative ring S with q*qi = 1 and q^2 - q + 1 = 0, inverse wi of 1 + q^2, weights (1, q^2); the mass of every braid class is 1. The Lean massClass carries one more factor [2] per component than the mass in def:mass-identity; under the hypothesis [2] = 1, so the two agree. Part 2: ring hom phi to a nontrivial commutative ring with phi(q)^2 - phi(q) + 1 = 0; mass and trace are not zero. The narrative follows the Lean: signRep and signTrace, the comparison of the two parameters in braidTrace_eq_signRep with markovTrace_unique, framedSign_eq_one for the crossing product, map_massClass for part 2. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T17:18:45.000Z",
+        "reviewed_sha": "f2d3911f1fa201deb8e1509784ccdfda29ef27b4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

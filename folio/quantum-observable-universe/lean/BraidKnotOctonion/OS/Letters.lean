@@ -14,7 +14,7 @@ have half braidings (`letter`): a strand slides over every tangle. All that ente
 relation, the braid relation, the zigzags and the value of one closed loop (`loop_eq`), so any
 commutative ring will do.
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators
 -/
 
 namespace QOU.OrientedSkein.OS

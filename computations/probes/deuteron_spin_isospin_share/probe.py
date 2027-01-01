@@ -95,6 +95,7 @@ wit = {"description": "Conditional comparison column: production binding with bo
        "conditional_on": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
        "coulomb": "coulomb_energy_mev default cell", "n": len(lfb), "rows": lfb,
        "mean_abs_pct": mean("err_pct"), "mean_abs_pct_production": mean("err_pct_production")}
-json.dump(q0_stamped(wit, "proton"), open(os.path.join(HERE, "light-full-bond-share.witness.json"), "w"),
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402 -- provenance stamp: the staleness gate needs scriptHash (bean qou-agvb)
+json.dump(_WB.stamp_staleness_metadata(q0_stamped(wit, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), open(os.path.join(HERE, "light-full-bond-share.witness.json"), "w"),
           indent=1, default=_mpf_strict_json_default)
 print("light full-bond share (cap3Strand): mean |err|", mp.nstr(wit["mean_abs_pct"], 5), "% vs production", mp.nstr(wit["mean_abs_pct_production"], 5), "%")

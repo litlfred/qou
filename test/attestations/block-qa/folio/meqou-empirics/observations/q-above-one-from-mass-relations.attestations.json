@@ -1,0 +1,50 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/q-above-one-from-mass-relations",
+    "path": "folio/meqou-empirics/observations/q-above-one-from-mass-relations"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3569d8893e7d",
+          "ts": "b45f32f4aa04",
+          "lean": "210e023708d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-28T04:13:20Z",
+        "reviewed_tree": "984f86818c61b435d8c9097e89707de51a467eec",
+        "evidence": "Items 1 to 3 are the conjuncts of q_above_one in order, with p the inverse of q and cleared p the polynomial of item 1. The absolute value in item 3 is the one in F_Bor. The proof uses the same factorisation and the same kind of bounds as the Lean. The reading, with the names of the masses, stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "dc88621139dd",
+          "ts": "2f7c11072623",
+          "lean": "210e023708d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-fn-phase2-vol35-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:24:40.104289Z",
+        "reviewed_sha": "9bbca4d972b3124e5d5654a6da19ea6a2e26497c",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: Phase 2B F/N retirement replaced only bare row tag 'row F32 of the [register](#meqou-foundations:sec:introduction-named-choices)' with 'an explicit sign choice for the Borromean normaliser' in commentary; all proposition hypotheses and items are byte-identical.",
+        "carried_from": {
+          "reviewer": "agent:session",
+          "reviewed_at": "2026-12-28T04:13:20Z",
+          "md": "3569d8893e7d"
+        }
+      }
+    ]
+  }
+}

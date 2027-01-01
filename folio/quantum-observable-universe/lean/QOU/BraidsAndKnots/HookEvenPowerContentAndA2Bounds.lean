@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import HeckeTemperleyLieb.HookSquareContentAndMayaPolynomial
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -67,6 +68,7 @@ open HeckeTemperleyLieb.HookSquareContentAndMaya
 section MasterEvenHookContent
 
 /-- Cell content `c(i, j) = j - i ∈ ℤ`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (x : ℕ × ℕ) : ℤ :=
   (x.2 : ℤ) - (x.1 : ℤ)
 

@@ -38,27 +38,53 @@
 #
 # Usage:
 #   scripts/lean-overlay-env.sh init [--overlay DIR]
-#       (Re)build the symlink farm.  Idempotent; safe to re-run.
+#       (Re)build the symlink farm (including Lean v4.35+ `.olean.server`,
+#       `.olean.private`, `.ir`, and `.ir.sig` module artifacts). Idempotent; safe to re-run.
 #
 #   scripts/lean-overlay-env.sh check <file.lean> [--overlay DIR]
 #       Type-check one file against the overlay.  Exit 0 = checks.
 #
 #   scripts/lean-overlay-env.sh build <Module/Path.lean> [--overlay DIR]
-#       Rebuild a module INTO the overlay (breaking the symlink first), so that
+#       Rebuild a module INTO the overlay (breaking `.olean`, `.olean.server`,
+#       `.olean.private`, `.ir`, and `.ilean` symlinks first), so that
 #       later `check`s of its importers see your version.  Module path is
 #       relative to the Lean package root, e.g. QOU/SchurWeyl/Foo.lean.
 #
 #   scripts/lean-overlay-env.sh env [--overlay DIR]
 #       Print the LEAN_PATH, for use in your own command lines.
 #
+#   source scripts/lean-overlay-env.sh [--overlay DIR]
+#       Initialize the overlay farm (if not yet populated) and export LEAN_PATH
+#       in the current shell.
+#
 # Overlay defaults to $LEAN_OVERLAY, else a per-user temp dir.
 # Never runs `lake`.  See AGENTS.md §"VERIFY a single file with lean-direct".
-set -uo pipefail
+is_sourced=0
+(return 0 2>/dev/null) && is_sourced=1
+if [ "$is_sourced" -eq 0 ]; then
+  set -uo pipefail
+fi
+
+_ovl_die() {
+  local code="${1:-1}"; shift || true
+  [ "$#" -gt 0 ] && echo "$@" >&2
+  if [ "$is_sourced" -eq 1 ]; then
+    return "$code"
+  else
+    exit "$code"
+  fi
+}
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 PKG="$ROOT/folio/quantum-observable-universe/lean"
 
-cmd="${1:-}"; shift || true
+cmd=""
+if [ "$#" -gt 0 ]; then
+  case "$1" in
+    --overlay) ;;
+    *) cmd="$1"; shift ;;
+  esac
+fi
 OVL="${LEAN_OVERLAY:-${TMPDIR:-/tmp}/lean-overlay-$(id -u)}"
 args=()
 while [ "$#" -gt 0 ]; do
@@ -69,7 +95,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 # shellcheck source=/dev/null
-source "$ROOT/scripts/lean-direct-env.sh" || exit 1
+source "$ROOT/scripts/lean-direct-env.sh" || { _ovl_die 1; return 1 2>/dev/null || exit 1; }
 BASE_LEAN_PATH="$LEAN_PATH"
 
 # Extra read-only olean roots (e.g. a session-local overlay from an earlier
@@ -88,6 +114,61 @@ roots() { printf '%s\n' "$BASE_LEAN_PATH" | tr ':' '\n' | while read -r r; do [ 
 
 farm_init() {
   mkdir -p "$OVL"
+  # Lean v4.29+ / v4.35.0 module system stores multi-part artifacts alongside
+  # each `Foo.olean`: `Foo.olean.server`, `Foo.olean.private`, and `Foo.ir`.
+  # Linking `.olean` alone causes Lean v4.35.0 to fail with:
+  #   `failed to open file '$OVL/Mathlib/.../Foo.olean.server': No such file or directory`
+  # Using in-process Python avoids ~50,000 mkdir/ln subprocess forks (~1.5s vs ~14m).
+  if command -v python3 >/dev/null 2>&1; then
+    python3 - "$OVL" "$BASE_LEAN_PATH" <<'PY'
+import os, sys
+
+ovl = sys.argv[1]
+roots_list = [r for r in sys.argv[2].split(":") if r and os.path.isdir(r)]
+exts = (".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig")
+
+tot_ol_linked = 0
+tot_ol_present = 0
+tot_comp_linked = 0
+
+for r in roots_list:
+    rn_ol = 0
+    rs_ol = 0
+    rn_comp = 0
+    for dirpath, _, filenames in os.walk(r):
+        rel_dir = os.path.relpath(dirpath, r)
+        dst_dir = ovl if rel_dir == "." else os.path.join(ovl, rel_dir)
+        made_dir = False
+        for fn in filenames:
+            if not fn.endswith(exts):
+                continue
+            is_primary = fn.endswith(".olean")
+            dst = os.path.join(dst_dir, fn)
+            if os.path.lexists(dst):
+                if is_primary:
+                    rs_ol += 1
+                continue
+            if not made_dir:
+                os.makedirs(dst_dir, exist_ok=True)
+                made_dir = True
+            os.symlink(os.path.join(dirpath, fn), dst)
+            if is_primary:
+                rn_ol += 1
+            else:
+                rn_comp += 1
+    print(f"lean-overlay:   {rn_ol:6d} linked {rs_ol:6d} present (+{rn_comp:6d} v4.35 companions)  {r}")
+    tot_ol_linked += rn_ol
+    tot_ol_present += rs_ol
+    tot_comp_linked += rn_comp
+
+print(
+    f"lean-overlay: farm at {ovl} — {tot_ol_linked} .olean linked, "
+    f"{tot_ol_present} already present (+{tot_comp_linked} .olean.server/.private/.ir/.ir.sig companions)"
+)
+PY
+    return $?
+  fi
+
   local n=0 skipped=0
   # First root wins, matching Lean's own resolution order.
   while read -r r; do
@@ -97,10 +178,7 @@ farm_init() {
       if [ -e "$dst" ] || [ -L "$dst" ]; then rs=$((rs+1)); continue; fi
       mkdir -p "$(dirname "$dst")"
       ln -s "$f" "$dst" && rn=$((rn+1))
-    done < <(find "$r" -name '*.olean' -print0 2>/dev/null)
-    # PER-ROOT, not just the total.  "9429" and "7268" look alike enough that
-    # two readers missed an entire package by eye; a root contributing 0 is
-    # the dropped-root / shadowed-root failure and must be obvious at a glance.
+    done < <(find "$r" \( -name '*.olean' -o -name '*.olean.server' -o -name '*.olean.private' -o -name '*.ir' -o -name '*.ir.sig' \) -print0 2>/dev/null)
     printf 'lean-overlay:   %6d linked %6d present  %s\n' "$rn" "$rs" "$r"
     n=$((n+rn)); skipped=$((skipped+rs))
   done < <(roots)
@@ -114,81 +192,137 @@ farm_check() {
   [ -n "$any" ] || { echo "lean-overlay: overlay $OVL is empty — run 'init' first" >&2; return 1; }
 }
 
+if [ "$is_sourced" -eq 1 ] && [ -z "$cmd" ]; then
+  if ! farm_check >/dev/null 2>&1; then
+    farm_init || return 1
+  fi
+  export LEAN_OVERLAY="$OVL"
+  export LEAN_PATH="$OVL:$BASE_LEAN_PATH"
+  return 0
+fi
+
 case "$cmd" in
   init)
     farm_init
+    if [ "$is_sourced" -eq 1 ]; then
+      export LEAN_OVERLAY="$OVL"
+      export LEAN_PATH="$OVL:$BASE_LEAN_PATH"
+    fi
     ;;
   env)
     printf '%s\n' "$OVL:$BASE_LEAN_PATH"
+    if [ "$is_sourced" -eq 1 ]; then
+      export LEAN_OVERLAY="$OVL"
+      export LEAN_PATH="$OVL:$BASE_LEAN_PATH"
+    fi
     ;;
   check)
-    [ "${#args[@]}" -ge 1 ] || { echo "usage: $0 check <file.lean>" >&2; exit 2; }
-    farm_check || exit 1
+    [ "${#args[@]}" -ge 1 ] || { _ovl_die 2 "usage: $0 check <file.lean>"; return 2 2>/dev/null || exit 2; }
+    farm_check || { _ovl_die 1; return 1 2>/dev/null || exit 1; }
     export LEAN_PATH="$OVL:$BASE_LEAN_PATH"
     ( cd "$PKG" && lean -DautoImplicit=false -s 65536 "${args[@]}" )
     ;;
   build)
-    [ "${#args[@]}" -eq 1 ] || { echo "usage: $0 build <Module/Path.lean>" >&2; exit 2; }
-    farm_check || exit 1
+    [ "${#args[@]}" -eq 1 ] || { _ovl_die 2 "usage: $0 build <Module/Path.lean>"; return 2 2>/dev/null || exit 2; }
+    farm_check || { _ovl_die 1; return 1 2>/dev/null || exit 1; }
     src="${args[0]}"
     case "$src" in
-      /*) echo "lean-overlay: build takes a package-relative path (e.g. QOU/SchurWeyl/Foo.lean)" >&2; exit 2 ;;
+      /*) _ovl_die 2 "lean-overlay: build takes a package-relative path (e.g. QOU/SchurWeyl/Foo.lean)"; return 2 2>/dev/null || exit 2 ;;
     esac
-    [ -f "$PKG/$src" ] || { echo "lean-overlay: no such file $PKG/$src" >&2; exit 2; }
+    [ -f "$PKG/$src" ] || { _ovl_die 2 "lean-overlay: no such file $PKG/$src"; return 2 2>/dev/null || exit 2; }
     out="$OVL/${src%.lean}.olean"
+    base="${out%.olean}"
     mkdir -p "$(dirname "$out")"
-    # LOAD-BEARING: drop the symlink so `lean -o` cannot write through it into
-    # the shared cache.  Without this, a rebuild silently corrupts the restore.
-    if [ -L "$out" ]; then
-      rm -f "$out"
-    elif [ -e "$out" ]; then
-      rm -f "$out"          # our own earlier real build; replacing it is fine
-    fi
+    # LOAD-BEARING: drop `.olean` AND all Lean v4.35+ multi-part companion
+    # symlinks (`.olean.server`, `.olean.private`, `.ir`, `.ir.sig`, `.ilean`)
+    # before invoking `lean -o`. Without dropping companion symlinks, `lean -o`
+    # either writes through a symlink into the shared cache or leaves a fresh
+    # single-part `.olean` paired with stale `.olean.server`/`.olean.private`
+    # symlinks from the base cache.
+    for artifact in "$out" "$out.server" "$out.private" "$base.ir" "$base.ir.sig" "$base.ilean"; do
+      if [ -L "$artifact" ] || [ -e "$artifact" ]; then
+        rm -f "$artifact"
+      fi
+    done
     export LEAN_PATH="$OVL:$BASE_LEAN_PATH"
-    ( cd "$PKG" && lean -DautoImplicit=false -s 65536 -o "$out" "$src" ) || exit $?
-    [ -L "$out" ] && { echo "lean-overlay: BUG — $out is still a symlink after build" >&2; exit 1; }
+    ( cd "$PKG" && lean -DautoImplicit=false -s 65536 -o "$out" "$src" ) || { rc=$?; _ovl_die "$rc"; return "$rc" 2>/dev/null || exit "$rc"; }
+    for artifact in "$out" "$out.server" "$out.private" "$base.ir" "$base.ir.sig"; do
+      if [ -L "$artifact" ]; then
+        _ovl_die 1 "lean-overlay: BUG — $artifact is still a symlink after build"
+        return 1 2>/dev/null || exit 1
+      fi
+    done
     echo "lean-overlay: built $src -> $out"
     ;;
   selftest)
-    # Locks in the invariant this script exists for.  A fix that stops
-    # reproducing the failure it prevents is a fix nobody can trust.
-    farm_check || exit 1
+    # Locks in the invariants this script exists for (shadowing + root coverage
+    # + Lean v4.35.0 `.olean.server`/`.olean.private` companion coverage).
+    farm_check || { _ovl_die 1; return 1 2>/dev/null || exit 1; }
     probe="${TMPDIR:-/tmp}/lean-overlay-selftest.$$"
-    mkdir -p "$probe/partial"
-    mod=$(cd "$PKG" && find QOU -name '*.lean' -path '*SchurWeyl*' | head -1)
-    [ -n "$mod" ] || { echo "selftest: no QOU module found" >&2; exit 1; }
-    modname=$(printf '%s' "${mod%.lean}" | tr '/' '.')
+    mkdir -p "$probe/partial" "$probe/olean_only"
+    # Pick a module that actually has a prebuilt `.olean` in BASE_LEAN_PATH
+    # (QOU if populated, else MathlibContrib, else Mathlib) so selftest works
+    # both before and after local QOU `.olean`s are built.
+    probe_hit=""
+    while read -r r; do
+      cand=$(find "$r" -mindepth 2 -name '*.olean' 2>/dev/null | sort | head -1)
+      if [ -n "$cand" ]; then
+        probe_hit="$r|$cand"
+        case "$r" in */folio/*/lean/.lake/*|*/mathlib-contrib*) break ;; esac
+      fi
+    done < <(roots)
+    [ -n "$probe_hit" ] || { rm -rf "$probe"; _ovl_die 1 "selftest: no prebuilt .olean found in BASE_LEAN_PATH"; return 1 2>/dev/null || exit 1; }
+    probe_root="${probe_hit%%|*}"
+    probe_olean="${probe_hit#*|}"
+    mod_rel="${probe_olean#"$probe_root"/}"
+    mod_noext="${mod_rel%.olean}"
+    modname=$(printf '%s' "$mod_noext" | tr '/' '.')
     printf 'import %s\n' "$modname" > "$probe/t.lean"
-    mkdir -p "$probe/partial/$(dirname "$mod")"
+    mkdir -p "$probe/partial/$(dirname "$mod_noext")"
     rc=0
     # (1) a PARTIAL overlay must FAIL — this is the trap.
     if ( cd "$PKG" && LEAN_PATH="$probe/partial:$BASE_LEAN_PATH" lean "$probe/t.lean" ) >/dev/null 2>&1; then
-      echo "selftest: FAIL — partial overlay resolved; the trap no longer reproduces" >&2
+      echo "selftest: FAIL — partial overlay resolved $modname; the trap no longer reproduces" >&2
       rc=1
     else
-      echo "selftest: ok — partial overlay breaks resolution (trap reproduces)"
+      echo "selftest: ok — partial overlay breaks resolution of $modname (trap reproduces)"
+    fi
+    # (1b) on Lean v4.35+, an `.olean`-only link missing `.olean.server` / `.ir.sig`
+    #      must FAIL on multi-part Lake-built modules (e.g. Mathlib).
+    mp_hit=""
+    while read -r r; do
+      mp_cand=$(find "$r" -mindepth 2 -name '*.olean.server' 2>/dev/null | sort | head -1)
+      if [ -n "$mp_cand" ]; then
+        mp_hit="$r|${mp_cand%.server}"
+        break
+      fi
+    done < <(roots)
+    if [ -n "$mp_hit" ]; then
+      mp_root="${mp_hit%%|*}"
+      mp_olean="${mp_hit#*|}"
+      mp_rel="${mp_olean#"$mp_root"/}"
+      mp_noext="${mp_rel%.olean}"
+      mp_mod=$(printf '%s' "$mp_noext" | tr '/' '.')
+      printf 'import %s\n' "$mp_mod" > "$probe/t_mp.lean"
+      mkdir -p "$probe/olean_only/$(dirname "$mp_noext")"
+      ln -s "$mp_olean" "$probe/olean_only/$mp_rel"
+      if ( cd "$PKG" && LEAN_PATH="$probe/olean_only:$BASE_LEAN_PATH" lean "$probe/t_mp.lean" ) >/dev/null 2>&1; then
+        echo "selftest: FAIL — .olean-only overlay resolved multi-part $mp_mod without .olean.server" >&2
+        rc=1
+      else
+        echo "selftest: ok — .olean-only overlay fails on multi-part $mp_mod without .olean.server (v4.35+ trap reproduces)"
+      fi
     fi
     # (2) the farm overlay must SUCCEED.
     if ( cd "$PKG" && LEAN_PATH="$OVL:$BASE_LEAN_PATH" lean "$probe/t.lean" ) >/dev/null 2>&1; then
-      echo "selftest: ok — farm overlay resolves"
+      echo "selftest: ok — farm overlay resolves $modname"
     else
       echo "selftest: FAIL — farm overlay does not resolve $modname" >&2
       rc=1
     fi
     # ─────────────────────────────────────────────────────────────────────
-    # (1) and (2) check SHADOWING.  Neither can ever catch a MISSING root, and
-    # (2) is worth spelling out because it looks like it should: it runs lean
-    # with LEAN_PATH="$OVL:$BASE_LEAN_PATH", so when the farm lacks a module
-    # Lean simply falls through to the real root still sitting in
-    # BASE_LEAN_PATH behind it.  Measured: under the dropped-root bug, with no
-    # LEAN_EXTRA_ROOTS at all, (2) still printed "ok — farm overlay resolves"
-    # while the farm held 0 of 2161 QOU oleans.  The base path silently repairs
-    # exactly the omission the check is supposed to expose.
-    #
-    # So (3) and (4) assert COVERAGE, and both iterate a root list built by a
-    # DIFFERENT mechanism (IFS array split) from the one roots() uses
-    # (printf | tr | read) — otherwise a dropped root is invisible to the very
-    # checks meant to find it, since it never appears in roots() output.
+    # (3) and (4) assert ROOT COMPLETENESS and PER-ROOT COVERAGE (including
+    #     `.olean.server` and `.olean.private` companions when present).
     # ─────────────────────────────────────────────────────────────────────
     st_expected=0
     st_roots=()
@@ -198,38 +332,42 @@ case "$cmd" in
         st_expected=$((st_expected+1)); st_roots+=("$st_f")
       fi
     done
-    # (3) ROOT COMPLETENESS — roots() must not drop any existing root.
-    st_actual=$(roots | wc -l)
+    st_actual=$(roots | wc -l | tr -d ' ')
     if [ "$st_expected" -eq "$st_actual" ]; then
       echo "selftest: ok — roots() emits all $st_expected existing LEAN_PATH roots"
     else
       echo "selftest: FAIL — roots() emits $st_actual of $st_expected existing LEAN_PATH roots" >&2
-      echo "          (the dropped one is the LAST: 'printf %s' ends without a newline," >&2
-      echo "           so 'read' hits EOF on the final field and bash discards it)" >&2
       rc=1
     fi
-    # (4) PER-ROOT COVERAGE — the farm must reach into EVERY root, not merely
-    #     be globally non-empty.  Under the bug the farm held 7268 links and
-    #     zero QOU modules, so farm_check's global non-empty test passed while
-    #     the modules under test were absent.  A link supplied by an earlier
-    #     root counts: the invariant is reachability, which is what Lean needs.
     for st_r in "${st_roots[@]:-}"; do
       [ -n "$st_r" ] || continue
       st_olean=$(find "$st_r" -name '*.olean' 2>/dev/null | sort | head -1)
       [ -n "$st_olean" ] || continue          # root carries no oleans at all
       st_rel="${st_olean#"$st_r"/}"
-      if [ -e "$OVL/$st_rel" ]; then
-        echo "selftest: ok — farm covers $st_r"
-      else
+      if [ ! -e "$OVL/$st_rel" ]; then
         echo "selftest: FAIL — farm has no link for $st_rel (root $st_r)" >&2
         rc=1
+      elif [ -e "$st_olean.server" ] && [ ! -e "$OVL/$st_rel.server" ]; then
+        echo "selftest: FAIL — farm missing v4.35 companion $st_rel.server (root $st_r)" >&2
+        rc=1
+      elif [ -e "$st_olean.private" ] && [ ! -e "$OVL/$st_rel.private" ]; then
+        echo "selftest: FAIL — farm missing v4.35 companion $st_rel.private (root $st_r)" >&2
+        rc=1
+      elif [ -e "${st_olean%.olean}.ir" ] && [ ! -e "$OVL/${st_rel%.olean}.ir" ]; then
+        echo "selftest: FAIL — farm missing v4.35 companion ${st_rel%.olean}.ir (root $st_r)" >&2
+        rc=1
+      elif [ -e "${st_olean%.olean}.ir.sig" ] && [ ! -e "$OVL/${st_rel%.olean}.ir.sig" ]; then
+        echo "selftest: FAIL — farm missing v4.35 companion ${st_rel%.olean}.ir.sig (root $st_r)" >&2
+        rc=1
+      else
+        echo "selftest: ok — farm covers $st_r (.olean + v4.35 companions)"
       fi
     done
     rm -rf "$probe"
-    exit $rc
+    if [ "$is_sourced" -eq 1 ]; then return "$rc"; else exit "$rc"; fi
     ;;
   *)
-    sed -n '1,50p' "$0" >&2
-    exit 2
+    sed -n '1,55p' "$0" >&2
+    _ovl_die 2
     ;;
 esac

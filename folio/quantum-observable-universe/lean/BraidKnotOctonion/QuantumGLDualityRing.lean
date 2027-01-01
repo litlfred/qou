@@ -138,8 +138,8 @@ theorem red_braidEnd (q qi : R) (a : Fin m) :
     red φ (braidEnd (d := d) q qi a) = braidEnd (φ q) (φ qi) a := by
   rw [braidEnd, red_endOf]; exact congrArg (endOf S d (m + 1)) (strandBraid_map φ q qi a)
 
-theorem map_mul_eq_one {q qi : R} (hqi : q * qi = 1) : φ q * φ qi = 1 := by
-  rw [← map_mul, hqi, map_one]
+theorem map_mul_eq_one {q qi : R} (hqi : q * qi = 1) : φ q * φ qi = 1 :=
+  _root_.map_mul_eq_one φ hqi
 
 /-- The Hecke action commutes with the change of rings. -/
 theorem red_rhoGL {q qi : R} (hqi : q * qi = 1) (x : Hecke R q qi m) :

@@ -1,8 +1,8 @@
 {
   "engine": "python-mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T13:48:44.623908+00:00",
-  "commitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:59:38.096953+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "covariance_epic_A3_transfer_bound_extension",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 76,
+  "durationMs": 7,
   "computation": "wlambda-covariance-epic-A3-transfer-bound-extension",
   "scriptFile": "wlambda_covariance_epic_A3_transfer_bound_extension.py",
-  "scriptHash": "145cf15bae32",
-  "scriptCommitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
+  "scriptHash": "9c43b54966c8",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -28,12 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -54,5 +57,7 @@
     "remainder_over_main_max": "0.45898935966663872224",
     "prior_window_n_le_14": true,
     "a2_pointwise_route_failed_at_n_29": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure S_n Plancherel/partition combinatorics (f^lambda and content moments); reads no q0"
 }

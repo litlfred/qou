@@ -12,7 +12,7 @@ export default remark({
     "conj:q-collatz",
     "conj:qou-p-neq-np",
     "conj:p-vs-np-boundary",
-    "quantum-observable-universe:def:computational-horizon",
+    "meqou-standard-model:def:computational-horizon",
   ],
   tags: ["skein", "filtration", "collatz", "P-vs-NP", "navier-stokes"],
 });

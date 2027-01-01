@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/ex-hadron-half-life-verification",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:hadron-half-life-verification",
+  "kind": "example",
+  "title": "Half-life predictions for selected beta emitters",
+  "uses": [
+    "papers/meqou-empirics/blocks/rem-hadron-half-life-regimes",
+    "papers/meqou-empirics/blocks/conj-n-v-leading-order-derivation",
+    "papers/meqou-empirics/blocks/conj-deuteron-counit-skein-binding",
+    "papers/meqou-empirics/blocks/rem-qvalue-observation"
+  ],
+  "tags": [
+    "half-life",
+    "beta-decay",
+    "verification",
+    "numerical",
+    "tritium",
+    "cobalt-60",
+    "carbon-14"
+  ],
+  "leanRef": "qou:QOU.Archimedean.HalfLifeVerification.sensitivity_large",
+  "text": "hadron-half-life-verification.md",
+  "leanSource": "hadron-half-life-verification.lean",
+  "provenance": "authored"
+}

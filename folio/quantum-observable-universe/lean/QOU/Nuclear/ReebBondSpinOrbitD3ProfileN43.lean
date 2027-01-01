@@ -68,7 +68,7 @@ solely our local ambient solar/galactic patch benchmark):
 
 -- Ref: [bell-skyrme1956] J. S. Bell and T. H. R. Skyrme, Phil. Mag. 1 (1956) 1055-1068
 -- Ref: [scheerbaum1976] R. R. Scheerbaum, Nucl. Phys. A 257 (1976) 77-108
--- Ref: [moshinsky-szczepaniak1989] M. Moshinsky and A. Szczepaniak, J. Phys. A 22 (1989) L817-L819
+-- Ref: [moshinsky1989] M. Moshinsky and A. Szczepaniak, J. Phys. A 22 (1989) L817-L819
 -- Ref: [tilley2002] D. R. Tilley et al., Nucl. Phys. A 708 (2002) 3-163 (TUNL A = 5 evaluation)
 -/
 

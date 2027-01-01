@@ -33,6 +33,7 @@ the search), POSITIVE would close a 4-day open question.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +43,10 @@ sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from mpmath import mp, mpf  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 20))
 
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
@@ -168,7 +173,7 @@ def main() -> int:
                     max_err_ppm = err_ppm
             print(f"    k={k}: tr_M(p_k) = {mp.nstr(value, 14):>20}  "
                   f"target = {mp.nstr(target, 14):>14}  "
-                  f"err = {'         n/a' if err_ppm is None else f'{float(err_ppm):>12.2f}'} ppm  {ok_str}")
+                  f"err = {'         n/a' if err_ppm is None else f'{_d(err_ppm):>12.2f}'} ppm  {ok_str}")
             row["k_results"][str(k)] = {
                 "computed": mp.nstr(value, 30),
                 "target": mp.nstr(target, 30),
@@ -181,9 +186,9 @@ def main() -> int:
         row["max_err_ppm"] = mp.nstr(max_err_ppm, 30)
         if passed_all:
             any_pass = True
-            print(f"    → ALL PASS (max err {float(max_err_ppm):.2f} ppm) — candidate Habiro element!")
+            print(f"    → ALL PASS (max err {_d(max_err_ppm):.2f} ppm) — candidate Habiro element!")
         else:
-            print(f"    → FAIL (max err {float(max_err_ppm):.2f} ppm)")
+            print(f"    → FAIL (max err {_d(max_err_ppm):.2f} ppm)")
         print()
         results[name] = row
 
@@ -227,7 +232,10 @@ def main() -> int:
            "categorical origin. Search narrows to crystal-operator formulas (Family β-adjacent).")
     ))
 
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Wenzl-projector Habiro Family alpha traces at canonical proton anchor q_parameter.Q_MP",
+    })
     print()
     print(f"✓ Witness: {out.name}  ({len(wb.assertions)} assertions, "
           f"all {'passed' if all(a.passed for a in wb.assertions) else 'FAILED'})")

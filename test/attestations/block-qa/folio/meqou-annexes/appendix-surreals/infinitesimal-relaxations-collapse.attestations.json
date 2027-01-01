@@ -1,0 +1,111 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/infinitesimal-relaxations-collapse",
+    "path": "folio/meqou-annexes/appendix-surreals/infinitesimal-relaxations-collapse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0d578fd2156c",
+          "ts": "f4d4130b28fc"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against isUnit_one_add_of_mem_maximalIdeal (local ring O, entries of E in the maximal ideal, 1 + E invertible). Part 2 against natCast_le_infinitesimal_eq_zero and not_isUnit_size_of_bounded (over a field a size that is not a unit is 0). Part 3 against realShift_infinitesimal_eq_zero; the non-uniqueness remark against localInfinitesimalField_omegaInv_model and falsification_infinite_family_without_rigidity. Part 4 against no_cell_nimber_bijection_n1, with the one cell of the trivial group. The narrative arguments are the Lean ones. No measured value enters. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:10:54.000Z",
+        "reviewed_sha": "a79ca8c739e7c5328ca37d5868e2447e654619cd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "998bf525e2ba",
+          "ts": "f68507fee861"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against IsLocalRing.isUnit_one_add_of_range_le (local ring O, finitely generated M, image of phi in mM, 1 + phi invertible); the proof is the Lean one, Nakayama and then surjective implies injective. Part 2 against natCast_le_infinitesimal_eq_zero and not_isUnit_size_of_bounded (over a field a size that is not a unit is 0). Part 3 against realShift_infinitesimal_eq_zero; the non-uniqueness remark against localInfinitesimalField_omegaInv_model and falsification_infinite_family_without_rigidity. Part 4 against no_cell_nimber_bijection_n1, with the one cell of the trivial group. The narrative arguments are the Lean ones. No measured value enters. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:20:09.000Z",
+        "reviewed_sha": "261b98dc132a865d59a6d228f50ec687e140646a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "998bf525e2ba",
+          "ts": "32b7ae1aedac",
+          "lean": "aad371bbe60c",
+          "lean_statement": "11fe1a46312d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
+        "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "d522bd510ee3",
+          "ts": "32b7ae1aedac",
+          "lean": "ec05abfc0dcb",
+          "lean_statement": "38bee9831a8f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:author-session at 2026-12-27T23:20:09.000Z (md 26db30f98a5e) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "0d578fd2156c",
+          "ts": "f4d4130b28fc"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against isUnit_one_add_of_mem_maximalIdeal (local ring O, entries of E in the maximal ideal, 1 + E invertible). Part 2 against natCast_le_infinitesimal_eq_zero and not_isUnit_size_of_bounded (over a field a size that is not a unit is 0). Part 3 against realShift_infinitesimal_eq_zero; the non-uniqueness remark against localInfinitesimalField_omegaInv_model and falsification_infinite_family_without_rigidity. Part 4 against no_cell_nimber_bijection_n1, with the one cell of the trivial group. The narrative arguments are the Lean ones. No measured value enters. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:10:54.000Z",
+        "reviewed_sha": "a79ca8c739e7c5328ca37d5868e2447e654619cd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "998bf525e2ba",
+          "ts": "f68507fee861"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against IsLocalRing.isUnit_one_add_of_range_le (local ring O, finitely generated M, image of phi in mM, 1 + phi invertible); the proof is the Lean one, Nakayama and then surjective implies injective. Part 2 against natCast_le_infinitesimal_eq_zero and not_isUnit_size_of_bounded (over a field a size that is not a unit is 0). Part 3 against realShift_infinitesimal_eq_zero; the non-uniqueness remark against localInfinitesimalField_omegaInv_model and falsification_infinite_family_without_rigidity. Part 4 against no_cell_nimber_bijection_n1, with the one cell of the trivial group. The narrative arguments are the Lean ones. No measured value enters. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:20:09.000Z",
+        "reviewed_sha": "261b98dc132a865d59a6d228f50ec687e140646a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

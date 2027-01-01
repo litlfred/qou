@@ -72,6 +72,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 from collections.abc import Callable
+from decimal import Decimal
 
 from mpmath import mp, mpf, sinh, cosh, log, fabs  # noqa: E402
 
@@ -124,9 +125,9 @@ def main() -> int:
     print(" Q_β c_3 — Reeb sinh holonomy: parity-admissible necessary-condition check")
     print("=" * 80)
     print(f"  η_proton = {fmt(eta_p)[:18]}   η_muon = {fmt(eta_m)[:18]}")
-    print(f"  Δη = η_m − η_p = {float(d_eta):.4e}")
-    print(f"  c_3: proton {fmt(cp)[:12]}  muon {fmt(cm)[:12]}  swing {float(c3_swing):+.4e}")
-    print(f"  dc_3/dη ≈ {float(c3_slope):.4e}   (ladder 1/u³ ≈ {float(inv_u3):.4e})")
+    print(f"  Δη = η_m − η_p = {Decimal(mp.nstr(d_eta, 20)):.4e}")
+    print(f"  c_3: proton {fmt(cp)[:12]}  muon {fmt(cm)[:12]}  swing {Decimal(mp.nstr(c3_swing, 20)):+.4e}")
+    print(f"  dc_3/dη ≈ {Decimal(mp.nstr(c3_slope, 20)):.4e}   (ladder 1/u³ ≈ {Decimal(mp.nstr(inv_u3, 20)):.4e})")
     print()
     print(f"  {'candidate':<38}{'S(q₀)':>12}{'sign?':>7}{'dS/dη':>12}{'swing-dir?':>11}{'(dc₃/dη)/(dS/dη)':>20}")
     print(f"  {'-'*38}{'-'*12}{'-'*7}{'-'*12}{'-'*11}{'-'*20}")
@@ -142,9 +143,9 @@ def main() -> int:
         # An "observable match" would need ratio ≈ 1 (same swing magnitude).
         observable_match = sign_ok and dir_ok and fabs(ratio - 1) < mpf("0.01")
         any_observable_match = any_observable_match or observable_match
-        print(f"  {name:<38}{float(sp):>12.4f}{('yes' if sign_ok else 'no'):>7}"
-              f"{float(s_slope):>12.3e}{('yes' if dir_ok else 'no'):>11}"
-              f"{float(ratio):>20.3e}")
+        print(f"  {name:<38}{Decimal(mp.nstr(sp, 20)):>12.4f}{('yes' if sign_ok else 'no'):>7}"
+              f"{Decimal(mp.nstr(s_slope, 20)):>12.3e}{('yes' if dir_ok else 'no'):>11}"
+              f"{('nan' if mp.isnan(ratio) else f'{Decimal(mp.nstr(ratio, 20)):.3e}'):>20}")
         rows.append({
             "candidate": name,
             "S_proton": fmt(sp), "S_muon": fmt(sm),
@@ -175,7 +176,7 @@ def main() -> int:
         print("  PARITY_ADMISSIBLE_FIBRE_LEVEL — sinh-Reeb scalars are bar-odd")
         print("  (Lean-proved) and can match the c_3 SIGN, but their observable")
         print("  cross-anchor slope dS/dη is O(1), whereas dc_3/dη is amplified")
-        print(f"  by the ladder factor 1/u³ ≈ {float(inv_u3):.2e}. The slope ratios")
+        print(f"  by the ladder factor 1/u³ ≈ {Decimal(mp.nstr(inv_u3, 20)):.2e}. The slope ratios")
         print("  (dc₃/dη)/(dS/dη) above are ~1/u³, NOT ~1 — so a DIRECT Reeb sinh")
         print("  cannot be the observable c_3 closed form. It is parity-admissible")
         print("  only at the FIBRE level (pre-f-map), where the ladder supplies the")
@@ -234,7 +235,10 @@ def main() -> int:
                 "candidate — the Reeb sinh is fibre-level, not a direct "
                 "observable c_3 closed form."),
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "cross-anchor slope comparison of Reeb sinh scalars vs c3 target at both q_proton (q_at) and q_muon (q_muon_at)",
+    })
     print()
     print("  Witness: qbeta-reeb-sinh-parity-probe.witness.json")
     return 0

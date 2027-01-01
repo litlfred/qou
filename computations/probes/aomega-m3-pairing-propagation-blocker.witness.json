@@ -4,9 +4,12 @@
   "computation": "aomega-m3-pairing-propagation-blocker",
   "engine": "python+sympy",
   "scriptFile": "aomega_m3_pairing_propagation_blocker_probe.py",
-  "computedAt": "2026-09-14T18:36:25.151310+00:00",
+  "computedAt": "2026-12-30T11:52:11.290448+00:00",
   "durationMs": 0,
   "auditOnly": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+  "allPassed": true,
   "parameters": {
     "law": "G_{M+1} = A_M G_M (Abar^T)^{-1}"
   },
@@ -96,6 +99,79 @@
           2
         ]
       ]
+    },
+    "expected_negative_outcomes": {
+      "T1_propagation_law_closes_under_bare_bar_companion": {
+        "held": false,
+        "summary": "T1-the propagation law closes under some index variant. It does NOT: entries (1,0) and (2,0) survive every variant tried — column 0, rows 1-2. Recorded as a blocker rather than pursued by trying conventions until one closes, which would be fitting a convention to a target",
+        "variants": {
+          "inv-3": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "inv-2": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "noinv": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "eliminated_by_source_read": [
+          "cause 1 (the J matrix) — (92) prints [[0,0,1],[0,2,0],[1,0,0]], as read",
+          "cause 2 (the operator) — (86) is exactly the one used, at x = 1",
+          "cause 3 (the q^{2+m} attachment) — confirmed on the y_{m+2} coefficient"
+        ],
+        "remaining_cause": "GGM's OWN relation H^+_{k,m}(q^-1) = (-1)^k H^-_{k,-m}(q): the index NEGATES and a sign (-1)^k appears per column, so W at q^-1 runs its index the OPPOSITE way to what this law assumes — which is the shape that produces a structured column-0 residue",
+        "next_honest_step": "rebuild the second factor through that printed relation instead of assuming a bare q -> 1/q substitution on the companion matrix"
+      }
     }
   },
   "verdict": "BLOCKER, characterised. Part 3 retracted the invariance premise; the correct law is G_{M+1} = A_M G_M (Abar^T)^{-1}, inverted because GGM (92) moves its two indices in OPPOSITE directions. Testing it exposed a CORRECTION to Part 2 (G1): (92)/(93) carry no x and their constant is s(1) = 3, so they are the u = 0 specialisation from the Conjecture-12 section, NOT 5_2's x-dependent pairing — Part 2's c = 4 is arithmetically correct but was mis-attributed, and scopes to the u=0 rank-3 case. That reading is corroborated rather than assumed (G2): specialising to x = 1 cuts the residue from 3 nonzero entries to 2. It still does not close: entries (1,0) and (2,0) survive every index variant tried. Three causes remain unseparated and are named rather than guessed between. The next honest step is to read the u=0 section's own operator and J from the source instead of importing (254) and an OCR'd J across sections.",
@@ -152,82 +228,9 @@
       "passed": true,
       "ggm_91_detW": 2,
       "part2_derived_c": "4"
-    },
-    {
-      "name": "T1-the propagation law closes under some index variant. It does NOT: entries (1,0) and (2,0) survive every variant tried — column 0, rows 1-2. Recorded as a blocker rather than pursued by trying conventions until one closes, which would be fitting a convention to a target",
-      "passed": false,
-      "variants": {
-        "inv-3": [
-          [
-            1,
-            0
-          ],
-          [
-            2,
-            0
-          ]
-        ],
-        "inv-2": [
-          [
-            1,
-            0
-          ],
-          [
-            2,
-            0
-          ]
-        ],
-        "noinv": [
-          [
-            0,
-            0
-          ],
-          [
-            0,
-            1
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            1,
-            0
-          ],
-          [
-            1,
-            1
-          ],
-          [
-            1,
-            2
-          ],
-          [
-            2,
-            0
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            2,
-            2
-          ]
-        ]
-      },
-      "eliminated_by_source_read": [
-        "cause 1 (the J matrix) — (92) prints [[0,0,1],[0,2,0],[1,0,0]], as read",
-        "cause 2 (the operator) — (86) is exactly the one used, at x = 1",
-        "cause 3 (the q^{2+m} attachment) — confirmed on the y_{m+2} coefficient"
-      ],
-      "remaining_cause": "GGM's OWN relation H^+_{k,m}(q^-1) = (-1)^k H^-_{k,-m}(q): the index NEGATES and a sign (-1)^k appears per column, so W at q^-1 runs its index the OPPOSITE way to what this law assumes — which is the shape that produces a structured column-0 residue",
-      "next_honest_step": "rebuild the second factor through that printed relation instead of assuming a bare q -> 1/q substitution on the companion matrix"
     }
   ],
-  "scriptHash": "1134e4d34685",
-  "scriptCommitSha": "92514fbbb9e3631c01b134af456997b7f65bc1ae",
-  "commitSha": "92514fbbb9e3631c01b134af456997b7f65bc1ae",
-  "q0Anchor": "independent",
-  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+  "scriptHash": "c429a6846969",
+  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
 }

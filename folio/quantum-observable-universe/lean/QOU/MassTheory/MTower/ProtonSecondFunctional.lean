@@ -1,3 +1,4 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.MassTheory.MTower.ProtonTowerPoleOrder
 import Mathlib.RingTheory.Derivation.Basic
 
@@ -354,5 +355,50 @@ theorem identity_split {q qi t v : K} (hqi : q * qi = 1) (hq : 1 < q) (hq21 : 20
       12 * (q ^ 2 * (q ^ 2 - 1)) ≤ ((q + qi) ^ 2 - 1) * (q ^ 4 + 1) :=
   ⟨identity_exceeds_paired_bound hqi hq hq21 hv ht,
     twelve_tower_sized hqi hq (by linarith)⟩
+
+/-- **Bundled second-mass-functional theorem (`prop:proton-identity-second-mass-functional`).**
+Combines all three numbered items with exact `q`-domains:
+1. On `1 < q ≤ 21/20` and `v ≥ 2` (which entails `0 < v` and `20(q - 1) < v`), `P` equals no
+   ruled-tower rest mass (`ProtonTowerPoleOrder.identity_ne_tower_mass`);
+2. On `1 < q ≤ 21/20` and `v ≥ 2`, the pole term exceeds the paired-tower bound
+   (`identity_exceeds_paired_bound`) and `P` equals no product of two ruled-tower rest masses
+   over `m_e` (`identity_ne_paired_tower_mass`);
+3. On `1 < q ≤ 23/20`, the constant satisfies the ruled-tower bound
+   `12 q²(q² - 1) ≤ ([2]_q² - 1)(q⁴ + 1)` (`twelve_tower_sized`). -/
+theorem proton_identity_second_mass_functional {q qi : K} (hqi : q * qi = 1) (hq : 1 < q) :
+    (∀ {t v me C U : K},
+      IsUnit (q ^ 2 - 1) → IsUnit (q ^ 2 + 1) →
+      20 * q ≤ 21 → 2 ≤ v → 0 < me →
+      t * ((q - qi) ^ 2 + 4) = 4 + (q - qi) ^ 2 - 3 * (q - qi) ^ 4 - (q - qi) ^ 6 →
+      C ≤ 1 → ∀ (s : ℕ → K), (∀ k, -C ≤ s k) → (∀ k, s k ≤ 0) → ∀ (n : ℕ), 0 ≤ U →
+      U * (q ^ 2 * (q ^ 2 - 1)) = me * (q ^ 4 + 1) →
+      U * |∑ k ∈ range n, tau q (k + 1) * s (k + 1)| * (1 - qi) ^ 2 ≠
+        me * (2 * v * (|t| * (q ^ 2 + 1 + qi ^ 2) * (q + qi) * qi ^ 3) - 12 * (1 - qi) ^ 2)) ∧
+    (∀ {t v : K},
+      20 * q ≤ 21 → 2 ≤ v →
+      t * ((q - qi) ^ 2 + 4) = 4 + (q - qi) ^ 2 - 3 * (q - qi) ^ 4 - (q - qi) ^ 6 →
+      (((q + qi) ^ 2 - 1) * (q ^ 4 + 1)) ^ 2 * (1 - qi) ^ 2 <
+        (2 * v * (|t| * (q ^ 2 + 1 + qi ^ 2) * (q + qi) * qi ^ 3) - 12 * (1 - qi) ^ 2) *
+          (q ^ 2 * (q ^ 2 - 1)) ^ 2 ∧
+      ∀ {me C U m m₁ m₂ : K},
+        IsUnit (q ^ 2 - 1) → IsUnit (q ^ 2 + 1) → 0 < me → C ≤ 1 →
+        ∀ (s s' : ℕ → K), (∀ k, -C ≤ s k) → (∀ k, s k ≤ 0) →
+        (∀ k, -C ≤ s' k) → (∀ k, s' k ≤ 0) → ∀ (n n' : ℕ), 0 ≤ U →
+        U * (q ^ 2 * (q ^ 2 - 1)) = me * (q ^ 4 + 1) →
+        m₁ = U * |∑ k ∈ range n, tau q (k + 1) * s (k + 1)| →
+        m₂ = U * |∑ k ∈ range n', tau q (k + 1) * s' (k + 1)| →
+        m * me = m₁ * m₂ →
+        m * (1 - qi) ^ 2 ≠
+          me * (2 * v * (|t| * (q ^ 2 + 1 + qi ^ 2) * (q + qi) * qi ^ 3) - 12 * (1 - qi) ^ 2)) ∧
+    (20 * q ≤ 23 → 12 * (q ^ 2 * (q ^ 2 - 1)) ≤ ((q + qi) ^ 2 - 1) * (q ^ 4 + 1)) := by
+  refine ⟨?_, ?_, fun hq23 => twelve_tower_sized hqi hq hq23⟩
+  · intro t v me C U hm hp hq21 hv hme ht hC s hlo hhi n hU0 hU
+    exact ProtonTowerPoleOrder.identity_ne_tower_mass hqi hq hm hp hq21 (by linarith)
+      (by linarith) hme ht hC s hlo hhi n hU0 hU
+  · intro t v hq21 hv ht
+    exact ⟨identity_exceeds_paired_bound hqi hq hq21 hv ht,
+      fun hm hp hme hC s s' hlo hhi hlo' hhi' n n' hU0 hU h1 h2 hpair =>
+        identity_ne_paired_tower_mass hqi hq hm hp hq21 hv hme ht hC s s' hlo hhi hlo' hhi'
+          n n' hU0 hU h1 h2 hpair⟩
 
 end QOU.MassTheory.MTower.ProtonSecondFunctional

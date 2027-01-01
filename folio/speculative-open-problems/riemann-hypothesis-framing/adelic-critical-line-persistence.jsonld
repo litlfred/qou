@@ -15,9 +15,9 @@
   "title": "Adelic persistence of critical-line alignment for $L(E, s)$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
-    "papers/quantum-observable-universe/blocks/def-classical-riemann-zeta",
-    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
-    "papers/quantum-observable-universe/blocks/prop-bring-frobenius-traces"
+    "papers/meqou-geometry-and-mass/blocks/def-classical-riemann-zeta",
+    "papers/meqou-foundations/blocks/thm-hasse-weil-bound",
+    "papers/meqou-foundations/blocks/prop-bring-frobenius-traces"
   ],
   "cites": [
     "references/weil1948"

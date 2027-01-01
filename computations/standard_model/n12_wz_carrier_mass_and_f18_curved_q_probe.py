@@ -42,6 +42,9 @@ UTfit 2023 `Delta F = 2`) live strictly in `comparison_boundary_experimental`
 (`"role": "experimental_comparison_target_only"`) and NEVER enter any derived physics calculation.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -521,7 +524,7 @@ def main() -> None:
         # Non-NFC tree-level Delta F = 2 coupling ceilings at M_{H_2}^{(2)} = 1690.98 GeV:
         # |Gamma_ij| <= M_{H_2}^{(2)} / Lambda_exp^{C_2} (comparison targets strictly isolated below!)
         # Post-hoc experimental comparison targets (PDG 2024, HFLAV 2024, JHEP 06 (2020) 175, UTfit 2023)
-        MZ_PDG = mp.mpf("91.1876")
+        MZ_PDG = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
         MW_PDG = mp.mpf("80.3692")
         MW_PDG_UNC = mp.mpf("0.0133")
         MW_EXCDF = mp.mpf("80.360")
@@ -763,7 +766,7 @@ def main() -> None:
                         "UTfit Collaboration 2023 Delta F = 2 Model-Independent Bounds (Bona et al., JHEP 03 (2008) 049; 2023 update)",
                     ],
                     "electroweak_PDG2024": {
-                        "M_Z_GeV": {"value": "91.1876", "uncertainty": "0.0021", "citation": "PDG 2024"},
+                        "M_Z_GeV": {"value": _NI.str("M_Z_GEV_PDG2024"), "uncertainty": _NI.uncertainty("M_Z_GEV_PDG2024"), "citation": "PDG 2024"},
                         "M_W_world_GeV": {"value": "80.3692", "uncertainty": "0.0133", "citation": "PDG 2024"},
                         "M_W_exCDF_GeV": {"value": "80.360", "uncertainty": "0.016", "citation": "PDG 2024 ex-CDF"},
                         "sin2_thetaW_onshell": {"value": "0.22305", "uncertainty": "0.00023", "citation": "PDG 2024"},

@@ -64,9 +64,15 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
-import math
 import sys
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 import mpmath as mp
 
@@ -165,7 +171,7 @@ def main():
     # ── Test 1: dim H_n = n! ────────────────────────────────────────
     print("Test 1: dim H_n = n!")
     for n in range(2, 7):
-        dim_hecke = math.factorial(n)
+        dim_hecke = _factorial(n)
         # Sum of f_λ^2 over partitions also equals n! (Burnside).
         burnside = sum(f_lambda(p) ** 2 for p in partitions_of(n))
         print(f"  n={n}: n! = {dim_hecke}, Σ f_λ² = {burnside}  "

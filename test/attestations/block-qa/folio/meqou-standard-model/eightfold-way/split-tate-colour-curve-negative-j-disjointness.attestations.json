@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/split-tate-colour-curve-negative-j-disjointness",
+    "path": "folio/meqou-standard-model/eightfold-way/split-tate-colour-curve-negative-j-disjointness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eca1a48f6635",
+          "ts": "589ca4676afe",
+          "lean": "218f8a8b0144",
+          "lean_statement": "cc772cf9088d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Items 1-3 match the three conjuncts of split_tate_and_colour_curve_disjoint_from_negative_rational_j."
+      },
+      {
+        "field_hash": {
+          "md": "eca1a48f6635",
+          "ts": "589ca4676afe",
+          "lean": "e21f3d023e89",
+          "lean_statement": "c2af9161d28f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-equiv-w4-930ea388",
+          "version": "v1"
+        },
+        "reviewed_tree": "0d1065f75cbe51e40f34fa97b3e51271c3ebc9e2",
+        "evidence": "Audited split-tate-colour-curve-negative-j-disjointness.md and split-tate-colour-curve-negative-j-disjointness-proof.md against QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j (QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean:275-345; 0 sorry, no Nonempty stub, discrete R = Z non-vacuity witness at lines 350-364, standard axioms). Ambient hypotheses {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {nJ dJ : R} (hnJ : nJ < 0) (hdJ : 0 < dJ) and polynomials wall6ColourP4 and wall6ColourDisc12 match .md:1-7 coefficient-for-coefficient. Item 1 (.md:9 <-> conjunct 1) proves forall W : WeierstrassCurve R, 0 < W.disc -> 1728 * W.disc <= W.c4^3 and dJ * W.c4^3 != nJ * W.disc via W.c4_cubed_sub_c6_sq, sq_nonneg W.c6, and sign separation (-proof.md:3,15). Item 2 (.md:10 <-> conjunct 2) scopes forall (qT : R), 0 < qT -> qT < 1 -> forall (M : Nat) strictly inside Item 2 and proves 0 < tateDiscPartial qT M, 1 <= tateE4Partial qT M, and dJ * (tateE4Partial qT M)^3 != nJ * tateDiscPartial qT M (-proof.md:5,15). Item 3 (.md:11 <-> conjunct 3) quantifies forall s : R and proves 0 < wall6ColourP4 s, 0 < wall6ColourDisc12 s, and dJ * (256 * (wall6ColourP4 s)^3) != nJ * wall6ColourDisc12 s via wall6ColourP4_times_32_sum_of_squares and wall6ColourDisc12_pos (-proof.md:7-15)."
+      }
+    ]
+  }
+}

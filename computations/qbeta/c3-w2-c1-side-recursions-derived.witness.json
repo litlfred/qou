@@ -2,8 +2,8 @@
   "schema": "witness/v1",
   "engine": "sympy",
   "scriptFile": "c3_w2_c1_side_recursions_derived.py",
-  "scriptSha256": "d73fc97c6895f31c2920ca3c58ef402fb061247a0914118b56f9ba4f2a74ebc3",
-  "commitSha": "6d89d444a26eaeba532a3e4a113d833e0481d7c7",
+  "scriptSha256": "12f111b54116fc58a2ecb0bfbe3e33e48b0a96313193a0644087633a2c82d18e",
+  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
   "description": "Bean qou-slvl item 2. Derives BOTH connection-matrix recursions from the C1 operator L = (p^4z^2-1)tau^2 - (p^2-1)tau - (p^2-1), removing the last defined-to-match inputs in QOU/QBeta/C1SeriesConvergence.lean. Neither side is a bare power series: the 0-side carries e_t = theta_p(z)/theta_p(z/t) with tau e_t = t e_t, the inf-side carries 1/theta_p(z/T) with tau acting by T/z \u2014 both from the theta functional equation \u2014 and after dividing them out the brackets are polynomial. Checks that the coefficient of each power is exactly the four-term collection Lean calls zeroCoeffAt / infCoeffAt, and that solving for the top coefficient returns gc() and hc() of c3_w2_c1_pole_divisor.py verbatim.",
   "computation": {
     "operator": "(p^4 z^2 - 1) tau^2 - (p^2-1) tau - (p^2-1), tau F(z) = F(pz)",
@@ -40,5 +40,11 @@
     }
   ],
   "verdict": "Both recursions are consequences of the operator, not stipulations. The coefficient collections match Lean's zeroCoeffAt / infCoeffAt exactly, and solving them returns the pole-divisor script's gc() and hc() verbatim. With Lean's zeroCoeffAt_eq_zero_iff and infCoeffAt_eq_zero_iff, summable_zeroSideCoeff and summable_infSideCoeff are now statements about the actual Y_0 and Y_inf series. Still NOT established: that these series, times their theta prefactors, are the canonical solutions at 0 and infinity \u2014 that is qou-c1ln row 4. Nothing wired to production.",
-  "durationMs": 3145
+  "durationMs": 1725,
+  "scriptHash": "12f111b54116",
+  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "computedAt": "2026-12-30T13:53:07.548294+00:00",
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

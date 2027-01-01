@@ -1,0 +1,3 @@
+*Let $\Phi_1$ be a function on the linear placements of the 26 strands of the $CH_4$ :refterm[molecular braid]{#benzene-molecular-braid} that treats the four hydrogens alike: it does not change when two hydrogens are exchanged. Then no linear placement is fixed by an exchange of two hydrogens, and no linear placement is a strict minimum of $\Phi_1$. If the four C--H bond energies are equal to $\mathfrak{E}_{\mathrm{bind}}^{CH}$, their sum is $4\,\mathfrak{E}_{\mathrm{bind}}^{CH}$.*
+
+*No three positions on a line are at equal distances. So a single line of strands does not carry the regular tetrahedron, whose four vertices are at equal distances.*

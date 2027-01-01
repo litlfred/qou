@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-compound-beta-shell-calibration",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:compound-beta-shell-calibration",
+  "kind": "remark",
+  "title": "Compound β-decay calibration across magic shells",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-unstable-atom",
+    "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
+  ],
+  "tags": [
+    "beta-decay",
+    "compound-decay",
+    "shell-closure",
+    "calibration",
+    "knot-operator-transition"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.CompoundBetaShellCalibration",
+  "text": "compound-beta-shell-calibration.md",
+  "leanSource": "compound-beta-shell-calibration.lean",
+  "provenance": "authored"
+}

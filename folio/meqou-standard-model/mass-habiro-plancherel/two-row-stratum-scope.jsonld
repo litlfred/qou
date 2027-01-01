@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-two-row-stratum-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:two-row-stratum-scope",
+  "kind": "remark",
+  "title": "The two-row stratum: SU(2) image, whole support of the trace, indexing",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-two-row-stratum",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-two-row-stratum",
+  "text": "two-row-stratum-scope.md",
+  "provenance": "authored"
+}

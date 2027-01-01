@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Tactic
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
@@ -299,6 +300,7 @@ theorem qDim_nil (q : R) : qDim q [] = 1 := by
   simp
 
 /-- Content of a cell at position (i, j) in a Young diagram: j - i. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- Content sum c(lam) = Σ_{(i,j)∈lam} (j - i).

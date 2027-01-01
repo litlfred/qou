@@ -24,12 +24,29 @@ const COUNTER = join(REPO, "scripts/count-actionable-placeholders.ts");
 const apply = process.argv.includes("--apply");
 const today = new Date().toISOString().slice(0, 10);
 
+function paperRoots(): string[] {
+  const folioDir = join(REPO, "folio");
+  const meqou = existsSync(folioDir)
+    ? readdirSync(folioDir)
+        .filter((d) => d.startsWith("meqou-") && statSync(join(folioDir, d)).isDirectory())
+        .sort()
+        .map((d) => join(folioDir, d))
+    : [];
+  return [join(REPO, "folio/quantum-observable-universe"), ...meqou];
+}
+
 function mapScope(scope: string): string | null {
   if (scope === "qou/lean") return null; // whole-tree overlap — skip
   if (scope.startsWith("qou/lean/"))
     return join(REPO, "folio/quantum-observable-universe/lean/QOU", scope.slice("qou/lean/".length));
-  if (scope.startsWith("qou/"))
-    return join(REPO, "folio/quantum-observable-universe", scope.slice("qou/".length));
+  if (scope.startsWith("qou/")) {
+    const rel = scope.slice("qou/".length);
+    for (const root of paperRoots()) {
+      const cand = join(root, rel);
+      if (existsSync(cand)) return cand;
+    }
+    return join(REPO, "folio/quantum-observable-universe", rel);
+  }
   if (scope === "schema") return join(REPO, "folio/schema");
   if (scope === "unital-groebner-bases") return join(REPO, "folio/unital-groebner-bases");
   return join(REPO, scope);

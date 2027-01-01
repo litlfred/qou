@@ -43,6 +43,8 @@ Habiro element must be complex-analytic / root-of-unity, NOT the real-q
 """
 from __future__ import annotations
 
+from decimal import Decimal
+import re
 import sys
 import time
 from pathlib import Path
@@ -80,8 +82,16 @@ EMPIRICAL_C3_MUON = c3_muon_extracted()
 # magnitude to empirical c_3 (swing ratio within ~2× of 1.0) AND (b) land on
 # empirical c_3 at the *second* anchor too. Both are deliberately loose: any
 # real-q form fails them by orders of magnitude (see audit).
-MAX_SWING_RATIO_DEVIATION = 1.0  # |swing_ratio − 1| < this  ⇒ "within ~2×"
-MAX_ERR_PCT = 1.0                # |err at muon anchor| < this (%)
+MAX_SWING_RATIO_DEVIATION = mpf(1)  # |swing_ratio − 1| < this  ⇒ "within ~2×"
+MAX_ERR_PCT = mpf(1)                # |err at muon anchor| < this (%)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
+def _fmt_sci(x, spec: str) -> str:
+    return re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(_d(x), spec))
 
 
 def quantum_int(n: int, q: mpf) -> mpf:
@@ -128,16 +138,16 @@ def main() -> int:
     print()
     print(f"  PROTON anchor  q = {fmt(q_p)[:24]}")
     print(f"    formula c_3    = {fmt(c3_p)[:22]}   empirical = {EMPIRICAL_C3_PROTON}")
-    print(f"    err vs empir.  = {float(err_p_pct):+.4f}%")
+    print(f"    err vs empir.  = {_d(err_p_pct):+.4f}%")
     print()
     print(f"  MUON anchor    q = {fmt(q_m)[:24]}")
     print(f"    formula c_3    = {fmt(c3_m)[:22]}   empirical = {EMPIRICAL_C3_MUON}")
-    print(f"    err vs empir.  = {float(err_m_pct):+.4f}%")
+    print(f"    err vs empir.  = {_d(err_m_pct):+.4f}%")
     print()
     print("─" * 78)
-    print(f"  formula swing  = {fmt(formula_swing)[:22]} ({float(formula_swing_pct):+.6f}%)")
-    print(f"  empirical swing= {fmt(empirical_swing)} ({float(empirical_swing_pct):+.4f}%)")
-    print(f"  swing ratio (formula/empirical) = {float(swing_ratio):.3e}")
+    print(f"  formula swing  = {fmt(formula_swing)[:22]} ({_d(formula_swing_pct):+.6f}%)")
+    print(f"  empirical swing= {fmt(empirical_swing)} ({_d(empirical_swing_pct):+.4f}%)")
+    print(f"  swing ratio (formula/empirical) = {_fmt_sci(swing_ratio, '.3e')}")
     print()
     print("=" * 78)
     print(" VERDICT")
@@ -158,9 +168,9 @@ def main() -> int:
         print("  anchors. The [3]_q/25 closure has real cross-anchor rigidity.")
     else:
         print("  PROTON-ANCHOR NEAR-MATCH (as predicted). The real-q formula is")
-        print(f"  RIGID (swing {float(formula_swing_pct):+.2e}%) while empirical c_3 swings")
-        print(f"  {float(empirical_swing_pct):+.2f}% — a {float(mismatch_factor):.1e}× mismatch. At the muon")
-        print(f"  anchor the formula misses empirical c_3 by {float(err_m_pct):+.2f}%.")
+        print(f"  RIGID (swing {_fmt_sci(formula_swing_pct, '+.2e')}%) while empirical c_3 swings")
+        print(f"  {_d(empirical_swing_pct):+.2f}% — a {_fmt_sci(mismatch_factor, '.1e')}× mismatch. At the muon")
+        print(f"  anchor the formula misses empirical c_3 by {_d(err_m_pct):+.2f}%.")
         print()
         print("  INTERPRETATION (consistent with AGENTS.md §Im(q) fibre-vs-observable):")
         print("  empirical c_3 has dc_3/dq ~ 4.6e6 near the anchor — NO smooth real-q")
@@ -195,10 +205,10 @@ def main() -> int:
     wb.add_data("mismatch_factor_empirical_over_formula", mp.nstr(mismatch_factor, 30))
     wb.add_data("tracks_across_anchors", tracks)
     wb.add_data("interpretation", (
-        f"The real-q 3-rung [3]_q/25 c_3 closure swings {float(formula_swing_pct):+.2e}% "
-        f"across the two anchors while empirical c_3 swings {float(empirical_swing_pct):+.2f}% "
-        f"(ratio {float(swing_ratio):.2e}). The formula is RIGID; it reproduces empirical "
-        f"c_3 only at the proton anchor (miss {float(err_m_pct):+.2f}% at muon). This "
+        f"The real-q 3-rung [3]_q/25 c_3 closure swings {_fmt_sci(formula_swing_pct, '+.2e')}% "
+        f"across the two anchors while empirical c_3 swings {_d(empirical_swing_pct):+.2f}% "
+        f"(ratio {_fmt_sci(swing_ratio, '.2e')}). The formula is RIGID; it reproduces empirical "
+        f"c_3 only at the proton anchor (miss {_d(err_m_pct):+.2f}% at muon). This "
         "CONFIRMS [3]_q/25 is a proton-anchor NEAR-MATCH, not a real-q fibre "
         "element — consistent with the known impossibility of a real-q c_3=f(q) "
         "matching multiple anchors (AGENTS.md). The genuine Habiro element, if it "

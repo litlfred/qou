@@ -164,18 +164,6 @@ theorem vacuum_row_eq_sMatrix {ζ : Kˣ} (k : ℕ) (hζ : LevelRoot ζ k) {ε : 
 
 end
 
-section FieldForm
-
-variable {K : Type*} [Field K]
-
-/-- Over a field, a primitive `2(k+2)`-th root of unity is a root of level `k`. -/
-theorem LevelRoot.of_isPrimitiveRoot {ζ : Kˣ} {k : ℕ} (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
-    LevelRoot ζ k where
-  root := hζ.regularRoot
-  unit _ h0 hj := (qInt_ne_zero k hζ h0 hj).isUnit
-
-end FieldForm
-
 /-! ## Non-vacuity
 
 In `𝔽₁₇`, `ζ = 2` has order `8 = 2(2+2)` (level `k = 2`), `ζ⁻¹ = 9`, `δ = 11`. The Chebyshev

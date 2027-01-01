@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-simple-strands-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:simple-strands-split",
+  "kind": "proof",
+  "title": "Proof: Strands made of simple objects, and a third strand",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-simple-strands-split",
+    "papers/meqou-foundations/blocks/def-independent-strands",
+    "papers/meqou-foundations/blocks/prop-strands-split",
+    "papers/meqou-foundations/blocks/def-strand-sector"
+  ],
+  "leanRef": "qou:MathlibExt.StrandsSplit.simple_strands_split",
+  "leanVerified": true,
+  "text": "simple-strands-split-proof.md",
+  "provenance": "authored"
+}

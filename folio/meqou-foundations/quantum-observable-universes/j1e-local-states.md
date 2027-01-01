@@ -1,0 +1,1 @@
+The jet bundle $J^1 \mathcal{S}$ is the space of local states. Weighting the classical gauge dynamics on the :refterm[instanton]{#categorical-instanton} connection by the :refterm[aether deformation parameter]{#aether-parameter} $q$ yields the quantum field algebra $\mathrm{SU}_q(2)$.

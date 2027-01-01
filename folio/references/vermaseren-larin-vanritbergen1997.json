@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vermaseren-larin-vanritbergen1997",
+  "type": "article-journal",
+  "title": "The 4-loop quark mass anomalous dimension and the invariant quark mass",
+  "author": [
+    {
+      "family": "Vermaseren",
+      "given": "J.A.M"
+    },
+    {
+      "family": "Larin",
+      "given": "S.A"
+    },
+    {
+      "family": "van Ritbergen",
+      "given": "T"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "405",
+  "issue": "3-4",
+  "page": "327-333",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1016/s0370-2693(97)00660-6",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON).",
+  "publisher": "Elsevier",
+  "URL": "https://doi.org/10.1016/s0370-2693(97)00660-6"
+}
