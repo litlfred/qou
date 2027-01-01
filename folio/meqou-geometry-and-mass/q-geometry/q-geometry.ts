@@ -68,6 +68,8 @@ export default chapter({
         "tetrahedral-net-symmetry",
         "adstar-generic-homology-rhombus-and-small-t-window",
         "adstar-generic-homology-rhombus-and-small-t-window-proof",
+        "permutohedral-anstar-covering-kissing-and-voronoi",
+        "permutohedral-anstar-covering-kissing-and-voronoi-proof",
       ],
     }),
     section({

@@ -38,8 +38,8 @@ derivative towers and orders 4 to 7 by an iterated-Leibniz recurrence on the
 polynomial identity $f \cdot D = N$. A direct series expansion independently reproduces all
 eight coefficients, sharing no machinery with the proof.
 
-**Dependence on the intra-block ordering.** The closed form above is the one
-induced by the canonical borromean $\chi_{(2,1)}$; the grouped ordering gives
+**Dependence on the intra-block permutation.** The closed form above is the one
+induced by the canonical borromean $\chi_{(2,1)}$; the grouped arrangement gives
 $(-q^{11} + q^{10} - 2q^9 + q^8 + q^6 - q^5 - q^3 + 2q^2 - q + 1)/(4q^5(q^2+q+1))$
 and hence $c_3 = -41/9$, $c_4 = 149/18$, $c_5 = -1729/108$, $c_6 = 111/4$,
 $c_7 = -3665/81$. **Orders 0, 1 and 2 are the same in both frames**, which is

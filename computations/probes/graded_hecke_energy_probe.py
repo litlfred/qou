@@ -269,7 +269,7 @@ def main() -> int:
             f"cumulative_at_max_grade_matches_target[{atom}]",
             computed=last_cum,
             expected=target,
-            tolerance=1e-10,
+            tolerance="1e-10",
         )
 
     w.save()

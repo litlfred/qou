@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-euler-heisenberg-vacuum-birefringence-and-schwinger",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:euler-heisenberg-vacuum-birefringence-and-schwinger",
+  "kind": "theorem",
+  "title": "Algebraic scaling and upper-bound consequences of cleared Euler--Heisenberg birefringence, $\\omega^6$ cross-section, and Schwinger/mass-ratio premises",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-euler-heisenberg-vacuum-birefringence-and-schwinger"
+  ],
+  "cites": [
+    "references/schwinger1951",
+    "references/codata2022"
+  ],
+  "tags": [
+    "euler-heisenberg",
+    "vacuum-birefringence",
+    "light-by-light",
+    "schwinger-field",
+    "photon"
+  ],
+  "leanRef": "qou:QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge.eh_vacuum_birefringence_lbl_and_schwinger_package",
+  "text": "euler-heisenberg-vacuum-birefringence-and-schwinger.md",
+  "leanSource": "euler-heisenberg-vacuum-birefringence-and-schwinger.lean",
+  "provenance": "authored"
+}

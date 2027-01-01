@@ -3,14 +3,14 @@
 Tritium $\mathcal{N}(1, 2)$ decays to Helium-3 $\mathcal{N}(2, 1)$. Both have $A=3$ nucleons consisting of Borromean links joined by Hopf links.
 
 **The Skein crossing change.**
-One :refterm[neutron]{#meqou-standard-model:categorical-neutron} converts to a :refterm[proton]{#meqou-standard-model:categorical-proton}. This changes the quark content, occurring at a $d$-$d$ crossing. The knot equation is:
+One :refterm[neutron]{#meqou-standard-model:categorical-neutron} converts to a :refterm[proton]{#meqou-standard-model:categorical-proton}. This changes the quark content, occurring at a $d$-$d$ crossing. Writing $\check{q}^2 = q$, the knot equation is:
 
 $$
   q  [\mathcal{N}(1, 2)]
   - 
   q^{-1} [\mathcal{N}(2, 1)]
   = 
-  (q^{1/2} - q^{-1/2})
+  (\check{q} - \check{q}^{-1})
   \left[
     T_{2,3} \sqcup \unknot
   \right]

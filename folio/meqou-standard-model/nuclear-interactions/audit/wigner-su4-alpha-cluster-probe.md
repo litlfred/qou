@@ -41,6 +41,6 @@ The α-cluster recursion in `mass_table_ppb.py` derives directly from this class
 
 **Open R&D**
 
-1. **Verify magic A$\cdot$8G constant formula numerically**: At $q = q_0$, the dynamic capacity $E_{gate} = E_0 \ln(1/W_\lambda)$ derived from the SU(4) spin-flavor conjugate partition $\lambda$ precisely dictates the binding gap. The required fractional occupancy $c_\lambda$ scales from 0.24 ($^2H$) to 0.9435 ($^4He$, where $\lambda = (3,3,3,3)$). This formally supersedes the empirical $A \cdot 8G$ approximation with the categorical Plancherel weight.
+1. **Verify magic A$\cdot$8G constant formula numerically**: At $q = q_0$, test whether the dynamic capacity $E_{\mathrm{gate}} = E_0 \ln(1/W_\lambda)$ from the SU(4) spin-flavor conjugate partition $\lambda$ reproduces the binding gap (with required fractional occupancy $c_\lambda$ scaling from $0.24$ for ${}^2\mathrm{H}$ to $0.9435$ for ${}^4\mathrm{He}$ at $\lambda = (3,3,3,3)$) and can replace the empirical $A \cdot 8G$ approximation with a categorical Plancherel weight.
 2. **Derive α-cluster recursion**: Show that $c_{\alpha\alpha} = m_e \cdot \mathrm{Vol}(7^2_1)$ in `mass_table_ppb.py` arises as the product of two SU(4)-singlet quadruplets under categorical multiplication.
 3. **Connect to the shell-binding prototype**: Replace ε_shell empirical estimates in [`prototype_gs_nf_shell_binding.py`](../../../../computations/prototype_gs_nf_shell_binding.py) with categorical SU(4)-singlet projection coefficients (via $c_\lambda$).

@@ -56,6 +56,23 @@
         },
         "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
         "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "ac164f0be704",
+          "ts": "d5bf50c8518e",
+          "lean": "a5ec945a9a1e",
+          "lean_statement": "f1cc90cf3004"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.BringSelbergZetaFormal.bring_selberg_zeta_formal over [CommRing R]: (i) E_{K+1}(x)=(1-x)E_K(qx), (ii) divided-power sum_{k<K} ell_m(q^k x)=[K]_{q^m} ell_m(x), and (iii) Bring systole trace eps^2 + eps^{-2} = 27 + 45 varphi.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ],
     "proof-substantive": [
@@ -90,6 +107,23 @@
         },
         "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
         "evidence": "Lean proves genuine finite identities over an arbitrary commutative ring / divided-power ideal (product reindexing, divided-power homogeneity summed to a q-integer, unit identity); no sorry, axiom or placeholder."
+      },
+      {
+        "field_hash": {
+          "md": "ac164f0be704",
+          "ts": "d5bf50c8518e",
+          "lean": "a5ec945a9a1e",
+          "lean_statement": "f1cc90cf3004"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold substantive proof check: non-trivial three-part commutative-ring and divided-power derivation of the truncated Selberg Euler factor shift, divided-power logarithm identity, and Bring systole quadratic trace.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }

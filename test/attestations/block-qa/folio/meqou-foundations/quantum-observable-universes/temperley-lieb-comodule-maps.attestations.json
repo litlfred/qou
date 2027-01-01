@@ -71,6 +71,23 @@
         },
         "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
         "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "531836ea54c0",
+          "ts": "d8ffcfdfe365",
+          "lean": "c97d94c7f918",
+          "lean_statement": "2f3aee7681e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/TLComoduleMaps.lean :: temperley_lieb_comodule_maps_every_item over [CommRing K] with unit q: Catalan noncrossing diagram K-basis of O_q(SL_2)-comodule maps V^{\\otimes n} -> V^{\\otimes m} without root-of-unity hypotheses, and equivalence (with idempotent completions) with TL(delta = -(q + q^{-1})).",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

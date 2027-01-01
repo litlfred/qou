@@ -25,4 +25,4 @@ In the braid setting, $A = H_n(q)$ and the closure of a braid word is a trace on
 ([Markov trace](#thm:jones-markov-trace)). Item (1) says what a closure cannot see. The
 relation $a \sim b \iff a - b \in [A, A]$ is exactly the fibre of the map to
 [Hochschild homology](#def:hochschild-homology) $\mathrm{HH}_0$. Item (3) is the form closure
-takes on a matrix algebra: the coevaluation prepares $\Omega$, the evaluation projects onto it.
+takes on the endomorphism algebra $\mathrm{End}_R(R^n)$: the coevaluation prepares $\Omega$, the evaluation projects onto it.

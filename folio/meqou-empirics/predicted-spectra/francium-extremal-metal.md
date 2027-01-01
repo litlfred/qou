@@ -33,7 +33,7 @@ See [Table](#tbl:francium-extremal-metal-table-data).
 Each atom has one loose electron. The measured ionisation energy falls with $n$ from lithium to caesium and rises again at francium, because of the relativistic contraction of the $7s$ orbital. The $1/n^2$ model does not contain this effect.
 
 **Dual extremum: fluorine.**
-Fluorine ($p = 9$) anchors the opposite end of the spectrum. It holds $|R| = 7$ electrons out of a shell-$2$ capacity of $8$. The residual sub-link sits one electron short of closure. This empty linking site makes fluorine the most electronegative element. It pulls an electron from any neighbour to close its sub-link. This action is the topological dual to francium donating an electron.
+Fluorine ($p = 9$) anchors the opposite end of the spectrum. It holds $|R| = 7$ electrons out of a shell-$2$ capacity of $8$. The residual sub-link sits one electron short of closure. In this linking model, that single vacancy corresponds to fluorine's high electronegativity, favouring capture of an electron from a neighbour to close the $n = 2$ sub-link. This action is the topological dual to francium donating an electron.
 
 $$
   \underbrace{\text{Fr}: |R| = 1}_{\text{metallic end}}
@@ -41,4 +41,4 @@ $$
   \underbrace{\text{F}: |R| = 2n^2 - 1}_{\text{nonmetallic end}}
 $$
 
-The filling fraction $|R| / 2n^2$ of the outermost sub-Hopf link parametrises the entire metallic–nonmetallic spectrum.
+The filling fraction $|R| / (2n^2)$ of the outermost sub-Hopf link provides a qualitative index across the main-group metallic--nonmetallic trend (omitting relativistic and subshell effects such as the Cs--Fr ionisation inversion noted above).
