@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/conway-gonshor-sign-expansion",
+    "path": "folio/meqou-annexes/appendix-surreals/conway-gonshor-sign-expansion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb0d7b3097a9",
+          "ts": "10f6fc1360c8",
+          "lean": "70b39cf01eca",
+          "lean_statement": "ea21e8812677"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "274633f1977a17a30626dbf7e7ed5fa95531a1ed",
+        "evidence": "Independent reading 2026-12-23 (thread 'Fix the unit behind the linear spectral measure'): six defects found and repaired, then re-read; every clause is in conway_gonshor_sign_expansion."
+      },
+      {
+        "field_hash": {
+          "md": "f94e2259b8f3",
+          "ts": "2be2bdd452c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.AppendixSurreals.conway_gonshor_sign_expansion and Vol 0 thm:surreal-conway-gonshor-expansion."
+      }
+    ]
+  }
+}
