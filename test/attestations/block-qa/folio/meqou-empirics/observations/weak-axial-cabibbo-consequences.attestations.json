@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/weak-axial-cabibbo-consequences",
+    "path": "folio/meqou-empirics/observations/weak-axial-cabibbo-consequences"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "921a3ba4f947",
+          "ts": "903e0f4659d8",
+          "lean": "c35f90543353",
+          "lean_statement": "f209f17b0b07"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-one-rule-dtg4-batch2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcda1758d39305d43384807517b3f3d52761acd3",
+        "evidence": "The statement defines [3] = [2]^2 - 1, so item 1's first claim 3g_num = 5[3] just restates the hypothesis and the proof calls it 'the definition of [3]'; the Lean (qThreeUnit = q^2 + 1 + q^-2) proves it as the identity qTwoUnit_sq_sub_one. Define [3] = q^2 + 1 + q^{-2} and prove the first equation from (q+q^-1)^2 = q^2 + 2 + q^-2; everything else (skein excess, unitarity, q-free sum rule, 5/v_ud = 48g_A - 55) checks against weak_axial_and_cabibbo_derived and q_free_sum_rule."
+      }
+    ]
+  }
+}
