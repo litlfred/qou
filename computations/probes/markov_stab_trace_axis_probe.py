@@ -118,12 +118,14 @@ def hook_lengths(lam: tuple[int, ...]) -> list[int]:
 
 def ordinary_dim(lam: tuple[int, ...]) -> int:
     """f^λ = n! / ∏ hook lengths (= χ^λ(1), the dimension of V_λ)."""
-    import math
     n = sum(lam)
+    nfac = 1
+    for i in range(2, n + 1):
+        nfac *= i
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
-    return math.factorial(n) // prod
+    return nfac // prod
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -203,9 +205,9 @@ def main() -> int:
     lw_sym = linking_weight_family_a_sym(q)
     lw_at_q0 = mp.mpf(str(sp.N(lw_sym.subs(q, q_0_sp), 50)))
 
-    print(f"\n  z(q₀)          = {float(z_at_q0):.10f}  (Markov stab. param)")
-    print(f"  linking_weight = {float(lw_at_q0):.10f}")
-    print(f"  z⁻¹(q₀)        = {float(1/z_at_q0):.10f}")
+    print(f"\n  z(q₀)          = {mp.nstr(z_at_q0, 12)}  (Markov stab. param)")
+    print(f"  linking_weight = {mp.nstr(lw_at_q0, 12)}")
+    print(f"  z⁻¹(q₀)        = {mp.nstr(1 / z_at_q0, 12)}")
     obstruction = (z_at_q0 < 1) and (lw_at_q0 > 1)
     print(f"  Direction obstruction (z<1<linking_weight): {obstruction}")
     print("  → a single stabilization (factor z<1) cannot be a >1 multiplier")
@@ -253,8 +255,8 @@ def main() -> int:
     m1_is_one = abs(tr_m_identity - 1) < mp.mpf("1e-6")
     m1_verdict = "REFUTED" if m1_rel > mp.mpf("1e-3") else "MATCH"
 
-    print(f"\n  M1: tr_M(1_{{H₄}}) = Σ_{{λ⊢4}} y_λ·f^λ = {float(tr_m_identity):.10f}")
-    print(f"      vs linking_weight = {float(lw_at_q0):.6f}  →  {m1_verdict}")
+    print(f"\n  M1: tr_M(1_{{H₄}}) = Σ_{{λ⊢4}} y_λ·f^λ = {mp.nstr(tr_m_identity, 12)}")
+    print(f"      vs linking_weight = {mp.nstr(lw_at_q0, 8)}  →  {m1_verdict}")
     print(f"      (tr_M(1) ≈ 1 confirms normalized Markov trace: {m1_is_one})")
 
     w.add_data("M1_identity_trace", {
@@ -304,9 +306,9 @@ def main() -> int:
     print(f"\n  M2: z^{{±k}}·linking_weight vs clean H₃ quantities → {m2_verdict}")
     for cand_name, cand in candidates.items():
         cval = mp.mpf(str(sp.N(cand.subs(q, q_0_sp), 30)))
-        print(f"      {cand_name:28s} = {float(cval):.6f}")
+        print(f"      {cand_name:28s} = {mp.nstr(cval, 8)}")
     print(f"      z⁻¹·linking_weight at q₀ = "
-          f"{float(lw_at_q0 / z_at_q0):.6f}  (z⁻¹≈2.003 near 2)")
+          f"{mp.nstr(lw_at_q0 / z_at_q0, 8)}  (z⁻¹≈2.003 near 2)")
 
     w.add_data("M2_z_renormalised", {
         "verdict": m2_verdict,
@@ -342,7 +344,10 @@ def main() -> int:
         print(f"    {line.strip()}")
 
     w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
-    out_path = w.save()
+    out_path = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Markov stabilization trace axis at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+    })
     repo_root = COMPUTE_DIR.parent.parent
     try:
         rel = out_path.relative_to(repo_root)

@@ -14,4 +14,4 @@ Any Laurent polynomial $P_K^{(k)}(q)$ extracted at level $k$ from the crystal tr
 
 **Consequence for the engine**
 
-The Gröbner–Shirshov reduction engine cannot in general be replaced by a traversal of the crystal graph: by [reduction and the crystal](#prop:crystal-reduction-readings), no residue rule read from the reduction steps themselves makes every normal form a crystal path, unless $e$ is $2$ or $4$. Crystal-limit values still pull back to the physically relevant $q_0$ along the flat connection, and the cemetery filter acts identically on both sides.
+The Gröbner–Shirshov reduction engine cannot in general be replaced by a traversal of the crystal graph: by [reduction and the crystal](#meqou-geometry-and-mass:prop:gs-normal-form-crystal-readings), no residue rule read from the reduction steps themselves makes every normal form a crystal path, unless $e$ is $2$ or $4$. Crystal-limit values still pull back to the physically relevant $q_0$ along the flat connection, and the cemetery filter acts identically on both sides.

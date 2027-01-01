@@ -1,4 +1,4 @@
-*Let $F$ be a feasible set of one of the word selection rules of [the least-action principle](#prop:least-action-principle), and $w_\ast \in F$ the word the rule selects. For each place $P$ of the rational function field $\mathbb{Q}(q)$, with normalised valuation $v_P$, define the action of a word $w$ at $P$ as*
+*Let $F$ be a feasible set of one of two word selection rules, the [minimum stabiliser rule](#meqou-standard-model:rem:gluon-stabiliser-ledger) or the rule of fewest crossings among [the bonds in positive letters](#meqou-standard-model:rem:ilp-covalent-bond), and $w_\ast \in F$ the word the rule selects. For each place $P$ of the rational function field $\mathbb{Q}(q)$, with normalised valuation $v_P$, define the action of a word $w$ at $P$ as*
 
 $$
 a_P(w) = -\,v_P\bigl(\mathrm{tr}_M(T_w)\bigr).

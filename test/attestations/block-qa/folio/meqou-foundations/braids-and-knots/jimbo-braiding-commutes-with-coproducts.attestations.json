@@ -41,6 +41,23 @@
         "reviewed_at": "2026-12-18T16:45:39.500Z",
         "reviewed_sha": "6af87541969d686fb8ace2c2076434b1a803def7",
         "evidence": "R11 at 6af8754196 (F1 99c14cd1c9 + main a105485cf7). Lean BraidKnotOctonion/JimboCoproductCommute.lean:570 jimbo_braiding_commutes_with_coproducts recompiled on a rebuilt stale cone, 0 errors; axioms propext/Classical.choice/Quot.sound (also jimboEnd_preserves_invariants). Statement matches: commutative ring, q*qi=1 (q a unit), all n,d; braidOp (:58) is R-check(e_x(x)e_y)=e_y(x)e_x+[x<y](q-q^-1)e_x(x)e_y, R-check(e_x(x)e_x)=q e_x(x)e_x; jimboEnd (:523) is the library Hecke action read in Module.End and jimboEnd_sigma (:532) sends sigma_k to R-check_k (the 'by Jimbo's theorem these define an action' sentence is now a proved conjunct); coprodE/F (:87,:91) are 1 before, E=e_ab, K=q^{e_aa-e_bb} after / K^-1 before, F=e_ba, 1 after; conclusion: every x commutes with Delta^(n)E, Delta^(n)F and every h^{(x)(n+1)}; invariants corollary = jimboEnd_preserves_invariants. Restatement over Module.End (2cb58509ab, 6af8754196) changes no statement content. Colour relabelling x->d-1-x remains prose-only (stated as such in .ts note); it is an explanatory remark, not part of the statement."
+      },
+      {
+        "field_hash": {
+          "md": "2f57ceea3c07",
+          "ts": "5af9334ed8a6",
+          "lean": "85a10b971e39",
+          "lean_statement": "d2d8bcb5fa07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.Braiding.JimboCoproduct.jimbo_braiding_commutes_with_coproducts over [CommRing R] with q * qi = 1: Jimbo H_{n+1}(q) action on V^{otimes(n+1)} commutes with (n+1)-fold coproducts of E, F, and diagonal group-likes, stabilizing U_q(sl_d)-invariants.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }

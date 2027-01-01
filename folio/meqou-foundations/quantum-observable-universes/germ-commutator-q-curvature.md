@@ -1,4 +1,4 @@
-*Let $S$ be a ring, possibly non-commutative, such as a ring of matrix-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry [$q$-flat connections](#speculative-open-problems:def:q-flat-connection) $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) = \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is*
+*Let $S$ be a ring, possibly non-commutative, such as a ring of endomorphism-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry [$q$-flat connections](#speculative-open-problems:def:q-flat-connection) $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) = \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is*
 
 $$
   K = \sigma_2(A_1)\,A_2 - \sigma_1(A_2)\,A_1 \in S .
@@ -30,4 +30,4 @@ consequences follow.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
 
-For probes that are combinations of two neighbouring crossings, [a determinant decides](#prop:germ-commutator-determinant) whether $F_q \neq 0$. In larger probe spaces, independence of the two directions is not enough.
+For probes that are combinations of two neighbouring crossings, [a determinant decides](#prop:germ-commutator-determinant) whether $F_q \neq 0$. In some larger probe spaces independence of the two directions is not enough. In the probe space $W_1$ of [electromagnetic observation](#rem:observation-photon-probe) it is: there, independent directions never commute.

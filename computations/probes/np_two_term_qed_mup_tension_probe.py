@@ -1054,7 +1054,7 @@ def _run_main() -> int:
     print("\nTop 18 Two-Term Combinations Overall (Strong + QED, sorted by |rel_err_vs_CODATA_pct|):")
     sorted_combos = sorted(
         [c for c in test2_combinations if c["qed_term"] != "QED-0 (none = 0)"],
-        key=lambda x: float(x["_abs_err"]),
+        key=lambda x: mp.mpf(str(x["_abs_err"])),
     )
     print(f"{'Strong Term':42s} | {'QED Term':42s} | {'QCD':>7s} | {'QED':>8s} | {'Total':>7s} | {'Err %':>8s} | {'Swing ppm':>9s}")
     print("-" * 138)

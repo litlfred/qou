@@ -62,6 +62,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2445936b045d",
+          "ts": "4e6a8dd39f78",
+          "lean": "7e8af74b3450",
+          "lean_statement": "5a90d78e6c81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

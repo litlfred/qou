@@ -17,6 +17,9 @@
     "papers/meqou-foundations/blocks/prop-germ-commutator-determinant",
     "papers/meqou-foundations/blocks/prop-germ-commutator-q-curvature"
   ],
+  "cites": [
+    "references/iwahori1964"
+  ],
   "text": "germ-commutator-determinant-proof.md",
   "provenance": "authored"
 }

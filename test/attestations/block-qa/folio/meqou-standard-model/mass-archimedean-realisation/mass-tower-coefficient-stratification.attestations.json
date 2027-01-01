@@ -89,6 +89,22 @@
         "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
         "evidence": "Cold 4-key review (qou-rlct): QOU.MassTheory.StratifiedMass.mass_tower_coefficient_stratification (promoted to QOU/MassTheory/MassTowerCoefficientStratification.lean) proves all claims of prop:mass-tower-coefficient-stratification over [CommRing R]: existence of stratum-isolating algebra probes t_k with block values c_k on stratum d(i)=k and 1 elsewhere, single-stratum evaluation alpha_k * (L(c_k) * W_k), and existence + uniqueness of alpha realising any target sequence v_k < n when L(c_k)*W_k is a unit. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
         "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
+      },
+      {
+        "field_hash": {
+          "md": "497f5287cd43",
+          "ts": "884a7bac3c88",
+          "lean": "cffbee847974",
+          "lean_statement": "7f369ae85275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

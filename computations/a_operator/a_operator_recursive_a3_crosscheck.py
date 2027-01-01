@@ -197,7 +197,10 @@ def main() -> int:
                 source=f"tr_M combiner vs transfer rel={r['rel_trM']}, "
                        f"max|χ_comb−χ_transfer|={r['max_chi_comb_vs_transfer']} "
                        f"< 1e-12 float64 word-constant floor ({r['label']})")
-        out = b.save()
+        out = b.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": "validates A=3 (H_9) recursion-kernel A-operator at canonical proton anchor a_operator_categorical.q0_mp (Q_50_DIGIT_STR)",
+        })
         print(f"  Witness: {out.name}")
     except Exception as e:  # witness emission is best-effort, not a gate
         print(f"  (witness emission skipped: {e})")

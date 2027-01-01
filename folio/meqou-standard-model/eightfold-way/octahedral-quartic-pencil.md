@@ -1,6 +1,6 @@
-The rotation group of the cube permutes the four diagonals of the cube, and in this way it is the symmetric group $S_4$ \cite{klein1884ikosaeder}. It acts on the coordinates $x, y, z$ by signed permutations. We determine the plane quartic curves with this symmetry and show that no line, and no pair of lines, is preserved. All statements are over a commutative ring $R$.
+The rotation group of the cube permutes the four diagonals of the cube, and in this way it is the symmetric group $S_4$ \cite{klein1884ikosaeder}. It acts on the linear forms $x, y, z$ by signed permutations. We determine the plane quartic curves with this symmetry and show that no line, and no pair of lines, is preserved. All statements are over a commutative ring $R$.
 
-1. *Suppose that $2$ is not a zero divisor in $R$. A quartic form is invariant under the sign changes $(x,y,z) \mapsto (-x,-y,z)$ and $(x,y,z) \mapsto (x,-y,-z)$ and under the cyclic permutation of the coordinates if and only if it is*
+1. *Suppose that $2$ is not a zero divisor in $R$. A quartic form is invariant under the sign changes $(x,y,z) \mapsto (-x,-y,z)$ and $(x,y,z) \mapsto (x,-y,-z)$ and under the cyclic permutation of $x, y, z$ if and only if it is*
 $$
   a\,(x^4 + y^4 + z^4) + b\,(x^2y^2 + y^2z^2 + z^2x^2), \qquad a, b \in R .
 $$

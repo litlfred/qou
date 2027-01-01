@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-germ-commutator-q-curvature",
     "papers/meqou-foundations/blocks/def-observation",
-    "papers/meqou-foundations/blocks/rem-two-observer-parallelogram"
+    "papers/meqou-foundations/blocks/rem-two-observer-parallelogram",
+    "papers/meqou-foundations/blocks/rem-observation-photon-probe"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-germ-commutator-determinant"
