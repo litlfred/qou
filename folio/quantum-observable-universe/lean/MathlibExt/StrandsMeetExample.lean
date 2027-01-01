@@ -3,11 +3,12 @@ import MathlibExt.ForceDegree
 import Mathlib.Data.ZMod.Basic
 
 /-!
-# Every root of unity of order `gcd k l` occurs as a meeting
+# Every root of unity of order `gcd k l` occurs as a meeting of two lines
 
-`StrandsSplit.meet_gcd` bounds the meeting of two strands of degrees `k` and `l` by `r ^ gcd k l = 1`. Here
-every unit `r` of a commutative ring with this property occurs. The category is that of modules graded by
-`ℤ/k × ℤ/l`, the comodules over the group algebra, and the crossing is a pairing of the two cyclic groups.
+Here `k` and `l` are numbers of copies that become trivial, not degrees of exterior powers: the two objects are
+lines. `StrandsSplit.meet_gcd` needs only such trivial copies (volume forms), and bounds the meeting by
+`r ^ gcd k l = 1`. Every unit `r` of a commutative ring with this property occurs. The category is that of modules
+graded by `ℤ/k × ℤ/l`, the comodules over the group algebra, and the crossing is a pairing of the two cyclic groups.
 
 * `exists_pairing`: a pairing of `ℤ/k` and `ℤ/l` with the value `r` on the generators.
 * `every_root_occurs`: `k` copies of the line of degree `(1, 0)` are trivial, `l` copies of the line of degree

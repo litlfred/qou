@@ -8,10 +8,10 @@
 
 ## Answer in short
 
-1. **Meeting.** Independent strands with scalar endomorphisms meet by one number `r`, and `r^gcd(k,k') = 1`. Every such root occurs. Coprime degrees do not see each other.
+1. **Meeting.** Independent strands with scalar endomorphisms meet by one number `r`, and `r^gcd(k,k') = 1`. Every such root occurs: in Lean for two lines whose `k` and `k'` copies are trivial, by hand for the strands themselves. Coprime degrees do not see each other.
 2. **Mixing.** Independent strands do not mix: every process splits. Only copies of one strand mix, and they do so by matrices over `R`.
 3. **Sum `Y ⊕ Y'`.** The two-sided complex is the tensor product of the two. Degrees, growth and brackets add; volumes, state counts and traces multiply.
-4. **Product `Y ⊠ Y'`.** It has a two-sided complex of top degree `k k'` exactly when the parameters match, `q'² = q²` or `q'² = q⁻²` (stated with its hypotheses in D3, D4). Its bracket is not a number but the sum of the Jucys–Murphy elements: on the shape `λ` it is `Σ q^(2·content)` over the boxes.
+4. **Product `Y ⊠ Y'`.** If the parameters match, `q'² = q²` or `q'² = q⁻²`, it has a two-sided complex; its top degree is `k k'` under the hypotheses of D5. For `k, k' ≥ 2`, over a field with `q + q⁻¹` and `q' + q'⁻¹` not zero, the parameters must match for this. Over a ring the long complex is excluded only if `q² + q⁻² - q'² - q'⁻²` is a unit (D3). If `k` or `k'` is 1, then `k k' = max(k,k')` and nothing has to match. Its bracket is not a number but the sum of the Jucys–Murphy elements: on the shape `λ` it is `Σ q^(2·content)` over the boxes.
 5. **Invariants.** `k, k'`, the two pairs of eigenvalues, and `r`. The Koszul complexes see everything except `r`.
 
 ## Status table
@@ -23,7 +23,7 @@ Status words: *main* = proved in Lean on main; *Lean* = proved in Lean in this p
 | A1 | `M_{Y,Y'} = r·id` | main (`Separated.meets_by_scalar`) | independent, scalar endomorphisms |
 | A2 | `r = 1` in degrees 2 and 3 | main (`Separated.independent`) | A1, and volume forms that stay epimorphisms |
 | A3 | `r^gcd(k,k') = 1` on `Y ⊗ Y'`; `r = 1` if coprime | Lean (`meet_gcd`, `transparent_of_coprime`, `Separated.meets_by_root`) | as A2, any `k, k'` |
-| A4 | every `ζ` with `ζ^gcd(k,k') = 1` occurs | Lean for two lines whose `k` and `k'` copies are trivial (`every_root_occurs`); hand for the strands themselves | lines: any `R`; strands: quantum SU(k), SU(k') over any `R` |
+| A4 | every `ζ` with `ζ^gcd(k,k') = 1` occurs | Lean for two lines whose `k` and `k'` copies are trivial (`every_root_occurs`); hand for the strands themselves, with the general step in Lean (`braidEquiv_centralTwist_twice`) | lines: any `R`; strands: quantum SU(k), SU(k') over any `R` |
 | A5 | "coprime strands link only through the crossing of a line with itself" | **false** as stated, see below | |
 | B1 | every process between `Y`-composites and `Y'`-composites factors through the vacuum; processes side by side split | main (`strands_split`) | independent |
 | B2 | `m` copies of `Y` and `n` of `Y'` go to the vacuum only if `k ∣ m` and `k' ∣ n` | **false** in general; hand under the hypothesis in B | |
@@ -37,7 +37,7 @@ Status words: *main* = proved in Lean on main; *Lean* = proved in Lean in this p
 | D1 | the crossing of `Y ⊠ Y'` has eigenvalues `aa', -ab', -ba', bb'` | hand | none |
 | D2 | the Segre pair `⊕ S^n ⊗ S'^n` and its dual is Koszul, and the dual does not end | source, and hand for the last clause | `k, k' ≥ 2`, a field, both factors Koszul |
 | D3 | `Λ(Y ⊠ Y')` dies above degree `max(k,k')` when `q² + q⁻² - q'² - q'⁻²` is a unit | hand | `q + q⁻¹`, `q' + q'⁻¹` units |
-| D4 | for `q' = q` there is a two-sided complex, with bracket `Σ_i J_i` | Lean (`d_d`, `del_del`, `d_del_add_del_d`, `two_of_crossings`) | `a b = a' b' = 1`, `a = a'`, `b = b'`, any `R` |
+| D4 | for `q'² = q²` or `q'² = q⁻²` there is a two-sided complex, with bracket `Σ_i J_i` | Lean (`d_d`, `del_del`, `d_del_add_del_d`, `two_of_crossings`) for `q' = q`; `Crossings.neg` and `Crossings.inverse` reduce the other cases to it | `a b = a' b' = 1`, any `R` |
 | D4′ | for `q' = q` the top degree is `k k'`, with a volume form | hand, from D5 | as D5 |
 | D5 | `Λ^n` splits by shapes in the `k × k'` box | main (`prop:quantum-skew-howe-duality`) | `1 - q^m` units, same `q` on both sides |
 | E1 | `k, k', (a,b), (a',b'), r` are invariants of the pair | hand | quantum SU(k) family, `q` not a root of unity |
@@ -146,14 +146,16 @@ All over an arbitrary commutative ring, with no number inverted.
 | `MathlibExt/StrandsMeetExample.lean` | A4 for lines: modules graded by `Z/k × Z/k'`, with a pairing of the two groups as the crossing | main |
 | `MathlibExt/KoszulPair/TwoStrands.lean` | C3, C4, and the weighted form of C4 | #22458 |
 | `MathlibExt/KoszulPair/ProductPair.lean` | D4 | #22458 |
+| `MathlibExt/DualQuasiBialgebra/CentralTwist.lean` | The general step of A4: a crossing times the pulled back crossing of a central grading is a crossing, and strands of degrees `x`, `y` that did not see each other then meet by the value of the pairing. | main |
 
-Three remarks on what these say.
+Four remarks on what these say.
 
 - In `meet_gcd` the scalar `r` need not be a unit, and the conclusion is an equation of endomorphisms of `Y ⊗ Y'`. It gives `r^gcd(k,k') = 1` in `R` only if `R` acts faithfully there.
 - In `two_strands` the degrees `n`, `n'` are fixed and the strands are given by their crossings. The top degree `k + k'` is the statement C1, which is on main.
-- In `ProductPair` the condition on the two parameters is the hypothesis that both crossings have the same two eigenvalues. The other case `q'² = q⁻²` comes from replacing one crossing by its inverse, up to sign; this step is not written in Lean. The value of `Σ J_i` on a shape is not proved there either.
+- In `ProductPair` both crossings have the same two eigenvalues, which is `q' = q`. For `q' = -q` take the negated crossings (`Crossings.neg`), for `q' = q⁻¹` the inverse ones (`Crossings.inverse`), and for `q' = -q⁻¹` both. The value of `Σ J_i` on a shape is not proved there.
+- `ProductPair` divides by the images of `σ' - σ` and `σ' + σ⁻¹`. These give the symmetric and exterior powers of D3 only if `q + q⁻¹` is a unit.
 
-Not in Lean: A4 for the strands themselves, B2, B3, C5, D1, D3, D4′, E1, E2.
+Not in Lean: A4 for the strands themselves (missing: the map from the two quantum groups to the group algebra of `Z/k × Z/k'`, and that it is central), B2, B3, C5, D1, D3, D4′, E1, E2.
 
 ## Papers needed from the owner
 

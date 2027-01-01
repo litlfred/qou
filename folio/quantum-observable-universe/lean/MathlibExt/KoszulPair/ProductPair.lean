@@ -16,7 +16,10 @@ for the first `p` strands and by `t i = h - s i` for the last `j`. (As `s i (s i
 * `d_del_add_del_d`, `del_d_first`, `d_del_last`: **`d ∂ + ∂ d = J 0 + … + J (n - 1)`**, with
   `J 0 = 1`, `J (i + 1) = s i * J i * s i`, the Jucys–Murphy elements of the first row.
 * `two_of_crossings`: two strands with the eigenvalues `a`, `-b` each and `a b = 1` give such a pair of rows on the
-  tensor product.
+  tensor product. This is `q' = q`; `Crossings.neg` and `Crossings.inverse` reduce `q' = -q` and `q' = q⁻¹` to it.
+
+`K p j` divides by the images of `t - s` and of `t + s⁻¹`. These are the symmetric and exterior powers of the product
+if `q + q⁻¹` is a unit, and can differ from them otherwise.
 
 For one strand the bracket is a number. For a product it is this element. The ring is commutative and arbitrary,
 and no number is inverted.
@@ -693,3 +696,52 @@ theorem two_of_crossings {M' : Type*} [AddCommGroup M'] [Module R M'] {a b : R} 
   · simp only [m, one_mul, mul_one]
 
 end MathlibExt.KoszulPair.Product
+
+/-! ### The other matching parameters
+
+With `a = q` and `b = q⁻¹`, `two_of_crossings` is the case `q' = q`. The cases `q' = -q`, `q' = q⁻¹` and
+`q' = -q⁻¹` reduce to it by `Crossings.neg`, `Crossings.inverse`, or both. -/
+
+namespace MathlibExt.KoszulPair
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+
+/-- **The negated crossings**: eigenvalues `-a`, `b` become `a`, `-b`. -/
+theorem Crossings.neg {a b : R} {T : ℕ → Module.End R M} {n : ℕ} (H : Crossings (-a) (-b) T n) :
+    Crossings a b (fun i => -T i) n := by
+  refine ⟨fun i hi => ?_, fun i hi => ?_, fun i j hij hj => ?_⟩
+  · have g : (-T i - a • 1) * (-T i + b • 1) = (T i - (-a) • 1) * (T i + (-b) • 1) := by
+      rw [← neg_mul_neg]
+      congr 1 <;> rw [neg_smul] <;> abel
+    rw [g, H.quad i hi]
+  · simp only [neg_mul, mul_neg, neg_neg, H.braid i hi]
+  · simp only [neg_mul_neg, H.comm i j hij hj]
+
+/-- Inverses satisfy the braid relation. -/
+theorem shift_inv_braid {A : Type*} [Monoid A] {x y u v : A} (hx : x * u = 1 ∧ u * x = 1) (hy : y * v = 1 ∧ v * y = 1)
+    (h : x * y * x = y * x * y) : u * v * u = v * u * v := by
+  let X : Aˣ := ⟨x, u, hx.1, hx.2⟩
+  let Y : Aˣ := ⟨y, v, hy.1, hy.2⟩
+  have e : X * Y * X = Y * X * Y := Units.ext h
+  have := congrArg (fun z : Aˣ => ((z⁻¹ : Aˣ) : A)) e
+  simp only [mul_inv_rev, Units.val_mul, ← mul_assoc] at this
+  exact this
+
+/-- **The inverse crossings.** If the crossings have the eigenvalues `b`, `-a` with `a b = 1`, their inverses
+`T i - (b - a)` have the eigenvalues `a`, `-b`. The eigenspace of `b` becomes that of `a`. -/
+theorem Crossings.inverse {a b : R} (hab : a * b = 1) {T : ℕ → Module.End R M} {n : ℕ} (H : Crossings b a T n) :
+    Crossings a b (fun i => T i - (b - a) • 1) n ∧
+      ∀ i, i + 1 < n → T i * (T i - (b - a) • 1) = 1 ∧ (T i - (b - a) • 1) * T i = 1 := by
+  have q : ∀ i, i + 1 < n → T i * (T i - (b - a) • 1) = 1 ∧ (T i - (b - a) • 1) * T i = 1 := fun i hi => by
+    have e := Product.quad_of (a := b) (b := a) (by rw [mul_comm, hab]) (H.quad i hi)
+    constructor
+    · rw [mul_sub, mul_smul_comm, mul_one, e, add_sub_cancel_left]
+    · rw [sub_mul, smul_mul_assoc, one_mul, e, add_sub_cancel_left]
+  refine ⟨⟨fun i hi => ?_, fun i hi => ?_, fun i j hij hj => ?_⟩, q⟩
+  · have g : (T i - (b - a) • 1 - a • 1) * (T i - (b - a) • 1 + b • 1) = (T i - b • 1) * (T i + a • 1) := by
+      congr 1 <;> rw [sub_smul] <;> abel
+    rw [g, H.quad i hi]
+  · exact shift_inv_braid (q i (by omega)) (q (i + 1) (by omega)) (H.braid i hi)
+  · have c : ∀ x : Module.End R M, Commute x ((b - a) • 1) := fun x => (Commute.one_right x).smul_right _
+    exact ((show Commute (T i) (T j) from H.comm i j hij hj).sub_right (c _)).sub_left (c _).symm
+end MathlibExt.KoszulPair
