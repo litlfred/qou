@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-strand-spin-on-the-mixed-block",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strand-spin-on-the-mixed-block",
+  "kind": "proposition",
+  "title": "The spin of one strand on the mixed-symmetry block, and the number 5/3",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-jimbo-braiding-commutes-with-coproducts",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-strand-spin-on-the-mixed-block"
+  ],
+  "cites": [
+    "references/brodsky-schlumpf1994"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "axial-charge",
+    "spin-flavour",
+    "nucleon"
+  ],
+  "leanRef": "qou:QOU.QBeta.AxialBlockEigenweight.sum_trace_Msq",
+  "text": "strand-spin-on-the-mixed-block.md",
+  "provenance": "authored"
+}
