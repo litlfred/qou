@@ -9,7 +9,7 @@ Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" t
 | `categorical-reeb-exists` | false as stated | a normalised invariant form exists as soon as ε(ξy) = 1 for some y | proposition |
 | `categorical-reeb-unique` | false as stated | unique exactly when no non-zero allowed form is horizontal | proposition |
 | `categorical-instanton-bpst` | blocked | the classical field over any commutative ring, self-dual, not constant | stays a conjecture |
-| `categorical-fourier-peter-weyl` | false as stated | an invariant integral forces 1 + q² to be a unit | stays a conjecture, hypothesis corrected |
+| `categorical-fourier-peter-weyl` | false as stated | on O_q(SU(2)), over any commutative ring and for any unit q, an invariant integral forces 1 + q² to be a unit | stays a conjecture, hypothesis corrected |
 | `fibre-polynomial-growth` | settled | it is axiom N0; equivalences are in Lean on main | proposition (the equivalences) |
 | `fibre-preserves-fpdim` | settled given N0 | in Lean on main; the Catalan count is cited | proposition, given N0 |
 | `germ-commutator-q-curvature-conjecture` | false as stated | commuting independent pair; the determinant criterion is on main | proposition (the criterion) |
@@ -19,12 +19,13 @@ Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" t
 | `brane-boundary-exceptional-object` | item 1 false above level 1, item 2 not well posed | level 1 for SU(2); failure at every higher level | item 1 a proposition at level 1 |
 | `cosimplicial-crossed-groupoid` | partly settled | `prop:twisted-cocycle-lift` on main: transition functions and twist | stays a conjecture |
 
-## 2. Lean files (all in `folio/quantum-observable-universe/lean/MathlibExt/`)
+## 2. Lean files (in `folio/quantum-observable-universe/lean/MathlibExt/` unless a folder is given)
 
 | file | main statements |
 |---|---|
 | `InvariantConnectionForm` | `contract_invariantForm`, `exists_normalised_form`, `exists_normalised_invariantForm_iff`, `not_exists_normalised_of_zero`, `normalised_unique_iff` |
-| `HaarForcesQuantumTwo` | `one_add_sq_mul_integral`, `isUnit_two_of_integral`, `no_integral_zmod_two` |
+| `HaarForcesQuantumTwo` | `one_add_sq_mul_integral` (given a separating functional), `isUnit_two_of_integral`, `no_integral_zmod_two` (q = 1, complete) |
+| `CompactQuantumMetrics/OqSU2HaarUnit` | `one_add_sq_mul_integral`, `isUnit_one_add_sq` (every unit q; the functional is the coefficient of βγ in the monomial basis) |
 | `CommutingBraidPairs` | `jucysMurphy_commute`, `jucysMurphy_independent`, `probes_commute`, `probes_commute_iff`, `generators_not_commute` |
 | `PositiveWordTraceDegree` | `normal_form`, `trace_degree`, `hasDegree_rules`, `HasDegree.unique`, `fewest_crossings_least_degree` |
 | `LeastTraceVersusDegree` | `least_trace_ne_least_degree`, `phi8_cancelling` |
@@ -68,7 +69,7 @@ Limits. `PositiveWordTraceDegree` takes the Hecke relations and the Markov trace
 
 ### 3.4 `conj:categorical-fourier-peter-weyl`
 
-*Why false.* The page asks only for [2k+1]_q to be units, and its text says these are the odd quantum integers. Take R = 𝔽₂ and q = 1. Every odd integer is a unit, but O(SL₂) has no normalised invariant integral, because such an integral h satisfies (1 + q²)·h(αδ) = 1, and 1 + q² = 0 here. So there is no projection onto the trivial block.
+*Why false.* The page asks only for [2k+1]_q to be units, and its text says these are the odd quantum integers. Take R = 𝔽₂ and q = 1. Every odd integer is a unit, but O(SL₂) has no normalised invariant integral, because such an integral h satisfies (1 + q²)·h(αδ) = 1, and 1 + q² = 0 here. The identity is proved for O_q(SU(2)) over every commutative ring and every unit q (Lean, `OqSU2HaarUnit`). So there is no projection onto the trivial block.
 
 **Before:** "over any commutative ring R containing q^{±1} in which the quantum dimensions [2k+1]_q are units"
 
@@ -126,7 +127,7 @@ On main, `AdelicCyclotomicObstruction` refutes the statement on general positive
 
 ### 3.10 `conj:brane-boundary-exceptional-object`
 
-Item 1. The invariant one-forms carry the coadjoint action, and they form a simple module exactly when the Lie algebra has no proper ideal. For SU(2) at level 1 this holds over a field with 2 ≠ 0 (Lean, `sl2_simple`, stated over any ring where 2 is a unit). At level n ≥ 2 the group is a tangent group, and the fibre directions form a proper ideal, so it fails whenever the Lie algebra of G is not zero. It also fails at level 1 when the Lie algebra of G is not simple, for example for U(2).
+Item 1. The invariant one-forms carry the coadjoint action, and they form a simple module exactly when the Lie algebra has no proper ideal. For SU(2) at level 1 this holds over a field with 2 ≠ 0 (Lean, `sl2_simple`). Over a ring where 2 is a unit the Lean theorem needs more: an element with a unit coordinate. Without that it is false, since 3·sl₂ is a proper ideal over ℤ[1/2]. At level n ≥ 2 the group is a tangent group, and the fibre directions form a proper ideal, so it fails whenever the Lie algebra of G is not zero. It also fails at level 1 when the Lie algebra of G is not simple, for example for U(2).
 
 Item 2. The descent projection is defined on End(A_{n+1}), not on subobjects of A_n. The characteristic classes are cohomology classes, and no monodromy action on them is defined. So neither side of the claimed equality exists yet.
 

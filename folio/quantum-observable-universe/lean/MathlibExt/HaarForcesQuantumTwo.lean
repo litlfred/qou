@@ -13,6 +13,9 @@ compares the coefficients of `βγ`, and the determinant relation gives `(1 + q�
 
 Comparing coefficients needs a linear functional `φ` separating `βγ` from `1`, `αβ`, `γδ`.
 
+For general `q` the functional comes from the monomial basis of `O_q(SU(2))`, in
+`CompactQuantumMetrics.OqSU2HaarUnit`.
+
 At `q = 1` the coordinate ring `SL2Ring R` of `SL₂` has such a functional, the difference of the
 values at two points. So a normalised invariant integral there forces `2` to be a unit
 (`isUnit_two_of_integral`). Over `ZMod 2` all odd integers are units

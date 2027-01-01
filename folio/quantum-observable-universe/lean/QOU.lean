@@ -770,6 +770,7 @@ import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.ObjectsWithDuals
 import CompactQuantumMetrics.OqSU2AdjointObject
+import CompactQuantumMetrics.OqSU2HaarUnit
 import CompactQuantumMetrics.OqSU2AetherFiltration
 import CompactQuantumMetrics.OqSU2BraidedAntipode
 import CompactQuantumMetrics.OqSU2BraidedBialgebra
