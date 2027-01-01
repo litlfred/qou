@@ -1,0 +1,7 @@
+*This remark is a reading, not a result.* [The mode half-sum](#prop:casimir-epsilon-vacuum) is one-dimensional. Adding two continuous directions parallel to the plates gives the modes $\sqrt{|k_\parallel|^2 + \omega_k^2}$. In the continuum limit across the gap, $\omega_k \to k\pi/L$, the sum over $k$ becomes $\sum_n n^3$, which diverges, and its finite part depends on the regulator.
+
+With a smooth regulator the $L$-dependent finite part of the energy per unit area is $-\tfrac{\pi^{2}}{6}\,\zeta(-3)\,L^{-3} = -\tfrac{\pi^{2}}{720}\,L^{-3}$ \cite{casimir1948}, where $\pi^2/6$ comes from the integral over $k_\parallel$ and $\zeta(-3) = 1/120$. A sharp cutoff gives a different finite part: $\sum_{n \le N} n^3 = N^2(N+1)^2/4$ has constant term $0$, so cutting the sum off at a surreal $\omega$ yields $0$.
+
+So the value depends on a weight on the modes, and the model does not yet determine one. An exponential weight $w(n) = e^{-\varepsilon n}$ with $\varepsilon$ infinitesimal reproduces the smooth-regulator value; the sharp cutoff does not. [An $\varepsilon$-relaxed vacuum loop](#rem:vacuum-epsilon) would be one way to produce a weight, once it is defined. Until a weight is derived, the textbook force $-\pi^2\hbar c/(240 d^4)$ per unit area is a comparison with the literature after calibration, not a prediction.
+
+Also open: the passage from the truncation at $q = e^{i\pi/L}$ to the aether deformation parameter $q_0$, which is not a root of unity, and the two directions along the plates, which the categorical model does not supply.

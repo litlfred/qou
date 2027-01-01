@@ -1,0 +1,5 @@
+*This remark is a reading, not a result.* [The proposition above](#prop:classical-limit-stpart) computes the standard part of each structure constant. It suggests reading the [classical limit functor](#meqou-foundations:def:classical-limit-functor) as the composite $\mathrm{St} \circ \mathrm{ev}_{1 + \varepsilon}$: evaluate at $q = 1 + \varepsilon$, then take standard parts.
+
+That reading is not yet a statement. Two things are missing. First, the classical limit functor is defined only where the [classical limit obstruction](#meqou-foundations:def:classical-limit-obstruction) allows, and no class of categories is fixed on which both sides exist. Second, taking standard parts of structure constants does not by itself give a functor: one has to show that it is compatible with composition and with the tensor product on morphism spaces, not only on the constants.
+
+A first case to state and prove would be the representation category of $\mathrm{SU}_q(2)$, whose structure constants are rational in $q$ and regular at $q = 1$. The derivation on the surreals constructed by Berarducci and Mantova \cite{berarducci-mantova2018} is the analogous step for a single function.

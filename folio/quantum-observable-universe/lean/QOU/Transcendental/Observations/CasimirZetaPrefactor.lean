@@ -3,11 +3,11 @@ import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 /-!
 # The Casimir prefactor π²/720 as a product of zeta values
 
-`conj:casimir-epsilon-vacuum` names the prefactor `π²/720` and says it should come from
+`rem:casimir-epsilon-vacuum-weight-question` (formerly part of `conj:casimir-epsilon-vacuum`) names the prefactor `π²/720` and says it should come from
 `ζ(-3)`. This file proves the number theory behind that, with no physical input:
 `ζ(-3) = 1/120` and `π²/720 = ζ(2) · ζ(-3)`. In the textbook derivation `π²/6` comes from the
 transverse momentum integral, not from `ζ(2)`; the second identity is numerical. One archimedean statement. It does not
-prove the conjecture, which concerns a mode count and a measured force.
+prove the reading in that remark, which concerns a mode count and a measured force.
 -/
 
 namespace QOU.Observations.CasimirZeta

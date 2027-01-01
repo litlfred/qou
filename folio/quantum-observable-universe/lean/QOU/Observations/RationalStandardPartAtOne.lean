@@ -7,7 +7,7 @@ For real polynomials `p`, `d` with `d(1) ≠ 0`, the value of `p / d` at the sur
 is finite and its standard part is `p(1) / d(1)`. The statements are in cleared form: `x` is any
 element with `d(1 + ε) * x = p(1 + ε)`, and the conclusion is `d(1) * st x = p(1)`.
 
-This is the part of `conj:classical-limit-stpart` that has a statement: for structure constants
+This is the statement of `prop:classical-limit-stpart`: for structure constants
 that are rational in `q` and regular at `q = 1`, the standard part of the evaluation at `1 + ε`
 is the value at `1`. The polynomial case is `standardPart_polySubstrateEval`.
 -/

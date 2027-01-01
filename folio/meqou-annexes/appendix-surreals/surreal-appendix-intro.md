@@ -19,8 +19,11 @@ Four distinct uses motivate the lift:
    composed with Robinson's standard-part map \cite{robinson1966}.
    The classical regime becomes a quotient, not a limit. For
    sequences this is proved at the hyperreals
-   ([limit transfer](#thm:hyperreal-limit-transfer)); for the functor
-   it is a [conjecture](#conj:classical-limit-stpart).
+   ([limit transfer](#thm:hyperreal-limit-transfer)), and for
+   structure constants rational in $q$ and regular at $q = 1$
+   ([standard part at $q = 1 + \varepsilon$](#prop:classical-limit-stpart));
+   for the functor it is a
+   [reading](#rem:classical-limit-functor-question).
 
 2. **A grading source aligned with braid combinatorics.** Gonshor's
    sign-sequence presentation of $\mathbf{No}$ \cite{gonshor1986} assigns
@@ -45,8 +48,9 @@ Four distinct uses motivate the lift:
    $= 0$; vacuum $= 0$) can be relaxed to hold *up to an
    infinitesimal*. The archimedean theory is recovered by taking
    standard parts, and the surreal theory would carry, in addition,
-   the size of the infinitesimal deviation. These relaxations are
-   stated as conjectures.
+   the size of the infinitesimal deviation. For the first two the
+   relaxed axiom is proved to be the strict one; the relaxed vacuum
+   loop is recorded as a reading.
 
 **Lossiness of the lift**
 

@@ -5,7 +5,7 @@ import QOU.Observations.StandardPart
 # QOU.AppendixSurreals.CasimirEpsilonVacuum — conditional class (§3b-cond)
 
 **§3b-cond class axiomatisation** for content block
-[`conj:casimir-epsilon-vacuum`](../../../quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md):
+[`prop:casimir-epsilon-vacuum`](../../../quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.md):
 *Casimir force as $\mathrm{st}$-image of $\varepsilon$-vacuum density gradient*.
 
 Following `QOU.Observations.CasimirZetaPrefactor` (`qou-dk7p`), the transverse geometric

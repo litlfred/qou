@@ -1,98 +1,20 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:casimir-epsilon-vacuum",
-  title:
-    "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum-loop density gradient",
+export default proposition({
+  label: "prop:casimir-epsilon-vacuum",
+  renamedFrom: ["conj:casimir-epsilon-vacuum"],
+  title: "The mode half-sum across a gap of $L$ steps, and its Casimir term",
   lean: {
-    ref: "qou:QOU.AppendixSurreals.CasimirEpsilonVacuum",
-    validation: "stub",
+    ref: "qou:QOU.Transcendental.Core.CasimirGapBounds.casimir_gap_bounds",
+    validation: "not_checked",
   },
   uses: [
-    "conj:vacuum-epsilon",
-    "prop:standard-part-of-universe",
-    "def:standard-part-functor",
-    "meqou-standard-model:rem:hoefsmit-scattering-pipeline",
-    "meqou-foundations:def:quantum-planck-constant",
     "meqou-geometry-and-mass:conj:root-of-unity-truncation",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
   ],
-  cites: [
-    "casimir1948",
-    "mohideen1998",
-    "lamoreaux1997",
-    "robinson1966",
-  ],
-  tags: [
-    "tier:P",
-    "surreal-numbers",
-    "vacuum",
-    "casimir-effect",
-    "unknot",
-    "regularisation",
-    "infinitesimal",
-    "boundary-condition",
-    "conditional-on-class",
-    "open-problem",
-  ],
-  computation: {
-    engine: "python",
-    script: "computations/probes/casimir_hoefsmit_additivity_probe.py",
-    witness: [
-      "computations/probes/casimir-epsilon-vacuum-probe.witness.json",
-      "computations/probes/casimir-hoefsmit-additivity-probe.witness.json",
-      "computations/probes/casimir-q-zeta-probe.witness.json",
-    ],
-    status: "experimental",
-  },
+  cites: ["casimir1948"],
+  tags: ["casimir", "root-of-unity", "mode-sum"],
   authorNotes: [
-    {
-      kind: "refined-framing",
-      date: "2026-05-31",
-      body:
-        "**ε-scaling refinement RESOLVED.** Earlier draft asserted " +
-        "`N_⊙(A,d) ~ -π²·A/(720·d³·ε)·ℏc` (no `ℏ²_q` factor). The " +
-        "Hoefsmit-additivity probe (`casimir_hoefsmit_additivity_" +
-        "probe.py`) found that under disjoint-union additivity, " +
-        "`Geom_ε(N · ⊙) = N · ε / ℏ²_q`. For this to give the " +
-        "textbook `-π²·A·ℏc/(720·d³)` after taking the standard-" +
-        "part, the `N_⊙` formula must carry an extra `ℏ²_q` " +
-        "factor so the `ℏ²_q` numerator and denominator cancel. " +
-        "The narrative + conditional implication are now updated " +
-        "with the corrected formula `N_⊙ ~ -π²·A·ℏ²_q·ℏc/(720·d³·ε)`. " +
-        "Interpretation (a) of the original caveat is correct; " +
-        "interpretation (b) (`ε⁻²` birthday rank) is wrong " +
-        "because it would give a surreal-infinite Casimir energy, " +
-        "incompatible with archimedean experimental scale. See " +
-        "[`docs/audits/2026-05-30-casimir-epsilon-vacuum-" +
-        "investigation.md`](../../../docs/audits/2026-05-30-" +
-        "casimir-epsilon-vacuum-investigation.md) Route B " +
-        "(resolved 2026-05-31).",
-    },
-    {
-      kind: "note",
-      date: "2026-05-31",
-      body:
-        "**Prefactor sub-problem remains open (probes ruled out " +
-        "fitting routes, not derived).** Six probe sweeps " +
-        "(substrate q-rationals, Carlitz q-Bernoulli, " +
-        "Φ_q/Markov, Macdonald, brute-force grid, q-factorial " +
-        "with classical-limit constraint) all amount to " +
-        "*template fitting*: pick a 'natural' q-deformation of " +
-        "the classical formula and substitute. The Carlitz " +
-        "q-Bernoulli and `[5]_q!_sym` candidates DISAGREE by " +
-        "~10% at substrate — both are 'natural q-deformations', " +
-        "so neither is structurally forced. A genuine derivation " +
-        "requires constructing the categorical N_⊙(A, d) count " +
-        "(sub-problem 1) and a regularization scheme native to " +
-        "QOU (sub-problem 3), not template substitution. The " +
-        "audit doc records all six probe routes and their " +
-        "candidate values for future agents — they are " +
-        "*candidates*, not derivations. See " +
-        "[`docs/audits/2026-05-30-casimir-epsilon-vacuum-" +
-        "investigation.md`](../../../docs/audits/2026-05-30-" +
-        "casimir-epsilon-vacuum-investigation.md).",
-    },
-    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «(Lean `QOU.Observations.DirichletChain.vacuum_sum_closed_form`; the expansion is the Laurent series of the cotangent)» | «(Lean `QOU.Observations.CasimirZeta.casimir_prefactor_zeta`)» | «(Lean `QOU.Observations.CasimirSharpCutoff.four_mul_sum_cubes`)»" },
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card of 2027-01-01, option tapped \"A Yes, one rule (Recommended)\": a known or proved fact plus a reading becomes a proposition with the reading in a remark; a reading or an undefined statement becomes a remark marked as a reading. The previous conjecture text is in the Recycle Bin at `fsh-guts/retired-blocks/appendix-surreals/2027-01-01-one-rule-restatements/`. Lean: the two-sided bound on the remainder of the closed form is `QOU.Transcendental.Core.CasimirGapBounds.casimir_gap_bounds`. The summation identity $\\sum_{k=1}^{L-1} 2\\sin(k\\pi/2L) = \\cot(\\pi/4L) - 1$ is the classical sine sum and is proved in the narrative only; no Lean statement of it was found. The class `QOU.AppendixSurreals.CasimirEpsilonVacuum` (a free function with the field `energyPerArea d = -p^2/(720 d^3)`) assumed the value and is no longer cited." },
   ],
 });

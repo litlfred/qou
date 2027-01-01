@@ -133,4 +133,4 @@ interpretations wherever $q \in \mathbf{No}$ is chosen.
 The break from $\mathbb{R}$ to $\mathbf{No}$ only becomes
 non-trivial at the last step: when a categorical quantity is
 compared to a *measured* real number, a standard-part must be
-taken ([classical limit as standard-part](#conj:classical-limit-stpart)).
+taken ([classical limit as standard-part](#prop:classical-limit-stpart)).

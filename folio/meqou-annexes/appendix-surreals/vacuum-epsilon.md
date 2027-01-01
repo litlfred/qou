@@ -1,16 +1,7 @@
-The unknot has [mass](#meqou-geometry-and-mass:def:mass-identity) $1$, so its energy reading $E(\unknot) = -q\,\partial_q \log \mathfrak{m}(\unknot)$ is $0$: the vacuum loop carries no energy. Under a surreal lift, this strict zero can be relaxed.
+*This remark is a reading, not a result.* The unknot has [mass](#meqou-geometry-and-mass:def:mass-identity) $1$, so its energy $E(\unknot) = -q\,\partial_q \log \mathfrak{m}(\unknot)$ is $0$: the vacuum loop carries no energy. That is a theorem of the model and it is not in question.
 
-The $\varepsilon$-relaxed vacuum-loop axiom is:
-$$
-  E(\unknot) = \varepsilon \in \mathbf{No}.
-$$
-The conjecture is that every surreal QOU satisfies this relaxation with some positive infinitesimal $\varepsilon$. Since $\varepsilon$ is infinitesimal, $\mathrm{st}(\varepsilon) = 0$, so the standard part recovers the strict value.
+Over the surreals one may consider a different normalisation, in which each vacuum loop is assigned a positive infinitesimal energy $\varepsilon$. This is a choice of a new energy function, not a consequence of the model, and it is not yet a definition: one has to say how many loops a given closure $\mathfrak{H}$ contributes, that is, fix a count $c_{\mathfrak{H}}$ and put $E_\varepsilon(\mathfrak{H}) = E(\mathfrak{H}) + \varepsilon\, c_{\mathfrak{H}}$.
 
-If the conjecture holds:
-1. The diagonal subtraction in the Möbius energy is exactly the $\varepsilon$-vacuum-loop contribution.
-2. Every particle mass $\mathfrak{m}(\mathfrak{H})$ becomes $\mathfrak{m}(\mathfrak{H}) + \varepsilon \cdot c_{\mathfrak{H}}$. The standard-part is zero, leaving archimedean predictions unchanged.
-3. When the multiplier of $\varepsilon$ is a surreal-infinite mode count, the product can have a nonzero standard part (for $\varepsilon = \omega^{-1}$, $\omega \cdot \varepsilon = 1$).
+Two things can be said before that choice is made. If $c_{\mathfrak{H}}$ is finite, then $\mathrm{st}\, E_\varepsilon(\mathfrak{H}) = \mathrm{st}\, E(\mathfrak{H})$, because $\varepsilon\, c_{\mathfrak{H}}$ is infinitesimal: no archimedean value changes. If the count is infinite, the product can have a non-zero standard part (for $\varepsilon = \omega^{-1}$, $\omega \cdot \varepsilon = 1$), and this is the only way such a normalisation could be seen.
 
-It would identify the Möbius regularisation with the $\varepsilon$-vacuum-loop subtraction.
-
-To prove the conjecture, recompute the particle masses with $E(\unknot) = \varepsilon$. Apply $\mathrm{St}$ to show archimedean predictions are unchanged. Show the diagonal subtraction in the Möbius energy is exactly the $\varepsilon$-vacuum-loop subtraction. Falsification requires finding a particle mass that changes under standard-part.
+The open question is whether the diagonal subtraction in the Möbius energy equals the $\varepsilon$-term for a stated count and a stated $\varepsilon$. It cannot be settled until the count is defined.
