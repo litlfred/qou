@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:20:18Z",
- "generatedBy": "preview-index.yml run 53201208687",
+ "generatedAt": "2027-01-01T21:23:47Z",
+ "generatedBy": "preview-index.yml run 53201594714",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -90,20 +90,180 @@
  },
  "prs": [
   {
-   "number": 22635,
-   "title": "chore(lean): stale Lean rescue train 2 (#20886, #21374, #21439 CupCapClosure, #21044)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a3ef992bb59b032714143b28ee0d00c52bfcd3cb",
-   "branch": "claude/stale-lean-rescue-train-2-2027-01-01",
-   "updatedAt": "2027-01-01T21:19:59Z",
-   "createdAt": "2027-01-01T21:19:57Z",
+   "number": 22626,
+   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
+   "stage": "ready",
+   "labels": [],
+   "head": "800a9c9bd9fb4f19b1306bf4765691384a8750ac",
+   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
+   "updatedAt": "2027-01-01T21:23:00Z",
+   "createdAt": "2027-01-01T20:57:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22621,
+   "title": "One vacuum for each connected component of a causal prefix",
+   "stage": "ready",
+   "labels": [],
+   "head": "4cf3fee635fae2715eea60a5ea0ff712467a088d",
+   "branch": "claude/one-vacuum-per-component-2027-01-01",
+   "updatedAt": "2027-01-01T21:23:00Z",
+   "createdAt": "2027-01-01T20:50:53Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22615,
+   "title": "Exposition plan A: drop 26 forward citations that are not used (Volumes 0 and 1)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c81f12d329da2a049a79646ecf558a6fe25fe7a4",
+   "branch": "claude/exposition-a1-citations-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T21:23:00Z",
+   "createdAt": "2027-01-01T20:41:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22565,
+   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
+   "stage": "ready",
+   "labels": [],
+   "head": "7eb0034a682e796894f374a048d08978208f6a63",
+   "branch": "claude/generation-as-exterior-object-2027-01-01",
+   "updatedAt": "2027-01-01T21:23:00Z",
+   "createdAt": "2027-01-01T19:06:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
+   "stage": "draft",
+   "labels": [],
+   "head": "64396e2eb1fe4b4d686da0fd38694858509e3a2a",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T21:22:57Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22512,
+   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1c204c52d22fe7f0ee7784264aece60f8bebbade",
+   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
+   "updatedAt": "2027-01-01T21:22:03Z",
+   "createdAt": "2027-01-01T17:00:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22606,
+   "title": "Settle twelve Standard Model and eightfold-way conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "86b426dd75af10256d602bc746b051d04c21e41a",
+   "branch": "claude/sm-annex-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T21:21:17Z",
+   "createdAt": "2027-01-01T20:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22636,
+   "title": "The shared centre of strands and charges: \u2124/6 for degrees 2 and 3",
+   "stage": "draft",
+   "labels": [],
+   "head": "193b8a3895415f924be166fc5326871ea1c945b0",
+   "branch": "claude/shared-centre-2027-01-01",
+   "updatedAt": "2027-01-01T21:21:01Z",
+   "createdAt": "2027-01-01T21:20:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "84794eabb07d1a3ab06a2a616a996f219b7a96e5",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T21:20:44Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22545,
+   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
+   "stage": "ready",
+   "labels": [],
+   "head": "47e8cd188d8f1767382e636ddc97bfe3cca068b7",
+   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
+   "updatedAt": "2027-01-01T21:20:43Z",
+   "createdAt": "2027-01-01T18:34:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22543,
+   "title": "One-rule: Gamow-Teller half-life selection becomes a reading (qou-bb46)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c7ba7700ac894ef0fb9d47c56199a7dc864bb138",
+   "branch": "claude/dtg4-gamow-teller-reading-2027-01-01",
+   "updatedAt": "2027-01-01T21:20:42Z",
+   "createdAt": "2027-01-01T18:31:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -111,9 +271,9 @@
    "title": "Axiom S0: V and W have the same q",
    "stage": "ready",
    "labels": [],
-   "head": "5ef041dae03b89ad70c421d7728f34d61e96d438",
+   "head": "55da0a261e10ad2a71c0e682dfdfe57c8b09f7a9",
    "branch": "claude/one-q-in-s0-2027-01-01",
-   "updatedAt": "2027-01-01T21:18:58Z",
+   "updatedAt": "2027-01-01T21:20:41Z",
    "createdAt": "2027-01-01T21:18:57Z",
    "author": "litlfred",
    "thread": {
@@ -122,29 +282,37 @@
    }
   },
   {
-   "number": 22517,
-   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
+   "number": 22540,
+   "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
    "stage": "ready",
    "labels": [],
-   "head": "b6105586dec7917b7309695f68ac981869e11f00",
-   "branch": "claude/dtg4-outer-dressing-2027-01-01",
-   "updatedAt": "2027-01-01T21:17:16Z",
-   "createdAt": "2027-01-01T17:24:10Z",
+   "head": "b47d1daab4a3bdaf8826cf72335afb99bb474eae",
+   "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
+   "updatedAt": "2027-01-01T21:20:41Z",
+   "createdAt": "2027-01-01T18:28:45Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
-   "number": 22610,
-   "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
-   "stage": "draft",
-   "labels": [],
-   "head": "109c30a8fb94d9adc09048c21c3b75f53b54261d",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T21:13:04Z",
-   "createdAt": "2027-01-01T20:31:20Z",
+   "number": 22628,
+   "title": "The pieces, for V, W and L: a short chapter of Volume II, and five corrections",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ffe221836774502da264ba11372e02e945d0bf42",
+   "branch": "claude/standard-model-from-the-general-chapter-draft-2027-01-01",
+   "updatedAt": "2027-01-01T21:20:26Z",
+   "createdAt": "2027-01-01T21:01:25Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -153,9 +321,9 @@
    "title": "Proposed page text: five conjectures restated as propositions, four corrected",
    "stage": "draft",
    "labels": [],
-   "head": "70f470dde4b6c0de4733f4af39fd9f79867baa50",
+   "head": "ca5628935a602859496d5218e707d92e79d16d13",
    "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T21:12:39Z",
+   "updatedAt": "2027-01-01T21:20:25Z",
    "createdAt": "2027-01-01T13:44:08Z",
    "author": "litlfred",
    "thread": {}
@@ -226,21 +394,6 @@
    }
   },
   {
-   "number": 22621,
-   "title": "One vacuum for each connected component of a causal prefix",
-   "stage": "draft",
-   "labels": [],
-   "head": "4cf3fee635fae2715eea60a5ea0ff712467a088d",
-   "branch": "claude/one-vacuum-per-component-2027-01-01",
-   "updatedAt": "2027-01-01T21:10:04Z",
-   "createdAt": "2027-01-01T20:50:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22604,
    "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
    "stage": "ready",
@@ -266,50 +419,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
-  },
-  {
-   "number": 22606,
-   "title": "Settle twelve Standard Model and eightfold-way conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "c2a73d2e5ba3cff7204d5eed11f8d3bfd7445e52",
-   "branch": "claude/sm-annex-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T21:07:32Z",
-   "createdAt": "2027-01-01T20:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22565,
-   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
-   "stage": "draft",
-   "labels": [],
-   "head": "7eb0034a682e796894f374a048d08978208f6a63",
-   "branch": "claude/generation-as-exterior-object-2027-01-01",
-   "updatedAt": "2027-01-01T21:02:16Z",
-   "createdAt": "2027-01-01T19:06:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22628,
-   "title": "The pieces, for V, W and L: a short chapter of Volume II, and five corrections",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "654043dc3deb0649e6c04db845d6ae6d656b064d",
-   "branch": "claude/standard-model-from-the-general-chapter-draft-2027-01-01",
-   "updatedAt": "2027-01-01T21:01:26Z",
-   "createdAt": "2027-01-01T21:01:25Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22627,
@@ -353,33 +462,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
-   }
-  },
-  {
-   "number": 22626,
-   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
-   "stage": "draft",
-   "labels": [],
-   "head": "800a9c9bd9fb4f19b1306bf4765691384a8750ac",
-   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
-   "updatedAt": "2027-01-01T20:57:15Z",
-   "createdAt": "2027-01-01T20:57:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22615,
-   "title": "Exposition plan A: drop 26 forward citations that are not used (Volumes 0 and 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c81f12d329da2a049a79646ecf558a6fe25fe7a4",
-   "branch": "claude/exposition-a1-citations-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T20:57:13Z",
-   "createdAt": "2027-01-01T20:41:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
   },
   {
@@ -509,21 +591,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22512,
-   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
-   "stage": "ready",
-   "labels": [],
-   "head": "70ca1256d38aebe9eb74da81773e882f9823b813",
-   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
-   "updatedAt": "2027-01-01T20:37:41Z",
-   "createdAt": "2027-01-01T17:00:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -737,27 +804,6 @@
    }
   },
   {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "84794eabb07d1a3ab06a2a616a996f219b7a96e5",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T19:18:12Z",
-   "createdAt": "2027-01-01T17:27:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22538,
    "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
    "stage": "ready",
@@ -888,27 +934,6 @@
    }
   },
   {
-   "number": 22545,
-   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
-   "stage": "ready",
-   "labels": [],
-   "head": "47e8cd188d8f1767382e636ddc97bfe3cca068b7",
-   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
-   "updatedAt": "2027-01-01T19:02:43Z",
-   "createdAt": "2027-01-01T18:34:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21418,
    "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
    "stage": "merge",
@@ -953,48 +978,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-circle-modes-miss-shells",
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22543,
-   "title": "One-rule: Gamow-Teller half-life selection becomes a reading (qou-bb46)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c7ba7700ac894ef0fb9d47c56199a7dc864bb138",
-   "branch": "claude/dtg4-gamow-teller-reading-2027-01-01",
-   "updatedAt": "2027-01-01T19:01:14Z",
-   "createdAt": "2027-01-01T18:31:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22540,
-   "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b47d1daab4a3bdaf8826cf72335afb99bb474eae",
-   "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
-   "updatedAt": "2027-01-01T18:59:39Z",
-   "createdAt": "2027-01-01T18:28:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -1523,26 +1506,6 @@
    }
   },
   {
-   "number": 22338,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A7): promote 9 split-strand algebra & mixing theorems to Vol 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "66d143d455822c24d6d2ab96253975df39ac9f21",
-   "branch": "claude/axp1-tranche-a7-split-strand-algebra-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T00:34:42Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22266,
    "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
    "stage": "merge",
@@ -1792,18 +1755,6 @@
     "build": "ok",
     "anyFail": false
    }
-  },
-  {
-   "number": 21044,
-   "title": "lean refs: point dangling citation keys at existing entries (comment-only, for author review)",
-   "stage": "draft",
-   "labels": [],
-   "head": "30c44ba1f38190e899842c742422769c8207373f",
-   "branch": "claude/lean-ref-citation-keys-2026-12-27",
-   "updatedAt": "2026-12-29T18:02:24Z",
-   "createdAt": "2026-12-27T22:37:20Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21032,
