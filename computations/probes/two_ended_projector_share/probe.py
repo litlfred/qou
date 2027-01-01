@@ -15,6 +15,8 @@ from qou_substrate.constants import q_at, M_E_MEV
 import mass_table_comprehensive as M
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T
 from coulomb_energy import HBAR_C_MEV_FM, R0_FM
+sys.path.insert(0, os.path.join(H, "..", "binding_error_budget"))
+from other_side import sides  # noqa: E402 -- a nucleus takes the better-bound of its two placements (owner card 2027-01-01 20:19Z)
 F = lambda x: mp.mpf(str(x))
 q = q_at(30); mpp = M.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"]
 ev = T(q, F(M_E_MEV), mpp, max_a=430)
@@ -47,11 +49,12 @@ if __name__ == "__main__":
     order = sorted(rows, key=lambda r: -(r["Z"] + r["N"]))
     sp = {}
     with Pool(4) as p:
-        for z, n, a, b in p.imap_unordered(_job, [(r["Z"], r["N"]) for r in order], chunksize=4): sp[(z, n)] = (F(a), F(b))
+        for z, n, a, b in p.imap_unordered(_job, list(dict.fromkeys(z_n for r in order for z_n in ((r["Z"], r["N"]), (r["N"], r["Z"])))), chunksize=4): sp[(z, n)] = (F(a), F(b))
     half = mp.mpf(1) / 2
     CL = {"all": lambda A: True, "light A<=20": lambda A: A <= 20, "medium 20<A<60": lambda A: 20 < A < 60, "heavy A>=60": lambda A: A >= 60}
-    def B(r, arm):
-        le1, ge2 = sp[(r["Z"], r["N"])]
+    def B(r, arm): return max(B_side(s, arm) for s in sides(r))
+    def B_side(r, arm):
+        le1, ge2 = sp[r["place"]]
         eu = F(r["edge_unc"]); assert abs(le1 + ge2 - eu) < mp.mpf(10) ** -20 * eu
         e = {"P": half * eu, "T": wE * eu, "L1": zD * le1 + half * ge2, "TL1": zD * le1 + wE * ge2, "Q": wQ * eu, "Q2": 2 * wQ * eu}[arm]
         return e + F(r["face"]) + F(r["tet"]) + F(r["hinge"]) - F(r["Cc"]) + F(r["shell"])

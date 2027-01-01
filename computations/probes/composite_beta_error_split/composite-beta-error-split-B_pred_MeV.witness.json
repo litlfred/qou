@@ -11,40 +11,40 @@
   "binding_column": "B_pred_MeV",
   "n_transitions": 1009,
   "dQn_MeV": "-0.0172395148508",
-  "M1_median_rel_total": "1.94468",
-  "M2_median_rel_binding_only": "1.94231",
+  "M1_median_rel_total": "1.95583",
+  "M2_median_rel_binding_only": "1.95082",
   "M3_median_rel_neutron_only": "0.00407724",
-  "M4_share_qn": "2.61671e-6",
-  "M4_share_dB": "0.997077",
-  "M4_share_cross": "0.00292051",
-  "rms_dDB_MeV": "10.641723",
+  "M4_share_qn": "2.619e-6",
+  "M4_share_dB": "0.997095",
+  "M4_share_cross": "0.00290254",
+  "rms_dDB_MeV": "10.637151",
   "frame_check_max_abs_MeV": "3.95e-5",
   "scored": {
-   "exothermic": 205,
-   "mean_abs_rel_err": "7.22355189919",
-   "median_abs_rel_err": "1.94468451506"
+   "exothermic": 209,
+   "mean_abs_rel_err": "7.29605535777",
+   "median_abs_rel_err": "1.95583212933"
   },
   "by_band": {
    "1-19": {
     "n": 37,
-    "median_rel_total": "0.73594",
-    "median_rel_binding_only": "0.73378",
-    "rms_dDB": "13.0447",
-    "mean_dDB": "-11.24"
+    "median_rel_total": "0.71315",
+    "median_rel_binding_only": "0.71242",
+    "rms_dDB": "12.7976",
+    "mean_dDB": "-10.8792"
    },
    "20-59": {
     "n": 180,
-    "median_rel_total": "1.0245",
-    "median_rel_binding_only": "1.0198",
-    "rms_dDB": "10.8134",
-    "mean_dDB": "-8.84783"
+    "median_rel_total": "1.029",
+    "median_rel_binding_only": "1.0281",
+    "rms_dDB": "10.8293",
+    "mean_dDB": "-8.62404"
    },
    "60-149": {
     "n": 493,
-    "median_rel_total": "1.7763",
-    "median_rel_binding_only": "1.774",
-    "rms_dDB": "9.78085",
-    "mean_dDB": "-9.04918"
+    "median_rel_total": "1.7834",
+    "median_rel_binding_only": "1.7812",
+    "rms_dDB": "9.78874",
+    "mean_dDB": "-9.01962"
    },
    "150-399": {
     "n": 299,
@@ -56,17 +56,17 @@
   },
   "M5_n_with_corpus_coulomb": 1009,
   "M6_diag_coeffs": {
-   "asym": "15.4778",
-   "pairing": "-8.323",
-   "coulomb": "-0.0503489",
-   "const": "3.79455"
+   "asym": "16.0162",
+   "pairing": "-8.12208",
+   "coulomb": "-0.0627822",
+   "const": "4.512"
   },
-  "M6_rms_after_shapes_MeV": "3.08871",
-  "M6_median_rel_after_shapes_with_Qn_exp": "0.48468"
+  "M6_rms_after_shapes_MeV": "3.16006",
+  "M6_median_rel_after_shapes_with_Qn_exp": "0.48754"
  },
  "engine": "python",
- "computedAt": "2027-01-01T19:05:51.504287+00:00",
+ "computedAt": "2027-01-01T20:54:19.413020+00:00",
  "scriptFile": "composite_beta_error_split_probe.py",
  "scriptHash": "9af8427ad80f",
- "commitSha": "551020b9423c41b9191212088d1af967b76365d6"
+ "commitSha": "0862808ac7a1c9598558bdfb52baceba546467b0"
 }

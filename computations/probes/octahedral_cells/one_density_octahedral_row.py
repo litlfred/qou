@@ -36,7 +36,9 @@ def main():
         b_strong = bp - bs + ec
         ecv = OD.coulomb_site_sum(Z, A); set_compute_dps(OD.WORK_DPS)
         oct_ = O.oct_term(Z, A - Z, "OV-any"); set_compute_dps(OD.WORK_DPS)
-        tf_shift = P.strong(Z, A - Z, "TF") - P.strong(Z, A - Z, "S0"); set_compute_dps(OD.WORK_DPS)  # PREREGISTRATION-row-tf.md
+        # The edge shift is read at the placement the nucleus takes: the better-bound of its two (owner card 2027-01-01 20:19Z).
+        s0, side = max((P.strong(z, A - z, "S0"), z) for z in {Z, A - Z}); set_compute_dps(OD.WORK_DPS)
+        tf_shift = P.strong(side, A - side, "TF") - s0; set_compute_dps(OD.WORK_DPS)  # PREREGISTRATION-row-tf.md
         for tab, extra in ((B5, mp.mpf(0)), (B5o, oct_), (B5t, oct_ + tf_shift)):
             pre = b_strong + extra - ecv
             tab[(A, Z)] = pre + shell.delta_b(Z, A - Z, pre)

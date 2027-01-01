@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T19:14:49.297407+00:00",
-  "commitSha": "551020b9423c41b9191212088d1af967b76365d6",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2027-01-01T20:52:37.292629+00:00",
+  "commitSha": "bac0f884826af67117b31fd64d712fe706860015",
   "assertions": [
     {
       "name": "skein_quadratic_identity_two_q_sq_minus_hq_sq_eq_4",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe",
   "scriptFile": "spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py",
   "scriptHash": "6bd0457a735e",
-  "scriptCommitSha": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
+  "scriptCommitSha": "f4627f58a0f5e2df63023e5d88a1f973da4fb684",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -91,14 +91,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -771,19 +769,19 @@
           "magic_distance_slope_MeV_per_step": "-0.331923675735647"
         },
         "a10_mirror_contact_no_shell": {
-          "mean_abs_rel_pct": "15.7026262244935",
-          "median_abs_rel_pct": "16.0649653241949",
-          "magic_distance_slope_MeV_per_step": "-0.798959477279421"
+          "mean_abs_rel_pct": "15.6594650846458",
+          "median_abs_rel_pct": "15.9988210329892",
+          "magic_distance_slope_MeV_per_step": "-0.799198045975911"
         },
         "production_float64_folded_yukawa_shell": {
-          "mean_abs_rel_pct": "16.3478457575533",
-          "median_abs_rel_pct": "16.7062345752745",
-          "magic_distance_slope_MeV_per_step": "-0.505017445639997"
+          "mean_abs_rel_pct": "16.3046498001796",
+          "median_abs_rel_pct": "16.6491242435939",
+          "magic_distance_slope_MeV_per_step": "-0.505274381676400"
         },
         "a10_mirror_plus_85dps_thomas_dirac_spin_orbit": {
-          "mean_abs_rel_pct": "14.0825162964840",
-          "median_abs_rel_pct": "14.4015777643649",
-          "magic_distance_slope_MeV_per_step": "-0.541126531567656"
+          "mean_abs_rel_pct": "14.0393551566364",
+          "median_abs_rel_pct": "14.3661877202878",
+          "magic_distance_slope_MeV_per_step": "-0.541365100264146"
         },
         "reference_accuracy_md_frontier_slope_MeV_per_step": "-0.58"
       },
