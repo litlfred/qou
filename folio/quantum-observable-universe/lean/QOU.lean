@@ -1378,6 +1378,8 @@ import MathlibExt.DualQuasiBialgebra.ExteriorPowers
 import MathlibExt.DualQuasiBialgebra.ElementaryLetters
 import MathlibExt.DualQuasiBialgebra.IndependentSectors
 import MathlibExt.DualQuasiBialgebra.FactorStrand
+import MathlibExt.StrandTransport
+import MathlibExt.DualQuasiBialgebra.FactorFunctor
 import MathlibExt.DualQuasiBialgebra.LineStrand
 import MathlibExt.DualQuasiBialgebra.HopfProduct
 import MathlibExt.DualQuasiBialgebra.ComoduleProduct
@@ -3363,6 +3365,7 @@ import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.DatumUniverse
 import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.DatumObservability
+import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.UniverseModelDescent
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
@@ -7043,6 +7046,7 @@ import QOU.StandardModel.StandardModelCharges
 import QOU.StandardModel.StandardModelComplete
 import QOU.StandardModel.StandardModelOfDatum
 import QOU.StandardModel.StandardModelObservable
+import QOU.StandardModel.StandardModelStrands
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.TermLists
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
