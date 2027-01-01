@@ -207,3 +207,10 @@ Landed: #22465, #22473, #22570.
 On main today: #22551, #22554, #22562. Listed: #22490. First step of the reference repair: #22602. Audit started: old flavour rule inside formulas (flavour session).
 
 **2027-01-01, 21:20Z. Old flavour rule in formulas.** Audit by the flavour session (not yet independently checked): the rule down-down = inverse crossing, superseded on 2026-12-03, is still the definition of the typed crossing operator and is used on about 65 pages. It is not equivalent to the flavour weight; under the present rule pp = nn exactly. No dependence found for m_n, the n-p difference, Q_beta(n), tau_n or production binding; six beta baselines and two neutron decay energies become 0. Owner's card: "A Follow my ruling (Recommended)". Audit document and check first, then texts in batches on cards. On main since: #22490. Listed: #22492, #22546, #22557, #22564.
+
+**2027-01-01, 21:45Z. Owner's direction on the whole book**, verbatim: "if the Hecke alegra etc are really getting more foundational and away from QOU they are canidatres for ltilfred/mathlib contrib"; "is it a core point of the narrative?  does it have broad reuse?  assess existing content to streamline and move to eiteher ltilfred/mathlibcontrib or speculations."
+- First measurement (uses[] only): 1873 results in five volumes; 631 support the central definitions or Volume 3; 396 are outside and used by nothing; 846 used only outside the support.
+- New session session_01EucfRoTHPt78uvVaWdj8Qg: core narrative as a list first (card), then a proposal per chapter. session_01EucfRoSYFE3Skf39znbgGW: next batch for MathlibContrib (Hecke, braids, Schur-Weyl).
+- Cards answered before: observation chapter "A Approve all", two lemmas "A Yes", "A All 25" moves, Hecke section "A Yes, own section". Moves of plan A and the 25 are on hold until the list exists; built requests go on.
+- Not answered, superseded by the direction: #22610 (torus knots), #22623 (Schur-Weyl page), which universe is the Standard Model, where "Hecke and elementary" stands.
+- Listed: #22467, #22617, #22621, #22565, #22605, #22615, #22626, #22546.
