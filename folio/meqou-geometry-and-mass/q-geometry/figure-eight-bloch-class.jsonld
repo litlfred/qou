@@ -19,7 +19,8 @@
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
   ],
   "cites": [
-    "references/thurston1978"
+    "references/thurston1978",
+    "references/neumann-zagier1985"
   ],
   "tags": [
     "bloch-group",

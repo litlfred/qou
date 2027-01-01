@@ -5,7 +5,7 @@ export default corollary({
   title: "The tetrahedra of the figure-eight complement have the Bloch class $2[\\zeta]$",
   lean: { ref: "qou:QOU.Core.FigureEightComplement.figureEight_blochClass", validation: "not_checked" },
   uses: ["thm:figure-eight-complement", "thm:ideal-tetrahedron-volume", "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class"],
-  cites: ["thurston1978"],
+  cites: ["thurston1978", "neumann-zagier1985"],
   tags: ["bloch-group", "figure-eight", "knot-complement", "ideal-tetrahedron", "hyperbolic-volume"],
   authorNotes: [
     {
