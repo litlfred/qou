@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-adiabatic-boundary-observational-uncertainty",
+  "@id": "papers/meqou-foundations/blocks/prf-adiabatic-boundary-observational-uncertainty",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-adiabatic-boundary-observational-uncertainty",
+    "papers/meqou-foundations/blocks/thm-adiabatic-boundary-observational-uncertainty",
     "papers/meqou-foundations/blocks/def-observation"
   ],
   "leanRef": "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.adiabatic_boundary_observational_uncertainty",

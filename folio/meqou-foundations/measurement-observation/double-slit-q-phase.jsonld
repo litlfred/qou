@@ -22,8 +22,7 @@
     "papers/meqou-foundations/blocks/rem-q-laplacian-expansion"
   ],
   "cites": [
-    "references/debroglie1925",
-    "references/bach2013"
+    "references/debroglie1925"
   ],
   "tags": [
     "double-slit",
