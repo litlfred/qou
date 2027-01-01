@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-01T18:13:00Z
+updated_at: 2027-01-01T18:37:00Z
 parent: qou-x2v3
 ---
 
@@ -173,3 +173,9 @@ Papers not reachable: arXiv:math/0609002 (Vallette); Backelin-Froberg, Koszul al
 **How far this reaches `def:quantum-observable-universe`.** Everything except causal chirality descent in general. `UniverseModel.constantDescent` proves descent for every model if all causal prefixes have the same unit object. The page writes the unit object of a prefix a as ∅_a and does not say how it depends on a; if it should change, that case is open.
 
 **All axioms in one example** (#22533): `exists_standardModel`, over any field with a unit s that is not a root of unity: W0, W1, the five strand axioms for both strands, and `Axioms`. Not contained: causal chirality descent (see above), and that every dualisable object is built from the strands and lines (session of #22509).
+
+**S1 and S2 as objects** (draft #22544): in the universe of a datum the exterior powers of degrees a and k - a of a strand are dual; for strands of degrees k and l with k + l odd and charges k x + l y = 0, the sum of the odd states is a dual of the sum of the even states. `exists_standardModel_objects` has this for the explicit example, with the states of three generations adding to G + G + G. Three is put in; the clause on generations holds for any number. Not proved: that the sum G is the even exterior object in the sense of `def:exterior-states-of-a-sum`, and that the duality gives 3x + 2y = 0 back.
+
+**Causal descent** (draft #22548): every model carries it in two forms, one unit object for all prefixes (#22528), or one for each component of a prefix (#22548). The page does not say which is meant; open question for the owner. In both forms it puts no condition on the model.
+
+**Every dualisable object is built from strands and lines**: proved by the session of #22509 in `DatumSector.lean`, by its own report, not yet pushed and not checked here.
