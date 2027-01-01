@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:59:26Z",
- "generatedBy": "preview-index.yml run 53191432795",
+ "generatedAt": "2027-01-01T20:06:18Z",
+ "generatedBy": "preview-index.yml run 53192284185",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -101,14 +101,161 @@
    "labels": [
     "preview"
    ],
-   "head": "7e5e4d9c44d3bbfbfd3ec6721cd8a0b840bd20de",
+   "head": "c527abc585705d75aef6e6b78ddd456e0b1358dc",
    "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T19:59:08Z",
+   "updatedAt": "2027-01-01T20:05:50Z",
    "createdAt": "2027-01-01T18:53:29Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22516,
+   "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d39b7899b1b2a99143e0509517227362d5547e02",
+   "branch": "claude/trilog-imag-tate-rows-2027-01-01",
+   "updatedAt": "2027-01-01T20:05:47Z",
+   "createdAt": "2027-01-01T17:15:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22576,
+   "title": "Settle the surface-quartet and pion-scale conjectures as model choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "b60b490a497aab32f3aab2dfb813051b804ee0f4",
+   "branch": "claude/nuclear-model-terms-2027-01-01",
+   "updatedAt": "2027-01-01T20:05:15Z",
+   "createdAt": "2027-01-01T19:30:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "b21a7c9757c876c08677043828821da004194e78",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T20:05:04Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22473,
+   "title": "Transcendental accounting: Im Li\u2083(\u03b6\u2085) row has depth none (Tate-rational)",
+   "stage": "ready",
+   "labels": [],
+   "head": "db712b5a3812a654af294d80f8e82dae8e54531a",
+   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
+   "updatedAt": "2027-01-01T20:04:39Z",
+   "createdAt": "2027-01-01T13:54:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
+  {
+   "number": 22580,
+   "title": "The mass is the coloured Jones polynomial at two colours",
+   "stage": "ready",
+   "labels": [],
+   "head": "b62e7aa46170c68b89d65d7956da7190ccc12eb6",
+   "branch": "claude/coloured-trace-ring-mass",
+   "updatedAt": "2027-01-01T20:04:22Z",
+   "createdAt": "2027-01-01T19:39:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21511,
+   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
+   "stage": "ready",
+   "labels": [],
+   "head": "7e9beb7b2dd6cbd3bca2d59bc2037c8b52cccbe5",
+   "branch": "claude/confinement-time-layers-2026-12-29",
+   "updatedAt": "2027-01-01T20:03:05Z",
+   "createdAt": "2026-12-29T09:02:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21481,
+   "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8a43c9adba0bab94e8ab201abb17f4e55f6b16e1",
+   "branch": "claude/confinement-every-coupling-slab-2026-12-28",
+   "updatedAt": "2027-01-01T20:03:04Z",
+   "createdAt": "2026-12-29T08:00:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21480,
+   "title": "The Haar state of SU_q(3) exists and is unique (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "dd1442fbba596b2ff015b69187c6443e2288aa54",
+   "branch": "claude/confinement-suq3-haar-existence-2026-12-28",
+   "updatedAt": "2027-01-01T20:03:02Z",
+   "createdAt": "2026-12-29T08:00:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 22582,
+   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "4fe466e9221107fb6997660c2ed27e43d7de0756",
+   "branch": "claude/charge-line-stokes-figure-2027-01-01",
+   "updatedAt": "2027-01-01T20:00:33Z",
+   "createdAt": "2027-01-01T19:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "99ce0d17421f14355101aa2e60dd797ca62f7cfc",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T20:00:04Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
   },
   {
@@ -127,36 +274,6 @@
    }
   },
   {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "80660ba53e793aecc1f32cf4995fc6a9791859d8",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T19:57:48Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22582,
-   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "0e3b73efdd04f629c3b49776e3db6b1873e2db03",
-   "branch": "claude/charge-line-stokes-figure-2027-01-01",
-   "updatedAt": "2027-01-01T19:57:18Z",
-   "createdAt": "2027-01-01T19:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22587,
    "title": "Lean: perfect pairing of level i with level 4 \u2212 i (volume duality, inverse half at k = 4)",
    "stage": "ready",
@@ -167,21 +284,6 @@
    "createdAt": "2027-01-01T19:56:52Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21511,
-   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
-   "stage": "ready",
-   "labels": [],
-   "head": "7e9beb7b2dd6cbd3bca2d59bc2037c8b52cccbe5",
-   "branch": "claude/confinement-time-layers-2026-12-29",
-   "updatedAt": "2027-01-01T19:56:03Z",
-   "createdAt": "2026-12-29T09:02:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
   },
   {
    "number": 22586,
@@ -237,21 +339,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
-   "number": 22580,
-   "title": "The mass is the coloured Jones polynomial at two colours",
-   "stage": "ready",
-   "labels": [],
-   "head": "e53f8ebe979b47479bde02007d52d3658f3cbc3b",
-   "branch": "claude/coloured-trace-ring-mass",
-   "updatedAt": "2027-01-01T19:53:36Z",
-   "createdAt": "2027-01-01T19:39:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -360,21 +447,6 @@
    }
   },
   {
-   "number": 21480,
-   "title": "The Haar state of SU_q(3) exists and is unique (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "dd1442fbba596b2ff015b69187c6443e2288aa54",
-   "branch": "claude/confinement-suq3-haar-existence-2026-12-28",
-   "updatedAt": "2027-01-01T19:38:26Z",
-   "createdAt": "2026-12-29T08:00:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
    "number": 22565,
    "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
    "stage": "draft",
@@ -387,21 +459,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22576,
-   "title": "Settle the surface-quartet and pion-scale conjectures as model choices",
-   "stage": "ready",
-   "labels": [],
-   "head": "f3e6f3262e221cb9f18e2b30dab8a1557496f11e",
-   "branch": "claude/nuclear-model-terms-2027-01-01",
-   "updatedAt": "2027-01-01T19:33:49Z",
-   "createdAt": "2027-01-01T19:30:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
   },
   {
@@ -597,27 +654,6 @@
    }
   },
   {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "ready",
-   "labels": [],
-   "head": "ab5a081a8c7bf1d032f555cbcf76884042a9eef9",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T19:16:57Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22560,
    "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
    "stage": "draft",
@@ -645,27 +681,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22526,
-   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
-   "stage": "ready",
-   "labels": [],
-   "head": "4b827f75096f299e006e5f638559c1db891d87c0",
-   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
-   "updatedAt": "2027-01-01T19:09:01Z",
-   "createdAt": "2027-01-01T17:45:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    },
    "checks": {
     "preflight": "",
@@ -1161,39 +1176,6 @@
    "branch": "claude/duality-of-generations-2027-01-01",
    "updatedAt": "2027-01-01T18:33:11Z",
    "createdAt": "2027-01-01T18:33:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22473,
-   "title": "Transcendental accounting: Im Li\u2083(\u03b6\u2085) row has depth none (Tate-rational)",
-   "stage": "ready",
-   "labels": [],
-   "head": "048d4170e1f276d9a5466764be4e82b93ee05869",
-   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
-   "updatedAt": "2027-01-01T18:32:55Z",
-   "createdAt": "2027-01-01T13:54:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22516,
-   "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
-   "stage": "draft",
-   "labels": [],
-   "head": "524e5414924cb1af866768ee07b4417c3d0c5517",
-   "branch": "claude/trilog-imag-tate-rows-2027-01-01",
-   "updatedAt": "2027-01-01T18:30:29Z",
-   "createdAt": "2027-01-01T17:15:49Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -2452,27 +2434,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
-   "number": 21481,
-   "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f2818c0296ce0e2fcd49913320150c0b3e85f1e5",
-   "branch": "claude/confinement-every-coupling-slab-2026-12-28",
-   "updatedAt": "2026-12-29T09:05:40Z",
-   "createdAt": "2026-12-29T08:00:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
