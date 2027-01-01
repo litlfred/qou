@@ -39,3 +39,12 @@ Its rule: up and down quarks both carry positive crossings, and a proton next to
 
 - *Knots, particles, confinement*: I told it which pages stay in the proposal. One difference is left for the owner: `def:inter-nucleon-channel-color-tube` and its reading, speculations here, Recycle Bin there.
 - *Habiro completion and Plancherel measure*: its advice is followed. `def:canonical-braid-interface-composition` stays, shortened, with one of its three tables; four blocks go to the Recycle Bin.
+
+## Flavour audit, second message (2027-01-01)
+
+Proposals of the session for bean qou-flv1. The owner has not approved the texts.
+
+- `prop:hoefsmit-V21-cos-symmetrization` and `prop:pn-averaging-uniqueness` are not touched by the corrected rule. The second could give the reason for the average of a mixed pair: it is the only constant average unchanged under q ↦ q⁻¹. That this invariance is required is an assumption, as the page says.
+- `def:canonical-braid-interface-composition`: in table 1 the row (n,n) becomes σ with content (1, 0). The sentence on asymmetric counts becomes "The two like pairs carry the same generator σ, so a trace sees only n_pp + n_nn and n_pn, and exchanging Z and N changes nothing in the interfaces." The paragraph on the ³He anomaly goes.
+- `rem:quarks-borromean-picture`: up and down quarks are the same unknot with the same positive crossings and differ in their flavour weight, +½ and −½.
+- `inter-nucleon-channel-color-tube`: proposed for the Recycle Bin, because its content is a sign by flavour pair, and with like pairs equal that split is 0.
