@@ -2,10 +2,10 @@
 # qou-1j0b
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.MassTheory (621 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2027-01-01T21:42:00Z
+updated_at: 2027-01-01T23:55:00Z
 parent: qou-qm2d
 ---
 
@@ -32,3 +32,5 @@ Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a
 - 2027-01-01: groups 5 to 8 merged. Group 9 = PR 22690: 1 result (prop:no-five-term-relation-over-eisenstein-integers), 72 internal labels. 158 modules left.
 
 - 2027-01-01: group 9 (PR 22690) merged. Group 10 = PR 22699: 1 result (prop:multiplicative-families-of-shapes), 172 internal labels. 7 recent files are left to the threads that wrote them (charge forms, diagram Bloch classes). Close this bean when 22699 merges.
+
+- 2027-01-01: group 10 (PR 22699) merged. Topic finished; bean closed. The work goes on with HeckeTemperleyLieb (qou-xlfx).
