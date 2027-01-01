@@ -96,6 +96,7 @@ export default chapter({
         "bring-braids-3d-sim",
         "tetraplectic-askey-localisation",
         "tetraplectic-sw-localisation-bridge",
+        "tetraplectic-sw-localisation-reading",
         "mi-sw-abelianisation",
         "principal-bundle-smooth-section",
         "principal-bundle-smooth-section-proof",

@@ -25,7 +25,7 @@ Volume 1 (`meqou-geometry-and-mass`) conjecture blocks:
      `f_12(ζ x, y) = ζ * f_12(x, y)`, `f_12(ζ x, y)^5 = f_12(x, y)^5`,
      `H_20(ζ x, y) = H_20(x, y)`, `T_30(ζ x, y) = T_30(x, y)` whenever `ζ^5 = 1`,
      and exact 5-fold branch-point verification at `(0, 1)`.
-2. **`conj:tetraplectic-sw-localisation-bridge`:**
+2. **`rem:tetraplectic-sw-localisation-bridge`:**
    - Exact `S_5` Burnside/Frobenius–Schur irrep census (`s5_burnside_irrep_dimensions`):
      `1^2 + 4^2 + 5^2 + 6^2 + 5^2 + 4^2 + 1^2 = 120 = 5!` and `1 + 4 + 5 + 6 + 5 + 4 + 1 = 26`.
    - Exact Schur–Wigner–Eckart selection rule and multiplicity-`≥ 2` non-scalar obstruction
@@ -203,11 +203,11 @@ theorem klein_icosahedral_syzygy_and_pentad_invariance (x y ζ : R) (hζ : ζ ^ 
 
 end KleinBringIcosahedral
 
-/-! ## §2. `conj:tetraplectic-sw-localisation-bridge`: `S_5` Irreps & Schur Multiplicity Obstruction -/
+/-! ## §2. `rem:tetraplectic-sw-localisation-bridge`: `S_5` Irreps & Schur Multiplicity Obstruction -/
 
 section TetraplecticSWLocalisation
 
-/-- **Theorem 3 (`conj:tetraplectic-sw-localisation-bridge` — `S_5` Burnside & Frobenius–Schur Census):**
+/-- **Theorem 3 (`rem:tetraplectic-sw-localisation-bridge` — `S_5` Burnside & Frobenius–Schur Census):**
 The seven partitions of `5` (`(5), (4,1), (3,2), (3,1,1), (2,2,1), (2,1,1,1), (1^5)`) have
 hook-length irrep dimensions `(1, 4, 5, 6, 5, 4, 1)` satisfying Burnside's completeness identity
 `∑ d_λ^2 = 120 = 5!` and the Frobenius–Schur involution count `∑ d_λ = 26`. -/
@@ -226,7 +226,7 @@ def multDiag {R : Type*} [CommRing R] (c1 c2 : R) (v : R × R) : R × R :=
 def multScalar {R : Type*} [CommRing R] (c : R) (v : R × R) : R × R :=
   (c * v.1, c * v.2)
 
-/-- **Theorem 4 (`conj:tetraplectic-sw-localisation-bridge` — Schur Selection Rule & Multiplicity-`≥ 2` Obstruction):**
+/-- **Theorem 4 (`rem:tetraplectic-sw-localisation-bridge` — Schur Selection Rule & Multiplicity-`≥ 2` Obstruction):**
 1. **Wigner–Eckart off-diagonal selection rule:** In any associative `k`-algebra `A`, if
    orthogonal isotypic projectors `P_λ, P_μ` satisfy `P_λ * P_μ = 0` and `H` intertwines `P_λ`
    (`H * P_λ = P_λ * H`), then `P_λ * H * P_μ = 0` identically.

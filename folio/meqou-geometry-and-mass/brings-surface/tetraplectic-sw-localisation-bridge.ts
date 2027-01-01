@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * Conjectural bridge: evaluate a tetraplectic matrix element combinatorially.
@@ -14,20 +14,18 @@ import { conjecture } from "../../schema/builders";
  * Schur's lemma and Wigner–Eckart. That would be the continuous-to-discrete
  * bridge the rest of the framework assumes; it is not established here.
  */
-export default conjecture({
-  label: "conj:tetraplectic-sw-localisation-bridge",
-  lean: {
-    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.TetraplecticSWLocalisationBridgeClass",
-    validation: "leanok",
-  },
+export default remark({
+  label: "rem:tetraplectic-sw-localisation-bridge",
+  renamedFrom: ["conj:tetraplectic-sw-localisation-bridge"],
+  interprets: "def:bring-cone-tetraplectic-structure",
+  lean: { ref: "qou:QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge.schur_isotypic_selection_and_multiplicity_obstruction" },
   title:
-    "Combinatorial evaluation of tetraplectic matrix elements by $S_5$ localization",
+    "Isotypic reduction of $S_5$-equivariant operators on the tetraplectic space",
   // The Askey conjecture is a SIBLING claim over the same measure, not a
   // premise of this one; edging to it as well as to the definition made the
   // definition edge transitively redundant (`uses-editorial-hygiene`). A
   // reader needs the measure and the isotypic decomposition, nothing else.
   uses: ["def:bring-cone-tetraplectic-structure"],
-  cites: ["seiberg-witten1994b", "nekrasov2002"],
   tags: [
     "tetraplectic",
     "seiberg-witten",
@@ -39,6 +37,7 @@ export default conjecture({
     "conjectural-framing",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Split into two remarks by owner card (relayed by swarm manager #2), verbatim option \"A Yes, one rule (Recommended)\". Was conj:tetraplectic-sw-localisation-bridge. This block keeps the true part, Schur's lemma for an S5-equivariant H with the multiplicity space stated (Lean: schur_isotypic_selection_and_multiplicity_obstruction); the Nekrasov/Seiberg–Witten reading moved to rem:tetraplectic-sw-localisation-reading. The carrier TetraplecticSWLocalisationBridgeClass (mBPS = c·|Z| with free variables) and bps_central_charge_mass_pos were removed; a copy of the file is in the Recycle Bin." },
     {
       kind: "status",
       date: "2026-12-31",
