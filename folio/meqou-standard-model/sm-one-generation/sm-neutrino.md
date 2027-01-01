@@ -9,7 +9,7 @@ $$
   \ell = \Lambda^3 W \otimes V \otimes L^{\otimes (3x + y)} \;\cong\; V \otimes L^{\otimes (-y)}, \qquad H = V \otimes L^{\otimes y} .
 $$
    Three strands of $W$ close up, and $3x + 2y = 0$ by [the proposition on charge](#prop:sm-charge). So $\ell$ is one strand of $V$ with the opposite charge to $H$.
-3. A :defterm[Higgs value]{#higgs-value} is a morphism $h \colon \emptystrand \to H$ in a braided category $\mathbf{C}'$ that receives $\mathbf{C}$ and in which the charge of $L$ is no longer kept. With the pairing $g \colon \ell \otimes H \to \emptystrand$ given by the volume form of $V$, it defines
+3. A :defterm[Higgs value]{#higgs-value} is a nonzero morphism $h \colon \emptystrand \to H$ in a braided category $\mathbf{C}'$ that receives $\mathbf{C}$ and in which the charge of $L$ is no longer kept. With the pairing $g \colon \ell \otimes H \to \emptystrand$ given by the volume form of $V$, it defines
 $$
   p_h \colon \ell \;\cong\; \ell \otimes \emptystrand \xrightarrow{\ \mathrm{id} \otimes h\ } \ell \otimes H \xrightarrow{\ g\ } \emptystrand .
 $$
