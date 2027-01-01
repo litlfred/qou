@@ -687,11 +687,8 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    # 2027-01-01 (owner card "Apply all, one PR per group"): conj:annular-blob-coulomb-and-sylvester-decay
-    # became prop:annular-blob-coulomb-and-sylvester-decay (ring identities) plus the reading
-    # rem:annular-blob-coulomb-and-sylvester-decay-reading; the reading is listed in NOT_YET below.
-    "rank_two_fermi_hop_qbeta": ["conj:fcc-discrete-poisson-coulomb"],
-    "sylvester_blob_qbeta_qalpha": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
+    "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
     "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
@@ -779,8 +776,7 @@ NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
     # The weak-amplitude reading is conj:weak-amplitude-weight-trace (owner card 2026-12-14).
-    "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline); the annular blob and Sylvester port reading rem:annular-blob-coulomb-and-sylvester-decay-reading (Lean classes AnnularBlobBorromeanCoulombClass, SylvesterBoundaryDecayClass)",
-    "sylvester_blob_qbeta_qalpha": "the annular blob and Sylvester port reading rem:annular-blob-coulomb-and-sylvester-decay-reading (Lean classes AnnularBlobBorromeanCoulombClass, SylvesterBoundaryDecayClass)",
+    "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
     # 2026-12-31 (W12 #22175): formal Lean zero-global-instance leaf carriers created for charge_Q, mu_p_mu_n, and ew_cartan_sin2tw_boundary.
     "charge_Q": "formal Lean leaf ChargeQRepresentationContentLeaf (15-state SU(3) x SU(2) representation content + N37 orientation bit; chiral anomaly & neutral udd fully discharged)",
     "bbn_mass5_gap": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)",
