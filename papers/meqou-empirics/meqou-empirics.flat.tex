@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
 \end{center}
 
 \vspace{0.8em}
@@ -865,35 +865,10 @@ The genus enters twice: as $2g$ in the count of harmonic forms and as $g - 1 = 3
 The argument controls the two displayed terms exactly. It says nothing about the size of the $\mathcal{O}(\alpha)$ remainder beyond what the first assumption asserts.
 \end{proof}
 
-\begin{proposition}[{Harmonic $1$-forms per unit area on a hyperbolic surface: $b_1/\mathrm{Area} = 2g/(4\pi(g-1))$}]
-  \label{prop:bring-harmonic-area-ratio}
-  \blockannot[compiled]{prop:bring-harmonic-area-ratio}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation}{meqou-empirics/predicted-spectra/bring-harmonic-area-ratio.md}
-  \uses{meqou-foundations:def:brings-surface}
-\textbf{Proposition.} \emph{Let $M_g$ be a closed orientable surface of genus $g \ge 2$ with a metric of constant curvature $-1$. The dimension of its space of harmonic $1$-forms, divided by its area, is}
-\[
-  \frac{b_1(M_g)}{\mathrm{Area}(M_g)} \;=\; \frac{2g}{4\pi(g-1)} .
-\]
-
-\emph{At the genus $g = 4$ of Bring's surface this equals $\tfrac{2}{3\pi}$.}
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) of the harmonic-form area ratio}]
-  \label{prf:bring-harmonic-area-ratio}
-  \blockannot[drafted]{prf:bring-harmonic-area-ratio}{}{meqou-empirics/predicted-spectra/bring-harmonic-area-ratio-proof.md}
-  \uses{prop:bring-harmonic-area-ratio}
-The ratio has two classical inputs, and the rest is arithmetic.
-
-\emph{The numerator.} By Hodge's theorem, the harmonic $1$-forms on a closed Riemannian surface are isomorphic to $H^1(M_g;\mathbb{R})$ \cite{farkas-kra1992}. The cell structure with one vertex, $2g$ edges and one face has vanishing boundary maps, so $b_1 = 2g$ \cite{martelli2016}.
-
-\emph{The denominator.} The Gauss–Bonnet theorem \cite{martelli2016} gives $\int_{M_g} K \, dA = 2\pi\chi(M_g)$. With $K = -1$ and $\chi = 2 - 2g$, the area is $-2\pi\chi = 4\pi(g-1)$, which is positive because $g \ge 2$.
-
-\emph{The ratio.} Dividing gives $2g/(4\pi(g-1))$. At $g = 4$ this is $8/(12\pi) = 2/(3\pi)$.
-\end{proof}
-
 \begin{conjecture}[{Photon IR zero-mode on Bring's surface: $\delta(1/\alpha_{EM})_{\mathrm{IR}} = b_1/\mathrm{Area} = 2g/(4\pi(g-1))$}]
   \label{conj:photon-ir-zero-mode-bring}
   \blockannot[drafted]{conj:photon-ir-zero-mode-bring}{}{meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring.md}
-  \uses{prop:bring-harmonic-area-ratio, conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:force-carrier-bring-uniqueness, meqou-geometry-and-mass:prop:jet-sw-tau-decomposition, meqou-foundations:prop:alpha-em-habiro-bar-involution}
+  \uses{meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio, conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:force-carrier-bring-uniqueness, meqou-geometry-and-mass:prop:jet-sw-tau-decomposition, meqou-foundations:prop:alpha-em-habiro-bar-involution}
 \emph{The topological arithmetic is classical: $b_1 = 2g$ by Hodge theory and $\mathrm{Area} = 4\pi(g-1)$ by Gauss–Bonnet. What is conjectured is that their ratio is the photon infrared zero-mode contribution to $1/\alpha_{EM}$; that identification also rests on the upstream conditional uniqueness of $\tau_{\mathrm{arch}}$.}
 
 \textbf{Conjecture (photon infrared zero-mode on Bring's surface).} \emph{Let $M_g$ be a closed orientable genus-$g$ hyperbolic surface of constant curvature $-1$. The photon infrared zero-mode contribution to $1/\alpha_{EM}$ at zero external momentum is the harmonic $1$-form sector $H^1(M_g)$ normalized by the surface area:}
@@ -910,7 +885,7 @@ The ratio has two classical inputs, and the rest is arithmetic.
 \begin{proof}[{Proof (sketch) of the photon IR zero-mode on Bring's surface: $\delta(1/\alpha_{EM})_{\mathrm{IR}} = b_1/\mathrm{Area} = 2g/(4\pi(g-1))$}]
   \label{prf:photon-ir-zero-mode-bring-sketch}
   \blockannot[drafted]{prf:photon-ir-zero-mode-bring-sketch}{}{meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring-proof.md}
-  \uses{conj:photon-ir-zero-mode-bring, meqou-foundations:def:brings-surface, prop:bring-harmonic-area-ratio, meqou-standard-model:prop:archimedean-functor-uniqueness}
+  \uses{conj:photon-ir-zero-mode-bring, meqou-foundations:def:brings-surface, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio, meqou-standard-model:prop:archimedean-functor-uniqueness}
 The idea is that at zero external momentum the photon on a closed surface has nowhere to propagate, so the part of the field that survives is the part the Maxwell operator annihilates. Those modes are the harmonic $1$-forms, Hodge theory counts them by the first Betti number, and spreading that count over the surface gives a density whose denominator is the area. Three steps make this precise, and a fourth evaluates it at genus $4$.
 
 \emph{Zero modes are harmonic $1$-forms.} The photon field is a $1$-form $A$ with curvature $F = dA$. In Lorenz gauge $d^{*}A = 0$, the field equation becomes $\Delta_1 A = (dd^{*} + d^{*}d)A = 0$. On a closed Riemannian surface, integrating by parts gives
@@ -966,7 +941,7 @@ truncation order to choose.
 \phantomsection\label{rem:em-coupling-projection-discussion}\begin{proposition}[{$\alpha_{EM}$ as the root of the self-consistent fixed-point cubic $-h^2H\alpha^3 + H\alpha^2 + T\alpha - 1 = 0$ (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization)}]
   \label{prop:em-coupling-fixed-point}
   \blockannot[compiled]{prop:em-coupling-fixed-point}{QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root}{meqou-empirics/predicted-spectra/em-coupling-fixed-point.md}
-  \uses{meqou-standard-model:prop:em-coupling-projection, conj:em-coupling-bring-zero-mode, prop:bring-harmonic-area-ratio}
+  \uses{meqou-standard-model:prop:em-coupling-projection, conj:em-coupling-bring-zero-mode, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio}
 \textbf{Theorem (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization class).}
 \emph{Let $q$ be the aether deformation parameter and write}
 \[
@@ -996,7 +971,7 @@ truncation order to choose.
 \begin{proof}[{Proof that $\alpha_{EM}$ is a root of the self-consistent fixed-point cubic (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization)}]
   \label{prf:em-coupling-fixed-point}
   \blockannot[drafted]{prf:em-coupling-fixed-point}{QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root}{meqou-empirics/predicted-spectra/em-coupling-fixed-point-proof.md}
-  \uses{prop:em-coupling-fixed-point, meqou-standard-model:prop:em-coupling-projection, conj:photon-ir-zero-mode-bring, prop:bring-harmonic-area-ratio}
+  \uses{prop:em-coupling-fixed-point, meqou-standard-model:prop:em-coupling-projection, conj:photon-ir-zero-mode-bring, meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio}
 A fixed-point equation of the form $1/\alpha =\allowbreak{} (\text{polynomial in } \alpha)$ has the unknown on both sides, which makes it hard to read off its solutions. Multiplying through by $\alpha$ removes the reciprocal and turns it into a single polynomial equation, whose roots can then be studied by the usual algebraic means. The proof is this one step, together with a check that nothing is lost or gained in taking it.
 
 The hypothesis of the theorem is the normalization hypothesis: at $(q, \alpha)$ the coupling is positive and satisfies
@@ -1023,110 +998,9 @@ This section uses \emph{The Mass Endomorphism} and \emph{Mass Analysis}.
 
 With $\alpha_{\mathrm{EM}}$ and the electron mass unit $m_e$ fixed, atomic physics has its natural scales: the Hartree energy $E_h =\allowbreak{} \alpha_{\mathrm{EM}}^2 m_e c^2$ and the Bohr radius $a_0 =\allowbreak{} \hbar/(\alpha_{\mathrm{EM}} m_e c)$. This section asks whether both follow from the Hecke data without further input.
 
-Both answers are conjectures, and the section treats them as such. The \hyperref[conj:e-hartree-categorical-derivation]{Hartree conjecture} derives $E_h$ by the vanishing of a first jet. Thirteen tables follow, and they are diagnostics rather than proofs. They separate the Markov-trace and quantum-dimension layers, list the scales of $h$, $h^4$ and $\alpha_{\mathrm{EM}}^2$ at $q_0$, align the $H_4(q)$ Wedderburn blocks with the force-carrier knots, and compare bare with dressed character weights. A reader after the main line can skip from the conjecture to the \hyperref[conj:bohr-radius-categorical]{Bohr-radius conjecture}, which carries the same construction over to $a_0$, and to the remark on \hyperref[rem:bohr-radius-categorical-interpretation]{what is new} in a purely Hecke-algebraic Bohr radius.
+Neither answer is proved, and the section says so. The \hyperref[rem:e-hartree-categorical-derivation]{Hartree reading} reads $E_h$ off the vanishing of a first jet. Thirteen tables follow, and they are diagnostics rather than proofs. They separate the Markov-trace and quantum-dimension layers, list the scales of $h$, $h^4$ and $\alpha_{\mathrm{EM}}^2$ at $q_0$, align the $H_4(q)$ Wedderburn blocks with the force-carrier knots, and compare bare with dressed character weights. A reader after the main line can skip from the reading to the \hyperref[conj:bohr-radius-categorical]{Bohr-radius conjecture}, which carries the same construction over to $a_0$, and to the remark on \hyperref[rem:bohr-radius-categorical-interpretation]{what is new} in a purely Hecke-algebraic Bohr radius.
 
-\begin{conjecture}[{Conjectured categorical derivation of $E_h = m_e c_q^2 \alpha_{EM}^2$ via $J^1$-vanishing in the molecular LP dual}]
-  \label{conj:e-hartree-categorical-derivation}
-  \blockannot[stubbed]{conj:e-hartree-categorical-derivation}{QOU.Archimedean.EHartreeCategoricalDerivation}{meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md}
-  \uses{meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank, meqou-standard-model:prop:em-coupling-projection, prop:alpha-em-shift-multiplicative-chain, meqou-standard-model:prop:h2-lp-dual-binding, meqou-standard-model:rem:ilp-covalent-bond, meqou-standard-model:prop:lp-dual-stability, meqou-geometry-and-mass:prop:spectral-sequence-collapse, meqou-standard-model:cor:commutative-chirality-vanishes, conj:bohr-radius-categorical, meqou-standard-model:prop:force-carrier-bring-uniqueness}
-The molecular-binding framework uses the Hartree energy $E_h = m_e c_q^{2}\,\alpha_{EM}^{2}$ as a conversion scale. The question is whether the $\alpha_{EM}^{2}$ factor arises from QOU/Hecke structure rather than as an empirical input. The answer below is stated as a conjecture.
-
-\textbf{Conjecture (corrected headline form).} \emph{For a covalent diatomic with definite-parity ground state, the bound-state contribution on the EM Wedderburn channel $(2,2)$ of the molecular Markov trace carries the fine-structure scale exactly:}
-\[
-  \rho_{(2,2)}
-  \;=\;
-  \frac{\chi_{(2,2)}^{\mathrm{dressed}}}{\bigl(q\,[9]_q\,[10]_q\bigr)^{2}}
-  \;=\;
-  C(q)\,\alpha_{EM}^{2},
-  \qquad
-  C(q) \;=\; h\,\bigl(\dim_q V_{(2,2)}\bigr)^{2},
-\]
-
-\emph{Here $\alpha_{EM} =\allowbreak{} 1/(q\,[9]_q\,[10]_q) \in \mathrm{Frac}(R)$, with $R =\allowbreak{} \mathbb{Z}[q^{\pm 1/2}, (q-\allowbreak{}q^{-1})^{-1}]$. The categorical coefficient $C(q)$ is the EM-block Plancherel-square, not a free parameter. The archimedean evaluation of $\rho_{(2,2)}$ up to the $\mathrm{Cal}_e$ energy unit $m_e c^{2}$ is $E_h = m_e c_q^{2}\,\alpha_{EM}^{2}$.}
-
-\begin{quote}
-\textbf{Historical framing.} The investigation opened from a weaker $J^{1}$-vanishing claim about the Markov-layer LP dual $y_{\mathrm{cov}} =\allowbreak{} c_2\,\alpha^{2} +\allowbreak{} O(\alpha^{4})$. The separated-atom point is a kink. Therefore $y_{\mathrm{cov}}$ is $O(\alpha)$, not $O(\alpha^{2})$. The $\alpha^{2}$ scaling is real but lives in the q-dimension layer, not the Markov layer. The trace-ratio above is the live statement; the $y_{\mathrm{cov}}$ form is superseded.
-\end{quote}
-
-\textbf{A conditional theorem.}
-
-The coupling-parity routes are refuted, the $\alpha_{EM}^{2}$ scaling holds in $\mathrm{Frac}(R)$, the archimedean realisation uses the $q_0$-evaluation / Bloch--Suslin pairing, and the $(2,2) = \mathrm{EM}$ channel reflects the covalent-pair structure. The statement itself remains open; by the framework's three-calibration design, the energy unit $m_e c^{2}$ is $\mathrm{Cal}_e$, and three named items remain conditional:
-
-\begin{enumerate}
-  \item \textbf{The $(2,2) = \mathrm{EM}$ identification.} The channel $(2,2)$ is the unique self-transpose summand of $\mathrm{Ind}_{S_2\times S_2}^{S_4}(\mathrm{sgn}\boxtimes\mathrm{sgn})$. This rests on the physical input that a covalent bond equals two EM singlets.
-  \item \textbf{The $m_e c^{2}$ $\mathrm{Cal}_e$ unit.} This is not provable by design.
-  \item \textbf{The $\alpha^{2}$ magnitude algebra.} The squared force-carrier complexity normaliser sets the physical energy. The $\alpha^{2}$ scaling is exact. The magnitude remains conditional. It rests on the covalent Pauli-2 reuse of the bare EM complexity.
-\end{enumerate}
-
-\textbf{Rigorous results}
-
-\begin{enumerate}
-  \item \textbf{The bare LP/SDP framework.} Strong duality for the operator-selection LP (classical, and holding when the feasible set is non-empty, as recorded in its degeneracy remark) gives $y_{\mathrm{cov}}^{*}$ as the binding energy per shared electron.
-  \item \textbf{The bare formula.} The singlet-idempotent / Bring force-carrier complexity (EM coupling projection) rigorously derives the leading expression $1/\alpha_{EM} = q\,[9]_q\,[10]_q$. It lies in $R$.
-  \item \textbf{The Frobenius / curvature-rank decomposition.} The Gröbner–Shirshov spectral sequence collapses at $E_1$ (spectral sequence collapse). The curvature rank does not decompose the molecular operator further, since every standard basis word has rank $\infty$. The covalent bond shares two electrons through two crossings.
-  \item \textbf{Closed-form dressed characters.} All five irrep characters of the bare $H_2$ braid $\sigma_1\sigma_2\sigma_3 \in B_4$ are single $q$-monomials (See \hyperref[tbl:e-hartree-categorical-derivation-table12-data]{Table 12}). The force-carrier sum is $\chi_{(3,1)} +\allowbreak{} \chi_{(2,1,1)} =\allowbreak{} -q +\allowbreak{} q^{-1} =\allowbreak{} -h$. Replacing the middle crossing with the K-shell-dressed $T^{\mathrm{dr}}$ with eigenvalues $q^{5}, -q^{-5}$ activates the $(2,2)$ channel. This breaks the bare $(2,2) = 0$ selection rule. It amplifies the force-carrier channel by $\approx [5]_q$ (See \hyperref[tbl:e-hartree-categorical-derivation-table13-data]{Table 13}). This is the algebraic signature of the dressing power.
-\end{enumerate}
-
-\textbf{Mechanism A: Pauli / two-electron combinatorial counting}
-
-A covalent bond shares exactly two electrons via Pauli exclusion and singlet pairing. In the Hecke braid representation, each shared electron contributes one crossing operator. The covalent operator $L_{\mathrm{cov}}$ is bilinear in Hecke generators: $L_{\mathrm{cov}} =\allowbreak{} \sigma_{i}\,\sigma_{j} +\allowbreak{} (\text{symmetrisation})$. If each Hecke crossing entering the operator-selection LP carries weight $\alpha_{EM}$, then $L_{\mathrm{cov}} \sim\allowbreak{} \alpha_{EM}^{2}$. The Markov trace inherits the $\alpha_{EM}^{2}$ leading order.
-
-\textbf{Gap.} Each EM-mediating crossing must carry exactly one factor of $\alpha_{EM}$ in the LP-dual expansion. The bare formula $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ is the operator-selection weight of a single force-carrier knot. It is not a per-crossing factor. Translating between per-knot weight and per-crossing factor requires an unestablished multiplicative-decomposition lemma.
-
-\textbf{Mechanism B: quadratic-form structure of the Frobenius LP}
-
-The molecular SDP is a quadratic program over the Frobenius Gram matrix on the quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong\allowbreak{} \mathrm{TL}_n$, where the induced pairing is non-degenerate (on $H_n$ itself $\det G = 0$ because the $(1^3)$ block lies in the radical; see the dual program of Knot operator selection as linear program with LP duality). A single perturbation $\varepsilon$ turns on the covalent constraint in the quadratic primal. The Legendre/Schur-complement dual is $y_{\mathrm{cov}}(\varepsilon) =\allowbreak{} \tfrac{1}{2}\varepsilon^{2}\,(G^{-1})_{\mathrm{cov,cov}} +\allowbreak{} O(\varepsilon^{4})$. If $\varepsilon \propto \alpha_{EM}$, this gives $y_{\mathrm{cov}} \propto \alpha_{EM}^{2}$ with no linear term.
-
-\textbf{Gap.} The bare separated-atom configuration must be a smooth interior point. The covalent constraint must be active at $\varepsilon = 0$ as an equality. In practice, the activation is a kink. The dual $y_{\mathrm{cov}}$ jumps non-smoothly. The linear coefficient is generically non-zero. A rigorous version requires the bare atoms to saturate the Frobenius-pairing equality. This is not verified. It is the source of the refutation of the $y_{\mathrm{cov}}$ form.
-
-\textbf{Mechanism C: parity / antipode invariance of the Markov trace}
-
-The antipode $S$ of the Iwahori--Hecke algebra acts by $S(\sigma_i) = \sigma_i^{-1}$. The Markov trace is $S$-invariant. For a definite-parity ground state, the molecular braid is $S$-equivariant up to Markov equivalence. This would force a parity selection rule eliminating odd powers of $\alpha_{EM}$.
-
-\textbf{Gap.} The antipode acts on the aether deformation parameter as $S(\alpha_{EM}) =\allowbreak{} \alpha_{EM}\bigl\vert _{q \mapsto q^{-1}} =\allowbreak{} q^{2}\,\alpha_{EM}$. This is a multiplicative scaling, not a sign flip. The quantum integer $[n]_q$ is palindromic, but the $q^{-1}$ prefactor is not. Therefore, $S$-invariance imposes the functional equation $f(\alpha_{EM}) =\allowbreak{} f(q^{2}\alpha_{EM})$. This does not force odd powers to vanish. A coupling-parity rule requires a different involution flipping the sign of $\alpha_{EM}$; none of the four sign/inversion automorphisms $q \mapsto \pm q^{\pm 1}$ of $R$ does so.
-
-\textbf{Mechanism D: virial / scaling (the route that survives)}
-
-Dimensional analysis at the Bohr radius $a_0 \sim 1/(m_e c \alpha)$ governs the $\alpha^{2}$ scaling of $E_{\mathrm{Hartree}}$. The kinetic energy $T \sim \hbar^{2}/(m_e a_0^{2})$ and Coulomb energy $V \sim e^{2}/a_0$ both scale as $m_e c^{2}\alpha^{2}$. The virial theorem balances them. The QOU analogue is a virial/scaling argument, not a parity argument. At the bound-state LP/SDP optimum, the molecular Markov trace decomposes into two contributions. Both scale as $\lambda_{\mathrm{bound}}^{-2}$. Here $\lambda_{\mathrm{bound}}$ is the characteristic eigenvalue of the molecular transfer matrix. The inverse $\lambda_{\mathrm{bound}}^{-1}$ is the categorical analogue of $\alpha_{EM}$. The leading order is $\alpha_{EM}^{2}$ by dimensional matching. There is no linear term to suppress. Thus $J^{1}$-vanishing is not a theorem to prove. It is a consequence of the LP/SDP being quadratic in the bound-state scale. The conjecture sharpens to the claim that $\lambda_{\mathrm{bound}}^{-1} \in R$ and $\lambda_{\mathrm{bound}}^{-1}(q_0) =\allowbreak{} \alpha_{EM}(q_0)\,c_1$ for some $c_1 \in R$ of order unity. This is a direct symbolic computation (See \hyperref[tbl:e-hartree-categorical-derivation-table11-data]{Table 11}). The $H_2$ computation gives the dimensionless ratio $E_{\mathrm{bind}}/E_{\mathrm{Hartree}} \approx\allowbreak{} 0.170$. This is of order unity. It matches the standard-physics $H_2$ ratio $\approx 1/6$. This is consistent with Mechanism D without any $J^{1}$-vanishing miracle.
-
-\textbf{Absence of a coupling-level involution flipping $\alpha_{EM}$}
-
-Direct calculation shows that none of the four automorphisms of $R$ generated by $q \mapsto \pm q^{\pm 1}$ flips the sign of $\alpha_{EM}$ (See \hyperref[tbl:e-hartree-categorical-derivation-table10-data]{Table 10}). Using $[n]_{-q^{\pm 1}} = (-1)^{n+1}[n]_q$, the sign factors from $q$ and $[10]_q$ cancel. None of the four maps $\alpha_{EM}$ to $-\alpha_{EM}$. This is a structural obstruction. The parameter $\alpha_{EM}$ is a positive scalar on the relevant component of the aether variety. No positivity-preserving automorphism of $R$ flips its sign. A coupling-parity selection rule of the form "$f(\alpha_{EM}) =\allowbreak{} f(-\alpha_{EM}) \Rightarrow$ odd terms vanish" cannot be implemented by any of these Galois-style involutions.
-
-The viable analogue is operator-parity, not coupling-parity. The standard linear-Stark vanishing $\langle\psi_0\vert \hat r\vert \psi_0\rangle =\allowbreak{} 0$ makes the operator the parity-odd object. The categorical version seeks a $\sigma$-antisymmetric Hecke perturbation $\Delta_{\mathrm{cov}}$. This is built from $\sigma_i - \sigma_i^{-1}$ skein factors. A categorical parity rule requires $\Phi_1(\mathcal{M}_{\mathrm{atom}} \cdot \Delta_{\mathrm{cov}}) =\allowbreak{} 0$. This leaves an $\alpha_{EM}^{2}$-scaled second-order contribution. This aligns with how antiparticle crossing reversal realises $\sigma$ at the operator level.
-
-\textbf{Companion remark: physical translation}
-
-In standard non-relativistic QED, $E_h \propto \alpha_{EM}^{2}$ because both kinetic energy and Coulomb potential are quadratic in $1/a_0 \propto \alpha_{EM}$. The virial theorem balances them at $E =\allowbreak{} -\tfrac{1}{2}V \propto \alpha_{EM}^{2}$. The $\alpha_{EM}^{1}$ contribution is the linear Stark shift. This vanishes in any definite-parity state by symmetry of the electric-dipole matrix element. A categorical proof requires identifying the categorical analogue of that linear-Stark vanishing. The QOU analogue of charge-conjugation parity is antiparticle crossing reversal.
-
-\textbf{Items still missing for closure}
-
-A genuinely categorical derivation of the $\alpha_{EM}^{2}$ scaling requires three concrete items:
-
-\begin{enumerate}
-  \item \textbf{A Hecke-algebraic definition of $\Phi_1^{\mathrm{kin}}$ and $\Phi_1^{\mathrm{Coul}}$.} These must be distinct, computable components of the molecular Markov trace. The current LP/SDP framework does not separate them.
-  \item \textbf{A proof that these contributions balance at a specific categorical length.} This must derive from Hecke structure, not transported dimensional analysis. It requires a symbolic $q$-polynomial recompute of the optimal $\Phi_1^{H_2}(\pi^{*})$ tracking each crossing-type separately.
-  \item \textbf{An independent derivation of the archimedean energy unit per $\Phi_1$.} This must derive from algebraic structure. It cannot assume a match with QED in the $q \to 1$ limit. This deepest layer requires a functorial uniqueness statement about $\rho_\infty$ verifiable without experimental Hartree values.
-\end{enumerate}
-
-\textbf{Non-claims}
-
-\begin{itemize}
-  \item No proof of $E_h \propto \alpha_{EM}^{2}$ from QOU principles is claimed. It claims only that this scaling is the expected leading behaviour. It identifies the open structural step.
-  \item No $\pi$, transcendentals, or PSLQ-fitted constants are introduced. The coefficient $c_2$ is conjecturally in $R =\allowbreak{} \mathbb{Z}[q^{\pm 1/2}, (q-\allowbreak{}q^{-1})^{-1}]$.
-  \item The existing usage of $E_{\mathrm{Hartree}} =\allowbreak{} m_e c^{2}\,\alpha_{EM}^{2}$ as a numerical scale is not overridden.
-\end{itemize}
-
-\textbf{Open gaps and status}
-
-Mechanisms A--D above each carry an identified gap; the operator-parity sharpening of Mechanism C and the virial-scaling route of Mechanism D remain the two active candidates.
-
-\textbf{Supporting data tables}
-
-Tables 1–13 collect the intermediate symbolic computations of the investigation. Tables 10–13 support the rigorous results and mechanisms above. Tables 1–9 record intermediate data.
-\end{conjecture}
-
-\begin{table}[htbp]
+\phantomsection\label{rem:e-hartree-categorical-derivation}\begin{table}[htbp]
   \centering
   \caption{Separation of Markov-trace and $q$-dimension layers in the electromagnetic coupling $\alpha_{\mathrm{EM}}$}
   \label{tbl:e-hartree-categorical-derivation-table1-data}
@@ -1363,7 +1237,7 @@ $(1,1,1,1)$ & $-0.010$ & $-0.006$ \\
 \begin{conjecture}[{Categorical Bohr radius $a_0^{\mathrm{cat}} = \hbar/(m_e c\,\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)}]
   \label{conj:bohr-radius-categorical}
   \blockannot[spec]{conj:bohr-radius-categorical}{QOU.Archimedean.bohr_radius_categorical}{meqou-empirics/predicted-spectra/bohr-radius-categorical.md}
-  \uses{meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank, prop:bohr-model-from-scale-balance, cor:bohr-model-physical-scale, conj:bohr-model-closure, cor:bohr-kinetic-scale-from-dirac}
+  \uses{meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank, prop:bohr-model-from-scale-balance, cor:bohr-model-physical-scale, rem:bohr-model-closure, cor:bohr-kinetic-scale-from-dirac}
 \textbf{Proposition.} The dressed atomic transfer matrix $T^{\mathrm{dressed}} \in H_n(q)$ with eigenvalues $(q^{2k+1}, -q^{-(2k+1)})$ at electronic shell $k$ admits a candidate categorical length scale
 \[
   a_{0}^{\mathrm{cat}}
@@ -1393,7 +1267,7 @@ A full categorical derivation requires defining $\Phi_{1}^{\mathrm{kin}}$ and $\
 
 The Gröbner–Shirshov spectral sequence and symbolic crossing-type tracking are the primary paths to resolving the multiplicative mixing of the transfer-matrix update.
 
-\textbf{Reduction to the scale balance.} The balance above holds once the two components are read off \hyperref[prop:bohr-model-from-scale-balance]{the Bohr model from the scale balance}: take $\Phi_{1}^{\mathrm{kin}}(s) =\allowbreak{} 2\tau/s^{2}$, twice the kinetic term, and $\Phi_{1}^{\mathrm{Coul}}(s) =\allowbreak{} \kappa/s$, minus the Coulomb term. At the minimising radius $r_1$, with $\kappa r_1 = 2\tau$, the virial identity $2T + V = 0$ of that proposition is the equality $\Phi_{1}^{\mathrm{kin}}(r_1) =\allowbreak{} \Phi_{1}^{\mathrm{Coul}}(r_1)$. Under the two scale hypotheses $2 m_e \tau = \hbar^{2}$ and $\kappa = \alpha_{EM}\,\hbar c$, \hyperref[cor:bohr-model-physical-scale]{the physical reading} gives $m_e\,\alpha_{EM}\,c\,r_1 = \hbar$, so $r_1 = a_{0}^{\mathrm{cat}}$. These components come from the scale balance, not from the dressed transfer matrix. The first scale hypothesis follows from the Dirac operator, whose mass for the electron is the calibration unit $\mathrm{Cal}_e = m_e$ (\hyperref[cor:bohr-kinetic-scale-from-dirac]{kinetic scale from the Dirac operator}). What stays open is the rest of the list of premises in \hyperref[conj:bohr-model-closure]{the closure of the Bohr model}: the form of the balance, the kinetic coefficient $\tau n^{2}$, and the Coulomb scale $\kappa = \alpha_{EM}\hbar c$.
+\textbf{Reduction to the scale balance.} The balance above holds once the two components are read off \hyperref[prop:bohr-model-from-scale-balance]{the Bohr model from the scale balance}: take $\Phi_{1}^{\mathrm{kin}}(s) =\allowbreak{} 2\tau/s^{2}$, twice the kinetic term, and $\Phi_{1}^{\mathrm{Coul}}(s) =\allowbreak{} \kappa/s$, minus the Coulomb term. At the minimising radius $r_1$, with $\kappa r_1 = 2\tau$, the virial identity $2T + V = 0$ of that proposition is the equality $\Phi_{1}^{\mathrm{kin}}(r_1) =\allowbreak{} \Phi_{1}^{\mathrm{Coul}}(r_1)$. Under the two scale hypotheses $2 m_e \tau = \hbar^{2}$ and $\kappa = \alpha_{EM}\,\hbar c$, \hyperref[cor:bohr-model-physical-scale]{the physical reading} gives $m_e\,\alpha_{EM}\,c\,r_1 = \hbar$, so $r_1 = a_{0}^{\mathrm{cat}}$. These components come from the scale balance, not from the dressed transfer matrix. The first scale hypothesis follows from the Dirac operator, whose mass for the electron is the calibration unit $\mathrm{Cal}_e = m_e$ (\hyperref[cor:bohr-kinetic-scale-from-dirac]{kinetic scale from the Dirac operator}). What stays open is the rest of the list of premises in \hyperref[rem:bohr-model-closure]{the closure of the Bohr model}: the form of the balance and the kinetic coefficient $\tau n^{2}$; the Coulomb scale $\kappa = \alpha_{EM}\hbar c$ is not derived either.
 \end{conjecture}
 
 \phantomsection\label{rem:bohr-radius-categorical-interpretation}\section{Bloch group and the Faddeev–Kashaev pentagon}
@@ -1870,7 +1744,7 @@ This section uses \emph{Particles}, \emph{Mass Analysis} and \emph{Nuclear Inter
 
 Two things stand between the half-life formula and real $\beta$ emitters. One is the Coulomb pull of the nucleus on the outgoing electron. The other is a normal-form algorithm that can handle braid words with many nucleons. This section supplies both.
 
-On the Coulomb side, the \hyperref[rem:skein-coulomb-enhancement]{skein–Coulomb enhancement} counts electron–proton crossing insertions, which reproduces the Fermi enhancement. Two tables cover six test nuclei and their $\log ft$ classes. The \hyperref[conj:annular-blob-coulomb-and-sylvester-decay]{annular-blob conjecture} extends this to larger cores by Poisson holonomy and a Sylvester determinant. On the algebraic side, the \hyperref[rem:groebner-nf-computation]{normal-form computation} reduces nuclear words modulo the Gröbner–Shirshov quotient ideals. Its tables show the Coxeter-length strata collapsing into factorial histogram polynomials, and the \hyperref[rem:kummer-shell-closure]{Kummer remark} reads shell closure as $\mu_n$ torsion. The \hyperref[rem:nf-computation-strategy]{strategy remark} is purely computational. The \hyperref[rem:skein-shell-correction]{shell-correction remark} then factors the doubly magic $N = Z$ nuclei into $\alpha$-cluster sub-links.
+On the Coulomb side, the \hyperref[rem:skein-coulomb-enhancement]{skein–Coulomb enhancement} counts electron–proton crossing insertions, which reproduces the Fermi enhancement. Two tables cover six test nuclei and their $\log ft$ classes. The \hyperref[prop:annular-blob-coulomb-and-sylvester-decay]{annular-blob identities} extend this to larger cores by Poisson holonomy and a Sylvester determinant, \hyperref[rem:annular-blob-coulomb-and-sylvester-decay-reading]{read} as nuclear transitions. On the algebraic side, the \hyperref[rem:groebner-nf-computation]{normal-form computation} reduces nuclear words modulo the Gröbner–Shirshov quotient ideals. Its tables show the Coxeter-length strata collapsing into factorial histogram polynomials, and the \hyperref[rem:kummer-shell-closure]{Kummer remark} reads shell closure as $\mu_n$ torsion. The \hyperref[rem:nf-computation-strategy]{strategy remark} is purely computational. The \hyperref[rem:skein-shell-correction]{shell-correction remark} then factors the doubly magic $N = Z$ nuclei into $\alpha$-cluster sub-links.
 
 \phantomsection\label{rem:skein-coulomb-enhancement}\begin{table}[htbp]
   \centering
@@ -1912,42 +1786,59 @@ ${}^{210}\mathrm{Bi}$ & 7.10 & Allowed GT & $\sim 10^{-3}$ \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:skein-coulomb-enhancement-interpretation}\begin{conjecture}[{Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization}]
-  \label{conj:annular-blob-coulomb-and-sylvester-decay}
-  \blockannot[spec]{conj:annular-blob-coulomb-and-sylvester-decay}{QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass}{meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md}
+\phantomsection\label{rem:skein-coulomb-enhancement-interpretation}\begin{proposition}[{Annular blob reduction, twelve-neighbour Poisson relation and Sylvester rank-$r$ determinant factorization}]
+  \label{prop:annular-blob-coulomb-and-sylvester-decay}
+  \blockannot[compiled]{prop:annular-blob-coulomb-and-sylvester-decay}{QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_rank_r_transition_ratio}{meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md}
   \uses{rem:skein-coulomb-enhancement, meqou-standard-model:def:hadron-half-life}
 Let $R$ be a commutative ring, let $q \in R^\times$ be an invertible parameter with quantum integers $[2]_q = q + q^{-1}$ and $[3]_q = q^2 + 1 + q^{-2}$, and let $\mathcal{B}_{n,1}(\delta, \kappa_{\mathrm{blob}})$ denote an annular blob algebra over $R$ \cite{martin-saleur1994} with loop scalar $\delta \in R$, strand-$1$ boundary idempotent $b^2 = b$, Temperley--Lieb cup-cap generators $e_1, \dots, e_{n-1}$ satisfying $e_i^2 = \delta e_i$ and $e_1 b e_1 =\allowbreak{} \kappa_{\mathrm{blob}} e_1$, spectator locality $b e_i = e_i b$ for $i \ge 2$, and cyclic $R$-linear trace $\mathrm{tr}_{\mathrm{ann}}$ (\hyperref[rem:skein-coulomb-enhancement]{Skein-Coulomb enhancement}).
 
-\textbf{Discrete face-centred cubic Poisson Green relation and annular blob holonomy.} Let $\mathcal{N}_{12} \subset \Lambda_{\mathrm{FCC}}$ denote the twelve nearest-neighbour lattice vectors of squared Euclidean norm $2$, and let $(\Delta_{\mathrm{FCC}} G)(\mathbf{x}) =\allowbreak{} 12 G(\mathbf{x}) -\allowbreak{} \sum_{\mathbf{e} \in \mathcal{N}_{12}} G(\mathbf{x} +\allowbreak{} \mathbf{e})$ denote the twelve-neighbour discrete Laplacian over $R$. Every lattice function $G : \mathbb{Z}^3 \to R$ satisfying the point-source equation $(\Delta_{\mathrm{FCC}} G)(\mathbf{0}) =\allowbreak{} 1$ and octahedral nearest-neighbour symmetry $G(\mathbf{e}) = G(1, 1, 0)$ for all $\mathbf{e} \in \mathcal{N}_{12}$ obeys
+\textbf{Proposition.} \emph{Over every commutative ring $R$:}
+
+\begin{enumerate}
+  \item \emph{\textbf{Twelve-neighbour Poisson relation.}} \emph{Let $\mathcal{N}_{12} \subset \Lambda_{\mathrm{FCC}}$ denote the twelve nearest-neighbour lattice vectors of squared Euclidean norm $2$, and let $(\Delta_{\mathrm{FCC}} G)(\mathbf{x}) =\allowbreak{} 12 G(\mathbf{x}) -\allowbreak{} \sum_{\mathbf{e} \in \mathcal{N}_{12}} G(\mathbf{x} +\allowbreak{} \mathbf{e})$ denote the twelve-neighbour discrete Laplacian over $R$. Every lattice function $G : \mathbb{Z}^3 \to R$ satisfying the point-source equation $(\Delta_{\mathrm{FCC}} G)(\mathbf{0}) =\allowbreak{} 1$ and octahedral nearest-neighbour symmetry $G(\mathbf{e}) = G(1, 1, 0)$ for all $\mathbf{e} \in \mathcal{N}_{12}$ obeys}
+\end{enumerate}
 \[
-12\,\bigl(G(\mathbf{0}) - G(1, 1, 0)\bigr) = 1.
+12\,\bigl(G(\mathbf{0}) - G(1, 1, 0)\bigr) = 1,
 \]
 
-On the lattice with nearest-neighbour spacing $\tfrac32\bar\lambda_\pi$, $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$, the coordinate unit is $a_{\mathrm{grid}} =\allowbreak{} \tfrac{3}{2\sqrt2}\bar\lambda_\pi$ and the Wigner--Seitz radius is $r_0 =\allowbreak{} (3/(2\pi))^{1/3} a_{\mathrm{grid}}$. There the discrete Coulomb potential $V_C(\mathbf{x}) =\allowbreak{} 8\pi\,\alpha_{\mathrm{EM}}(q_0)\,(\hbar c/a_{\mathrm{grid}})\,G_{\mathrm{FCC}}(\mathbf{x})$ built from the Watson Green function $G_{\mathrm{FCC}}(\mathbf{0}) =\allowbreak{} \frac{\sqrt{3}}{4\pi^2} K(k_3^2)^2$ at modulus $k_3^2 = (2 - \sqrt{3})/4$ satisfies $12\bigl(V_C(\mathbf{0}) -\allowbreak{} V_C(1, 1, 0)\bigr) =\allowbreak{} 8\pi\,\alpha_{\mathrm{EM}}(q_0)\,(\hbar c/a_{\mathrm{grid}})$ and $8\pi \vert \mathbf{x}\vert  G_{\mathrm{FCC}}(\mathbf{x}) \to\allowbreak{} 1$ as $\vert \mathbf{x}\vert  \to \infty$. In $\mathcal{B}_{9,1}(\delta, \kappa_{\mathrm{blob}})$, positive boundary winding powers collapse via $e_1 b^{k+1} e_1 =\allowbreak{} \kappa_{\mathrm{blob}} e_1$ for all $k \ge 0$, while $[2]_q^2 - 1 = [3]_q$ and $[2]_q^2 q^{-2} -\allowbreak{} [3]_q =\allowbreak{} q^{-4}(1 +\allowbreak{} q^2 -\allowbreak{} q^6)$; under the strand-$1$ Borromean holonomy identification on the $A = 3$ mirror pair, the annular factor $q_0^{-2}$ scales the bare Coulomb scale $E_C^{\mathrm{bare}} =\allowbreak{} \alpha_{\mathrm{EM}}(q_0)\,m_p / (8 G_q)$ as $\Delta E_C^{\mathrm{blob}}({}^3\mathrm{He}\text{--}{}^3\mathrm{H}) =\allowbreak{} q_0^{-2} E_C^{\mathrm{bare}}$.
+\emph{and hence $12\bigl(c\,G(\mathbf{0}) -\allowbreak{} c\,G(1, 1, 0)\bigr) =\allowbreak{} c$ for every $c \in R$.}
 
-\textbf{Rank-$2$ Fermi-hop Sylvester factorization and nuclear port transitions.} For every $A \times A$ operator $1 + K_A$ over $R$ with invertible determinant $\det(1 + K_A) \in R^\times$ and every rank-$r$ port factorization $U \in R^{A \times r}$, $V \in R^{r \times A}$ (hadron half-life),
+\begin{enumerate}
+  \item \emph{\textbf{Annular blob reduction.}} \emph{In $\mathcal{B}_{9,1}(\delta, \kappa_{\mathrm{blob}})$, positive boundary winding powers collapse via $e_1 b^{k+1} e_1 =\allowbreak{} \kappa_{\mathrm{blob}} e_1$ for all $k \ge 0$, while $[2]_q^2 - 1 = [3]_q$ and $[2]_q^2 q^{-2} -\allowbreak{} [3]_q =\allowbreak{} q^{-4}(1 +\allowbreak{} q^2 -\allowbreak{} q^6)$.}
+  \item \emph{\textbf{Sylvester rank-$r$ factorization.}} \emph{For every $A \times A$ matrix $1 + K_A$ over $R$ with invertible determinant $\det(1 + K_A) \in R^\times$ and every rank-$r$ factorization $U \in R^{A \times r}$, $V \in R^{r \times A}$ (hadron half-life),}
+\end{enumerate}
 \[
 \det(1_A + U V) = \det(1_r + V U), \qquad \det(1_A + K_A + U V) = \det(1_A + K_A)\,\det\!\bigl(1_r + V (1_A + K_A)^{-1} U\bigr).
 \]
 
-For an isobaric $\beta^-$ Fermi hop $(Z, N) \to (Z + 1, N - 1)$ on $\Lambda_{\mathrm{FCC}}$ that adjoins proton orbital $(u_P, v_P)$ and deletes neutron orbital $(u_N, v_N)$ via $U_2 =\allowbreak{} [u_P \mid u_N] \in R^{A \times 2}$ and $V_2 =\allowbreak{} [v_P ; -\allowbreak{}v_N] \in R^{2 \times A}$, the $2 \times 2$ Schur determinant factorizes as
+\begin{enumerate}
+  \item \emph{\textbf{Rank $2$.}} \emph{For $U_2 =\allowbreak{} [u_P \mid u_N] \in R^{A \times 2}$ and $V_2 =\allowbreak{} [v_P ; -\allowbreak{}v_N] \in R^{2 \times A}$, the $2 \times 2$ Schur determinant factorizes as}
+\end{enumerate}
 \[
 \det\!\bigl(1_2 + V_2 (1_A + K_A)^{-1} U_2\bigr) = (1 + g_{PP})(1 - g_{NN}) + g_{PN} g_{NP},
 \]
-where $g_{\alpha\beta} =\allowbreak{} v_\alpha^\top (1_A +\allowbreak{} K_A)^{-1} u_\beta$ are the dressed single-site resolvent matrix elements. Combined with Kramers time-reversal pairing $\Delta_{\mathrm{pair}}$ on doubly occupied orbitals and the cuboctahedral shell surface deficit $12 N_{\mathrm{bulk}}(R_{\mathrm{sh}}) -\allowbreak{} E_{\mathrm{tot}}(R_{\mathrm{sh}}) =\allowbreak{} 12(3 R_{\mathrm{sh}}^2 +\allowbreak{} 3 R_{\mathrm{sh}} +\allowbreak{} 1)$ at shell radius $R_{\mathrm{sh}}$, the isobaric transition carries pairing step $+2\Delta_{\mathrm{pair}}$ from odd--odd to even--even isobars, $-2\Delta_{\mathrm{pair}}$ from even--even to odd--odd isobars, and $0$ across odd-$A$ isobars, while subtracting the single-proton vacuum electromagnetic self-energy $Z R_{\mathrm{EM}}^{\mathrm{free}}$ enforces $B(1, 0) = 0$ at fixed aether deformation parameter $q_0$. For $\alpha$-emission $(Z, N) \to (Z - 2, N - 2)$ peeling a tetrahedral quartet on $A = A_{\mathrm{core}} + 4$ strands with invertible core block $M_{\mathrm{core}} \in R^{A_{\mathrm{core}} \times A_{\mathrm{core}}}$, the block determinant reduces to $\det M_{\mathrm{core}} \cdot \det(M_\alpha -\allowbreak{} C_{\mathrm{cpl}} M_{\mathrm{core}}^{-1} B_{\mathrm{cpl}})$ on the $4 \times 4$ boundary Schur complement.
-\end{conjecture}
+
+\emph{where $g_{\alpha\beta} =\allowbreak{} v_\alpha^\top (1_A +\allowbreak{} K_A)^{-1} u_\beta$.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Parity step and cuboctahedral deficit.}} \emph{The parity functional $(1 -\allowbreak{} (Z \bmod 2) -\allowbreak{} (N \bmod 2))\Delta_{\mathrm{pair}}$ changes by $+2\Delta_{\mathrm{pair}}$ across $(Z, N) \to (Z + 1, N - 1)$ when $Z \equiv N \equiv 1 \pmod 2$, by $-2\Delta_{\mathrm{pair}}$ when $Z \equiv N \equiv 0 \pmod 2$, and by $0$ when $Z + N \equiv 1 \pmod 2$. With $N_{\mathrm{bulk}}(R_{\mathrm{sh}}) =\allowbreak{} \frac{1}{3}(10 R_{\mathrm{sh}}^3 +\allowbreak{} 15 R_{\mathrm{sh}}^2 +\allowbreak{} 11 R_{\mathrm{sh}} +\allowbreak{} 3)$ and $E_{\mathrm{tot}}(R_{\mathrm{sh}}) =\allowbreak{} 40 R_{\mathrm{sh}}^3 +\allowbreak{} 24 R_{\mathrm{sh}}^2 +\allowbreak{} 8 R_{\mathrm{sh}}$, one has $12 N_{\mathrm{bulk}}(R_{\mathrm{sh}}) -\allowbreak{} E_{\mathrm{tot}}(R_{\mathrm{sh}}) =\allowbreak{} 12(3 R_{\mathrm{sh}}^2 +\allowbreak{} 3 R_{\mathrm{sh}} +\allowbreak{} 1)$.}
+  \item \emph{\textbf{Four-strand Schur complement.}} \emph{For a block matrix on $A = A_{\mathrm{core}} + 4$ strands with invertible core block $M_{\mathrm{core}} \in R^{A_{\mathrm{core}} \times A_{\mathrm{core}}}$, the block determinant reduces to $\det M_{\mathrm{core}} \cdot \det(M_\alpha -\allowbreak{} C_{\mathrm{cpl}} M_{\mathrm{core}}^{-1} B_{\mathrm{cpl}})$ on the $4 \times 4$ Schur complement.}
+\end{enumerate}
+
+The physical reading of these identities (the lattice spacing $\tfrac32\bar\lambda_\pi$, the Coulomb potential with $\alpha_{\mathrm{EM}}(q_0)$, the $A = 3$ mirror split and the nuclear $\beta^-$ and $\alpha$ transitions) is given in the remark that follows; it is not part of the statement.
+\end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Commutative-ring derivation of the discrete Poisson, annular blob, and Sylvester determinant identities}]
   \label{prf:annular-blob-coulomb-and-sylvester-decay}
-  \blockannot[compiled]{prf:annular-blob-coulomb-and-sylvester-decay}{QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_boundary_decay_factorization}{meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.md}
-  \uses{conj:annular-blob-coulomb-and-sylvester-decay}
-\textbf{Discrete Poisson and annular blob identities.} Evaluating $(\Delta_{\mathrm{FCC}} G)(\mathbf{0}) =\allowbreak{} 12 G(\mathbf{0}) -\allowbreak{} \sum_{\mathbf{e} \in \mathcal{N}_{12}} G(\mathbf{e})$ under octahedral symmetry $G(\mathbf{e}) = G(1, 1, 0)$ on the twelve-element neighbour set $\mathcal{N}_{12}$ yields $12 G(\mathbf{0}) -\allowbreak{} 12 G(1, 1, 0) =\allowbreak{} 1$, and multiplying both sides by $8\pi\,\alpha_{\mathrm{EM}}(q_0)\,m_{\pi^\pm}$ gives the scaled Coulomb difference (\hyperref[conj:annular-blob-coulomb-and-sylvester-decay]{annular blob Coulomb holonomy and Sylvester decay}). In $\mathcal{B}_{n,1}(\delta, \kappa_{\mathrm{blob}})$ \cite{martin-saleur1994}, induction on $k \ge 0$ from $b^2 = b$ gives $b^{k+1} = b$, whence $e_1 b^{k+1} e_1 =\allowbreak{} e_1 b e_1 =\allowbreak{} \kappa_{\mathrm{blob}} e_1$. Applying $e_1^2 = \delta e_1$ and cyclic invariance of $\mathrm{tr}_{\mathrm{ann}}$ yields
+  \blockannot[drafted]{prf:annular-blob-coulomb-and-sylvester-decay}{QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_rank_r_transition_ratio}{meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.md}
+  \uses{prop:annular-blob-coulomb-and-sylvester-decay}
+\textbf{Discrete Poisson and annular blob identities.} Evaluating $(\Delta_{\mathrm{FCC}} G)(\mathbf{0}) =\allowbreak{} 12 G(\mathbf{0}) -\allowbreak{} \sum_{\mathbf{e} \in \mathcal{N}_{12}} G(\mathbf{e})$ under octahedral symmetry $G(\mathbf{e}) = G(1, 1, 0)$ on the twelve-element neighbour set $\mathcal{N}_{12}$ yields $12 G(\mathbf{0}) -\allowbreak{} 12 G(1, 1, 0) =\allowbreak{} 1$, and multiplying both sides by any $c \in R$ gives $12\bigl(c\,G(\mathbf{0}) -\allowbreak{} c\,G(1, 1, 0)\bigr) =\allowbreak{} c$ (item 1 of the \hyperref[prop:annular-blob-coulomb-and-sylvester-decay]{proposition}). In $\mathcal{B}_{n,1}(\delta, \kappa_{\mathrm{blob}})$ \cite{martin-saleur1994}, induction on $k \ge 0$ from $b^2 = b$ gives $b^{k+1} = b$, whence $e_1 b^{k+1} e_1 =\allowbreak{} e_1 b e_1 =\allowbreak{} \kappa_{\mathrm{blob}} e_1$. Applying $e_1^2 = \delta e_1$ and cyclic invariance of $\mathrm{tr}_{\mathrm{ann}}$ yields
 \[
 \delta\,\mathrm{tr}_{\mathrm{ann}}(e_1 b) = \mathrm{tr}_{\mathrm{ann}}(e_1^2 b) = \mathrm{tr}_{\mathrm{ann}}\!\bigl((e_1 b) e_1\bigr) = \mathrm{tr}_{\mathrm{ann}}(e_1 b e_1) = \kappa_{\mathrm{blob}}\,\mathrm{tr}_{\mathrm{ann}}(e_1),
 \]
 while spectator commutativity $b e_i = e_i b$ for $i \ge 2$ gives $(e_1 b e_1) e_i =\allowbreak{} \kappa_{\mathrm{blob}} e_1 e_i$ across non-adjacent strands in $\mathcal{B}_{9,1}(\delta, \kappa_{\mathrm{blob}})$. For $q \in R^\times$, expanding $(q +\allowbreak{} q^{-1})^2 =\allowbreak{} q^2 +\allowbreak{} 2 q q^{-1} +\allowbreak{} q^{-2} =\allowbreak{} q^2 +\allowbreak{} 2 +\allowbreak{} q^{-2}$ gives $[2]_q^2 - 1 = [3]_q$ and $[2]_q^2 q^{-2} -\allowbreak{} [3]_q =\allowbreak{} (1 +\allowbreak{} 2 q^{-2} +\allowbreak{} q^{-4}) -\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2}) =\allowbreak{} q^{-4}(1 +\allowbreak{} q^2 -\allowbreak{} q^6)$.
 
-\textbf{Weinstein--Aronszajn, rank-$2$ Fermi-hop, and Schur-complement determinants.} For $U \in R^{m \times n}$ and $V \in R^{n \times m}$, consider the $(m + n) \times (m + n)$ block matrix $M =\allowbreak{} \begin{pmatrix} 1_m & U \\ -V & 1_n \end{pmatrix}$ over $R$. Left-multiplication by unitriangular block matrices gives
+\textbf{Weinstein--Aronszajn, rank-$2$, and Schur-complement determinants.} For $U \in R^{m \times n}$ and $V \in R^{n \times m}$, consider the $(m + n) \times (m + n)$ block matrix $M =\allowbreak{} \begin{pmatrix} 1_m & U \\ -V & 1_n \end{pmatrix}$ over $R$. Left-multiplication by unitriangular block matrices gives
 \[
 \begin{pmatrix} 1_m & -U \\ 0 & 1_n \end{pmatrix} \begin{pmatrix} 1_m & U \\ -V & 1_n \end{pmatrix} = \begin{pmatrix} 1_m + U V & 0 \\ -V & 1_n \end{pmatrix}, \qquad \begin{pmatrix} 1_m & 0 \\ V & 1_n \end{pmatrix} \begin{pmatrix} 1_m & U \\ -V & 1_n \end{pmatrix} = \begin{pmatrix} 1_m & U \\ 0 & 1_n + V U \end{pmatrix}.
 \]
@@ -1959,7 +1850,7 @@ Because both unitriangular factors have determinant $1$, block-triangular determ
 whose $2 \times 2$ determinant equals $(1 +\allowbreak{} g_{PP})(1 -\allowbreak{} g_{NN}) +\allowbreak{} g_{PN} g_{NP}$. Evaluating the parity functional $(1 -\allowbreak{} (Z \bmod 2) -\allowbreak{} (N \bmod 2))\Delta_{\mathrm{pair}}$ across $(Z, N) \to (Z + 1, N - 1)$ yields $+2\Delta_{\mathrm{pair}}$ when $Z \equiv N \equiv 1 \pmod{2}$, $-2\Delta_{\mathrm{pair}}$ when $Z \equiv N \equiv 0 \pmod{2}$, and $0$ when $Z + N \equiv 1 \pmod{2}$, while expanding $N_{\mathrm{bulk}}(R_{\mathrm{sh}}) =\allowbreak{} \frac{1}{3}(10 R_{\mathrm{sh}}^3 +\allowbreak{} 15 R_{\mathrm{sh}}^2 +\allowbreak{} 11 R_{\mathrm{sh}} +\allowbreak{} 3)$ and $E_{\mathrm{tot}}(R_{\mathrm{sh}}) =\allowbreak{} 40 R_{\mathrm{sh}}^3 +\allowbreak{} 24 R_{\mathrm{sh}}^2 +\allowbreak{} 8 R_{\mathrm{sh}}$ gives $12 N_{\mathrm{bulk}}(R_{\mathrm{sh}}) -\allowbreak{} E_{\mathrm{tot}}(R_{\mathrm{sh}}) =\allowbreak{} 12(3 R_{\mathrm{sh}}^2 +\allowbreak{} 3 R_{\mathrm{sh}} +\allowbreak{} 1)$. Finally, right-multiplying $\begin{pmatrix} M_{\mathrm{core}} & B_{\mathrm{cpl}} \\ C_{\mathrm{cpl}} & M_\alpha \end{pmatrix}$ by the unitriangular matrix $\begin{pmatrix} 1_{A_{\mathrm{core}}} & -M_{\mathrm{core}}^{-1} B_{\mathrm{cpl}} \\ 0 & 1_4 \end{pmatrix}$ clears the upper-right block and yields $\det M_{\mathrm{core}} \cdot \det(M_\alpha -\allowbreak{} C_{\mathrm{cpl}} M_{\mathrm{core}}^{-1} B_{\mathrm{cpl}})$.
 \end{proof}
 
-\phantomsection\label{rem:groebner-nf-computation}\begin{table}[htbp]
+\phantomsection\label{rem:annular-blob-coulomb-and-sylvester-decay-reading}\phantomsection\label{rem:groebner-nf-computation}\begin{table}[htbp]
   \centering
   \caption{Pauli factors $F_{\mathrm{Pauli}}^{(A)}$ across light nuclei, in characters}
   \label{tbl:groebner-nf-computation-table3-data}
@@ -2249,7 +2140,7 @@ This section uses \emph{Mass Analysis} and \emph{Molecular Construction from Nuc
 
 Bohr's model of hydrogen \cite{bohr1913} has three parts: the levels $E_n = E_1/n^2$, the radii $r_n = n^2 a_0$, and the Rydberg formula for the lines between two levels. Each of them follows from one balance, a kinetic term of degree $-2$ in the scale against a Coulomb term of degree $-1$, once the kinetic coefficient carries the factor $n^2$. In this paper the factor $n^2$ is already derived: it is the exponent $4C + 1$ of the full twist on the one-row diagram $(n-1)$ (full-twist exponent), and Pauli's two constraints are identities of the self-square (scale balance).
 
-This subsection draws the rest of the model out of that balance. \hyperref[prop:bohr-model-from-scale-balance]{The Bohr model from the scale balance} gives the levels, the radii, the virial relation and the Rydberg formula as identities in a commutative ring. Braid words do not offer a shortcut to the inverse square, because \hyperref[prop:excitation-words-do-not-give-inverse-square]{the lengths of the stabilised Hopf words} grow linearly. \hyperref[cor:bohr-model-physical-scale]{Its physical reading} gives $2E_1 = -\alpha^2 m c^2$ and $a_0 = \hbar/(m c \alpha)$ under two named hypotheses. The first scale hypothesis, $2m\tau = \hbar^2$, follows from the Dirac operator (\hyperref[cor:bohr-kinetic-scale-from-dirac]{kinetic scale from the Dirac operator}). That the kinetic coefficient of the balance is this exponent, and the second scale hypothesis, are not yet derived; \hyperref[conj:bohr-model-closure]{the closure conjecture} states them.
+This subsection draws the rest of the model out of that balance. \hyperref[prop:bohr-model-from-scale-balance]{The Bohr model from the scale balance} gives the levels, the radii, the virial relation and the Rydberg formula as identities in a commutative ring. Braid words do not offer a shortcut to the inverse square, because the lengths of the stabilised Hopf words grow linearly. \hyperref[cor:bohr-model-physical-scale]{Its physical reading} gives $2E_1 = -\alpha^2 m c^2$ and $a_0 = \hbar/(m c \alpha)$ under two named hypotheses. The first scale hypothesis, $2m\tau = \hbar^2$, follows from the Dirac operator (\hyperref[cor:bohr-kinetic-scale-from-dirac]{kinetic scale from the Dirac operator}). That the kinetic coefficient of the balance is this exponent, and the second scale hypothesis, are not yet derived; \hyperref[rem:bohr-model-closure]{the closure of the Bohr model} states them as open premises.
 
 \begin{proposition}[{The Bohr model from the scale balance}]
   \label{prop:bohr-model-from-scale-balance}
@@ -2287,40 +2178,10 @@ The full-twist exponent gives $4C + 1 = n^2$ for the one-row diagram $(n-1)$, so
 \textbf{Rydberg formula.} Write the level identity for $m$ and for $n$: $4\tau m^2 E_m = -\kappa^2$ and $4\tau n^2 E_n = -\kappa^2$. Multiplying the first by $n^2$, the second by $m^2$ and subtracting gives $4\tau m^2 n^2(E_m -\allowbreak{} E_n) =\allowbreak{} -\kappa^2 n^2 +\allowbreak{} \kappa^2 m^2 =\allowbreak{} \kappa^2(m^2 -\allowbreak{} n^2)$. Dividing by the unit $4\tau m^2 n^2$ gives $E_m -\allowbreak{} E_n =\allowbreak{} (\kappa^2/4\tau)(1/n^2 -\allowbreak{} 1/m^2)$.
 \end{proof}
 
-\begin{proposition}[{Stabilised Hopf words grow linearly, not as an inverse square}]
-  \label{prop:excitation-words-do-not-give-inverse-square}
-  \blockannot[drafted]{prop:excitation-words-do-not-give-inverse-square}{QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq}{meqou-empirics/predicted-spectra/excitation-words-do-not-give-inverse-square.md}
-  \uses{prop:bohr-model-from-scale-balance}
-\emph{Write $s_i$ for the transposition of places $i$ and $i+1$, the permutation underlying the braid generator $\sigma_i$.}
-
-\begin{enumerate}
-  \item \emph{For $k \geq 0$ the word $\sigma_0\sigma_1\sigma_0\,\sigma_2\sigma_3\cdots\sigma_{k+1}$ on $k+3$ strands has $3 + k$ letters, and its permutation has $3 + k$ inversions.}
-  \item \emph{The word $\sigma_0^{2k+3}$ on two strands has $2k + 3$ letters, while its permutation has one inversion.}
-  \item \emph{Let $R$ be an ordered commutative ring, $\alpha, \beta, C \in R$ with $C \neq 0$, and $f(n) = \alpha + \beta n$. Then $n^2 f(n) = C$ cannot hold for all of $n = 1, 2, 3$.}
-\end{enumerate}
-
-The number of inversions is the least length of a word for a permutation \cite{humphreys1990}, so the words in item 1 are reduced and those in item 2 are not. The first family starts from a word whose closure is the Hopf link and adds one curl at a time, which leaves the link unchanged. The second runs through the torus knots $T(2, 2k+3)$. Both are candidate ladders of excited states over a ground state. Their length and writhe grow linearly in the step. By item 3 no quantity that is linear in the step can reproduce levels $E_n = E_1/n^2$, not even for the first three. The inverse square must come from elsewhere, and in this paper it comes from \hyperref[prop:bohr-model-from-scale-balance]{the scale balance}.
-
-\begin{quote}
-\textbf{Scope.} The statement excludes quantities linear in $n$. It does not exclude other functions of the same words.
-\end{quote}
-\end{proposition}
-
-\begin{proof}[{Proof: Stabilised Hopf words grow linearly, not as an inverse square}]
-  \label{prf:excitation-words-do-not-give-inverse-square}
-  \blockannot[drafted]{prf:excitation-words-do-not-give-inverse-square}{QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced}{meqou-empirics/predicted-spectra/excitation-words-do-not-give-inverse-square-proof.md}
-  \uses{prop:excitation-words-do-not-give-inverse-square}
-\emph{Item 1.} The permutation of $\sigma_0\sigma_1\sigma_0$ reverses three places, which has three inversions, and it leaves the smallest entry $0$ in the last place. Appending $\sigma_2$ on a new fourth strand exchanges that $0$ with the new entry, which is larger than everything before it. The exchange creates one inversion and no other pair changes order. The entry $0$ is again last, so the step repeats: each new letter adds one letter and one inversion. By induction both counts are $3 + k$.
-
-\emph{Item 2.} The generator $\sigma_0$ acts by a transposition, so an odd power of it acts by that same transposition, which has one inversion. The Lean statement checks this for $\sigma_0^3$; for larger odd powers it follows from $s_0^2 = 1$.
-
-\emph{Item 3.} A linear function satisfies one relation among its first three values, $f(1) - 2f(2) + f(3) = 0$. If $n^2 f(n) = C$ for $n = 1, 2, 3$, then $36 f(1) = 36C$, $36 f(2) = 9C$ and $36 f(3) = 4C$. The relation becomes $36C - 18C + 4C = 22C = 0$. In an ordered ring $22C \neq 0$ when $C \neq 0$, a contradiction.
-\end{proof}
-
 \begin{corollary}[{Hartree energy and Bohr radius under the scale hypotheses}]
   \label{cor:bohr-model-physical-scale}
   \blockannot[drafted]{cor:bohr-model-physical-scale}{QOU.Observations.BohrModel.bohr_physical_statement}{meqou-empirics/predicted-spectra/bohr-model-physical-scale.md}
-  \uses{prop:bohr-model-from-scale-balance, conj:bohr-model-closure}
+  \uses{prop:bohr-model-from-scale-balance, rem:bohr-model-closure}
 \emph{In the setting of \hyperref[prop:bohr-model-from-scale-balance]{the Bohr model from the scale balance}, let $m, \hbar, c, \alpha \in K$ with $\hbar$ a unit, and assume the two scale hypotheses}
 \[
   2 m \tau = \hbar^2, \qquad \kappa = \alpha\,\hbar\, c .
@@ -2330,34 +2191,10 @@ The number of inversions is the least length of a word for a permutation \cite{h
 
 \textbf{Proof.} Multiply the level identity $4\tau E_1 = -\kappa^2$ by $m$. The first hypothesis turns $4 m\tau$ into $2\hbar^2$, and the second turns $\kappa^2$ into $\alpha^2\hbar^2c^2$, so $\hbar^2(2E_1 + \alpha^2 m c^2) = 0$. Since $\hbar$ is a unit, $2E_1 = -\alpha^2 m c^2$. For the radius, multiply $\kappa r_1 = 2\tau$ by $m$: the left side is $m\alpha\hbar c\, r_1$ and the right side is $2m\tau = \hbar^2$, so $\hbar(m\alpha c\, r_1 - \hbar) = 0$ and $m\alpha c\, r_1 = \hbar$. Since $\hbar$ is a unit, so is $m\alpha c$ (it divides $\hbar$), so $a_0 = \hbar/(mc\alpha)$ is defined and $r_1 = a_0$. For the other levels, $2n^2E_n = 2E_1 = -\alpha^2mc^2$ by $n^2E_n = E_1$; for the other radii, $m\alpha c\, r_n =\allowbreak{} n^2\, m\alpha c\, r_1 =\allowbreak{} n^2\hbar$ by $r_n = n^2 r_1$. $\square$
 
-Read physically, $\alpha^2 m c^2$ is the Hartree energy and $a_0$ the Bohr radius. Neither hypothesis is derived here. In this paper $m = m_e$ is the calibration unit CAL-1, and $\alpha$ is the Hecke expression $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ evaluated at $q_0$ (electromagnetic coupling); the two hypotheses that tie $\tau$ and $\kappa$ to them are items (3) and (4) of \hyperref[conj:bohr-model-closure]{the closure conjecture}.
+Read physically, $\alpha^2 m c^2$ is the Hartree energy and $a_0$ the Bohr radius. Neither hypothesis is derived here. In this paper $m = m_e$ is the calibration unit CAL-1, and $\alpha$ is the Hecke expression $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ evaluated at $q_0$ (electromagnetic coupling); the hypothesis that ties $\tau$ to them is item (3) of \hyperref[rem:bohr-model-closure]{the closure of the Bohr model}, and the one that ties $\kappa$ to them, $\kappa = \alpha\hbar c$, is not derived.
 \end{corollary}
 
-\begin{conjecture}[{Closure of the Bohr model}]
-  \label{conj:bohr-model-closure}
-  \blockannot[drafted]{conj:bohr-model-closure}{}{meqou-empirics/predicted-spectra/bohr-model-closure.md}
-  \uses{prop:bohr-model-from-scale-balance, meqou-standard-model:prop:rydberg-scale-balance, conj:e-hartree-categorical-derivation, meqou-standard-model:prop:rydberg-content-ladder, meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-standard-model:prop:em-coupling-projection, cor:bohr-kinetic-scale-from-dirac, meqou-standard-model:def:three-calibration-discipline, meqou-foundations:cor:vacuum-ring, meqou-foundations:def:aether-parameter, meqou-foundations:def:q-step}
-\textbf{Conjecture (closure of the Bohr model).} \emph{The hypotheses on which \hyperref[prop:bohr-model-from-scale-balance]{the Bohr model from the scale balance} and \hyperref[cor:bohr-model-physical-scale]{its physical reading} rest are consequences of the aether. Precisely, for the bound level $n \ge 1$ of hydrogen:}
-
-\begin{enumerate}
-  \item \emph{\textbf{The form of the balance.}} \emph{The energy at scale $s > 0$ is $\mathcal{E}_n(s) =\allowbreak{} K_n/s^2 -\allowbreak{} \kappa/s$: a kinetic term that is the discrete quantum pressure and a Coulomb term that is the Green function of the same Laplacian in dimension three. This is the pressure–Green hypothesis, which is not proved.}
-  \item \emph{\textbf{The kinetic coefficient.}} \emph{$K_n = \tau\,(4C+1)$, where $4C + 1 = n^2$ is the full-twist exponent of the one-row diagram $(n-1)$, and $\tau$ does not depend on $n$.}
-  \item \emph{\textbf{The kinetic scale.}} \emph{$\tau = \hbar\,\nu_q$ with $\nu_q = \hbar/(2m_e)$ the quantum-pressure coefficient, that is $2 m_e \tau = \hbar^2$.}
-  \item \emph{\textbf{The Coulomb scale.}} \emph{The Coulomb coefficient is the squared charge of the Green-function source, $\kappa = e^2$, and $e^2 =\allowbreak{} \alpha_0\,\hbar_q c_q\,\hbar c$, with $\alpha_0 = ([9]_q\,[10]_q)^{-1}$ in the vacuum ring and $\hbar_q c_q = q^{-1}$ the product of the $q$-steps $\hbar_q = 1 - q^{-1}$ and $c_q = 1/(q - 1)$. Since $\alpha_0\,\hbar_q c_q =\allowbreak{} 1/(q\,[9]_q\,[10]_q) =\allowbreak{} \alpha_{EM}$ at the aether deformation parameter, this is $\kappa = \alpha_{EM}\,\hbar c$, with the chiral factor of $\alpha_{EM}$ carried by $\hbar_q c_q$.}
-\end{enumerate}
-
-\emph{Granting (1)–(4), with $\hbar, m_e, c, \alpha_{EM} > 0$ so that $\tau, \kappa > 0$, the hydrogen levels are the minima $E_n = -\alpha_{EM}^2 m_e c^2/(2n^2)$, at the radii $r_n = n^2\hbar/(m_e c\,\alpha_{EM})$, with $m_e$ the calibration unit and no other input. A finite nuclear mass replaces $m_e$ by the reduced mass, which this statement does not address.}
-
-What is already proved bears on (1) and (2). The degrees $-2$ and $-1$ matter only through their ratio, and ratio $2$ is equivalent to Pauli's reciprocal law; under the named pressure–Green hypothesis, ratio $2$ holds exactly in dimension three (scale balance). Replacing $n$ by the quantum dimension $[n]_q$ does not give the Rydberg ladder (quantum-dimension no-go), so the $n^2$ in (2) must be the undeformed full-twist exponent. For (4), completing the square makes the Green pair energy quadratic in the source charge, so $\kappa = e^2$; the Green function fixes the shape $1/r$ but not the size of $e^2$. Given $\kappa = e^2$, item (4) is equivalent to the size $e^2 =\allowbreak{} \alpha_0\,\hbar_q c_q\,\hbar c$, which is the same open normalisation as item 3 of the \hyperref[conj:e-hartree-categorical-derivation]{Hartree-energy derivation}.
-
-Item (3) holds. The leading term of the Pauli elimination is the kinetic term with $2m\tau = \hbar^2$, where $m$ is the mass of the Dirac operator (\hyperref[cor:bohr-kinetic-scale-from-dirac]{kinetic scale from the Dirac operator}). For the electron that mass is the calibration unit $\mathrm{Cal}_e$ (three calibration inputs), so $m = m_e$. The conjectural part is (1), (2) and (4).
-
-Item (4) cannot hold as an identity of the vacuum ring. Write $k$ for the vacuum ring and $k_s = k[s]/(s^2 - \delta s + 1)$, $q = s^2$, for the aether ring, with bar involution $s \mapsto s^{-1}$. The $q$-integers are bar-invariant and lie in $k$, but $\alpha_{EM}$ does not, because its numerator $q^{-1}$ has coordinate $-\delta$ on $s$ (where $\alpha_{EM}$ lives). If $\kappa$ and $\hbar c$ both lay in $k$, then multiplying $\kappa = \alpha_{EM}\,\hbar c$ by $[9]_q[10]_q$ would put $q^{-1}\hbar c$ in $k$, and comparing coordinates on $s$ gives $\hbar c\,\delta = 0$. So when $\hbar c$ and $\delta$ are non-zero-divisors of $k$, either $\kappa$ is not in $k$, or the Coulomb scale of (4) is not $\alpha_{EM}\hbar c$ itself. What does lie in $k$ is the round trip, a step out followed by its bar image: $\kappa\bar\kappa =\allowbreak{} \alpha_{EM}\bar\alpha_{EM}(\hbar c)^2$ with $\alpha_{EM}\bar\alpha_{EM} =\allowbreak{} ([9]_q[10]_q)^{-2}$. It differs from $\alpha_{EM}^2$ by the exact factor $q^{2}$, so it cannot replace $\alpha_{EM}^2$ in the level formula at the same $q$. The restatement of (4) places the chiral factor where this forces it to be: the $q$-deformed $\hbar_q c_q = q^{-1}$ is not in $k$, while $\alpha_0$ is, and rescaling the evaluation and coevaluation by inverse factors leaves both unchanged.
-
-The levels need only (1)–(4). Reading the Rydberg formula as the hydrogen spectrum needs one more step, Bohr's frequency rule: the photon emitted in a transition from level $m$ to level $n$ carries the energy $E_m - E_n$. That step is a separate open question and is not part of this conjecture.
-\end{conjecture}
-
-\subsection{The Zeeman effect and the spin factor}
+\phantomsection\label{rem:bohr-model-closure}\subsection{The Zeeman effect and the spin factor}
 \label{sec:zeeman-spin-factor}
 \sectionannot{sec:zeeman-spin-factor}
 \phantomsection\label{sec:zeeman-spin-factor-intro}
@@ -2542,7 +2379,7 @@ This is how one reads the relation between the two routes to spin–orbit in the
 \begin{corollary}[{The kinetic scale of the Bohr model from the Dirac operator}]
   \label{cor:bohr-kinetic-scale-from-dirac}
   \blockannot[drafted]{cor:bohr-kinetic-scale-from-dirac}{QOU.Observations.BohrKineticScale.bohr_radius_of_dirac}{meqou-empirics/predicted-spectra/bohr-kinetic-scale-from-dirac.md}
-  \uses{prop:dirac-coulomb-large-component, cor:bohr-model-physical-scale, conj:bohr-model-closure, meqou-standard-model:def:three-calibration-discipline, meqou-foundations:cor:vacuum-ring, meqou-foundations:def:categorical-dirac-operator, meqou-foundations:rem:dirac-operator-origin}
+  \uses{prop:dirac-coulomb-large-component, cor:bohr-model-physical-scale, rem:bohr-model-closure, meqou-standard-model:def:three-calibration-discipline, meqou-foundations:cor:vacuum-ring, meqou-foundations:def:categorical-dirac-operator, meqou-foundations:rem:dirac-operator-origin}
 \emph{Let $\mathbf{C}$ be a preadditive monoidal category with additive tensor product, and let $k =\allowbreak{} \mathrm{End}_{\mathbf{C}}(\emptystrand)$ be its vacuum ring. Let $m, c, \hbar, \alpha, u \in k$, with $\hbar$, $c$, $\alpha$ and $2$ units, and suppose that $u$ inverts twice the rest energy, $u\,(2mc^2) = 1$. Put}
 \[
   \tau = u\,c^2\hbar^2, \qquad \kappa = \alpha\,\hbar\,c .
@@ -2558,7 +2395,7 @@ This is how one reads the relation between the two routes to spin–orbit in the
 
 Every endomorphism ring $\mathrm{End}(Y)$ is an algebra over $k$: a closed diagram placed beside the strand slides past composition on either side. So \hyperref[prop:dirac-coulomb-large-component]{the large-component equation} holds with its scalars in $k$ and its operators in $\mathrm{End}(Y)$. In particular $T$ may be the categorical Dirac operator $\mathcal{D}_\nabla$ on the aether object, whose connection is the first-order part of the frame coaction (origin of the Dirac operator). In that equation the leading term of $TK'T$ is $u\,T^2$, where $u$ inverts twice the rest energy $M$. Item 1 is that term with $M = mc^2$ and $T = (c\hbar)X$. Here $X$ is the Clifford operator $\boldsymbol{\sigma}\cdot\mathbf{k}$ in wavenumbers, with momentum $\mathbf{p} = \hbar\mathbf{k}$. So $\tau$ is the coefficient of the kinetic term, and item 2 is the first scale hypothesis of \hyperref[cor:bohr-model-physical-scale]{the physical reading of the Bohr model}. It is no longer an input. The factor $\tfrac12$ in $\tau = \hbar^2/(2m)$ is the $2$ in $K = 2M + \varepsilon - V$. At leading order the small component sees the rest energy twice, once from $E = M + \varepsilon$ and once from the mass term $-M$ on the small component.
 
-For the electron, the mass $m$ of the Dirac operator is the calibration unit $\mathrm{Cal}_e$ (three calibration inputs), so $m = m_e$. The Coulomb scale $\kappa = \alpha\hbar c$ remains an item of \hyperref[conj:bohr-model-closure]{the closure conjecture}. With $m = m_e$, item 3 is the Bohr radius $a_0 = \hbar/(m_e c\,\alpha)$ and the Hartree energy $\alpha^2 m_e c^2$.
+For the electron, the mass $m$ of the Dirac operator is the calibration unit $\mathrm{Cal}_e$ (three calibration inputs), so $m = m_e$. The Coulomb scale $\kappa = \alpha\hbar c$ is not derived; \hyperref[rem:bohr-model-closure]{the closure of the Bohr model} says why it cannot hold as an identity of the vacuum ring. With $m = m_e$, item 3 is the Bohr radius $a_0 = \hbar/(m_e c\,\alpha)$ and the Hartree energy $\alpha^2 m_e c^2$.
 
 \textbf{Proof.} \emph{Item 1.} Closed diagrams are central in $\mathrm{End}(Y)$, so $\bigl((c\hbar)X\bigr)\bigl((c\hbar)X\bigr) =\allowbreak{} (c\hbar)^2 X^2$. Multiplying by $u$ gives $u\,c^2\hbar^2\,X^2 = \tau X^2$.
 
@@ -2632,7 +2469,7 @@ This section uses \emph{Habiro Completion, Plancherel–Wenzl Measure and the Cr
 
 The shell-closure normal form of Volume II shows palindromic Coxeter-length histograms at closed shells. This section explains why, through two quotient ideals of the Hecke algebra.
 
-The two ideals are defined in one block: $I_8$ removes non-adjacent free commutators, and $I_9$ truncates saturated shell blocks. The main theorem is the \hyperref[thm:optimal-normal-form-valley]{valley collapse}. Modulo $I_8 + I_9$, a prefix-closed normal-form support of size up to $A!$ collapses to exactly $A$ terms. The \hyperref[conj:optimal-normal-form-valley-coefficients]{coefficient conjecture} proposes that nuclear normal forms in the valley have such a support, with trace-tracking coefficients. The remaining tables and remarks are evidence for $A = 3$ to $6$: dominant Coxeter words, incremental energies, coefficient sizes, and the palindromic histograms themselves.
+The two ideals are defined in one block: $I_8$ absorbs adjacent pairs $\sigma_i\sigma_{i+1}$, and $I_9$ absorbs words of length at least $2$ whose prefix is present. The main theorem is the \hyperref[thm:optimal-normal-form-valley]{valley collapse}. Modulo $I_8 + I_9$, a prefix-closed normal-form support of size up to $A!$ collapses to exactly $A$ terms. The \hyperref[conj:optimal-normal-form-valley-coefficients]{coefficient conjecture} proposes that nuclear normal forms in the valley have such a support, apart from two small exceptions. The remaining tables and remarks are evidence for $A = 3$ to $6$: dominant Coxeter words, incremental energies, coefficient sizes, and the palindromic histograms themselves.
 
 \phantomsection\label{rem:gs-quotient-ideals-i8-i9-remark}\begin{theorem}[{A prefix-closed normal-form support collapses to exactly $A$ terms under $I_8 + I_9$}]
   \label{thm:optimal-normal-form-valley}
@@ -2641,7 +2478,7 @@ The two ideals are defined in one block: $I_8$ removes non-adjacent free commuta
 The raw normal form of the sequential build contains up to $A!$ terms. Applying the adjacency and chain-collapse absorption rules $I_8$ and $I_9$ (quotient ideals), which act on sets of words and are not ideals of the algebra $H_A(q)$, reduces a support of the right shape to exactly $A$ terms.
 
 \textbf{Theorem (Optimal Normal Form).}
-\emph{Let $A \geq 2$ and let $S$ be a finite set of words in the generators $\sigma_0, \ldots, \sigma_{A-2}$ of $H_A(q)$ such that}
+\emph{Let $A \geq 2$ and let $S$ be a finite set of reduced words in the generators $\sigma_0, \ldots, \sigma_{A-2}$ of $H_A(q)$ such that}
 
 \begin{enumerate}
   \item \emph{$S$ is prefix-closed: if $w\,\sigma_j \in S$ then $w \in S$;}
@@ -2653,47 +2490,43 @@ The raw normal form of the sequential build contains up to $A!$ terms. Applying 
   \mathbf{1},\ \sigma_0,\ \sigma_1,\ \ldots,\ \sigma_{A-2},
 \]
 
-\emph{so a normal form supported on $S$ has, after the quotient, exactly $A$ terms:}
+\emph{which are $A$ words.}
+
+So if the normal form of an element has support $S$, the terms that remain under the two rules are
 \[
-  \mathcal{N}_{\mathrm{opt}}
-  = 
   c_0 \cdot \mathbf{1}
   + c_1 \cdot \sigma_0
   + c_2 \cdot \sigma_1
   + \cdots
-  + c_{A-1} \cdot \sigma_{A-2}.
+  + c_{A-1} \cdot \sigma_{A-2},
 \]
+where the $c_i$ are the coefficients of these words in the normal form.
 
-That the Gröbner--Shirshov normal form of a nucleus in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as \hyperref[conj:optimal-normal-form-valley-coefficients]{a conjecture}.
+That the Gröbner--Shirshov normal form of a nucleus in the valley of stability has such a support, apart from two small exceptions, is stated separately as \hyperref[conj:optimal-normal-form-valley-coefficients]{a conjecture}.
 \end{theorem}
 
 \begin{proof}[{Proof that a prefix-closed normal-form support collapses to exactly $A$ terms}]
   \label{prf:optimal-normal-form-valley}
   \blockannot[drafted]{prf:optimal-normal-form-valley}{}{meqou-empirics/predicted-spectra/optimal-normal-form-valley-proof.md}
   \uses{thm:optimal-normal-form-valley, meqou-standard-model:def:gs-quotient-ideals-I8-I9}
-The idea is that $I_9$ removes every word whose prefix is still present, and in a prefix-closed support that is every word of length at least $2$. What is left are the words too short to have a proper prefix, the empty word and the single generators, and neither ideal can touch those.
+The idea is that $I_9$ removes every word of length at least $2$ whose prefix is still present, and in a prefix-closed support that is every word of length at least $2$. What is left are the shorter words, the empty word and the single generators, and neither rule can touch those.
 
-Recall the two absorption rules of the quotient ideals, both relative to the support $S$. Under $I_8$ a word $\sigma_i\sigma_{i+1}$ is absorbed when $\sigma_{i+1} \in S$. Under $I_9$ a word $w\,\sigma_j$ is absorbed when its prefix $w$ lies in $S$.
+Recall the two absorption rules of the quotient ideals, both relative to the support $S$. Under $I_8$ a word $\sigma_i\sigma_{i+1}$ is absorbed when $\sigma_{i+1} \in S$. Under $I_9$ a word $w\,\sigma_j$ of length at least $2$ is absorbed when its prefix $w$ lies in $S$.
 
 \emph{Long words are absorbed.} Let $u \in S$ have length at least $2$, and write $u = w\,\sigma_j$ with $w$ of length at least $1$. Since $S$ is prefix-closed, $w \in S$, so $u$ is absorbed by $I_9$. Hence every surviving word has length $0$ or $1$.
 
 \emph{Short words survive.} The empty word is not of the form $\sigma_i\sigma_{i+1}$ and has no last letter to remove, so neither rule applies to it. A single generator $\sigma_i$ has length $1$, while both rules only absorb words of length $2$ or more, so it survives too.
 
-\emph{Counting.} By the first step the survivors lie among $\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}$, and by hypothesis 2 and the second step all of these are in $S$ and survive. These are $1 + (A - 1) = A$ distinct words, so the quotient normal form has exactly $A$ terms, one coefficient for each.
+\emph{Counting.} By the first step the survivors lie among $\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}$, and by hypothesis 2 and the second step all of these are in $S$ and survive. These are $1 + (A - 1) = A$ distinct words.
 \end{proof}
 
-\begin{conjecture}[{The nuclear normal form in the valley of stability has a prefix-closed support, with traced-volume coefficients}]
+\begin{conjecture}[{The nuclear normal form has a prefix-closed support}]
   \label{conj:optimal-normal-form-valley-coefficients}
-  \blockannot[drafted]{conj:optimal-normal-form-valley-coefficients}{}{meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md}
-  \uses{thm:optimal-normal-form-valley, meqou-standard-model:prop:shell-closure-normal-form, meqou-standard-model:def:transfer-matrix-operator}
-For every nucleus $\mathcal{N}(Z, N)$ in the valley of stability, $N \geq Z - 1$, with $A = Z + N \geq 2$:
+  \blockannot[drafted]{conj:optimal-normal-form-valley-coefficients}{QOU.Molecular.NormalFormConjectures.NucleusPrefixClosedSupport}{meqou-empirics/predicted-spectra/optimal-normal-form-valley-coefficients.md}
+  \uses{thm:optimal-normal-form-valley, meqou-standard-model:prop:shell-closure-normal-form}
+\emph{Let $(Z, N)$ satisfy $N \ge Z - 1$ and $A = Z + N \ge 2$, and be neither $(1, 2)$ nor $(2, 3)$. Order the nucleons with the protons first and add them one at a time, nucleon $j$ contributing one crossing factor for each earlier nucleon $i = 0, \dots, j - 1$ in increasing order, on the generator $\sigma_i$: $\sigma_i$ for two protons, $\sigma_i - h$ for two neutrons and $\sigma_i - h/2$ for a mixed pair, with $h = q - q^{-1}$. For generic $q$ the Gröbner–Shirshov normal form of the product has a prefix-closed support that contains the empty word and every generator $\sigma_0, \dots, \sigma_{A-2}$. So \hyperref[thm:optimal-normal-form-valley]{the optimal normal form theorem} applies and leaves exactly $A$ terms.}
 
-\begin{enumerate}
-  \item the Gröbner--Shirshov normal form of the sequentially built nucleus (shell closure normal form) has a prefix-closed support that contains the empty word and every generator $\sigma_0, \ldots, \sigma_{A-2}$, so that \hyperref[thm:optimal-normal-form-valley]{the optimal normal form theorem} applies and leaves exactly $A$ terms;
-  \item the surviving coefficient of $\sigma_i$ is the Markov-traced volume $c_i = \hat{V}_i(q)$ of the transfer matrix chain at that generator.
-\end{enumerate}
-
-\textbf{Status.} Part 1 is supported by a partial argument: multiplying a prefix-closed support by a crossing factor $c\,\sigma_k + d$ with $d \neq 0$ keeps it prefix-closed, because every new word $w\,\sigma_k$ has its prefix $w$ still present. The argument does not control the Hecke reductions and cancellations that follow each multiplication, and it does not use the valley condition, whose role is open. Part 2 has no proof.
+\textbf{Status.} That the empty word and every generator occur is proved for $Z = 0$, and for $Z = 1$ with $N$ odd. The whole statement is computed for $A \le 8$ and open beyond. The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -2999,7 +2832,7 @@ This section uses \emph{Particles}, \emph{Knots, Particles, and Confinement}, \e
 
 The shell rules are general. This section applies them element by element and says plainly where the reading works and where it does not.
 
-There are three groups. \textbf{Noble gases}: electron shells are closed sub-Hopf links of the electron chain (\hyperref[rem:electron-shells-hopf]{shells}). The closed-partition reading matches helium and neon, and the closures at $Z = 36, 54, 86$ are not yet derived. Ionisation data and an argument sketch accompany it. \textbf{Alkali metals}: a single loose strand outside a closed core gives a descriptive reading of metallic character, with \hyperref[rem:francium-extremal-metal]{francium} at the extreme. \textbf{Hydrogen}: the \hyperref[conj:hydrogen-shell-writhe]{writhe conjecture} reads the shell number from the level word, and two remarks give the hydrogen orbitals and their tables. The section closes with a proved readout: the Seifert genus and first Betti number of a two-component braid word give its orbital data directly.
+There are three groups. \textbf{Noble gases}: electron shells are closed sub-Hopf links of the electron chain (\hyperref[rem:electron-shells-hopf]{shells}). The closed-partition reading matches helium and neon, and the closures at $Z = 36, 54, 86$ are not yet derived. Ionisation data and an argument sketch accompany it. \textbf{Alkali metals}: a single loose strand outside a closed core gives a descriptive reading of metallic character, with \hyperref[rem:francium-extremal-metal]{francium} at the extreme. \textbf{Hydrogen}: the \hyperref[prop:hydrogen-shell-writhe]{writhe proposition} reads the shell number from the level word, and two remarks give the hydrogen orbitals and their tables. The section closes with a proved readout: the Seifert genus and first Betti number of a two-component braid word give its orbital data directly.
 
 \phantomsection\label{rem:electron-shells-hopf}\phantomsection\label{rem:noble-gas-ionization-affinity}\phantomsection\label{rem:noble-gas-characterization-sketch}\phantomsection\label{rem:noble-gas-characterization-interpretation}\begin{table}[htbp]
   \centering
@@ -3041,28 +2874,37 @@ Fr & 87 & 7 & 4.07 & 1 \\
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Electron shell number from the writhe of the level word}]
-  \label{conj:hydrogen-shell-writhe}
-  \blockannot[spec]{conj:hydrogen-shell-writhe}{QOU.BringsSurface.hydrogen_shell_writhe_ruled}{meqou-empirics/predicted-spectra/hydrogen-shell-writhe.md}
+\begin{proposition}[{Electron shell number from the writhe of the level word}]
+  \label{prop:hydrogen-shell-writhe}
+  \blockannot[compiled]{prop:hydrogen-shell-writhe}{QOU.BringsSurface.hydrogen_shell_writhe_ruled}{meqou-empirics/predicted-spectra/hydrogen-shell-writhe.md}
   \uses{meqou-standard-model:def:electron-knot}
-\textbf{Proposition (conditional on Quarks as Borromean-linked unknots over the exceptional divisor).}
-Let $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ be the electron word (electron knot), whose closure is the Hopf link, Hopf-linked to a proton anchor. For $n \geq 1$ let the level-$n$ word be
+\emph{Let $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ be the electron word (electron knot) and for $n \geq 1$ let}
 \[
   e_n = \sigma_0\sigma_1\sigma_0\,\sigma_2\sigma_3\cdots\sigma_n \in B_{n+2},
   \qquad e_1 = e^-,
 \]
-obtained from $e^-$ by $n - 1$ strand-adding curls. Let $w$ be the writhe (exponent sum) of $e_n$.
 
-\begin{enumerate}
-  \item \textbf{Shell--writhe correspondence.} Each curl appends the next generator, which is a Markov stabilisation, so the closure of $e_n$ remains the positive Hopf link $T(2,2)$. The writhe of $e_n$ is $w = n + 2$, so the shell level is $n = w - 2$, with ground state $w = 3$ ($n = 1$).
-  \item \textbf{Orbital counting (open on the two-component closure).} The count $\sum_{\ell=0}^{n-1}(2\ell +\allowbreak{} 1) =\allowbreak{} n^2$ has been proposed for the resonance modes of a single-component trefoil $T_{2,3}$ in its normal bundle. Because the closure of $e_n$ has two components ($T(2,2)$), a corresponding two-component normal-bundle construction remains open.
-  \item \textbf{Energy scaling (open on the two-component closure).} Likewise, the Seifert-surface-area derivation of $E_n = -E_{\mathrm{ion}}/n^2$ in the single-component trefoil model has not yet been extended to the two-component Hopf-link closure of $e_n$.
-\end{enumerate}
+\emph{be the level-$n$ word, obtained from $e^-$ by $n - 1$ strand-adding curls. The writhe (exponent sum) of $e_n$ is $w = n + 2$. So the shell level is $n = w - 2$, with ground state $w = 3$ at $n = 1$.}
+
+\textbf{The closure.} Each curl appends the next generator, which is a Markov stabilisation \cite{kassel2008}, and the closure of $e^-$ is the positive Hopf link $T(2,2)$. So the closure of every $e_n$ is the positive Hopf link, and the writhe, not the link type, tells the levels apart.
+
+\textbf{Orbital counting.} With $\ell$ internal full twists added to $e_n$, the Seifert surface of the closure has first Betti number $2\ell + 1$, and $\sum_{\ell=0}^{n-1}(2\ell +\allowbreak{} 1) =\allowbreak{} n^2$ (two-component Seifert surfaces).
+
+\textbf{Not derived.} The energies $E_n = -E_{\mathrm{ion}}/n^2$ are not derived from the closure of $e_n$. The Seifert-surface-area argument of the single-component trefoil model does not apply, since this closure has two components.
 
 \textbf{Single-component trefoil model.} In the alternative model where the shell-$n$ electron is the two-strand word $\sigma_0^{2n+1} \in B_2$ (closing to $T_{2,2n+1}$, with ground state $T_{2,3}$), the shell number is $n = (w - 1)/2$ with $w = 2n + 1$. The two models agree at the ground state $w = 3$, $n = 1$ and diverge for $n \geq 2$.
 
 \textbf{Archimedean specialisation.} What follows evaluates generic $q$-deformation identities at the real-valued aether deformation parameter $q_0$. The categorical identities remain valid over any abstract coefficient ring.
-\end{conjecture}
+\end{proposition}
+
+\begin{proof}[{Proof that the level word has writhe $n + 2$}]
+  \label{prf:hydrogen-shell-writhe}
+  \blockannot[drafted]{prf:hydrogen-shell-writhe}{}{meqou-empirics/predicted-spectra/hydrogen-shell-writhe-proof.md}
+  \uses{prop:hydrogen-shell-writhe}
+\textbf{Idea.} The writhe of a positive braid word is its number of letters, so the proof is a count.
+
+The writhe is the homomorphism $B_{n+2} \to \mathbb{Z}$ that sends every generator $\sigma_i$ to $1$; it exists because both sides of each braid relation have the same number of letters. The word $e_n$ has the three letters $\sigma_0, \sigma_1, \sigma_0$ and then one letter for each of $\sigma_2, \dots, \sigma_n$, which is $n - 1$ more. So $w(e_n) = 3 + (n - 1) = n + 2$. Solving for $n$ gives $n = w - 2$, and $n = 1$ gives $w = 3$.
+\end{proof}
 
 \phantomsection\label{rem:hydrogen-orbitals}\phantomsection\label{rem:hydrogen-orbital-tables}\section{Topological mass and volume-tower transcendence}
 \label{sec:topological-mass-formula-transcendence}
@@ -3072,7 +2914,7 @@ This section uses \emph{Bring's Surface} and \emph{Mass Analysis}.
 
 The vacuum volume scale of a hyperbolic link is the volume of its complement over $\hbar_q^2$, so ratios of vacuum volume scales are ratios of hyperbolic volumes. By Borel and Zagier these volumes are periods, and they are expected to be transcendental. This section collects the formulas and states what is conjectured about their arithmetic.
 
-The \hyperref[rem:knot-formula-table]{knot-formula table} and its five tables assign braid words, closures, genera and crossing counts to the leptons, the bosons, the hadrons and the light atoms. The rest of the chapter refers to these tables. Two conjectures follow. The first is \hyperref[conj:single-volume-irrationality]{irrationality} of a single volume. The second is \hyperref[conj:borel-zagier-qou-volumes]{rational linear independence} of the volumes that occur. A proposition then shows that \hyperref[prop:truncated-invariants-not-independent]{the truncated knot invariants are never algebraically independent}, so they give no information on relations between the volumes. No derivation in Volumes I and II depends on these conjectures.
+The \hyperref[rem:knot-formula-table]{knot-formula table} and its five tables assign braid words, closures, genera and crossing counts to the leptons, the bosons, the hadrons and the light atoms. The rest of the chapter refers to these tables. Two conjectures follow. The first is \hyperref[conj:single-volume-irrationality]{irrationality} of a single volume. The second is \hyperref[conj:borel-zagier-qou-volumes]{rational linear independence} of the volumes that occur. A proposition then shows that the truncated knot invariants are never algebraically independent, so they give no information on relations between the volumes. No derivation in Volumes I and II depends on these conjectures.
 
 \phantomsection\label{sec:hyperbolic-volumes-prose}
 \textbf{Hyperbolic volumes and the vacuum volume scale.}
@@ -3265,22 +3107,6 @@ Linear independence is weaker than algebraic independence. It does not imply the
 
 The general claim that pairwise non-commensurable manifolds have $\mathbb{Q}$-independent volumes is not a standard conjecture in that form; the claim here is a specific open statement.
 \end{conjecture}
-
-\begin{proposition}[{Truncated knot invariants are never algebraically independent}]
-  \label{prop:truncated-invariants-not-independent}
-  \blockannot[drafted]{prop:truncated-invariants-not-independent}{QOU.Audit.ChunkC.truncatedHabiro_not_algebraicIndependent}{meqou-empirics/predicted-spectra/truncated-invariants-not-independent.md}
-  \uses{meqou-geometry-and-mass:def:habiro-ring}
-\emph{Let $N \geq 0$ and $(q; q)_{N+1} =\allowbreak{} \prod_{k=1}^{N+1}(1 -\allowbreak{} q^k)$. No three elements $x_1, x_2, x_3$ of the ring $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent over $\mathbb{Q}[q, q^{-1}]$.}
-
-The case in view is the coloured Jones invariants of the figure-eight knot $4_1$, the knot $5_2$ and the Borromean rings, as elements of the Habiro ring cut at order $N$. At every order each of them satisfies a polynomial equation of degree one. So a comparison order by order modulo $(q; q)_{N+1}$, with coefficients in $\mathbb{Q}[q, q^{-1}]$, says nothing about the algebraic independence of the three hyperbolic volumes, which stays open.
-\end{proposition}
-
-\begin{proof}[{Proof that truncated knot invariants are never algebraically independent}]
-  \label{prf:truncated-invariants-not-independent}
-  \blockannot[drafted]{prf:truncated-invariants-not-independent}{}{meqou-empirics/predicted-spectra/truncated-invariants-not-independent-proof.md}
-  \uses{prop:truncated-invariants-not-independent}
-The truncated ring is a quotient of the ring of coefficients, and this is the whole reason. Write $R = \mathbb{Q}[q, q^{-1}]$ and $A = R/((q; q)_{N+1})$. The map $R \to A$ is surjective, so there is $r \in R$ whose class is $x_1$. Then $x_1$ is a root of the polynomial $X - r$, which has coefficients in $R$ and is not zero. So $x_1$ is algebraic over $R$, and no family that contains $x_1$ is algebraically independent over $R$.
-\end{proof}
 
 \section{Topological mass: Galois orbit and baryon periods}
 \label{sec:topological-mass-galois-baryons}
@@ -3691,64 +3517,11 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Mass Analys
 
 Leptons carry no colour, so their mass ratios are the cleanest place to read the aether deformation parameter. This volume fixes $q_0$ by the proton pin. This section asks what the lepton sector says about the same parameter, and how far apart the two pins are.
 
-\hyperref[rem:epistemic-status-of-calibrations]{The epistemic-status remark} says which calibrations are inputs and which are checks. \hyperref[rem:mu-p-residual-two-readings]{The $\mu$–$p$ residual} records that the lepton pin and the proton pin do not meet, and states two readings of the gap. Neither reading is chosen by the size of its miss. \hyperref[rem:skein-mass-relation]{The skein mass relation} separates two masses: the single-level mass is a Markov trace and obeys the linear skein relation, its absolute value satisfies only an inequality, and \hyperref[prop:no-skein-mass-relation]{a mass proportional to volume obeys no skein relation}, by one crossing of the figure-eight knot.
+\hyperref[rem:epistemic-status-of-calibrations]{The epistemic-status remark} says which calibrations are inputs and which are checks. \hyperref[rem:mu-p-residual-two-readings]{The $\mu$–$p$ residual} records that the lepton pin and the proton pin do not meet, and states two readings of the gap. Neither reading is chosen by the size of its miss. \hyperref[rem:skein-mass-relation]{The skein mass relation} separates two masses: the single-level mass is a Markov trace and obeys the linear skein relation, its absolute value satisfies only an inequality, and a mass proportional to volume obeys no skein relation, by one crossing of the figure-eight knot.
 
 The rest of the section is numerical. \hyperref[rem:knot-volumes-verification]{The SnapPy check} recomputes the hyperbolic volumes quoted in Volumes I and II. \hyperref[rem:building-block-knots]{The building-block catalogue} tabulates the knots and links, their invariants, and their values at $q_0$. These are checks of quoted numbers, and no proof depends on them.
 
-\phantomsection\label{rem:epistemic-status-of-calibrations}\phantomsection\label{rem:mu-p-residual-two-readings}\begin{proposition}[{A volume-proportional mass obeys no skein relation}]
-  \label{prop:no-skein-mass-relation}
-  \blockannot[drafted]{prop:no-skein-mass-relation}{QOU.Experimental.no_skein_relation_volume}{meqou-empirics/observations/no-skein-mass-relation.md}
-  \uses{meqou-foundations:thm:aether-parameter-exists}
-\emph{Let $\mathfrak{m}(K) =\allowbreak{} m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$ be a volume-proportional mass, where $\mathrm{Vol}$ is the hyperbolic volume of the complement (zero for a non-hyperbolic link), $\hbar_q \neq 0$, $m_e \neq 0$ and $\rho(4_1) \neq 0$; the bare topological carrier $\rho \equiv 1$ is included. Then there are no coefficients $a, b, c$ with $(a, b) \neq (0, 0)$ such that}
-\[
-a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)
-\]
-
-\emph{holds for every skein triple $(L_+, L_-, L_0)$.}
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) that the mass functional obeys no skein relation}]
-  \label{prf:skein-mass-relation}
-  \blockannot[compiled]{prf:skein-mass-relation}{QOU.Experimental.no_skein_relation_volume}{meqou-empirics/observations/skein-mass-relation-proof.md}
-  \uses{meqou-foundations:prop:markov-theorem, meqou-geometry-and-mass:thm:figure-eight-complement}
-The idea is to test a would-be skein relation on one crossing of the figure-eight knot. Changing or smoothing that crossing produces links with no hyperbolic volume, so a volume-proportional mass vanishes on them and the relation collapses to a multiple of the mass of $4_1$ alone. Since $4_1$ does have volume, the relation can only hold with zero coefficients.
-
-Take any volume-proportional ansatz $\mathfrak{m}(K) =\allowbreak{} m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$ (including $\rho \equiv 1$),
-with $m_e \neq 0$ and $\rho(4_1) \neq 0$, and suppose a relation
-\[
-  a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)
-\]
-held for every skein triple, with $(a, b) \neq (0, 0)$.
-
-The figure-eight knot $4_1$ is the closure of
-$\sigma_0\cdot\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. Let $x$ be the crossing of
-the first letter, which is positive. Changing $x$ gives
-$\sigma_0^{-1}\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. The braid relation gives
-$\sigma_0^{-1}\sigma_1^{-1}\sigma_0 =\allowbreak{} \sigma_1\sigma_0^{-1}\sigma_1^{-1}$, so this
-braid is $\sigma_1\sigma_0^{-1}\sigma_1^{-2}$, which is conjugate to
-$\sigma_0^{-1}\sigma_1^{-1}$; two Markov moves remove its
-two crossings, and its closure is the unknot. Smoothing $x$ gives
-$\sigma_1^{-1}\sigma_0\sigma_1^{-1}$, which is conjugate to
-$\sigma_0^{-2}\sigma_1$; one Markov move leaves $\sigma_0^{-2}$, whose closure is
-the Hopf link. So $(L_+\allowbreak{}, L_-\allowbreak{}, L_0) =\allowbreak{} (4_1, \unknot, \mathrm{Hopf})$. The
-complements of the unknot and of the Hopf link are a solid torus and
-$T^2 \times I$, which carry no hyperbolic structure, so their hyperbolic
-volume is $0$ \cite{thurston1978}. The relation gives
-$a\,\mathfrak{m}(4_1) = 0$.
-
-The figure-eight knot is amphichiral, and mirroring reverses the sign of
-every crossing while preserving hyperbolic volume. Applying the mirror to
-the triple above produces a triple $(L_+\allowbreak{}, L_-\allowbreak{}, L_0) =\allowbreak{} (\unknot, 4_1, \mathrm{Hopf}^*)$
-in which every term other than $4_1$ again has volume $0$, so
-$b\,\mathfrak{m}(4_1) = 0$.
-
-Since $(a, b) \neq (0, 0)$, $\mathfrak{m}(4_1) = 0$. But the complement of
-$4_1$ is hyperbolic with $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3) >\allowbreak{} 0$,
-and $m_e$, $\rho(4_1)$ are non-zero, so $\mathfrak{m}(4_1) \neq 0$. Hence no
-such relation exists. The step holds over any field, with the three volumes as inputs.
-\end{proof}
-
-\phantomsection\label{rem:skein-mass-relation}\phantomsection\label{rem:knot-volumes-verification}\begin{table}[htbp]
+\phantomsection\label{rem:epistemic-status-of-calibrations}\phantomsection\label{rem:mu-p-residual-two-readings}\phantomsection\label{rem:skein-mass-relation}\phantomsection\label{rem:knot-volumes-verification}\begin{table}[htbp]
   \centering
   \caption{Consistency check of $m_\mu / m_e$, the aether deformation parameter $q$, and $\hbar_q$}
   \label{tbl:knot-volumes-verification-table2-data}
@@ -4304,12 +4077,12 @@ The model chooses this term. It has to be a cell term and not a larger bond shar
 \begin{conjecture}[{A complete quartet closes its bonds' cup–caps into loops}]
   \label{conj:quartet-bonds-close-loop}
   \blockannot[drafted]{conj:quartet-bonds-close-loop}{QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop}{meqou-empirics/observations/quartet-bonds-close-loop.md}
-  \uses{conj:bond-energy-counts-both-ends, conj:bond-share-is-projector-trace, prop:quartet-singlet-closure}
+  \uses{conj:bond-energy-counts-both-ends, conj:bond-share-is-projector-trace, meqou-geometry-and-mass:prop:sl4-fundamental-quartet-zero-weight-closure}
 A bond is the cup–cap $e = q - \sigma = [2]_q P_0$. In the bulk each end of a bond sees the projector $P_0$, with occupancy $\mathrm{tr}\,P_0 = 1/[2]_q^2$, and the bond counts both ends (\hyperref[conj:bond-energy-counts-both-ends]{two ends}), so its share is $u_b = 2/[2]_q^2$.
 
 The conjecture is that inside a complete spin–isospin quartet, where all four strands are present, the cup–caps of the six bonds close into loops. An end then sees the whole cup–cap $e$, with occupancy $\mathrm{tr}\,e = 1/[2]_q$, and the quartet bond share is
 $u_Q \;=\allowbreak{}\; \frac{2}{[2]_q} \;=\allowbreak{}\; [2]_q\, u_b,$
-the bulk share times the loop value $[2]_q$. The difference $u_Q - u_b$ is the \hyperref[def:quartet-cell-term]{quartet cell} per unit bond energy, and it is $\tfrac12$ exactly at $q = 1$ (\hyperref[prop:quartet-loop-half]{the loop bound}). Why the loops close only when all four strands are present reduces to \hyperref[conj:closes-only-on-zero-weight]{the singlet premise}: a closed loop needs a zero-weight spin–isospin state, and only a complete quartet has one (\hyperref[prop:quartet-singlet-closure]{the singlet count}).
+the bulk share times the loop value $[2]_q$. The difference $u_Q - u_b$ is the \hyperref[def:quartet-cell-term]{quartet cell} per unit bond energy, and it is $\tfrac12$ exactly at $q = 1$ (\hyperref[prop:quartet-loop-half]{the loop bound}). Why the loops close only when all four strands are present reduces to \hyperref[conj:closes-only-on-zero-weight]{the singlet premise}: a closed loop needs a zero-weight spin–isospin state, and only a complete quartet has one (the singlet count).
 \end{conjecture}
 
 \begin{proposition}[{The closed-loop increment is at most one half, with equality only at q = 1}]
@@ -4359,48 +4132,14 @@ Suppose $S$ contains $e_i$ but not $e_j$. Changing the signs of $e_i$ and $e_j$ 
   \uses{prop:invariant-cell-empty-or-full}
 Nucleons in one cell occupy distinct spin–isospin states $p{\uparrow}, p{\downarrow}, n{\uparrow}, n{\downarrow}$, the four weights $\varepsilon_0, \dots, \varepsilon_3$ of the fundamental representation of Wigner's $SU(4)$, which satisfy the single relation $\varepsilon_0 +\allowbreak{} \varepsilon_1 +\allowbreak{} \varepsilon_2 +\allowbreak{} \varepsilon_3 =\allowbreak{} 0$. A cell $S$ then carries one antisymmetric state, of weight $\sum_{i \in S} \varepsilon_i$.
 
-The conjecture is that the cup–caps of a cell's bonds close into loops exactly when this state is invariant under $SU(4)$. Which cells have an invariant state is proved: \hyperref[prop:invariant-cell-empty-or-full]{only the empty cell and the complete quartet}, the same cells whose \hyperref[prop:quartet-singlet-closure]{weight is zero}. The sign changes in that proof lie in $SU(4)$, so it makes no difference whether all maps of determinant one are used or only the unitary ones. What is not derived is that the loops close when the state is invariant and only then. With it, the restriction to complete quartets that \hyperref[conj:quartet-bonds-close-loop]{the closed-loop reading} assumes follows.
+The conjecture is that the cup–caps of a cell's bonds close into loops exactly when this state is invariant under $SU(4)$. Which cells have an invariant state is proved: \hyperref[prop:invariant-cell-empty-or-full]{only the empty cell and the complete quartet}, the same cells whose weight is zero. The sign changes in that proof lie in $SU(4)$, so it makes no difference whether all maps of determinant one are used or only the unitary ones. What is not derived is that the loops close when the state is invariant and only then. With it, the restriction to complete quartets that \hyperref[conj:quartet-bonds-close-loop]{the closed-loop reading} assumes follows.
 \end{conjecture}
-
-\begin{proposition}[{Only a complete quartet has a zero-weight spin–isospin state}]
-  \label{prop:quartet-singlet-closure}
-  \blockannot[drafted]{prop:quartet-singlet-closure}{QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet}{meqou-empirics/observations/quartet-singlet-closure.md}
-  \uses{conj:closes-only-on-zero-weight, meqou-foundations:cor:vacuum-ring}
-Let $S$ be a set of distinct spin–isospin states among the four weights of $SU(4)$, with $\varepsilon_0 +\allowbreak{} \varepsilon_1 +\allowbreak{} \varepsilon_2 +\allowbreak{} \varepsilon_3 =\allowbreak{} 0$. Then $\sum_{i \in S} \varepsilon_i = 0$ exactly when $S$ is empty or holds all four states. So a cell of one, two or three distinct states has no zero-weight state, and under \hyperref[conj:closes-only-on-zero-weight]{the singlet premise} a nonempty cell closes its bond loops exactly when it is a complete quartet.
-
-The same conclusion is visible in the vacuum ring $\mathrm{End}(\emptystrand)$. A cell's bond loops become a closed diagram only through a morphism $\emptystrand \to \Lambda^{k} V$ into the cell's antisymmetric object. The centre of $SU(4)$ is generated by $i$ with $i^2 = -1$, acting on $\Lambda^k V$ by $i^k$ and on $\emptystrand$ by $1$, so such a morphism $f$ satisfies $i^k f = f$. For $k = 1, 2, 3$ the scalar $i^k$ is not $1$ in characteristic zero, so $f = 0$. Only $k = 4$, the complete quartet, reaches the vacuum ring.
-\end{proposition}
-
-\begin{proof}[{Proof that only a complete quartet has a zero-weight spin–isospin state}]
-  \label{prf:quartet-singlet-closure}
-  \blockannot[drafted]{prf:quartet-singlet-closure}{QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet}{meqou-empirics/observations/quartet-singlet-closure-proof.md}
-  \uses{prop:quartet-singlet-closure}
-The only relation among the four weights is that all four add to zero. So a sum of some of them vanishes only if it is a multiple of that relation, and a sum of distinct weights can only be no copies or one copy of it.
-
-In coordinates, $\sum_{i\in S}\varepsilon_i$ is the indicator vector of $S$ in $\mathbb Z^4$, read modulo the line spanned by $(1,1,1,1)$. It vanishes exactly when the indicator is $c\,(1,1,1,1)$ for some integer $c$. An indicator takes only the values $0$ and $1$, so it is constant, and $S$ is either empty ($c = 0$) or all four states ($c = 1$). Under the singlet premise, closing is the same as weight zero, so a nonempty cell closes exactly when it is all four states, which is a complete quartet.
-\end{proof}
-
-\begin{proposition}[{The Pauli ladder is the lowest exponent of a closed antisymmetric state}]
-  \label{prop:pauli-ladder-vacuum-scalar}
-  \blockannot[drafted]{prop:pauli-ladder-vacuum-scalar}{QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item}{meqou-empirics/observations/pauli-ladder-vacuum-scalar.md}
-  \uses{meqou-foundations:rem:exclusion-forces-convention-d, meqou-foundations:cor:vacuum-ring}
-Let $n$ particles of one label occupy distinct levels $S \subseteq \{0, 1, 2, \dots\}$, with level $j$ weighted $t^{j}$ as under exclusion. Then $2\sum_{j \in S} j \ge n(n-1)$, with equality for the ground filling $S = \{0, \dots, n-1\}$. So the closed antisymmetric state $\sum_{\vert S\vert  = n} t^{\sum S}$, an element of the vacuum ring, has lowest power $t^{n(n-1)/2}$. With two spin labels on each level, $2m$ particles have lowest exponent $m(m-1)$, which is the Pauli ladder energy at unit spacing.
-\end{proposition}
-
-\begin{proof}[{Proof that the Pauli ladder is the lowest exponent}]
-  \label{prf:pauli-ladder-vacuum-scalar}
-  \blockannot[drafted]{prf:pauli-ladder-vacuum-scalar}{QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item}{meqou-empirics/observations/pauli-ladder-vacuum-scalar-proof.md}
-  \uses{prop:pauli-ladder-vacuum-scalar}
-Exclusion means the $n$ levels are distinct, and $n$ distinct natural numbers can be no smaller, term by term, than $0, 1, \dots, n-1$.
-
-Add the levels one at a time, largest last. When the largest level $a$ is added to a set of $k$ smaller distinct levels, those $k$ levels all lie below $a$, so $a \ge k$. By induction the smaller set has $2\sum \ge k(k-1)$, and adding $a$ gives $2\sum \ge k(k-1) + 2k = (k+1)k$. The ground filling $\{0, \dots, n-1\}$ sums to $n(n-1)/2$ exactly. With two spin labels per level, filling levels $0, \dots, m-1$ twice gives $2 \cdot m(m-1)/2 = m(m-1)$, the ladder energy $d\,m(m-1)$ at $d = 1$.
-\end{proof}
 
 \begin{proposition}[{The level weight q² is the KMS modular factor of the hole–particle fibre}]
   \label{prop:modular-level-weight}
   \blockannot[drafted]{prop:modular-level-weight}{QOU.Nuclear.ModularLevelWeight.kms_density}{meqou-empirics/observations/modular-level-weight.md}
-  \uses{meqou-foundations:rem:exclusion-forces-convention-d, prop:pauli-ladder-vacuum-scalar}
-On the hole–particle fibre take the standard rigid duality form $E =\allowbreak{} \begin{psmallmatrix} 0 & 1 \\ -q^{-1} & 0 \end{psmallmatrix}$. Its modular operator is $E^{-1}E^{\mathsf T} =\allowbreak{} \mathrm{diag}(-q, -q^{-1})$, whose two eigenvalues stand in the ratio $q^2$. A state whose particle and hole weights stand in this modular ratio has particle density $\rho$ with $\rho\,(1 + q^2) = q^2$, which is the stationary density of the exclusion process and the Fermi–Dirac occupation at fugacity $q^2$. Weights $t^k$ on successive levels step by the constant factor $t$, so the \hyperref[prop:pauli-ladder-vacuum-scalar]{Pauli ladder} is equally spaced in modular units, with one step $-\ln t = -2\ln q$ at modular inverse temperature $1$. The energy unit of the modular flow is not fixed here.
+  \uses{meqou-foundations:rem:exclusion-forces-convention-d, meqou-geometry-and-mass:prop:exclusion-channel-distinct-level-minimum}
+On the hole–particle fibre take the standard rigid duality form $E =\allowbreak{} \begin{psmallmatrix} 0 & 1 \\ -q^{-1} & 0 \end{psmallmatrix}$. Its modular operator is $E^{-1}E^{\mathsf T} =\allowbreak{} \mathrm{diag}(-q, -q^{-1})$, whose two eigenvalues stand in the ratio $q^2$. A state whose particle and hole weights stand in this modular ratio has particle density $\rho$ with $\rho\,(1 + q^2) = q^2$, which is the stationary density of the exclusion process and the Fermi–Dirac occupation at fugacity $q^2$. Weights $t^k$ on successive levels step by the constant factor $t$, so the Pauli ladder is equally spaced in modular units, with one step $-\ln t = -2\ln q$ at modular inverse temperature $1$. The energy unit of the modular flow is not fixed here.
 \end{proposition}
 
 \begin{proof}[{Proof that the level weight is the modular factor}]
@@ -4935,7 +4674,7 @@ The third group answers three questions: how a nucleon shares its bonds, how the
 
 \textbf{Bonds.} \hyperref[conj:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[conj:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
 
-\textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[conj:em-coupling-form-b-additive]{Form B} is the rival zero-defect statement for $\alpha_{\mathrm{EM}}$.
+\textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[def:em-coupling-form-b-additive]{Form B} is a definition, the zero-defect truncation for $\alpha_{\mathrm{EM}}$, and \hyperref[prop:form-b-two-loop-exclusive]{it excludes the two-loop conjecture}.
 
 \textbf{Masses.} \hyperref[def:muon-lepton-relation]{The muon relation} is a choice of the model, and \hyperref[prop:muon-law-and-its-unit]{what is proved about it} is that it amounts to a choice of unit. Its ring form, the proton assembly, the cone sum and four related identities are proved over a commutative ring. Two remarks explain the factor $1/\hbar_q^2$ through \hyperref[rem:hbar-square-cone-jackson]{a Jackson cone} and \hyperref[rem:cone-nonabelian-stokes]{non-abelian Stokes}.
 
@@ -5028,13 +4767,40 @@ which are the Gibbs weights $p_+$ and $p_-$ at the inverse parameter $q = Q^{-1}
 The two-leg premise itself rests on a flat classical limit of the weak fibre: the categorical axioms alone allow a three-dimensional fibre with a rank-one antisymmetric channel, whose pivotal element has three eigenvalues and so different Gibbs weights. This input is a hypothesis, not proved; it forces fibre dimension two.
 \end{conjecture}
 
-\begin{conjecture}[{Form B: the zero-defect rival of the two-loop fine-structure fixed point}]
-  \label{conj:em-coupling-form-b-additive}
-  \blockannot[drafted]{conj:em-coupling-form-b-additive}{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{meqou-empirics/observations/em-coupling-form-b-additive.md}
-\textbf{The rival zero-defect statement.} Form B is the \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point} with nothing added at order $\alpha^2$ beyond the one-loop ladder, that is, with $c_2 = 0$: $1/\alpha =\allowbreak{} q[9]_q[10]_q +\allowbreak{} b_1(\mathrm{Bring})/\mathrm{Area}(\mathrm{Bring}) +\allowbreak{} c_0\alpha +\allowbreak{} c_1\alpha^2$, with the Form-B ladder coefficients $c_0, c_1$ and the one-loop measure the period share $2\mu_1 = a_0$, $a_0 = 1/(4\pi)$.
+\begin{definition}[{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}]
+  \label{def:em-coupling-form-b-additive}
+  \blockannot[drafted]{def:em-coupling-form-b-additive}{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{meqou-empirics/observations/em-coupling-form-b-additive.md}
+  \uses{conj:alpha-em-two-loop-bloch-schwinger}
+\emph{This definition records a choice of the model, not a derived statement.}
 
-The zero-mode term $2/(3\pi)$ is proved from the Bring tiling and Gauss–Bonnet, and the vertex-pair scalar $-h^2$ from the four-topology fermion loop. The one-loop measure $\mu_1$, the index $9$ and the additive assembly are conditional or open. Read as exact, Form B contradicts the two-loop conjecture: no $(q, \alpha)$ satisfies both, because the Bloch defect $\zeta(3) - \mathrm{Li}_3(q^{-2})$ is strictly positive for $q > 1$. The two-loop conjecture is the canonical form. Form B is stated beside it because the two differ in exactly one premise, the $\alpha^2$ term: Form B sets it to zero, the conjecture sets it to $c_2$. The Rydberg row computed with this $\alpha$ is not an independent test.
-\end{conjecture}
+\textbf{Form B.} Form B is the \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point} with the $\alpha^2$ term set to zero, that is, with $c_2 = 0$:
+$1/\alpha =\allowbreak{} q[9]_q[10]_q +\allowbreak{} b_1(\mathrm{Bring})/\mathrm{Area}(\mathrm{Bring}) +\allowbreak{} c_0\alpha +\allowbreak{} c_1\alpha^2,$
+with the Form-B ladder coefficients $c_0, c_1$ and the one-loop measure fixed by the period share $2\mu_1 = a_0$, $a_0 = 1/(4\pi)$.
+
+\textbf{Why it is a choice.} The two-loop conjecture and Form B differ in exactly one premise, the $\alpha^2$ term. Form B sets it to zero; the conjecture sets it to the Bloch defect coefficient $c_2$. Nothing on main selects $c_2 = 0$, and the coefficient $c_2$ is independent of the other terms (Lean \texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Form\allowbreak{}CTwo\allowbreak{}Loop\allowbreak{}Independence}), so the truncation is a named choice.
+
+\textbf{What is proved about it.} The zero-mode term $2/(3\pi)$ is proved from the Bring tiling and Gauss–Bonnet, and the vertex-pair scalar $-h^2$ from the four-topology fermion loop. The one-loop measure $\mu_1$, the index $9$ and the additive assembly are part of the choice. \hyperref[prop:form-b-two-loop-exclusive]{Form B and the two-loop conjecture have no common solution} for $q > 1$. The two-loop conjecture is the canonical form; Form B is stated beside it as the zero-defect truncation. The Rydberg row computed with this $\alpha$ is not an independent test.
+\end{definition}
+
+\begin{proposition}[{Form B and the two-loop fine-structure conjecture have no common solution}]
+  \label{prop:form-b-two-loop-exclusive}
+  \blockannot[drafted]{prop:form-b-two-loop-exclusive}{QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive.formB_formC_exclusive}{meqou-empirics/observations/form-b-two-loop-exclusive.md}
+  \uses{def:em-coupling-form-b-additive, conj:alpha-em-two-loop-bloch-schwinger}
+Let $q > 1$ and $\alpha > 0$. There is no pair $(q, \alpha)$ that satisfies both \hyperref[def:em-coupling-form-b-additive]{Form B} and the pinned \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point}.
+\end{proposition}
+
+\begin{proof}[{Proof that Form B and the two-loop conjecture exclude each other}]
+  \label{prf:form-b-two-loop-exclusive}
+  \blockannot[drafted]{prf:form-b-two-loop-exclusive}{}{meqou-empirics/observations/form-b-two-loop-exclusive-proof.md}
+  \uses{prop:form-b-two-loop-exclusive}
+First, Form B with its period share $2\mu_1 = a_0$ and heat-kernel coefficient $a_0 = 1/(4\pi)$ can be rewritten as the two-loop fixed point with the added term $c_2 = 0$. After that, both statements are fixed-point equations for $1/\alpha$ with the same tree term, the same Bring zero-mode term and the same one-loop ladder terms. They differ only in the added two-loop term $c_2\alpha^2$: Form B puts $c_2 = 0$, and the two-loop conjecture puts $H(q)\,\Delta(q)/(\pi\, b_1)$, where $H(q)$ is the Habiro norm, $\Delta(q) =\allowbreak{} \zeta(3) -\allowbreak{} \mathrm{Li}_3(q^{-2})$ is the Bloch defect and $b_1 = 8$ is the first Betti number of the Bring surface (genus $4$).
+
+Suppose one $(q, \alpha)$ satisfied both. Subtracting the two equations leaves the difference of the two values of $c_2$ times $\alpha^2$. Since $\alpha \neq 0$, the two coefficients must be equal, so $0 = H(q)\,\Delta(q)/(\pi\, b_1)$.
+
+The right-hand side is strictly positive for $q > 1$. The Habiro norm is a positive expression in $q$. The defect is positive because $\mathrm{Li}_3(x) =\allowbreak{} \sum_{n \ge 1} x^n/n^3$ is strictly increasing on $[0, 1]$ with $\mathrm{Li}_3(1) = \zeta(3)$, and $q^{-2} < 1$. And $\pi\, b_1 > 0$. So the equality $0 = H\,\Delta/(\pi b_1)$ is impossible, and no common solution exists.
+
+The argument uses nothing about the particular values of the shared terms: whatever the tree, zero-mode and ladder terms are, the single nonzero defect term separates the two equations.
+\end{proof}
 
 \begin{definition}[{Lepton relation for the muon mass}]
   \label{def:muon-lepton-relation}
@@ -5913,22 +5679,57 @@ The validation tables quote values. This section shows where some of them come f
 
 \hyperref[rem:dressed-quark-numerology-at-q0]{The dressed-quark remark} evaluates the quark mass split of Volume II at $q_0$. \hyperref[rem:m-tau-knot-prediction]{The τ remark} asks whether $m_\tau/m_e$ follows the pattern of the muon identity.
 
-Two theorems follow the pattern used throughout this volume: a ring identity, a hypothesis that gives it a physical reading, and a comparison. The Miyazawa exchange and pion-scale theorem is proved over any commutative ring for cleared magnetic numerators and axial couplings. \hyperref[conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture]{Its conjecture} evaluates it at the proton-pinned $q_0$, and \hyperref[rem:miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison]{the comparison} sets the result against measurement. The coupled beyond-Standard-Model theorem clears the one-loop gauge β polynomials as functions of the numbers of generations and Higgs doublets, and \hyperref[rem:coupled-qou-beyond-sm-predictive-system-comparison]{its comparison} evaluates them. The theorems need no measured input. Measured values enter only the comparisons.
+Two theorems follow the pattern used throughout this volume: a ring identity, a choice or hypothesis that gives it a physical reading, and a comparison. The Miyazawa exchange and pion-scale theorem is proved over any commutative ring for cleared magnetic numerators and axial couplings. The model turns it into numbers by three choices: \hyperref[def:pion-exchange-magnetic-shift]{a pion-exchange shift}, \hyperref[def:second-doublet-threshold]{a decoupling rung for the second doublet} and \hyperref[def:pion-length-scale-maps]{pion length maps}, all at the proton-pinned $q_0$. Then \hyperref[rem:miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison]{the comparison} sets the result against measurement. The coupled beyond-Standard-Model theorem clears the one-loop gauge β polynomials as functions of the numbers of generations and Higgs doublets, and \hyperref[rem:coupled-qou-beyond-sm-predictive-system-comparison]{its comparison} evaluates them. The theorems need no measured input. Measured values enter only the comparisons.
 
-\phantomsection\label{rem:dressed-quark-numerology-at-q0}\phantomsection\label{rem:m-tau-knot-prediction}\begin{conjecture}[{Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps (conditional)}]
-  \label{conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture}
-  \blockannot[drafted]{conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture}{}{meqou-empirics/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.md}
-  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-foundations:def:aether-parameter, meqou-standard-model:def:borromean-baryon, conj:deuteron-counit-skein-binding}
-Under the algebraic framework of the Miyazawa exchange and pion-scale theorem evaluated at the proton-pinned aether deformation parameter $q_0$ with electron mass $m_e$, derived proton mass $m_p(q_0)$, and charged-pion mass $m_{\pi^\pm}$ ($\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$):
+\phantomsection\label{rem:dressed-quark-numerology-at-q0}\phantomsection\label{rem:m-tau-knot-prediction}\begin{definition}[{Two-body pion-exchange shift of the isovector magnetic element}]
+  \label{def:pion-exchange-magnetic-shift}
+  \blockannot[drafted]{def:pion-exchange-magnetic-shift}{QOU.PionExchangeMagneticShift}{meqou-empirics/observations/pion-exchange-magnetic-shift.md}
+  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-foundations:def:aether-parameter, meqou-standard-model:conj:shared-spin-isospin-element}
+Let $G_0 = 3 - 4/[3]_{q_0}$ be the spin–isospin element of one quark in the nucleon and $d = [3]_{q_0}/[2]_{q_0}^2$ the axial depletion, at the deformation parameter $q_0$. The model reads the axial coupling and the ratio of the magnetic moments as
+$g_A =\allowbreak{} d\,G_0, \qquad \frac{\mu_p}{\mu_n} =\allowbreak{} \frac{1 + 3\,(G_0 + \delta G)}{1 - 3\,(G_0 + \delta G)}.$
+The shift $\delta G$ stands for the pion exchanged between two quarks \cite{miyazawa1951,ericson-weise1988}. It enters the magnetic element only. This differs in two ways from the conjecture of one shared element: there the neutron element carries a factor $q^2$, which this ratio does not have, and the magnetic and axial channels read the same element, which a nonzero $\delta G$ prevents.
+
+The model does not fix $\delta G$. With $\hbar_{q_0} = 1 - q_0^{-1}$, $h = q_0 - q_0^{-1}$ and $\varepsilon = m_{\pi^\pm}/m_p(q_0)$, four values are computed side by side and none is selected:
+
+\begin{itemize}
+  \item the Reeb step, $\delta G =\allowbreak{} \hbar_{q_0}\,d\,\varepsilon$;
+  \item the skein crossing, $\delta G =\allowbreak{} \tfrac12\,h\,d\,\varepsilon$;
+  \item the one-loop chiral value, $\delta G =\allowbreak{} \tfrac{1}{2\pi}\,d^2\varepsilon$;
+  \item the Jucys–Murphy diquark value, $\delta G =\allowbreak{} \dfrac{h^2(h^2 + 2)}{[3]_{q_0}}\,\varepsilon$.
+\end{itemize}
+
+All four are positive for $q_0 > 1$. By the exchange theorem a positive shift keeps $g_A$ and the sum $\mu_p + \mu_n$ and raises $\mu_p/\mu_n$; the theorem needs $3G_0 > 1$, which holds because $[3]_{q_0} \ge 3$ gives $G_0 \ge \tfrac53$. Two pions have even $G$-parity, as the isovector electromagnetic current does and the axial current does not; this is the reason given for shifting one element and not the other. Deriving the size of the shift from the action is open.
+\end{definition}
+
+\begin{definition}[{The decoupling rung of the second Higgs doublet}]
+  \label{def:second-doublet-threshold}
+  \blockannot[drafted]{def:second-doublet-threshold}{QOU.SecondDoubletThreshold}{meqou-empirics/observations/second-doublet-threshold.md}
+  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-foundations:def:aether-parameter}
+Above the electroweak scale the model has a second Higgs doublet $H_2$, of Type II: one doublet couples to the up-type quarks, the other to the down-type quarks and charged leptons. It is a non-carrier Hecke $(2,1)$-hook state of $H_3(q)$ in the ultraviolet threshold sector rather than an electroweak torus-link carrier. It decouples at an integer Sweedler rung
+$M_{H_2}^{(k_H)}(q_0) =\allowbreak{} M_Z(q_0)\,(q_0^2 -\allowbreak{} 1)^{-k_H}.$
+Here $k_H$ is a free named integer with $1 \le k_H \le k_R$, where $k_R$ is the rung of the right-handed scale. The value $k_H = 0$ is excluded by the one-doublet count of N12, and no structural route fixes $k_H$ (second-doublet rung remark). The bottom-quark comparison imposes $y_b = y_\tau$ at the color–lepton threshold $M_{4C}^{(k_U)} =\allowbreak{} M_Z(q_0)\,(q_0^2 -\allowbreak{} 1)^{-k_U}$ with $k_U = 7$ \cite{chanowitz-ellis-gaillard1977,buras-ellis-gaillard-nanopoulos1978}. It takes the rungs below that threshold, $1 \le k_H \le 6$, as a scan, and no rung is selected. The endpoints $k_H = 0$ and $k_H = k_U$ are computed as limits only; for $k_H = 0$ the running stops at $v_{\mathrm{EW}}/\sqrt2$ with two doublets all the way.
+
+At the rung the coefficient of $y_t^2$ in the running of $y_b/y_\tau$ changes from $+\tfrac12$ above $M_{H_2}^{(k_H)}$, with two doublets, to $-\tfrac32$ below it, with one. For a doublet of Type II this change is not a further choice: it is item 2 of the exchange theorem.
+\end{definition}
+
+\begin{definition}[{Pion length maps for scattering, polarizabilities and deconfinement}]
+  \label{def:pion-length-scale-maps}
+  \blockannot[drafted]{def:pion-length-scale-maps}{QOU.PionLengthScaleMaps}{meqou-empirics/observations/pion-length-scale-maps.md}
+  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-standard-model:def:borromean-baryon, meqou-foundations:def:aether-parameter, conj:deuteron-counit-skein-binding, def:pion-exchange-magnetic-shift}
+The model gives its dimensionless network numbers a length or an energy through the pion, $\bar\lambda_\pi =\allowbreak{} \hbar c/m_{\pi^\pm}$. Let $D_\infty$ and $\alpha_{\mathrm{SM}}$ be the numbers $D_\infty = (2q^2+1)^2/\Delta(q)$ and $\alpha_{\mathrm{SM}} =\allowbreak{} \bigl((2q^2+\allowbreak{}1)/(q(q^2+\allowbreak{}1))\bigr)^2$ of the grounded Borromean network with $\Delta(q) = q(q^2+1)(3q^2+1)$, and $\gamma = (1 + q^{-1})/2$, all at the deformation parameter $q = q_0$. Where two values are listed, both are computed and neither is selected.
 
 \begin{enumerate}
-  \item \emph{Two-body isovector pion-exchange magnetic shift.} On the mirror-invariant spin-up constituent-quark state with one-body spin--isospin element $G_0(q_0) = 3 - 4/[3]_{q_0}$ and $(2,1)$ axial depletion $d(q_0) = [3]_{q_0}/[2]_{q_0}^2$, two-pion $G$-parity protects the one-nucleon axial coupling $g_A(q_0) = d(q_0)\,G_0(q_0)$ while the dimensionless two-quark pion-in-flight and pair-current shift $\delta G_{\mathrm{MEC}}(q_0, m_{\pi^\pm}/m_p(q_0)) >\allowbreak{} 0$ \cite{miyazawa1951,ericson-weise1988} enters the isovector magnetic element $G_{\mathrm{mag}} =\allowbreak{} G_0(q_0) +\allowbreak{} \delta G_{\mathrm{MEC}}$ across the parameter-free Reeb-step ($\hbar_{q_0}\,d(q_0)\,m_{\pi^\pm}/m_p$), skein-crossing ($\tfrac{1}{2}(q_0 -\allowbreak{} q_0^{-1})\,d(q_0)\,m_{\pi^\pm}/m_p$), one-loop chiral ($\tfrac{1}{2\pi}\,d(q_0)^2\,m_{\pi^\pm}/m_p$), and Jucys--Murphy diquark ($h_{q_0}^2(h_{q_0}^2+\allowbreak{}2)/[3]_{q_0} \cdot m_{\pi^\pm}/m_p$) channels.
-  \item \emph{Sweedler heavy-doublet threshold between Pati--Salam unification and the electroweak scale.} Below the Pati--Salam color--lepton threshold $M_{4C}^{(k_U)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_U}$ ($y_b = y_\tau$ \cite{chanowitz-ellis-gaillard1977,buras-ellis-gaillard-nanopoulos1978}), the second Higgs doublet $H_2$, a non-carrier Hecke $(2,1)$-hook state of $H_3(q)$ in the ultraviolet threshold sector rather than an electroweak torus-link carrier, decouples at an integer Sweedler rung $M_{H_2}^{(k_H)}(q_0) =\allowbreak{} M_Z(q_0)(q_0^2 -\allowbreak{} 1)^{-k_H}$, where $k_H$ is a free named integer with $1 \le k_H \le k_R$ ($k_H = 0$ is excluded by the one-doublet count of N12, and no structural route fixes $k_H$, second-doublet rung remark); this item takes the rungs below $M_{4C}^{(k_U)}$, $1 \le k_H \le 6$. At the rung it switches the bottom--tau top-Yukawa anomalous-dimension coefficient from $c_{\mathrm{top}}^{(2\mathrm{HDM})} =\allowbreak{} +1/2$ above $M_{H_2}^{(k_H)}$ to $c_{\mathrm{top}}^{(1\mathrm{HDM})} =\allowbreak{} -3/2$ below $M_{H_2}^{(k_H)}$.
-  \item \emph{Pion-Compton dimensional maps for nucleon scattering, dipole polarizabilities, and thermal deconfinement.} Combining $\bar\lambda_\pi$, \hyperref[conj:deuteron-counit-skein-binding]{the counit-skein deuteron binding energy} $B_d(q_0) =\allowbreak{} \tfrac{1}{3}m_e [3]_{q_0}[4]_{q_0}(1 +\allowbreak{} h_{q_0}^2)$, the grounded Borromean baryon Tait-network compliance $D_\infty(q_0) =\allowbreak{} D_{\infty,\mathrm{num}}(q_0)/\Delta(q_0)$, and the gyrator modulus $\gamma(q_0) = (1 + q_0^{-1})/2$ maps the ${}^3S_1$ effective range $r_{0t} \in \{\tfrac{6}{5}\bar\lambda_\pi, D_\infty(q_0)\tfrac{6}{5}\bar\lambda_\pi\}$ to $a_t =\allowbreak{} [\gamma_d(1 -\allowbreak{} \tfrac{1}{2}\gamma_d r_{0t})]^{-1}$, the sub-saddle compliance excess $D_\infty(q_0) - 1 > 0$ to $a_s \in \{-\allowbreak{}\bar\lambda_\pi/[2(D_\infty(q_0)-\allowbreak{}1)], -\bar\lambda_\pi/[2\gamma(q_0)(D_\infty(q_0)-\allowbreak{}1)]\}$ and ${}^1S_0$ crossover $E_{\mathrm{lab}} \in \{\alpha_{\mathrm{SM}}(q_0) m_{\pi^\pm}, \gamma(q_0)^2\alpha_{\mathrm{SM}}(q_0) m_{\pi^\pm}\}$, the Goldberger--Treiman chiral loop volume $\tfrac{5\pi}{6}\alpha_{\mathrm{EM}}(q_0)(m_{\pi^\pm}/m_p)^2\bar\lambda_\pi^3$ to $(\alpha_E^{(p)}, \beta_M^{(p)})$, and the algebraic deconfinement roots $q_D$ and $q_N$ to the thermal crossover temperature $T_c$ \cite{hotqcd2019}.
+  \item \emph{Two nucleons, spin one.} With \hyperref[conj:deuteron-counit-skein-binding]{the deuteron binding energy} $B_d$ and $\gamma_d = \sqrt{m_p B_d}/\hbar c$, the scattering length is
+$a_t =\allowbreak{} \frac{1}{\gamma_d\,(1 - \tfrac12\gamma_d r)}, \qquad r \in \bigl\{\tfrac65\bar\lambda_\pi,\; \tfrac65 D_\infty\bar\lambda_\pi\bigr\}.$
+  \item \emph{Two nucleons, spin zero.} The scattering length is $a_s =\allowbreak{} -\bar\lambda_\pi/\bigl(2(D_\infty -\allowbreak{} 1)\bigr)$, or the same divided by $\gamma$. The energy at which the phase shift changes sign is $E_{\mathrm{lab}} =\allowbreak{} \alpha_{\mathrm{SM}}\,m_{\pi^\pm}$, or the same times $\gamma^2$.
+  \item \emph{Polarizabilities of the proton.} The electric one is
+$\alpha_E =\allowbreak{} \tfrac{5\pi}{6}\,\alpha_{\mathrm{EM}}\Bigl(\frac{m_{\pi^\pm}}{m_p}\Bigr)^2\bar\lambda_\pi^3,$
+or the same times $\gamma^2$. This is the leading chiral loop under the model hypothesis $m_p g_A = 4\pi f_\pi$, which is not the Goldberger–Treiman relation. The magnetic one is $\beta_M =\allowbreak{} \gamma^2\alpha_E/(q +\allowbreak{} q^{-1})^2$; the loop value $\beta_M = \alpha_E/10$ is computed for comparison.
+  \item \emph{Deconfinement.} With $q_D, q_N > 1$ the two deconfinement roots, $(q_\bullet -\allowbreak{} q_\bullet^{-1})^2 =\allowbreak{} x_\bullet$ for the positive solutions of $(2x_D + 3)^2 = 19$ and $(x_N + 1)^2 = 3$, the temperature is $T_c =\allowbreak{} \tfrac12(q_\bullet +\allowbreak{} q_\bullet^{-1})\,m_{\pi^\pm}$. Two other maps are computed for comparison, $T_c =\allowbreak{} \sqrt8\,f_\pi\sqrt{\log(q_\bullet/q_0)}$ and $T_c =\allowbreak{} \sqrt8\,f_\pi\sqrt{q_\bullet - q_0}$. Here $4\pi f_\pi = m_p g$ with $g = \tfrac53\,[3]_{q_0}/[2]_{q_0}^2$, which has the classical $\tfrac53$ in place of the element $G_0$ of \hyperref[def:pion-exchange-magnetic-shift]{the magnetic shift}.
 \end{enumerate}
 
-The Sweedler decoupling integer $k_H$ is not a hypothesis to be confirmed but a free named integer, scanned over its range; no rung is selected. Because identifying a particular two-quark loop normalization or thermal holonomy map with the physical realization requires a dynamical derivation from the categorical action beyond the polynomial identities of the theorem, these bridge assignments remain conditional hypotheses.
-\end{conjecture}
+Each map is a choice. What is proved about them is in item 3 of the exchange theorem: $D_\infty > 1$ for $1 \le q \le \tfrac{10}{9}$, so $a_s$ is negative there; $0 < 4\beta_M < \alpha_E$ for $q > 1$ and $\alpha_E > 0$; and $T_c$ of the first map is larger at $q_N$ than at $q_D$. A derivation of any of the maps from the action is open.
+\end{definition}
 
 \phantomsection\label{rem:miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison}\phantomsection\label{rem:coupled-qou-beyond-sm-predictive-system-comparison}\phantomsection\label{rem:nonabelian-koszul-and-generic-strand-pullback-comparison}\section{Terminal resolution}
 \label{sec:mass-predictions-derivations-terminal-resolution-proof}
@@ -6235,7 +6036,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Post-Wall A
 
 Direct diagonalisation of $H_A(q)$ grows factorially with $A$ and stalls near $k = 12$ strands. This section shows how the magic numbers can be reached anyway, and compares the result with other accounts of nuclear shells.
 
-\hyperref[conj:magic-numbers-from-q]{The magic-numbers conjecture} proposes that a Wedderburn-weighted character signal, computed from $q_0$ alone, carries nuclear shell structure. \hyperref[rem:magic-numbers-from-q-computation]{The computation remark} records how the signal was evaluated and how it depends on $q$. A geometric reading as ranks of symmetric lattices in the homology of Bring's surface is not possible: \hyperref[prop:bring-lattice-ranks]{such ranks are divisible by four}, and four of the seven magic numbers are not. \hyperref[rem:k12-barrier-bypass]{The barrier-bypass remark} explains why the matrix computation stops before $k = 12$, and why a homological statement would not meet that limit.
+\hyperref[conj:magic-numbers-from-q]{The magic-numbers conjecture} proposes that a Wedderburn-weighted character signal, computed from $q_0$ alone, carries nuclear shell structure. \hyperref[rem:magic-numbers-from-q-computation]{The computation remark} records how the signal was evaluated and how it depends on $q$. A geometric reading as ranks of symmetric lattices in the homology of Bring's surface is not possible: such ranks are divisible by four, and four of the seven magic numbers are not. \hyperref[rem:k12-barrier-bypass]{The barrier-bypass remark} explains why the matrix computation stops before $k = 12$, and why a homological statement would not meet that limit.
 
 The rest of the section places the result in context. It covers \hyperref[rem:q-deformed-nuclear-models-comparison]{other $q$-deformed nuclear models}, \hyperref[rem:shell-threading-energy]{the shell threading energy}, and two dictionaries to classical nuclear physics, \hyperref[rem:bw-mass-decomposition-dictionary]{Bethe–Weizsäcker} and \hyperref[rem:strutinsky-from-graded-trace]{Strutinsky}. The claims here are conjectures with their evidence. Nothing new is proved.
 
@@ -6308,30 +6109,6 @@ All three parts come down to counting states and comparing two linear expression
 The closures are identities over $\mathbb{N}$, and the two comparisons hold over any ordered commutative ring.
 \end{proof}
 
-\begin{proposition}[{Symmetric sublattices in the homology of Bring's surface have rank divisible by four}]
-  \label{prop:bring-lattice-ranks}
-  \blockannot[drafted]{prop:bring-lattice-ranks}{QOU.BringsSurface.RieraRodriguez.four_dvd_finrank_of_stable}{meqou-empirics/observations/bring-lattice-ranks.md}
-  \uses{meqou-foundations:def:brings-coordinate-ring}
-\emph{Let $B$ be Bring's surface, with its action of $S_5$, and let $L \subset H_1(B, \mathbb{Z})^{k}$ be a subgroup that is stable under $S_5$. Then the rank of $L$ is divisible by $4$. In particular, it is not $2$, $50$, $82$ or $126$.}
-
-It is enough that $L$ is stable under one element of order $5$.
-
-The seven observed nuclear magic numbers are $2, 8, 20, 28, 50, 82, 126$. So they are not the ranks of seven $S_5$-stable lattices in powers of the homology of Bring's surface. The proposition does not exclude $8$, $20$ and $28$, but it does not single them out among the multiples of $4$ either.
-\end{proposition}
-
-\begin{proof}[{Proof that symmetric sublattices in the homology of Bring's surface have rank divisible by four}]
-  \label{prf:bring-lattice-ranks}
-  \blockannot[drafted]{prf:bring-lattice-ranks}{}{meqou-empirics/observations/bring-lattice-ranks-proof.md}
-  \uses{prop:bring-lattice-ranks}
-The idea is that an automorphism of order $5$ turns $L$ into a module over the ring of fifth roots of unity, and that ring has rank $4$.
-
-\textbf{No invariant homology.} Let $\alpha \in S_5$ have order $5$. It acts on $B$, which has genus $4$. If the quotient has genus $h$ and $\alpha$ has $f$ fixed points, the Riemann–Hurwitz formula says that $6 = 5(2h - 2) + 4f$. The only solution in integers $h, f \geq 0$ is $h = 0$, $f = 4$. So the quotient is a sphere and has no first homology. The part of $H_1(B, \mathbb{Q})$ that is fixed by $\alpha$ is the homology of the quotient, hence it is $0$. The image of $1 +\allowbreak{} \alpha +\allowbreak{} \alpha^2 +\allowbreak{} \alpha^3 +\allowbreak{} \alpha^4$ is fixed by $\alpha$, so this sum is $0$ on $H_1(B, \mathbb{Q})$, and then also on the free group $H_1(B, \mathbb{Z})$ and its powers. The integer matrix of $\alpha$ in \cite{riera-rodriguez-1992} confirms this by direct computation, and that is the form that the Lean proof uses.
-
-\textbf{The rank.} Since $L$ is stable under $\alpha$, the vector space $V = L \otimes \mathbb{Q}$ has an endomorphism that is killed by $\Phi(x) = 1 + x + x^2 + x^3 + x^4$. This polynomial is irreducible over $\mathbb{Q}$, so $K = \mathbb{Q}[x]/(\Phi)$ is a field of degree $4$, and $V$ is a vector space over $K$. Therefore $\operatorname{rank} L =\allowbreak{} \dim_{\mathbb{Q}} V =\allowbreak{} 4 \dim_K V$.
-
-The numbers $2$, $50$, $82$ and $126$ leave the remainder $2$ on division by $4$, so none of them is such a rank.
-\end{proof}
-
 \phantomsection\label{rem:k12-barrier-bypass}\phantomsection\label{rem:q-deformed-nuclear-models-comparison}\phantomsection\label{rem:shell-threading-energy}\phantomsection\label{rem:bw-mass-decomposition-dictionary}\begin{table}[htbp]
   \centering
   \caption{Seven-term dictionary: each empirical Bethe-Weizsäcker term (volume, surface, Coulomb, asymmetry, pairing, Wigner, shell) mapped to its Schur-Weyl partition stratum $\lambda$ and algebraic origin in the categorical $q$-hook product.}
@@ -6343,7 +6120,7 @@ Macroscopic property & Empirical BW fitting term & Canonical structural replacem
 \midrule
 Strong Binding Extensivity & Volume $a_V \cdot A$ & JSJ-additive volume scaling via the categorical $q$-CLT. \\
 Boundary Penalty & Surface $a_S \cdot A^{2/3}$ & Boundary deficit in the Markov trace. \\
-Electrostatic Penalty & Coulomb $a_C \cdot Z(Z-1)/A^{1/3}$ & Not derived. A wedge-product asymmetry over proton-proton crossings was proposed; no braid insertion or invariant pair coupling gives a Coulomb pair term at $n = 6$. \\
+Electrostatic Penalty & Coulomb $a_C \cdot Z(Z-1)/A^{1/3}$ & Not derived. A wedge-product asymmetry over proton-proton crossings was proposed; no braid insertion or invariant pair coupling gives a Coulomb pair term on all flavour sectors at $n = 6$. \\
 Flavor Imbalance & Asymmetry $a_{\mathrm{sym}} \cdot (N-Z)^2/A$ & Fermionic exclusion cost on the categorical state $\psi$. \\
 Even-Even Stability & Pairing $\pm a_P/\sqrt{A}$ & Topological closure of identical-flavor Hopf loops. \\
 Magic Numbers & Shell correction $\delta_{\mathrm{shell}}(A)$ & Discrete stability peaks from the exact fractional occupancy capacity. \\
@@ -6449,7 +6226,7 @@ Back on the nuclear chart, this section tests the valley of stability isotope by
 
 \hyperref[rem:valley-table]{The valley table} compares the continuous β-stability line with representative stable isotopes across the periodic table. \hyperref[ex:hydrogen-knot-structure]{Hydrogen as a knot structure} writes out the simplest atom in full: its component knots, the sources of its mass, and its line spectrum. \hyperref[rem:sdp-regime-switch]{The SDP regime switch} extends linear-programming operator selection to semidefinite programming, and \hyperref[rem:sdp-regime-switch-interpretation]{its interpretation} records a sign flip in the coefficients at $q_0$. \hyperref[rem:alpha-decay-gamow-tunneling]{α-decay tunnelling} tests the derived fine-structure coupling and the nuclear contact length together, through the Gamow factor.
 
-Two theorems close the section in this volume's pattern of ring identity, physical hypothesis and comparison. The first gives Coulson bent bonds and α preformation, with \hyperref[rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison]{its comparison}. The second gives the surface symmetry skin and the α quartet, with \hyperref[conj:surface-symmetry-skin-and-alpha-quartet-hypothesis]{its hypothesis} and \hyperref[rem:surface-symmetry-skin-and-alpha-quartet-comparison]{comparison}.
+Two theorems close the section in this volume's pattern of ring identity, physical input and comparison. The first gives Coulson bent bonds and α preformation, with \hyperref[rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison]{its comparison}. The second gives the surface symmetry skin and the α quartet, with \hyperref[def:surface-skin-exchange-quartet-terms]{the terms the model chooses}, \hyperref[prop:exchange-and-skin-lower-mirror-splitting]{a bound on mirror splittings} and \hyperref[rem:surface-symmetry-skin-and-alpha-quartet-comparison]{the comparison}.
 
 \phantomsection\label{rem:valley-table}\begin{table}[htbp]
   \centering
@@ -6559,20 +6336,67 @@ ${}^{40}\mathrm{Ca}$ & 20 & 20 & $\approx 0$ & $\approx 0$ & $+0.003$ \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:sdp-regime-switch-interpretation}\phantomsection\label{rem:alpha-decay-gamow-tunneling}\phantomsection\label{rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison}\begin{conjecture}[{Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses (conditional)}]
-  \label{conj:surface-symmetry-skin-and-alpha-quartet-hypothesis}
-  \blockannot[spec]{conj:surface-symmetry-skin-and-alpha-quartet-hypothesis}{QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.SurfaceSymmetrySkinAndAlphaQuartetPremises}{meqou-empirics/observations/surface-symmetry-skin-and-alpha-quartet-hypothesis.md}
-  \uses{meqou-standard-model:thm:surface-symmetry-skin-and-alpha-quartet, meqou-foundations:def:aether-parameter, meqou-standard-model:def:borromean-baryon}
-Evaluate the surface symmetry-skin and quartet theorem at the proton-pinned deformation parameter $q_0$, electron mass $m_e$, derived Borromean baryon mass $m_p(q_0)$, and charged-pion mass $m_{\pi^\pm}$ ($\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$). Three physical bridge assignments connect the polynomial identities to nuclear observables:
+\phantomsection\label{rem:sdp-regime-switch-interpretation}\phantomsection\label{rem:alpha-decay-gamow-tunneling}\phantomsection\label{rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison}\begin{definition}[{Symmetry-skin, exchange, damping and surface-quartet terms of the binding energy}]
+  \label{def:surface-skin-exchange-quartet-terms}
+  \blockannot[drafted]{def:surface-skin-exchange-quartet-terms}{QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.SurfaceSymmetrySkinAndAlphaQuartetPremises}{meqou-empirics/observations/surface-skin-exchange-quartet-terms.md}
+  \uses{meqou-standard-model:thm:surface-symmetry-skin-and-alpha-quartet, meqou-foundations:def:aether-parameter}
+For a nucleus with $Z$ protons and $N$ neutrons put $A = Z + N$ and $D = \vert N - Z\vert $. In the bulk regime, $A \ge 17$, the model offers four changes to its binding energy; ⁴He takes only the Coulomb change, and the other light nuclei are built from cluster formulas. Item 1 is computed alone and items 3 and 4 are computed together, while item 2 is computed only with item 1; \hyperref[rem:surface-symmetry-skin-and-alpha-quartet-comparison]{the comparison} reports seven combinations, none of which is selected. Below, $R_0 = \bar\lambda_\pi A^{1/3}$.
 
 \begin{enumerate}
-  \item \emph{Two-component surface-skin symmetry partition.} The surface-to-volume capacitor $\kappa_{S/V}(q_0) =\allowbreak{} \tfrac{9}{4} q_0^{-1} >\allowbreak{} 0$ \cite{myers-swiatecki1969,danielewicz2003} screens the potential supermultiplet contribution $\vert N -\allowbreak{} Z\vert (\vert N -\allowbreak{} Z\vert  +\allowbreak{} 2)/A$. The Fermi-gas kinetic contribution scales purely with $(N - Z)^2 / A$ and carries zero linear $\vert N - Z\vert $ cusp.
-  \item \emph{Fock--Slater exchange and charge-symmetry-breaking core polarization.} Subtracting Fermi-hole exchange $-c_{\mathrm{FS}}(Z^{4/3} - Z)$ ($c_{\mathrm{FS}} =\allowbreak{} \tfrac{5}{4}(3/2\pi)^{2/3} >\allowbreak{} 0$) and neutron-skin compression $R_p(Z, N) < R_0$ lowers the single-Yukawa Coulomb integral. Closing $T = 1/2$ mirror splittings simultaneously with heavy actinide slopes requires a compensating short-range charge-symmetry-breaking attraction \cite{nolen-schiffer1969}.
-  \item \emph{Periodic-orbit $k^2 = 4$ Strutinsky damping and surface $K_4$ quartet pocket.} Along deformed $\alpha$-decay chains, the $k = 2$ skew harmonic $P_2(f)$ damps as $\exp(-4\theta_2^2)$ ($k^2 = 4 > 1$; cf. the shell-correction method \cite{strutinsky1967}) under exact parent--daughter table differences. Mott-unblocked surface $(2p, 2n)$ quartets condense with the parameter-free quantum star--mesh scale $B_{K_4}^{\mathrm{surf}}(Z, N) =\allowbreak{} 3 w_{\mathrm{tet}}(q_0) A^{-1/3} u(f_p) u(f_n) \ge\allowbreak{} 0$.
+  \item \emph{Symmetry skin.} Before the change the symmetry energy is
+$\frac{2\,a_{\mathrm{kin}}}{1 + \kappa A^{-1/3}}\cdot\frac{D(D+2)}{A}, \qquad \kappa =\allowbreak{} \tfrac94\,q_0^{-1},$
+at the deformation parameter $q_0$, with $a_{\mathrm{kin}} =\allowbreak{} \tfrac16\bigl(\tfrac{3\pi^2}{4}\bigr)^{2/3} m_{\pi^\pm}^2/m_p$, one third of the Fermi energy at density $1/(2\bar\lambda_\pi^3)$. In the first variant one half of $2D(D+2)$ is read as kinetic and loses its linear term, so $2D(D+2)$ becomes $D^2 + D(D+2)$. In the second variant the two halves also get their own strengths,
+$a_{\mathrm{K}}\,\frac{D^2}{A} +\allowbreak{} \frac{a_{\mathrm{V}}}{1 + \kappa' A^{-1/3}}\cdot\frac{D(D+2)}{A}, \qquad \kappa' =\allowbreak{} \kappa\,\frac{a_{\mathrm{S}}}{a_{\mathrm{V}}},$
+with $a_{\mathrm{K}}$ one third of the Fermi energy of the pion-sphere density, and $a_{\mathrm{V}}$, $a_{\mathrm{S}}$ the volume and surface coefficients of the bulk binding energy. The form follows the droplet model \cite{myers-swiatecki1969,danielewicz2003}.
+  \item \emph{Exchange and neutron skin.} The pair count $Z(Z-1)$ of the Coulomb energy is replaced by $Z(Z-\allowbreak{}1) -\allowbreak{} c_{\mathrm{FS}}\,(Z^{4/3} -\allowbreak{} Z)$, with the Slater value
+$c_{\mathrm{FS}} =\allowbreak{} \tfrac54\Bigl(\frac{3}{2\pi}\Bigr)^{2/3},$
+and the radius $R_0$ of the charge is replaced by the proton radius
+$R_p =\allowbreak{} R_0\Bigl(1 -\allowbreak{} \tfrac13\,\frac{\kappa A^{-1/3}}{1 + \kappa A^{-1/3}}\,I(1 +\allowbreak{} I)\Bigr), \qquad I =\allowbreak{} \frac{N - Z}{A}.$
+  \item \emph{Damping.} Let $\theta_2^2$ be the squared quadrupole deformation $\beta_2$ in units of its largest value $\sqrt{4\pi/5}\,A^{-1/3}$. The two parts $P_1$ and $P_2$ of the shell energy in the quartet theorem both carry the factor $e^{-\theta_2^2}$ before the change. The change gives $P_2$ the factor $e^{-4\theta_2^2}$, so that $P_k$ carries $e^{-k^2\theta_2^2}$ for $k = 1, 2$ (compare \cite{strutinsky1967}).
+  \item \emph{Surface quartet.} Together with item 3, and with $w_{\mathrm{tet}} =\allowbreak{} b\,[2]_{q_0}[3]_{q_0}/[4]_{q_0}$ for the unlike pair weight $b$ and $u(f) = 4f(1-f)$ at the filling fractions $f_p, f_n$ of the open proton and neutron shells, the binding energy gains
+$B(Z, N) =\allowbreak{} 3\,w_{\mathrm{tet}}\,A^{-1/3}\,u(f_p)\,u(f_n).$
 \end{enumerate}
 
-Deriving the charge-symmetry-breaking counterterm and the radial Mott-unblocking profile directly from the many-nucleon transfer operator requires a microscopic reduction beyond the polynomial theorem, so these assignments stand as conditional hypotheses.
-\end{conjecture}
+Each of these is a choice. The identities behind them are proved in the quartet theorem, and the effect of item 2 on mirror nuclei in \hyperref[prop:exchange-and-skin-lower-mirror-splitting]{the mirror splitting}. No derivation from the transfer operator of many nucleons is known for the coefficient $\kappa$, for the damping $e^{-k^2\theta_2^2}$ or for the factor $3A^{-1/3}$ of the quartet. Nor is it derived that a quartet forms only at the surface, where the density is low enough not to block it.
+\end{definition}
+
+\begin{proposition}[{Exchange and the neutron skin both lower a mirror splitting}]
+  \label{prop:exchange-and-skin-lower-mirror-splitting}
+  \blockannot[drafted]{prop:exchange-and-skin-lower-mirror-splitting}{QOU.Nuclear.MirrorSplittingExchangeSkin.exchange_and_skin_lower_mirror_splitting}{meqou-empirics/observations/exchange-and-skin-lower-mirror-splitting.md}
+  \uses{def:surface-skin-exchange-quartet-terms}
+Here a mirror pair is two nuclei of which one has $Z + 1$ protons and $Z$ neutrons and the other $Z$ protons and $Z + 1$ neutrons, with $Z \ge 1$. Let the Coulomb energy of a nucleus be $n\,\varphi(R)$, where $n$ counts the proton pairs (twice), $R$ is the proton radius, and $\varphi$ is positive and does not increase with $R$. Let $R_0$ be the radius without a skin, the same for both nuclei, and let $R_+$ and $R_-$ be the proton radii with the skin for charge $Z + 1$ and $Z$. Suppose $R_- \le R_0 \le R_+$. Write $n(Z) = Z(Z-1)$ and $n_c(Z) = Z(Z-1) - c\,(Z^{4/3} - Z)$ with $0 < c \le 1$. Then the splitting without exchange and skin,
+$\Delta =\allowbreak{} \bigl(n(Z+\allowbreak{}1) -\allowbreak{} n(Z)\bigr)\,\varphi(R_0),$
+is lowered by each of the two effects:
+
+(a) exchange alone: $\;n_c(Z+\allowbreak{}1)\,\varphi(R_0) -\allowbreak{} n_c(Z)\,\varphi(R_0) <\allowbreak{} \Delta$;
+
+(b) the skin alone: $\;n(Z+\allowbreak{}1)\,\varphi(R_+\allowbreak{}) -\allowbreak{} n(Z)\,\varphi(R_-\allowbreak{}) \le\allowbreak{} \Delta$;
+
+(c) both: $\;n_c(Z+\allowbreak{}1)\,\varphi(R_+\allowbreak{}) -\allowbreak{} n_c(Z)\,\varphi(R_-\allowbreak{}) <\allowbreak{} \Delta$.
+
+In a single nucleus the skin acts the other way when it compresses the protons: $\;n(Z)\,\varphi(R_0) \le\allowbreak{} n(Z)\,\varphi(R_-\allowbreak{})$.
+
+The hypotheses hold for \hyperref[def:surface-skin-exchange-quartet-terms]{the exchange and skin terms of the model}, where $c = c_{\mathrm{FS}} < 1$.
+\end{proposition}
+
+\begin{proof}[{Proof: Exchange and the neutron skin both lower a mirror splitting}]
+  \label{prf:exchange-and-skin-lower-mirror-splitting}
+  \blockannot[drafted]{prf:exchange-and-skin-lower-mirror-splitting}{QOU.Nuclear.MirrorSplittingExchangeSkin.exchange_and_skin_lower_mirror_splitting}{meqou-empirics/observations/exchange-and-skin-lower-mirror-splitting-proof.md}
+  \uses{prop:exchange-and-skin-lower-mirror-splitting, def:surface-skin-exchange-quartet-terms}
+Exchange takes more away from the nucleus with more protons, and the skin spreads the protons of that nucleus while it squeezes those of its partner. Both reduce the difference.
+
+Write $Z = z^3$ with $z \ge 1$, so $Z^{4/3} - Z = z^3(z - 1)$. This is a product of two nonnegative factors that grow with $z$, and $z^3$ grows strictly and is positive. So $e(Z) = Z^{4/3} - Z$ is strictly increasing in $Z \ge 1$.
+
+(a) The left side is $\Delta -\allowbreak{} c\,\bigl(e(Z+\allowbreak{}1) -\allowbreak{} e(Z)\bigr)\varphi(R_0)$, and the subtracted term is positive.
+
+(b) Since $\varphi$ does not increase, $\varphi(R_+\allowbreak{}) \le\allowbreak{} \varphi(R_0) \le\allowbreak{} \varphi(R_-\allowbreak{})$. The counts $n(Z+1)$ and $n(Z)$ are nonnegative. So the first term of the splitting does not rise and the term subtracted from it does not fall.
+
+(c) The same argument works with $n_c$ in place of $n$ once $n_c$ is nonnegative. That is where $c \le 1$ enters: $n_c(Z) \ge\allowbreak{} (z^6 -\allowbreak{} z^3) -\allowbreak{} (z^4 -\allowbreak{} z^3) =\allowbreak{} z^6 -\allowbreak{} z^4 \ge\allowbreak{} 0$. So the splitting with both effects is at most the one in (a), which is below $\Delta$.
+
+The last inequality is $\varphi(R_0) \le \varphi(R_-)$ times $n(Z) \ge 0$.
+
+It remains to check the hypotheses for the terms of the model. The Slater value satisfies $256\,\pi^2 c_{\mathrm{FS}}^3 = 1125$, and $\pi^2 > 9$ gives $c_{\mathrm{FS}}^3 < 1125/2304 < 1$. In a mirror pair $I = (N - Z)/A$ is $-1/A$ for the larger charge and $+1/A$ for the smaller. The factor $I(1 + I)$ is therefore negative in the first case, since $A \ge 3$, and positive in the second, which gives $R_- < R_0 < R_+$. Finally, the charge is a fixed shape scaled by $R$, and two elements of charge at distance $r$ interact through a positive function of $r$ that decreases. Enlarging $R$ moves every pair apart, so the energy decreases.
+\end{proof}
 
 \phantomsection\label{rem:surface-symmetry-skin-and-alpha-quartet-comparison}\section{Strangelet crossing energy and Hopf-diquark deconfinement}
 \label{sec:strangelet-stability}
@@ -7152,53 +6976,13 @@ This section uses \emph{Braids and Knots}, \emph{Particles}, \emph{Knots, Partic
 
 Several questions that field theory answers with added structure have geometric answers in the knot picture. This section collects those answers and states their status. Most are interpretations. Three are proved.
 
-\textbf{Spin and chirality.} \hyperref[rem:fermion-boson-chart-localization]{The chart localisation} reads the fermion–boson decomposition on the quantum projective line. \hyperref[prop:mirror-conjugation-unit-circle]{The mirror on the unit circle} proves that for $\vert q\vert  = 1$ the mirror $q \mapsto q^{-1}$ acts as complex conjugation.
+\textbf{Spin and chirality.} \hyperref[rem:fermion-boson-chart-localization]{The chart localisation} reads the fermion–boson decomposition on the quantum projective line. The mirror on the unit circle proves that for $\vert q\vert  = 1$ the mirror $q \mapsto q^{-1}$ acts as complex conjugation.
 
 \textbf{Time.} Crossing-energy pair cancellation is proved. \hyperref[rem:crossing-energy-interpretation]{Its interpretation} splits crossing energy into a strong channel and a Coulomb channel. \hyperref[rem:einstein-nonsymmetric-metric-comparison]{Einstein's non-symmetric field theory} is the historical comparison. \hyperref[rem:time-reversal-energy-barrier]{The time-reversal barrier} reads the positron as a reversed electron that must pay that barrier.
 
 \textbf{Virtual pairs and CP.} \hyperref[rem:virtual-subword-remark]{Virtual subwords} and \hyperref[rem:vacuum-polarization-virtual-pairs]{vacuum polarisation} place virtual pairs at the exceptional divisor. \hyperref[sec:cp-violation-evidence]{The CP evidence} lists the measurements. The character ratio, proved over any commutative ring, identifies the writhe as the CP-odd quantity.
 
-\phantomsection\label{rem:fermion-boson-chart-localization}\begin{proposition}[{On the unit circle, the mirror is complex conjugation}]
-  \label{prop:mirror-conjugation-unit-circle}
-  \blockannot[compiled]{prop:mirror-conjugation-unit-circle}{QOU.Observations.MirrorConjugation.mirror_conjugation_every_item}{meqou-empirics/observations/complex-chirality-rotation.md}
-  \uses{meqou-foundations:rem:complex-aether-interpretation, rem:chirality-trefoil-electron-positron, meqou-standard-model:def:antiparticle}
-\emph{Let $f \in \mathbb{Z}[q, q^{-1}]$ be the Markov-trace value of a braid word, and let the mirror of the word, the word in the mirror picture of its antiparticle, have value $f(q^{-1})$. Let $z$ be a unit of a commutative ring with an involutive ring automorphism $x \mapsto \bar x$ (one that respects sums and products) such that $\bar z = z^{-1}$, for example a complex number on the unit circle, $z = e^{i\theta}$. Then}
-\[
-  f(z^{-1}) \;=\; \overline{f(z)}, \qquad\text{and so}\qquad f(z^{-1})\,\overline{f(z^{-1})} \;=\; f(z)\,\overline{f(z)} .
-\]
-
-\emph{On the unit circle, a word and its mirror take complex-conjugate values. Passing to the mirror reverses the phase, $\theta \mapsto -\theta$, and leaves the modulus unchanged.}
-
-This is the part of the earlier chirality-rotation picture that holds. Mirroring reverses every crossing, so it sends a trace $f(q)$ to $f(q^{-1})$ whenever the trace normalisation is invariant under $q \mapsto q^{-1}$. That hypothesis is stated, not proved here. On the unit circle, $q^{-1} = \bar q$, and because the coefficients of $f$ are integers, the bar of $f(q)$ is $f(\bar q)$. The two together give the statement.
-
-Two consequences for a crossing-energy discriminant of the form $\delta =\allowbreak{} (\vert f(z)\vert  -\allowbreak{} \vert f(z^{-1})\vert )/(\vert f(z)\vert  +\allowbreak{} \vert f(z^{-1})\vert )$:
-
-\begin{itemize}
-  \item On the unit circle, $\delta = 0$ exactly, not just to first order in $\theta$.
-  \item Off the unit circle, $\delta$ is in general not zero. For the trefoil's crossing energy, $3q$, at $q = 2$ it equals $(6 - 3/2)/(6 + 3/2) = 3/5$.
-\end{itemize}
-
-So an asymmetry between a word and its mirror cannot come from the phase of $q$ on the unit circle. It needs $\vert q\vert  \ne 1$, or a source that is not symmetric under $q \mapsto q^{-1}$. An asymmetry between a word and its mirror is not one between a particle and its antiparticle: the antiparticle has the particle's value $f(q)$ at the same $q$.
-\end{proposition}
-
-\begin{proof}[{Proof that the mirror is complex conjugation on the unit circle}]
-  \label{prf:mirror-conjugation-unit-circle}
-  \blockannot[drafted]{prf:mirror-conjugation-unit-circle}{QOU.Observations.MirrorConjugation.mirror_conjugation_every_item}{meqou-empirics/observations/mirror-conjugation-unit-circle-proof.md}
-  \uses{prop:mirror-conjugation-unit-circle}
-The idea is that the involution on the ring is a ring map that fixes the integers, so it commutes with evaluating any integer Laurent polynomial.
-
-\textbf{Step 1: substituting $q^{-1}$ is evaluating at the inverse.} Substituting $q \mapsto q^{-1}$ into $f$ and then evaluating at $z$ gives the same result as evaluating $f$ at $z^{-1}$. It is enough to check this on a single term $a\,q^n$, which becomes $a\,q^{-n}$ and evaluates to $a z^{-n} = a (z^{-1})^n$. Both sides are additive, so the identity holds for every $f$.
-
-\textbf{Step 2: a ring map commutes with evaluation.} For any ring map $g$, applying $g$ to the value $f(z)$ gives the value of $f$ with coefficients moved by $g$, at the point $g(z)$. Again it is enough to check a single term, where it says $g(a z^n) = g(a)\,g(z)^n$.
-
-\textbf{Step 3: the involution fixes the coefficients.} In a commutative ring the involution $x \mapsto \bar x$ is a ring map, and every ring map fixes the integers, so $\bar a = a$ for $a \in \mathbb{Z}$. By Step 2, $\overline{f(z)} =\allowbreak{} f(\bar z) =\allowbreak{} f(z^{-1})$, using the hypothesis $\bar z = z^{-1}$. By Step 1 this is the value of $f(q^{-1})$ at $z$, which is the mirror's value under the statement's hypothesis that mirroring sends $f(q)$ to $f(q^{-1})$.
-
-\textbf{Step 4: equal modulus.} Write $w = f(z)$. The mirror's value is $\bar w$, and $\bar w \cdot \overline{\bar w} =\allowbreak{} \bar w\, w =\allowbreak{} w \bar w$. Over $\mathbb{C}$, this says $\vert f(z^{-1})\vert ^2 =\allowbreak{} \vert f(z)\vert ^2$.
-
-The argument never divides. It holds in any commutative ring with an involution, and $\mathbb{C}$ with complex conjugation is one example.
-\end{proof}
-
-\phantomsection\label{rem:crossing-energy-interpretation}\phantomsection\label{rem:einstein-nonsymmetric-metric-comparison}\phantomsection\label{rem:time-reversal-energy-barrier}\phantomsection\label{rem:virtual-subword-remark}\phantomsection\label{rem:vacuum-polarization-virtual-pairs}\begin{table}[htbp]
+\phantomsection\label{rem:fermion-boson-chart-localization}\phantomsection\label{rem:crossing-energy-interpretation}\phantomsection\label{rem:einstein-nonsymmetric-metric-comparison}\phantomsection\label{rem:time-reversal-energy-barrier}\phantomsection\label{rem:virtual-subword-remark}\phantomsection\label{rem:vacuum-polarization-virtual-pairs}\begin{table}[htbp]
   \centering
   \caption{Six standard quantum-field-theory concepts (on-shell particle, virtual particle, propagator, vacuum polarisation, loop correction, off-shell lifetime) paired with their QOU realisations in the recursive brane-tower picture.}
   \label{tbl:vacuum-polarization-virtual-pairs-table-data}
@@ -7238,7 +7022,7 @@ Sakharov required C and CP violation for baryogenesis. The Standard Model CKM ph
 
 \textbf{QOU interpretation.}
 
-In the \hyperref[prop:mirror-conjugation-unit-circle]{complex chirality rotation} framework the aether deformation parameter is complex, $q = \vert q\vert e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
+In the complex chirality rotation framework the aether deformation parameter is complex, $q = \vert q\vert e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
 \[
 \delta_{\mathrm{CP}} = \frac{\lVert\mathfrak{E}_+\rVert - \lVert\mathfrak{E}_-\rVert}{\lVert\mathfrak{E}_+\rVert + \lVert\mathfrak{E}_-\rVert}.
 \]
@@ -7278,7 +7062,7 @@ The Hecke tower with its Markov trace is a non-commutative probability space. Th
 
 The algebraic GNS embedding is proved: a positive trace turns $H_\infty(q)$ into a pre-Hilbert space on which the algebra acts. \hyperref[rem:algebraic-gns-completion]{The completion remark} states what the proposition does not prove, namely the von Neumann completion. \hyperref[rem:algebraic-gns-embedding-interpretation]{Its interpretation} identifies the expected type II$_1$ factor with the Jones–Wenzl subfactor (the inclusion of operator algebras completed from the braid algebras). \hyperref[tbl:non-commutative-probability-dictionary-table-data]{The dictionary} translates classical probability into these terms, and the $q$-Plancherel measure is the corresponding probability measure on partitions.
 
-\hyperref[thm:q-plancherel-row-law]{The law of large numbers} is the key result about that measure: for $q < 1$ the $i$-th row of a random partition of $n$ has length close to $n(1-q)q^{i-1}$, with an explicit bound on the error. It recovers the first theorem of Féray and Méliot. It rests on \hyperref[prop:q-plancherel-identities]{three identities for the measure}, one of which turns the statement about rows into one about columns when $q > 1$. \hyperref[conj:q-plancherel-asymptotic-skeleton]{The $q$-Plancherel conjecture} asks for a limit of the whole measure.
+The law of large numbers is the key result about that measure: for $q < 1$ the $i$-th row of a random partition of $n$ has length close to $n(1-q)q^{i-1}$, with an explicit bound on the error. It recovers the first theorem of Féray and Méliot. It rests on three identities for the measure, one of which turns the statement about rows into one about columns when $q > 1$. \hyperref[conj:q-plancherel-asymptotic-skeleton]{The $q$-Plancherel conjecture} asks for a limit of the whole measure.
 
 The central computation is the centred Hecke variance. It is positive for every real $q > 0$ at $z = q^3/(q^2+1)$, by the quadratic relation and the Markov property. Positivity is what makes a central limit theorem possible. \hyperref[rem:centered-hecke-variance-positive-comparison]{The comparison} evaluates the variance at $q_0$.
 
@@ -7307,142 +7091,11 @@ Free entropy $\chi$ (Voiculescu) & $\log$-asymptotic of moments — same form as
 \end{adjustbox}
 \end{table}
 
-\begin{proposition}[{The $q$-Plancherel measure: conjugation, fake-degree form and total mass}]
-  \label{prop:q-plancherel-identities}
-  \blockannot[compiled]{prop:q-plancherel-identities}{QOU.QPlancherelSymmetry.qPlancherel_identities}{meqou-empirics/observations/q-plancherel-identities.md}
-  \uses{meqou-standard-model:prop:molien-weight-probability}
-For a partition $\lambda$ of $n$ let $f^\lambda$ be the number of standard Young tableaux of shape $\lambda$, $h(\square)$ the hook lengths, $c(\square) = j - i$ the content of the box in row $i$ and column $j$, $\lambda'$ the conjugate partition,
-\[
-  n(\lambda) = \sum_i (i-1)\lambda_i , \qquad \kappa_\lambda = \sum_{\square \in \lambda} c(\square),
-\]
-and let $\{k\}_q = 1 + q + \dots + q^{k-1}$ and $[k]_q =\allowbreak{} q^{k-1} +\allowbreak{} q^{k-3} +\allowbreak{} \dots +\allowbreak{} q^{1-k}$. Let $R$ be a commutative ring and $q$ a unit of $R$. Where every $\{k\}_q$ with $k \geq 1$ is a unit, the $q$-Plancherel measure is
-\[
-  \mathbb{M}_{n,q}(\lambda) = \frac{q^{n(\lambda)}\, f^\lambda}{\prod_{\square \in \lambda} \{h(\square)\}_q} .
-\]
-
-\begin{enumerate}
-  \item \textbf{Conjugation.} If every $\{k\}_q$ is a unit, then $\mathbb{M}_{n,q^{-1}}(\lambda') =\allowbreak{} \mathbb{M}_{n,q}(\lambda)$.
-  \item \textbf{Fake-degree form.} If every $\{k\}_{q^2}$ is a unit, then
-\end{enumerate}
-\[
-  [n]_q!\; \mathbb{M}_{n,q^2}(\lambda) = f^\lambda\, q^{-\kappa_\lambda}\, \dim_q(\lambda),
-  \qquad \dim_q(\lambda) = \frac{[n]_q!}{\prod_{\square \in \lambda} [h(\square)]_q} .
-\]
-
-\begin{enumerate}
-  \item \textbf{Total mass.} If every $\{k\}_q$ is a unit, then $\sum_{\lambda \vdash n} \mathbb{M}_{n,q}(\lambda) =\allowbreak{} 1$.
-\end{enumerate}
-
-So the Molien weight of the Molien-weight proposition is the $q$-Plancherel measure at $q^2$.
-\end{proposition}
-
-\begin{proof}[{Proof of the identities for the $q$-Plancherel measure}]
-  \label{prf:q-plancherel-identities}
-  \blockannot[drafted]{prf:q-plancherel-identities}{}{meqou-empirics/observations/q-plancherel-identities-proof.md}
-  \uses{prop:q-plancherel-identities}
-The first two identities compare two kinds of $q$-integer in a hook product. Each change of $q$-integer costs a power of $q$, and the total power is a sum over the boxes of $\lambda$ that can be evaluated.
-
-\emph{Two facts about hooks.} Conjugation reflects the diagram in its diagonal. It exchanges the arm and the leg of every box, so it preserves hook lengths, and it turns a standard tableau of shape $\lambda$ into one of shape $\lambda'$, so $f^{\lambda'} = f^\lambda$. Next, the hook length is the arm plus the leg plus one. Summed over the boxes, the arms give $\sum_\square (j-1)$: in a row of length $r$ both sums are $0 + 1 + \dots + (r-1)$. The legs give $\sum_\square (i-1)$ in the same way. Since $\sum_\square (i-1) = n(\lambda)$ and $\sum_\square (j-1) = n(\lambda')$,
-\[
-  \sum_{\square \in \lambda} \bigl(h(\square) - 1\bigr) = n(\lambda) + n(\lambda'), \qquad \kappa_\lambda = n(\lambda') - n(\lambda) .
-\]
-
-\emph{Conjugation.} Reading the sum $\{k\}_q$ backwards gives $\{k\}_q = q^{k-1}\{k\}_{q^{-1}}$. In particular every $\{k\}_{q^{-1}}$ is a unit too. Taking the product over the hooks,
-\[
-  \prod_\square \{h(\square)\}_q = q^{\,n(\lambda) + n(\lambda')} \prod_\square \{h(\square)\}_{q^{-1}} .
-\]
-
-The numerator of $\mathbb{M}_{n,q^{-1}}(\lambda')$ is $q^{-n(\lambda')} f^{\lambda}$, and its hook product is $\prod_\square \{h(\square)\}_{q^{-1}}$ over the boxes of $\lambda$. Substituting, the power of $q$ is $-n(\lambda') +\allowbreak{} n(\lambda) +\allowbreak{} n(\lambda') =\allowbreak{} n(\lambda)$, which is that of $\mathbb{M}_{n,q}(\lambda)$.
-
-\emph{Fake-degree form.} Similarly $\{k\}_{q^2} = q^{k-1}[k]_q$, so $\prod_\square \{h(\square)\}_{q^2} =\allowbreak{} q^{\,n(\lambda) + n(\lambda')} \prod_\square [h(\square)]_q$. Hence $\prod_\square [h(\square)]_q$ is a unit, and
-\[
-  \mathbb{M}_{n,q^2}(\lambda) = \frac{q^{2n(\lambda)} f^\lambda}{q^{\,n(\lambda)+n(\lambda')} \prod_\square [h(\square)]_q} = \frac{q^{-\kappa_\lambda} f^\lambda}{\prod_\square [h(\square)]_q} .
-\]
-
-The exponent $-\kappa_\lambda$ is thus forced by the hook sum. Multiplying by $[n]_q!$ gives the claim.
-
-\emph{Total mass.} Grow a diagram one box at a time, passing from $\lambda$ to $\Lambda = \lambda + \square$ with weight
-\[
-  p(\lambda, \Lambda) = q^{\,n(\Lambda) - n(\lambda)}\, \frac{\prod_{\square \in \lambda} \{h(\square)\}_q}{\prod_{\square \in \Lambda} \{h(\square)\}_q} .
-\]
-
-The weights that leave a diagram sum to one \cite{feray-meliot2012}; this is the branching rule of the weights of the Markov trace at one value of its parameter. A standard tableau of shape $\Lambda$ is one of shape $\lambda$ with $n + 1$ in the added box, so $f^\Lambda$ is the sum of $f^\lambda$ over the diagrams $\lambda$ below $\Lambda$. By induction on $n$, the chain that starts at the empty diagram has at time $n$ the law $\mathbb{M}_{n,q}$, and its total mass stays equal to one.
-\end{proof}
-
-\begin{theorem}[{Rows of a $q$-Plancherel random diagram: law of large numbers with a rate}]
-  \label{thm:q-plancherel-row-law}
-  \blockannot[compiled]{thm:q-plancherel-row-law}{QOU.QPlancherelRowLaw.row_column_law}{meqou-empirics/observations/q-plancherel-row-law.md}
-  \uses{prop:q-plancherel-identities}
-Let $0 < q < 1$, let $\lambda =\allowbreak{} (\lambda_1 \geq\allowbreak{} \lambda_2 \geq\allowbreak{} \dots)$ be a random partition of $n$ with the law $\mathbb{M}_{n,q}$ of \hyperref[prop:q-plancherel-identities]{the $q$-Plancherel measure}, and write $\mathbb{E}$ and $\mathbb{P}$ for its mean and probability. Then for every $n$ and $N$
-\[
-  \mathbb{E} \sum_{i=1}^{N} \bigl(\lambda_i - n\,(1-q)\,q^{i-1}\bigr)^2 \;\leq\; \frac{4q}{1-q^2}\; n .
-\]
-
-Consequently, for every $i$ and every $t > 0$,
-\[
-  \mathbb{P}\bigl(\,|\lambda_i - n\,(1-q)\,q^{i-1}| \geq t\,\bigr) \;\leq\; \frac{4q\,n}{(1-q^2)\,t^2},
-\]
-so $\lambda_i / n \to (1-q)\,q^{i-1}$ in probability as $n \to \infty$.
-
-For $q > 1$ the first bound holds under $\mathbb{M}_{n,q}$ for the columns $\lambda'_j$ in place of the rows, with $q^{-1}$ in place of $q$.
-
-\textbf{Relation to the literature.} The limit is the law of large numbers of Féray and Méliot \cite[Theorem 1]{feray-meliot2012}, proved there with observables from the character theory of the symmetric groups and the Hecke algebras. The bound above adds a rate for all rows at once. The order $n$ is the right one: by their central limit theorem \cite[Theorem 2]{feray-meliot2012} the deviations $(\lambda_i -\allowbreak{} n(1-\allowbreak{}q)q^{i-1})/\sqrt{n}$ have Gaussian limits with variances $(1-q)q^{i-1} - (1-q)^2q^{2(i-1)}$, whose sum over $i$ is $2q/(1+q)$.
-\end{theorem}
-
-\begin{proof}[{Proof of the law of large numbers for the rows}]
-  \label{prf:q-plancherel-row-law}
-  \blockannot[drafted]{prf:q-plancherel-row-law}{}{meqou-empirics/observations/q-plancherel-row-law-proof.md}
-  \uses{thm:q-plancherel-row-law, prop:q-plancherel-identities}
-Write $p_i = (1-q)q^{i-1}$, so that $\sum_i p_i = 1$ and $\sum_i p_i^2 = (1-q)/(1+q)$. Expanding the square,
-\[
-  \mathbb{E} \sum_i (\lambda_i - n p_i)^2 = \mathbb{E} \sum_i \lambda_i^2 - 2n\, \mathbb{E} \sum_i p_i \lambda_i + n^2 \sum_i p_i^2 .
-\]
-
-The idea is that each of the first two terms is, up to an error of order $n$, equal to $n^2 \sum p_i^2$ or bounded by it on the useful side, so the terms of order $n^2$ cancel. For the squares this needs the mean of the contents, and for the mixed term it needs a bound on the number of boxes in the lower rows. Both can be read from the growth of the diagram: by the proof of \hyperref[prop:q-plancherel-identities]{the identities}, $\mathbb{M}_{n,q}$ is the law at time $n$ of a chain that adds one box at a time.
-
-\emph{Step 1: the mean content.} Let $r_\lambda$ and $c_\lambda$ count the standard tableaux of shape $\lambda$ with $2$ to the right of $1$ and with $2$ below $1$, and put $d_\lambda = r_\lambda - c_\lambda$. This is the character of $\lambda$ at a transposition. The sum of all transpositions acts on the irreducible representation of shape $\lambda$ by the scalar $\kappa_\lambda$, and taking its trace gives Frobenius' formula
-\[
-  2\,\kappa_\lambda f^\lambda = n(n-1)\, d_\lambda .
-\]
-
-Removing the box with the largest entry does not move $1$ and $2$ as long as at least two boxes remain. So $d$ obeys the same branching rule as $f$: for $n \geq 2$, $d_\Lambda$ is the sum of $d_\lambda$ over the diagrams $\lambda$ below $\Lambda$. The weights of the chain that leave a diagram sum to one. Hence the sum $\sum_\lambda q^{n(\lambda)} d_\lambda / \prod_\square \{h(\square)\}_q$ does not depend on $n \geq 2$. At $n = 2$ the row contributes $1/(1+q)$ and the column $-q/(1+q)$, so its value is $(1-q)/(1+q)$, and
-\[
-  \mathbb{E}\, \kappa_\lambda = \frac{n(n-1)}{2} \cdot \frac{1-q}{1+q} .
-\]
-
-\emph{Step 2: the lower rows.} Let $T_k$ be the number of boxes of $\lambda$ below row $k$. The claim is $\mathbb{E}\, T_k \leq n q^k$. It is enough that from any diagram $\lambda$ the next box lands below row $k$ with probability at most $q^k$. Delete the first $k$ rows of $\lambda$ and call the rest $\mu$. The hooks of the remaining boxes do not change, because a hook only looks right and down. If a box can be added to $\lambda$ below row $k$, then it can be added to $\mu$, with its row number lowered by $k$. Compare the two weights. The row number accounts for a factor $q^k$. In the hook products, the deleted boxes contribute ratios $\{h\}_q / \{h^+\}_q$, with $h^+$ the hook length after the new box is added. As $h^+ \geq h$ and $q > 0$, each ratio is at most $1$. So the weight of the box for $\lambda$ is at most $q^k$ times its weight for $\mu$. The weights for $\mu$ sum to one, which proves the claim.
-
-\emph{Step 3: the two terms.} A row of length $r$ satisfies $r^2 = \sum_{j=1}^{r} (2j - 1)$. With $j$ and $i$ the column and the row of a box, $2j - 1 = 2(j - i) + 2(i-1) + 1$, so
-\[
-  \sum_i \lambda_i^2 = 2\kappa_\lambda + 2 n(\lambda) + n .
-\]
-
-The box in row $i$ is counted by $T_1, \dots, T_{i-1}$, so $n(\lambda) = \sum_{k \geq 1} T_k$ and $\mathbb{E}\, n(\lambda) \leq\allowbreak{} n \sum_{k \geq 1} q^k =\allowbreak{} nq/(1-\allowbreak{}q)$. In the same way $q^{i-1} =\allowbreak{} 1 -\allowbreak{} (1-\allowbreak{}q)\sum_{k=1}^{i-1} q^{k-1}$ gives
-\[
-  \sum_i q^{i-1} \lambda_i = n - (1-q) \sum_{k \geq 1} q^{k-1} T_k ,
-  \qquad
-  \mathbb{E} \sum_i q^{i-1}\lambda_i \geq n - (1-q)\, n \sum_{k \geq 1} q^{2k-1} = \frac{n}{1+q} .
-\]
-
-\emph{Step 4: adding up.} With $S = (1-q)/(1+q) = \sum_i p_i^2$ the three estimates give
-\[
-  \mathbb{E} \sum_i (\lambda_i - n p_i)^2
-  \leq \Bigl( n(n-1) S + \frac{2nq}{1-q} + n \Bigr) - 2n^2 S + n^2 S
-  = n \Bigl( 1 - S + \frac{2q}{1-q} \Bigr) = \frac{4q}{1-q^2}\, n .
-\]
-
-Every term of the sum is nonnegative, so the bound holds for the first $N$ rows, for each $N$.
-
-\emph{Consequences.} On the event $\vert \lambda_i -\allowbreak{} n p_i\vert  \geq\allowbreak{} t$ the sum over the rows up to $i$ is at least $t^2$, so $t^2$ times the probability of the event is at most the mean. With $t = \varepsilon n$ the bound is $4q/((1-q^2)\varepsilon^2 n)$, which tends to $0$.
-
-\emph{Columns.} Let $q > 1$. By the conjugation identity, if $\lambda$ has the law $\mathbb{M}_{n,q}$, then $\lambda'$ has the law $\mathbb{M}_{n,q^{-1}}$. The rows of $\lambda'$ are the columns of $\lambda$, and $q^{-1} < 1$.
-\end{proof}
-
 \begin{conjecture}[{Asymptotic skeleton of the q-Plancherel measure $\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space}]
   \label{conj:q-plancherel-asymptotic-skeleton}
   \blockannot[drafted]{conj:q-plancherel-asymptotic-skeleton}{}{meqou-empirics/observations/q-plancherel-asymptotic-skeleton.md}
-  \uses{meqou-standard-model:prop:wedderburn-weight-canonical, meqou-standard-model:prop:algebraic-gns-embedding, meqou-standard-model:prop:molien-weight-probability, prop:q-plancherel-identities, thm:q-plancherel-row-law}
-Let $\mathbb{M}_{n,q}$ be \hyperref[prop:q-plancherel-identities]{the $q$-Plancherel measure} on the partitions of $n$,
+  \uses{meqou-standard-model:prop:wedderburn-weight-canonical, meqou-standard-model:prop:algebraic-gns-embedding, meqou-standard-model:prop:molien-weight-probability, meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities, meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration}
+Let $\mathbb{M}_{n,q}$ be the $q$-Plancherel measure on the partitions of $n$,
 \[
   \mathbb{M}_{n,q}(\lambda)
   \;=\; \frac{q^{n(\lambda)}\, f^\lambda}
@@ -7465,11 +7118,11 @@ such that the pushforwards $\mu_n^{(q)} :=\allowbreak{} (\iota_n)_*\,\mathbb{M}_
 
 \begin{enumerate}
   \item \emph{(Existence at $q = 1$.)} The sequence $\{\mu_n^{(1)}\}$ converges weakly to a measure $\mu_\infty^{(1)}$, as in the classical theory \cite{vershik-kerov1977-plancherel, vershik-kerov1977, biane1998}.
-  \item \emph{(Asymptotics at generic $q$.)} For $q < 1$ the row lengths obey a law of large numbers, $\lambda_i/n \to (1-q)q^{i-1}$ in probability, and their fluctuations are asymptotically Gaussian at scale $\sqrt{n}$. This clause is established: the first part is \hyperref[thm:q-plancherel-row-law]{the law of large numbers for the rows}, with mean square error at most $4qn/(1-q^2)$ summed over all rows, and the second is \cite[Theorem 2]{feray-meliot2012}. For $q > 1$ the same holds for the columns, with $q^{-1}$ in place of $q$.
+  \item \emph{(Asymptotics at generic $q$.)} For $q < 1$ the row lengths obey a law of large numbers, $\lambda_i/n \to (1-q)q^{i-1}$ in probability, and their fluctuations are asymptotically Gaussian at scale $\sqrt{n}$. This clause is established: the first part is the law of large numbers for the rows, with mean square error at most $4qn/(1-q^2)$ summed over all rows, and the second is \cite[Theorem 2]{feray-meliot2012}. For $q > 1$ the same holds for the columns, with $q^{-1}$ in place of $q$.
   \item \emph{(Limit identification.)} For $q \neq 1$, $\{\mu_n^{(q)}\}$ converges weakly to a measure $\mu_\infty^{(q)}$, and $\mu_\infty^{(q)}$ is identified with a measure on $\pi_{\mathrm{GNS}}(H_\infty(q))$.
 \end{enumerate}
 
-\textbf{At the aether.} The fake-degree weight at the aether parameter $q_0 > 1$ is $\mathbb{M}_{n,Q}$ with $Q = q_0^2 > 1$ (\hyperref[prop:q-plancherel-identities]{the identities}, item 2). So the columns of $\lambda$, not the rows, have lengths of order $n$ there.
+\textbf{At the aether.} The fake-degree weight at the aether parameter $q_0 > 1$ is $\mathbb{M}_{n,Q}$ with $Q = q_0^2 > 1$ (the identities, item 2). So the columns of $\lambda$, not the rows, have lengths of order $n$ there.
 
 \textbf{Deformed precedents for clause 3, and what each would need (literature)}
 
@@ -8370,14 +8023,6 @@ Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan.
 \newblock {Controlled double-slit electron diffraction}.
 \newblock {\em New Journal of Physics}, 15(3):033018, 2013.
 
-\bibitem{hotqcd2019}
-Alexei Bazavov, Heng-Tong Ding, Prasad Hegde, Olaf Kaczmarek, Frithjof Karsch,
-  Nikhil Karthik, Edwin Laermann, Anirban Lahiri, Rasmus Larsen, S.-T. Li,
-  Swagato Mukherjee, Hiroshi Ohno, P{\'{e}}ter Petreczky, Hauke Sandmeyer,
-  Christian Schmidt, Sayantan Sharma, and Patrick Steinbrecher.
-\newblock {Chiral crossover in QCD at zero and non-zero chemical potentials}.
-\newblock {\em Physics Letters B}, 795:15--21, 2019.
-
 \bibitem{beardon1983}
 Alan~F. Beardon.
 \newblock {\em {The Geometry of Discrete Groups}}.
@@ -8548,12 +8193,6 @@ Pavel Fadeev, Julian~C. Berengut, and Victor~V. Flambaum.
   fine-structure constant}.
 \newblock {\em Physical Review A}, 102(5):052833, 2020.
 
-\bibitem{farkas-kra1992}
-Hershel~M. Farkas and Irwin Kra.
-\newblock {\em {Riemann Surfaces}}.
-\newblock Number~71 in Graduate Texts in Mathematics. Springer, 2nd edition,
-  1992.
-
 \bibitem{feray-meliot2012}
 Valentin F{\'{e}}ray and Pierre-Loïc M{\'{e}}liot.
 \newblock {Asymptotics of $q$-Plancherel measures}.
@@ -8644,11 +8283,10 @@ W.~J. Huang, Meng Wang, F.~G. Kondev, Georges Audi, and Sarah Naimi.
   and adjustment procedures}.
 \newblock {\em Chinese Physics C}, 45(3):030002, 2021.
 
-\bibitem{humphreys1990}
-James~E. Humphreys.
-\newblock {\em {Reflection Groups and Coxeter Groups}}.
-\newblock Number~29 in Cambridge Studies in Advanced Mathematics. Cambridge
-  University Press, 1990.
+\bibitem{kassel2008}
+Christian Kassel and Vladimir Turaev.
+\newblock {\em {Braid Groups}}.
+\newblock Number 247 in Graduate Texts in Mathematics. Springer, 2008.
 
 \bibitem{kauffman-lins1994}
 Louis~H. Kauffman and Sóstenes~L. Lins.
@@ -8696,11 +8334,6 @@ J.~A. Marsh, M.~A. Fuentes, L.~G. Moyano, and C.~Tsallis.
   entropic extensivity}.
 \newblock {\em Physica A: Statistical Mechanics and its Applications},
   372(2):183--202, 2006.
-
-\bibitem{martelli2016}
-Bruno Martelli.
-\newblock {\em {An Introduction to Geometric Topology}}.
-\newblock arXiv (self-published textbook), 2016.
 
 \bibitem{martin-saleur1994}
 Paul Martin and Hubert Saleur.
@@ -8761,11 +8394,6 @@ W.~D. Myers and W.~J. Swiatecki.
 S.~Navas and Particle~Data Group.
 \newblock {Review of Particle Physics}.
 \newblock {\em Physical Review D}, 110(3):030001, 2024.
-
-\bibitem{nolen-schiffer1969}
-J.~A. Nolen and J.~P. Schiffer.
-\newblock {Coulomb energies}.
-\newblock {\em Annual Review of Nuclear Science}, 19(1):471--526, 1969.
 
 \bibitem{parker2018}
 Richard~H. Parker, Chenghui Yu, Weicheng Zhong, Brian Estey, and Holger
@@ -8841,11 +8469,6 @@ O.~B. Tarasov, D.~S. Ahn, D.~Bazin, N.~Fukuda, and A.~Gade.
 \newblock {Discovery of 60Ca and Implications for the Stability of 70Ca}.
 \newblock {\em Physical Review Letters}, 121(2):022501, 2018.
 
-\bibitem{thurston1978}
-William~P. Thurston.
-\newblock {\em {The Geometry and Topology of Three-Manifolds}}.
-\newblock Princeton University lecture notes, 1978.
-
 \bibitem{tiedau2024-th229}
 J.~Tiedau, M.~V. Okhapkin, K.~Zhang, J.~Thielking, G.~Zitzer, and E.~Peik.
 \newblock {Laser Excitation of the Th-229 Nucleus}.
@@ -8918,19 +8541,26 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (7 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (12 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries C}\par\nopagebreak
 \hangindent=1em\hyperref[def:cs-gram-determinant-ratio]{Chern--Simons Gram-determinant ratio $\kappa$}\dotfill\ref{def:cs-gram-determinant-ratio}, p.\,\pageref{def:cs-gram-determinant-ratio}\,\folioleanhref{QOU.Archimedean.csGramDetRatio}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-h]{Coulomb radius law H: one density, read by its second moment}\dotfill\ref{def:coulomb-radius-law-h}, p.\,\pageref{def:coulomb-radius-law-h}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-l2]{Coulomb radius law L2: a linear skin}\dotfill\ref{def:coulomb-radius-law-l2}, p.\,\pageref{def:coulomb-radius-law-l2}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
+\hangindent=1em\hyperref[def:em-coupling-form-b-additive]{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}\dotfill\ref{def:em-coupling-form-b-additive}, p.\,\pageref{def:em-coupling-form-b-additive}\,\folioleanhref{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:alpha-preformation-unity]{Formation probability of an α cluster, taken to be one}\dotfill\ref{def:alpha-preformation-unity}, p.\,\pageref{def:alpha-preformation-unity}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity}{$\forall$}\par
 \par\medskip{\bfseries L}\par\nopagebreak
 \hangindent=1em\hyperref[def:lepton-equipartition]{Lepton equipartition}\dotfill\ref{def:lepton-equipartition}, p.\,\pageref{def:lepton-equipartition}\,\folioleanhref{QOU.MassTheory.LeptonReading.KoideBalance}{$\forall$}\par
 \hangindent=1em\hyperref[def:muon-lepton-relation]{Lepton relation for the muon mass}\dotfill\ref{def:muon-lepton-relation}, p.\,\pageref{def:muon-lepton-relation}\,\folioleanhref{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{$\forall$}\par
+\par\medskip{\bfseries P}\par\nopagebreak
+\hangindent=1em\hyperref[def:pion-length-scale-maps]{Pion length maps for scattering, polarizabilities and deconfinement}\dotfill\ref{def:pion-length-scale-maps}, p.\,\pageref{def:pion-length-scale-maps}\par
+\par\medskip{\bfseries S}\par\nopagebreak
+\hangindent=1em\hyperref[def:surface-skin-exchange-quartet-terms]{Symmetry-skin, exchange, damping and surface-quartet terms of the binding energy}\dotfill\ref{def:surface-skin-exchange-quartet-terms}, p.\,\pageref{def:surface-skin-exchange-quartet-terms}\,\folioleanhref{QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.SurfaceSymmetrySkinAndAlphaQuartetPremises}{$\forall$}\par
 \par\medskip{\bfseries T}\par\nopagebreak
+\hangindent=1em\hyperref[def:second-doublet-threshold]{The decoupling rung of the second Higgs doublet}\dotfill\ref{def:second-doublet-threshold}, p.\,\pageref{def:second-doublet-threshold}\par
 \hangindent=1em\hyperref[def:quartet-cell-term]{The quartet cell term: half the bond energy of a complete quartet}\dotfill\ref{def:quartet-cell-term}, p.\,\pageref{def:quartet-cell-term}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.QuartetCellTerm}{$\forall$}\par
+\hangindent=1em\hyperref[def:pion-exchange-magnetic-shift]{Two-body pion-exchange shift of the isovector magnetic element}\dotfill\ref{def:pion-exchange-magnetic-shift}, p.\,\pageref{def:pion-exchange-magnetic-shift}\par
 \end{multicols}
  
 \end{document}

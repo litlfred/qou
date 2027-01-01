@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1937,6 +1937,322 @@ on both sides since $(a b a^{-1})(a c a^{-1})(a b a^{-1})^{-1} =\allowbreak{} a 
 \textbf{Clause 4 (cellular Hopf–Lefschetz trace and $A_5$ multiplicities).} Left translation $x \mapsto y^{-1} x$ on $D = S_5$ shows that $\mathrm{tr}(g \mid C^k)$ ($k = 0, 1, 2$) and $\psi(g) :=\allowbreak{} \mathrm{sgn}(g)(\#\mathrm{Fix}_5(g) -\allowbreak{} 1)$ are class functions on $S_5$. Evaluating both $\chi_{H^1}^{\mathrm{cell}}$ and $2\psi$ on one representative of each of the seven cycle types $(\mathbf{1}, [2], [2^2], [3], [3,2], [4], [5])$ verifies $\chi_{H^1}^{\mathrm{cell}}(g) =\allowbreak{} 2\psi(g)$ across all $120$ elements of $S_5$. For $g \in A_5 \setminus \{1\}$, $\mathrm{sgn}(x^{-1} g x) =\allowbreak{} \mathrm{sgn}(g) =\allowbreak{} +1 \neq\allowbreak{} -1 =\allowbreak{} \mathrm{sgn}(A)$, so no $x \in S_5$ satisfies $x^{-1} g x = 1$ or $x^{-1} g x = A$, giving $\mathrm{tr}(g \mid C^1) = 0$ and $\chi_{H^1}^{\mathrm{cell}}(g) =\allowbreak{} 2\chi_{W_4}(g)$ with cochain trace table $(30, 60, 24, 8)$, $(2, 0, 0, 0)$, $(0, 0, 0, 2)$, $(0, 0, 4, -2)$, $(0, 0, 4, -2)$ on the five $A_5$-classes of sizes $(1, 15, 20, 12, 12)$. In any commutative ring $R$ with $\varphi^2 - \varphi - 1 = 0$, expanding the class-weighted sums reduces the norms of $\mathbf{3}_\pm$ to $1 \cdot 9 +\allowbreak{} 15 \cdot 1 +\allowbreak{} 12(\varphi^2 +\allowbreak{} (1 -\allowbreak{} \varphi)^2) =\allowbreak{} 24 +\allowbreak{} 12(2\varphi^2 -\allowbreak{} 2\varphi +\allowbreak{} 1) =\allowbreak{} 60 +\allowbreak{} 24(\varphi^2 -\allowbreak{} \varphi -\allowbreak{} 1) =\allowbreak{} 60$, their mutual inner product to $24 - 24(\varphi^2 - \varphi) = 0$, and the five pairings with $\chi_{H^1}^{\mathrm{cell}} =\allowbreak{} (8, 0, 2, -2, -2)$ to $(0, 0, 0, 120, 0)$ (since $1 \cdot 24 +\allowbreak{} 15 \cdot 0 +\allowbreak{} 20 \cdot 0 +\allowbreak{} 12(-2)(\varphi +\allowbreak{} 1 -\allowbreak{} \varphi) =\allowbreak{} 24 -\allowbreak{} 24 =\allowbreak{} 0$ for both $\mathbf{3}_+$ and $\mathbf{3}_-$, and $1 \cdot 32 +\allowbreak{} 20 \cdot 2 +\allowbreak{} 12 \cdot 2 +\allowbreak{} 12 \cdot 2 =\allowbreak{} 120$ for $\mathbf{4}$). The quadratic integer ring $\mathbb{Z}[\varphi] =\allowbreak{} \mathbb{Z} \oplus\allowbreak{} \mathbb{Z}\varphi$ with $(a +\allowbreak{} b\varphi)(c +\allowbreak{} d\varphi) =\allowbreak{} (a c +\allowbreak{} b d) +\allowbreak{} (a d +\allowbreak{} b c +\allowbreak{} b d)\varphi$ satisfies $\varphi^2 = \varphi + 1$, and summing $\chi_{\mathbf{3}, A_4}(g)^2$ over the $12$ elements of $A_4$ yields $1 \cdot 9 +\allowbreak{} 3 \cdot 1 +\allowbreak{} 8 \cdot 0 =\allowbreak{} 12 =\allowbreak{} \vert A_4\vert $.
 \end{proof}
 
+\section{$q$-Plancherel concentration, Bring lattices, and Habiro quotient obstructions}
+\label{sec:q-plancherel-bring-lattices-and-habiro-quotients}
+\sectionannot{sec:q-plancherel-bring-lattices-and-habiro-quotients}
+\phantomsection\label{q-plancherel-bring-habiro-foundations-intro}
+This section collects ten model-independent theorems on $q$-Plancherel probability, Bring-surface homology and hyperbolic area ratios, truncated Habiro quotients, hyperbolic skein obstructions, Laurent mirror conjugation, exclusion-channel filling bounds, and four-weight centre closures. Every statement holds over general commutative rings, ordered rings, or closed hyperbolic surfaces, independent of any Standard Model or empirical calibration:
+
+\begin{enumerate}
+  \item \textbf{$q$-Plancherel symmetry and concentration.} Over any commutative ring where $\{k\}_q$ are units, the $q$-Plancherel measure satisfies conjugation symmetry $\mathbb{M}_{n,q^{-1}}(\lambda') =\allowbreak{} \mathbb{M}_{n,q}(\lambda)$, fake-degree equivalence, and unit total mass; over strictly ordered rings with $0 < q < 1$, its rows concentrate around $n(1-q)q^{i-1}$ with an explicit $O(n)$ mean-square bound (and symmetrically for columns when $q > 1$).
+  \item \textbf{Hyperbolic geometry, Bring lattices, and algebraic obstructions.} For any closed orientable hyperbolic surface $M_g$ ($g \ge 2$), $b_1(M_g)/\mathrm{Area}(M_g) =\allowbreak{} \frac{2g}{4\pi(g-1)}$ ($\frac{2}{3\pi}$ at $g=4$); every $S_5$-stable (or order-$5$-stable) sublattice $L \subset H_1(B, \mathbb{Z})^k$ of Bring's surface has rank divisible by $4$. Hyperbolic volume obeys no non-trivial linear skein relation; no three elements of $\mathbb{Q}[q, q^{-1}]/((q;q)_{N+1})$ are algebraically independent over $\mathbb{Q}[q, q^{-1}]$; and no affine sequence $f(n) = \alpha + \beta n$ satisfies $n^2 f(n) = C \neq 0$ for $n = 1, 2, 3$.
+  \item \textbf{Unit-circle mirror conjugation and exclusion-channel bounds.} Any integer Laurent polynomial $f \in \mathbb{Z}[q, q^{-1}]$ satisfies $f(z^{-1}) = \overline{f(z)}$ at any unit $z$ with $\bar z = z^{-1}$; selecting $n$ distinct non-negative levels under the exclusion channel satisfies $2\sum_{j \in S} j \ge n(n-1)$ with unique ground filling $\{0, \dots, n-1\}$; and among four weights summing to zero ($\varepsilon_0 +\allowbreak{} \varepsilon_1 +\allowbreak{} \varepsilon_2 +\allowbreak{} \varepsilon_3 =\allowbreak{} 0$), a non-empty subset sums to zero if and only if it is the complete quartet.
+\end{enumerate}
+
+\begin{proposition}[{Unit-circle mirror conjugation $f(z^{-1}) = \overline{f(z)}$ for integer Laurent polynomials}]
+  \label{prop:laurent-mirror-conjugation-unit-circle}
+  \blockannot[compiled]{prop:laurent-mirror-conjugation-unit-circle}{QOU.Observations.MirrorConjugation.mirror_conjugation_every_item}{meqou-geometry-and-mass/q-geometry/laurent-mirror-conjugation-unit-circle.md}
+\emph{Let $f \in \mathbb{Z}[q, q^{-1}]$ be an integer Laurent polynomial (such as a braid-word invariant), and let $f^{\mathrm{inv}}(q) = f(q^{-1})$ be its crossing-mirror polynomial. Let $S$ be a commutative ring equipped with an involutive ring automorphism $x \mapsto \bar x$, and let $z \in S^\times$ be a unit satisfying $\bar z = z^{-1}$ (for example $z = e^{i\theta} \in \mathbb{C}$ on the unit circle). Then}
+\[
+  f(z^{-1}) = \overline{f(z)},
+  \qquad\text{and hence}\qquad
+  f(z^{-1})\,\overline{f(z^{-1})} = f(z)\,\overline{f(z)}.
+\]
+
+\emph{In particular, on the complex unit circle a braid word and its crossing mirror take complex-conjugate values, so passing to the mirror reverses the phase ($\theta \mapsto -\theta$) and leaves the modulus invariant; any modulus discriminant $(\vert f(z)\vert  -\allowbreak{} \vert f(z^{-1})\vert )/(\vert f(z)\vert  +\allowbreak{} \vert f(z^{-1})\vert )$ vanishes identically on $\vert z\vert  = 1$.}
+
+\emph{Scope.} That mirroring a braid word sends its invariant $f(q)$ to $f(q^{-1})$ holds whenever the trace normalisation is invariant under $q \mapsto q^{-1}$ and is stated as a hypothesis rather than proved here. On the unit circle $\vert z\vert  = 1$, $\delta = 0$ holds identically rather than only to first order in $\theta$; off the unit circle, $\delta$ is in general non-zero (for example, $f(z) = 3z$ at $z = 2$ gives $\delta = (6 - 3/2)/(6 + 3/2) = 3/5$), so a non-zero mirror modulus discriminant requires $\vert z\vert  \neq 1$ or a functional not symmetric under $z \mapsto z^{-1}$.
+\end{proposition}
+
+\begin{proof}[{Proof of prop:laurent-mirror-conjugation-unit-circle}]
+  \label{prf:laurent-mirror-conjugation-unit-circle}
+  \blockannot[drafted]{prf:laurent-mirror-conjugation-unit-circle}{}{meqou-geometry-and-mass/q-geometry/laurent-mirror-conjugation-unit-circle-proof.md}
+  \uses{prop:laurent-mirror-conjugation-unit-circle}
+Because $x \mapsto \bar x$ is a ring automorphism of $S$, it fixes the image of $\mathbb{Z}$ pointwise and respects sums and products. Writing $f(q) =\allowbreak{} \sum_{k \in \mathbb{Z}} a_k q^k$ with $a_k \in \mathbb{Z}$ and using $\bar z = z^{-1}$ gives $\overline{f(z)} =\allowbreak{} \sum_k a_k \bar z^k =\allowbreak{} \sum_k a_k z^{-k} =\allowbreak{} f(z^{-1})$. Multiplying by its conjugate yields $f(z^{-1})\,\overline{f(z^{-1})} =\allowbreak{} \overline{f(z)}\,f(z) =\allowbreak{} f(z)\,\overline{f(z)}$ by commutativity of $S$ and involutivity of the bar map.
+\end{proof}
+
+\begin{proposition}[{Hyperbolic link volume satisfies no non-trivial linear skein relation}]
+  \label{prop:hyperbolic-volume-no-linear-skein-relation}
+  \blockannot[drafted]{prop:hyperbolic-volume-no-linear-skein-relation}{QOU.Experimental.no_skein_relation_volume}{meqou-geometry-and-mass/q-geometry/hyperbolic-volume-no-linear-skein-relation.md}
+  \uses{thm:figure-eight-complement, meqou-foundations:thm:aether-parameter-exists}
+\emph{Let $K$ be a field, and let $V(L) = \mathrm{Vol}(L)\,\rho(L)$ be any hyperbolic-volume-proportional link functional (vanishing on non-hyperbolic links) such that $V(4_1) \neq 0$ (in particular the bare hyperbolic volume $\rho \equiv 1$, using \hyperref[thm:figure-eight-complement]{the figure-eight complement}). Then there exist no scalars $a, b, c \in K$ with $(a, b) \neq (0, 0)$ such that}
+\[
+  a\,V(L_+) + b\,V(L_-) = c\,V(L_0)
+\]
+
+\emph{holds for every oriented skein triple $(L_+, L_-, L_0)$.}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of prop:hyperbolic-volume-no-linear-skein-relation}]
+  \label{prf:hyperbolic-volume-no-linear-skein-relation}
+  \blockannot[compiled]{prf:hyperbolic-volume-no-linear-skein-relation}{QOU.Experimental.no_skein_relation_volume}{meqou-geometry-and-mass/q-geometry/hyperbolic-volume-no-linear-skein-relation-proof.md}
+  \uses{prop:hyperbolic-volume-no-linear-skein-relation, meqou-foundations:prop:markov-theorem, thm:figure-eight-complement}
+Changing a single positive crossing of the figure-eight knot $4_1$ yields the unknot while smoothing it yields the Hopf link, giving a skein triple $(L_+, L_-, L_0) = (4_1, U, H)$ where $U$ and $H$ are non-hyperbolic ($V(U) = V(H) = 0$). Reversing the crossing gives a second skein triple $(U, 4_1, H')$ with $V(U) = V(H') = 0$. Evaluating a putative linear skein relation on these two triples gives $a\,V(4_1) = 0$ and $b\,V(4_1) = 0$. Since $K$ is a field and $V(4_1) \neq 0$, both $a = 0$ and $b = 0$, contradicting $(a, b) \neq (0, 0)$.
+\end{proof}
+
+\begin{proposition}[{Distinct-level exclusion-channel lower bound $2\sum_{j \in S} j \ge n(n-1)$ and vacuum-ring exponent}]
+  \label{prop:exclusion-channel-distinct-level-minimum}
+  \blockannot[drafted]{prop:exclusion-channel-distinct-level-minimum}{QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item}{meqou-geometry-and-mass/q-geometry/exclusion-channel-distinct-level-minimum.md}
+  \uses{meqou-foundations:rem:exclusion-forces-convention-d, meqou-foundations:cor:vacuum-ring}
+\emph{Let $S \subseteq \mathbb{N} =\allowbreak{} \{0, 1, 2, \dots\}$ be a finite set of $n = \vert S\vert $ distinct non-negative integer levels, with level $j$ weighted by $t^j$ under the exclusion channel. Then:}
+
+\begin{enumerate}
+  \item \emph{(Unique ground filling.) $2 \sum_{j \in S} j \ge n(n - 1)$, with equality if and only if $S = \{0, 1, \dots, n - 1\}$.}
+  \item \emph{(Lowest vacuum-ring exponent.) For every $k < n(n - 1)/2$, there are zero $n$-element subsets $S \subseteq \mathbb{N}$ with $\sum_{j \in S} j = k$, and for $k = n(n - 1)/2$ there is exactly one. Hence the closed exclusion-channel sum $\sum_{\vert S\vert  = n} t^{\sum S}$ in the vacuum ring has lowest power $t^{n(n-1)/2}$.}
+  \item \emph{(Two-channel filling.) For any two finite subsets $S, T \subseteq \mathbb{N}$ with $\vert S\vert  + \vert T\vert  = 2m$, $\sum_{i \in S} i +\allowbreak{} \sum_{j \in T} j \ge\allowbreak{} m(m -\allowbreak{} 1)$, attained by $S = T = \{0, \dots, m - 1\}$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of prop:exclusion-channel-distinct-level-minimum}]
+  \label{prf:exclusion-channel-distinct-level-minimum}
+  \blockannot[drafted]{prf:exclusion-channel-distinct-level-minimum}{QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item}{meqou-geometry-and-mass/q-geometry/exclusion-channel-distinct-level-minimum-proof.md}
+  \uses{prop:exclusion-channel-distinct-level-minimum}
+Exclusion means the $n$ levels are distinct, and $n$ distinct natural numbers can be no smaller, term by term, than $0, 1, \dots, n-1$.
+
+Add the levels one at a time, largest last. When the largest level $a$ is added to a set of $k$ smaller distinct levels, those $k$ levels all lie below $a$, so $a \ge k$. By induction the smaller set has $2\sum \ge k(k-1)$, and adding $a$ gives $2\sum \ge k(k-1) + 2k = (k+1)k$. The ground filling $\{0, \dots, n-1\}$ sums to $n(n-1)/2$ exactly. With two spin labels per level, filling levels $0, \dots, m-1$ twice gives $2 \cdot m(m-1)/2 = m(m-1)$, the ladder energy $d\,m(m-1)$ at $d = 1$.
+\end{proof}
+
+\begin{proposition}[{Conjugation symmetry, fake-degree form, and unit total mass of the $q$-Plancherel measure}]
+  \label{prop:q-plancherel-measure-conjugation-identities}
+  \blockannot[compiled]{prop:q-plancherel-measure-conjugation-identities}{QOU.QPlancherelSymmetry.qPlancherel_identities}{meqou-geometry-and-mass/q-geometry/q-plancherel-measure-conjugation-identities.md}
+For a partition $\lambda$ of $n$ let $f^\lambda$ be the number of standard Young tableaux of shape $\lambda$, $h(\square)$ the hook lengths, $c(\square) = j - i$ the content of the box in row $i$ and column $j$, $\lambda'$ the conjugate partition,
+\[
+  n(\lambda) = \sum_i (i-1)\lambda_i , \qquad \kappa_\lambda = \sum_{\square \in \lambda} c(\square),
+\]
+and let $\{k\}_q = 1 + q + \dots + q^{k-1}$ and $[k]_q =\allowbreak{} q^{k-1} +\allowbreak{} q^{k-3} +\allowbreak{} \dots +\allowbreak{} q^{1-k}$. Let $R$ be a commutative ring and $q$ a unit of $R$. Where every $\{k\}_q$ with $k \geq 1$ is a unit, the $q$-Plancherel measure is
+\[
+  \mathbb{M}_{n,q}(\lambda) = \frac{q^{n(\lambda)}\, f^\lambda}{\prod_{\square \in \lambda} \{h(\square)\}_q} .
+\]
+
+\begin{enumerate}
+  \item \textbf{Conjugation.} If every $\{k\}_q$ is a unit, then $\mathbb{M}_{n,q^{-1}}(\lambda') =\allowbreak{} \mathbb{M}_{n,q}(\lambda)$.
+  \item \textbf{Fake-degree form.} If every $\{k\}_{q^2}$ is a unit, then
+\end{enumerate}
+\[
+  [n]_q!\; \mathbb{M}_{n,q^2}(\lambda) = f^\lambda\, q^{-\kappa_\lambda}\, \dim_q(\lambda),
+  \qquad \dim_q(\lambda) = \frac{[n]_q!}{\prod_{\square \in \lambda} [h(\square)]_q} .
+\]
+
+\begin{enumerate}
+  \item \textbf{Total mass.} If every $\{k\}_q$ is a unit, then $\sum_{\lambda \vdash n} \mathbb{M}_{n,q}(\lambda) =\allowbreak{} 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of prop:q-plancherel-measure-conjugation-identities}]
+  \label{prf:q-plancherel-measure-conjugation-identities}
+  \blockannot[drafted]{prf:q-plancherel-measure-conjugation-identities}{}{meqou-geometry-and-mass/q-geometry/q-plancherel-measure-conjugation-identities-proof.md}
+  \uses{prop:q-plancherel-measure-conjugation-identities}
+The first two identities compare two kinds of $q$-integer in a hook product. Each change of $q$-integer costs a power of $q$, and the total power is a sum over the boxes of $\lambda$ that can be evaluated.
+
+\emph{Two facts about hooks.} Conjugation reflects the diagram in its diagonal. It exchanges the arm and the leg of every box, so it preserves hook lengths, and it turns a standard tableau of shape $\lambda$ into one of shape $\lambda'$, so $f^{\lambda'} = f^\lambda$. Next, the hook length is the arm plus the leg plus one. Summed over the boxes, the arms give $\sum_\square (j-1)$: in a row of length $r$ both sums are $0 + 1 + \dots + (r-1)$. The legs give $\sum_\square (i-1)$ in the same way. Since $\sum_\square (i-1) = n(\lambda)$ and $\sum_\square (j-1) = n(\lambda')$,
+\[
+  \sum_{\square \in \lambda} \bigl(h(\square) - 1\bigr) = n(\lambda) + n(\lambda'), \qquad \kappa_\lambda = n(\lambda') - n(\lambda) .
+\]
+
+\emph{Conjugation.} Reading the sum $\{k\}_q$ backwards gives $\{k\}_q = q^{k-1}\{k\}_{q^{-1}}$. In particular every $\{k\}_{q^{-1}}$ is a unit too. Taking the product over the hooks,
+\[
+  \prod_\square \{h(\square)\}_q = q^{\,n(\lambda) + n(\lambda')} \prod_\square \{h(\square)\}_{q^{-1}} .
+\]
+
+The numerator of $\mathbb{M}_{n,q^{-1}}(\lambda')$ is $q^{-n(\lambda')} f^{\lambda}$, and its hook product is $\prod_\square \{h(\square)\}_{q^{-1}}$ over the boxes of $\lambda$. Substituting, the power of $q$ is $-n(\lambda') +\allowbreak{} n(\lambda) +\allowbreak{} n(\lambda') =\allowbreak{} n(\lambda)$, which is that of $\mathbb{M}_{n,q}(\lambda)$.
+
+\emph{Fake-degree form.} Similarly $\{k\}_{q^2} = q^{k-1}[k]_q$, so $\prod_\square \{h(\square)\}_{q^2} =\allowbreak{} q^{\,n(\lambda) + n(\lambda')} \prod_\square [h(\square)]_q$. Hence $\prod_\square [h(\square)]_q$ is a unit, and
+\[
+  \mathbb{M}_{n,q^2}(\lambda) = \frac{q^{2n(\lambda)} f^\lambda}{q^{\,n(\lambda)+n(\lambda')} \prod_\square [h(\square)]_q} = \frac{q^{-\kappa_\lambda} f^\lambda}{\prod_\square [h(\square)]_q} .
+\]
+
+The exponent $-\kappa_\lambda$ is thus forced by the hook sum. Multiplying by $[n]_q!$ gives the claim.
+
+\emph{Total mass.} Grow a diagram one box at a time, passing from $\lambda$ to $\Lambda = \lambda + \square$ with weight
+\[
+  p(\lambda, \Lambda) = q^{\,n(\Lambda) - n(\lambda)}\, \frac{\prod_{\square \in \lambda} \{h(\square)\}_q}{\prod_{\square \in \Lambda} \{h(\square)\}_q} .
+\]
+
+The weights that leave a diagram sum to one \cite{feray-meliot2012}; this is the branching rule of the weights of the Markov trace at one value of its parameter. A standard tableau of shape $\Lambda$ is one of shape $\lambda$ with $n + 1$ in the added box, so $f^\Lambda$ is the sum of $f^\lambda$ over the diagrams $\lambda$ below $\Lambda$. By induction on $n$, the chain that starts at the empty diagram has at time $n$ the law $\mathbb{M}_{n,q}$, and its total mass stays equal to one.
+\end{proof}
+
+\begin{theorem}[{Mean-square concentration and law of large numbers for $q$-Plancherel rows and columns}]
+  \label{thm:q-plancherel-row-column-concentration}
+  \blockannot[compiled]{thm:q-plancherel-row-column-concentration}{QOU.QPlancherelRowLaw.row_column_law}{meqou-geometry-and-mass/q-geometry/q-plancherel-row-column-concentration.md}
+  \uses{prop:q-plancherel-measure-conjugation-identities}
+Let $0 < q < 1$, let $\lambda =\allowbreak{} (\lambda_1 \geq\allowbreak{} \lambda_2 \geq\allowbreak{} \dots)$ be a random partition of $n$ with the law $\mathbb{M}_{n,q}$ of \hyperref[prop:q-plancherel-measure-conjugation-identities]{the $q$-Plancherel measure}, and write $\mathbb{E}$ and $\mathbb{P}$ for its mean and probability. Then for every $n$ and $N$
+\[
+  \mathbb{E} \sum_{i=1}^{N} \bigl(\lambda_i - n\,(1-q)\,q^{i-1}\bigr)^2 \;\leq\; \frac{4q}{1-q^2}\; n .
+\]
+
+Consequently, for every $i$ and every $t > 0$,
+\[
+  \mathbb{P}\bigl(\,|\lambda_i - n\,(1-q)\,q^{i-1}| \geq t\,\bigr) \;\leq\; \frac{4q\,n}{(1-q^2)\,t^2},
+\]
+so $\lambda_i / n \to (1-q)\,q^{i-1}$ in probability as $n \to \infty$.
+
+For $q > 1$ the first bound holds under $\mathbb{M}_{n,q}$ for the columns $\lambda'_j$ in place of the rows, with $q^{-1}$ in place of $q$.
+
+\textbf{Relation to the literature.} The limit is the law of large numbers of Féray and Méliot \cite[Theorem 1]{feray-meliot2012}, proved there with observables from the character theory of the symmetric groups and the Hecke algebras. The bound above adds a rate for all rows at once. The order $n$ is the right one: by their central limit theorem \cite[Theorem 2]{feray-meliot2012} the deviations $(\lambda_i -\allowbreak{} n(1-\allowbreak{}q)q^{i-1})/\sqrt{n}$ have Gaussian limits with variances $(1-q)q^{i-1} - (1-q)^2q^{2(i-1)}$, whose sum over $i$ is $2q/(1+q)$.
+\end{theorem}
+
+\begin{proof}[{Proof of thm:q-plancherel-row-column-concentration}]
+  \label{prf:q-plancherel-row-column-concentration}
+  \blockannot[drafted]{prf:q-plancherel-row-column-concentration}{}{meqou-geometry-and-mass/q-geometry/q-plancherel-row-column-concentration-proof.md}
+  \uses{thm:q-plancherel-row-column-concentration, prop:q-plancherel-measure-conjugation-identities}
+Write $p_i = (1-q)q^{i-1}$, so that $\sum_i p_i = 1$ and $\sum_i p_i^2 = (1-q)/(1+q)$. Expanding the square,
+\[
+  \mathbb{E} \sum_i (\lambda_i - n p_i)^2 = \mathbb{E} \sum_i \lambda_i^2 - 2n\, \mathbb{E} \sum_i p_i \lambda_i + n^2 \sum_i p_i^2 .
+\]
+
+The idea is that each of the first two terms is, up to an error of order $n$, equal to $n^2 \sum p_i^2$ or bounded by it on the useful side, so the terms of order $n^2$ cancel. For the squares this needs the mean of the contents, and for the mixed term it needs a bound on the number of boxes in the lower rows. Both can be read from the growth of the diagram: by the proof of \hyperref[prop:q-plancherel-measure-conjugation-identities]{the identities}, $\mathbb{M}_{n,q}$ is the law at time $n$ of a chain that adds one box at a time.
+
+\emph{Step 1: the mean content.} Let $r_\lambda$ and $c_\lambda$ count the standard tableaux of shape $\lambda$ with $2$ to the right of $1$ and with $2$ below $1$, and put $d_\lambda = r_\lambda - c_\lambda$. This is the character of $\lambda$ at a transposition. The sum of all transpositions acts on the irreducible representation of shape $\lambda$ by the scalar $\kappa_\lambda$, and taking its trace gives Frobenius' formula
+\[
+  2\,\kappa_\lambda f^\lambda = n(n-1)\, d_\lambda .
+\]
+
+Removing the box with the largest entry does not move $1$ and $2$ as long as at least two boxes remain. So $d$ obeys the same branching rule as $f$: for $n \geq 2$, $d_\Lambda$ is the sum of $d_\lambda$ over the diagrams $\lambda$ below $\Lambda$. The weights of the chain that leave a diagram sum to one. Hence the sum $\sum_\lambda q^{n(\lambda)} d_\lambda / \prod_\square \{h(\square)\}_q$ does not depend on $n \geq 2$. At $n = 2$ the row contributes $1/(1+q)$ and the column $-q/(1+q)$, so its value is $(1-q)/(1+q)$, and
+\[
+  \mathbb{E}\, \kappa_\lambda = \frac{n(n-1)}{2} \cdot \frac{1-q}{1+q} .
+\]
+
+\emph{Step 2: the lower rows.} Let $T_k$ be the number of boxes of $\lambda$ below row $k$. The claim is $\mathbb{E}\, T_k \leq n q^k$. It is enough that from any diagram $\lambda$ the next box lands below row $k$ with probability at most $q^k$. Delete the first $k$ rows of $\lambda$ and call the rest $\mu$. The hooks of the remaining boxes do not change, because a hook only looks right and down. If a box can be added to $\lambda$ below row $k$, then it can be added to $\mu$, with its row number lowered by $k$. Compare the two weights. The row number accounts for a factor $q^k$. In the hook products, the deleted boxes contribute ratios $\{h\}_q / \{h^+\}_q$, with $h^+$ the hook length after the new box is added. As $h^+ \geq h$ and $q > 0$, each ratio is at most $1$. So the weight of the box for $\lambda$ is at most $q^k$ times its weight for $\mu$. The weights for $\mu$ sum to one, which proves the claim.
+
+\emph{Step 3: the two terms.} A row of length $r$ satisfies $r^2 = \sum_{j=1}^{r} (2j - 1)$. With $j$ and $i$ the column and the row of a box, $2j - 1 = 2(j - i) + 2(i-1) + 1$, so
+\[
+  \sum_i \lambda_i^2 = 2\kappa_\lambda + 2 n(\lambda) + n .
+\]
+
+The box in row $i$ is counted by $T_1, \dots, T_{i-1}$, so $n(\lambda) = \sum_{k \geq 1} T_k$ and $\mathbb{E}\, n(\lambda) \leq\allowbreak{} n \sum_{k \geq 1} q^k =\allowbreak{} nq/(1-\allowbreak{}q)$. In the same way $q^{i-1} =\allowbreak{} 1 -\allowbreak{} (1-\allowbreak{}q)\sum_{k=1}^{i-1} q^{k-1}$ gives
+\[
+  \sum_i q^{i-1} \lambda_i = n - (1-q) \sum_{k \geq 1} q^{k-1} T_k ,
+  \qquad
+  \mathbb{E} \sum_i q^{i-1}\lambda_i \geq n - (1-q)\, n \sum_{k \geq 1} q^{2k-1} = \frac{n}{1+q} .
+\]
+
+\emph{Step 4: adding up.} With $S = (1-q)/(1+q) = \sum_i p_i^2$ the three estimates give
+\[
+  \mathbb{E} \sum_i (\lambda_i - n p_i)^2
+  \leq \Bigl( n(n-1) S + \frac{2nq}{1-q} + n \Bigr) - 2n^2 S + n^2 S
+  = n \Bigl( 1 - S + \frac{2q}{1-q} \Bigr) = \frac{4q}{1-q^2}\, n .
+\]
+
+Every term of the sum is nonnegative, so the bound holds for the first $N$ rows, for each $N$.
+
+\emph{Consequences.} On the event $\vert \lambda_i -\allowbreak{} n p_i\vert  \geq\allowbreak{} t$ the sum over the rows up to $i$ is at least $t^2$, so $t^2$ times the probability of the event is at most the mean. With $t = \varepsilon n$ the bound is $4q/((1-q^2)\varepsilon^2 n)$, which tends to $0$.
+
+\emph{Columns.} Let $q > 1$. By the conjugation identity, if $\lambda$ has the law $\mathbb{M}_{n,q}$, then $\lambda'$ has the law $\mathbb{M}_{n,q^{-1}}$. The rows of $\lambda'$ are the columns of $\lambda$, and $q^{-1} < 1$.
+\end{proof}
+
+\begin{proposition}[{Zero-weight subset closure and $\mu_4$-centre obstruction for four-weight fundamental quartets}]
+  \label{prop:sl4-fundamental-quartet-zero-weight-closure}
+  \blockannot[drafted]{prop:sl4-fundamental-quartet-zero-weight-closure}{QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet}{meqou-geometry-and-mass/q-geometry/sl4-fundamental-quartet-zero-weight-closure.md}
+  \uses{meqou-foundations:cor:vacuum-ring}
+\emph{Let $\varepsilon_0, \varepsilon_1, \varepsilon_2, \varepsilon_3$ be the four fundamental weights of $\mathfrak{sl}_4$ (satisfying $\varepsilon_0 +\allowbreak{} \varepsilon_1 +\allowbreak{} \varepsilon_2 +\allowbreak{} \varepsilon_3 =\allowbreak{} 0$ and no proper non-empty subset sum vanishing). Then for any subset $S \subseteq \{0, 1, 2, 3\}$, $\sum_{i \in S} \varepsilon_i = 0$ if and only if $S = \varnothing$ or $S = \{0, 1, 2, 3\}$. In particular, for any non-empty subset $S$, any predicate that holds precisely on zero-weight subsets holds if and only if $S$ is the complete four-element quartet.}
+
+In the vacuum ring $\mathrm{End}(\emptystrand)$, the centre $\mu_4 = \langle i \rangle$ of $\mathrm{SL}_4$ acts on the $k$-th exterior power $\Lambda^k V$ by $i^k$ and on $\emptystrand$ by $1$, so any equivariant morphism $f \colon \emptystrand \to\allowbreak{} \Lambda^k V$ satisfies $i^k f = f$; in characteristic zero $i^k \neq 1$ for $k = 1, 2, 3$, forcing $f = 0$ except for the complete quartet $k = 4$.
+\end{proposition}
+
+\begin{proof}[{Proof of prop:sl4-fundamental-quartet-zero-weight-closure}]
+  \label{prf:sl4-fundamental-quartet-zero-weight-closure}
+  \blockannot[drafted]{prf:sl4-fundamental-quartet-zero-weight-closure}{QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet}{meqou-geometry-and-mass/q-geometry/sl4-fundamental-quartet-zero-weight-closure-proof.md}
+  \uses{prop:sl4-fundamental-quartet-zero-weight-closure}
+The only relation among the four weights is that all four add to zero. So a sum of some of them vanishes only if it is a multiple of that relation, and a sum of distinct weights can only be no copies or one copy of it.
+
+In coordinates, $\sum_{i\in S}\varepsilon_i$ is the indicator vector of $S$ in $\mathbb Z^4$, read modulo the line spanned by $(1,1,1,1)$. It vanishes exactly when the indicator is $c\,(1,1,1,1)$ for some integer $c$. An indicator takes only the values $0$ and $1$, so it is constant, and $S$ is either empty ($c = 0$) or all four states ($c = 1$). Under the singlet premise, closing is the same as weight zero, so a nonempty cell closes exactly when it is all four states, which is a complete quartet.
+\end{proof}
+
+\begin{proposition}[{Ratio of first Betti number to hyperbolic area for closed orientable genus-$g$ surfaces}]
+  \label{prop:hyperbolic-surface-harmonic-area-ratio}
+  \blockannot[compiled]{prop:hyperbolic-surface-harmonic-area-ratio}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation}{meqou-geometry-and-mass/q-geometry/hyperbolic-surface-harmonic-area-ratio.md}
+  \uses{meqou-foundations:def:brings-surface}
+\textbf{Proposition.} \emph{Let $M_g$ be a closed orientable surface of genus $g \ge 2$ with a metric of constant curvature $-1$. The dimension of its space of harmonic $1$-forms, divided by its area, is}
+\[
+  \frac{b_1(M_g)}{\mathrm{Area}(M_g)} \;=\; \frac{2g}{4\pi(g-1)} .
+\]
+
+\emph{At the genus $g = 4$ of Bring's surface this equals $\tfrac{2}{3\pi}$.}
+\end{proposition}
+
+\begin{proof}[{Proof of prop:hyperbolic-surface-harmonic-area-ratio}]
+  \label{prf:hyperbolic-surface-harmonic-area-ratio}
+  \blockannot[drafted]{prf:hyperbolic-surface-harmonic-area-ratio}{}{meqou-geometry-and-mass/q-geometry/hyperbolic-surface-harmonic-area-ratio-proof.md}
+  \uses{prop:hyperbolic-surface-harmonic-area-ratio}
+The ratio has two classical inputs, and the rest is arithmetic.
+
+\emph{The numerator.} By Hodge's theorem, the harmonic $1$-forms on a closed Riemannian surface are isomorphic to $H^1(M_g;\mathbb{R})$ \cite{farkas-kra1992}. The cell structure with one vertex, $2g$ edges and one face has vanishing boundary maps, so $b_1 = 2g$ \cite{martelli2016}.
+
+\emph{The denominator.} The Gauss–Bonnet theorem \cite{martelli2016} gives $\int_{M_g} K \, dA = 2\pi\chi(M_g)$. With $K = -1$ and $\chi = 2 - 2g$, the area is $-2\pi\chi = 4\pi(g-1)$, which is positive because $g \ge 2$.
+
+\emph{The ratio.} Dividing gives $2g/(4\pi(g-1))$. At $g = 4$ this is $8/(12\pi) = 2/(3\pi)$.
+\end{proof}
+
+\begin{proposition}[{Inversion counts of braid-word ladders and non-existence of affine inverse-square laws}]
+  \label{prop:braid-inversion-length-and-affine-inverse-square-obstruction}
+  \blockannot[drafted]{prop:braid-inversion-length-and-affine-inverse-square-obstruction}{QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq}{meqou-geometry-and-mass/q-geometry/braid-inversion-length-and-affine-inverse-square-obstruction.md}
+\emph{Write $s_i$ for the transposition of places $i$ and $i+1$, the permutation underlying the braid generator $\sigma_i$.}
+
+\begin{enumerate}
+  \item \emph{For $k \geq 0$ the word $\sigma_0\sigma_1\sigma_0\,\sigma_2\sigma_3\cdots\sigma_{k+1}$ on $k+3$ strands has $3 + k$ letters, and its permutation has $3 + k$ inversions.}
+  \item \emph{The word $\sigma_0^{2k+3}$ on two strands has $2k + 3$ letters, while its permutation has one inversion.}
+  \item \emph{Let $R$ be an ordered commutative ring, $\alpha, \beta, C \in R$ with $C \neq 0$, and $f(n) = \alpha + \beta n$. Then $n^2 f(n) = C$ cannot hold for all of $n = 1, 2, 3$.}
+\end{enumerate}
+
+The number of inversions is the least length of a word for a permutation \cite{humphreys1990}, so the words in item 1 are reduced and those in item 2 are not. The first family starts from a word whose closure is the Hopf link and adds one curl at a time, which leaves the link unchanged. The second runs through the torus knots $T(2, 2k+3)$. Both are candidate ladders of excited states over a ground state. Their length and writhe grow linearly in the step. By item 3 no quantity that is linear in the step can reproduce levels $E_n = E_1/n^2$, not even for the first three. The inverse square must come from elsewhere.
+
+\begin{quote}
+\textbf{Scope.} The statement excludes quantities linear in $n$. It does not exclude other functions of the same words.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of prop:braid-inversion-length-and-affine-inverse-square-obstruction}]
+  \label{prf:braid-inversion-length-and-affine-inverse-square-obstruction}
+  \blockannot[drafted]{prf:braid-inversion-length-and-affine-inverse-square-obstruction}{QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced}{meqou-geometry-and-mass/q-geometry/braid-inversion-length-and-affine-inverse-square-obstruction-proof.md}
+  \uses{prop:braid-inversion-length-and-affine-inverse-square-obstruction}
+\emph{Item 1.} The permutation of $\sigma_0\sigma_1\sigma_0$ reverses three places, which has three inversions, and it leaves the smallest entry $0$ in the last place. Appending $\sigma_2$ on a new fourth strand exchanges that $0$ with the new entry, which is larger than everything before it. The exchange creates one inversion and no other pair changes order. The entry $0$ is again last, so the step repeats: each new letter adds one letter and one inversion. By induction both counts are $3 + k$.
+
+\emph{Item 2.} The generator $\sigma_0$ acts by a transposition, so an odd power of it acts by that same transposition, which has one inversion. The Lean statement checks this for $\sigma_0^3$; for larger odd powers it follows from $s_0^2 = 1$.
+
+\emph{Item 3.} A linear function satisfies one relation among its first three values, $f(1) - 2f(2) + f(3) = 0$. If $n^2 f(n) = C$ for $n = 1, 2, 3$, then $36 f(1) = 36C$, $36 f(2) = 9C$ and $36 f(3) = 4C$. The relation becomes $36C - 18C + 4C = 22C = 0$. In an ordered ring $22C \neq 0$ when $C \neq 0$, a contradiction.
+\end{proof}
+
+\begin{proposition}[{No three elements of the truncated Habiro quotient $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent}]
+  \label{prop:truncated-habiro-quotient-algebraic-dependence}
+  \blockannot[drafted]{prop:truncated-habiro-quotient-algebraic-dependence}{QOU.Audit.ChunkC.truncatedHabiro_not_algebraicIndependent}{meqou-geometry-and-mass/q-geometry/truncated-habiro-quotient-algebraic-dependence.md}
+  \uses{def:habiro-ring}
+\emph{Let $N \ge 0$ and $(q; q)_{N+1} =\allowbreak{} \prod_{k=1}^{N+1} (1 -\allowbreak{} q^k)$. No three elements $x_1, x_2, x_3$ of the truncated \hyperref[def:habiro-ring]{Habiro ring} quotient $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent over $\mathbb{Q}[q, q^{-1}]$.}
+
+In fact every element $x$ of $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ satisfies a degree-one polynomial relation over $\mathbb{Q}[q, q^{-1}]$, namely $(q; q)_{N+1} \cdot x = 0$. Consequently, order-by-order comparison modulo $(q; q)_{N+1}$ over $\mathbb{Q}[q, q^{-1}]$ cannot establish algebraic independence of knot invariants or hyperbolic volumes.
+\end{proposition}
+
+\begin{proof}[{Proof of prop:truncated-habiro-quotient-algebraic-dependence}]
+  \label{prf:truncated-habiro-quotient-algebraic-dependence}
+  \blockannot[drafted]{prf:truncated-habiro-quotient-algebraic-dependence}{}{meqou-geometry-and-mass/q-geometry/truncated-habiro-quotient-algebraic-dependence-proof.md}
+  \uses{prop:truncated-habiro-quotient-algebraic-dependence}
+The truncated ring is a quotient of the ring of coefficients, and this is the whole reason. Write $R = \mathbb{Q}[q, q^{-1}]$ and $A = R/((q; q)_{N+1})$. The map $R \to A$ is surjective, so there is $r \in R$ whose class is $x_1$. Then $x_1$ is a root of the polynomial $X - r$, which has coefficients in $R$ and is not zero. So $x_1$ is algebraic over $R$, and no family that contains $x_1$ is algebraically independent over $R$.
+\end{proof}
+
+\begin{proposition}[{Every $S_5$-stable (or order-$5$-stable) sublattice in $H_1(B, \mathbb{Z})^k$ of Bring's surface has rank divisible by $4$}]
+  \label{prop:bring-s5-stable-lattice-rank-divisible-by-four}
+  \blockannot[drafted]{prop:bring-s5-stable-lattice-rank-divisible-by-four}{QOU.BringsSurface.RieraRodriguez.four_dvd_finrank_of_stable}{meqou-geometry-and-mass/q-geometry/bring-s5-stable-lattice-rank-divisible-by-four.md}
+  \uses{meqou-foundations:def:brings-surface, meqou-foundations:def:brings-coordinate-ring}
+\emph{Let $B$ be Bring's surface (Bring's surface) with its $S_5$-action on first integral homology $H_1(B, \mathbb{Z}) \cong\allowbreak{} \mathbb{Z}^8$, and let $L \subset H_1(B, \mathbb{Z})^k$ be any subgroup stable under $S_5$ (in fact stability under any single element of order $5$ suffices). Then the rank of $L$ is divisible by $4$:}
+\[
+  4 \mid \mathrm{rank}_{\mathbb{Z}}(L).
+\]
+
+\emph{In particular, no $S_5$-stable sublattice of $H_1(B, \mathbb{Z})^k$ can have rank congruent to $2 \pmod 4$ (such as $2$, $50$, $82$, or $126$).}
+\end{proposition}
+
+\begin{proof}[{Proof of prop:bring-s5-stable-lattice-rank-divisible-by-four}]
+  \label{prf:bring-s5-stable-lattice-rank-divisible-by-four}
+  \blockannot[drafted]{prf:bring-s5-stable-lattice-rank-divisible-by-four}{}{meqou-geometry-and-mass/q-geometry/bring-s5-stable-lattice-rank-divisible-by-four-proof.md}
+  \uses{prop:bring-s5-stable-lattice-rank-divisible-by-four}
+The idea is that an automorphism of order $5$ turns $L$ into a module over the ring of fifth roots of unity, and that ring has rank $4$.
+
+\textbf{No invariant homology.} Let $\alpha \in S_5$ have order $5$. It acts on $B$, which has genus $4$. If the quotient has genus $h$ and $\alpha$ has $f$ fixed points, the Riemann–Hurwitz formula says that $6 = 5(2h - 2) + 4f$. The only solution in integers $h, f \geq 0$ is $h = 0$, $f = 4$. So the quotient is a sphere and has no first homology. The part of $H_1(B, \mathbb{Q})$ that is fixed by $\alpha$ is the homology of the quotient, hence it is $0$. The image of $1 +\allowbreak{} \alpha +\allowbreak{} \alpha^2 +\allowbreak{} \alpha^3 +\allowbreak{} \alpha^4$ is fixed by $\alpha$, so this sum is $0$ on $H_1(B, \mathbb{Q})$, and then also on the free group $H_1(B, \mathbb{Z})$ and its powers. The integer matrix of $\alpha$ in \cite{riera-rodriguez-1992} confirms this by direct computation, and that is the form that the Lean proof uses.
+
+\textbf{The rank.} Since $L$ is stable under $\alpha$, the vector space $V = L \otimes \mathbb{Q}$ has an endomorphism that is killed by $\Phi(x) = 1 + x + x^2 + x^3 + x^4$. This polynomial is irreducible over $\mathbb{Q}$, so $K = \mathbb{Q}[x]/(\Phi)$ is a field of degree $4$, and $V$ is a vector space over $K$. Therefore $\operatorname{rank} L =\allowbreak{} \dim_{\mathbb{Q}} V =\allowbreak{} 4 \dim_K V$.
+
+The numbers $2$, $50$, $82$ and $126$ leave the remainder $2$ on division by $4$, so none of them is such a rank.
+\end{proof}
+
 \section{Ideal tetrahedra and hyperbolic volume}
 \label{sec:q-geometry-hyperbolic-volume}
 \sectionannot{sec:q-geometry-hyperbolic-volume}
@@ -3467,6 +3783,43 @@ So the structure exists, it is complete and its volume is finite. By \hyperref[t
 
 \textbf{Step 3: Riley's group.} Let $\omega = w^2 = e^{2\pi i/3}$. The ideal tetrahedra with the vertices $(\infty, 1, 0, -\omega)$ and $(\infty, \omega, -1, 0)$, in this order, are regular. The gluing table carries their faces to each other by eight matrices, which are words in Riley's matrices $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ -\omega & 1 \end{pmatrix}$ and generate $\Gamma$. The conditions of Poincaré's theorem hold: the product of the matrices around each edge is $1$, the angles around it add up to $2\pi$, and the matrices that fix a vertex keep its horospheres. So the images of the two tetrahedra under $\Gamma$ tile $\mathbb{H}^3$. Mapping a point of $\mathbb{H}^3$ to the point of $T_0$ or $T_1$ in its orbit is a quotient map onto the glued space, which is $X$ and by step 1 the complement of $K$. The two tetrahedra form a fundamental domain of $\Gamma$, so the volume of the quotient is $2\,\mathrm{Cl}_2(\pi/3)$.
 \end{proof}
+
+\begin{corollary}[{The tetrahedra of the figure-eight complement have the Bloch class $2[\zeta]$}]
+  \label{cor:figure-eight-bloch-class}
+  \blockannot[drafted]{cor:figure-eight-bloch-class}{QOU.Core.FigureEightComplement.figureEight_blochClass}{meqou-geometry-and-mass/q-geometry/figure-eight-bloch-class.md}
+  \uses{thm:figure-eight-complement, prop:gluing-criterion, thm:ideal-tetrahedron-volume, meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class}
+\emph{Let $T_0$ and $T_1$ be the two tetrahedra of \hyperref[thm:figure-eight-complement]{the complement of the figure-eight knot}, with the face pairings given there. A tetrahedron of the shape $z$ has the parameters $z$, $z' = 1/(1-z)$ and $z'' = 1 - 1/z$ at its three pairs of opposite edges: $z$ at the edges $01$ and $23$, $z'$ at $02$ and $13$, and $z''$ at $03$ and $12$. Classes $[z]$ are taken in the pre-Bloch group; over a ring it has the same symbols and relations, for elements $z$ such that $z$ and $1 - z$ are units, and with $x - y$ a unit in the five-term relation.}
+
+\begin{enumerate}
+  \item \emph{(over a ring) Let $R$ be a nontrivial commutative ring, and let $z_0, z_1, 1 - z_0, 1 - z_1$ be units of $R$. The equation of the edge $23$ of $T_0$ and the equation of a closed curve around the cusp,}
+\end{enumerate}
+\[
+  z_0\,(z_0'')^2 \cdot z_1'\, z_1^2 = 1, \qquad z_0'' = z_1'',
+\]
+\emph{hold if and only if $z_0 = z_1 = z$ with $z^2 - z + 1 = 0$. In this case $[z_0] + [z_1] = 2[z]$, and this class is in the Bloch group $\mathcal{B}(R)$.}
+
+\begin{enumerate}
+  \item \emph{(the geometric tetrahedra) Let $\zeta = e^{i\pi/3}$, so $\zeta^2 - \zeta + 1 = 0$. The complement of the figure-eight knot has a complete hyperbolic structure in which $T_0$ and $T_1$ are ideal tetrahedra. In every such structure all dihedral angles are $\pi/3$, both tetrahedra have the shape $\zeta$, and the sum of their classes is $2[\zeta] \in \mathcal{B}(\mathbb{C})$.}
+\end{enumerate}
+
+\emph{Here "complete" means that the space is a quotient of $\mathbb{H}^3$ by isometries, as in \hyperref[prop:gluing-criterion]{the gluing criterion}. The shape of an ideal tetrahedron with the dihedral angles $\alpha, \beta, \gamma$ at the edges $01$, $02$, $03$ is $\frac{\sin\beta}{\sin\gamma}\,e^{i\alpha}$.}
+
+\begin{enumerate}
+  \item \emph{(the volume) The Bloch--Wigner function takes $2[\zeta]$ to the volume of the complement, $2D(\zeta) = 2\,\mathrm{Cl}_2(\pi/3)$.}
+\end{enumerate}
+
+\emph{Proof.} The idea is that the curve around the cusp compares the two tetrahedra, and the edge then compares two parameters of one tetrahedron.
+
+\emph{Item 1.} The curve cuts off one corner of each tetrahedron, one on its left and one on its right. So its equation says that these two corners have the same parameter, $z_0'' = z_1''$. Since $z = 1/(1 - z'')$, the two shapes are then equal. Call them $z$. Six corners meet at the edge, and with equal shapes their product is $z^3 z' (z'')^2$. The three parameters of a tetrahedron satisfy $z z' z'' = -1$, so $(z z' z'')^2 = 1$ and the product is $z / z'$. It is $1$ exactly when $z = z'$, that is, when $z(1 - z) = 1$, which is $z^2 - z + 1 = 0$. Conversely, for such a root all three parameters are equal to $z$. The second equation is then trivial, and the first reads $z^6 = 1$, which holds because $z^3 = -1$. The sum of the classes is $[z] + [z]$. It is in the Bloch group because $1 - z = z^{-1}$, so $z \wedge (1 -\allowbreak{} z) =\allowbreak{} -(z \wedge z) =\allowbreak{} 0$.
+
+\emph{Item 2.} The structure exists by \hyperref[thm:figure-eight-complement]{the theorem on the two tetrahedra}. Now take any complete structure in which both tetrahedra are ideal. Its covering $\mathbb{H}^3 \to S^3 \setminus K$ lets us lift the tetrahedra to $\mathbb{H}^3$. Going through a face, from one tetrahedron to the next, is then an isometry that carries one lifted face to the other. Follow a closed curve around the cusp, and put the ideal vertex at $\infty$. The isometry along the curve acts on the boundary plane as $w \mapsto aw + b$, where $a$ is the product of the parameters along the curve, up to inversion. It does not change the covering, so it carries each point to a point with the same image. Suppose $a \neq 1$. If $\vert a\vert  = 1$, the isometry fixes a line in $\mathbb{H}^3$, but a map of a covering to itself that is not the identity has no fixed point. If $\vert a\vert  \neq 1$, its powers carry points far up in a tetrahedron, near the ideal vertex, into one compact set. But such points leave every compact set of $S^3 \setminus K$. Both cases are impossible. So the product along every closed curve around the cusp is $1$.
+
+This also gives the edge equation. An edge ends at the cusp, and a small curve around this end passes through exactly the corners at the edge. So the product around the edge is $1$ too, and no condition on the sum of the angles is needed. Now both equations of item 1 hold, and the two shapes are the same root of $z^2 - z + 1$. The roots are $e^{\pm i\pi/3}$. A shape has the argument $\alpha$ with $0 < \alpha < \pi$, so it is $\zeta$. The other two parameters are then $\zeta$ as well, and all angles are $\pi/3$.
+
+\emph{Item 3.} The images of the two tetrahedra under the group of the manifold tile $\mathbb{H}^3$, so the volume of the quotient is the sum of their volumes. \hyperref[thm:ideal-tetrahedron-volume]{The volume of an ideal tetrahedron} of the shape $z$ is $D(z)$, and $D$ is additive on classes. $\square$
+
+\textbf{Remark (not part of the proved statement).} Item 2 is the geometric reading of $2[\zeta]$, due to Thurston \cite{thurston1978}. A 2--3 move changes the shapes by the five-term pattern \cite{neumann-zagier1985}, so it does not change the class. Hence every triangulation that comes from this one by such moves, with shapes different from $0$, $1$ and $\infty$, has the class $2[\zeta]$ as well.
+\end{corollary}
 
 \begin{proposition}[{The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it}]
   \label{prop:m004-angle-structure-symmetric-optimum}
@@ -13361,7 +13714,7 @@ with $w(\beta)$ the writhe of $\beta$, is constant on each class. Each closed co
 \[
   \mathfrak{m}([\beta]) = (1 + q^2)^{n - c} \, q^{-(n - c) - 2 w(\beta)} \textstyle\int_A \rho(\beta) ,
 \]
-where $c$ is the number of components of the closure $\hat\beta$. Since $c$ is a link invariant, $\mathfrak{m}$ is constant on each class. The framing-corrected form of a closure is divisible by $[2]$ exactly once in $\mathbb{Z}[q^{\pm 1}]$, so for a knot $\mathfrak{m}$ is a Laurent polynomial, while for $c \ge 2$ components it lies in $\mathbb{Z}[q^{\pm 1}][(1 +\allowbreak{} q^2)^{-1}]$ (the Hopf link has $\mathfrak{m} =\allowbreak{} (q^4 +\allowbreak{} 1)\,q^{-4} (1 +\allowbreak{} q^2)^{-1}$); over a commutative ring the definition assumes $1 + q^2$ is a unit, as the Ocneanu weights already do. The unknot has mass $1$, the unit of $R$, so its energy reading $-q\,\partial_q \log \mathfrak{m}$ vanishes identically, and every closure has mass $1$ at $q = 1$. Without the division the energy reading of every particle carries the vacuum-loop term $-c \tanh(\log q)$; the division removes it and leaves the leading term $3\,\mathrm{lk}$ of the energy reading unchanged. That braid classes correspond to isotopy classes of oriented links is the content of Alexander's theorem and Markov's theorem, which names the classes and enters no statement here.
+where $c$ is the number of components of the closure $\hat\beta$. Since $c$ is a link invariant, $\mathfrak{m}$ is constant on each class. The framing-corrected form of a closure is divisible by $[2]$ at least once in $\mathbb{Z}[q^{\pm 1}]$, so for a knot $\mathfrak{m}$ is a Laurent polynomial, while for $c \ge 2$ components it lies in $\mathbb{Z}[q^{\pm 1}][(1 +\allowbreak{} q^2)^{-1}]$ (the Hopf link has $\mathfrak{m} =\allowbreak{} (q^4 +\allowbreak{} 1)\,q^{-4} (1 +\allowbreak{} q^2)^{-1}$); over a commutative ring the definition assumes $1 + q^2$ is a unit, as the Ocneanu weights already do. The unknot has mass $1$, the unit of $R$, so its energy reading $-q\,\partial_q \log \mathfrak{m}$ vanishes identically, and every closure has mass $1$ at $q = 1$. Without the division the energy reading of every particle carries the vacuum-loop term $-c \tanh(\log q)$; the division removes it and leaves the leading term $3\,\mathrm{lk}$ of the energy reading unchanged. That braid classes correspond to isotopy classes of oriented links is the content of Alexander's theorem and Markov's theorem, which names the classes and enters no statement here.
 
 \textbf{Comparison with measurement.} The mass is a ring element, so it carries no absolute value and no sign convention. A comparison with a measured value is a separate step that comes after the definition. One applies a ring homomorphism $\varphi \colon R \to K$, such as evaluation of $\mathbb{Q}(q)$ at a point or an embedding into an ordered field, and then a map that needs an order on $K$, such as $x \mapsto \vert \varphi(x)\vert $ for a mass or $b \mapsto\allowbreak{} -\alpha \log \vert \varphi(b)\vert $ for a binding factor. The braid-class mass commutes with every ring homomorphism: $\varphi(\mathfrak{m}_R([\beta])) =\allowbreak{} \mathfrak{m}_K([\beta])$, where the right side is built from $\varphi(q)$. So the mass is computed once, in $R$, and each comparison only evaluates it. The absolute value and the logarithm belong to the comparison and enter no definition or proof before it. The logarithm turns a product of binding factors in $R$ into a sum of compared binding energies, so additivity of binding energy is a property of the comparison map and not a separate postulate.
 \end{definition}
@@ -13464,7 +13817,34 @@ The derivative $\mathfrak{m}'$ has disappeared, so its value plays no role. The 
 Modulo $3$ the number $q = 1$ satisfies $q^{2} + q + 1 = 0$. For such $q$ the argument for \hyperref[prop:braid-trace-never-zero]{the trace that is never zero} applies again. Now $1 + q^{2} = -q$ and $q^{3} = 1$, so the Markov parameter is $q^{3}/(1+q^{2}) = -q^{2} = -q^{-1}$. This is the parameter of the one-dimensional representation $\sigma_i \mapsto -q^{-1}$. A Markov trace is determined by its parameter, so the trace of a braid is the product of the values of its crossings. The mass multiplies this product by powers of $q$ and of $[2]_q = -1$. All these factors are units, and so the mass is a unit modulo $3$. In particular it is not zero.
 \end{proof}
 
-\begin{proposition}[{The mass of a braid class is not a multiple of q − 1}]
+\begin{proposition}[{The mass is the coloured Jones polynomial at two colours}]
+  \label{prop:mass-is-two-colour-trace}
+  \blockannot[drafted]{prop:mass-is-two-colour-trace}{QOU.MassTheory.ColouredTraceRingMass.mass_eq_colouredJones}{meqou-geometry-and-mass/mass-endomorphism/mass-is-two-colour-trace.md}
+  \uses{def:mass-identity}
+Let $R$ be a commutative ring, let $r$ be a unit of $R$ and put $q = r^2$. Let $1 + q^2$ be a unit, so that $[2] = q + q^{-1}$ is one too. For a braid $\beta$, let $J_N(\beta)$ be the coloured Jones polynomial of its closure, with every component coloured by the $N$-dimensional representation, the framing corrected by the writhe $w(\beta)$ and value $1$ on the unknot \cite{murakami-murakami2001}. Let $c$ be the number of components of the closure. Then the \hyperref[def:mass-identity]{mass} of the class of $\beta$ satisfies
+\[
+  [2]^{\,c-1}\, \mathfrak{m}([\beta]) = J_2(\beta) .
+\]
+
+In particular the mass of a knot is its coloured Jones polynomial at $N = 2$, and the framing-corrected form of every closure is $[2]\, J_2(\beta)$.
+\end{proposition}
+
+\begin{proof}[{Proof that the mass is the coloured Jones polynomial at two colours}]
+  \label{prf:mass-is-two-colour-trace}
+  \blockannot[drafted]{prf:mass-is-two-colour-trace}{}{meqou-geometry-and-mass/mass-endomorphism/mass-is-two-colour-trace-proof.md}
+  \uses{prop:mass-is-two-colour-trace}
+Both sides are traces of a representation of the braid group on $V^{\otimes n}$, where $V = R^2$ and $n$ is the number of strands, weighted by a diagonal operator. So it is enough to compare three things: the crossing, the weight and the framing correction.
+
+\emph{The crossing.} In the basis $v_0, v_1$ of $V$, the crossing of the coloured trace at $N = 2$ has the entry $r$ on $v_i \otimes v_i$, the entry $r^{-1}$ where it exchanges $v_0 \otimes v_1$ and $v_1 \otimes v_0$, and one further diagonal entry $r - r^{-3}$. The crossing $\check R$ of the mass has the entries $q$, $1$ and $q - q^{-1}$ in the same places. Since $q = r^2$, the first is $r^{-1}\check R$. Each representation sends a generator to its crossing on two neighbouring strands and the identity elsewhere. So the two representations differ by one factor $r^{-1}$ for each positive crossing and $r$ for each negative one: on $\beta$ they differ by $r^{-w(\beta)}$, with $w(\beta)$ the writhe.
+
+\emph{The framing.} The coloured trace removes the framing with $r^{-3}$ per crossing, counted with sign. Together with the factor from the crossing this is $r^{-4w(\beta)} = q^{-2w(\beta)}$, which is the framing factor of the mass.
+
+\emph{The weight.} On each strand the coloured trace has the weights $(q^{-1}, q)$ and the mass has $(1, q^2)$, which is $q$ times as large. Over $n$ strands this gives a factor $q^{-n}$. The mass uses the normalised trace, which divides by $(1 + q^2)^n$, and its prefactor $(1 + q^2)^n q^{-n}$ restores exactly $q^{-n}$.
+
+So the framing-corrected form of $\beta$ is the full weighted trace of the coloured side. By definition $J_2(\beta)$ is that trace divided once by its value on one strand, $q^{-1} + q = [2]$. Hence the framing-corrected form is $[2]\, J_2(\beta)$. The mass is the same form divided by $[2]$ once for each of the $c$ components, and multiplying by $[2]^{c-1}$ leaves $J_2(\beta)$.
+\end{proof}
+
+\phantomsection\label{rem:mass-and-volume-of-figure-eight}\begin{proposition}[{The mass of a braid class is not a multiple of q − 1}]
   \label{prop:mass-not-multiple-of-q-minus-one}
   \blockannot[drafted]{prop:mass-not-multiple-of-q-minus-one}{QOU.Torsion.MassNotDivisible.massClass_ne_sub_one_mul}{meqou-geometry-and-mass/mass-endomorphism/mass-not-multiple-of-q-minus-one.md}
   \uses{def:mass-identity, prop:braid-trace-never-zero, prop:log-mass-slope-not-volume}
@@ -15515,7 +15895,7 @@ The previous section identifies the single-level mass with the Jones–Markov tr
 
 The first blocks compute the trace. It is \hyperref[prop:markov-trace-hecke-functional]{a linear functional with a connected-sum rule}, it has \hyperref[prop:markov-trace-axiomatic-closed-form]{an axiomatic closed form} on atomic words and \hyperref[prop:markov-trace-recursive-reducer]{a terminating recursive reducer}, and it \hyperref[thm:markov-trace-product]{factorises} on generator-monotone braids; closed forms for the Borromean braid and $\sigma_0\sigma_1\sigma_0$ and a symmetry of a candidate numerator polynomial follow. The choice of $z$ comes next. \hyperref[prop:markov-trace-frobenius-selection]{Markov-trace selection} shows that the two-row cap of $V^{\otimes 3}$, not non-degeneracy, selects the trace; \hyperref[prop:h3-markov-wenzl-weights]{the Wenzl weights} make it explicit on $H_3$; this $z$ is \hyperref[prop:convention-d-kills-antisymmetriser]{the unique non-trivial trace killing the antisymmetriser}; and the radical theorem and \hyperref[prop:markov-branching-three-term]{branching coherence} extend the picture to all $n$.
 
-The quotient is then justified from the side of the pairing: \hyperref[prop:frobenius-gram-matrix]{the Gram matrix} on $H_3$, whose \hyperref[rem:frobenius-gram-matrix-spectra]{radical is the antisymmetriser line}, \hyperref[prop:markov-gram-star-positive]{star-positivity}, and \hyperref[cor:finite-connes-forces-trivial-kernel]{a finite Connes distance}, which forces the radical to be divided out. Young-lattice branching gives \hyperref[prop:universal-braid-branching]{character formulas} and \hyperref[prop:q-hecke-seminormal-character-closure]{the seminormal partition sum}. The section closes with applications: \hyperref[prop:t-beta-markov-frobenius-collapse]{a minimum-norm scalar collapse}, \hyperref[prop:light-nuclei-a2-bond-tail]{the $A = 2$ bond}, \hyperref[prop:sequential-capture-variance-factor]{the sequential-capture defect}, the proof that no truncated q-product gives the trace of the quantum dilogarithm with elementary \hyperref[prop:finite-q-product-shift-and-weyl-square]{identities for finite q-products}, and a conjecture on \hyperref[conj:categorical-neutrality-saturated-shells]{neutrality of saturated shells}.
+The quotient is then justified from the side of the pairing: \hyperref[prop:frobenius-gram-matrix]{the Gram matrix} on $H_3$, whose \hyperref[rem:frobenius-gram-matrix-spectra]{radical is the antisymmetriser line}, \hyperref[prop:markov-gram-star-positive]{star-positivity}, and \hyperref[cor:finite-connes-forces-trivial-kernel]{a finite Connes distance}, which forces the radical to be divided out. Young-lattice branching gives \hyperref[prop:universal-braid-branching]{character formulas} and \hyperref[prop:q-hecke-seminormal-character-closure]{the seminormal partition sum}. The section closes with applications: \hyperref[prop:t-beta-markov-frobenius-collapse]{a minimum-norm scalar collapse}, \hyperref[prop:light-nuclei-a2-bond-tail]{the $A = 2$ bond}, \hyperref[prop:sequential-capture-variance-factor]{the sequential-capture defect}, the proof that no truncated q-product gives the trace of the quantum dilogarithm with elementary \hyperref[prop:finite-q-product-shift-and-weyl-square]{identities for finite q-products}, and a reading of \hyperref[rem:categorical-neutrality-saturated-shells]{saturated shells as neutral}.
 
 \begin{proposition}[{Anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of a candidate closed-form numerator}]
   \label{prop:markov-trace-antipode-polynomial-symmetry}
@@ -18187,32 +18567,9 @@ A Schur polynomial in two variables vanishes on partitions with three or more ro
 \emph{Conclusion.} Taking $x = \mathcal{B}_K$ and $n = 3A$ gives $\mathrm{tr}_M^{\mathrm{partition\text{-}sum}}(\mathcal{B}_K) =\allowbreak{} \mathrm{tr}_M(\mathcal{B}_K)$ identically in $q$. The characters must be the $q$-deformed ones, $\mathrm{tr}\,\rho^q_\lambda$, because the decomposition comes from $H_n(q)$ itself; replacing them by $q = 1$ Murnaghan–Nakayama values would compute a different functional.
 \end{proof}
 
-\begin{conjecture}[{Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n \geq 8$}]
-  \label{conj:categorical-neutrality-saturated-shells}
-  \blockannot[spec]{conj:categorical-neutrality-saturated-shells}{QOU.ShellNeutrality.SaturatedShellConjecture}{meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.md}
-  \uses{def:mass-identity}
-\emph{Let $\mathbf{C}$ be a rigid braided monoidal category satisfying the
-QOU aether axioms (Frobenius–Hopf aether)
-and let $\Phi_n$ be the categorical mass endomorphism at level $n$,
-built from the \hyperref[def:mass-identity]{mass integrand}. Then for
-every $n \in \mathfrak{M}$ with $n \geq 8$ the full-twist
-$\Delta_n^2$ acts as the identity on $\Phi_n$:}
-\[
-  \Delta_n^2 \cdot \Phi_n \;=\; \Phi_n \cdot \Delta_n^2 \;=\; \Phi_n
-  \qquad\text{for all } n \in \mathfrak{M},\ n \geq 8.
-\]
-
-\emph{Equivalently, $\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})^{\Delta_n^2}$ —
-the categorical mass at a saturated shell is a fixed point of the
-full-twist action.}
-
-When $\Phi_n$ lies in the image of $H_n(q)$ and $q$ is generic, so that $H_n(q)$ is split semisimple, the \hyperref[prop:full-twist-block-support]{block-support proposition} shows that the conjecture says exactly that $\Phi_n$ is supported on the blocks $\lambda \vdash n$ of content sum zero. At $n = 2$ there is no such block, so there the conjecture says $\Phi_2 = 0$; this needs only $\sigma^2 = h\sigma + 1$ on $A^{\otimes 2}$ and that multiplication by $h$ cancels.
-\end{conjecture}
-
 \begin{proposition}[{Elements fixed by the full twist live on the blocks of content sum zero}]
   \label{prop:full-twist-block-support}
   \blockannot[drafted]{prop:full-twist-block-support}{QOU.BraidKnot.FullTwistBlockSupport.fullTwist_block_support_complete}{meqou-geometry-and-mass/mass-endomorphism/full-twist-block-support.md}
-  \uses{conj:categorical-neutrality-saturated-shells}
 \emph{Let $R$ be a non-zero commutative ring and $q$ a unit of $R$ such that $q^{2k} - 1$ is invertible for every integer $k \neq 0$ (as over $\mathbb{Q}(q)$; this is what Hoefsmit's scalars require). Let $\Phi = (\Phi_\mu)_\mu$ be an element of a product of seminormal modules $S^\mu$, $\mu \vdash n$, with Hoefsmit's scalars, and let $\kappa_\mu$ be the total content of $\mu$ (the sum over its cells of column minus row). Then}
 \[
   \Delta_n^2 \, \Phi = \Phi
@@ -18222,7 +18579,7 @@ When $\Phi_n$ lies in the image of $H_n(q)$ and $q$ is generic, so that $H_n(q)$
 
 \emph{On two strands more is true: in any $R$-algebra with $\sigma^2 = h\sigma + 1$ for a scalar $h \in R$ such that $h x = 0$ forces $x = 0$, the only element fixed by $\Delta_2^2 = \sigma^2$ is $0$.}
 
-For the \hyperref[conj:categorical-neutrality-saturated-shells]{saturated-shell conjecture} this means the following. Whenever $q$ and the quantum integers $[1]_q, \dots, [n]_q$ are units of $R$, $H_n(R, q)$ is split separable and decomposes as the product of the endomorphism blocks $\mathrm{End}_R(S^\mu)$ (the separability theorem; cf. \cite{mathas1999}). So if $\Phi_n$ lies in the image of $H_n(R, q)$, the conjecture says exactly that $\Phi_n$ is supported on the blocks of content sum zero, among the blocks that survive in that image. Every self-conjugate shape has content sum zero, but the converse fails from $n = 15$ on: at the magic number $n = 20$, the shapes $(6,4,4,3,3)$ and $(5,5,5,3,1,1)$ have $\kappa = 0$ and are not self-conjugate. At the magic number $n = 2$ the two shapes have $\kappa = \pm 1$, so the conjecture there says $\Phi_2 = 0$.
+For the \hyperref[rem:categorical-neutrality-saturated-shells]{saturated-shell reading} this means the following. Whenever $q$ and the quantum integers $[1]_q, \dots, [n]_q$ are units of $R$, $H_n(R, q)$ is split separable and decomposes as the product of the endomorphism blocks $\mathrm{End}_R(S^\mu)$ (the separability theorem; cf. \cite{mathas1999}). So if $\Phi_n$ lies in the image of $H_n(R, q)$, the reading says exactly that $\Phi_n$ is supported on the blocks of content sum zero, among the blocks that survive in that image. Every self-conjugate shape has content sum zero, but the converse fails from $n = 15$ on: at the magic number $n = 20$, the shapes $(6,4,4,3,3)$ and $(5,5,5,3,1,1)$ have $\kappa = 0$ and are not self-conjugate. At the magic number $n = 2$ the two shapes have $\kappa = \pm 1$, so the reading there says $\Phi_2 = 0$.
 \end{proposition}
 
 \begin{proof}[{Proof that full-twist-fixed elements live on the blocks of content sum zero}]
@@ -18242,7 +18599,7 @@ For the \hyperref[conj:categorical-neutrality-saturated-shells]{saturated-shell 
 
 The only inverses used are the units $q^{2k} - 1$, $k \neq 0$, that Hoefsmit's scalars already require. The two-strand statement assumes none: the inverse $\sigma - h$ of $\sigma$ comes from the quadratic relation.
 
-\section{The complex volume $\mathfrak{V}$: binding and decay as $\operatorname{Re}$/$\operatorname{Im}$}
+\phantomsection\label{rem:categorical-neutrality-saturated-shells}\section{The complex volume $\mathfrak{V}$: binding and decay as $\operatorname{Re}$/$\operatorname{Im}$}
 \label{sec:complex-volume}
 \sectionannot{sec:complex-volume}
 \phantomsection\label{sec:complex-volume-intro}
@@ -29530,7 +29887,7 @@ This section uses \hyperref[chap:brings-surface]{\emph{Bring's Surface}} and \hy
 
 \hyperref[conj:regularity-breakdown]{The regularity-breakdown conjecture} of the previous section needs a concrete candidate for loss of smoothness, and the anti-parallel vortex pair is the standard one. Even where \hyperref[prop:qns-shell-tail-collapse]{shell-tail collapse} controls high wavenumbers at fixed $q > 1$, reaching $q \to 1^+$ needs compactness and lower bounds on colliding filaments. This section states these as conjectures and analyses the collision geometry.
 
-The scenario is \hyperref[conj:ns-counterexample]{the anti-parallel collision conjecture}. It needs \hyperref[conj:q-aubin-lions]{$q$-Aubin–Lions compactness}, whose limit is an Euler solution because $\nu_q \to 0$, and, conditional on it, \hyperref[conj:vorticity-lower-bound]{the vorticity lower bound}, supported by a Biot–Savart argument. \hyperref[conj:root-of-unity-truncation]{The root-of-unity truncation conjecture} collects these hypotheses and locates the remaining gap in uniform control of the core aspect ratio; a remark separates it from the state sums of Turaev–Viro type (sums over labellings of a triangulation) and of string-net type, which apply only at roots of unity. The algebraic reason is that \hyperref[prop:quantum-integers-vanish-only-at-roots-of-unity]{a quantum integer vanishes at a root of unity and never at real $q > 1$}.
+The scenario is \hyperref[conj:ns-counterexample]{the anti-parallel collision conjecture}. It needs \hyperref[conj:q-aubin-lions]{$q$-Aubin–Lions compactness}, whose limit is an Euler solution because $\nu_q \to 0$, and, conditional on it, \hyperref[conj:vorticity-lower-bound]{the vorticity lower bound}, supported by a Biot–Savart argument. \hyperref[prop:root-of-unity-truncation]{The truncation at roots of unity} is proved, and \hyperref[rem:root-of-unity-truncation-fluid-reading]{its fluid reading} collects these hypotheses and locates the remaining gap in uniform control of the core aspect ratio; a remark separates it from the state sums of Turaev–Viro type (sums over labellings of a triangulation) and of string-net type, which apply only at roots of unity. The algebraic reason is that \hyperref[prop:quantum-integers-vanish-only-at-roots-of-unity]{a quantum integer vanishes at a root of unity and never at real $q > 1$}.
 
 The core geometry is then computed in remarks and two propositions, all within a planar model: hyperbolic-overlap strain locks the squared aspect ratio at a positive value, \hyperref[prop:pair-approach-riccati-law]{the approach phase is an exact Riccati flow} that ends when the cores overlap, \hyperref[prop:viscous-core-overlap-before-collision]{viscosity alone makes them overlap before they collide}, and Crow amplification during the approach is a bounded power law. A research-programme remark lists the open problems. The last two remarks read the deformation as a Cardona–Miranda–Peralta-Salas–Presas contact metric change and rescale the Reeb–Hodge metric to unit volume, which reconciles tetrahedral cometric isotropy with the deformed stress.
 
@@ -29609,41 +29966,15 @@ Under the hypotheses above, there exists a subsequence $q_n \to 1$ such that $v_
 These give, respectively, (a) separation decay, (b) a vorticity lower bound, and (c) BKM divergence. In particular, the limit solution $v^*$ loses regularity at $T^*$.
 \end{conjecture}
 
-\phantomsection\label{rem:vorticity-lower-bound-argument}\begin{conjecture}[{Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation}]
-  \label{conj:root-of-unity-truncation}
-  \blockannot[drafted]{conj:root-of-unity-truncation}{QOU.FluidDynamics.root_of_unity_truncation_conditional}{meqou-geometry-and-mass/fluid-dynamics/root-of-unity-truncation.md}
-  \uses{conj:vorticity-lower-bound, meqou-foundations:prop:q-laplacian-spectral-tower, prop:observable-mtc-verlinde}
-\textbf{Conditional on
-\hyperref[conj:q-aubin-lions]{q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$},
-\hyperref[conj:ns-counterexample]{Conjectural anti-parallel vortex-collision singularity in the $q \to 1^+$ limit},
-\hyperref[conj:critical-exponent]{Critical exponent of the enstrophy divergence at $q = 1$},
-Smoothness through the brane tower and obstruction level,
-\hyperref[conj:vorticity-lower-bound]{Vorticity lower bound for anti-parallel filament collision as $q \to 1$},
-and
-\hyperref[conj:regularity-breakdown]{Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario}.}
-
-Let $(\mathbf{C}, A, \tau)$ be a QOU with aether deformation parameter $q$ not a root of unity (QOU axiom). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
-\[
-  \boxed{
-    \text{limiting collision singularity}
-    \iff
-    \kappa(t) = O(1).
-  }
-\]
-
-\textbf{Heuristic argument.}
-
-The QOU axiom requires that $q$ is not a root of unity. Passing $q \to 1$ along roots of unity $q = e^{i\pi/\kappa}$ truncates the representation theory to finitely many simple objects at each finite level $\kappa$, so any loss of smoothness in the family is confined to the infinite-level limit $\kappa \to \infty$.
-
-The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa]_q$ at $q = e^{i\pi/\kappa}$, which restricts the $q$-Laplacian spectral tower $[k]_q^2$ to the finite Verlinde/ADE set — is established in the $q$-Laplacian spectral tower. The paragraphs below trace its heuristic reading for the $q$-deformed fluid model.
-
-\textbf{Three regimes of $\mathrm{SU}_q(2)$ representations.}
+\phantomsection\label{rem:vorticity-lower-bound-argument}\begin{proposition}[{Truncation of the representation category at roots of unity}]
+  \label{prop:root-of-unity-truncation}
+  \blockannot[drafted]{prop:root-of-unity-truncation}{}{meqou-geometry-and-mass/fluid-dynamics/root-of-unity-truncation.md}
+  \uses{meqou-foundations:prop:q-laplacian-spectral-tower, prop:observable-mtc-modular, prop:observable-mtc-verlinde, meqou-foundations:def:aether-parameter}
+At $q = e^{i\pi/\kappa}$ with $\kappa \in \mathbb{Z}_{\geq 2}$ the $q$-integer $[\kappa]_q$ vanishes, and the representation theory of $\mathrm{SU}_q(2)$ truncates. The three regimes are:
 
 \begin{enumerate}
-  \item \textbf{Generic $q > 1$ (QOU regime).}
-Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional \hyperref[conj:q-ns-wellposedness]{global regularity} models smooth evolution in this regime.
-  \item \textbf{Root of unity $q = e^{i\pi/\kappa}$, bounded $\kappa \in \mathbb{Z}_{\geq 2}$.}
-Contains \textbf{finitely many} simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. They form a \hyperref[prop:observable-mtc-modular]{modular category}, in which the \hyperref[prop:observable-mtc-verlinde]{Verlinde formula} gives the fusion multiplicities:
+  \item \textbf{Generic $q > 1$ (QOU regime).} There are infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially (the $q$-Laplacian spectral tower).
+  \item \textbf{Root of unity $q = e^{i\pi/\kappa}$, $\kappa \geq 2$.} The semisimplified category has \textbf{finitely many} simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. They form a \hyperref[prop:observable-mtc-modular]{modular category}, in which the \hyperref[prop:observable-mtc-verlinde]{Verlinde formula} gives the fusion multiplicities:
 \end{enumerate}
 \[
     N_{ij}^m
@@ -29652,46 +29983,14 @@ Contains \textbf{finitely many} simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/
 \]
 
 Here $S$ is the matrix of Hopf links, and the sums run over the simple objects.
-3. \textbf{$q = 1$ (classical limit).}
-Contains infinitely many simple objects with $[k]_1 = k$ (polynomial scaling); both the root-of-unity truncation and the exponential $q > 1$ damping disappear.
+3. \textbf{$q = 1$ (classical limit).} There are infinitely many simple objects with $[k]_1 = k$ (polynomial scaling); both the root-of-unity truncation and the exponential $q > 1$ growth disappear.
 
-\textbf{Finite-dimensionality at each root of unity.}
+As $\kappa \to \infty$ the cutoff $j_{\max} = (\kappa-2)/2$ tends to infinity. The QOU axiom requires $q$ not a root of unity (aether parameter), so the truncated categories occur here only as a family approaching $q = 1$.
 
-At a fixed root of unity $q = e^{i\pi/\kappa}$, a truncated $q$-NS Galerkin model retains at most $(\kappa-1)/2$ active vortex modes:
+\emph{Proof.} Item 1 is the $q$-Laplacian spectral tower. Item 2 is the standard truncation at a root of unity: the tilting modules of nonzero quantum dimension form a modular category with simple objects $V_0, \ldots, V_{(\kappa-2)/2}$ \cite{reshetikhin-turaev1990,kirbymelvin1991,bakalovkirillov2001}, with fusion given by the Verlinde formula \cite{verlinde1988}, as recorded in \hyperref[prop:observable-mtc-modular]{the modular proposition} and \hyperref[prop:observable-mtc-verlinde]{the Verlinde proposition}. Item 3 is $[k]_q \to k$ as $q \to 1$. A reading of this truncation for the $q$-deformed fluid model is in \hyperref[rem:root-of-unity-truncation-fluid-reading]{the fluid reading}. $\square$
+\end{proposition}
 
-\begin{itemize}
-  \item Within generic $q > 1$: modes above $[k]_q > \mathrm{Re}(N)^{1/2}$, for a flow spanning $N$ grains, undergo exponential damping while remaining nonzero.
-  \item At a root of unity: modes with $j > (\kappa-2)/2$ vanish in the quotient category, leaving a finite-dimensional ODE system that is globally smooth by Picard--Lindelöf.
-\end{itemize}
-
-\textbf{The $q = 1$ accumulation.}
-
-As $\kappa \to \infty$, $q = e^{i\pi/\kappa} \to 1$ and the cutoff $j_{\max} = (\kappa-2)/2 \to \infty$ unlocks infinitely many modes. Under the conditional hypotheses above, no fixed finite truncation blows up, so any singularity of the limiting family is purely an infinite-mode accumulation effect as $\kappa \to \infty$.
-
-\textbf{Connection to the core aspect ratio.}
-
-At a fixed root of unity $q = e^{i\pi/\kappa}$, restricting core-boundary Fourier modes to $j \leq (\kappa-2)/2$ models the core aspect ratio $\kappa(t) = a_\perp/a_\parallel$ by a trigonometric polynomial of degree at most $(\kappa-1)/2$, obeying the Bernstein inequality $\vert \kappa'(t)\vert  \leq\allowbreak{} N\|\kappa\|_\infty$. Within this finite-mode ansatz, one obtains a level-dependent upper bound
-\[
-  \sup_{t < T^*} \kappa(t)
-   \leq 
-  1 + C \cdot (\kappa - 1)
-\]
-for a constant $C$ independent of $\kappa$, which diverges linearly as $\kappa \to \infty$ ($q \to 1$).
-
-\textbf{The conditional growth-rate question.}
-
-The conditional \hyperref[conj:vorticity-lower-bound]{vorticity lower bound} requires uniform control $\sup_t \kappa(t) \leq C$ independent of $\kappa$, whereas the finite-mode bound $1 + C(\kappa-1)$ grows with $\kappa$. Within this collision ansatz, three asymptotic regimes are distinguished:
-
-\begin{itemize}
-  \item If $\kappa(t) \leq C_0$ uniformly in $\kappa$: the core cross-section remains of bounded aspect ratio and the conditional lower bound of \hyperref[conj:vorticity-lower-bound]{the vorticity lower bound} yields singular vorticity growth as $t \to T^{*-}$.
-  \item If $\kappa(t) \sim \kappa$: the core flattens into a sheet at the rate new modes unlock, so the lower bound $\omega \geq c/(T^*-t)$ need not hold and the limiting flow may remain regular.
-  \item If $\kappa(t) \sim \kappa^\beta$ with $0 < \beta < 1$: the ansatz predicts singular concentration only for $\beta < 1/2$.
-\end{itemize}
-
-\emph{Geometric scope of $\kappa(t)$.} The core aspect ratio $\kappa(t)$ measures the cross-sectional core shape only and cannot be identified with a Levi-form condition number $\lambda_{\max}/\lambda_{\min}$. On the three-dimensional flow domain the Levi datum of the vorticity plane field is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ (\hyperref[prop:core-levi-form]{core Levi form}), so there is no eigenvalue pair and no condition number, and any direct blow-up implication from non-degenerate Levi data is refuted by steady Beltrami solutions (\hyperref[conj:levi-degeneracy]{Levi degeneracy conjecture}).
-\end{conjecture}
-
-\phantomsection\label{rem:root-of-unity-truncation-interpretation}\phantomsection\label{rem:six-j-hyperbolic-asymptotics-real-q}\phantomsection\label{rem:six-j-volume-root-of-unity}\phantomsection\label{rem:tv-rt-string-net-root-of-unity-only}\begin{proposition}[{A quantum integer vanishes at a root of unity and never at real q > 1}]
+\phantomsection\label{rem:root-of-unity-truncation-fluid-reading}\phantomsection\label{rem:root-of-unity-truncation-interpretation}\phantomsection\label{rem:six-j-hyperbolic-asymptotics-real-q}\phantomsection\label{rem:six-j-volume-root-of-unity}\phantomsection\label{rem:tv-rt-string-net-root-of-unity-only}\begin{proposition}[{A quantum integer vanishes at a root of unity and never at real q > 1}]
   \label{prop:quantum-integers-vanish-only-at-roots-of-unity}
   \blockannot[drafted]{prop:quantum-integers-vanish-only-at-roots-of-unity}{QCalculus.QuantumIntegerZeros.quantum_integers_every_item}{meqou-geometry-and-mass/fluid-dynamics/quantum-integers-vanish-only-at-roots-of-unity.md}
   \uses{rem:tv-rt-string-net-root-of-unity-only}
@@ -30696,10 +30995,21 @@ Veronica Fantini and Campbell Wheeler.
 \newblock {Summability for State Integrals of hyperbolic knots}.
 \newblock {\em arXiv preprint}, 2024.
 
+\bibitem{farkas-kra1992}
+Hershel~M. Farkas and Irwin Kra.
+\newblock {\em {Riemann Surfaces}}.
+\newblock Number~71 in Graduate Texts in Mathematics. Springer, 2nd edition,
+  1992.
+
 \bibitem{feng-tsygan-1991}
 Peng Feng and Boris Tsygan.
 \newblock {Hochschild and cyclic homology of quantum groups}.
 \newblock {\em Communications in Mathematical Physics}, 140(3):481--521, 1991.
+
+\bibitem{feray-meliot2012}
+Valentin F{\'{e}}ray and Pierre-Loïc M{\'{e}}liot.
+\newblock {Asymptotics of $q$-Plancherel measures}.
+\newblock {\em Probability Theory and Related Fields}, 152(3-4):589--624, 2012.
 
 \bibitem{feynman1948}
 R.~P. Feynman.
@@ -31234,6 +31544,12 @@ Sungsoon Kim and Dong-il Lee.
 \newblock {\em Palestine Journal of Mathematics}, 7(Special Issue: I):11--17,
   2018.
 
+\bibitem{kirbymelvin1991}
+Robion Kirby and Paul Melvin.
+\newblock {The 3-manifold invariants of Witten and Reshetikhin-Turaev for
+  $\mathfrak{sl}(2,\mathbb{C})$}.
+\newblock {\em Inventiones Mathematicae}, 105(1):473--545, 1991.
+
 \bibitem{kirillov-reshetikhin1989}
 A.~N. Kirillov and N.~Yu. Reshetikhin.
 \newblock {Representations of the algebra $U_q(sl(2))$, $q$-orthogonal
@@ -31711,6 +32027,11 @@ Thomas Reisz.
 \newblock {A power counting theorem for Feynman integrals on the lattice}.
 \newblock {\em Communications in Mathematical Physics}, 116(1):81--126, 1988.
 
+\bibitem{reshetikhin-turaev1990}
+N.~Yu. Reshetikhin and V.~G. Turaev.
+\newblock {Ribbon graphs and their invariants derived from quantum groups}.
+\newblock {\em Communications in Mathematical Physics}, 127(1):1--26, 1990.
+
 \bibitem{reyescarocca2022}
 Sebasti{\'{a}}n Reyes-Carocca and Pietro Speziali.
 \newblock {Infinitely many Riemann surfaces with a transitive action on the
@@ -31953,6 +32274,12 @@ Marius van~der Put and Marc Reversat.
 Roland van~der Veen.
 \newblock {Proof of the volume conjecture for Whitehead chains}.
 \newblock {\em Acta Mathematica Vietnamica}, 33(3):421--431, 2008.
+
+\bibitem{verlinde1988}
+Erik Verlinde.
+\newblock {Fusion rules and modular transformations in 2D conformal field
+  theory}.
+\newblock {\em Nuclear Physics B}, 300:360--376, 1988.
 
 \bibitem{vertigan2005}
 Dirk Vertigan.
