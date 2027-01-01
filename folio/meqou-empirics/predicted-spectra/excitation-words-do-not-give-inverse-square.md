@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:braid-inversion-length-and-affine-inverse-square-obstruction](#meqou-geometry-and-mass:prop:braid-inversion-length-and-affine-inverse-square-obstruction); here we record its empirical comparison reading.
-
 *Write $s_i$ for the transposition of places $i$ and $i+1$, the permutation underlying the braid generator $\sigma_i$.*
 
 1. *For $k \geq 0$ the word $\sigma_0\sigma_1\sigma_0\,\sigma_2\sigma_3\cdots\sigma_{k+1}$ on $k+3$ strands has $3 + k$ letters, and its permutation has $3 + k$ inversions.*

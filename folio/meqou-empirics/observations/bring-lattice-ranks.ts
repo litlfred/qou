@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:bring-lattice-ranks",
   title: "Symmetric sublattices in the homology of Bring's surface have rank divisible by four",
   tags: ["brings-surface", "period-lattice", "S5-symmetry", "magic-numbers"],
-  uses: ["meqou-geometry-and-mass:prop:bring-s5-stable-lattice-rank-divisible-by-four", "meqou-foundations:def:brings-coordinate-ring"],
+  uses: ["meqou-foundations:def:brings-coordinate-ring"],
   cites: ["riera-rodriguez-1992"],
   lean: { ref: "qou:QOU.BringsSurface.RieraRodriguez.four_dvd_finrank_of_stable" },
   authorNotes: [

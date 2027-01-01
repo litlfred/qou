@@ -23,20 +23,6 @@
         },
         "reviewed_tree": "0f45e883fdb83225be3785fb8771230562ff5d0a",
         "notes": "Read statement, proof and Lean. row_column_law gives, with denominators multiplied out and rows numbered from 0, the mean square bound for the rows, the tail bound for one row, and the mean square bound for the columns when the parameter exceeds 1; the statement is the case of the real numbers, where every {k}_q is positive, hence a unit. Steps: pairDiff_ratio (Frobenius), pairDiff_branching, sum_pairDiff, mean_content (Step 1); hook_dropRows, boxWeight_le, sum_lower_transition_le, mean_lowerCells_le (Step 2); sum_row_sq, nPart_eq_sum_lowerCells, sum_pow_eq_sum_lowerCells (Step 3); mean_sq_rows_le, prob_row_le, mean_sq_cols_le (Step 4 and consequences). The limit in probability is the stated consequence of the tail bound at t = epsilon n; it is not a separate Lean statement. The paragraph on the literature is cited, not formalised. Written by the author of the proof, not an independent review."
-      },
-      {
-        "field_hash": {
-          "md": "304399df2847",
-          "ts": "7cbfe32a4dc3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
-        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.QPlancherelRowLaw.row_column_law. Vol 3 empirical comparison reading citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

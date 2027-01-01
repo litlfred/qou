@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:no-skein-mass-relation",
   title: "A volume-proportional mass obeys no skein relation",
-  uses: ["meqou-geometry-and-mass:prop:hyperbolic-volume-no-linear-skein-relation", "meqou-foundations:thm:aether-parameter-exists"],
+  uses: ["meqou-foundations:thm:aether-parameter-exists"],
   cites: ["lickorish1997", "thurston1978"],
   proofs: ["prf:skein-mass-relation"],
   lean: { ref: "qou:QOU.Experimental.no_skein_relation_volume" },

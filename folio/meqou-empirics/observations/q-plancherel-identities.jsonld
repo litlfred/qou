@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The $q$-Plancherel measure: conjugation, fake-degree form and total mass",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities",
     "papers/meqou-standard-model/blocks/prop-molien-weight-probability"
   ],
   "proofs": [

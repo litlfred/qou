@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Stabilised Hopf words grow linearly, not as an inverse square",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-braid-inversion-length-and-affine-inverse-square-obstruction",
     "papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance"
   ],
   "proofs": [

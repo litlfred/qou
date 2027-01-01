@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The Pauli ladder is the lowest exponent of a closed antisymmetric state",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-exclusion-channel-distinct-level-minimum",
     "papers/meqou-foundations/blocks/rem-exclusion-forces-convention-d",
     "papers/meqou-foundations/blocks/cor-vacuum-ring"
   ],

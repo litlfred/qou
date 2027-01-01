@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "A volume-proportional mass obeys no skein relation",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-volume-no-linear-skein-relation",
     "papers/meqou-foundations/blocks/thm-aether-parameter-exists"
   ],
   "proofs": [

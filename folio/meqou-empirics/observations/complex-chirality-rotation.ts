@@ -17,7 +17,7 @@ export default proposition({
   },
   proofs: ["prf:mirror-conjugation-unit-circle"],
   uses: [
-    "meqou-geometry-and-mass:prop:laurent-mirror-conjugation-unit-circle", "meqou-foundations:rem:complex-aether-interpretation",
+    "meqou-foundations:rem:complex-aether-interpretation",
     "rem:chirality-trefoil-electron-positron",
     "meqou-standard-model:def:antiparticle",
   ],

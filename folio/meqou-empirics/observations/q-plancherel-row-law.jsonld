@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Rows of a $q$-Plancherel random diagram: law of large numbers with a rate",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/thm-q-plancherel-row-column-concentration",
     "papers/meqou-empirics/blocks/prop-q-plancherel-identities"
   ],
   "proofs": [

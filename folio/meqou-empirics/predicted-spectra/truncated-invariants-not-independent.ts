@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:truncated-invariants-not-independent",
   title: "Truncated knot invariants are never algebraically independent",
   tags: ["habiro-ring", "algebraic-independence", "knot-invariants"],
-  uses: ["meqou-geometry-and-mass:prop:truncated-habiro-quotient-algebraic-dependence", "meqou-geometry-and-mass:def:habiro-ring"],
+  uses: ["meqou-geometry-and-mass:def:habiro-ring"],
   lean: { ref: "qou:QOU.Audit.ChunkC.truncatedHabiro_not_algebraicIndependent" },
   authorNotes: [
     {

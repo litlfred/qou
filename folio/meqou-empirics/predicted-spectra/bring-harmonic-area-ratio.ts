@@ -9,7 +9,7 @@ export default proposition({
   title:
     "Harmonic $1$-forms per unit area on a hyperbolic surface: $b_1/\\mathrm{Area} = 2g/(4\\pi(g-1))$",
   proofs: ["prf:bring-harmonic-area-ratio"],
-  uses: ["meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio", "meqou-foundations:def:brings-surface"],
+  uses: ["meqou-foundations:def:brings-surface"],
   cites: ["martelli2016", "farkas-kra1992"],
   tracking: ["qou-bh2a"],
   provedIn: {
