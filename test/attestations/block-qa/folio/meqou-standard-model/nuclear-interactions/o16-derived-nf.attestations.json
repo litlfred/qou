@@ -538,6 +538,20 @@
         },
         "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
         "evidence": "Remediated o16-derived-nf.md:10,18,22: corrected open 2p^4 valence shell, replaced ungrounded ~10^10 claim with the inductive GB bound min(6*12^{k-1}, (3A)!), and aligned |dem| note with rem:periodic-table-demand (^4He has |dem|=0.098>0)."
+      },
+      {
+        "field_hash": {
+          "md": "8745b4ee4699",
+          "ts": "05711b5b71f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "9b911ae66675b5c0d47c80640bcffbf62745e756",
+        "notes": "R1 review follow-up: added missing rem:periodic-table-demand to o16-derived-nf.ts uses[] and regenerated o16-derived-nf.jsonld; prose remediation unchanged."
       }
     ],
     "trap-nonspeakable": [

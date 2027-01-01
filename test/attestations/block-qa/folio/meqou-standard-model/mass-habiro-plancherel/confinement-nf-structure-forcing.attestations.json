@@ -862,20 +862,6 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: confinement-nf-structure-forcing.md:3,13 still retains 'resides strictly inside', 'in all instances', and 'conform strictly to the continuous strong-duality theorem predictions.'"
-      },
-      {
-        "field_hash": {
-          "md": "db3c5820760c",
-          "ts": "717facd79140"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vstf-phase2-r1",
-          "version": "v1"
-        },
-        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
-        "evidence": "Remediated confinement-nf-structure-forcing.md:3,13: replaced 'resides strictly inside', 'in all instances', and 'conform strictly' with factual statements grounded in computations/lp-confinement-nf-forcing.witness.json."
       }
     ],
     "trap-nonspeakable": [
@@ -912,20 +898,6 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: confinement-nf-structure-forcing.md:13 still retains the verbless sentence 'The deviation bounded structurally to small expected length scales in all instances.' and invokes a nonexistent 'continuous strong-duality theorem'."
-      },
-      {
-        "field_hash": {
-          "md": "db3c5820760c",
-          "ts": "717facd79140"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vstf-phase2-r1",
-          "version": "v1"
-        },
-        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
-        "evidence": "Remediated confinement-nf-structure-forcing.md:13: replaced verbless sentence and nonexistent 'continuous strong-duality theorem' with finite-dimensional LP strong duality and exact witness results (|A|<n!, gap=0, Delta in {0,2,3})."
       }
     ]
   }
