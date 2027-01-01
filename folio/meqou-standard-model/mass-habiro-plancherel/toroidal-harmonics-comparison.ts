@@ -6,7 +6,7 @@ export default remark({
   interprets: "prop:toroidal-harmonics-delta-lambda",
   uses: [
     "prop:toroidal-harmonics-delta-lambda",
-    "prop:markov-loop-product-inverse-square"
+    "meqou-foundations:prop:markov-loop-bar-product"
   ],
   cites: [
     "ame2020"

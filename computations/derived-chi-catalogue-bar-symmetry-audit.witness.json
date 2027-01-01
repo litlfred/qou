@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T03:52:21.212037+00:00",
-  "commitSha": "ff94afa3721669f6a4699e8b7772f488e32aad0a",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T13:50:20.168663+00:00",
+  "commitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "assertions": [
     {
       "name": "bar_symmetry_identity_holds",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 29,
   "computation": "derived-chi-catalogue-bar-symmetry-audit",
   "scriptFile": "derived_chi_catalogue_bar_symmetry_audit.py",
-  "scriptHash": "18efb2d89d9d",
-  "scriptCommitSha": "a45a9cb256e0820e17514f0879c80ba2585cfafb",
+  "scriptHash": "84ebc5c39173",
+  "scriptCommitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,5 +50,7 @@
     "self_conjugate_count": 16,
     "verdict": "★ HOLDS — sign depends on atom (need per-atom rule)",
     "sign_anomalies": []
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Symbolic bar-symmetry audit of the derived χ catalogue; independent of substrate q_0."
 }

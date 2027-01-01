@@ -430,23 +430,28 @@ def main() -> int:
                          "q0 stays CAL-2 (q* is a cross-check determination, not a new pin)")
     wb.add_data("verdict", verdict)
 
+    from decimal import Decimal
     wb.add_assertion(
         "qstar_reproduced_ladder_independent",
-        computed=float(match_committed < mp.mpf("1e-18")), expected=1.0, tolerance=0.5,
+        computed=1.0 if (match_committed < mp.mpf("1e-18")) else 0.0, expected=1.0, tolerance=0.5,
         source="q*=c3_target_at+Vol(4_1) zero reproduces the committed k<=21-era value to "
                ">18 digits; the extractor carries no d_k so q* is ladder-order-independent")
     wb.add_assertion(
         "carrier_saturates_within_k21",
-        computed=float(tail_21_to_31 < mp.mpf("1e-24")), expected=1.0, tolerance=0.5,
-        source=f"|O_31-O_21|={float(tail_21_to_31):.2e} at q*: the extra terms 22..31 add "
+        computed=1.0 if (tail_21_to_31 < mp.mpf("1e-24")) else 0.0, expected=1.0, tolerance=0.5,
+        source=f"|O_31-O_21|={Decimal(mp.nstr(tail_21_to_31, 30)):.2e} at q*: the extra terms 22..31 add "
                "nothing at the physical substrate point; carrier saturates by k~12")
     wb.add_assertion(
         "extra_terms_do_not_sharpen_qstar",
-        computed=float(sharpens), expected=0.0, tolerance=0.5,
+        computed=1.0 if sharpens else 0.0, expected=0.0, tolerance=0.5,
         source="ladder tail |O_31-O_21|~1e-27 is >20 orders below q*'s experimental-Q_beta "
                "floor for any realistic sigma(Q_beta), and the carrier does not enter q*; "
                "k=31 does NOT sharpen q* (scope-(a) negative)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Compares q* k=31 repin against both proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(qp, 50), "muon": mp.nstr(qm, 50)},
+    })
     print("\n  RESULT: q* ladder-order-independent (Q_β-limited, dq*/dQ_β≈−0.539); "
           "bar-odd carrier saturates by k≈12; k=31 extension does NOT sharpen q*.")
     return 0

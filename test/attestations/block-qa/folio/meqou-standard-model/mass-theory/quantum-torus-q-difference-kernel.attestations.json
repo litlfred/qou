@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-07T23:36:52.934Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Agree. First claim (L a - a L) L^-1 = sigma(a) - a for a in A is QuantumTorus.twistedComm_emb, over a general commutative R-algebra A with automorphism sigma, by the defining relation L a = sigma(a) L as the proof says. Second claim: over a domain, A = R[M^+-1], sigma(M) = uM, u not a root of unity (hu : n != 0 -> u^n != 1), L f = f L iff f = C (f 0) is twistedComm_eq_zero_iff_const (lean.ref) via twistedComm_emb_eq_zero_iff and sigma_eq_self_iff, whose proof is the coefficientwise (u^n - 1) f_n = 0 argument of the narrative. Sorry-free. The narrative proof is brief; an exposition pass may want one more sentence on why sigma(f) = f is the commuting condition."
+      },
+      {
+        "field_hash": {
+          "md": "9b4b6034bdf0",
+          "ts": "b102373252ce",
+          "lean": "9255c709b13c",
+          "lean_statement": "5a8c8658b31a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

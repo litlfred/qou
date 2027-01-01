@@ -719,6 +719,20 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "minor",
         "evidence": "Cold re-review: hecke-charge-mass-duality.md:12-13 and lines 59-72 ('The Frobenius pairing as mediator.') still duplicate the same <a, b>_F = int_A mu(a otimes b) horizontal/vertical mediation equation and explanation."
+      },
+      {
+        "field_hash": {
+          "md": "86f9a751501f",
+          "ts": "072090d6f960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed the duplicate early Frobenius-pairing mediation paragraph (retaining the dedicated mediator section), removed spaced em-dashes, and dropped 'exactly'."
       }
     ],
     "trap-performed-warmth": [

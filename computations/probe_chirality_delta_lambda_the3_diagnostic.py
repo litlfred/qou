@@ -33,7 +33,11 @@ from __future__ import annotations
 
 import json
 import sys
-from math import factorial
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 from pathlib import Path
 
 import mpmath as mp

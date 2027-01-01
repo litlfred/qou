@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "computation": "wlambda-wstd-growth-bound",
   "engine": "python",
-  "engineVersion": "3.12.16",
+  "engineVersion": "3.13.12",
   "scriptFile": "wlambda_wstd_growth_bound_probe.py",
-  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
-  "scriptHash": "38605b6bf988",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
+  "scriptHash": "75e77a635e03",
   "description": "Provable core of the log-type k(A): w_std(k)=E_Planch[f^{lambda/(2,1)}] grows SUPER-EXPONENTIALLY (strictly increasing ratios + w_std/2^k increasing tail, factorial class; q0 preserves the class). Inverting it against extensive B~A forces k~log A (at most log A/log log A), excluding k~A and k~bond-count. No scale, no closure; conditional on the connected-tower picture.",
-  "generated": "2026-12-23T02:21:20.904119+00:00",
+  "generated": "2027-01-01T15:14:40.902612+00:00",
   "assertions": [
     {
       "name": "wstd_ratios_strictly_increasing_super_geometric",
@@ -75,8 +75,8 @@
     "lean_target": "super-geometric lower bound on E_Planch[f^{lambda/(2,1)}] => k(A)=O(log A) under extensivity",
     "scope": "provable-core verification; conditional structural argument; no fit; no scale; no closure"
   },
-  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
-  "computedAt": "2026-12-23T02:21:21.075709+00:00",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
+  "computedAt": "2027-01-01T15:14:41.061226+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

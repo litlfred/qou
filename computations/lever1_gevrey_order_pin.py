@@ -39,6 +39,7 @@ telephone recurrence; dim_q categorical q-hook; nothing tuned, nothing wired. EX
 Audit: docs/audits/2026-07-12-alien-calculus-review-binding-gevrey-half.md
 """
 from __future__ import annotations
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -82,6 +83,10 @@ except Exception:
 
 NMAX = 60          # exact q=1 range
 NMAX_Q = 28        # q₀ symbolic-free numeric range (partitions of 28 = 3718)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def involution_numbers(nmax):
@@ -156,16 +161,16 @@ def main() -> int:
         err = mp.log(I[n]) - A
         b1 = (aD / mp.mpf(fact[n])) ** (mp.mpf(1) / n)
         slope[n], asym_err[n], level1[n] = s, err, b1
-        print(f"  {n:>3} {float(s):>20.5f} {float(err):>17.5f} {float(b1):>14.6f}")
+        print(f"  {n:>3} {_d(s):>20.5f} {_d(err):>17.5f} {_d(b1):>14.6f}")
     gevrey_half = abs(asym_err[60]) < mp.mpf("0.05") and mp.mpf("0.35") < slope[60] < mp.mpf("0.5")
     # (a_D/n!)^(1/n) for a Gevrey-1/2 sequence decays like √(e/n) → 0; assert the scaling.
     lvl1_scaled = {n: level1[n] * mp.sqrt(n / mp.e) for n in level1}
     level1_entire = (level1[60] < level1[30] < level1[10]
                      and mp.mpf("0.8") < lvl1_scaled[60] < mp.mpf("1.2"))
     print(f"\n  ln I(n) matches the (n/e)^(n/2)·e^(√n−1/4)/√2 asymptote to "
-          f"{float(asym_err[60]):+.4f} at n=60 ⇒ order 1/2 (slope s_60={float(slope[60]):.4f}, → 1/2 like 1/ln n)")
-    print(f"  level-1 Borel coeff (a_D/n!)^(1/n) ↓ {float(level1[10]):.4f} → {float(level1[60]):.6f}, matching "
-          f"√(e/n) (scaled: {float(lvl1_scaled[60]):.3f} ≈ 1) ⇒ B₁ ENTIRE "
+          f"{_d(asym_err[60]):+.4f} at n=60 ⇒ order 1/2 (slope s_60={_d(slope[60]):.4f}, → 1/2 like 1/ln n)")
+    print(f"  level-1 Borel coeff (a_D/n!)^(1/n) ↓ {_d(level1[10]):.4f} → {_d(level1[60]):.6f}, matching "
+          f"√(e/n) (scaled: {_d(lvl1_scaled[60]):.3f} ≈ 1) ⇒ B₁ ENTIRE "
           f"(no finite singularity, no Δ_ω in the level-1 plane)")
 
     # --- 3. q₀: the deformation CHANGES the class toward q-Gevrey ---
@@ -182,11 +187,11 @@ def main() -> int:
         # exact q-Gevrey envelope: S_q ≤ p(n)·q^{n(n−1)/2} (dim_q ≤ [n]_q!)
         if mp.log(Sq) > (n * (n - 1) / mp.mpf(2)) * lnq + n:
             envelope_ok = False
-        print(f"  {n:>3} {float(Sq):>14.5g} {float(d):>12.5f} {float(g):>18.4f}")
+        print(f"  {n:>3} {_d(Sq):>14.5g} {_d(d):>12.5f} {_d(g):>18.4f}")
     dressing_grows = dress[NMAX_Q] > dress[14] > dress[7]
-    print(f"\n  dressing ln(S_q/I)/n GROWS {float(dress[7]):.3f} → {float(dress[NMAX_Q]):.3f} (not exponential-"
+    print(f"\n  dressing ln(S_q/I)/n GROWS {_d(dress[7]):.3f} → {_d(dress[NMAX_Q]):.3f} (not exponential-"
           f"class); exponent ratio vs the q-Gevrey envelope q^(n²/2) rises "
-          f"{float(qgev[7]):.3f} → {float(qgev[NMAX_Q]):.3f} (n^(-1/2)-class corrections; asymptote not "
+          f"{_d(qgev[7]):.3f} → {_d(qgev[NMAX_Q]):.3f} (n^(-1/2)-class corrections; asymptote not "
           f"reached at n≤{NMAX_Q}).")
     print(f"  Exact bound dim_q ≤ [n]_q! ⇒ S_q ≤ p(n)·q^(n(n−1)/2): "
           f"{'HOLDS' if envelope_ok else 'VIOLATED'} ⇒ the q₀ class is q-GEVREY "
@@ -229,8 +234,11 @@ def main() -> int:
                     "test decays as sqrt(e/n) (scaled %.3f≈1 ⇒ B1 entire, level-1 plane "
                     "singularity-free); q0 dressing grows %.3f→%.3f under the exact q^(n(n−1)/2) "
                     "envelope ⇒ class deforms toward q-Gevrey at q0."
-                    % (float(asym_err[60]), float(lvl1_scaled[60]), float(dress[7]), float(dress[NMAX_Q]))))
-        out = wb.save()
+                    % (_d(asym_err[60]), _d(lvl1_scaled[60]), _d(dress[7]), _d(dress[NMAX_Q]))))
+        out = wb.save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates q-Gevrey dressing S_q(n) at proton-anchored Q_50_DIGIT_STR from q_parameter",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

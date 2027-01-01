@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T20:11:37.468002+00:00",
-  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
+  "computedAt": "2027-01-01T02:17:07.659828+00:00",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "assertions": [
     {
       "name": "he3_baseline_sum_reproduces_full_theta_assembly",
       "computed": "0.138996543106326980719751524168583409112410320452296896739150",
-      "expected": "0.138996543106326980719751524168583409112410320452297722101138",
+      "expected": "0.138996543106326980719751524168583409112410320452297943254063",
       "passed": true,
       "tolerance": "0.01",
       "source": "baseline Σ y·dim·|Δθ| for ³He must match binding-a3plus-full-theta-assembly.witness.json data.per_atom_sums.3He — read check."
@@ -17,16 +17,16 @@
       "computed": "80.8073474738771330012932115719403818321581111925901934815579",
       "expected": "78.4958029802110843261480924652747366180138804475346686881175",
       "passed": true,
-      "tolerance": 1000000000.0,
+      "tolerance": 1000000000,
       "source": "³He μ₀·Vol joint rel_err = 80.8% vs baseline 78.5%; joint_closer=False."
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 6,
   "computation": "binding-a3plus-joint-ji-combiner",
   "scriptFile": "binding_a3plus_joint_ji_combiner.py",
-  "scriptHash": "6dce35db7188",
-  "scriptCommitSha": "f0b9a63d6f02dae0e43134a2750ffb953d855acf",
+  "scriptHash": "cebf12ca11cb",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

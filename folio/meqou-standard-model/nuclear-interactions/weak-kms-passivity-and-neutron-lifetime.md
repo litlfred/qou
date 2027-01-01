@@ -29,7 +29,7 @@ Let $R$ be a commutative ring, let $q \in R^\times$ be a unit with balanced two-
    satisfy cleared-denominator normalisation $([2]_q^2 + 4h_A^2)V_{ud}(q)^2 = [2]_q^2$, Padé inversion $V_{ud}(q)^2(1 + 4P_q^{\mathrm{coll}}) = 1$, and exact two-generation unitarity $V_{ud}(q)^2 + V_{u,s}(q)^2 = 1$. Over any strict ordered field, $q > 0$ implies $0 < V_{ud}(q)^2 \le 1$.
 
 3. **Ground-state KMS passivity and exact baryon ground-state stability.**
-   Over any strict ordered commutative ring $R$, let $E_0 \le E_1 \le \dots \le E_m$ be an ordered spectrum in the superselected $B = 1$ baryon sector with ground-state occupation $p^{(0)} = (1, 0, \dots, 0)$. By the passivity of the ground state \cite{pusz-woronowicz1978}, stated here in its doubly stochastic form, every doubly stochastic transition matrix $W$ ($W_{ij} \ge 0$, $\sum_i W_{ij} = 1$, $\sum_j W_{ij} = 1$) satisfies non-negative work extraction
+   Over any strict ordered commutative ring $R$, let $E_0 \le E_1 \le \dots \le E_m$ be an ordered spectrum in the superselected $B = 1$ baryon sector with ground-state occupation $p^{(0)} = (1, 0, \dots, 0)$. By the passivity of the ground state \cite{pusz-woronowicz1978}, stated here in its doubly stochastic form, every doubly stochastic transition kernel $W$ ($W_{ij} \ge 0$, $\sum_i W_{ij} = 1$, $\sum_j W_{ij} = 1$) satisfies non-negative work extraction
 
    $$
      \sum_{i=0}^{m} \Bigl(\sum_{j=0}^{m} W_{ij} p_j^{(0)}\Bigr) E_i - \sum_{i=0}^{m} p_i^{(0)} E_i

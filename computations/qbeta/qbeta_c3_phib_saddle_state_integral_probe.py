@@ -126,7 +126,11 @@ def main() -> int:
     wb.add_assertion("state_integral_smooth_anchor_blind",
                      computed=1.0 if deficit_anchor_blind else 0.0, expected=1.0, tolerance=0.5,
                      source="volume deficit identical at both anchors (m=q0 differ ~1e-8); state integral supplies S scale but no anchor-dependence => sign-flip is the 1/u^3 ladder artifact not physics")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Evaluates Φ_b state-integral saddle at both proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(q_at(50), 50), "muon": mp.nstr(q_muon_at(50), 50)},
+    })
     print("\n  RESULT: state-integral saddle Im=0 (real m) + finite-b 0.058, both smooth/anchor-blind")
     print("          ⇒ the handles carry no anchor-dependence; S shows no sign flip at the live pins.")
     return 0
