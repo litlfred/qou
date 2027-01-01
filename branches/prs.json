@@ -1,9 +1,9 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:46:14Z",
- "generatedBy": "",
- "checksIncluded": true,
+ "generatedAt": "2027-01-01T16:49:47Z",
+ "generatedBy": "preview-index.yml run 53168007011",
+ "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
@@ -125,6 +125,78 @@
  },
  "prs": [
   {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "draft",
+   "labels": [],
+   "head": "416a8c766ca0ec557222d17d0415f97c4d9ce671",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T16:48:27Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22498,
+   "title": "feat(lean): product of symmetries with crossing and turn; closures multiply (qou-flv1, qou-vwl3 piece 1)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6a22f6f404fc73ce82e57a35d63708c2033f5958",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T16:48:11Z",
+   "createdAt": "2027-01-01T16:28:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "07fd0dad37a707461fadaa683678beb10c2ea842",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T16:48:06Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22506,
+   "title": "Exterior powers of the strand of O_q(SL_k); trivial determinant and N0, N2 for every degree",
+   "stage": "draft",
+   "labels": [],
+   "head": "8ad5c5ede89ca20b1d2e438ddc6407010dfc79e5",
+   "branch": "claude/exterior-powers-strand-2027-01-01",
+   "updatedAt": "2027-01-01T16:47:35Z",
+   "createdAt": "2027-01-01T16:47:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22503,
+   "title": "scorecard: plain muon law back as the headline, eta correction labelled as assumed",
+   "stage": "ready",
+   "labels": [],
+   "head": "eed9680ba3e265c7f5e2df6defbf1af8c7b76c9e",
+   "branch": "claude/scorecard-plain-muon-law",
+   "updatedAt": "2027-01-01T16:44:18Z",
+   "createdAt": "2027-01-01T16:41:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
    "number": 21425,
    "title": "Replace the Borromean duality conjecture by the first homology of link complements",
    "stage": "merge",
@@ -181,27 +253,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   }
-  },
-  {
-   "number": 22503,
-   "title": "scorecard: plain muon law back as the headline, eta correction labelled as assumed",
-   "stage": "ready",
-   "labels": [],
-   "head": "bbeebdf47f56442a88446ea0cabdd2d2bd7f3fec",
-   "branch": "claude/scorecard-plain-muon-law",
-   "updatedAt": "2027-01-01T16:41:23Z",
-   "createdAt": "2027-01-01T16:41:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
@@ -263,21 +314,6 @@
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    },
    "preview": "claude-bring-consistency-corrections-2027-01-01"
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "416a8c766ca0ec557222d17d0415f97c4d9ce671",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T16:38:14Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 21415,
@@ -393,21 +429,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22498,
-   "title": "feat(lean): product of symmetries with crossing and turn; closures multiply (qou-flv1, qou-vwl3 piece 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "949567822865eb369e09946f2428fa0fc43fa2eb",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T16:33:03Z",
-   "createdAt": "2027-01-01T16:28:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
