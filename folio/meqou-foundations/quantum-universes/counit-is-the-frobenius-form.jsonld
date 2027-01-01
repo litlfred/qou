@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-counit-is-the-frobenius-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:counit-is-the-frobenius-form",
+  "kind": "proposition",
+  "title": "When the counit is the Frobenius form",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/lem-frobenius-form-scale-free",
+    "papers/meqou-foundations/blocks/rem-frobenius-hopf-two-coproducts",
+    "papers/meqou-foundations/blocks/lem-frobenius-comultiplication-nakayama",
+    "papers/meqou-foundations/blocks/def-quantum-universe"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-counit-is-the-frobenius-form"
+  ],
+  "tags": [
+    "frobenius-form",
+    "counit",
+    "snake-identity",
+    "coevaluation"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CounitIsFrobeniusForm.counit_eq_frobeniusForm_of_coev",
+  "text": "counit-is-the-frobenius-form.md",
+  "provenance": "authored"
+}
