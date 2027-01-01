@@ -17,8 +17,8 @@ The framework fixes the $q$-dependent modulation of each transition class via $[
 **Predictions.**
 Within a single transition class of fixed $\log ft$, the framework predicts:
 
-1. **The $q$-dependent scale**: The factor $(q + q^{-1})(q - q^{-1})^5$ sets the overall decay-rate scale entirely from $q$.
+1. **The $q$-dependent scale**: The factor $(q + q^{-1})(q - q^{-1})^5$ sets the $q$-dependent prefactor of the decay rate.
 2. **The $A$-dependence**: This gives $t_{1/2} \propto A^{5/3}$ at fixed $|\delta p|$ and fixed transition class.
 3. **The $q$-sensitivity**: The prediction is $\partial \ln \Gamma / \partial \ln q \approx 48$, without free parameters.
-4. **The Coulomb enhancement structure**: The term $F_q(Z, E)$ emerges directly from the Skein crossing weights. This unifies the electromagnetic and weak interactions through the single deformation parameter $q$.
+4. **The Coulomb enhancement structure**: The term $F_q(Z, E)$ arises from the Skein crossing weights of the outgoing electron--proton crossings, linking the electromagnetic correction to the same deformation parameter $q$.
 5. **The self-deformation**: A differential $\Delta q_{\mathrm{eff}}$ correction induced by the :refterm[hadron]{#meqou-standard-model:hadron} linking structure is observed.
