@@ -134,7 +134,9 @@ Counted on main, commit `c04c5252a6`, over 1888 propositions, theorems, lemmas a
 | The rest, to be read | 1575 |
 | of these, used by no definition, result or conjecture | 713 |
 
-`uses[]` is incomplete. If every link in the text also counted as a dependency, the claims would need 629 results instead of 271. Dependencies through Lean imports are not counted yet. **Being in "the rest" is a reason to read a page, and not a verdict.**
+`uses[]` is incomplete. If every link in the text also counted as a dependency, the claims would need 629 results instead of 271. Dependencies in Lean, traced from declaration to declaration, raise 271 only to 275; 47 of 3420 Lean references could not be resolved. **Being in "the rest" is a reason to read a page, and not a verdict.**
+
+Outside the needs of the claims, 277 results already have their Lean in `MathlibContrib`. They are listed in [`lean-already-general.md`](lean-already-general.md).
 
 The four chapters to be read first:
 
@@ -151,4 +153,4 @@ Not applicable. This is an editorial assessment of pages that exist, and it deri
 
 ## How to repeat the count
 
-`scripts/` holds the block dump (`dump.ts`), the dependency graph (`graph.py`), the list (`spine.py`) and the counts (`support.py`, `more.py`). Run `bun dump.ts blocks.json`, then `python3 more.py` in that folder.
+`scripts/` holds the block dump (`dump.ts`), the dependency graph (`graph.py`), the list (`spine.py`) the counts (`support.py`, `more.py`), the Lean dependencies (`leanedges.py`) and the list of general Lean (`general.py`). In that folder, run `bun dump.ts blocks.json`, `python3 more.py`, `python3 leanedges.py` and `python3 general.py out.md`. The last two need the `mathlibContrib` package in `.lake/packages`.
