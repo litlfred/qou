@@ -3344,6 +3344,7 @@ import MathlibExt.StrandRightRecursion
 import MathlibExt.StrandOneStrandLaplace
 import MathlibExt.StrandSnake
 import MathlibExt.StrandSnakeFour
+import MathlibExt.StrandPairingFour
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
