@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:26:22Z",
- "generatedBy": "preview-index.yml run 53158194804",
+ "generatedAt": "2027-01-01T15:30:25Z",
+ "generatedBy": "preview-index.yml run 53158889766",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,18 @@
   }
  },
  "prs": [
+  {
+   "number": 22487,
+   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "824cc0b9f1c358d6aa1ba5009ad95b5317b52c57",
+   "branch": "claude/two-older-wordings-2027-01-01",
+   "updatedAt": "2027-01-01T15:30:00Z",
+   "createdAt": "2027-01-01T15:30:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22483,
    "title": "Restore standard mathematical words after the qou-x2v3 waves",
@@ -264,23 +276,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 22334,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e13b1f5ad0c36596db1436e7699d7ec4d92eb3ea",
-   "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
-   "updatedAt": "2027-01-01T14:16:03Z",
-   "createdAt": "2027-01-01T00:02:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -879,20 +874,6 @@
    "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
    "updatedAt": "2027-01-01T03:46:41Z",
    "createdAt": "2027-01-01T02:13:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22360,
-   "title": "Promote final 8 Annex E/F ground-ring, polylog, and conic-duality theorems to Vol 0 (qou-axp1 Tranche A14)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1439d17f942fb14a07e1a9c8836848c3d079fdc5",
-   "branch": "claude/axp1-tranche-a14-formalisation-sdp-final-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:57:46Z",
    "author": "litlfred",
    "thread": {}
   },
