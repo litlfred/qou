@@ -107,6 +107,21 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "478438b96c63",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose qualifier cleanup: convention independence of Delta_{F,G}(H) = F(H) - G(|tau(beta_H)|) matches QOU.BraidKnot.RigidMonoidalStructuralGapInvariance."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -777,6 +792,21 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: prop-rigid-monoidal-structural-gap-invariance.md:7 still asserts 'strictly invariant under any choice of operator-volume convention'."
+      },
+      {
+        "field_hash": {
+          "md": "478438b96c63",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced 'strictly invariant under any choice of operator-volume convention' on line 7 with 'takes the same value under every operator-volume convention'."
       }
     ],
     "trap-nonspeakable": [
