@@ -58,9 +58,8 @@ def OneQ {I : Type*} (c : I → R) (Y : I → C) (k : I → ℕ) : Prop :=
   ∃ q : Rˣ, ∀ i, HasTwoEigenvaluesAt q (c i) (Y i) (k i)
 
 /-- **The same ratio is enough.** If each strand has a `q i`, and the squares agree, then one `q` serves for all. -/
-theorem oneQ_of_sq {I : Type*} [Nonempty I] {c : I → R} {Y : I → C} {k : I → ℕ} (q : I → Rˣ)
+theorem oneQ_of_sq {I : Type*} (o : I) {c : I → R} {Y : I → C} {k : I → ℕ} (q : I → Rˣ)
     (h : ∀ i, HasTwoEigenvaluesAt (q i) (c i) (Y i) (k i)) (hq : ∀ i j, q i ^ 2 = q j ^ 2) : OneQ c Y k := by
-  let o := Classical.arbitrary I
   refine ⟨q o, fun i => ?_⟩
   have e : q o = (q o * (q i)⁻¹) * q i := by rw [inv_mul_cancel_right]
   rw [e]
@@ -88,12 +87,12 @@ theorem ratio_unique {q q' : Rˣ} {c : R} {Y : C} {k : ℕ} (h : HasTwoEigenvalu
   rwa [g, g] at h3
 
 /-- **One `q` means the same ratio.** -/
-theorem oneQ_iff_sq {I : Type*} [Nonempty I] {c : I → R} {Y : I → C} {k : I → ℕ} (q : I → Rˣ)
+theorem oneQ_iff_sq {I : Type*} (o : I) {c : I → R} {Y : I → C} {k : I → ℕ} (q : I → Rˣ)
     (h : ∀ i, HasTwoEigenvaluesAt (q i) (c i) (Y i) (k i))
     (hs : ∀ i, ∀ s : R, s • ((β_ (Y i) (Y i)).hom - c i • 𝟙 _) = 0 → s = 0) :
     OneQ c Y k ↔ ∀ i j, q i ^ 2 = q j ^ 2 :=
   ⟨fun ⟨_, hp⟩ i j => (ratio_unique (h i) (hp i) (hs i)).trans (ratio_unique (h j) (hp j) (hs j)).symm,
-    oneQ_of_sq q h⟩
+    oneQ_of_sq o q h⟩
 
 /-- **A line does not change `q`.** Let the crossing of `Z` with itself be that of `Y` up to a unit `m`, after an isomorphism
 `e` that sets a spectator `M` aside. Then `Z` has the same `q`, and its antisymmetric factor is `m c`. -/
@@ -251,7 +250,7 @@ theorem CrossingRatio.mirror {t c : Rˣ} {Y : C} (h : CrossingRatio (t : R) c Y)
 theorem mirror_ratio (t : Rˣ) : t⁻¹ = t ↔ t ^ 2 = 1 := by
   rw [inv_eq_iff_mul_eq_one, sq]
 
-/-- **Coherent strands and their pullbacks** (`prop:coherent-strands`). Let `Y i` be strands with the ratios `t i`.
+/-- **Coherent strands and their pullbacks** (`prop:coherent-strands`). Let `Y i` be strands with the ratios `t i`, at least one of them.
 
 1. Along a braided functor that is linear over `φ`, the ratios become `φ (t i)`.
 2. `φ` makes them all equal exactly when it kills every `t i - t j`.
@@ -260,7 +259,7 @@ theorem mirror_ratio (t : Rˣ) : t⁻¹ = t ↔ t ^ 2 = 1 := by
    the symmetric parts.
 5. The mirror has the ratio `t⁻¹`, and `t⁻¹ = t` exactly when `t ^ 2 = 1`. -/
 theorem coherent_strands [MonoidalPreadditive C] [MonoidalLinear R C] {D : Type*} [Category D] [MonoidalCategory D]
-    [BraidedCategory D] [Preadditive D] {S : Type*} [CommRing S] [Linear S D] {I : Type*} [Nonempty I] {c t : I → Rˣ}
+    [BraidedCategory D] [Preadditive D] {S : Type*} [CommRing S] [Linear S D] {I : Type*} (o : I) {c t : I → Rˣ}
     {Y : I → C} (h : ∀ i, CrossingRatio (t i : R) (c i) (Y i)) (φ : R →+* S) (F : C ⥤ D) [F.Braided] [F.Additive]
     (hF : ∀ {A B : C} (s : R) (f : A ⟶ B), F.map (s • f) = φ s • F.map f) :
     (∀ i, CrossingRatio (φ (t i)) (φ (c i)) (F.obj (Y i))) ∧
@@ -277,7 +276,7 @@ theorem coherent_strands [MonoidalPreadditive C] [MonoidalLinear R C] {D : Type*
     ∀ i, (t i)⁻¹ = t i ↔ t i ^ 2 = 1 :=
   ⟨fun i => (h i).map φ F hF, universal_coherent (fun i => (t i : R)) φ,
     fun _ _ _ hl hm i => (h i).tensor_line hl (hm i),
-    fun q _ hq => ⟨oneQ_of_sq q hq, fun hs => (oneQ_iff_sq q hq hs).1⟩,
+    fun q _ hq => ⟨oneQ_of_sq o q hq, fun hs => (oneQ_iff_sq o q hq hs).1⟩,
     fun i => (h i).mirror, fun i => mirror_ratio (t i)⟩
 
 end QOU.StandardModel
