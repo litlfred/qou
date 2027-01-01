@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T23:28:07.970048+00:00",
-  "commitSha": "c4db0fcf5c564fb9e5a0e6d82c3f06cde9653e1d",
+  "computedAt": "2027-01-01T23:41:04.067659+00:00",
+  "commitSha": "d035ad5e4211b2785a400af5fefd03bc1f399096",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,7 +17,7 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0b317ec6cb84",
+  "scriptHash": "e814b9851e2f",
   "scriptCommitSha": "c4db0fcf5c564fb9e5a0e6d82c3f06cde9653e1d",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -613,7 +613,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-h (owner cards 2027-01-01); before that: production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-h (owner cards 2027-01-01); before that: production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -642,7 +642,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:coulomb-radius-law-h (owner cards 2027-01-01); before that: bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace; also rests on a choice of the model, stated in def:coulomb-radius-law-h (owner cards 2027-01-01); before that: bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -668,7 +668,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace; also rests on a choice of the model, stated in def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -694,7 +694,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -744,7 +744,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:strong-charge-symmetric; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: comparison column, A<=4 only (2H, 3H, 3He, 4He): bond share 1 on every edge, the cap3Strand occupancy min(1, 3/d) at degree <= 3 (occupancy_eq_cap3Strand, sorry-free, premises: one strand pair per bond from the K4-saturation reading of 4He, saturation by energy minimisation, symmetry; ThreeStrandPortCap has an instance only from those premises, whose class SymmetricSaturatedStrandPlacement has none); unpolarised pair weight; the spin-isospin split alone does NOT give share 1 (2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; 3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell",
+        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: comparison column, A<=4 only (2H, 3H, 3He, 4He): bond share 1 on every edge, the cap3Strand occupancy min(1, 3/d) at degree <= 3 (occupancy_eq_cap3Strand, sorry-free, premises: one strand pair per bond from the K4-saturation reading of 4He, saturation by energy minimisation, symmetry; ThreeStrandPortCap has an instance only from those premises, whose class SymmetricSaturatedStrandPlacement has none); unpolarised pair weight; the spin-isospin split alone does NOT give share 1 (2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; 3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -843,7 +843,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
         "rests_on": [
           "A1",
           "A2",
@@ -876,7 +876,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
         "rests_on": [
           "A1",
           "A2",
@@ -896,7 +896,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
         "depends_on": [
           {
             "row": "m_p",
@@ -1889,9 +1889,9 @@
           "status": "Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."
         },
         "A10": {
-          "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+          "item": "`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."
+          "status": "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout). The side of the placement is not a choice: since 2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), which gives a nucleus and its mirror the same strong part."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",

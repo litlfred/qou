@@ -859,7 +859,7 @@ def main() -> int:
         caveats = []
         caveats.append("Family A λ_A (PROVED)")
         if Z > N and A >= 2:
-            caveats.append("Conditional: mirror rule, strong part at min(Z,N) protons (StrongChargeSymmetric)")
+            caveats.append("Conditional: mirror rule, strong part at the better-bound of the two placements (StrongChargeSymmetric)")
         if Z > 0 and N > 0:
             caveats.append("flavor-split (PROVED)")
         if A >= 2:

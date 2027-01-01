@@ -855,14 +855,12 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). "
            "Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), "
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
-    "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+    "A10": ("`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts "
-            "(`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) "
-            "and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: "
-            "`strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on "
-            "this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it "
-            "takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."),
+            "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains "
+            "is an identification (the strong part is a readout). The side of the placement is not a choice: since "
+            "2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), "
+            "which gives a nucleus and its mirror the same strong part."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
@@ -1040,17 +1038,16 @@ for _rid in [r for r, c in CONJECTURES.items() if "conj:linear-spectral-measure"
 # Selected (rule of 2026-12-10: one selected ingredient makes the estimate selected). No number moved.
 # row id -> the definition block(s), formerly conjectures, that the row rests on.
 _ONE_RULE_CHOICES_2027_01_01: dict[str, list[str]] = {
-    "binding_light_full_bond_share": ["def:strong-charge-symmetric"],
     "binding_projector_bond_share": ["def:bond-share-is-projector-trace"],
     "binding_two_ended_projector_share": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
-    "binding_quartet_cell_law_h": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
-    "binding_quartet_loop_law_h": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace", "def:strong-charge-symmetric"],
-    "binding_quartet_loop_law_l2": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace", "def:strong-charge-symmetric"],
-    "binding_quartet_cell_law_l2": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "binding_quartet_cell_law_h": ["def:bond-share-is-contact-count"],
+    "binding_quartet_loop_law_h": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
+    "binding_quartet_loop_law_l2": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
+    "binding_quartet_cell_law_l2": ["def:bond-share-is-contact-count"],
     "binding_pauli_ladder_edge_share": ["def:edge-share-markov-power-uncapped"],
-    "tetrahedral_3d_simplicial": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
-    "nuclear_rest_mass_3d": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
-    "binding_contact_budget": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "tetrahedral_3d_simplicial": ["def:bond-share-is-contact-count"],
+    "nuclear_rest_mass_3d": ["def:bond-share-is-contact-count"],
+    "binding_contact_budget": ["def:bond-share-is-contact-count"],
     "mirror_coulomb": ["def:coulomb-cell-fibre-steps"],
     "q_beta_nine_strand": ["def:nine-strand-electron-anchor", "def:nine-strand-saddle-factorises"],
 }
