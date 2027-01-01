@@ -103,3 +103,5 @@ No clean P. PR https://github.com/litlfred/qou/pull/22457 (draft), head 4c3bdea8
 
 ## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
 Surreal-appendix blocks: bigbang-heatdeath → remark (reading) + definitions of the named surreal evaluations; os-reflection-positivity-from-reeb → stays conjecture; surreal-limit-transfer → cited proposition (ultrapower + universality of No). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.
+
+2027-01-01T20:08Z: #22473 MERGED (Im Li3(zeta5) row depth none). #22516 (two further rows) waits on #22451. conj:bring-trilog-depth-3-witness narrowing awaits its own card; conjecture stays open.
