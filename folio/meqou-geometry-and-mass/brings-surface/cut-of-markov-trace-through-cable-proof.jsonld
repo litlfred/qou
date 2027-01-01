@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-cut-of-markov-trace-through-cable",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cut-of-markov-trace-through-cable",
+  "kind": "proof",
+  "title": "Proof: The Markov trace cut through a cable of strands",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-cut-of-markov-trace-through-cable"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/ram2003"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.CableTransferCut.transfer_cut",
+  "text": "cut-of-markov-trace-through-cable-proof.md",
+  "provenance": "authored"
+}
