@@ -5,7 +5,7 @@ export default conjecture({
   title: "Phase boundaries of the confinement locus",
   tracking: ["qou-50a7", "qou-qynz"],
   uses: [
-    "prop:confinement-phase-boundaries-semialgebraic",
+    "meqou-foundations:prop:rational-wedderburn-sdp-semialgebraic-loci",
     "prop:confinement-sdp",
     "prop:confinement-phase-stratification",
     "prop:level-sufficiency",

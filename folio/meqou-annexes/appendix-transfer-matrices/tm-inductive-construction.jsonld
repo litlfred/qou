@@ -15,7 +15,7 @@
   "title": "Inductive construction ($A \\to A+1$)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-shell-closure-stability",
-    "papers/meqou-standard-model/blocks/prop-generator-volume-decomposition",
+    "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation",
     "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],

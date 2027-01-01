@@ -24,7 +24,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prop-two-port-transfer-channel-calculus",
-    "papers/meqou-annexes/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator"
+    "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-gqou-multiindex-transfer-and-quantum-pressure-unification"

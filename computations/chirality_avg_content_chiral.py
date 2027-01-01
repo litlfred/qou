@@ -76,6 +76,7 @@ Refs:
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -85,6 +86,10 @@ sys.path.insert(0, str(HERE))
 from _precision import set_compute_dps, fmt, str_at_true_precision  # noqa: E402
 import mpmath
 from mpmath import mp, mpf
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 20))
 
 from hecke_characters import (  # noqa: E402
     PRECISION_F64_FALLBACK,
@@ -260,7 +265,7 @@ def main():
     print("=" * 96)
     print("Chirality ⟨c⟩_β for chiral 3-braids (GAP-A-2 chiral residual)")
     print("=" * 96)
-    print(f"  q_0 = {float(Q0):.16f}, n = {n}")
+    print(f"  q_0 = {_d(Q0):.16f}, n = {n}")
     print(f"  partitions of {n}: {parts}")
     print()
 
@@ -339,7 +344,7 @@ def main():
                 "weighted_chi_c": str(w_lam * chi_val * c_lam),
             })
         # Tolerance tied to working precision (per Gemini review).
-        zero_tol = mpf(10) ** (-int(mp.dps * 0.6))
+        zero_tol = mpf(10) ** (-(mp.dps * 3 // 5))
         if abs(den) < zero_tol:
             avg_c_mp = None
             a_K_first_mp = None
@@ -353,8 +358,8 @@ def main():
         at_braid_index = (case["braid_index_of_closure"] == n)
         print(f"  {case['name']:<52}  w={w:>+3} (computed), "
               f"comps={comps}, det={case['determinant']}, "
-              f"⟨c⟩_β={avg_c_mp if avg_c_mp is None else f'{float(avg_c_mp):+.6f}':>12}, "
-              f"a_K(1st)={a_K_first_mp if a_K_first_mp is None else f'{float(a_K_first_mp):+.4f}':>9}"
+              f"⟨c⟩_β={avg_c_mp if avg_c_mp is None else f'{_d(avg_c_mp):+.6f}':>12}, "
+              f"a_K(1st)={a_K_first_mp if a_K_first_mp is None else f'{_d(a_K_first_mp):+.4f}':>9}"
               f"  {note}")
         rows.append({
             "name": case["name"],

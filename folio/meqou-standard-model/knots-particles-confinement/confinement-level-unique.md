@@ -1,1 +1,1 @@
-*The :refterm[confinement level]{#confinement-level} is determined by the property that defines it: if an index $\ell$ has no nonzero term $y_\lambda \chi^\lambda(T_w)$ on a block above it, and is at most every other index with this property, then $\ell = \ell(K, q)$.*
+*The :refterm[confinement level]{#confinement-level} is determined by the property that defines it: if an index $\ell$ has no nonzero term $y_\lambda \chi^\lambda(x_K)$ on a block above it, and is at most every other index with this property, then $\ell = \ell(K, q)$.*

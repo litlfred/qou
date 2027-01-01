@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-strands-as-bring-elliptic-quotients",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strands-as-bring-elliptic-quotients",
+  "kind": "proposition",
+  "title": "The five strands as elliptic quotients of Bring's surface",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-orientation-twist-flips-levi-grading"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-strands-as-bring-elliptic-quotients"
+  ],
+  "tags": [
+    "brings-surface",
+    "elliptic-quotients",
+    "levi-grading",
+    "stabilisers"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients",
+  "text": "strands-as-bring-elliptic-quotients.md",
+  "provenance": "authored"
+}

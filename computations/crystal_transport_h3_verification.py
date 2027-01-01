@@ -120,8 +120,8 @@ def main() -> int:
             "delta": fmt(delta),
             "flat_within_1e_10": flat,
         })
-        print(f"  {str(list(shape_t)):<10} {chi_c:>10d} {float(lift):>14.10f} "
-              f"{float(chi_h):>18.10f} {float(delta):>14.2e} {str(flat):>7}")
+        print(f"  {str(list(shape_t)):<10} {chi_c:>10d} {fmt(lift)[:14]:>14} "
+              f"{fmt(chi_h)[:18]:>18} {fmt(delta)[:14]:>14} {str(flat):>7}")
 
     print()
     print(f"  Flat-transport count: {flat_count} / {len(rows)} partitions")

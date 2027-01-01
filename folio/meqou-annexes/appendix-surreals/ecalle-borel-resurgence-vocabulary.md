@@ -22,7 +22,7 @@ lateral–median relations of the resummation.
 The transform is due to Émile Borel and belongs to
 resurgence theory. It is distinct from two other "Borel"s in this
 paper: the Borel **regulator** (Armand Borel) on $K_3$ appearing in
-[Borel partial resolution](#prop:borel-partial-resolution) and
+[Borel partial resolution](#meqou-geometry-and-mass:prop:bring-natural-field-k-ranks) and
 [Borel–Zagier QOU volumes](#meqou-empirics:conj:borel-zagier-qou-volumes), and the
 Lie-theoretic Borel **subalgebras** of the $q$-oper chapter.
 Resummation statements bear neither on regulator transcendence nor

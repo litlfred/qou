@@ -6,7 +6,7 @@ export default remark({
   title: "Topological selection of the confinement operator",
   uses: [
     "prop:confinement-operator-selection",
-    "prop:brunnian-property-of-borromean",
+    "meqou-geometry-and-mass:prop:borromean-brunnian-unlinking",
     "meqou-geometry-and-mass:prop:frobenius-gram-matrix",
     "rem:confinement-operator-selection-interpretation",
   ],

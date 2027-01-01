@@ -14,12 +14,12 @@
   "kind": "conjecture",
   "title": "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-curvature-rank-no-gb-stratification",
+    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank",
     "papers/meqou-foundations/blocks/prop-q-dilogarithm-exists",
     "papers/meqou-foundations/blocks/prop-categorical-laplace-unique",
     "papers/meqou-foundations/blocks/prop-categorical-laplace-dual",
     "papers/meqou-foundations/blocks/def-q-resolvent",
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
     "papers/meqou-standard-model/blocks/rem-figure-8-archimedean-illustration",
     "papers/meqou-annexes/blocks/rem-algebraic-core-survives"
   ],

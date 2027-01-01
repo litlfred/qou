@@ -14,8 +14,8 @@
   "kind": "proposition",
   "title": "An undersized radius can hide a missing force in mirror nuclei",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-watson-fcc-thomson-blob-coulomb",
-    "papers/meqou-empirics/blocks/conj-fcc-discrete-poisson-coulomb"
+    "papers/meqou-empirics/blocks/rem-watson-fcc-thomson-blob-coulomb",
+    "papers/meqou-empirics/blocks/rem-fcc-discrete-poisson-coulomb"
   ],
   "proofs": [
     "papers/meqou-empirics/blocks/prf-mirror-coulomb-error-cancellation"

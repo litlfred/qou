@@ -37,6 +37,20 @@
         "reviewed_at": "2026-12-31T11:56:00Z",
         "reviewed_tree": "72fa8d51d15cb3eec84a1eaefd1d36c3b914452c",
         "evidence": "Verified after Draft 3 QU 2-hop glossary linking: the sole edit in self-dual-loop-sign.md links 'commutative ring' via :refterm[commutative ring]{#meqou-annexes:commutative-ring}; all hypotheses and items 1–3 (forced cap entries c_00 = c_11 = 0, c_01 = ν b⁻¹, c_10 = ν a⁻¹, loop ν(ab⁻¹ + ba⁻¹), unit rescaling invariance, and Kauffman specialization) remain byte-identical to QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_sign (0 hypothesis drift, .ts and .lean unchanged)."
+      },
+      {
+        "field_hash": {
+          "md": "ab1fb42ddf59",
+          "ts": "f5d8aedaa39f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-substantive": [

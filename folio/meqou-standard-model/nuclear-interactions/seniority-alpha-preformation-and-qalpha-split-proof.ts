@@ -7,7 +7,7 @@ export default proof({
     "Ring expansion, Kramers-pair algebra, and rational subshell evaluation",
   uses: [
     "prop:seniority-alpha-preformation-and-qalpha-split",
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
   ],
   lean: {
     ref: "qou:QOU.Nuclear.SeniorityAlphaPreformation.seniority_alpha_preformation_and_qalpha_split_package",

@@ -147,9 +147,9 @@ structure BringsSurfaceCircleBundle where
   M : Type*
   /-- The genus of the base. -/
   genus : ℕ := 4
-  /-- The degree of the branched covering `S → CP¹`. -/
-  covering_degree : ℕ := 4
-  /-- Number of branch points (= 6, matching χ = −6). -/
+  /-- The degree of the branched covering `x₀/x₁ : S → CP¹`. -/
+  covering_degree : ℕ := 6
+  /-- Number of branch points of that covering. -/
   branch_points : ℕ := 6
 
 /-! ## §5  Quantum Gauge Group: Categorical Perspective -/

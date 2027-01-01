@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Hoefsmit-as-surreal — eigencomponent recursion, tableau counting, and consequences",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-hoefsmit-is-surreal-construction",
+    "papers/meqou-geometry-and-mass/blocks/prop-hoefsmit-conway-sign-embedding",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
-    "papers/meqou-annexes/blocks/thm-conway-gonshor-sign-expansion"
+    "papers/meqou-foundations/blocks/thm-surreal-conway-gonshor-expansion"
   ],
-  "interprets": "papers/meqou-annexes/blocks/prop-hoefsmit-is-surreal-construction",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-hoefsmit-conway-sign-embedding",
   "cites": [
     "references/gonshor1986"
   ],

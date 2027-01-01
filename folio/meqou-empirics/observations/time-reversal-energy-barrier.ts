@@ -11,7 +11,7 @@ export default remark({
   interprets: "meqou-standard-model:prop:antiparticle-crossing-reversal",
   uses: [
     "rem:pair-creation-energy",
-    "meqou-standard-model:prop:p-from-braid-mirror",
+    "meqou-foundations:prop:braid-crossing-mirror-markov-shift",
     "meqou-geometry-and-mass:prop:t-from-trace-cyclicity",
     "meqou-standard-model:def:antineutrino-knot",
     "meqou-standard-model:def:categorical-proton",

@@ -1,5 +1,4 @@
 import QOU.MassTheory.PairSkeinMassConventionD
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -36,8 +35,8 @@ while its docstring denied doing so (bean `qou-z9ws`). The formula has since
 been a `Prop`-valued definition over caller-supplied data, refutable at free
 data (`not_pair_skein_mass_formula_of_free_data`).
 
-Base ring (§7c): any commutative ring, with `Ring.inverse` for `⁻¹`; the
-field statements are kept as corollaries under one `[Field K]` binder.
+Base ring (§7c): any commutative ring, with `Ring.inverse` for `⁻¹` and explicit
+unit hypotheses (`IsUnit q`, `IsUnit (q² + 1)`).
 -/
 
 namespace QOU.HadronicMass
@@ -87,34 +86,25 @@ theorem not_pair_skein_mass_formula_of_free_data [Nontrivial R] :
 
 end RingForms
 
-/-! ### Field forms
+/-! ### Unbundled ring aliases
 
-Over a field `Ring.inverse` is `⁻¹` and `IsUnit` is `≠ 0`; these are the
-original statements. -/
+All statements hold over any commutative ring with `Ring.inverse` and `IsUnit`. -/
 
-section FieldForms
+section Corollaries
 
-variable {K : Type*} [Field K]
-
-/-- Over a field the formula is the original `/`-form. -/
-theorem pair_skein_mass_formula_iff_field (q : K) (μ : ℕ → K) (S_ab : ℕ → ℕ → K) :
-    pair_skein_mass_formula q μ S_ab ↔
-      ∀ a b : ℕ, S_ab a b = (q ^ 3 * μ a + q⁻¹ * μ b) / (q ^ 2 + 1) := by
-  simp only [pair_skein_mass_formula, Ring.inverse_eq_inv, div_eq_mul_inv]
+variable {K : Type*} [CommRing K]
 
 theorem pair_skein_mass_formula_of_pairMassD (q : K)
-    (μ : ℕ → K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    (μ : ℕ → K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     pair_skein_mass_formula q μ (fun a b => pairMassD q (μ a) (μ b)) :=
-  pair_skein_mass_formula_of_pairMassDR q μ (isUnit_iff_ne_zero.mpr hq)
-    (isUnit_iff_ne_zero.mpr hq2)
+  pair_skein_mass_formula_of_pairMassDR q μ hq hq2
 
 theorem pair_skein_difference {q : K} {μ : ℕ → K}
-    {S_ab : ℕ → ℕ → K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    {S_ab : ℕ → ℕ → K} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (h : pair_skein_mass_formula q μ S_ab) (a b : ℕ) :
-    S_ab a b - S_ab b a = (q - q⁻¹) * (μ a - μ b) := by
-  simpa only [Ring.inverse_eq_inv] using
-    pair_skein_differenceR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) h a b
+    S_ab a b - S_ab b a = (q - Ring.inverse q) * (μ a - μ b) :=
+  pair_skein_differenceR hq hq2 h a b
 
-end FieldForms
+end Corollaries
 
 end QOU.HadronicMass

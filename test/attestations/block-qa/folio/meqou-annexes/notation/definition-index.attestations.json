@@ -892,6 +892,106 @@
         "reviewed_sha": "b2ab2c9bbad7b32b2102111af88e705a806615f2",
         "evidence": "Checked: 1319 table rows, no label appears twice."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4333b3a0b507",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in fluid-dynamics (PR #22350); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "07e5ddf969c2",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      },
+      {
+        "field_hash": {
+          "md": "3a7b856d6bdc",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-22385-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "c138de1f0b2b5d4b71dea49ce49489adc0da8046",
+        "evidence": "Re-attested definition-index.md after clean merge of origin/main (#22385)."
+      },
+      {
+        "field_hash": {
+          "md": "b0d6af9cba9e",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "13b5ecb8293f09245d989ad49ee99a22ddeaac7c",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location after syncing origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "57406e7bb4a6",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f3362f6f8f7ea6554de83440435b038ff5862ad",
+        "evidence": "Refreshed QA hashes after clean merge of origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "d76e6a7e3920",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-remerge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "040f9d9ccda94a3ccb8edf6b1e73cbf5f188740e",
+        "evidence": "Re-attested definition-index.md after clean merge of latest origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "710995d8ab35",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b16ec9c78b3b69c8971adca6f14afd5a12147d5",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22406)."
+      }
     ]
   }
 }

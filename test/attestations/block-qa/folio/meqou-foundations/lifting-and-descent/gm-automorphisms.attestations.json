@@ -54,6 +54,21 @@
         },
         "reviewed_tree": "a03580fdfbc9e8b7b9c10140fedb0258b20b1d69",
         "evidence": "lean.ref names one theorem that states every item of the page, now with the exceptional map of part 4 named; standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "1a502e0e151c",
+          "ts": "830dbde8741e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against MathlibExt.LaurentGroupLike.gm_endomorphisms: over connected commutative ring R (idempotents {0, 1}), bialgebra endomorphisms of the multiplicative group scheme Spec R[q, q^{-1}] (Hopf algebra R[q, q^{-1}], Delta q = q tensor q) are q |-> q^n (n in Z), invertible iff n = +-1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

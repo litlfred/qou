@@ -42,7 +42,8 @@ theorem electron_energy_reading (q : ℝ) (hq : 0 < q) :
     convert this using 1
     · funext y; rw [div_eq_mul_inv]
     · field_simp
-  rw [(hasDerivAt_tauE q).deriv, q_mul_dTauE q (by positivity) (by positivity)]
+  rw [(hasDerivAt_tauE q).deriv,
+    q_mul_dTauE q (isUnit_iff_ne_zero.mpr (by positivity)) (isUnit_iff_ne_zero.mpr (by positivity))]
   have := (tauE_pos q hq).ne'
   field_simp
 end QOU.Transcendental.MassTheory.ElectronMassChartWeight

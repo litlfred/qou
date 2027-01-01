@@ -4,7 +4,7 @@ export default algorithm({
   label: "alg:collision-height-sdp-certificate",
   title:
     "Rigorous Bounds for the Matrix-Test Collision Height: Factored Word Basis, Chained Relaxation and Exact Rational Cut",
-  uses: [
+  uses: ["meqou-foundations:thm:mixture-sdp-weak-duality", 
     "meqou-standard-model:prop:collision-no-metastability",
     "meqou-standard-model:def:collision-transition",
     "alg:rationalized-dual-slack-certificate",
@@ -16,10 +16,6 @@ export default algorithm({
     "simmons-duffin2015",
     "goulart-chen2024",
   ],
-  lean: {
-    ref: "qou:QOU.Confinement.CollisionSDP.weak_duality",
-    validation: "not_checked",
-  },
   computation: {
     engine: "python+rust",
     script: "computations/probes/collision_height/collision_height_cut_probe.py",

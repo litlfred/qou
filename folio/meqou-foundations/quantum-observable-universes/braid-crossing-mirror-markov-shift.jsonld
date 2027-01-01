@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-crossing-mirror-markov-shift",
+  "kind": "proposition",
+  "title": "Braid crossing-mirror involution, writhe character negation, and the Markov parameter-shift law",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-bar-involution"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-braid-crossing-mirror-markov-shift"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/kauffman1991"
+  ],
+  "tags": [
+    "braid-group",
+    "crossing-mirror",
+    "writhe-character",
+    "markov-trace",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.p_from_braid_mirror_package",
+  "text": "braid-crossing-mirror-markov-shift.md",
+  "leanSource": "braid-crossing-mirror-markov-shift.lean",
+  "provenance": "authored"
+}

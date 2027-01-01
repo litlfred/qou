@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-birthday-field-axioms-underdetermination",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:birthday-field-axioms-underdetermination",
+  "kind": "theorem",
+  "title": "Underdetermination of the six birthday-field axioms by a two-valued hyperreal model",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-birthday-field-axioms-underdetermination"
+  ],
+  "cites": [
+    "references/conway1976",
+    "references/robinson1966"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "hyperreals",
+    "birthday-axioms"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine.birthday_axioms_underdetermine",
+  "text": "birthday-field-axioms-underdetermination.md",
+  "provenance": "authored"
+}

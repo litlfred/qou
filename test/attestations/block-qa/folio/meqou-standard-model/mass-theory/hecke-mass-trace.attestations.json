@@ -88,6 +88,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against folio/meqou-standard-model/mass-theory/hecke-mass-trace.lean :: hecke_mass_trace and exists_comul over [CommRing R] [Ring A] [Algebra R A]: (1) surjective projection pi : H_n(R,q) -> A factoring tr_M through int_A gives m(rho_beta) = tr_M(u beta); (2) R-linear additivity across descent + transient decomposition; (3) counit identity m(rho_beta) = tr_M(beta) and dual-family existence.",
         "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      },
+      {
+        "field_hash": {
+          "md": "2a7720853ca3",
+          "ts": "f62907f32ce8",
+          "lean": "7e8881d213d0",
+          "lean_statement": "c7461e88a500"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling hecke-mass-trace.lean :: QOU.Braiding.HeckeMassTrace.hecke_mass_trace: right-module comultiplication Delta induces mass integrand multiplication by u, reducing to Markov trace tr_M(beta) when int_A is counit of Delta (inhabited via finite families sum_i int_A(b_i) b_i' = 1).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "milnor-amalgamated-flow": [

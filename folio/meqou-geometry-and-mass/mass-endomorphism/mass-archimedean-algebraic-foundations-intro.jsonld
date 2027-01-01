@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/mass-archimedean-algebraic-foundations-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "mass-archimedean-algebraic-foundations-intro",
+  "kind": "prose",
+  "title": "Stratum traces, Markov weights, polyjets, and cyclotomic period bridges",
+  "tags": [
+    "markov-trace",
+    "hecke-algebra",
+    "schur-weyl",
+    "polylogarithm",
+    "holomorphic-blocks",
+    "foundations"
+  ],
+  "text": "mass-archimedean-algebraic-foundations-intro.md",
+  "provenance": "authored"
+}
