@@ -7,7 +7,7 @@ export default proof({
     "Content-sum elimination, Abel binomial summation, parity four-colouring, and cleared Weyl Fermi cube identities",
   uses: [
     "prop:level-3a-two-row-isobaric-parabola",
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
   ],
   lean: {
     ref: "qou:QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package",

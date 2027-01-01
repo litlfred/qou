@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.SpechtSchurDiagonal
+import HeckeTemperleyLieb.SpechtCharFreeStandardBasis
 import MathlibExt.RegularHom
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
@@ -29,7 +30,7 @@ computations sitting next to each other.
 
 ## Base ring (§7c)
 
-`variable {k : Type} [Field k] [CharZero k]` for the Specht layer; the `Fin`-indexed product
+`variable {k : Type} [CommRing k] [StrongRankCondition k] [CharZero k]` for the Specht layer; the `Fin`-indexed product
 computation is over a generic field.
 -/
 
@@ -40,7 +41,7 @@ open QOU.BraidKnot.Specht
 open QOU.BraidKnot.SpechtClassification
 open Module
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [StrongRankCondition k] [CharZero k]
 
 omit [CharZero k] in
 /-- `dim_k (∏_i End_k V_i) = Σ_i (dim_k V_i)²` for a finite family of finite free modules. -/
@@ -60,8 +61,12 @@ This is the right-hand side of the RSK sum-of-squares. It is a statement about t
 of the conjectured isomorphism, not about `k[S_n]`. -/
 theorem finrank_specht_blocks (n : ℕ) :
     finrank k (∀ i : PartitionIndex n, Module.End k (SpechtSubmodule (k := k) i.diagram))
-      = ∑ i : PartitionIndex n, (finrank k (SpechtSubmodule (k := k) i.diagram)) ^ 2 :=
-  finrank_pi_end (k := k) (fun i : PartitionIndex n => SpechtSubmodule (k := k) i.diagram)
+      = ∑ i : PartitionIndex n, (finrank k (SpechtSubmodule (k := k) i.diagram)) ^ 2 := by
+  letI : ∀ i : PartitionIndex n, Module.Free k (SpechtSubmodule (k := k) i.diagram) :=
+    fun _ => Module.Free.of_basis SpechtCharFreeStandardBasis.standardBasis_charFree
+  letI : ∀ i : PartitionIndex n, Module.Finite k (SpechtSubmodule (k := k) i.diagram) :=
+    fun _ => Module.Finite.iff_fg.2 (Submodule.fg_span (Set.finite_range _))
+  exact finrank_pi_end (k := k) (fun i : PartitionIndex n => SpechtSubmodule (k := k) i.diagram)
 
 omit [CharZero k] in
 /-- **The source side.** `dim_k k[S_n] = n!`.

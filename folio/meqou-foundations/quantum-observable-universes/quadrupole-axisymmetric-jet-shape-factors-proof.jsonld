@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quadrupole-axisymmetric-jet-shape-factors",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quadrupole-axisymmetric-jet-shape-factors",
+  "kind": "proof",
+  "title": "Proof of prop:quadrupole-axisymmetric-jet-shape-factors",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
+  ],
+  "tags": [
+    "jet-calculus",
+    "legendre-polynomials",
+    "axisymmetric-surface",
+    "shape-factors",
+    "quadrupole-stiffness"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
+  "leanVerified": true,
+  "text": "quadrupole-axisymmetric-jet-shape-factors-proof.md",
+  "provenance": "authored"
+}

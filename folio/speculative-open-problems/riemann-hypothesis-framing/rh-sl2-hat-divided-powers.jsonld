@@ -36,7 +36,7 @@
     "p-adic-l-functions",
     "speculative"
   ],
-  "leanRef": "qou:MathlibExt.DividedPowerSL2Tower.dpCoeffReg_congr",
+  "leanRef": "qou:DividedPowerSL2.dpCoeffReg_congr",
   "text": "rh-sl2-hat-divided-powers.md",
   "provenance": "authored"
 }

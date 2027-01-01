@@ -17,7 +17,8 @@
     "papers/meqou-foundations/blocks/def-quantum-planck-constant",
     "papers/meqou-standard-model/blocks/prop-cone-sum-figure-eight-volume",
     "papers/meqou-foundations/blocks/def-aether-parameter",
-    "papers/meqou-foundations/blocks/prop-q-integers-over-vacuum-ring"
+    "papers/meqou-foundations/blocks/prop-q-integers-over-vacuum-ring",
+    "papers/meqou-geometry-and-mass/blocks/prop-complex-volume-levi-sign-placement"
   ],
   "tags": [
     "hyperbolic-volume",

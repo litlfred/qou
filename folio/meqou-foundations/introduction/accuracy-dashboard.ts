@@ -13,9 +13,8 @@ export default prose({
   defines: [
     "row-m-mu",
     "row-m-p",
-    "row-m-mu-eta-screened",
-    "row-m-e",
     "row-m-tau-over-m-e",
+    "row-m-e",
     "row-m-k",
     "row-mk-over-mpi",
     "row-m-pi",

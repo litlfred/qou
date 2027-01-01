@@ -23,7 +23,7 @@
     "papers/meqou-standard-model/blocks/prop-torus-knot-genus-four-unique",
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+    "papers/meqou-foundations/blocks/def-writhe-character"
   ],
   "tags": [
     "electroweak",

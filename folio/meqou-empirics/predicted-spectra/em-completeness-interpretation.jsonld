@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Spectral completeness interpretation: nothing is missing from $\\alpha_{\\mathrm{EM}}$",
   "uses": [
-    "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness",
     "papers/meqou-standard-model/blocks/prop-confinement-categorical",
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection"
   ],

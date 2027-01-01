@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-hoefsmit-V21-cos-symmetrization",
     "papers/meqou-standard-model/blocks/prop-habiro-residue-sum-equivalence",
     "papers/meqou-standard-model/blocks/prop-q-beta-cos-resummation",
-    "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
+    "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference",
     "papers/meqou-standard-model/blocks/prop-hecke-1d-irrep-closed-form-character"
   ],
   "cites": [

@@ -11,7 +11,7 @@ import QOU.MassTheory.PreArchimedeanBloch
 Owner card 2026-12-15 ("Yes: Bloch class + restated premise", thread "Build the muon premise
 instance"), after the owner's "archimedian limit? Vol(4_1) pre-archimedan" and "motivic approach?".
 
-`conj:muon-lepton-relation` states `m_μ / m_e = Vol(4₁) / ħ_q²` with `Vol(4₁)` a real number. A ring
+`def:muon-lepton-relation` states `m_μ / m_e = Vol(4₁) / ħ_q²` with `Vol(4₁)` a real number. A ring
 mass lies in `ℚ(q)`, so the relation as stated mixes a ring element with a transcendental period.
 Here the period is replaced by its pre-archimedean source, the Bloch class of the figure-eight
 complement, `fig8Class ζ = 2[ζ] ∈ B(F)` with `ζ² − ζ + 1 = 0` (`fig8Class_mem_blochGroup`,
@@ -34,7 +34,7 @@ with `μ ∈ E` the pre-archimedean muon mass. Nothing here is archimedean:
 
 The archimedean step is the Bloch–Wigner regulator `D : P(ℂ) →+ ℝ` at `ζ = e^{iπ/3}`, where
 `D (2[ζ]) = 2·Cl₂(π/3) = Vol(4₁)` (`regulator_fig8Class`, under `QOU/Transcendental/`); taking
-`E = K = ℝ`, `ι = D` and `reg = id` gives back `conj:muon-lepton-relation` verbatim. This file does not import it.
+`E = K = ℝ`, `ι = D` and `reg = id` gives back `def:muon-lepton-relation` verbatim. This file does not import it.
 
 What stays a hypothesis: that the muon carries the Bloch class of its connector `g = μe⁻¹`
 (rem:vol41-from-connector), with the factor `ħ_q⁻²`. No instance is declared; no measured value

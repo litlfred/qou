@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/equipartition-chooses-the-tau",
+    "path": "folio/meqou-empirics/observations/equipartition-chooses-the-tau"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d6ba897989a0",
+          "ts": "5c18a4ca52e3",
+          "lean": "5ac9ea8ce1b1",
+          "lean_statement": "6ab333271f93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-law-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "74c1a0b847e98cdcbc704fb3a7f214470f8de041",
+        "evidence": "Items 1-3 of the .md match the three conjuncts of equipartition_is_a_choice. KoideBalance unfolds to 4|3P_std u|^2 = 4|3P_1 u|^2; PremisesWithoutBalance to the muon relation and the units x+y+t, 2, 3; leptonMass q p g to (q^2+1+p^2)p^(2g)+p^(6g) by leptonMass_eq. Item 3 is stated for q > 1 as in Lean. The prf text uses the same quadratic, the same bound and the same comparison m_1 < 9 m_2. Compiled on Lean 4.35, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Reviewed by the authoring agent, not by a cold reader."
+      }
+    ]
+  }
+}

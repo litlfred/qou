@@ -68,6 +68,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "quantum-universes",
       "dynamics-of-the-vacuum",
       "quantum-observable-universes",
+      "one-strand-of-any-degree",
       "models-of-qous",
       "lifting-and-descent",
       "braids-and-knots",

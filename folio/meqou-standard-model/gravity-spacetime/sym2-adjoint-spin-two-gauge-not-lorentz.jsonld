@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The spin-$2$ summand of $\\mathrm{Sym}^2(V_1)$ is gauge spin, not spacetime spin",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-sym2-adjoint-traceless-spin-two",
+    "papers/meqou-geometry-and-mass/blocks/prop-sl2-adjoint-symmetric-square-decomposition",
     "papers/meqou-foundations/blocks/thm-su2-emergence",
     "papers/meqou-foundations/blocks/prop-spin-labels"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-sym2-adjoint-traceless-spin-two",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-sl2-adjoint-symmetric-square-decomposition",
   "tags": [
     "spin",
     "gauge-group",
