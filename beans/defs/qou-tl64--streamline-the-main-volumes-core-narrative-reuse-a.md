@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T21:53:03Z
-updated_at: 2027-01-01T21:54:16Z
+updated_at: 2027-01-01T22:34:44Z
 ---
 Owner, 2027-01-01: is it a core point of the narrative? does it have broad reuse? assess existing content to streamline and move to MathlibContrib or speculations. Assessment only; no page moves before an owner card. Document: docs/audits/2027-01-01-streamline-core/core-narrative.md. Steps: (1) list of core claims, to the owner first; (2) support and reuse, with text links and Lean imports; (3) read the rest by chapter, one proposal and one reason per block; (4) blocks and words per chapter. Order: nuclear-interactions, mass-habiro-plancherel, mass-archimedean-realisation, knots-particles-confinement.
 
@@ -18,3 +18,15 @@ _2027-01-01T21:54:16Z_ — Step 1 done: 35 claims and five themes for the owner,
 - First chapter proposal, knots-particles-confinement: 321 blocks to 145, 91,684 words to about 28,000, 76 results to 33. Nothing is moved.
 - Corrected count over 1906 results: 290 needed by the claims, 45 more by the themes, 41 reused, 1530 to be judged. The earlier count missed the dependencies of 1018 proofs.
 - Next: mass-habiro-plancherel, mass-archimedean-realisation, nuclear-interactions. To repeat the work, use `docs/audits/2027-01-01-streamline-core/scripts` on the branch of #22647.
+
+### 2027-01-01, the first four chapters are read
+
+- Proposals, blocks before and after (nothing is moved; the owner has not answered yet):
+  - knots-particles-confinement: 321 to 145
+  - mass-habiro-plancherel: 309 to 58
+  - mass-archimedean-realisation: 548 to 80
+  - nuclear-interactions: 547 to 119
+- Points told in two ways: the owner decided; the text is in https://github.com/litlfred/qou/pull/22664, for the owner to read.
+- Before any move: check that every conjecture proposed for the speculations has its bean (12, 28 and 24 in the last three chapters).
+- Three conjectures that the flavour audit would put in the Recycle Bin are proposed for the speculations instead: `isospin-from-canonical-bowtie`, `qbeta-trace-counit-convergence`, `periodic-table-demand`.
+- Next: Observations, because the choices of the production binding model are spread over it and nuclear-interactions.
