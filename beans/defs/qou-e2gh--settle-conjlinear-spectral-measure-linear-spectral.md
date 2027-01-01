@@ -30,3 +30,5 @@ Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/cod
 
 ## 2027-01-01 verdict
 A choice of unit: exactly one I_0^2 works for every q and m_e (`GeneratorModeUnitChoice`, Lean in https://github.com/litlfred/qou/pull/22523). Owner card tap 17:26Z, "Yes, a definition": relabel in a separate PR once #22468 has landed; four rows go from Conditional to Selected.
+
+**2027-01-01 19:50Z.** PR #22583 is open and ready: the block becomes `def:linear-spectral-measure` (owner tap 17:26:50Z) and twelve rows become Selected. It goes before #22468. Close this bean when it merges.
