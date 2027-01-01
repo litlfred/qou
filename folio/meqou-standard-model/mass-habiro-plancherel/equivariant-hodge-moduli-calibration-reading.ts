@@ -4,7 +4,7 @@ export default remark({
   label: "rem:equivariant-hodge-moduli-calibration-reading",
   title: "The three-parameter count and the calibrations",
   interprets: "thm:equivariant-hodge-moduli-three-parameters",
-  uses: ["thm:equivariant-hodge-moduli-three-parameters", "conj:calibration-cohomology-alignment"],
+  uses: ["thm:equivariant-hodge-moduli-three-parameters", "rem:calibration-cohomology-alignment"],
   authorNotes: [
     {
       kind: "note",

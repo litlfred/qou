@@ -28,7 +28,7 @@ Its root is `calibratedQ`, kept below as the alternative.
 It asserts nothing about how masses factor through the three inputs. That
 claim is `conj:three-calibration-inputs`. Nor does it assert that the three
 inputs are the three real moduli of `H¹(Bring)`; that is
-`conj:calibration-cohomology-alignment`. Until 2026-11-20 this block carried
+`rem:calibration-cohomology-alignment`. Until 2026-11-20 this block carried
 the factorisation claim as an assumed class field (bean qou-tm3c).
 
 **Ground ring**: `ℝ`. The construction uses the intermediate value theorem,

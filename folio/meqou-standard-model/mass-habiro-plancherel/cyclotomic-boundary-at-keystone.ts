@@ -45,7 +45,7 @@ export default conjecture({
   uses: [
     "conj:binding-manybody-eq-jet-filtration",
     "meqou-geometry-and-mass:prop:sw-period-residue-sum",
-    "conj:calibration-cohomology-alignment",
+    "rem:calibration-cohomology-alignment",
     "prop:habiro-tail-cyclotomic-iff-n-le-5",
   ],
   computation: {
