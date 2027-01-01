@@ -3777,6 +3777,7 @@ import QOU.Core.Cech.TwistedGluing
 import QOU.Core.ChainTraceFactorLogCuts
 import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.CharPDenominatorCountermodels
+import QOU.Core.ChargeForm
 import QOU.Core.ChimneyStar
 import QOU.Core.ClassicalLimitObstruction
 import QOU.Core.ClassicalLogBindingCycleCount
@@ -4924,6 +4925,7 @@ import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.MassTheory.FigureEightUniversalClass
 import QOU.MassTheory.FiveTwoUniversalClass
+import QOU.MassTheory.ChargeFormKnots
 import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean
 import QOU.MassTheory.ArchimedeanMassFormula
@@ -5844,6 +5846,7 @@ import QOU.Nuclear.EdgeLinkArcFactor
 import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.Nuclear.EdgeShareCappedByDegree
 import QOU.Nuclear.EdgeShareGluing
+import QOU.Nuclear.EdgeShareRulesClosedQuartet
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -5907,6 +5910,7 @@ import QOU.Nuclear.GammaGammaAtom
 import QOU.Nuclear.GammaGammaStaircaseTelescopes
 import QOU.Nuclear.GamowTellerIkedaAndSolarCaptureBridge
 import QOU.Nuclear.GeneralTowerNuclearLiquidDropFissilityAndBetaValleyBridge
+import QOU.Nuclear.GeneratorModeUnitChoice
 import QOU.Nuclear.GiantQuadrupoleResonanceEffectiveMassAndPygmyDipoleBridge
 import QOU.Nuclear.GiantMonopoleResonanceAndIncompressibilityBridge
 import QOU.Nuclear.GiantResonancesAndDipolePolarizability
@@ -8596,6 +8600,8 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.DilogConj
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.FlatConj
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Mirror
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Volume
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ChargePeak
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ChargeValue
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.Value
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.LogChoice
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.ComplexVolume
