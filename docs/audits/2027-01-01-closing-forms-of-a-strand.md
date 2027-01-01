@@ -18,7 +18,8 @@ from memory, as stated), **open**.
    symmetric pairing, is allowed. At `q = ±1` the crossing and the symmetry are not forced.
 2. **Degree three and more: the form is not forced.** The simplest example is `xyz+yzx+zxy − p(xzy+zyx+yxz)` with any unit `p`.
    It satisfies N0, N1, N2, W2, W3 over every commutative ring that contains a primitive cube root of unity and in which 3 is a
-   unit (section 3, A). Sklyanin's elliptic form, the quantum orthogonal group with a charge, and twisted forms are further examples.
+   unit (section 3, A). Sklyanin's elliptic form, the quantum orthogonal group with a charge (checked on the strand only, low degrees), and
+   twisted forms are further examples.
 3. **What does force `SL_k`:** two eigenvalues of the crossing, a trivial top exterior power with nothing above it,
    and a `q²` that is not a root of unity. Then the strand has the representation category of quantum `SL_k`.
    The conditions S0 of `def:standard-model` (Hecke and elementary) imply these. Neither of the two can be dropped.
@@ -60,8 +61,8 @@ the fibre are in Lean since 2026-12-23 (`BridgeASimpleFibreNotHecke`). Added her
   weights. It is a crossing of the whole category because `(−a)(−b) = ab` (**hand**). The time is `t^{a²}`. W0 is then general
   (`RibbonHopf`, #22500). W1: next item.
 - Over which rings (**hand**): `t` any unit with `t² ≠ 1`, and 2 not a zero divisor (so that `δ = −2` gives N1). N0 and N2 are item 4 of `prop:fundamental-strand-degree`, over every
-  ring. The integral is the constant term on both components. For the ordinary product it detects every element over every ring; for
-  the braided product of the aether this was not checked.
+  ring. The integral is the constant term on both components. For the ordinary product it is invariant and detects every element over
+  every ring, so W1 holds, by `RibbonHopf.observability` (Lean, #22500).
 - Finite version: the dicyclic group of order `4m`, where `t` must satisfy `t^{2m} = 1`, `t² ≠ 1`, so `m ≥ 2`. **Check** 1 is `m = 3`, `t` of order six.
 
 So the universe of a degree-two strand can have a symmetry smaller than `SL_2`, also a finite one.
@@ -90,7 +91,11 @@ Then, for the whole category (**hand**):
   because `A` is commutative.
 - *W1.* The integral is the sum of the values. It is invariant, and it detects every element, because `A` contains the function that is one at a single
   group element. No division by 27 is used.
-- *The other clauses of a model.* `End(∅) = R`, and the multiplication of `A` splits, so its kernel exists. The descent clause puts no condition on a model (#22528, #22548).
+- *The other clauses of a model.* `End(∅) = R`, and the multiplication of `A` splits, so its kernel exists. The descent clause puts no condition on a model (Lean, on main since #22551;
+  the requests #22528 and #22548 themselves are open).
+
+*If 2 is not a unit*, `π` is the exterior power of the annex (`x⊗x = 0`), which is the one the definition links; it is not the universal quotient of `def:strand-degree`, where
+only `2·x⊗x = 0` follows.
 
 *The strand* has degree 1, so its crossing is `w` times the exchange and `s = w`, `c = −w`.
 
@@ -133,7 +138,7 @@ So the laws come from one map and the antisymmetry from another. This is the gap
 New here: N1, W0, W1, Time and Frame, so that question is answered (by hand); Lean instead of the computer check; the case `c = 0` without a citation; and the next point.
 
 *A sentence on that page does not fit this example.* The row says that the elliptic strand breaks two clauses of S0, one being that "the crossing of `W` no longer has two
-eigenvalues", and that the exclusion "is a consequence of its clause on two eigenvalues". The crossing above has two eigenvalues, and `[2] = 2`, `[3] = 6` at `q = 1`
+eigenvalues", and that the exclusion "is a consequence of its clause on two eigenvalues". The crossing above has two eigenvalues, and `[2] = 2`, `[3] = 3` at `q = 1`
 are units when 6 is. So it is a Hecke strand by `def:hecke-strand`. **S0 still excludes it, but by "elementary", not by the two eigenvalues.** I do not know which
 crossing was used in the check of 2026-12-29. `sm-axioms-account`, "What the two eigenvalues exclude", has the same gap.
 
@@ -144,7 +149,8 @@ crossing was used in the check of 2026-12-29. `sm-axioms-account`, "What the two
 - *Without a charge* it has a pairing with itself. The pairing clause of N0 then gives `N ≤ 2`, so it is excluded for `N ≥ 3`. This
   clause is the only axiom that excludes it: the ring of its volume form satisfies N0 and N2 (**check** 4, degree 5).
 - *With a charge of order `N ≥ 3`* (multiply the crossing and the time by an `N`-th root of unity `ζ`) `Y ⊗ Y` has charge two, so it has no pairing
-  with the vacuum. Then all five axioms hold at the level of these checks. The crossing has three eigenvalues and
+  with the vacuum. Then all five axioms hold at the level of these checks. Not settled: N0 and N2 in all degrees, and W0 and W1 for this
+  Hopf algebra. So B is not shown to lie in a quantum observable universe. The crossing has three eigenvalues and
   infinite order. So "elementary" alone does not exclude this example, and only "Hecke" does.
 
 **C. Twisted forms.** In degree three multiply the coefficients of the standard crossing for `x_i⊗x_j`, `i < j`, by `p, p, p⁻¹`
@@ -171,8 +177,12 @@ is a multiple of the antisymmetric one.
 
 Since `q²` is not a root of unity, the Hecke algebras are semisimple. So `Y^{⊗m}` is a sum of pieces `S_λ`, one for each Young diagram `λ`. By
 2 the pieces with more than `k` rows vanish, those with at most `k` rows do not, and removing a full column does not change a piece.
+For `λ` inside the rectangle with `k` rows and `j` columns, `S_λ ⊗ S_λ'`, with `λ'` the complement, contains the piece of the full rectangle, which is `≅ ∅` and not
+zero. So `S_λ ≠ 0`.
 Let `O` be the Hopf algebra that the crossing defines on the fibre, with the determinant set to one. Its comodules
 have the same pieces, and there `S_λ` is simple, because the crossings span the commutant of `O`.
+Setting the determinant `D` to one adds no morphisms: `D` is central, because `Λ^k Y ≅ ∅` and the crossing is natural. Multiplication by `D` is injective, because `S_λ ⊗ D` is
+again simple. So no new morphisms appear between equal powers.
 
 Morphisms between tensor powers correspond, by duality (`Y* ≅ Λ^{k−1}Y`), to morphisms `∅ → Y^{⊗m}`, so to morphisms `x : ∅ → S_λ`. Let
 `x ≠ 0` and let `M` be the double crossing of `S_λ` with `Y`. By naturality `M` fixes `x ⊗ Y`. Let `T` be the set of `v` in the fibre of `S_λ` with
@@ -203,18 +213,20 @@ None is chosen here. "Form" means that `η` must be a multiple of the antisymmet
 | H2. Crossings act on `η` by the same `c` as on `π` | **excluded** (Lean, `sklyanin_antisymmetric`) | passes | passes | passes | in A the form is forced, the group not |
 | H3. Joining `k−1`, or `1`, letters of `π` and `η` gives the constants of the antisymmetric form | passes when `a − b = 2` (Lean, `contraction_two`, `contraction_contraction`) | passes | `E² = λE` holds; the other constants were not compared | passes | fixes the scale of `η`; excludes only `a = b` among A |
 | H4. Every such contraction is a polynomial in the crossings | **excluded** (Lean, `contraction_crossing`) | passes | passes, with degree two in the crossing | passes | as H2 |
-| H4'. As H4, and of degree one in the crossing (`k = 3`) | **excluded** | passes | **excluded** | passes | implies H1 and the form, not the group |
+| H4'. As H4, and of degree one in the crossing (`k = 3`) | **excluded** | passes | **excluded** | passes | gives a quadratic equation for the crossing and the form, not the group. It gives H1 only if `[2]`, `[3]` are units |
 | H5. Elementary (infinite order) | **excluded** | **excluded** | passes | passes | `SO_q(N)` remains |
 | H6. All morphisms are generated by the crossings, `π` and `η` | passes for general `a, b, c` in characteristic 0 | **excluded** for the finite group | expected to pass | passes | form not forced |
 | **H1 and H5** | **excluded** | **excluded** | **excluded** | passes | **`SL_k`**, by the theorem above, if also nothing antisymmetric lies above the top power |
-| H4' and H5 (`k = 3`) | **excluded** | **excluded** | **excluded** | passes | `SL_3`, as H4' gives two eigenvalues, under the same conditions as H1 and H5 |
+| H4' and H5 (`k = 3`) | **excluded** | **excluded** | **excluded** | passes | `SL_3`, if also `[2]`, `[3]` are units and nothing antisymmetric lies above the top power |
 
 Reasons (**hand**, unless marked Lean):
 
 - *H3.* The one-letter contraction `E` always satisfies `E² = (a−b)E`. The quantum integers see its rank and scale, not its image.
 - *H4 for B.* `E` commutes with the symmetry, and both its sides lie in the eigenspace of `−q⁻¹`, which is irreducible. So it is a multiple of the projector on it. With three
   different eigenvalues this is a polynomial of degree two in the crossing and not of degree one.
-- *H4'.* If `E = x + yβ` with `y` a unit and `E² = λE`, then `β` satisfies a quadratic equation.
+- *H4'.* If `E = x + yβ` with `y` a unit and `E² = λE`, then `β` satisfies a quadratic equation. It does not give H1: for quantum `SL_3` at `q² = −1`,
+  `E` is of degree one in the crossing, `E ≠ 0` and `E² = [2]E = 0`, but `[2] = 0`. In characteristic zero its double crossing has infinite order, so H5 holds as well,
+  and section 4 does not cover it.
 - *H6.* A matrix of determinant one that keeps a general `η` keeps its symmetric part, a smooth cubic. So it comes from a projective symmetry of the cubic, and the ones that keep the cubic
   itself form the group `H` of order 27. By Tannaka duality for finite groups the generated category is that of `H`. For the determinant the generated category is that of `SL_3`.
 - *C passes everything.* It differs from `SL_k` only in the coordinates, not in the category.
@@ -232,7 +244,7 @@ Reasons (**hand**, unless marked Lean):
 | `def:flavoured-quantum-observable-universe`: `W` is fundamental of degree three, without "Hecke" | | its conclusions on rank and antistrand are safe; A satisfies the definition, so the `SU(3)` statements that use more than rank three need the extra condition. Not checked one by one |
 | `def:standard-model` (S0) | Hecke and elementary | safe, by section 4 |
 | `beyond-by-relation`, `sm-axioms-account` | "two eigenvalues" exclude the elliptic strand | the conclusion holds, the reason should be "elementary" (section 3, A) |
-| `thm:sm-strands-fundamental` | | **not found**, neither on main nor in the open requests #22525, #22533, #22590, #22601, #22606, #22617. Not checked |
+| Lean, #22551: `UniverseDatum.exists_fundamentalStrand`, `exists_standardModel` (the swarm manager's working name was `thm:sm-strands-fundamental`) | the standard comodule of `O_q(SL_k)` with its antisymmetric form | safe. They say that quantum `SL_k` satisfies the axioms, not that the axioms give `SL_k`. The "if and only if" in `strand_hiddenFree_iff` and `strandForm_antisymmetric_iff` is about conditions on `q`, `r` for this fixed form |
 
 ## 5. Which proved theorems survive
 
@@ -289,7 +301,7 @@ simple types is **open** here.
 | `Sp_{2m}`, `m ≥ 2`; `G₂`; `F₄`, `E₆`, `E₇`, `E₈` | not fundamental strands in the defining representation | excluded, section 6; `G₂` with a charge and degree ≥ 7 open |
 | Finite groups, such as the Heisenberg group | allowed as fundamental strands | example A, and the dicyclic group; excluded by "elementary" |
 | Torus | lines | page: a line is not a fundamental strand |
-| Product of simple factors | independent strands | Lean (#22519, #22551) |
+| Product of simple factors | independent strands | Lean (#22551, which contains the open request #22519) |
 | Centre shared by the factors | quotient by common charges | with the assembly session; not treated here |
 | Unipotent radical | no faithful integral | expected to be excluded by W1 in characteristic zero (a group with an integral is reductive, from memory); not proved here |
 | Non-split pieces at a root of unity | not complete reducibility | allowed by the axioms (W1 does not ask `∫1` to be a unit); excluded for `q²` not a root of unity by #22509 |
@@ -305,6 +317,9 @@ simple types is **open** here.
    coform as on the volume form is not enough: it excludes A (Lean, `sklyanin_antisymmetric`) but not B. This is a decision for the owner.
 
 ## 9. Literature and limits
+
+An independent check of the version at `7a9bdba4e1` found the Lean files, example A and section 4 right, and asked for six text corrections, which are made here. It added evidence for B
+on the strand (`N = 3` at two more parameters, `N = 4` and `5` with the charge, low degrees) and did not check the entries marked "from memory" or "cited", apart from the twelve points.
 
 Read here: abstracts of q-alg/9412009 (Ewen, Ogievetsky), q-alg/9711005 and math/0210244 (Ohn), 1210.5337 (Bichon, Dubois-Violette), 1605.06428
 (Chirvasitu, Walton, Wang), 1112.5809 (Smith). Full texts were not reachable. Facts marked "from memory" were not checked against a source. No novelty is claimed.
