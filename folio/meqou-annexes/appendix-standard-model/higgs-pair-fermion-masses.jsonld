@@ -15,8 +15,8 @@
   "title": "What the pair of doublets allows for the quark and lepton masses",
   "uses": [
     "papers/meqou-annexes/blocks/def-higgs-pair-scale",
-    "papers/meqou-annexes/blocks/prop-higgs-pair-on-strand-sets",
-    "papers/meqou-annexes/blocks/prop-colour-free-projector"
+    "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators",
+    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector"
   ],
   "interprets": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
   "cites": [

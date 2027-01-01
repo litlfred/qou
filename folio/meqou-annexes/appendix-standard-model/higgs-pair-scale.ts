@@ -10,9 +10,9 @@ export default definition({
   },
   uses: [
     "meqou-standard-model:def:standard-model",
-    "prop:higgs-pair-on-strand-sets",
-    "prop:swap-pair-flat-direction",
-    "prop:colour-free-projector",
+    "meqou-foundations:prop:split-bundle-ladder-pair-operators",
+    "meqou-foundations:prop:swap-symmetric-quartic-flat-direction",
+    "meqou-foundations:prop:split-bundle-block-neutral-projector",
     "meqou-foundations:prop:split-bundle-reflection-single-norm",
     "def:majorana-condensate-scale",
     "meqou-standard-model:def:higgs-bidoublet-vacuum",

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:higgs-pair-fermion-masses",
   title: "What the pair of doublets allows for the quark and lepton masses",
   interprets: "def:higgs-pair-scale",
-  uses: ["def:higgs-pair-scale", "prop:higgs-pair-on-strand-sets", "prop:colour-free-projector"],
+  uses: ["def:higgs-pair-scale", "meqou-foundations:prop:split-bundle-ladder-pair-operators", "meqou-foundations:prop:split-bundle-block-neutral-projector"],
   cites: ["hall-harigaya2018", "hall-harigaya2019"],
   computation: {
     engine: "python",
