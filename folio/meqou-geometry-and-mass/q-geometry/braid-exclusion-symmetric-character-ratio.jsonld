@@ -12,7 +12,7 @@
   ],
   "label": "prop:braid-exclusion-symmetric-character-ratio",
   "kind": "proposition",
-  "title": "Exclusion-to-symmetric one-dimensional Hecke character ratio depends only on word length and writhe",
+  "title": "The exclusion-to-symmetric character ratio of a braid depends only on its length and writhe",
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-braid-exclusion-symmetric-character-ratio"
   ],
@@ -20,6 +20,7 @@
     "exclusion-channel",
     "writhe",
     "one-dimensional-character",
+    "hecke-algebra",
     "ring-first"
   ],
   "leanRef": "qou:QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle",

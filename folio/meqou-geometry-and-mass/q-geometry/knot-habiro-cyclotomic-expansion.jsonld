@@ -12,7 +12,7 @@
   ],
   "label": "thm:knot-habiro-cyclotomic-expansion",
   "kind": "theorem",
-  "title": "Habiro's universal cyclotomic expansion of $N$-dimensional Jones polynomials of a knot",
+  "title": "Habiro's cyclotomic expansion of the $N$-dimensional Jones polynomials of a knot",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots"
   ],
@@ -24,10 +24,12 @@
   ],
   "tags": [
     "cyclotomic-expansion",
+    "coloured-jones",
     "habiro",
     "habiro-ring",
     "kashaev",
     "knot-invariant",
+    "classical",
     "commutative-ring"
   ],
   "leanRef": "qou:QOU.BraidKnot.HabiroEveryKnot.habiro_theorem",

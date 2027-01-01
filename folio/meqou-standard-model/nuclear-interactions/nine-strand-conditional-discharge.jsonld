@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/def-braid-group",
     "papers/meqou-standard-model/blocks/def-antineutrino-knot",
     "papers/meqou-standard-model/blocks/prop-borromean-two-photon-factorisation",
-    "papers/meqou-standard-model/blocks/prop-brunnian-property-of-borromean",
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-brunnian-unlinking",
     "papers/meqou-standard-model/blocks/prop-gamma-gamma-two-nucleon-tower-vertex"
   ],
   "proofs": [

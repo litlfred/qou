@@ -12,7 +12,7 @@
   ],
   "label": "prop:bmw-section-infinite-curvature-rank",
   "kind": "proposition",
-  "title": "Linear sections from $H_n(R, q)$ into $\\mathrm{BMW}_n(R)$ have infinite curvature rank",
+  "title": "Standard basis words have infinite curvature rank",
   "uses": [
     "papers/meqou-foundations/blocks/def-curvature-rank",
     "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle"
@@ -27,6 +27,7 @@
     "curvature-rank",
     "bmw-algebra",
     "hecke-algebra",
+    "gb-filtration",
     "ring-first"
   ],
   "leanRef": "qou:QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne",

@@ -12,7 +12,7 @@
   ],
   "label": "prop:gs-normal-form-crystal-readings",
   "kind": "proposition",
-  "title": "Strict-versus-loose crystal readings of Hecke Gröbner--Shirshov normal forms",
+  "title": "Gröbner--Shirshov reduction steps and the crystal of simple Hecke modules",
   "uses": [
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-foundations/blocks/prop-hecke-simple-modules-restricted",

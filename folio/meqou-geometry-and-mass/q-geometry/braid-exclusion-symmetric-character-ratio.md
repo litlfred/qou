@@ -1,4 +1,4 @@
-Let $R$ be any commutative ring and $q \in R^\times$, and let $\chi_{(n)}$ (symmetric channel, $\sigma_i \mapsto q$) and $\chi_{(1^n)}$ (exclusion channel, $\sigma_i \mapsto -q^{-1}$) be the two one-dimensional characters of $H_n(R, q)$ under $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$. For any signed braid word $\beta$ with $P$ positive letters, $N$ negative letters, length $\ell = P + N$, and writhe $w = P - N$,
+*Let $R$ be a commutative ring and $q \in R$ a unit, and let $\chi_{(n)}$ and $\chi_{(1^n)}$ be the two one-dimensional characters (symmetric channel and exclusion channel) of the Hecke algebra $H_n(R, q)$, normalised by $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$, so that $\chi_{(n)}(\sigma_i) = q$ and $\chi_{(1^n)}(\sigma_i) = -q^{-1}$. Let $\beta$ be a braid word with $P$ positive and $N$ negative letters, of length $\ell = P + N$ and writhe $w = P - N$. Then*
 
 $$
   \chi_{(1^n)}(\beta)\, q^{2P} \;=\; (-1)^{\ell}\, \chi_{(n)}(\beta)\, q^{2N},
@@ -6,4 +6,6 @@ $$
   \frac{\chi_{(1^n)}(\beta)}{\chi_{(n)}(\beta)} \;=\; (-1)^{\ell}\, q^{-2w}.
 $$
 
-In particular, the ratio depends solely on $(\ell, w)$ and is not an invariant of the braid closure: positive Markov stabilisation $\beta \mapsto \beta \sigma_n$ multiplies it by $-q^{-2}$, while crossing reversal ($\sigma_i^{\pm 1} \mapsto \sigma_i^{\mp 1}$) sends $w \mapsto -w$ and multiplies the exponent by $-1$.
+*In particular the ratio is a function of the word's length and writhe alone. It is not an invariant of the closure: a Markov stabilisation $\beta \mapsto \beta\,\sigma_n$ multiplies it by $-q^{-2}$.*
+
+**Scope.** Crossing reversal exchanges positive and negative letters, sending $w$ to $-w$ and the ratio to $(-1)^{\ell} q^{2w}$. Any phase or sign read off this ratio is therefore carried by the writhe of the chosen braid word, and not by the knot type of its closure; amphicheiral closures need not give ratio $1$.

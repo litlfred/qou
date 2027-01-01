@@ -2,7 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:gs-normal-form-crystal-readings",
-  title: "Strict-versus-loose crystal readings of Hecke Gröbner--Shirshov normal forms",
+  renamedFrom: ["prop:crystal-reduction-readings"],
+  title: "Gröbner--Shirshov reduction steps and the crystal of simple Hecke modules",
   lean: {
     ref: "qou:QOU.BraidKnot.CrystalReduction.crystal_reduction_readings",
     validation: "leanok",

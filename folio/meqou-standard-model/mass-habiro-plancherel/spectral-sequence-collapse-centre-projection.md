@@ -28,7 +28,7 @@ $\mathrm{depth}(\lambda)$, the terms of this trace can be grouped by it. The
 [curvature-rank mass](#prop:unified-curvature-rank-mass-formula) is a different sum, of the logarithms of
 the terms, and it does not equal the trace or its logarithm for any depth.
 The word-level curvature rank does not supply a depth, since
-[every standard basis word has rank $\infty$](#prop:curvature-rank-no-gb-stratification).
+[every standard basis word has rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank).
 
 **In practice.** Computing the mass needs no page of the spectral sequence,
 because the limit page is known in advance to come from the centre. One lists the

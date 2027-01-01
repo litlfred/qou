@@ -12,6 +12,15 @@
   ],
   "label": "prf:knot-habiro-cyclotomic-expansion",
   "kind": "proof",
+  "title": "Proof of Habiro's cyclotomic expansion for every knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion"
+  ],
+  "cites": [
+    "references/murakami-murakami2001"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.HabiroEveryKnot.habiro_theorem",
+  "leanVerified": true,
   "text": "knot-habiro-cyclotomic-expansion-proof.md",
   "provenance": "authored"
 }

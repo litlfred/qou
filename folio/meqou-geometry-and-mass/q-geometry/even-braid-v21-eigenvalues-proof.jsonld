@@ -12,6 +12,12 @@
   ],
   "label": "prf:even-braid-v21-eigenvalues",
   "kind": "proof",
+  "title": "Proof of eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-even-braid-v21-eigenvalues"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.unit_modulus_eigenvalue_package",
+  "leanVerified": true,
   "text": "even-braid-v21-eigenvalues-proof.md",
   "provenance": "authored"
 }

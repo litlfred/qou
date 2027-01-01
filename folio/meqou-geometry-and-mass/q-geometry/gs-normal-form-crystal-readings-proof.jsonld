@@ -12,6 +12,13 @@
   ],
   "label": "prf:gs-normal-form-crystal-readings",
   "kind": "proof",
+  "title": "Proof of the two readings of reduction steps on the crystal",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-gs-normal-form-crystal-readings",
+    "papers/meqou-foundations/blocks/prop-hecke-simple-modules-restricted"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.CrystalReduction.crystal_reduction_readings",
+  "leanVerified": true,
   "text": "gs-normal-form-crystal-readings-proof.md",
   "provenance": "authored"
 }

@@ -12,6 +12,20 @@
   ],
   "label": "prf:skein-transseries-counting-barrier",
   "kind": "proof",
+  "title": "Proof of transseries grade separation, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-skein-transseries-counting-barrier",
+    "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders"
+  ],
+  "cites": [
+    "references/jaeger1990",
+    "references/arora2009",
+    "references/aaronsonwigderson2009",
+    "references/conway1976",
+    "references/mulmuleysohoni2001"
+  ],
+  "leanRef": "qou:QOU.Information.skein_transseries_grade_and_counting_decision_barrier",
+  "leanVerified": true,
   "text": "skein-transseries-counting-barrier-proof.md",
   "provenance": "authored"
 }

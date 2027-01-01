@@ -12,7 +12,7 @@
   ],
   "label": "thm:torus-knot-n-dim-jones",
   "kind": "theorem",
-  "title": "Rosso--Jones and Morton formulas for the $N$-dimensional Jones polynomials of torus knots",
+  "title": "The $N$-dimensional Jones polynomials of the torus knots",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion"
   ],
@@ -26,9 +26,11 @@
     "references/habiro2008"
   ],
   "tags": [
+    "coloured-jones",
     "torus-knot",
     "trefoil",
     "rosso-jones",
+    "classical",
     "knot-invariant",
     "commutative-ring"
   ],

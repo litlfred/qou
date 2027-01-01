@@ -12,7 +12,7 @@
   ],
   "label": "prop:even-braid-v21-eigenvalues",
   "kind": "proposition",
-  "title": "Determinant-$1$ eigenvalues of even three-strand braids on $V_{(2,1)}$ and the Borromean trace",
+  "title": "Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form",
     "papers/meqou-foundations/blocks/prop-hoefsmit-binding-amplitude"

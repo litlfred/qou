@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
         "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "32763d8a0687",
+          "ts": "94c4acb10404"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

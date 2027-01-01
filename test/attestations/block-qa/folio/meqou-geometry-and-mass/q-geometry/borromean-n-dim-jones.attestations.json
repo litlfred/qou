@@ -10,6 +10,38 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "2204f80a6340",
+          "ts": "6dbe4cebc94c",
+          "lean": "2cf1c64c5903",
+          "lean_statement": "9238ea402f84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e4d91b702f6ab68d568ef8f07c9ed43969623c4",
+        "evidence": "colouredJones_borromean states the displayed sum for the closed braid (σ₁σ₂⁻¹)³ over any commutative ring and invertible parameter; the narrative proof follows the Lean route: cable bracket, matching of cables with tensor powers, Chebyshev decomposition, base change from Laurent polynomials."
+      },
+      {
+        "field_hash": {
+          "md": "0b3144d38305",
+          "ts": "6dbe4cebc94c",
+          "lean": "2cf1c64c5903",
+          "lean_statement": "9238ea402f84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7a76d911cb4d94229373bb2663a484ad43629a09",
+        "evidence": "colouredJones_borromean states the displayed sum for the closed braid (σ₁σ₂⁻¹)³ over any commutative ring; the narrative follows the Lean route: vanishing for unequal colours, the diagonal value from the ring factor and the two clasp entries (habiroProp71, closure_clasp, brLin_sq_entry), Chebyshev expansion, cables as tensor powers, base change from Laurent polynomials."
+      },
+      {
+        "field_hash": {
           "md": "8119f167abab",
           "ts": "e00a218c11b7"
         },
@@ -21,6 +53,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean: matches Habiro Laurent formula for J_{B_3}(N) over any commutative ring with unit q."
+      },
+      {
+        "field_hash": {
+          "md": "c32ced1c5d0d",
+          "ts": "18777cfebc59",
+          "lean": "2cf1c64c5903",
+          "lean_statement": "9238ea402f84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

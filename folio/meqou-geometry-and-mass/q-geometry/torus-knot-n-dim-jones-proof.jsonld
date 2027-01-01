@@ -12,6 +12,12 @@
   ],
   "label": "prf:torus-knot-n-dim-jones",
   "kind": "proof",
+  "title": "Proof of the formulas for the $N$-dimensional Jones polynomials of the torus knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.coloured_jones_torus_knots",
+  "leanVerified": true,
   "text": "torus-knot-n-dim-jones-proof.md",
   "provenance": "authored"
 }

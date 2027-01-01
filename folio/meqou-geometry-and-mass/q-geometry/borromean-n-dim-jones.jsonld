@@ -12,7 +12,7 @@
   ],
   "label": "thm:borromean-n-dim-jones",
   "kind": "theorem",
-  "title": "Habiro's $N$-dimensional Jones polynomial of the Borromean rings",
+  "title": "The $N$-dimensional Jones polynomial of the Borromean rings",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots"
   ],
@@ -24,11 +24,12 @@
     "references/rolfsen"
   ],
   "tags": [
+    "coloured-jones",
     "borromean-rings",
     "cyclotomic",
     "habiro",
-    "knot-invariant",
-    "commutative-ring"
+    "classical",
+    "knot-invariant"
   ],
   "leanRef": "qou:QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean",
   "text": "borromean-n-dim-jones.md",

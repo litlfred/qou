@@ -10,6 +10,23 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "fa9a364ea8a2",
+          "ts": "95a2661cf9c1",
+          "lean": "2c4fabe134ef",
+          "lean_statement": "6193a8ee2ac6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-lane1",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd3935511c9324b8597f531baf67424052b07ca1",
+        "evidence": "HeckeTemperleyLieb/CupCapDepth.lean: curvatureRank_section_ne rewrites by curvatureRank_section (curvature_section gives C(s h)=0, depth_eq_top_iff, term of 0 is 0) then WithTop.coe_ne_top; curvatureRank_one_ne covers h=1 with s 1 = 1",
+        "notes": "Narrative proof follows the Lean step by step: pi o s = id gives C(s h)=0; every block term vanishes; depth of an empty set is top; top differs from every finite r. Statement matches the Lean over any commutative ring."
+      },
+      {
+        "field_hash": {
           "md": "270f815e7841",
           "ts": "02db8ff7cf3b"
         },
@@ -21,6 +38,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne: matches r(s(h)) != r for every linear section s : H_n -> BMW_n and every finite r over any commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "20af45bff8fc",
+          "ts": "3a6ee67218d0",
+          "lean": "2c4fabe134ef",
+          "lean_statement": "6193a8ee2ac6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

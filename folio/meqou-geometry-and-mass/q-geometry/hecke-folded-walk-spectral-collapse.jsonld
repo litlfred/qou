@@ -12,7 +12,7 @@
   ],
   "label": "thm:hecke-folded-walk-spectral-collapse",
   "kind": "theorem",
-  "title": "Ring-first folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy",
+  "title": "Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy",
   "uses": [
     "papers/meqou-foundations/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
     "papers/meqou-geometry-and-mass/blocks/prop-h3-markov-wenzl-weights",
@@ -33,11 +33,14 @@
     "references/ram2006"
   ],
   "tags": [
+    "feynman",
+    "path-integral",
     "hecke-algebra",
     "markov-trace",
     "schur-weyl",
     "jucys-murphy",
     "gelfand-tsetlin",
+    "hoefsmit",
     "ring-first"
   ],
   "leanRef": "qou:QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package",

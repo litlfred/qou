@@ -12,7 +12,7 @@
   ],
   "label": "rem:two-strand-singlet-unit-trace",
   "kind": "remark",
-  "title": "Categorical unit trace of the exclusion-channel singlet idempotent",
+  "title": "The exclusion singlet summand $V_-$ and the unit object",
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],
@@ -21,7 +21,7 @@
     "singlet",
     "two-strand",
     "unit-object",
-    "exclusion-channel"
+    "ring-first"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one",
   "text": "two-strand-singlet-unit-trace.md",

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof",
-    "path": "folio/meqou-standard-model/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof"
+    "id": "folio/meqou-geometry-and-mass/q-geometry/skein-transseries-counting-barrier-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/skein-transseries-counting-barrier-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "448fdd71794b0347665329f8e21aee158d9b2805",
         "evidence": "The theorem named in lean.ref states each item of the page (eight points, both order sets); the narrative proof and the Lean proof use the same steps: order divides 4 or 6, and the order of a square root."
+      },
+      {
+        "field_hash": {
+          "md": "bc05db0600ad",
+          "ts": "45aeea400928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

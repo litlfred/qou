@@ -12,7 +12,7 @@
   ],
   "label": "prop:skein-transseries-counting-barrier",
   "kind": "proposition",
-  "title": "Transseries grade separation on length-filtered skein systems and independence of Kummer specialisations",
+  "title": "Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders"
   ],
@@ -30,9 +30,12 @@
     "transseries-grade",
     "surreal-birthday",
     "counting-vs-decision",
-    "kummer-obstruction"
+    "toda-barrier",
+    "kummer-obstruction",
+    "obstruction-hierarchy"
   ],
   "leanRef": "qou:QOU.Information.skein_transseries_grade_and_counting_decision_barrier",
   "text": "skein-transseries-counting-barrier.md",
+  "leanSource": "skein-transseries-counting-barrier.lean",
   "provenance": "authored"
 }

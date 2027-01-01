@@ -1,13 +1,13 @@
-Let $K$ be the closure of a braid $\beta$ on $n + 1$ strands whose strand permutation is a single cycle (so $K$ is a knot). Write $J_N \in \mathbb{Z}[u^{\pm 1}]$ for the $N$-dimensional irreducible-representation Jones polynomial of $K$ normalised by $J_N(\text{unknot}) = 1$, and set $q = u^4$ \cite{habiro2008}.
+Let $K$ be the closure of a braid $\beta$ on $n + 1$ strands, and suppose that $K$ is a knot, that is, the strands of $\beta$ close up to one cycle. Every knot arises in this way. Let $J_N \in \mathbb{Z}[u^{\pm 1}]$ be its $N$-dimensional Jones polynomial, with $J_N = 1$ for the unknot, and put $q = u^4$.
 
-1. **Universal cyclotomic coefficients.** There exist unique Laurent polynomials $a_0, a_1, a_2, \dots \in \mathbb{Z}[q^{\pm 1}]$, independent of $N$, such that for every $N \ge 1$,
-
+1. *There are unique $a_0, a_1, a_2, \ldots \in \mathbb{Z}[q^{\pm 1}]$, which do not depend on $N$, such that for all $N \ge 1$*
 $$
-  J_N \;=\; \sum_{i=0}^{N-1} a_i \prod_{j=1}^{i} \bigl(q^N + q^{-N} - q^j - q^{-j}\bigr).
+  J_N \;=\; \sum_{i=0}^{N-1} a_i \prod_{j=1}^{i} \bigl(q^{N} + q^{-N} - q^{j} - q^{-j}\bigr) .
 $$
+*In particular $J_N \in \mathbb{Z}[q^{\pm 1}]$.*
 
-In particular, $J_N \in \mathbb{Z}[q^{\pm 1}]$ for all $N \ge 1$.
+2. *There is an element $\Phi_K$ of the :refterm[Habiro ring]{#habiro-ring} $\widehat{\mathbb{Z}[q]} = \varprojlim_N \mathbb{Z}[q]/((q;q)_N)$ that contains all values of the $J_N$ at roots of unity: if $r$ is a unit of a commutative ring and $r^{4N} = 1$, then the value of $\Phi_K$ at $q = r^4$ is the value of $J_N$ at $u = r$.*
 
-2. **Habiro-ring element.** There is an element $\Phi_K$ in the :refterm[Habiro ring]{#habiro-ring} $\widehat{\mathbb{Z}[q]} = \varprojlim_N \mathbb{Z}[q]/\bigl((q; q)_N\bigr)$ whose evaluation at $q = r^4$ equals $J_N|_{u = r}$ for every unit $r$ of a commutative ring satisfying $r^{4N} = 1$.
+3. *Suppose in addition that $N$ is invertible and that $r$ is a root of the cyclotomic polynomial $\Phi_{4N}$. Then this value is Kashaev's invariant of $K$ at $r$: closing all strands of $\beta$ but the first with Kashaev's $R$-matrix of dimension $N$ gives this number times the identity.*
 
-3. **Kashaev agreement.** Whenever $N$ is invertible in the ground ring and $r$ is a root of the cyclotomic polynomial $\Phi_{4N}$, this evaluation equals Kashaev's $N$-dimensional $R$-matrix invariant of $K$ at $r$.
+**Scope.** Item 1 is the theorem of Habiro \cite{habiro2008} on the cyclotomic expansion. Writing $s = u^2$ (so $s^2 = q$), the factor $q^N + q^{-N} - q^j - q^{-j} = (s^{N+j} - s^{-(N+j)})(s^{N-j} - s^{-(N-j)})$ agrees with the expansions of [the twist knots](#thm:coloured-jones-twist-knots) up to the choice of variable. Item 2 follows because at $q^N = 1$ the product no longer depends on $N$; it equals $\prod_{j \le i}(2 - q^j - q^{-j})$. No hypothesis is made on the commutative ring, and in item 2 the root of unity $r^4$ need not be primitive.

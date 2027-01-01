@@ -12,6 +12,15 @@
   ],
   "label": "prf:borromean-n-dim-jones",
   "kind": "proof",
+  "title": "Proof of the $N$-dimensional Jones polynomial of the Borromean rings",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-borromean-n-dim-jones"
+  ],
+  "cites": [
+    "references/habiro2000"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean",
+  "leanVerified": true,
   "text": "borromean-n-dim-jones-proof.md",
   "provenance": "authored"
 }
