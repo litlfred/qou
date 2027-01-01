@@ -1,8 +1,8 @@
 {
   "engine": "exact-fraction-series+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:04:16.540050+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T18:07:00.654664+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "printed_tables_regated",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 0,
+  "durationMs": 1,
   "computation": "qbeta-5two-masbaum-theta-tower",
   "scriptFile": "qbeta_5two_masbaum_theta_tower_probe.py",
-  "scriptHash": "5553a641e262",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "436eba2e5f3b",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -458,5 +458,7 @@
     ],
     "solutions": [],
     "verdict": "THE θ-TOWER DOES NOT BRIDGE: θ^t F lies outside the 99-dim descendant span for every pre-registered dressing (63 exact decisions). Scope-(a): this operator family as-stated — the Euler tower and the λ-grid extension are ruled out as the module map; the cyclotomic level structure (B1.4') is the remaining named route. auditOnly."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact rational formal q-series membership decisions for Masbaum theta-tower at O(q^128); no substrate q0 read"
 }

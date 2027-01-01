@@ -100,7 +100,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/projector_bond_share/projector-bond-share.witness.json", "§3.2c (projector bond share row, conditional)"),
     ("computations/probes/two_ended_projector_share/two-ended-projector-share.witness.json", "§3.2c (two-ended projector share row, conditional)"),
     ("computations/probes/quartet_count_shape/quartet-weight-rows.witness.json", "§3.2c (quartet cell rows, laws H and L2, conditional)"),
-    ("computations/probes/quartet_count_shape/loop-half-rows.witness.json", "§3.2c (closed-loop quartet rows, laws H and L2, conditional)"),
+    ("computations/probes/quartet_count_shape/quartet-half-exact.witness.json", "§3.2c (closed-loop quartet rows at cell share exactly 1/2, laws H and L2, conditional)"),
     ("computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json", "§3.2c (full bond share on A<=4 row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
@@ -2329,11 +2329,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(_m(qa['mean_abs_pct']) / HUNDRED)}` | {_st(_row)} |"
         )
 
-    lw = loaded["computations/probes/quartet_count_shape/loop-half-rows.witness.json"]["rows"]
-    for _arm, _law, _row in (("QL-H", "law H", "binding_quartet_loop_law_h"), ("QL-L2", "law L2", "binding_quartet_loop_law_l2")):
+    # Owner card 2026-12-28 21:02Z "Yes, wire one half": the cell share is exactly 1/2 (QuartetCellShareInvariant.share_half).
+    lw = loaded["computations/probes/quartet_count_shape/quartet-half-exact.witness.json"]["rows"]
+    for _arm, _law, _row in (("QH-H", "law H", "binding_quartet_loop_law_h"), ("QH-L2", "law L2", "binding_quartet_loop_law_l2")):
         la, ll, lh = lw["all"][_arm], lw["light A<=20"][_arm], lw["151-300"][_arm]
         binding_3d_band_rows.append(
-            f"| Closed-loop quartet cell, Coulomb {_law}: bond share $2/[2]_q^2$ on every contact plus $n_q$ cells of $(2/[2]_q - 2/[2]_q^2)(4 + 2w)\\,b$, the cup–cap closed inside a complete quartet (increment exactly $\\tfrac12$ at $q = 1$; only a complete quartet reaches the vacuum ring; preregistered), production unchanged (all $A \\ge 2$; signed median `{_fmt_fixed(_m(la['median_signed_pct']), 2)}%`, $A > 150$ `{_fmt_fixed(_m(lh['median_signed_pct']), 2)}%`) | `{int(la['n'])}` | — | — | "
+            f"| Closed-loop quartet cell, Coulomb {_law}: bond share $2/[2]_q^2$ on every contact plus $n_q$ cells of $\\tfrac12(4 + 2w)\\,b$, the braid-invariant share of the six bonds closed inside a complete quartet, exactly $\\tfrac12$ at every $q$ (only a complete quartet reaches the vacuum ring; preregistered), production unchanged (all $A \\ge 2$; signed median `{_fmt_fixed(_m(la['median_signed_pct']), 2)}%`, $A > 150$ `{_fmt_fixed(_m(lh['median_signed_pct']), 2)}%`) | `{int(la['n'])}` | — | — | "
             f"`{_fmt_fixed(_m(la['mean_abs_pct']), 2)}%` mean "
             f"(light $A \\le 20$ `{_fmt_fixed(_m(ll['mean_abs_pct']), 1)}%`) | "
             f"`{_fmt_ppq(_m(la['mean_abs_pct']) / HUNDRED)}` | {_st(_row)} |"
@@ -2381,7 +2382,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md), "
         "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
         "[`conj:pauli-ladder-fermi-spacing`](folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md), "
-        "[`conj:one-nuclear-density`](folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md), "
+        "[`def:one-nuclear-density`](folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md), "
         "[`conj:t1-interface-pairing`](folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md), "
         "[`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
         "[`conj:linear-spectral-measure`](folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md)"
@@ -4186,7 +4187,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Mirror-nuclei Coulomb, site-pair sum ($N={len(ss_rows)}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(1 + ss_mean, 4)}` | `1.0000` (AME2020 splits) | "
             f"**`{_fmt_fixed(ss_med * HUNDRED, 2)}%` med** (`{_fmt_fixed(ss_mean * HUNDRED, 2, signed=True)}%` mean) | `{_fmt_ppq(ss_med)}` | "
-            f"heavy $A\\ge 23$: `{_fmt_fixed(min(ss_heavy) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(ss_heavy) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: charge on the $A$ sites of the FCC ball, sum over distinct site pairs (no self-term, $Z(Z-1)$), spacing $d = \\tfrac32\\bar\\lambda_\\pi$ (the alpha touching radius) and range $\\bar\\lambda_\\pi/2$; spacing and placement are the hypothesis (`SitePackedCharge`); "
+            f"heavy $A\\ge 23$: `{_fmt_fixed(min(ss_heavy) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(ss_heavy) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: charge on the $A$ sites of the FCC ball, sum over distinct site pairs (no self-term, $Z(Z-1)$), spacing $d = \\tfrac32\\bar\\lambda_\\pi$ (the alpha touching radius) and range $\\bar\\lambda_\\pi/2$; spacing and placement are chosen (`SitePackedCharge`); "
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed(ss_by['3H/3He'] * HUNDRED, 1, signed=True)}%` (outlier), ${{}}^{{11}}\\mathrm{{B}}$ `{_fmt_fixed(ss_by['11B/11C'] * HUNDRED, 1, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed(ss_by['39K/39Ca'] * HUNDRED, 1, signed=True)}%` on $\\Delta E_C$; preregistered, 3 of 5 predictions held |"
         ),
         (

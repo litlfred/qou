@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-formal-borel-transform",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-formal-borel-transform"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "64218cfef3ea",
+          "ts": "3d72ac45a81f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:dp-formal-borel-transform against QOU.AppendixSurreals.formal_borel_divided_power_basis: items 1-4 match all conjuncts over [CommRing R] (formalBorel isomorphism & borelConv->Hurwitz product, geomSeries->expDPScaled, factorial series under iota_R, dpDeriv/shift, Q-algebra compatibility, double-factorial/q-Hurwitz maps, and cleared Gevrey-1 equivalence)."
+      },
+      {
+        "field_hash": {
+          "md": "64218cfef3ea",
+          "ts": "81b752c36ecc",
+          "lean": "8237d9c4d06a",
+          "lean_statement": "ab9e18e4da12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
+      }
+    ]
+  }
+}

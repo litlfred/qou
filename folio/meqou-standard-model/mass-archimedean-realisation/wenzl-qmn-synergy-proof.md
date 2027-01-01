@@ -18,7 +18,7 @@ $$
 
 Taking $a = T_w$, the element of the reduced word of $w$, gives the displayed identity. Taking $a = 1$ recovers $\sum_\lambda f^\lambda y_\lambda = 1$, because $\mathrm{tr}_M(1) = 1$ and $\chi_\lambda(1) = f^\lambda$.
 
-**Step 4: the weights in closed form.** By the [Wenzl-bridge closed form](#prop:y-lambda-closed-form-wenzl-bridge) \cite{wenzl1988}, each $y_\lambda$ is a principal specialisation of a Schur function divided by a normaliser. At $z = q^3/(q^2+1)$ the [partition recipe](#prop:y-lambda-recipe-from-partition) fixes the level $r = 2$, so that
+**Step 4: the weights in closed form.** By the [Wenzl-bridge closed form](#meqou-foundations:prop:wenzl-markov-trace-weights) \cite{wenzl1988}, each $y_\lambda$ is a principal specialisation of a Schur function divided by a normaliser. At $z = q^3/(q^2+1)$ the [partition recipe](#meqou-geometry-and-mass:prop:wenzl-level-two-markov-weight-formula) fixes the level $r = 2$, so that
 
 $$
 y_\lambda(q) = \frac{Q^{n(\lambda)}}{(1 + q^2)^n}\prod_{x \in \lambda}\frac{1 - q^4 Q^{c(x)}}{1 - Q^{h(x)}}, \qquad Q = q^2 .

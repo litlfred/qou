@@ -281,17 +281,18 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                    "proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); "
                                    "preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged"),
     # 2026-12-18 Carl "wire in compute" 16:39Z (via thread "Wire last week's results into production"): closed-loop q-form rows.
+    # 2026-12-28 owner card 21:02Z "Yes, wire one half": cell share exactly 1/2 (QuartetCellShareInvariant.share_half).
     "binding_quartet_loop_law_h": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
                                    "class QuartetBondsCloseLoop",
-                                   "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair "
-                                   "with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; "
+                                   "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, "
+                                   "the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; "
                                    "conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); "
-                                   "proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); "
-                                   "preregistered (commit 38992a6721); production unchanged"),
+                                   "proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); "
+                                   "preregistered (commits 38992a6721, 5769a62a54)"),
     "binding_quartet_loop_law_l2": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
                                     "class QuartetBondsCloseLoop",
                                     "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, "
-                                    "BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged"),
+                                    "BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)"),
     "binding_quartet_cell_law_l2": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
                                     "class QuartetCellTerm",
                                     "production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, "
@@ -924,6 +925,56 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "O(delta^2) central-difference, raw-prefactor excess, and variable-mismatch algebra discharged; "
            "minimal identification leaf KashaevHbarVariableIdentificationLeaf remains open."),
 }
+# Owner cards 2027-01-01 (one rule; relabel blocks and rows together), Coulomb lattice blocks, epic
+# qou-dtg2. Two blocks are choices of the model (sites or sphere for the nuclear charge). Two more are
+# readings that fix a length of the lattice; a chosen length is a selected ingredient, so the rows that
+# rest on them are Selected too (rule of 2026-12-10). No number moved.
+# row id -> the block(s), formerly conjectures, that the row rests on.
+_COULOMB_LATTICE_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "dd_mirror_split_fcc": ["def:uniform-sphere-fcc-charge"],
+    "be8_wkb_width": ["def:uniform-sphere-fcc-charge"],
+    "mirror_coulomb": ["def:site-packed-charge"],
+    "mirror_coulomb_site_sum": ["def:site-packed-charge"],
+    "binding_one_density": ["def:site-packed-charge"],
+    "binding_one_density_octahedral": ["def:site-packed-charge"],
+    "binding_one_density_octahedral_tf": ["def:site-packed-charge"],
+    "binding_one_density_octahedral_tf_ladder": ["def:site-packed-charge"],
+    "coulomb_3h_3he_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "dd_mirror_split_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "sylvester_blob_qbeta_qalpha": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "coulomb_3h_3he_fcc_poisson": ["rem:fcc-discrete-poisson-coulomb"],
+    "rank_two_fermi_hop_qbeta": ["rem:fcc-discrete-poisson-coulomb"],
+}
+# What each relabelled row was Conditional on before, kept for the record.
+COULOMB_LATTICE_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _COULOMB_LATTICE_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        COULOMB_LATTICE_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
+# Owner card 2027-01-01 (one rule): the single density, the two radius laws, the quartet cell and the
+# unit formation probability are choices of the model, now definitions. No number changes.
+_NUCLEAR_DENSITY_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "binding_quartet_cell_law_h": ["def:quartet-cell-term", "def:coulomb-radius-law-h"],
+    "binding_quartet_cell_law_l2": ["def:quartet-cell-term", "def:coulomb-radius-law-l2"],
+    "binding_quartet_loop_law_h": ["def:coulomb-radius-law-h"],
+    "binding_quartet_loop_law_l2": ["def:coulomb-radius-law-l2"],
+}
+NUCLEAR_DENSITY_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the
 # production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).

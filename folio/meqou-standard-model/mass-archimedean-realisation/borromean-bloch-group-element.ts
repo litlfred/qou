@@ -12,8 +12,8 @@ export default conjecture({
     "prop:vol-through-tau",
     "rem:vol-as-motivic-period",
     "def:binding-scale-catalan",
-    "thm:dilogarithm-archimedean-limit",
-    "meqou-annexes:thm:complex-volume-finite-volume",
+    "meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit",
+    "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume",
   ],
   cites: [
     "neumann2004",

@@ -1086,225 +1086,218 @@ theorem not_compositeT29DecayExclusion_of_subadditive {K : Type*} [CommRing K] [
     (hsub : ctx.energyMap 9 ≤ 3 * ctx.energyMap 3) : False :=
   not_lt_of_ge hsub ctx.energy_t29_superadditive
 
-/-! ### Field forms (corollaries of the ring forms). -/
+/-! ### Ring-inverse aliases and corollaries (over `[CommRing K]`). -/
 
 section FieldForm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Closed-form Convention-D Markov trace of odd torus powers `σ₁^{2m+1}` (shared by `H₂(q)` and `H₃(q)`). -/
-def tauTorusOdd (q : K) (m : ℕ) : K :=
-  q ^ (2 * m + 1) - (q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1)) / (q + q⁻¹) ^ 2
+noncomputable def tauTorusOdd (q : K) (m : ℕ) : K :=
+  tauTorusOddR q m
 
-/-- Balanced quantum integer `[n]_q = (q^n - q^{-n}) / (q - q⁻¹)`. -/
-def qIntBal (q : K) (n : ℕ) : K :=
-  (q ^ n - (q⁻¹) ^ n) / (q - q⁻¹)
+/-- Balanced quantum integer `[n]_q = (q^n - q^{-n}) · (q - q⁻¹)⁻¹`. -/
+noncomputable def qIntBal (q : K) (n : ℕ) : K :=
+  qIntBalR q n
 
-theorem tauTorusOdd_eq_R (q : K) (m : ℕ) : tauTorusOdd q m = tauTorusOddR q m := by
-  simp only [tauTorusOdd, tauTorusOddR, Ring.inverse_eq_inv', div_eq_mul_inv]
+theorem tauTorusOdd_eq_R (q : K) (m : ℕ) : tauTorusOdd q m = tauTorusOddR q m := rfl
 
-theorem qIntBal_eq_R (q : K) (n : ℕ) : qIntBal q n = qIntBalR q n := by
-  simp only [qIntBal, qIntBalR, Ring.inverse_eq_inv', div_eq_mul_inv]
+theorem qIntBal_eq_R (q : K) (n : ℕ) : qIntBal q n = qIntBalR q n := rfl
 
 /-- **Exact Binet formula for all `n`:**
 `f_{n+1}(q - q⁻¹) · (q + q⁻¹) = q^{n+1} - (-q⁻¹)^{n+1}` and
 `f_{2m+1}(q - q⁻¹) · (q + q⁻¹) = q^{2m+1} + (q⁻¹)^{2m+1}`, `f_{2m}(q - q⁻¹) · (q + q⁻¹) = q^{2m} - (q⁻¹)^{2m}`. -/
-theorem heckeCont_binet_odd_even (q : K) (hq : q ≠ 0) (m : ℕ) :
-    heckeCont (q - q⁻¹) (2 * m + 1) * (q + q⁻¹) = q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1) ∧
-    heckeCont (q - q⁻¹) (2 * m) * (q + q⁻¹) = q ^ (2 * m) - (q⁻¹) ^ (2 * m) := by
-  have h := heckeCont_binet_odd_evenR q (isUnit_iff_ne_zero.mpr hq) m
-  simpa only [Ring.inverse_eq_inv] using h
+theorem heckeCont_binet_odd_even (q : K) (hq : IsUnit q) (m : ℕ) :
+    heckeCont (q - Ring.inverse q) (2 * m + 1) * (q + Ring.inverse q) =
+        q ^ (2 * m + 1) + Ring.inverse q ^ (2 * m + 1) ∧
+    heckeCont (q - Ring.inverse q) (2 * m) * (q + Ring.inverse q) =
+        q ^ (2 * m) - Ring.inverse q ^ (2 * m) :=
+  heckeCont_binet_odd_evenR q hq m
 
-/-- **Instantiation on `H₃(q)`'s `2 × 2` `(2,1)` hook matrix `r21b q`:**
-`(r21b q)^{n+1} = f_{n+1}(q - q⁻¹) • r21b q + f_n(q - q⁻¹) • 1`. -/
-theorem r21b_pow_succ_eq_continuant (q : K) (hq : q ≠ 0) (n : ℕ) :
-    (r21b q) ^ (n + 1) =
-      heckeCont (q - q⁻¹) (n + 1) • r21b q +
-        heckeCont (q - q⁻¹) n • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  have h := r21bR_pow_succ_eq_continuant q (isUnit_iff_ne_zero.mpr hq) n
-  simpa only [← r21b_eq_R, Ring.inverse_eq_inv] using h
+/-- **Instantiation on `H₃(q)`'s `2 × 2` `(2,1)` hook matrix `r21bR q`:**
+`(r21bR q)^{n+1} = f_{n+1}(q - q⁻¹) • r21bR q + f_n(q - q⁻¹) • 1`. -/
+theorem r21b_pow_succ_eq_continuant (q : K) (hq : IsUnit q) (n : ℕ) :
+    (r21bR q) ^ (n + 1) =
+      heckeCont (q - Ring.inverse q) (n + 1) • r21bR q +
+        heckeCont (q - Ring.inverse q) n • (1 : Matrix (Fin 2) (Fin 2) K) :=
+  r21bR_pow_succ_eq_continuant q hq n
 
 /-- **Exact `(2,1)` hook trace of odd powers `σ₁^{2m+1}` in `H₃(q)`:**
-`tr((r21b q)^{2m+1}) = q^{2m+1} - (q⁻¹)^{2m+1}`. -/
-theorem r21b_odd_trace_eq_diff (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
-    ((r21b q) ^ (2 * m + 1)).trace = q ^ (2 * m + 1) - (q⁻¹) ^ (2 * m + 1) := by
-  have h := r21bR_odd_trace_eq_diff q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) m
-  simpa only [← r21b_eq_R, Ring.inverse_eq_inv] using h
+`tr((r21bR q)^{2m+1}) = q^{2m+1} - (q⁻¹)^{2m+1}`. -/
+theorem r21b_odd_trace_eq_diff (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (m : ℕ) :
+    ((r21bR q) ^ (2 * m + 1)).trace = q ^ (2 * m + 1) - Ring.inverse q ^ (2 * m + 1) :=
+  r21bR_odd_trace_eq_diff q hq hq2 m
 
 /-- **Exact `H₃(q) ↔ H₂(q)` Convention-D Markov trace agreement for all odd powers `2m + 1`:**
 1. `τ_D^{(3)}(σ₁^{2m+1}) = tauTorusOdd q m`,
 2. `y₂(q) q^{2m+1} + y₁₁(q) (-(q⁻¹)^{2m+1}) = tauTorusOdd q m`, and
-3. `f_{2m+1}(q - q⁻¹) · (q³ / (q² + 1)) + f_{2m}(q - q⁻¹) = tauTorusOdd q m`. -/
-theorem tauD3_sigma1_odd_eq_tauTorusOdd (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
-    tauD3 q (q ^ (2 * m + 1)) ((r21b q) ^ (2 * m + 1)) = tauTorusOdd q m ∧
-    y2 q * q ^ (2 * m + 1) + y11 q * (-(q⁻¹) ^ (2 * m + 1)) = tauTorusOdd q m ∧
-    heckeCont (q - q⁻¹) (2 * m + 1) * (q ^ 3 / (q ^ 2 + 1)) + heckeCont (q - q⁻¹) (2 * m) =
-      tauTorusOdd q m := by
-  have h := tauD3R_sigma1_odd_eq_tauTorusOddR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) m
-  simp only [← r21b_eq_R, ← tauD3_eq_R, ← y2_eq_R, ← y11_eq_R, ← tauTorusOdd_eq_R,
-    Ring.inverse_eq_inv] at h
-  simpa only [div_eq_mul_inv] using h
+3. `f_{2m+1}(q - q⁻¹) · (q³ · (q² + 1)⁻¹) + f_{2m}(q - q⁻¹) = tauTorusOdd q m`. -/
+theorem tauD3_sigma1_odd_eq_tauTorusOdd (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (m : ℕ) :
+    tauD3R q (q ^ (2 * m + 1)) ((r21bR q) ^ (2 * m + 1)) = tauTorusOdd q m ∧
+    y2R q * q ^ (2 * m + 1) + y11R q * (-Ring.inverse q ^ (2 * m + 1)) = tauTorusOdd q m ∧
+    heckeCont (q - Ring.inverse q) (2 * m + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) +
+        heckeCont (q - Ring.inverse q) (2 * m) = tauTorusOdd q m :=
+  tauD3R_sigma1_odd_eq_tauTorusOddR q hq hq2 m
+
+private theorem invOf_two_eq_ringInv [Invertible (2 : K)] :
+    ⅟(2 : K) = Ring.inverse (2 : K) := by
+  rw [← one_mul (Ring.inverse (2 : K)), ← invOf_mul_self (2 : K), mul_assoc,
+    Ring.mul_inverse_cancel (2 : K) (isUnit_of_invertible (2 : K)), mul_one]
 
 /-- Classical `q = 1` value of `tauTorusOdd`: `tauTorusOdd 1 m = 1 / 2` for **every** `m : ℕ`. -/
-theorem tauTorusOdd_at_one (h2 : (2 : K) ≠ 0) (m : ℕ) :
-    tauTorusOdd (1 : K) m = 1 / 2 := by
-  letI := invertibleOfNonzero h2
-  rw [tauTorusOdd_eq_R, tauTorusOddR_at_one, invOf_eq_inv, one_div]
+theorem tauTorusOdd_at_one (h2 : IsUnit (2 : K)) (m : ℕ) :
+    tauTorusOdd (1 : K) m = Ring.inverse 2 := by
+  let : Invertible (2 : K) := h2.invertible
+  simpa only [tauTorusOdd_eq_R, invOf_two_eq_ringInv] using tauTorusOddR_at_one (K := K) m
 
 /-- **Toroidal Inhomogeneous Resolvent Bridge (`#9213`):** because every torus knot `T(2, 2m+1)`
-has `Vol = 0`, `InhomogeneousLoopResolvent.eval` reduces identically to `wAlg` (`τ_D / τ_e`), so
-its 3-body excess equals `(tauTorusOdd q 4 - 3 * tauTorusOdd q 1) / tauElectron q`. -/
+has `Vol = 0`, `InhomogeneousLoopResolvent.eval` reduces identically to `wAlg` (`τ_D · τ_e⁻¹`), so
+its 3-body excess equals `(tauTorusOdd q 4 - 3 * tauTorusOdd q 1) · (tauElectron q)⁻¹`. -/
 theorem toroidal_resolvent_t29_excess {ι : Type*} (R : InhomogeneousLoopResolvent ι K)
     {x3 x9 : ι} (hv3 : R.vol x3 = 0) (hv9 : R.vol x9 = 0) (q : K)
-    (hw3 : R.wAlg x3 q = tauTorusOdd q 1 / tauElectron q)
-    (hw9 : R.wAlg x9 q = tauTorusOdd q 4 / tauElectron q) :
+    (hw3 : R.wAlg x3 q = tauTorusOdd q 1 * Ring.inverse (tauElectron q))
+    (hw9 : R.wAlg x9 q = tauTorusOdd q 4 * Ring.inverse (tauElectron q)) :
     R.eval x9 q - 3 * R.eval x3 q =
-      (tauTorusOdd q 4 - 3 * tauTorusOdd q 1) / tauElectron q := by
-  rw [div_eq_mul_inv, tauTorusOdd_eq_R, tauElectron_eq_R, ← Ring.inverse_eq_inv] at hw3
-  rw [div_eq_mul_inv, tauTorusOdd_eq_R, tauElectron_eq_R, ← Ring.inverse_eq_inv] at hw9
-  rw [R.eval_eq_R x9 q, R.eval_eq_R x3 q, div_eq_mul_inv, tauTorusOdd_eq_R, tauTorusOdd_eq_R, tauElectron_eq_R,
-    ← Ring.inverse_eq_inv]
-  exact toroidal_resolvent_t29_excessR R hv3 hv9 q hw3 hw9
+      (tauTorusOdd q 4 - 3 * tauTorusOdd q 1) * Ring.inverse (tauElectron q) :=
+  toroidal_resolvent_t29_excessR R hv3 hv9 q hw3 hw9
 
-/-! ### Ordered-field sign audit -/
+/-! ### Ordered-ring sign audit -/
 
 /-! ### Arm A: Unsubtracted Trace / Continuant / Toroidal Resolvent Crossover -/
 
 /-- **Exact polynomial threshold equivalence for `f₉(h) - 3 f₃(h)` and `(q⁹ + q⁻⁹) - 3(q³ + q⁻³)`:**
 both change sign at the *same* critical locus `(q³ + q⁻³)² = 6 ↔ h⁶ + 6h⁴ + 9h² = 2`. -/
-theorem continuant_and_chebyshev_threshold_iff [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
-    let h := q - q⁻¹
+theorem continuant_and_chebyshev_threshold_iff [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (huq : IsUnit q) :
+    let h := q - Ring.inverse q
     heckeCont h 9 - 3 * heckeCont h 3 = (h ^ 2 + 1) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2) ∧
-    (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) =
-      (q ^ 3 + (q⁻¹) ^ 3) * ((q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6) ∧
-    (q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6 = h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2 ∧
+    (q ^ 9 + Ring.inverse q ^ 9) - 3 * (q ^ 3 + Ring.inverse q ^ 3) =
+      (q ^ 3 + Ring.inverse q ^ 3) * ((q ^ 3 + Ring.inverse q ^ 3) ^ 2 - 6) ∧
+    (q ^ 3 + Ring.inverse q ^ 3) ^ 2 - 6 = h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2 ∧
     (3 * heckeCont h 3 < heckeCont h 9 ↔ 2 < h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2) ∧
-    (3 * (q ^ 3 + (q⁻¹) ^ 3) < q ^ 9 + (q⁻¹) ^ 9 ↔ 6 < (q ^ 3 + (q⁻¹) ^ 3) ^ 2) := by
-  have hq0 : (0 : K) < q := by linarith
-  have h := continuant_and_chebyshev_threshold_iffR hq (isUnit_iff_ne_zero.mpr hq0.ne')
-  simpa only [Ring.inverse_eq_inv] using h
+    (3 * (q ^ 3 + Ring.inverse q ^ 3) < q ^ 9 + Ring.inverse q ^ 9 ↔
+      6 < (q ^ 3 + Ring.inverse q ^ 3) ^ 2) :=
+  continuant_and_chebyshev_threshold_iffR hq huq
 
 /-- **Arm A Sub-Additivity (`1 < q ≤ 6/5`) vs Super-Additivity (`4/3 ≤ q`) for `f_n` and `q^n + q⁻ⁿ`:**
-in the low-`q` window `1 < q ≤ 6/5` (which contains the `q ≈ 1.11` substrate regime), unsubtracted
-continuants and Chebyshev sums are **strictly sub-additive** (`E(9) < 3 E(3)`), whereas for `q ≥ 4/3`
+in the low-`q` window `1 < q`, `5 * q ≤ 6` (which contains the `q ≈ 1.11` substrate regime), unsubtracted
+continuants and Chebyshev sums are **strictly sub-additive** (`E(9) < 3 E(3)`), whereas for `4 ≤ 3 * q`
 they are **strictly super-additive** (`3 E(3) < E(9)`). -/
 theorem continuant_sub_vs_super_crossover [LinearOrder K] [IsStrictOrderedRing K] :
-    (∀ q : K, 1 < q → q ≤ 6 / 5 →
-      heckeCont (q - q⁻¹) 9 < 3 * heckeCont (q - q⁻¹) 3 ∧
-      q ^ 9 + (q⁻¹) ^ 9 < 3 * (q ^ 3 + (q⁻¹) ^ 3)) ∧
-    (∀ q : K, 4 / 3 ≤ q →
-      3 * heckeCont (q - q⁻¹) 3 < heckeCont (q - q⁻¹) 9 ∧
-      3 * (q ^ 3 + (q⁻¹) ^ 3) < q ^ 9 + (q⁻¹) ^ 9) := by
-  obtain ⟨h1, h2⟩ := continuant_sub_vs_super_crossoverR (K := K)
-  refine ⟨fun q hq1 hqle => ?_, fun q hqge => ?_⟩
-  · have h := h1 q hq1 (by linarith) (isUnit_iff_ne_zero.mpr (show (0 : K) < q by linarith).ne')
-    simpa only [Ring.inverse_eq_inv] using h
-  · have h := h2 q (by linarith) (isUnit_iff_ne_zero.mpr (show (0 : K) < q by linarith).ne')
-    simpa only [Ring.inverse_eq_inv] using h
+    (∀ q : K, 1 < q → 5 * q ≤ 6 → IsUnit q →
+      heckeCont (q - Ring.inverse q) 9 < 3 * heckeCont (q - Ring.inverse q) 3 ∧
+      q ^ 9 + Ring.inverse q ^ 9 < 3 * (q ^ 3 + Ring.inverse q ^ 3)) ∧
+    (∀ q : K, 4 ≤ 3 * q → IsUnit q →
+      3 * heckeCont (q - Ring.inverse q) 3 < heckeCont (q - Ring.inverse q) 9 ∧
+      3 * (q ^ 3 + Ring.inverse q ^ 3) < q ^ 9 + Ring.inverse q ^ 9) :=
+  continuant_sub_vs_super_crossoverR (K := K)
 
 /-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) for Convention-D Markov Trace `tauTorusOdd`:**
-in the low-`q` substrate window `1 < q ≤ 8/7` (`8/7 ≈ 1.1428 > q₀`), unsubtracted
+in the low-`q` substrate window `1 < q`, `7 * q ≤ 8` (`8/7 ≈ 1.1428 > q₀`), unsubtracted
 `τ_D(σ₁⁹) < 3 τ_D(σ₁³)` (3-body channel kinematically closed). -/
-theorem tauTorusOdd_subadditive_low_q [LinearOrder K] [IsStrictOrderedRing K] (q : K) (hq1 : 1 < q) (hqle : q ≤ 8 / 7) :
-    tauTorusOdd q 4 < 3 * tauTorusOdd q 1 := by
-  have hq0 : (0 : K) < q := by linarith
-  rw [tauTorusOdd_eq_R, tauTorusOdd_eq_R]
-  exact tauTorusOddR_subadditive_low_q q hq1 (by linarith) (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+theorem tauTorusOdd_subadditive_low_q [LinearOrder K] [IsStrictOrderedRing K]
+    (q : K) (hq1 : 1 < q) (hqle : 7 * q ≤ 8) (huq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    tauTorusOdd q 4 < 3 * tauTorusOdd q 1 :=
+  tauTorusOddR_subadditive_low_q q hq1 hqle huq hq2
 
 /-- **Arm A Super-Additivity (`4/3 ≤ q`) for Convention-D Markov Trace `tauTorusOdd`:**
-above the critical window (`q ≥ 4/3`), unsubtracted `3 τ_D(σ₁³) < τ_D(σ₁⁹)`. -/
-theorem tauTorusOdd_superadditive_high_q [LinearOrder K] [IsStrictOrderedRing K] (q : K) (hqge : 4 / 3 ≤ q) :
-    3 * tauTorusOdd q 1 < tauTorusOdd q 4 := by
-  have hq0 : (0 : K) < q := by linarith
-  rw [tauTorusOdd_eq_R, tauTorusOdd_eq_R]
-  exact tauTorusOddR_superadditive_high_q q (by linarith) (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+above the critical window (`4 ≤ 3 * q`), unsubtracted `3 τ_D(σ₁³) < τ_D(σ₁⁹)`. -/
+theorem tauTorusOdd_superadditive_high_q [LinearOrder K] [IsStrictOrderedRing K]
+    (q : K) (hqge : 4 ≤ 3 * q) (huq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    3 * tauTorusOdd q 1 < tauTorusOdd q 4 :=
+  tauTorusOddR_superadditive_high_q q hqge huq hq2
 
 /-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) vs Super-Additivity (`4/3 ≤ q`) Summary for `tauTorusOdd`.** -/
 theorem tauTorusOdd_sub_vs_super_crossover [LinearOrder K] [IsStrictOrderedRing K] :
-    (∀ q : K, 1 < q → q ≤ 8 / 7 → tauTorusOdd q 4 < 3 * tauTorusOdd q 1) ∧
-    (∀ q : K, 4 / 3 ≤ q → 3 * tauTorusOdd q 1 < tauTorusOdd q 4) :=
+    (∀ q : K, 1 < q → 7 * q ≤ 8 → IsUnit q → IsUnit (q ^ 2 + 1) →
+      tauTorusOdd q 4 < 3 * tauTorusOdd q 1) ∧
+    (∀ q : K, 4 ≤ 3 * q → IsUnit q → IsUnit (q ^ 2 + 1) →
+      3 * tauTorusOdd q 1 < tauTorusOdd q 4) :=
   ⟨tauTorusOdd_subadditive_low_q, tauTorusOdd_superadditive_high_q⟩
 
 /-! ### Arm B: Universal Strict Super-Additivity (`3 E(3) < E(9)` for ALL `q > 1`) -/
 
 /-- **Arm B1 — Universal `(2,1)` hook trace super-additivity (`∀ q > 1`):**
-`tr((r21b q)⁹) - 3 tr((r21b q)³) = (q³ - (q⁻¹)³)³ > 0`. -/
-theorem hook21_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
-    ((r21b q) ^ 9).trace - 3 * ((r21b q) ^ 3).trace = (q ^ 3 - (q⁻¹) ^ 3) ^ 3 ∧
-    3 * ((r21b q) ^ 3).trace < ((r21b q) ^ 9).trace := by
-  have hq0 : (0 : K) < q := by linarith
-  have h := hook21R_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
-  simpa only [← r21b_eq_R, Ring.inverse_eq_inv] using h
+`tr((r21bR q)⁹) - 3 tr((r21bR q)³) = (q³ - (q⁻¹)³)³ > 0`. -/
+theorem hook21_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (huq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    ((r21bR q) ^ 9).trace - 3 * ((r21bR q) ^ 3).trace = (q ^ 3 - Ring.inverse q ^ 3) ^ 3 ∧
+    3 * ((r21bR q) ^ 3).trace < ((r21bR q) ^ 9).trace :=
+  hook21R_t29_strict_superadditive hq huq hq2
 
 /-- **Arm B2 — Universal balanced quantum-integer super-additivity (`∀ q > 1`):**
 `[9]_q - 3 [3]_q = (q - q⁻¹)² [3]_q³ = (q - q⁻¹)² ((q - q⁻¹)² + 3)³ > 0`. -/
-theorem qIntBal_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
-    qIntBal q 9 - 3 * qIntBal q 3 = (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 ∧
-    qIntBal q 3 = (q - q⁻¹) ^ 2 + 3 ∧
-    3 * qIntBal q 3 < qIntBal q 9 := by
-  have hq0 : (0 : K) < q := by linarith
-  have hh := q_sub_inv_pos hq (isUnit_iff_ne_zero.mpr hq0.ne')
-  have h := qIntBalR_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr hh.ne')
-  simpa only [← qIntBal_eq_R, Ring.inverse_eq_inv] using h
+theorem qIntBal_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (huq : IsUnit q) (hh : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 9 - 3 * qIntBal q 3 = (q - Ring.inverse q) ^ 2 * (qIntBal q 3) ^ 3 ∧
+    qIntBal q 3 = (q - Ring.inverse q) ^ 2 + 3 ∧
+    3 * qIntBal q 3 < qIntBal q 9 :=
+  qIntBalR_t29_strict_superadditive hq huq hh
 
 /-- **Arm B3 — Universal subtracted continuant super-additivity (`∀ q > 1`):**
 `(f₉(h) - 1) - 3(f₃(h) - 1) = h²(h⁶ + 7h⁴ + 15h² + 7) > 0`. -/
-theorem deltaContinuant_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
-    let h := q - q⁻¹
+theorem deltaContinuant_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (huq : IsUnit q) :
+    let h := q - Ring.inverse q
     (heckeCont h 9 - 1) - 3 * (heckeCont h 3 - 1) =
       h ^ 2 * (h ^ 6 + 7 * h ^ 4 + 15 * h ^ 2 + 7) ∧
-    3 * (heckeCont h 3 - 1) < heckeCont h 9 - 1 := by
-  have hq0 : (0 : K) < q := by linarith
-  have h := deltaContinuantR_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne')
-  simpa only [Ring.inverse_eq_inv] using h
+    3 * (heckeCont h 3 - 1) < heckeCont h 9 - 1 :=
+  deltaContinuantR_t29_strict_superadditive hq huq
 
 /-- **Arm B4 — Universal subtracted Convention-D Markov trace super-additivity (`∀ q > 1`):**
 subtracting the classical `q = 1` transposition baseline `τ_D(σ₁^{2m+1}; 1) = 1/2` gives
-`(τ_D(σ₁⁹) - 1/2) - 3(τ_D(σ₁³) - 1/2) = (q - 1)² Q₁₈(q) / (q⁷ (q² + 1)²) > 0` for **all** `q > 1`. -/
-theorem deltaTauTorus_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
-    (tauTorusOdd q 4 - 1 / 2) - 3 * (tauTorusOdd q 1 - 1 / 2) =
-      (q - 1) ^ 2 * deltaTauQuotientPoly q / (q ^ 7 * (q ^ 2 + 1) ^ 2) ∧
-    3 * (tauTorusOdd q 1 - 1 / 2) < tauTorusOdd q 4 - 1 / 2 := by
-  have hq0 : (0 : K) < q := by linarith
-  obtain ⟨h1, h2⟩ := deltaTauTorusR_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
-  simp only [← tauTorusOdd_eq_R, Ring.inverse_eq_inv, ← div_eq_mul_inv] at h1 h2
-  exact ⟨by rw [← h1]; ring, by linarith⟩
+`(τ_D(σ₁⁹) - 1/2) - 3(τ_D(σ₁³) - 1/2) = (q - 1)² Q₁₈(q) · (q⁷ (q² + 1)²)⁻¹ > 0` for **all** `q > 1`. -/
+theorem deltaTauTorus_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (huq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : K)) :
+    (tauTorusOdd q 4 - Ring.inverse 2) - 3 * (tauTorusOdd q 1 - Ring.inverse 2) =
+      (q - 1) ^ 2 * deltaTauQuotientPoly q * Ring.inverse (q ^ 7 * (q ^ 2 + 1) ^ 2) ∧
+    3 * (tauTorusOdd q 1 - Ring.inverse 2) < tauTorusOdd q 4 - Ring.inverse 2 := by
+  obtain ⟨h1, h2'⟩ := deltaTauTorusR_t29_strict_superadditive hq huq hq2
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have hdiff : (tauTorusOdd q 4 - Ring.inverse 2) - 3 * (tauTorusOdd q 1 - Ring.inverse 2) =
+      tauTorusOddR q 4 - 3 * tauTorusOddR q 1 + 1 := by
+    rw [tauTorusOdd_eq_R, tauTorusOdd_eq_R]
+    linear_combination e2
+  rw [hdiff]
+  refine ⟨h1, by linarith⟩
 
 /-! ### Resolvent threshold instability -/
 
-/-- Squared modulus `|z - E - Δ + i Γ / 2|² = (zRe - E - Δ)² + (zIm + Γ / 2)²` of the inverse
+/-- Squared modulus `|z - E - Δ + i Γ / 2|² = (zRe - E - Δ)² + (zIm + Γ · 2⁻¹)²` of the inverse
 dressed propagator `G_n(z)⁻¹` at complex energy `z = zRe + i zIm`. -/
-def resolventInvDenomSq (E Δ Γ zRe zIm : K) : K :=
-  (zRe - E - Δ) ^ 2 + (zIm + Γ / 2) ^ 2
+noncomputable def resolventInvDenomSq (E Δ Γ zRe zIm : K) : K :=
+  (zRe - E - Δ) ^ 2 + (zIm + Γ * Ring.inverse 2) ^ 2
 
 theorem resolventInvDenomSq_eq_R [Invertible (2 : K)] (E Δ Γ zRe zIm : K) :
     resolventInvDenomSq E Δ Γ zRe zIm = resolventInvDenomSqR E Δ Γ zRe zIm := by
-  simp only [resolventInvDenomSq, resolventInvDenomSqR, div_eq_mul_inv, invOf_eq_inv]
+  simp only [resolventInvDenomSq, resolventInvDenomSqR, invOf_two_eq_ringInv]
 
 /-- **Below-threshold real-axis stability (`n ∈ {3, 5, 7}`, `Γ_n = 0`):** when the 3-knot
 absorptive width vanishes, `G_n(z)⁻¹` has a unique zero on the real energy axis at
 `(zRe, zIm) = (E + Δ, 0)`. -/
-theorem resolvent_stable_below_three_knot_threshold [LinearOrder K] [IsStrictOrderedRing K] (E Δ zRe zIm : K) :
+theorem resolvent_stable_below_three_knot_threshold [LinearOrder K] [IsStrictOrderedRing K]
+    (h2 : IsUnit (2 : K)) (E Δ zRe zIm : K) :
     resolventInvDenomSq E Δ 0 zRe zIm = 0 ↔ (zRe = E + Δ ∧ zIm = 0) := by
-  letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+  let : Invertible (2 : K) := h2.invertible
   rw [resolventInvDenomSq_eq_R]
   exact resolvent_stable_below_three_knot_thresholdR E Δ zRe zIm
 
 /-- **Above-threshold second-sheet instability (`n = 9`, `3 E₃ < E₉`, `g₃ ≠ 0`):**
 1. `0 < Γ₉`,
-2. For **every** real energy `zRe : K`, `0 < (Γ₉ / 2)² ≤ |G₉(zRe + i 0)⁻¹|²` (hence **no** real pole),
-3. The dressed pole moves strictly into the lower half-plane at `(E₉ + Δ₉, -Γ₉ / 2)` (`zIm < 0`). -/
-theorem resolvent_second_sheet_above_threshold [LinearOrder K] [IsStrictOrderedRing K] {g3 φ3 E3 E9 Δ9 : K}
+2. For **every** real energy `zRe : K`, `0 < (Γ₉ · 2⁻¹)² ≤ |G₉(zRe + i 0)⁻¹|²` (hence **no** real pole),
+3. The dressed pole moves strictly into the lower half-plane at `(E₉ + Δ₉, -Γ₉ · 2⁻¹)` (`zIm < 0`). -/
+theorem resolvent_second_sheet_above_threshold [LinearOrder K] [IsStrictOrderedRing K]
+    {g3 φ3 E3 E9 Δ9 : K} (h2 : IsUnit (2 : K))
     (hg : g3 ≠ 0) (hφ : 0 < φ3) (hopen : 3 * E3 < E9) :
     let Γ9 := threeBodyThresholdWidth g3 φ3 E3 E9
     0 < Γ9 ∧
-    (∀ zRe : K, (Γ9 / 2) ^ 2 ≤ resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ∧
+    (∀ zRe : K, (Γ9 * Ring.inverse 2) ^ 2 ≤ resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ∧
       resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ≠ 0) ∧
-    -Γ9 / 2 < 0 ∧
-    resolventInvDenomSq E9 Δ9 Γ9 (E9 + Δ9) (-Γ9 / 2) = 0 := by
-  letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+    -(Γ9 * Ring.inverse 2) < 0 ∧
+    resolventInvDenomSq E9 Δ9 Γ9 (E9 + Δ9) (-(Γ9 * Ring.inverse 2)) = 0 := by
+  let : Invertible (2 : K) := h2.invertible
   have h := resolvent_second_sheet_above_thresholdR (Δ9 := Δ9) hg hφ hopen
-  simpa only [resolventInvDenomSq_eq_R, div_eq_mul_inv, invOf_eq_inv] using h
+  simpa only [resolventInvDenomSq_eq_R, invOf_two_eq_ringInv, neg_mul] using h
 
 end FieldForm
 

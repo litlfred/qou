@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/flat-nonabelian-stokes-on-bring",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/flat-nonabelian-stokes-on-bring"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6fe24b6b012f",
+          "ts": "38d60d7720b0",
+          "lean": "f1858e6ca7e9",
+          "lean_statement": "709865da0eaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "BringStokesArea.lean:111 (stokes_area_on_bring) over [CommRing R]: (1) triangle_centre e(a01,b01)*e(a12,b12)*e(a01+a12,b01+b12)⁻¹ = E13(a01*b12); (2) tetrahedron_centre E13(a01*b12)*E13((a01+a12)*b23) = E13(a12*b23)*E13(a01*(b12+b23)); (3) flat a, b : Fin 60 → R on all 24 pentagonCycles imply central faceHolonomy E13(w_f) and ∑_{f:Fin 24} w_f = ∑_{j:Fin 4} (∮_{A_j} a ∮_{B_j} b - ∮_{B_j} a ∮_{A_j} b).",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: All 3 items and every quantifier/hypothesis over arbitrary [CommRing R] match stokes_area_on_bring verbatim. RT3: Proof companion matches Unipotent3 multiplication, central commutativity, additive (x,y) projection along paths, bring_yekutieli_nonabelian_stokes word identity across 24 kites/pentagons, and central commutator [u,v] = E13(xy' - x'y)."
+      },
+      {
+        "field_hash": {
+          "md": "8245119e92ba",
+          "ts": "776d9f6b7361",
+          "lean": "f1858e6ca7e9",
+          "lean_statement": "709865da0eaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
+      }
+    ]
+  }
+}

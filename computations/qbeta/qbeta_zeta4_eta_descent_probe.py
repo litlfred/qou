@@ -263,7 +263,10 @@ def _main() -> int:
     wb.add_data("scope", "(a); no wiring")
     wb.add_assertion("eta_bar_odd_in_window", first_odd is None, True)
     wb.add_assertion("E_descends_in_window", firstE is None, True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates zeta4-residue eta-descent at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"  Witness: {out}")
     return 0
 

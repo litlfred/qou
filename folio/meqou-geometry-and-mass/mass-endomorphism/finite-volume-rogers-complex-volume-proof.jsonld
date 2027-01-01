@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-finite-volume-rogers-complex-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:finite-volume-rogers-complex-volume",
+  "kind": "proof",
+  "title": "Proof of the Rogers-dilogarithm complex-volume theorem for general finite-volume hyperbolic 3-manifolds",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers"
+  ],
+  "cites": [
+    "references/neumann2004"
+  ],
+  "text": "finite-volume-rogers-complex-volume-proof.md",
+  "provenance": "authored"
+}

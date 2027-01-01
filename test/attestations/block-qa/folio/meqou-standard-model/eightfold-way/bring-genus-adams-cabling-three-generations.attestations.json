@@ -114,6 +114,22 @@
         "reviewed_at": "2026-12-31T12:22:00.000Z",
         "reviewed_tree": "f6bac69c97a1e35f44e7e7caec1e22b3aa262c65",
         "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired N-table reference cleanup: Replaced retired N39 anchor reference with plain prose 'superseded odd-winding torus-knot ladder'; mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "9166e5eb3b95",
+          "ts": "a987809c148d",
+          "lean": "e08957835bde",
+          "lean_statement": "52cf402ab5bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ]
   }

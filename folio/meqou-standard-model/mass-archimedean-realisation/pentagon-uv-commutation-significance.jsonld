@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The pentagon commutation and the mass tower",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-pentagon-uv-commutation"
+    "papers/meqou-geometry-and-mass/blocks/prop-graded-quantum-torus-adjacent-level-lifts"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-pentagon-uv-commutation",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-graded-quantum-torus-adjacent-level-lifts",
   "text": "pentagon-uv-commutation-significance.md",
   "provenance": "authored"
 }
