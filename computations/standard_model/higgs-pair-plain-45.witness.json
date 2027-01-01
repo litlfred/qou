@@ -1,0 +1,235 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-28T17:37:30.328093+00:00",
+  "commitSha": "6b3454090fc9635a014c018c1e82d1a995be6a42",
+  "assertions": [
+    {
+      "name": "four_form_values",
+      "computed": "[-1, 1, 2, 0, 0, 0]",
+      "expected": "[-1, 1, 2, 0, 0, 0]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "integer action on two-forms of R^10"
+    },
+    {
+      "name": "four_form_traceless",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "the 210 contains no singlet"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 64,
+  "computation": "higgs-pair-plain-45",
+  "scriptFile": "higgs_pair_plain_45_probe.py",
+  "scriptHash": "3cbaf168698d",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 12,
+    "guard_digits": 3,
+    "truncation_bound": "1e-12"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/higgs_pair_plain_45_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/higgs_pair_plain_45_probe.py"
+  },
+  "description": "Bottom-to-tau coupling ratio for a top partner in one complete 45 of SO(10) with one mass and one coupling at M_U, against the measured masses; four-form values on the 45; pole of a light 210.",
+  "contentBlock": "rem:higgs-pair-plain-45",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "summary": {
+      "predicted": {
+        "min": "1.08901263425481",
+        "max": "1.13505509063774"
+      },
+      "measured": {
+        "min": "0.701351910457116",
+        "max": "0.713110398264794"
+      },
+      "needed_coupling_ratio": {
+        "min": "0.628260605275229",
+        "max": "0.646605998013528"
+      },
+      "miss": {
+        "min": "0.546536844805263",
+        "max": "0.587817131879330"
+      },
+      "rho": {
+        "min": "1.00024956612561",
+        "max": "1.00257633721942"
+      },
+      "epsilon": {
+        "min": "0.546536844805263",
+        "max": "0.591696171307636"
+      },
+      "log10_pole_210": {
+        "min": "14.1227242392527",
+        "max": "14.5987677539531"
+      }
+    },
+    "four_form_on_45": {
+      "c8_l1_r1": -1,
+      "c3_l1_r1": 1,
+      "c1_l1_r1": 2,
+      "c3_l2_r2": 0,
+      "c1_l3_r1": 0,
+      "c1_l1_r3": 0
+    },
+    "rows": [
+      {
+        "arm": "arm_upward_as_0_11795",
+        "order": "2L",
+        "content": "45 + 10",
+        "log10_vR_GeV": "11.3318529474704",
+        "R": "1.10025032651528",
+        "rho": "1.00198591339773",
+        "predicted_low": "1.09806965527522",
+        "predicted_high": "1.10025032651528",
+        "measured": "0.708863460398258",
+        "needed_low": "0.644274710322854",
+        "needed_high": "0.645554184101905",
+        "miss": "0.549056647183225"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "order": "2L",
+        "content": "2x45 + 3x10",
+        "log10_vR_GeV": "11.3302998730504",
+        "R": "1.12647469676813",
+        "rho": "1.00164928508504",
+        "predicted_low": "1.12461987797705",
+        "predicted_high": "1.12647469676813",
+        "measured": "0.708911017880844",
+        "needed_low": "0.629318190559200",
+        "needed_high": "0.630356115664633",
+        "miss": "0.586404851399947"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "order": "3L",
+        "content": "45 + 10",
+        "log10_vR_GeV": "11.5817508388787",
+        "R": "1.08999042526448",
+        "rho": "1.00089786929822",
+        "predicted_low": "1.08901263425481",
+        "predicted_high": "1.08999042526448",
+        "measured": "0.701351910457116",
+        "needed_low": "0.643447771834269",
+        "needed_high": "0.644025503833606",
+        "miss": "0.552733539351209"
+      },
+      {
+        "arm": "arm_upward_as_0_11795",
+        "order": "3L",
+        "content": "2x45 + 3x10",
+        "log10_vR_GeV": "11.5801690262699",
+        "R": "1.11067428826892",
+        "rho": "1.00024956612561",
+        "predicted_low": "1.11039717074912",
+        "predicted_high": "1.11067428826892",
+        "measured": "0.701398492140430",
+        "needed_low": "0.631506913906886",
+        "needed_high": "0.631664516640686",
+        "miss": "0.583118844981500"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "order": "2L",
+        "content": "45 + 10",
+        "log10_vR_GeV": "11.1963449400981",
+        "R": "1.10560501569263",
+        "rho": "1.00257633721942",
+        "predicted_low": "1.10276392395112",
+        "predicted_high": "1.10560501569263",
+        "measured": "0.713053767619730",
+        "needed_low": "0.644944403741711",
+        "needed_high": "0.646605998013528",
+        "miss": "0.546536844805263"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "order": "2L",
+        "content": "2x45 + 3x10",
+        "log10_vR_GeV": "11.1945324653043",
+        "R": "1.13505509063774",
+        "rho": "1.00244300136988",
+        "predicted_low": "1.13228890728613",
+        "predicted_high": "1.13505509063774",
+        "measured": "0.713110398264794",
+        "needed_low": "0.628260605275229",
+        "needed_high": "0.629795446794560",
+        "miss": "0.587817131879330"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "order": "3L",
+        "content": "45 + 10",
+        "log10_vR_GeV": "11.4462490238835",
+        "R": "1.09504964462536",
+        "rho": "1.00141656417767",
+        "predicted_low": "1.09350063080351",
+        "predicted_high": "1.09504964462536",
+        "measured": "0.705385448890772",
+        "needed_low": "0.644158419988435",
+        "needed_high": "0.645070911730935",
+        "miss": "0.550217164988381"
+      },
+      {
+        "arm": "arm_cks_as_0_117702",
+        "order": "3L",
+        "content": "2x45 + 3x10",
+        "log10_vR_GeV": "11.4444086718111",
+        "R": "1.11837675162143",
+        "rho": "1.00089436079002",
+        "predicted_low": "1.11737741307553",
+        "predicted_high": "1.11837675162143",
+        "measured": "0.705440733629441",
+        "needed_low": "0.630771993969551",
+        "needed_high": "0.631336131708399",
+        "miss": "0.583942292822676"
+      }
+    ],
+    "upstream_witness_hashes": [
+      {
+        "path": "higgs-vacuum-stability-and-rge-bridge.witness.json",
+        "sha256": "a99bbc8c7bfed76adf5ef8ed6a46e74a0f58127608ecc855ed2205f76b7353aa",
+        "size_bytes": 14184,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+        "computedAt": "2026-12-26T16:38:43.933246+00:00"
+      },
+      {
+        "path": "higgs-pair-bottom-tau.witness.json",
+        "sha256": "1135424104e2e9d31608d59c9b06516dbcdfd932a074b6a27c139858e0464676",
+        "size_bytes": 45309,
+        "commitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+        "scriptCommitSha": "7551835959c2a9cb2f462a202b7ba0a3b6541f9a",
+        "computedAt": "2026-12-28T16:31:16.961588+00:00"
+      }
+    ]
+  },
+  "caveats": [
+    "m_b, m_tau, alpha_EM and M_Z are measured inputs. A test of a mechanism, not a prediction from q0.",
+    "Assumes equal couplings of the bottom's and the tau's partner at M_U and small mass terms for them.",
+    "One loop above v_R, gauge couplings only."
+  ],
+  "q0Anchor": "proton",
+  "work_dps": 40,
+  "out_dps": 12,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

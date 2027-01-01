@@ -8,7 +8,7 @@ $$
   = \sigma_{i-1}\sigma_i\sigma_{i-1}\,\sigma_{i-2}\cdots\sigma_j .
 $$
 
-**Part 1.** The words that contain no left-hand side of (a), (b), (c) are the normal words of the [normal form in the Hecke algebra](#meqou-standard-model:prop:shell-closure-normal-form), so their products are a basis of $H'$ over $R'$. The polynomial $x^2 - s x - t$ is monic of degree two, so no nonzero constant is a multiple of it and $R$ is a subring of $R'$. Products that are independent over $R'$ are independent over the subring $R$. So the criterion of the composition--diamond lemma holds with $A = H'$: the rules are a Gröbner--Shirshov basis over $R$. The other two claims of part 1 are the [diamond lemma](#prop:gs-diamond-lemma) and the [normal-form basis](#prop:gs-normal-form-basis).
+**Part 1.** The words that contain no left-hand side of (a), (b), (c) are the normal words of the [normal form in the Hecke algebra](#lem:hecke-normal-words-basis), so their products are a basis of $H'$ over $R'$. The polynomial $x^2 - s x - t$ is monic of degree two, so no nonzero constant is a multiple of it and $R$ is a subring of $R'$. Products that are independent over $R'$ are independent over the subring $R$. So the criterion of the composition--diamond lemma holds with $A = H'$: the rules are a Gröbner--Shirshov basis over $R$. The other two claims of part 1 are the [diamond lemma](#prop:gs-diamond-lemma) and the [normal-form basis](#prop:gs-normal-form-basis).
 
 **Part 2.** If $n \leq 3$ the only indices are $1$ and $2$, so the only rule (c) is the one with $i = 2$ and $j = 1$. Nothing has been left out, and part 1 applies.
 

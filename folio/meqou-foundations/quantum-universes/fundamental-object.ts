@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:MathlibExt.Noether.FundamentalStrand", validation: "not_checked" },
   uses: ["def:rigid-monoidal-category", "def:snake-identity", "def:quantum-universe-model"],
   examples: ["ex:fundamental-object-su2", "ex:vacuum-algebra-quantum-plane"],
-  cites: ["deligne1990", "zhang1998", "dubois-violette2007-multilinear"],
+  cites: ["deligne1990", "zhang1998"],
   tags: [
     "category-theory",
     "fundamental-object",
