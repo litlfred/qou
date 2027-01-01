@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:30:25Z",
- "generatedBy": "preview-index.yml run 53165932243",
+ "generatedAt": "2027-01-01T16:33:47Z",
+ "generatedBy": "preview-index.yml run 53166314191",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-bring-consistency-corrections-2027-01-01": {
+   "commit": "4b166673a9faecd30568b1af61c7e5fc7204640b",
+   "builtAt": "2027-01-01T16:29:14Z",
+   "newPages": 22
+  },
   "claude-restore-standard-words-2027-01-01": {
    "commit": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
    "builtAt": "2027-01-01T16:09:52Z",
@@ -120,31 +125,86 @@
  },
  "prs": [
   {
-   "number": 21513,
-   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "04dfb27324c45dc294e7d3fd442365d83c4d0705",
-   "branch": "claude/surface-constant-carriers",
-   "updatedAt": "2027-01-01T16:29:22Z",
-   "createdAt": "2026-12-29T09:06:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 22498,
    "title": "feat(lean): product of symmetries with crossing and turn; closures multiply (qou-flv1, qou-vwl3 piece 1)",
    "stage": "draft",
    "labels": [],
-   "head": "b84a152f2e3f19056c3ebfed93c4c406c095387d",
+   "head": "949567822865eb369e09946f2428fa0fc43fa2eb",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T16:28:40Z",
+   "updatedAt": "2027-01-01T16:33:03Z",
    "createdAt": "2027-01-01T16:28:40Z",
    "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 21418,
+   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "d7a4a0ac6e9bf317a9fda8e09a0af0d5b4a2df2a",
+   "branch": "claude/spin-isospin-in-su4",
+   "updatedAt": "2027-01-01T16:32:29Z",
+   "createdAt": "2026-12-28T21:13:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-spin-isospin-in-su4"
+  },
+  {
+   "number": 22500,
+   "title": "W0 and W1 for the comodules of any Hopf algebra with crossing and time",
+   "stage": "draft",
+   "labels": [],
+   "head": "c68cab4ea9043d1b057a68dfe70916082fe6784d",
+   "branch": "claude/ribbon-hopf-duals-2027-01-01",
+   "updatedAt": "2027-01-01T16:32:24Z",
+   "createdAt": "2027-01-01T16:32:24Z",
+   "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "draft",
+   "labels": [],
+   "head": "bc6bfa1b5fedc2e02d3755eb8da8ccc42fc9c082",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T16:30:56Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "b48d96aac6361c5d693564f3a6edd622832f12c0",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2027-01-01T16:29:49Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-statement"
   },
   {
    "number": 22488,
@@ -161,7 +221,8 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 21487,
@@ -203,21 +264,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
-   }
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "805225c1c2fa1abf5ba307fae70aa1466941f3e2",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T16:25:50Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -1034,20 +1080,6 @@
    "thread": {}
   },
   {
-   "number": 22366,
-   "title": "Promote 11 Vol 2 Markov, graded-trace, fake-degree, q-difference, and quantum-group theorems to Vol 0 (Tranche V2-2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "857201d8b4b1fcaee1c3d9f0fce81c52dc9d300f",
-   "branch": "claude/vol2-pullup-general-math-tranche2-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T02:26:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22357,
    "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
    "stage": "merge",
@@ -1556,21 +1588,6 @@
    }
   },
   {
-   "number": 21511,
-   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
-   "stage": "ready",
-   "labels": [],
-   "head": "28f6e846353ef539e5b75c172309988808840f6d",
-   "branch": "claude/confinement-time-layers-2026-12-29",
-   "updatedAt": "2026-12-30T12:32:07Z",
-   "createdAt": "2026-12-29T09:02:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
    "number": 21440,
    "title": "Derive the photon pair loop in a field from a phase on the links",
    "stage": "merge",
@@ -1673,26 +1690,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21418,
-   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
-   "branch": "claude/spin-isospin-in-su4",
-   "updatedAt": "2026-12-30T12:08:18Z",
-   "createdAt": "2026-12-28T21:13:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-spin-isospin-in-su4"
   },
   {
    "number": 21403,

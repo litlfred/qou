@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T16:30:25Z",
+  "prov:generatedAtTime": "2027-01-01T16:33:47Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-bring-consistency-corrections-2027-01-01/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-bring-consistency-corrections-2027-01-01/_build-record.json"
+      },
+      "slug": "claude-bring-consistency-corrections-2027-01-01",
+      "branch": "claude/bring-consistency-corrections-2027-01-01",
+      "commit": "4b166673a9faecd30568b1af61c7e5fc7204640b",
+      "builtAt": "2027-01-01T16:29:14Z",
+      "newPages": 22,
+      "pr": 22488,
+      "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)"
+    },
     {
       "@id": "./claude-restore-standard-words-2027-01-01/",
       "@type": [
