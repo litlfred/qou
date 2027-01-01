@@ -13,7 +13,7 @@
   "label": "rem:hahn-exton-connection-prior-art",
   "kind": "remark",
   "title": "Prior art: a connection formula for the Hahn--Exton $q$-Bessel function",
-  "interprets": "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
+  "interprets": "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference",
   "cites": [
     "references/morita2011"
   ],
