@@ -172,6 +172,24 @@
         },
         "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "c500ca85a35e",
+          "ts": "44cd8746d1c1",
+          "lean": "4c3655d963db",
+          "lean_statement": "b6176053ab06"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "869943b63c60d7da3ec1dfbe5b5cb7b5889889b0",
+        "severity": "minor",
+        "evidence": "Lean optimal_nf_prefix_closed_count (sibling .lean; recompiled, no sorry, axioms propext, Classical.choice, Quot.sound) proves the count of surviving words for its own rules; the text differs in three places. (1) DEFINITION OF I_9 IN THE PROOF: 'Under I_9 a word w sigma_j is absorbed when its prefix w lies in S' omits 'of length at least 2', which both def:gs-quotient-ideals-I8-I9 and Lean IsI9Absorbable (w.length >= 2) require. As written, sigma_j = 1 sigma_j has prefix 1 in S by hypothesis 2, so every generator is absorbed and only 1 survives. This contradicts the later sentence 'both rules only absorb words of length 2 or more' and the theorem. The idea paragraph repeats it: a single generator does have a proper prefix, the empty word. (2) CLASS OF WORDS: the statement takes S to be any finite set of words, but the linked definition absorbs only REDUCED words. With A = 2, S = {1, sigma_0, sigma_0 sigma_0} satisfies both hypotheses, sigma_0 sigma_0 is not reduced, so under the linked definition it survives and the conclusion fails. Lean IsI8Absorbable and IsI9Absorbable have no reducedness condition. (3) LAST CLAUSE: 'so a normal form supported on S has, after the quotient, exactly A terms', with coefficients c_0, ..., c_{A-1}, is inside the theorem. Lean has lists of words only: no algebra element, no coefficient and no quotient map. Neither text nor definition says what happens to the coefficient of an absorbed word or that the c_i are non-zero; a normal form whose support is a proper subset of S can have fewer terms. What is proved is that exactly A words survive.",
+        "notes": "Everything else matches: A >= 2, prefix-closure (equivalent to the Lean form because 1 is in S), bounded letters, all generators present, survivors exactly 1, sigma_0, ..., sigma_{A-2}, A distinct words. Smallest repair: in the statement say 'finite set of reduced words' (Lean covers it) and 'so exactly A words of the support survive'; in the proof restore 'of length at least 2' in the rule and say 'too short to have a non-empty proper prefix'. In the .ts, validation 'stub' and the note 'archimedean specialisation over R' are false of this Lean."
       }
     ],
     "proof-statement-integrity": [

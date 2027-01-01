@@ -23,7 +23,7 @@ These are Chebyshev $U$-type polynomials in $h = q - q^{-1}$ with the Hecke eige
 
 **Proved (algebraic engine).** The reduction $(\sigma^{-1})^Z = c_Z\sigma + d_Z$ with these closed forms, and the sign-alternation $c_Z<0$ (even $Z$) / $c_Z>0$ (odd $Z$) with $|c_Z|$ strictly increasing for $q>1$, is established rigorously by diagonalising $\sigma$ in the two-dimensional $H_2(q)$ (eigenvalues $q,-q^{-1}$, so $(\sigma^{-1})^Z$ has eigenvalues $q^{-Z},(-1)^Zq^Z$). This is confirmed numerically as an exact $q$-independent identity to $10^{-40}$.
 
-**The reduced form (NF).** The atom is built by sequential Hopf-linking. Start with $\mathcal{N}$ and add $e_1, e_2, \ldots, e_Z$ one at a time, reducing via Gröbner–Shirshov at each step.
+**The normal form (NF).** The atom is built by sequential Hopf-linking. Start with $\mathcal{N}$ and add $e_1, e_2, \ldots, e_Z$ one at a time, reducing via Gröbner–Shirshov at each step.
 
 **Computational evidence**
 
