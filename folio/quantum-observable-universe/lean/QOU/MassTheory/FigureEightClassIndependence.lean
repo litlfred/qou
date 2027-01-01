@@ -14,6 +14,8 @@ two-torsion. A class that `τ` fixes cannot do that.
   polynomials in one number `s` with `τ s = s`.
 * `conjW`: such a `τ` exists on `L[ω]` for every commutative ring `L` that contains `s`.
 
+* `independent_of_base`: if `2[ω]` has infinite order over `L[ω]`, no nonzero multiple of it is the image of a class of `L`.
+  This needs no list of gluing equations.
 * `mu_independent`, `tau_independent`: if `2[ω]` has infinite order in the pre-Bloch group of `L[ω]`, then a relation
   `n · 2[ω] = m · c` with the class `c` of `R⁴L` or `R⁶L` has `n = 0`.
 
@@ -96,6 +98,21 @@ theorem mapP_mk_sum (φ : F →+* K) {ι : Type*} [Fintype ι] (w : ι → Fˣ) 
   change (QuotientAddGroup.mk (mapG φ (∑ i, gen (w i : F))) : PreBloch K) = _
   rw [map_sum]
   exact congrArg _ (Finset.sum_congr rfl fun i _ => mapG_gen φ (w i).isUnit (h1 i))
+
+/-- A ring map that fixes the image of `F` fixes the classes that come from `F`. -/
+theorem mapP_mapP_of_fixed (φ : F →+* K) (ψ : K →+* K) (h : ∀ z, ψ (φ z) = φ z) (c : PreBloch F) :
+    mapP ψ (mapP φ c) = mapP φ c := by
+  obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective c
+  change (QuotientAddGroup.mk (mapG ψ (mapG φ a)) : PreBloch K) = QuotientAddGroup.mk (mapG φ a)
+  congr 1
+  suffices h' : (mapG ψ).comp (mapG φ) = mapG φ from DFunLike.congr_fun h' a
+  apply FreeAbelianGroup.lift_ext
+  intro z
+  change mapG ψ (mapG φ (FreeAbelianGroup.of z)) = mapG φ (FreeAbelianGroup.of z)
+  simp only [mapG, FreeAbelianGroup.lift_apply_of]
+  by_cases hu : IsUnit (φ z.1) ∧ IsUnit (1 - φ z.1)
+  · exact (mapG_gen ψ hu.1 hu.2).trans (by rw [h])
+  · rw [gen, dite_eq_right hu, map_zero]
 
 /-! ### The involution `ω ↦ 1 - ω` -/
 
@@ -192,6 +209,17 @@ theorem conjW_of (a : L) : conjW L (AdjoinRoot.of _ a) = AdjoinRoot.of _ a := Ad
 /-! ### No relation, when the figure-eight class has infinite order -/
 
 variable {L}
+
+/-- **No multiple of the figure-eight class comes from the base.** If `2[ω]` has infinite order over `L[ω]` and `n · 2[ω]` is the
+image of a class `c` of `L`, then `n = 0`. So no sum of shapes in `L` is a nonzero multiple of it. -/
+theorem independent_of_base {L : Type*} [CommRing L] [Nontrivial L] [DecidableEq L] [Nontrivial (Hex L)] [DecidableEq (Hex L)]
+    (h2 : IsUnit (2 : Hex L)) (h3 : IsUnit (3 : Hex L))
+    (hinf : ∀ k : ℤ, k • fig8Class (AdjoinRoot.root _ : Hex L) = 0 → k = 0) (c : PreBloch L) {n : ℤ}
+    (e : n • fig8Class (AdjoinRoot.root _ : Hex L) = mapP (AdjoinRoot.of _) c) : n = 0 := by
+  have hc : mapP (conjW L) (mapP (AdjoinRoot.of _) c) = mapP (AdjoinRoot.of _) c :=
+    mapP_mapP_of_fixed _ _ (conjW_of L) c
+  have := hinf _ (two_nsmul_fig8Class_of_fixed (conjW L) (hex_root L) (conjW_root L) h2 h3 hc (n := n) (m := 1) (by rw [one_zsmul, e]))
+  omega
 
 /-- **`R⁴L`**: over `L[ω]`, the only relation with the figure-eight class has coefficient `0` on that class. -/
 theorem mu_independent {L : Type*} [CommRing L] [Nontrivial (Hex L)] [DecidableEq (Hex L)] [Invertible (2 : Hex L)]
