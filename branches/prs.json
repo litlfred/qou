@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:23:05Z",
- "generatedBy": "preview-index.yml run 53164967645",
+ "generatedAt": "2027-01-01T16:26:25Z",
+ "generatedBy": "preview-index.yml run 53165565703",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,40 +120,13 @@
  },
  "prs": [
   {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4285544d81007dda93ae89cc5510dfd625dd0c20",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2027-01-01T16:22:30Z",
-   "createdAt": "2026-12-29T08:07:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22493,
-   "title": "Label the two Strutinsky nuclear probes as comparison only, not derived",
-   "stage": "ready",
-   "labels": [],
-   "head": "c2150a5c098dd926ee53cfa7c7ea5fd55d56d06c",
-   "branch": "claude/strutinsky-probes-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T16:20:28Z",
-   "createdAt": "2027-01-01T15:53:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22492,
    "title": "Restate the palindromicity conjecture as a proved proposition",
    "stage": "draft",
    "labels": [],
-   "head": "27ae6b7c989f178bf3447d39157bd41bf5b1bf1b",
+   "head": "805225c1c2fa1abf5ba307fae70aa1466941f3e2",
    "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T16:19:56Z",
+   "updatedAt": "2027-01-01T16:25:50Z",
    "createdAt": "2027-01-01T15:48:05Z",
    "author": "litlfred",
    "thread": {
@@ -168,12 +141,122 @@
    "labels": [],
    "head": "a1ff81de45d91d195d6e8d25d2bc7d1613bdc114",
    "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T16:19:55Z",
+   "updatedAt": "2027-01-01T16:25:49Z",
    "createdAt": "2027-01-01T15:38:27Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "542f055fd2a468042c5039ff476fc25cee724e69",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T16:25:38Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22489,
+   "title": "The full turn of the quantum SU(k) strand for every k, and W2",
+   "stage": "draft",
+   "labels": [],
+   "head": "d87c310dfafa02c59b466448ddecec3f3d10e275",
+   "branch": "claude/twist-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T16:24:56Z",
+   "createdAt": "2027-01-01T15:38:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22497,
+   "title": "Frame for the quantum SU(k) strand, every k: a quantum universe of each degree",
+   "stage": "draft",
+   "labels": [],
+   "head": "09ca793fca6a736d66378ebecfe50f7fbf68aea7",
+   "branch": "claude/frame-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T16:24:55Z",
+   "createdAt": "2027-01-01T16:14:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T16:24:55Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22495,
+   "title": "Time for the quantum SU(k) strand, every k",
+   "stage": "draft",
+   "labels": [],
+   "head": "4bf1d9561fbeff4ee5afd4f73e74a72ae1454053",
+   "branch": "claude/time-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T16:24:29Z",
+   "createdAt": "2027-01-01T15:55:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21513,
+   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "c2dd79e56e05e4e972d5b80951da039d6f277efc",
+   "branch": "claude/surface-constant-carriers",
+   "updatedAt": "2027-01-01T16:23:43Z",
+   "createdAt": "2026-12-29T09:06:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22484,
+   "title": "The crossing form of O_q(SL_k) for every k, and N1, W3 and the volume-form crossing of the strand",
+   "stage": "draft",
+   "labels": [],
+   "head": "e938d938c08e7d5d39d326724211f9d0a9204743",
+   "branch": "claude/crossing-form-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T16:23:40Z",
+   "createdAt": "2027-01-01T14:59:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4285544d81007dda93ae89cc5510dfd625dd0c20",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2027-01-01T16:22:30Z",
+   "createdAt": "2026-12-29T08:07:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -195,18 +278,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    },
    "preview": "claude-volume-conjecture-connected-sums-five-two"
-  },
-  {
-   "number": 22497,
-   "title": "Frame for the quantum SU(k) strand, every k: a quantum universe of each degree",
-   "stage": "draft",
-   "labels": [],
-   "head": "1f202110ad8772697cd5c3aac32ef28d60c7bc1f",
-   "branch": "claude/frame-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T16:14:11Z",
-   "createdAt": "2027-01-01T16:14:11Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22483,
@@ -282,23 +353,6 @@
    "createdAt": "2026-12-26T11:11:22Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "46f5fae6cb2d339cec43fbc659b03f8ee46e6645",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T16:04:53Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
   },
   {
    "number": 20370,
@@ -448,18 +502,6 @@
    "thread": {}
   },
   {
-   "number": 22495,
-   "title": "Time for the quantum SU(k) strand, every k",
-   "stage": "draft",
-   "labels": [],
-   "head": "3eeb1061aa34e49144f1c38588e16257e388da47",
-   "branch": "claude/time-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T15:55:57Z",
-   "createdAt": "2027-01-01T15:55:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22481,
    "title": "The strand of degree k from O_q(SL_k): N0 and N2 for every k and every unit q (Lean)",
    "stage": "ready",
@@ -470,21 +512,6 @@
    "createdAt": "2027-01-01T14:37:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T15:52:10Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 21395,
@@ -567,18 +594,6 @@
    }
   },
   {
-   "number": 22489,
-   "title": "The full turn of the quantum SU(k) strand for every k, and W2",
-   "stage": "draft",
-   "labels": [],
-   "head": "5c59422a9ef73e3d2f36431f533752c52db24401",
-   "branch": "claude/twist-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T15:38:05Z",
-   "createdAt": "2027-01-01T15:38:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22487,
    "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
    "stage": "draft",
@@ -592,18 +607,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
    }
-  },
-  {
-   "number": 22484,
-   "title": "The crossing form of O_q(SL_k) for every k, and N1, W3 and the volume-form crossing of the strand",
-   "stage": "draft",
-   "labels": [],
-   "head": "48d20ad010411cd6613619bc705aa462d47748ad",
-   "branch": "claude/crossing-form-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T14:59:12Z",
-   "createdAt": "2027-01-01T14:59:12Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22480,
@@ -628,21 +631,6 @@
    "createdAt": "2027-01-01T14:20:42Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21513,
-   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "8a4a74d6feb7c99694b0ccdf6420ddfd29d0c14f",
-   "branch": "claude/surface-constant-carriers",
-   "updatedAt": "2027-01-01T14:10:59Z",
-   "createdAt": "2026-12-29T09:06:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
   },
   {
    "number": 21421,
