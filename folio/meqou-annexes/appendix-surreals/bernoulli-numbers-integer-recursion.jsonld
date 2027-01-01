@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "An integer recursion for the Bernoulli numbers",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-divided-power-generating-functions"
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-bernoulli-numbers-integer-recursion"
