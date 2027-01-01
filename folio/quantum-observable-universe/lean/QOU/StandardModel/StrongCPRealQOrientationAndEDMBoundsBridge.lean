@@ -7,46 +7,38 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
 /-!
-# Strong-CP Real-`q` Orientation Lock (`θ̄_tree = 0`), Complex-`q` Phase Obstruction, & Standard-Model EDM Bounds Bridge
+# Hermitian `3 × 3` Determinant Reality, Real/Complex-`q` Balanced Quantum-Integer Imaginary Parts, Reduced-Mass Inequalities & Jarlskog Discriminant Positivity
 
-Pure Stage-T2 `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]` algebraic certification uniting
-QOU's Garside amphichirality (`garside-amphichirality-and-strong-cp-vanishing.md`), nearest-neighbor
-Hermitian/skew-Cayley quark Yukawa textures (`sm-params-theta-qcd.md`), unimodular-cup CKM Jarlskog
-invariant (`#21750`, `#21823`), and six-quark mass spectrum (`#21770`) with neutron, electron, and
-`¹⁹⁹Hg` electric dipole moment (EDM) bounds and complex-`q` BSM CP-phase ceilings:
+Pure Stage-T2 `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]` algebraic certification.
+**Scope note:** The strong-CP problem itself remains open (identifying the continuum QCD instanton
+measure with a discrete real-`q` sector, deriving chiral/lattice `c_n`, and deriving radiative
+`δθ̄_CKM` are external/open problems, NOT proved in this file). This module formalizes only the
+algebraic identities and inequalities below:
 
-1. **Tier-1 Real-Orientation & `θ̄_tree = 0` Algebraic Obstruction (`Theorems 1–4`):**
-   - Over ANY `[CommRing R]`, ring-generic complex pairs `(x, y) ∈ R × R` (`x + i y`) with
-     conjugation `cConj (x, y) = (x, -y)` satisfy:
-     - Every `3 × 3` Hermitian Yukawa/Koszul matrix `M` with real diagonal `(a, b, c)` and arbitrary
-       complex off-diagonals `(z₁, z₂, z₃)` has **identically vanishing determinant imaginary part**
-       (`Im det M = 0`, even while full CKM CP violation `J_CKM ≠ 0` survives!).
-     - For real-oriented `q` (`q.2 = 0`, `qInv.2 = 0`, `q.1 * qInv.1 = 1`), EVERY balanced quantum
-       integer `[n]_q` (`∀ n : ℕ`) has strictly vanishing imaginary part (`Im [n]_q = 0`) and is
-       bar-even (`[n]_q = [n]_{q⁻¹}`), locking zero tree-level topological phase without an axion.
-   - Under a complex-`q` phase perturbation `q = q₀ (c_φ + i s_φ)`, `q⁻¹ = q₀⁻¹ (c_φ - i s_φ)`
-     (`c_φ² + s_φ² = 1`, `q₀ q₀⁻¹ = 1`), the exact closed-form imaginary shifts are:
-     - `Im([2]_q) = h₀ s_φ` (strictly nonzero iff `s_φ ≠ 0` when `q₀ > 1`),
-     - `Im(h_q) = d₀ s_φ`, `Im([3]_q) = 2 d₀ h₀ c_φ s_φ`,
-     - `Im([4]_q) = h₀ s_φ (3 d₀² c_φ² - h₀² s_φ² - 2)`,
-     - `Im(q³) = q₀³ s_φ (3 c_φ² - s_φ²)` (Borromean 3-strand core),
-     - and for EVERY `n : ℕ`, `s_φ` divides `Im([n]_q)` (general induction: `s_φ = 0 → Im([n]_q) = 0`).
-   - Separates the two exact conjugation fixed loci: the unit circle `|q| = 1` (`cConj q = q⁻¹`)
-     versus QOU's hyperbolic real axis `q₀ > 1` (`cConj q = q ↔ s_φ = 0`).
-2. **Chiral Rephasing Invariance, Reduced Quark Mass `m_*`, & Jarlskog Discriminant (`Theorems 5–7`):**
-   - Exact invariance of `θ̄ = θ_QCD + argDetM` under axial `U(1)_A` chiral rephasing.
-   - Cleared 3-flavor reduced quark mass `m_* (m_d m_s + m_u m_s + m_u m_d) = m_u m_d m_s`:
-     chiral decoupling at `m_u = 0`, strict positivity `0 < m_* < m_u` for `0 < m_u < m_d < m_s`,
-     and exact strange-quark shift `m_* < m_*^{(2f)}`.
-   - Exact Jarlskog commutant mass discriminant `Δ_u Δ_d > 0` for strictly ordered 3-generation
-     quark masses, vanishing identically if any two same-charge quarks are degenerate.
-3. **Cleared EDM Sensitivity Transfer, `¹⁹⁹Hg` Schiff Moment, & Complex-`q` Phase Ceilings (`Theorems 8–12`):**
-   - Exact cleared two-sided nEDM bound transfer to `θ̄` and `φ_q`, and the `> 90×` squared
-     sensitivity hierarchy between Hecke skein phase (`κ_Hecke = d₀/h₀ > 19/2`) and quantum-doublet
-     phase (`h₀/d₀ < 2/19`) on QOU's window `1 < q₀`, `17 q₀² < 21`.
-   - Zero-SM-background BSM discovery window `(d_CKM, d_bound)`, `¹⁹⁹Hg` Schiff-moment isoscalar/
-     isovector factorization, and radiative `δθ̄_CKM` safety margin when `θ̄_tree = 0`.
-4. **Conditional `§3b-cond` Bridge Class, Constructive Non-Vacuity & Master Capstone (`Theorems 13–14`):**
+1. **Hermitian `3 × 3` Determinant Reality & Balanced Quantum-Integer Recurrence (`Theorems 1–4`):**
+   - Over any `[CommRing R]`, on ring-generic complex pairs `(x, y) ∈ R × R` with conjugation
+     `cConj (x, y) = (x, -y)`:
+     - Every `3 × 3` Hermitian determinant `hermitianDet3 a b c z1 z2 z3` has zero imaginary part.
+     - For real-oriented `q` (`q.2 = 0`, `qInv.2 = 0`), every balanced quantum integer `[n]_q`
+       (`∀ n : ℕ`) has zero imaginary part and satisfies `[n]_q = [n]_{q⁻¹}`.
+   - Under a perturbation `q = (q₀ c_φ, q₀ s_φ)`, `q⁻¹ = (q₀⁻¹ c_φ, -q₀⁻¹ s_φ)` with
+     `c_φ² + s_φ² = 1`, `q₀ q₀⁻¹ = 1`, `1 < q₀`:
+     - Exact formulas for `[2]_q`, `q - q⁻¹`, `Im([3]_q)`, `Im([4]_q)`, `Im(q³)`, `s_φ`
+       divisibility of `Im([n]_q)` for all `n : ℕ`, and `Im([2]_q) = 0 ↔ s_φ = 0`.
+     - Separation of conjugation fixed loci on `q₀ > 1`: `cConj q ≠ q⁻¹` while `cConj q = q ↔ s_φ = 0`.
+2. **Additive Shift Cancellation, Cleared Reduced Mass `m_*`, & Jarlskog Discriminant (`Theorems 5–7`):**
+   - Additive cancellation `(θ - (α_u + α_d)) + (argDetM + (α_u + α_d)) = θ + argDetM`.
+   - Cleared 3-flavor reduced mass `m_* (m_d m_s + m_u m_s + m_u m_d) = m_u m_d m_s`:
+     `m_u = 0 → m_* = 0`, `0 < m_* < m_u`, and `m_* < m_*^{(2f)}`.
+   - Jarlskog discriminant `Δ_u Δ_d > 0` for strictly ordered masses `0 < m_u < m_c < m_t`,
+     `0 < m_d < m_s < m_b`, vanishing when `m_u = m_c` or `m_d = m_s`.
+3. **Hyperbolic Ratio Bound (`361 h₀² < 4 d₀²`) & Elementary Linear Factorization (`Theorems 8–12`):**
+   - On `1 < q₀`, `q₀ q₀⁻¹ = 1`, `17 q₀² < 21`, proves `19 h₀ < 2 d₀` and `361 h₀² < 4 d₀²`.
+   - Elementary linear factorization and auxiliary ordered-difference helpers (note: the
+     hypothesis-restating safety margins `dBound - dCKM > 0`, `thetaBound - epsRad > 0` and
+     associativity/zero-product identities are NOT exported in the monograph package theorem
+     `strong_cp_real_q_orientation_and_edm_package`).
+4. **Conditional Premise Class, Constructive Non-Vacuity & Bundled Package (`Theorems 13–14`):**
    - Zero global instances, constructive rational witness (`q = 11/10`), standard axioms only.
 -/
 
@@ -151,11 +143,11 @@ theorem qIntC_bar_even {R : Type*} [CommRing R] (q qInv : R × R) :
         exact ⟨by ring, by ring⟩
       rw [hcomm, ih (m + 1) (by omega), ih m (by omega)]
 
-/-- Theorem 2 (Real-`q` Orientation Lock — Every Balanced Quantum Integer `[n]_q` Has Zero Imaginary Part):
-Whenever `q` and `qInv` are real-oriented (`q.2 = 0` and `qInv.2 = 0`), EVERY balanced quantum
-integer `[n]_q` (`∀ n : ℕ`) has strictly vanishing imaginary part `(qIntC q qInv n).2 = 0` AND
-is bar-even (`[n]_q = [n]_{q⁻¹}`), guaranteeing zero tree-level topological imaginary phase in the
-Hecke/Koszul skein trace without introducing an axion. -/
+/-- Theorem 2 (Real-`q` Balanced Quantum Integer Imaginary Vanishing & Bar-Evenness):
+Whenever `q` and `qInv` are real-oriented (`q.2 = 0` and `qInv.2 = 0`), every balanced quantum
+integer `[n]_q` (`∀ n : ℕ`) has zero imaginary part `(qIntC q qInv n).2 = 0` and satisfies
+`[n]_q = [n]_{q⁻¹}`. (Strong CP itself remains open; this theorem proves only the algebraic
+recurrence identity over `R × R`.) -/
 theorem real_q_balanced_quantum_integers_zero_imag_and_bar_even {R : Type*} [CommRing R]
     (q qInv : R × R) (hq : q.2 = 0) (hqInv : qInv.2 = 0) :
     ∀ n : ℕ, (qIntC q qInv n).2 = 0 ∧ qIntC q qInv n = qIntC qInv q n := by
@@ -640,5 +632,49 @@ theorem strong_cp_real_q_orientation_and_edm_master_capstone {R : Type*} [CommRi
     0 P.epsRad P.epsRad P.thetaBound rfl (by linarith [P.hepsPos] : -P.epsRad ≤ P.epsRad)
     (le_refl P.epsRad) P.hepsGap).2.2
   exact ⟨hDet, hReal, ⟨hStar.1, hStar.2.1, hStar.2.2.1⟩, hJ, hLev, hHg, hWin, hRad⟩
+
+/-- Bundled Stage-T2 monograph package unifying Hermitian `3 × 3` determinant reality, real-`q`
+balanced quantum-integer imaginary vanishing, 3-flavor reduced mass bounds (`0 < m_* < m_u`,
+`m_* < m_*2`), Jarlskog discriminant positivity, the hyperbolic ratio bound `361 h₀² < 4 d₀²`,
+complex-`q` phase perturbation formulas and `s_φ` divisibility, hyperbolic vs unit-circle
+conjugation fixed-locus separation, additive shift cancellation, and linear coupling factorization.
+(Hypothesis-restating EDM/radiative margins and trivial zero-product/associativity conjuncts are
+omitted; the strong-CP problem itself remains open.) -/
+theorem strong_cp_real_q_orientation_and_edm_package {R : Type*} [CommRing R]
+    [LinearOrder R] [IsStrictOrderedRing R]
+    [P : StrongCPRealQEDMPremise R]
+    (a b c kapS a0 a1 a2 c0 c1 thetaQCD argDetM alphaU alphaD cPhi sPhi : R)
+    (z1 z2 z3 : R × R)
+    (hTrig : cPhi ^ 2 + sPhi ^ 2 = 1) :
+    let q : R × R := (P.q0 * cPhi, P.q0 * sPhi)
+    let qInv : R × R := (P.q0Inv * cPhi, -(P.q0Inv * sPhi))
+    let h0 := P.q0 - P.q0Inv
+    let d0 := P.q0 + P.q0Inv
+    (hermitianDet3 a b c z1 z2 z3).2 = 0 ∧
+    (∀ n : ℕ, (qIntC (P.q0, 0) (P.q0Inv, 0) n).2 = 0) ∧
+    (0 < P.mStar ∧ P.mStar < P.mu ∧ P.mStar < P.mStar2) ∧
+    0 < jarlskogMassDiscriminant P.mu P.mc P.mt P.md P.ms P.mb ∧
+    361 * h0 ^ 2 < 4 * d0 ^ 2 ∧
+    (qIntC q qInv 2 = (d0 * cPhi, h0 * sPhi) ∧
+      cSub q qInv = (h0 * cPhi, d0 * sPhi) ∧
+      (qIntC q qInv 3).2 = 2 * d0 * h0 * cPhi * sPhi ∧
+      (qIntC q qInv 4).2 = h0 * sPhi * (3 * d0 ^ 2 * cPhi ^ 2 - h0 ^ 2 * sPhi ^ 2 - 2) ∧
+      (cMul q (cMul q q)).2 = P.q0 ^ 3 * sPhi * (3 * cPhi ^ 2 - sPhi ^ 2) ∧
+      (∀ n : ℕ, ∃ r : R, (qIntC q qInv n).2 = r * sPhi) ∧
+      ((qIntC q qInv 2).2 = 0 ↔ sPhi = 0)) ∧
+    (cMul q qInv = (1, 0) ∧ cNormSq q = P.q0 ^ 2 ∧ cConj q ≠ qInv ∧ (cConj q = q ↔ sPhi = 0)) ∧
+    ((thetaQCD - (alphaU + alphaD)) + (argDetM + (alphaU + alphaD)) = thetaQCD + argDetM) ∧
+    (kapS * (a0 * (c0 * P.mStar * (thetaQCD + argDetM)) +
+        a1 * (c1 * (P.md - P.mu) * (thetaQCD + argDetM)) + a2 * 0) =
+      kapS * (a0 * c0 * P.mStar + a1 * c1 * (P.md - P.mu)) * (thetaQCD + argDetM)) := by
+  have hCap := strong_cp_real_q_orientation_and_edm_master_capstone a b c kapS a0 a1 a2 z1 z2 z3
+  have hPert := complex_q_phase_perturbation_exact_imag_shifts P.q0 P.q0Inv cPhi sPhi P.hq1 P.hInv
+  have hLoc := hyperbolic_real_q_separates_from_unit_circle_locus
+    P.q0 P.q0Inv cPhi sPhi P.hq1 P.hInv hTrig
+  have hAx := (theta_bar_axial_rephasing_invariance thetaQCD argDetM alphaU alphaD).1
+  have hHg := (hg199_schiff_moment_isoscalar_isovector_factorization
+    kapS a0 a1 a2 c0 c1 P.mStar P.md P.mu (thetaQCD + argDetM)).2
+  exact ⟨hCap.1, hCap.2.1, hCap.2.2.1, hCap.2.2.2.1, hCap.2.2.2.2.1,
+    hPert, hLoc, hAx, hHg⟩
 
 end QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge
