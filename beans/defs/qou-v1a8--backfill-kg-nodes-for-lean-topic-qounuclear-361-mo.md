@@ -106,3 +106,6 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 
 ## 2027-01-01T19:57Z — 20537 merged
 - All 13 results are on main. 249 of 645 QOU.Nuclear modules still have neither a block nor an internal label. The owner is asked on a card which Claude takes them.
+
+## 2027-01-01T19:58Z — the 249 remaining modules are taken
+- Owner's tap 19:58:39Z "Continue here": the project thread "Write paper blocks for the physics clusters" does the remaining 249 QOU.Nuclear modules, branch claude/nuclear-kg-backfill-2027-01-01. Other agents: please do not start a second backfill of this topic.
