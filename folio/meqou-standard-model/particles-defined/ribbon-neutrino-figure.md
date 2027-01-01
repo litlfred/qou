@@ -1,1 +1,1 @@
-**Figure (the neutrino).** The neutrino: one strand with one full twist. Nothing crosses, so there is no tetrahedron, and it closes to the unknot with framing $+1$. Right: the closure of $\sigma_0 \in B_2$ is the same framed unknot, with a crossing in place of the twist. It belongs to [this block](#def:neutrino-knot).
+**Figure (the neutrino).** This picture goes with [the block above](#def:neutrino-knot).

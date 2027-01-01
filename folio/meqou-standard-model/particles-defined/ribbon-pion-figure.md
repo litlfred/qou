@@ -1,1 +1,1 @@
-**Figure (the pion π⁺).** The pion $\pi^+$, an up quark and an anti-down quark with the mass word $\sigma_0^2$. Each strand goes once round the other, which takes two tetrahedra. Closing the strands gives the positive Hopf link, with linking number $+1$. Words are read from bottom to top. It belongs to [this block](#def:pion).
+**Figure (the pion π⁺).** This picture goes with [the block above](#def:pion).

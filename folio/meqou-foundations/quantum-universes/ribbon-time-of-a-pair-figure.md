@@ -1,1 +1,1 @@
-**Figure (the turn of a pair).** The Time axiom $T_{X \otimes Y} = M_{X,Y} \circ (T_X \otimes T_Y)$. One turn of the pair is one turn of each strand, drawn as a full twist of its ribbon, followed by the double crossing $M_{X,Y}$, drawn as two tetrahedra. Each crossing is one tetrahedron, and its two ribbons are the middle thirds of its faces. The picture is read from bottom to top. It belongs to [this block](#def:quantum-universe).
+**Figure (the turn of a pair).** This picture goes with [the block above](#def:quantum-universe).

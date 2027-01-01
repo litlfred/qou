@@ -1,1 +1,1 @@
-**Figure (the word of the Z boson).** The word of the $Z$ boson, $\sigma_0^6$: six tetrahedra one above the other. Closing the strands gives the torus link $T(2,6)$, with linking number $3$. That this word is the $Z$ boson is conditional on the electroweak torus-link identification. Words are read from bottom to top. It belongs to [this block](#def:z-boson).
+**Figure (the word of the Z boson).** This picture goes with [the block above](#def:z-boson).

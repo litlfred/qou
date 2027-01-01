@@ -1,1 +1,1 @@
-**Figure (cap and cup between strands).** The cap followed by the cup, $e = \mathrm{coev} \circ \mathrm{ev}$, and the relation $e_1 e_2 e_1 = e_1$ on three strands. The middle part of $e_1 e_2 e_1$ is a snake, and it pulls straight. Nothing crosses, so there is no tetrahedron. It belongs to [this block](#prop:tl-relations-from-self-dual-strand).
+**Figure (cap and cup between strands).** This picture goes with [the block above](#prop:tl-relations-from-self-dual-strand).

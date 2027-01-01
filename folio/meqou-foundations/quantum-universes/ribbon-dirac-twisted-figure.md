@@ -1,1 +1,1 @@
-**Figure (the twist of a connection by a one-form).** The twist of a connection by a one-form $a$, item 4. The first term is the Reeb term of the connection $\nabla_E$ on the module $E$. In the second the one-form $a$ starts a strand of its own, the map $\iota$ turns it into an element of $A$, and $E$ takes it in by its right action. It belongs to [this block](#prop:module-connection-twist).
+**Figure (the twist of a connection by a one-form).** This picture goes with [the block above](#prop:module-connection-twist).

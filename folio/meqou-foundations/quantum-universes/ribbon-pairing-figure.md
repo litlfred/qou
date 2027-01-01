@@ -1,1 +1,1 @@
-**Figure (the Frobenius pairing is a cap).** The Frobenius pairing $\int ab$. Left: two strands of the aether $A$ are multiplied into one, and the integral ends it. Right: the same map drawn as a cap. It belongs to [this block](#def:frobenius-pairing).
+**Figure (the Frobenius pairing is a cap).** This picture goes with [the block above](#def:frobenius-pairing).

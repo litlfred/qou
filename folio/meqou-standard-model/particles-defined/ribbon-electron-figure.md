@@ -1,1 +1,1 @@
-**Figure (the electron).** The electron $e^- = \sigma_0\sigma_1\sigma_0$: three positive crossings, three tetrahedra. Closing the strands gives the positive Hopf link, with two components and linking number $+1$. The three strands carry $V$. Words are read from bottom to top. It belongs to [this block](#def:electron-knot).
+**Figure (the electron).** This picture goes with [the block above](#def:electron-knot).

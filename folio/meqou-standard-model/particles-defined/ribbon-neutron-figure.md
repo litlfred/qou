@@ -1,1 +1,1 @@
-**Figure (the neutron).** The neutron: one up quark and two down quarks on the Borromean braid $(\sigma_0\sigma_1^{-1})^3$. The braid is the proton's, and only the strands are different. Words are read from bottom to top. It belongs to [this block](#def:categorical-neutron).
+**Figure (the neutron).** This picture goes with [the block above](#def:categorical-neutron).

@@ -1,1 +1,1 @@
-**Figure (the snake identities).** The two snake identities. A strand that bends up, over and down again can be pulled straight. The cup is the coevaluation and the cap is the evaluation. Nothing crosses, so there is no tetrahedron. The picture is read from bottom to top. It belongs to [this block](#def:snake-identity).
+**Figure (the snake identities).** This picture goes with [the block above](#def:snake-identity).

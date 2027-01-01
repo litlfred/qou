@@ -1,1 +1,1 @@
-**Figure (the strands V, W and L).** The three strands of the Standard Model and how they end: the line $L$ against its dual $L^*$, two strands $V$ in $\Lambda^2 V$, and three strands $W$ in $\Lambda^3 W$. Here $V$ is blue, $W$ is red and $L$ is purple. It belongs to [this block](#def:standard-model).
+**Figure (the strands V, W and L).** This picture goes with [the block above](#def:standard-model).

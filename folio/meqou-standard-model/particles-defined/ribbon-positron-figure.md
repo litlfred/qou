@@ -1,1 +1,1 @@
-**Figure (the positron, mirror picture).** The mirror picture of the positron, $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ on the dual strands $V^*$. Every tetrahedron of the electron is replaced by its mirror image. Closing the strands gives the negative Hopf link, with linking number $-1$. Words are read from bottom to top. It belongs to [this block](#def:positron-knot).
+**Figure (the positron, mirror picture).** This picture goes with [the block above](#def:positron-knot).

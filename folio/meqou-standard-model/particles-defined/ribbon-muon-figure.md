@@ -1,1 +1,1 @@
-**Figure (the muon).** The muon $\mu^- = \sigma_0^4\sigma_1^{-1}$: four positive crossings on the left and one negative crossing on the right. Closing the strands gives the torus link $T(2,4)$, with linking number $2$. Words are read from bottom to top. It belongs to [this block](#def:muon).
+**Figure (the muon).** This picture goes with [the block above](#def:muon).

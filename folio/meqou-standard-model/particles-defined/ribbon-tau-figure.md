@@ -1,1 +1,1 @@
-**Figure (the tau lepton).** The tau lepton $\tau^- = \sigma_0^6\sigma_1^{-1}$: six positive crossings on the left and one negative crossing on the right. Closing the strands gives the torus link $T(2,6)$, with linking number $3$. Words are read from bottom to top. It belongs to [this block](#def:tau-lepton).
+**Figure (the tau lepton).** This picture goes with [the block above](#def:tau-lepton).

@@ -1,1 +1,1 @@
-**Figure (the mass word of the Higgs boson).** The mass word of the Higgs boson, $\sigma_0^8$: eight tetrahedra one above the other. Closing the strands gives the torus link $T(2,8)$, with linking number $4$. That this word gives the mass rests on the electroweak torus-link identification, which is a conjecture. Words are read from bottom to top. It belongs to [this block](#def:higgs-boson).
+**Figure (the mass word of the Higgs boson).** This picture goes with [the block above](#def:higgs-boson).
