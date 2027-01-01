@@ -424,7 +424,7 @@ def _split_dc(hdr: list[str], cells: list[str], n: int) -> list[str]:
     if n == 1:
         return cells[:ri] + ["---:"] + cells[ri + 1:]
     rel, stc = cells[ri], cells[si]
-    m = re.search(r"\*\*\[([\w ]+)\]", stc)
+    m = re.search(r"\*\*\[([\w :,]+)\]", stc)
     word = m.group(1) if m else "Unclassified"
     c = "input" if word == "Calibration" else rel
     for lab, key in _NEUTRON_ROWS:
@@ -512,7 +512,7 @@ def _to_percent(cell: str) -> str:
 
 def _short_status(cell: str) -> tuple[str, str]:
     """Status cell -> (status word with its links, the remark for the note). The remark keeps the full text."""
-    m = re.match(r"\s*(\*\*\[[\w ]+\]\([^)]*\)\*\*)", cell)
+    m = re.match(r"\s*(\*\*\[[\w :,]+\]\([^)]*\)\*\*)", cell)
     if not m:
         return cell, ""
     links = re.findall(r"\[`conj:[^`]*`\]\([^)]*\)|\[main theorem or derivation\]\([^)]*\)", cell)
@@ -760,7 +760,7 @@ _D2 = "[§2d](#2d-mass-and-binding-rows-every-conditional-under-them)"
 
 def _status_word(cell: str) -> str:
     """The linked status word alone: the key table points to §3 for the theorems and conjectures."""
-    m = re.match(r"\s*(\*\*\[[\w ]+\]\([^)]*\)\*\*)", cell)
+    m = re.match(r"\s*(\*\*\[[\w :,]+\]\([^)]*\)\*\*)", cell)
     return m.group(1) if m else re.sub(r"\s*\[\d+\]$", "", cell)
 
 
@@ -1293,11 +1293,11 @@ _DASH_PARTS = (
     ("derived", "Derived from the calibrations, with no named conjecture and no choice",
      ("derived",)),
     ("conditional", "Conditional on a named conjecture or identification",
-     ("conditional", "identification")),
+     ("conditional", "identification", "sm-axioms")),
     ("selected", "Resting on a selection (a choice or fit) or not yet classified",
      ("selected", "unclassified", None)),
 )
-_MADE_RE = re.compile(r"#estimate-status-(calibration|derived|conditional|selected|identification|unclassified)\}")
+_MADE_RE = re.compile(r"#estimate-status-(sm-axioms|calibration|derived|conditional|selected|identification|unclassified)\}")
 
 
 def _dash_made(row: str) -> str | None:
@@ -1775,6 +1775,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         return f" via [main theorem or derivation]({r['basis']})"
 
     def _st(rid: str) -> str:
+        r = es_rows.get(rid, {})
+        if r.get("sm_axioms"):  # owner ruling 2027-01-01: the label names the axioms
+            return (f"**[SM axioms: {', '.join(r['sm_axioms'])}]({gl_rel})** (the [Standard Model axioms]({r['basis']}); "
+                    f"{r['sm_axioms_note']}){_deps_md(rid)}")
         return f"**[{_status(rid)}]({gl_rel})**{_derived_md(rid)}{_conj_md(rid)}{_deps_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
@@ -3859,7 +3863,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(kp_pdg_r, 9)} ± {_fmt_sci(_m(obs['mk_over_mpi']['sigma_exp']), 2)}` | `{_fmt_sci(_m(obs['mk_over_mpi']['sigma_pred']), 3)}` | "
         f"`{_fmt_rel_human(kp_a3_ppb / TEN_9)}` | `{_fmt_ppq(kp_a3_ppb / TEN_9)}` | `< 0.01σ` | Not credited (Selected) | "
         f"{_st('mk_over_mpi')}: [`thm:strange-fusion-pair-selection-and-dashen-shift`](folio/meqou-standard-model/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.md) "
-        f"(axioms `S1+S2` isolate $(3,4)$ among all `15` two-row fusion pairs $1\\le a < b\\le 6$, coinciding at $h=4$ with $[3]_q[h]_q = [h-1]_q[h]_q$ before diverging by `+{_fmt_fixed(_m(kpsc['two_row_fusion_ladder_15_pairs']['h5_pion_vs_predecessor_gap']), 4)}` at $h=5$; "
+        f"(two pair rules, lowest channel $[2]_q$ and highest channel $[6]_q$, isolate $(3,4)$ among all `15` two-row fusion pairs $1\\le a < b\\le 6$, coinciding at $h=4$ with $[3]_q[h]_q = [h-1]_q[h]_q$ before diverging by `+{_fmt_fixed(_m(kpsc['two_row_fusion_ladder_15_pairs']['h5_pion_vs_predecessor_gap']), 4)}` at $h=5$; "
         f"bare strong $\\sqrt{{[3]_{{q_0}}[4]_{{q_0}}}} = {_fmt_fixed(_m(kp_a0['pred_ratio_85dps']), 6)}$ `{_fmt_fixed(_m(kp_a0['err_vs_pdg_charged_ppm']), 2, signed=True)} ppm`, chiral-limit equal Dashen shift `{_fmt_fixed(_m(kp_a1['pred_ratio_85dps']), 6)}` `{_fmt_fixed(_m(kp_a1['err_vs_pdg_charged_ppm']), 2, signed=True)} ppm` strictly downward, vs unsubtracted short-distance $+(\\alpha_{{\\mathrm{{EM}}}}/\\pi)(1+\\ln(1+\\hbar_{{q_0}}))$ **`{_fmt_fixed(kp_a3_ppb, 2, signed=True)} ppb`**, sqrt `{_fmt_fixed(_m(kp_a4['err_vs_pdg_charged_ppb']), 2, signed=True)} ppb`, `[1/1]` Padé `{_fmt_fixed(_m(kp_a5['err_vs_pdg_charged_ppb']), 2, signed=True)} ppb`, order-2 jet spread `{_fmt_fixed(_m(kp_em['order2_jet_spread_ppb_across_log_sqrt_pade']), 2)} ppb`; remains **Selected** pending $h=5$ & radiative counterterm derivation) |"
     )
     elem_rows.append(
@@ -4343,7 +4347,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG, 4 loops) | `{_fmt_fixed(as_pub, 6)}` | "
             f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_pub_rel)}` | "
             f"`{_fmt_ppq(as_pub_rel)}` | **`{_fmt_fixed(as_pub_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, (S3) $n_f = 3$ at the anchor and (S5) $m_\\tau(q_0)$ from the Koide relation, for which no derived τ-word mass exists; the charm and bottom thresholds are the paper's own $\\overline{{m}}_c(\\overline{{m}}_c) = {_fmt_fixed(as_mc_thr, 4)}$ and $\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(as_mb_thr, 4)}\\;\\mathrm{{GeV}}$, both Selected rows, so no measured quark mass enters; the value is the four-loop run with three-loop decoupling at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$; the quark masses are themselves run with an $\\alpha_s$ value and the coupled system is not iterated): [`prop:exact-two-loop-qcd-upward-compression`](folio/meqou-annexes/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
+            f"**[Selected]({gl_rel})** (SM axiom S0 fixes the three colours; the free choices that remain are (a) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (b) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, (c) $n_f = 3$ at the anchor and (d) $m_\\tau(q_0)$ from the Koide relation, for which no derived τ-word mass exists; the charm and bottom thresholds are the paper's own $\\overline{{m}}_c(\\overline{{m}}_c) = {_fmt_fixed(as_mc_thr, 4)}$ and $\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(as_mb_thr, 4)}\\;\\mathrm{{GeV}}$, both Selected rows, so no measured quark mass enters; the value is the four-loop run with three-loop decoupling at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$; the quark masses are themselves run with an $\\alpha_s$ value and the coupled system is not iterated): [`prop:exact-two-loop-qcd-upward-compression`](folio/meqou-annexes/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
             f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression; two loops on the same thresholds give `{_fmt_fixed(as_2l, 5)}` ({_fmt_fixed(as_2l_pull, 2, signed=True)}σ); $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`; the earlier thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$, which with these decoupling constants assert $\\overline{{m}}_c = 1.777$ and $\\overline{{m}}_b = 5.409\\;\\mathrm{{GeV}}$, give `{_fmt_fixed(as_q0_2l, 5)}–{_fmt_fixed(as_q0_4l, 5)}` (2L–4L) and are kept as a comparison arm) |"
         ),
         (
@@ -5367,7 +5371,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Common-`2 GeV` 2-loop Lambert-$W_{{-1}}$ mass ratios + $[2]_{{q_0}}[3]_{{q_0}}=6$ TBM / Bring-$\\mathbb{{Z}}_5$ phase | "
             f"`{_fmt_fixed(vub_p, 6)}` | `{_fmt_fixed(vub_e, 6)} ± {_fmt_fixed(vub_u, 6)}` | "
             f"`{_fmt_rel_human(vub_rel)}` | `{_fmt_ppq(vub_rel)}` | **`{_fmt_fixed(vub_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (one framing for all four quantities, the unframed arm, fixed structurally before any rescore: it realises the skew-Cayley class as stated, while the framed arm adds a $q_0$ factor on the 2–3 down step that nothing derives; measured quark masses enter the arm); stated as conditional on [`conj:common-scale-skew-cayley-ckm-texture`](folio/meqou-annexes/appendix-standard-model/common-scale-skew-cayley-ckm-texture.md): "
+            f"**[Selected]({gl_rel})** (SM axiom S2 fixes the three generations; one framing for all four quantities, the unframed arm, fixed structurally before any rescore: it realises the skew-Cayley class as stated, while the framed arm adds a $q_0$ factor on the 2–3 down step that nothing derives; measured quark masses enter the arm); stated as conditional on [`conj:common-scale-skew-cayley-ckm-texture`](folio/meqou-annexes/appendix-standard-model/common-scale-skew-cayley-ckm-texture.md): "
             f"unframed $J_{{\\mathrm{{CP}}}} = {_fmt_sci(jcp_p, 4)}$ (**`{_fmt_fixed(jcp_pull, 2, signed=True)}σ`**), $\\lvert V_{{cb}}\\rvert = {_fmt_fixed(vcb_un, 5)}$ "
             f"(**`{_fmt_fixed(vcb_un_pull, 2, signed=True)}σ`**), $\\delta_{{\\mathrm{{CKM}}}} = {_fmt_fixed(dckm_un, 2)}°$ (**`{_fmt_fixed(dckm_un_pull, 2, signed=True)}σ`**); "
             f"Bring-$\\mathbb{{Z}}_5$ pentagon holonomy rotates unitarity-triangle $\\alpha$ to **`84.60°` (`-0.13σ`** vs `85.2 ± 4.8°`), $\\lvert\\bar\\theta_{{\\mathrm{{tree}}}}\\rvert < 10^{{-98}}$ (`0` fit) |"
@@ -6823,7 +6827,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             names = seen.setdefault(_status(rid), [])
             if lbl not in names:
                 names.append(lbl)
-        order = ["Derived", "Selected", "Conditional", "Identification", "Unclassified", "Calibration"]
+        order = ["Derived", "SM axioms", "Selected", "Conditional", "Identification", "Unclassified", "Calibration"]
         return "; ".join(f"{k} ({', '.join(seen[k])})" for k in order if k in seen)
 
     nuc_m_1s = sum(1 for x in nuclide_records if x["m_pull"] <= mpf(1))
@@ -6867,7 +6871,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`0` ($Q, \\mathrm{{CH_4, CO_2}}$), `{_fmt_ppq(alpha_fc_ppb / TEN_9)}` (Form C), `{_fmt_ppq(_ae_rel)}` ($a_e$) | "
             f"**`16 / 28`** ($Q$, $\\mathrm{{CH_4, CO_2}}$, Form C, $a_e$, Muonium $1S\\text{{–}}2S$, EWPO $(S,T,U)/\\sin^2\\theta_{{\\mathrm{{eff}}}}/R_b/R_c/A_\\ell/A_b$) | **`22 / 28`** | "
             f"**Derived** $\\theta(\\mathrm{{CH_4}}), \\theta(\\mathrm{{CO_2}})$ (`0` err); **Exact** $Q$; **Form C** (`-0.16σ`, $6.13\\times$ sunset), **12-digit $a_e$** (`{_fmt_fixed(_ae_pull, 3, signed=True)}σ`), **15-digit H $1S\\text{{–}}2S$** (`+0.033 ppb`), **13-obs EWPO**, **9-ch $\\Gamma_H$** (`-2.17%`, $N_g=4$ excl. `52.5σ`), **Row-3 $\\theta(\\mathrm{{H_2S}})$** (`92.412°`, `+0.328%`) & **pure-QOU $L_{{\\mathrm{{vap}}}}$** (`40.479 kJ/mol`, `-0.438%`, `0` empirical $E_{{\\mathrm{{OH}}}}$) | "
-            f"$Q, \\mathrm{{CH_4, CO_2}}$ exact (`0 ppQ`); Form C `2.41e4 ppQ`, $a_e$ `4.41e4 ppQ` | Derived ($\\mathrm{{CH_4, CO_2}}$); Conditional rest (`0` fit) |"
+            f"$Q, \\mathrm{{CH_4, CO_2}}$ exact (`0 ppQ`); Form C `2.41e4 ppQ`, $a_e$ `4.41e4 ppQ` | Derived ($\\mathrm{{CH_4, CO_2}}$); SM axioms S0, S1 ($Q$); Conditional rest (`0` fit) |"
         ),
         (
             f"| **4. Weak $\\beta$-Decay, CKM & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$, Pathway A1 $Q_\\beta(n)$ & $\\tau_n$, Dirac-cavity $g_A^{{(0)}}$, $q_0$-framed 4L QCD CKM, $\\Gamma_p = 0$ | `8` | "
@@ -7352,8 +7356,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     def _made(rid: str | None) -> str:
         st = _status(rid) if rid else "Unclassified"
-        cell = _ref(st.lower(), st.lower())
         r = es_rows.get(rid or "", {})
+        word = f"SM axioms {', '.join(r['sm_axioms'])}" if r.get("sm_axioms") else st.lower()
+        cell = _ref(word, st.lower().replace(" ", "-"))
         if st in ("Conditional", "Identification"):
             # Paper-internal links to the conjectures (or identifications) the row rests on (owner, 2026-12-04).
             links = [f"[{c['label'].split(':', 1)[1]}](#{c['label']})" for c in r.get("conjectures", [])]
