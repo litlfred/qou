@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T20:33:45.706937+00:00",
-  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T18:06:30.240780+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "ohtsuki_series_equals_false_theta_expansion",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 36,
   "computation": "mu-p-sigma235-borel-resummation",
   "scriptFile": "mu_p_sigma235_borel_resummation_probe.py",
-  "scriptHash": "f14123cc19d3",
-  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
+  "scriptHash": "7d632b60473b",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,12 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
