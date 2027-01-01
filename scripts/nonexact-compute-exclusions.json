@@ -1,6 +1,9 @@
 {
  "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns, or an owner card admits an exploratory probe that runs outside production (the reason row says so).",
  "python": {
+  "computations/probes/shell_smoothing_box/large_nucleus_expansion.py": {
+   "*": "Diagnostic script: smooth part of the shell term as a large-nucleus expansion, with numerical levels, quadrature and a fit of two coefficients; feeds no predicted value or proof, only the table of a negative result. Owner card tap 2027-01-01 19:58:35Z \"Yes, admit it\", PR #22588."
+  },
   "computations/probes/shell_smoothing_box/hbar_expansion.py": {
    "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
   },
