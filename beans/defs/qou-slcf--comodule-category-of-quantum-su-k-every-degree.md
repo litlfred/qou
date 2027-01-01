@@ -9,7 +9,7 @@ tags:
     - axioms
     - coordinate-free
 created_at: 2027-01-01T14:25:00Z
-updated_at: 2027-01-01T16:14:32Z
+updated_at: 2027-01-01T18:45:00Z
 parent: qou-sdgk
 ---
 
@@ -33,14 +33,17 @@ So general k costs no more than k = 3 for everything except possibly the crossin
 ## Plan
 
 1. **Strand and volume form, every k, no crossing form.** `Y` = the standard comodule of `O_q(SL_k)`; coform and top projection = the q-antisymmetric tensors as comodule maps; feed `noetherAxioms_of_quantumForm`. Discharges the volume form hypothesis. Needs no k-th root of q. **Done**, draft PR #22481 (head `411535941f`, stacked on #22458): `strand_noetherAxioms`, N0 and N2 for every k >= 3 and every unit q. "No self-pairing" is proved there too, by the torus, without a crossing.
-2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis. **Done**, draft PR #22484 (head `48d20ad010`, stacked on #22481): `slQuasitriangular`, every k, every commutative ring, units q and r with r^k q = 1.
+2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis. **Done**, draft PR #22484 (head `e938d938c0`, stacked on #22481): `slQuasitriangular`, every k, every commutative ring, units q and r with r^k q = 1.
 3. **Then** N1, W3 and the crossing clause of W2. **Done**, same PR: `strand_hiddenFree_iff`, `strand_chirality`, `strandForm_crossing`.
-4. **The full turn, and the rest of W2.** Owner card, 2027-01-01, relayed by swarm manager #2 (message queued 15:23:02Z), verbatim: "A Go on (Recommended)", on "Strands of every degree k: the crossing is proved in Lean for every k. Go on to the full turn of a ribbon (the twist) for every k?" **Done**, draft PR #22489 (head `5c59422a9e`, stacked on #22484): `slBalancing`, a balancing for every k; `strand_twist`, a full turn is the number `r q^k`; `strandForm_antisymmetric_iff`, W2 holds for k >= 2 exactly if k = 2 or `1 + r q^-1` is no zero divisor.
+4. **The full turn, and the rest of W2.** Owner card, 2027-01-01, relayed by swarm manager #2 (message queued 15:23:02Z), verbatim: "A Go on (Recommended)", on "Strands of every degree k: the crossing is proved in Lean for every k. Go on to the full turn of a ribbon (the twist) for every k?" **Done**, draft PR #22489 (head `d87c310dfa`, stacked on #22484): `slBalancing`, a balancing for every k; `strand_twist`, a full turn is the number `r q^k`; `strandForm_antisymmetric_iff`, W2 holds for k >= 2 exactly if k = 2 or `1 + r q^-1` is no zero divisor.
 5. **Time and Frame.** Owner card, 2027-01-01, relayed by swarm manager #2 (message queued 15:40:07Z), verbatim: "A Both (Recommended)", on "Strands of every degree k: go on to the last two parts, the time and the frame, so a quantum universe with such a strand is proved to exist for each k?" **Done**, Lean only, every k, every commutative ring, units q and r with r^k q = 1 and no other condition:
-   - Time: draft PR #22495 (head `3eeb1061aa`, stacked on #22489): `sl_time_moves`, `sl_dualsKeepTime`.
-   - Frame: draft PR #22497 (head `1f202110ad`, stacked on #22495): `slUniverse : StrandUniverse`, and for a general Hopf algebra with a dual quasitriangular form whose coefficients span, `HopfTransmutation.frame_universal`. No coend, completion or integral was needed.
+   - Time: draft PR #22495 (head `4bf1d9561f`, stacked on #22489): `sl_time_moves`, `sl_dualsKeepTime`.
+   - Frame: draft PR #22497 (head `09ca793fca`, stacked on #22495): `slUniverse : StrandUniverse`, and for a general Hopf algebra with a dual quasitriangular form whose coefficients span, `HopfTransmutation.frame_universal`. No coend, completion or integral was needed.
 6. **Open, small:** the k = 2 files (`OqSU2Transmutation` to `OqSU2UniversalFrame`, `OqSU2Comodules`) hold the same argument as the new general files in `MathlibExt/DualQuasiBialgebra/`; they could be derived from them.
-7. **Open, not covered by a card:** axioms W0 (duals of every object with a finitely generated projective fibre) and W1 (a faithful invariant integral) for k >= 3.
+7. **W0 and W1** (hold lifted by the owner, see qou-vwl3). W0 **done** for every k, draft PR #22500 (head `c68cab4ea9`, stacked on #22497): `RibbonHopf.rigid`. W1 there is reduced to an invariant functional that detects every element for the ordinary product; that functional is piece 5 of qou-vwl3.
+   - **Exterior powers, every k: done**, draft PR #22506 (head `8ad5c5ede8`, stacked on #22500): `strandExterior`, rank k choose j, and `strand_hasTrivialDet`, if 1 + q^2 is a unit. N0 and N2 now hold for every k >= 2.
+   - **Elementary strand, independent strands: done**, draft PR #22519 (head `a0f471a18b`, stacked on #22506): `strand_elementary`, `separated_factors`.
+   - The product of strands and lines is draft PR #22525; its state is in qou-vwl3.
 8. **Before merge:** independent Lean check by the manager, and a full QOU build of the stack; neither was run here.
 
 ## The factorial `[k-1]!` is not a condition on the strand (corrected 2027-01-01)
