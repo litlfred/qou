@@ -20,6 +20,35 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f2baaeb31f2d",
+          "ts": "bf4eb6fb0102"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "adc21792ee02",
+          "ts": "4575a1fd1c66"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in q-geometry (PR #22346); mathematical statement and Lean equivalence unchanged."
       }
     ],
     "proof-statement-integrity": [

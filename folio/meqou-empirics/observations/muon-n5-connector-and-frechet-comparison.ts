@@ -11,6 +11,7 @@ export default remark({
     "jones1987",
     "codata2022",
     "manin-marcolli2002",
+    "pdg2024",
   ],
   computation: {
     engine: "mpmath",

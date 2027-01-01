@@ -12,11 +12,11 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation: the forgetful functor $\tau$ | [sec:tau-notation](#meqou-foundations:sec:tau-notation) | [Quantum Universes](#meqou-foundations:chap:qu) |
 | Notation: $\dagger$, $\ast$, and the physicist's adjoint | [rem:dagger-notation](#meqou-foundations:rem:dagger-notation) | [Quantum Universes](#meqou-foundations:chap:qu) |
 | Integral notation and the Frobenius form | [sec:frobenius-integration](#meqou-foundations:sec:frobenius-integration) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
+| Bar-involution | [def:bar-involution](#meqou-foundations:def:bar-involution) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Notation and special cases | [sec:notation-special-cases](#meqou-foundations:sec:notation-special-cases) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Notation for the categorical action | [sec:categorical-action-notation](#meqou-foundations:sec:categorical-action-notation) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#meqou-foundations:ex:categorical-action-notation-su2) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#meqou-foundations:sec:webster-inner-product) | [Models of QOUs](#meqou-foundations:chap:models-qou) |
-| Bar-involution | [def:bar-involution](#meqou-foundations:def:bar-involution) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
 | Knot and link notation | [sec:knot-notation-convention](#meqou-foundations:sec:knot-notation-convention) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#meqou-foundations:rem:markov-disambiguation) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#meqou-foundations:rem:bar-involution-properties) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
@@ -38,7 +38,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Particle notation | [sec:particle-knot-notation](#meqou-standard-model:sec:particle-knot-notation) | [Particles](#meqou-standard-model:chap:particles-defined) |
 | Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#meqou-standard-model:prose:intro-physics-notation-translation) | [Particles](#meqou-standard-model:chap:particles-defined) |
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#meqou-standard-model:rem:jet-prefix-gb-filtration-evidence) | [Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower](#meqou-standard-model:chap:mass-habiro-plancherel) |
-| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 \cite{ame2020} cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
+| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Transfer Matrices, Interaction Matrices and Pauli Witnesses](#app:transfer-matrices) |
 
 ### Volume 3: Empirics

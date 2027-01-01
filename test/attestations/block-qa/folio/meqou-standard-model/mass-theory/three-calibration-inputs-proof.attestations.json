@@ -723,6 +723,20 @@
         "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/mass-theory/three-calibration-inputs-proof.md:10 still contains the ungrammatical sweep substitution 'The modulus q_0 is pinned canonical by the dimensionless ratio m_p/m_e'."
+      },
+      {
+        "field_hash": {
+          "md": "8c4bf332e5b9",
+          "ts": "6c838dee8b81"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced ungrammatical 'pinned canonical by' with 'fixed canonically by' and removed the two spaced em-dashes."
       }
     ]
   }

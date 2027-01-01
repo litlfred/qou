@@ -12,10 +12,10 @@ export default remark({
     "constructivist",
     "computation",
   ],
-  interprets: "thm:divided-power-corpus-bridges-and-recurrences",
+  interprets: "meqou-geometry-and-mass:thm:dp-cluster-and-recurrence-bridges",
   uses: [
-    "thm:divided-power-corpus-bridges-and-recurrences",
-    "thm:divided-power-generating-functions",
+    "meqou-geometry-and-mass:thm:dp-cluster-and-recurrence-bridges",
+    "meqou-geometry-and-mass:thm:dp-generating-functions-and-cumulants",
   ],
   cites: ["berthelot1974", "habiro2008"],
   authorNotes: [

@@ -37,19 +37,7 @@ The second additive term $\alpha/(4\pi) \approx {{ qou.computations.alpha-em-no-
 
 **Conjectural physical interpretation**
 
-The numerical match supports a structural decomposition:
-
-$$
-  \frac{1}{\alpha_{EM}}
-  \;=\;
-  q\cdot[9]_q\cdot[10]_q
-  \;+\;
-  \frac{2g}{4\pi(g-1)}
-  \;+\;
-  \mathcal{O}(\alpha).
-$$
-
-The $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ derives from the unique pair of genus-$4$ torus knots $\{T_{2,9}, T_{3,5}\}$ ([force-carrier uniqueness](#meqou-standard-model:prop:force-carrier-bring-uniqueness)). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
+In the additive decomposition above, the $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ derives from the unique pair of genus-$4$ torus knots $\{T_{2,9}, T_{3,5}\}$ ([force-carrier uniqueness](#meqou-standard-model:prop:force-carrier-bring-uniqueness)). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
 
 > **Conditional theorem.** The constant $2/(3\pi) = b_1/\mathrm{Area}$ is proved at $g = 4$ without further hypotheses. What is assumed is the following. (i) The additive postulate itself: that the zero-mode density is added to $1/\alpha_{EM}$. (ii) The $[10]_q$ tree coefficient of $T_{3,5}$, which holds only for one choice of character weights. (iii) The normalisation $[2]_q/(8\pi)$ of the one-loop term. (iv) The coefficient $c$ of the next-order term $\alpha\,[2]_q/(8\pi)\,(1 - c\,h^2\alpha)$, $h = q - q^{-1}$. The archimedean dilogarithm limit holds on $[0,1)$, which covers every argument used here. Bloch-Suslin pentagon uniqueness holds only for the zero functor on the reals and carries no content. A Bloch-group class realising $2/(3\pi)$ is not needed. At $q = 1$ the additive form keeps $2/(3\pi) + \alpha/(4\pi)$, while the [Chern-Simons correction form](#rem:em-coupling-chern-simons) reduces to the tree term. Neither is a truncation of the other.
 
@@ -57,6 +45,4 @@ The $g = 4$ structure of Bring's surface appears in both main terms. The tree-le
 |------|------|-------------------|-------------------|
 | Bare $q[9]_q[10]_q$ | multiplicative tree | $-1.55\times 10^{-3}$ | Derived |
 | [Conjectured Chern-Simons correction form](#rem:em-coupling-chern-simons) | multiplicative + Gram-det $\kappa$ | $-4\times 10^{-7}$ | $\kappa$ unproved |
-| **This conjecture (additive Bring zero-mode)** | $q[9]_q[10]_q + 2g/(4\pi(g-1))$ | $-4.2\times 10^{-6}$ | **Geometrically clean; one Bring-genus-4 quantity in each term** |
-
-The additive form provides the cleanest structure. It avoids fitted coefficients. Every factor maps to a known geometric or topological invariant of Bring's surface.
+| **This conjecture (additive Bring zero-mode)** | $q[9]_q[10]_q + 2g/(4\pi(g-1))$ | $-4.2\times 10^{-6}$ | One Bring genus-4 quantity in each term; conditional on (i)--(iv) |

@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/tetrahedral-electrical-stokes-binding-benchmark",
+    "path": "folio/meqou-empirics/observations/tetrahedral-electrical-stokes-binding-benchmark"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "266bc60af3e3",
+          "ts": "ceef7e5d5ade",
+          "lean": "c9685d0c535f",
+          "lean_statement": "c3265e2f9967"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Nuclear.ThreeDimTetrahedralVsOneDimChainSaturation: evaluation of the 3D simplicial FCC functional B_{3D}(Z, N), equatorial belt hoop lock, and general-d liquid-drop fissility benchmark inside the proton-anchored archimedean quantum universe at q_0.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      }
+    ]
+  }
+}

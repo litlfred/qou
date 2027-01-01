@@ -38,6 +38,23 @@
         },
         "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
         "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "d21c14fc86bd",
+          "ts": "96a81ac74a38",
+          "lean": "8ee61afd5070",
+          "lean_statement": "855ace899abd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/LiftingDescent/GmPrimitiveStatements.lean :: FormalGroups.gm_primitive_distribution over [CommRing R]: delta_1 pairs as f_1 = (df)(0), left convolution by delta_1 transposes (1 + t) d/dt, and when positive integers are units <delta_1 * mu, log(1+t)> = mu_0.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

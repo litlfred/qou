@@ -48,10 +48,21 @@ export default remark({
       date: "2026-12-30",
       body:
         "Wave-10 integration of PR #22000 (QOU.Nuclear.StrutinskyRenormalizedCollectiveZPEAndSub15MeVBridge, " +
-        "22 theorems; witness target5-strutinsky-renorm-zpe-sub15mev.witness.json): zero-fit " +
+        "22 theorems; witness target5-strutinsky-renorm-zpe-sub15mev.witness.json): " +
         "Strutinsky-renormalized collective ZPE reaching arm_6 1.4782 MeV (8.81 ppm) and arm_9 " +
         "1.4746 MeV (0.0972% median binding, 8.47 ppm) with bit-exact 0.0 MeV mirror symmetry " +
         "and explicit actinide A = 201-270 residual (1.87-1.96 MeV) kept open.",
+    },
+    {
+      kind: "caveat",
+      date: "2027-01-01",
+      body:
+        "The #22000 Strutinsky comparison (and the canted isovector probe it builds on) is not " +
+        "derived from QOU and is not zero fit: its shell table uses a Strutinsky smoothing of " +
+        "order 4 and width 6/5 hbar*omega_0 that QOU does not derive, and its zero-point " +
+        "baseline is a mean over A = 50-270, which overlaps the A >= 50 nuclei it is scored on. " +
+        "Comparison only; no derivation may cite it (owner ruling 2026-12-15).",
+      see: "owner card 2027-01-01, Keep, label as not derived",
     },
   ],
   tags: [

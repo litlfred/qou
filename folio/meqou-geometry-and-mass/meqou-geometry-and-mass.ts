@@ -49,6 +49,7 @@ export default paper({
   },
   chapters: [
     chapterRef({ dir: "q-geometry" }), // q-Geometry: quantum integers, q-tetrahedra, q-geodesics, Podleś sphere, Bring's surface, ideal tetrahedra and knot volumes (owner card 2026-12-19)
+    chapterRef({ dir: "knot-stokes-data" }), // The q-Series Stokes Data of 4_1 and 5_2: trace-field, saddle sum rule, unimodular Stokes matrices, Borel resurgence, tetrahedron index (promoted from Annex H, qou-axp1 Tranche A6a)
     chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter

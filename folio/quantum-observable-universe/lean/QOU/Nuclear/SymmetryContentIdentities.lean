@@ -74,36 +74,56 @@ theorem twoRow_content_sub (a T : R) :
 end Ring
 
 section Ordered
-variable {F : Type*} [Semifield F] [LinearOrder F] [IsStrictOrderedRing F] [ExistsAddOfLE F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- Weighted Cauchy-Schwarz: for positive weights `w`, `(sum q)^2 <= (sum w q^2)(sum 1/w)`.
-Equality holds exactly at `q i ∝ 1/w i`, the equilibrated charge. -/
-theorem sq_sum_le_weighted {ι : Type*} (s : Finset ι) (w q : ι → F) (hw : ∀ i ∈ s, 0 < w i)
-    (hs : s.Nonempty) :
-    (∑ i ∈ s, q i) ^ 2 ≤ (∑ i ∈ s, w i * q i ^ 2) * (∑ i ∈ s, 1 / w i) := by
-  have hg : ∀ i ∈ s, 0 < 1 / w i := fun i hi => one_div_pos.mpr (hw i hi)
-  have hsum : 0 < ∑ i ∈ s, 1 / w i := Finset.sum_pos hg hs
-  have h := Finset.sq_sum_div_le_sum_sq_div s q hg
-  have e : ∀ i ∈ s, q i ^ 2 / (1 / w i) = w i * q i ^ 2 := by
+/-- Weighted Cauchy-Schwarz: for positive unit weights `w`,
+`(sum q)^2 <= (sum w q^2)(sum w⁻¹)`. Equality holds at `q i = c * w⁻¹ i`. -/
+theorem sq_sum_le_weighted {ι : Type*} (s : Finset ι) (w q : ι → F)
+    (hw : ∀ i ∈ s, 0 < w i) (hwu : ∀ i ∈ s, IsUnit (w i)) :
+    (∑ i ∈ s, q i) ^ 2 ≤ (∑ i ∈ s, w i * q i ^ 2) * (∑ i ∈ s, Ring.inverse (w i)) := by
+  have hri_pos : ∀ i ∈ s, 0 < Ring.inverse (w i) := fun i hi => by
+    by_contra hle
+    have hmul : w i * Ring.inverse (w i) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (hw i hi).le (not_lt.mp hle)
+    rw [Ring.mul_inverse_cancel _ (hwu i hi)] at hmul
+    linarith
+  have hnn : 0 ≤ ∑ i ∈ s, ∑ j ∈ s,
+      Ring.inverse (w i) * Ring.inverse (w j) * (w i * q i - w j * q j) ^ 2 := by
+    refine Finset.sum_nonneg fun i hi => Finset.sum_nonneg fun j hj => ?_
+    exact mul_nonneg (mul_nonneg (hri_pos i hi).le (hri_pos j hj).le) (sq_nonneg _)
+  have hexp : ∀ i ∈ s, ∀ j ∈ s,
+      Ring.inverse (w i) * Ring.inverse (w j) * (w i * q i - w j * q j) ^ 2 =
+        w i * q i ^ 2 * Ring.inverse (w j) + w j * q j ^ 2 * Ring.inverse (w i) - 2 * (q i * q j) := by
+    intro i hi j hj
+    have ei := Ring.mul_inverse_cancel _ (hwu i hi)
+    have ej := Ring.mul_inverse_cancel _ (hwu j hj)
+    linear_combination
+      (w i * q i ^ 2 * Ring.inverse (w j) - 2 * q i * q j * w j * Ring.inverse (w j)) * ei +
+      (w j * q j ^ 2 * Ring.inverse (w i) - 2 * q i * q j) * ej
+  have hsum :
+      ∑ i ∈ s, ∑ j ∈ s, Ring.inverse (w i) * Ring.inverse (w j) * (w i * q i - w j * q j) ^ 2 =
+        2 * ((∑ i ∈ s, w i * q i ^ 2) * (∑ j ∈ s, Ring.inverse (w j)) - (∑ i ∈ s, q i) ^ 2) := by
+    have h1 :
+        ∑ i ∈ s, ∑ j ∈ s, Ring.inverse (w i) * Ring.inverse (w j) * (w i * q i - w j * q j) ^ 2 =
+          ∑ i ∈ s, ∑ j ∈ s,
+            (w i * q i ^ 2 * Ring.inverse (w j) + w j * q j ^ 2 * Ring.inverse (w i) - 2 * (q i * q j)) :=
+      Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => hexp i hi j hj
+    rw [h1]
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
+    ring
+  rw [hsum] at hnn
+  linarith
+
+/-- Equality case: the equilibrated charge `q i = c * w⁻¹ i` saturates the bound, so the minimum
+stiffness-weighted energy at fixed total charge `Q = c * sum w⁻¹` is `Q^2 * (sum w⁻¹)⁻¹`. -/
+theorem weighted_equality {ι : Type*} (s : Finset ι) (w : ι → F)
+    (hwu : ∀ i ∈ s, IsUnit (w i)) (c : F) :
+    (∑ i ∈ s, c * Ring.inverse (w i)) ^ 2 =
+      (∑ i ∈ s, w i * (c * Ring.inverse (w i)) ^ 2) * (∑ i ∈ s, Ring.inverse (w i)) := by
+  have e : ∀ i ∈ s, w i * (c * Ring.inverse (w i)) ^ 2 = c ^ 2 * Ring.inverse (w i) := by
     intro i hi
-    have := (hw i hi).ne'
-    rw [div_div_eq_mul_div, div_one, mul_comm]
-  rw [Finset.sum_congr rfl e, div_le_iff₀ hsum] at h
-  exact h
-
-
-omit [ExistsAddOfLE F] in
-/-- Equality case: the equilibrated charge `q i = c / w i` saturates the bound, so the minimum
-stiffness-weighted energy at fixed total charge `Q = c * sum 1/w` is `Q^2 / sum 1/w` (harmonic mean). -/
-theorem weighted_equality {ι : Type*} (s : Finset ι) (w : ι → F) (hw : ∀ i ∈ s, 0 < w i) (c : F) :
-    (∑ i ∈ s, c / w i) ^ 2 = (∑ i ∈ s, w i * (c / w i) ^ 2) * (∑ i ∈ s, 1 / w i) := by
-  have e : ∀ i ∈ s, w i * (c / w i) ^ 2 = c ^ 2 * (1 / w i) := by
-    intro i hi
-    have h0 := (hw i hi).ne'
-    rw [div_pow, one_div, pow_two (w i), mul_div_assoc', mul_comm (w i) (c ^ 2),
-      mul_div_mul_right _ _ h0, div_eq_mul_inv]
-  have e2 : ∀ i ∈ s, c / w i = c * (1 / w i) := fun i _ => by ring
-  rw [Finset.sum_congr rfl e, Finset.sum_congr rfl e2, ← Finset.mul_sum, ← Finset.mul_sum]
+    linear_combination c ^ 2 * Ring.inverse (w i) * Ring.mul_inverse_cancel _ (hwu i hi)
+  rw [Finset.sum_congr rfl e, ← Finset.mul_sum, ← Finset.mul_sum]
   ring
 
 /-- READING (Conditional, no instance): the local isovector stiffness of a site is proportional to its
@@ -112,13 +132,14 @@ symmetry coefficient carries the harmonic mean `F_harm = (mean 12/z)^-1`, never 
 Nothing here derives the proportionality or the overall scale `J0`. -/
 class CoordinationStiffnessReading {ι : Type*} (s : Finset ι) (z : ι → F) : Prop where
   positive : ∀ i ∈ s, 0 < z i
+  isUnit : ∀ i ∈ s, IsUnit (z i)
   nonempty : s.Nonempty
 
 /-- Under the reading, harmonic mean of `z/12` is at most the arithmetic mean (Cauchy-Schwarz with q = 1). -/
 theorem harmonic_le_arithmetic {ι : Type*} (s : Finset ι) (z : ι → F)
     [h : CoordinationStiffnessReading s z] :
-    (s.card : F) ^ 2 ≤ (∑ i ∈ s, z i) * (∑ i ∈ s, 1 / z i) := by
-  have := sq_sum_le_weighted s z (fun _ => (1 : F)) h.positive h.nonempty
+    (s.card : F) ^ 2 ≤ (∑ i ∈ s, z i) * (∑ i ∈ s, Ring.inverse (z i)) := by
+  have := sq_sum_le_weighted s z (fun _ => (1 : F)) h.positive h.isUnit
   simpa using this
 
 end Ordered

@@ -38,6 +38,23 @@
         },
         "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "678711029114",
+          "ts": "070823bfd685",
+          "lean": "536b527d8521",
+          "lean_statement": "79f0e345377f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against TwistedFrobeniusHopf/DistributionAlgebra.lean :: FormalGroups.distribution_algebra_every_item: nondegenerate power-series pairing, external product characterization, associative unital convolution algebra over formal group law F in indeterminates indexed by iota, and commutativity iff F is commutative.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

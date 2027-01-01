@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.QIntegerAlexanderTorus.framed_q_integer_torus_alexander",
     validation: "not_checked",
   },
-  uses: ["meqou-foundations:def:q-step", "prop:one-variable-alexander-torus-links"],
+  uses: ["meqou-foundations:def:q-step", "meqou-foundations:prop:one-variable-alexander-torus"],
   cites: ["rolfsen", "lickorish1997"],
   proofs: ["prf:framed-q-integer-torus-alexander"],
   tags: ["q-integer", "alexander-polynomial", "torus-knot", "trefoil", "commutative-ring"],

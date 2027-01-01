@@ -449,7 +449,10 @@ def main() -> int:
               f"{one_dim_total} channels — partial.")
     print("=" * 88)
 
-    w.save()
+    w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates symbolic Wedderburn characters chi^lambda(beta_K) at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+    })
     return 0
 
 

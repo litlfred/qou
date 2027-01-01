@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov",
     "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov-framing-invariance",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
     "papers/meqou-geometry-and-mass/blocks/thm-mass-of-a-closed-braid"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov",

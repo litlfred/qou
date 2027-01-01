@@ -1,6 +1,6 @@
 *The map from a braid word to a physical mass passes through two logically separate scaling factors. Topological constants are separated (intrinsic to the Hecke trace) from dimensional constants (set by the choice of physical anchor).*
 
-**Tier 1: topological scaling — quantum dimension $[N]_q$**
+**Tier 1: topological scaling (quantum dimension $[N]_q$)**
 
 Before the Markov trace
 ([categorical mass as Markov trace](#meqou-geometry-and-mass:prop:categorical-mass-markov))
@@ -26,7 +26,7 @@ this normalisation the polynomial would grow with every additional
 trivial component, and Reidemeister-I invariance would fail
 ([Reidemeister mass invariance](#conj:reidemeister-mass-invariance)).
 
-**Tier 2: physical scaling — base mass $m_0$**
+**Tier 2: physical scaling (base mass $m_0$)**
 
 Evaluating the normalised $P_K(q)$ at the aether deformation parameter
 $q_0 = 1.109978582751381\ldots$ (proton pin) produces a dimensionless real number; converting
@@ -45,16 +45,16 @@ a derivation. Three natural anchors appear in the literature:
 | Higgs VEV | $v \approx 246\;\mathrm{GeV}$ | electroweak-localised models |
 | Planck mass | $M_{\mathrm{Pl}} \approx 1.22 \times 10^{19}\;\mathrm{GeV}$ | spacetime-fabric models |
 
-QOU selects $m_0 = m_e$ on empirical grounds: $m_e$ is the most
-precisely measured particle mass in the Standard Model, and the
-leptonic brane tower is fully computable from $q_0$ alone via
+QOU selects $m_0 = m_e$ because the electron mass is measured to high
+relative precision in CODATA \cite{codata2022} and the leptonic brane tower is computable
+from $q_0$ alone via
 $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2})/\hbar_q^2$
 ([three calibration inputs](#conj:three-calibration-inputs)). The
 electroweak ($v$) and Planck ($M_{\mathrm{Pl}}$) choices correspond to
 different fibre-functor normalisations and produce algebraically
 equivalent predictions for dimensionless ratios such as
-$m_\mu/m_e$ and $m_n - m_p$, but require independent calibration of
-the leptonic sector to match observed masses.
+$m_\mu/m_e$ and $(m_n - m_p)/m_e$, while requiring independent calibration of
+the leptonic sector to convert to physical mass units.
 
 **Significance of the separation**
 
@@ -66,8 +66,8 @@ The two tiers commute with disjoint operations:
 - $m_0$ acts **outside** the trace (Tier 2 is a unit conversion; it
   has dimensions of mass and is independent of the braid word).
 
-Mixing the two — for instance, by absorbing a power of $[N]_q$ into
-$m_0$ — would make $m_0$ depend on the local Wedderburn channel and
+Mixing the two (for instance, by absorbing a power of $[N]_q$ into
+$m_0$) would make $m_0$ depend on the local Wedderburn channel and
 break the parameter count of [three calibration inputs](#conj:three-calibration-inputs).
 The volume-density factorisation
 $\mathfrak{v}_q(K) = \mathrm{Vol}(K) \cdot \rho_q$

@@ -1,0 +1,17 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berenstein-zwicknagl2008",
+  "type": "article-journal",
+  "title": "Braided symmetric and exterior algebras",
+  "author": [
+    { "family": "Berenstein", "given": "Arkady" },
+    { "family": "Zwicknagl", "given": "Sebastian" }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "360",
+  "issue": "7",
+  "page": "3429-3472",
+  "issued": { "date-parts": [[2008]] },
+  "arXiv": "math/0504155",
+  "note": "Main Theorem 2.35: the braided exterior cube of the simple U_q(sl2)-module V_l, over C(q), is zero for odd l and has highest weights at most l-2 for even l."
+}

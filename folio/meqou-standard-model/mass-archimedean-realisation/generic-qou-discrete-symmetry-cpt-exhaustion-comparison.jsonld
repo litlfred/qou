@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
+  "kind": "remark",
+  "title": "135-dps audit and discrete-symmetry ledger (CPT theorem open)",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion",
+  "cites": [
+    "references/wick-wightman-wigner1952",
+    "references/kobayashi-maskawa1973",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "discrete-symmetry",
+    "cpt",
+    "witness",
+    "comparison"
+  ],
+  "text": "generic-qou-discrete-symmetry-cpt-exhaustion-comparison.md",
+  "provenance": "authored"
+}

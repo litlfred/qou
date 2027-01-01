@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "Three-invariant Wedderburn functional of a transfer chain",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn",
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],
   "cites": [

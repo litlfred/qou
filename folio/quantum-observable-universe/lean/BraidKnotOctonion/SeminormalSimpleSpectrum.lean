@@ -96,43 +96,4 @@ theorem rzpow_two_mul_injective_of_genericUnits {q : R} (hq : IsUnit q)
 
 end Ring
 
-section FieldForm
-
-variable {K : Type*} [Field K]
-
-/-- **Equal powers force equal exponents**, for a `q` that is not a root of unity: the field
-form of `rzpow_injective_of_genericUnits`. -/
-theorem zpow_injective_of_not_root_of_unity {q : K} (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) {a b : ℤ}
-    (h : q ^ a = q ^ b) : a = b := by
-  refine rzpow_injective_of_genericUnits (isUnit_iff_ne_zero.mpr hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) ?_
-  rwa [GenericParameter.rzpow_eq_zpow, GenericParameter.rzpow_eq_zpow]
-
-/-- The diagonal entry of `ρ(L_k)` at `T` is `q^{2·content}` at the cell holding `k+1`. -/
-theorem seminormalRep_qJM_diag (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) (k : ℕ) (hk : k ≤ n) (T : StandardYoungTableau μ) :
-    seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) T T
-      = q ^ (2 * cellContent (cellOf T (k + 1))) := by
-  rw [← GenericParameter.rzpow_eq_zpow]
-  exact seminormalRepOf_qJM_diag q q⁻¹ _ _ n hN k hk T
-
-/-- **The `q`-Jucys–Murphy spectrum is simple** over a field: the field form of
-`seminormalRepOf_qJM_spectrum_injective`. -/
-theorem seminormalRep_qJM_spectrum_injective (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) :
-    Function.Injective (fun (T : StandardYoungTableau μ) (k : Fin (n + 1)) =>
-      seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k.val) T T) :=
-  seminormalRepOf_qJM_spectrum_injective q q⁻¹ _ _ n hN
-
-/-- **Content-exponent separation (`qou-yuyz`).** For a generic parameter `q`
-(`q ≠ 0`, `NotRootOfUnity q`), equal even powers `q ^ (2 * a) = q ^ (2 * b)`
-force equal integer contents `a = b`. -/
-theorem zpow_two_mul_injective_of_not_root_of_unity {q : K}
-    (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) {a b : ℤ}
-    (h : q ^ (2 * a) = q ^ (2 * b)) : a = b := by
-  have h2 : 2 * a = 2 * b := zpow_injective_of_not_root_of_unity hq0 hq2 h
-  omega
-
-end FieldForm
-
 end QOU.SchurWeyl

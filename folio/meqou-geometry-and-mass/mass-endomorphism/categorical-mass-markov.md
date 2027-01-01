@@ -11,7 +11,7 @@ The categorical mass descends to the Iwahori–Hecke algebra. The single-level c
 
 3. *the pairing $(x, y) \mapsto \int xy$ is degenerate on $H_n(K, q)$ itself; a witness is the central idempotent of the three-row shape $(n-2, 1, 1)$, whose Ocneanu weight vanishes at this $z$.*
 
-*Let $(\mathbf{C}, A, \tau)$ form a quantum observable universe, and let $\varrho \colon \emptystrand \to A$ form a closed cycle representing the knot $\mathcal{K}$ with braid representative $\beta_\mathcal{K} \in B_n$. The single-level categorical mass is defined by*
+*Let $(\mathbf{C}, A, \tau)$ form a [model of a quantum universe](#meqou-foundations:def:quantum-universe-model) over $K$ in which $A$ carries the descended Frobenius [invariant integral](#meqou-foundations:def:quantum-universe) $\int_A \colon A \to K$, and let $\varrho \colon \emptystrand \to A$ form a closed cycle representing the knot $\mathcal{K}$ with braid representative $\beta_\mathcal{K} \in B_n$. The single-level categorical mass is defined by*
 
 $$
   \mathfrak{m}_{q,\mathcal{K}}\big|_{\text{single level}}

@@ -155,7 +155,7 @@ def main() -> int:
 
     q = mp.mpf(str(Q0_PROTON))
     cap = CAP_FRAC * q
-    V = [mp.mpf(str(float(v)))
+    V = [mp.mpf(str(float(v)))  # float64-ok: intentionally mirrors production float64 V_hat under conditioning audit
          for v in CT.per_gen_V_hat_canonical(1, 0, include_inter=False)]
     v_max = max(V)
 
@@ -176,7 +176,7 @@ def main() -> int:
                  "at 95.91% of its singularity")
 
     # 2. Φ_q is enormous there — production's own float64 value.
-    phi_prod = [phi_q_safe(float(x)) for x in V]
+    phi_prod = [phi_q_safe(float(x)) for x in V]  # float64-ok: intentionally calls production float64 phi_q_safe under conditioning audit
     tot_prod = sum(phi_prod)
     print(f"  Φ_q(V̂) (float64, as production computes) = "
           f"{[f'{x:.6g}' for x in phi_prod]}")
@@ -213,7 +213,7 @@ def main() -> int:
                  "it, and its bound is still 7 orders above the June total")
 
     # 5. Neither current term reproduces June at today's V̂.
-    tt = sum(mp.mpf(str(tower_term_li2q(float(x)))) for x in V)
+    tt = sum(mp.mpf(str(tower_term_li2q(float(x)))) for x in V)  # float64-ok: intentionally calls production float64 tower_term_li2q under conditioning audit
     e0_tt = M_P_MEV / tt
     june_total = M_P_MEV / JUNE_E0_FULL
     # Bisect for the V̂ that WOULD give June's total through phi_q.

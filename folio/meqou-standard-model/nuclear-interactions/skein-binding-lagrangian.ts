@@ -20,7 +20,7 @@ export default definition({
     "meqou-geometry-and-mass:def:mass-identity",
     "meqou-foundations:def:categorical-hamiltonian",
     "meqou-foundations:prop:qou-canonical-action",
-    "def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
     "conj:weinberg-angle-categorical",
     "rem:skein-crossing-asymmetry",
   ],

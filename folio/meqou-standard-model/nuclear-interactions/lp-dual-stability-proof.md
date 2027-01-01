@@ -10,7 +10,7 @@ $$
 
 with objective $t^\top x$ and no cost on $s$. The dual program has one multiplier $y_i$ for each channel row and one multiplier $y_0$ for the count row. Its objective is the right-hand side paired with the multipliers. The channel rows have right-hand side $0$ and the count row has right-hand side $n_{\mathrm{target}}$, so the dual objective is $n_{\mathrm{target}}\,y_0$.
 
-The [strong duality theorem of linear programming](#meqou-annexes:thm:lp-duality-ordered-ring) states that when the primal program has an optimum, the dual program has one too and the two optimal values coincide. This is the exact tool here because it needs nothing beyond finite dimension and attainment of the primal optimum, both of which hold by hypothesis; it follows from [Farkas' lemma](#meqou-annexes:prop:ordered-ring-farkas). Applied here it gives a dual optimum $y^*$ with
+The [strong duality theorem of linear programming](#meqou-foundations:thm:lp-duality-ordered-ring) states that when the primal program has an optimum, the dual program has one too and the two optimal values coincide. This is the exact tool here because it needs nothing beyond finite dimension and attainment of the primal optimum, both of which hold by hypothesis; it follows from [Farkas' lemma](#meqou-foundations:prop:ordered-ring-farkas). Applied here it gives a dual optimum $y^*$ with
 
 $$
   \mathrm{tr}_M(x^*) = t^\top x^* = n_{\mathrm{target}}\,y_0^* ,

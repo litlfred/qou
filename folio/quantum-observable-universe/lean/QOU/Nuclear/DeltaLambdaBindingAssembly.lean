@@ -142,24 +142,22 @@ end TraceRatioCutsRing
 
 section TraceRatioCuts
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- Rational trace-ratio observable `F_bound / F_free` in any field `F` (e.g. `ℚ(q)`),
+/-- Rational trace-ratio observable `F_bound * Ring.inverse F_free` in any commutative ring `F`,
 prior to any Archimedean `Real.log` or MeV unit conversion. -/
-def traceRatioObservable (fBound fFree : F) : F :=
-  fBound / fFree
+noncomputable def traceRatioObservable (fBound fFree : F) : F :=
+  fBound * Ring.inverse fFree
 
 theorem traceRatioObservable_eq_R (fBound fFree : F) :
-    traceRatioObservable fBound fFree = traceRatioObservableR fBound fFree := by
-  simp only [traceRatioObservable, traceRatioObservableR, Ring.inverse_eq_inv', div_eq_mul_inv]
+    traceRatioObservable fBound fFree = traceRatioObservableR fBound fFree := rfl
 
-/-- Multiplicative composition of rational trace ratios over any field `F`
+/-- Multiplicative composition of rational trace ratios over any commutative ring `F`
 (the algebraic pre-image of additive log-binding composition). -/
 theorem traceRatioObservable_mul (a₁ b₁ a₂ b₂ : F) :
     traceRatioObservable a₁ b₁ * traceRatioObservable a₂ b₂ =
-      traceRatioObservable (a₁ * a₂) (b₁ * b₂) := by
-  simp only [traceRatioObservable_eq_R]
-  exact traceRatioObservableR_mul a₁ b₁ a₂ b₂
+      traceRatioObservable (a₁ * a₂) (b₁ * b₂) :=
+  traceRatioObservableR_mul a₁ b₁ a₂ b₂
 
 /-- Constructive `ev` interval soundness for a rational trace-ratio observable evaluated
 under `E : CutEvaluation F K`. -/
@@ -167,9 +165,8 @@ theorem traceRatio_interval_sound {K : Type*} [LE K]
     (E : CutEvaluation F K) (fBound fFree : F) {lo hi : K}
     (hlo : (E.cut (traceRatioObservable fBound fFree)).lower lo)
     (hhi : (E.cut (traceRatioObservable fBound fFree)).upper hi) :
-    lo ≤ hi := by
-  rw [traceRatioObservable_eq_R] at hlo hhi
-  exact traceRatioR_interval_sound E fBound fFree hlo hhi
+    lo ≤ hi :=
+  traceRatioR_interval_sound E fBound fFree hlo hhi
 
 /-- Constructive finite-resolution witness (`WithinResolution ε`) from accepted lower and upper
 probes separated by at most `ε` in `K`. -/
@@ -179,9 +176,8 @@ theorem traceRatio_withinResolution_of_bounds {K : Type*}
     (hlo : (E.cut (traceRatioObservable fBound fFree)).lower lo)
     (hhi : (E.cut (traceRatioObservable fBound fFree)).upper hi)
     (hgap : hi - lo ≤ ε) :
-    (E.cut (traceRatioObservable fBound fFree)).WithinResolution ε := by
-  rw [traceRatioObservable_eq_R] at hlo hhi ⊢
-  exact traceRatioR_withinResolution_of_bounds E fBound fFree hlo hhi hgap
+    (E.cut (traceRatioObservable fBound fFree)).WithinResolution ε :=
+  traceRatioR_withinResolution_of_bounds E fBound fFree hlo hhi hgap
 
 end TraceRatioCuts
 

@@ -174,7 +174,11 @@ def main() -> int:
     wb.set_description(description)
     wb.add_assertion("all y_λ differences zero (A ≡ B)",
                      computed=int(bool(all_zero)), expected=1)
-    out = wb.save(extra={"computation": "y-lambda-equivalence-proof"})
+    out = wb.save(extra={
+        "computation": "y-lambda-equivalence-proof",
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Verifies y_lambda equivalence numerically at proton-pinned Q_50_DIGIT_STR.",
+    })
     print()
     print(f"witness: {out.name}")
 

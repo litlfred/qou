@@ -1,5 +1,5 @@
 Let $S_n$ act on $\{1, \dots, n\}$, with the Bruhat order $\leq$ and the longest element $w_0$, and let $\pi_w$ and
-$D_w(\lambda) = \pi_w(x^\lambda)$ be as in [the Demazure-fiber functional](#prop:demazure-fiber-markov-trace). For
+$D_w(\lambda) = \pi_w(x^\lambda)$ be as in [the Demazure-fiber functional](#meqou-foundations:prop:demazure-fiber-principal-specialisation). For
 $C \subseteq \{1, \dots, n\}$ write $x^C = \prod_{i \in C} x_i$.
 
 Let $k_1, \dots, k_r \in \{0, \dots, n\}$. A sequence $T = (C_1, \dots, C_r)$ of subsets of $\{1, \dots, n\}$ is *standard below* $w$ if there are

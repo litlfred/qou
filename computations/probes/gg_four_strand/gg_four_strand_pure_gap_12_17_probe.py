@@ -26,7 +26,7 @@ TOL = a4.TOL
 
 
 def g2(ev, m, n=20000):
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative prescreen; survivors verified in mpmath
 
     v1_31, v1_22, c4_arr, c_diag = a5._build_np_ctx(ev)
     nodes = list(a5._A4_DIST.keys())
@@ -104,11 +104,11 @@ def g2(ev, m, n=20000):
     n22 = np.max(np.abs(M22), axis=(1, 2))
     norm_vec = np.stack([n31, n31, n31, n22, n22], axis=1)
     # Rigorous error bound: length <= 17 product in float64 has rounding < 2e-14 * norm
-    err = 1e-11 * (norm_vec @ np.abs(c_diag).T) + 1e-6
+    err = 1e-11 * (norm_vec @ np.abs(c_diag).T) + 1e-6  # float64-ok: conservative error enclosure for float64 prescreen
     v_mid = np.min(vals, axis=1)
     v_err = np.max(err, axis=1)
 
-    best_upper = float(np.min(v_mid + v_err))
+    best_upper = float(np.min(v_mid + v_err))  # float64-ok: prescreen upper bound; survivors verified in mpmath
     cand_mask = ((v_mid - v_err) <= 0.0) | ((v_mid - v_err) <= best_upper)
     fails, fail_words = 0, []
     vmin, arg = mp.inf, None

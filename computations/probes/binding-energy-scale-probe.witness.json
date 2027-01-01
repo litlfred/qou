@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T13:10:00.240206+00:00",
-  "commitSha": "fd7b012ef9626ff76faf0c632e6688532ce07c71",
+  "computedAt": "2027-01-01T19:11:50.357592+00:00",
+  "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "assertions": [
     {
       "name": "E0_improves_deuteron",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "binding-energy-scale-probe",
   "scriptFile": "binding_energy_scale_probe.py",
-  "scriptHash": "2eae1983f9f4",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "ad9b3a44ce9a",
+  "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -80,5 +80,8 @@
       "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates E_0 and Q_beta nuclear binding scales at proton-pinned substrate q0 = Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

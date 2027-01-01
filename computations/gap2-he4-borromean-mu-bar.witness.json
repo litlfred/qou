@@ -1,13 +1,13 @@
 {
   "engine": "python-magnus",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:05:32.633064+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
-  "durationMs": 10,
+  "computedAt": "2027-01-01T22:46:55.349185+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "durationMs": 5,
   "computation": "gap2-he4-borromean-mu-bar",
   "scriptFile": "gap2_he4_borromean_mu_bar.py",
-  "scriptHash": "f7f3fb1a8f97",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "c63250d7658c",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

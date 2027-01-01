@@ -8,7 +8,7 @@ export default remark({
     "prop:proton-identity-second-mass-functional",
     "prop:proton-borromean-assembly-pre-archimedean",
     "thm:proton-twelve-koszul-augmentation-and-cusp-neutrality",
-    "conj:proton-borromean-assembly",
+    "def:proton-borromean-assembly",
     "rem:calibration-inputs",
   ],
   cites: ["dimofte-garoufalidis-2013", "habiro2004cyclotomic"],

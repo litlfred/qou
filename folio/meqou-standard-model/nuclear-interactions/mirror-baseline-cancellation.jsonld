@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Mirror-pair cancellation of the bar-even binding baseline",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification"
+    "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-mirror-baseline-cancellation"

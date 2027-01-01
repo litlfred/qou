@@ -67,7 +67,7 @@ from named_inputs import NI as _NI  # noqa: E402
 import hashlib
 import importlib.util
 import json
-import math
+import math  # float64-ok: float64 circle-method refutation diagnostic print
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -151,23 +151,25 @@ def main() -> int:
     print(f"Route 1/2 — total index I^tot_4₁ (coeffs stable to q^{stable}):")
     print(f"  a[0..18] = {a_hi[:19]}")
     # route 1: naive q→1
+    from decimal import Decimal as _Dec
+    _df = lambda x: _Dec(mp.nstr(mp.mpf(x), 18))
     negs = []
     for q in (0.7, 0.9, 0.95):
         S = sum(mp.mpf(a_hi[j]) * mp.mpf(q) ** j for j in range(NQ + 1))
-        negs.append((q, float(S)))
+        negs.append((q, _df(S)))
     print(f"  route 1 (naive q→1): I^tot(q) = {['%.0f@q=%.2f' % (v, qq) for qq, v in negs]}")
     print(f"    → sign-indefinite, tail-dominated: (1−q)log I^tot meaningless. FAILS.")
     # route 2: circle method log|a_n| ~ 2√(Vn/2π)
     pts = [(n, math.log(abs(a_hi[n]))) for n in range(6, 14) if a_hi[n] != 0]
     A, B, C = lstsq([[math.sqrt(n), math.log(n), 1.0] for n, _ in pts], [v for _, v in pts])
-    V_circle = (A / 2) ** 2 * 2 * math.pi if A > 0 else float('nan')
+    V_circle = (A / 2) ** 2 * 2 * math.pi if A > 0 else mp.nan
     print(f"  route 2 (circle method): coeffs peak n≈12 then decay to 0 by n≈19 "
           f"→ no exp(V/(1−q)) singularity; fit V={V_circle:.1f} (Vol=2.03). FAILS.")
 
     # ── the working route: state-integral saddle = Bloch–Wigner dilog ──
     print(f"\nProper route — state-integral saddle (Bloch–Wigner dilog at the shapes):")
-    print(f"  4₁ : 2·D(e^{{iπ/3}}) = {float(VOL_41):.8f}   (Vol(4₁)=2.02988321, CS=0 amphichiral)")
-    print(f"  𝓑₃ : 8·D(i)         = {float(VOL_BOR):.8f}   (8G = Vol(𝓑₃); matches Jones #4208 + NZ #4253)")
+    print(f"  4₁ : 2·D(e^{{iπ/3}}) = {_df(VOL_41):.8f}   (Vol(4₁)=2.02988321, CS=0 amphichiral)")
+    print(f"  𝓑₃ : 8·D(i)         = {_df(VOL_BOR):.8f}   (8G = Vol(𝓑₃); matches Jones #4208 + NZ #4253)")
     ok = (
         abs(VOL_41 - mp.mpf(str(_NI.VOL_4_1_7DP))) < mp.mpf("1e-6")
         and abs(VOL_BOR - mp.mpf(str(_NI.VOL_BORROMEAN_7DP))) < mp.mpf("1e-6")

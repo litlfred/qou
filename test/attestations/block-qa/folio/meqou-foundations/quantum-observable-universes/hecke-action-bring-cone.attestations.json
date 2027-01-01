@@ -72,6 +72,23 @@
         },
         "reviewed_tree": "d62f2706e78811909493c679c217b1acb1aefb93",
         "evidence": "The theorem in lean.ref states every statement of the page as one conjunction, including the one the second reader asked for; the proof page names the same theorem. I compared each statement with its conjunct and the proof steps with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "e2748ac89b8e",
+          "ts": "7ce05e78c491",
+          "lean": "7cdaf16563a5",
+          "lean_statement": "23eabf56b16a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/BringsSurface/DemazureLusztigBring.lean :: hecke_action_bring_cone over [CommRing R]: Demazure-Lusztig operators T_i satisfy the quadratic Hecke and braid relations, preserve every symmetric-polynomial ideal (including (e_1, e_2, e_3) for the homogeneous ring of the Bring cone), and specialize to S_5 at Q = 1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

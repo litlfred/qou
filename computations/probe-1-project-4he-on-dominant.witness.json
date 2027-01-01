@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:48:49.193808+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T20:10:57.652085+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "psd_dominant_pair_contributes_under_1pct_of_trace",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "probe-1-project-4he-on-dominant",
   "scriptFile": "probe_1_project_4he_on_dominant.py",
-  "scriptHash": "ba686d06844b",
-  "scriptCommitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "scriptHash": "ed50413d8962",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -214,5 +214,8 @@
   },
   "caveats": [
     "tr_M is the PARTIAL sum over 26/77 evaluated Wedderburn blocks (those with d_λ ≤ 500 from the joint-tower-sdp-rust run). The 51 unevaluated blocks may shift tr_M and the fractional contributions. However, the 26 evaluated blocks include both (4,4,4) and (3,3,3,3) plus 24 others spanning low-row partitions, so the *relative* ranking of the dominant pair against the trace-largest contributors is robust."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "projects 4He Markov-trace binding onto dominant Wedderburn blocks using proton-pinned y-lambda and atom-chi witnesses",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

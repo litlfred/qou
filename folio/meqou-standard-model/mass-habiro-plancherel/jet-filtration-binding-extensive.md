@@ -23,7 +23,7 @@ term $\mathfrak{m}_e a_D^{(n)} w_n$ is non-negative. The cutoff $M$ is not the
 nucleon number, and the proposition says nothing about how $B$ grows with the
 nucleon number; in particular it does not establish extensivity.
 
-The proof is elementary — monotonicity of a finite sum of non-negative terms over
+The proof is elementary: it is the monotonicity of a finite sum of non-negative terms over
 the nested index sets $\{2,\ldots,M\} \subseteq \{2,\ldots,M'\}$.
 
 **Scope (what is *not* asserted here).** The three deeper inputs are carried as
@@ -31,7 +31,7 @@ non-negativity/positivity *hypotheses* on $a_D^{(n)}$ and $w_n$, **not** derived
 this proposition:
 
 1. the **super-exponential magnitude** of the Seiberg–Witten period
-   $a_D^{(n)} = \oint_{\mathcal{S}_c}\lambda_{\mathrm{SW}}^{(n)}$ — the
+   $a_D^{(n)} = \oint_{\mathcal{S}_c}\lambda_{\mathrm{SW}}^{(n)}$, which supplies the
    *quantitative* extensive channel;
 2. the **non-abelian-Stokes identity** $a_D^{(n)} = \mathrm{lw}(n-1)$ (the mean
    quantum dimension; conjectural, with residue-sum
@@ -44,13 +44,13 @@ weight data, the body-order binding does not decrease as $M$ grows.
 
 **Status of hypotheses (1)–(3).** Being carried as a hypothesis *here*
 is not the same as being open, and only one of the three now is. Item (2) is open:
-it is stated as a conjecture and remains unproved. Item (1) is settled as a **growth class** — the period is
+it is stated as a conjecture and remains unproved. Item (1) is settled as a **growth class**: the period is
 super-exponential by the $\surd$-branch argument of the colour cubic, confirmed
 independently by the residue-sum route, and the object is identified as the
 *q*-deformed involution number $T_q(n) = n\,\mathrm{lw}(n-1) \to I(n)$; what
 remains open there is the exact *q*-statistic, for which no *q*-holonomic
 recurrence exists at low depth. Note in particular that the falling factorial
-$(1/2)_n$ is **not** a closed form for $\mathrm{lw}$ — it outgrows it, and no
+$(1/2)_n$ is **not** a closed form for $\mathrm{lw}$, because it outgrows $\mathrm{lw}$ and no
 constant geometric factor absorbs the difference. Item (3) is excluded rather than
 open: $w_3$ is a required boundary condition of a rank-2 problem, an unconditional Newton-slope requirement.
 

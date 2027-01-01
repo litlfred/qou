@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:26:38.119352+00:00",
-  "commitSha": "5aeaa30991501e94ed89612acd7d6c11db077e15",
+  "computedAt": "2026-12-31T23:25:26.844278+00:00",
+  "commitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "assertions": [
     {
       "name": "S1_ratio_identity_all",
@@ -51,8 +51,8 @@
   "durationMs": 4,
   "computation": "isospin-ground-block",
   "scriptFile": "isospin_ground_block_probe.py",
-  "scriptHash": "b508c13e2d33",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "87b0b31c9514",
+  "scriptCommitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,12 +60,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -8,4 +8,4 @@ $$
 \end{cases}
 $$
 
-and call a sequence $(P_j)_{j \ge 0}$ *domain-stable* if $P_j(-1) \in \{0, -1\}$ and $P_{j+1} = \mathcal{C}_q(P_j)$ for all $j \ge 0$. The propositions below classify all periodic orbits of $\mathcal{C}_q$ in $\mathbb{Z}[q^{\pm 1}]$, show that evaluation at $q = 1$ projects any domain-stable sequence onto the integer Syracuse map $n \mapsto n/2$ or $(3n + 1)/2$, and prove by $\mathbb{F}_2[q]$ reduction that every domain-stable sequence with bounded exponent window is eventually periodic.
+and call a sequence $(P_j)_{j \ge 0}$ *domain-stable* if $P_j(-1) \in \{0, -1\}$ and $P_{j+1} = \mathcal{C}_q(P_j)$ for all $j \ge 0$. The propositions in [*Non-Archimedean Valuations, Surreal Gradings, and Period Algebra*](#meqou-foundations:chap:surreal-and-period-foundations) classify all periodic orbits of $\mathcal{C}_q$ in $\mathbb{Z}[q^{\pm 1}]$, show that evaluation at $q = 1$ projects any domain-stable sequence onto the integer Syracuse map $n \mapsto n/2$ or $(3n + 1)/2$, and prove by $\mathbb{F}_2[q]$ reduction that every domain-stable sequence with bounded exponent window is eventually periodic.

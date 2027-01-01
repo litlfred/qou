@@ -15,7 +15,7 @@ export default conjecture({
   uses: [
     "conj:gb-depth-period-correspondence",
     "meqou-foundations:def:brings-coordinate-ring",
-    "meqou-annexes:thm:complex-volume-finite-volume",
+    "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume",
   ],
   cites: [
     "thurston1978",

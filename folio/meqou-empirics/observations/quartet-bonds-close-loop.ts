@@ -8,7 +8,7 @@ export default conjecture({
   label: "conj:quartet-bonds-close-loop",
   title: "A complete quartet closes its bonds' cup–caps into loops",
   lean: { ref: "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop" },
-  uses: ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace", "prop:quartet-singlet-closure"],
+  uses: ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace", "meqou-geometry-and-mass:prop:sl4-fundamental-quartet-zero-weight-closure"],
   tags: ["nuclear-binding", "edge-share", "wigner-quartet"],
   authorNotes: [
     {

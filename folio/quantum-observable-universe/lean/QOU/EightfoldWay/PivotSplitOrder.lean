@@ -130,54 +130,6 @@ theorem ansatz_barR (t : K) (ht : IsUnit t) :
 
 end RingForms
 
-/-! ### The same statements over a field -/
-
-section FieldForms
-
-variable {K : Type*} [Field K]
-
-theorem pivotSplit_eq_div (q : K) : pivotSplit q = 6 * (1 - q ^ 2) / (1 + q ^ 2) := by
-  rw [pivotSplit, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-theorem ansatz_eq_div (t : K) : ansatz t = (t ^ 4 - 1) ^ 2 * (t ^ 2 - 1) / t ^ 7 := by
-  rw [ansatz, Ring.inverse_eq_inv', div_eq_mul_inv]
-
-/-- From a nucleon ratio `m_p = ρ · m_n` and additive strands, the per-quark
-split is `6(1 − ρ)/(1 + ρ)`. -/
-theorem perQuark_split_of_nucleon_ratio [CharZero K]
-    (U D A ρ : K) (hp : 2 * U + D = ρ * A) (hn : U + 2 * D = A)
-    (hA : A ≠ 0) (hρ : 1 + ρ ≠ 0) :
-    (D - U) / ((U + D) / 2) = 6 * (1 - ρ) / (1 + ρ) := by
-  have h := perQuark_split_of_nucleon_ratioR U D A ρ hp hn hA.isUnit hρ.isUnit
-  simp only [Ring.inverse_eq_inv'] at h
-  rw [div_div_eq_mul_div, div_eq_mul_inv, div_eq_mul_inv]
-  exact h
-
-/-- Pivot ratio `ρ = q²` substituted into the inversion. -/
-theorem perQuark_split_pivot [CharZero K]
-    (U D A q : K) (hp : 2 * U + D = q ^ 2 * A) (hn : U + 2 * D = A)
-    (hA : A ≠ 0) (hq2 : 1 + q ^ 2 ≠ 0) :
-    (D - U) / ((U + D) / 2) = pivotSplit q :=
-  (perQuark_split_of_nucleon_ratio U D A (q ^ 2) hp hn hA hq2).trans (pivotSplit_eq_div q).symm
-
-/-- The pivot split is exactly bar-odd. -/
-theorem pivotSplit_bar_odd (q : K) (hq : q ≠ 0)
-    (hq2 : 1 + q ^ 2 ≠ 0) : pivotSplit q⁻¹ = -pivotSplit q := by
-  simpa only [Ring.inverse_eq_inv'] using pivotSplit_bar_oddR q hq.isUnit hq2.isUnit
-
-/-- The ansatz written from its factors: `h = (t⁴−1)/t²`, `ħ_q = (t²−1)/t²`. -/
-theorem ansatz_eq_factors (t : K) (_ht : t ≠ 0) :
-    ansatz t = ((t ^ 4 - 1) / t ^ 2) ^ 2 * ((t ^ 2 - 1) / t ^ 2) / t := by
-  rw [ansatz_eq_factorsR]
-  simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
-
-/-- Condition (a) of Step 2 fails: the ansatz is bar-odd only up to `t⁴ = q²`. -/
-theorem ansatz_bar (t : K) (ht : t ≠ 0) :
-    ansatz t⁻¹ = -(t ^ 4) * ansatz t := by
-  simpa only [Ring.inverse_eq_inv'] using ansatz_barR t ht.isUnit
-
-end FieldForms
-
 /-! ## 3. Order of vanishing at `t = 1` -/
 
 /-- A double root at 1 kills the derivative at 1. -/

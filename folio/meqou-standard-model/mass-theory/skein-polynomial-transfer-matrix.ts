@@ -20,5 +20,5 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.SkeinTransfer.skein_transfer_matrix_product",
     validation: "not_checked",
   },
-  uses: ["thm:markov-trace-factorization"],
+  uses: ["meqou-foundations:thm:markov-trace-generator-ordered-factorisation"],
 });

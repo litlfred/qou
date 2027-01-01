@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-root-of-unity-truncation-fluid-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:root-of-unity-truncation-fluid-reading",
+  "kind": "remark",
+  "title": "A reading of the root-of-unity truncation for the $q$-deformed fluid model",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-root-of-unity-truncation",
+    "papers/meqou-geometry-and-mass/blocks/conj-vorticity-lower-bound",
+    "papers/meqou-geometry-and-mass/blocks/conj-q-aubin-lions",
+    "papers/meqou-geometry-and-mass/blocks/conj-ns-counterexample",
+    "papers/meqou-geometry-and-mass/blocks/conj-critical-exponent",
+    "papers/meqou-foundations/blocks/def-blowup-yekutieli",
+    "papers/meqou-geometry-and-mass/blocks/conj-regularity-breakdown",
+    "papers/meqou-geometry-and-mass/blocks/conj-q-ns-wellposedness",
+    "papers/meqou-geometry-and-mass/blocks/prop-core-levi-form",
+    "papers/meqou-geometry-and-mass/blocks/conj-levi-degeneracy"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-root-of-unity-truncation",
+  "tags": [
+    "root-of-unity",
+    "truncation",
+    "regularity",
+    "accumulation-point"
+  ],
+  "text": "root-of-unity-truncation-fluid-reading.md",
+  "provenance": "authored"
+}

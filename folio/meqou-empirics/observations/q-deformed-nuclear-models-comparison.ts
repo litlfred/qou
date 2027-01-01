@@ -10,7 +10,7 @@ export default remark({
   },
   title:
     "$q$-deformed nuclear and atomic models ($\\mathrm{SU}_q(2)$ rotor, $q$-oscillator, Elliott $\\mathrm{SU}(3)$)",
-  interprets: "conj:magic-numbers-from-q",
+  interprets: "rem:magic-numbers-from-q",
   uses: ["meqou-geometry-and-mass:def:q-angular-momentum", "meqou-standard-model:prop:shell-schur-weyl-self-duality"],
   cites: ["minkov1996", "raychev1998", "mayer1955", "elliott1958", "negadi1992"],
   tags: [

@@ -13,4 +13,4 @@ $$
 
 For words of this shape the factorisation governs atomic assembly; it does not apply to an interface letter that is a linear combination such as the colour-weighted $\sigma_g - h(\tfrac12 - \delta/4)$, whose Markov factor is not $z$. In the census sign assignment, adding a :refterm[proton]{#categorical-proton} inserts a positive interface, scaling the trace by $z$. Adding a :refterm[neutron]{#categorical-neutron} after a proton also inserts a positive interface. Adding a neutron to an existing neutron inserts a negative interface, scaling the trace by $z-h$. 
 
-The structural interface identity completely determines the trace scaling. The empirical single-block extraction correction operates independently at a different structural level.
+For braids whose interface letters are single generators, this identity gives the exact Markov-trace scaling factor across block boundaries. Any additional single-block correction enters separately when extracting an empirical binding energy from the trace.

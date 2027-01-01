@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-11T20:57:53.579Z",
         "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
         "evidence": "lean/BraidKnotOctonion/JimboGl3Invariants.lean:202 invariants_eq_line: CommRing R, q*qi=1, w : T3 R killed by DE3R i and DF3R i (i=0,1) iff w = c*epsR; :78 invariant_unique gives c = w 0 1 2 (= w_123). DE3R/DF3R are the three-fold coproducts E(x)K(x)K+1(x)E(x)K+1(x)1(x)E and F(x)1(x)1+K^-1(x)F(x)1+K^-1(x)K^-1(x)F, identical to JimboGl3Singlet.DE3/DF3 with q^-1 -> qi; epsR = eps. Spot-checked the two coordinate examples in the prf. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "2857baea47ec",
+          "ts": "4313f1ff00fa",
+          "lean": "769c07a08fb7",
+          "lean_statement": "90b2d2149cb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against BraidKnotOctonion/JimboGl3Invariants.lean :: invariants_eq_line over [CommRing R] with q * qi = 1: w in V^{\\otimes 3} is annihilated by DE3R i and DF3R i (i=0,1) iff w = w_{123} * epsR, requiring only invertibility of q in R^x.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

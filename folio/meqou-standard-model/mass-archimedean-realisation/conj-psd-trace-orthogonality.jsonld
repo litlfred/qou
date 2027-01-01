@@ -15,7 +15,7 @@
   "title": "No Wedderburn block of a nuclear braid is both trace-dominant and PSD-dominant",
   "uses": [
     "papers/meqou-standard-model/blocks/def-dominant-blocks",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-mass-decomposition"
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-psd-trace-orthogonality"

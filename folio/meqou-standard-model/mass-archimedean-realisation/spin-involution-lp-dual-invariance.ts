@@ -76,7 +76,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.SpinInvolutionLPDualInvariance.LPData.dual_var_invariant",
     validation: "not_checked",
   },
-  uses: ["prop:jucys-murphy-central-elements-qou", "def:spin-involution"],
+  uses: ["meqou-foundations:prop:hecke-jucys-murphy-central-spectrum", "def:spin-involution"],
   cites: ["kassel1995", "murphy1992"],
   tags: [
     "lp-duality",

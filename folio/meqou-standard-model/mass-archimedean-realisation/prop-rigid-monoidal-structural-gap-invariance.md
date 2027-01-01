@@ -4,7 +4,7 @@ $$
   \Delta_{F,G}(\mathfrak{H}) := F(\mathfrak{H}) - G\bigl(\bigl|\tau(\beta_{\mathfrak{H}})\bigr|\bigr).
 $$
 
-*Then $\Delta_{F,G}(\mathfrak{H})$ depends on the convention only through $\tau(\beta_{\mathfrak{H}})$, and it is strictly invariant under any choice of operator-volume convention.*
+*Then $\Delta_{F,G}(\mathfrak{H})$ depends on $\beta_{\mathfrak{H}}$ only through $\tau(\beta_{\mathfrak{H}})$, and takes the same value under every operator-volume convention.*
 
 The categorical structural gap $\Delta_{\mathrm{cat}}(\mathfrak{H}) = B(\mathfrak{H}) - m_e \rho\, |\tau(\beta_{\mathfrak{H}})|$, with $B$ a tabulated binding energy and $m_e$, $\rho$ fixed constants, is the instance $F = B$, $G(t) = m_e \rho\, t$.
 

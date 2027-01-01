@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Confined knot binding mechanism: character ratio decomposition per jet level",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn",
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
     "papers/meqou-standard-model/blocks/def-atomic-braid"
   ],
   "tags": [

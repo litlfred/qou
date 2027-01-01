@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/prop-hecke-mass-trace",
     "papers/meqou-foundations/blocks/def-frobenius-pairing",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+    "papers/meqou-foundations/blocks/def-writhe-character"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-hecke-mass-trace",
   "tags": [

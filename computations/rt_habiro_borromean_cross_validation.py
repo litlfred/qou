@@ -47,6 +47,12 @@ def _save_silent_witness(_wb, extra=None):
     _check_raw_float64(_payload, _out_path.name)
     return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import subprocess
@@ -91,13 +97,13 @@ def main():
     # Also evaluate at q_0 (real) for comparison — canonical 50-digit pin
     Q_0 = mpf(Q_50_DIGIT_STR)
     tr_at_q0 = tr_M_borromean_closed_form(Q_0)
-    print(f"q_0  q_0 ≈ 1.10998        {float(abs(tr_at_q0)):<14.6f} {0.0:<18.6f} {complex(tr_at_q0)}")
+    print(f"q_0  q_0 ≈ 1.10998        {_df(abs(tr_at_q0)):<14.6f} {0.0:<18.6f} {_mp_fmt.nstr(tr_at_q0, 8)}")
 
     for N in N_values:
         q = mp.exp(mpc(0, 2 * mp.pi / N))
         try:
             tr = tr_M_borromean_closed_form(q)
-            print(f"{N:<4} exp(2πi/{N}){'':<10} {float(abs(tr)):<14.6f} {float(mp.arg(tr)):<18.6f} {complex(tr)}")
+            print(f"{N:<4} exp(2πi/{N}){'':<10} {_df(abs(tr)):<14.6f} {_df(mp.arg(tr)):<18.6f} {_mp_fmt.nstr(tr, 8)}")
             results.append({
                 "N": N,
                 "q_real": mp.nstr(q.real, 50),

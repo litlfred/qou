@@ -425,6 +425,21 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:rc-independent-review-rr-vol56-2026-12-11, md=8230176ee923), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "87a1f819b7e2",
+          "ts": "831d05427d08",
+          "lean": "d295e84da4ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after unreduced-word notation disambiguation (N_raw vs N): statement and proof align with QOU.Archimedean.nuclear_groebner_reduction / nuclear_groebner_reduction_statement."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1154,6 +1169,21 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: while .md:1 removed 'representing the lowest-energy state', nuclear-groebner-reduction.md:14-22 defines N(Z, N) := r(N_raw(Z, N), G) as the reduced normal form and then .md:25-32 writes 'The unreduced braid word is N(Z, N) = prod_{1 <= i < j <= A} sigma_i^{epsilon(i, j)}' (colliding the reduced symbol with the unreduced word and indexing sigma_i by i alone across pairs (i, j))."
+      },
+      {
+        "field_hash": {
+          "md": "87a1f819b7e2",
+          "ts": "831d05427d08",
+          "lean": "d295e84da4ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Distinguished unreduced generator-grouped word N_raw(Z, N) = prod_{i=1}^{A-1} prod_{j=i+1}^A sigma_i^{epsilon(i,j)} from its reduced normal form N(Z, N) = r(N_raw(Z, N), G)."
       }
     ],
     "trap-nonspeakable": [

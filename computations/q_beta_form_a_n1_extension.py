@@ -269,7 +269,7 @@ def main() -> int:
         "factor_N1_equals_2q_squared_minus_2q_plus_1_over_q_squared",
         computed=factor_N1_num,
         expected=(2*q_0**2 - 2*q_0 + 1) / q_0**2,
-        tolerance=1e-40,
+        tolerance="1e-40",
     )
     w.add_assertion(
         "geometric_N1_makes_residual_worse_than_N0",

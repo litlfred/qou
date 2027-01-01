@@ -6,12 +6,12 @@ export default remark({
     "Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and six trans-lead WKB half-lives",
   interprets: "meqou-standard-model:thm:lipkin-nogami-shared-core-qbeta-qalpha",
   uses: [
-    "meqou-standard-model:conj:lipkin-nogami-shared-core-qbeta-qalpha",
+    "meqou-standard-model:def:lipkin-nogami-shared-core-qbeta-qalpha",
     "meqou-standard-model:prop:framing-spin-orbit-belt-scale",
     "meqou-standard-model:thm:nilsson-deformed-shell-and-oddodd-pairing",
     "meqou-standard-model:thm:composite-beta-shape-and-benchmark-upgrade",
     "meqou-standard-model:prop:cottingham-np-split",
-    "meqou-standard-model:conj:decay-energy-scale",
+    "meqou-standard-model:def:decay-energy-scale",
   ],
   cites: [
     "ame2020",
@@ -54,6 +54,11 @@ export default remark({
       kind: "status",
       date: "2026-12-09",
       body: "Certified at 85 dps (`WORK_DPS = 95`, `QOU_WITNESS_STRICT_FLOAT64=1`, `fitted_parameters = 0`, `selected = none`) in `computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json` across all `2,548` measured `A >= 2` AME2020 bindings (`0.5561%` median on `Y1`), `1,013` unified / `1,009` canonical composite `Q_{beta^-}` transitions (`9.7035%` / `9.5859%` under LN number projection; `9.6683%` / `9.6272%` combined; scored neutron), `1,051` `Q_alpha` emitters (`18.436%` `Y1`, `16.401%` `A >= 150`; `22.473%` `DN`, `19.790%` `A >= 150`), and `6` trans-lead/actinide Fröman+BCS WKB half-lives (`0.3588 dex` median / `0.6945 dex` mean on `DN`; `1.0035 dex` median on `Y1`).",
+    },
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 19:26Z: the pairing equations are solved at each nucleus's own mass number (`QOU/Nuclear/PairingTableOwnMass.lean`) and, for `A <= 16`, the better-bound of the two proton fillings is taken (`QOU/Nuclear/StrongPlacementMirror.lean`). Every number on this page is read from the witness of that rerun; the 2026-12-09 note above gives older values.",
     },
   ],
 });

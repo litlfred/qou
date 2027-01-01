@@ -15,7 +15,7 @@
   "title": "Frobenius self-duality of the Markov quotient puts the operator-selection LP dual on $TL_{n+1}$ and makes its optimal prices shadow prices",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity",
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
     "papers/meqou-standard-model/blocks/prop-markov-quotient-frobenius-self-duality"
   ],
   "proofs": [

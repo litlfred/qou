@@ -14,5 +14,5 @@ export default example({
     "coulomb",
     "beta-decay",
   ],
-  uses: ["meqou-standard-model:thm:markov-trace-factorization"],
+  uses: ["meqou-foundations:thm:markov-trace-generator-ordered-factorisation"],
 });

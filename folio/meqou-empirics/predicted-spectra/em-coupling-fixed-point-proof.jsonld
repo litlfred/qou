@@ -17,7 +17,7 @@
     "papers/meqou-empirics/blocks/prop-em-coupling-fixed-point",
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
     "papers/meqou-empirics/blocks/conj-photon-ir-zero-mode-bring",
-    "papers/meqou-empirics/blocks/prop-bring-harmonic-area-ratio"
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-surface-harmonic-area-ratio"
   ],
   "leanRef": "qou:QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root",
   "text": "em-coupling-fixed-point-proof.md",

@@ -60,11 +60,10 @@ $$
   \;+\; \dots
 $$
 
-**The LO piece is not an ansatz.** It constitutes the categorical
-consequence of \cite{wenzl1988} Markov multiplicativity for disjoint
+**Leading-order decomposition.** The leading-order piece follows from \cite{wenzl1988} Markov multiplicativity for disjoint
 braids ($\mathrm{tr}_M(\mathcal{B}_p \otimes \mathcal{B}_n) = \mathrm{tr}_M(\mathcal{B}_p) \mathrm{tr}_M(\mathcal{B}_n)$,
 verified numerically to $3.2 \times 10^{-14}$)
-plus free-constituent mass additivity:
+together with free-constituent mass additivity:
 
 $$
   \rho_K^{\mathrm{LO}}
@@ -109,21 +108,21 @@ $$
   D(u) \;=\; 2^{2A+1} \cdot u^{\mathrm{shift}} \cdot (1 + u^2)^{3A-1}.
 $$
 
-With $q_0$ pinned on the proton identity, $\rho_K$ is a function of $q_0$ and adds no further calibration scalar. The small binding correction is a JSJ/q-CLT trace extrapolation.
+With $q_0$ pinned on the proton identity, $\rho_K$ is determined as a function of $q_0$ with no additional calibration scalar. The remaining binding correction is modelled as a JSJ/$q$-CLT trace extrapolation.
 
 **Reading the three forms**
 
 The three forms encode the same physical mass $\mathfrak{m}(K)$
 parameterised by different calibration data:
 
-* **(constituent)** anchors at the nucleon level but evaluates the exact constituent masses through the identity $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$, on which $q_0$ is pinned. Sub-percent for $Z = 1$..$10$.
+* **(constituent)** anchors at the nucleon level and evaluates the constituent masses through the identity $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$, on which $q_0$ is pinned. Sub-percent for $Z = 1$..$10$.
 * **(muon-anchored)** is the identity on which $q_0$ is calibrated; it reproduces the proton-to-electron ratio by construction and is not a prediction of it. The MeV figure follows from the $m_e$ scale and is a rendering, not an absolute-mass claim.
-* **(GB-NF)** states the algebraic statement. The atomic mass is
-  proportional to the Markov trace of the normal form, with the
+* **(GB-NF)** states the algebraic form: the atomic mass is
+  proportional to the Markov trace of the normal form, with
   proportionality constant $\rho_K$ as the categorical density.
 
-The propositional content carried by (GB-NF) — that the atomic mass
-factors through the Gröbner–Shirshov quotient — renders the
+The propositional content carried by (GB-NF), namely that the atomic mass
+factors through the Gröbner--Shirshov quotient, renders the
 :refterm[descent]{#meqou-foundations:descent} in [categorical mass = Markov](#meqou-geometry-and-mass:prop:categorical-mass-markov)
 applicable. The trace depends only on the braid class modulo the
 PBW relations.

@@ -10,7 +10,7 @@ export default remark({
     "meqou-standard-model:conj:three-calibration-inputs",
     "meqou-standard-model:def:three-calibration-discipline",
     "meqou-standard-model:prop:self-dual-higgs-real-volume",
-    "meqou-standard-model:prop:three-parameters-wedderburn",
+    "meqou-foundations:prop:hecke-three-strand-wedderburn",
   ],
   tags: [
     "calibration",

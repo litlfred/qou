@@ -30,12 +30,15 @@ variable {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹)
 theorem rep_injective (n : ℕ) : Function.Injective (rep hq hδ n) := by
   rw [injective_iff_map_eq_zero]
   intro x hx
-  set T := spinMarkovTower (mul_inv_cancel₀ hq.ne') hδ
-    (mul_inv_cancel₀ (QCltMarkovJonesFaithful.delta_ne_zero hq hδ))
-  refine nondegenerate_jones hq hδ T n x fun y => ?_
-  rw [QOU.Core.SpinChainSymmetric.tau_eq_trS (mul_inv_cancel₀ hq.ne') hδ
-      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T, map_mul,
-    show spinRepQ (mul_inv_cancel₀ hq.ne') hδ n x = 0 from hx, zero_mul, map_zero]
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
+  have hδ0 : δ ≠ 0 := QCltMarkovJonesFaithful.delta_ne_zero hq hqi hδ
+  have hε : δ * δ⁻¹ = 1 := mul_inv_cancel₀ hδ0
+  have hu : ∀ k ≤ n, IsUnit (qint δ (k + 1)) := fun k _ =>
+    (qint_ne_zero (QCltMarkovJonesFaithful.two_le_delta hq hqi hδ) (by omega)).isUnit
+  set T := spinMarkovTower hqi hδ hε
+  refine nondegenerate_jones hq hqi hδ hε T n hu x fun y => ?_
+  rw [QOU.Core.SpinChainSymmetric.tau_eq_trS hqi hδ hε T, map_mul,
+    show spinRepQ hqi hδ n x = 0 from hx, zero_mul, map_zero]
 
 include hq hδ in
 /-- **`hann` inside `TL_{n+1}(δ)`.** Some finite `Λ ⊂ ℝ` annihilates `S_n`. -/

@@ -90,6 +90,22 @@
         },
         "reviewed_tree": "cc8272ce3130e8e8ed0c750c36434e01f8b26e8d",
         "evidence": "photon_gauge_blind states both items; compiled, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "92751e471339",
+          "ts": "81ecf21d66ff",
+          "lean": "44b64b56d3e5",
+          "lean_statement": "20e5cd67a4f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

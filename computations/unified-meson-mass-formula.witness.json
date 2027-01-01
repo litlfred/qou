@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T15:14:45.781693+00:00",
-  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T05:33:08.966982+00:00",
+  "commitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "assertions": [
     {
       "name": "kaon_within_500ppm",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 607,
+  "durationMs": 4,
   "computation": "unified-meson-mass-formula",
   "scriptFile": "unified_meson_mass_formula.py",
-  "scriptHash": "25cda3891ef4",
-  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
+  "scriptHash": "089aed8f187a",
+  "scriptCommitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

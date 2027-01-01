@@ -14,7 +14,7 @@
   "kind": "example",
   "title": "The ${}^{14}\\mathrm{N}$ maximal braid shortcut vs ${}^{14}\\mathrm{C}$ broken alternation",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "tags": [
     "nitrogen-14",

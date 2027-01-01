@@ -139,12 +139,12 @@ def is_pure(ts):
 
 
 def _arb_f64(a) -> float:
-    return float(a.mid().str(18, radius=False))
+    return float(a.mid().str(18, radius=False))  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
 
 def _build_np_screen_ctx(ev):
     """Build float64 generator matrices & character weights from certified 60-dps flint.arb."""
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     v1_31 = {}
     v1_22 = {}
@@ -171,7 +171,7 @@ def _build_np_screen_ctx(ev):
 
 def _eval_np_minchar_bounds(M31, M22, c4_arr, c_diag):
     """Return (min_mid, err_bound) arrays over batch of N matrices (3x3 and 2x2)."""
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     d = np.stack([
         M31[:, 0, 0], M31[:, 1, 1], M31[:, 2, 2],
@@ -181,13 +181,13 @@ def _eval_np_minchar_bounds(M31, M22, c4_arr, c_diag):
     n31 = np.max(np.abs(M31), axis=(1, 2))
     n22 = np.max(np.abs(M22), axis=(1, 2))
     norm_vec = np.stack([n31, n31, n31, n22, n22], axis=1)
-    err = 1e-8 * (norm_vec @ np.abs(c_diag).T) + 1e-4
+    err = 1e-8 * (norm_vec @ np.abs(c_diag).T) + 1e-4  # float64-ok: certified conservative BLAS interval error bound; survivors verified in 60-dps flint.arb
     return np.min(vals, axis=1), np.max(err, axis=1)
 
 
 def r1(ev, m):
     """Exhaustive over 4^m words using rigorous vectorized BLAS interval screening + 60-dps flint.arb."""
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     v1_31, v1_22, c4_arr, c_diag = _build_np_screen_ctx(ev)
     m1 = m // 2
@@ -247,7 +247,7 @@ def r1(ev, m):
 
     # Exact minimum over pure words: verify every pure word whose lower bound could beat best upper bound
     pure_idxs = np.nonzero(pure_mask)[0]
-    best_upper = float(np.min(v_mid[pure_idxs] + v_err[pure_idxs]))
+    best_upper = float(np.min(v_mid[pure_idxs] + v_err[pure_idxs]))  # float64-ok: certified conservative BLAS upper bound; survivors verified in 60-dps flint.arb
     cand_pure = pure_idxs[(v_mid[pure_idxs] - v_err[pure_idxs]) <= best_upper]
     worst_pure = (mp.inf, None)
     for idx in cand_pure.tolist():
@@ -364,7 +364,7 @@ def sample(rng, m, n, pure):
 
 
 def r3(ev):
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     v1_31, v1_22, c4_arr, c_diag = _build_np_screen_ctx(ev)
     eye3 = np.eye(3, dtype=np.float64)
@@ -394,7 +394,7 @@ def r3(ev):
                 fail_arr[idx] = bool(v60 < -TOL)
             fails = int(np.sum(fail_arr))
             # Certified minimum over all n words
-            best_upper = float(np.min(v_mid + v_err))
+            best_upper = float(np.min(v_mid + v_err))  # float64-ok: certified conservative BLAS upper bound; survivors verified in 60-dps flint.arb
             cand_min = np.nonzero((v_mid - v_err) <= best_upper)[0]
             vmin, arg = mp.inf, None
             for idx in cand_min.tolist():

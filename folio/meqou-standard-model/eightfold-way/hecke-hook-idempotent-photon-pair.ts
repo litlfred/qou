@@ -6,7 +6,7 @@ export default remark({
   lean: {
     ref: "qou:QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow.bare_vacuum_vs_chiral_photon_pair_hook21_population",
   },
-  uses: ["prop:schur-weyl-eightfold", "prop:hook-block-of-three-strands", "prop:baryon-octet-decomposition"],
+  uses: ["meqou-foundations:prop:three-fold-quantum-schur-weyl-channels", "prop:hook-block-of-three-strands", "prop:baryon-octet-decomposition"],
   cites: ["iwahori1964", "wenzl1988"],
   tags: ["eightfold-way", "hecke-algebra", "idempotent", "reading"],
   authorNotes: [

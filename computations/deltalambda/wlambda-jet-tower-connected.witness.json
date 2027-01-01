@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "computation": "wlambda-jet-tower-connected",
   "engine": "python",
-  "engineVersion": "3.12.16",
+  "engineVersion": "3.13.12",
   "scriptFile": "wlambda_jet_tower_connected_probe.py",
-  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
-  "scriptHash": "7eadb60896c1",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
+  "scriptHash": "c29c3d71b6af",
   "description": "Jet-tower lift of the connected standard-channel binding weight: the universal w_std(k)=Sigma W_lam*mult_(2,1) GROWS geometrically (~2.5x/level, unbounded) while normalized a_k converges; the connected (2,1) channel holds a stable ~51% share. The jet tower DOES supply extensive-capable growth; the open piece is the level-selection rule k(A) (GAP-A-3). Exact branching (no fit); positive redirect, not a closure.",
-  "generated": "2026-12-23T02:21:18.571679+00:00",
+  "generated": "2027-01-01T15:14:38.960355+00:00",
   "assertions": [
     {
       "name": "jet_tower_w_std_grows_unbounded",
@@ -88,8 +88,8 @@
     "redirect": "extensive-capable growth IS in the tower; open piece is the level-selection rule k(A) = GAP-A-3 (categorical brane-tower level selection)",
     "scope": "mechanism triage; positive redirect; no fit; no wiring; no closure; does NOT set k(A)"
   },
-  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
-  "computedAt": "2026-12-23T02:21:18.602895+00:00",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
+  "computedAt": "2027-01-01T15:14:39.042422+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -71,6 +71,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (3eafeb18d95e) is unchanged since prior pass (agent:notation-carry-over-2026-12-29, md=d338d4df57cd), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "81c5ef2b341c",
+          "ts": "cfe916babe52",
+          "lean": "ada28de51641",
+          "lean_statement": "3eafeb18d95e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling crossing-from-loop-value.lean :: crossing_from_loop_value over [CommRing R]: derivation of quadratic crossing eigenvalues from loop value and Z-graded free rank-2 counterexamples showing necessity of both hypotheses.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

@@ -13,6 +13,9 @@
   "label": "conj:closes-only-on-zero-weight",
   "kind": "conjecture",
   "title": "Bond loops close only on a spin–isospin singlet",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-invariant-cell-empty-or-full"
+  ],
   "tags": [
     "nuclear-binding",
     "wigner-quartet"

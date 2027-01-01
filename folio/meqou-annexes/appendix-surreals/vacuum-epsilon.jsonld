@@ -14,8 +14,8 @@
   "kind": "conjecture",
   "title": "Infinitesimal vacuum loop: $E(\\bigcirc) = \\varepsilon$",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-standard-part-of-universe",
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus"
+    "papers/meqou-geometry-and-mass/blocks/prop-standard-part-qou-universe",
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus"
   ],
   "cites": [
     "references/robinson1966"

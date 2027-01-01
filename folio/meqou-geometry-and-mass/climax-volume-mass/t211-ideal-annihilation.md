@@ -1,10 +1,10 @@
-The torus knot $T_{2,11}$ has Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ has degree $5 > 4$, forcing $a_{11} \in (u^5)$.
+The torus knot $T_{2,11}$ has Seifert genus $g = 5 > 4$ and represents the **first excluded generator**, the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ has degree $5 > 4$, forcing $a_{11} \in (u^5)$.
 
 This remark maps the **consequences** of that algebraic annihilation across the jet bundle, shell structure, and symmetry group.
 
 ***
 
-**1. Algebraic survival, physical death**
+**1. Non-vanishing in $H_2(R, q)$ versus annihilation modulo $\mathfrak{I}_4$**
 
 The structural relations J-1, J-2 and J-4 below are relations of [the jet catalogue](#rem:vertex-algebra-jet-relations-catalogue), which are part of the [conjectured jet presentation](#conj:vertex-algebra-jet-presentation) and are not among the relations proved in [the proposition](#prop:vertex-algebra-jet-relations). Conditional on those relations holding at every level, the torus knot $T_{2,11}$ satisfies each of them; it behaves as a perfectly sound element of the Iwahori--Hecke algebra:
 
@@ -30,7 +30,7 @@ The Iwahori--Hecke algebra is blind to the genus bound, leaving the Chebyshev de
 
 **2. Behaviour on the jet bundle**
 
-At each brane level $n$, the jet embedding and :refterm[descent]{#meqou-foundations:descent} strictly preserve the level-$n$ spectral ideal $\mathcal{I}_4^{(n)} = \{w \in H^{(n)}(q) : g(\hat{w}) > 4\}$:
+At each brane level $n$, the jet embedding and :refterm[descent]{#meqou-foundations:descent} preserve the level-$n$ spectral ideal $\mathcal{I}_4^{(n)} = \{w \in H^{(n)}(q) : g(\hat{w}) > 4\}$:
 
 $$
   \ell_n(\mathcal{I}_4^{(n)}) \subseteq \mathcal{I}_4^{(n+1)},
@@ -38,7 +38,7 @@ $$
   \mathfrak{d}_{n+1}(\mathcal{I}_4^{(n+1)}) \subseteq \mathcal{I}_4^{(n)}.
 $$
 
-The torus knot $T_{2,11}$ is **entirely descended** at every level:
+The torus knot $T_{2,11}$ lies in the **descended image** at every level:
 
 $$
   \hat{\tau}_n(T_{(2,11)}^{(n+1)}) = T_{(2,11)}^{(n+1)},
@@ -60,17 +60,17 @@ $$
   F(T_{2,11}, N) = 1  \forall N.
 $$
 
-* **No shell structure**: eigenvalues $(1, 1)$ yield the degenerate Chebyshev recurrence $\hat{V}(n) = 1$ for all $n$ — flat, with no energy separation and no sub-shells.
+* **No shell structure**: eigenvalues $(1, 1)$ yield the degenerate Chebyshev recurrence $\hat{V}(n) = 1$ for all $n$, flat, with no energy separation and no sub-shells.
 * **No shell-transition levels**: it produces zero effective crossings on $\Sigma_4$, ensuring it cannot lift a spin-orbit level across a gap (shell-transition knot).
-* **Null force operator**: the $(2,11)$ channel contributes only the identity factor to the spectral decomposition, rendering it a multiplicative ghost.
+* **Null force operator**: the $(2,11)$ channel contributes only the identity factor to the spectral decomposition, leaving downstream spectral products unchanged.
 
 ***
 
-**4. Period $11$ — crystallographic obstruction**
+**4. Period $11$: crystallographic obstruction**
 
 The torus knot $T_{2,11}$, the closure of $\sigma_1^{11} \in B_2$, has periods $2$ and $11$: rotations of $S^3$ of those orders, taken from the circle action that preserves the standard torus, carry the knot to itself. The two rotations commute and generate a cyclic group of order $22$. They lie in that circle action, so as symmetries up to isotopy they are trivial; the symmetry group of a nontrivial torus knot is $\mathbb{Z}_2$, and $T_{2,11}$ is chiral, so there is no reflection.
 
-*Hypothesis.* The obstruction below assumes that a period of the knot must act through an automorphism of the Bring surface. This is a modelling hypothesis, not proved here.
+*Hypothesis.* The obstruction below assumes that a period of the knot must act through an automorphism of the Bring surface. This enters as a modelling hypothesis.
 
 **$\mathbb{Z}_{11}$ cannot embed in $S_5$.** The maximum element order in $S_5$ is $6$ (cycle type $(2,3)$), and $11 > 5$ means no element of order $11$ can exist:
 

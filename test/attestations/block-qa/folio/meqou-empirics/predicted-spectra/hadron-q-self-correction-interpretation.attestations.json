@@ -655,6 +655,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/hadron-q-self-correction-interpretation.md:21-23 still claims 'Delta q / q_0 ~ 0.1--0.4%' (above the 0.221% global ceiling) and calls A = 3 'the maximum correction' (the formula peaks at A = 2)."
+      },
+      {
+        "field_hash": {
+          "md": "30e4e2874316",
+          "ts": "5216671f5893"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Corrected '0.1--0.4%' to reflect the exact 0.221% ceiling at A=2, and clarified that A=3 (^3H) is the largest shift among beta-decaying nuclei (A>=3) while (A-1)/A^2 peaks at A=2."
       }
     ],
     "trap-nonspeakable": [
@@ -689,6 +703,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/hadron-q-self-correction-interpretation.md:1,17 still opens with three consecutive agentless nominalisations ('acts as... Nuclear linking density ... drives this. This provides...') and 'embodies q-deformed energy balance, overriding classical conservation.'"
+      },
+      {
+        "field_hash": {
+          "md": "30e4e2874316",
+          "ts": "5216671f5893"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Rewrote the opening three agentless nominalisations and replaced 'embodies q-deformed energy balance, overriding classical conservation' with clear prose."
       }
     ]
   }

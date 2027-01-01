@@ -21,15 +21,15 @@
     "papers/meqou-standard-model/blocks/prop-color-su3-from-g2",
     "papers/meqou-standard-model/blocks/prop-fano-symmetries-lift-to-octonions",
     "papers/meqou-standard-model/blocks/prop-octahedral-quartic-pencil",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
     "papers/meqou-standard-model/blocks/rem-flavor-charge-assignments",
-    "papers/meqou-standard-model/blocks/prop-quantum-weight-multiplicities",
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities",
     "papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
     "papers/meqou-foundations/blocks/prop-weyl-module-dimension",
     "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+  "interprets": "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
   "cites": [
     "references/jimbo1986",
     "references/bichon2003",
