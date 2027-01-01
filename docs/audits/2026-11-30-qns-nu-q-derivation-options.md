@@ -441,6 +441,21 @@ The citations are not yet in the bibliography: ingestion needs arxiv.org or anot
 - It does **not** derive N75. In every verified source κ and ν are independent parameters, and κ′ = 0 is a point chosen in that plane, not forced. The irreversibility also enters by hypothesis: the viscous term is given, or comes from a relaxation model in the unverified Brull–Méhats source. This agrees with §3b.
 
 **m = 1 warning (owner's standing rule).** The special point lands on D = ħ/(2m), which is ν_q = ħ_q/2 in the owner chart. Anti-fit audit: the point is located by κ′ = 0, a condition imposed on the parameter pair, and which coefficient equals D depends on which term is read as "the viscosity" (2D in the original, D after the map). Nothing here forces the ratio. This is the same identity as the Euclidean Cole–Hopf route (§0a, `prop:euclidean-cole-hopf-viscosity`), now in the compressible, real-time-viscous setting.
+## 3d. The curvature term on the state bundle (2027-01-01; owner card "a b c", step 3)
+
+**Normalisation.** `categorical-reeb-derivation-su2` identifies SU(2) with the **unit** three-sphere in ℂ². Its left-invariant orthonormal frame has [eᵢ, eⱼ] = 2 εᵢⱼₖ eₖ, so Ric = 2g. (Ric = ½g belongs to radius 2, where [eᵢ, eⱼ] = εᵢⱼₖ eₖ; that was a slip in an earlier message, corrected by swarm manager #2.) Δ_q in `def:q-navier-stokes` is d_qδ_q + δ_q d_q with the owner sign, that is, the vector Laplacian grad div − curl curl, which is minus the Hodge Laplacian.
+
+**Exact check** (pre-registered; `computations/probes/qns_curvature_term/`). It uses generic component functions in a left-invariant frame on ℝ⁴, with general structure constant c.
+- **v1 FAIL.** Its quaternionic fields had the opposite orientation, [Xᵢ, Xⱼ] = −2εᵢⱼₖXₖ. The frame self-check C0 failed, and C1–C3 failed as a consequence.
+- **v2 PASS C0–C4.** It changes only the frame sign, with the predictions unchanged.
+- C1 (Weitzenböck): Δ_q v = Δ_rough v − Ric(v), with Ric = (c²/2) g.
+- C2: ∇·(∇v + ∇vᵀ − ⅔(div v) g) = Δ_rough v + Ric(v) + ⅓ grad div v = Δ_q v + 2 Ric(v) + ⅓ grad div v.
+- C3, unit sphere and div v = 0: ρ⁻¹∇·σ_q at constant ρ equals **ν_q(Δ_q v + 2Ric(v)) = ν_q Δ_q v + 4ν_q v** against the Hodge (owner-sign) Laplacian, and ν_q Δ_rough v + 2ν_q v against the rough Laplacian.
+- C4: if "SU(2) covariant derivative" is read as the flat left-trivialised connection, the extra term has first order: a torsion term c·εᵢⱼₖ eₖvᵢ, not a curvature term. Then the sentence "differs by curvature terms" would misname it.
+
+**Which connection ∇_A is (checked 2027-01-01, at swarm manager #2's request).** In the corpus ∇_A is the covariant derivative of an SU(2) gauge connection A: `brane-fluid` says "The SU(2) connection A defines the velocity field v = ∇_A S", and the mass-endomorphism blocks give ∇_A curvature F_A (`topological-mass-holonomy`, `mi-sw-abelianisation-cartan`). It is not the flat left-trivialisation, so the torsion reading (C4) does not apply, and "curvature terms" is the right name. Commuting ∇_{A,i} past ∇_{A,j} in the stress divergence gives the base Ricci term plus gauge-curvature terms in F_A acting on v. The exact 2ν_q Ric(v) = 4ν_q v above is the special case in which A is the Levi-Civita connection of the unit S³. For a general A the extra terms also contain F_A.
+
+**Open for the owner (no page text without a card).** The remark's sentence is correct for the Levi-Civita reading, and the difference is exactly 2ν_q Ric(v) = 4ν_q v. Possible follow-ups, each needing a card: name the term; state which connection ∇_A is; or leave the sentence as it is.
 
 ## 4. Side observations (no edits made; owner-gated)
 
