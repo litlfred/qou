@@ -65,7 +65,7 @@ def xyz(a, b, c=0): return np.array([a + b / 2 + c / 2, b * R3 / 2 + c * R3 / 6,
 def proj(v, az=AZ, el=EL):
     x = v[0] * np.cos(az) + v[1] * np.sin(az); y = -v[0] * np.sin(az) + v[1] * np.cos(az)
     return np.array([x, v[2] * np.cos(el) + y * np.sin(el)])
-SH, TINT = "#f3ebe6", "#e9d5cb"
+SH, TINT = "#e8eaed", "#e8eaed"
 
 def tip(p, q):
     """Where the arrow sits on a step: away from its crossing."""

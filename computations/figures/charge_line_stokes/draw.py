@@ -86,8 +86,8 @@ def main(out):
     # (b) the same braid as two cells
     xb = 5.0
     for lo, hi in ((0, 4), (4, 6)):
-        ax.fill_between([xb - .4, xb + 2.4], lo + .07, hi - .07, color="#f3ebe6", lw=0, zorder=0)
-    braid(ax, FAR + NEAR, xb, 0, 1.0, bg="#f3ebe6")
+        ax.fill_between([xb - .4, xb + 2.4], lo + .07, hi - .07, color="#eef0f2", lw=0, zorder=0)
+    braid(ax, FAR + NEAR, xb, 0, 1.0, bg="#eef0f2")
     ax.text(3.45, H / 2, "$=$", fontsize=26, **T)
     for x in (0, xb):
         for j, t in enumerate(("$L^{m}$", "$L^{n_1}$", "$L^{n_2}$")):
@@ -103,7 +103,7 @@ def main(out):
         a0 = np.pi if not whisker else np.pi * 1.25
         t = np.linspace(a0, a0 + 2 * np.pi, 120)
         X, Y = C[0] + r * np.cos(t), C[1] + r * np.sin(t)
-        ax.fill(X, Y, color="#f3ebe6", lw=0, zorder=0); ax.plot(X, Y, color=ACC, lw=3, zorder=3)
+        ax.fill(X, Y, color="#eef0f2", lw=0, zorder=0); ax.plot(X, Y, color=ACC, lw=3, zorder=3)
         e = np.array([X[0], Y[0]])
         if whisker:
             u = np.linspace(0, 1, 50)[:, None]; m1 = B + [.6, -1.05]; m2 = e + [-.9, -.75]

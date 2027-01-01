@@ -45,7 +45,7 @@ def P(x, y, z):
     x, y, z = float(x), float(y), float(z) / np.sqrt(2)
     u, v = x * np.cos(AZ) + y * np.sin(AZ), -x * np.sin(AZ) + y * np.cos(AZ)
     return S * np.array([u, z * np.cos(EL) + v * np.sin(EL)])
-TINT = "#e9d5cb"
+TINT = "#e8eaed"
 
 def num(ax, p, k):
     ax.text(*p, 'AB'[k - 1], fontsize=12, ha="center", va="center", color="white", zorder=12,

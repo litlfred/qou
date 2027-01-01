@@ -1,6 +1,6 @@
 """Six steps from one crossing to the volume, in one visual language.
 
-Red: the walk L^m. Grey: the charge line L^n. Shaded: a face with the charge through it.
+Red: the walk L^m, nothing else. Grey line: the charge line L^n. Light grey: the surface.
 Every identity is checked exactly before drawing; step 6 is evaluated with mpmath at 40 digits.
 Usage: python3 series.py OUTDIR [PNGDIR]
 """
@@ -8,7 +8,7 @@ import json, os, sys
 import numpy as np, mpmath as mp, sympy as sp
 from draw import NEAR, turns, reduce, braid, plt, ACC, GREY, INK
 mp.mp.dps = 40
-TINT, PALE = "#e9d5cb", "#eceef0"
+TINT = PALE = "#e8eaed"      # the surface; red is kept for the walk
 
 # ---------- exact checks ----------
 IDX = {}
@@ -87,7 +87,7 @@ def smooth(ax, o, kind):
         ax.plot(*up.T, color=ACC, lw=1.8, ls=(0, (3, 2)), zorder=3); ax.plot(*lo.T, color=ACC, lw=3.4, zorder=7)
         p = o[1] + .8; line_up(ax, x, [(o[1] - 2, o[1] - ry - .1, False, 1), (o[1] - ry + .1, p, True, 4), (p, o[1] + 1.95, False, 8)], o[1] + 1.95); dot(ax, (x, p), False)
     elif kind == "cup":
-        bowl = o + np.c_[rx * np.cos(t), -h * np.sin(t)]; ax.fill(*np.r_[bowl, up[::-1]].T, color=TINT, lw=0, zorder=2); ax.fill(*np.r_[up, lo[::-1]].T, color="#f4e8e2", lw=0, zorder=3)
+        bowl = o + np.c_[rx * np.cos(t), -h * np.sin(t)]; ax.fill(*np.r_[bowl, up[::-1]].T, color=TINT, lw=0, zorder=2); ax.fill(*np.r_[up, lo[::-1]].T, color="#f5f6f7", lw=0, zorder=3)
         ax.plot(*bowl.T, color=GREY, lw=1.8, zorder=3); ax.plot(*up.T, color=ACC, lw=3.4, zorder=4); ax.plot(*lo.T, color=ACC, lw=3.4, zorder=9)
         p = o[1] - .95; line_up(ax, x, [(o[1] - 2, p, False, 1), (p, o[1] - ry - .1, True, 5), (o[1] - ry + .1, o[1] + 1.95, False, 8)], o[1] + 1.95); dot(ax, (x, p))
     else:
@@ -135,7 +135,7 @@ def step3(ax):
     A, Z = O + [0, gap] + P(0, 0, 1.25), O - [0, gap] + P(0, 0, -1.25)
     for v, X, hid in ((up, A, ("c",)), (dn, Z, ("c",))):
         ax.fill(*np.array([v[k] for k in "abc"]).T, color=TINT, lw=0, zorder=2)
-        ax.fill(*np.array([v["a"], v["b"], X]).T, color=GREY, alpha=.13, lw=0, zorder=5)
+        pass
         for k in "abc": ln(ax, v[k], X, GREY, 1.8, 4, (0, (4, 3)) if k in hid else "-")
         walk(ax, [v[k] for k in "abca"], at=.3)
         for k, o in (("a", (-.25, 0)), ("b", (.25, 0)), ("c", (.25, .15))): ax.text(*(v[k] + o), f"${k}$", fontsize=14, **T)
@@ -153,17 +153,17 @@ def step4(ax):
         q = lambda v: o + sc * np.array([float(v[0]), float(v[1])]); a, b, n = s1, s2, next(iter(new))
         ax.fill(*np.array([q((0, 0)), q(a), q(n), q(b)]).T, color=TINT, lw=0, zorder=1)
         for p, r in (((0, 0), a), (a, n), (n, b), (b, (0, 0))): ln(ax, q(p), q(r), GREY, 2, 3)
-        ln(ax, q(a), q(b), GREY, 2, 3, (0, (4, 3))); ln(ax, q((0, 0)), q(n), ACC, 3.2, 4)
+        ln(ax, q(a), q(b), GREY, 2, 3, (0, (4, 3))); ln(ax, q((0, 0)), q(n), INK, 3.2, 4)
         for v in ((0, 0), a, b, n): ax.plot(*q(v), "o", color=INK, ms=5, zorder=6)
-        ax.text(*(q(n) + [.3, 0]), f"${nm}$", fontsize=17, ha="left", va="center", color=ACC)
-    ax.text(4.1, -.55, "from above: fold of the cup dashed, fold of the cap red", fontsize=12.5, **T)
+        ax.text(*(q(n) + [.3, 0]), f"${nm}$", fontsize=17, ha="left", va="center", color=INK)
+    ax.text(4.1, -.55, "from above: fold of the cup dashed, fold of the cap black", fontsize=12.5, **T)
 
 def step5(ax):
     for o, z, title in ((np.array([1.8, 2.3]), complex(.5, 3 ** .5 / 2), r"$z^{6}=1$: closes"), (np.array([6.0, 2.3]), complex(.8, .6), r"$z^{6}\neq 1$: a gap")):
         r = 1.5; w = 1 + 0j
         for k in range(6):
             a, b = o + r * np.array([w.real, w.imag]), o + r * np.array([(w * z).real, (w * z).imag])
-            ax.fill(*np.array([o, a, b]).T, color=TINT if k % 2 == 0 else PALE, lw=0, zorder=1); ln(ax, o, a, GREY, 1.8, 3); ln(ax, o, b, GREY, 1.8, 3)
+            ax.fill(*np.array([o, a, b]).T, color=TINT, lw=0, zorder=1); ln(ax, o, a, GREY, 1.8, 3); ln(ax, o, b, GREY, 1.8, 3)
             m = (w + w * z) / abs(w + w * z); ax.text(*(o + .62 * r * np.array([m.real, m.imag])), "$z$", fontsize=13, **T)
             walk(ax, [a, b], at=.5); w *= z
         ax.plot(*o, "o", color=INK, ms=7, zorder=8); ax.text(o[0], .2, title, fontsize=14.5, **T)
@@ -171,9 +171,9 @@ def step5(ax):
 
 def step6(ax):
     ax.axis("on"); ax.set_aspect("auto"); ax.set_xscale("log")
-    ax.axhline(float(VOL), color=GREY, lw=2, zorder=1); ax.plot(NS, [float(x) for x in GROW], "o-", color=ACC, lw=2, ms=6, zorder=3)
+    ax.axhline(float(VOL), color=GREY, lw=2, zorder=1); ax.plot(NS, [float(x) for x in GROW], "o-", color=INK, lw=2, ms=6, zorder=3)
     ax.text(5, float(VOL) - .02, r"volume of two regular ideal tetrahedra, $2.0299$", fontsize=12.5, ha="left", va="top", color=INK)
-    ax.text(95, 2.66, r"$\frac{2\pi}{N}\,\log\,|J_N(e^{2\pi i/N})|$", fontsize=17, ha="left", va="center", color=ACC)
+    ax.text(95, 2.66, r"$\frac{2\pi}{N}\,\log\,|J_N(e^{2\pi i/N})|$", fontsize=17, ha="left", va="center", color=INK)
     ax.set_ylim(1.85, float(max(GROW)) + .1); ax.set_xlabel("colour $N$", fontsize=13, color=INK); ax.set_xticks([5, 20, 80, 320, 1280], ["5", "20", "80", "320", "1280"]); ax.minorticks_off()
     for s in ("top", "right"): ax.spines[s].set_visible(False)
     ax.tick_params(labelsize=11, colors=INK)
