@@ -10,7 +10,7 @@ tags:
     - 8f-lean
     - reorg-2026-10-04
 created_at: 2026-08-21T15:10:31Z
-updated_at: 2026-10-10T07:50:19Z
+updated_at: 2027-01-01T04:07:57Z
 parent: qou-8lxd
 ---
 
@@ -84,3 +84,7 @@ Validate confirms: 8 issues before, **8 after**, no propagation violation.
 
 The bean's "refresh the 4 `qou-q407` content-block sidecars once qa-sweep can
 run" item is **superseded by finding 2** — qa-sweep no longer writes them.
+
+## 2027-01-01 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-01 (PR #22392, owner card relayed by swarm manager #2): the block this bean tracks is now a remark (calibration: 'A Make it a reading (Recommended)'; defect: 'A Yes, one rule (Recommended)', option b). The identification it records is not a theorem; left open for the owner to close or re-scope.

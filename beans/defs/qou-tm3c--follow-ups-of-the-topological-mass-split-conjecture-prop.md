@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-20T09:10:00Z
-updated_at: 2026-12-27T16:44:35Z
+updated_at: 2027-01-01T04:07:57Z
 parent: qou-ncxf
 ---
 
@@ -141,3 +141,7 @@ That session has taken the part about the blocks that depend on conj:topological
 
 ## 2026-12-27 16:50Z ("Drain the exposition backlog lane")
 Taken: the part on conj:topological-mass-formula and its dependents. Vol(K)/ħ_q² is not the braid-class mass: a ground-ring element m with m ħ_q² = v forces v = 0 at q = 1. PR litlfred/qou#20881 (issue #20880, branch claude/volume-scale-not-mass) retires the conjecture, adds def:vacuum-volume-scale and prop:vacuum-volume-scale-not-mass, and corrects about 45 texts. The owner chose the definition and the name; the merge waits for the owner's card. Left for later: prop:hoefsmit-scattering-pipeline Stage 4 and rem:geometric-invariant-piecewise still call Vol(K)/ħ_q² a mass scale. Other parts of this bean are free.
+
+## 2027-01-01 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-01 (PR #22392, owner card relayed by swarm manager #2): the block this bean tracks is now a remark (calibration: 'A Make it a reading (Recommended)'; defect: 'A Yes, one rule (Recommended)', option b). The identification it records is not a theorem; left open for the owner to close or re-scope.
