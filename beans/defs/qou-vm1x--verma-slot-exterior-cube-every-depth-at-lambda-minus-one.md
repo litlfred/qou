@@ -5,7 +5,7 @@ title: 'Verma slot: braided exterior cube vanishes at every depth at λ = −1 (
 status: todo
 type: task
 created_at: 2026-12-27T04:15:00Z
-updated_at: 2027-01-01T20:10:00Z
+updated_at: 2027-01-01T23:45:00Z
 parent: qou-mfx2
 ---
 
@@ -80,3 +80,10 @@ Preregistered probe, files /mnt/project-files/verma-cube-bad-q-2027-01-01/ (RESU
 - 18:21:23Z Carl tapped "Yes, add it to PR 22526": one sentence on the fixed-q page, data only. The wrong even-depth line was only in the probe RESULT.md (checked: no page, Lean, accuracy row or merged PR carried it).
 - Exact sign scan (PR 22526 head c7d9110e21): smallest certified real bad q 1.061 (n=17), 1.057 (19), 1.053 (21), 1.039 (23). n log r_n drops each time a new root enters (no fixed scaling limit s*). Accumulation at 1 still not proved; no lower bound found. Proof lead left: principal angles between the odd span and its image under the recoupling matrix (C² = I).
 - Structure (PR 22526 head 4b827f7509, RESULT.md): R symmetric, orthogonality weights positive, h·w constant (exact, n=3..7), so M = W^½RW^½/√c is a symmetric involution; at odd depth Z = q where an eigenphase of P·M(q) passes 0 or π; at q=∞ phases are ±π/2. Proof of accumulation stalled: needs the phase speed near q=1 (lead: Casimir rate ~n², would give r_n−1 ~ 1/n²). Left open.
+
+## 2027-01-01 late: q = 1 structure (mass-tower thread, coordinator ask 23:18Z)
+- Exact (n = 3..21 odd): B_n(1) singular with nullity floor((n+3)/6); det B_n(1+u) vanishes to order 2·floor((n+3)/6); at q = 1, (PM)^3 = −I.
+- Hand proof: at q = 1, P and MPM are the two transpositions of S3, so PM is a 3-cycle up to sign; the −1 multiplicity is the count of 1-dim S3 summands, m0 = (n+1+2t)/3 with t = [3|n] − [3|n−1].
+- Consequence: phases of PM go from {π, ±π/3} (q = 1) to {±π/2} (q = ∞), so no crossing is forced; every bad q > 1 is a phase turning back. Accumulation is a phase-speed question.
+- n(r_n − 1) = 1.39, 1.06, 0.89; n²(r_n − 1) = 15.3, 17.9, 20.5 (n = 11, 17, 23).
+- Still open. Note: /mnt/project-files/verma-cube-bad-q-2027-01-01/accumulation/NOTE.md. Next: perturbation of the phase-π cluster at q = 1 + u.
