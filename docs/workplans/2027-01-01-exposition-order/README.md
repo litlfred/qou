@@ -1,5 +1,7 @@
 # The order of the exposition: map, knots, plans
 
+Other pages: [the three plans and the reader paths](PLANS.md) · [contents under plan B](CONTENTS-B.md) · [contents under plan C](CONTENTS-C.md) · [a sample, before and after](SAMPLE.md)
+
 Owner, 2027-01-01, verbatim: *"also, can we reorgnaize the expostion chapters/sections and inter-Vol depenednecies so easier to follow?...."*
 
 **This is a proposal. No page has moved, and none moves until the owner approves.**
@@ -32,7 +34,7 @@ How it is counted. A *logical* reference stands in a definition, statement, proo
 | 1.1 | q-Geometry | 0.8 (23), 0.9 (22), 0.7 (10), 0.5 (9) | q-tetrahedra, hyperbolic volume, gluing, figure-eight and 5_2, q-difference modules | 190 | 92k | 15 | 8 |
 | 1.2 | Stokes Data of 4_1 and 5_2 | 1.1 (6) | Stokes matrices of 4_1 and 5_2, tetrahedron index | 56 | 32k | 2 | 0 |
 | 1.3 | Bring's Surface | 0.8 (26), 0.5 (21), 1.1 (12), 0.7 (11) | Bring's surface, colour tubes, torus-knot generators, genus filtration | 346 | 113k | 7 | 23 |
-| 1.4 | The Mass Endomorphism | 0.5 (55), 0.7 (16), 0.8 (13), 1.3 (7) | the mass identity, Markov-trace functional, Gram matrix, Habiro ring, complex volume | 352 | 127k | 0 | 3 |
+| 1.4 | The Mass Endomorphism | 0.5 (57), 0.7 (16), 0.8 (11), 1.3 (7) | the mass identity, Markov-trace functional, Gram matrix, Habiro ring, complex volume | 352 | 127k | 0 | 3 |
 | 1.5 | q-Hyperbolic Geometry | 1.1 (21), 0.5 (9), 1.4 (3), 0.8 (2) | Möbius energy, knot-operator energy, volume conjecture limits | 94 | 30k | 2 | 0 |
 | 1.6 | Mechanics of the Aether | 0.5 (23), 0.9 (14), 0.7 (9), 0.4 (9) | quantum pressure, q-Navier–Stokes, clock, entropy, horizons | 278 | 82k | 1 | 6 |
 | 1.7 | Fluid Dynamics of the Brane | 0.5 (12), 1.3 (2), 1.6 (1), 1.1 (1) | vortices, energy budgets, turbulence, tensor categories of observables | 132 | 39k | 0 | 1 |
@@ -42,22 +44,22 @@ How it is counted. A *logical* reference stands in a definition, statement, proo
 | 2.4 | QCD | — | reading guide to QCD | 6 | 1k | 0 | 0 |
 | 2.5 | The Weak Force | — | reading guide to the weak force | 6 | 1k | 0 | 0 |
 | 2.6 | One Generation | 0.4 (11), 2.2 (6), 0.5 (4) | the sixteen states of one generation | 15 | 5k | 0 | 1 |
-| 2.7 | Knots, Particles, and Confinement | 2.1 (83), 0.5 (29), 0.8 (24), 1.4 (14) | dictionary of knots and particles, confinement level, electroweak carriers | 325 | 96k | 13 | 12 |
-| 2.8 | The Eightfold Way and Flavor Structure | 0.8 (15), 0.5 (9), 0.4 (7), 2.1 (4) | flavour, meson octet, baryon octet and decuplet | 156 | 76k | 0 | 1 |
-| 2.9 | Mass Analysis | 0.8 (24), 0.5 (22), 1.4 (21), 2.1 (14) | transfer matrices, normal form of mass, Gram duality, vertex factorisation | 211 | 71k | 9 | 2 |
-| 2.10 | Habiro Completion, Plancherel Measure | 1.4 (17), 0.8 (16), 0.5 (14), 1.3 (13) | Hoefsmit convergence, Gröbner–Shirshov bases, Plancherel measure, binding filtration | 304 | 100k | 10 | 6 |
-| 2.11 | Post-Wall Archimedean Period | 0.5 (41), 1.4 (40), 2.9 (34), 0.8 (33) | the passage to real numbers, periods, lepton tower, trilogarithms | 546 | 169k | 2 | 13 |
+| 2.7 | Knots, Particles, and Confinement | 2.1 (83), 0.5 (30), 0.8 (23), 1.4 (14) | dictionary of knots and particles, confinement level, electroweak carriers | 325 | 96k | 13 | 12 |
+| 2.8 | The Eightfold Way and Flavor Structure | 0.5 (13), 0.8 (11), 0.4 (7), 2.1 (4) | flavour, meson octet, baryon octet and decuplet | 156 | 76k | 0 | 1 |
+| 2.9 | Mass Analysis | 0.5 (28), 1.4 (21), 0.8 (18), 2.1 (14) | transfer matrices, normal form of mass, Gram duality, vertex factorisation | 211 | 71k | 9 | 2 |
+| 2.10 | Habiro Completion, Plancherel Measure | 1.4 (17), 0.5 (16), 0.8 (14), 1.3 (13) | Hoefsmit convergence, Gröbner–Shirshov bases, Plancherel measure, binding filtration | 304 | 100k | 10 | 6 |
+| 2.11 | Post-Wall Archimedean Period | 0.5 (47), 1.4 (40), 2.9 (34), 0.8 (27) | the passage to real numbers, periods, lepton tower, trilogarithms | 546 | 169k | 2 | 13 |
 | 2.12 | Nuclear Interactions | 0.5 (60), 0.4 (42), 2.1 (26), 2.7 (26) | operator selection, binding, magic numbers, beta decay | 516 | 185k | 0 | 7 |
 | 2.13 | Molecular Construction | 1.6 (5), 2.7 (3), 0.5 (3), 2.1 (2) | molecular Hecke algebra, electron shells, small molecules | 129 | 33k | 0 | 4 |
 | 2.14 | Organic Chemistry from Hopf Chains | 2.13 (3) | covalent bonds as Hopf chains, rings, benzene | 31 | 5k | 0 | 1 |
-| 2.15 | Gravity and Spacetime Emergence | 0.6 (2), 1.6 (2), 2.9 (1), 0.4 (1) | routes to a gravitational coupling | 21 | 12k | 0 | 1 |
+| 2.15 | Gravity and Spacetime Emergence | 1.6 (2), 0.6 (2), 2.9 (1), 0.4 (1) | routes to a gravitational coupling | 21 | 12k | 0 | 1 |
 | 2.16 | Stochastic Mechanics | 0.5 (5), 2.9 (2), 0.8 (1), 0.3 (1) | the stochastic reading, coupling from the Markov closure | 25 | 7k | 0 | 1 |
 | 2.17 | Information-Theoretic Perspectives | 1.6 (14), 2.10 (6), 2.9 (5), 0.7 (5) | entropy, complexity, phase transitions, horizons | 176 | 49k | 1 | 0 |
 | 2.18 | Measurement and Observation | 0.5 (8), 0.4 (5), 0.9 (2), 2.1 (2) | state bundles, cost of observation, cell expansion | 38 | 10k | 0 | 0 |
 | 3.1 | Predicted Particle Spectra | 2.9 (8), 2.7 (5), 2.10 (5), 2.1 (5) | predicted values over the real numbers | 246 | 66k | 0 | 9 |
 | 3.2 | Physical Observations | 0.8 (7), 2.7 (7), 0.5 (5), 0.4 (4) | comparison with measurement | 415 | 134k | 0 | 7 |
 | 3.3 | Pre-Registered Predictions and Falsifiers | — | predictions fixed in advance | 16 | 10k | 0 | 3 |
-| AA | Reference Atlas | 2.1 (1), 2.11 (1), 2.7 (1), 2.10 (1) | reference atlas | 40 | 107k | 0 | 0 |
+| AA | Reference Atlas | 2.7 (1), 2.1 (1), 2.10 (1), 2.11 (1) | reference atlas | 40 | 107k | 0 | 0 |
 | AB | Algorithms | 2.7 (6), 1.4 (5), 2.12 (4), 0.8 (3) | algorithms | 14 | 5k | 0 | 0 |
 | AC | Standard Model Interface | 0.5 (47), 0.4 (26), 2.1 (12), 1.3 (8) | the 26 parameters, anomalies, Lagrangian terms | 224 | 113k | 0 | 2 |
 | AD | Surreal Valuations | 0.5 (5), 1.5 (4), 1.4 (4), 1.1 (3) | surreal lift | 110 | 35k | 0 | 0 |
@@ -113,11 +115,10 @@ flowchart LR
   c0_5 --> c0_8
   c0_5 --> c0_9
   c0_5 --> c1_7
+  c0_5 --> c2_8
   c0_7 --> c1_4
   c0_8 --> c1_1
-  c0_8 --> c1_4
   c0_8 --> c2_1
-  c0_8 --> c2_8
   c0_9 --> c1_1
   c0_9 --> c1_6
   c1_1 --> c1_3
@@ -134,6 +135,7 @@ flowchart LR
   c2_10 --> c2_11
   c2_10 --> c2_12
 ```
+
 ### How much of the Standard Model volume needs geometry
 
 Volume 2 makes 236 logical references to Volume 1. **More than half, 134, go to one chapter, The Mass Endomorphism**, and mostly to its algebra (the mass identity, the Markov trace, the Gram matrix).
@@ -184,11 +186,11 @@ This is close to the smallest possible. With the chapters in their present order
 | `def:quantum-su2` | 0.5 | 0.4 | used earlier by `def:quantum-plane-covariant-action`, `prop:quantum-plane-module-algebra` and 1 more |
 | `prop:braiding-eigenvalue-extraction` | 0.4 | 0.5 | uses `prop:braiding-hecke-relation` |
 | `def:bar-involution` | 0.8 | 0.5 | used earlier by `prop:bar-dual-golden-node`, `prop:hecke-braid-inversion-markov-trace-law` |
-| `prop:hecke-standard-basis` | 0.8 | 0.5 | used earlier by `prop:hecke-separable-quantum-integers`, `prop:hecke-one-dimensional-exchange-channels` |
-| `prop:hoefsmit-seminormal-form` | 0.8 | 0.5 | used earlier by `prop:quantum-schur-weyl-duality`, `prop:hecke-separable-quantum-integers` and 3 more |
+| `prop:hecke-semisimple-criterion` | 0.8 | 0.5 | used earlier by `prop:weyl-module-dimension` |
+| `prop:hecke-standard-basis` | 0.8 | 0.5 | used earlier by `prop:hecke-separable-quantum-integers`, `prop:hecke-one-dimensional-exchange-channels` and 1 more |
+| `prop:hoefsmit-seminormal-form` | 0.8 | 0.5 | used earlier by `prop:quantum-schur-weyl-duality`, `prop:weyl-module-dimension` and 5 more |
 | `rem:hecke-algebra-from-braiding` | 0.8 | 0.5 | used earlier by `prop:hecke-jucys-murphy-central-spectrum`, `prop:hecke-standard-basis` |
-| `prop:three-fold-quantum-schur-weyl-channels` | 0.5 | 0.8 | uses `prop:a2-from-three-strands`, `prop:weyl-module-dimension` |
-| `prop:weyl-module-dimension` | 0.5 | 0.8 | uses `prop:hecke-semisimple-criterion` |
+| `prop:three-fold-quantum-schur-weyl-channels` | 0.5 | 0.8 | uses `prop:a2-from-three-strands` |
 | `prop:positive-full-twist-braid-minimality` | 0.6 | 0.8 | uses `prop:markov-theorem`, `def:polygonal-link-type` |
 | `prop:hecke-three-strand-wedderburn` | 0.9 | 0.8 | used earlier by `prop:hecke-h3-cocenter-length-filtration` |
 | `prop:markov-loop-bar-product` | 0.9 | 0.8 | used earlier by `prop:toroidal-legendre-markov-variable-change` |
@@ -202,9 +204,9 @@ This is close to the smallest possible. With the chapters in their present order
 | `thm:spacetime-aw3-unimodular-td-pachner` | 1.1 | 1.6 | uses `thm:reeb-hodge-continuum-maxwell-limit`, `prop:colour-cubic-inversion-symmetry` |
 | `def:bundle-initial-conditions` | 2.18 | 1.6 | used earlier by `def:big-bang-state` |
 | `def:fixed-strand-q-ilp` | 0.9 | 2.1 | uses `def:labelled-mass-trace`, `def:confined-particle` |
-| `prop:active-pair-crossings` | 0.9 | 2.1 | uses `def:fixed-strand-q-ilp`, `prop:pair-activation` |
-| `prop:active-pair-emission-test` | 0.9 | 2.1 | uses `def:fixed-strand-q-ilp`, `prop:active-pair-crossings` |
-| `prop:active-pair-order` | 0.9 | 2.1 | uses `def:fixed-strand-q-ilp`, `prop:active-pair-crossings` and 1 more |
+| `prop:active-pair-crossings` | 0.9 | 2.1 | uses `prop:pair-activation`, `def:fixed-strand-q-ilp` |
+| `prop:active-pair-emission-test` | 0.9 | 2.1 | uses `prop:active-pair-crossings`, `def:fixed-strand-q-ilp` |
+| `prop:active-pair-order` | 0.9 | 2.1 | uses `prop:active-pair-crossings`, `def:fixed-strand-q-ilp` and 1 more |
 | `prop:pair-activation` | 0.9 | 2.1 | uses `def:fixed-strand-q-ilp` |
 | `def:confined-particle` | 2.7 | 2.1 | used earlier by `def:fixed-strand-q-ilp`, `def:neutrino-knot` |
 | `def:confinement-level` | 2.7 | 2.1 | used earlier by `def:confined-particle` |
@@ -234,7 +236,7 @@ This is close to the smallest possible. With the chapters in their present order
 | `def:hadron-braids` | 2.1 | 2.9 | uses `prop:photon-vertex-cube-commutator`, `def:standard-model` |
 | `prop:qbeta-counit-closed-form` | 2.12 | 2.9 | used earlier by `prop:calibration-lengths` |
 | `rem:energy-scale-planck` | 2.12 | 2.9 | used earlier by `prop:neutron-qvalue-symbolic`, `prop:qbeta-counit-closed-form` |
-| `def:binding-scale-catalan` | 2.9 | 2.10 | uses `def:deep-block-trace-mass`, `prop:plancherel-term-7-rescaling` |
+| `def:binding-scale-catalan` | 2.9 | 2.10 | uses `prop:plancherel-term-7-rescaling`, `def:deep-block-trace-mass` |
 | `prop:confinement-lp` | 2.12 | 2.10 | used earlier by `prop:operator-selection-lp`, `prop:confinement-sdp` |
 | `prop:neutron-qvalue-symbolic` | 2.12 | 2.10 | used earlier by `prop:q-beta-over-e0-classical-vanishing` |
 | `rem:beta-decay-energy-scale` | 2.12 | 2.10 | used earlier by `prop:q-beta-over-e0-classical-vanishing` |
@@ -247,6 +249,7 @@ This is close to the smallest possible. With the chapters in their present order
 | `rem:metallic-character-knot` | 2.14 | 2.13 | used earlier by `def:covalent-bond-types` |
 | `prop:benzene-threading-emergence` | 2.13 | 2.14 | uses `def:threading-link` |
 | `def:cluster-n-body-term` | 2.10 | 2.18 | uses `def:cell-term`, `thm:cell-expansion-connected` and 1 more |
+
 The count includes 20 uses that the text makes but the block does not list in `uses`. They were found by reading the 109 such links that point forward, the glossary aside.
 
 ### 2d. Citations to correct: 88 (and the 2 served by lemmas)
