@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:37:19Z",
- "generatedBy": "preview-index.yml run 53159702683",
+ "generatedAt": "2027-01-01T15:40:33Z",
+ "generatedBy": "preview-index.yml run 53159802666",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,6 +115,98 @@
  },
  "prs": [
   {
+   "number": 21499,
+   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
+   "stage": "ready",
+   "labels": [],
+   "head": "23b530ac887752bed7b0624d6c13c7d798edba40",
+   "branch": "claude/verma-cube-lambda-minus-one-proof",
+   "updatedAt": "2027-01-01T15:39:36Z",
+   "createdAt": "2026-12-29T08:28:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3a149e97061ab43e4ac36224c9ee42102594e2e4",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2027-01-01T15:39:25Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22491,
+   "title": "N64: name the interacting actions again",
+   "stage": "ready",
+   "labels": [],
+   "head": "4b5a6bb35800faa041a63fc9d7e986e4b43eb148",
+   "branch": "claude/n64-interactions-clause-2027-01-01",
+   "updatedAt": "2027-01-01T15:38:39Z",
+   "createdAt": "2027-01-01T15:38:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "b55da11632474af03530348df46d869b193e75b2",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T15:38:27Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "4b166673a9faecd30568b1af61c7e5fc7204640b",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T15:38:06Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22489,
+   "title": "The full turn of the quantum SU(k) strand for every k, and W2",
+   "stage": "draft",
+   "labels": [],
+   "head": "5c59422a9ef73e3d2f36431f533752c52db24401",
+   "branch": "claude/twist-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T15:38:05Z",
+   "createdAt": "2027-01-01T15:38:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22487,
+   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "ddf138d2685db4d768812177669720d633d6ee15",
+   "branch": "claude/two-older-wordings-2027-01-01",
+   "updatedAt": "2027-01-01T15:37:19Z",
+   "createdAt": "2027-01-01T15:30:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
+  },
+  {
    "number": 19765,
    "title": "audit: proton 12, the unit question (docs)",
    "stage": "ready",
@@ -157,18 +249,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
    }
-  },
-  {
-   "number": 22487,
-   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "824cc0b9f1c358d6aa1ba5009ad95b5317b52c57",
-   "branch": "claude/two-older-wordings-2027-01-01",
-   "updatedAt": "2027-01-01T15:30:00Z",
-   "createdAt": "2027-01-01T15:30:00Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22486,
@@ -321,21 +401,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21499,
-   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "9b179219c1b335eacb4f1c2dbd98a8784d73d390",
-   "branch": "claude/verma-cube-lambda-minus-one-proof",
-   "updatedAt": "2027-01-01T14:10:47Z",
-   "createdAt": "2026-12-29T08:28:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
@@ -1039,23 +1104,6 @@
    "createdAt": "2027-01-01T03:43:06Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22386,
-   "title": "docs(meqou-foundations,meqou-geometry-and-mass,meqou-annexes): align 25 expository & shim-backed blocks to QuantumUniverse (qou-qdwi Wave 4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "742b9caa4d606bbb6f171e3542edf8be5c551893",
-   "branch": "claude/qdwi-hypothesis-alignment-w4-2027-01-01",
-   "updatedAt": "2027-01-01T03:27:05Z",
-   "createdAt": "2027-01-01T03:27:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 22385,
@@ -2508,18 +2556,6 @@
    "branch": "claude/h1e0-quartet-share-criterion",
    "updatedAt": "2026-12-29T08:36:51Z",
    "createdAt": "2026-12-27T10:44:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "85c26c74e3abe18422bae2e66afa399d5beac70b",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2026-12-29T08:35:36Z",
-   "createdAt": "2026-12-27T02:47:18Z",
    "author": "litlfred",
    "thread": {}
   },
