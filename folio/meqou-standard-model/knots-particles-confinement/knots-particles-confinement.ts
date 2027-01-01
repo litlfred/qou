@@ -114,6 +114,8 @@ export default chapter({
         "hadron-fibre-embedding",
         "su3-goldstone-cloud-and-unit-tetrahedron-weight",
         "su3-goldstone-cloud-and-unit-tetrahedron-weight-proof",
+        "strong-cp-real-q-orientation-and-edm-bounds",
+        "strong-cp-real-q-orientation-and-edm-bounds-proof",
       ],
     }),
 
