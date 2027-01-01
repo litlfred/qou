@@ -64,7 +64,7 @@ import os
 import subprocess
 import sys
 
-import numpy as np
+import numpy as np  # float64-ok: vectorized T^2 heat-kernel bijection numerics (exact symbolic proof in sympy)
 import sympy as sp
 
 

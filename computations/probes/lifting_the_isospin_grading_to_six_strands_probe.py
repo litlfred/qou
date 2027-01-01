@@ -117,8 +117,9 @@ import _path_bridge  # noqa: F401,E402
 from decimal import Decimal, ROUND_HALF_EVEN  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from decimal import Decimal
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: hecke_characters float64 seminormal spectrum classification
 
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from nucleus_real_sdp import load_cost  # noqa: E402
@@ -157,7 +158,7 @@ def main() -> int:
 
 def _run_main() -> int:
     _Q = q_at(mp.mp.dps)
-    LQ = float(mp.log(_Q))
+    LQ = float(mp.log(_Q))  # float64-ok: exponent rounding log|eig|/log(q) for integer power kk
     R_NUC = AME_B_DEUTERON_MEV_VALIDATION / mp.mpf("0.066")
     assertions = []
     print("t7qv — lifting the (T,S) grading to three strands per nucleon")
@@ -178,8 +179,8 @@ def _run_main() -> int:
     # ── A2. the spectrum is not two eigenvalues ────────────────────────
     print("\n  2. its spectrum: seven magnitudes, not two")
     ps, y, _c, _d, _m = load_cost("deuteron")
-    live = [(tuple(p), float(w)) for p, w in zip(ps, y)
-            if abs(float(w)) > 1e-30]
+    live = [(tuple(p), w) for p, w in zip(ps, y)
+            if abs(w) > mp.mpf("1e-30")]
     tab: dict = {}
     exact = True
     for p, _w in live:
@@ -198,9 +199,9 @@ def _run_main() -> int:
             tab.setdefault((kk, s), []).append(str(p))
     print(f"     {'eigenvalue':>16s} {'L / log q':>10s} {'mult':>5s}  blocks")
     for kk, s in sorted(tab, key=lambda t: (t[0], t[1])):
-        val = s * float(_Q ** kk)
+        val = s * (_Q ** kk)
         blk = ", ".join(sorted(set(tab[(kk, s)])))
-        print(f"     {('+' if s > 0 else '-')}q^{kk:<3d} = {val:+12.9f} "
+        print(f"     {('+' if s > 0 else '-')}q^{kk:<3d} = {Decimal(mp.nstr(val, 30)):+12.9f} "
               f"{-kk:>10d} {len(tab[(kk, s)]):>5d}  {blk}")
     ks = sorted({kk for kk, _s in tab})
     mags = len(ks)
@@ -340,7 +341,7 @@ def _run_main() -> int:
                      "permutation": pm, "expected": want})
         wb.add_data("spectrum",
                     {f"{'+' if s > 0 else '-'}q^{kk}": {
-                        "value": f"{s * float(_Q ** kk):+.12f}",
+                        "value": f"{Decimal(mp.nstr(s * (_Q ** kk), 30)):+.12f}",
                         "L_over_log_q": -kk,
                         "multiplicity": len(tab[(kk, s)]),
                         "blocks": sorted(set(tab[(kk, s)]))}
