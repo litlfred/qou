@@ -1,0 +1,33 @@
+{
+  "word": "s0 s1^2 s0",
+  "cells_in_order": [
+    "s0 s1^2 s0^-1",
+    "s0^2"
+  ],
+  "product_of_cells_equals_word": true,
+  "other_order_equals_word": false,
+  "turns": {
+    "word": {
+      "m*n1": 1,
+      "m*n2": 1,
+      "n1*n2": 0
+    },
+    "far_cell": {
+      "m*n1": 0,
+      "m*n2": 1,
+      "n1*n2": 0
+    },
+    "near_cell": {
+      "m*n1": 1,
+      "m*n2": 0,
+      "n1*n2": 0
+    },
+    "other_order": {
+      "m*n1": 1,
+      "m*n2": 1,
+      "n1*n2": 0
+    }
+  },
+  "exponent_of_lambda": "m*n1 + m*n2",
+  "checked_with": "Artin action on the free group of rank 3; integers"
+}
