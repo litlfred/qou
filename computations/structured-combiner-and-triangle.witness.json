@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T17:08:35.661927+00:00",
-  "commitSha": "81aeb8821efaf47d7fa3f77e96becdd17887276a",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T22:46:49.713657+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "durationMs": 0,
   "computation": "structured-combiner-and-triangle",
   "scriptFile": "structured_combiner_and_triangle_probe.py",
-  "scriptHash": "3d63a17f3cf2",
-  "scriptCommitSha": "81aeb8821efaf47d7fa3f77e96becdd17887276a",
+  "scriptHash": "18c62b891dd9",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,13 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
