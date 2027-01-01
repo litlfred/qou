@@ -1,13 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:q-beta-c-k-recursion-from-habiro-q-difference",
+export default remark({
+  label: "rem:q-beta-c-k-recursion-from-habiro-q-difference",
+  renamedFrom: ["conj:q-beta-c-k-recursion-from-habiro-q-difference"],
   title:
-    "$c_k$ precision-ladder recursion: the ladder as a finite sum of $q$-exponentials",
-  lean: {
-    ref: "qou:QOU.QBeta.CKRecursion.HabiroLadderRecursion",
-    validation: "not_checked",
-  },
+    "$c_k$ precision-ladder recursion: the ladder as a finite sum of $q$-exponentials (a reading)",
   uses: [
     "meqou-foundations:prop:q-difference-coefficient-recursions",
     "lem:hahn-exton-second-order-qdifference",
@@ -16,9 +13,6 @@ export default conjecture({
     "meqou-foundations:prop:alpha-em-habiro-bar-involution",
     "meqou-foundations:rem:markov-trace-inductive-limit",
     "meqou-geometry-and-mass:prop:coloured-jones-q-holonomic",
-  ],
-  proofs: [
-    "rem:q-bessel-c-k-recurrence-cfinite",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004cyclotomic", "koelink1994", "garoufalidis-le-2005"],
   computation: {
@@ -37,8 +31,10 @@ export default conjecture({
     "q-difference",
     "scaffolding",
     "categorical-derivation",
+    "reading",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:37Z, verbatim option \"Apply all, one PR per group\" (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy, \"Apply the verdicts for the Habiro-Plancherel, surreal and predicted-spectra conjectures?\"), applying Carl's Jan 1 rule (ruling PR #22398): conjecture to remark, marked as a reading. The hypothesis is on F = Q_beta/(Q_A cos alpha_eff), which is not a defined ring element, so the statement is a reading. The implication \"finite sum of q-exponentials => depth-d recursion for N_k\" is already meqou-foundations:prop:q-difference-coefficient-recursions (item 3, Lean QOU.QBeta.QDifferenceLadder.ladder_recursions), which the text cites. The Lean ref QOU.QBeta.CKRecursion.HabiroLadderRecursion (a class: the statement of the recursion) is dropped from the block, and so is proofs: rem:q-bessel-c-k-recurrence-cfinite (a remark is not proved); the Lean file, with habiroLadderRecursion_heat, stays. Pre-edit text in fsh-guts retired-text/habiro-plancherel-relabels-2027-01-01." },
     {
       kind: "status",
       date: "2026-12-28",
