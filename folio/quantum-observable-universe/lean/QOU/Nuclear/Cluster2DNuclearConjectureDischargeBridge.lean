@@ -27,7 +27,7 @@ and shell hypothesis classes listed in `ACCURACY.md` §2b in pure Stage-`T2` rin
 (`v4.35.0`, `-DautoImplicit=false -DwarningAsError=true`, zero placeholders, zero custom axioms,
 zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 
-1. `OneDensity` (`conj:one-nuclear-density`): discharged from `OneSiteDensity` over any ordered
+1. `OneDensity` (`def:one-nuclear-density`): discharged from `OneSiteDensity` over any ordered
    commutative ring (`cube_injective_ordered` + `oneDensity_of_oneSiteDensity`); otherwise reduced
    to the single shared-core leaf (`OneDensityMinimalLeaf`).
 2. `SitePackedCharge` (`conj:site-packed-charge`): `spacing` and `range` discharged algebraically
@@ -64,7 +64,7 @@ zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 12. `UniformSphereFccCharge` (`conj:uniform-sphere-fcc-charge`): geometric fields discharged from
     FCC cell volume, isolating only `coulomb_eq`; **Cross-Class** proves linear `2 * Z` mirror
     displacement scaling matching `#2` (`SitePackedCharge`).
-13. `AlphaPreformationUnity` (`conj:alpha-preformation-unity`): **discharged** for any normalized
+13. `AlphaPreformationUnity` (`def:alpha-preformation-unity`): **discharged** for any normalized
     overlap or quasi-spin factor product `0 ≤ κ, W_p, W_n ≤ 1` (`alphaPreformationUnity_of_quasispin_factors`),
     honestly quarantining the physical WKB barrier identification (`AlphaPreformationMinimalLeaf`).
 
@@ -98,7 +98,7 @@ open QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice
 open QOU.Nuclear.FccDiscretePoissonCoulomb
 open QOU.Nuclear.NuclearBindingConjectures
 
-/-! ## §1. Class #1: `OneDensity` (`conj:one-nuclear-density`) -/
+/-! ## §1. Class #1: `OneDensity` (`def:one-nuclear-density`) -/
 
 section Class1OneDensity
 
@@ -709,7 +709,7 @@ theorem uniformSphere_mirror_linear_in_Z {K : Type*} [CommRing K]
 
 end Class12UniformSphereFccCharge
 
-/-! ## §13. Class #13: `AlphaPreformationUnity` (`conj:alpha-preformation-unity`) -/
+/-! ## §13. Class #13: `AlphaPreformationUnity` (`def:alpha-preformation-unity`) -/
 
 section Class13AlphaPreformationUnity
 
