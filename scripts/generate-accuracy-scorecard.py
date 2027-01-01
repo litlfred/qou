@@ -811,6 +811,8 @@ def _key_table(text: str) -> str:
             within = f"no: {w_cnt} of {r[1].strip('`')} within 1σ"
         last = r[-1]
         st = _status_word(last) if last.startswith("**[") else f"**Conditional**, see {_D2}"
+        if "**Selected input:**" in last:  # owner card 2026-12-31: a figure built on a Selected value says so
+            st += "; Selected input"
         rows.append(f"| {lab} | — | not computed | AME2020 | — | {err} | {within} | {st} |")
     return "\n".join(rows)
 
@@ -1995,7 +1997,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`2,548`-nuclide median `{_fmt_fixed(_m(_w2_a3['rest_mass_2548_median_pct']), 5)}%`; "
         f"binding **`{_fmt_fixed(_m(_w2_a3['binding_2542_median_pct']), 4)}%`** med (`{int(_w2_a3['within_0p5pct_2542_count'])}/{int(_w2_a3['n_2542'])}` $\\le 0.5\\%$, **`{_fmt_fixed(_m(_w2_vc['collapse_factor_binding_wave1_to_arm3']), 2)}x`** beyond `0.434%`); "
         f"exact mirror strong symmetry `{_w2_vc['max_mirror_strong_diff_MeV_all_7_arms']}` across `{_w2_vc['n_mirror_doublets_checked']}` $T=\\tfrac{{1}}{{2}}$ doublets, "
-        f"mirror Coulomb **`{_fmt_fixed(_m(_w2_a3['mirror_37_coulomb_median_pct']), 2)}%`** med) |"
+        f"mirror Coulomb **`{_fmt_fixed(_m(_w2_a3['mirror_37_coulomb_median_pct']), 2)}%`** med); **Selected input:** the rest-mass figures use the neutron mass of the Pathway A1 neutron–proton split, which is Selected; the binding figures do not |"
     )
     mass_band_rows.append(
         f"| Zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + 3-term FCC (`0` fit, `0` CM recoil, `selected = none`; "
@@ -2008,7 +2010,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"binding **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** med (Arm 6 **`{_fmt_fixed(_m(_t5_a6['binding_2542_median_pct']), 4)}%`**); "
         f"closes `+28.87 MeV` heavy-$A$ exchange over-binding by **`{_fmt_fixed(_m(_t5_vc['heavy_overbinding_closure_pct_arm3']), 1)}%`**; "
         f"exact mirror strong symmetry `{_t5_vc['max_mirror_strong_diff_MeV_all_8_arms']}` across `{_t5_vc['n_mirror_doublets_checked']}` $T=\\tfrac{{1}}{{2}}$ doublets, "
-        f"mirror Coulomb **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** med) |"
+        f"mirror Coulomb **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** med); **Selected input:** the rest-mass figures use the neutron mass of the Pathway A1 neutron–proton split, which is Selected; the binding figures do not |"
     )
     mass_band_rows.append(
         f"| Zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A\\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Slater exchange arm (`0` fit, `selected = none`; "
@@ -2020,7 +2022,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[Conditional](folio/meqou-annexes/notation/glossary-estimate-status.md)** (`0` fit, `cm = 0`, Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater exchange / RMF / Strutinsky–Nilsson / TFSD; "
         f"`2,548`-nuclide med `{_fmt_fixed(_m(_t5p4_a5['rest_mass_2548_median_pct']), 5)}%`; "
         f"binding **`{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%`** all / **`{_fmt_fixed(_m(_t5p4_a5['band_A_2_16_median_pct']), 2)}%`** $A=2\\text{{--}}16$ / **`{_fmt_fixed(_m(_t5p4_a5['band_A_151_270_median_pct']), 4)}%`** $A=151\\text{{--}}270$ passing all three Target 5 P4 gates; "
-        f"bit-exact `{_t5p4_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5p4_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5p4_vc['n_mirror_doublets_checked']}` doublets) |"
+        f"bit-exact `{_t5p4_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5p4_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5p4_vc['n_mirror_doublets_checked']}` doublets); **Selected input:** the rest-mass figures use the neutron mass of the Pathway A1 neutron–proton split, which is Selected; the binding figures do not |"
     )
     mass_band_rows.append(
         f"| **Mission 8 zero-fit nuclear model** (convex hexadecapole + $T_d$ $4\\alpha$ cluster + zero CM recoil, `0` fit, `selected = none`; "
@@ -2032,7 +2034,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"binding **`{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%`** med (`{_fmt_fixed(_m(m8_a8['binding_2542_mean_pct']), 3)}%` mean), "
         f"global RMS $A\\ge 50$ **`{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV`** (`4/4` heavy bands `< 1.50 MeV`), "
         f"$^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(m8_a8['o16_residual_MeV']), 3, signed=True)} MeV` (`-0.063%`), $^{{12}}\\mathrm{{C}}$ `{_fmt_fixed(_m(m8_a8['c12_residual_MeV']), 3, signed=True)} MeV` (`+0.047%`), "
-        f"$S_{{2n}}$ **`{_fmt_fixed(_m(m8_a8['s2n_median_pct']), 2)}%`**, exact `0.0` mirror strong symmetry |"
+        f"$S_{{2n}}$ **`{_fmt_fixed(_m(m8_a8['s2n_median_pct']), 2)}%`**, exact `0.0` mirror strong symmetry; **Selected input:** the rest-mass figure uses the neutron mass of the Pathway A1 neutron–proton split, which is Selected; the binding figures do not |"
     )
 
     cond_ledger_rows: list[str] = []
@@ -2567,7 +2569,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"exact `{_w2_vc['max_mirror_strong_diff_MeV_all_7_arms']}` strong mirror symmetry across all `7` arms & **`{_fmt_fixed(_m(_w2_a3['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_w2_vc['n_mirror_doublets_checked']}` doublets; "
         f"bare two-mass `1,009` $Q_{{\\beta^-}}$ **`{_fmt_fixed(_m(_w2_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Arm 5) / **`{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Arm 4) & `1,051` $Q_\\alpha$ **`{_fmt_fixed(_m(_w2_a1['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 1)) | `{int(_w2_a3['n_2542'])}` | — | — | "
         f"**`{_fmt_fixed(_m(_w2_a3['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_w2_a3['binding_2542_median_pct']), 4)}%`** | "
-        f"`{_fmt_ppq(_m(_w2_a3['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding`, [witness](computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json)) |"
+        f"`{_fmt_ppq(_m(_w2_a3['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding`, [witness](computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json)); **Selected input:** the $\\beta^-$ figure uses the Pathway A1 neutron–proton split, which is Selected; the binding and $\\alpha$ figures do not |"
     )
     binding_3d_band_rows.append(
         f"| **Zero-recoil Target 5 heavy-$A$ synthesis: N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + 3-term FCC (`2,548` nuclides)** (`0` fit, `0` CM recoil, `selected = none`; "
@@ -2577,7 +2579,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"bare two-mass `1,009` $Q_{{\\beta^-}}$ **`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`**, `1,051` $Q_\\alpha$ **`{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`**, $S_{{2p}}$ **`{_fmt_fixed(_m(_t5_a5['s2p_median_pct']), 2)}%`**, "
         f"exact `{_t5_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5_vc['n_mirror_doublets_checked']}` doublets) | `{int(_t5_a5['n_2542'])}` | — | — | "
         f"**`{_fmt_fixed(_m(_t5_a5['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** | "
-        f"`{_fmt_ppq(_m(_t5_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)) |"
+        f"`{_fmt_ppq(_m(_t5_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)); **Selected input:** the $\\beta^-$ figure uses the Pathway A1 neutron–proton split, which is Selected; the binding and $\\alpha$ figures do not |"
     )
     binding_3d_band_rows.append(
         f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A \\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Slater exchange binding** (`0` fit, `0` mass switches, `selected = none`; "
@@ -2591,7 +2593,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"bit-exact `{_t5p4_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5p4_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5p4_vc['n_mirror_doublets_checked']}` doublets; "
         f"bare two-mass `1,009` $Q_{{\\beta^-}}$ **`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** & `1,051` $Q_\\alpha$ **`{_fmt_fixed(_m(_t5p4_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 4 **`{_fmt_fixed(_m(_t5p4_a4['qalpha_1051_bare_two_mass_median_pct']), 2)}%`**)) | `{int(_t5p4_a5['n_2542'])}` | — | — | "
         f"**`{_fmt_fixed(_m(_t5p4_a5['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%`** | "
-        f"`{_fmt_ppq(_m(_t5p4_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater/RMF/Strutinsky/TFSD, [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)) |"
+        f"`{_fmt_ppq(_m(_t5p4_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater/RMF/Strutinsky/TFSD, [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)); **Selected input:** the $\\beta^-$ figure uses the Pathway A1 neutron–proton split, which is Selected; the binding and $\\alpha$ figures do not |"
     )
     _sh_rmf = shcr["superheavy_island_of_stability_45_subshells"]["walecka_qhd1_C_SO_RMF"]
     _sh_ck = shcr["superheavy_island_of_stability_45_subshells"]["kenyon_reeb_C_K_q0"]
@@ -2672,7 +2674,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`8/8` IAS/mirror benchmarks collapse **`{_fmt_fixed(_m(_ias_s['csb_bulk_error_collapse_factor_vs_pure_EM']), 2)}x`** (`{_fmt_fixed(_m(_ias_s['arm_EM_pure_median_abs_err_pct']), 2)}%` → **`{_fmt_fixed(_m(_ias_s['arm_CSB_bulk_median_abs_err_pct']), 2)}%`**); "
         f"`37` AME2020 mirrors `{_fmt_fixed(_m(iasw['mirrors_37_ame2020_atlas']['arm_CSB_surf_half_median_abs_err_pct']), 2)}%`; "
         f"bound-4 IMME $b$ collapses **`{_fmt_fixed(_m(_ias_i['bound_4_b_collapse_factor_EM_to_CSB_bulk']), 2)}x`** to **`{_fmt_fixed(_m(_ias_i['bound_4_b_arm_CSB_bulk_median_abs_err_pct']), 2)}%`** & invariant $c$ `{_fmt_fixed(_m(_ias_i['bound_4_c_qou_median_abs_err_pct']), 2)}%`) | `8` IAS / `37` mirrors / `5` IMME | — | — | "
-        f"**`{_fmt_fixed(_m(_ias_s['arm_CSB_bulk_median_abs_err_pct']), 2)}%`** (IAS) / **`{_fmt_fixed(_m(_ias_i['bound_4_b_arm_CSB_bulk_median_abs_err_pct']), 2)}%`** (IMME $b$) | `{_fmt_ppq(_m(_ias_s['arm_CSB_bulk_median_abs_err_pct']) / HUNDRED)}` | **[External formula]({gl_rel})** (`QOU.Nuclear.IsobaricAnalogIMMEBridge`, [witness](computations/nuclear/isobaric-analog-imme-nolen-schiffer.witness.json)) |"
+        f"**`{_fmt_fixed(_m(_ias_s['arm_CSB_bulk_median_abs_err_pct']), 2)}%`** (IAS) / **`{_fmt_fixed(_m(_ias_i['bound_4_b_arm_CSB_bulk_median_abs_err_pct']), 2)}%`** (IMME $b$) | `{_fmt_ppq(_m(_ias_s['arm_CSB_bulk_median_abs_err_pct']) / HUNDRED)}` | **[External formula]({gl_rel})** (`QOU.Nuclear.IsobaricAnalogIMMEBridge`, [witness](computations/nuclear/isobaric-analog-imme-nolen-schiffer.witness.json)); **Selected input:** the neutron–hydrogen mass difference is taken from the Pathway A1 neutron–proton split, which is Selected |"
     )
     _lh_p2 = lhyp["pillar2_hypernuclear_spectroscopy_A5_to_208"]["arms"]["ws_zm_a_half_r0fcc"]
     _lh_p3 = lhyp["pillar3_neutron_star_hyperon_puzzle_and_phi_stabilization"]["rmf_arms"]["bb_vac_stable_zeta_eta_hp_zm"]["modes"]["Lambda_SU6_phi_2over9"]
@@ -3262,7 +3264,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Pathway A1 $\\Delta m_{{np}}$ + unified $\\tau_n$ + $N_{{\\mathrm{{eff}}}} = 3$ + the QOU Reeb–Coester deuteron binding $B_d$ (`deuteron-triton` witness, carries the F20 condition) give $Y_p = {_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['Y_p']), 5)}$ (**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['pull_vs_pdg_sigma']), 2, signed=True)}σ`**); "
             f"uses Planck $\\eta_B$ (F27 External input); tier-1 remedy #16 (2026-12-25) replaced the measured AME $B_d$ arm (`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['Y_p']), 5)}`, now comparison only); "
             f"the R2 → A1 collapse **`{_fmt_fixed(_m(bbny['sensitivity_derivatives_and_collapse']['error_collapse_factor_R2_to_A1_vs_SM']), 1)}x`** vs the SM benchmark is evaluated at a common AME $B_d$; "
-            f"agreement {_ag(None, _m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['pull_vs_pdg_sigma']))} |"
+            f"agreement {_ag(None, _m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['pull_vs_pdg_sigma']))}; **Selected input:** the helium fraction is computed at the Pathway A1 neutron–proton split, which is Selected |"
         ),
         (
             f"| Long-baseline accelerator $\\nu$ CP asymmetry (T2K, NOvA, DUNE) & 3-flavor unitarity | "
@@ -4581,7 +4583,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge`, [witness](computations/standard_model/neutrino-scattering-cevns-and-ibd-bridge.witness.json)): "
         f"Pathway A1 collapses IBD threshold error **`{_fmt_fixed(_m(nsci['reactor_ibd_vogel_beacom']['E_th_collapse_factor_A1_vs_R2']), 1)}x`** to `+{_fmt_fixed(_m(nsci['reactor_ibd_vogel_beacom']['E_th_err_Pathway_A1_eV']), 1)} eV`; "
         f"low-energy $\\sin^2\\theta_W(0) = {_fmt_fixed(_m(nsci['cevns_coherent_targets']['sin2_thetaW_0_QOU']), 5)}$ satisfies exact window $1/8 < \\sin^2\\theta_W < 1/4$, yielding CsI `CEvNS` `{_fmt_fixed(_m(nsci['cevns_coherent_targets']['CsI_avg_sigma_helm_skin_30MeV_1e39_cm2']), 2)} × 10⁻³⁹ cm²` and CHARM-II **`{_fmt_fixed(_m(nsci['elastic_nu_e_scattering']['CHARM_II_ratio_pull_sigma']), 2, signed=True)}σ`**; "
-        f"agreement {_ag(None, _m(nsci['elastic_nu_e_scattering']['CHARM_II_ratio_pull_sigma']))} |"
+        f"agreement {_ag(None, _m(nsci['elastic_nu_e_scattering']['CHARM_II_ratio_pull_sigma']))}; **Selected input:** the reactor threshold figure uses the Pathway A1 neutron–proton split, which is Selected; the other figures in this row do not |"
     )
     _disc_q5 = disc["dis_sum_rules_predictions"]["by_alpha_s_arm"][0]["scales"]["Q2_5p0_GeV2"]
     _disc_bj = _disc_q5["bjorken_Gamma1_by_gA_arm"]["QOU_borromean_Gq_m3_bare"]
@@ -5296,7 +5298,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['Pathway_A1_endpoint_weinberg_va_ln3']['tau_n_pred_s']), 2)} s` | `878.4 ± 0.5 s` (PDG 2024 bottle) | "
             f"**`{_fmt_rel_human(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['Pathway_A1_endpoint_weinberg_va_ln3']['tau_n_rel_pct_vs_bottle']) / HUNDRED)}`** | `{_fmt_ppq(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['Pathway_A1_endpoint_weinberg_va_ln3']['tau_n_rel_pct_vs_bottle']) / HUNDRED)}` | "
             f"**`{_fmt_fixed(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['Pathway_A1_endpoint_weinberg_va_ln3']['tau_n_pull_sigma_bottle']), 2, signed=True)}σ`** | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.NeutronLifetimePathwayAClosure`, [witness](computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json)): "
+            f"**[Selected]({gl_rel})** (its phase space takes the Pathway A1 neutron–proton split, which is Selected; `QOU.StandardModel.NeutronLifetimePathwayAClosure`, [witness](computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json)): "
             f"collapses single-scale R2 residual (`{_fmt_fixed(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['R2_endpoint_weinberg_va_ln3']['tau_n_pred_s']), 2)} s`, `{_fmt_fixed(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['R2_endpoint_weinberg_va_ln3']['tau_n_rel_pct_vs_bottle']), 2, signed=True)}%`) by **`{_fmt_fixed(_m(ntpc['unified_tau_n_and_ft_closure']['tau_n_error_collapse_factor_R2_to_A1']), 1)}x`** "
             f"(Reeb dipole $k=2$ arm `{_fmt_fixed(_m(ntpc['flint_arb_ball_certification']['reeb_dipole_k2']['tau_n_arb_mid_s']), 2)} s`, superallowed $\\mathcal{{F}}t = {_fmt_fixed(_m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['Pathway_A1_endpoint_weinberg_va_ln3']['Ft_pred_s']), 2)}\\;\\mathrm{{s}}$); agreement {_ag(None, _m(ntpc['unified_tau_n_and_ft_closure']['endpoint_comparison']['Pathway_A1_endpoint_weinberg_va_ln3']['tau_n_pull_sigma_bottle']))} |"
         ),
@@ -5422,7 +5424,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Pathway A1 collapses solar $pp$ $S_{{11}}(0)$ **`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['S11_collapse_factor_A1_vs_R2_PDG_gA_KB']), 1)}x`** vs R2 to **`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['z_score_vs_SF2_4p01_0p04']), 3, signed=True)}σ`** "
             f"(Cloudy Bag $g_A$ `{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_CloudyBag_gA_KB_Lambda_Stage3A']['S11_1e25_MeV_b']), 4)}`); "
             f"$\\overline{{\\mathcal{{F}}t}} = {_fmt_fixed(_m(sftpp['superallowed_ft_master_constant']['headline_custodial_stage3A_arms']['qou_sector5_sharp_s']), 2)}\\;\\mathrm{{s}}$ (sector-5 `-0.46σ`, `39.3x` collapse vs legacy $2\\times 2$; Weinberg $\\ln 3$ `{_fmt_fixed(_m(sftpp['superallowed_ft_master_constant']['headline_custodial_stage3A_arms']['qou_weinberg_ln3_s']), 2)}\\;\\mathrm{{s}}`); "
-            f"agreement {_ag(None, _m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['z_score_vs_SF2_4p01_0p04']))} |"
+            f"agreement {_ag(None, _m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['z_score_vs_SF2_4p01_0p04']))}; **Selected input:** the arm shown is evaluated at the Pathway A1 neutron–proton split, which is Selected |"
         ),
         (
             f"| Tritium ${{}}^{{3}}\\mathrm{{H}} \\to {{}}^{{3}}\\mathrm{{He}}$ half-life & 6-member $T=1/2$ mirror $\\beta$ GT tower | "
@@ -5432,7 +5434,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**[External formula]({gl_rel})** (published arm `qou_D_only_CloudyBag_gA_AME_f` uses the AME-$Q_\\beta$ phase space (F25/F30 External input), `selected = none`, `QOU.StandardModel.TritiumAndMirrorBetaGTBridge`, [witness](computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json)): "
             f"$D$-state with AME-$Q_\\beta$ phase space collapses pre-swarm R2 tritium $T_{{1/2}}$ (`+455,863%`) by **`>100,000x`** to **`{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_only_CloudyBag_gA_AME_f']['T_half_rel_err_pct_vs_12p32yr']), 3, signed=True)}%`** "
             f"($D$+MEC end-to-end Pathway A1 `{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_plus_Delta1232_MEC_hq_CloudyBag_PathwayA1_f']['T_half_rel_err_pct_vs_12p32yr']), 2, signed=True)}%`, $ft$ `{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_plus_Delta1232_MEC_hq_CloudyBag_PathwayA1_f']['ft_rel_err_pct_vs_1129p6']), 2, signed=True)}%`); "
-            f"6-member $T=1/2$ mirror tower strictly ordered below $2\\overline{{\\mathcal{{F}}t}}$ |"
+            f"6-member $T=1/2$ mirror tower strictly ordered below $2\\overline{{\\mathcal{{F}}t}}$; **Selected input:** the arm shown is evaluated at the Pathway A1 neutron–proton split, which is Selected |"
         ),
         (
             f"| Two-neutrino double-beta ($2\\nu\\beta\\beta$) Dirac–Coulomb phase-space factors (`5` flagship isotopes) | "
@@ -5470,7 +5472,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**[External formula]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge`, [witness](computations/standard_model/mucap-and-radiative-neutron-decay-bridge.witness.json)): "
             f"MuCap singlet rate $\\Lambda_S = {_fmt_fixed(_m(mcap['mucap_hydrogen_capture']['arms']['qou_full_zero_fit_CB_gP_q3_Stage3A']['Lam_S_RC_s_inv_85dps']), 3)}\\;\\mathrm{{s}}^{{-1}}$ (**`{_fmt_fixed(_m(mcap['mucap_hydrogen_capture']['arms']['qou_full_zero_fit_CB_gP_q3_Stage3A']['pull_sigma_vs_MuCap_715p6_7p4']), 3, signed=True)}σ`**); "
             f"Pathway A1 collapses RDK-II BGO radiative branching error **`{_fmt_fixed(_m(mcap['radiative_neutron_decay_rdk2']['BR_BGO_Pathway_A1_vs_R2_collapse_factor']), 1)}x`** vs R2 (APD **`{_fmt_fixed(_m(mcap['radiative_neutron_decay_rdk2']['BR_APD_0p4_14p1keV_pull_sigma_vs_RDK2']), 2, signed=True)}σ`**); "
-            f"agreement {_ag(None, _m(mcap['mucap_hydrogen_capture']['arms']['qou_full_zero_fit_CB_gP_q3_Stage3A']['pull_sigma_vs_MuCap_715p6_7p4']))} |"
+            f"agreement {_ag(None, _m(mcap['mucap_hydrogen_capture']['arms']['qou_full_zero_fit_CB_gP_q3_Stage3A']['pull_sigma_vs_MuCap_715p6_7p4']))}; **Selected input:** the radiative-decay branching figure uses the Pathway A1 neutron–proton split, which is Selected; the capture rate does not |"
         ),
         (
             f"| Neutron $\\beta$-decay correlations ($a_0, A_0, B_0, C_0$), Mostovoi identity, & Fierz $b$ | "
@@ -5482,7 +5484,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$a_0$ **`{_fmt_fixed(_m(nbcf['correlation_arms']['qou_full_zero_fit_CB_gA_mu_A1']['pull_a0_vs_aSPECT_sigma']), 2, signed=True)}σ`** (aSPECT) / `{_fmt_fixed(_m(nbcf['correlation_arms']['qou_full_zero_fit_CB_gA_mu_A1']['pull_a0_vs_aCORN_sigma']), 2, signed=True)}σ` (aCORN), "
             f"$C_0$ **`{_fmt_fixed(_m(nbcf['correlation_arms']['qou_full_zero_fit_CB_gA_mu_A1']['pull_C0_vs_PERKEO2_sigma']), 2, signed=True)}σ`** (PERKEO-II), exact Mostovoi linear/quadratic residual `0`, "
             f"Pathway A1 collapses Glück $x_C$ **`{_fmt_fixed(_m(nbcf['gluck_proton_asymmetry_kinematics']['xC_Pathway_A1_vs_R2_collapse_factor']), 1)}x`** vs R2, and custodial $W_R$ shift is `31` orders below sensitivity; "
-            f"agreement {_ag(None, _m(nbcf['correlation_arms']['qou_full_zero_fit_CB_gA_mu_A1']['pull_a0_vs_aSPECT_sigma']))} |"
+            f"agreement {_ag(None, _m(nbcf['correlation_arms']['qou_full_zero_fit_CB_gA_mu_A1']['pull_a0_vs_aSPECT_sigma']))}; **Selected input:** the arm shown is evaluated at the Pathway A1 neutron–proton split, which is Selected |"
         ),
         (
             f"| 3D Sylvester–Watson 6-emitter benchmark $Q_{{\\beta^-}}$ (`3H..210Bi`) | "
@@ -5825,7 +5827,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic Comparison Boundary Composite $Q_{{\\beta^-}}$ ($E_h(q_0) = {_fmt_fixed(_m(cbsp['neutral_atomic_comparison_boundary']['E_hartree_q0_eV']), 4)}\\;\\mathrm{{eV}}$, $A \\ge 2$)** | `{int(cb_tietz_qb['total_count'])}` | "
         f"**`1002/{int(cb_tietz_qb['total_count'])}`** | `—` | "
         f"**`{_fmt_fixed(_m(cb_tietz_qb['median_rel_err_pct']), 3)}%`** | `{_fmt_ppq(_m(cb_tietz_qb['median_rel_err_pct']) / HUNDRED)}` | "
-        f"{iq_cond_link}, {saog_cond_link}: [`thm:coupled-qou-beyond-sm-predictive-system`](folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) lowers bare-nuclear `{_fmt_fixed(_m(cb_bare_qb['median_rel_err_pct']), 3)}%` (`{_fmt_fixed(_m(cb_bare_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$) to **`{_fmt_fixed(_m(cb_tietz_qb['median_rel_err_pct']), 3)}%`** Tietz (`{_fmt_fixed(_m(cb_tfsd_qb['median_rel_err_pct']), 3)}%` TFSD, `{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$ via `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][0]), 2)}` to `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][1]), 2)} keV` atomic shift, `0` fit, no profile selected) |"
+        f"{iq_cond_link}, {saog_cond_link}: [`thm:coupled-qou-beyond-sm-predictive-system`](folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) lowers bare-nuclear `{_fmt_fixed(_m(cb_bare_qb['median_rel_err_pct']), 3)}%` (`{_fmt_fixed(_m(cb_bare_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$) to **`{_fmt_fixed(_m(cb_tietz_qb['median_rel_err_pct']), 3)}%`** Tietz (`{_fmt_fixed(_m(cb_tfsd_qb['median_rel_err_pct']), 3)}%` TFSD, `{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$ via `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][0]), 2)}` to `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][1]), 2)} keV` atomic shift, `0` fit, no profile selected); **Selected input:** the composite $Q_{{\\beta^-}}$ starts from the free-neutron value of the Pathway A1 neutron–proton split, which is Selected |"
     )
     beta_band_rows.append(
         f"| {_PROD_ROW_LABEL} composite $Q_{{\\beta^-}}$, from the production binding table ($A \\ge 2$) | `1009` | `{int(prod_arm['qbeta_1013_two_mass_subtraction_exothermic_count'])}/1013` (unified) | `—` | "
@@ -5864,7 +5866,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[Conditional]({gl_rel})** (`0` fitted/selected parameters, `QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding`, [witness](computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json)): "
         f"HO CM recoil + Kramers + TFSD atomic electron binding pushes bare two-mass `1,009` $Q_{{\\beta^-}}$ from `18.18%` down to **`{_fmt_fixed(_m(_w2_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
         f"(Arm 5, signed med `{_fmt_fixed(_m(_w2_a5['qbeta_1009_bare_two_mass_signed_median_keV']), 1, signed=True)} keV`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ `{_fmt_fixed(_m(_w2_a5['qbeta_oo_to_ee_median_pct']), 2)}%`) and **`{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
-        f"(Arm 4 2-body Casimir, `{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$, `0.1823%` binding) with exact `0.0` mirror strong symmetry |"
+        f"(Arm 4 2-body Casimir, `{_fmt_fixed(_m(_w2_a4['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$, `0.1823%` binding) with exact `0.0` mirror strong symmetry; **Selected input:** the $\\beta^-$ figures use the Pathway A1 neutron–proton split, which is Selected |"
     )
     beta_band_rows.append(
         f"| **Zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ bare two-mass $Q_{{\\beta^-}}$ ($A \\ge 2$, `0` fit, `0` CM recoil, `selected = none`)** | `1009` | "
@@ -5872,7 +5874,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Arm 3 **`{_fmt_fixed(_m(_t5_a3['qbeta_1009_bare_two_mass_median_pct']), 2)}%`**) | `{_fmt_ppq(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
         f"**[Conditional]({gl_rel})** (`0` fitted/selected parameters, `QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)): "
         f"zero-recoil synthesis (N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + Kramers deduplication) collapses `L1+exchange` `{_fmt_fixed(_m(_t5_a1['qbeta_1009_bare_two_mass_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
-        f"(Arm 5, signed med `{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_signed_median_keV']), 1, signed=True)} keV`, $\\mathrm{{ee}}\\to\\mathrm{{oo}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_ee_to_oo_median_pct']), 2)}%`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_oo_to_ee_median_pct']), 2)}%`, odd-$A$ `{_fmt_fixed(_m(_t5_a5['qbeta_odd_A_median_pct']), 2)}%`) alongside **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** binding & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb (`0.0` strong) |"
+        f"(Arm 5, signed med `{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_signed_median_keV']), 1, signed=True)} keV`, $\\mathrm{{ee}}\\to\\mathrm{{oo}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_ee_to_oo_median_pct']), 2)}%`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_oo_to_ee_median_pct']), 2)}%`, odd-$A$ `{_fmt_fixed(_m(_t5_a5['qbeta_odd_A_median_pct']), 2)}%`) alongside **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** binding & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb (`0.0` strong); **Selected input:** the $\\beta^-$ figures use the Pathway A1 neutron–proton split, which is Selected |"
     )
     beta_band_rows.append(
         f"| **Zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A \\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Pauli-switch + Slater exchange bare two-mass $Q_{{\\beta^-}}$ (`0` fit, `selected = none`)** | `1009` | "
@@ -5880,14 +5882,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Tier-1 $C_K$ `{_fmt_fixed(_m(_t5p4_a7['qbeta_1009_bare_two_mass_median_pct']), 2)}%`, all-shells `{_fmt_fixed(_m(_t5p4_a2['qbeta_1009_bare_two_mass_median_pct']), 2)}%`) | `{_fmt_ppq(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
         f"**[Conditional]({gl_rel})** (`0` fit, `cm = 0`, Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater/RMF/Strutinsky/TFSD, [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)): "
         f"bare two-mass subtraction collapses Slater-exchange unshared-hinge `{_fmt_fixed(_m(_t5p4_a0['qbeta_1009_bare_two_mass_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
-        f"(`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$; Arm 4 without Pauli-switch `{_fmt_fixed(_m(_t5p4_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`) from the exact same `{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%` Target 5 P4 binding functional with bit-exact `0.0` mirror strong symmetry |"
+        f"(`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$; Arm 4 without Pauli-switch `{_fmt_fixed(_m(_t5p4_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`) from the exact same `{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%` Target 5 P4 binding functional with bit-exact `0.0` mirror strong symmetry; **Selected input:** the $\\beta^-$ figures use the Pathway A1 neutron–proton split, which is Selected |"
     )
     beta_band_rows.append(
         f"| **Mission 8 zero-fit nuclear model** bare two-mass $Q_{{\\beta^-}}$ (convex hexadecapole + $T_d$ $4\\alpha$ cluster + zero CM recoil, `0` fit, `selected = none`; [witness](computations/nuclear/target5-actinide-octupole-alpha-cluster.witness.json)) | `1009` | "
         f"**`{int(m8_a8['qbeta_1009_bare_two_mass_exothermic_count'])}/1009`** | `—` | "
         f"**`{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** | `{_fmt_ppq(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
         f"**[External formula]({gl_rel})** (`0` fit, `0` CM recoil, `selected = none`, `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`): "
-        f"bare two-mass subtraction `{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` median $\\lvert\\Delta Q\\rvert$ from the same `{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%` / `{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV` RMS global binding table with exact `0.0` mirror strong symmetry |"
+        f"bare two-mass subtraction `{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` median $\\lvert\\Delta Q\\rvert$ from the same `{_fmt_fixed(_m(m8_a8['binding_2542_median_pct']), 5)}%` / `{_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)} MeV` RMS global binding table with exact `0.0` mirror strong symmetry; **Selected input:** the $\\beta^-$ figures use the Pathway A1 neutron–proton split, which is Selected |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
@@ -6813,7 +6815,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`—` | **`{_fmt_fixed(_m(m8_a8['rest_mass_2542_median_ppm']), 3)} ppm`** (`{_fmt_fixed(_m(m8_a8['rest_mass_2542_median_ppm']) / mpf('10000'), 6)}%`) | "
             f"`{_fmt_ppq(_m(m8_a8['rest_mass_2542_median_ppm']) / TEN_6)}` | `—` | `—` | "
             f"**`99.9992%` median rest-mass accuracy** (`{_fmt_fixed(_m(m8_a8['rest_mass_2542_median_ppm']), 3)} ppm` across `2,542` AME2020 nuclides; `arm_9` RMS $A\\ge 50 = {_fmt_fixed(_m(m8_a9['rms_residual_A_ge_50_MeV']), 4)}\\;\\mathrm{{MeV}}$, `4/4` heavy bands `< 1.50 MeV`) | "
-            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_m(m8_a8['rest_mass_2542_median_ppm']) / TEN_6)} ppQ`) | Conditional (`0` fit, `0` CM recoil, `selected = none`; continuum effective-theory discharge open) |"
+            f"**Not at `1 ppQ`** (`~{_fmt_ppq(_m(m8_a8['rest_mass_2542_median_ppm']) / TEN_6)} ppQ`) | Conditional (`0` fit, `0` CM recoil, `selected = none`; continuum effective-theory discharge open; Selected input: the neutron mass of the Pathway A1 split) |"
         ),
         (
             f"| **2. Binding Energy** ($A \\ge 2$, Mission 8 Zero-Fit) | Convex-hexadecapole + $T_d$ $4\\alpha$ cluster simplicial/shell nuclear table (`0` fit, `0` CM recoil, `selected = none`, Table 3.2b) | "
@@ -6838,7 +6840,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Mission 8 bare two-mass `1,009` $Q_{{\\beta^-}}$, `{_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med) | `0` ($\\Gamma_p$), `2.92e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
             f"**`6 / 8`** single-sector ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$, $\\tau_n$ A1, $g_A^{{(0)}}$, $q_0$-framed $|V_{{ub}}|, |V_{{us}}|$) | **`7 / 8`** | "
             f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **Pathway A1 $\\tau_n = 878.26\\;\\mathrm{{s}}$ (`-0.28σ`)**, **$g_A^{{(0)}} = 1.26562$ (`+0.26σ`)**, **$q_0$-framed 4L QCD CKM** (`|V_ub| +0.053σ`, `|V_us| +0.46σ`, `J_CP -0.033σ`, `sin 2β -0.23σ`), **Mission 8 `977/1009` exo** (`13.54%` med) | "
-            f"$\\Gamma_p$ exact (`0 ppQ`); `2.92e7 ppQ` on $v_{{\\mathrm{{weak}}}}$ | Conditional (`0` fit, `selected = none`; sub-MeV composite $Q_\\beta$ open) |"
+            f"$\\Gamma_p$ exact (`0 ppQ`); `2.92e7 ppQ` on $v_{{\\mathrm{{weak}}}}$ | Conditional (`0` fit, `selected = none`; sub-MeV composite $Q_\\beta$ open; Selected input: the Mission 8 $\\beta^-$ figure and the Pathway A1 figures use the Pathway A1 split) |"
         ),
         (
             f"| **5. $\\alpha$-Decay & Fission** | `17`-emitter `29.8`-dec WKB/BCS, `1,051` Mission 8 bare two-mass $Q_\\alpha$ (`1,041/1,051` exo) | `1051` (+17 WKB) | "
@@ -7503,12 +7505,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Nuclear rest masses, $2{{,}}542$ measured nuclides (Mission 8 zero-fit) | $Z m_p + N m_n - B$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(m8_a8['rest_mass_2542_median_ppm']), 3)}$ ppm ($4/4$ heavy bands $< 1.50\\;\\mathrm{{MeV}}$) | "
-            f"{_ref('conditional', 'conditional')} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil; Selected input: the neutron mass of the Pathway A1 split) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\beta^-$ decays of $1{{,}}009$ nuclei (Mission 8 bare two-mass) | ${int(m8_a8['qbeta_1009_bare_two_mass_exothermic_count'])}$ of $1{{,}}009$ exothermic | "
             f"$1{{,}}009$ $Q_{{\\beta^-}}${_src('ame2020')} | median ${_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_pct']), 2)}\\%$ (${_fmt_fixed(_m(m8_a8['qbeta_1009_bare_two_mass_median_abs_keV']), 0)}\\;\\mathrm{{keV}}$ median) | "
-            f"{_ref('conditional', 'conditional')} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil; Selected input: the Pathway A1 split) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\alpha$-decays of $1{{,}}051$ nuclei (Mission 8 bare two-mass) | ${int(m8_a8['qalpha_1051_bare_two_mass_exothermic_count'])}$ of $1{{,}}051$ exothermic | "
