@@ -15,7 +15,7 @@
   "title": "Feynman vs QOU: term-by-term atomic mass comparison",
   "uses": [
     "papers/meqou-empirics/blocks/rem-atom-mass-full-hecke",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-geometry-and-mass/blocks/def-algebraic-quantum-volume",
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading"
   ],

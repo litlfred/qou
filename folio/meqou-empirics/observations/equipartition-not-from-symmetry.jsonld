@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-equipartition-not-from-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:equipartition-not-from-symmetry",
+  "kind": "proposition",
+  "title": "The symmetry of the generations does not give equipartition",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-equipartition-not-from-symmetry"
+  ],
+  "tags": [
+    "koide",
+    "tau-lepton",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.EquipartitionScaling.symmetry_does_not_give_equipartition",
+  "text": "equipartition-not-from-symmetry.md",
+  "provenance": "authored"
+}

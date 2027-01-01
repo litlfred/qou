@@ -2020,6 +2020,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "artin-tate-vandenbergh1991" },
   { id: "artin-tate-vandenbergh1990" },
   { id: "bocklandt-schedler-wemyss2010" },
+  { id: "he-vanoystaeyen-zhang2013" },
   { id: "lu-palmieri-wu-zhang2007" },
   { id: "bichon-dubois-violette2013" },
 

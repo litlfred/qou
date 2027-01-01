@@ -7,7 +7,6 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quaternion-conjugation-orientation",
   title: "Quaternion conjugation, orientation and the cone chirality",
-  uses: ["prop:levi-grading-sign-is-bring-orientation", "prop:complex-volume-levi-sign-placement"],
   lean: {
     ref: "qou:QOU.Tetraplectic.quaternion_conjugation_orientation_statement",
   },

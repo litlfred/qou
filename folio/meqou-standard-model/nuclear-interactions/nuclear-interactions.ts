@@ -180,7 +180,8 @@ export default chapter({
         "spin-not-from-so3-frame-proof",
         "wigner-spin-isospin-singlet",
         "wigner-spin-isospin-singlet-proof",
-        "wigner-su4-from-spin-isospin",
+        "spin-isospin-group-in-su4",
+        "spin-isospin-group-in-su4-proof",
         "alpha-wigner-supermultiplet-context",
         "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
         "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof",
@@ -294,6 +295,8 @@ export default chapter({
         "inter-shell-operator",
         "bond-factor-tree-vs-cycle",
         "bond-factor-tree-vs-cycle-proof",
+        "bond-share-closed-strands",
+        "bond-share-closed-strands-proof",
         "bonded-tree-trace",
         "bonded-tree-trace-proof",
         "closed-bond-cycle-negative-trace",
@@ -360,6 +363,8 @@ export default chapter({
         "one-nuclear-density",
         "one-nuclear-density-reading",
         "decay-energy-scale",
+        "nucleon-split-readings-exclusive",
+        "nucleon-split-readings-exclusive-proof",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
         "fold-level-ladder-scaling",
@@ -605,6 +610,20 @@ export default chapter({
     }),
 
     section({
+      title: "The Nucleon Sectors: Added Strands, Isospin, and Counting",
+      label: "sec:nucleon-sectors-strands-and-counting",
+      blocks: [
+        "intro-nucleon-sectors-strands-and-counting",
+        "added-strand-keeps-the-sector-ratio",
+        "added-strand-keeps-the-sector-ratio-proof",
+        "isospin-loop-on-the-nucleon-sectors",
+        "isospin-loop-on-the-nucleon-sectors-proof",
+        "twelve-quarks-fill-the-lowest-level",
+        "twelve-quarks-fill-the-lowest-level-proof",
+      ],
+    }),
+
+    section({
       title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
       label: "sec:coulomb-isospin-tensor",
       blocks: [
@@ -738,6 +757,7 @@ export default chapter({
         "hecke-braid-generators-generate-proof",
         "hecke-anyonic-substrate",
         "root-of-unity-mtc-truncation",
+        "root-of-unity-anyon-reading",
         "anyon-observation-collapse",
       ],
     }),

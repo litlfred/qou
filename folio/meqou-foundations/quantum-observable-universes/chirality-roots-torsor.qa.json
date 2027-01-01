@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2342412d8c46",
+          "ts": "d332bb594687",
+          "proof_md": "c8406ea2cbfc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T20:56:08.000Z",
+        "reviewed_sha": "04f575d7b5b898cf4f21a5fcef2a7a0c2659c233",
+        "evidence": "Compared with VacuumPresheaf.roots_torsor, compiled, standard axioms. Item 1: where δ_a² − 4 is a unit and x is a root, the map e ↦ e x + (1 − e) x⁻¹ is a bijection from idempotents to roots, with x · partner x = 1 so that the partner is x⁻¹; every root is x or x⁻¹ exactly if 0 and 1 are the only idempotents. Item 2: (G) is the condition for two prefixes; a sheaf for all finite covers exactly if (G) holds and the empty prefix has exactly one root. Hypotheses agree: a presheaf of commutative rings on a distributive lattice with least element, loop value kept by restriction. The narrative proof was checked by hand: both directions of item 1, and the induction of item 2 including n = 0 and n = 1. \"Torsor\" is in the title only: the page states the bijection, and the composition law is the separate theorem mix_mix."
+      }
+    ]
+  },
+  "updated_at": "2027-01-01T20:56:08.000Z"
+}
