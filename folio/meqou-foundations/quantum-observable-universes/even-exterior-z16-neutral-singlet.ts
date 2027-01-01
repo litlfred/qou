@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:even-exterior-z16-neutral-singlet",
   renamedFrom: ["prop:weyl-fermion-count-mod-sixteen"],
-  title: "The $\mathbb{Z}/16$ count of $\Lambda^{\mathrm{even}} R^5$ vanishes only with the neutral singlet $\Lambda^0$",
+  title: "The $\\mathbb{Z}/16$ count of $\\Lambda^{\\mathrm{even}} R^5$ vanishes only with the neutral singlet $\\Lambda^0$",
   lean: {
     ref: "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
   },

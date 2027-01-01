@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
         "notes": "Cold 3-round-trip verification of moved Volume 0 proposition, full Annex C scope caveats, and linked Lean theorem: pass."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "f0f68757aa83",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a40a451590e1ae910d7183c6d9760d73ac77107b",
+        "notes": "Cold review after .ts title LaTeX escape fix: pass."
       }
     ],
     "voice-status-leak": [
@@ -57,6 +73,22 @@
         },
         "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
         "notes": "Cold review: scholarly monograph statement, proof, and scope remarks; zero status or migration narration."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "f0f68757aa83",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a40a451590e1ae910d7183c6d9760d73ac77107b",
+        "notes": "Cold review after .ts title LaTeX escape fix: pass."
       }
     ],
     "voice-branch-jargon": [
@@ -75,6 +107,22 @@
         },
         "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
         "notes": "Cold review: zero bean IDs, branch names, or agent workflow jargon in .md prose."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "f0f68757aa83",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a40a451590e1ae910d7183c6d9760d73ac77107b",
+        "notes": "Cold review after .ts title LaTeX escape fix: pass."
       }
     ]
   }

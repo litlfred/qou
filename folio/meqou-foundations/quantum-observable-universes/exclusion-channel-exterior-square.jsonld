@@ -12,7 +12,7 @@
   ],
   "label": "prop:exclusion-channel-exterior-square",
   "kind": "proposition",
-  "title": "Exclusion-channel exchange places a strand pair in the exterior square $Lambda^2 R^5$",
+  "title": "Exclusion-channel exchange places a strand pair in the exterior square $\\Lambda^2 R^5$",
   "uses": [
     "papers/meqou-foundations/blocks/prop-split-bundle-five-unique"
   ],

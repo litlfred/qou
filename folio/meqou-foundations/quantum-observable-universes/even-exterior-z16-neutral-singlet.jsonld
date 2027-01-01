@@ -12,7 +12,7 @@
   ],
   "label": "prop:even-exterior-z16-neutral-singlet",
   "kind": "proposition",
-  "title": "The $mathbb{Z}/16$ count of $Lambda^{mathrm{even}} R^5$ vanishes only with the neutral singlet $Lambda^0$",
+  "title": "The $\\mathbb{Z}/16$ count of $\\Lambda^{\\mathrm{even}} R^5$ vanishes only with the neutral singlet $\\Lambda^0$",
   "uses": [
     "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
     "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic"

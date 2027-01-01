@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:exclusion-channel-exterior-square",
   renamedFrom: ["prop:fermi-pair-wedge"],
-  title: "Exclusion-channel exchange places a strand pair in the exterior square $\Lambda^2 R^5$",
+  title: "Exclusion-channel exchange places a strand pair in the exterior square $\\Lambda^2 R^5$",
   lean: {
     ref: "qou:QOU.EightfoldWay.FermiPairWedge.fermi_pair_wedge",
   },
