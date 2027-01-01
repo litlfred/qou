@@ -246,6 +246,22 @@
         "reviewed_sha": "3f0c4eca2a6325f9291cc7af455a80a9242c3de2",
         "evidence": "The edit renames the fibre difference Delta(net) to x_n - x_p in statement and proof; the claims (fold commutes with subtraction; a nonlinear tau does not) still match QOU.ParticleInteractions.fold_commutes_sub and the squaring witness in delta_pre_archimedean.lean.",
         "notes": "minor: the parenthetical tr_M(n - p) = sum_lambda y_lambda chi_lambda(n - p) is the standard character expansion of the Markov trace, proved for H_3 at convention D in NucleonCharacterChannels.markov_trace_split_conventionD, not in this module."
+      },
+      {
+        "field_hash": {
+          "md": "aea23fa33a11",
+          "ts": "734ea4bbf74f",
+          "lean": "d80947d8b29d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.ParticleInteractions.fold_commutes_sub (MathlibContrib.Algebra.Ring.DeltaPreArchimedean): additive fibre folds commute with subtraction f(x_n - x_p) = f(x_n) - f(x_p) whereas nonlinear archimedean realisations tau do not.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ],
     "proof-rater-strategy-clarity": [

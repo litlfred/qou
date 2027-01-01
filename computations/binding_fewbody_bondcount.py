@@ -31,9 +31,19 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -130,7 +140,7 @@ def main() -> int:
     w3 = (b_strong(*ISO["T"]) / M_E - a_D(2) * w2 * 2) / (a_D(3) * 1)
 
     print("=== few-body truncation + bond-count normalization ===")
-    print(f"anchored: w2={float(w2):.3f} (deuteron), w3={float(w3):.3f} (triton chain)\n")
+    print(f"anchored: w2={Decimal(mp.nstr(w2, 20)):.3f} (deuteron), w3={Decimal(mp.nstr(w3, 20)):.3f} (triton chain)\n")
 
     print("(1) n_max=3, linear-chain cluster count M_n=A-n+1 (vs full-tower ~2e6%):")
     print(f"  {'iso':<5}{'A':>3}{'B_str':>9}{'B_pred':>10}{'err%':>9}")
@@ -140,8 +150,8 @@ def main() -> int:
         bp = M_E * (a_D(2) * w2 * max(A - 1, 0) + a_D(3) * w3 * max(A - 2, 0))
         e = (bp - bs) / bs
         mx = max(mx, abs(e))
-        print(f"  {K:<5}{A:>3}{float(bs):>9.2f}{float(bp):>10.2f}{float(e) * 100:>8.1f}%")
-    print(f"  worst |err| = {float(mx) * 100:.0f}%  (vs full-tower ~2e6%)\n")
+        print(f"  {K:<5}{A:>3}{Decimal(mp.nstr(bs, 20)):>9.2f}{Decimal(mp.nstr(bp, 20)):>10.2f}{Decimal(mp.nstr(e * 100, 20)):>8.1f}%")
+    print(f"  worst |err| = {Decimal(mp.nstr(mx * 100, 20)):.0f}%  (vs full-tower ~2e6%)\n")
 
     print("(2) residual = bond-count normalization: implied #bonds/A (coordination):")
     coord = {}
@@ -149,7 +159,7 @@ def main() -> int:
     for K, (B, Z, A) in ISO.items():
         nb = b_strong(B, Z, A) / (M_E * a_D(2) * w2)
         coord[K] = mp.nstr(nb / A, 30)
-        print(f"  {K:>5}{A:>3}{float(nb):>9.2f}{float(nb / A):>10.2f}{comb(A, 2):>8}")
+        print(f"  {K:>5}{A:>3}{Decimal(mp.nstr(nb, 20)):>9.2f}{Decimal(mp.nstr(nb / A, 20)):>10.2f}{_comb(A, 2):>8}")
     print("  → #bonds/A rises 0.5 (D) → plateau ~2.6-3.8 (A≥6): the saturation curve.")
     print("    ⁴He 3.28 (magic α; > 6 pairwise bonds ÷ 4 → needs n=3 term).\n")
 
@@ -173,9 +183,12 @@ def main() -> int:
         wb.add_assertion(
             name="fewbody_truncation_tames_overshoot",
             computed=str(int(mx * 100 < 100)), expected="1", tolerance=0,
-            source=(f"n_max=3 chain truncation worst |err| = {float(mx) * 100:.0f}% "
+            source=(f"n_max=3 chain truncation worst |err| = {Decimal(mp.nstr(mx * 100, 20)):.0f}% "
                     "(vs full-tower ~2e6%); residual is the geometric bond-count M_n(K)."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "computes few-body truncated jet periods a_D^(n) at proton-anchored Q_MP from q_parameter",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

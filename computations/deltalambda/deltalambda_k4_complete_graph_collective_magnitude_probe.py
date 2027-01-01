@@ -320,9 +320,9 @@ def main() -> int:
 
     # ── console report ──
     print("=== Δ_λ Vector 1 — K₄ collective GRAPH magnitude (forward, non-fit) ===")
-    print(f"  q0={float(q):.6f}  E0={float(E0):.4f} MeV  K₄ Laplacian spectrum = {{0,4,4,4}}")
+    print(f"  q0={mp.nstr(q, 7)}  E0={mp.nstr(E0, 6)} MeV  K₄ Laplacian spectrum = {{0,4,4,4}}")
     print(f"  deficits (target−B_dim) MeV: " +
-          "  ".join(f"{iso}:{float(deficit[iso]):.3f}" for iso in ISO))
+          "  ".join(f"{iso}:{mp.nstr(deficit[iso], 5)}" for iso in ISO))
     print("\n  Part A — parameter-free graph invariants of K_A (functions of A only):")
     print(f"    {'iso':4} {'A':>1} {'edges':>6} {'trees':>6} {'lapPD':>6} {'algc':>5}")
     for iso in ISO:
@@ -336,10 +336,10 @@ def main() -> int:
               f"match={pv['simultaneous_parameter_free_match']}")
         for r in pv["rows"]:
             print(f"       {r['iso']:4} A={r['A']} inv={r['invariant']:>2}  "
-                  f"pred={float(mp.mpf(r['pred_MeV_E0_times_inv'])):8.3f}  "
-                  f"def={float(mp.mpf(r['deficit_MeV'])):8.3f}  "
-                  f"pred/def={float(mp.mpf(r['pred/deficit'])):6.3f}  "
-                  f"need_pref={float(mp.mpf(r['required_prefactor'])):6.4f}")
+                  f"pred={mp.nstr(mp.mpf(r['pred_MeV_E0_times_inv']), 6):>8s}  "
+                  f"def={mp.nstr(mp.mpf(r['deficit_MeV']), 6):>8s}  "
+                  f"pred/def={mp.nstr(mp.mpf(r['pred/deficit']), 5):>6s}  "
+                  f"need_pref={mp.nstr(mp.mpf(r['required_prefactor']), 5):>6s}")
     print("\n  Part C — ³H/³He mirror diagnostic (the crux):")
     print(f"    data deficit ratio            = {mirror['data_deficit_ratio_3H/3He']}")
     print(f"    unsigned graph-invariant ratio = {mirror['unsigned_graph_invariant_ratio']}  (isospin-blind)")

@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-descended-level-zero",
     "papers/meqou-standard-model/blocks/prop-descended-counted-once",
     "papers/meqou-standard-model/blocks/rem-descended-level-zero-commutative-model",
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion"
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion"
   ],
   "cites": [
     "references/habiro2008"

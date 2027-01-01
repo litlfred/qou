@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-20T21:50:06.076233+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2026-12-31T22:39:01.134338+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "gb_filtration_shape_matches_declared_expected_count",
@@ -23,8 +23,8 @@
   "durationMs": 0,
   "computation": "gb-filtration-jet-order",
   "scriptFile": "gb_filtration_jet_tracker.py",
-  "scriptHash": "1ad565f5d9e1",
-  "scriptCommitSha": "fb39d3cc28efc5375b9113956cca732ba7a290fa",
+  "scriptHash": "c8fc2d39717b",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -34,15 +34,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -3535,5 +3535,7 @@
     "max_grade_observed": 6,
     "ready_for_joint_tower_sdp": true,
     "next_step": "Extend reducer to H_18 (⁶Li) and H_21 (⁷Li); integrate filtration + jet-order constraints into the joint-tower SDP confinement solver to obtain canonical T_w per atom."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Grobner-Shirshov filtration-jet tracker over H_3 and braid words in Z[h]; never evaluates numerical q0"
 }

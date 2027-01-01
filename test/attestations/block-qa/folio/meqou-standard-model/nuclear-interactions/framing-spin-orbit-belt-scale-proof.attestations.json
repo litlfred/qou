@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale-proof",
+    "path": "folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ae580a10c64c",
+          "ts": "e202b782b7cb",
+          "lean": "ac4902f1a1e3",
+          "lean_statement": "37e669821d3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Nuclear.FramingSpinOrbitBeltScaleBridge (dressedRibbonTwist_spinOrbit_ratio_eq, intruderSubshell_eq_equatorialBelt, spinOrbit_cones_scale_invariant, inZeroFPSevenMagicGapChamber_projection_bounds): proof prose in R^x matches pure [CommRing R] / ordered-ring / ordered-field Lean proofs.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      }
+    ]
+  }
+}

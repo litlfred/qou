@@ -42,17 +42,19 @@
       },
       {
         "field_hash": {
-          "md": "120943b361c5",
-          "ts": "543473ab75ab"
+          "md": "ccfd7c4e4903",
+          "ts": "e9a4342933f8",
+          "lean": "e7021c70b7bb",
+          "lean_statement": "d0bdad8c8f9b"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "id": "agent:vol2-pullup-t3-move",
           "version": "v1"
         },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.BraidsAndKnots.torus_knot_kashaev and Vol 1 thm:torus-knot-kashaev-volume-zero."
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

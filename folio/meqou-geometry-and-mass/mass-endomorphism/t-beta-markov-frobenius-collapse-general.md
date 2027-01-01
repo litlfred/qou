@@ -16,4 +16,4 @@ For $A = H_n(R, q)$ with $\tau = \mathrm{tr}_M$, take $\dagger$ to be the $R$-li
 $$
 T_\beta^{\mathrm{Markov}} \;=\; S \cdot 1_H
 $$
-is unique only up to that radical. The $L^2$-Euclidean coordinate-norm operator and the Markov-Frobenius operator both reproduce the SDP constraint. The observable $c_k$ Taylor coefficients remain invariant.
+is unique only up to that radical. The $L^2$-Euclidean norm operator and the Markov-Frobenius operator both reproduce the SDP constraint. The observable $c_k$ Taylor coefficients remain invariant.

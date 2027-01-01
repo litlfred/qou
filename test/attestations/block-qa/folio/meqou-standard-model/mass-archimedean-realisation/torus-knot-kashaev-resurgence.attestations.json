@@ -58,17 +58,19 @@
       },
       {
         "field_hash": {
-          "md": "c0679f1868ad",
-          "ts": "290edfe1c47e"
+          "md": "7609789f0c17",
+          "ts": "4515ef61297d",
+          "lean": "0438c62f2d90",
+          "lean_statement": "3f49260b9d7a"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "id": "agent:vol2-pullup-t3-move",
           "version": "v1"
         },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots and Vol 1 thm:torus-knot-costin-garoufalidis-resurgence."
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

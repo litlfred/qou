@@ -92,7 +92,7 @@ As with all eightfold-way content, this derivation is conditional on
 the rank-three object $W$ being three-dimensional (read as the colour
 triple, so $\mathrm{Sym}^3 W$ counts colour
 monomials; the flavour triple is derived and approximate)
-([Proposition](#prop:schur-weyl-eightfold)).  Realised on degree-$3$
+([Proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)).  Realised on degree-$3$
 homogeneous polynomials, $\dim_K \mathrm{Sym}^3(W_3^*) = \binom{5}{3}
 = 10$ whereas $\dim_K \mathrm{Sym}^3(V_2^*) = \binom{4}{3} = 4$, so at
 $N = 2$ the symmetric partition $(3)$ yields only a $4$-dimensional

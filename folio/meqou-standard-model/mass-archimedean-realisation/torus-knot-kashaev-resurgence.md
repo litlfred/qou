@@ -1,6 +1,4 @@
-> *General Volume 1 foundation:* Costin--Garoufalidis Borel resurgence and median resummation for all torus knots $T(s, t)$ are proved in Volume 1 ([torus-knot Costin--Garoufalidis resurgence](#meqou-geometry-and-mass:thm:torus-knot-costin-garoufalidis-resurgence)).
-
-Let $1 < s < t$ be coprime. Let $\Phi$ be [the element of the Habiro ring](#thm:knot-cyclotomic-expansion) that belongs to the coloured Jones polynomials $J_N$ of [the torus knot $T(s,t)$](#thm:torus-knot-coloured-jones): its value at a root of unity $q$ with $q^N = 1$ is the value of $J_N$. Expanding at $q = 1$ gives a formal power series in $1/x$,
+Let $1 < s < t$ be coprime. Let $\Phi$ be [the element of the Habiro ring](#meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion) that belongs to the coloured Jones polynomials $J_N$ of [the torus knot $T(s,t)$](#meqou-geometry-and-mass:thm:torus-knot-n-dim-jones): its value at a root of unity $q$ with $q^N = 1$ is the value of $J_N$. Expanding at $q = 1$ gives a formal power series in $1/x$,
 $$
   F(x) \;=\; e^{-c/x}\, \Phi(e^{-1/x}), \qquad c = \frac{(st - s - t)^2}{4st} - \frac{(s-1)(t-1)}{2} .
 $$

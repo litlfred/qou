@@ -474,6 +474,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/information-theory/gas-constant-derivation.md:15 still asserts 'Because the mass predictions match CODATA to sub-keV precision, R is structurally guaranteed to be correct. It sits strictly downstream of the mass spectrum.' alongside four further 'strictly' intensifiers.",
         "notes": "Cold re-review (qou-vstf Batch 12): 'structurally guaranteed to be correct' overclaim and 'strictly' inflation remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "4f9b327b21cd",
+          "ts": "5272778a7f8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Removed 'structurally guaranteed', 'precisely', and all five 'strictly' intensifiers; fixed the table summary for k_B=1 and replaced the table em-dash with 'none'."
       }
     ],
     "trap-nonspeakable": [

@@ -172,17 +172,19 @@
       },
       {
         "field_hash": {
-          "md": "659152691a21",
-          "ts": "7fb14168881a"
+          "md": "827e5a2ce5d4",
+          "ts": "6b4b0912e1a4",
+          "lean": "77f744e0dd84",
+          "lean_statement": "ee17716532d7"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "id": "agent:vol2-pullup-t3-move",
           "version": "v1"
         },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean and Vol 1 thm:figure-eight-borromean-volume-conjecture."
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

@@ -4,7 +4,7 @@ export default proof({
   label: "prf:descended-level-zero",
   of: "prop:descended-level-zero",
   title: "Proof that the transients are traceless in the Habiro evaluation",
-  uses: ["prop:descended-level-zero", "prop:descended-counted-once", "rem:descended-level-zero-commutative-model", "thm:knot-cyclotomic-expansion"],
+  uses: ["prop:descended-level-zero", "prop:descended-counted-once", "rem:descended-level-zero-commutative-model", "meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion"],
   cites: ["habiro2008"],
   lean: { ref: "qou:QOU.Descent.HabiroTransient.habiro_transients" },
   authorNotes: [

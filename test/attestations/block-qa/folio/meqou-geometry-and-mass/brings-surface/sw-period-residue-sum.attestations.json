@@ -405,6 +405,23 @@
         "reviewed_tree": "0f908ce4199b33ed1c950d95e5e401236b169400",
         "evidence": "QOU.Transcendental.Brings.SWPeriodResidueSum.sw_period_residue_sum",
         "notes": "Refreshes a verdict that was stale because the text changed. Only the pointer to the abelianisation block was reworded; hypotheses and conclusion are unchanged. Written by the author of the text change, not an independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "b39b4d279666",
+          "ts": "420bb73e6d9f",
+          "lean": "07322a2a854a",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-rater-strategy-clarity": [

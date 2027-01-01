@@ -18,7 +18,7 @@ export default theorem({
     "conj:kashaev-volume-conjecture",
     "meqou-geometry-and-mass:def:habiro-ring",
     "meqou-geometry-and-mass:thm:coloured-jones-twist-knots",
-    "thm:coloured-jones-borromean-rings",
+    "meqou-geometry-and-mass:thm:borromean-n-dim-jones",
     "meqou-geometry-and-mass:thm:figure-eight-complement",
     "thm:borromean-complement",
   ],

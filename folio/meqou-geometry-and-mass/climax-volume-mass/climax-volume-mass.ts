@@ -80,6 +80,8 @@ export default chapter({
         "selection-rule-anchors-c1-c3-proof",
         "selection-rule-c2-prediction",
         "selection-rule-c2-prediction-proof",
+        "multiscale-block-spin-and-ir-safe-sunset",
+        "multiscale-block-spin-and-ir-safe-sunset-proof",
       ],
     }),
     section({

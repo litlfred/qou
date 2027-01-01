@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "$H_{3A}$ Wedderburn refinement of the categorical density $\\rho_K$ beyond leading-order",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-rho-k-h3a-refinement"

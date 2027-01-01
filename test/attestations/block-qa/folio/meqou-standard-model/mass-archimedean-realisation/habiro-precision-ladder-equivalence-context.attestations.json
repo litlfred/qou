@@ -69,6 +69,34 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.md:1 still opens with the ~57-word concede-then-reframe sentence ('While the existence of the Habiro expansion ... is a standard result in quantum topology, its application here uses...').",
         "notes": "Cold re-review (qou-vstf Batch 14): opening concede-then-reframe pivot remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d832c1d9b714",
+          "ts": "6a3032ff060a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated habiro-precision-ladder-equivalence-context.md:1: replaced 57-word concede-then-reframe opening pivot with two direct declarative sentences."
+      },
+      {
+        "field_hash": {
+          "md": "5201c6704243",
+          "ts": "6a3032ff060a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "1bc02589cc2a75fd4e118b0f9382f20cd92a80d7",
+        "notes": "R2 review follow-up: clarified that the finite Habiro expansion with integer coefficients expands the denominator-cleared numerator p_w(u), not the full rational trace p_w(u)/d_w(u)."
       }
     ],
     "trap-em-dash": [
@@ -223,6 +251,34 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.md:1 retains three stacked prepositional layers, abstract subject 'its application here', and dangling participle 'anchoring the observable spectrum directly to...'.",
         "notes": "Cold re-review (qou-vstf Batch 14): 57-word dangling-participle opening sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d832c1d9b714",
+          "ts": "6a3032ff060a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated habiro-precision-ladder-equivalence-context.md:1: eliminated three stacked prepositional layers, abstract subject 'its application here', and dangling participle."
+      },
+      {
+        "field_hash": {
+          "md": "5201c6704243",
+          "ts": "6a3032ff060a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "1bc02589cc2a75fd4e118b0f9382f20cd92a80d7",
+        "notes": "R2 review follow-up: opening paragraph remains clear and speakable while accurately distinguishing numerator p_w(u) from rational trace p_w(u)/d_w(u)."
       }
     ]
   }

@@ -216,7 +216,7 @@ def main() -> int:
     })
     builder.add_assertion(
         "geometric_li2q_towers_wrong_direction",
-        computed=float(1 if (geom > 1 and li2q > 1 and needed_factor < 1) else 0),
+        computed=1.0 if (geom > 1 and li2q > 1 and needed_factor < 1) else 0.0,
         expected=1.0, tolerance=0.0,
         source=("Q_β needs a negative scaling correction (Q_codata/Q_A < 1) "
                 "but both the geometric and Li_2^q E_0 towers give factors "

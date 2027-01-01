@@ -243,18 +243,24 @@ section ProductBit
 
 variable {A : Type*} [Ring A]
 
-/-- A Hecke letter at parameter `q`: `s² = (q − q⁻¹)s + 1`. -/
-def IsLetter {K : Type*} [Field K] [Algebra K A] (q : K) (s : A) : Prop :=
-  s * s = (q - q⁻¹) • s + 1
+/-- A Hecke letter at unit parameter `q`: `s² = (q − q⁻¹)s + 1`. -/
+def IsLetter {K : Type*} [CommRing K] [Algebra K A] (q : Kˣ) (s : A) : Prop :=
+  s * s = ((q : K) - ((q⁻¹ : Kˣ) : K)) • s + 1
 
 /-- The product of the time flip `s ↦ s⁻¹` and the eigenline swap `s ↦ −s⁻¹` is `s ↦ −s`. It
-is again a Hecke letter, at parameter `−q`. -/
-theorem neg_letter {K : Type*} [Field K] [Algebra K A] {q : K} {s : A} (hs : IsLetter q s) :
+is again a Hecke letter, at unit parameter `−q`. -/
+theorem neg_letter {K : Type*} [CommRing K] [Algebra K A] {q : Kˣ} {s : A} (hs : IsLetter q s) :
     IsLetter (-q) (-s) := by
   unfold IsLetter at *
-  rw [neg_mul_neg, hs, inv_neg, smul_neg]
+  rw [neg_mul_neg, hs, smul_neg]
   congr 1
-  rw [show -q - -q⁻¹ = -(q - q⁻¹) by ring, neg_smul, neg_neg]
+  have hinv : ((((-q)⁻¹ : Kˣ) : K)) = -(((q⁻¹ : Kˣ) : K)) := by
+    have : (-q)⁻¹ = -(q⁻¹) := by
+      ext
+      simp
+    rw [this, Units.val_neg]
+  rw [Units.val_neg, hinv, show -(q : K) - -((q⁻¹ : Kˣ) : K) = -((q : K) - ((q⁻¹ : Kˣ) : K)) by ring,
+    neg_smul, neg_neg]
 
 /-- On a braid word the product bit acts by `(−1)^length`. -/
 theorem word_neg (l : List A) : (l.map (fun s => -s)).prod = (-1) ^ l.length * l.prod := by

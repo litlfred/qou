@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The open interval $(1/\\varphi^2,\\,\\varphi^2)$ is the maximal bar-self-dual confinement band",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node",
+    "papers/meqou-foundations/blocks/prop-bar-dual-golden-node",
     "papers/meqou-standard-model/blocks/rem-deconfinement-golden-threshold"
   ],
   "tags": [
