@@ -187,8 +187,6 @@ export default chapter({
         "mass-algebraic-markov-gram-intro",
         "em-spectral-completeness",
         "em-spectral-completeness-proof",
-        "gauge-coupling-uniqueness",
-        "gauge-coupling-uniqueness-proof",
         "trace-flavour-no-go",
         "spectrahedral-phase-collapse",
         "spectrahedral-phase-collapse-proof",

@@ -2,7 +2,7 @@ The Lagrangian endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ of the :reft
 
 **Channel decomposition**
 
-Let $\{\tau(r_i, s_i)\}_{i=1}^{6}$ be the embeddable torus knots on $\Sigma_4$ and $\gamma_1, \gamma_2 \in H_3(q)$ two incoming particle states. For $q$ not a root of unity, $H_r(q)$ is semisimple, so by Wedderburn's theorem an endomorphism $\Phi$ that commutes with the central idempotents $e_\lambda$ splits into its isotypic pieces, $\Phi = \sum_{\lambda \vdash r} \Phi_\lambda$ with $\Phi_\lambda = e_\lambda \Phi e_\lambda$. The quantum dimension $d_\lambda(q)$ enters through the trace, not through $\Phi$: the Markov trace weights block $\lambda$ by $d_\lambda(q)$ ([RJ inner product](#meqou-standard-model:prop:rj-canonical-inner-product)), so the :refterm[categorical action]{#meqou-foundations:categorical-action} of two photons reads
+Let $\{\tau(r_i, s_i)\}_{i=1}^{6}$ be the embeddable torus knots on $\Sigma_4$ and $\gamma_1, \gamma_2 \in H_3(q)$ two incoming particle states. For $q$ not a root of unity, $H_r(q)$ is semisimple, so by Wedderburn's theorem an endomorphism $\Phi$ that commutes with the central idempotents $e_\lambda$ splits into its isotypic pieces, $\Phi = \sum_{\lambda \vdash r} \Phi_\lambda$ with $\Phi_\lambda = e_\lambda \Phi e_\lambda$. The quantum dimension $d_\lambda(q)$ enters through the trace, not through $\Phi$: the Markov trace weights block $\lambda$ by $d_\lambda(q)$ ([RJ inner product](#meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form)), so the :refterm[categorical action]{#meqou-foundations:categorical-action} of two photons reads
 
 $$
   \mathcal{S}(\gamma_1, \gamma_2)

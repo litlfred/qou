@@ -10,4 +10,4 @@ $$
 2. *For every real split nome $0 < q_T < 1$ and every truncation depth $M$, the truncated Tate discriminant $\Delta_M(q_T) = q_T \prod_{m=1}^{M} (1 - q_T^{m})^{24}$ and the truncated Eisenstein series $E_{4,M}(q_T) = 1 + 240 \sum_{m=1}^{M} m^3 q_T^{m}$ satisfy $\Delta_M(q_T) > 0$, $E_{4,M}(q_T) \ge 1$ and $D_\Sigma E_{4,M}(q_T)^3 \ne N_\Sigma \Delta_M(q_T)$.*
 3. *For every $s \in R$, $P_4(s) > 0$, $N_{12}(s) > 0$ and $256\,D_\Sigma P_4(s)^3 \ne N_\Sigma N_{12}(s)$.*
 
-In particular none of these curves has the $j$-invariant of [the Klein or Bring elliptic quotients](#thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes).
+In particular none of these curves has the $j$-invariant of [the Klein or Bring elliptic quotients](#meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants).

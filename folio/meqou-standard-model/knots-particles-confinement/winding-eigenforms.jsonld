@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The winding form is a sum of particles of its own weight",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-winding-form",
+    "papers/meqou-geometry-and-mass/blocks/prop-oriented-closed-braid-winding-form",
     "papers/meqou-foundations/blocks/def-q-harmonic-form",
     "papers/meqou-foundations/blocks/def-fermion-boson-decomposition"
   ],
