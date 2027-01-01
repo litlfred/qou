@@ -1379,6 +1379,10 @@ import MathlibExt.DualQuasiBialgebra.ElementaryLetters
 import MathlibExt.DualQuasiBialgebra.IndependentSectors
 import MathlibExt.DualQuasiBialgebra.FactorStrand
 import MathlibExt.DualQuasiBialgebra.LineStrand
+import MathlibExt.DualQuasiBialgebra.HopfProduct
+import MathlibExt.DualQuasiBialgebra.ComoduleProduct
+import MathlibExt.DualQuasiBialgebra.LineProduct
+import MathlibExt.DualQuasiBialgebra.ProductAntipode
 import MathlibExt.KoszulPair.AntisymmetricWords
 import MathlibExt.DualQuasiBialgebra.UniversalFrame
 import MathlibExt.DualQuasiBialgebra.Basic
