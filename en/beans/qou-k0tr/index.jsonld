@@ -7,11 +7,11 @@
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-k0tr",
   "dcterms:title": "OPEN: is the 1S Bethe-log constant k0 transcendental? (each truncation is, given Baker)",
-  "schema:additionalType": "epic",
+  "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-19T15:30:00Z",
-  "dcterms:modified": "2026-12-22T11:20:25Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",

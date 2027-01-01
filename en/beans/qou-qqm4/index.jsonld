@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-09-03T15:51:43Z",
-  "dcterms:modified": "2026-12-27T13:28:01Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-v2om/",
-    "dcterms:identifier": "qou-v2om",
-    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+    "@id": "../qou-v2g2/",
+    "dcterms:identifier": "qou-v2g2",
+    "dcterms:title": "Binding front: Many-body cumulants (b3, b4), cluster/halo geometry & coordination"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qqm4--derive-c2-the-second-order-hbar-q-coefficient-of-t.md"

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mv01",
+  "dcterms:title": "5-paper split follow-up: per-paper site/PDF builds, Vol 1/2 intros, simulator/refterm links & README",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T05:18:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mv01--five-paper-split-followup-site-pdf-intros-links.md"
+  },
+  "dcterms:description": "Follow-up checklist spun out of completed epic `qou-mvsp` (PR #21664 landed the five `meqou-*` paper folders on `origin/main`, merge commit `1416b836a5`; Pass-2 consolidation 2027-01-01).\n\n### Remaining Checklist Preserved from `qou-mvsp`\n- Two simulator refs and qualified refterms (needs `folio-assistant#3249` re-pinned to `cat-harness-tools >= 4eebc33` / PR #2777).\n- Per-paper site and PDF builds for Vol 0–3 and Annexes.\n- One-page Vol 1 and Vol 2 introductions; remaining \"Volume I/II/III\" prose cleanup; README links."
+}

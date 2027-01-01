@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-30T19:55:48Z",
-  "dcterms:modified": "2026-12-15T12:33:21Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-cdx1/",
-    "dcterms:identifier": "qou-cdx1",
-    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+    "@id": "../qou-9nd1/",
+    "dcterms:identifier": "qou-9nd1",
+    "dcterms:title": "Precision hygiene: Convention-D witness, Gram & C-excision residuals"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-enn6--convention-c-weights-survive-in-the-reader-facing.md"

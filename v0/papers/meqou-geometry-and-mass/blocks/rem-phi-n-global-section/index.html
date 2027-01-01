@@ -70,16 +70,11 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:phi-n-global-section">en/meqou-geometry-and-mass/#rem:phi-n-global-section</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark</span> <strong><code class="language-math math-inline">\Phi_n</code> as the global section of the categorical mass functor.</strong> In the homological formulation of shell closure,
-the categorical mass endomorphism <code class="language-math math-inline">\Phi_n</code> acts globally, not
-locally. It is not built per-vortex and combined by tensor product.
-Instead <code class="language-math math-inline">\Phi_n</code> is the global section of the categorical mass
-functor over the rigid <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-annexes:braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, in
-the strict sense of monoidal-category global sections:
-<code class="language-math math-inline">\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})</code> is determined
-by its compatibility with the Frobenius-Hopf <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-annexes:aether">aether</a> axioms across
-every sub-tensor-factor of <code class="language-math math-inline">A^{\otimes n}</code>, not by an additive
-combination of local pieces.</p>
-<p><strong>Necessity of dropping locality</strong></p>
+the categorical mass endomorphism <code class="language-math math-inline">\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})</code> is defined as a global section of the categorical mass
+functor over the rigid <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-annexes:braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, fixed
+by its compatibility with the Frobenius--Hopf <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-meqou-annexes:aether">aether</a> axioms across
+every sub-tensor-factor of <code class="language-math math-inline">A^{\otimes n}</code>.</p>
+<p><strong>Global neutrality versus local screening</strong></p>
 <p>A local explanation of shell closure, "screening", would have
 something local at each vortex trivialise the full-twist action.
 That picture carries two flaws:</p>
@@ -95,13 +90,10 @@ accumulated flux at the <a class="refterm" href="../../../../../en/meqou-geometr
 <code class="language-math math-inline">\mathfrak{m}(\varrho) \in \mathbb{R}</code> for every observed colour-neutral state. Finite observable mass is incompatible with
 unbounded framing flux.</li>
 </ol>
-<p>The only consistent reconciliation requires global topological
+<p>Within this model, reconciling finite observable mass with the brane-tower propagation motivates global topological
 neutrality at saturation: at <code class="language-math math-inline">n \in \mathfrak{M}</code> with <code class="language-math math-inline">n \geq 8</code>, the ribbon
-action on <code class="language-math math-inline">\Phi_n</code> evaluates globally to zero (in the centre-of-the-braid-group sense), not locally trivialised by some spectator structure.
-This is the
-<a href="../../../../../en/meqou-geometry-and-mass/#conj:categorical-neutrality-saturated-shells">categorical neutrality of saturated shells</a>
-statement. It provides the structural reason a non-trivial action
-cannot coexist with finite mass at saturated <code class="language-math math-inline">n</code>.</p>
+action on <code class="language-math math-inline">\Phi_n</code> is conjectured to vanish globally in the centre of the braid group
+(<a href="../../../../../en/meqou-geometry-and-mass/#conj:categorical-neutrality-saturated-shells">categorical neutrality of saturated shells</a>).</p>
 <p><strong>The categorical-functor view</strong></p>
 <p>In the language of monoidal functors, <code class="language-math math-inline">\Phi_n</code> is</p>
 <pre><code class="language-math math-display">  \Phi_n = (\text{global section of } \mathcal{F}_{\text{mass}})_n,
@@ -115,14 +107,13 @@ cannot coexist with finite mass at saturated <code class="language-math math-inl
 <code class="language-math math-inline">n</code> provides the assignment of <code class="language-math math-inline">\mathcal{F}_{\text{mass}}(A^{\otimes n})</code>
 that respects all the aether's monoidal-functor structure
 simultaneously, including the central full-twist action on each
-<code class="language-math math-inline">A^{\otimes n}</code>. Demanding that <code class="language-math math-inline">\Phi_n</code> form a single global
-section, rather than a colimit of local pieces, enforces the
-aether-level constraint that the central action vanishes at
+<code class="language-math math-inline">A^{\otimes n}</code>. Requiring <code class="language-math math-inline">\Phi_n</code> to form a global
+section enforces the aether-level constraint that the central action vanishes at
 saturated <code class="language-math math-inline">n</code>.</p>
 <p><strong>What this asks of the mass endomorphism</strong></p>
-<p>In this view, to describe <code class="language-math math-inline">\Phi_n</code> is to find the categorical global
+<p>In this view, describing <code class="language-math math-inline">\Phi_n</code> amounts to finding the categorical global
 section that satisfies the saturated-shell global-neutrality
-constraint, rather than to combine local generators by tensor product.</p>
+constraint.</p>
 <p>This remark interprets the
 <a href="../../../../../en/meqou-geometry-and-mass/#conj:categorical-neutrality-saturated-shells">categorical neutrality of saturated shells</a>
 only. It makes no new logical claim. The mathematical content resides in the

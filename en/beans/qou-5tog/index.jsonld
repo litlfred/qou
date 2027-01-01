@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-28T22:49:45Z",
-  "dcterms:modified": "2026-11-29T16:45:01Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-rtxm/",
-    "dcterms:identifier": "qou-rtxm",
-    "dcterms:title": "Lean / Mathlib foundations"
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5tog--session-cited-results-in-lean-state-50-extracted-p.md"

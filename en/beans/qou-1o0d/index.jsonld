@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "draft",
   "schema:keywords": "priority:deferred",
   "dcterms:created": "2026-11-23T21:31:06Z",
-  "dcterms:modified": "2026-12-23T07:14:30Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-5bkr/",
-    "dcterms:identifier": "qou-5bkr",
-    "dcterms:title": "Session: prepare qou for public release (PR #9194)"
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1o0d--deferred-per-owner-public-release-1b-cover-page-wi.md"

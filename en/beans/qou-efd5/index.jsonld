@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-efd5",
+  "dcterms:title": "Imported formulas: QED, Lepton g-2, Atomic, Molecular & Condensed Matter",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ef00/",
+    "dcterms:identifier": "qou-ef00",
+    "dcterms:title": "Imported formulas on the accuracy page: track each, derive it from the model or withdraw the row"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-efd5--imported-formulas-qed-lepton-g2-atomic-molecular-condensed.md"
+  },
+  "dcterms:description": "Domain sub-epic under `qou-ef00`, created 2027-01-01 per owner approval (2-3 level hierarchy + domain grouping across mega-flat epics). Every child work item preserves its exact ID and open status."
+}

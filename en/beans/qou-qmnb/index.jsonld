@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-07T17:10:14Z",
-  "dcterms:modified": "2026-11-29T10:24:18Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-avtq/",
-    "dcterms:identifier": "qou-avtq",
-    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+    "@id": "../qou-avg3/",
+    "dcterms:identifier": "qou-avg3",
+    "dcterms:title": "Attack-vector queue: Cusp shape, boost & E0 tower"
   },
   "dcterms:requires": [
     {

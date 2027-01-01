@@ -148,27 +148,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/meqou-foundations/lifting-and-descent",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-foundations/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/meqou-foundations/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/MathlibExt/FibredGerbe"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core/Cech",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/Core/Cech"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Core/Cech"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent"
     }
    ]
   }

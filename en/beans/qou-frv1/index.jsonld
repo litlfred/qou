@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-frv1",
+  "dcterms:title": "Volume conjecture, state integrals & weaving Habiro families",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T05:18:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-frzo/",
+    "dcterms:identifier": "qou-frzo",
+    "dcterms:title": "EPIC: q-native alien calculus — the C1 successor route the RSZ closure names"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-frv1--volume-conjecture-state-integrals-weaving-habiro.md"
+  },
+  "dcterms:description": "Sub-epic under `qou-frzo` consolidating the 17 genuinely open volume-conjecture items formerly under completed epic `qou-n4nr` plus the 2 residual weaving-family items from completed session `qou-yvgk` (Pass-2 Option-B consolidation, 2027-01-01).\n\n### Merged Notes from `qou-n4nr` Closed Diagnostics & `qou-yvgk`\n- `qou-yvgk` (PR #9456, `docs/audits/2026-11-27-knot-volume-conjecture.md`): `c_1(8_18)` negative at `q = e^{2pi i/N}` (`N >= 5`, `EightEighteenHabiroSign.lean`), so Habiro squeeze does not extend to `8_18`; `10_123` next candidate (`qou-8xyf`, `qou-1t4i`).\n- `qou-mlbg`: verified Mathlib gap survey (Bloch group, Borel regulator, polylogarithm; explains why Route 9 is not formalizable).\n- `qou-t7az`: McPhail-Snyder 2601.05136 diagrammatic state integrals relocates rather than closes `qnnq` braid->data gap.\n- `qou-v57s` (PR #7586): cusp shape parameter `tau_arch` is index-blind (scope-b pigeonhole).\n- `qou-zhep` (2026-09-04): knot convolution (44 files) vs quantum torus (9 files) have zero morphism overlap."
+}

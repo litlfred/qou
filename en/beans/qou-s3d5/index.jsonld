@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T18:40:00Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-tpzf/",
-    "dcterms:identifier": "qou-tpzf",
-    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+    "@id": "../qou-tpg3/",
+    "dcterms:identifier": "qou-tpg3",
+    "dcterms:title": "Bring graph: Hyperbolic honeycombs, q-tetrahedra & refinement towers"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3d5--stellated-120-cell-volume-tiling.md"

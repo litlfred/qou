@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-25T16:33:21Z",
-  "dcterms:modified": "2026-12-15T12:44:54Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-d61a/",
-    "dcterms:identifier": "qou-d61a",
-    "dcterms:title": "Epic: formalise-literature-result process (litlfred/folio-assistant-sci)"
+    "@id": "../qou-pcg5/",
+    "dcterms:identifier": "qou-pcg5",
+    "dcterms:title": "Cited Lean formalisation: Algebraic foundations, crystals, homology & number fields"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-awow--flr-9-worked-example-on-an-unclaimed-qoulibrary-ma.md"

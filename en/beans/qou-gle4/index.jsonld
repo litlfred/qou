@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-12-15T13:37:08Z",
-  "dcterms:modified": "2026-12-15T13:37:08Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-ktne/",
-    "dcterms:identifier": "qou-ktne",
-    "dcterms:title": "Session: Bohr model, Zeeman and g = 2 (PR #14740)"
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gle4--bohr-model-bohr-frequency-rule-from-the-photon-wor.md"

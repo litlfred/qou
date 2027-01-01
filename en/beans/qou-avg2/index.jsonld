@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-avg2",
+  "dcterms:title": "Attack-vector queue: Stokes constants (A_omega), DT counts & Habiro modularity",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-avg2--attack-vector-stokes-dt-habiro-modularity.md"
+  },
+  "dcterms:description": "Domain sub-epic under `qou-avtq`, created 2027-01-01 per owner approval (2-3 level hierarchy + domain grouping across mega-flat epics). Every child work item preserves its exact ID and open status."
+}

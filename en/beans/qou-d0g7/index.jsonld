@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-30T13:20:00Z",
-  "dcterms:modified": "2026-12-31T15:35:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-s028/",
-    "dcterms:identifier": "qou-s028",
-    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d0g7--derive-alpha-mz-hadronic-vp-without-imported-vmd-svz-ckt-msbar.md"

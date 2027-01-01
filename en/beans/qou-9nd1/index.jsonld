@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9nd1",
+  "dcterms:title": "Precision hygiene: Convention-D witness, Gram & C-excision residuals",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T05:18:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9nd1--precision-hygiene-convention-d-witness-gram-residuals.md"
+  },
+  "dcterms:description": "Sub-epic under `qou-9nnz` holding the 11 genuinely open Convention-D witness/Gram/probe residual items consolidated from retired migration milestone `qou-cdx1` (Pass-2 Option-B consolidation, 2027-01-01)."
+}

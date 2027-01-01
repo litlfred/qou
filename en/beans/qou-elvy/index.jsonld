@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T09:42:05Z",
-  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-pcit/",
-    "dcterms:identifier": "qou-pcit",
-    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+    "@id": "../qou-pcg1/",
+    "dcterms:identifier": "qou-pcg1",
+    "dcterms:title": "Cited Lean formalisation: One-theorem-per-page sweeps (elvo..elwo)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elvy--one-lean-theorem-nine-further-pages.md"

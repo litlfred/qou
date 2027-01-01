@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v2g6",
+  "dcterms:title": "Binding front: Compute hygiene, legacy wiring & exposition/scope cleanup",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v2g6--binding-front-compute-hygiene-legacy-wiring-cleanup.md"
+  },
+  "dcterms:description": "Domain sub-epic under `qou-v2om`, created 2027-01-01 per owner approval (2-3 level hierarchy + domain grouping across mega-flat epics). Every child work item preserves its exact ID and open status."
+}

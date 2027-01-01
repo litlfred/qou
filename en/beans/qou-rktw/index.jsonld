@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-11-29T16:10:08Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-tpzf/",
-    "dcterms:identifier": "qou-tpzf",
-    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+    "@id": "../qou-tpg1/",
+    "dcterms:identifier": "qou-tpg1",
+    "dcterms:title": "Bring graph: Spectra, isospectrality, Cheeger & Ihara zeta"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rktw--graph-jacobian-and-baker-norine-riemann-roch-besid.md"

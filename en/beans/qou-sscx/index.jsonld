@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-25T16:11:56Z",
-  "dcterms:modified": "2026-12-18T23:29:38Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-qrrb/",
-    "dcterms:identifier": "qou-qrrb",
-    "dcterms:title": "Session: holography / q-NS essay review (PR #9428)"
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sscx--exact-s5-decomposition-of-the-bring-probes-eigensp.md"

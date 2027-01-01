@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-10T18:34:14Z",
-  "dcterms:modified": "2026-12-22T11:43:19Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-v2om/",
-    "dcterms:identifier": "qou-v2om",
-    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+    "@id": "../qou-v2g5/",
+    "dcterms:identifier": "qou-v2g5",
+    "dcterms:title": "Binding front: Magnus engine, braid/Hecke selection (gamma-gamma/SDP) & framing"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-a6ma--v5-two-framings-in-play-tr-ms-writhe-prefactor-vs.md"

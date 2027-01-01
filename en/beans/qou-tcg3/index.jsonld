@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tcg3",
+  "dcterms:title": "Citation-support audit findings: Samples 26..40",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T05:05:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tcvs/",
+    "dcterms:identifier": "qou-tcvs",
+    "dcterms:title": "Lean refactor: light papers, core and theme packages, write-ups"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tcg3--citation-support-audit-samples-26-40.md"
+  },
+  "dcterms:description": "Domain sub-epic under `qou-tcvs`, created 2027-01-01 per owner approval (2-3 level hierarchy + domain grouping across mega-flat epics). Every child work item preserves its exact ID and open status."
+}

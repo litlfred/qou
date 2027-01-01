@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T15:10:22Z",
-  "dcterms:modified": "2026-11-29T10:25:46Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-v2om/",
-    "dcterms:identifier": "qou-v2om",
-    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+    "@id": "../qou-v2g5/",
+    "dcterms:identifier": "qou-v2g5",
+    "dcterms:title": "Binding front: Magnus engine, braid/Hecke selection (gamma-gamma/SDP) & framing"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yuyz--seminormal-matrix-route-at-n9.md"

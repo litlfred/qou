@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-04T15:09:58Z",
-  "dcterms:modified": "2026-12-07T15:55:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-10v9/",
-    "dcterms:identifier": "qou-10v9",
-    "dcterms:title": "Compute & accuracy"
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3l2l--alpha-em-chain-and-the-m-km-pi-meson-leg.md"

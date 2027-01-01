@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-12-07T23:39:50Z",
-  "dcterms:modified": "2026-12-07T23:39:50Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-dtrs/",
-    "dcterms:identifier": "qou-dtrs",
-    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+    "@id": "../qou-dtg3/",
+    "dcterms:identifier": "qou-dtg3",
+    "dcterms:title": "Observations conjectures: Shell/Pauli ladder, deuteron & proton assembly"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5zjp--settle-conjmagic-numbers-from-q-some-functional-of.md"

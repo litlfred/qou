@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-12-07T23:34:08Z",
-  "dcterms:modified": "2026-12-07T23:34:08Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-dtrs/",
-    "dcterms:identifier": "qou-dtrs",
-    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+    "@id": "../qou-dtg1/",
+    "dcterms:identifier": "qou-dtg1",
+    "dcterms:title": "Observations conjectures: Bond share, port cap & cell network"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z5p7--settle-conjcolour-fidelity-bond-premise-the-colour.md"

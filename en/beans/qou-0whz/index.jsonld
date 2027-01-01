@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-15T19:00:22Z",
-  "dcterms:modified": "2026-12-22T16:50:34Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-avtq/",
-    "dcterms:identifier": "qou-avtq",
-    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+    "@id": "../qou-avg4/",
+    "dcterms:identifier": "qou-avg4",
+    "dcterms:title": "Attack-vector queue: Braid words, flavour split & GS infrastructure"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0whz--gap-w-braid-conflict-t35-in-defbeta-decay-skein-vs.md"

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-1agp3e41g92.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1agp3e41g92","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor&quot;,
+  &quot;path&quot;: &quot;folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;70c18380521b&quot;,
+        &quot;ts&quot;: &quot;51ea17e212bf&quot;,
+        &quot;lean&quot;: &quot;4a3ca5298c04&quot;,
+        &quot;lean_statement&quot;: &quot;78d68c756ace&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T13:46:52.939Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;219885717d84372a9dd846b04ab0b4c8db7db045&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Italic items 1 and 2 match TwistedCellDirac.spin_orbit_factors (dirac_sq_spin, orbital_cross_term), lean-verify exit 0, and the proof explains the anticommutation and the cross-product bookkeeping correctly. The block fails on what it draws from them. dirac-square-spin-factor.md: &#39;the moment is g_l L + g_s S with g_l = 1 and g_s = 2 ... The ratio g_s/g_l = 2 is the factor in gamma_a gamma_b = 2 Sigma_ab, and no value is put in.&#39; (a) The 2 is the hypothesis hS : g a * g b = 2 * S a b, i.e. the definition Sigma_ab = (1/2) gamma_a gamma_b; dirac_sq_clifford has coefficient 1 on gamma_a gamma_b F_ab, and dirac_sq_spin only substitutes hS (definitional laundering of the headline number). Nothing in the Lean shows that (1/2) gamma_a gamma_b is the correctly normalised spin generator (so(3) relations [Sigma01, Sigma12] = Sigma02, or spin-1/2 Casimir 3/4), which is the actual reason g_s = 2. (b) The orbital 1 is likewise the 1/2 put in by writing the kinetic momentum as p - (1/2)A&#39; with A&#39; = B x x. (c) Items 1 and 2 share no variables: nabla_a is not p_a - (1/2)A&#39;_a, F_ab is never related to B_c (F_ab = -i eps_abc B_c up to sign) nor Sigma_ab to S_c, so the comparison g_s/g_l = 2 and the relative sign of the L and S couplings are not proved. (d) hS quantifies over a = b too, forcing 2 Sigma_aa = 1, so 2 must be a unit in A; &#39;Let A be a ring&#39; does not say so.&quot;,
+      &quot;notes&quot;: &quot;Fix (text): replace the last paragraph&#39;s &#39;Reading F as the field ... no value is put in&#39; with: &#39;With the spin generators normalised as Sigma_ab = (1/2) gamma_a gamma_b and the symmetric gauge A = (1/2) B x x, the two coefficients are 2 and 1. Reading F as the magnetic field, Sigma_ab as the spin S_c and dividing by 2m would give g_s = 2, g_l = 1; that reading is not proved here.&#39; State &#39;with 2 a unit in A&#39; and &#39;for a != b&#39;. Fix (Lean, to earn the claim): restrict hS to a != b; prove Sigma_ab := (1/2) gamma_a gamma_b satisfy the so(3) relations with unit structure constants (fixing the 1/2); prove in one statement, with nabla_a = d_a - i A_a, A = (1/2) B x x and [d_a, x_b] = delta_ab, that F_ab = -i eps_abc B_c, so that D^2 contains -(B.L) and 2 S.B together. Otherwise move the g-factor reading to a conjecture item. Also: the TwistedCellDirac module doc names paper block &#39;prop:twisted-dirac-square-spin-factor&#39;, but the block label is prop:dirac-square-spin-factor.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;09471ca0ee00&quot;,
+        &quot;ts&quot;: &quot;b60afb213507&quot;,
+        &quot;lean&quot;: &quot;108bfbdbf3f9&quot;,
+        &quot;lean_statement&quot;: &quot;28328ecab880&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T14:18:22.243Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b171fca06f00843475d8e5ba417af7a1c326978a&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Statement agrees with PauliSpinFactor.g_factor_statement: Canonical (2h = 1, [x,x] = [p,p] = 0, [p_a,x_b] = c delta_ab), B in R^3, nabla_a = p_a - h(B x x)_a (cov/pot), L = x x p, gamma_a^2 = 1, anticommuting for a != b, commuting with x and p, S = c h (g1g2, g2g0, g0g1); item 1 = L_algebra and spin_algebra, item 2 = the square. The physical reading (c = -i hbar, charge, 1/(2m)) is outside the italics and labelled as such; no value enters. The earlier laundering defect is gone: the 1/2 in S is now pinned by the shared relations. Two false sentences: (1) Proof, *Curvature*: &#39;For (a, b) = (0, 1) the two brackets give -cB_2 and cB_2, so [nabla_0, nabla_1] = -h * 2cB_2 = -cB_2&#39;. The brackets in the displayed order are [p_0,(Bxx)_1] = [p_0, B_2 x_0] = +cB_2 and [p_1,(Bxx)_0] = [p_1, -B_2 x_1] = -cB_2; with the values as written the difference is -2cB_2 and the conclusion would be +cB_2. (2) Non-italic paragraph: &#39;scaling S by lambda scales the left side of item 1 by lambda^2 and the right side by lambda, so only lambda = 1 keeps the relations of L&#39; -- lambda = 0 also keeps them, and in general one only gets lambda(lambda - 1) c S_k = 0, which forces lambda = 1 only when c S_k is not annihilated by a nonzero scalar; this sentence carries the claim &#39;The ratio 2 ... is therefore proved, not put in&#39;, and no Lean declaration proves it. All other steps checked by hand (pairing to gamma_a gamma_b [nabla_a, nabla_b], -c(B_0 g1g2 + B_1 g2g0 + B_2 g0g1) = -2 B.S, cross term -2h (Bxx)_a p_a summing to -B.L, [L_0,L_1] = -c L_2, [g_a g_b, g_b g_d] = 2 g_a g_d).&quot;,
+      &quot;notes&quot;: &quot;Fix (1): &#39;For (a, b) = (0, 1) the two brackets give cB_2 and -cB_2, so [nabla_0, nabla_1] = -h * 2cB_2 = -cB_2&#39;. Fix (2): replace &#39;so only lambda = 1 keeps the relations of L&#39; by &#39;so a nonzero rescaling keeps the relations of L only if lambda(lambda - 1) c S_k = 0; over a field with c != 0 and S nonzero this forces lambda = 1&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ce0ce9c72c11&quot;,
+        &quot;ts&quot;: &quot;b60afb213507&quot;,
+        &quot;lean&quot;: &quot;108bfbdbf3f9&quot;,
+        &quot;lean_statement&quot;: &quot;28328ecab880&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T14:30:00.942Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4&quot;,
+      &quot;notes&quot;: &quot;Items 1-2 match PauliSpinFactor.g_factor_statement exactly (2h = 1, [p_a,x_b] = c delta_ab, B in R^3, gamma Clifford and commuting with x, p). Checked by hand: curvature [nabla_0,nabla_1] = -cB_2, [nabla_0,nabla_2] = cB_1, [nabla_1,nabla_2] = -cB_0; Clifford square -c(B_0 g1g2 - B_1 g0g2 + B_2 g0g1) = -2 B.S using 2h = 1; orbital cross term -2h (Bxx).p = -B.L with positions left; [L_0,L_1] = -cL_2; [g_a g_b, g_b g_d] = 2 g_a g_d, [S_0,S_1] = -cS_2. Proof follows the Lean route (cov_curvature, dirac_sq_clifford, orbital_cross, L_algebra, spin_algebra). Physical reading labelled. Non-blocking defect in the remark after the statement: &#39;over a field, with c != 0 and S != 0, this forces lambda = 1&#39; is false as written since lambda = 0 also solves lambda(lambda-1)c S_k = 0; write &#39;forces lambda in {0, 1}, so lambda = 1 for any nonzero rescaling&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fb30050b2428&quot;,
+        &quot;ts&quot;: &quot;b60afb213507&quot;,
+        &quot;lean&quot;: &quot;108bfbdbf3f9&quot;,
+        &quot;lean_statement&quot;: &quot;28328ecab880&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T14:35:32.714Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;97351e844de5ddb30b7c81b30a9b9f5152ed14f0&quot;,
+      &quot;notes&quot;: &quot;Fresh review 2026-12-15. Items 1-2 match PauliSpinFactor.g_factor_statement exactly (R commutative with 2h = 1, A an R-algebra, [x,x] = [p,p] = 0, [p_a,x_b] = c delta_ab, B in R^3, nabla_a = p_a - h(Bxx)_a, L = x x p with positions left, gamma_a^2 = 1, anticommuting for a != b, commuting with x and p, S = c h (g1g2, g2g0, g0g1)). Checked by hand: [nabla_0,nabla_1] = -h(cB_2 + cB_2) = -cB_2, [nabla_0,nabla_2] = cB_1, [nabla_1,nabla_2] = -cB_0; pairing gives -c(B_0 g1g2 - B_1 g0g2 + B_2 g0g1) = -2 B.S by 2h = 1; cross term -2h (Bxx).p = -B.L (triple product, positions left, checked termwise); [L_0,L_1] = c x1p0 - c x0p1 = -cL_2; [g_a g_b, g_b g_d] = 2 g_a g_d, [S_0,S_1] = -cS_2. Proof follows the Lean route (cov_curvature, dirac_sq_clifford, orbital_cross/kinetic_expansion, L_algebra, spin_algebra) and explains each step. No measured value. The lambda-rescaling remark is correct as written (lambda in {0,1}) and outside the italics; the physical reading (c = -i hbar, charge, 1/(2m), g_l = 1, g_s = 2) is labelled &#39;not part of the statement&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fb30050b2428&quot;,
+        &quot;ts&quot;: &quot;ce7d7bc26c76&quot;,
+        &quot;lean&quot;: &quot;108bfbdbf3f9&quot;,
+        &quot;lean_statement&quot;: &quot;28328ecab880&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s6-cold-independent-review-wave4-2026-12-30&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c942ae527a57a0b6578eb971eec39a9335621004&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-round-trip review PASS: prop:dirac-square-spin-factor (.md items 1-2 + inline proof) matches QOU.Observations.PauliSpinFactor.g_factor_statement (PauliSpinFactor.lean:1959-1973) 1-to-1 over [CommRing R] [Ring A] [Algebra R A] with 2*h = 1 (L and S cyclic commutators with -c plus Dirac square orbital factor 1 and spin factor 2).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;903ace3edec5&quot;,
+        &quot;ts&quot;: &quot;ce7d7bc26c76&quot;,
+        &quot;lean&quot;: &quot;108bfbdbf3f9&quot;,
+        &quot;lean_statement&quot;: &quot;28328ecab880&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s2-vacuum-aether-w4-2027-01-01&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;48dd7e95fccaf58987633b559aca6bd394fe09d1&quot;,
+      &quot;evidence&quot;: &quot;3-RT cold check against QOU/Observations/PauliSpinFactor.lean :: g_factor_statement over [CommRing R] [Ring A] [Algebra R A] with 2*h = 1: (1) cyclic commutators [J_0, J_1] = -c J_2 for L and S; (2) Dirac square expansion with orbital factor 1 and spin factor 2; rescaling uniqueness remark stated over any integral domain R with torsion-free A.&quot;,
+      &quot;notes&quot;: &quot;Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358).&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

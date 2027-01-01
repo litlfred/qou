@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T21:00:00Z",
-  "dcterms:modified": "2026-12-19T09:00:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-j79y/",
-    "dcterms:identifier": "qou-j79y",
-    "dcterms:title": "EPIC [Q-Drain-2]: Proof Vacuity, Triviality Oracle & Blind Round-Trip Audit Remediations"
+    "@id": "../qou-ncxf/",
+    "dcterms:identifier": "qou-ncxf",
+    "dcterms:title": "EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean<->English Stmt, RT-2 Narrative Proof<->Lean, RT-3 Thm Stmt<->Narrative Proof)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ja3t--lean-backing-gap-prop-stable-atom-decidable.md"

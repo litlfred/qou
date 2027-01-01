@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-28T22:26:28Z",
-  "dcterms:modified": "2026-12-28T22:26:28Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-rp3g/",
-    "dcterms:identifier": "qou-rp3g",
-    "dcterms:title": "EPIC [Q-Drain-6]: Archimedean / C1 Stokes Multipliers, theta_K Channel & Hyperbolic Volume Bridges"
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f96s--a-cup-and-a-cap-give-the-markov-trace-and-the-jone.md"

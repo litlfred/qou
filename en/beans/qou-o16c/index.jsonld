@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-04T06:50:21Z",
-  "dcterms:modified": "2026-12-24T02:07:21Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-v2om/",
-    "dcterms:identifier": "qou-v2om",
-    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+    "@id": "../qou-v2g3/",
+    "dcterms:identifier": "qou-v2g3",
+    "dcterms:title": "Binding front: Isospin, asymmetry, pairing, shell/spin-orbit & Coulomb shape"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o16c--gap-binding-asymmetry-term-is-about-half-the-textb.md"

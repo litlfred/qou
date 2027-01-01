@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-y2o9",
   "dcterms:title": "Session: photon jet + can you hear the shape of a QOU (child, 2026-11-25)",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-11-25T10:30:31Z",
-  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-0uga/",
     "dcterms:identifier": "qou-0uga",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y2o9--session-photon-jet-can-you-hear-the-shape-of-a-qou.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "## Pass-2 Consolidation (2027-01-01, Owner Option B)\n\nStatus set to `completed` (preserved/merged into `qou-afb0`). Nov-25 photon-jet session wrapper closed (6 children completed); summary and 2 remaining tasks (`qou-asw0`, `qou-yidh`) merged into `qou-afb0`."
 }

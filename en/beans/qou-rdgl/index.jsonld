@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-22T23:07:54Z",
-  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-pcit/",
-    "dcterms:identifier": "qou-pcit",
-    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+    "@id": "../qou-pcg5/",
+    "dcterms:identifier": "qou-pcg5",
+    "dcterms:title": "Cited Lean formalisation: Algebraic foundations, crystals, homology & number fields"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rdgl--reduction-theory-for-gl-n-of-the-integers-in-lean.md"

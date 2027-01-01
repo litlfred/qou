@@ -7,15 +7,15 @@
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-pt00",
   "dcterms:title": "Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Bruguières–Bressler + T5 Archimedean Boundary Organization)",
-  "schema:additionalType": "epic",
+  "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-08T21:51:01Z",
-  "dcterms:modified": "2026-12-22T09:31:08Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-stm0/",
-    "dcterms:identifier": "qou-stm0",
-    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
+    "@id": "../qou-stm1/",
+    "dcterms:identifier": "qou-stm1",
+    "dcterms:title": "Milestone: base ring — every algebraic-side Lean file stated over a commutative ring"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pt00--pre-transcription-and-functor-boundary-lean-paper-strangul.md"

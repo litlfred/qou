@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-12-03T13:01:57Z",
-  "dcterms:modified": "2026-12-03T13:01:57Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-lcdm/",
-    "dcterms:identifier": "qou-lcdm",
-    "dcterms:title": "Session: quantum pressure + D_nabla gist review (2026-12-03)"
+    "@id": "../qou-o9iw/",
+    "dcterms:identifier": "qou-o9iw",
+    "dcterms:title": "Session: Gist 35e9fe5c41880fc549b66e553a6bc00b triage & relational quantum pressure gradient"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9a1x--exposition-braid-words-on-edges-as-a-lattice-conne.md"

@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-28T15:38:39Z",
-  "dcterms:modified": "2026-12-29T08:45:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-s028/",
-    "dcterms:identifier": "qou-s028",
-    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vewd--accuracy-conditional-to-derived-v-weak-oqsu2-haar.md"

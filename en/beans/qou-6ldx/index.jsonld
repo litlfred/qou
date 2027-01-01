@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:45:35Z",
-  "dcterms:modified": "2026-12-27T18:44:01Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-dtrs/",
-    "dcterms:identifier": "qou-dtrs",
-    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+    "@id": "../qou-dtg1/",
+    "dcterms:identifier": "qou-dtg1",
+    "dcterms:title": "Observations conjectures: Bond share, port cap & cell network"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6ldx--settle-conjthree-strand-port-cap-three-strand-port.md"

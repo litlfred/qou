@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-09T16:44:56Z",
-  "dcterms:modified": "2026-12-22T09:31:04Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-lpep/",
-    "dcterms:identifier": "qou-lpep",
-    "dcterms:title": "Exposition & paper"
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aajn--stability-epic-paper-5-step-archimedean-wall-reorg.md"

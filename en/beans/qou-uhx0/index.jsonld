@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-19T16:48:45Z",
-  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-10v9/",
-    "dcterms:identifier": "qou-10v9",
-    "dcterms:title": "Compute & accuracy"
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uhx0--epic-groebner-shirshov-confluence-critical-lyapuno.md"

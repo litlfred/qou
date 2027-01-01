@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:critical",
   "dcterms:created": "2026-11-23T20:06:00Z",
-  "dcterms:modified": "2026-11-27T14:25:42Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-0uga/",
-    "dcterms:identifier": "qou-0uga",
-    "dcterms:title": "Physics: Standard Model and named choices"
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sm8w--epic-post-landing-standard-model-26-param-and-eigh.md"

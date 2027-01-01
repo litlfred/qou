@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:46:47Z",
-  "dcterms:modified": "2026-12-22T11:22:40Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-dtrs/",
-    "dcterms:identifier": "qou-dtrs",
-    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+    "@id": "../qou-dtg2/",
+    "dcterms:identifier": "qou-dtg2",
+    "dcterms:title": "Observations conjectures: Coulomb, FCC packing & mirror splitting"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jzsq--settle-conjwatson-fcc-thomson-blob-coulomb-watsonf.md"

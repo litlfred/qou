@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-25T16:29:06Z",
-  "dcterms:modified": "2026-12-27T14:12:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-s028/",
-    "dcterms:identifier": "qou-s028",
-    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+    "@id": "../qou-v2g2/",
+    "dcterms:identifier": "qou-v2g2",
+    "dcterms:title": "Binding front: Many-body cumulants (b3, b4), cluster/halo geometry & coordination"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rf43--binding-error-budget-where-the-nuclear-binding-err.md"

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-spec",
+  "dcterms:title": "Speculative & Off-Core Open Problems (mirrors folio/speculative-open-problems/)",
+  "schema:additionalType": "milestone",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2027-01-01T05:22:00Z",
+  "dcterms:modified": "2027-01-01T05:22:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spec--speculative-and-off-core-open-problems.md"
+  },
+  "dcterms:description": "Dedicated 8th milestone separating speculative / Millennium / off-core open problems (`folio/speculative-open-problems/`) out of the 7 core QOU milestones, created 2027-01-01 per owner directive (*\"move SPECulative out of core QOU. ask if unclear\"*).\n\n### Top-Level Speculative Epics\n- `qou-b1je`: P≠NP-in-QOU (`p-vs-np-framing`, 11 open items)\n- `qcz14`: q-Collatz on $\\mathbb{Z}[q^{\\pm 1}]$ (`collatz-framing`, 5 open conjecture items; 5 finite Lean gaps + `qcz15` proved)\n- `qou-spm1`: Riemann Hypothesis, q-RH & Volume Transcendence (`riemann-hypothesis-framing`, `vol41-transcendence-framing`, 3 items)\n- `qou-spm2`: q-Geometric Langlands, Clay Walls & Speculative Open-Problem Sections (`q-geometric-langlands`, `folio/speculative-open-problems/`, 5 items)"
+}

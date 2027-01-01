@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T20:40:00Z",
-  "dcterms:modified": "2026-12-22T09:31:06Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-stm0/",
-    "dcterms:identifier": "qou-stm0",
-    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tnz0--milestone-tiny-transcendental-one-real-realisation.md"

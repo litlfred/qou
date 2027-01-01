@@ -7,15 +7,15 @@
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-g48s",
   "dcterms:title": "Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)",
-  "schema:additionalType": "epic",
+  "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T14:25:21Z",
-  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-stm0/",
-    "dcterms:identifier": "qou-stm0",
-    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
+    "@id": "../qou-stm1/",
+    "dcterms:identifier": "qou-stm1",
+    "dcterms:title": "Milestone: base ring — every algebraic-side Lean file stated over a commutative ring"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g48s--lean-cleanup-move-generic-mathematics-into-mathlib.md"

@@ -7,15 +7,15 @@
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-pm7s",
   "dcterms:title": "EPIC: One ordering choice (deg-lex / time orientation) fixes every open ± sign",
-  "schema:additionalType": "epic",
+  "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T15:55:00Z",
-  "dcterms:modified": "2026-12-22T09:31:12Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-0uga/",
-    "dcterms:identifier": "qou-0uga",
-    "dcterms:title": "Physics: Standard Model and named choices"
+    "@id": "../qou-sm8w/",
+    "dcterms:identifier": "qou-sm8w",
+    "dcterms:title": "EPIC: Post-Landing Standard Model (26-Param & Lagrangian) + Eightfold Way Structural Gap Closure"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pm7s--epic-one-ordering-fixes-every-open-sign.md"

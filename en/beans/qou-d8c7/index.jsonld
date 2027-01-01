@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-10T07:00:10Z",
-  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-10v9/",
-    "dcterms:identifier": "qou-10v9",
-    "dcterms:title": "Compute & accuracy"
+    "@id": "../qou-mfx1/",
+    "dcterms:identifier": "qou-mfx1",
+    "dcterms:title": "Fix the mass formula"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d8c7--mass-endomorphism.md"

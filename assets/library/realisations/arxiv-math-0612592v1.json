@@ -75,27 +75,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/MathlibExt/QDifferenceModule"
     },
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-standard-model/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/meqou-standard-model/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

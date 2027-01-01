@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-spm2",
+  "dcterms:title": "Speculative: q-Geometric Langlands, Clay Walls & Off-Core Open Problems",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2027-01-01T05:22:00Z",
+  "dcterms:modified": "2027-01-01T05:22:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spec/",
+    "dcterms:identifier": "qou-spec",
+    "dcterms:title": "Speculative & Off-Core Open Problems (mirrors folio/speculative-open-problems/)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spm2--speculative-q-geometric-langlands-clay-walls-off-core.md"
+  },
+  "dcterms:description": "Speculative epic under `qou-spec` mirroring `folio/speculative-open-problems/q-geometric-langlands/` and off-core Millennium / speculative-paper sections (moved out of core QOU milestones on 2027-01-01)."
+}

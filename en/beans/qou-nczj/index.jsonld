@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-11-17T23:08:23Z",
-  "dcterms:modified": "2026-11-17T23:08:23Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-mub3/",
-    "dcterms:identifier": "qou-mub3",
-    "dcterms:title": "Exposition drain and chapter work"
+    "@id": "../qou-mbg1/",
+    "dcterms:identifier": "qou-mbg1",
+    "dcterms:title": "Exposition: Milnor brevity, clarity & voice QA"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nczj--milnor-exposition-audit-of-1112-blocks-redo-of-clo.md"

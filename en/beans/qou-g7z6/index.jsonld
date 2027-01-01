@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-29T12:04:07Z",
-  "dcterms:modified": "2026-10-04T15:18:55Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-mub3/",
-    "dcterms:identifier": "qou-mub3",
-    "dcterms:title": "Exposition drain and chapter work"
+    "@id": "../qou-mbg2/",
+    "dcterms:identifier": "qou-mbg2",
+    "dcterms:title": "Exposition: Sidecars, LaTeX warnings & block audits"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g7z6--drain-the-mass-endomorphism-sidecar-backlog-126126.md"

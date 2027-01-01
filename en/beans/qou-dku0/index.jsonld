@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-18T17:24:43Z",
-  "dcterms:modified": "2026-11-29T10:23:52Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-n4nr/",
-    "dcterms:identifier": "qou-n4nr",
-    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+    "@id": "../qou-frv1/",
+    "dcterms:identifier": "qou-frv1",
+    "dcterms:title": "Volume conjecture, state integrals & weaving Habiro families"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dku0--4-habiro-tail-residuetail-bounding-probe.md"

@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T11:15:00Z",
-  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-pcit/",
-    "dcterms:identifier": "qou-pcit",
-    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+    "@id": "../qou-pcg4/",
+    "dcterms:identifier": "qou-pcg4",
+    "dcterms:title": "Cited Lean formalisation: Bring surface, hyperbolic volume & geometry"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fbrh--drain-field-binders-bring-plucker-riemann-hurwitz.md"

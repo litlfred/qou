@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-27T14:57:31Z",
-  "dcterms:modified": "2026-11-29T10:25:09Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-avtq/",
-    "dcterms:identifier": "qou-avtq",
-    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+    "@id": "../qou-avg2/",
+    "dcterms:identifier": "qou-avg2",
+    "dcterms:title": "Attack-vector queue: Stokes constants (A_omega), DT counts & Habiro modularity"
   },
   "dcterms:requires": [
     {

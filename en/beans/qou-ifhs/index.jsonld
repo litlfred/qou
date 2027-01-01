@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:38:36Z",
-  "dcterms:modified": "2026-12-07T23:38:36Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-dtrs/",
-    "dcterms:identifier": "qou-dtrs",
-    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+    "@id": "../qou-dtg4/",
+    "dcterms:identifier": "qou-dtg4",
+    "dcterms:title": "Observations conjectures: Electroweak, neutron decay, leptons & mass scale"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ifhs--settle-conjhbar-derivative-reading-the-hbar-deriva.md"

@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:09:33Z",
-  "dcterms:modified": "2026-11-29T16:44:11Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../b9cj/",
-    "dcterms:identifier": "b9cj",
-    "dcterms:title": "Open conjectures (formal mathematics)"
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpzf--graph-theory-on-the-bring-map-missed-connections-2.md"
   },
-  "dcterms:description": "Source: graph-theory analysis 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md, thread 'Find graph-theory connections for knots on Bring's surface'). Owner (litlfred) 2026-11-29 asked that the rest be filed as work items for later exploration. Owner picked A and B, then approved E. Everything else is filed here for later."
+  "dcterms:description": "Source: graph-theory analysis 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md, thread 'Find graph-theory connections for knots on Bring's surface'). Owner (litlfred) 2026-11-29 asked that the rest be filed as work items for later exploration. Owner picked A and B, then approved E. Everything else is filed here for later.\n\n## Sub-Epic Organization (2027-01-01)\n\nPer owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all flat direct open children remain open with exact IDs intact under thematic sub-epics:\n\n| Sub-Epic | Open Children | Domain |\n|---|---:|---|\n| `qou-tpg1` | 5 | Bring graph: Spectra, isospectrality, Cheeger & Ihara zeta |\n| `qou-tpg2` | 5 | Bring graph: Electrical networks, non-abelian Kron & Royden |\n| `qou-tpg3` | 9 | Bring graph: Hyperbolic honeycombs, q-tetrahedra & refinement towers |\n| `qou-tpg4` | 7 | Bring graph: Medial links, knot diagrams & exposition |"
 }

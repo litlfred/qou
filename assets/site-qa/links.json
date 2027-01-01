@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 111228,
+ "pages": 111293,
  "unresolved": [
   {
    "page": "ar/meqou-annexes/index.hydrated.html",
@@ -344,10 +344,6 @@
   },
   {
    "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
-   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "ar/meqou-geometry-and-mass/index.hydrated.html",
    "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.md"
   },
   {
@@ -597,10 +593,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-coulomb-large-component.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/dirac-square-spin-factor.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -1113,10 +1105,6 @@
   {
    "page": "es/meqou-geometry-and-mass/index.hydrated.html",
    "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
-  },
-  {
-   "page": "es/meqou-geometry-and-mass/index.hydrated.html",
-   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
   },
   {
    "page": "es/meqou-geometry-and-mass/index.hydrated.html",
@@ -1689,10 +1677,6 @@
   {
    "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
    "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
-  },
-  {
-   "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
-   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
   },
   {
    "page": "fr/meqou-geometry-and-mass/index.hydrated.html",
@@ -2273,10 +2257,6 @@
   {
    "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
    "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
-  },
-  {
-   "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
-   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
   },
   {
    "page": "ru/meqou-geometry-and-mass/index.hydrated.html",
@@ -2904,10 +2884,6 @@
   },
   {
    "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-quantum-bloch-group-framework-connection/index.html",
-   "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "v0/papers/meqou-geometry-and-mass/blocks/rem-quantum-bloch-group-framework-connection/index.html",
    "href": "../../../../../meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md"
   },
   {
@@ -3437,10 +3413,6 @@
   {
    "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
    "href": "../../meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.md"
-  },
-  {
-   "page": "zh/meqou-geometry-and-mass/index.hydrated.html",
-   "href": "../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md"
   },
   {
    "page": "zh/meqou-geometry-and-mass/index.hydrated.html",

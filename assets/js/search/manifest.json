@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "87efaf3357e280174f13aa87854686d0127a5622be227f5f621d33b6a15e2c88",
+    "sha256": "61ccfcfd3bd94b752398dfcbc9ea30169126c43d9ecda9be31feb2d7a3cf2e7c",
     "entries": 14955,
-    "bytes": 103727895
+    "bytes": 103735285
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 11615,
-      "bytes": 81056940
+      "bytes": 81060010
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-annexes.json",
       "entries": 55,
-      "bytes": 3095790,
+      "bytes": 3095102,
       "index": {
         "path": "assets/js/search/doc-en-meqou-annexes.idx.json",
-        "bytes": 10523461
+        "bytes": 10523531
       }
     },
     {
@@ -51,10 +51,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-empirics.json",
       "entries": 77,
-      "bytes": 1527502,
+      "bytes": 1527534,
       "index": {
         "path": "assets/js/search/doc-en-meqou-empirics.idx.json",
-        "bytes": 5296271
+        "bytes": 5296151
       }
     },
     {
@@ -62,10 +62,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-foundations.json",
       "entries": 107,
-      "bytes": 3373476,
+      "bytes": 3374062,
       "index": {
         "path": "assets/js/search/doc-en-meqou-foundations.idx.json",
-        "bytes": 8691278
+        "bytes": 8691794
       }
     },
     {
@@ -73,10 +73,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-geometry-and-mass.json",
       "entries": 71,
-      "bytes": 2853534,
+      "bytes": 2853404,
       "index": {
         "path": "assets/js/search/doc-en-meqou-geometry-and-mass.idx.json",
-        "bytes": 7658580
+        "bytes": 7658569
       }
     },
     {
@@ -84,10 +84,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-standard-model.json",
       "entries": 215,
-      "bytes": 6303036,
+      "bytes": 6306382,
       "index": {
         "path": "assets/js/search/doc-en-meqou-standard-model.idx.json",
-        "bytes": 17338179
+        "bytes": 17345087
       }
     },
     {
@@ -116,10 +116,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2710,
-      "bytes": 4706583,
+      "bytes": 4707757,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 14195036
+        "bytes": 14193963
       }
     },
     {

@@ -10,11 +10,11 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-11-29T18:05:00Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-tpzf/",
-    "dcterms:identifier": "qou-tpzf",
-    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+    "@id": "../qou-tpg2/",
+    "dcterms:identifier": "qou-tpg2",
+    "dcterms:title": "Bring graph: Electrical networks, non-abelian Kron & Royden"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xotg--matrix-tree-theorem-kvl-converse-and-pi-0.md"

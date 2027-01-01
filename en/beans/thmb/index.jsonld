@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-09T19:15:46Z",
-  "dcterms:modified": "2026-11-29T10:25:51Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-n4nr/",
-    "dcterms:identifier": "qou-n4nr",
-    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+    "@id": "../qou-frv1/",
+    "dcterms:identifier": "qou-frv1",
+    "dcterms:title": "Volume conjecture, state integrals & weaving Habiro families"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/thmb--picard-lefschetz-thimble-route-to-the-5-2-volume-c.md"

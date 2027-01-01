@@ -10,7 +10,7 @@
   "schema:additionalType": "epic",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-10-04T15:10:11Z",
-  "dcterms:modified": "2026-10-04T15:10:11Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-lpep/",
     "dcterms:identifier": "qou-lpep",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mub3--exposition-drain-and-chapter-work.md"
   },
-  "dcterms:description": "Sub-epic P5.EXPO of Exposition and paper (work-plan reorganisation 2026-10-04)."
+  "dcterms:description": "Sub-epic P5.EXPO of Exposition and paper (work-plan reorganisation 2026-10-04).\n\n## Sub-Epic Organization (2027-01-01)\n\nPer owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all flat direct open children remain open with exact IDs intact under thematic sub-epics:\n\n| Sub-Epic | Open Children | Domain |\n|---|---:|---|\n| `qou-mbg1` | 8 | Exposition: Milnor brevity, clarity & voice QA |\n| `qou-mbg2` | 9 | Exposition: Sidecars, LaTeX warnings & block audits |\n| `qou-mbg3` | 6 | Exposition: Citations, library intake & OCR hygiene |\n| `qou-mbg4` | 4 | Exposition: Physics claims, anomalies & deferred promotions |"
 }

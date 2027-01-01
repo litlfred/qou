@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-09-04T09:23:16Z",
-  "dcterms:modified": "2026-11-29T10:24:16Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-v2om/",
-    "dcterms:identifier": "qou-v2om",
-    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+    "@id": "../qou-v2g4/",
+    "dcterms:identifier": "qou-v2g4",
+    "dcterms:title": "Binding front: q-Difference kernel R(q,x), resurgence, Stokes & Ptolemy/Bring geometry"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yb2b--sewing-does-the-knot-as-operator-action-extend-acr.md"

@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-25T15:52:43Z",
-  "dcterms:modified": "2027-01-01T04:30:00Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-qrrb/",
-    "dcterms:identifier": "qou-qrrb",
-    "dcterms:title": "Session: holography / q-NS essay review (PR #9428)"
+    "@id": "../qou-a3n3/",
+    "dcterms:identifier": "qou-a3n3",
+    "dcterms:title": "EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0nqs--gap-derive-nu-q-hbar-q2-or-record-it-as-a-modellin.md"

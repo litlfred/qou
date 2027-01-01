@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-spm1",
+  "dcterms:title": "Speculative: Riemann Hypothesis, q-RH & Vol(4_1) Transcendence",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2027-01-01T05:22:00Z",
+  "dcterms:modified": "2027-01-01T05:22:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-spec/",
+    "dcterms:identifier": "qou-spec",
+    "dcterms:title": "Speculative & Off-Core Open Problems (mirrors folio/speculative-open-problems/)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-spm1--speculative-riemann-hypothesis-qrh-vol41-transcendence.md"
+  },
+  "dcterms:description": "Speculative epic under `qou-spec` mirroring `folio/speculative-open-problems/riemann-hypothesis-framing/` and `vol41-transcendence-framing/` (moved out of core `b9cj` on 2027-01-01)."
+}

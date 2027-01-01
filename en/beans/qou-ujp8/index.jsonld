@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-15T10:42:07Z",
-  "dcterms:modified": "2026-10-04T15:12:25Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-mub3/",
-    "dcterms:identifier": "qou-mub3",
-    "dcterms:title": "Exposition drain and chapter work"
+    "@id": "../qou-mbg1/",
+    "dcterms:identifier": "qou-mbg1",
+    "dcterms:title": "Exposition: Milnor brevity, clarity & voice QA"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ujp8--drain-338-major-trap-candidates-325-negation-contr.md"

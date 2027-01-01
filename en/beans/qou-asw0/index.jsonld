@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-25T10:30:32Z",
-  "dcterms:modified": "2026-11-29T10:24:52Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-y2o9/",
-    "dcterms:identifier": "qou-y2o9",
-    "dcterms:title": "Session: photon jet + can you hear the shape of a QOU (child, 2026-11-25)"
+    "@id": "../qou-afb0/",
+    "dcterms:identifier": "qou-afb0",
+    "dcterms:title": "EPIC: fine-structure constant, corrections complete to order n plus a proved bound on the rest"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-asw0--q2-hear-the-shape-of-a-qou-single-photon-response.md"

@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-08T19:20:09Z",
-  "dcterms:modified": "2026-11-29T10:24:23Z",
+  "dcterms:modified": "2027-01-01T05:18:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-5p7n/",
-    "dcterms:identifier": "qou-5p7n",
-    "dcterms:title": "EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence"
+    "@id": "../qou-ncxf/",
+    "dcterms:identifier": "qou-ncxf",
+    "dcterms:title": "EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean<->English Stmt, RT-2 Narrative Proof<->Lean, RT-3 Thm Stmt<->Narrative Proof)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yl86--de-launder-context-enrichment-campaign-15-theorems.md"

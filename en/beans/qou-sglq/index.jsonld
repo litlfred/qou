@@ -11,11 +11,11 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-19T14:21:19Z",
-  "dcterms:modified": "2026-12-22T09:47:17Z",
+  "dcterms:modified": "2027-01-01T05:05:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-avtq/",
-    "dcterms:identifier": "qou-avtq",
-    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+    "@id": "../qou-avg1/",
+    "dcterms:identifier": "qou-avg1",
+    "dcterms:title": "Attack-vector queue: Q_beta c3 ladder, bar-parity & eigenphase"
   },
   "dcterms:requires": [
     {
