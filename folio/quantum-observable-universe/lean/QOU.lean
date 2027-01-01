@@ -1367,6 +1367,12 @@ import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
 import MathlibExt.DualQuasiBialgebra.Balanced
 import MathlibExt.DualQuasiBialgebra.CharacterBalancing
 import MathlibExt.DualQuasiBialgebra.BalancingAntipode
+import MathlibExt.DualQuasiBialgebra.Crossing
+import MathlibExt.DualQuasiBialgebra.Transmutation
+import MathlibExt.DualQuasiBialgebra.BraidedBialgebra
+import MathlibExt.DualQuasiBialgebra.BraidedAntipode
+import MathlibExt.DualQuasiBialgebra.BraidedHopfObject
+import MathlibExt.DualQuasiBialgebra.UniversalFrame
 import MathlibExt.DualQuasiBialgebra.Basic
 import MathlibExt.DualQuasiBialgebra.Coinner
 import MathlibExt.DualQuasiBialgebra.Comeasuring
@@ -3334,6 +3340,7 @@ import CompactQuantumMetrics.OqSLCrossingForm
 import CompactQuantumMetrics.OqSLCrossingStrand
 import CompactQuantumMetrics.OqSLTwist
 import CompactQuantumMetrics.OqSLTime
+import CompactQuantumMetrics.OqSLUniverse
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
 import MathlibExt.StrandAntisymmetriser
