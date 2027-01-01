@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-whitehead-link-bloch-class",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:whitehead-link-bloch-class",
+  "kind": "theorem",
+  "title": "The complement of the Whitehead link is four ideal tetrahedra of the shape $i$, with the Bloch class $4[i]$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-two-three-move",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-criterion",
+    "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/neumann-yang1999"
+  ],
+  "tags": [
+    "bloch-group",
+    "whitehead-link",
+    "knot-complement",
+    "ideal-tetrahedron",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.Core.WhiteheadComplement.whitehead_blochClass",
+  "text": "whitehead-link-bloch-class.md",
+  "provenance": "authored"
+}
