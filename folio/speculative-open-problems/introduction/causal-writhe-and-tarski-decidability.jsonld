@@ -14,13 +14,14 @@
   "kind": "remark",
   "title": "Causal writhe well-foundedness, homogeneous Lawvere cuts, and finite-birthday Tarski decidability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains",
-    "papers/quantum-observable-universe/blocks/prop-tarski-sign-decision-depth",
-    "papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts"
+    "papers/meqou-foundations/blocks/rem-no-goedel-closed-chains",
+    "papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth",
+    "papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts"
   ],
   "cites": [
     "references/conway1976",
-    "references/gonshor1986"
+    "references/gonshor1986",
+    "references/tarski1951"
   ],
   "tags": [
     "causal-order",

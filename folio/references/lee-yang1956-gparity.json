@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lee-yang1956-gparity",
+  "type": "article-journal",
+  "title": "Charge conjugation, a new quantum number G, and selection rules concerning a nucleon-antinucleon system",
+  "author": [
+    {
+      "family": "Lee",
+      "given": "T. D."
+    },
+    {
+      "family": "Yang",
+      "given": "C. N."
+    }
+  ],
+  "container-title": "Il Nuovo Cimento",
+  "volume": "3",
+  "issue": "4",
+  "page": "749-753",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02744530",
+  "note": "Bibliographic fields verified 2026-12-29 against Crossref (DOI 10.1007/BF02744530)."
+}

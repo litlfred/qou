@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
@@ -66,11 +66,8 @@ bean `qou-slfm` (with upstream threads `qou-mumr`, `qou-5uj7`, `qou-jfx8`, `qou-
    - **Honest Bekenstein–Hawking Lock Diagnosis:** `S = A / (4 ℓ_P²)` holds **iff** the
      dimensionless puncture area quantum satisfies `a0 = 4 * s_punct` (`horizon_quarter_area_lock_iff`),
      which **fails** for un-tuned `a0 = 1` whenever `s_punct ≠ 1 / 4` (`unit_puncture_area_misses_quarter_law`).
-     The unproved Lorentzian CR / Light-Cone null-focusing bridge (Bisognano–Wichmann `2π`
-     modular boost entropy + Einstein–Raychaudhuri `8π G / c³` null focusing) is isolated as
-     the **zero-instance primary conjecture class** `LCQHorizonPunctureAreaConjecture` (Rule 13a,
-     §3b-cond), from which both `S = A / (4 ℓ_{P,grav}²)` and `a0 = 4 * s_punct` are derived
-     sorry-free (`bekenstein_hawking_and_puncture_lock_of_lcq`).
+     The light-cone bridge to the area law is stated, with content, as
+     `LCQHorizonCorpusAreaConjecture` in `QOU/Core/HorizonCorpusArea.lean`.
 -/
 
 -- Ref: [leitner2026] information-theory, rem:spacetime-length-distance-layers
@@ -562,67 +559,11 @@ theorem unit_puncture_area_misses_quarter_law {K : Type*} [CommRing K] (h4 : IsU
   apply hs
   linear_combination -Ring.inverse 4 * hlock - s_punct * Ring.mul_inverse_cancel _ h4
 
-/-- **Primary Conjecture Class (OPEN — ZERO instances; Rule 13a & §3b-cond):**
-Isolates the two unproved Lorentzian CR / Light-Cone (`LCQ`) geometric premises required
-to derive `S = A / (4 ℓ_{P,grav}²)` and fix `a0 = 4 * s_punct` without parameter tuning:
-1. `modular_boost_entropy`: Bisognano–Wichmann / Unruh light-cone modular relation
-   `S_hor(N) = (twoPi / hbar) * K_boost(N)` across the Rindler/null horizon cut (where
-   `twoPi` denotes the Euclidean modular circle period `2π`), alongside microscopic
-   puncture channel extensivity `S_hor(N) = N * s_punct`;
-2. `raychaudhuri_null_focusing`: Einstein–Raychaudhuri null-sheet focusing on the Lorentzian
-   lift of the CR structure (`cr-structure-lorentzian-lift`), `A_hor(N) = (4 * twoPi * G_grav / c³) * K_boost(N)`
-   (where `4 * twoPi = 8π`).
-
-Neither premise states the conclusion `S = A / (4 ℓ_P²)` or `a0 = 4 * s_punct`; both
-conclusions are derived below by cancelling `twoPi` and `K_boost(N)`. -/
--- @conjecture: primary
-class LCQHorizonPunctureAreaConjecture {K : Type*} [CommRing K]
-    (twoPi hbar c G_grav s_punct : K)
-    (S_hor A_hor K_boost : K → K) : Prop where
-  /-- Microscopic extensive puncture channel count `S_hor(N) = N * s_punct`. -/
-  microscopic_channel_entropy : ∀ nPunct : K, S_hor nPunct = nPunct * s_punct
-  /-- Bisognano–Wichmann / Unruh modular horizon boost law `S_hor(N) = (2π / ℏ) K_boost(N)`. -/
-  modular_boost_entropy : ∀ nPunct : K, S_hor nPunct = (twoPi * Ring.inverse hbar) * K_boost nPunct
-  /-- Einstein–Raychaudhuri null-sheet focusing law `A_hor(N) = (8π G / c³) K_boost(N)`. -/
-  raychaudhuri_null_focusing : ∀ nPunct : K,
-    A_hor nPunct = (4 * twoPi * G_grav * Ring.inverse c ^ 3) * K_boost nPunct
-
-/-- **Conditional Theorem (`§3b-cond` — derived from `LCQHorizonPunctureAreaConjecture`):**
-Assuming `LCQHorizonPunctureAreaConjecture`, the modular boost period `twoPi` and boost
-energy `K_boost(N)` cancel identically between `modular_boost_entropy` and
-`raychaudhuri_null_focusing`, yielding:
-1. `S_hor(N) = A_hor(N) / (4 * (hbar * G_grav / c³))` (`S = A / (4 ℓ_{P,grav}²)`), and
-2. whenever `A_hor(N) = N * a0 * (hbar * G_grav / c³)` for `N` not a zero divisor, the
-   elementary puncture area quantum is uniquely locked to `a0 = 4 * s_punct`.
-
-The ring is commutative with `4`, `hbar`, `c` and `G_grav` units; nothing is asked of `twoPi`. -/
-theorem bekenstein_hawking_and_puncture_lock_of_lcq {K : Type*} [CommRing K]
-    (h4 : IsUnit (4 : K)) {twoPi hbar c G_grav s_punct : K} {S_hor A_hor K_boost : K → K}
-    [hLCQ : LCQHorizonPunctureAreaConjecture twoPi hbar c G_grav s_punct S_hor A_hor K_boost]
-    (hhbar : IsUnit hbar) (hc : IsUnit c) (hG : IsUnit G_grav) :
-    let ellP_sq := hbar * G_grav * Ring.inverse c ^ 3
-    (∀ nPunct : K, S_hor nPunct = A_hor nPunct * Ring.inverse (4 * ellP_sq)) ∧
-      (∀ nPunct a0 : K, IsRegular nPunct → A_hor nPunct = nPunct * a0 * ellP_sq →
-        a0 = 4 * s_punct) := by
-  dsimp only
-  have hell : IsUnit (4 * (hbar * G_grav * Ring.inverse c ^ 3)) :=
-    h4.mul ((hhbar.mul hG).mul (hc.ringInverse.pow 3))
-  have e := Ring.mul_inverse_cancel _ hell
-  have eh := Ring.mul_inverse_cancel _ hhbar
-  have hquarter : ∀ nPunct : K,
-      S_hor nPunct = A_hor nPunct * Ring.inverse (4 * (hbar * G_grav * Ring.inverse c ^ 3)) := by
-    intro nPunct
-    rw [hLCQ.modular_boost_entropy nPunct, hLCQ.raychaudhuri_null_focusing nPunct]
-    generalize Ring.inverse (4 * (hbar * G_grav * Ring.inverse c ^ 3)) = u at *
-    linear_combination -(twoPi * Ring.inverse hbar * K_boost nPunct) * e
-      + (4 * twoPi * G_grav * Ring.inverse c ^ 3 * K_boost nPunct * u) * eh
-  refine ⟨hquarter, ?_⟩
-  intro nPunct a0 hN hA
-  have hS := hquarter nPunct
-  rw [hLCQ.microscopic_channel_entropy nPunct, hA] at hS
-  apply hN.left
-  dsimp only
-  linear_combination -4 * hS - nPunct * a0 * e
+-- `LCQHorizonPunctureAreaConjecture` and `bekenstein_hawking_and_puncture_lock_of_lcq` were
+-- retired to fsh-guts (owner card 2026-12-29): the class was satisfiable for every puncture
+-- entropy (`QOU/Core/HorizonLockContent.lean`). The conjecture with content is
+-- `LCQHorizonCorpusAreaConjecture` (`QOU/Core/HorizonCorpusArea.lean`). Bin copy:
+-- fsh-guts/retired-lean/core/ReebLengthTimeAndLightConeEntropy.lean on cat/cat-harness/fsh-guts.
 
 end LightConeHorizonChannelCountingAndConjecture
 

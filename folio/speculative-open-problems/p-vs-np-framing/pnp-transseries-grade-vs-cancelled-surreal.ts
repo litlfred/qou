@@ -17,9 +17,9 @@ export default remark({
   ],
   uses: [
     "rem:p-vs-np-event-horizon",
-    "quantum-observable-universe:conj:p-bandwidth-bound",
-    "quantum-observable-universe:thm:geometry-of-incompleteness",
-    "quantum-observable-universe:prop:skein-transseries-grade-and-counting-decision-barrier",
+    "meqou-standard-model:conj:p-bandwidth-bound",
+    "meqou-standard-model:thm:geometry-of-incompleteness",
+    "meqou-standard-model:prop:skein-transseries-grade-and-counting-decision-barrier",
   ],
   cites: ["conway1976"],
   tags: ["P-vs-NP", "transseries", "surreal", "bandwidth-bound", "rung-1b"],

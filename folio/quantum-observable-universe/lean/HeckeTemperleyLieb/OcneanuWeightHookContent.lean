@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.OcneanuWeight
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 
 /-!
 # The Ocneanu weight is the Wenzl Schur element in hook-content form
@@ -34,6 +35,7 @@ variable {R : Type*} [CommRing R]
 def rowIndexSum (μ : YoungDiagram) : ℕ := ∑ c ∈ μ.cells, c.1
 
 /-- The content `c(i, j) = j − i` of a cell. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContentZ (c : ℕ × ℕ) : ℤ := (c.2 : ℤ) - (c.1 : ℤ)
 
 /-- `Q^{c} = (u²)^{c}` for an integer content `c`, as an element of `R`. -/

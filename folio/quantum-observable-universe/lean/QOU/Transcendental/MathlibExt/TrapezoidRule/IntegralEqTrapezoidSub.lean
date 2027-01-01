@@ -48,7 +48,7 @@ theorem integral_eq_trapezoid_sub {f f' f'' : ℝ → ℝ} {a b : ℝ}
       ring
     have hw' : HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
       have := ((hasDerivAt_id x).const_mul (2:ℝ)).const_sub (a + b)
-      convert this using 1
+      convert this using 1 <;> try (funext; simp only [id, Pi.mul_apply, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.div_apply, Function.comp_apply]; done)
       ring
     have := (hw.mul (hf' x hx)).sub (hw'.mul (hf x hx))
     convert this using 1
@@ -59,8 +59,8 @@ theorem integral_eq_trapezoid_sub {f f' f'' : ℝ → ℝ} {a b : ℝ}
     · exact (hwcont.mul hcont).intervalIntegrable
     · exact (continuousOn_const.mul hfcont).intervalIntegrable
   have hftc := integral_eq_sub_of_hasDerivAt hF hint
-  rw [integral_add ((hwcont.mul hcont).intervalIntegrable)
-    ((continuousOn_const.mul hfcont).intervalIntegrable)] at hftc
+  rw [integral_add ((hwcont.fun_mul hcont).intervalIntegrable)
+    ((continuousOn_const.fun_mul hfcont).intervalIntegrable)] at hftc
   rw [intervalIntegral.integral_const_mul] at hftc
   -- `w` vanishes at both ends, so the boundary term is `(b−a)·(f a + f b)`;
   -- `linear_combination` does that simplification and the rearrangement at once.

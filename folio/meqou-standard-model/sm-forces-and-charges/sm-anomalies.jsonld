@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-anomalies",
+  "kind": "proposition",
+  "title": "The anomalies are multiples of one charge",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-sm-anomalies"
+  ],
+  "tags": [
+    "hypercharge",
+    "anomaly",
+    "one-generation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandGrid.anomalies",
+  "text": "sm-anomalies.md",
+  "provenance": "authored"
+}

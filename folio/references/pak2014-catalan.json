@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pak2014-catalan",
+  "type": "chapter",
+  "title": "History of Catalan numbers",
+  "author": [
+    {
+      "family": "Pak",
+      "given": "Igor"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1408.5711",
+  "note": "Appendix B (pp. 177-190) of Richard P. Stanley, Catalan Numbers, Cambridge University Press (2015), DOI 10.1017/CBO9781139871495; expanded preprint at arXiv:1408.5711. Read 2026-12-29: Mingantu, Euler, Segner and Catalan with dates.",
+  "container-title": "Catalan Numbers",
+  "publisher": "Cambridge University Press",
+  "page": "177-190",
+  "DOI": "10.1017/CBO9781139871495"
+}

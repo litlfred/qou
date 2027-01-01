@@ -154,7 +154,7 @@ def main():
     w.add_data("m_K_pred_MeV", str(mp.nstr(m_K_pred, 15)))
     w.add_data("m_K_miss_ppm", str(mp.nstr((m_K_pred - pdg["K±"])/pdg["K±"] * 1e6, 8)))
     w.add_assertion("kaon_within_500ppm",
-                     computed=1 if abs(float((m_K_pred - pdg["K±"])/pdg["K±"])) < 5e-4 else 0,
+                     computed=1 if abs((m_K_pred - pdg["K±"])/pdg["K±"]) < mp.mpf("5e-4") else 0,
                      expected=1, tolerance=0,
                      source="Kaon mass prediction within 500 ppm of PDG")
     _w_out = w.save(extra={

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-confinement-local-constancy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:confinement-local-constancy",
+  "kind": "proof",
+  "title": "Proof of local constancy of confinement level off $\\mathcal{B}$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-confinement-local-constancy",
+    "papers/meqou-geometry-and-mass/blocks/prop-phase-boundary-variety",
+    "papers/meqou-geometry-and-mass/blocks/prop-shadow-price-continuity",
+    "papers/meqou-geometry-and-mass/blocks/rem-shadow-price-rationality",
+    "papers/meqou-standard-model/blocks/def-confinement-level"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ConfinementLocalConstancy",
+  "text": "confinement-local-constancy-proof.md",
+  "provenance": "authored"
+}

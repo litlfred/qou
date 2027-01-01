@@ -1,5 +1,6 @@
 import MathlibExt.CompactQuantum.Coamenable
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Compact quantum groups over the complex numbers

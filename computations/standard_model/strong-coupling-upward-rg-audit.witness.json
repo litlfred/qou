@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:19:50.266967+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-29T08:22:54.517963+00:00",
+  "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_zero_defect",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 11,
   "computation": "strong-coupling-upward-rg-audit",
   "scriptFile": "strong_coupling_upward_rg_probe.py",
-  "scriptHash": "585c3097a560",
-  "scriptCommitSha": "471da20717677d7ec5c14b2e378d0180f0510ef6",
+  "scriptHash": "0f1c610d5cd6",
+  "scriptCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -305,11 +305,109 @@
       "source": "PDG 2024 world average alpha_s(M_Z) = 0.1180 +- 0.0009"
     },
     "published_arm": {
-      "arm_id": "dressed_pure_q0_thresholds",
+      "arm_id": "dressed_corpus_quark_thresholds",
+      "owner_ruling": "2026-12-29, option 1 'Corpus thresholds, 4 loops' (bean qou-as5z)",
       "ir_anchor": "arm_type_b_gluon_reflection_dressed (Lambda_MSbar^(3)(q_0))",
-      "thresholds": "pure q_0: N_f 3->4 at m_tau(q_0), 4->5 at [3]_{q_0} m_tau(q_0)",
+      "thresholds": "corpus MS-bar masses: N_f 3->4 at m_c(m_c), 4->5 at m_b(m_b)",
+      "threshold_sources": {
+        "m_c_msbar_mc_mev": "1275.70939087726446467221081323",
+        "m_c_source": "computations/standard_model/heavy-quark-unification-rg.witness.json data/bottom_charm_georgi_jarlskog_arms/type_b_alpha_s_mid__type_b_leptons__NH2/thresholds/M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR/charm_arms/c10_eq_qDim3_sq/mc_msbar_mc_gev",
+        "m_b_msbar_mb_mev": "4175.79299835173979326497401748",
+        "m_b_source": "computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json data/target_d1_twostage_heavy_doublet_mb_typeb/unification_thresholds/M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR/rungs/kH_2_Sweedler/mb_msbar_mb_gev",
+        "status": "both are Selected scorecard rows, so this arm is Selected, not Derived"
+      },
       "measured_inputs": "none (no PDG m_c, m_b)",
-      "structural_reason": "the only arm with no measured input; its anchor is the scale the module identifies as Lambda_MSbar^(3)(q_0), the boundary datum of the MS-bar flow",
+      "published_order": "4-loop RunDec running, CKS 3-loop decoupling",
+      "published_alpha_s_MZ": {
+        "alpha_s_MZ": "0.1182426839676826822894154236024545445406309069803432473301126854679074978150048378501",
+        "rel_err_pct_vs_pdg": "0.20566437939210363510",
+        "pull_sigma_vs_pdg": "0.26964885298075809935"
+      },
+      "published_alpha_s_mtau": {
+        "alpha_s_mtau": "0.3229676084418526245940969965599200997355408549007522579796760982493413948219185920563",
+        "rel_err_pct_vs_pdg": "-0.62535124866073089412",
+        "pull_sigma_vs_pdg": "-0.13549277054315836039"
+      },
+      "coupled_system_note": "m_b(m_b) is itself run with an alpha_s value, so quark masses and alpha_s form a coupled system; this arm does one pass with the committed masses and does not iterate. The heavy-quark witness solves the per-arm fixed point (alpha_s_threshold_fixed_point) with its 2L/4L midpoint convention.",
+      "flow": {
+        "input_lambda_nf3_mev": "327.3420047115236958684012272729146989968285209923425682089475525207586231908662452304",
+        "exact_2loop_implicit_bbdm_lambertw": {
+          "max_lambertw_fixed_point_residual": "1.872670541876879330862340e-96",
+          "nf3_at_mtau": {
+            "alpha_s_mtau": "0.2949627636570011180022902806137251539514126601650825520154683135825627143862392450373",
+            "rel_err_pct_vs_pdg": "-9.2422265670765790762",
+            "pull_sigma_vs_pdg": "-2.0024824228665921332"
+          },
+          "nf4_cks_at_mtau": {
+            "alpha_s_mtau": "0.2990541024507189127157339292718722472154627946175219891179563428481554157122146021608",
+            "rel_err_pct_vs_pdg": "-7.9833530920864883952",
+            "pull_sigma_vs_pdg": "-1.7297265032854058190"
+          },
+          "continuous_matching_at_MZ": {
+            "alpha_s_MZ": "0.1161632951077436704177800660951115772870381688501413864943536292334716942274892230913",
+            "rel_err_pct_vs_pdg": "-1.5565295697087538832",
+            "pull_sigma_vs_pdg": "-2.0407832136181439802"
+          },
+          "cks_2loop_matching_at_MZ": {
+            "alpha_s_MZ": "0.1160526400913050414253006417919286197664591097306880649782704823139552125127366051774",
+            "rel_err_pct_vs_pdg": "-1.6503050073686089616",
+            "pull_sigma_vs_pdg": "-2.1637332318832873052"
+          }
+        },
+        "pdg_2loop_anchor_plus_exact_lambertw_cks": {
+          "nf3_at_mtau": {
+            "alpha_s_mtau": "0.3020727901542025922466732594732677179610032505192919704746487050976695276500363352612",
+            "rel_err_pct_vs_pdg": "-7.0545261063992023856",
+            "pull_sigma_vs_pdg": "-1.5284806563864938502"
+          },
+          "nf4_cks_at_mtau": {
+            "alpha_s_mtau": "0.3063906841125419973982242899330338502831321691086729312397396499135912522596105953083",
+            "rel_err_pct_vs_pdg": "-5.7259433499870777236",
+            "pull_sigma_vs_pdg": "-1.2406210591638668401"
+          },
+          "cks_2loop_matching_at_MZ": {
+            "alpha_s_MZ": "0.1170611738312498822007187822036057855408247176448714975835783988621000055376474790633",
+            "rel_err_pct_vs_pdg": "-0.79561539724586254176",
+            "pull_sigma_vs_pdg": "-1.0431401875001308881"
+          }
+        },
+        "closed_form_4loop_cks_rundec_msbar": {
+          "Lambda_MSbar_nf4_mev": "291.2866631728729413233030031034760225789659588321753520999919560372589351311048101907",
+          "Lambda_MSbar_nf5_mev": "210.9065821303028378967787430927404640799311855335797968447806545655650070572131932325",
+          "nf3_at_mtau": {
+            "alpha_s_mtau": "0.3133748346690110970046349281579525036722165636645987992352031988307719881071938961815",
+            "rel_err_pct_vs_pdg": "-3.5769739479965855370",
+            "pull_sigma_vs_pdg": "-0.77501102206592686636"
+          },
+          "nf4_cks_at_mtau": {
+            "alpha_s_mtau": "0.3229676084418526245940969965599200997355408549007522579796760982493413948219185920563",
+            "rel_err_pct_vs_pdg": "-0.62535124866073089412",
+            "pull_sigma_vs_pdg": "-0.13549277054315836039"
+          },
+          "cks_3loop_matching_at_MZ": {
+            "alpha_s_MZ": "0.1182426839676826822894154236024545445406309069803432473301126854679074978150048378501",
+            "rel_err_pct_vs_pdg": "0.20566437939210363510",
+            "pull_sigma_vs_pdg": "0.26964885298075809935"
+          }
+        },
+        "perturbative_2loop_4loop_bracket_midpoint_at_MZ": {
+          "alpha_s_MZ": "0.1176519288994662822450671029030301650407278123126073724568455421650037516763261584567",
+          "rel_err_pct_vs_pdg": "-0.29497550892687945333",
+          "pull_sigma_vs_pdg": "-0.38674566725968639437"
+        },
+        "exact_frechet_upward_compression": {
+          "nf5_1loop_asymptotic_compression_factor": "7.00100539580732771830064117874",
+          "d_ln_alpha_s_MZ_d_ln_Lambda3_full_2loop": "0.181276730124128612157932372667",
+          "full_3threshold_2loop_frechet_compression_factor": "5.51642783558183926144210314999",
+          "u_IR_at_mc": "2.82896740311978190592797196080",
+          "u_UV_at_MZ": "8.60857122787779856671206007314"
+        }
+      }
+    },
+    "comparison_arm_pure_q0_thresholds": {
+      "arm_id": "dressed_pure_q0_thresholds",
+      "status": "published arm until 2026-12-29; kept as a labelled comparison arm",
+      "thresholds": "pure q_0: N_f 3->4 at m_tau(q_0), 4->5 at [3]_{q_0} m_tau(q_0)",
       "flow": {
         "input_lambda_nf3_mev": "327.3420047115236958684012272729146989968285209923425682089475525207586231908662452304",
         "exact_2loop_implicit_bbdm_lambertw": {
@@ -459,7 +557,25 @@
           "role": "experimental_comparison_target_only"
         }
       }
-    }
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "heavy-quark-unification-rg.witness.json",
+        "sha256": "0d8ff57b0be70ca87259ffe38d5b611c6c3b649d7f435f761f59945c34f7d9ee",
+        "size_bytes": 2027761,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "computedAt": "2026-12-27T13:40:21.308071+00:00"
+      },
+      {
+        "path": "miyazawa-mu-twostage-mb-and-cat6-scales.witness.json",
+        "sha256": "25ec91df0c0a9b75c903c09022e0d3d3e83442a4e61096771add80db55bb455b",
+        "size_bytes": 81561,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+        "computedAt": "2026-12-27T14:46:08.533365+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

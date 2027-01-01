@@ -110,10 +110,14 @@ Char = dict  # cycle type -> Fraction
 
 def power_class(ct: tuple[int, ...], k: int) -> tuple[int, ...]:
     """Cycle type of g^k: a c-cycle splits into gcd(c,k) cycles of length c/gcd(c,k)."""
-    from math import gcd
+    def _gcd(a: int, b: int) -> int:
+        a, b = abs(a), abs(b)
+        while b:
+            a, b = b, a % b
+        return a
     out: list[int] = []
     for c in ct:
-        d = gcd(c, k)
+        d = _gcd(c, k)
         out += [c // d] * d
     return tuple(sorted(out, reverse=True))
 

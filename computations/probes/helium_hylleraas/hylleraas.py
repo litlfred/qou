@@ -10,13 +10,19 @@ import json
 import sys
 from fractions import Fraction as F
 from math import factorial
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE.parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_HERE.parents[2] / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 50
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 Z = 2
 
 
@@ -150,11 +156,11 @@ def main():
         print(json.dumps(rec, default=_mpf_strict_json_default), flush=True)
         out.append(rec)
     ref = mp.mpf("-2.903724377034119598311")
-    wit = {"probe": "helium_hylleraas", "preregistration": "PREREGISTRATION.md", "Z": Z,
+    wit = {"scriptFile": Path(__file__).name, "probe": "helium_hylleraas", "preregistration": "PREREGISTRATION.md", "Z": Z,
            "units": "Hartree", "dps": DPS, "results": out,
            "reference_computed_not_measured": mp.nstr(ref, 22),
            "reference_source": "Schwartz 2006, arXiv:math-ph/0605018"}
-    with open("helium-hylleraas.witness.json", "w") as fh:
+    with (_HERE / "helium-hylleraas.witness.json").open("w", encoding="utf-8") as fh:
         json.dump(q0_stamped(wit, "independent", "atomic problem at classical coupling; the producer never reads q0"), fh, indent=1, default=_mpf_strict_json_default)
     return out
 

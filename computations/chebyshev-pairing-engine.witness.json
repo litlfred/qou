@@ -131,8 +131,8 @@
   },
   "refs": [
     "docs/audits/2026-06-07-chebyshev-pairing-engine-proved.md",
-    "folio/quantum-observable-universe/molecular-construction/palindromicity-orbital-type.md",
-    "folio/quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.md"
+    "folio/meqou-standard-model/molecular-construction/palindromicity-orbital-type.md",
+    "folio/meqou-standard-model/molecular-construction/shell-closure-nf-term-count.md"
   ],
   "q0Anchor": "independent",
   "q0AnchorReason": "exact algebraic Chebyshev pairing engine identities in H_2(q); no numeric q0 evaluation"

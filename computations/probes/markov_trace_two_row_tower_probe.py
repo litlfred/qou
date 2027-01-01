@@ -41,7 +41,9 @@ proton strands come first, so (Z, N+1) extends (Z, N) by one strand: a whole
 neutron chain at fixed Z is one tower walk.
 
 Precision: mpmath throughout, no float.  Output divided by 2^pn to match the
-v9 certificate field `tr_markov_d`.
+v9 certificate field `tr_markov_d`.  Per-chain JSON outputs (`--out`) are
+assembled into `markov-trace-two-row-tower.witness.json` via
+`markov_trace_two_row_tower_collect.py`.
 """
 from __future__ import annotations
 import sys as _sys_pb  # noqa: E402
@@ -342,7 +344,11 @@ def main():
     ap.add_argument("z", type=int)
     ap.add_argument("n", type=int, help="largest neutron count in the chain")
     ap.add_argument("--dps", type=int, default=80)
-    ap.add_argument("--out", default=None)
+    ap.add_argument(
+        "--out",
+        default=None,
+        help="per-chain output JSON path (collected into markov-trace-two-row-tower.witness.json)",
+    )
     args = ap.parse_args()
     with mp.workdps(args.dps):
         q = q_at(args.dps)

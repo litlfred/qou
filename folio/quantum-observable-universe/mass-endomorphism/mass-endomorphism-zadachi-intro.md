@@ -1,1 +1,0 @@
-This exercise tests the chapter's first section on the simplest compact group. Continuing the brane tower for $\mathrm{SU}(2)$, it computes [the mass](#def:mass-identity) with the Haar measure as :refterm[Frobenius form]{#frobenius-pairing}.

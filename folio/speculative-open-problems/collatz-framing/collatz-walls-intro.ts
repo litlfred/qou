@@ -6,7 +6,7 @@ export default introduction({
   uses: [
     "conj:q-collatz",
     "def:collatz-contact-boundary",
-    "quantum-observable-universe:def:two-q-adic-valuation",
+    "meqou-annexes:def:two-q-adic-valuation",
   ],
   tags: ["collatz", "valuation-descent", "eisenstein-integers", "steiner-cycles", "rung-1a"],
 });

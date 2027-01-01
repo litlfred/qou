@@ -15,8 +15,8 @@
   "title": "The multiplicative integral as the quantum $\\mathrm{Li}(x)$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-explicit-formula",
-    "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes",
-    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting"
+    "papers/meqou-foundations/blocks/rem-yekutieli-stokes",
+    "papers/meqou-foundations/blocks/prop-yekutieli-lifting"
   ],
   "interprets": "papers/speculative-open-problems/blocks/def-q-von-mangoldt-function",
   "cites": [

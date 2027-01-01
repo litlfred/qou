@@ -241,6 +241,9 @@ noncomputable def sec₃ :
   symEquiv (-form k) (-gen k w) (by rw [LinearMap.neg_apply, map_neg, neg_neg, form_gen' hw])
     (fun a b h => form_injective hw (neg_injective h))
 
+theorem sec₃_ι (ω : Ω[Chart k⁄k]) : sec₃ hw (SymmetricAlgebra.ι (Chart k) _ ω) =
+    Polynomial.C ((-form k) ω) * Polynomial.X := symEquiv_ι ..
+
 /-- Sections on the overlap as polynomials. -/
 noncomputable def ovSec :
     SymmetricAlgebra (Overlap k) (Ω[Overlap k⁄k]) ≃ₐ[Overlap k] Polynomial (Overlap k) :=
@@ -265,7 +268,7 @@ theorem ovSec_res₃ (s : SymmetricAlgebra (Chart k) (Ω[Chart k⁄k])) :
     rw [symRes_algebraMap, AlgEquiv.commutes, AlgEquiv.commutes]
     exact (polyRes₃_C k a).symm
   | ι ω =>
-    rw [symRes_ι, ovSec, sec₃, symEquiv_ι, symEquiv_ι, map_mul, polyRes₃_C, polyRes₃_X,
+    rw [symRes_ι, ovSec, sec₃_ι, symEquiv_ι, map_mul, polyRes₃_C, polyRes₃_X,
       ovForm_res₃ hw, LinearMap.neg_apply, map_neg, map_neg, map_neg, Polynomial.C_mul]
     ring
   | mul a b ha hb => simp only [map_mul, ha, hb]
@@ -324,7 +327,9 @@ theorem chart₄_eq :  ∃ e : BringRing k →+* Chart k,
     ∀ r, chart₄ k r = Polynomial.map e (scale k r) := by
   let e : BringRing k →ₐ[k] Chart k := lift ![cx k 0, cx k 1, cx k 2, cx k 3, 1]
     (isPoint_cx k).one (isPoint_cx k).two (isPoint_cx k).three
-  have h : chart₄ k = (Polynomial.mapAlgHom e).comp (scale k) := hom_ext fun i => by
+  have h : chart₄ k = (Polynomial.mapAlgHom e).comp (scale k) := by
+    refine hom_ext (k := k) (B := Polynomial (Chart k)) (f := chart₄ k)
+      (g := (Polynomial.mapAlgHom e).comp (scale k)) fun i => ?_
     change _ = Polynomial.map e.toRingHom (scale k (coord k i))
     rw [scale, lift_coord, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_X, chart₄_coord]
     have : e.toRingHom (coord k i) = ![cx k 0, cx k 1, cx k 2, cx k 3, 1] i :=
@@ -342,7 +347,9 @@ theorem chart₃_eq :  ∃ e : BringRing k →+* Chart k,
     (by simp only [Matrix.cons_val]; linear_combination p1)
     (by simp only [Matrix.cons_val]; linear_combination p2)
     (by simp only [Matrix.cons_val]; linear_combination p3)
-  have h : chart₃ k = (Polynomial.mapAlgHom e).comp (scale k) := hom_ext fun i => by
+  have h : chart₃ k = (Polynomial.mapAlgHom e).comp (scale k) := by
+    refine hom_ext (k := k) (B := Polynomial (Chart k)) (f := chart₃ k)
+      (g := (Polynomial.mapAlgHom e).comp (scale k)) fun i => ?_
     change _ = Polynomial.map e.toRingHom (scale k (coord k i))
     rw [scale, lift_coord, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_X, chart₃_coord]
     have : e.toRingHom (coord k i) = ![cx k 0, cx k 1, cx k 2, 1, cx k 3] i :=

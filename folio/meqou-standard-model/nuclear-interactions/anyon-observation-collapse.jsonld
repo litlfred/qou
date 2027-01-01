@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-anyon-observation-collapse",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:anyon-observation-collapse",
+  "kind": "remark",
+  "title": "Anyon ladder: generic $q$ ↔ root-of-unity ↔ $q \\to 1$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-root-of-unity-mtc-truncation",
+    "papers/meqou-standard-model/blocks/prop-exchange-statistics-at-one"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether",
+  "tags": [
+    "anyon",
+    "ladder",
+    "modular-tensor-category",
+    "classical-limit",
+    "observation-frame",
+    "synthesis"
+  ],
+  "text": "anyon-observation-collapse.md",
+  "provenance": "authored"
+}

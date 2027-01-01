@@ -293,7 +293,7 @@ def main() -> int:
     out = w.save()
     print(f"wrote {out}")
     print(f"  counter slopes (per nucleon)      : "
-          f"{ {k: float(v) for k, v in counters.items()} }")
+          f"{ {k: mp.nstr(v, 8) for k, v in counters.items()} }")
     print(f"  all exactly linear in A           : {exact_linear}")
     print(f"  family max                        : {mp.nstr(best, 8)} MeV/nucleon")
     print(f"  shortfall vs B/A plateau (8.5)    : {mp.nstr(B_OVER_A_PLATEAU / best, 6)}x")

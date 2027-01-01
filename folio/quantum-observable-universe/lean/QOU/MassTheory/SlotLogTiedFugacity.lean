@@ -171,7 +171,7 @@ theorem logOnePlus_tiedAdditive (a b : K) : TiedAdditive a b (logOnePlus (K := K
     HasSubst.X _
   have hm : HasSubst (xx + yy + xx * yy : MvPowerSeries (Fin 2 × Unit) K) :=
     HasSubst.of_constantCoeff_zero (by simp)
-  simp only at h
+  try simp only at h
   rw [MvPowerSeries.subst_add hσ, comp _ hm, comp _ h0, comp _ h1] at h
   rw [MvPowerSeries.subst_add hσ, MvPowerSeries.subst_add hσ, MvPowerSeries.subst_mul hσ,
     MvPowerSeries.subst_X hσ, MvPowerSeries.subst_X hσ] at h
@@ -180,6 +180,7 @@ theorem logOnePlus_tiedAdditive (a b : K) : TiedAdditive a b (logOnePlus (K := K
   · simp only [σ]
     simp only [Fin.isValue, ↓reduceIte, one_ne_zero, map_add, map_mul]
     ring
+  all_goals simp [σ]
 
 open FormalGroups FormalGroups.GmLog in
 /-- **The slot functional is `h · log` from two tied sites.** Over a `ℚ`-algebra, if `F` is

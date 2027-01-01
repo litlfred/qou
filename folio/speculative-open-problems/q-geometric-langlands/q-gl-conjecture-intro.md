@@ -7,22 +7,9 @@ obstruction or works within that locus. The construction is abstract,
 but the next section makes it concrete by instantiating the
 correspondence as $q$-opers.
 
-The section opens with the Definition: $q$-Langlands dual group, the deformation
-of the classical dual that carries the [aether deformation parameter](#quantum-observable-universe:def:aether-parameter) on the
-spectral side. The Conjecture: $q$-Geometric Langlands correspondence
-then states the equivalence itself — between $q$-$\mathcal{D}$-modules
-on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on
-$\mathrm{LocSys}_{\check{G}_q}$, well-defined on the non-torsion locus.
-The Proposition: Obstruction to $q$-flatness and its proof calibrate
-the conjecture: they compute the Yekutieli obstruction classes and
-exhibit them as the precise aether-theoretic measure of the failure
-of $d_q^2 = 0$.
+The section opens by defining the [$q$-Langlands dual group](#def:q-langlands-dual), the deformation of the classical dual that carries the [aether deformation parameter](#meqou-foundations:def:aether-parameter) on the spectral side. The [$q$-Geometric Langlands conjecture](#conj:q-geometric-langlands) then states the equivalence between $q$-$\mathcal{D}$-modules on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on $\mathrm{LocSys}_{\check{G}_q}$ over the non-torsion locus. Next, the [rank-one obstruction proposition](#prop:q-gl-obstruction-calc) and its proof compute the Yekutieli obstruction classes that measure the failure of $d_q^2 = 0$.
 
-The section then turns to the levels organised by this
-obstruction. The Proposition: Kummer filtration on $q$-local systems
-reads the Kummer reduction as the level-$n$ lifting obstruction of
-$q$-local systems through the [brane](#quantum-observable-universe:rem:glossary-brane) tower, pinning the correspondence
-to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
+The section then turns to the levels organised by this obstruction. The [Kummer filtration proposition](#prop:q-gl-kummer-filtration) identifies the Kummer reduction with the level-$n$ lifting obstruction of rank-one $q$-local systems through the [brane](#meqou-annexes:rem:glossary-brane) tower over the locus where $[n]_q \neq 0$.
 Three propositions on the normalisation close the section. A normalised
 equivalence is unique, the fibre functor alone does not normalise it,
 and the last one names the datum that does: the functor that the

@@ -136,7 +136,7 @@ theorem hol_restr {e₀ : E} (h₀ : C e₀) :
       · rw [← s.lift_restr_of hC j hx]
         exact hr.trans (Reach.of_mem ((s.restr C hC).lift_mem j) x)
       · set y := (s.lift j)⁻¹ x with hy
-        have hxy : s.lift j y = x := by rw [hy, Perm.apply_inv_self]
+        have hxy : s.lift j y = x := by rw [hy, Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
         have hyC : C y.2 := by
           have := (s.inv_base hC j y.2)
           rw [← this]

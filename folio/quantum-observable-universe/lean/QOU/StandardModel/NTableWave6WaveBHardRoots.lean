@@ -63,7 +63,7 @@ transcendental-boundary tokens) proving the four Wave-B & diagnostic hard-root t
 
 4. **Section 4 — `N34` Architectural Arrow Check (`5 - 2 = 3` & Determinant Factorisation):**
    * `n34_architectural_arrow_five_minus_two_eq_three`: given total rank `r_W + r_V = 5` (Bring 5D)
-     and `r_V = 2` (axiom 3(b) / former `N46`), `r_W = 3` is uniquely forced; under determinant
+     and `r_V = 2` (axiom N0 / former `N46`), `r_W = 3` is uniquely forced; under determinant
      factorisation `d_5 = d_W * d_V` with `d_V = 1` (`Λ² V ≅ 1`), `d_W = 1 ↔ d_5 = 1` (logical
      equivalence trading `Λ³ W ≅ 1` against `Λ⁵(W ⊕ V) ≅ 1`); and `3 Y_W + 2 Y_V = 0` with
      `2 Y_V = -1` forces `3 Y_W = 1` (`6 Y_W = 2`).
@@ -337,7 +337,7 @@ section Section4_N34
 Over any commutative ring `R`:
 1. **Rank subtraction:** `r_W + r_V = 5` and `r_V = 2` uniquely force `r_W = 3`;
 2. **Determinant equivalence (arrow reversal):** Under the exterior-power determinant product
-   `d_5 = d_W * d_V`, given `d_V = 1` (`Λ² V ≅ 1`, axiom 5), `d_W = 1 ↔ d_5 = 1` — so `Λ³ W ≅ 1`
+   `d_5 = d_W * d_V`, given `d_V = 1` (`Λ² V ≅ 1`, axiom W2), `d_W = 1 ↔ d_5 = 1` — so `Λ³ W ≅ 1`
    (`N34`'s volume form) and `Λ⁵(W ⊕ V) ≅ 1` (Bring 5D determinant) are logically equivalent;
 3. **Hypercharge lock:** Under `3 Y_W + 2 Y_V = 0` (`det 5 = 1`) and `2 Y_V = -1` (weak-doublet
    charge normalization), `3 Y_W = 1` (`6 Y_W = 2`, i.e. quark hypercharge `Y_W = 1/3`). -/

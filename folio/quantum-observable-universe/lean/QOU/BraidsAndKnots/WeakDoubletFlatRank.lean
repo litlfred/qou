@@ -14,7 +14,7 @@ theorem flip_antisymmetric_rank (n s r : ℕ) (hspan : s + r = n ^ 2)
 
 /-- Flat family: if the antisymmetric rank is constant in `q` (flatness, hypothesis `hflat`),
 equal at `q = 1` to the flip's `C(n,2)`, and the categorical rank is `1`
-(axiom 5: `Λ²V ≅ 1`), then `n = 2`. -/
+(axiom W2: `Λ²V ≅ 1`), then `n = 2`. -/
 theorem flat_antisymmetric_rank_one_forces_dim_two {ι : Type*} (rk : ι → ℕ) (q₀ q₁ : ι)
     (hflat : rk q₁ = rk q₀) (hrank : rk q₁ = 1)
     (n s : ℕ) (hspan : s + rk q₀ = n ^ 2) (htr : (s : ℤ) - rk q₀ = n) : n = 2 := by

@@ -45,7 +45,7 @@ theorem div_pullField {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {P : (Fin 3 → �
   have hA : ∀ m k i, A m k i = A k m i := fun m k i => by
     have h1 : ∀ k m, A m k i = ((fderiv ℝ (fderiv ℝ P) q (Pi.single m 1) (Pi.single k 1) i : ℝ) : ℂ) := fun k m => by
       have h2 : HasFDerivAt (fderiv ℝ P) (fderiv ℝ (fderiv ℝ P) q) q :=
-        ((hP.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl).hasFDerivAt
+        ((hP.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)).hasFDerivAt
       have h3 := hasFDerivAt_pi'.1 (h2.clm_apply (hasFDerivAt_const (Pi.single k (1 : ℝ)) q)) i
       have h4 := (Complex.ofRealCLM.hasFDerivAt (x := partialPt P q k i)).comp q h3
       show fderiv ℝ (fun r => (partialPt P r k i : ℂ)) q (Pi.single m 1) = _
@@ -58,7 +58,7 @@ theorem div_pullField {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {P : (Fin 3 → �
     have h2 := (hP.isSymmSndFDerivAt (by simp)).eq (Pi.single m 1) (Pi.single k 1)
     rw [h2]
   have hV : ∀ m i, V m i = G i 0 * partialPt P q m 0 + G i 1 * partialPt P q m 1 + G i 2 * partialPt P q m 2 := fun m i => by
-    have h1 := ((hW i).differentiableAt le_rfl).hasFDerivAt.comp q (hP.differentiableAt (by norm_num)).hasFDerivAt
+    have h1 := ((hW i).differentiableAt (by simp)).hasFDerivAt.comp q (hP.differentiableAt (by norm_num)).hasFDerivAt
     have h2 : V m i = fderiv ℝ (fun p => W p i) (P q) (partialPt P q m) := by
       show fderiv ℝ (fun r => W (P r) i) q _ = _
       have h3 := h1.fderiv
@@ -72,8 +72,8 @@ theorem div_pullField {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {P : (Fin 3 → �
     simp only [Complex.real_smul, G]
     ring
   have hd : ∀ m k l, fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r k) (partialPt P r l)) q (Pi.single m 1) = _ := fun m k l =>
-    fderiv_triDet (w' := V m) (a' := A m k) (b' := A m l) (fun i => (hWc i).differentiableAt le_rfl) (fun i => (hPc k i).differentiableAt le_rfl)
-      (fun i => (hPc l i).differentiableAt le_rfl) (fun _ => rfl) (fun _ => rfl) fun _ => rfl
+    fderiv_triDet (w' := V m) (a' := A m k) (b' := A m l) (fun i => (hWc i).differentiableAt one_ne_zero) (fun i => (hPc k i).differentiableAt one_ne_zero)
+      (fun i => (hPc l i).differentiableAt (by simp)) (fun _ => rfl) (fun _ => rfl) fun _ => rfl
   have h0 : div (pullField W P) q = fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r 1) (partialPt P r 2)) q (Pi.single 0 1) +
       fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r 2) (partialPt P r 0)) q (Pi.single 1 1) +
       fderiv ℝ (fun r => triDet (W (P r)) (partialPt P r 0) (partialPt P r 1)) q (Pi.single 2 1) := by

@@ -492,6 +492,20 @@
         "severity": "major",
         "evidence": "Block-final: 'We recover the classical theory not by continuity, but by specialisation to a singular point.' Assertion by denial - the positive half stands alone.",
         "notes": "fix applied: -> 'The classical theory is recovered by specialisation to this singular point.'"
+      },
+      {
+        "field_hash": {
+          "md": "a1ee8fd1b219",
+          "ts": "e3987734dd7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'not by continuity, but by specialisation' was simplified in .md:11 to 'by specialisation to this singular point'."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -565,6 +579,35 @@
         "severity": "major",
         "evidence": "Same sentence: a standalone quotable final line, set off as its own paragraph, restating observation 3 ('The classical limit is the universal degeneration.').",
         "notes": "fix applied - see trap-negation-contrast."
+      },
+      {
+        "field_hash": {
+          "md": "a1ee8fd1b219",
+          "ts": "e3987734dd7b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-gl-obstruction-classical-compatibility.md:11 still sets off 'The classical theory is recovered by specialisation to this singular point.' as a standalone one-sentence closing paragraph restating observation 3 (.md:9 'The classical limit is the universal degeneration.')."
+      },
+      {
+        "field_hash": {
+          "md": "b0f8afa7aca8",
+          "ts": "e3987734dd7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed standalone closing aphorism on line 11 and stated q = 1 = cap_{n>=1} mu_n directly in item 3 as the common boundary fibre where L_BD holds."
       }
     ],
     "trap-meta-commentary": [

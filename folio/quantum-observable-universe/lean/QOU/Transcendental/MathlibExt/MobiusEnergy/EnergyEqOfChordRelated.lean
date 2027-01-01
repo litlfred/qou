@@ -68,8 +68,8 @@ theorem energy_eq_of_chordRelated {p : ℝ} {γ : ℝ → E} {η : ℝ → F} {r
   rw [← sub_eq_zero, energy, energy,
     ← intervalIntegral.integral_sub h'.intervalIntegrable_inner h.intervalIntegrable_inner,
     intervalIntegral.integral_congr fun t _ => e2 t, intervalIntegral.integral_sub
-      ((continuous_const.mul h'.contDiff_speed.continuous).intervalIntegrable _ _)
-      ((continuous_const.mul h.contDiff_speed.continuous).intervalIntegrable _ _),
+      ((continuous_const.fun_mul h'.contDiff_speed.continuous).intervalIntegrable _ _)
+      ((continuous_const.fun_mul h.contDiff_speed.continuous).intervalIntegrable _ _),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
   change 4 / arcLength η p * arcLength η p - 4 / arcLength γ p * arcLength γ p = 0
   have hl := (strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos

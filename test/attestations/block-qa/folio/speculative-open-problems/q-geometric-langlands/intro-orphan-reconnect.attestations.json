@@ -198,6 +198,20 @@
         "severity": "minor",
         "evidence": "The whole block is one 55-word sentence chaining four constructions, with a mid-sentence dash pair and a slash compound ('spectral / automorphic interchange'). It parses on the page and stalls read aloud.",
         "notes": "proposed (NOT applied - structural, would restructure the block's only sentence): split after 'expresses the automorphic data through Dirichlet L-values.' and start a second sentence at 'The modular S-transform then exchanges...'. Also note the .ts is a bare prose() with no label (ANOMALY 21)."
+      },
+      {
+        "field_hash": {
+          "md": "27ba970ec8ce",
+          "ts": "eb4bca236f5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: .ts now declares label 'prose:intro-orphan-reconnect' and .md:3-11 breaks the former single 55-word sentence into three clear sentences."
       }
     ]
   }

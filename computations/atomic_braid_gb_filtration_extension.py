@@ -45,10 +45,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from gb_filtration_jet_tracker import (  # noqa: E402
     HeckeElement, perm_to_canonical_word,
 )
+
+set_compute_dps(70)
 
 
 # ── Canonical disjoint atomic braid words ────────────────────────────
@@ -163,7 +166,13 @@ def main() -> int:
             tolerance=0.0,
             source="step count weakly increases when A strictly increases",
         )
-        .save())
+        .save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure symbolic SymPy Grobner-Shirshov filtration-grade and "
+                "reduction-step counts for atomic braid words over H_n; never evaluates q0"
+            ),
+        }))
     print(f"\n  Witness: {out}")
     return 0
 

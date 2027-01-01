@@ -561,7 +561,7 @@ def build_sec04_electroweak_higgs_rg():
     c = SvgCanvas(960, 460, "Higgs Energy Bowl and Force Strength Evolution")
     c.header(
         "The Higgs Boson Mass (125.23 GeV) & Force Strengths at High Energy",
-        "Strong force matches at 0.1185 (+0.41%), while single-step weak-mixing evolution misses 0.2312",
+        "Strong force matches at 0.1185 (+0.41%), while single-step weak-mixing evolution misses 0.2313",
     )
     c.rect(36, 80, 434, 348, fill=PANEL)
     c.text(253, 108, "Higgs Energy Bowl & Radial Mass", size=15, fill=GREEN, weight="600")
@@ -591,8 +591,8 @@ def build_sec04_electroweak_higgs_rg():
     c.rect(514, 268, 386, 138, fill=PANEL_ALT, stroke=CORAL, sw=2)
     c.text(707, 292, "Weak Mixing Angle sin²θ_W(M_Z) — Unsolved Gap", size=14, fill=CORAL, weight="600")
     c.text(707, 316, "High-symmetry starting ratio:  3 / 8 = 0.375", size=12, fill=TEXT)
-    c.text(707, 342, "Short 4-step evolution stops at 0.342  (measured: 0.2312)", size=12, fill=CORAL, weight="600")
-    c.text(707, 366, "Long single-step evolution hits 0.2312 but drops α_s to 0.074", size=12, fill=MUTED)
+    c.text(707, 342, "Short 4-step evolution stops at 0.342  (measured: 0.2313)", size=12, fill=CORAL, weight="600")
+    c.text(707, 366, "Long single-step evolution lands at 0.23122 but drops α_s to 0.074", size=12, fill=MUTED)
     c.text(707, 388, "No extra mass threshold is invented to patch the two.", size=11, fill=CORAL)
     c.save("sec04-electroweak-higgs-rg.svg")
 

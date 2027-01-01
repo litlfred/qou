@@ -21,14 +21,14 @@ determinant must reproduce (brick `qou-twwf` at `n = 3`):
 The matrix-level `det(Gram) = [3]_q!` (up to a unit) needs the `6`-dim
 regular representation of the two-generator braid algebra — the remaining
 deep piece of `qou-bnhe`.  The arithmetic that computation must land on is
-proved here, sorry-free over a field.
+proved here, sorry-free over any commutative domain (`[CommRing K] [IsDomain K]`).
 -/
 
 namespace QOU.Hecke
 
 open QOU.MathlibExt
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- `[3]_q = 1 + q + q²` (sorry-free). -/
 theorem qInt_three (q : K) : qIntGeo q 3 = 1 + q + q ^ 2 := by

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-chern-simons-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chern-simons-exists",
+  "kind": "proof",
+  "title": "Proof: the Chern–Simons invariant exists",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-chern-simons-exists",
+    "papers/meqou-annexes/blocks/def-special-singular-frame-field"
+  ],
+  "cites": [
+    "references/meyerhoff1986"
+  ],
+  "text": "chern-simons-exists-proof.md",
+  "provenance": "authored"
+}

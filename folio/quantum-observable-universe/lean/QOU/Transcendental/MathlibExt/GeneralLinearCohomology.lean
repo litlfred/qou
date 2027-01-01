@@ -46,7 +46,9 @@ cones of positive definite operators. -/
 noncomputable def formsIso (σ : ((κ → R) →ₗ[R] κ → R)ˣ →* (F →L[ℝ] F)) (n : ℕ) :
     (((action (RealPoints 𝕜 κ)).comap (toRealPoints φ)).invariantFormsComplex σ).homology n ≅
       groupCohomology (coeffRep σ) n :=
-  coneIso (toRealPoints φ) (finite_norm_baseChange_le φ hφ)
+  coneIso (toRealPoints φ)
+    (show ∀ B : ℝ, {γ : ((κ → R) →ₗ[R] κ → R)ˣ |
+      ‖(toRealPoints φ γ : RealPoints 𝕜 κ)‖ ≤ B}.Finite from finite_norm_baseChange_le φ hφ)
     (starConvex_squares_pi fun i => starConvex_squares (𝕜 i) κ) σ n
 
 /-- The alternating forms fixed by the unitary groups map to the functionals on the homology of
@@ -54,7 +56,9 @@ noncomputable def formsIso (σ : ((κ → R) →ₗ[R] κ → R)ˣ →* (F →L[
 noncomputable def invariantsMap (n : ℕ) :
     unitaryInvariants (RealPoints 𝕜 κ) F n →ₗ[ℝ]
       (groupHomology (Rep.trivial ℝ ((κ → R) →ₗ[R] κ → R)ˣ ℝ) n →ₗ[ℝ] F) :=
-  unitaryInvariantsPairing (toRealPoints φ) (finite_norm_baseChange_le φ hφ)
+  unitaryInvariantsPairing (toRealPoints φ)
+    (show ∀ B : ℝ, {γ : ((κ → R) →ₗ[R] κ → R)ˣ |
+      ‖(toRealPoints φ γ : RealPoints 𝕜 κ)‖ ≤ B}.Finite from finite_norm_baseChange_le φ hφ)
     (starConvex_squares_pi fun i => starConvex_squares (𝕜 i) κ) n ∘ₗ
       unitaryInvariantsEquiv.symm.toLinearMap
 

@@ -123,7 +123,7 @@ theorem Move.context {l m : List I} (h : Move C l m) (a b : List I) : Move C (a 
   | six' u v i j h h' => simpa using Move.six' (a ++ u) (v ++ b) i j h h'
 omit [Fintype I] [DecidableEq I] in
 theorem Braid.snoc {l m : List I} (h : Braid C l m) (x : I) : Braid C (l ++ [x]) (m ++ [x]) :=
-  Relation.ReflTransGen.lift (· ++ [x]) (fun _ _ h => h.context [] [x]) h
+  h.lift (· ++ [x]) (fun _ _ h => h.context [] [x])
 
 theorem Red.left {l m : List I} (h : Red C (l ++ m)) : Red C l := fun l' h' => by
   have := h (l' ++ m) (by rw [act_append, act_append, h']); simpa using this

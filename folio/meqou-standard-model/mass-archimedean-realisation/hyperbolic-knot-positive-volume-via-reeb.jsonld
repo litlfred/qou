@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hyperbolic-knot-positive-volume-via-reeb",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hyperbolic-knot-positive-volume-via-reeb",
+  "kind": "remark",
+  "title": "Borromean trajectories have positive hyperbolic volume via Reeb, Garside trajectories volume zero",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-garside-as-compound-flow",
+    "papers/meqou-standard-model/blocks/thm-borromean-complement"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-borromean-complement",
+  "tags": [
+    "hyperbolic-volume",
+    "borromean-rings",
+    "jsj-decomposition",
+    "garside-element",
+    "reeb-flow",
+    "figure-eight"
+  ],
+  "text": "hyperbolic-knot-positive-volume-via-reeb.md",
+  "provenance": "authored"
+}

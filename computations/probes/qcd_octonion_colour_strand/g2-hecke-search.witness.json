@@ -216,5 +216,6 @@
    ],
    "any_two_eigenvalue_braiding": true
   }
- ]
+ ],
+ "scriptFile": "g2_hecke_search_probe.py"
 }

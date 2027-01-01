@@ -60,6 +60,9 @@ while ROOT != os.path.dirname(ROOT):
     if os.path.exists(os.path.join(ROOT, "AGENTS.md")):
         break
     ROOT = os.path.dirname(ROOT)
+_SUBSTRATE_PY = os.path.join(ROOT, "tools", "qou-substrate", "python")
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 
 x, q = sp.symbols("x q")
@@ -282,7 +285,12 @@ def main():
         print(f"    q^{k}: candidate = {S13[k]}")
         print(f"          pretzel   = {target[k]}")
     match = [sp.simplify(S13[k] - target[k]) == 0 for k in range(READ + 1)]
-    check("T1-(1,3)-sister-candidate-equals-DERIVED-pretzel-index-to-q^3", all(match), per_order=match)
+    expected_negative_outcomes = {
+        "T1_13_sister_candidate_equals_derived_pretzel_index_to_q3": {
+            "held": all(match),
+            "per_order": match,
+        }
+    }
     same52 = all(sp.simplify(S13[k] - derived52[k]) == 0 for k in range(READ + 1))
     check("T2-(1,3)-and-(2,3)-bilinears-COINCIDE-identically-to-q^3 (the A <-> r-A swap is invisible in sigma1sigma1)",
           same52, equals_5_2=same52)
@@ -300,7 +308,8 @@ def main():
                f"Candidate at x=1: {at1}; pretzel: 1,-8,3,50.")
     print(f"\n verdict: {verdict}")
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+    nfail = sum(1 for a in assertions if not a["passed"])
     w = {
         "name": "aomega-m3-sister-i13-block-index-certification",
         "description": "Sister hypothesis H-I13 for (-2,3,7): the GK/GGM (A,r)=(1,3) one-dimensional family's "
@@ -309,19 +318,21 @@ def main():
         "engine": "python", "scriptFile": os.path.basename(__file__),
         "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact symbolic SymPy rational-function q-series; never evaluates at q0",
+        "allPassed": (nfail == 0),
         "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
         "parameters": {"read_order": READ, "compute_order": ORDER, "configuration": "x=(1,x,1/x), w=1, m=0"},
         "data": {"S11_23": [str(c) for c in S52], "S11_13_candidate": [str(c) for c in S13],
-                 "pretzel_derived": [str(sp.expand(c)) for c in target], "candidate_at_x1": [str(c) for c in at1]},
+                 "pretzel_derived": [str(sp.expand(c)) for c in target], "candidate_at_x1": [str(c) for c in at1],
+                 "expected_negative_outcomes": expected_negative_outcomes},
         "verdict": verdict, "assertions": assertions,
     }
     _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-sister-i13-block-index-certification.witness.json")
-    with open(out, "w") as fh:
-        json.dump(w, fh, indent=2, ensure_ascii=False); fh.write("\n")
-    nfail = sum(1 for a in assertions if not a["passed"])
+    atomic_write_json(out, w, indent=2, ensure_ascii=False)
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  [{time.time()-t0:.0f}s]")
-    return 0
+    return 1 if nfail else 0
 
 
 if __name__ == "__main__":

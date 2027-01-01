@@ -69,8 +69,8 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_v_ud": "0.97373",
     "pdg2024_v_ud_unc": "0.00031",
     "pdg2024_v_us": "0.22431",
-    "hardy_towner2020_ft_s": "3072.27",
-    "hardy_towner2020_ft_unc_s": "0.72",
+    "hardy_towner2020_ft_s": "3072.24",
+    "hardy_towner2020_ft_unc_s": "1.85",
     "marciano_sirlin2006_delta_rv": "0.02361",
     "marciano_sirlin2006_delta_rv_unc": "0.00038",
     "seng2018_delta_rv": "0.02467",
@@ -675,7 +675,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "tolerance": "1",
             "passed": (abs(ft_rad_rel) * hundred < one)
             and (abs(v_ud_ht_rad_rel) * hundred < mp.mpf("0.1")),
-            "source": "Hardy-Towner PRC 102 (2020) 045501 Ft = 3072.27 +- 0.72 s (+1.34% tree -> -0.95% rad; implied |V_ud| +0.067%)",
+            "source": "Hardy-Towner PRC 102 (2020) 045501 Ft = 3072.24 +- 1.85 s (+1.34% tree -> -0.95% rad; implied |V_ud| +0.069%)",
         },
         {
             "name": "beta_plus_atomic_electron_binding_strictly_reduces_phase_space_all_8_emitters",

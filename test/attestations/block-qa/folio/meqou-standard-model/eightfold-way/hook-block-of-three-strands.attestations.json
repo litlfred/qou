@@ -1,0 +1,77 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/hook-block-of-three-strands",
+    "path": "folio/meqou-standard-model/eightfold-way/hook-block-of-three-strands"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ed8da698e989",
+          "ts": "1d284b312003",
+          "lean": "5dac4dd971a9",
+          "lean_statement": "32fe37f3dd09"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb2a25c34a8fd37e4d49e62cd1101c25d423f8eb",
+        "evidence": "Item 1: rho_one, rho_mul, rho_smul with rho_eq for the entries. Item 2: hook_mul_eq (blockElt is the map beta) and rho_blockElt; rho(e) is the case M = 1. Item 3: hook_block, exactly one x with e x = [3] x and rho x = M. Item 4: triangular_diagonal_intertwiner and models_equivalent_iff. All over a commutative ring with q qi = 1 and only the named units."
+      },
+      {
+        "field_hash": {
+          "md": "fbf4826aca66",
+          "ts": "96886eecb813",
+          "lean": "ebfade4bca23",
+          "lean_statement": "520449cd6eb6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "27871ac33e26a5da5bfa475f7e237a809f965f85",
+        "evidence": "Item 1: rho_one, rho_mul, rho_smul, rho_eq. Item 2: hook_mul_eq and rho_blockElt. Item 3: hook_block. Item 4: triangular_diagonal_equivalent for the eigenbasis with only [2] a unit, trace_image_diag for the traces, triangular_diagonal_intertwiner and models_equivalent_iff for the normalised model. Both matrices of each model are printed on the page and are the Lean definitions."
+      },
+      {
+        "field_hash": {
+          "md": "fbf4826aca66",
+          "ts": "fa1da9288bc3",
+          "lean": "abee1dcddd83",
+          "lean_statement": "cc1985d78a3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
+        "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "fbf4826aca66",
+          "ts": "fa1da9288bc3",
+          "lean": "0bab22b4dd15",
+          "lean_statement": "1a59269897ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e06ee7e1aab035f801b02075f2e4586a2acc17d",
+        "evidence": "Second-reading clauses proved in the bundling Lean theorem; compiled with lean-direct, standard axioms only (issue 21093)"
+      }
+    ]
+  }
+}

@@ -86,12 +86,12 @@ end Characters
 variable (R) in
 /-- The trivial character of the group algebra of `S_{n+1}`, `w ↦ 1`. -/
 noncomputable def bose (n : ℕ) : MonoidAlgebra R (Perm (Fin (n + 1))) →ₐ[R] R :=
-  MonoidAlgebra.lift R _ R 1
+  MonoidAlgebra.lift R R _ 1
 
 variable (R) in
 /-- The sign character of the group algebra of `S_{n+1}`, `w ↦ sign w`. -/
 noncomputable def fermi (n : ℕ) : MonoidAlgebra R (Perm (Fin (n + 1))) →ₐ[R] R :=
-  MonoidAlgebra.lift R _ R
+  MonoidAlgebra.lift R R _
     (((Int.castRingHom R : ℤ →* R).comp (Units.coeHom ℤ)).comp Perm.sign)
 
 theorem bose_of (n : ℕ) (w : Perm (Fin (n + 1))) : bose R n (MonoidAlgebra.of R _ w) = 1 := by
@@ -110,7 +110,7 @@ theorem rhoTriv_one (n : ℕ) : rhoTriv R 1 1 n = (bose R n).comp (toPerm n) :=
 theorem rhoSign_one (n : ℕ) : rhoSign R 1 1 n = (fermi R n).comp (toPerm n) :=
   Hecke.hom_ext R 1 1 n fun i => by
     rw [rhoSign_σ, AlgHom.comp_apply, toPerm_σ, fermi_of, genPerm,
-      Perm.sign_swap (Fin.castSucc_lt_succ i).ne]
+      Perm.sign_swap (Fin.castSucc_lt_succ (i := i)).ne]
     simp
 
 /-! ## Two groups of strands side by side -/
@@ -150,12 +150,13 @@ theorem commute_of_σ {A : Type*} [Ring A] [Algebra R A] {k : ℕ} (f : Hecke R 
     (Subalgebra.mem_centralizer_iff R).mpr fun g hg => by rw [Set.mem_singleton_iff.mp hg]; exact h i
   let g : Hecke R q qi k →ₐ[R] S := Hecke.lift R q qi k (fun i => ⟨_, hS i⟩)
     (fun i => Subtype.ext (by
-      simpa only [map_mul, map_add, map_smul, map_one] using
+      simpa only [map_mul, map_add, map_smul, map_one, Subalgebra.coe_mul, Subalgebra.coe_add,
+        Subalgebra.coe_smul, Subalgebra.coe_one] using
         congrArg f (Hecke.σ_quadratic R q qi k i)))
     (fun i hi => Subtype.ext (by
-      simpa only [map_mul] using congrArg f (Hecke.σ_braid R q qi k i hi)))
+      simpa only [map_mul, Subalgebra.coe_mul] using congrArg f (Hecke.σ_braid R q qi k i hi)))
     (fun i j hij => Subtype.ext (by
-      simpa only [map_mul] using congrArg f (Hecke.σ_commute R q qi k i j hij)))
+      simpa only [map_mul, Subalgebra.coe_mul] using congrArg f (Hecke.σ_commute R q qi k i j hij)))
   have hg : S.val.comp g = f := Hecke.hom_ext R q qi k fun i => by
     rw [AlgHom.comp_apply, Hecke.lift_σ]; rfl
   have hx : f x ∈ S := by rw [← hg]; exact (g x).2

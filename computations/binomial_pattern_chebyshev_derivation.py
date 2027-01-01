@@ -51,11 +51,20 @@ _T0 = _time.monotonic()
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import subprocess
-from math import comb
 from pathlib import Path
 
 import sympy as sp
 from _precision import set_compute_dps  # noqa: E402
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    for i in range(k):
+        num = num * (n - i) // (i + 1)
+    return num
 
 
 def chebyshev_T(n: int, x):
@@ -161,7 +170,7 @@ def main():
     set_compute_dps()
     q_0 = mp.mpf(Q_50_DIGIT_STR)  # canonical 50-digit substrate pin
     h_0 = q_0 - 1 / q_0
-    print(f"h_0 = {float(h_0):.10f}, h_0² = {float(h_0**2):.10f}")
+    print(f"h_0 = {mp.nstr(h_0, 10)}, h_0² = {mp.nstr(h_0**2, 10)}")
     print()
     for m in [2, 3, 4]:  # W, Z, H
         # Compute tr_M from binomial pattern
@@ -172,9 +181,9 @@ def main():
         from_hecke = from_hecke_numerator / from_hecke_denominator
         diff = (from_binomial - from_hecke) / from_hecke * 100
         print(f"  m = {m} (T(2, {2*m})):")
-        print(f"    From binomial pattern: {float(from_binomial):.10f}")
-        print(f"    From direct Hecke:     {float(from_hecke):.10f}")
-        print(f"    Difference:            {float(diff):.2e}%")
+        print(f"    From binomial pattern: {mp.nstr(from_binomial, 11)}")
+        print(f"    From direct Hecke:     {mp.nstr(from_hecke, 11)}")
+        print(f"    Difference:            {mp.nstr(diff, 3)}%")
 
     # Witness
     witness = {
@@ -256,7 +265,13 @@ def main():
                    "largest verified m; symbolic, so the bar is exact zero and "
                    "no tolerance is involved",
         )
-        .save()
+        .save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": (
+                "verifies symbolic Chebyshev binomial identity and evaluates "
+                "numerical cross-check at canonical proton pin q_parameter.Q_50_DIGIT_STR"
+            ),
+        })
     )
     print(f"\nWitness: {out_path.relative_to(Path.cwd())}")
 

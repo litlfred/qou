@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import HeckeTemperleyLieb.YoungTableaux
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic
@@ -122,11 +123,13 @@ the **axial distance** (content difference) between the cells carrying consecuti
 are the data the general Hoefsmit matrices are built from. -/
 
 /-- **Content** of a cell `(i, j)` (row `i`, column `j`): `j - i`, as `ℤ`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (c : ℕ × ℕ) : ℤ := (c.2 : ℤ) - (c.1 : ℤ)
 
 /-- **Axial distance** between two cells: the difference of their contents.  In a standard tableau,
 `axialDistance (cell of i) (cell of i+1)` is the parameter that determines the `2×2` seminormal
 block of the generator `σ_i`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.axialDistance (since := "2026-12-30")]
 def axialDistance (c d : ℕ × ℕ) : ℤ := cellContent d - cellContent c
 
 /-- **Axial distance is antisymmetric.**  Exchanging the two cells negates it — which is

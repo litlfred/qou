@@ -19,6 +19,9 @@ Lean Wave 30 — Zero-Fit Higgs Boson Partial Widths, Branching Ratios & LHC Run
   total width Gamma_H with zero free parameters (`fitted_parameters = 0`, `selected = "none"`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -67,7 +70,7 @@ FLINT_DPS = 110
 COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "source": "LHCHWG CERN-2017-002-M (m_H=125.09-125.25 GeV), PDG 2024 (PRD 110, 030001), ATLAS & CMS Run-2",
     "m_p_GeV": "0.93827208943",
-    "M_Z_GeV": "91.1876",
+    "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "m_mu_GeV": "0.1056583755",
     "m_b_mb_MSbar_GeV": "4.183",
     "lhchwg_Gamma_H_MeV": "4.07",

@@ -14,8 +14,8 @@
   "kind": "conjecture",
   "title": "Bring periods from the $S_5$ action on the quantum character variety of Bring's surface",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-brings-surface",
-    "papers/quantum-observable-universe/blocks/lem-brings-riemann-hurwitz"
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/lem-brings-riemann-hurwitz"
   ],
   "cites": [
     "references/ben-zvi-brochier-jordan2018-integrating",

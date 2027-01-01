@@ -36,7 +36,7 @@ theorem tendsto_orderedProd_jets {B : Type*} [CommRing B] [Algebra ℂ B] {z : B
     (hE : ∀ i ≤ N, ∀ j ≤ N, Commute (E i) (E j)) (f : B) :
     Tendsto (eulerOrderedProd fun t =>
         ∑ k ∈ Finset.range (N + 1), (φ t (δ^[k] f) * z' t) • E k) atTop
-      (𝓝 (exp ℂ ((∫ t in (0 : ℝ)..1, φ t f * z' t) • E 0))) := by
+      (𝓝 (exp ((∫ t in (0 : ℝ)..1, φ t f * z' t) • E 0))) := by
   have h := tendsto_orderedProd_commuting (Finset.range (N + 1)) E
     (fun i hi j hj => hE i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) j
       (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)))

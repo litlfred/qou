@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/exterior-states",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/exterior-states"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "37242ce5f247",
+          "ts": "63e25518c1a0",
+          "lean": "22b7ae66fca2",
+          "lean_statement": "b7b6bf1a6656"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/ExteriorStates.lean over [CommRing R]: exterior states Lambda^i Y, raising maps m_i : Y tensor Lambda^i Y -> Lambda^{i+1} Y factoring pi_{i+1}, termination at degree k, and rank-(1,3,3,1) free exterior ladder when 2 is invertible in R.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      }
+    ]
+  }
+}

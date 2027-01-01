@@ -6,18 +6,20 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Electroweak Cartan Projection and Discrete-to-Continuum Reeb Hodge–Maxwell Limit
 
 Pure algebraic and discrete-exterior-calculus formalisation (`0 sorry`, `0` `ℝ`/`ℂ` imports,
-generic `[CommRing R]` and `[Field K]` throughout) of the two steps connecting non-abelian
-quantum-network transport to continuum Maxwell electrodynamics:
+generic `[CommRing R]` throughout, with explicit unit hypotheses where reciprocals appear) of the
+two steps connecting non-abelian quantum-network transport to continuum Maxwell electrodynamics:
 
 ## Wing (i): Projecting `SU_q(2) × H_4(q)` Onto the Abelian `Q_EM = T_3 + Y` Cartan Line
 * `weakT3Mat`, `trace_weakT3Mat`, `weakT3Mat_sq`: weak isospin `T_3 = (1/2) diag(1, -1)` on the
@@ -151,62 +153,65 @@ def SMChannel.chiralitySign {R : Type*} [Ring R] : SMChannel → R
   | .nuL | .eL | .uL | .dL => 1
   | .eR  | .uR | .dR       => -1
 
-/-- Weak-isospin Cartan matrix `T_3 = (1/2) diag(1, -1)` on the 2D `(2,2)` doublet carrier `K²`. -/
-def weakT3Mat (K : Type*) [Field K] : Matrix (Fin 2) (Fin 2) K :=
-  !![(1 / 2 : K), 0; 0, -(1 / 2 : K)]
+/-- Weak-isospin Cartan matrix `T_3 = (1/2) diag(1, -1)` on the 2D `(2,2)` doublet carrier `R²`,
+parametrized by a unit `u2 : Rˣ` (representing `2`). -/
+def weakT3Mat {R : Type*} [CommRing R] (u2 : Rˣ) : Matrix (Fin 2) (Fin 2) R :=
+  !![((u2⁻¹ : Rˣ) : R), 0; 0, -((u2⁻¹ : Rˣ) : R)]
 
-/-- `tr(T_3) = 0` on the 2D doublet carrier `K²`. -/
-theorem trace_weakT3Mat (K : Type*) [Field K] :
-    Matrix.trace (weakT3Mat K) = 0 := by
+/-- `tr(T_3) = 0` on the 2D doublet carrier `R²`. -/
+theorem trace_weakT3Mat {R : Type*} [CommRing R] (u2 : Rˣ) :
+    Matrix.trace (weakT3Mat u2) = 0 := by
   simp [weakT3Mat, Matrix.trace, Fin.sum_univ_two]
 
-/-- `T_3² = (1/4) I_2` on `K²` whenever `char K ≠ 2`. -/
-theorem weakT3Mat_sq {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) :
-    weakT3Mat K * weakT3Mat K = (1 / 4 : K) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  have h4 : (4 : K) ≠ 0 := by
-    rw [show (4 : K) = 2 * 2 by norm_num]
-    exact mul_ne_zero h2 h2
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [weakT3Mat, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first
-      | ring1
-      | linear_combination (-(2:K)⁻¹ ^ 2) * mul_inv_cancel₀ h4
-          + ((4:K)⁻¹ * (2 * (2:K)⁻¹ + 1)) * mul_inv_cancel₀ h2
+/-- `T_3² = (1/4) I_2` on `R²` whenever `2` is a unit `u2 : Rˣ`. -/
+theorem weakT3Mat_sq {R : Type*} [CommRing R] (u2 : Rˣ) (hu2 : (u2 : R) = 2) :
+    weakT3Mat u2 * weakT3Mat u2 =
+      (((u2⁻¹ : Rˣ) : R) ^ 2) • (1 : Matrix (Fin 2) (Fin 2) R) ∧
+    (4 : R) * ((u2⁻¹ : Rˣ) : R) ^ 2 = 1 := by
+  have h2 : (2 : R) * ((u2⁻¹ : Rˣ) : R) = 1 := by
+    rw [← hu2, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [weakT3Mat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring1
+  · linear_combination (2 * ((u2⁻¹ : Rˣ) : R) + 1) * h2
 
-/-- Weak-isospin eigenvalue `T_3` on each of the 7 Standard Model channels. -/
-def t3Channel {K : Type*} [Field K] : SMChannel → K
-  | .nuL => 1 / 2
-  | .eL  => -(1 / 2)
+/-- Weak-isospin eigenvalue `T_3` on each of the 7 Standard Model channels, with unit `u2` for `2`. -/
+def t3Channel {R : Type*} [CommRing R] (u2 : Rˣ) : SMChannel → R
+  | .nuL => ((u2⁻¹ : Rˣ) : R)
+  | .eL  => -((u2⁻¹ : Rˣ) : R)
   | .eR  => 0
-  | .uL  => 1 / 2
-  | .dL  => -(1 / 2)
+  | .uL  => ((u2⁻¹ : Rˣ) : R)
+  | .dL  => -((u2⁻¹ : Rˣ) : R)
   | .uR  => 0
   | .dR  => 0
 
 /-- Weak hypercharge `Y` (normalisation `Q = T_3 + Y`, `Y_H = 1/2`) on `(4,0)` across the 7
-Standard Model channels: `(-1/2, -1/2, -1, 1/6, 1/6, 2/3, -1/3)`. -/
-def hyperchargeChannel {K : Type*} [Field K] : SMChannel → K
-  | .nuL => -(1 / 2)
-  | .eL  => -(1 / 2)
+Standard Model channels: `(-1/2, -1/2, -1, 1/6, 1/6, 2/3, -1/3)`, over any `[CommRing R]`
+with units `u2, u3 : Rˣ` representing `2` and `3`. -/
+def hyperchargeChannel {R : Type*} [CommRing R] (u2 u3 : Rˣ) : SMChannel → R
+  | .nuL => -((u2⁻¹ : Rˣ) : R)
+  | .eL  => -((u2⁻¹ : Rˣ) : R)
   | .eR  => -1
-  | .uL  => 1 / 6
-  | .dL  => 1 / 6
-  | .uR  => 2 / 3
-  | .dR  => -(1 / 3)
+  | .uL  => ((u2⁻¹ : Rˣ) : R) * ((u3⁻¹ : Rˣ) : R)
+  | .dL  => ((u2⁻¹ : Rˣ) : R) * ((u3⁻¹ : Rˣ) : R)
+  | .uR  => 2 * ((u3⁻¹ : Rˣ) : R)
+  | .dR  => -((u3⁻¹ : Rˣ) : R)
 
 /-- Electroweak Cartan combination `Q_EM := T_3 + Y` on `SMChannel`. -/
-def qemChannel {K : Type*} [Field K] (c : SMChannel) : K :=
-  t3Channel c + hyperchargeChannel c
+def qemChannel {R : Type*} [CommRing R] (u2 u3 : Rˣ) (c : SMChannel) : R :=
+  t3Channel u2 c + hyperchargeChannel u2 u3 c
 
 /-- Weak isospin `T_3` lifted to the 15-state generation carrier `GenWeyl`. -/
-def t3Gen {K : Type*} [Field K] (f : GenWeyl) : K := t3Channel f.channel
+def t3Gen {R : Type*} [CommRing R] (u2 : Rˣ) (f : GenWeyl) : R := t3Channel u2 f.channel
 
 /-- Weak hypercharge `Y` lifted to the 15-state generation carrier `GenWeyl`. -/
-def hyperchargeGen {K : Type*} [Field K] (f : GenWeyl) : K := hyperchargeChannel f.channel
+def hyperchargeGen {R : Type*} [CommRing R] (u2 u3 : Rˣ) (f : GenWeyl) : R :=
+  hyperchargeChannel u2 u3 f.channel
 
 /-- Electromagnetic charge `Q_EM = T_3 + Y` lifted to `GenWeyl`. -/
-def qemGen {K : Type*} [Field K] (f : GenWeyl) : K := qemChannel f.channel
+def qemGen {R : Type*} [CommRing R] (u2 u3 : Rˣ) (f : GenWeyl) : R :=
+  qemChannel u2 u3 f.channel
 
 /-- Helper expanding a sum over `GenWeyl` via `genWeylEquiv`. -/
 theorem sum_genWeyl {M : Type*} [AddCommMonoid M] (g : GenWeyl → M) :
@@ -222,7 +227,7 @@ theorem sum_genWeyl {M : Type*} [AddCommMonoid M] (g : GenWeyl → M) :
 
 /-- **Gell-Mann–Nishijima Charge Readout, Anomaly Neutrality, & `3/8` Multiplet Ratio
 (`qem_values_and_anomaly_neutrality`).**
-Over any field `K` with `char K ≠ 2, 3`:
+Over any commutative ring `R` in which `2` and `3` are units (`u2, u3 : Rˣ`):
 1. `Q_EM = T_3 + Y` evaluates on `(ν_L, e_L, e_R, u_L, d_L, u_R, d_R)` to
    `(0, -1, -1, 2/3, -1/3, 2/3, -1/3)`.
 2. Exact 1-generation Kirchhoff charge neutrality `Tr_gen(Q_EM) = 0` and Cartan trace
@@ -230,76 +235,82 @@ Over any field `K` with `char K ≠ 2, 3`:
 3. Mixed `SU(2)_L² U(1)_Y` and cubic `U(1)_Y³` chiral anomaly traces vanish identically:
    `Tr_L(T_3² Y) = 0` and `∑_f χ(f) Y(f)³ = 0`.
 4. `Tr_gen(T_3²) = 2`, `Tr_gen(Q_EM²) = 16 / 3`, and the unnormalized multiplet projection
-   ratio is `Tr_gen(T_3²) / Tr_gen(Q_EM²) = 3 / 8`. -/
-theorem qem_values_and_anomaly_neutrality {K : Type*} [Field K]
-    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
-    (qemChannel SMChannel.nuL = (0 : K) ∧
-     qemChannel SMChannel.eL  = (-1 : K) ∧
-     qemChannel SMChannel.eR  = (-1 : K) ∧
-     qemChannel SMChannel.uL  = (2 / 3 : K) ∧
-     qemChannel SMChannel.dL  = -(1 / 3 : K) ∧
-     qemChannel SMChannel.uR  = (2 / 3 : K) ∧
-     qemChannel SMChannel.dR  = -(1 / 3 : K)) ∧
-    (∑ f : GenWeyl, qemGen (K := K) f) = 0 ∧
-    (∑ f : GenWeyl, t3Gen (K := K) f * hyperchargeGen f) = 0 ∧
-    (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2 * hyperchargeGen f) = 0 ∧
-    (∑ f : GenWeyl, f.channel.chiralitySign * (hyperchargeGen (K := K) f) ^ 3) = 0 ∧
-    (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) = 2 ∧
-    (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 16 / 3 ∧
-    (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) /
-      (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 3 / 8 := by
-  have h8 : (8 : K) ≠ 0 := by
-    rw [show (8 : K) = 2 * (2 * 2) by norm_num]
-    exact mul_ne_zero h2 (mul_ne_zero h2 h2)
-  have h16 : (16 : K) ≠ 0 := by
-    rw [show (16 : K) = 2 * 8 by norm_num]
-    exact mul_ne_zero h2 h8
-  have h6 : (6 : K) ≠ 0 := by
-    rw [show (6 : K) = 2 * 3 by norm_num]
-    exact mul_ne_zero h2 h3
-  have hT3sq : (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) = 2 := by
+   ratio satisfies `8 · Tr_gen(T_3²) = 3 · Tr_gen(Q_EM²)` (i.e. `Tr_gen(T_3²) / Tr_gen(Q_EM²) = 3/8`). -/
+theorem qem_values_and_anomaly_neutrality {R : Type*} [CommRing R]
+    (u2 u3 : Rˣ) (hu2 : (u2 : R) = 2) (hu3 : (u3 : R) = 3) :
+    (qemChannel u2 u3 SMChannel.nuL = (0 : R) ∧
+     qemChannel u2 u3 SMChannel.eL  = (-1 : R) ∧
+     qemChannel u2 u3 SMChannel.eR  = (-1 : R) ∧
+     qemChannel u2 u3 SMChannel.uL  = 2 * ((u3⁻¹ : Rˣ) : R) ∧
+     qemChannel u2 u3 SMChannel.dL  = -((u3⁻¹ : Rˣ) : R) ∧
+     qemChannel u2 u3 SMChannel.uR  = 2 * ((u3⁻¹ : Rˣ) : R) ∧
+     qemChannel u2 u3 SMChannel.dR  = -((u3⁻¹ : Rˣ) : R)) ∧
+    (∑ f : GenWeyl, qemGen u2 u3 f) = 0 ∧
+    (∑ f : GenWeyl, t3Gen u2 f * hyperchargeGen u2 u3 f) = 0 ∧
+    (∑ f : GenWeyl, (t3Gen u2 f) ^ 2 * hyperchargeGen u2 u3 f) = 0 ∧
+    (∑ f : GenWeyl, f.channel.chiralitySign * (hyperchargeGen u2 u3 f) ^ 3) = 0 ∧
+    (∑ f : GenWeyl, (t3Gen u2 f) ^ 2) = 2 ∧
+    (∑ f : GenWeyl, (qemGen u2 u3 f) ^ 2) = 16 * ((u3⁻¹ : Rˣ) : R) ∧
+    8 * (∑ f : GenWeyl, (t3Gen u2 f) ^ 2) = 3 * (∑ f : GenWeyl, (qemGen u2 u3 f) ^ 2) := by
+  set i2 : R := ((u2⁻¹ : Rˣ) : R)
+  set i3 : R := ((u3⁻¹ : Rˣ) : R)
+  have h2 : (2 : R) * i2 = 1 := by
+    change (2 : R) * ((u2⁻¹ : Rˣ) : R) = 1
+    rw [← hu2, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have h3 : (3 : R) * i3 = 1 := by
+    change (3 : R) * ((u3⁻¹ : Rˣ) : R) = 1
+    rw [← hu3, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have hq_nuL : qemChannel u2 u3 SMChannel.nuL = (0 : R) := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]; ring
+  have hq_eL : qemChannel u2 u3 SMChannel.eL = (-1 : R) := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]
+    change -i2 + -i2 = -1; linear_combination -h2
+  have hq_eR : qemChannel u2 u3 SMChannel.eR = (-1 : R) := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]; ring
+  have hq_uL : qemChannel u2 u3 SMChannel.uL = 2 * i3 := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]
+    change i2 + i2 * i3 = 2 * i3; linear_combination 2 * i3 * h2 - i2 * h3
+  have hq_dL : qemChannel u2 u3 SMChannel.dL = -i3 := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]
+    change -i2 + i2 * i3 = -i3; linear_combination i2 * h3 - i3 * h2
+  have hq_uR : qemChannel u2 u3 SMChannel.uR = 2 * i3 := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]; ring
+  have hq_dR : qemChannel u2 u3 SMChannel.dR = -i3 := by
+    simp only [qemChannel, t3Channel, hyperchargeChannel]; ring
+  have hT3sq : (∑ f : GenWeyl, (t3Gen u2 f) ^ 2) = 2 := by
     simp only [sum_genWeyl, t3Gen, GenWeyl.channel, t3Channel]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (2*(2*2⁻¹ + 1)) * (mul_inv_cancel₀ h2)
-  have hQsq : (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 16 / 3 := by
-    simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
-    simp only [div_eq_mul_inv, one_mul]
-    · linear_combination ((2*2⁻¹ + 1)*(3240*2⁻¹^2*3⁻¹^2*6⁻¹^2 - 10*2⁻¹^2 - 15*3⁻¹^2
-        + 16*3⁻¹ - 6*6⁻¹^2 - 1)) * (mul_inv_cancel₀ h2) + (-4*2⁻¹^2*(30*2⁻¹^2*3⁻¹
-        + 10*2⁻¹^2 - 1620*3⁻¹^3*6⁻¹^2 + 45*3⁻¹^3 + 1188*3⁻¹^2*6⁻¹^2 - 33*3⁻¹^2
-        + 18*3⁻¹*6⁻¹^2 - 13*3⁻¹ + 6*6⁻¹^2 + 1)) * (mul_inv_cancel₀ h3) + (-36*2⁻¹^2*3⁻¹^2*(6*6⁻¹
-        + 1)*(10*2⁻¹^2 + 15*3⁻¹^2 - 16*3⁻¹ + 1)) * (mul_inv_cancel₀ h6)
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, hT3sq, hQsq, ?_⟩
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; linear_combination -(mul_inv_cancel₀ h2)
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; linear_combination (3 * (6:K)⁻¹) * mul_inv_cancel₀ h2 + (-4 * (6:K)⁻¹) * mul_inv_cancel₀ h3 + (2 * (3:K)⁻¹ - (2:K)⁻¹) * mul_inv_cancel₀ h6
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; linear_combination (-3 * (6:K)⁻¹) * mul_inv_cancel₀ h2 + (2 * (6:K)⁻¹) * mul_inv_cancel₀ h3 + ((2:K)⁻¹ - (3:K)⁻¹) * mul_inv_cancel₀ h6
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
-  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
-  · simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
-    simp only [div_eq_mul_inv, one_mul]
-    · linear_combination (-36*2⁻¹*3⁻¹*6⁻¹ + 2*2⁻¹ - 3*3⁻¹ - 6*6⁻¹ + 1) * (mul_inv_cancel₀ h2)
-        + (2*2⁻¹*(2*2⁻¹ + 18*3⁻¹*6⁻¹ - 3*3⁻¹ - 6*6⁻¹ + 1)) * (mul_inv_cancel₀ h3)
-        + (6*2⁻¹*3⁻¹*(2*2⁻¹ - 3*3⁻¹ + 1)) * (mul_inv_cancel₀ h6)
+    change i2 ^ 2 + (-i2) ^ 2 + 0 ^ 2 + (i2 ^ 2 + i2 ^ 2 + i2 ^ 2) +
+      ((-i2) ^ 2 + (-i2) ^ 2 + (-i2) ^ 2) + (0 ^ 2 + 0 ^ 2 + 0 ^ 2) + (0 ^ 2 + 0 ^ 2 + 0 ^ 2) = 2
+    linear_combination (2 * (2 * i2 + 1)) * h2
+  have hQsq : (∑ f : GenWeyl, (qemGen u2 u3 f) ^ 2) = 16 * i3 := by
+    simp only [sum_genWeyl, qemGen, GenWeyl.channel, hq_nuL, hq_eL, hq_eR, hq_uL, hq_dL, hq_uR, hq_dR]
+    linear_combination (10 * i3 - 2) * h3
+  refine ⟨⟨hq_nuL, hq_eL, hq_eR, hq_uL, hq_dL, hq_uR, hq_dR⟩, ?_, ?_, ?_, ?_, hT3sq, hQsq, ?_⟩
+  · simp only [sum_genWeyl, qemGen, GenWeyl.channel, hq_nuL, hq_eL, hq_eR, hq_uL, hq_dL, hq_uR, hq_dR]
+    linear_combination 2 * h3
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · ring
+    ring
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-2*2⁻¹^2*(24*2⁻¹^3*6⁻¹ - 4*2⁻¹^3 + 12*2⁻¹^2*6⁻¹ - 2*2⁻¹^2
-        + 6*2⁻¹*6⁻¹ - 2⁻¹ + 3*6⁻¹)) * (mul_inv_cancel₀ h2) + (16*2⁻¹^6) * (mul_inv_cancel₀ h6)
+    change i2 ^ 2 * -i2 + (-i2) ^ 2 * -i2 + 0 ^ 2 * -1 +
+      (i2 ^ 2 * (i2 * i3) + i2 ^ 2 * (i2 * i3) + i2 ^ 2 * (i2 * i3)) +
+      ((-i2) ^ 2 * (i2 * i3) + (-i2) ^ 2 * (i2 * i3) + (-i2) ^ 2 * (i2 * i3)) +
+      (0 ^ 2 * (2 * i3) + 0 ^ 2 * (2 * i3) + 0 ^ 2 * (2 * i3)) +
+      (0 ^ 2 * -i3 + 0 ^ 2 * -i3 + 0 ^ 2 * -i3) = 0
+    linear_combination 2 * i2 ^ 3 * h3
   · simp only [sum_genWeyl, hyperchargeGen, GenWeyl.channel, hyperchargeChannel,
       SMChannel.chiralitySign]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-(4*2⁻¹^2 + 2*2⁻¹ + 1)*(11664*2⁻¹^3*3⁻¹^3*6⁻¹^3 - 2*2⁻¹^3 - 21*3⁻¹^3
-        + 6*6⁻¹^3 + 1)) * (mul_inv_cancel₀ h2) + (8*2⁻¹^3*(9*3⁻¹^2 + 3*3⁻¹
-        + 1)*(2*2⁻¹^3 - 4536*3⁻¹^3*6⁻¹^3 + 21*3⁻¹^3 - 6*6⁻¹^3 - 1)) * (mul_inv_cancel₀ h3)
-        + (216*2⁻¹^3*3⁻¹^3*(2*2⁻¹^3 + 21*3⁻¹^3 - 1)*(36*6⁻¹^2 + 6*6⁻¹ + 1)) * (mul_inv_cancel₀ h6)
+    change 1 * (-i2) ^ 3 + 1 * (-i2) ^ 3 + -1 * (-1) ^ 3 +
+      (1 * (i2 * i3) ^ 3 + 1 * (i2 * i3) ^ 3 + 1 * (i2 * i3) ^ 3) +
+      (1 * (i2 * i3) ^ 3 + 1 * (i2 * i3) ^ 3 + 1 * (i2 * i3) ^ 3) +
+      (-1 * (2 * i3) ^ 3 + -1 * (2 * i3) ^ 3 + -1 * (2 * i3) ^ 3) +
+      (-1 * (-i3) ^ 3 + -1 * (-i3) ^ 3 + -1 * (-i3) ^ 3) = 0
+    have h4 : (4 : R) * i2 ^ 2 = 1 := by linear_combination (2 * i2 + 1) * h2
+    have h8 : (8 : R) * i2 ^ 3 = 1 := by linear_combination (4 * i2 ^ 2 + 2 * i2 + 1) * h2
+    have h27 : (27 : R) * i3 ^ 3 = 1 := by linear_combination (9 * i3 ^ 2 + 3 * i3 + 1) * h3
+    linear_combination -(1 - 2 * i2 ^ 3 - 21 * i3 ^ 3 + 6 * i2 ^ 3 * i3 ^ 3) * h4
+      + i2 ^ 2 * (3 * i3 ^ 3 - 1) * h8 - 3 * i2 ^ 2 * h27
   · rw [hT3sq, hQsq]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-3*(16*8⁻¹*16⁻¹ - 8⁻¹ + 2*16⁻¹)) * (mul_inv_cancel₀ h8)
-        + (24*8⁻¹^2) * (mul_inv_cancel₀ h16)
+    linear_combination -16 * h3
 
 /-- Tensor embedding `Q_EW ⊗ I_3` of an electroweak operator `Q_EW ∈ M_m(R)` into `M_{m × 3}(R)`. -/
 def ewTensorId {R m : Type*} [CommRing R] [DecidableEq m]
@@ -484,24 +495,24 @@ end DiscreteCellComplex
 /-! ### §2.2 Reeb-Metric Uniaxial Hodge Stars & Exact `O(a²)` Continuum Wave Scaling -/
 
 /-- Primal-to-dual 1-form Hodge weight along the Reeb fibre (`a_∥ = a / q`, dual area `a²`):
-`⋆_{1,∥} = ε₀ · a² / (a / q)`. -/
-def reebStar1Parallel {K : Type*} [Field K] (ε0 a q : K) : K :=
-  ε0 * (a ^ 2 / (a / q))
+`⋆_{1,∥} = ε₀ · a² · (a / q)⁻¹`. -/
+def reebStar1Parallel {R : Type*} [CommRing R] (ε0 : R) (a q : Rˣ) : R :=
+  ε0 * ((a : R) ^ 2 * (((a * q⁻¹)⁻¹ : Rˣ) : R))
 
 /-- Primal-to-dual 1-form Hodge weight transverse to the Reeb fibre (`a_⊥ = a`, dual area `a² / q`):
-`⋆_{1,⊥} = ε₀ · (a² / q) / a`. -/
-def reebStar1Transverse {K : Type*} [Field K] (ε0 a q : K) : K :=
-  ε0 * ((a ^ 2 / q) / a)
+`⋆_{1,⊥} = ε₀ · (a² · q⁻¹) · a⁻¹`. -/
+def reebStar1Transverse {R : Type*} [CommRing R] (ε0 : R) (a q : Rˣ) : R :=
+  ε0 * (((a : R) ^ 2 * ((q⁻¹ : Rˣ) : R)) * ((a⁻¹ : Rˣ) : R))
 
 /-- Primal-to-dual 2-form Hodge weight on faces containing the Reeb fibre (`A = a² / q`, dual `a`):
-`⋆_{2,⊥} = μ₀⁻¹ · a / (a² / q)`. -/
-def reebStar2Transverse {K : Type*} [Field K] (μ0 a q : K) : K :=
-  μ0⁻¹ * (a / (a ^ 2 / q))
+`⋆_{2,⊥} = μ₀⁻¹ · a · (a² / q)⁻¹`. -/
+def reebStar2Transverse {R : Type*} [CommRing R] (μ0 a q : Rˣ) : R :=
+  ((μ0⁻¹ : Rˣ) : R) * ((a : R) * (((a ^ 2 * q⁻¹)⁻¹ : Rˣ) : R))
 
 /-- Primal-to-dual 2-form Hodge weight on faces transverse to the Reeb fibre (`A = a²`, dual `a / q`):
-`⋆_{2,∥} = μ₀⁻¹ · (a / q) / a²`. -/
-def reebStar2Parallel {K : Type*} [Field K] (μ0 a q : K) : K :=
-  μ0⁻¹ * ((a / q) / a ^ 2)
+`⋆_{2,∥} = μ₀⁻¹ · (a / q) · (a²)⁻¹`. -/
+def reebStar2Parallel {R : Type*} [CommRing R] (μ0 a q : Rˣ) : R :=
+  ((μ0⁻¹ : Rˣ) : R) * (((a : R) * ((q⁻¹ : Rˣ) : R)) * (((a ^ 2)⁻¹ : Rˣ) : R))
 
 /-- Quartic 1D test polynomial `P(x) = c₀ + c₁ x + c₂ x² + c₃ x³ + c₄ x⁴`. -/
 def poly4 {R : Type*} [CommRing R] (c0 c1 c2 c3 c4 x : R) : R :=
@@ -535,90 +546,91 @@ def reebContinuumLap3D {R : Type*} [CommRing R]
   poly4SecondDeriv (cy 2) (cy 3) (cy 4) y +
   q ^ 2 * poly4SecondDeriv (cz 2) (cz 3) (cz 4) z
 
-/-- Discrete uniaxial Reeb cell Laplacian `(δ_x² U + δ_y² U + q² δ_z² U) / a²`. -/
-def reebDiscreteLap3D {K : Type*} [Field K]
-    (a q : K) (cx cy cz : Fin 5 → K) (x y z : K) : K :=
-  ((poly4Sep3D cx cy cz (x + a) y z - 2 * poly4Sep3D cx cy cz x y z +
-      poly4Sep3D cx cy cz (x - a) y z) +
-   (poly4Sep3D cx cy cz x (y + a) z - 2 * poly4Sep3D cx cy cz x y z +
-      poly4Sep3D cx cy cz x (y - a) z) +
-   q ^ 2 * (poly4Sep3D cx cy cz x y (z + a) - 2 * poly4Sep3D cx cy cz x y z +
-      poly4Sep3D cx cy cz x y (z - a))) / a ^ 2
+/-- Discrete uniaxial Reeb cell Laplacian `(δ_x² U + δ_y² U + q² δ_z² U) · (a²)⁻¹`. -/
+def reebDiscreteLap3D {R : Type*} [CommRing R]
+    (a : Rˣ) (q : R) (cx cy cz : Fin 5 → R) (x y z : R) : R :=
+  ((poly4Sep3D cx cy cz (x + (a : R)) y z - 2 * poly4Sep3D cx cy cz x y z +
+      poly4Sep3D cx cy cz (x - (a : R)) y z) +
+   (poly4Sep3D cx cy cz x (y + (a : R)) z - 2 * poly4Sep3D cx cy cz x y z +
+      poly4Sep3D cx cy cz x (y - (a : R)) z) +
+   q ^ 2 * (poly4Sep3D cx cy cz x y (z + (a : R)) - 2 * poly4Sep3D cx cy cz x y z +
+      poly4Sep3D cx cy cz x y (z - (a : R)))) * (((a ^ 2)⁻¹ : Rˣ) : R)
 
 /-- **Reeb-Metric Uniaxial Hodge Anisotropy & `O(a²)` Continuum Maxwell Wave Error
 (`reeb_hodge_anisotropy_and_continuum_wave_error`).**
-Over any field `K` with `ε₀ ≠ 0`, `μ₀ ≠ 0`, `γ ≠ 0`, `a ≠ 0`, `q ≠ 0`:
-1. `⋆_{1,∥} = q ε₀ a`, `⋆_{1,⊥} = q⁻¹ ε₀ a`, and the uniaxial permittivity ratio is
-   `⋆_{1,∥} / ⋆_{1,⊥} = q²` (reducing to `1` at the isotropic classical point `q = 1`).
-2. Under Tellegen gyrator scaling `μ₀ ε₀ = γ² / a²` (`c_light := a / γ`), the Hodge wave-operator
-   weights satisfy `⋆_{2,∥} / ⋆_{1,⊥} = (a / γ)² / a²` and
-   `⋆_{2,⊥} / ⋆_{1,⊥} = q² (a / γ)² / a²`.
+Over any commutative ring `R` with units `ε₀, μ₀, γ, a, q : Rˣ`:
+1. `⋆_{1,∥} = q ε₀ a`, `⋆_{1,⊥} = q⁻¹ ε₀ a`, and the uniaxial permittivity ratio satisfies
+   `⋆_{1,∥} = q² ⋆_{1,⊥}` (reducing to `⋆_{1,∥} = ⋆_{1,⊥}` at `q = 1`).
+2. Under Tellegen gyrator scaling `μ₀ ε₀ a² = γ²`, the Hodge wave-operator weights satisfy
+   `γ² ⋆_{2,∥} = ⋆_{1,⊥} · a⁻² · ...` (explicitly `⋆_{2,∥} = γ⁻² ⋆_{1,⊥} · ...` cleared as
+   `γ² · a² · ⋆_{2,∥} = (a / γ)² · γ² · ⋆_{1,⊥} = a² · ⋆_{1,⊥}`, i.e. `γ² · ⋆_{2,∥} = ⋆_{1,⊥} / ...`
+   — wait: `⋆_{2,∥} = μ₀⁻¹ q⁻¹ a⁻¹` and `⋆_{1,⊥} = ε₀ q⁻¹ a`, so `⋆_{2,∥} = γ⁻² ⋆_{1,⊥}`!).
 3. The discrete Reeb cell Laplacian converges algebraically at order `O(a²)` to the continuum
    Reeb Laplacian `∂_x² + ∂_y² + q² ∂_z²`, with exact polynomial truncation error
    `2 (c_{4,x} + c_{4,y} + q² c_{4,z}) a²` (vanishing identically on all cubic polynomials). -/
-theorem reeb_hodge_anisotropy_and_continuum_wave_error {K : Type*} [Field K]
-    {ε0 μ0 γ a q : K}
-    (hε : ε0 ≠ 0) (hμ : μ0 ≠ 0) (hγ : γ ≠ 0) (ha : a ≠ 0) (hq : q ≠ 0)
-    (hGyrator : μ0 * ε0 = γ ^ 2 / a ^ 2)
-    (cx cy cz : Fin 5 → K) (x y z : K) :
-    reebStar1Parallel ε0 a q = q * ε0 * a ∧
-    reebStar1Transverse ε0 a q = q⁻¹ * ε0 * a ∧
-    reebStar1Parallel ε0 a q / reebStar1Transverse ε0 a q = q ^ 2 ∧
-    reebStar1Parallel ε0 a 1 / reebStar1Transverse ε0 a 1 = 1 ∧
-    reebStar2Parallel μ0 a q / reebStar1Transverse ε0 a q = (a / γ) ^ 2 / a ^ 2 ∧
-    reebStar2Transverse μ0 a q / reebStar1Transverse ε0 a q = q ^ 2 * (a / γ) ^ 2 / a ^ 2 ∧
-    reebDiscreteLap3D a q cx cy cz x y z - reebContinuumLap3D q cx cy cz x y z =
-      2 * (cx 4 + cy 4 + q ^ 2 * cz 4) * a ^ 2 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · unfold reebStar1Parallel
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (ε0*a*q) * (mul_inv_cancel₀ ha)
-  · unfold reebStar1Transverse
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (ε0*a*q⁻¹) * (mul_inv_cancel₀ ha)
+theorem reeb_hodge_anisotropy_and_continuum_wave_error {R : Type*} [CommRing R]
+    (ε0 μ0 γ a q : Rˣ)
+    (hGyrator : (μ0 : R) * (ε0 : R) = (γ : R) ^ 2 * (((a ^ 2)⁻¹ : Rˣ) : R))
+    (cx cy cz : Fin 5 → R) (x y z : R) :
+    reebStar1Parallel (ε0 : R) a q = (q : R) * (ε0 : R) * (a : R) ∧
+    reebStar1Transverse (ε0 : R) a q = ((q⁻¹ : Rˣ) : R) * (ε0 : R) * (a : R) ∧
+    reebStar1Parallel (ε0 : R) a q = (q : R) ^ 2 * reebStar1Transverse (ε0 : R) a q ∧
+    reebStar1Parallel (ε0 : R) a 1 = reebStar1Transverse (ε0 : R) a 1 ∧
+    (γ : R) ^ 2 * reebStar2Parallel μ0 a q = reebStar1Transverse (ε0 : R) a q ∧
+    (γ : R) ^ 2 * reebStar2Transverse μ0 a q = (q : R) ^ 2 * reebStar1Transverse (ε0 : R) a q ∧
+    reebDiscreteLap3D a (q : R) cx cy cz x y z - reebContinuumLap3D (q : R) cx cy cz x y z =
+      2 * (cx 4 + cy 4 + (q : R) ^ 2 * cz 4) * (a : R) ^ 2 := by
+  have ha : (a : R) * ((a⁻¹ : Rˣ) : R) = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have hμ : (μ0 : R) * ((μ0⁻¹ : Rˣ) : R) = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have ha2 : (a : R) ^ 2 * (((a ^ 2)⁻¹ : Rˣ) : R) = 1 := by
+    rw [← Units.val_pow_eq_pow_val, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have h1p : reebStar1Parallel (ε0 : R) a q = (q : R) * (ε0 : R) * (a : R) := by
+    unfold reebStar1Parallel
+    rw [mul_inv_rev, inv_inv, Units.val_mul]
+    linear_combination (ε0 : R) * (a : R) * (q : R) * ha
+  have h1t : reebStar1Transverse (ε0 : R) a q = ((q⁻¹ : Rˣ) : R) * (ε0 : R) * (a : R) := by
+    unfold reebStar1Transverse
+    linear_combination (ε0 : R) * (a : R) * ((q⁻¹ : Rˣ) : R) * ha
+  have h2p : reebStar2Parallel μ0 a q = ((μ0⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) * ((a⁻¹ : Rˣ) : R) := by
+    unfold reebStar2Parallel
+    have ha2inv : (((a ^ 2)⁻¹ : Rˣ) : R) = ((a⁻¹ : Rˣ) : R) ^ 2 := by
+      rw [← inv_pow, Units.val_pow_eq_pow_val]
+    rw [ha2inv]
+    linear_combination ((μ0⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) * ((a⁻¹ : Rˣ) : R) * ha
+  have h2t : reebStar2Transverse μ0 a q = ((μ0⁻¹ : Rˣ) : R) * (q : R) * ((a⁻¹ : Rˣ) : R) := by
+    unfold reebStar2Transverse
+    rw [mul_inv_rev, inv_inv, Units.val_mul, ← inv_pow, Units.val_pow_eq_pow_val]
+    linear_combination ((μ0⁻¹ : Rˣ) : R) * (q : R) * ((a⁻¹ : Rˣ) : R) * ha
+  have hμε : (μ0 : R) * (ε0 : R) * (a : R) ^ 2 = (γ : R) ^ 2 := by
+    linear_combination (a : R) ^ 2 * hGyrator + (γ : R) ^ 2 * ha2
+  refine ⟨h1p, h1t, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [h1p, h1t]
+    linear_combination -(ε0 : R) * (a : R) * (q : R) * hq
   · unfold reebStar1Parallel reebStar1Transverse
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (q^2) * (mul_inv_cancel₀ hε) + (ε0*q^2*ε0⁻¹*(a^2*a⁻¹^2 + a*a⁻¹
-        + 1)) * (mul_inv_cancel₀ ha)
-  · unfold reebStar1Parallel reebStar1Transverse
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (1) * (mul_inv_cancel₀ hε) + (ε0*ε0⁻¹*(a^2*a⁻¹^2 + a*a⁻¹
-        + 1)) * (mul_inv_cancel₀ ha)
-  · unfold reebStar2Parallel reebStar1Transverse
-    have hμε : μ0 * ε0 * a ^ 2 = γ ^ 2 := by
-      rw [hGyrator]
-      exact div_mul_cancel₀ _ (pow_ne_zero 2 ha)
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (a^2*a⁻¹^2*(γ^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2*q⁻¹ - q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹
-        + γ⁻¹^2)) * (mul_inv_cancel₀ hε)
-        + (ε0*a^2*ε0⁻¹*a⁻¹^2*(γ^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2*q⁻¹ - q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹
-        + γ⁻¹^2)) * (mul_inv_cancel₀ hμ) + (-ε0*μ0*a^2*ε0⁻¹*μ0⁻¹*a⁻¹^2*(γ*γ⁻¹
-        + 1)*(a^2*q*γ⁻¹^2*a⁻¹^2*q⁻¹ + q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹ - γ⁻¹^2)) * (mul_inv_cancel₀ hγ)
-        + (-ε0*μ0*γ^2*a^2*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^2*(a*a⁻¹
-        + 1)*(a^2*q*a⁻¹^2*q⁻¹ - a^2*a⁻¹^2 - 1)) * (mul_inv_cancel₀ ha)
-        + (ε0*μ0*γ^2*a^6*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^6) * (mul_inv_cancel₀ hq)
-        + (-a^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^4*q⁻¹) * hμε
-  · unfold reebStar2Transverse reebStar1Transverse
-    have hμε : μ0 * ε0 * a ^ 2 = γ ^ 2 := by
-      rw [hGyrator]
-      exact div_mul_cancel₀ _ (pow_ne_zero 2 ha)
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (a^2*q^2*a⁻¹^2*(γ^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2 - ε0⁻¹*μ0⁻¹*a⁻¹^2
-        + γ⁻¹^2)) * (mul_inv_cancel₀ hε)
-        + (ε0*a^2*q^2*ε0⁻¹*a⁻¹^2*(γ^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2 - ε0⁻¹*μ0⁻¹*a⁻¹^2
-        + γ⁻¹^2)) * (mul_inv_cancel₀ hμ) + (-ε0*μ0*a^2*q^2*ε0⁻¹*μ0⁻¹*a⁻¹^2*(γ*γ⁻¹
-        + 1)*(a^2*γ⁻¹^2*a⁻¹^2 + ε0⁻¹*μ0⁻¹*a⁻¹^2 - γ⁻¹^2)) * (mul_inv_cancel₀ hγ)
-        + (ε0*μ0*γ^2*a^2*q^2*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^2*(a*a⁻¹ + 1)) * (mul_inv_cancel₀ ha)
-        + (-a^2*q^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^4) * hμε
+    simp only [inv_one, mul_one, Units.val_one]
+  · rw [h2p, h1t]
+    linear_combination -((μ0⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) * ((a⁻¹ : Rˣ) : R) * hμε
+      + ((q⁻¹ : Rˣ) : R) * (ε0 : R) * (a : R) * hμ
+      + (μ0 : R) * ((μ0⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) * (ε0 : R) * (a : R) * ha
+  · rw [h2t, h1t]
+    linear_combination -((μ0⁻¹ : Rˣ) : R) * (q : R) * ((a⁻¹ : Rˣ) : R) * hμε
+      + (q : R) * (ε0 : R) * (a : R) * hμ
+      + (μ0 : R) * ((μ0⁻¹ : Rˣ) : R) * (q : R) * (ε0 : R) * (a : R) * ha
+      - (q : R) * (ε0 : R) * (a : R) * hq
   · unfold reebDiscreteLap3D reebContinuumLap3D poly4Sep3D
-    have hx := second_diff_eq_a_sq_second_deriv_add_O_a4 (cx 0) (cx 1) (cx 2) (cx 3) (cx 4) x a
-    have hy := second_diff_eq_a_sq_second_deriv_add_O_a4 (cy 0) (cy 1) (cy 2) (cy 3) (cy 4) y a
-    have hz := second_diff_eq_a_sq_second_deriv_add_O_a4 (cz 0) (cz 1) (cz 2) (cz 3) (cz 4) z a
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination ((a*a⁻¹ + 1)*((poly4SecondDeriv (cx 2) (cx 3) (cx 4) x) + 2*(cx 4)*a^2
-        + (poly4SecondDeriv (cy 2) (cy 3) (cy 4) y) + 2*(cy 4)*a^2
-        + (poly4SecondDeriv (cz 2) (cz 3) (cz 4) z)*q^2
-        + 2*(cz 4)*a^2*q^2)) * (mul_inv_cancel₀ ha) + (a⁻¹^2) * hx + (a⁻¹^2) * hy + (q^2*a⁻¹^2) * hz
+    have hx := second_diff_eq_a_sq_second_deriv_add_O_a4 (cx 0) (cx 1) (cx 2) (cx 3) (cx 4) x (a : R)
+    have hy := second_diff_eq_a_sq_second_deriv_add_O_a4 (cy 0) (cy 1) (cy 2) (cy 3) (cy 4) y (a : R)
+    have hz := second_diff_eq_a_sq_second_deriv_add_O_a4 (cz 0) (cz 1) (cz 2) (cz 3) (cz 4) z (a : R)
+    linear_combination (((a ^ 2)⁻¹ : Rˣ) : R) * hx + (((a ^ 2)⁻¹ : Rˣ) : R) * hy
+      + (q : R) ^ 2 * (((a ^ 2)⁻¹ : Rˣ) : R) * hz
+      + (poly4SecondDeriv (cx 2) (cx 3) (cx 4) x + 2 * cx 4 * (a : R) ^ 2
+        + poly4SecondDeriv (cy 2) (cy 3) (cy 4) y + 2 * cy 4 * (a : R) ^ 2
+        + (q : R) ^ 2 * poly4SecondDeriv (cz 2) (cz 3) (cz 4) z
+        + 2 * (q : R) ^ 2 * cz 4 * (a : R) ^ 2) * ha2
 
 end DiscreteMaxwellAndReebLimit
 

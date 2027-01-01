@@ -1,0 +1,19 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.216Z\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-empirics/meqou-empirics.ts:18
+msgctxt "abstract"
+msgid "Volume 3: Empirics of *Models and Empirics of Quantum Observable Universes*. The five papers are read in order: 0 Foundations, 1 Geometry and Mass, 2 The Standard Model and Matter, 3 Empirics, and the Annexes."
+msgstr ""
+
+#: folio/meqou-empirics/meqou-empirics.ts:13
+msgctxt "title"
+msgid "Models and Empirics of Quantum Observable Universes, Volume 3: Empirics"
+msgstr ""

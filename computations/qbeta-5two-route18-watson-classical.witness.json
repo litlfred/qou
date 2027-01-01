@@ -116,5 +116,15 @@
     "deriv_is_zagier": "hasDerivAt_rogersL is Zagier's L'(x), verbatim, and he names that formula as the route to all the functional equations -- which is how Abel was proved here.",
     "CORRECTION": "qou-rstq claimed the purely-imaginary cut jump 'is written down nowhere'. It is in Zagier Ch. I SS3: Li_2 jumps by 2*pi*i*log|z| across [1, inf). Standard; cite it rather than claiming folklore.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route18_watson_classical_probe.py",
+  "scriptHash": "230f7173636b",
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:29:25.437478+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

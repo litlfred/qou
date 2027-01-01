@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-poincare-sphere-ohtsuki-slope-prior-art",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:poincare-sphere-ohtsuki-slope-prior-art",
+  "kind": "remark",
+  "title": "Prior art: the Ohtsuki series of $\\Sigma(2,3,5)$ grows like $(30/\\pi^2)^n\\,n!$",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-klein-bring-icosahedral-bridge",
+  "cites": [
+    "references/habiro2008",
+    "references/jacoby-lawrence2004",
+    "references/habiro2002-sl2",
+    "references/habiro2004cyclotomic"
+  ],
+  "tags": [
+    "ohtsuki-series",
+    "poincare-sphere",
+    "wrt-invariant",
+    "bar-involution",
+    "prior-art"
+  ],
+  "text": "poincare-sphere-ohtsuki-slope-prior-art.md",
+  "provenance": "authored"
+}

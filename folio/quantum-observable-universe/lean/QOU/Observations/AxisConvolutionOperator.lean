@@ -31,13 +31,15 @@ namespace QOU.Observations.AxisConvolutionOperator
 
 open QOU.Observations.KnotConvolutionOperator
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- Quantum integer in `v` with `q = v²`: `(q^n − q^{−n}) (q − q^{−1})⁻¹`. -/
-def qn (v : F) (n : ℤ) : F := (v ^ (2 * n) - v ^ (-(2 * n))) / (v ^ 2 - v ^ (-2 : ℤ))
+/-- Quantum integer in `v : Fˣ` with `q = v²`: `(q^n − q^{−n}) · (q − q^{−1})⁻¹` via `Ring.inverse`. -/
+noncomputable def qn (v : Fˣ) (n : ℤ) : F :=
+  (((v ^ (2 * n) : Fˣ) : F) - ((v ^ (-(2 * n)) : Fˣ) : F)) *
+    Ring.inverse (((v ^ (2 : ℤ) : Fˣ) : F) - ((v ^ (-2 : ℤ) : Fˣ) : F))
 
 /-- Ribbon twist on the module of quantum dimension `d`: `θ_d = v^{d² − 1} = q^{2J(J+1)}`. -/
-def theta (v : F) (d : ℤ) : F := v ^ (d ^ 2 - 1)
+def theta (v : Fˣ) (d : ℤ) : F := ((v ^ (d ^ 2 - 1) : Fˣ) : F)
 
 /-- Telescoping along a string of step `−2`. -/
 theorem telescope (G : ℤ → F) (x : ℤ) (b : ℕ) :
@@ -50,77 +52,81 @@ theorem telescope (G : ℤ → F) (x : ℤ) (b : ℕ) :
     ring_nf
 
 /-- One fusion summand, multiplied out: `θ_d [d] (q − q⁻¹) = v^{(d+1)²−2} − v^{(d−1)²−2}`. -/
-theorem theta_qn (v : F) (hv : v ≠ 0) (d : ℤ) :
-    theta v d * (v ^ (2 * d) - v ^ (-(2 * d))) =
-      v ^ ((d + 1) ^ 2 - 2) - v ^ ((d - 1) ^ 2 - 2) := by
+theorem theta_qn (v : Fˣ) (d : ℤ) :
+    theta v d * (((v ^ (2 * d) : Fˣ) : F) - ((v ^ (-(2 * d)) : Fˣ) : F)) =
+      ((v ^ ((d + 1) ^ 2 - 2) : Fˣ) : F) - ((v ^ ((d - 1) ^ 2 - 2) : Fˣ) : F) := by
   unfold theta
-  rw [mul_sub, ← zpow_add₀ hv, ← zpow_add₀ hv]
-  congr 2 <;> ring
+  rw [mul_sub, ← Units.val_mul, ← Units.val_mul, ← zpow_add, ← zpow_add]
+  congr 2 <;> congr 1 <;> ring
 
 /-- **Encircling (Hopf) fusion sum.** For blocks of quantum dimensions `a` and `b`,
 `Σ_{k<b} [d_k] θ_{d_k} = θ_a θ_b [ab]` with `d_k = a + b − 1 − 2k`. When `b ≤ a` the `d_k` are
 exactly the dimensions in `V_a ⊗ V_b`. Stated before dividing by `q − q⁻¹`. -/
-theorem hopf_encircling (v : F) (hv : v ≠ 0) (a : ℤ) (b : ℕ) :
+theorem hopf_encircling (v : Fˣ) (a : ℤ) (b : ℕ) :
     ∑ k ∈ Finset.range b, theta v (a + b - 1 - 2 * k) *
-        (v ^ (2 * (a + b - 1 - 2 * k)) - v ^ (-(2 * (a + b - 1 - 2 * k)))) =
-      theta v a * theta v b * (v ^ (2 * (a * b)) - v ^ (-(2 * (a * b)))) := by
-  have h := telescope (fun e : ℤ => v ^ (e ^ 2 - 2)) (a + b) b
-  simp only at h
+        (((v ^ (2 * (a + b - 1 - 2 * k)) : Fˣ) : F) - ((v ^ (-(2 * (a + b - 1 - 2 * k))) : Fˣ) : F)) =
+      theta v a * theta v b * (((v ^ (2 * (a * b)) : Fˣ) : F) - ((v ^ (-(2 * (a * b))) : Fˣ) : F)) := by
+  have h := telescope (fun e : ℤ => ((v ^ (e ^ 2 - 2) : Fˣ) : F)) (a + b) b
+  try simp only at h
   have hl : ∀ k ∈ Finset.range b,
       theta v (a + b - 1 - 2 * k) *
-        (v ^ (2 * (a + b - 1 - 2 * k)) - v ^ (-(2 * (a + b - 1 - 2 * k)))) =
-      v ^ ((a + b - 2 * k) ^ 2 - 2) - v ^ ((a + b - 2 * k - 2) ^ 2 - 2) := by
+        (((v ^ (2 * (a + b - 1 - 2 * k)) : Fˣ) : F) - ((v ^ (-(2 * (a + b - 1 - 2 * k))) : Fˣ) : F)) =
+      ((v ^ ((a + b - 2 * k) ^ 2 - 2) : Fˣ) : F) - ((v ^ ((a + b - 2 * k - 2) ^ 2 - 2) : Fˣ) : F) := by
     intro k _
-    rw [theta_qn v hv]
-    congr 2 <;> ring
+    rw [theta_qn v]
+    congr 2 <;> congr 1 <;> ring
   rw [Finset.sum_congr rfl hl, h]
   unfold theta
-  rw [mul_sub, ← zpow_add₀ hv, ← zpow_add₀ hv, ← zpow_add₀ hv]
-  congr 2 <;> ring
+  rw [mul_sub, ← Units.val_mul, ← Units.val_mul, ← Units.val_mul, ← zpow_add, ← zpow_add, ← zpow_add]
+  congr 2 <;> congr 1 <;> ring
 
 /-- Character of the colour-`b` module at `K = q^a`: `Σ_{m<b} q^{a(b−1−2m)}`. -/
-def charSum (v : F) (a : ℤ) (b : ℕ) : F :=
-  ∑ m ∈ Finset.range b, v ^ (2 * a * (b - 1 - 2 * m))
+def charSum (v : Fˣ) (a : ℤ) (b : ℕ) : F :=
+  ∑ m ∈ Finset.range b, ((v ^ (2 * a * (b - 1 - 2 * m)) : Fˣ) : F)
 
 /-- **The encircling scalar is a character**: `[a] · Σ_{m<b} q^{a(b−1−2m)} = [ab]`, stated
 before dividing by `q − q⁻¹`. -/
-theorem charSum_mul (v : F) (hv : v ≠ 0) (a : ℤ) (b : ℕ) :
-    (v ^ (2 * a) - v ^ (-(2 * a))) * charSum v a b = v ^ (2 * (a * b)) - v ^ (-(2 * (a * b))) := by
-  have h := telescope (fun e : ℤ => v ^ (2 * a * e)) b b
-  simp only at h
+theorem charSum_mul (v : Fˣ) (a : ℤ) (b : ℕ) :
+    (((v ^ (2 * a) : Fˣ) : F) - ((v ^ (-(2 * a)) : Fˣ) : F)) * charSum v a b =
+      ((v ^ (2 * (a * b)) : Fˣ) : F) - ((v ^ (-(2 * (a * b))) : Fˣ) : F) := by
+  have h := telescope (fun e : ℤ => ((v ^ (2 * a * e) : Fˣ) : F)) b b
+  try simp only at h
   unfold charSum
   rw [Finset.mul_sum]
   have hl : ∀ m ∈ Finset.range b,
-      (v ^ (2 * a) - v ^ (-(2 * a))) * v ^ (2 * a * ((b : ℤ) - 1 - 2 * m)) =
-      v ^ (2 * a * ((b : ℤ) - 2 * m)) - v ^ (2 * a * ((b : ℤ) - 2 * m - 2)) := by
+      (((v ^ (2 * a) : Fˣ) : F) - ((v ^ (-(2 * a)) : Fˣ) : F)) *
+        ((v ^ (2 * a * ((b : ℤ) - 1 - 2 * m)) : Fˣ) : F) =
+      ((v ^ (2 * a * ((b : ℤ) - 2 * m)) : Fˣ) : F) -
+        ((v ^ (2 * a * ((b : ℤ) - 2 * m - 2)) : Fˣ) : F) := by
     intro m _
-    rw [sub_mul, ← zpow_add₀ hv, ← zpow_add₀ hv]
-    congr 2 <;> ring
+    rw [sub_mul, ← Units.val_mul, ← Units.val_mul, ← zpow_add, ← zpow_add]
+    congr 2 <;> congr 1 <;> ring
   rw [Finset.sum_congr rfl hl, h]
-  congr 2 <;> ring
+  congr 2 <;> congr 1 <;> ring
 
 /-- **The axis is invisible at `q = 1`**: the scalar is `b = N` on every block. -/
-theorem charSum_at_one (a : ℤ) (b : ℕ) : charSum (1 : F) a b = b := by
+theorem charSum_at_one (a : ℤ) (b : ℕ) : charSum (1 : Fˣ) a b = b := by
   simp [charSum]
 
 /-- The axis coloured `N` as a central convolution operator: scalar `s_a(N)` on the block of
 quantum dimension `a`. -/
-def axisOp (v : F) (N : ℕ) : ConvOp F := ⟨fun a => charSum v a N⟩
+def axisOp (v : Fˣ) (N : ℕ) : ConvOp F := ⟨fun a => charSum v a N⟩
 
 /-- The mass of `closure(β) ∪ axis` from the isotypic characters `χ_a(β)` of the braid (block of
 quantum dimension `a`, multiplicity trace times `[a]`, framed) and the axis framing factor. -/
-def axisMass (v : F) (N : ℕ) (blocks : Finset ℕ) (χ : ℕ → F) (frame : F) : F :=
+def axisMass (v : Fˣ) (N : ℕ) (blocks : Finset ℕ) (χ : ℕ → F) (frame : F) : F :=
   frame * ∑ a ∈ blocks, χ a * (axisOp v N).c a
 
 /-- At `q = 1` the axis multiplies the closure mass by `N`: it cannot separate braids with the
 same closure there. -/
 theorem axisMass_at_one (N : ℕ) (blocks : Finset ℕ) (χ : ℕ → F) (frame : F) :
-    axisMass (1 : F) N blocks χ frame = N * (frame * ∑ a ∈ blocks, χ a) := by
+    axisMass (1 : Fˣ) N blocks χ frame = N * (frame * ∑ a ∈ blocks, χ a) := by
   simp only [axisMass, axisOp, charSum_at_one, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
 /-- Colour 2 (the fundamental axis): `s_a(2) = q^a + q^{−a}`. -/
-theorem charSum_two (v : F) (a : ℤ) : charSum v a 2 = v ^ (2 * a) + v ^ (-(2 * a)) := by
+theorem charSum_two (v : Fˣ) (a : ℤ) :
+    charSum v a 2 = ((v ^ (2 * a) : Fˣ) : F) + ((v ^ (-(2 * a)) : Fˣ) : F) := by
   simp [charSum, Finset.sum_range_succ]
 
 end QOU.Observations.AxisConvolutionOperator

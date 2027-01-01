@@ -136,12 +136,12 @@ theorem dvd_coeff_of_ev {f : (ratAt p)[X]} {c : ℕ} (hc : c ≤ p - 1) {d : R}
   have hF0 : ev p (ζ - 1) F = 0 := by rw [hF, map_sub, map_mul, map_pow, ev_X, h, sub_self]
   have hr : F %ₘ psi p = 0 := by
     apply eq_zero_of_ev hζ
-    · have := congrArg (ev p (ζ - 1)) (modByMonic_add_div F hm)
+    · have := congrArg (ev p (ζ - 1)) (modByMonic_add_div F (psi p))
       rwa [map_add, map_mul, ev_psi hζ, zero_mul, add_zero, hF0] at this
     · have := degree_modByMonic_lt F hm
       rwa [degree_eq_natDegree hm.ne_zero, hdeg] at this
   have hq : F = psi p * (F /ₘ psi p) := by
-    have := modByMonic_add_div F hm
+    have := modByMonic_add_div F (psi p)
     rw [hr, zero_add] at this
     exact this.symm
   have hcoef : f.coeff n = F.coeff n := by

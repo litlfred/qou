@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-removable-curls-force-a-disc",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:removable-curls-force-a-disc",
+  "kind": "proposition",
+  "title": "Removable curls force a circle that bounds a disc",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-closure",
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-removable-curls-force-a-disc"
+  ],
+  "tags": [
+    "braid-closure",
+    "skein-algebra",
+    "curl",
+    "temperley-lieb",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.BraidClosurePlacement.removable_curls_iff_disc",
+  "text": "removable-curls-force-a-disc.md",
+  "provenance": "authored"
+}

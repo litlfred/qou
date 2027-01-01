@@ -38,7 +38,6 @@ theorem integral_log_cosF {b y : ℝ} (hb0 : b ≠ 0) (hb : |b| ≤ 1 / 10) (h0 
         rw [abs_lt] <;> constructor <;> linarith)
     (intervalIntegrable_log_cosF hb0 hb h0 hy)
   rw [h]
-  dsimp only
   rw [zero_add, zero_sub, Cl_2_neg]
   ring
 

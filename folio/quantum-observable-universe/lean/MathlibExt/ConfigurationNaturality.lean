@@ -1,6 +1,9 @@
 import MathlibExt.CentralKill
 import MathlibExt.ConfigurationClass
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Naturality of the maps given by configurations
 
@@ -46,10 +49,10 @@ theorem coinv_toCyc {M : Type u} [AddCommGroup M] [Module k M] {ψ : List V → 
     (a : cycRep k hG n) (w : List V →₀ k) (hw : w ∈ supported k k (lev T (n + 1))) (hwa : bdry k V w = a.1) :
     coinv k (cycRep k hG n) φ ((H0π (cycRep k hG n)).hom a) = value k ψ w := by
   let w' : chainRep k hG (n + 1) := (⟨w, hw⟩ : supported k k (lev T (n + 1)))
-  have h₁ : a = (toCyc k hT hG n).hom.hom w' := Subtype.ext hwa.symm
+  have h₁ : a = (toCyc k hT hG n).hom w' := Subtype.ext hwa.symm
   refine (coinv_π k (cycRep k hG n) φ a).trans ?_
   rw [h₁]
-  exact LinearMap.congr_fun (congrArg (fun F => ModuleCat.Hom.hom (Action.Hom.hom F)) hφ) w'
+  exact LinearMap.congr_fun (congrArg (fun F => F.hom.toLinearMap) hφ) w'
 
 /-- **One chain for all cocycles.** -/
 theorem exists_chain (hA : ∀ i ≤ n + 1, Acyc k T i) (h₀ : [] ∈ T) (x : groupHomology (Rep.trivial k G k) n) :
@@ -94,14 +97,14 @@ theorem mapDomain_cyc (n : ℕ) : ∀ z ∈ cyc k T n, lmapDomain k k (List.map 
   exact ⟨h₁, h₂⟩
 
 /-- The map on chains. -/
-def natC (n : ℕ) : chainRep k hG n ⟶ (Action.res _ f).obj (chainRep k hH n) where
-  hom := ModuleCat.ofHom ((lmapDomain k k (List.map j)).restrict (mapDomain_supported k j hjT n))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (mapDomain_listRep k f j hj g z.1))
+def natC (n : ℕ) : chainRep k hG n ⟶ (Rep.resFunctor f).obj (chainRep k hH n) :=
+  Rep.ofHom ⟨(lmapDomain k k (List.map j)).restrict (mapDomain_supported k j hjT n),
+    fun g => LinearMap.ext fun z => Subtype.ext (mapDomain_listRep k f j hj g z.1)⟩
 
 /-- The map on cycles. -/
-def natZ (n : ℕ) : cycRep k hG n ⟶ (Action.res _ f).obj (cycRep k hH n) where
-  hom := ModuleCat.ofHom ((lmapDomain k k (List.map j)).restrict (mapDomain_cyc k j hjT n))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (mapDomain_listRep k f j hj g z.1))
+def natZ (n : ℕ) : cycRep k hG n ⟶ (Rep.resFunctor f).obj (cycRep k hH n) :=
+  Rep.ofHom ⟨(lmapDomain k k (List.map j)).restrict (mapDomain_cyc k j hjT n),
+    fun g => LinearMap.ext fun z => Subtype.ext (mapDomain_listRep k f j hj g z.1)⟩
 
 theorem iterCon_natural : ∀ (n : ℕ) (h : ∀ i < n, Acyc k T i) (h' : ∀ i < n, Acyc k T' i) (m p : ℕ) (hp : p = m + n),
     iterCon k hT hG n h m p hp ≫ groupHomology.map f (natZ k hG hH f j hj hjT n) m =
@@ -115,7 +118,8 @@ theorem iterCon_natural : ∀ (n : ℕ) (h : ∀ i < n, Acyc k T i) (h' : ∀ i 
     have e := groupHomology.map_δ f (cycSequence_shortExact k hT hG (h n (by omega)))
       (cycSequence_shortExact k hT' hH (h' n (by omega))) (natZ k hG hH f j hj hjT (n + 1))
       (natC k hG hH f j hj hjT (n + 1)) (natZ k hG hH f j hj hjT n) rfl
-      (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (bdry_map j z.1)))) (m + 1) m rfl
+      (Rep.hom_ext (Representation.IntertwiningMap.ext
+        (LinearMap.ext fun z => Subtype.ext (bdry_map j z.1)))) (m + 1) m rfl
     rw [iterCon, iterCon, Category.assoc]
     refine (congrArg (_ ≫ ·) e).trans ?_
     refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) ih).trans (Category.assoc _ _ _))
@@ -154,21 +158,22 @@ theorem classMap_map (h : IsCocycle k H T' n ψ) (hA : ∀ i ≤ n + 1, Acyc k T
     have e₂ := groupHomology.map_comp (A := Rep.trivial k G k) (B := Rep.trivial k H k)
       (C := cycRep k hH 0) f (MonoidHom.id H) (𝟙 _) (nilHom k hH h₀') n
     refine (congrArg (fun F => F.hom x) e₂).symm.trans (Eq.trans ?_ (congrArg (fun F => F.hom x) e₁))
-    refine congrArg (fun φ : Rep.trivial k G k ⟶ (Action.res _ f).obj (cycRep k hH 0) =>
-      (groupHomology.map f φ n).hom x) (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun r => Subtype.ext ?_)))
+    refine congrArg (fun φ : Rep.trivial k G k ⟶ (Rep.resFunctor f).obj (cycRep k hH 0) =>
+      (groupHomology.map f φ n).hom x) (Rep.hom_ext (Representation.IntertwiningMap.ext
+        (LinearMap.ext fun r => Subtype.ext ?_)))
     exact (mapDomain_single (f := List.map j) (a := ([] : List V)) (b := (r : k))).symm
   have e₃ := congrArg (fun F => F.hom y) (iterCon_natural k hT hG hT' hH f j hj hjT n (fun i hi => hA i (by omega))
     (fun i hi => hA' i (by omega)) 0 n (by omega))
   set c := (iterCon k hT hG n (fun i hi => hA i (by omega)) 0 n (by omega)).hom y with hc
   obtain ⟨a, ha⟩ := (ModuleCat.epi_iff_surjective (H0π (cycRep k hG n))).1 inferInstance c
   have e₄ : (groupHomology.map f (natZ k hG hH f j hj hjT n) 0).hom ((H0π (cycRep k hG n)).hom a) =
-      (H0π (cycRep k hH n)).hom ((natZ k hG hH f j hj hjT n).hom.hom a) :=
+      (H0π (cycRep k hH n)).hom ((natZ k hG hH f j hj hjT n).hom a) :=
     congrArg (fun F => F.hom a) (H0π_comp_map (A := cycRep k hG n) (B := cycRep k hH n) f (natZ k hG hH f j hj hjT n))
   obtain ⟨w, hw, hwa⟩ := hA n (by omega) a.1 a.2.1 a.2.2
   have hφ := (exists_cycValue hT hG (h.comp f j hj hjT) (hA n (by omega)) (hA (n + 1) le_rfl)).choose_spec
   have hφ' := (exists_cycValue hT' hH h (hA' n (by omega)) (hA' (n + 1) le_rfl)).choose_spec
   have l : classMap hT' hH h hA' h₀' (homologyMap k f n x) = value k ψ (mapDomain (List.map j) w) := by
-    refine Eq.trans ?_ (coinv_toCyc hT' hH h _ hφ' ((natZ k hG hH f j hj hjT n).hom.hom a) _
+    refine Eq.trans ?_ (coinv_toCyc hT' hH h _ hφ' ((natZ k hG hH f j hj hjT n).hom a) _
       (mapDomain_supported k j hjT (n + 1) w hw) ((bdry_map j w).trans (congrArg _ hwa)))
     refine congrArg (coinv k (cycRep k hH n)
       (exists_cycValue hT' hH h (hA' n (by omega)) (hA' (n + 1) le_rfl)).choose) ?_
@@ -215,7 +220,7 @@ theorem chains_acyclic [DecidableEq G] (n q : ℕ)
     have : (MulOpposite.op ((MonoidHom.id G) 1)⁻¹ : Gᵐᵒᵖ) = 1 := by simp
     rw [this, map_one, Module.End.one_apply]
   have e : CentralKill.opC k (MonoidHom.id G) c (fun _ => ((MonoidHom.id G) 1)⁻¹) (n + 1) = 𝟙 _ :=
-    Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (e₀ z.1)))
+    Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => Subtype.ext (e₀ z.1)))
   exact (congrArg (fun φ => φ.hom x) ((functor k G (q + 1)).map_id _)).symm.trans ((congrArg (fun φ => hmap φ (q + 1) x) e).symm.trans h)
 
 theorem iterCon_surjective [DecidableEq G] : ∀ (n : ℕ) (m p : ℕ) (hp : p = m + n), 1 ≤ m →
@@ -237,7 +242,7 @@ theorem iterCon_surjective [DecidableEq G] : ∀ (n : ℕ) (m p : ℕ) (hp : p =
 
 theorem nilHom_surjective [DecidableEq G] (n : ℕ) : Function.Surjective (hmap
     (nilHom k (CentralKill.hG (MonoidHom.id G)) (T := CentralKill.T _) trivial) n) := by
-  have hb : Function.Bijective (nilHom k (CentralKill.hG (MonoidHom.id G)) (T := CentralKill.T _) trivial).hom.hom := by
+  have hb : Function.Bijective (nilHom k (CentralKill.hG (MonoidHom.id G)) (T := CentralKill.T _) trivial).hom := by
     constructor
     · intro a b h
       exact single_injective _ (congrArg Subtype.val h)
@@ -249,9 +254,8 @@ theorem nilHom_surjective [DecidableEq G] (n : ℕ) : Function.Surjective (hmap
       · rw [single_eq_of_ne hl]
         by_contra h'
         exact hl (List.length_eq_zero_iff.1 (z.2.1 (mem_support_iff.2 (Ne.symm h'))).2)
-  have h : IsIso (nilHom k (CentralKill.hG (MonoidHom.id G)) (T := CentralKill.T _) trivial).hom :=
+  have : IsIso (nilHom k (CentralKill.hG (MonoidHom.id G)) (T := CentralKill.T _) trivial) :=
     (ConcreteCategory.isIso_iff_bijective _).2 hb
-  have : IsIso (nilHom k (CentralKill.hG (MonoidHom.id G)) (T := CentralKill.T _) trivial) := Action.isIso_of_hom_isIso _
   exact (ModuleCat.epi_iff_surjective ((functor k G n).map _)).1 inferInstance
 
 /-- A cocycle on the lists of elements of `G` that gives the zero map is a coboundary. -/
@@ -334,7 +338,7 @@ theorem value_bdryList_ofFn {V : Type*} {N : Type*} [AddCommGroup N] [Module k N
   rw [bdryList_eq_sum, map_sum, List.length_ofFn, Finset.sum_range]
   refine Finset.sum_congr rfl fun i _ => ?_
   have e : (List.ofFn p).eraseIdx i = List.ofFn (i.removeNth p) := by
-    refine List.ext_get (by simp [List.length_eraseIdx]) fun j h₁ h₂ => ?_
+    refine List.ext_get (by simp [List.length_eraseIdx, Nat.le_of_lt_succ i.2]) fun j h₁ h₂ => ?_
     simp only [List.get_eq_getElem, List.getElem_eraseIdx, List.getElem_ofFn, Fin.removeNth]
     split_ifs with h
     · exact congrArg p (Fin.ext (by simp [Fin.succAbove, Fin.lt_def, h]))

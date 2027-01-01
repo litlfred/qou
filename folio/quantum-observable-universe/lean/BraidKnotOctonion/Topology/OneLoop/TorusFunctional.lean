@@ -194,7 +194,7 @@ theorem torus_dOne (w : Word n) {c : Bool} {B T : SL2 A} (hr : w.Dehn (w.openLab
     have hs : i.val + 1 = i.succ.val := (Fin.val_succ i).symm
     have hl : w.lt (i.val + 1) = w.letter i.succ := by rw [hs, lt_val]
     have hm : (⟨min (i.val + 1) n, by omega⟩ : Fin (n + 1)) = i.succ :=
-      Fin.ext (by have := i.isLt; simp; omega)
+      Fin.ext (by have := i.isLt; simp; (try omega))
     have h := w.level_step c B i.val (w.lev B T i.val) (w.labLev Y i.val) X₁ (Y.reg i.succ)
     have e1 : (fun k => w.dOne (w.openLabels B T) X (.inr i, k)) =
         crossDefect (side (w.lt (i.val + 1)) (w.lev B T i.val))

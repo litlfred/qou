@@ -35,7 +35,7 @@ theorem exists_const [CompactSpace X] [ConnectedSpace X] [IsManifold 𝓘(ℂ) 1
       refine ContinuousAt.comp ?_ ((chartAt ℂ p).continuousAt_symm (mem_chart_target ℂ p))
       rw [(chartAt ℂ p).left_inv (mem_chart_source ℂ p)]
       exact h2 p
-    simpa using (h4.analyticAt h5).differentiableAt.differentiableWithinAt
+    simpa [coordFun] using (h4.analyticAt h5).differentiableAt.differentiableWithinAt
   obtain ⟨c, hc⟩ := h3.exists_eq_const_of_compactSpace
   exact ⟨c, fun p => (h1 p).symm.trans (.of_forall fun x => congrFun hc x)⟩
 

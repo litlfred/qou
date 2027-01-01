@@ -16,8 +16,8 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
     "papers/speculative-open-problems/blocks/def-collatz-contact-boundary",
-    "papers/quantum-observable-universe/blocks/def-two-q-adic-valuation",
-    "papers/quantum-observable-universe/blocks/def-reeb-bundle"
+    "papers/meqou-annexes/blocks/def-two-q-adic-valuation",
+    "papers/meqou-foundations/blocks/def-reeb-bundle"
   ],
   "tags": [
     "collatz",

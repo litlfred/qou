@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GenBraid/WordSkew.lean",
+  "verdicts": {
+    "exists_nat_mul_gt": {
+      "hash": "7d287c4763cb",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `ENNReal.exists_nat_mul_gt` (Mathlib/Data/ENNReal/Inv.lean:631); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

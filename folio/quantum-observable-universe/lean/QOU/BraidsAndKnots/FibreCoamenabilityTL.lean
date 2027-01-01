@@ -19,7 +19,7 @@
     named Koszulity hypothesis), co-amenability of a rank-`n` fibre functor is equivalent to finite
     Gelfand–Kirillov dimension of its vacuum ring. So the Kesten/FPdim principle
     (`conj:fibre-preserves-fpdim`) is not a separate premise: it is equivalent to the
-    vacuum-ring condition 3(b) of the quantum observable universe, through `n = 2`.
+    vacuum-ring axiom N0 of the quantum observable universe, through `n = 2`.
 
   Co-amenability itself is still a premise, as in `FibreCoamenabilityBraided`.
   -- Ref: [goodman-delaharpe-jones1989] Coxeter graphs and towers of algebras, §2.8.

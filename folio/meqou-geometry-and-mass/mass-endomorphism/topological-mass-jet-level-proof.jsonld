@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-topological-mass-jet-level",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:topological-mass-jet-level",
+  "kind": "proof",
+  "title": "Proof that the mass splits exactly on a finite jet level",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-topological-mass-jet-level"
+  ],
+  "text": "topological-mass-jet-level-proof.md",
+  "provenance": "authored"
+}

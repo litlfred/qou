@@ -24,6 +24,9 @@ Leptonic Vacuum Polarization, Top Decoupling & QED Landau-Pole Bridge:
     6. Independent 105-dps mpmath cross-check (`with mp.workdps(...)` only; zero float64, zero quadrature).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -75,7 +78,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
         "C. Sturm (Nucl. Phys. B 874 (2013) 698, arXiv:1305.0581); "
         "PDG 2024 (PRD 110, 030001); CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002)"
     ),
-    "M_Z_GeV": "91.1876",
+    "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "M_Pl_GeV": "1.220890e19",
     "m_e_GeV": "0.00051099895069",
     "m_mu_GeV": "0.1056583755",

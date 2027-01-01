@@ -209,7 +209,13 @@ def main() -> int:
              "surviving sign-flip fact)",
         source="quark-content mirror symmetry.")
     w.set_audit_only("docs/audits/2026-07-03-qbar-norm-repitch-assessment.md")
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "symbolic quark-content mirror-symmetry and bar-odd mechanism "
+            "algebra over Z[q, q^-1]; never evaluates numerical q0"
+        ),
+    })
     print(f"\nWitness: {out}")
     return 0
 

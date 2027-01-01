@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-unitarity-does-not-fix-frobenius-positivity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unitarity-does-not-fix-frobenius-positivity",
+  "kind": "proof",
+  "title": "Proof that unitarity does not fix the sign of the Frobenius pairing",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-unitarity-does-not-fix-frobenius-positivity"
+  ],
+  "leanRef": "qou:QOU.IndefinitePairing.unitarity_does_not_fix_positivity_every_item",
+  "leanVerified": true,
+  "text": "unitarity-does-not-fix-frobenius-positivity-proof.md",
+  "provenance": "authored"
+}
