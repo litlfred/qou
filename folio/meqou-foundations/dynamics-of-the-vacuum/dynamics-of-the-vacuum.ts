@@ -103,6 +103,7 @@ export default chapter({
         "coherent-strands",
         "coherent-strands-pullback",
         "coherent-strands-pullback-proof",
+        "coherent-roots-and-turns",
         "two-eigenvalue-strand",
         "two-eigenvalue-strand-proof",
         "strand-dimension-duality",
