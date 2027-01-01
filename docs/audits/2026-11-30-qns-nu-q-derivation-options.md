@@ -407,6 +407,32 @@ It depends on the sign, and in neither case may the paper keep both terms.
 | D | ℏ_q/(2m) | M, time asymmetry | M | med | later |
 | B′ | 1/(2qd) physical layer | dimension d | S | — | inside B |
 
+## 3c. Quantum Navier–Stokes literature and the effective-velocity check (2027-01-01; owner card "a b c", step 2)
+
+**Literature status.** arxiv.org is blocked in this container (ENOTFOUND); export.arxiv.org works.
+
+| Source | Verified here | Irreversible input | Ratio ν : ħ/(2m) |
+|---|---|---|---|
+| Antonelli–Spirito, *Global existence of finite energy weak solutions of quantum Navier–Stokes equations*, arXiv:1605.03510, DOI 10.1007/s00205-017-1124-1 | yes: id, DOI and abstract, via the export API | viscosity given as a parameter; no derivation | free. The abstract says only that the construction is "consistent with the effective velocity transformation". |
+| Antonelli–Spirito, *On the compactness of finite energy weak solutions to the quantum Navier–Stokes equations*, arXiv:1512.07496 | yes: id and abstract | viscosity given | free. The effective velocity is used to remove the third-order terms. |
+| Chen–Zhao, arXiv:2204.06196 | yes: abstract | viscosity given | free. The abstract treats the case "ν ≠ ε" and calls ν = ε the earlier case, which is therefore a special point and not forced. |
+| Jüngel, SIAM J. Math. Anal. 42 (2010) 1025 (memo row L4) | **no**: no arXiv id found via the export API | viscosity added as a model term | unverified. The memo's L4 summary came from the abstract only. |
+| Brull–Méhats, ZAMM 90 (2010) 219 | **no**: 0 hits via the export API | a Chapman–Enskog expansion of a quantum BGK (relaxation) model, with relaxation time τ. This is the irreversible input, **from memory, unverified**. | unverified |
+
+The citations are not yet in the bibliography: ingestion needs arxiv.org or another source, and the qou library process. No PDFs were fetched.
+
+**Exact check** (pre-registered; `computations/probes/qns_effective_velocity/`).
+- *Main probe, 1D, target in velocity form:* **Q1–Q3 FAIL, Q4–Q5 PASS.** The predictions came from the L4 summary: a = ν, κ′ = κ − ν²/2 for the viscous term (ν/n)∂ₓ(n uₓ). They are wrong. With a = ν the ν² terms cancel, and the Bohm coefficient does not move: w_t + w wₓ + hₓ = κB + ν φₓ wₓ. The Laplacian form ν u_xx of `def:q-navier-stokes` closes for no a ≠ 0 (Q4).
+- *Exploratory scan, pre-registered after that failure; both sides conservative; viscous forms ∂ₓ(n fₓ), ∂ₓₓ(n f), n f_xx:* exactly **one** pair closes. The original ν∂ₓ(n uₓ) maps to a target with density diffusion (ν/2) n_xx and viscous term (ν/2)∂ₓₓ(n w), under w = u + (ν/2)∂ₓ log n, with **κ′ = κ − ν²/2**. S1 PASS. S2 FAIL: the predicted shifts were ±ν and ±2ν; the actual shift is ν/2.
+
+**What the check says about N75.**
+- At the Madelung value κ = 2D², D = ħ/(2m), the Bohm term cancels (κ′ = 0) exactly at ν = 2D = ħ/m.
+- At that point the new density diffusion and the new viscosity are both ν/2 = D = ħ/(2m), which is the N75 value.
+- So the effective-velocity map is one exact mechanism by which "viscosity = Nelson's D" appears: it is the special point where the map removes the dispersive third-order term and turns the Madelung system into a viscous Euler system with diffusive continuity.
+- It does **not** derive N75. In every verified source κ and ν are independent parameters, and κ′ = 0 is a point chosen in that plane, not forced. The irreversibility also enters by hypothesis: the viscous term is given, or comes from a relaxation model in the unverified Brull–Méhats source. This agrees with §3b.
+
+**m = 1 warning (owner's standing rule).** The special point lands on D = ħ/(2m), which is ν_q = ħ_q/2 in the owner chart. Anti-fit audit: the point is located by κ′ = 0, a condition imposed on the parameter pair, and which coefficient equals D depends on which term is read as "the viscosity" (2D in the original, D after the map). Nothing here forces the ratio. This is the same identity as the Euclidean Cole–Hopf route (§0a, `prop:euclidean-cole-hopf-viscosity`), now in the compressible, real-time-viscous setting.
+
 ## 4. Side observations (no edits made; owner-gated)
 
 1. **Sign of the viscous term.** `def:q-navier-stokes` writes `+½(1−q⁻¹)Δ_q v`
