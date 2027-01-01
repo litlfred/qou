@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} with braiding-induced ordering $\prec_c$ ([ordering–jet compatibility](#meqou-foundations:prop:ordering-jet-compatibility)). Let $f_q(z) = z^2 + c(q)$ be the Julia set iteration on the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}.
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#meqou-foundations:def:quantum-universe) with braiding-induced ordering $\prec_c$ ([ordering–jet compatibility](#meqou-foundations:prop:ordering-jet-compatibility)). Let $f_q(z) = z^2 + c(q)$ be the Julia set iteration on the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}.
 
 The **:defterm[step count]{#information-theoretic-time}**, also called information-theoretic time, at :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$ is the number of Reeb operations:
 

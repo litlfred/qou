@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} satisfying the Descartes condition $\chi_{\mathrm{eu}}(M_0) = -6$ ([Descartes condition](#def:archimedean-condition)), and suppose that the geometric :refterm[descent]{#meqou-foundations:descent} produces a compact connected one-complex-dimensional base $M_0$, so that $M_0$ is a compact Riemann surface. Then:
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#meqou-foundations:def:quantum-universe) whose descended base satisfies the Descartes condition $\chi_{\mathrm{eu}}(M_0) = -6$ ([Descartes condition](#def:archimedean-condition)), and suppose that the geometric :refterm[descent]{#meqou-foundations:descent} produces a compact connected one-complex-dimensional base $M_0$, so that $M_0$ is a compact Riemann surface. Then:
 
 1. *(genus)* $M_0$ has genus $g = 4$. Conversely, every compact Riemann surface of genus $4$ has Euler characteristic $-6$.
 2. *(automorphisms)* $M_0$ has at most $120$ biholomorphic maps to itself. It has $120$ exactly when it is [Bring's curve](#rem:brings-curve), and then these maps form the group $S_5$.

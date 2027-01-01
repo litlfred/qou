@@ -246,6 +246,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:lean-backing-mass-endo-2026-12-07 at 2026-12-07T19:01:06.188Z (md 11f81a545b29) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "ddcab7d0eb87",
+          "ts": "859ed983f487",
+          "lean": "a90ec961a1b4",
+          "lean_statement": "85fb72476987"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against mass-identity-unique.lean :: scaling_of_induced_comultiplication and MassIdentity.unique over [CommRing R] [Ring A] [Algebra R A]: rescaling Frobenius form int_A^{(1)} = c * int_A^{(2)} by c in R^x rescales induced-comultiplication mass m_{(1)}(rho) = c * m_{(2)}(rho), fixing m uniquely once int_A is normalised.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
       }
     ],
     "proof-rater-strategy-clarity": [

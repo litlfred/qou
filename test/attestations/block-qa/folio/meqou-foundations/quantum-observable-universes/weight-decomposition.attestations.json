@@ -524,6 +524,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e0ba293a3f4a",
+          "ts": "fcbc41439cee",
+          "lean": "d57a503961ce",
+          "lean_statement": "042bd5b36368"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against weight-decomposition.lean :: WeightDecomposition over [Category C] [MonoidalCategory C] [Preadditive C]: complementary idempotent projections wt_0 and wt_{!= 0} splitting Omega^k(A) = Omega^k(A)_0 + Omega^k(A)_{!= 0} under the maximal torus T of a quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
       }
     ],
     "proof-statement-integrity": [

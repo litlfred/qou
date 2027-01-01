@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}. The **:defterm[spatial realization]{#spatial-realization-functor}** of $A$ is the space
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) with Frobenius--Hopf object $A$. The **:defterm[spatial realization]{#spatial-realization-functor}** of $A$ is the space
 
 $$
   M = \mathrm{Spec}(A) = \{ p \colon \emptystrand \to A \mid

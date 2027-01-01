@@ -212,6 +212,23 @@
         "reviewed_at": "2026-12-11T19:52:20.528Z",
         "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
         "evidence": "r2 at 3d9f1eaab854: hypotheses (tau intertwines d, iota, wedge-with-contact-form; Cartan) .md:1 match categorical_archimedean_bridge_square (categorical-archimedean-bridge.lean:91-113): tau o pi_V = (Theta^iota) o tau, the square, Cartan rewrite, horizontal d_q image with q^-1, 1-q^-1 as ring elements. Proof follows those steps; the splitting/decomposition and the 'restriction is needed' example are narrative only. Duplicate paragraphs archived (fsh-guts commits 2df08de113, 6d85992a1c1 verified). Compiles; axioms [propext]."
+      },
+      {
+        "field_hash": {
+          "md": "b24332d516a9",
+          "ts": "aa6dc00d7aa8",
+          "lean": "4ef4e67738a8",
+          "lean_statement": "6fca30bc92b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against categorical-archimedean-bridge.lean :: categorical_archimedean_bridge_square over [CommRing R]: commuting square tau o (pi_V o d) = (Theta wedge iota_xi d) o tau and horizontal specialization tau(d_q) = q^{-1} d + (1 - q^{-1}) Theta wedge L_xi in a quantum universe with spatial realisation.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
       }
     ],
     "proof-rater-strategy-clarity": [

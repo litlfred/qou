@@ -1,5 +1,5 @@
 Let $(\mathbf{C}, A, \tau)$ be a
-[quantum observable universe](#meqou-foundations:def:quantum-observable-universe) with
+[quantum universe](#meqou-foundations:def:quantum-universe) with
 Hecke algebra $H_n(R, q)$
 ([Hecke algebra](#meqou-foundations:rem:hecke-algebra-from-braiding)) and Markov trace
 $\mathrm{tr}_M \colon H_n(R, q) \to k$

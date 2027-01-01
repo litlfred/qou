@@ -524,6 +524,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8830a2631395",
+          "ts": "277df9d726d0",
+          "lean": "1ad761af592d",
+          "lean_statement": "d4b6f3e49e72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against maximal-torus.lean :: MaximalTorus over [Category C] [MonoidalCategory C]: Hopf object A, object V in C, faithful fibre functor (from QuantumUniverse), weight subcategory <V>, and abelian diagonal subgroup T = Aut^{\\otimes}(tau|_{<V>}) <= G.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
       }
     ],
     "proof-statement-integrity": [
