@@ -152,7 +152,7 @@ Before:
 
 After:
 
-> A **:defterm[Borromean baryon]{#borromean-baryon}** is a :refterm[hadron]{#hadron} of three quark strands joined by the Borromean word $(\sigma_0\sigma_1^{-1})^3$, [the commutator of the two neighbouring full turns](#prop:photon-vertex-cube-commutator). Each strand closes to an unknot $\unknot$, and the three together close to the Borromean link $\mathcal{B}_3$:
+> A **:defterm[Borromean baryon]{#borromean-baryon}** is a :refterm[hadron]{#hadron} of three quark strands joined by the Borromean word $(\sigma_0\sigma_1^{-1})^3$, [the commutator of the two neighbouring full turns](#meqou-foundations:def:bodies-by-turns). Each strand closes to an unknot $\unknot$, and the three together close to the Borromean link $\mathcal{B}_3$:
 >
 > $$
 >   B = 
@@ -167,7 +167,7 @@ Before:
 
 After:
 
-> of three strands is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p$, where the subscript designates colour-tube coupling. For a [Borromean baryon](#def:borromean-baryon) the strands are joined by the Borromean word $(\sigma_0\sigma_1^{-1})^3$.
+> of three strands is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p$, where the subscript designates colour-tube coupling. For a Borromean baryon the strands are joined by the Borromean word $(\sigma_0\sigma_1^{-1})^3$.
 
 Before:
 
