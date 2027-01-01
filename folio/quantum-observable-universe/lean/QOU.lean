@@ -17188,6 +17188,7 @@ import QOU.Core.WhiteheadShapes
 import QOU.Core.WhiteheadTable
 import QOU.Core.FiveTwoShapes
 import QOU.MassTheory.FiveTwoShapeClass
+import QOU.MassTheory.FiveTwoGluingSolutions
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
