@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:00:37Z",
- "generatedBy": "preview-index.yml run 53212834555",
+ "generatedAt": "2027-01-01T23:03:40Z",
+ "generatedBy": "preview-index.yml run 53213290203",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,66 @@
  },
  "prs": [
   {
+   "number": 22547,
+   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4dc8451d5c2d87ac8ed4a7e4197fdffafd12fdef",
+   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
+   "updatedAt": "2027-01-01T23:03:19Z",
+   "createdAt": "2027-01-01T18:37:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22552,
+   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
+   "stage": "ready",
+   "labels": [],
+   "head": "64197c0615c02d4041d84a735f5b3f1e1601ac58",
+   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
+   "updatedAt": "2027-01-01T23:00:43Z",
+   "createdAt": "2027-01-01T18:43:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22685,
+   "title": "Scorecard: repair rows left on renamed nuclear conjectures (main red after #22538)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a1e7abcf5f509bd295fd454ea2ca8c4fe09fdf97",
+   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
+   "updatedAt": "2027-01-01T23:00:39Z",
+   "createdAt": "2027-01-01T22:58:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22665,
+   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
+   "stage": "ready",
+   "labels": [],
+   "head": "c4cb87d50e80858296b69a84a3416c4443249e28",
+   "branch": "claude/mass-table-better-side-2027-01-01",
+   "updatedAt": "2027-01-01T23:00:34Z",
+   "createdAt": "2027-01-01T22:24:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
    "number": 22604,
    "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
    "stage": "ready",
@@ -114,48 +174,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22527,
-   "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
-   "stage": "ready",
-   "labels": [],
-   "head": "f31a787029e5d193c7b5314b18f14cfefc4139a3",
-   "branch": "claude/h1e0-relabel-shell-conjectures",
-   "updatedAt": "2027-01-01T22:59:18Z",
-   "createdAt": "2027-01-01T17:55:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22665,
-   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
-   "stage": "ready",
-   "labels": [],
-   "head": "5242f4bdd26a4ade7ded57a17d1899f9c92f5464",
-   "branch": "claude/mass-table-better-side-2027-01-01",
-   "updatedAt": "2027-01-01T22:58:57Z",
-   "createdAt": "2027-01-01T22:24:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22685,
-   "title": "Scorecard: repair rows left on renamed nuclear conjectures (main red after #22538)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a1e7abcf5f509bd295fd454ea2ca8c4fe09fdf97",
-   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
-   "updatedAt": "2027-01-01T22:58:23Z",
-   "createdAt": "2027-01-01T22:58:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
@@ -305,21 +323,6 @@
    "thread": {}
   },
   {
-   "number": 22547,
-   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ebb50a308e16c43ba472a138b4cdb374f8e4ce92",
-   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:47:09Z",
-   "createdAt": "2027-01-01T18:37:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22623,
    "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
    "stage": "draft",
@@ -332,21 +335,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22552,
-   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b1995680354de2359e9a9bc058aa038d222ad4c0",
-   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:45:15Z",
-   "createdAt": "2027-01-01T18:43:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
