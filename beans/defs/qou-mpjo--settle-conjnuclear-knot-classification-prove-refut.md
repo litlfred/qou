@@ -27,3 +27,6 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 Re-measured on main: the block was renamed conj:nuclear-knot-classification -> conj:nuclear-word-classification (mass-theory/nuclear-word-classification.ts). Still a conjecture; this bean now tracks the new label.
+
+## 2027-01-01 04:06Z: shells, normal forms and braid words worker (https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW)
+The block is not well posed: the mixed proton-neutron crossing (sigma + sigma^-1)/2 is not a braid, so the word has no closure to classify. Proposal for the owner's card: retire or restate. Bean stays open.

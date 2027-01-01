@@ -91,3 +91,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-27 04:55Z stale pointer
 The file is now QOU/Observations/shell_filling_rule.lean on main. It was restructured in bean qsb2: inner shells and Hund's rule are now assumed class fields, as the statement says, and strong duality is derived. The cited-sorry list here is out of date. Reconcile or close it.
+
+## 2027-01-01 04:06Z: shells, normal forms and braid words worker (https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW)
+Both conjectures stay open. Missing step: a definition of the Hecke site cost and of its shell symmetry. Provable without it, in progress: cost separation is necessary for the filling rule to hold at every optimum, and likewise the pairing gap for Hund's rule. The sufficient direction is already in ShellFillingExchange.lean.

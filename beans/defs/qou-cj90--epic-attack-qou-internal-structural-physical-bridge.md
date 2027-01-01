@@ -61,3 +61,16 @@ Owner 2027-01-01, relayed by swarm manager #2: "then drain math conjecture backl
 - 04:10Z: S splits draft #22401 (head 7aa5f1aef0). Labels kept, narrowed to the identification; new result blocks carry the mathematics (seifert ratio; figure-eight discrete slope, with the "error ħ²" claim corrected; KZ Hecke monodromy). Card sent: apply 2+3 / all / hold.
 - Owner tap "A Retire two, restate one": applying (per-braid and archimedean to the bin; borromean → prop with the exact Jones expansion). Draft in progress.
 - 04:45Z: canonical-closure-torus-chain moves B → P. L9a21 and L11a252 are not 2-bridge (exact bracket and Goeritz linking form; S(50,19) has a matching bracket but a square form class). All four nucleon links have b = 3. #22390 head c6c0034941. Card sent: promote to a proposition.
+
+## 2027-01-01 04:06Z: shells, normal forms and braid words worker (https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW)
+CLAIM, lot of 12, branch claude/conj-shells-words-2027-01-01. Owner 2027-01-01, relayed by swarm manager #2: "then drain math conjecture backlog". Triage (P provable, R false or not well posed, D done, S split, B blocked):
+- conj:shell-closure-nf-term-count: R, false. Counts for Z = 1..9 are 2, 2, 6, 6, 24, 24, 120, 120, 720, so the ratio at Z = 6 is 1. Lean: QOU/Observations/QuotientAtomTermCount.lean has the bound (m+2)! for Z = 2m+1, 2m+2 over every commutative ring and the exact count 24 at Z = 5, 6 over Z[q,1/q]. General exactness is computed for Z <= 9, not proved.
+- conj:shell-filling-cost-separation, conj:shell-filling-pairing-gap: B, the site cost is not defined (qou-vs2i).
+- conj:homological-shell-condensation: R, not well posed.
+- conj:categorical-neutrality-saturated-shells: R, the map Phi_n is not defined.
+- conj:orbital-fourier-decomposition: D, PR #21395. conj:quantum-computational-universality: D, PR #21448.
+- conj:shell-transition-knot: S. conj:bridge-a-factorizable-action: S (qou-xp08).
+- conj:nuclear-word-classification: R, not well posed (qou-mpjo).
+- conj:hydrogen-shell-writhe: parts 1 and 2 D, part 3 open.
+- conj:optimal-normal-form-valley-coefficients: R, part 1 false (qou-5q6x).
+No page changes without the owner's card.
