@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Hyperbolic link volume satisfies no non-trivial linear skein relation",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-foundations/blocks/thm-aether-parameter-exists"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-volume-no-linear-skein-relation"

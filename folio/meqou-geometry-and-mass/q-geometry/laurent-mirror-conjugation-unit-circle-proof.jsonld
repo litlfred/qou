@@ -13,6 +13,9 @@
   "label": "prf:laurent-mirror-conjugation-unit-circle",
   "kind": "proof",
   "title": "Proof of prop:laurent-mirror-conjugation-unit-circle",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-laurent-mirror-conjugation-unit-circle"
+  ],
   "tags": [
     "laurent-polynomial",
     "unit-circle",

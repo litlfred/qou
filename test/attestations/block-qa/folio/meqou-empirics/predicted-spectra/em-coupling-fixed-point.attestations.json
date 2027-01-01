@@ -123,6 +123,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "4e6265ef50be",
+          "ts": "40885ebec0bd",
+          "lean": "acfb94c1eabf",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ],
     "voice-scholarly-default": [

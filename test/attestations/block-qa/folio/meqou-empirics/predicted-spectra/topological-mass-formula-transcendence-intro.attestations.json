@@ -643,6 +643,22 @@
         "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
         "evidence": "Full read (prose preamble, 2 short paragraphs, ~0.5kB). Navigational; no numerics."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "41256ff2c316",
+          "ts": "e84ae39d9700"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
+      }
     ]
   }
 }

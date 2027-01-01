@@ -21,6 +21,38 @@
         },
         "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
         "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "af35d01ed953",
+          "ts": "1d6264a62b8f",
+          "lean": "6b45998de322",
+          "lean_statement": "0153ab95c32a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Items 1-2 = hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced (item 2 for larger k argued in the narrative); item 3 = affine_sequence_cannot_match_balmer_inv_sq. Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "bcb8697b892f",
+          "ts": "07c47b2224b6",
+          "lean": "6b45998de322",
+          "lean_statement": "0153ab95c32a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ]
   }

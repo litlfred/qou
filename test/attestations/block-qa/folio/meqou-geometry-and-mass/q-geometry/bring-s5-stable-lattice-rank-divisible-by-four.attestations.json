@@ -21,6 +21,56 @@
         },
         "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
         "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.BringsSurface.RieraRodriguez.four_dvd_finrank_of_stable. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "770b24fa89e1",
+          "ts": "a4ca032e4bac"
+        },
+        "result": "pass",
+        "evidence": "Against four_dvd_finrank_of_stable and finrank_ne_magic_of_stable: any k, any subgroup L of (Z^8)^k stable under the Riera-Rodriguez matrix A of the order-5 automorphism, 4 divides the Z-rank of L; the four numbers leave remainder 2. S5-stable implies A-stable, so the statement follows. The narrative proof is the Lean one: the powers of A sum to zero (A_geom_sum), so L tensor Q is a vector space over Q[x]/Phi_5 of degree 4 (sub_one_dvd_finrank_of_geom_sum_eq_zero). The Riemann-Hurwitz step 6 = 5(2h-2) + 4f has the one solution h = 0, f = 4; it explains the matrix identity. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:26:37.000Z",
+        "reviewed_sha": "d1509b4dcff8326f79bfb61d6c9819fcb7bdf8a7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "87a5488660fd",
+          "ts": "90506dcaf377",
+          "lean": "ddfa379ee37e",
+          "lean_statement": "b4565e524b04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "770b24fa89e1",
+          "ts": "a4ca032e4bac"
+        },
+        "result": "pass",
+        "evidence": "Against four_dvd_finrank_of_stable and finrank_ne_magic_of_stable: any k, any subgroup L of (Z^8)^k stable under the Riera-Rodriguez matrix A of the order-5 automorphism, 4 divides the Z-rank of L; the four numbers leave remainder 2. S5-stable implies A-stable, so the statement follows. The narrative proof is the Lean one: the powers of A sum to zero (A_geom_sum), so L tensor Q is a vector space over Q[x]/Phi_5 of degree 4 (sub_one_dvd_finrank_of_geom_sum_eq_zero). The Riemann-Hurwitz step 6 = 5(2h-2) + 4f has the one solution h = 0, f = 4; it explains the matrix identity. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:26:37.000Z",
+        "reviewed_sha": "d1509b4dcff8326f79bfb61d6c9819fcb7bdf8a7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

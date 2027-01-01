@@ -13,12 +13,16 @@
   "label": "prf:sl4-fundamental-quartet-zero-weight-closure",
   "kind": "proof",
   "title": "Proof of prop:sl4-fundamental-quartet-zero-weight-closure",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-sl4-fundamental-quartet-zero-weight-closure"
+  ],
   "tags": [
     "quartet-closure",
     "weight-sum",
     "centre-action",
     "vacuum-ring"
   ],
+  "leanRef": "qou:QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet",
   "text": "sl4-fundamental-quartet-zero-weight-closure-proof.md",
   "provenance": "authored"
 }

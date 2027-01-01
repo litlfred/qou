@@ -1,7 +1,0 @@
-The idea is that an automorphism of order $5$ turns $L$ into a module over the ring of fifth roots of unity, and that ring has rank $4$.
-
-**No invariant homology.** Let $\alpha \in S_5$ have order $5$. It acts on $B$, which has genus $4$. If the quotient has genus $h$ and $\alpha$ has $f$ fixed points, the Riemann–Hurwitz formula says that $6 = 5(2h - 2) + 4f$. The only solution in integers $h, f \geq 0$ is $h = 0$, $f = 4$. So the quotient is a sphere and has no first homology. The part of $H_1(B, \mathbb{Q})$ that is fixed by $\alpha$ is the homology of the quotient, hence it is $0$. The image of $1 + \alpha + \alpha^2 + \alpha^3 + \alpha^4$ is fixed by $\alpha$, so this sum is $0$ on $H_1(B, \mathbb{Q})$, and then also on the free group $H_1(B, \mathbb{Z})$ and its powers. The integer matrix of $\alpha$ in \cite{riera-rodriguez-1992} confirms this by direct computation, and that is the form that the Lean proof uses.
-
-**The rank.** Since $L$ is stable under $\alpha$, the vector space $V = L \otimes \mathbb{Q}$ has an endomorphism that is killed by $\Phi(x) = 1 + x + x^2 + x^3 + x^4$. This polynomial is irreducible over $\mathbb{Q}$, so $K = \mathbb{Q}[x]/(\Phi)$ is a field of degree $4$, and $V$ is a vector space over $K$. Therefore $\operatorname{rank} L = \dim_{\mathbb{Q}} V = 4 \dim_K V$.
-
-The numbers $2$, $50$, $82$ and $126$ leave the remainder $2$ on division by $4$, so none of them is such a rank. $\square$

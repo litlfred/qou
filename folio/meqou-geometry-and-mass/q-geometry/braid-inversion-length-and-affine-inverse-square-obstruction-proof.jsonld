@@ -13,12 +13,16 @@
   "label": "prf:braid-inversion-length-and-affine-inverse-square-obstruction",
   "kind": "proof",
   "title": "Proof of prop:braid-inversion-length-and-affine-inverse-square-obstruction",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-inversion-length-and-affine-inverse-square-obstruction"
+  ],
   "tags": [
     "braid-words",
     "inversions",
     "ordered-ring",
     "obstruction"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced",
   "text": "braid-inversion-length-and-affine-inverse-square-obstruction-proof.md",
   "provenance": "authored"
 }

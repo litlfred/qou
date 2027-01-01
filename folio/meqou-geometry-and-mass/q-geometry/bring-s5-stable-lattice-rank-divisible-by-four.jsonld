@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Every $S_5$-stable (or order-$5$-stable) sublattice in $H_1(B, \\mathbb{Z})^k$ of Bring's surface has rank divisible by $4$",
   "uses": [
-    "papers/meqou-foundations/blocks/def-brings-surface"
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/def-brings-coordinate-ring"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-bring-s5-stable-lattice-rank-divisible-by-four"

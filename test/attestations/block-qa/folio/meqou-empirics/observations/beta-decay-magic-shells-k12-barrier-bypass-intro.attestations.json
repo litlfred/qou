@@ -669,6 +669,22 @@
         "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
         "evidence": "full-text read; no non-speakable syntax construction found"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1efb1619d82a",
+          "ts": "87688d564453"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
+      }
     ]
   }
 }

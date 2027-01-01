@@ -24,5 +24,6 @@
   ],
   "leanRef": "qou:QOU.Observations.MirrorConjugation.mirror_conjugation_every_item",
   "text": "laurent-mirror-conjugation-unit-circle.md",
+  "leanSource": "laurent-mirror-conjugation-unit-circle.lean",
   "provenance": "authored"
 }

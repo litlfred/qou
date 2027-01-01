@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
     "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode",
-    "papers/meqou-empirics/blocks/prop-bring-harmonic-area-ratio"
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-surface-harmonic-area-ratio"
   ],
   "cites": [
     "references/jones1987",

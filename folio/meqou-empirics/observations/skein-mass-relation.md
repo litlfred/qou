@@ -18,7 +18,7 @@ inequality
 $\bigl||\mathfrak{m}(L_+)| - |\mathfrak{m}(L_-)|\bigr| \le |q - q^{-1}|\,|\mathfrak{m}(L_0)|$.
 
 A mass proportional to hyperbolic volume obeys no skein relation. This is
-[the no-skein proposition](#prop:no-skein-mass-relation), whose counterexample is
+[the no-skein proposition](#meqou-geometry-and-mass:prop:hyperbolic-volume-no-linear-skein-relation), whose counterexample is
 one crossing of the figure-eight knot $4_1$, where the crossing change and the
 smoothing (the unknot and the Hopf link) have hyperbolic volume $0$ while $4_1$ does not.
 

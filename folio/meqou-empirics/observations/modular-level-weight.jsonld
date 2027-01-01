@@ -15,7 +15,7 @@
   "title": "The level weight q² is the KMS modular factor of the hole–particle fibre",
   "uses": [
     "papers/meqou-foundations/blocks/rem-exclusion-forces-convention-d",
-    "papers/meqou-empirics/blocks/prop-pauli-ladder-vacuum-scalar"
+    "papers/meqou-geometry-and-mass/blocks/prop-exclusion-channel-distinct-level-minimum"
   ],
   "tags": [
     "nuclear-binding",

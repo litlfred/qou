@@ -13,6 +13,12 @@
   "label": "prf:bring-s5-stable-lattice-rank-divisible-by-four",
   "kind": "proof",
   "title": "Proof of prop:bring-s5-stable-lattice-rank-divisible-by-four",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-s5-stable-lattice-rank-divisible-by-four"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992"
+  ],
   "tags": [
     "brings-surface",
     "homology-lattice",

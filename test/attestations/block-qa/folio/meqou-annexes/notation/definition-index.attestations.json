@@ -991,6 +991,20 @@
         },
         "reviewed_tree": "8b16ec9c78b3b69c8971adca6f14afd5a12147d5",
         "evidence": "Refreshed definition-index.md after merging origin/main (PR #22406)."
+      },
+      {
+        "field_hash": {
+          "md": "025a2ca51a28",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ]
   }

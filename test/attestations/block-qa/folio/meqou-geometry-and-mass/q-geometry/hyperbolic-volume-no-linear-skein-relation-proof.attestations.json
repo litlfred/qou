@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-empirics/observations/skein-mass-relation-proof",
-    "path": "folio/meqou-empirics/observations/skein-mass-relation-proof"
+    "id": "folio/meqou-geometry-and-mass/q-geometry/hyperbolic-volume-no-linear-skein-relation-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/hyperbolic-volume-no-linear-skein-relation-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -278,7 +278,7 @@
         "reviewed_at": "2026-11-15T22:00:14.315Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
-        "evidence": "[sidecar review 2026-11-15, issue #8030] The statement \"the mass functional obeys q𝔪(L₊) − q⁻¹𝔪(L₋) = (q^{1/2}−q^{−1/2})𝔪(L₀)\" is carried as a structure field (`skein_mass`) in both Lean files, with no instance and nothing derived. The prf never addresses the skein relation; it computes q from m_μ/m_e. **Inconsistent identifications:** the prf identifies the Higgs with 4₁ and then uses Vol(4₁) for the muon–electron ratio; and it identifies the electron with the trefoil, whose Vol = 0, so 𝔪 = Vol/ħ_q² gives the electron zero mass while calling it \"the unit against which we measure all other masses\"."
+        "evidence": "[sidecar review 2026-11-15, issue #8030] The statement \"the mass functional obeys q\ud835\udd2a(L\u208a) \u2212 q\u207b\u00b9\ud835\udd2a(L\u208b) = (q^{1/2}\u2212q^{\u22121/2})\ud835\udd2a(L\u2080)\" is carried as a structure field (`skein_mass`) in both Lean files, with no instance and nothing derived. The prf never addresses the skein relation; it computes q from m_\u03bc/m_e. **Inconsistent identifications:** the prf identifies the Higgs with 4\u2081 and then uses Vol(4\u2081) for the muon\u2013electron ratio; and it identifies the electron with the trefoil, whose Vol = 0, so \ud835\udd2a = Vol/\u0127_q\u00b2 gives the electron zero mass while calling it \"the unit against which we measure all other masses\"."
       },
       {
         "field_hash": {
@@ -314,8 +314,8 @@
         "reviewed_at": "2026-11-21T12:44:48.000Z",
         "reviewed_sha": "fbd57e3a7e3e6d5338bee15d283b7e35b988b7c6",
         "severity": "major",
-        "evidence": "Re-review after the opening-sentence edit. Fixed: the electron is σ₀σ₁σ₀ ∈ B₃ with Hopf-link closure (trefoil backup), and the false 'Vol_q(β₃₁) = 0' is replaced by the true statement that neither complement is hyperbolic. Unchanged and still a gap: the skein relation q𝓜(L₊) − q⁻¹𝓜(L₋) = (q^{1/2} − q^{−1/2})𝓜(L₀) is asserted to 'descend from' the q-deformed SU(2) Chern–Simons functional with no derivation, and a volume-0 electron serving as the mass unit is not reconciled with m ∝ Vol (the .ts note records this as unresolved). Pre-existing finding.",
-        "notes": "Ruling note (pre-existing, not introduced by this PR): the proof substitutes the CODATA value m_μ/m_e ≈ 206.7682827 to pin q — an empirical value inside a proof. It is the CAL-2 calibration route, but the owner ruling asks for no empirical values inside formal proofs; better placed in a remark."
+        "evidence": "Re-review after the opening-sentence edit. Fixed: the electron is \u03c3\u2080\u03c3\u2081\u03c3\u2080 \u2208 B\u2083 with Hopf-link closure (trefoil backup), and the false 'Vol_q(\u03b2\u2083\u2081) = 0' is replaced by the true statement that neither complement is hyperbolic. Unchanged and still a gap: the skein relation q\ud835\udcdc(L\u208a) \u2212 q\u207b\u00b9\ud835\udcdc(L\u208b) = (q^{1/2} \u2212 q^{\u22121/2})\ud835\udcdc(L\u2080) is asserted to 'descend from' the q-deformed SU(2) Chern\u2013Simons functional with no derivation, and a volume-0 electron serving as the mass unit is not reconciled with m \u221d Vol (the .ts note records this as unresolved). Pre-existing finding.",
+        "notes": "Ruling note (pre-existing, not introduced by this PR): the proof substitutes the CODATA value m_\u03bc/m_e \u2248 206.7682827 to pin q \u2014 an empirical value inside a proof. It is the CAL-2 calibration route, but the owner ruling asks for no empirical values inside formal proofs; better placed in a remark."
       },
       {
         "field_hash": {
@@ -741,6 +741,23 @@
         "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
         "severity": "minor",
         "evidence": "Full-text read in context; no such construction present."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f4e4ad00e31",
+          "ts": "967de38b5ca3",
+          "lean": "d17e32f04eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ]
   }

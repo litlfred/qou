@@ -3,7 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "sec:cp-violation-evidence",
   uses: [
-    "prop:mirror-conjugation-unit-circle",
+    "meqou-geometry-and-mass:prop:laurent-mirror-conjugation-unit-circle",
     "meqou-standard-model:prop:crossing-energy-decomposition",
     "meqou-standard-model:def:crossing-energy",
     "meqou-standard-model:prop:antiparticle-crossing-reversal",

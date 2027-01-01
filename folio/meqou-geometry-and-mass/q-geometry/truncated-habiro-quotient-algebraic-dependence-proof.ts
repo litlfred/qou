@@ -5,4 +5,5 @@ export default proof({
   title: "Proof of prop:truncated-habiro-quotient-algebraic-dependence",
   proves: "prop:truncated-habiro-quotient-algebraic-dependence",
   tags: ["habiro-ring", "algebraic-independence", "quotient-ring"],
+  uses: ["prop:truncated-habiro-quotient-algebraic-dependence"],
 });

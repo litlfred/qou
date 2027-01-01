@@ -13,6 +13,10 @@
   "label": "prf:q-plancherel-row-column-concentration",
   "kind": "proof",
   "title": "Proof of thm:q-plancherel-row-column-concentration",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-q-plancherel-row-column-concentration",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities"
+  ],
   "tags": [
     "q-plancherel",
     "concentration",

@@ -13,6 +13,9 @@
   "label": "prf:q-plancherel-measure-conjugation-identities",
   "kind": "proof",
   "title": "Proof of prop:q-plancherel-measure-conjugation-identities",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities"
+  ],
   "tags": [
     "q-plancherel",
     "hook-length",

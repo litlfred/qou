@@ -16,7 +16,7 @@ export default conjecture({
     ],
   },
   uses: [
-    "prop:bring-harmonic-area-ratio",
+    "meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio",
     "conj:em-coupling-bring-zero-mode",
     "meqou-standard-model:prop:force-carrier-bring-uniqueness",
     "meqou-geometry-and-mass:prop:jet-sw-tau-decomposition",

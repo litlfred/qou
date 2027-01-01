@@ -13,12 +13,16 @@
   "label": "prf:exclusion-channel-distinct-level-minimum",
   "kind": "proof",
   "title": "Proof of prop:exclusion-channel-distinct-level-minimum",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-exclusion-channel-distinct-level-minimum"
+  ],
   "tags": [
     "exclusion-channel",
     "combinatorics",
     "vacuum-ring",
     "generating-function"
   ],
+  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item",
   "text": "exclusion-channel-distinct-level-minimum-proof.md",
   "provenance": "authored"
 }

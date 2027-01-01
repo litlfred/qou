@@ -13,11 +13,21 @@
   "label": "prf:hyperbolic-volume-no-linear-skein-relation",
   "kind": "proof",
   "title": "Proof of prop:hyperbolic-volume-no-linear-skein-relation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-volume-no-linear-skein-relation",
+    "papers/meqou-foundations/blocks/prop-markov-theorem",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
   "tags": [
     "hyperbolic-volume",
     "skein-relation",
     "figure-eight"
   ],
+  "leanRef": "qou:QOU.Experimental.no_skein_relation_volume",
   "text": "hyperbolic-volume-no-linear-skein-relation-proof.md",
+  "leanSource": "hyperbolic-volume-no-linear-skein-relation-proof.lean",
   "provenance": "authored"
 }

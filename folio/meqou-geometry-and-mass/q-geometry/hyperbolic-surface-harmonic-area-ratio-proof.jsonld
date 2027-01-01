@@ -13,6 +13,13 @@
   "label": "prf:hyperbolic-surface-harmonic-area-ratio",
   "kind": "proof",
   "title": "Proof of prop:hyperbolic-surface-harmonic-area-ratio",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-surface-harmonic-area-ratio"
+  ],
+  "cites": [
+    "references/martelli2016",
+    "references/farkas-kra1992"
+  ],
   "tags": [
     "hyperbolic-surface",
     "gauss-bonnet",

@@ -13,6 +13,9 @@
   "label": "prf:truncated-habiro-quotient-algebraic-dependence",
   "kind": "proof",
   "title": "Proof of prop:truncated-habiro-quotient-algebraic-dependence",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-truncated-habiro-quotient-algebraic-dependence"
+  ],
   "tags": [
     "habiro-ring",
     "algebraic-independence",

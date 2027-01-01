@@ -21,6 +21,38 @@
         },
         "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
         "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.QPlancherelSymmetry.qPlancherel_identities. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "7bb66b078ae2",
+          "ts": "550d8fba1aeb",
+          "lean": "91f551cd4abf",
+          "lean_statement": "bc5ecc09790a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f45e883fdb83225be3785fb8771230562ff5d0a",
+        "notes": "Read statement, proof and Lean. qPlancherel_identities states the three items for a unit q of a commutative ring with the same unit hypotheses: conjugation; the fake-degree form with dim_q = [n]_q!/prod [h]_q, where the hook product is shown to be a unit; total mass one. The narrative steps are numStandardYoungTableaux_transpose, hookProd_transpose, sum_hookLength_eq, contentSum_eq, pow_mul_qnum_inv, pow_mul_qInt; the chain is QPlancherelProcess (coherence, law_eq, sum_law). Written by the author of the proof, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "9d83cb418505",
+          "ts": "d4e8baad7343",
+          "lean": "91f551cd4abf",
+          "lean_statement": "bc5ecc09790a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ]
   }

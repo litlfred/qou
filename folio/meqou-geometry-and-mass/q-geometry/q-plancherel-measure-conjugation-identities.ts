@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-plancherel-measure-conjugation-identities",
+  renamedFrom: ["prop:q-plancherel-identities"],
   title: "Conjugation symmetry, fake-degree form, and unit total mass of the $q$-Plancherel measure",
   lean: {
     ref: "qou:QOU.QPlancherelSymmetry.qPlancherel_identities",

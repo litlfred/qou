@@ -7,7 +7,7 @@ export default proposition({
   uses: [
     "meqou-standard-model:prop:em-coupling-projection",
     "conj:em-coupling-bring-zero-mode",
-    "prop:bring-harmonic-area-ratio",
+    "meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio",
   ],
   cites: ["jones1987", "suslin1991", "bloch2000"],
   tags: [
